@@ -1,6 +1,6 @@
 # Book 0 - Section 7: FAQs on Switching Careers (HR to Data Analyst)
 
-Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order, learning path, interview process, resume/HR framing, city/company-type questions for an HR to Data Analyst switcher.
+Target: 100 | Actual: 124 | Scope: career-switch, pay, role choice, skills order, learning path, interview process, resume/HR framing, city/company-type questions for an HR to Data Analyst switcher.
 
 ### Q1 ⭐⭐⭐ 🟢 Is it realistic for an HR professional with no coding background to become a data analyst?
 **Short answer:** Yes for the entry roles that are Excel-first (MIS, reporting, operations analyst, HR-tech reporting). It is harder for Python-heavy product or startup analyst roles. No reliable data found on how many HR people actually make the switch.
@@ -13,7 +13,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What to do:**
 - Pick one entry target: MIS/reporting if you are Excel-first, or data analyst/BI if you can commit to SQL.
 - Open 10 real postings for that role and list the tools named. If most name only Excel, SQL and a BI tool, your path is realistic.
-- Start with Excel this week, then SQL (see Q3).
+- Start with Excel this week, then SQL (see {{Q3}}).
 **Example:** (illustrative) Meera has 6 years in HR operations and uses Excel daily for headcount and attendance. She targets MIS/reporting roles first, because the Excel she already has is the main requirement there.
 **Common mistakes:** Starting with Python because it sounds impressive. Applying only to roles that list 3+ years. Treating one success story from a course website as proof; those are marketing and unverified.
 **Where this is covered:** Guide Sections 1, 2 and 2b; Book 1 (Excel); Book 2 (SQL).
@@ -32,10 +32,10 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Start applying to MIS/reporting roles when Excel and basic SQL are solid; keep studying while you apply.
 **Example:** (illustrative) Arjun can study 1 hour on weekdays and 4 on weekends, 5 x 1 + 2 x 4 = 13 hours a week. Over 24 weeks that is 312 hours, so he should plan for a longer runway than a plan built for 2-3 hours a day (about 336-504 hours over 24 weeks at 7 days a week).
 **Common mistakes:** Believing a promised timeline. Quitting at month 3 because the plan said "job-ready". Not counting the job-search months.
-**Where this is covered:** Guide Section 6 (roadmap); Q13, Q49.
+**Where this is covered:** Guide Section 6 (roadmap); {{Q13}}, {{Q49}}.
 
 ### Q3 ⭐⭐⭐ 🟢 Which skills should I learn first: Excel, SQL, Power BI or Python?
-**Short answer:** Excel and SQL first (in either order, see Q51), then Power BI, then Python. This follows what the job postings ask for most.
+**Short answer:** Excel and SQL first (in either order, see {{Q51}}), then Power BI, then Python. This follows what the job postings ask for most.
 **Why / explain simply:**
 - Excel and SQL are the only two tools above 50% in the postings we read. SQL is how you pull and summarise data from a database with short written commands.
 - Power BI (a dashboard tool) is next at about 40%; Tableau, a similar tool, is about 33%.
@@ -45,7 +45,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What to do:**
 - Weeks 1-3: Excel. Weeks 4-10: SQL. Then Power BI, then Python basics.
 - If a target posting names Power BI or Tableau as required, move it up.
-- Check your own 10 target postings and reorder using what they name (see Q107).
+- Check your own 10 target postings and reorder using what they name (see {{Q107}}).
 **Example:** (illustrative) Sana reads 10 postings: 8 name Excel, 6 name SQL, 2 name Python. She studies Excel and SQL first and leaves Python for later.
 **Common mistakes:** Starting with Python. Learning all four shallowly at once. Skipping SQL because it feels technical; it is the most-asked interview skill.
 **Where this is covered:** Guide Sections 2 and 6; Books 1, 2, 4, 3.
@@ -63,22 +63,22 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Say honestly "learning Python, comfortable with SQL and Excel" rather than overclaiming.
 **Example:** (illustrative) Rahul checks 12 MIS postings and finds none requiring Python. He postpones it and spends the time on SQL practice.
 **Common mistakes:** Spending three months on Python before SQL. Claiming Python on the resume after one course.
-**Where this is covered:** Guide Sections 1-2; Book 3; Q48.
+**Where this is covered:** Guide Sections 1-2; Book 3; {{Q48}}.
 
 ### Q5 ⭐⭐⭐ 🟢 What salary can I honestly expect in my first data analyst role after switching from HR?
 **Short answer:** In the postings we read, pay was mostly Rs 3.5-9 LPA, and entry MIS/BA roles were mostly Rs 3-6 LPA. No reliable data found for what HR switchers specifically are paid.
 **Why / explain simply:**
 - Few postings show pay: only 8 of 40 in the first sample did.
 - Pay depends on employer type, city and negotiation, not on your past title.
-- Whether you take a cut compared with HR depends on your current CTC (see Q25).
+- Whether you take a cut compared with HR depends on your current CTC (see {{Q25}}).
 **What the evidence says:** n=40 first sample: stated pay Rs 3.5-4.5 LPA (TopGrep, KPMG), Rs 4-5 (OrbiTouch), Rs 4.25 base (PharmaForceIQ), Rs 5-9 (Hire Daily, "estimate"), Rs 7-10 (Peakflo, remote) (MS Section 4). Entry MIS/BA mostly Rs 3-6 LPA (MS Addendum). Blogs suggest about Rs 3.5-6 LPA for freshers, vendor-sourced, indicative and conflicting (B0S).
 **What to do:**
 - Write your lowest acceptable CTC and your target, using your own current pay.
 - Ask each recruiter for the band before the interview.
-- Treat Rs 6 LPA+ as the upper half for 0-2 years (see Q6).
+- Treat Rs 6 LPA+ as the upper half for 0-2 years (see {{Q6}}).
 **Example:** (illustrative) If your current CTC is Rs 8 LPA and most roles you can reach pay Rs 4-6, you face a gap and should plan finances or negotiation accordingly.
 **Common mistakes:** Quoting a blog average as fact. Assuming HR seniority carries over to analyst pay.
-**Where this is covered:** Guide Section 2b; Q6, Q25, Q59.
+**Where this is covered:** Guide Section 2b; {{Q6}}, {{Q25}}, {{Q59}}.
 
 ### Q6 ⭐⭐⭐ 🟢 Is Rs 6-10 LPA achievable as a switcher, and what does it usually take?
 **Short answer:** It is possible but it is the upper part of what we saw, mostly at GCCs, product companies and finance-analytics roles. No reliable data found on how often switchers reach it.
@@ -89,11 +89,11 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What the evidence says:** First-sample pay figures: Rs 5-9 (Hire Daily, "estimate"), Rs 7-10 (Peakflo, remote India); outlier Rs 15-25 (remote, US-facing) (MS Section 4). Unverified snippets: foundit AVP Rs 5-12, ICE Rs 5.5-10, EdTech Jobs People Data Analyst Rs 6-10 (search snippets, unverified). Blogs: Rs 3.5-9 Hyderabad, 4-12 Bengaluru (unverified).
 **What to do:**
 - Target GCC, product and finance-analytics postings that name SQL and a BI tool.
-- Build 2-3 projects that show SQL and a dashboard (Q14).
+- Build 2-3 projects that show SQL and a dashboard ({{Q14}}).
 - Ask for the band early; if the band tops out below Rs 6 LPA, decide whether the learning is worth it.
 **Example:** (illustrative) Two postings: an MIS role at Rs 3.5-5 LPA and a GCC analyst role asking SQL and Power BI. Only the second plausibly reaches Rs 6+, and it also has a harder interview.
 **Common mistakes:** Applying only to roles that cannot reach the target. Treating the remote outlier as typical.
-**Where this is covered:** Guide Section 2b; Q5, Q27, Q117.
+**Where this is covered:** Guide Section 2b; {{Q5}}, {{Q27}}, {{Q117}}.
 
 ### Q7 ⭐⭐⭐ 🟢 Which role should I target first: MIS analyst, data analyst, business analyst or people analytics?
 **Short answer:** For most HR switchers, MIS/reporting or operations analyst first, or HR-tech reporting if you know Workday. Pure people analytics is rarely open at 0-2 years of analytics experience.
@@ -104,11 +104,11 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What the evidence says:** No pure people-analytics role at 0-2 years was found in the n=186 non-random sample (MS Addendum). Most switcher-accessible by tool bar: MIS, operations analyst, HR-tech reporting, research/pricing analyst (MS Section 6). Stakeholder management about 60% in the Bengaluru (n=42) and GCC (n=25) samples, about +/-15 to +/-20 points (MS Addendum).
 **What to do:**
 - Decision rule: Excel-strong goes MIS/ops; SQL-ready goes data analyst/BI; Workday experience goes HR-tech reporting.
-- Read the JD, not the title: titles overlap (Q16).
+- Read the JD, not the title: titles overlap ({{Q16}}).
 - Plan a second move to analytics later.
 **Example:** (illustrative) Priya runs payroll reports in Excel and knows an HRIS. She targets MIS and HR-reporting roles first.
-**Common mistakes:** Insisting on people analytics only. Taking a data-entry role with an analyst title (Q98).
-**Where this is covered:** Guide Section 1; Q16, Q34, Q75.
+**Common mistakes:** Insisting on people analytics only. Taking a data-entry role with an analyst title ({{Q98}}).
+**Where this is covered:** Guide Section 1; {{Q16}}, {{Q34}}, {{Q75}}.
 
 ### Q8 ⭐⭐⭐ 🟢 How do I explain my HR experience in a data analyst interview?
 **Short answer:** Present it as domain knowledge plus data work you already did: reports, trackers, metrics, stakeholders. Be specific about the data tasks and honest about what you are still learning.
@@ -138,22 +138,23 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What the evidence says:** Candidate-reported, anonymous: service MNCs 2-4 rounds; GCCs 2-6 (Amazon about 5, Wells Fargo 3, HSBC 2); analytics firms 3-6; product/startups 2-5 (IP Section 3). Fewer than 3 sources means "anecdote". No company publishes an official structure we found (IP Section 1). Evidence is thin for HSBC, JPMorgan, Microsoft, Swiggy and Zepto. Examples: Tiger Analytics 4 rounds (campus), Mu Sigma 3-4, Indium 4 (Hyderabad, July 2026), Meesho 2-3, PhonePe 2-3, Flipkart 2-4 (IP Sections 2-3). The conflict is real: for Swiggy, one guide says 5 rounds and another 2-3 (IP 2.4).
 **What to do:**
 - Ask the recruiter: how many rounds, which topics, any online test or assignment. A polite line: "Could you share the number of rounds, the topics in each, and whether there is an online test or a take-home exercise?"
+- Ask also whether the test is proctored, what tools are allowed and whether any round is in person or recorded (see {{Q124}}).
 - Prepare SQL regardless (about 19 of 20 profiles mention it).
 - Keep a short project walk-through ready.
 - Write down what the recruiter says and build a one-week prep plan from it.
 **Example:** (illustrative) A recruiter says "online test, SQL round, HR". You spend the week on timed SQL and aptitude practice. If the recruiter instead says "two technical rounds and a client round", you add project and stakeholder practice.
 **Common mistakes:** Trusting one blog's round count. Not asking the recruiter. Preparing for a group discussion when no source shows one for your kind of role.
-**Where this is covered:** Guide Sections 3-4; Q39, Q41.
+**Where this is covered:** Guide Sections 3-4; {{Q39}}, {{Q41}}.
 
 ### Q10 ⭐⭐⭐ 🟢 Will I have to take an online aptitude or assessment test, and what does it cover?
 **Short answer:** Often yes at service MNCs and analytics firms; at GCCs and startups the first test is often SQL-based. Contents vary by company.
 **Why / explain simply:**
 - Aptitude means timed quant (maths), logical reasoning and verbal questions.
 - Some tests add SQL, basic computer-science or small coding questions.
-- Accenture reports include an English communication assessment (Q77).
+- Accenture reports include an English communication assessment ({{Q77}}).
 - At GCCs and startups the first test is often analytical or SQL: for example an online analytical/data-interpretation test in a 2023 Amazon BIE Bangalore report, and a PhonePe business analyst test with 5 SQL questions (1 easy, 2 medium, 2 hard) plus aptitude (IP 2.2, 2.4).
 - Data interpretation means reading tables and charts to answer questions; a Novartis report included a pie-chart question (IP 2.2).
-**What the evidence says:** Candidate-reported only: Fractal aptitude about 75 questions with a video introduction (one 2024 Bengaluru report); Tiger Analytics about 90-minute proctored test (campus, about 20 aptitude, 10 CS, 2 coding); Deloitte 2021 campus AMCAT 75 minutes; Meesho variants with SQL plus MCQs; Accenture reports a verbal, logical, quant and database-basics elimination round with 1-2 coding problems (Bengaluru report, via guide/summary); aptitude or assessment appears in about 14 of 20 profiles (IP Sections 2-4; candidate-reported, anonymous, many via search summaries). Campus reports differ from lateral hiring.
+**What the evidence says:** Candidate-reported only: Fractal aptitude about 75 questions with a video introduction (one 2024 Bengaluru report); Tiger Analytics about 90-minute proctored test (campus, about 20 aptitude, 10 CS, 2 coding); Deloitte 2021 campus AMCAT 75 minutes; Meesho variants with SQL plus MCQs; Accenture reports a verbal, logical, quant and database-basics elimination round with 1-2 coding problems (Bengaluru report, via guide/summary); aptitude or assessment appears in about 14 of 20 profiles (IP Sections 2-4; candidate-reported, anonymous, many via search summaries). Campus reports differ from lateral hiring. Newer signals (search snippets, checked December 2026, no page opened): some 2026 prep pages say Accenture's cognitive round now uses game-based tasks in some India drives, while others still describe the older sections, so go by your test invite; online tests are often proctored (see {{Q124}}).
 **What to do:**
 - Ask the recruiter whether a test exists and what it covers.
 - Practise timed aptitude daily for two weeks before applying.
@@ -175,34 +176,34 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Get fluent in joins, GROUP BY/HAVING, subqueries, then window functions and CTEs.
 - Time yourself on 20 queries.
 - Match depth to company type.
-- Practise saying your approach aloud before typing, as live rounds are shared-screen (Q42).
+- Practise saying your approach aloud before typing, as live rounds are shared-screen ({{Q42}}).
 **Example:** (illustrative) "Highest salary per department" practised on a sample employee table until you can write it without notes.
 **Say this in the interview:** "Let me first restate what the output should look like, then I will join the two tables and group by department. If the query is slow or wrong, I will check it on a small sample."
 **Common mistakes:** Memorising answers. Skipping window functions. Typing silently.
-**Where this is covered:** Book 2; Q24, Q42.
+**Where this is covered:** Book 2; {{Q24}}, {{Q42}}.
 
 ### Q12 ⭐⭐⭐ 🟢 Should I join a paid bootcamp or study on my own?
 **Short answer:** No reliable data found on whether bootcamps improve outcomes in India. Use a decision rule: pay only if you need structure and can verify the claims.
 **Why / explain simply:**
 - Bootcamps sell structure, deadlines and a network.
 - Self-study is cheaper but needs discipline.
-- Placement claims are marketing until verified (Q57).
+- Placement claims are marketing until verified ({{Q57}}).
 - The real cost is money plus time: a course you do not finish costs both.
-**What the evidence says:** No reliable data found on placement rates. Fees of about Rs 50,000-1.5 lakh are a blog claim, vendor/blog claim, unverified (B0S). Free and low-cost resources exist (Q50). For scale, the Google Data Analytics certificate page (fetched 2026-10-22) shows $49 a month in the US and Canada after a 7-day trial, with most learners finishing for under $300 USD; that is US pricing and India pricing was not checked.
+**What the evidence says:** No reliable data found on placement rates. Fees of about Rs 50,000-1.5 lakh are a blog claim, vendor/blog claim, unverified (B0S). Free and low-cost resources exist ({{Q50}}). For scale, the Google Data Analytics certificate page (fetched 2026-10-22) shows $49 a month in the US and Canada after a 7-day trial, with most learners finishing for under $300 USD; that is US pricing and India pricing was not checked.
 **What to do:**
 - Try 3 weeks of free study first. If you finish on schedule, you may not need a bootcamp.
 - If paying, get the syllabus, refund terms and graduate contacts you can reach independently.
 - Never pay for a guarantee you cannot verify.
-- Compare the fee with your Q25 worksheet: add it to the cost of the switch before you decide.
+- Compare the fee with your {{Q25}} worksheet: add it to the cost of the switch before you decide.
 **Example:** (illustrative) Neha dropped her first self-study plan twice. She pays for a course with weekly deadlines and checks its refund policy first. A different reader, Karan, finishes 3 weeks of free Excel on schedule and decides to continue alone.
 **Common mistakes:** Paying because of fear. Believing "100% placement".
-**Where this is covered:** Guide Section 6; Q56, Q57.
+**Where this is covered:** Guide Section 6; {{Q56}}, {{Q57}}.
 
 ### Q13 ⭐⭐⭐ 🟢 How many hours a day should I study to switch in six months?
 **Short answer:** Our plan assumes 2-3 hours a day for 24 weeks. No reliable data found that proves any number of hours leads to a job.
 **Why / explain simply:**
 - Hours matter less than consistency.
-- With a full-time job, weekday hours are limited (Q52).
+- With a full-time job, weekday hours are limited ({{Q52}}).
 - Quality: practise, do not only watch videos.
 - The Guide Section 6 arithmetic: at 2-3 hours a day, 5 days a week for 24 weeks is about 240-360 hours; at 7 days a week, about 336-504 hours.
 **What the evidence says:** The 2-3 hours a day is the series' own planning assumption, not evidence. The Google Data Analytics certificate page (fetched, coursera.org) states about 6 months at 10 hours a week, over 180 hours, for finishing that course only.
@@ -212,7 +213,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Track hours weekly.
 **Example:** (illustrative) 1.5 hours on weekdays plus 4 hours on weekends is 5 x 1.5 + 2 x 4 = 15.5 hours a week, not 11.5; on that budget 420 hours takes about 27 weeks.
 **Common mistakes:** Planning 5 hours a day then burning out. Counting hours of watching as hours of practice. Never recomputing the plan when your real hours turn out lower.
-**Where this is covered:** Guide Section 6; Q2, Q49, Q52.
+**Where this is covered:** Guide Section 6; {{Q2}}, {{Q49}}, {{Q52}}.
 
 ### Q14 ⭐⭐⭐ 🟢 Do I need a portfolio of projects, and how many are enough?
 **Short answer:** Yes, a small portfolio helps because interviewers probe projects. No reliable data found on how many are enough; 2-3 solid ones is a sensible starting rule.
@@ -220,16 +221,16 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - You have no analytics job history, so projects are your proof.
 - One strong project you can explain beats five copied ones.
 - Use HR data (attrition, hiring funnel) for the story.
-- Never use confidential employer data; use public or invented data (Q53).
+- Never use confidential employer data; use public or invented data ({{Q53}}).
 **What the evidence says:** Project or resume walk-through appears in about 14 of 20 interview profiles (IP Section 4, candidate-reported). The 2-3 starting rule is our own rule of thumb, not a sourced figure. Book 12 plans 5 projects (HR attrition, sales dashboard, SQL case, Python EDA, guesstimate deck: plan.md Section 6), so treat 2-3 as the first milestone and 5 as the full set.
 **What to do:**
 - Build one SQL project and one dashboard project first.
 - Write the business question, data, method, finding.
 - Practise explaining each in 2 minutes.
-- Put the project links at the top of your resume (Q26).
+- Put the project links at the top of your resume ({{Q26}}).
 **Example:** (illustrative) A dashboard on a public attrition dataset that answers which department loses people soonest, plus a short note on what the data cannot tell you.
 **Common mistakes:** Copying tutorials. Not knowing why you made each choice. Starting a fifth project before the first is explained well.
-**Where this is covered:** Book 12 Section 2; Book 8 Part 8; Q53.
+**Where this is covered:** Book 12 Section 2; Book 8 Part 8; {{Q53}}.
 
 ### Q15 ⭐⭐⭐ 🟢 Is data analyst still a good career in 2026 with AI tools doing more of the work?
 **Short answer:** No reliable data found to say for certain. In the postings we read, AI tools are named but not dominant, and nothing can be stated as fact about the future.
@@ -238,14 +239,15 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Employers still list Excel, SQL and communication most.
 - Demand figures on course sites are unverified.
 - Two sample sizes, do not mix them: GenAI/AI tools were 20% of the first n=40 sample (about +/-15 points) but 14% of the pooled n=186 (about +/-7 points).
-**What the evidence says:** GenAI/AI tools named in about 14% of n=186 non-random JDs, +/-7 points (MS Addendum). Demand-growth numbers from course blogs are unverified and not used (B0S). One interview report of an LLM test (Infosys Hyderabad, Mar 2026, anecdote) (IP Section 4).
+**What the evidence says:** GenAI/AI tools named in about 14% of n=186 non-random JDs, +/-7 points (MS Addendum). Demand-growth numbers from course blogs are unverified and not used (B0S). One interview report of an LLM test (Infosys Hyderabad, Mar 2026, anecdote) (IP Section 4). Hiring mood, October-November 2026: Naukri's JobSpeak index, as reported by People Matters, showed white-collar hiring up about 2% year on year and 0-3 year (fresher) hiring down about 0.5%; a second retelling puts AI/ML roles up about 20% (search snippets; all white-collar work, not data-analyst specific).
 **What to do:**
+- Plan for a search that may take longer than you hope, and keep your current job while you search (our advice, not a finding).
 - Learn the basics first, then use AI as an assistant.
 - Learn to verify outputs against the data.
 - Revisit this question every six months with fresh postings.
 **Example:** (illustrative) You ask an AI tool for a SQL query, then run it on a small sample and check one number by hand.
 **Common mistakes:** Believing either "AI replaces everyone" or "nothing changes".
-**Where this is covered:** Guide Section 2; Q68, Q69; Book 9.
+**Where this is covered:** Guide Section 2; {{Q68}}, {{Q69}}; Book 9.
 
 ### Q16 ⭐⭐⭐ 🟢 What is the difference between a data analyst, business analyst, MIS analyst, BI analyst and product analyst?
 **Short answer:** Titles overlap a lot, so read the posting. Roughly: MIS builds regular reports, usually in Excel; data analyst uses SQL and dashboards; BI analyst focuses on dashboards; business analyst works with stakeholders; product analyst studies product usage.
@@ -263,13 +265,13 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Check the years asked: the same title can mean 0-2 or 3+ years.
 **Example:** (illustrative) A "Business Analyst" posting that asks Excel and dashboards is similar to MIS. A "Data Analyst" posting that asks SQL, Power BI and Python belongs to a different group.
 **Common mistakes:** Judging by title alone. Assuming a "BI analyst" never needs SQL. Ignoring the experience line.
-**Where this is covered:** Guide Section 1; Q7, Q98.
+**Where this is covered:** Guide Section 1; {{Q7}}, {{Q98}}.
 
 ### Q17 ⭐⭐⭐ 🟢 Which certifications are worth doing, if any (Google Data Analytics, PL-300)?
 **Short answer:** Optional. No analytics certification was required in any JD we sampled, and no reliable data found on their value in India. Do them after Excel, SQL and a project.
 **Why / explain simply:**
 - Certificates may help structure learning; they are not hiring filters in our sample.
-- Google Data Analytics (Coursera): 9 courses, tools Python, SQL, spreadsheets, Tableau, presentations; about 6 months at 10 hours a week; no degree or experience required (page fetched). Coursera lists R among tools but says R is not covered.
+- Google Data Analytics (Coursera): 9 courses, tools Python, SQL, spreadsheets, Tableau, presentations; about 6 months at 10 hours a week; no degree or experience required (page fetched October 2026). Note that the Coursera listing now shows a Python course, while some Google pages still describe R (search snippets, December 2026), so open the current syllabus.
 - PL-300 (Microsoft Certified: Power BI Data Analyst Associate): 100-minute proctored exam covering preparing, modelling, visualising and securing Power BI; renewal every 12 months at no cost (Microsoft Learn page, fetched).
 **What the evidence says:** No named certification in any of the 40 first-sample JDs; named only as advantages elsewhere (Tableau/Power BI cert, Google DA, MS Data Analyst Associate, CBAP) (MS Sections 5, Addendum). Value in India: no reliable data found. Tableau Desktop Certified Associate appeared only in a 3+ year posting, and CBAP/CCBA/PMI-PBA/CSPO only in a 4-6 year Business Analyst posting (MS Section 5). Course and exam facts above were re-checked on the official pages on 2026-10-22; Coursera shows US/Canada pricing only (about $49 a month after a 7-day trial) and the PL-300 page says price depends on country, so check India prices yourself.
 **What to do:**
@@ -278,7 +280,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Never let a certificate replace a project.
 **Example:** (illustrative) Two weeks before applying to Power BI roles, you take the PL-300 practice assessment.
 **Common mistakes:** Collecting certificates instead of building skills.
-**Where this is covered:** Book 12 Section 5; Q55.
+**Where this is covered:** Book 12 Section 5; {{Q55}}.
 
 ### Q18 ⭐⭐⭐ 🟢 How do I answer "why are you leaving HR for data analytics"?
 **Short answer:** Give a true, forward-looking reason built on real evidence: you enjoyed the data side of HR work, tested it with learning and projects, and want to do more of it.
@@ -295,6 +297,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Practise aloud.
 - Prepare one follow-up: "What if analytics does not suit you?" (answer with what you tested in projects).
 **Example:** (illustrative) Trigger: a monthly attrition report you built in Excel; proof: SQL and Power BI project on public hiring data; goal: an analyst role where you work with data daily and explain it to business teams.
+**Likely follow-ups (typical, not a company's actual questions):** "Why not do analytics inside HR?" -> "Show me something you built. Who used it, or who could?" -> "What did not work, and what did you learn?" Have one true example ready for each, and say plainly if only you have used the project so far.
 **Say this in the interview:** "The part of HR I enjoyed most was the data: attrition and hiring reports. I started learning SQL and Power BI, built a project on it, and I want to do that work full time. My HR background helps me understand the business questions."
 **Common mistakes:** Criticising HR. Saying "for a better salary". Vague answers. Memorising a script that sounds untrue when probed.
 **Where this is covered:** Book 11 Part 2; Guide Section 5.
@@ -314,7 +317,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Track your applications; after 10 with no replies, change the resume, not the target (Book 12 Section 6).
 **Example:** (illustrative) Resume lists SQL, Excel, Power BI and a project at the top, then HR roles reframed as data tasks.
 **Common mistakes:** Hiding HR history. Keyword-stuffing skills you lack. Applying to 3+ year roles and concluding "nobody will hire me".
-**Where this is covered:** Book 12 Section 1; Q26, Q83.
+**Where this is covered:** Book 12 Section 1; {{Q26}}, {{Q83}}.
 
 ### Q20 ⭐⭐⭐ 🟢 Is Excel alone enough to get a job as an MIS or reporting analyst?
 **Short answer:** Excel alone can be enough for some MIS roles, but SQL, basic dashboards and sometimes VBA improve your chances. Decide by reading postings.
@@ -331,7 +334,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Decision rule: read 10 MIS postings; if fewer than half name SQL or a BI tool, Excel plus one dashboard is a fair start, otherwise add SQL.
 **Example:** (illustrative) An MIS posting asks "advanced Excel, VBA" so you add a macro to your project.
 **Common mistakes:** Stopping at VLOOKUP. Ignoring pay (entry MIS/BA mostly Rs 3-6 LPA, MS Addendum). Learning VBA before pivots and lookups.
-**Where this is covered:** Book 1; Q89; Guide Section 1.
+**Where this is covered:** Book 1; {{Q89}}; Guide Section 1.
 
 ### Q21 ⭐⭐⭐ 🟢 What should I do in the first week of my switch if I am a complete beginner?
 **Short answer:** Pick a target role, read real postings, set a schedule, and start Excel. Do not buy anything yet.
@@ -344,13 +347,13 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What the evidence says:** No reliable data found on first-week activities; this is practical guidance based on the skill frequencies (MS Addendum).
 **What to do:**
 - Day 1: save 10 postings for MIS or analyst roles and list tools named.
-- Day 2: compute weekly study hours (Q13).
+- Day 2: compute weekly study hours ({{Q13}}).
 - Days 3-7: Excel basics, 1 hour a day, with a practice sheet using HR data.
-- End of week: write the 3 HR data tasks for Q8.
+- End of week: write the 3 HR data tasks for {{Q8}}.
 - Block the study hours in your calendar like meetings.
 **Example:** (illustrative) By Sunday you have a sheet of 10 postings, a clean attendance table in Excel, and a short list of the 3 HR data tasks you will use in interviews.
 **Common mistakes:** Paying for a course first. Watching videos without practising. Starting with a 3-hour daily plan you cannot keep.
-**Where this is covered:** Guide Section 6; Book 1; Q3, Q107.
+**Where this is covered:** Guide Section 6; Book 1; {{Q3}}, {{Q107}}.
 
 ### Q22 ⭐⭐⭐ 🟢 How should I approach the HR round, and what will they ask a career switcher?
 **Short answer:** Treat it as a conversation about fit, motivation and logistics, not a technical test. Expect "why switch", "why us", your current pay and notice period, and whether you will stay. Prepare short, honest, specific answers.
@@ -362,13 +365,13 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What the evidence says:** A behavioural/HR round was reported in about 15 of 20 company profiles, usually as the last round (IP Section 4; candidate-reported, anonymous, not a statistical sample). Reported HR topics at service MNCs include career goals and relocation (IP 2.1). One 2021 Deloitte campus report recalls a "where do you see yourself in 5 years" question (IP 2.1, GfG, campus not lateral). No reliable data found on how HR rounds treat switchers specifically.
 **What to do:**
 1. Write a 60-second switch story: past (HR, what data you touched), pivot (what you built or learned), future (the role you want here).
-2. Prepare a one-line answer for each of: current CTC, expected CTC, notice period (see Q59-Q61).
+2. Prepare a one-line answer for each of: current CTC, expected CTC, notice period (see {{Q59–Q61}}).
 3. Research the company's analytics work and name one thing you would like to work on.
 4. Do one spoken mock with a friend, not just written notes.
 **Example:** (illustrative) You say: "In HR I kept building attrition reports in Excel for leadership and realised I enjoyed the analysis more than the policy work. Over the last months I learned SQL and Power BI and built two projects on hiring-funnel data."
 **Say this in the interview:** "I am not leaving HR because I dislike it. I am moving towards analysis because that is the part of my work I did best, and I have spent months building the skills to do it properly."
 **Common mistakes:** Criticising the current employer or HR as a field; giving a vague "I like data" answer; having no concrete proof of learning; discovering your notice period or expected pay only when asked.
-**Where this is covered:** Guide Section 3-4 (HR round); Book 11 Parts 1-2 (switch story); see also Q18, Q58-Q61.
+**Where this is covered:** Guide Section 3-4 (HR round); Book 11 Parts 1-2 (switch story); see also {{Q18}}, {{Q58–Q61}}.
 
 ### Q23 ⭐⭐⭐ 🟢 Can I switch internally within my current company from HR to an analytics team?
 **Short answer:** Often it is the lowest-risk route, but whether it is possible depends entirely on your company. Internal moves usually need a manager's support, an open role and proof you can do the work.
@@ -416,7 +419,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What to do:** Do this worksheet with your own figures: (a) current fixed annual pay; (b) lowest annual pay you can live on, including EMIs; (c) the entry offers you realistically see (use the Rs 3-6 LPA MIS/BA range as the cautious case). Decision rule: if (c) is below (b), either target higher-paying employer types, use a stepped plan (take a bridge role at current pay in HR analytics/HR reporting), or save a runway first.
 **Example:** (illustrative, round numbers for arithmetic only) Current fixed Rs 8 LPA; minimum needed Rs 6 LPA; a Rs 5 LPA offer fails the rule, a Rs 6.5 LPA offer passes.
 **Common mistakes:** Comparing your CTC (with variable) to an offer's fixed pay; accepting any offer to "just get in"; assuming the cut disappears quickly.
-**Where this is covered:** Guide Section 2b (pay and worksheet); see Q5, Q6, Q35.
+**Where this is covered:** Guide Section 2b (pay and worksheet); see {{Q5}}, {{Q6}}, {{Q35}}.
 
 ### Q26 ⭐⭐⭐ 🟡 How do I show analytics skills on my resume when my job title is still HR?
 **Short answer:** Keep your real job title but rewrite your bullets to show analysis you actually did, and add a projects section with proof. Never change the title or invent tools you have not used.
@@ -424,7 +427,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Recruiters scan for keywords and outcomes. A bullet like "managed attrition reports" says little; "built a monthly attrition dashboard in Excel from HRIS exports" says a lot.
 - Use a headline or summary line stating the target role, so a reader sees intent immediately.
 - Projects and a skills line fill the gap that your title cannot.
-- Background verification can check titles; changing them can cost an offer (see Q119).
+- Background verification can check titles; changing them can cost an offer (see {{Q119}}).
 **What the evidence says:** The JD samples show Excel (60%), SQL (54%), dashboards/reporting (75%) and communication (73%) as the most-named skills (MS Addendum; n=186 non-random, about +/-7 points). No certification was required in any sample (MS Section 5). No reliable data found on how recruiters screen HR-titled resumes.
 **What to do:**
 1. List 5 tasks where you used data: attrition, hiring funnel, payroll variance, survey analysis.
@@ -434,7 +437,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 5. Match keywords to the JD you are applying to.
 **Example:** (illustrative) "Built Excel pivot reports on monthly attrition by department; shared findings with business heads to support retention decisions."
 **Common mistakes:** Listing every tool you watched a video on; vague verbs like "responsible for"; inventing metrics; burying projects at the bottom.
-**Where this is covered:** Book 12 Section 1 (resume); Book 11 Parts 1-2; Guide Section 5 (translation table); see Q83.
+**Where this is covered:** Book 12 Section 1 (resume); Book 11 Parts 1-2; Guide Section 5 (translation table); see {{Q83}}.
 
 ### Q27 ⭐⭐⭐ 🟡 Which type of company is easiest for a switcher to enter: service MNC, GCC, product company or startup?
 **Short answer:** Based on the tool bar in postings and the interviews reported, service MNCs and GCC operations/MIS-type roles look easiest; Python-heavy product and startup analyst roles look hardest. This is a reading of the evidence, not a measured switcher success rate.
@@ -447,7 +450,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What to do:** Decision rule: if you are SQL-weak, aim first at MIS/ops analyst roles at service firms and GCC operations teams; if you are SQL-strong with a project, add BI/DA roles at GCCs; try product/startups only after you can handle medium-hard SQL and metric cases. Apply to two types at once so one failure does not stall you.
 **Example:** (illustrative) A candidate with solid Excel and basic SQL applies to MIS roles at a service MNC and an operations analyst role at a GCC, while practising window functions for a later product-company attempt.
 **Common mistakes:** Targeting only famous product names; ignoring MIS roles as "beneath" you; assuming "GCC" always means high pay (pay was not shown in any of the 25 GCC/MNC JDs).
-**Where this is covered:** Guide Sections 2b, 3; see Q38, Q39.
+**Where this is covered:** Guide Sections 2b, 3; see {{Q38}}, {{Q39}}.
 
 ### Q28 ⭐⭐⭐ 🟡 How do I handle questions on projects when I have no real analytics work experience?
 **Short answer:** Present your projects honestly as learning or HR-data projects, and explain them end to end: the question, the data, your method, the finding and what you would do differently. Interviewers probe depth, so own every line.
@@ -465,7 +468,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **Example:** (illustrative) "I used a public attrition dataset, cleaned missing values in SQL, found that attrition was highest among employees with under 2 years' tenure, and built a Power BI page to show it. The limit is that it is one dataset, so I cannot claim it generalises."
 **Say this in the interview:** "This was a self-driven project on public data, not a company engagement. Let me walk you through the question, my approach, and where I would be careful with the result."
 **Common mistakes:** Claiming a project as professional work; copying a tutorial without understanding; no clear business question; unable to explain a join or a chart you built.
-**Where this is covered:** Book 8 Part 8 (project walk-through); Book 12 (portfolio); see Q14, Q53.
+**Where this is covered:** Book 8 Part 8 (project walk-through); Book 12 (portfolio); see {{Q14}}, {{Q53}}.
 
 ### Q29 ⭐⭐⭐ 🟡 How do I answer "you are a fresher in analytics, why should we hire you over a candidate with 2 years of analytics experience"?
 **Short answer:** Do not pretend to match their experience. Be honest about the gap, then show the things you bring: domain knowledge, working experience with stakeholders, proof you can do the core tasks, and speed of learning.
@@ -479,7 +482,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **Example:** (illustrative) For an HR-tech reporting role, you can speak about how attrition and headcount data are really recorded, which a pure analyst may not know.
 **Say this in the interview:** "I am newer to analytics, and I will be upfront about that. What I bring is real HR domain knowledge, experience presenting to business heads, and a project that shows I can do the SQL and dashboard work. I learn fast and I will close any gap you see."
 **Common mistakes:** Overclaiming skills; sounding defensive; criticising experience requirements; having no specific proof.
-**Where this is covered:** Guide Section 5; Book 11 Parts 1-2; see Q54, Q63, Q85.
+**Where this is covered:** Guide Section 5; Book 11 Parts 1-2; see {{Q54}}, {{Q63}}, {{Q85}}.
 
 ### Q30 ⭐⭐⭐ 🟡 How do I answer when the interviewer asks a technical question I do not know?
 **Short answer:** Say you are not sure, then show how you would reason towards an answer. Never bluff. A calm, structured attempt usually beats silence or a wrong confident answer.
@@ -498,7 +501,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **Example:** (illustrative) Asked about DAX SUMX, you say you used basic SUM and calculated columns, explain how you would compute a row-wise total, and say you would check the documentation for the iterator.
 **Say this in the interview:** "I have not worked with that directly, so I will not guess. Here is how I would approach it, based on what I do know, and please correct me where I go wrong."
 **Common mistakes:** Bluffing; going silent for long; apologising repeatedly; arguing with the interviewer; giving up instead of attempting.
-**Where this is covered:** Book 11 Part 9 (when you blank); Guide Section 4; see Q42.
+**Where this is covered:** Book 11 Part 9 (when you blank); Guide Section 4; see {{Q42}}.
 
 ### Q31 ⭐⭐ 🟢 Is it too late to switch to data analytics at 30, 35 or 40?
 **Short answer:** There is no evidence-based age cut-off, but I cannot give you success rates either. Age mostly shows up as pay expectations, entry-level fit and how well you can show current skills.
@@ -506,12 +509,12 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - The skills (Excel, SQL, dashboards) can be learned at any age; employers test the skills.
 - Older switchers may face questions about pay expectations and about reporting to a younger manager.
 - Experience in HR, managing people and handling stakeholders is a real asset, especially in roles needing communication.
-- Entry-level pay bands may not match an older switcher's current pay (see Q25).
+- Entry-level pay bands may not match an older switcher's current pay (see {{Q25}}).
 **What the evidence says:** No reliable data found on switch outcomes by age. The only age-related material in the research was a US forum post on a finance switcher at 30 (B0S; not India, anecdotal). JDs state experience ranges, not age.
-**What to do:** Decision rule: ask not "am I too late" but "can I show the 4 must-have skills in 6-9 months and can I accept the entry pay range?" Run the pay worksheet in Q25. If yes to both, start; if the pay gap is too big, target hybrid roles (HR analytics, HR reporting, operations analytics) where your seniority counts. Test the market early with 10 applications.
+**What to do:** Decision rule: ask not "am I too late" but "can I show the 4 must-have skills in 6-9 months and can I accept the entry pay range?" Run the pay worksheet in {{Q25}}. If yes to both, start; if the pay gap is too big, target hybrid roles (HR analytics, HR reporting, operations analytics) where your seniority counts. Test the market early with 10 applications.
 **Example:** (illustrative) A 38-year-old HR manager aims at MIS/HR reporting roles that value people-process knowledge, rather than product-company analyst roles aimed at 24-year-olds.
 **Common mistakes:** Waiting for the "right age" or the "perfect" skill level; hiding experience; expecting no pay cut; comparing yourself with 22-year-old freshers.
-**Where this is covered:** Guide Section 1 (realism); see Q1, Q113.
+**Where this is covered:** Guide Section 1 (realism); see {{Q1}}, {{Q113}}.
 
 ### Q32 ⭐⭐ 🟢 Do I need a degree in statistics, maths or computer science?
 **Short answer:** Usually not for entry-level analyst roles that I could verify, but some employers set degree filters. Skills and projects matter more than the exact degree, though I cannot give you a percentage.
@@ -524,7 +527,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What to do:** Read the degree line in each JD you apply to. If it says "any graduate", apply. If it says "statistics/maths/CS preferred", still apply if you can show projects. Fill the maths gap with basic statistics (mean, variance, probability, hypothesis testing).
 **Example:** (illustrative) An MBA-HR candidate applies to MIS and BA roles that list "any graduate", and spends 4 weeks on basic statistics before applying to analytics firms.
 **Common mistakes:** Assuming rejection from the degree line alone; enrolling in a second degree before testing the market; ignoring probability for analytics-firm interviews.
-**Where this is covered:** Book 5 (statistics); Guide Section 2; see Q19, Q33, Q94.
+**Where this is covered:** Book 5 (statistics); Guide Section 2; see {{Q19}}, {{Q33}}, {{Q94}}.
 
 ### Q33 ⭐⭐ 🟢 Can an MBA in HR help me move into analytics?
 **Short answer:** It helps with domain knowledge and credibility in people analytics, but it does not replace Excel, SQL and projects. No data shows an MBA improves your chances of a switch.
@@ -534,10 +537,10 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - If your MBA included analytics electives or a data project, mention them specifically.
 - A second MBA or a new degree is expensive; try the skills route first.
 **What the evidence says:** No reliable data found on MBA vs non-MBA outcomes for analyst roles. JDs mostly list skills; no analytics certification was required in any sample, and degrees were not tallied (MS Section 5 and Addendum). People-analytics roles at 0-2 years were not found; the Workday reporting roles asked 3+ years (MS Addendum; non-random sample).
-**What to do:** Decision rule: if you already have the MBA, use it as a domain story and add tools. If you are considering a new MBA only to switch, compare the cost and time against 6-9 months of focused self-study (see Q94 and Q112), and first test the market with applications.
+**What to do:** Decision rule: if you already have the MBA, use it as a domain story and add tools. If you are considering a new MBA only to switch, compare the cost and time against 6-9 months of focused self-study (see {{Q94}} and {{Q112}}), and first test the market with applications.
 **Example:** (illustrative) An MBA-HR graduate builds an attrition-analysis project and puts "Workforce analytics, compensation analysis" on the resume, alongside SQL and Power BI.
 **Common mistakes:** Believing the degree alone gets you interviews; listing MBA subjects with no data work; paying for a second degree before checking JDs.
-**Where this is covered:** Guide Section 5; Book 10 Part 1 (HR domain); see Q32, Q54, Q94.
+**Where this is covered:** Guide Section 5; Book 10 Part 1 (HR domain); see {{Q32}}, {{Q54}}, {{Q94}}.
 
 ### Q34 ⭐⭐ 🟢 Should I switch to people analytics or HR analytics first, or to general data analytics?
 **Short answer:** For most switchers, aim at the wider analyst market first and treat people analytics as a bonus, because pure people-analytics roles at 0-2 years of analytics experience were not found in the research.
@@ -550,7 +553,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What to do:** Decision rule: build Excel + SQL + Power BI first, apply to MIS, ops analyst and HR reporting roles, and set a job alert for "people analytics" and "HR analytics" so you notice rare openings. Use HR datasets in your portfolio to keep the door open.
 **Example:** (illustrative) You apply to an HR-tech reporting opening and a general BI analyst opening in the same week, with the same SQL and Power BI projects.
 **Common mistakes:** Waiting for a people-analytics opening; ignoring general roles; assuming HR analytics pays more (vendor claims conflict and were not used).
-**Where this is covered:** Guide Sections 1, 5; Book 10 Part 1; see Q7, Q75, Q88.
+**Where this is covered:** Guide Sections 1, 5; Book 10 Part 1; see {{Q7}}, {{Q75}}, {{Q88}}.
 
 ### Q35 ⭐⭐ 🟢 What is a realistic fresher versus experienced switcher pay difference in analytics?
 **Short answer:** I cannot give you a reliable figure. The research has no data comparing analytics freshers with experienced switchers, and the few pay figures in postings are widely spread.
@@ -558,12 +561,12 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Pay depends more on employer type, city and skills than on the "fresher" label.
 - Most job postings do not show pay.
 - Small samples of pay in postings are mixed with outliers (remote, US-facing, startup).
-- A switcher with senior HR experience is often still treated as an analytics fresher (see Q85), but that varies.
+- A switcher with senior HR experience is often still treated as an analytics fresher (see {{Q85}}), but that varies.
 **What the evidence says:** No reliable data found on fresher-vs-experienced pay for analytics. Pay shown in postings: entry MIS/BA mostly Rs 3-6 LPA (MS Addendum); verified in-scope JD pay mostly Rs 3.5-9 LPA (MS Section 4; only 8 of 40 JDs showed pay). Single-posting examples: Hire Daily Data Analyst, 0-3 years, Rs 5-9 LPA (stated as an estimate); Newton School Data Analyst, 0-1 year, Rs 4-8 LPA (jd_sample_bengaluru.md); two startup postings above the entry band showed Rs 12-22 LPA (Xohani Solutions, 2-6 years, jd_sample_hyderabad.md H45) and Rs 20-30 LPA (Velocity, 2+ years, jd_sample_bengaluru.md B3), which are outliers and not a norm. Blog claims were conflicting and unverified (B0S).
-**What to do:** Decision rule: use the posting for each role, not an average. Note the experience range, compare against your Q25 worksheet, and ask recruiters for the band before you invest in a process.
+**What to do:** Decision rule: use the posting for each role, not an average. Note the experience range, compare against your {{Q25}} worksheet, and ask recruiters for the band before you invest in a process.
 **Example:** (illustrative) Two postings for the same title show Rs 4-6 LPA at 0-2 years and Rs 9-12 LPA at 3-5 years; your plan should state which band you realistically enter, based on your tested skills.
 **Common mistakes:** Quoting blog numbers; treating outlier postings as normal; negotiating from a stranger's salary post.
-**Where this is covered:** Guide Section 2b; see Q5, Q25, Q85, Q122.
+**Where this is covered:** Guide Section 2b; see {{Q5}}, {{Q25}}, {{Q85}}, {{Q122}}.
 
 ### Q36 ⭐⭐ 🟢 Is Hyderabad or Bengaluru better for a switcher looking for a data analyst job?
 **Short answer:** The research does not show one city clearly better. Both have plenty of analyst postings. Choose by where you can live, the employer types you are targeting and your costs.
@@ -576,7 +579,7 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 **What to do:** Decision rule: count the postings that match your skills in both cities this week (same keywords, same experience range) and pick the city with more matches you can reach. If you can, apply to both and remote/hybrid roles. Do not move for an unconfirmed opening.
 **Example:** (illustrative) You search "MIS analyst" and "operations analyst" in both cities for 30 minutes and tally the roles asking 0-2 years.
 **Common mistakes:** Moving before an offer; judging cities by blog claims; comparing salaries without cost of living.
-**Where this is covered:** Guide Section 2b, 3; see Q37, Q114, Q123.
+**Where this is covered:** Guide Section 2b, 3; see {{Q37}}, {{Q114}}, {{Q123}}.
 
 ### Q37 ⭐⭐ 🟢 Which companies in Hyderabad and Bengaluru hire data analysts from non-IT backgrounds?
 **Short answer:** I can name companies that posted entry-level analyst, MIS or operations roles in the research samples, but I cannot verify that they accept non-IT degrees. Check each JD's education line.
@@ -586,10 +589,10 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Operations, MIS, finance-analytics and research analyst roles are the most Excel-first, so the most plausible fit.
 - A company appearing here is a lead to check, not a promise.
 **What the evidence says:** Companies in the samples that posted entry-level or 0-2 year analyst, MIS or operations roles (non-random, as of October 2026): KPMG (Operations Analyst, Bengaluru, including a fresher BCom-only contract role), Tata Play Fiber (MIS and Reporting, Bengaluru), HPE (Procurement Ops Analyst I, Bengaluru), The Hackett Group (Associate Analyst, Hyderabad), Cushman & Wakefield (Analyst, Hyderabad), Guardian Capital (Operations Analyst, Hyderabad), Amazon (Business Analyst I roles, 1+ years, both cities), Unisys (Associate Analyst OCM, remote) (MS Appendix A; jd_sample_gcc_mnc.md; jd_sample_hyderabad.md). EXL's MIS Reporting BA role asked 2-5 years, so it is left out. Honhr appears as a bulk-posting template (jd_sample_mis_people.md); treat with caution. No reliable data found on non-IT acceptance.
-**What to do:** (1) Check each company's careers page this week. (2) Read the degree and experience lines. (3) Use LinkedIn to find alumni or HR contacts there. (4) Verify any recruiter or training firm before paying anything (see Q99).
+**What to do:** (1) Check each company's careers page this week. (2) Read the degree and experience lines. (3) Use LinkedIn to find alumni or HR contacts there. (4) Verify any recruiter or training firm before paying anything (see {{Q99}}).
 **Example:** (illustrative) Short-list five roles from the list, apply to those that say "any graduate", and note the rest.
 **Common mistakes:** Treating the list as a guarantee; applying to jobs asking 3+ years; paying for "placement" at a listed name.
-**Where this is covered:** Guide Section 2b (entry roles); see Q27, Q65, Q98.
+**Where this is covered:** Guide Section 2b (entry roles); see {{Q27}}, {{Q65}}, {{Q98}}.
 
 ### Q38 ⭐⭐ 🟢 What is a GCC (global capability centre) and is it a good first employer for an analyst?
 **Short answer:** A GCC is a company's own India-based centre that does work for its parent company abroad, such as analytics, finance, tech or operations. It can be a good first employer, but "good" depends on the team and role, and pay was not shown in the postings I read.
@@ -599,10 +602,10 @@ Target: 100 | Actual: 123 | Scope: career-switch, pay, role choice, skills order
 - Interviews were reported as SQL-led, then tool-specific and managerial or behavioural rounds.
 - Quality varies between teams; a "GCC" label alone does not mean good pay or a good manager.
 **What the evidence says:** In the GCC/MNC sample (n=25, Amazon is 12 of 25, non-random), dashboards/reporting 88%, Excel 76%, SQL 76%, communication 72%, stakeholder management 60% (jd_sample_gcc_mnc.md; about +/-20 points). None of the 25 postings showed pay. Interview reports: SQL constant; Amazon uses a SQL screen and Leadership Principles rounds (about 4 India sources); HSBC, JPMorgan and Microsoft evidence is thin or unverified (IP 2.2; candidate-reported, anecdotal). Rs 6-10 LPA is reachable mostly in GCC/product/finance analytics postings (MS Section 4 reading).
-**What to do:** Decision rule: choose a GCC first role if the JD matches your skills, the team's work is analytics and not only data entry, and the pay meets your Q25 worksheet. Ask in the recruiter call what tools the team uses, who the stakeholders are and the interview rounds.
+**What to do:** Decision rule: choose a GCC first role if the JD matches your skills, the team's work is analytics and not only data entry, and the pay meets your {{Q25}} worksheet. Ask in the recruiter call what tools the team uses, who the stakeholders are and the interview rounds.
 **Example:** (illustrative) Two offers: a GCC operations-reporting role with SQL and Power BI, and a data-entry heavy role at a service firm; the GCC role builds more reusable skills.
 **Common mistakes:** Assuming every GCC pays more; ignoring the role content; not asking about rounds.
-**Where this is covered:** Guide Section 3; see Q27, Q39, Q96.
+**Where this is covered:** Guide Section 3; see {{Q27}}, {{Q39}}, {{Q96}}.
 
 ### Q39 ⭐⭐ 🟢 Service company vs product company vs GCC: how do the interview and pay differ?
 **Short answer:** Interviews differ in the first filter and SQL difficulty: service firms lean on aptitude and basic-medium technical rounds, GCCs on a SQL screen, product/startups on harder SQL and cases. Pay differences: no reliable data found.
@@ -623,7 +626,7 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 **What to do:** Prepare for the type you target: aptitude and basic SQL for service firms; SQL screen plus tool depth for GCCs; hard SQL, metrics and cases for startups. Ask each recruiter about rounds and the pay band before the first interview.
 **Example:** (illustrative) Prepare one week of aptitude for a service-firm drive, and two weeks of window functions for a startup screen.
 **Common mistakes:** Preparing one generic way for all; quoting online pay claims; skipping the recruiter question.
-**Where this is covered:** Guide Section 3; Book 6 (aptitude); Book 2 (SQL); Book 7 (cases); see Q27, Q38, Q40, Q79.
+**Where this is covered:** Guide Section 3; Book 6 (aptitude); Book 2 (SQL); Book 7 (cases); see {{Q27}}, {{Q38}}, {{Q40}}, {{Q79}}.
 
 ### Q40 ⭐⭐ 🟢 How hard is the interview at service MNCs like TCS, Infosys, Accenture and Cognizant?
 **Short answer:** Reports describe it as basic-to-medium: an online assessment, a technical round on SQL and your projects, and an HR round. This is candidate-reported and varies by role, year and location.
@@ -636,7 +639,7 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 **What to do:** (1) Practise basic SQL, joins and GROUP BY daily. (2) Do aptitude practice (see Book 6). (3) Prepare to explain every resume line and project. (4) Practise a short spoken English introduction. (5) Ask the recruiter the round structure.
 **Example:** (illustrative) A week before an Accenture-type drive, you do two aptitude sets daily, one SQL set, and one recorded English answer.
 **Common mistakes:** Underestimating the aptitude test; skipping English practice; believing one blog's round count as fact.
-**Where this is covered:** Guide Sections 3-4; Book 2, Book 6; see Q9, Q10, Q77.
+**Where this is covered:** Guide Sections 3-4; Book 2, Book 6; see {{Q9}}, {{Q10}}, {{Q77}}.
 
 ### Q41 ⭐⭐ 🟢 How reliable is the interview-process information I find online (Glassdoor, AmbitionBox, Reddit)?
 **Short answer:** Treat it as useful but weak evidence: anonymous, self-reported, sometimes old, and often for different roles or cities. Use it to build a checklist of topics, never as a promise of what you will face.
@@ -654,15 +657,15 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 5. Do not pay for "insider question" packs.
 **Example:** (illustrative) Three recent Hyderabad reports mention Power BI row-level security; add it to your list. One report mentions a GenAI test; note it as emerging, not required.
 **Common mistakes:** Memorising one candidate's questions; trusting round counts from guide sites; ignoring dates; paying for leaked questions.
-**Where this is covered:** Guide Section 3 (reliability box); see Q9, Q40, Q70.
+**Where this is covered:** Guide Section 3 (reliability box); see {{Q9}}, {{Q40}}, {{Q70}}.
 
-### Q42 ⭐⭐ 🟢 What happens in a live SQL round and how should I behave in it?
+### Q42 ⭐⭐⭐ 🟢 What happens in a live SQL round and how should I behave in it?
 **Short answer:** You are given a few tables (or a question on a shared screen) and asked to write queries while the interviewer watches. They are judging how you think and communicate as much as whether the final query runs.
 **Why / explain simply:**
 - "Live" means you type in real time, often on a shared screen or a coding site. In general, interviewers care more about a sensible approach than perfect syntax (general knowledge, not checked).
 - Typical topics reported: joins, GROUP BY/HAVING, Nth highest salary, duplicates, window functions, CTEs (a CTE is a named sub-query you write first and then use).
 - Difficulty varies by company type: basic-to-medium at service MNCs and GCCs, medium-hard at product/startup firms.
-**What the evidence says:** SQL appears in about 19 of 20 company profiles (candidate-reported, anonymous, not a statistical sample; IP Section 4). Reported difficulty: basic-medium at service MNCs, medium (windows, CTE) at analytics firms, medium-hard at startups, with one report of "LeetCode hard" at PhonePe (IP Section 3, single-source). Amazon-style processes reportedly open with a shared-screen SQL screen (IP 2.2). Evidence for any one company is thin; ask the recruiter what the round looks like.
+**What the evidence says:** SQL appears in about 19 of 20 company profiles (candidate-reported, anonymous, not a statistical sample; IP Section 4). Reported difficulty: basic-medium at service MNCs, medium (windows, CTE) at analytics firms, medium-hard at startups, with one report of "LeetCode hard" at PhonePe (IP Section 3, single-source). Amazon-style processes reportedly open with a shared-screen SQL screen (IP 2.2). Evidence for any one company is thin; ask the recruiter what the round looks like. 2026 prep pages describe a 30-45 minute round with 2-3 problems and "why" and "what if" follow-ups (search snippets, not company documents).
 **What to do:**
 1. Before typing, repeat the question back and ask about the table columns, NULLs and duplicates.
 2. Say your plan in one line ("I'll join orders to customers, then group by month").
@@ -670,6 +673,7 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 4. If stuck, say what you do know and ask for a hint; do not go silent.
 5. Practise on a shared screen with a friend this week, talking aloud.
 **Example:** (illustrative) You are asked for the second-highest salary per department. You say, "I'll rank salaries within each department using DENSE_RANK, then keep rank 2." You write it, test on two rows, and mention that ties would change the answer.
+**Likely follow-ups (typical, not a company's actual questions):** "What if two people tie on salary?" (say which of ROW_NUMBER, RANK or DENSE_RANK you would use) -> "What if the column has NULLs?" -> "Why this join, and why did the row count change?" -> "Solve it again without a window function." Tool rules differ: some rounds ban autocomplete and AI; some may show you a ready-made (or AI-written) query and ask what is wrong with it.
 **Say this in the interview:** "Let me confirm the columns and whether there can be duplicates, then I'll start with a simple version and improve it."
 **Common mistakes:** Typing silently; skipping clarifying questions; jumping to a clever query that fails; panicking about syntax instead of explaining logic.
 **Where this is covered:** Book 2 (SQL); Book 11 Part 9 (when you blank); guide Section 4.
@@ -1026,7 +1030,7 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 - Judge each offer on role, tools and growth, not only on the label.
 **Example:** (illustrative) A 5-year HR generalist with Excel and SQL practice applies to an "Associate Analyst, 0-2 years" role and to a "Data Analyst, 3+ years" role. The first is realistic. The second will probably filter her out unless a referral vouches for her.
 **Common mistakes:** Applying only to "3+ years" roles because of total experience. Assuming HR years automatically convert to analyst seniority. Hiding the switch instead of explaining it.
-**Where this is covered:** Guide Section 2b; Book 11 Part 1 and Part 8; FAQ Q85.
+**Where this is covered:** Guide Section 2b; Book 11 Part 1 and Part 8; FAQ {{Q85}}.
 
 ### Q64 ⭐⭐ 🟢 What are typical entry-level job titles I should search for on Naukri and LinkedIn?
 **Short answer:** Search a spread of titles, not just "Data Analyst". Entry roles are often called MIS Executive, Operations Analyst, Associate Analyst, Reporting Analyst, Business Analyst, BI Analyst or Junior Data Analyst.
@@ -1039,7 +1043,7 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 **What to do:**
 - Save 8-10 searches with these titles plus "Hyderabad" or "Bengaluru" and "0-2 years".
 - Add "reporting", "MIS" and "operations" as keyword searches, not only title searches.
-- Add "people analytics" or "HR reporting" as a separate search, but expect few entry results (see Q75).
+- Add "people analytics" or "HR reporting" as a separate search, but expect few entry results (see {{Q75}}).
 - Each week, note which titles give you the most JDs you match, and drop the rest.
 **Example:** (illustrative) Searching only "Data Analyst" gives 30 results. Adding "MIS Executive", "Associate Analyst" and "Reporting Analyst" may triple the list, and several will match your Excel strength.
 **Common mistakes:** Filtering by a single title. Skipping "Operations Analyst" because it sounds non-analytical. Ignoring titles with "Associate" or "Junior".
@@ -1055,11 +1059,11 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 **What to do:**
 - Build a list of 20 matching JDs. Tick each required tool you have.
 - Apply first where you meet most of the must-haves.
-- Tailor 3 resume lines per application (see Q83).
-- Message one person at each company (see Q74).
+- Tailor 3 resume lines per application (see {{Q83}}).
+- Message one person at each company (see {{Q74}}).
 - Track every application in a sheet, so you can see which role types respond.
 **Example:** (illustrative) Of 20 saved JDs, 8 ask only Excel plus reporting, 7 want SQL, 5 want Python. Start with the 8, then add the SQL group after your SQL practice reaches interview level.
-**Common mistakes:** Applying to 100 roles without checking tools. Treating a data-entry role as an analytics role (see Q98). Skipping HR-tech roles because "it is still HR".
+**Common mistakes:** Applying to 100 roles without checking tools. Treating a data-entry role as an analytics role (see {{Q98}}). Skipping HR-tech roles because "it is still HR".
 **Where this is covered:** Guide Section 1 and Section 2b; Book 12 Sections 3, 4 and 6; Book 10 Part 7.
 
 ### Q66 ⭐⭐ 🟢 What does a data analyst actually do all day?
@@ -1092,7 +1096,7 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 - Treat any single review as one person's view, not a pattern.
 **Example:** (illustrative) Two postings both say "Analyst". One is a day-shift internal reporting role. The other serves a US client with late-evening calls. The title is identical, the life is not. Only the JD and the team can tell you.
 **Common mistakes:** Assuming analytics means a relaxed 9-to-6. Assuming it is always high-pressure. Not asking about shifts before accepting.
-**Where this is covered:** Guide Section 3 (reliability note); FAQ Q96.
+**Where this is covered:** Guide Section 3 (reliability note); FAQ {{Q114}} (remote and hybrid work).
 
 ### Q68 ⭐⭐ 🟢 Will AI and automation replace entry-level data analysts?
 **Short answer:** No reliable data found to say so either way, and I will not forecast. What can be said is that AI tools are already named in some job descriptions, so learning to use them is sensible.
@@ -1103,7 +1107,7 @@ Pay: verified in-scope JD pay mostly Rs 3.5-9 LPA; GCC/product/finance analytics
 **What the evidence says:** GenAI/AI tools were named in 14% of 186 JDs (non-random sample, about +/-7 points), and 20% in the first 40-JD sample (n=40, +/-15 points) (MS Addendum, MS Section 3). Only one interview report asked GenAI questions (Infosys Hyderabad, Mar 2026): "emerging, 1 report, not a pattern" (IP Section 4). Course-provider blogs make demand claims, but their numbers are unverified and I did not use them (B0S).
 **What to do:**
 - Learn the core (Excel, SQL, a BI tool) so you can verify AI output.
-- Practise using an AI assistant for learning and drafts (see Q69).
+- Practise using an AI assistant for learning and drafts (see {{Q69}}).
 - Add domain knowledge (HR data) and clear communication, which AI does not supply for you.
 - Re-check the market every few months using real postings.
 **Example:** (illustrative) An AI tool writes a query that double counts employees who changed departments. A person who understands joins and HR data spots it. One who only pastes the output does not.
@@ -1239,7 +1243,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 **What to do:**
 - Compare the employer type first: GCC, product or finance analytics sits at the upper end; small MIS-only roles at the lower.
 - Ask for the salary range early in the process.
-- Use your own numbers (see Q59 and Q60) to decide whether an MIS step is a worthwhile bridge.
+- Use your own numbers (see {{Q59}} and {{Q60}}) to decide whether an MIS step is a worthwhile bridge.
 **Example:** (illustrative) A Rs 4 LPA MIS role that teaches SQL and dashboards may be a 12-month bridge to a Rs 6+ LPA analyst role. Whether it is worth it depends on your finances.
 **Common mistakes:** Using blog salary tables as facts. Comparing titles instead of employers. Ignoring variable pay and benefits.
 **Where this is covered:** Guide Section 2b; Book 11 Part 8.
@@ -1314,7 +1318,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 **Why / explain simply:**
 - It tests how you work: framing the question, checking data, reaching a conclusion and communicating it.
 - Interviewers may discuss your submission afterwards, so be able to defend every step.
-**What the evidence says:** Thin. No candidate report in my research files describes a take-home at a Hyderabad or Bengaluru employer. Zepto: aggregator guides say a take-home or live data exercise exists (guides only, unverified) (IP Section 2.4). An Interview Query SQL guide lists take-homes among screen types (guide-level) (Book 2 sources). Treat as uncommon in the evidence, not as absent.
+**What the evidence says:** Thin. No candidate report in my research files describes a take-home at a Hyderabad or Bengaluru employer. Zepto: aggregator guides say a take-home or live data exercise exists (guides only, unverified) (IP Section 2.4). An Interview Query SQL guide lists take-homes among screen types (guide-level) (Book 2 sources). Treat as uncommon in the evidence, not as absent. A US university careers page (2026, search snippet) describes a take-home followed by a presentation, with 4-7 days as usual; that is not evidence about India.
 **What to do:**
 - Clarify scope, deadline and tools, and ask what format they expect.
 - Spend time first on data checks: duplicates, blanks, odd values. Write them down.
@@ -1323,6 +1327,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 - Keep within the stated time. Do not over-polish.
 - Rehearse explaining it, since a follow-up call is likely.
 **Example:** (illustrative) Task: "Find why attrition rose in one unit." You check data quality, split by tenure and manager, find one cluster, and state that this is a pattern, not proof.
+**Likely follow-ups (typical, not a company's actual questions):** "Why that chart?" -> "What did you check in the data first?" -> "Did you use AI? Which parts, and how did you verify them?" -> "What would you do with one more week?"
 **Say this in the interview:** "I assumed X because the data did not say, I checked for duplicates and gaps first, and here is the main finding and what I would test next."
 **Common mistakes:** Skipping data checks. Burying the answer. Using code you cannot explain.
 **Where this is covered:** Book 8 Parts 1 and 5; Book 11 Part 4; Book 12 Section 2.
@@ -1385,7 +1390,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 - Employers price the role they are hiring for. A junior analyst role has a junior band, whatever your age.
 - Prior experience in HR can count as domain or stakeholder skill, not as analytics years.
 - Roles that use HR knowledge (HR-tech reporting, people analytics) may value you more, but they often ask for more years.
-**What the evidence says:** Pay stated in JDs was mostly Rs 3.5-9 LPA; only 8 of 40 JDs in the first sample showed pay (MS Section 4; n=40, about +/-15 points, so treat as indicative). Entry MIS/BA mostly Rs 3-6 LPA (MS Addendum, pooled n=186 non-random). Rs 6-10 LPA is the upper part, at GCC/product/finance-analytics. Blog fresher ranges (about Rs 3.5-6 LPA) are vendor/blog claims, unverified (B0S). No pure people-analytics role at 0-2 years was found; Workday-reporting roles mostly asked 3+ years, with one Entry-tagged exception (MS Addendum; MS Section 6, see Q88). No reliable data found on the HR-to-analyst pay cut.
+**What the evidence says:** Pay stated in JDs was mostly Rs 3.5-9 LPA; only 8 of 40 JDs in the first sample showed pay (MS Section 4; n=40, about +/-15 points, so treat as indicative). Entry MIS/BA mostly Rs 3-6 LPA (MS Addendum, pooled n=186 non-random). Rs 6-10 LPA is the upper part, at GCC/product/finance-analytics. Blog fresher ranges (about Rs 3.5-6 LPA) are vendor/blog claims, unverified (B0S). No pure people-analytics role at 0-2 years was found; Workday-reporting roles mostly asked 3+ years, with one Entry-tagged exception (MS Addendum; MS Section 6, see {{Q88}}). No reliable data found on the HR-to-analyst pay cut.
 **What to do:**
 1. Write your current monthly in-hand and your minimum acceptable in-hand.
 2. Compare with a Rs 3.5-6 LPA entry band and see the gap.
@@ -1527,7 +1532,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 **What to do:**
 1. Test yourself with 8-12 weeks of self-study plus one project.
 2. Ask any programme for audited placement data and alumni who switched from non-tech.
-3. Compare total cost plus lost income with the pay band in Q85.
+3. Compare total cost plus lost income with the pay band in {{Q85}}.
 **Example (illustrative):** A Rs 3 lakh programme plus 12 months without salary is a far bigger bet than Rs 0-10,000 of self-study with the same project output.
 **Common mistakes:** Believing placement brochures; paying before testing whether you enjoy the work.
 **Where this is covered:** Guide Section 6 (bootcamp vs self-study).
@@ -1541,7 +1546,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 **What the evidence says:** No reliable data found on outcomes for women or break-returners in India. No claim here is based on hiring statistics.
 **What to do:**
 1. Rebuild Excel and SQL with a 12-week plan and dated projects.
-2. Prepare a calm 2-sentence break explanation (see Q84).
+2. Prepare a calm 2-sentence break explanation (see {{Q84}}).
 3. Start with MIS or reporting roles where Excel is the main tool.
 4. Look for returnship pages at large employers.
 **Example (illustrative):** Someone returning after 2 years builds an HR attrition dashboard and a SQL case study, dates them, and puts both at the top of the resume.
@@ -1578,7 +1583,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 4. Never pay for an "internship".
 **Example (illustrative):** A payroll executive helps the finance team build a monthly cost dashboard for 3 months, then lists it as work experience.
 **Common mistakes:** Paying a fee; accepting unpaid work with no outcome.
-**Where this is covered:** Book 12 Sections 2 and 4; Q99.
+**Where this is covered:** Book 12 Sections 2 and 4; {{Q99}}.
 
 ### Q98 ⭐ 🟢 How do I know if a job posting is a genuine analytics role or a data-entry or operations role?
 **Short answer:** Read the duties, not the title. Analytics roles describe questions, SQL/BI tools and stakeholders; data-entry roles describe typing, copy-paste and fixed forms.
@@ -1733,7 +1738,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 4. After each lesson, do 3 practice questions yourself. Use the practice sets in each book of this series.
 **Example:** (illustrative) You watch the first two SQL lessons from two sources, keep the one where you could solve the exercise unaided, and drop the other without guilt.
 **Common mistakes:** Switching channels every week; paying for a course before trying free material; watching without typing code; following a Python-first roadmap when postings and entry roles are Excel and SQL first.
-**Where this is covered:** Guide Section 6; "How to Develop" part of Books 1, 2, 3 and 4; Q12 (bootcamp vs self-study).
+**Where this is covered:** Guide Section 6; "How to Develop" part of Books 1, 2, 3 and 4; {{Q12}} (bootcamp vs self-study).
 
 ### Q107 ⭐ 🟢 How do I read job descriptions to decide which skills to learn first?
 **Short answer:** Collect 15-20 postings for the exact role you want, count which skills repeat, and learn the ones that appear in most of them first. Ignore long wish-lists.
@@ -1767,19 +1772,24 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 **Common mistakes:** Taking a data science course and skipping SQL and Excel; applying to hundreds of senior roles; believing that a certificate alone replaces experience.
 **Where this is covered:** Book 5 (Statistics), Book 3 (Python), Book 9 (ML and AI); Guide Section 6.
 
-### Q109 ⭐ 🟡 Is a GenAI or LLM question likely in a data analyst interview?
-**Short answer:** A basic "how do you use AI tools in your work" question is reasonable to prepare for, but deep LLM questions are not a pattern in the evidence. Treat it as emerging, not guaranteed.
+### Q109 ⭐⭐ 🟡 Will they ask how I use AI at work, and how do I handle the follow-ups?
+**Short answer:** Prepare for it. "How do you use AI tools in your work?" is now a common item in interview-prep advice, often followed by "where was it wrong?" and "how did you check?". Deep LLM questions are not a pattern for analyst roles in the evidence.
 **Why / explain simply:**
 - An LLM is the kind of AI model behind chat assistants. Analysts are mostly asked whether they can use such tools safely, not to build them.
 - Interviewers care about checking outputs and protecting company data more than naming techniques.
 - Preparing a short honest answer costs little.
-**What the evidence says:** Interview side: one candidate report (Infosys Hyderabad, March 2026, candidate-reported, anonymous; the role was not confirmed as a data analyst role) had a dedicated LLM/RAG/GenAI test; none were seen at GCCs, analytics firms or startups. That is one report, not a pattern (IP Section 4). Job-posting side: GenAI/AI tools in 14% of 186 JDs (non-random, about +/-7 points) (MS Addendum). Treat "AI used as interviewer" mentions as unrelated.
+**What the evidence says:** Interview side: one candidate report (Infosys Hyderabad, March 2026, candidate-reported, anonymous; the role was not confirmed as a data analyst role) had a dedicated LLM/RAG/GenAI test; none were seen at GCCs, analytics firms or startups. That is one report, not a pattern (IP Section 4). Job-posting side: GenAI/AI tools in 14% of 186 JDs (non-random, about +/-7 points) (MS Addendum). Treat "AI used as interviewer" mentions as unrelated. 2026 interview-prep pages list the follow-up chain below (search snippets; advice from prep sites, not company reports).
 **What to do:**
 1. Prepare a 60-second answer on how you use an AI assistant for work, and where you do not trust it.
 2. Learn the plain definitions: LLM, prompt, hallucination (confident but wrong output), data privacy.
 3. Never paste confidential employee data into a public tool. Say that clearly.
 4. Do not claim projects you have not built.
 **Example:** (illustrative) "I used an AI assistant to draft a first SQL query, then ran it on a small sample and checked the counts against Excel before using it."
+**Likely follow-ups (typical, not a company's actual questions):**
+- "Walk me through one analysis where you used an AI assistant." Name the task and the part it drafted.
+- "Where was it wrong?" Give one real mistake from your practice, for example a join that repeated rows and inflated a total.
+- "How did you catch it?" For example, you compared row counts before and after the join and checked one employee by hand.
+- "What would you never paste in?" Names, employee IDs, salaries and anything confidential.
 **Say this in the interview:** "I use AI tools to speed up drafts, but I verify every number myself and I do not put confidential data into public tools."
 **Common mistakes:** Memorising jargon about RAG or embeddings you cannot explain; claiming heavy AI experience; refusing to discuss AI at all.
 **Where this is covered:** Book 9 (ML and AI); Book 11 Part 1; Guide Section 4.
@@ -1830,7 +1840,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 4. Talk to two alumni who switched, not only to the sales team.
 **Example:** (illustrative) Programme cost Rs 5 lakh; you expect Rs 1 lakh a year more in pay. That is a 5-year payback, so you would need other benefits to justify it. The numbers are for arithmetic only.
 **Common mistakes:** Paying for a brand to avoid doing projects; ignoring the cost of lost income; assuming placement is guaranteed.
-**Where this is covered:** Guide Section 6; Book 12 (portfolio, certifications); Q12.
+**Where this is covered:** Guide Section 6; Book 12 (portfolio, certifications); {{Q12}}.
 
 ### Q113 ⭐ 🟡 How do I switch if I am a senior HR manager with 10+ years of experience?
 **Short answer:** Aim for a role that values your seniority, such as people analytics or HR-technology reporting inside a company, rather than competing for entry roles. Calculate the pay gap first.
@@ -1895,7 +1905,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 4. If unclear, take legal advice before signing.
 **Example:** (illustrative) A bond that asks you to repay Rs 1 lakh if you leave within a year is a cost you should weigh against a Rs 6 lakh annual offer. The numbers are for arithmetic only.
 **Common mistakes:** Accepting verbal assurances; forgetting notice periods at both ends; assuming a bond is always unenforceable or always enforceable without checking.
-**Where this is covered:** Guide Section 2b; Q117 and Q119.
+**Where this is covered:** Guide Section 2b; {{Q117}} and {{Q119}}.
 
 ### Q117 ⭐ 🟡 How do I negotiate salary as a switcher with an offer in hand?
 **Short answer:** Be polite, specific and ready to accept. Ask once, with a reason, and negotiate the whole package, not just the fixed number. As a switcher your leverage is smaller, so aim for modest, defensible asks.
@@ -1913,7 +1923,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 **Example:** (illustrative) "Thank you, I am excited about this role. Based on my current fixed pay and the skills I have built, could we look at a higher fixed component? I can join by the date you need."
 **Say this in the interview:** "I would like to understand the pay band for this role. Given my experience in HR and my analytics project work, is there flexibility on the fixed component?"
 **Common mistakes:** Naming a number too early; lying about current pay; negotiating only the fixed number; accepting verbally and then asking later.
-**Where this is covered:** Guide Section 2b; Book 11 Part 8; Q116.
+**Where this is covered:** Guide Section 2b; Book 11 Part 8; {{Q116}}.
 
 ### Q118 ⭐ 🟡 Why do some analyst job postings show wide experience ranges like 0-4 years and how should I read them?
 **Short answer:** A wide range usually means the employer is flexible about seniority and will decide at the interview. Read the duties more than the number, and apply if you meet most of the skills.
@@ -1929,7 +1939,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 4. Prefer postings where the minimum is 0-2 years when you have no analyst experience.
 **Example:** (illustrative) A posting says 0-4 years. You have no analyst experience but strong Excel and one SQL project, so you apply and ask the recruiter about the level.
 **Common mistakes:** Skipping a posting because your number of years is below the minimum; treating the maximum as a hard cap; not asking which level the role is.
-**Where this is covered:** Guide Section 2; Q107.
+**Where this is covered:** Guide Section 2; {{Q107}}.
 
 ### Q119 ⭐ 🟡 How do background verification and reference checks work after I accept an offer?
 **Short answer:** Employers usually verify your identity, education and past employment, often through a third-party agency, and sometimes ask for references. I did not find research on this, so ask the employer which checks apply. Be exact and honest in what you declare.
@@ -1946,7 +1956,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 5. If there is a gap or a past issue, disclose it early and in a plain way.
 **Example:** (illustrative) Your resume says "Senior Executive, HR" but the letter says "Executive, HR". Fix the resume before it is submitted.
 **Common mistakes:** Rounding up designations or pay; ignoring a missing relieving letter; resigning before the verification is done; forgetting that your current manager may be called.
-**Where this is covered:** Guide Section 4; Book 12 (resume); Q116.
+**Where this is covered:** Guide Section 4; Book 12 (resume); {{Q116}}.
 
 ### Q120 ⭐ 🟡 How do I explain to my family and manager that I am switching careers?
 **Short answer:** Explain the plan, not just the wish: what you are learning, how long you will take, how you will cover money, and what happens if it takes longer. For your manager, tell them only when you are ready and keep it factual.
@@ -1962,7 +1972,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 4. For work, tell your manager after you have an offer, or earlier only if your relationship allows it.
 **Example:** (illustrative) "I will study 10 hours a week for 6 months, keep 8 months of expenses saved, and we will review in March."
 **Common mistakes:** Promising a quick result; hiding the pay cut; telling colleagues before the offer; making the plan only emotional.
-**Where this is covered:** Guide Sections 2b and 6; Book 11 Part 2; Q102.
+**Where this is covered:** Guide Sections 2b and 6; Book 11 Part 2; {{Q102}}.
 
 ### Q121 ⭐ 🟡 What mistakes do HR professionals typically make when switching to analytics?
 **Short answer:** The common ones are learning too many tools at once, skipping Excel and SQL for Python, building no proof, and underselling HR experience. No study measures these, so this list comes from the evidence on skills and interviews and from practical reasoning.
@@ -1979,7 +1989,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 5. Practise speaking about your work out loud.
 **Example:** (illustrative) A candidate spends three months on Python courses, then fails an SQL screening round that most interview reports mention.
 **Common mistakes:** Hiding the HR background; applying only to hard roles; collecting certificates; ignoring communication, which postings ask for most.
-**Where this is covered:** Guide Sections 2, 5 and 6; Book 12 (portfolio); Q12.
+**Where this is covered:** Guide Sections 2, 5 and 6; Book 12 (portfolio); {{Q12}}.
 
 ### Q122 ⭐ 🟡 How does pay change after 2-3 years as an analyst in Hyderabad or Bengaluru?
 **Short answer:** I did not find reliable data on pay progression, so I cannot give a raise figure. Pay usually rises with skills and a change of employer, but how much depends on your employer type and tools.
@@ -1995,7 +2005,7 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 4. Check pay at two or three employers, not only your own.
 **Example:** (illustrative) You list your own current figure, then the range shown in three postings you read, and decide which skill gap to close first.
 **Common mistakes:** Trusting one salary blog; assuming raises come automatically; changing employers without checking tools and growth.
-**Where this is covered:** Guide Section 2b; Book 11 Part 8; Q117 and Q104.
+**Where this is covered:** Guide Section 2b; Book 11 Part 8; {{Q117}} and {{Q104}}.
 
 ### Q123 ⭐ 🟡 Are there analyst roles in Pune, Chennai or NCR that suit switchers?
 **Short answer:** Yes, analyst roles exist there, but my job-posting research covered only Hyderabad and Bengaluru, so I have no counts for those cities. Use the same method on local postings.
@@ -2005,11 +2015,27 @@ If three of the five fail twice in a row, delay applying to that role type (a pe
 - The same switcher-friendly types (MIS, operations, reporting analyst) are likely to exist, but check each.
 **What the evidence says:** No reliable data found for Pune, Chennai or NCR postings or pay; the JD samples were Hyderabad and Bengaluru only (MS Section 1; Addendum). Interview reports in the research came from Chennai, Pune, Noida and other cities (IP Section 1), for example a Chennai report for LatentView (Feb 2026) and an Indium report covering Hyderabad and Chennai. These are candidate-reported and anonymous.
 **What to do:**
-1. Search 15-20 postings in your target city and count skills as in Q107.
+1. Search 15-20 postings in your target city and count skills as in {{Q107}}.
 2. Compare their pay to the Hyderabad and Bengaluru ranges in the guide (Rs 3.5-9 LPA mostly), and treat the difference as unknown until you see local figures.
 3. Ask the recruiter about the interview rounds.
 4. Consider relocation cost and pay together, not pay alone.
 **Example:** (illustrative) You save 15 Chennai postings, find Excel and SQL in most, and use the same learning order as in the guide.
 **Common mistakes:** Assuming Hyderabad or Bengaluru numbers apply everywhere; ignoring cost of living when comparing pay; relocating before an offer.
-**Where this is covered:** Guide Sections 2b and 3; Q107.
+**Where this is covered:** Guide Sections 2b and 3; {{Q107}}.
 
+### Q124 ⭐⭐ 🟢 Can I use AI, notes or a second screen in an online test or live round, and what gets checked?
+**Short answer:** Assume not, unless the recruiter or the test page says you can. Ask before the round. Some tests watch your screen, tabs and camera, and some firms check you again in person.
+**Why / explain simply:**
+- Rules differ by company and even by round: one round may ban AI, another may give you an AI assistant inside the test tool and watch how you use it.
+- Proctoring means software or a person watching the test. It can flag leaving full screen or switching tabs.
+- If your online answers are much stronger than what you can explain live, the gap shows in the next round.
+**What the evidence says:** Search snippets only, no page opened, checked December 2026. People Matters reported that Infosys postponed hiring tests and in-person evaluations for more than 20,000 applicants in June 2026 over impersonation and malpractice (software roles, not analyst roles). HackerRank, a common test site, has a proctor mode that flags tab switching and leaving full screen, and its April 2026 release notes say employers can switch on an AI assistant inside tests. An Interview Query article says AI-assisted rounds are still a very small share of technical interview reports and most ban AI (self-reported, not India or data-analyst specific). Some vendors describe AI-led or recorded-video screening before a person meets you (vendor claims, weak). None of this tells you what your target company does.
+**What to do:**
+1. Ask: is the test proctored; may I use notes, Excel help or an AI tool; is any step recorded or in person?
+2. Practise both ways: once with no help at all, and once with an AI tool where you check every line it gives.
+3. Before a proctored test, close other apps and tabs, disconnect a second screen unless it is allowed, and check camera, microphone and internet.
+4. If there is a recorded video step, practise a 2-minute answer to the camera with nobody reacting.
+**Example:** (illustrative) One invite says "proctored, no external help", so you unplug your second monitor and write the SQL from memory. Another says an AI assistant is switched on: you let it draft a query, test it on a few rows, and note what you changed.
+**Say this in the interview:** "Could you tell me what is allowed in this round? I want to follow your rules."
+**Common mistakes:** Assuming the last company's rules apply; keeping a hidden second device (this is cheating and can end your application); submitting an AI answer you cannot explain.
+**Where this is covered:** Guide Section 3; {{Q10}}, {{Q42}}, {{Q109}}.

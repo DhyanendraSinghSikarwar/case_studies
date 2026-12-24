@@ -2,9 +2,9 @@
 
 **Reader:** a non-technical HR professional switching to data analytics. **Target roles:** Data Analyst, Business Analyst, MIS/Reporting, BI, Product/Operations and People/HR Analytics. **Target cities:** Hyderabad and Bengaluru (also Pune, Chennai, NCR). **Target pay:** Rs 6-10 LPA (see Section 2b for what the evidence supports).
 
-**How to read this guide.** Every number comes from the series' own research files (`research/`), with its confidence label next to it: job-description percentages are from a pooled, non-random sample (n=186, about +/-7 points; smaller sub-samples have wider error), interview processes are anonymous and candidate-reported, and pay or course figures from blogs and vendors are unverified. Where no data exists the guide says "No reliable data found" and gives a rule you can apply to your own numbers. Hours, milestones and timelines in the roadmap are study-plan targets, not research findings. The 123 FAQs live in `Book00_FAQs.md`; this guide is the context they refer to.
+**How to read this guide.** Every number comes from the series' own research files (`research/`), with its confidence label next to it: job-description percentages are from a pooled, non-random sample (n=186, about +/-7 points; smaller sub-samples have wider error), interview processes are anonymous and candidate-reported, and pay or course figures from blogs and vendors are unverified. Where no data exists the guide says "No reliable data found" and gives a rule you can apply to your own numbers. Hours, milestones and timelines in the roadmap are study-plan targets, not research findings. The 124 FAQs live in `Book00_FAQs.md`; this guide is the context they refer to.
 
-**Evidence labels.** "JD" means job description, the text of a job posting. "n=186 non-random sample, about +/-7 points" means we read 186 in-scope postings (Hyderabad/Bengaluru, stated minimum experience of 2 years or less, or tagged entry/junior) pooled from five samples of 40, 47, 42, 32 and 25 and counted which skills they name. The postings are not a random draw of the market, so treat every percentage as a rough size, not an exact figure. "Candidate-reported, anonymous" means the claim comes from interview write-ups by candidates we cannot verify. "Vendor/blog claim, unverified" means a training provider, salary blog or job-board snippet. Today is 2026-10-22; everything below describes what the research found in October 2026, not what will happen later.
+**Evidence labels.** "JD" means job description, the text of a job posting. "n=186 non-random sample, about +/-7 points" means we read 186 in-scope postings (Hyderabad/Bengaluru, stated minimum experience of 2 years or less, or tagged entry/junior) pooled from five samples of 40, 47, 42, 32 and 25 and counted which skills they name. The postings are not a random draw of the market, so treat every percentage as a rough size, not an exact figure. "Candidate-reported, anonymous" means the claim comes from interview write-ups by candidates we cannot verify. "Vendor/blog claim, unverified" means a training provider, salary blog or job-board snippet. Today is 2026-10-22; everything below describes what the research found in October 2026, not what will happen later. A few notes on test rules and question formats were added on 2026-12-24 from web-search snippets and are marked as such.
 
 ---
 
@@ -16,7 +16,7 @@
 4. Round-by-round expectations
 5. How your HR experience is an advantage (and where it is not)
 6. Six-month learning roadmap for a non-technical beginner
-7. The 123 FAQs: how to use them (FAQ answers in `Book00_FAQs.md`)
+7. The 124 FAQs: how to use them (FAQ answers in `Book00_FAQs.md`)
 Limitations to state in the guide
 
 ---
@@ -337,7 +337,14 @@ Nobody publishes an official interview structure for data analyst roles. Everyth
 | anecdote | Fewer than 3 independent sources |
 | unverified | Single weak source or none |
 
-**Do this before every interview:** ask the recruiter, in writing, "How many rounds are there, what does each one test, and how long is each?" Recruiters usually answer. That answer beats everything in this section.
+**Do this before every interview:** ask the recruiter, in writing, "How many rounds are there, what does each one test, and how long is each?" Recruiters usually answer. That answer beats everything in this section. Ask in the same message whether the test is proctored, what help is allowed (notes, Excel help, AI, a second screen) and whether any step is recorded or in person ({{Q124}}).
+
+**Seen by December 2026** (search snippets only, no page opened):
+
+- Infosys postponed hiring tests for more than 20,000 applicants in June 2026 over impersonation and malpractice (People Matters; software roles).
+- HackerRank can flag tab switching and leaving full screen, and lets employers switch an AI assistant on inside a test (HackerRank help pages).
+- Some prep pages report game-based cognitive tasks at Accenture in some 2026 drives; others describe the older sections. Go by your invite.
+- Entry-level hiring was flat: Naukri JobSpeak for October-November 2026, as reported by People Matters, showed 0-3 year hiring down about 0.5% year on year (all white-collar work).
 
 ### 3.1 Service MNCs (TCS, Infosys, Accenture, Deloitte USI, Cognizant, Wipro)
 
@@ -460,6 +467,7 @@ Each block says what the round tests, where it was reported, how long (only wher
 - **Difficulty by type (reports).** Service MNCs and GCCs basic to medium; analytics firms medium; product/startups medium-hard, with "LeetCode-hard" at PhonePe. Individual exceptions exist: a Deloitte Nov 2025 candidate solved one of two medium-hard questions [S]. (IP Section 3)
 - **Format.** Shared screen (Amazon, [S]), Teams call (Wells Fargo, [S]), or in-person.
 - **Prepare.** Book 2. Aim for the tier of the company type you target, and say your reasoning aloud while you write.
+- **Typical follow-ups** (not a company's actual questions): "what if there are ties or NULLs?", "why did the row count change after the join?", "solve it another way". Practise once with no autocomplete or AI, and once checking an AI-written query for mistakes.
 
 ### 4.4 Excel, Power BI or Tableau task
 
@@ -475,7 +483,7 @@ Each block says what the round tests, where it was reported, how long (only wher
 
 ### 4.6 Take-home or live data exercise
 
-Only guides mention it, for Zepto, and no first-hand DA report was found. Treat it as **unverified**. If you are told to expect one, ask the recruiter for the time limit, data format and expected output. Practise end to end with Books 1, 2, 4 and 8.
+Only guides mention it, for Zepto, and no first-hand DA report was found. Treat it as **unverified**. If you are told to expect one, ask the recruiter for the time limit, data format and expected output. Practise end to end with Books 1, 2, 4 and 8. Expect to defend it afterwards: "why that chart?", "what did you check first?", "did you use AI, and how did you verify it?"
 
 ### 4.7 Statistics and probability
 
@@ -486,11 +494,13 @@ Only guides mention it, for Zepto, and no first-hand DA report was found. Treat 
 
 - **What is tested.** Whether you really did what the resume says and can explain it end to end. Near-universal: about 14 profiles, including Deloitte, TCS, Wipro, Fractal, Tiger, LatentView, Mu Sigma and Flipkart. The research does not say how decisive it is for switchers; as guidance, your projects are your main proof, so prepare this round well.
 - **Prepare.** Book 8 Part 8 (project deep-dive questions), Book 12 for portfolio and resume, and have one project you can explain in plain business words.
+- **Typical follow-up chain:** "what was your own part?" then "how did you check the number?" then "did you use AI, and where was it wrong?" ({{Q109}}).
 
 ### 4.9 Managerial and HR/behavioural rounds
 
 - **What is tested.** Managerial rounds can be almost non-technical (Wells Fargo, [S]). HR rounds cover career goals, relocation and your switch story. Amazon is the only company with consistent LP evidence: scenario and LP rounds with STAR-style answers. (IP 2.2, Section 5 item 11)
 - **How to do well.** Prepare your career-switch story first (Book 11 Parts 1-2), then STAR stories (Book 11 Part 3), HR logistics (Book 11 Part 8), and the Amazon Leadership Principles bank if you apply there (Book 11 Part 11).
+- **Typical follow-up chain for a switcher:** "why leave HR?" then "show me something you built" then "who used it?" then "what did not work, and what did you learn?" ({{Q18}}).
 
 ### 4.10 Group discussion
 
@@ -568,7 +578,7 @@ Where to turn this into your story and resume: Book 11 Parts 1-2 (career-switch 
 
 ### 5.4 Honest limits
 
-1. **No pure people-analytics role at 0-2 years that names Workday, SuccessFactors or Visier was found** (MS Addendum "Other findings"; MIS/people sample: all Workday-reporting JDs asked 3+ years). Sources conflict here: MS Section 6 lists the Deutsche Bank Workday role as Entry, while the Addendum says Workday-reporting roles asked 3+ years. Two near-misses also exist in the pooled samples: Goldman Sachs "Human Capital Management Analyst - HRIS", Hyderabad, 1-3 years (Hyderabad sample), and McDonald's "HR Analytics" supervisor, Hyderabad, experience not stated (MIS/people sample). So the evidence is a handful of postings, not a market count, and a "people analytics first" plan is a bet on a thin market. See Q34 and Q75 in Section 7.
+1. **No pure people-analytics role at 0-2 years that names Workday, SuccessFactors or Visier was found** (MS Addendum "Other findings"; MIS/people sample: all Workday-reporting JDs asked 3+ years). Sources conflict here: MS Section 6 lists the Deutsche Bank Workday role as Entry, while the Addendum says Workday-reporting roles asked 3+ years. Two near-misses also exist in the pooled samples: Goldman Sachs "Human Capital Management Analyst - HRIS", Hyderabad, 1-3 years (Hyderabad sample), and McDonald's "HR Analytics" supervisor, Hyderabad, experience not stated (MIS/people sample). So the evidence is a handful of postings, not a market count, and a "people analytics first" plan is a bet on a thin market. See {{Q34}} and {{Q75}} in Section 7.
 2. **Domain does not replace SQL or Excel.** Interviews test SQL in about 19 of the 20 company profiles examined (candidate-reported, anonymous, one profile can rest on a single report; IP Section 4).
 3. **HR domain helps most in HR-related analyst roles and less in a product or e-commerce analyst role.** There, you will be compared with people who know funnels and SQL. For those, you need Book 10 Parts 2 onward and strong SQL (Book 2).
 4. **Domain knowledge is not a technical credential.** "I know attrition" must be followed by "and here is the query and the dashboard I built" (Book 12 Section 2).
@@ -583,7 +593,7 @@ Where to turn this into your story and resume: Book 11 Parts 1-2 (career-switch 
 
 ### 6.0 Read this first: these are targets, not research findings
 
-The week-by-week schedule, the hours per day, the monthly milestones and the "start applying" timing below are a **study-plan design** (plan.md Section 7). They are **not researched figures**. **No reliable data found** on how long this switch takes for a non-technical beginner, or on success rates for any plan. If you work full time, expect it to stretch; see Q2, Q13, Q49 and Q52. Blog timelines in the research (B0S) come from training providers and platform founders and are not used as evidence.
+The week-by-week schedule, the hours per day, the monthly milestones and the "start applying" timing below are a **study-plan design** (plan.md Section 7). They are **not researched figures**. **No reliable data found** on how long this switch takes for a non-technical beginner, or on success rates for any plan. If you work full time, expect it to stretch; see {{Q2}}, {{Q13}}, {{Q49}} and {{Q52}}. Blog timelines in the research (B0S) come from training providers and platform founders and are not used as evidence.
 
 ### 6.1 The time budget (arithmetic, not a promise)
 
@@ -627,40 +637,40 @@ Guidance, not data: if you target MIS or Excel-first operations roles, start app
 
 ### 6.5 Projects, practice material and certificates
 
-- **At least two to three portfolio projects.** No reliable data found on how many projects employers expect (B0S records no project-count finding). Treat two to three as a sensible minimum chosen for this plan, not a proven threshold; Book 12 Section 2 plans five. Details are in Q14.
+- **At least two to three portfolio projects.** No reliable data found on how many projects employers expect (B0S records no project-count finding). Treat two to three as a sensible minimum chosen for this plan, not a proven threshold; Book 12 Section 2 plans five. Details are in {{Q14}}.
 - **Free resources and practice datasets:** use each book's "How to Develop" part (Book 1 Part 12, Book 2 Part 12, Book 3 Part 12, Book 4 Part 12, Book 5 Part 12, Book 7 Part 9, Book 8 Part 9, Book 9 Part 12, Book 10 Part 8). This guide does not make external claims about specific courses.
-- **Certificates:** no certification (PL-300, Google Data Analytics, Tableau, CBAP) was named as a requirement in any of the 186 JDs; they appeared only as "advantages" in some postings. Value in India is unverified. Do them after SQL, Excel and portfolio, if at all (Book 12 Section 5, Q17, Q55).
-- **Bootcamp vs self-study:** the research has no comparison. A training blog claims costs of Rs 50,000-1.5 lakh (vendor/blog claim, unverified). That a bootcamp can give structure and a network is general knowledge, not checked. **No reliable data found** on placement rates. Decision rule: ask any bootcamp for the number placed, the number who enrolled, the salary and employer for each, and whether placement requires paying extra; if they cannot show it, treat claims as marketing (Q12, Q56, Q57).
+- **Certificates:** no certification (PL-300, Google Data Analytics, Tableau, CBAP) was named as a requirement in any of the 186 JDs; they appeared only as "advantages" in some postings. Value in India is unverified. Do them after SQL, Excel and portfolio, if at all (Book 12 Section 5; {{Q17}}, {{Q55}}).
+- **Bootcamp vs self-study:** the research has no comparison. A training blog claims costs of Rs 50,000-1.5 lakh (vendor/blog claim, unverified). That a bootcamp can give structure and a network is general knowledge, not checked. **No reliable data found** on placement rates. Decision rule: ask any bootcamp for the number placed, the number who enrolled, the salary and employer for each, and whether placement requires paying extra; if they cannot show it, treat claims as marketing ({{Q12}}, {{Q56}}, {{Q57}}).
 
 **Limitations of this section:** plan targets, not research. The month table follows plan.md Section 7 (checked), but the plan's week ranges are not the same as four-week months. Hours are arithmetic from a stated assumption. Month boundaries are approximate. The timing for applying and the project count are guidance, with no data behind them.
 
 ---
 
-## Section 7. The 123 FAQs: how to use them
+## Section 7. The 124 FAQs: how to use them
 
-The 123 questions are in `Book00_FAQs.md` (answers in the same file). They are ordered by how often they come up (three-star first), not by topic, so you may find it quicker to go by group. Below is a reading map. Each question appears once.
+The 124 questions are in `Book00_FAQs.md` (answers in the same file). They are ordered by how often they come up (three-star first), not by topic, so you may find it quicker to go by group. Below is a reading map. Each question appears once.
 
 ### 7.1 Groups
 
 | Group | Questions | When to read |
 |---|---|---|
-| 1. Realism and timeline | Q1, Q2, Q13, Q15, Q49, Q52, Q67, Q68, Q70, Q72, Q102 | Before you commit time or money |
-| 2. Role choice | Q7, Q16, Q34, Q63, Q66, Q75, Q86, Q88, Q98, Q103, Q107, Q108, Q118 | After Section 1; to choose your first target role |
-| 3. Pay | Q5, Q6, Q25, Q35, Q76, Q85, Q122 | Before you set salary expectations (see Section 2b) |
-| 4. Skills order | Q3, Q4, Q11, Q20, Q44-Q48, Q51, Q87, Q89-Q92, Q109, Q111 | Before you plan your learning order (Section 6) |
-| 5. Learning path (bootcamp, certificates, self-study) | Q12, Q17, Q21, Q24, Q32, Q33, Q50, Q53, Q55-Q57, Q69, Q93, Q94, Q104, Q106, Q112 | When choosing courses and resources |
-| 6. Resume and HR framing | Q8, Q14, Q18, Q19, Q26, Q28, Q29, Q54, Q58, Q83, Q100, Q101 | Before you write your resume and your story |
-| 7. Company types, cities and job search | Q23, Q27, Q36-Q40, Q64, Q65, Q73, Q74, Q77-Q80, Q96, Q97, Q99, Q114, Q115, Q123 | When building your target list and applying (Section 3) |
-| 8. Interview process and answering technical questions | Q9, Q10, Q30, Q41-Q43, Q71, Q81, Q82, Q110 | Before your first interview (Sections 3 and 4) |
-| 9. HR round and offers | Q22, Q59-Q62, Q116, Q117, Q119 | Before the HR round and when negotiating |
-| 10. Special situations (age, gaps, seniority, family, first job) | Q31, Q84, Q95, Q105, Q113, Q120, Q121 | If any of these describes you |
+| 1. Realism and timeline | {{Q1}}, {{Q2}}, {{Q13}}, {{Q15}}, {{Q49}}, {{Q52}}, {{Q67}}, {{Q68}}, {{Q70}}, {{Q72}}, {{Q102}} | Before you commit time or money |
+| 2. Role choice | {{Q7}}, {{Q16}}, {{Q34}}, {{Q63}}, {{Q66}}, {{Q75}}, {{Q86}}, {{Q88}}, {{Q98}}, {{Q103}}, {{Q107}}, {{Q108}}, {{Q118}} | After Section 1; to choose your first target role |
+| 3. Pay | {{Q5}}, {{Q6}}, {{Q25}}, {{Q35}}, {{Q76}}, {{Q85}}, {{Q122}} | Before you set salary expectations (see Section 2b) |
+| 4. Skills order | {{Q3}}, {{Q4}}, {{Q11}}, {{Q20}}, {{Q44–Q48}}, {{Q51}}, {{Q87}}, {{Q89–Q92}}, {{Q109}}, {{Q111}} | Before you plan your learning order (Section 6) |
+| 5. Learning path (bootcamp, certificates, self-study) | {{Q12}}, {{Q17}}, {{Q21}}, {{Q24}}, {{Q32}}, {{Q33}}, {{Q50}}, {{Q53}}, {{Q55–Q57}}, {{Q69}}, {{Q93}}, {{Q94}}, {{Q104}}, {{Q106}}, {{Q112}} | When choosing courses and resources |
+| 6. Resume and HR framing | {{Q8}}, {{Q14}}, {{Q18}}, {{Q19}}, {{Q26}}, {{Q28}}, {{Q29}}, {{Q54}}, {{Q58}}, {{Q83}}, {{Q100}}, {{Q101}} | Before you write your resume and your story |
+| 7. Company types, cities and job search | {{Q23}}, {{Q27}}, {{Q36–Q40}}, {{Q64}}, {{Q65}}, {{Q73}}, {{Q74}}, {{Q77–Q80}}, {{Q96}}, {{Q97}}, {{Q99}}, {{Q114}}, {{Q115}}, {{Q123}} | When building your target list and applying (Section 3) |
+| 8. Interview process and answering technical questions | {{Q9}}, {{Q10}}, {{Q30}}, {{Q41–Q43}}, {{Q71}}, {{Q81}}, {{Q82}}, {{Q110}}, {{Q124}} | Before your first interview (Sections 3 and 4) |
+| 9. HR round and offers | {{Q22}}, {{Q59–Q62}}, {{Q116}}, {{Q117}}, {{Q119}} | Before the HR round and when negotiating |
+| 10. Special situations (age, gaps, seniority, family, first job) | {{Q31}}, {{Q84}}, {{Q95}}, {{Q105}}, {{Q113}}, {{Q120}}, {{Q121}} | If any of these describes you |
 
 ### 7.2 How to use them
 
-1. **Read the three-star questions first (Q1 to Q30).** They cover the most common doubts.
+1. **Read the three-star questions first.** They are at the top of the FAQ file and cover the most common doubts.
 2. **Then read your group.** Use the table above to jump to your situation.
 3. **Look at the evidence line in each answer.** Every answer says what the research shows and how reliable that is, or says "No reliable data found" and gives a decision rule. The decision rules are meant to be used with your own numbers.
-4. **Use the scripts, but make them yours.** Interview-facing answers (for example Q8, Q18, Q22, Q28-Q30, Q54, Q58-Q61, Q84, Q117) include a "Say this in the interview" line. Say it in your words, and only say what is true for you.
+4. **Use the scripts, but make them yours.** Interview-facing answers (for example {{Q8}}, {{Q18}}, {{Q22}}, {{Q28–Q30}}, {{Q54}}, {{Q58–Q61}}, {{Q84}}, {{Q117}}) include a "Say this in the interview" line. Say it in your words, and only say what is true for you.
 5. **Follow the pointers** in "Where this is covered" to the relevant book part or guide section.
 6. **Re-check anything time-sensitive.** The market evidence was collected in October 2026 from a limited sample (see Limitations).
 
