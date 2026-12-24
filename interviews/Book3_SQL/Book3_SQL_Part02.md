@@ -1,11 +1,11 @@
 # Book 3 — Part 2: Joins (all types, self joins, anti and semi joins) with pandas equivalents
 
 **Topic:** INNER, LEFT, RIGHT, FULL OUTER and CROSS joins, ON versus WHERE for outer joins, NULL join keys, one-to-many and many-to-many fan-out and the aggregate-before-join fix, duplicate keys, anti-joins (LEFT JOIN IS NULL, NOT EXISTS, NOT IN with NULLs), semi-joins (EXISTS, IN, JOIN plus DISTINCT), self joins (managers, pairs, consecutive rows, one-level hierarchy), non-equi and range joins, date-range and interval joins, USING versus ON, NATURAL join risks, multi-table and multi-column joins, joining to a derived table, comparing two snapshots, JOIN versus UNION, UNION versus UNION ALL, EXCEPT and INTERSECT, cartesian products and calendar-by-entity grids, simulating FULL OUTER JOIN, join performance at concept level, and the pandas side (merge how/on/left_on/right_on/suffixes/indicator/validate, join versus merge versus concat, index joins, merge_asof, cross merge, NaN keys, dtype mismatches, anti-join via indicator or isin)
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 18, ⭐⭐ 17, ⭐ 10)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Target:** 45  |  **Actual:** 46 (⭐⭐⭐ 14, ⭐⭐ 23, ⭐ 9)  |  **Date:** 2026-10-24, reviewed 2026-12-24  |  **Status:** Answers written (Wave B), Wave C review done
 
-Scope note: this part covers joins and set operators. Window functions and ranking (Parts 3 to 5), CTE-based solutions (Part 3), 'second highest salary' (Part 4), recursive hierarchies (Part 9) and EXPLAIN-level tuning (Part 11) are deliberately absent; where a question touches them the answer stays at the join-only solution and points to the later part. Every query question states its tables and columns so Wave B can build small sample data; answers must run on SQLite 3.45 and compare with pandas 3.0.x, and anything engine-specific is shown as hedged text labelled 'not executed'.
+Scope note: this part covers joins and set operators. Window functions and ranking (Parts 3 to 5), CTE-based solutions (Part 3), 'second highest salary' (Part 4), recursive hierarchies (Part 9) and EXPLAIN-level tuning (Part 11) are deliberately absent; where a question touches them the answer stays at the join-only solution and points to the later part. Every query question states its tables and columns; answers must run on SQLite 3.45 and compare with pandas 3.0.x, and anything engine-specific is shown as hedged text labelled 'not executed'.
 
-Verification notes for Wave B: the pandas user guide page (merge, join, concatenate) and the merge_asof reference were opened and give: how = left, right, outer, inner (default), cross; validate raises MergeError (one_to_one, one_to_many shown); indicator adds a categorical _merge column (left_only, right_only, both); suffixes default ('_x', '_y'); a many-to-many merge returns the Cartesian product of matching rows; DataFrame.join defaults to a left join on the index; concat defaults to an outer join of the other axis; merge_asof needs both frames sorted ascending on a numeric or datetime key and has by, direction (backward default, forward, nearest), tolerance and allow_exact_matches. The MySQL 8.4 join page was opened and shows only LEFT and RIGHT [OUTER] JOIN (no FULL OUTER JOIN), the NATURAL and USING definitions and column order, and the LEFT JOIN IS NULL anti-join example. The SQLite SELECT page diagram lists NATURAL, LEFT, RIGHT, FULL, INNER, CROSS, UNION, UNION ALL, INTERSECT and EXCEPT but does not state versions: the 3.39 version for RIGHT and FULL JOIN is from general knowledge and must be confirmed by running on 3.45. That NaN keys match each other in a pandas merge was NOT stated on the user guide page (it was noted on the 'Comparison with SQL' page in Part 1 research) and must be confirmed by running. Dialect claims about PostgreSQL, SQL Server, Oracle, BigQuery, Snowflake, EXCEPT versus MINUS, MySQL INTERSECT/EXCEPT versions and USING details per engine come from general knowledge or snippets and must be hedged.
+Verification notes: the pandas user guide page (merge, join, concatenate) and the merge_asof reference were opened and give: how = left, right, outer, inner (default), cross; validate raises MergeError (one_to_one, one_to_many shown); indicator adds a categorical _merge column (left_only, right_only, both); suffixes default ('_x', '_y'); a many-to-many merge returns the Cartesian product of matching rows; DataFrame.join defaults to a left join on the index; concat defaults to an outer join of the other axis; merge_asof needs both frames sorted ascending on a numeric or datetime key and has by, direction (backward default, forward, nearest), tolerance and allow_exact_matches. The MySQL 8.4 join page was opened and shows only LEFT and RIGHT [OUTER] JOIN (no FULL OUTER JOIN), the NATURAL and USING definitions and column order, and the LEFT JOIN IS NULL anti-join example. The SQLite SELECT page diagram lists NATURAL, LEFT, RIGHT, FULL, INNER, CROSS, UNION, UNION ALL, INTERSECT and EXCEPT but does not state versions: the 3.39 version for RIGHT and FULL JOIN was later matched to the 3.39.0 release log in search snippets (2026-12-24), and both run on 3.45. That NaN keys match each other in a pandas merge was NOT stated on the user guide page (it was noted on the 'Comparison with SQL' page in Part 1 research) and is confirmed by running in Q6 and Q24. Dialect claims about PostgreSQL, SQL Server, Oracle, BigQuery, Snowflake, EXCEPT versus MINUS, MySQL INTERSECT/EXCEPT versions and USING details per engine come from general knowledge or snippets and must be hedged.
 
 Evidence limits: no candidate-reported SQL questions were found; the search returned prep guides, question banks and documentation. The 'Asked at' tags are source types, and 'expert gap-check' marks questions chosen from practice. Star ratings blend how often a topic appears across guides with judgement. See research_notes/Book3_Part02_sources.md for which pages were opened.
 
@@ -117,22 +117,22 @@ asserts passed
 ```
 
 **Edge cases:**
-- **NULL key on the right (order 104):** it never matches, even a customer whose id is NULL, because `NULL = NULL` is not true. It only appears in RIGHT and FULL (Part 2 Q6 goes deeper).
+- **NULL key on the right (order 104):** it never matches, even a customer whose id is NULL, because `NULL = NULL` is not true. It only appears in RIGHT and FULL (Q6 goes deeper).
 - **Duplicates:** if a customer id were duplicated, INNER would return one row per matching pair, so the counts above are only right because `customer_id` is the primary key.
-- **pandas dtype surprise:** `read_sql` turned `orders.customer_id` into `float64` because of the NULL. Merging that float key against the `int64` customer key still matched correctly in my run (all five asserts passed), so the float is a display issue here, not a wrong join. Part 2 Q35 covers dtype mismatches that do break.
+- **pandas dtype surprise:** `read_sql` turned `orders.customer_id` into `float64` because of the NULL. Merging that float key against the `int64` customer key still matched correctly in my run (all five asserts passed), so the float is a display issue here, not a wrong join. Q35 covers dtype mismatches that do break.
 - **Empty side:** an empty orders table gives INNER 0, LEFT = all customers, RIGHT 0, FULL = all customers, CROSS 0.
 
 **Then explain:**
 - **RIGHT is rarely needed:** `A RIGHT JOIN B` returns the same rows as `B LEFT JOIN A` (the Code block asserts this; only the column order changes, so I listed columns by name). Teams standardise on LEFT because queries then read top to bottom with the "main" table first.
-- **FULL OUTER JOIN is for reconciliation:** compare two lists and see what exists in one, the other or both (Part 2 Q16).
-- **CROSS JOIN has no ON:** use it on purpose (grids, combinations), never by accident (Part 2 Q30 and Q31).
-- **Dialect facts (hedged):** SQLite added RIGHT and FULL OUTER JOIN in 3.39 (the version boundary is from memory; the queries above did run on SQLite 3.45.1 here). MySQL has no FULL OUTER JOIN; the MySQL 8.4 reference page I opened lists only LEFT and RIGHT [OUTER] JOIN, and the usual workaround is a LEFT JOIN UNION a RIGHT JOIN (Part 2 Q32). PostgreSQL, SQL Server, Oracle, BigQuery and Snowflake support FULL OUTER JOIN as far as I know (not executed here).
+- **FULL OUTER JOIN is for reconciliation:** compare two lists and see what exists in one, the other or both (Q16).
+- **CROSS JOIN has no ON:** use it on purpose (grids, combinations), never by accident (Q30 and Q31).
+- **Dialect facts (hedged):** SQLite added RIGHT and FULL OUTER JOIN in 3.39.0 (June 2022); the queries above ran on SQLite 3.45.1. MySQL's JOIN syntax lists only LEFT and RIGHT [OUTER] JOIN, so it has no FULL OUTER JOIN; the usual workaround is a LEFT JOIN plus the unmatched right rows (Q32). PostgreSQL, SQL Server, Oracle, BigQuery and Snowflake support FULL OUTER JOIN (not executed here).
 - **pandas default:** `merge` defaults to `how="inner"`, like a bare `JOIN`.
 
 **Follow-ups:**
 - *Which join returns rows from both tables that match neither side?* None of them; FULL returns unmatched rows from each side, padded with NULLs on the other.
 - *Does LEFT JOIN ever return fewer rows than the left table?* No, at least one row per left row. It can return more if the right side has several matches.
-- *How do I find the unmatched rows only?* LEFT JOIN with `IS NULL` on a right-side key (Part 2 Q2).
+- *How do I find the unmatched rows only?* LEFT JOIN with `IS NULL` on a right-side key (Q2).
 
 **Common mistakes:**
 - Saying "LEFT JOIN returns the same number of rows as the left table" (it can grow with duplicates on the right).
@@ -155,7 +155,7 @@ INSERT INTO orders VALUES (101,1,100),(102,1,50),(103,2,75),(104,NULL,30),(105,5
 
 **SQL answer:** in the Code block: `sql_left` (LEFT JOIN with `o.order_id IS NULL`), `sql_not_exists`, `sql_not_in` (the trap), `sql_not_in_safe` (NOT NULL filter in the subquery) and `sql_wrong_col` (tests `o.amount`, which is wrong).
 
-**pandas answer:** two forms in the Code block. `customers.merge(orders, on="customer_id", how="left", indicator=True)` then keep `_merge == "left_only"`, and `customers[~customers["customer_id"].isin(orders["customer_id"])]`.
+**pandas answer:** two forms in the Code block. `customers.merge(orders, on="customer_id", how="left", indicator=True)` then keep `_merge == "left_only"`, and `customers[~customers["customer_id"].isin(orders["customer_id"])]`. pandas 3.0 and later also has a direct anti-join, `how="left_anti"` (run in Q24).
 
 **Example:** Asha, Ben and Esha each have an order, Chitra and Dev have none, so the answer is Chitra and Dev.
 - LEFT JOIN: Chitra and Dev find no order, so their `o.order_id` is NULL and the WHERE keeps them.
@@ -244,11 +244,11 @@ asserts passed
 **Follow-ups:**
 - *Why does NOT IN fail?* One NULL in the subquery makes every comparison UNKNOWN.
 - *Is LEFT JOIN IS NULL faster than NOT EXISTS?* Depends on the engine; measure it (hedged, not executed here).
-- *How do I get customers that have orders?* The semi-join (Part 2 Q8).
+- *How do I get customers that have orders?* The semi-join (Q8).
 
 **Common mistakes:**
 - `WHERE o.customer_id IS NULL` is fine, but `WHERE o.amount IS NULL` mislabels customers whose order has a NULL amount.
-- Putting an extra filter on the orders table in the WHERE instead of the ON (Part 2 Q3).
+- Putting an extra filter on the orders table in the WHERE instead of the ON (Q3).
 - `NOT IN` against a nullable column.
 - In pandas, forgetting `indicator=True` and testing a column such as `amount` for NaN, which has the same trap as the SQL.
 
@@ -355,7 +355,7 @@ asserts passed (compared in customer_id order)
 
 **Then explain:**
 - **Why:** ON decides which rows match; WHERE filters the joined rows afterwards. Unmatched left rows have NULLs on the right, and a comparison with NULL is not true.
-- **Count the right column:** `COUNT(o.order_id)` counts matches only; `COUNT(*)` would give Ben and Chitra a 1 (Part 2 Q5).
+- **Count the right column:** `COUNT(o.order_id)` counts matches only; `COUNT(*)` would give Ben and Chitra a 1 (Q5).
 - **pandas:** there is no ON versus WHERE, just order of operations. Filtering the right frame before `merge` equals the ON version; filtering after equals the WHERE version (my run: Ben and Chitra disappear).
 - **Alternative:** a conditional count, `SUM(CASE WHEN o.status = 'completed' THEN 1 ELSE 0 END)`, over an unfiltered LEFT JOIN also keeps zeros. I did not run that variant.
 
@@ -433,7 +433,7 @@ asserts passed (compared in emp_id order)
 ```
 
 **Edge cases:**
-- **Top person:** `manager_id` is NULL, so the INNER JOIN has no partner. That is correct for this question (the CEO earns more than nobody). If you need everyone listed with the manager shown, use a LEFT JOIN (Part 2 Q22).
+- **Top person:** `manager_id` is NULL, so the INNER JOIN has no partner. That is correct for this question (the top person has no manager to be compared with). If you need everyone listed with the manager shown, use a LEFT JOIN (Q22).
 - **Manager who left (dangling manager_id):** also dropped by the INNER JOIN.
 - **Equal salaries:** `>` excludes ties.
 - **pandas dtype:** `manager_id` became `float64` because of the NULL (my run printed it in the Code output above). The merge against the `int64` `emp_id` still matched correctly.
@@ -555,13 +555,13 @@ asserts passed (compared in product_id order)
 
 **Follow-ups:**
 - *Why not `COALESCE(s.qty, 0)` inside the SUM?* Also fine; `SUM(COALESCE(s.qty,0))` returns 0 directly. The outer COALESCE is cheaper to read.
-- *What if you also want a revenue column?* Same pattern, but aggregate sales to one row per product first if other one-to-many tables join in (Part 2 Q12).
+- *What if you also want a revenue column?* Same pattern, but aggregate sales to one row per product first if other one-to-many tables join in (Q12).
 - *What does SUM of no rows return?* NULL in SQL, which is why the COALESCE is needed.
 
 **Common mistakes:**
 - `COUNT(*)` giving 1 for unsold products.
 - `INNER JOIN` dropping the zeros.
-- Putting a sales filter in WHERE (Part 2 Q3).
+- Putting a sales filter in WHERE (Q3).
 - Leaving pandas units as `float64` and printing 8.0, or assuming `fillna` fixes the dtype.
 
 ### Q6 ⭐⭐⭐ 🟢 How do NULL join keys behave? Given employees(emp_id, name, dept_id) where some dept_id values are NULL and departments(dept_id, dept_name), explain why NULL = NULL is not true so those employees drop out of an INNER JOIN and show up with NULL dept_name in a LEFT JOIN. Then cover null-safe options (IS NOT DISTINCT FROM in PostgreSQL, <=> in MySQL, IS in SQLite; hedged dialect notes) and say what pandas merge does instead when both frames have NaN keys.
@@ -665,8 +665,8 @@ asserts passed (compared in emp_id order)
 
 **Then explain:**
 - **Why:** NULL means unknown, and an unknown can't be said to equal another unknown. The comparison is UNKNOWN and joins keep only TRUE.
-- **Null-safe operators (hedged dialect notes):** `IS NOT DISTINCT FROM` is standard SQL and works in PostgreSQL (not executed here); MySQL's equivalent is `<=>` (not executed here); SQLite's `IS` works for any two values (run here). In my run SQLite 3.45.1 also accepted `IS NOT DISTINCT FROM`, so the standard form works in SQLite too (I believe it arrived in 3.39 along with RIGHT/FULL JOIN; that version number is from memory).
-- **pandas:** `merge` matches NaN with NaN. To get SQL behaviour, drop NaN keys first, as the Code block does and asserts equal to the SQL result. The pandas user guide page I opened did not state this; I confirmed it by running.
+- **Null-safe operators (hedged dialect notes):** `IS NOT DISTINCT FROM` is standard SQL and works in PostgreSQL (not executed here); MySQL's equivalent is `<=>` (not executed here); SQLite's `IS` works for any two values (run here). In my run SQLite 3.45.1 also accepted `IS NOT DISTINCT FROM`, so the standard form works in SQLite too (SQLite added it in 3.39.0, together with RIGHT and FULL JOIN). SQL Server 2022 and later also accepts `IS NOT DISTINCT FROM` (not executed here).
+- **pandas:** `merge` matches NaN with NaN. To get SQL behaviour, drop NaN keys first, as the Code block does and asserts equal to the SQL result. The pandas `merge` reference documents that null keys are matched to each other (a warning on the 2.0 page), and my run on 3.0.5 confirms it.
 - **Practical rule:** decide what a missing key should mean. If you want "unassigned" rows grouped, say so explicitly; do not let the join decide.
 
 **Follow-ups:**
@@ -677,7 +677,7 @@ asserts passed (compared in emp_id order)
 **Common mistakes:**
 - Expecting NULL-keyed employees to join the 'Unassigned' row.
 - Assuming pandas follows SQL on NaN keys.
-- Using `WHERE d.dept_id IS NULL` to find unmatched rows when NULL keys on the left also qualify.
+- Testing the right table's join key for NULL to find unmatched rows after a null-safe join: a matched NULL-key row ('Unassigned') also passes that test.
 - Forgetting to check row counts after a merge.
 
 ### Q7 ⭐⭐⭐ 🟢 pandas merge basics for an SQL person: customers(customer_id, name) and orders(order_id, cust_id, amount) have differently named keys and both have a column called created_at. Show merge with how=, on, left_on/right_on, suffixes, indicator=True and validate='one_to_many', say what each argument guards against, and explain the default how and the _x/_y suffixes. Map each argument to the SQL clause.
@@ -703,6 +703,7 @@ Order 104 points to customer 9, who does not exist. Chitra has no orders.
 |---|---|---|
 | `how="inner"` (default) | `INNER JOIN`, or just `JOIN` | surprise loss of unmatched rows if you expected a left join |
 | `how="left"`/`"right"`/`"outer"`/`"cross"` | `LEFT`/`RIGHT`/`FULL OUTER`/`CROSS JOIN` | choose which unmatched rows survive |
+| `how="left_anti"`/`"right_anti"` (pandas 3.0+) | `NOT EXISTS` anti-join | keeping matched rows when you want only the unmatched ones |
 | `on="k"` | `USING (k)` or `ON a.k = b.k` | same-named key, one output key column |
 | `left_on`, `right_on` | `ON a.customer_id = b.cust_id` | differently named keys; both key columns stay in the output |
 | `suffixes=("_a","_b")` | column aliases `AS created_at_a` | silent `_x`/`_y` names you then misread |
@@ -783,9 +784,9 @@ asserts passed
 
 **Edge cases:**
 - **Default suffixes:** without `suffixes`, the two `created_at` columns came out as `created_at_x` (left) and `created_at_y` (right) in my run. `_x` is the left frame, `_y` the right.
-- **`left_on`/`right_on` keeps both keys:** in an outer merge `customer_id` is NaN for the orphan order and `cust_id` is NaN for Chitra (see the printed frame). With `on="customer_id"` you would get a single combined key column (Part 2 Q39).
+- **`left_on`/`right_on` keeps both keys:** in an outer merge `customer_id` is NaN for the orphan order and `cust_id` is NaN for Chitra (see the printed frame). With `on="customer_id"` you would get a single combined key column (Q39).
 - **validate on duplicates:** a duplicated customer made `validate="one_to_many"` raise `MergeError: Merge keys are not unique in left dataset; not a one-to-many merge`. Without `validate`, the same merge silently returned 5 rows instead of 3.
-- **NaN keys** match each other (Part 2 Q6).
+- **NaN keys** match each other (Q6).
 - **Float display:** `customer_id` shows as 1.0, 2.0 because the outer merge introduces NaN.
 
 **Then explain:**
@@ -795,8 +796,8 @@ asserts passed
 - **Write `validate` on every production merge:** it is the pandas analogue of a primary-key constraint on the lookup side.
 
 **Follow-ups:**
-- *What if the key columns have different dtypes?* A ValueError or silent mismatches (Part 2 Q35).
-- *join versus merge?* `DataFrame.join` is index-based and defaults to a left join (Part 2 Q23).
+- *What if the key columns have different dtypes?* A ValueError or silent mismatches (Q35).
+- *join versus merge?* `DataFrame.join` is index-based and defaults to a left join (Q23).
 - *How do I drop the extra key column?* `.drop(columns="cust_id")` after the merge.
 
 **Common mistakes:**
@@ -877,11 +878,11 @@ asserts passed (compared in customer_id order)
 ```
 
 **Edge cases:**
-- **NULL in the subquery:** harmless here for `IN` (a positive `IN` can still be TRUE for real matches) and for EXISTS. It breaks only the negated forms, `NOT IN` (Part 2 Q2).
+- **NULL in the subquery:** harmless here for `IN` (a positive `IN` can still be TRUE for real matches) and for EXISTS. It breaks only the negated forms, `NOT IN` (Q2).
 - **Safest form:** EXISTS. It stays correct whether the subquery column holds NULLs or not, and the negated form (`NOT EXISTS`) is just as safe, so one habit covers both semi and anti joins.
-- **Duplicates in the right table:** EXISTS and IN ignore them; JOIN multiplies them, so aggregates over the joined rows are inflated (Part 2 Q12).
+- **Duplicates in the right table:** EXISTS and IN ignore them; JOIN multiplies them, so aggregates over the joined rows are inflated (Q12).
 - **pandas dtype:** the orders key was `float64` because of the NULL; `isin` still matched the integer customer ids correctly in my run.
-- **Customers with duplicate ids in the left table** would be returned twice by every form, since the duplication is on the left.
+- **Duplicate customer rows in the left table:** EXISTS, IN and `isin` return each copy, because the duplication is on the left; JOIN + DISTINCT collapses identical copies, and a plain JOIN multiplies them by the number of orders.
 
 **Then explain:**
 - **Semi-join:** return left rows that have a match, without returning right columns and without multiplying rows.
@@ -892,7 +893,7 @@ asserts passed (compared in customer_id order)
 **Follow-ups:**
 - *Which is faster, IN or EXISTS?* Depends on the engine and version; modern optimisers often treat them the same (not executed here).
 - *Need columns from the orders table?* Then a JOIN is the right tool, and you must decide how to handle several orders per customer.
-- *The opposite?* Anti-join (Part 2 Q2).
+- *The opposite?* Anti-join (Q2).
 
 **Common mistakes:**
 - Using a plain JOIN and getting duplicates, then "fixing" with `SELECT DISTINCT *`.
@@ -1002,7 +1003,7 @@ asserts passed
 **Edge cases:**
 - **Exact duplicates vs conflicting duplicates:** `DISTINCT` fixes the first kind (same price twice). If product 2 had two different prices, `DISTINCT` keeps both rows, as my run shows (2 rows for product 2). Then you need a rule (latest load, MAX, a date column) or a data fix.
 - **Duplicate keys with no matching items:** harmless to this join, but they will bite later.
-- **NULL keys** in the lookup do not join but are not flagged by `HAVING COUNT(*) > 1` as a join problem; check `COUNT(*) - COUNT(product_id)` as well (I did not run that check).
+- **NULL keys** in the lookup never join. `HAVING COUNT(*) > 1` shows them only when there are two or more (as one NULL group), so count them with `COUNT(*) - COUNT(product_id)` as well (I did not run that check).
 - **Fix at the source:** a `PRIMARY KEY` or `UNIQUE` constraint rejects the second row (my run: `IntegrityError: UNIQUE constraint failed: products_clean.product_id`). Cloud warehouses often do not enforce primary keys (hedged, not executed here), so add a test or an assertion in the load job.
 
 **Then explain:**
@@ -1117,7 +1118,7 @@ asserts passed (all compared after sorting rows)
 **Follow-ups:**
 - *Does UNION ALL guarantee order?* No; add ORDER BY.
 - *What if the column order differs between the two tables?* Name the columns in each SELECT so position matches.
-- *Join or union for comparing channels?* A FULL JOIN on order_id (Part 2 Q16).
+- *Join or union for comparing channels?* A FULL JOIN on order_id (Q16).
 
 **Common mistakes:**
 - Using `UNION` "to be safe" and silently dropping rows.
@@ -1214,10 +1215,10 @@ asserts passed
 
 **Edge cases:**
 - **One-to-one:** at most min(left, right) rows for INNER.
-- **Many-to-many:** the per-key product can exceed both table sizes (Part 2 Q34).
+- **Many-to-many:** the per-key product can exceed both table sizes (Q34).
 - **NULL keys:** never match, so they are missing from INNER and appear once in outer joins.
 - **Empty table:** INNER and CROSS give 0, outer joins give the preserved side.
-- **Filters in ON versus WHERE** change outer-join counts (Part 2 Q3).
+- **Filters in ON versus WHERE** change outer-join counts (Q3).
 
 **Then explain:**
 - **Cardinality:** one-to-one (each key at most once on both sides), one-to-many (the key is unique on one side only; the many side drives the row count), many-to-many (neither side unique; rows multiply per key).
@@ -1226,9 +1227,9 @@ asserts passed
 - **pandas check:** `is_unique`, `nunique()` versus `len`, `validate=`, and `len(result)` compared with the expected number.
 
 **Follow-ups:**
-- *Why is the CROSS JOIN count useful?* It is the upper bound of any join, a sanity limit.
+- *Why is the CROSS JOIN count useful?* It is the upper bound of an inner join on the same two tables, a sanity limit (an outer join can exceed it when the other side is empty).
 - *What if the join is on a non-unique key on both sides?* Multiply per key, then sum.
-- *How do I guard this in production?* Row-count assertions and constraints (Part 2 Q40).
+- *How do I guard this in production?* Row-count assertions and constraints (Q40).
 
 **Common mistakes:**
 - Assuming a LEFT JOIN returns exactly the left row count.
@@ -1329,7 +1330,7 @@ asserts passed
 - **Detect it:** compare `COUNT(*)` before and after the join, and compare the total to the same sum from the source table (570 versus 350 here).
 
 **Follow-ups:**
-- *What if I need revenue per product and per order?* Different grains, different queries (Part 2 Q13, two child tables).
+- *What if I need revenue per product and per order?* Different grains, different queries (Q13, two child tables).
 - *Is there a safe DISTINCT form?* Only over a pair like `(order_id, order_total)` in a derived table, and aggregating that; it is clearer to sum from `orders`.
 - *Does a window function fix it?* It can (Part 4); the grain rule is the same.
 
@@ -1519,7 +1520,7 @@ asserts passed: SQL == pandas; totals tie to the child tables (120 and 3 tickets
 - Scalar subqueries in the SELECT list also work, but I have not run that form here.
 
 **Follow-ups:**
-- *Why is this called a chasm trap?* It is the data-modelling name for two one-to-many branches hanging off one parent (the BI-tool write-ups also call the single-branch version a fan trap).
+- *Why is this called a chasm trap?* It is the BI data-modelling name for two one-to-many branches hanging off one parent. The related name, fan trap, is a chain of one-to-many joins in which a measure higher up gets repeated (the Q12 situation).
 - *Can I fix it with SUM(DISTINCT order_id)-style tricks?* Not safely: you can only distinct a value, and amounts repeat. Aggregate first.
 - *What if I need the order and ticket detail rows?* Then they do not belong in one result; return two result sets, or accept the multiplication knowingly and never sum across it.
 
@@ -1530,7 +1531,7 @@ asserts passed: SQL == pandas; totals tie to the child tables (120 and 3 tickets
 - Not checking the result against each child table's own total.
 - In pandas, two merges in a row with no `validate=` and no row-count check.
 
-### Q14 ⭐⭐⭐ 🟡 Students and Examinations style grid: students(student_id, name), subjects(subject_name) and exams(student_id, subject_name), one row per exam attended. Report, for every student and every subject, how many times the student attended the exam, including 0. Explain why a CROSS JOIN of students and subjects comes first and a LEFT JOIN to exams second, and give the pandas version (how='cross', then merge and fillna).
+### Q14 ⭐⭐ 🟡 Students and Examinations style grid: students(student_id, name), subjects(subject_name) and exams(student_id, subject_name), one row per exam attended. Report, for every student and every subject, how many times the student attended the exam, including 0. Explain why a CROSS JOIN of students and subjects comes first and a LEFT JOIN to exams second, and give the pandas version (how='cross', then merge and fillna).
 **Asked at:** public LeetCode-style problem bank (SQL 50 join problems, known only from repo snippets), not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** Build the full grid first with a CROSS JOIN of students and subjects (every student-subject pair, even if never examined), then LEFT JOIN the exams onto the grid and COUNT a column from the exams side, so pairs with no exams show 0.
 
@@ -1697,7 +1698,7 @@ asserts passed: SQL == pandas; counts sum to 11 exam rows
 - Forgetting to cast back to integer after `fillna` in pandas.
 - Counting rows from `exams` per student without grouping by subject.
 
-### Q15 ⭐⭐⭐ 🟡 Self join for pairs: employees(emp_id, name, dept_id). List all pairs of colleagues in the same department, each pair once and never an employee with themselves. Explain why a.emp_id < b.emp_id (not <>) removes mirror pairs, how many pairs n employees produce, and how to do the same in pandas (merge on dept_id then filter, and itertools.combinations as an alternative).
+### Q15 ⭐⭐ 🟡 Self join for pairs: employees(emp_id, name, dept_id). List all pairs of colleagues in the same department, each pair once and never an employee with themselves. Explain why a.emp_id < b.emp_id (not <>) removes mirror pairs, how many pairs n employees produce, and how to do the same in pandas (merge on dept_id then filter, and itertools.combinations as an alternative).
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Self-join employees to itself on the same dept_id with `a.emp_id < b.emp_id`: it drops the self pairs and keeps exactly one of the two mirror pairs; n employees in a department make n(n-1)/2 pairs.
 
@@ -1834,7 +1835,7 @@ asserts passed: SQL == pandas merge+filter == itertools.combinations
 - Forgetting the dept condition, which makes a cross join of the whole table.
 - Assuming pandas treats NaN keys like SQL treats NULLs.
 
-### Q16 ⭐⭐⭐ 🟡 Find unmatched rows on both sides: payments(payment_id, order_id, amount) and orders(order_id, amount). List payments with no order, orders with no payment, and matched rows, in one result with a status column. Use FULL OUTER JOIN (SQLite 3.39+ runs it; hedge MySQL), and pandas merge how='outer' with indicator=True. Explain why the coalesced key is needed in the output.
+### Q16 ⭐⭐ 🟡 Find unmatched rows on both sides: payments(payment_id, order_id, amount) and orders(order_id, amount). List payments with no order, orders with no payment, and matched rows, in one result with a status column. Use FULL OUTER JOIN (SQLite 3.39+ runs it; hedge MySQL), and pandas merge how='outer' with indicator=True. Explain why the coalesced key is needed in the output.
 **Asked at:** StrataScratch join problem list (bank items labelled with company names by the guide, not candidate reports); product-company data scientist screens
 **Say this first (1 line):** FULL OUTER JOIN payments to orders on order_id, take the key with `COALESCE(o.order_id, p.order_id)`, and label each row from which side is NULL (matched, payment without order, order without payment); in pandas it is `merge(how="outer", indicator=True)`.
 
@@ -1857,7 +1858,7 @@ FROM payments p
 FULL OUTER JOIN orders o ON o.order_id = p.order_id
 ORDER BY status, order_id, payment_id
 ```
-Dialect notes, **not executed here**: PostgreSQL, SQL Server, Oracle, Snowflake and BigQuery support `FULL OUTER JOIN`; MySQL has no `FULL OUTER JOIN` (the MySQL 8.4 JOIN page I read lists only LEFT and RIGHT), so there you emulate it with a LEFT JOIN plus the unmatched right rows (Q32). That SQLite added RIGHT and FULL JOIN in version 3.39 is from memory; I could only run on 3.45.1, where both work (my run printed a RIGHT JOIN result too).
+Dialect notes, **not executed here**: PostgreSQL, SQL Server, Oracle, Snowflake and BigQuery support `FULL OUTER JOIN`; MySQL has no `FULL OUTER JOIN` (its JOIN syntax lists only LEFT and RIGHT), so there you emulate it with a LEFT JOIN plus the unmatched right rows (Q32). SQLite added RIGHT and FULL JOIN in version 3.39.0; I ran on 3.45.1, where both work (my run printed a RIGHT JOIN result too).
 
 **pandas answer:** the indicator column says which side each row came from.
 ```py
@@ -1996,7 +1997,7 @@ asserts passed: SQL FULL JOIN == pandas outer merge
 - Putting a filter on one side in WHERE, which turns the FULL JOIN into a narrower join (Q3).
 - Reading `left_only` as "orders only" in pandas without checking which frame is on the left.
 
-### Q17 ⭐⭐⭐ 🟡 Multiple joins and join order: orders(order_id, customer_id, product_id), customers(customer_id, name, city), products(product_id, name, category_id) and categories(category_id, category_name). Write the four-table join for order, customer name and category. Does join order change the result for INNER joins? For LEFT joins? Show how an INNER JOIN placed after a LEFT JOIN on a nullable path drops rows, and what the optimiser does about join order (concept only).
+### Q17 ⭐⭐ 🟡 Multiple joins and join order: orders(order_id, customer_id, product_id), customers(customer_id, name, city), products(product_id, name, category_id) and categories(category_id, category_name). Write the four-table join for order, customer name and category. Does join order change the result for INNER joins? For LEFT joins? Show how an INNER JOIN placed after a LEFT JOIN on a nullable path drops rows, and what the optimiser does about join order (concept only).
 **Asked at:** DataCamp and InterviewBit SQL joins interview guides, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** Start from orders and LEFT JOIN customers, products and categories in a chain; INNER joins can be listed in any order and give the same rows, but an INNER JOIN placed after a LEFT JOIN on a nullable path silently deletes the rows the LEFT JOIN kept.
 
@@ -2214,14 +2215,14 @@ asserts passed: SQL == pandas; INNER join order does not change the result
 - In pandas the NULL foreign keys make `customer_id` and `category_id` `float64` after `read_sql`, and merging them with `int64` keys worked in my run.
 
 **Then explain:**
-- **INNER joins:** associative and commutative, so the order you write them in does not change the result. I proved it by listing the tables in another order (same 2 rows), and the optimiser is free to pick its own order for cost reasons.
+- **INNER joins:** associative and commutative, so the order you write them in does not change the result. I showed it by listing the tables in another order (same 2 rows), and the optimiser is free to pick its own order for cost reasons.
 - **LEFT joins:** not freely reorderable. `A LEFT JOIN B` is not the same as `B LEFT JOIN A`, and moving an inner join across an outer join can change the rows (the 3-row versus 5-row result above is the same tables joined in a different nesting).
 - **Rule:** once a LEFT JOIN has been used on a path, keep every later join on that path LEFT, or you lose the rows it was there to keep. A WHERE condition on the right-hand table has the same effect (Q3).
 - **Optimiser (concept only, not executed here):** for INNER joins it can reorder tables by estimated cost; for outer joins it reorders only when the result is provably identical. Plans are Part 11.
 
 **Follow-ups:**
 - *When do you want INNER after LEFT?* When you really want to filter to orders with a category; then say so in a WHERE or use INNER for that reason.
-- *Does the written order matter for speed?* Usually not for INNER joins; engines differ (hedged), and SQLite documents some cases where CROSS JOIN fixes the order (from memory).
+- *Does the written order matter for speed?* Usually not for INNER joins; engines differ (hedged). SQLite is one exception to know: its planner documentation says it will not reorder the two tables of a `CROSS JOIN`, which is used to force a loop order.
 - *Several dimensions off one fact table?* A star join: LEFT JOIN each dimension to the fact table.
 
 **Common mistakes:**
@@ -2230,7 +2231,7 @@ asserts passed: SQL == pandas; INNER join order does not change the result
 - Using `SELECT *` over four tables with repeated column names.
 - Not comparing the row count with `COUNT(*)` from `orders`.
 
-### Q18 ⭐⭐⭐ 🟡 Join to an aggregated derived table: orders(order_id, customer_id, amount) and customers(customer_id, name, city). Return customers whose total spend is above the average total spend of customers in their own city. Build the per-customer totals as a derived table in FROM, join it to a per-city average derived table, and explain the grain of each side. Give pandas groupby, transform or merge. (No window functions or CTEs.)
+### Q18 ⭐⭐ 🟡 Join to an aggregated derived table: orders(order_id, customer_id, amount) and customers(customer_id, name, city). Return customers whose total spend is above the average total spend of customers in their own city. Build the per-customer totals as a derived table in FROM, join it to a per-city average derived table, and explain the grain of each side. Give pandas groupby, transform or merge. (No window functions or CTEs.)
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Build a per-customer totals derived table, build a per-city average of those totals from it as a second derived table, join the two on city, and keep customers whose total is strictly above their city's average; the averages must be over customers, not over order rows.
 
@@ -2395,7 +2396,7 @@ asserts passed: SQL == pandas merge == pandas transform
 
 **Follow-ups:**
 - *What if the comparison should exclude the customer's own spend?* The average of the other customers needs a different computation (sum minus own, divided by count minus one).
-- *Median instead of average?* Not a plain aggregate in SQLite; Part 3 onward.
+- *Median instead of average?* A default SQLite 3.45 build has no `median()`; see Part 3 Q37 (no window functions) and Part 4 Q38 (per group with `ROW_NUMBER`). SQLite 3.51 and later can include `median()` if compiled with the percentile option.
 - *Why not a correlated subquery?* It works but recomputes the city average per row (not run here).
 
 **Common mistakes:**
@@ -2542,7 +2543,7 @@ asserts passed: SQL == pandas
 - Counting revenue after a fan-out join without checking the total.
 - Dropping store 3 sales silently through an INNER JOIN.
 
-### Q20 ⭐⭐ 🟢 USING versus ON: employees(emp_id, name, dept_id) and departments(dept_id, dept_name). Show both forms, what SELECT * returns for each (one dept_id column versus two), how USING behaves in outer joins and with qualified column names (hedge by engine: PostgreSQL, MySQL and SQLite differ in details), when ON is required (different column names, extra conditions), and the pandas parallels (on versus left_on/right_on).
+### Q20 ⭐ 🟢 USING versus ON: employees(emp_id, name, dept_id) and departments(dept_id, dept_name). Show both forms, what SELECT * returns for each (one dept_id column versus two), how USING behaves in outer joins and with qualified column names (hedge by engine: PostgreSQL, MySQL and SQLite differ in details), when ON is required (different column names, extra conditions), and the pandas parallels (on versus left_on/right_on).
 **Asked at:** DataCamp and InterviewBit SQL joins interview guides, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** `USING (dept_id)` is shorthand for an equality join on a column that has the same name in both tables and returns that column once; `ON` is the general form that works with any condition, different names and extra predicates, and `SELECT *` returns the key twice.
 
@@ -2681,7 +2682,7 @@ asserts passed: SQL LEFT JOIN USING == pandas merge on=; on= == left_on/right_on
 ```
 
 **Edge cases:**
-- Qualified names: in my SQLite run `e.dept_id` and `d.dept_id` were both accepted after `USING`, and the unqualified `dept_id` worked too. This is engine specific: from memory PostgreSQL and MySQL accept the unqualified name, and some engines (older Oracle) reject a qualified name for a USING column; not executed here, check the manual.
+- Qualified names: in my SQLite run `e.dept_id` and `d.dept_id` were both accepted after `USING`, and the unqualified `dept_id` worked too. This is engine specific: from memory PostgreSQL and MySQL accept the unqualified name, and Oracle rejects a qualified name for a USING column (error ORA-25154); not executed here, check the manual.
 - Column order of `SELECT *`: SQLite kept `dept_id` in the left table's position (emp_id, name, dept_id, dept_name). The SQL standard and, I recall, the MySQL and PostgreSQL documentation put the join columns first; not executed here, so do not rely on the order, name your columns.
 - Different column names (`departments.id`), extra conditions (`AND d.active = 1`), non-equality joins and expressions need `ON`.
 - NULL keys do not match in either form (Dev stays unmatched).
@@ -2690,7 +2691,7 @@ asserts passed: SQL LEFT JOIN USING == pandas merge on=; on= == left_on/right_on
 **Then explain:**
 - **One column versus two:** `SELECT *` with USING returns the join column once; with ON it returns both copies. After an outer join the single USING column holds the key from whichever side has it, which is the coalesced key from Q16 for free (seen in my FULL JOIN USING output).
 - **When ON is required:** different names, more than an equality, or a condition that is not just equality of same-named columns.
-- **Risk of USING:** it depends on names, so renaming a column or adding a second same-named column changes behaviour less than NATURAL JOIN (Q21) but still ties the query to naming conventions.
+- **Risk of USING:** it depends on names, so renaming a key column breaks the query with an error. Adding another same-named column does not silently change the join, unlike NATURAL JOIN (Q21).
 - **pandas parallels:** `on="dept_id"` is USING (one key column in the result); `left_on`/`right_on` with different names is ON and keeps both key columns (`dept_id` and `id` in my run). With the same name in `left_on` and `right_on` the result equals `on=` (my assert).
 - **Outer merge in pandas:** `on=` with `how="outer"` gives one key column holding the keys of both sides, like USING.
 
@@ -2705,7 +2706,7 @@ asserts passed: SQL LEFT JOIN USING == pandas merge on=; on= == left_on/right_on
 - Using USING when the key names differ or when extra conditions are needed.
 - Expecting `merge(on=...)` to keep two key columns.
 
-### Q21 ⭐⭐ 🟢 NATURAL JOIN and why many teams ban it: employees(emp_id, name, dept_id, updated_at) and departments(dept_id, dept_name, updated_at). Explain what NATURAL JOIN joins on, how an extra common column (updated_at) silently changes the result to zero rows, and what happens after a schema change adds a column. Contrast with explicit ON.
+### Q21 ⭐ 🟢 NATURAL JOIN and why many teams ban it: employees(emp_id, name, dept_id, updated_at) and departments(dept_id, dept_name, updated_at). Explain what NATURAL JOIN joins on, how an extra common column (updated_at) silently changes the result to zero rows, and what happens after a schema change adds a column. Contrast with explicit ON.
 **Asked at:** DataCamp and InterviewBit SQL joins interview guides, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** NATURAL JOIN joins on every column name the two tables share, with no say from you, so an extra shared column like `updated_at` becomes part of the key and the result quietly shrinks (often to zero rows), and a later schema change can change it again; write an explicit ON.
 
@@ -3159,7 +3160,7 @@ asserts passed: join == LEFT JOIN, merge == INNER JOIN, concat(axis=1) == FULL J
 
 **Edge cases:**
 - Duplicate labels on the right (customer 2 twice): `join` repeats the left row, one output row per match (3 -> 4 rows, like a SQL one-to-many join). `concat(axis=1)` with a different duplicated index raised `InvalidIndexError: Reindexing only valid with uniquely valued Index objects`. Concat of two frames that share exactly the same index does not need reindexing, and ran without error (4 rows in my run).
-- Overlapping column names: `join` and `merge` need a suffix rule, and concat keeps both columns with the same name; I did not run this case.
+- Overlapping column names: `merge` adds `_x`/`_y`, but `join` raises `ValueError` unless you pass `lsuffix`/`rsuffix` (both checked on pandas 3.0.5); `concat(axis=1)` keeps both columns under the same name.
 - A RangeIndex 0..n on both frames: `concat(axis=1)` and `join` align by position label, which looks fine until a filter changes one of them.
 - After `reset_index()`, the key is an ordinary column and `merge(on="customer_id", how="left")` gives the same result as the join (my assert).
 
@@ -3167,7 +3168,7 @@ asserts passed: join == LEFT JOIN, merge == INNER JOIN, concat(axis=1) == FULL J
 - **Alignment:** `join`, `merge` with `left_index`/`right_index`, and `concat(axis=1)` all line rows up by index label. Plain `merge(on=column)` ignores the index entirely.
 - **Defaults:** `DataFrame.join` is `how="left"`; `pd.merge` is `how="inner"`; `concat` is `join="outer"`. All three accept an explicit setting (concat takes `join="inner"` or `"outer"`, and has no left or right).
 - **Duplicates:** join and merge do the SQL thing (all matching combinations); concat refuses when it must reindex a duplicated index.
-- **When to reset_index first:** when the key is an index on one frame but a column on the other, when the index has duplicates or is just a meaningless row number, when you need a key column in the output, or when you want `indicator=True` and `validate=` on a merge with named keys.
+- **When to reset_index first:** `merge` already accepts an index level name in `on=`, `left_on=` or `right_on=`, so it is not required for the merge itself. Reset when you want the key as an ordinary column in the result, when the index is only a row number with no meaning, or when duplicate labels would break `concat(axis=1)`.
 - **Which to use:** `merge` when you want SQL join semantics and named keys, `join` for quick index lookups, `concat(axis=1)` to place frames with the same index side by side.
 
 **Follow-ups:**
@@ -3179,11 +3180,11 @@ asserts passed: join == LEFT JOIN, merge == INNER JOIN, concat(axis=1) == FULL J
 - Expecting `join` to be an inner join, or `merge` to be a left join.
 - Using `concat(axis=1)` with a duplicated index and being surprised by the error.
 - Concatenating side by side two frames whose indexes are unrelated row numbers.
-- Forgetting that the key is in the index and writing `merge(on="customer_id")`, which fails with a KeyError (not run here).
+- Believing `merge(on="customer_id")` fails when `customer_id` is the index name: pandas accepts index level names there (checked on 3.0.5).
 
 ### Q24 ⭐⭐ 🟢 Anti-join and semi-join in pandas: customers(customer_id, name) and orders(order_id, customer_id). Write customers with no orders and customers with at least one order using (a) merge(how='left', indicator=True) with a _merge filter, (b) ~isin and isin, and (c) merge on drop_duplicates keys. Explain which is fastest conceptually, what happens with NaN in isin, and the SQL NOT IN NULL trap that does not exist in isin.
 **Asked at:** pandas user guide (merge, join, concatenate) and Comparison with SQL, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
-**Say this first (1 line):** In pandas, "no orders" is `~customers.customer_id.isin(orders.customer_id)` and "has orders" is `isin`; the merge forms (`indicator=True` then filter `_merge`, or an inner merge on deduplicated keys) give the same rows, and unlike SQL `NOT IN`, a NaN in the orders keys does not wipe out the result.
+**Say this first (1 line):** In pandas, "no orders" is `~customers.customer_id.isin(orders.customer_id)` and "has orders" is `isin`; the merge forms (`indicator=True` then filter `_merge`, an inner merge on deduplicated keys, or `how="left_anti"` in pandas 3.0+) give the same rows, and unlike SQL `NOT IN`, a NaN in the orders keys does not wipe out the result.
 
 **Schema and sample data:**
 ```sql
@@ -3204,7 +3205,7 @@ SELECT c.customer_id, c.name FROM customers c
 WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)
 ORDER BY c.customer_id
 ```
-Anti-join is `NOT EXISTS`, semi-join is `EXISTS`. The `NOT IN` version is also in the Code block, only to show that it returns zero rows here (Part 1 Q13 and Part 2 Q2 cover that trap).
+Anti-join is `NOT EXISTS`, semi-join is `EXISTS`. The `NOT IN` version is also in the Code block, only to show that it returns zero rows here (Q2 and Part 1 Q13 cover that trap).
 
 **pandas answer:** (same text as in the Code block)
 ```py
@@ -3224,7 +3225,11 @@ semi_b = customers[customers["customer_id"].isin(orders["customer_id"])]
 keys = orders[["customer_id"]].drop_duplicates()
 semi_c = customers.merge(keys, on="customer_id", how="inner")
 ```
-In (a) and (c) the orders side is reduced to its distinct key first, so the merge cannot repeat a customer. `validate="one_to_one"` makes pandas check that for me.
+```py
+# (d) direct anti-join, pandas 3.0 or later
+anti_d = customers.merge(keys, on="customer_id", how="left_anti")
+```
+In (a), (c) and (d) the orders side is reduced to its distinct key first, so the merge cannot repeat a customer. `validate="one_to_one"` in (a) makes pandas check that for me.
 
 **Example:** Customers are 1 Asha, 2 Ben, 3 Chitra, 4 Dev. Orders belong to 1, 1, 2 and a guest (NULL). Distinct order keys: {1, 2, NaN}. Left-merge with indicator: Asha and Ben are `both`, Chitra and Dev are `left_only`. So anti-join = Chitra, Dev and semi-join = Asha, Ben. Without the `drop_duplicates`, Asha would appear twice (two orders), exactly like a plain SQL JOIN.
 
@@ -3285,11 +3290,15 @@ semi_b = customers[customers["customer_id"].isin(orders["customer_id"])]
 keys = orders[["customer_id"]].drop_duplicates()
 semi_c = customers.merge(keys, on="customer_id", how="inner")
 # end
+# pd:d
+anti_d = customers.merge(keys, on="customer_id", how="left_anti")   # pandas 3.0 or later
+# end
 print("\n(a) merge indicator counts:", m["_merge"].value_counts().to_dict())
 print("(a) anti:", rows(anti_a), "| semi:", rows(semi_a))
 print("(b) anti:", rows(anti_b), "| semi:", rows(semi_b))
 print("(c) semi:", rows(semi_c))
-assert rows(anti_a) == rows(anti_b) == sql_anti
+print("(d) anti, how='left_anti':", rows(anti_d))
+assert rows(anti_a) == rows(anti_b) == rows(anti_d) == sql_anti
 assert rows(semi_a) == rows(semi_b) == rows(semi_c) == sql_semi
 assert len(m) == len(customers)   # validate='one_to_one' + dedup kept the grain at one row per customer
 
@@ -3310,6 +3319,7 @@ print("~isin after orders keys .dropna() keeps:",
       cust_nan[~cust_nan["customer_id"].isin(orders["customer_id"].dropna())]["name"].tolist())
 print("merge also matches NaN to NaN:",
       cust_nan.merge(orders[["customer_id"]].drop_duplicates(), on="customer_id", how="left", indicator=True)[["name", "_merge"]].values.tolist())
+print("how='left_anti' with NaN on both sides keeps:", cust_nan.merge(keys, on="customer_id", how="left_anti")["name"].tolist())
 
 # dtype note: int64 keys against float64 keys (NaN made orders float) merge fine; int against str raises
 try:
@@ -3331,6 +3341,7 @@ orders.customer_id dtype: float64 | customers.customer_id dtype: int64
 (a) anti: [(3, 'Chitra'), (4, 'Dev')] | semi: [(1, 'Asha'), (2, 'Ben')]
 (b) anti: [(3, 'Chitra'), (4, 'Dev')] | semi: [(1, 'Asha'), (2, 'Ben')]
 (c) semi: [(1, 'Asha'), (2, 'Ben')]
+(d) anti, how='left_anti': [(3, 'Chitra'), (4, 'Dev')]
 
 inner merge WITHOUT drop_duplicates: ['Asha', 'Asha', 'Ben'] (Asha twice, a plain JOIN fan-out)
 validate='one_to_one' on the raw orders -> MergeError | Merge keys are not unique in right dataset; not a one-to-one merge
@@ -3339,6 +3350,7 @@ isin with NaN: [True, False, True]
 ~isin where BOTH sides have NaN keeps: ['Chitra'] (NoKey is treated as having an order)
 ~isin after orders keys .dropna() keeps: ['Chitra', 'NoKey']
 merge also matches NaN to NaN: [['Asha', 'both'], ['Chitra', 'left_only'], ['NoKey', 'both']]
+how='left_anti' with NaN on both sides keeps: ['Chitra']
 
 int64 vs str key -> ValueError | You are trying to merge on int64 and str columns for key 'customer_id'. If 
 asserts passed
@@ -3356,7 +3368,8 @@ asserts passed
 - **(a) merge with indicator** is the literal LEFT JOIN ... IS NULL: `left_only` is the unmatched rows, `both` the matched ones. It is the most explicit and lets you see both groups in one pass.
 - **(b) isin** is a membership test: pandas hashes the orders keys once and probes each customer. For an existence check I would use this first; it is short and cannot change the number of rows.
 - **(c) merge on deduplicated keys** is the "JOIN plus DISTINCT" semi-join. It is useful when you want to bring columns across, but then deduplicate to the grain you need first.
-- **Which is fastest, conceptually:** all three are hash-based and linear in the sizes. `isin` should do the least work because it builds no result frame with the orders columns and no `_merge` column; the merges allocate a joined frame. I did not benchmark it here, so treat it as expected, not measured. On big data, measure.
+- **(d) `how="left_anti"`** was added in pandas 3.0 (with `right_anti`). It states the intent in one call and cannot duplicate left rows, but it treats NaN keys like any other merge does (`NoKey` is dropped in the output). On pandas 2.x use (a) or (b).
+- **Which is fastest, conceptually:** these are expected to be roughly linear in the sizes. `isin` should do the least work because it builds no result frame with the orders columns and no `_merge` column; the merges allocate a joined frame. I did not benchmark it here, so treat it as expected, not measured. On big data, measure.
 - **Choosing:** `isin` for a pure filter, merge when you need columns from the right table or want the `_merge` audit.
 - **SQL side:** the dialect-independent safe forms are `NOT EXISTS` and `EXISTS`. I only ran SQLite here, so Postgres, MySQL, BigQuery and Snowflake behaviour of `NOT IN` is from memory (not executed), though the NULL rule is standard.
 
@@ -3550,7 +3563,7 @@ asserts passed
 **Then explain:**
 - **Non-equi join:** the join condition uses `<`, `>=` or `BETWEEN` instead of `=`. Engines cannot hash it, so the work is roughly employees x grades (a nested loop, concept-level and engine dependent). Fine for a handful of bands, expensive for two big tables.
 - **Half-open ranges:** write `min <= x AND x < max`, and have each band's `max` equal the next band's `min`. No overlaps and no gaps by construction. Enforce it with a check query on the band table (Q26 shows the overlap check).
-- **pandas options:** cross merge then filter is the literal translation but builds employees x grades rows before filtering (see Q31 for the memory risk). `pd.cut` and `IntervalIndex` are lookups; they need bands that do not overlap and have no gaps. `merge_asof` is fast and also needs sorted, non-overlapping bands, and needs the manual upper-bound check.
+- **pandas options:** cross merge then filter is the literal translation but builds employees x grades rows before filtering (see Q31 for the memory risk). `pd.cut` and `IntervalIndex` are lookups; they need bands that do not overlap. A plain list of edges for `pd.cut` also assumes there are no gaps, while `IntervalIndex.get_indexer` returns -1 for a value that falls in a gap. `merge_asof` is fast and also needs sorted, non-overlapping bands, and needs the manual upper-bound check.
 - `pd.cut` with `right=False` is the half-open version; its default `right=True` gives `(a, b]`, the opposite edge, so check which edge you want.
 - I only ran SQLite here. Other engines accept the same `ON` conditions (standard SQL), not executed.
 
@@ -3784,7 +3797,7 @@ asserts passed
 - **Gap check:** it found product 2 (ends 10 Jan, 11 Jan uncovered). My first version asked "does a version start the day after?" and wrongly flagged product 3, whose successor starts early because of the overlap, so I changed it to ask whether the day is covered at all.
 - **pandas:** merge on `product_id`, build the boolean window mask, take the hits, then merge back on `order_id` so unpriced orders survive. Filtering after a `how="left"` merge would drop them.
 - `merge_asof` is the efficient form for large inputs (sorted merge, no full product per key), but it does not know about the end date or duplicates.
-- Fix the source if you can: enforce non-overlapping versions with a constraint (PostgreSQL range types with an exclusion constraint do this; stated from memory, not executed here).
+- Fix the source if you can: enforce non-overlapping versions with a constraint. PostgreSQL can do it with an exclusion constraint on a range column, and PostgreSQL 18 added `WITHOUT OVERLAPS` for primary key and unique constraints (not executed here).
 
 **Follow-ups:**
 - *What if there are many orders and few price changes?* The join is cheap if indexed on `(product_id, valid_from)`; merge_asof is the pandas analogue.
@@ -3942,7 +3955,7 @@ asserts passed
 
 **Follow-ups:**
 - *How would you find bookings that overlap a given date range?* One table, the same logic against constants: `start < :range_end AND end > :range_start`.
-- *How do you prevent overlaps in the first place?* A constraint or exclusion rule (PostgreSQL range types, from memory, not executed) or a check in the booking transaction.
+- *How do you prevent overlaps in the first place?* A database constraint (in PostgreSQL, an exclusion constraint on a range column, or `WITHOUT OVERLAPS` on a unique or primary key from version 18; not executed here) or a check inside the booking transaction.
 - *How do you list each booking with the number of conflicts?* Use the pair query as a subquery, or union both sides of each pair and count.
 
 **Common mistakes:**
@@ -4135,7 +4148,7 @@ asserts passed
 ```
 
 **Edge cases:**
-- **NULL-safe comparison by dialect:** SQLite has `IS NOT` (ran above) and `IS`. PostgreSQL has `IS DISTINCT FROM` and MySQL `NOT (a <=> b)`; I did not run either. A portable form is `(a <> b OR (a IS NULL AND b IS NOT NULL) OR (a IS NOT NULL AND b IS NULL))`, which I did not run here but follows from the standard rules.
+- **NULL-safe comparison by dialect:** SQLite has `IS NOT` (ran above) and `IS`. PostgreSQL and SQL Server 2022 or later have `IS DISTINCT FROM`, and MySQL has `NOT (a <=> b)`; I did not run them. A portable form is `(a <> b OR (a IS NULL AND b IS NOT NULL) OR (a IS NOT NULL AND b IS NULL))`, which I did not run here but follows from the standard rules.
 - **Naive `<>`:** it found only products 2 and 3. Products 4 and 5 were missed. It would also miss a status that changes to or from NULL.
 - **Duplicate keys in a snapshot** multiply rows; in pandas `validate="one_to_one"` raises `MergeError` (I only used it on clean data). Check uniqueness first.
 - **Float price in pandas:** the NULL made the column `float64`; ids with NaN on both sides are equal for `differs`, because I treat two NaN as the same.
@@ -4306,14 +4319,14 @@ asserts passed
 **Edge cases:**
 - **Set operators and NULL:** `INTERSECT` and `EXCEPT` treat NULLs as equal ("not distinct"), so NULL appeared in the intersection and disappeared from the 2024-only result. Joins and `EXISTS` use `=`, where NULL never matches.
 - **A surprise worth remembering:** `NOT EXISTS` for "2024 only" returned `[None, 1]`, `EXCEPT` returned `[1]`. The difference is only the NULL row. Using `IS` (SQLite null-safe equality) in the subquery gave `[1]` again.
-- **Duplicates:** set operators return distinct rows; a join repeats a row once per match (3 rows for 2 customers). `DISTINCT` fixes that but hides real duplicate rows; if you need multiplicity, you want `INTERSECT ALL` or `EXCEPT ALL`, which SQLite 3.45 rejected (`near "ALL": syntax error`). They exist in PostgreSQL (from memory, not executed).
+- **Duplicates:** set operators return distinct rows; a join repeats a row once per match (3 rows for 2 customers). `DISTINCT` fixes that but hides real duplicate rows; if you need multiplicity, you want `INTERSECT ALL` or `EXCEPT ALL`, which SQLite 3.45 rejected (`near "ALL": syntax error`). PostgreSQL, MySQL 8.0.31 or later and Oracle 21c or later have them (not executed).
 - **Column count and types** must match across the two SELECTs.
 - **pandas:** `isin` and `merge` match NaN with NaN, so pandas agreed with `INTERSECT` here, not with the join. Duplicates must be removed explicitly (`drop_duplicates`).
 
 **Then explain:**
 - **Set operators compare whole rows.** With one column it is the key; with several columns all of them must match, so for "same customer" on wider tables use a join or `EXISTS` on the key instead.
 - **Join/EXISTS forms:** `EXISTS` is the semi-join (in both years) and `NOT EXISTS` the anti-join (only one year). They keep the left table's columns and its duplicates, and they let you select other columns, which set operators cannot.
-- **Dialects (hedged, not executed here):** Oracle calls `EXCEPT` `MINUS` (newer Oracle versions also accept `EXCEPT`, I believe, check the manual). PostgreSQL, SQL Server, BigQuery and Snowflake have `INTERSECT` and `EXCEPT` (BigQuery requires `DISTINCT` explicitly, from memory). MySQL added `INTERSECT` and `EXCEPT` only in 8.0.31, so older versions need joins or `EXISTS`. Check the version you run.
+- **Dialects (hedged, not executed here):** Oracle traditionally calls `EXCEPT` `MINUS`; from 21c it also accepts `EXCEPT`. PostgreSQL, SQL Server, BigQuery and Snowflake have `INTERSECT` and `EXCEPT` (BigQuery requires `DISTINCT` explicitly, from memory). MySQL added `INTERSECT` and `EXCEPT` in 8.0.31, so older versions need joins or `EXISTS`. Check the version you run.
 - **pandas:** the three results above come from `isin` (a filter on one column) or an outer merge of the de-duplicated keys with `indicator=True` (`both`, `left_only`, `right_only`), which gives all three groups in one pass. `validate="one_to_one"` confirms the keys are unique after `drop_duplicates`.
 
 **Follow-ups:**
@@ -4325,7 +4338,7 @@ asserts passed
 - Assuming `INTERSECT` and an inner join return the same thing when NULLs or duplicates are present.
 - Expecting `EXCEPT` to preserve duplicates.
 - Mismatched column counts or order between the two SELECTs.
-- Using `EXCEPT` on MySQL older than 8.0.31 (hedged) or `MINUS` on an engine that does not have it.
+- Using `EXCEPT` on MySQL older than 8.0.31 or `MINUS` on an engine that does not have it.
 
 ### Q30 ⭐⭐ 🟡 Generate a complete grid with a CROSS JOIN: stores(store_id, store_name), calendar(day) and sales(store_id, sale_date, amount), where days with no sales have no rows. Produce one row per store per day with 0 for no sales. Explain the CROSS JOIN then LEFT JOIN pattern, why aggregating after the left join is correct, and how to fill dates without a calendar table (hedge: recursive CTE or GENERATE_SERIES is another part). Give pandas how='cross' or MultiIndex.from_product with reindex.
 **Asked at:** public LeetCode-style problem bank (SQL 50 join problems, known only from repo snippets), not a candidate report; analyst and data scientist screens
@@ -4478,7 +4491,7 @@ asserts passed
 **Then explain:**
 - **Why CROSS JOIN first:** a LEFT JOIN can only keep rows that exist on its left side. You need a row for every (store, day) before sales are attached, and a cross join produces exactly that.
 - **Cost:** the grid has stores x days rows, so a thousand stores and a year of days is 365,000 rows; fine, but compute it before you run it (Q31).
-- **No calendar table:** generate days (recursive CTE, or `GENERATE_SERIES` in PostgreSQL, hedged and not executed here), or keep a permanent calendar table; a calendar table also carries week, month and holiday columns.
+- **No calendar table:** generate days (recursive CTE, or `GENERATE_SERIES` in PostgreSQL and SQL Server 2022 or later, not executed here), or keep a permanent calendar table; a calendar table also carries week, month and holiday columns.
 - **pandas:** `how="cross"` is the same product. `MultiIndex.from_product` plus `reindex` builds the same grid without a merge and fills missing combinations in one step.
 
 **Follow-ups:**
@@ -4613,7 +4626,7 @@ asserts passed
 **Edge cases:**
 - **How to detect it:** compare the row count with what you expect for the grain (5 orders, 20 rows), compare `COUNT(*)` with `COUNT(DISTINCT order_id)`, and sanity check a total against the single table (`SELECT SUM(amount) FROM orders` = 450).
 - **Comma joins invite it:** with `FROM a, b, c WHERE ...`, a missing predicate is not a syntax error, and the conditions are far from the tables. In `JOIN ... ON` every join has its own condition next to it. (Modern engines treat both the same; this is a readability and safety argument, not a speed one.)
-- **A forgotten `ON` in SQLite** was accepted and produced a cross join (printed in the output). Some other engines raise a syntax error for `JOIN` without `ON`; not executed here, so check yours.
+- **A forgotten `ON` in SQLite** was accepted and produced a cross join (printed in the output). PostgreSQL requires `ON` or `USING` after a plain `JOIN`, while MySQL treats `JOIN` without `ON` as a cross join (its manual calls `JOIN`, `CROSS JOIN` and `INNER JOIN` syntactic equivalents). Not executed here.
 - **A condition that does not reduce rows** is also a quiet cartesian: `ON 1 = 1`, or a condition that is true for every pair.
 - **Intentional cross joins** exist: a grid of every store and every day (Q30), every pair of values in a test matrix, or attaching a one-row parameter table to every row. Write them with `CROSS JOIN` so the intent is visible.
 - **Empty table:** a cross join with an empty table returns zero rows, so a forgotten condition can also make the result vanish.
@@ -4626,7 +4639,7 @@ asserts passed
 
 **Follow-ups:**
 - *How would you spot this in a query plan?* A join with no predicate, shown as a nested loop over a full scan; EXPLAIN belongs to Part 11 and is not executed here.
-- *Does `JOIN` without ON behave like CROSS JOIN everywhere?* No, not guaranteed: SQLite accepted it; check each engine's behaviour (not executed).
+- *Does `JOIN` without ON behave like CROSS JOIN everywhere?* No: SQLite and MySQL accept it as a cross join, PostgreSQL raises a syntax error (only the SQLite case was run here).
 - *How do you bring a single parameter row into every row?* `CROSS JOIN params` (one row), which is a safe cross join.
 
 **Common mistakes:**
@@ -4796,7 +4809,7 @@ asserts passed
 - A `NOT IN` anti-join with NULLs in the left key.
 - Forgetting that a FULL JOIN is not supported in the engine and getting a syntax error in production.
 
-### Q33 ⭐⭐ 🟡 Consecutive rows with a self join (join approach only, no window functions): logs(id, num) with consecutive ids. Find numbers that appear at least three times in a row (the LeetCode Consecutive Numbers idea) by joining the table to itself on id + 1 and id + 2. Say what breaks when ids have gaps, why DISTINCT is needed, and the pandas shift-free equivalent using merge with an offset key.
+### Q33 ⭐ 🟡 Consecutive rows with a self join (join approach only, no window functions): logs(id, num) with consecutive ids. Find numbers that appear at least three times in a row (the LeetCode Consecutive Numbers idea) by joining the table to itself on id + 1 and id + 2. Say what breaks when ids have gaps, why DISTINCT is needed, and the pandas shift-free equivalent using merge with an offset key.
 **Asked at:** public LeetCode-style problem bank (SQL 50 join problems, known only from repo snippets), not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** Join `logs` to itself three times, `l2.id = l1.id + 1` and `l3.id = l1.id + 2` with the same `num` on all three, and select `DISTINCT num`; it works only when ids are gap-free, and DISTINCT is needed because a run longer than three produces several overlapping triples.
 
@@ -4889,7 +4902,7 @@ asserts passed
 ```
 
 **Edge cases:**
-- **Gaps in ids:** in `logs_gap`, the rows with ids 1, 2 and 4 all hold 7 and are consecutive in the table, but `id + 2` does not exist for id 2. The query returned nothing. The join approach assumes ids are exactly `1, 2, 3, ...` (the LeetCode problem states this). If ids can have gaps, number the rows first with `ROW_NUMBER()` (Part 4) or use a window function with `LAG` (Part 5) and compare neighbours by position; not covered in this part.
+- **Gaps in ids:** in `logs_gap`, the rows with ids 1, 2 and 4 all hold 7 and are consecutive in the table, but `id + 2` does not exist for id 2. The query returned nothing. The join approach assumes ids are exactly `1, 2, 3, ...` (LeetCode's version describes an autoincrement id starting at 1, and join solutions rely on there being no gaps). If ids can have gaps, number the rows first with `ROW_NUMBER()` (Part 4) or use a window function with `LAG` (Part 5) and compare neighbours by position; not covered in this part.
 - **Why DISTINCT:** one run of four equal numbers contains two triples; a run of n has n - 2 triples. `DISTINCT` collapses them.
 - **At least three:** runs longer than three qualify, as 1 (four times) did. For exactly three, you would also need to check the neighbours on each side.
 - **Ids that are not unique** would multiply the join; the primary key rules this out. In pandas, `validate="one_to_one"` on the shifted frames asserts it.
@@ -5078,7 +5091,7 @@ asserts passed
 
 ### Q35 ⭐⭐ 🟡 Key dtype mismatch in pandas merge: customers.customer_id is int64 and orders.customer_id was read from CSV as object (strings, some with trailing spaces) or float64 (because of NaN). Explain the ValueError you get for int versus object, the silent wrong result for strings that look alike, float keys with NaN, and fix with astype('Int64'), str.strip and a post-merge unmatched check. Compare with SQL implicit casting (hedged: engine dependent).
 **Asked at:** pandas user guide (merge, join, concatenate) and Comparison with SQL, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
-**Say this first (1 line):** `merge` never casts a key for you: `int64` against `str` or `object` raises `ValueError`, but text against text, or a mixed `object` column, matches silently wrong, and a `float64` key (because of NaN) merges fine while the NaN rows can never match; so clean the key to one dtype (`str.strip`, `to_numeric`, `astype('Int64')`) and always check the unmatched rows after the merge.
+**Say this first (1 line):** `merge` never casts a key for you: `int64` against a column of strings (`str` or `object`) raises `ValueError`, but text against text, or an `object` column that mixes ints and strings, matches silently wrong, and a `float64` key (because of NaN) merges fine while the NaN rows can never match; so clean the key to one dtype (`str.strip`, `to_numeric`, `astype('Int64')`) and always check the unmatched rows after the merge.
 
 **Schema and sample data:** customers has an `int64` key. The orders CSV has a trailing space on one key (`2 `), a blank key, and an unknown customer (7).
 ```text
@@ -5109,7 +5122,7 @@ FROM orders_raw o
 LEFT JOIN customers c ON c.customer_id = CAST(NULLIF(TRIM(o.customer_id), '') AS INTEGER)
 ORDER BY o.order_id
 ```
-`NULLIF(..., '')` matters: in SQLite `CAST('' AS INTEGER)` and `CAST('x' AS INTEGER)` both give 0 (see the output), so without it a blank or junk key silently becomes key 0.
+`NULLIF(..., '')` matters: in SQLite `CAST('' AS INTEGER)` and `CAST('x' AS INTEGER)` both give 0 (see the output), so without it a blank key silently becomes key 0. `NULLIF` only covers blanks: junk such as `'x'` would still become 0, so validate the digits first (in SQLite, `TRIM(customer_id) NOT GLOB '*[^0-9]*'`).
 
 **pandas answer:** read, strip, convert, merge with `indicator=True`, then look at what did not match (same lines as in the Code block):
 ```py
@@ -5509,6 +5522,7 @@ merge_asof rows for trade 6: [11.2]
 - **The SQL idea:** a correlated subquery returns the right quote time, then an equality join on it. A window-function version also exists (Parts 4 and 5), not used here.
 - **Cost:** the correlated subquery is fast only with an index on `(ticker, quote_time)`; `merge_asof` is a sorted merge scan and is typically much faster on large frames (concept; I did not benchmark).
 - **`by`:** matches the ticker exactly, then finds the nearest time within it.
+- **Same join in ML work (point-in-time join):** to build training data, attach to each label row the latest feature value that was already available strictly before the label time (`allow_exact_matches=False`), using the time the value became available rather than the event date. Joining the newest value regardless of time leaks the future into training.
 - **`allow_exact_matches=False`:** turns `<=` into `<`, which is what you want if a quote at the same instant may have been caused by the trade.
 
 **Follow-ups:**
@@ -6057,7 +6071,7 @@ asserts passed: SQL == pandas (sorted by id)
 
 **Edge cases:**
 - **Both sides NULL:** if a row in `a` has `id = NULL`, `COALESCE` returns the other side's key (also NULL if it is unmatched), and NULL keys never match each other in a SQL join (see Q6).
-- **Sums over missing:** SQL `SUM(b.y)` for key 1 is NULL (no `b` rows). pandas `sum()` of an all-NaN group gives 0.0, which my first run showed as a mismatch against SQL; the Code block uses `sum(min_count=1)` to get NaN like SQL.
+- **Sums over missing:** SQL `SUM(b.y)` for key 1 is NULL (no `b` rows). pandas `sum()` of an all-NaN group gives 0.0, which would not match SQL; the Code block uses `sum(min_count=1)` to get NaN like SQL.
 - **pandas groupby drops NaN keys:** `groupby("id")` on the uncoalesced column dropped the NaN group (keys 4 and 5 vanished from the totals); `dropna=False` kept them as one NaN group, like SQL.
 - **dtypes:** with `left_on`/`right_on` the key columns became `float64` (NaN needs float); with `on=` the key stayed `int64`.
 - **Which column is "right"?** `a.id` is the left key and `b.key` the right key; with `on=` pandas fills both into one column.
@@ -6067,7 +6081,7 @@ asserts passed: SQL == pandas (sorted by id)
 - **SQL fixes:** `COALESCE(a.id, b.key)` in SELECT, GROUP BY and any later join; or `USING (id)` where supported.
 - **pandas:** `on="id"` (same name on both sides) returns one key column, filled from whichever side has it; `left_on`/`right_on` returns both, like SQL's raw output.
 - **Downstream GROUP BY:** group by the coalesced expression. In my run, `GROUP BY a.id` gave 4 groups (one NULL group of 2 rows summing 90) where the coalesced version gave 5.
-- **Dialect (not executed):** in SQLite `SELECT l.id, r.id` with USING in a FULL JOIN kept the sides separate (see Q43 for the run), while `SELECT id` was coalesced; other engines differ in details, so check the manual.
+- **Dialect:** in my SQLite run (Q43), `SELECT l.id, r.id` with USING in a FULL JOIN kept the sides separate, while `SELECT id` was coalesced. Other engines differ in details (not executed), so check the manual.
 
 **Follow-ups:**
 - *What does `SELECT *` return for USING versus ON?* One key column versus both (verified for SQLite in Q43).
@@ -6077,10 +6091,10 @@ asserts passed: SQL == pandas (sorted by id)
 **Common mistakes:**
 - Selecting `a.id` and reporting the right-only rows with a NULL id.
 - `GROUP BY a.id` after a full join.
-- `WHERE a.id IS NULL` to find "only in b", when that is correct but then using `a.id` as the display key.
+- Filtering `WHERE a.id IS NULL` to find "only in b" (that part is correct) and then displaying `a.id` as the key, which is always NULL in those rows.
 - Expecting `merge(left_on=..., right_on=...)` to merge the key columns for you.
 
-### Q40 ⭐ 🟡 Row count changed after adding a join (1,000 rows became 1,400). Describe a systematic diagnosis: define the grain you expect, compare COUNT(*) with COUNT(DISTINCT key) before and after, find the duplicated join keys with GROUP BY ... HAVING, test the join in isolation, and add guards (unique constraints, row-count assertions, validate= in pandas). Include a small worked example with a dimension table that has two current rows per key.
+### Q40 ⭐⭐⭐ 🟡 Row count changed after adding a join (1,000 rows became 1,400). Describe a systematic diagnosis: define the grain you expect, compare COUNT(*) with COUNT(DISTINCT key) before and after, find the duplicated join keys with GROUP BY ... HAVING, test the join in isolation, and add guards (unique constraints, row-count assertions, validate= in pandas). Include a small worked example with a dimension table that has two current rows per key.
 **Asked at:** data-modelling write-ups on fan and chasm traps (Coginiti, Sisense, Holistics; snippets), not candidate reports; analyst and data scientist rounds and BI debugging
 **Say this first (1 line):** If 1,000 rows became 1,400, the join key is not unique on the side you added: define the expected grain, compare `COUNT(*)` with `COUNT(DISTINCT key)` before and after, find the duplicated keys with `GROUP BY ... HAVING COUNT(*) > 1`, test the join in isolation, then fix the data and add a guard.
 
@@ -6232,7 +6246,7 @@ unique partial index -> IntegrityError: UNIQUE constraint failed: customer_dim.c
 - **Row count unchanged but totals wrong:** a join can also drop one row and duplicate another, so also compare `SUM` and `COUNT(DISTINCT order_id)`, not only `COUNT(*)`.
 - **A LEFT JOIN with no match:** keeps the row once, so shrinking row counts point to an INNER JOIN or a filter in WHERE.
 - **NULL keys:** orders with a NULL key match nothing and are not duplicated.
-- **The unique index guard:** my partial unique index on `customer_id WHERE is_current = 1` made the duplicate insert fail with `IntegrityError`. Partial indexes exist in SQLite and PostgreSQL; MySQL and others differ (hedged, not executed).
+- **The unique index guard:** my partial unique index on `customer_id WHERE is_current = 1` made the duplicate insert fail with `IntegrityError`. Partial indexes exist in SQLite and PostgreSQL (SQL Server calls them filtered indexes); MySQL has no `WHERE` clause on indexes (not executed here).
 - **pandas `MergeError` message:** it lists the duplicated key values (it printed customers 1 to 5 and `...`).
 
 **Then explain:**
@@ -6245,7 +6259,7 @@ unique partial index -> IntegrityError: UNIQUE constraint failed: customer_dim.c
 
 **Follow-ups:**
 - *What if the row count went down?* Look for an INNER JOIN or a WHERE on the right table; compare `left_only` rows.
-- *Which is faster to detect, count or sum?* Both; sums catch duplicated rows that still keep distinct counts looking fine.
+- *Should I check counts or sums?* Both: a row count shows fan-out directly, and a sum tied back to the source table also catches a dropped row and a duplicated row that cancel out in the count.
 - *How would a dbt style test express this?* A unique test on the dimension key (a concept; not run here).
 
 **Common mistakes:**
@@ -6254,7 +6268,7 @@ unique partial index -> IntegrityError: UNIQUE constraint failed: customer_dim.c
 - Joining before checking uniqueness of the lookup table.
 - Fixing the query but leaving the bad dimension for the next report.
 
-### Q41 ⭐ 🔴 Join performance at concept level: explain nested-loop, hash and merge joins in plain words, why an index on the join key (and on the foreign key column, not just the primary key) helps, why filtering before joining and selecting fewer columns helps, why functions on join columns (ON LOWER(a.email) = LOWER(b.email) or casts) defeat indexes, and why a missing ON clause explodes. Hedge by engine and say deeper work and EXPLAIN belong to Part 11.
+### Q41 ⭐⭐ 🔴 Join performance at concept level: explain nested-loop, hash and merge joins in plain words, why an index on the join key (and on the foreign key column, not just the primary key) helps, why filtering before joining and selecting fewer columns helps, why functions on join columns (ON LOWER(a.email) = LOWER(b.email) or casts) defeat indexes, and why a missing ON clause explodes. Hedge by engine and say deeper work and EXPLAIN belong to Part 11.
 **Asked at:** DataCamp and InterviewBit SQL joins interview guides, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** A join is a nested loop, a hash join or a merge join; indexes on the join columns (especially the foreign key side) let the engine look up matches instead of scanning, filters before the join shrink the inputs, functions on join columns hide the column from the index, and a missing `ON` is a Cartesian product; deeper plan reading is Part 11.
 
@@ -6377,7 +6391,7 @@ pandas cross merge rows: 400000
 **Edge cases:**
 - **What I ran versus what I know:** the plans above are SQLite's. SQLite's plans only show scans and index searches (nested-loop style), which is why I describe hash and merge joins from general knowledge of other engines (PostgreSQL, SQL Server, Oracle, MySQL 8 and others differ in which algorithms exist and when they choose them); not executed here.
 - **The planner can change the join order:** before the index SQLite scanned `orders` and looked up each customer by primary key; after the index it scanned the (city filtered) customers and used the index on `orders.customer_id`. The same query got a different plan, which is the point of indexing the foreign key.
-- **Primary keys are indexed, foreign keys usually are not** (in most engines a foreign key column does not get an index automatically); the many side (`orders.customer_id`) is where joins and deletes need one.
+- **Primary keys are indexed, foreign keys usually are not** (in PostgreSQL, SQL Server, Oracle and SQLite a foreign key column does not get an index automatically; MySQL's InnoDB does create one for a declared foreign key); the many side (`orders.customer_id`) is where joins and deletes need one.
 - **Functions on join columns:** `LOWER(c.email) = LOWER(l.email)` scanned both tables (two `SCAN` lines). An index on the expression `LOWER(email)` let SQLite search customers; engines that support expression or function-based indexes behave similarly, others need a stored normalised column (hedged).
 - **Casts and mismatched types** have the same effect as functions on the column (Q35).
 - **Small tables:** a full scan can be the best plan; do not index everything.
@@ -6400,7 +6414,7 @@ pandas cross merge rows: 400000
 - Joining first, filtering later, on a LEFT JOIN where the filter changes meaning.
 - Claiming one join algorithm is always best.
 
-### Q42 ⭐ 🔴 Join, EXISTS and IN are not always interchangeable: orders(order_id, customer_id) has several rows per customer. Show a case where JOIN returns duplicates and EXISTS does not, a case where NOT IN returns nothing because of a NULL, and a case where the three agree. State a rule for choosing between them for existence checks versus fetching columns from the other table, and the matching pandas idioms.
+### Q42 ⭐⭐ 🔴 Join, EXISTS and IN are not always interchangeable: orders(order_id, customer_id) has several rows per customer. Show a case where JOIN returns duplicates and EXISTS does not, a case where NOT IN returns nothing because of a NULL, and a case where the three agree. State a rule for choosing between them for existence checks versus fetching columns from the other table, and the matching pandas idioms.
 **Asked at:** explainextended and SQL Server Central write-ups on NOT IN, NOT EXISTS and LEFT JOIN / IS NULL, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** `JOIN` returns one row per match, so it duplicates a customer who has several orders; `EXISTS` and `IN` only test for existence and return the customer once; `NOT IN` silently returns nothing if the subquery has a NULL; and `NOT EXISTS` or a `LEFT JOIN ... IS NULL` is the safe "does not exist" form.
 
@@ -6548,7 +6562,7 @@ asserts passed: pandas matches the SQL form named in each label (lists in custom
 - Believing the three are always interchangeable.
 - Fixing duplicates with `DISTINCT` and not noticing the fan-out in other columns.
 
-### Q43 ⭐ 🔴 Dialect map for joins (answers must hedge and run only what SQLite can): FULL and RIGHT JOIN support (SQLite 3.39+, MySQL has neither FULL), EXCEPT versus MINUS, INTERSECT in MySQL, USING and NATURAL semantics, joined-column output order, cross join syntax (CROSS JOIN versus comma), and the lateral idea (not covered here). Present as a table with a 'verified by running on SQLite' column and a 'hedged, not executed' column.
+### Q43 ⭐ 🔴 Dialect map for joins (answers must hedge and run only what SQLite can): FULL and RIGHT JOIN support (SQLite 3.39+, MySQL has no FULL JOIN), EXCEPT versus MINUS, INTERSECT in MySQL, USING and NATURAL semantics, joined-column output order, cross join syntax (CROSS JOIN versus comma), and the lateral idea (not covered here). Present as a table with a 'verified by running on SQLite' column and a 'hedged, not executed' column.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** On SQLite 3.45.1 I ran INNER, LEFT, RIGHT, FULL, CROSS (both spellings), INTERSECT, EXCEPT, USING and NATURAL; MINUS, `<=>` and LATERAL failed there; everything about PostgreSQL, MySQL, Oracle, SQL Server, BigQuery and Snowflake in the table is from memory and not executed.
 
@@ -6564,16 +6578,16 @@ INSERT INTO r VALUES (2,'r2'),(3,'r3'),(4,'r4');
 
 | Feature | Verified by running on SQLite 3.45.1 | Hedged, not executed |
 |---|---|---|
-| RIGHT JOIN | works; 3 rows; same rows as the LEFT JOIN with the tables swapped | PostgreSQL, SQL Server, Oracle, MySQL, BigQuery and Snowflake support it, to my knowledge; I believe SQLite added it in 3.39 (from memory; I only ran 3.45.1) |
+| RIGHT JOIN | works; 3 rows; same rows as the LEFT JOIN with the tables swapped | PostgreSQL, SQL Server, Oracle, MySQL, BigQuery and Snowflake support it, to my knowledge; SQLite added it in 3.39.0 (I only ran 3.45.1) |
 | FULL OUTER JOIN | works; 4 rows | PostgreSQL, SQL Server, Oracle, BigQuery and Snowflake support it; MySQL has no FULL OUTER JOIN (the MySQL 8.4 join page shows only LEFT and RIGHT) |
-| EXCEPT versus MINUS | `EXCEPT` works (returned 1); `MINUS` gave a syntax error | Oracle uses `MINUS` (older versions have no `EXCEPT`, as I recall); PostgreSQL, SQL Server, BigQuery and Snowflake use `EXCEPT` (Snowflake also accepts `MINUS`) |
-| INTERSECT | works (returned 2 and 3) | MySQL support depends on version (added in 8.0.31 from memory; check your version) |
+| EXCEPT versus MINUS | `EXCEPT` works (returned 1); `MINUS` gave a syntax error | Oracle traditionally uses `MINUS` and accepts `EXCEPT` from 21c; PostgreSQL, SQL Server, BigQuery and Snowflake use `EXCEPT` (Snowflake also accepts `MINUS`) |
+| INTERSECT | works (returned 2 and 3) | MySQL support depends on version (added in 8.0.31) |
 | USING | `SELECT *` returned `id, v, w` (one `id`); also worked with RIGHT and FULL JOIN | PostgreSQL and MySQL support it, with differences in how a qualified `l.id` behaves after an outer join; SQL Server does not support USING; check each manual |
 | NATURAL JOIN | worked, same columns as USING (`id, v, w`) | supported in PostgreSQL, MySQL, Oracle and others (not SQL Server); it joins on all same-named columns (Q21) |
-| Joined-column output order | ON: `id, v, id, w` (both keys, left columns then right); USING and NATURAL: the shared key first, then the rest | the standard puts the USING/NATURAL columns first; MySQL's join page documents the same coalesced order; I did not run MySQL |
+| Joined-column output order | ON: `id, v, id, w` (both keys, left columns then right); USING and NATURAL: the shared key appears once (here it is also the left table's first column; Q20 shows SQLite leaving it in the left table's position) | the standard, and MySQL's join page, put the coalesced shared columns first; I did not run MySQL |
 | Cross join syntax | `CROSS JOIN` and the comma form both gave 9 rows | both are standard SQL and accepted widely; some engines or modes treat a comma join differently with precedence against explicit JOINs (hedged) |
-| LATERAL | `LATERAL` gave a syntax error in SQLite | PostgreSQL, MySQL 8.0.14 and later and Snowflake support `LATERAL` (SQL Server uses `CROSS APPLY`); the lateral idea is not covered here |
-| Null-safe equality | `IS NOT DISTINCT FROM` worked (returned 1) and `NULL IS NULL` returned 1; `<=>` gave a syntax error | PostgreSQL has `IS NOT DISTINCT FROM`; MySQL has `<=>`; others vary |
+| LATERAL | `LATERAL` gave a syntax error in SQLite | PostgreSQL, MySQL 8.0.14 and later, Oracle and Snowflake support `LATERAL` (SQL Server uses `CROSS APPLY`); see Part 3 Q42 |
+| Null-safe equality | `IS NOT DISTINCT FROM` worked (returned 1) and `NULL IS NULL` returned 1; `<=>` gave a syntax error | PostgreSQL and SQL Server 2022 or later have `IS NOT DISTINCT FROM`; MySQL has `<=>`; others vary |
 
 **pandas answer:** the parallels, run in the same Code block and compared by row count against the SQL result:
 ```py
@@ -6701,7 +6715,7 @@ LATERAL: OperationalError: near "SELECT": syntax error
 **Then explain:**
 - **Portable subset:** `INNER JOIN`, `LEFT JOIN`, `CROSS JOIN` and `ON` work everywhere; for FULL JOIN emulate with `LEFT JOIN ... UNION ALL` plus an anti-join (Q32) when the engine lacks it.
 - **Where I am sure and where not:** what is in the left result column was executed; the right column is from general knowledge and manuals as I remember them, and versions matter (MySQL INTERSECT and EXCEPT, SQLite RIGHT and FULL JOIN). Always check the engine's current documentation.
-- **Lateral:** the idea (a subquery in FROM that can see columns of earlier FROM items) is outside this part; SQLite does not have it.
+- **Lateral:** a subquery in FROM that can see columns of earlier FROM items. SQLite does not have it; it is covered in Part 3 Q42.
 
 **Follow-ups:**
 - *Why avoid RIGHT JOIN?* Swap the tables and use LEFT JOIN; readers think left to right.
@@ -6714,7 +6728,7 @@ LATERAL: OperationalError: near "SELECT": syntax error
 - Using NATURAL JOIN in shared code.
 - Writing `MINUS` in an engine that expects `EXCEPT`.
 
-### Q44 ⭐ 🔴 Case: reconcile orders(order_id, amount) with payments(payment_id, order_id, paid_amount), where an order can have several partial payments and some payments reference unknown orders. Produce a status per order (unpaid, partial, paid, overpaid) and list orphan payments. Explain why you must aggregate payments to one row per order before joining (fan-out), the FULL or LEFT plus anti-join structure, and give the pandas groupby then merge with indicator=True and assert that total paid ties out.
+### Q44 ⭐⭐ 🔴 Case: reconcile orders(order_id, amount) with payments(payment_id, order_id, paid_amount), where an order can have several partial payments and some payments reference unknown orders. Produce a status per order (unpaid, partial, paid, overpaid) and list orphan payments. Explain why you must aggregate payments to one row per order before joining (fan-out), the FULL or LEFT plus anti-join structure, and give the pandas groupby then merge with indicator=True and assert that total paid ties out.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Aggregate the payments to one row per order first, then LEFT JOIN that to orders and classify with a CASE, because joining orders straight to payments repeats each order once per payment and inflates every order total; list orphan payments with a separate anti-join on the payments side.
 
@@ -6924,7 +6938,7 @@ SQL tie-out (all, matched, orphan): (515, 450, 65)
 - Writing the status CASE in the wrong order, so overpaid is tested after paid with `>=`.
 - Ignoring NULL `order_id` payments and finding the totals do not tie.
 
-### Q45 ⭐ 🔴 Many-to-many comparison, a harder one: promo_codes(code, customer_id) has duplicate rows and customers can hold several codes, while orders(order_id, customer_id, amount) has several orders per customer. Report revenue by promo code without double counting an order that several codes of one customer touch, or deciding it must be allocated. Explain the many-to-many fan-out, the policy choices (count once per code, split, or pick one), the check that totals tie to orders, and the pandas merge with validate and groupby.
+### Q45 ⭐ 🔴 Many-to-many comparison, a harder one: promo_codes(code, customer_id) has duplicate rows and customers can hold several codes, while orders(order_id, customer_id, amount) has several orders per customer. Report revenue by promo code when one customer's order is touched by several codes: decide whether to count it under each code or allocate it, so nothing is double counted by accident. Explain the many-to-many fan-out, the policy choices (count once per code, split, or pick one), the check that totals tie to orders, and the pandas merge with validate and groupby.
 **Asked at:** data-modelling write-ups on fan and chasm traps (Coginiti, Sisense, Holistics; snippets), not candidate reports; analyst and data scientist rounds and BI debugging
 **Say this first (1 line):** First de-duplicate the promo rows to one row per (code, customer), then choose and state a policy because a customer's orders belong to several codes: count the full order in each code (overlapping, does not add up to total revenue), split each order equally across the customer's codes, or pick one code per customer (both tie to the order total); check that the totals tie in every policy.
 
@@ -7091,3 +7105,188 @@ tie-out: split and pick sum to 330 (+ 30 with no code = 360 ); once-per-code sum
 - Not saying which allocation policy was used.
 - Using `SUM(DISTINCT amount)`, which drops legitimate equal amounts.
 
+### Q46 ⭐⭐ 🟡 Customers who bought A and B but not C: purchases(purchase_id, customer_id, product), where customers buy the same product more than once and guest rows have a NULL customer_id. List each qualifying customer once. Solve it with GROUP BY and HAVING, and with EXISTS and NOT EXISTS; explain why the obvious WHERE filters are wrong, and give pandas.
+**Asked at:** expert gap-check (a common practice-problem pattern), no candidate report found; analyst and data scientist screens
+**Say this first (1 line):** The condition is about the set of rows per customer, not about one row, so group by customer and test each product with a conditional sum in `HAVING` (`A > 0`, `B > 0`, `C = 0`), or write two semi-joins and one anti-join with `EXISTS`, `EXISTS`, `NOT EXISTS`.
+
+**Schema and sample data:**
+```sql
+CREATE TABLE purchases(purchase_id INTEGER PRIMARY KEY, customer_id INTEGER, product TEXT);
+INSERT INTO purchases(customer_id, product) VALUES
+ (1,'A'),(1,'B'),
+ (2,'A'),(2,'B'),(2,'C'),
+ (3,'A'),(3,'A'),
+ (4,'B'),
+ (5,'A'),(5,'B'),(5,'B'),(5,'D'),
+ (NULL,'A'),(NULL,'B');   -- guest checkouts
+```
+
+**SQL answer:** (same text as in the Code block)
+```sql
+SELECT customer_id
+FROM purchases
+WHERE customer_id IS NOT NULL
+GROUP BY customer_id
+HAVING SUM(CASE WHEN product = 'A' THEN 1 ELSE 0 END) > 0
+   AND SUM(CASE WHEN product = 'B' THEN 1 ELSE 0 END) > 0
+   AND SUM(CASE WHEN product = 'C' THEN 1 ELSE 0 END) = 0
+ORDER BY customer_id
+```
+```sql
+SELECT DISTINCT p.customer_id
+FROM purchases p
+WHERE EXISTS     (SELECT 1 FROM purchases x WHERE x.customer_id = p.customer_id AND x.product = 'A')
+  AND EXISTS     (SELECT 1 FROM purchases x WHERE x.customer_id = p.customer_id AND x.product = 'B')
+  AND NOT EXISTS (SELECT 1 FROM purchases x WHERE x.customer_id = p.customer_id AND x.product = 'C')
+ORDER BY p.customer_id
+```
+The set-operator form also works, because SQLite evaluates `INTERSECT` and `EXCEPT` from left to right:
+```sql
+SELECT customer_id FROM purchases WHERE product = 'A' AND customer_id IS NOT NULL
+INTERSECT
+SELECT customer_id FROM purchases WHERE product = 'B'
+EXCEPT
+SELECT customer_id FROM purchases WHERE product = 'C'
+ORDER BY customer_id
+```
+
+**pandas answer:** (same text as in the Code block; `known` is the frame with the NULL customers dropped)
+```py
+known = pur.dropna(subset=["customer_id"]).astype({"customer_id": "int64"})
+flags = (known.assign(a=known["product"].eq("A"), b=known["product"].eq("B"), c=known["product"].eq("C"))
+              .groupby("customer_id")[["a", "b", "c"]].any())
+p_flags = flags[flags["a"] & flags["b"] & ~flags["c"]].index.tolist()
+```
+```py
+def bought(product):
+    return set(known.loc[known["product"] == product, "customer_id"])
+p_sets = sorted((bought("A") & bought("B")) - bought("C"))
+```
+
+**Example:** customer 1 bought A and B, so qualifies. Customer 2 bought A, B and C, so the anti-condition removes them. Customer 3 bought A twice and never B; customer 4 bought only B. Customer 5 bought A, B twice and D, and extra products do not matter. Answer: 1 and 5. The two guest rows belong to no known customer and must not be grouped into a "customer" who bought both.
+
+**Code:**
+```python
+# Q46: customers who bought A and B but not C: HAVING, EXISTS / NOT EXISTS, set operators, pandas.
+import sqlite3
+import pandas as pd
+
+con = sqlite3.connect(":memory:")
+con.executescript("""
+CREATE TABLE purchases(purchase_id INTEGER PRIMARY KEY, customer_id INTEGER, product TEXT);
+INSERT INTO purchases(customer_id, product) VALUES
+ (1,'A'),(1,'B'),
+ (2,'A'),(2,'B'),(2,'C'),
+ (3,'A'),(3,'A'),
+ (4,'B'),
+ (5,'A'),(5,'B'),(5,'B'),(5,'D'),
+ (NULL,'A'),(NULL,'B');   -- guest checkouts
+""")
+
+# sql:having
+SQL_HAVING = """
+SELECT customer_id
+FROM purchases
+WHERE customer_id IS NOT NULL
+GROUP BY customer_id
+HAVING SUM(CASE WHEN product = 'A' THEN 1 ELSE 0 END) > 0
+   AND SUM(CASE WHEN product = 'B' THEN 1 ELSE 0 END) > 0
+   AND SUM(CASE WHEN product = 'C' THEN 1 ELSE 0 END) = 0
+ORDER BY customer_id
+"""
+# end
+# sql:exists
+SQL_EXISTS = """
+SELECT DISTINCT p.customer_id
+FROM purchases p
+WHERE EXISTS     (SELECT 1 FROM purchases x WHERE x.customer_id = p.customer_id AND x.product = 'A')
+  AND EXISTS     (SELECT 1 FROM purchases x WHERE x.customer_id = p.customer_id AND x.product = 'B')
+  AND NOT EXISTS (SELECT 1 FROM purchases x WHERE x.customer_id = p.customer_id AND x.product = 'C')
+ORDER BY p.customer_id
+"""
+# end
+# sql:sets
+SQL_SETS = """
+SELECT customer_id FROM purchases WHERE product = 'A' AND customer_id IS NOT NULL
+INTERSECT
+SELECT customer_id FROM purchases WHERE product = 'B'
+EXCEPT
+SELECT customer_id FROM purchases WHERE product = 'C'
+ORDER BY customer_id
+"""
+# end
+
+def ids(q): return [r[0] for r in con.execute(q).fetchall()]
+having, exists, sets = ids(SQL_HAVING), ids(SQL_EXISTS), ids(SQL_SETS)
+print("HAVING with conditional sums:", having)
+print("EXISTS / EXISTS / NOT EXISTS:", exists)
+print("INTERSECT then EXCEPT:       ", sets)
+assert having == exists == sets == [1, 5]
+
+wrong = {
+    "IN ('A','B') AND <> 'C'": "SELECT DISTINCT customer_id FROM purchases WHERE product IN ('A','B') AND product <> 'C' ORDER BY 1",
+    "= 'A' AND = 'B'": "SELECT customer_id FROM purchases WHERE product = 'A' AND product = 'B'",
+    "IN ('A','B'), COUNT(*) >= 2": "SELECT customer_id FROM purchases WHERE product IN ('A','B') GROUP BY customer_id HAVING COUNT(*) >= 2 ORDER BY 1",
+    "COUNT(DISTINCT) = 2, C never looked at": "SELECT customer_id FROM purchases WHERE product IN ('A','B') GROUP BY customer_id HAVING COUNT(DISTINCT product) = 2 ORDER BY 1",
+}
+print("\nwrong versions:")
+for label, q in wrong.items():
+    print(f"  {label:40} {ids(q)}")
+
+pur = pd.read_sql_query("SELECT customer_id, product FROM purchases", con)
+
+# pd:flags
+known = pur.dropna(subset=["customer_id"]).astype({"customer_id": "int64"})
+flags = (known.assign(a=known["product"].eq("A"), b=known["product"].eq("B"), c=known["product"].eq("C"))
+              .groupby("customer_id")[["a", "b", "c"]].any())
+p_flags = flags[flags["a"] & flags["b"] & ~flags["c"]].index.tolist()
+# end
+# pd:sets
+def bought(product):
+    return set(known.loc[known["product"] == product, "customer_id"])
+p_sets = sorted((bought("A") & bought("B")) - bought("C"))
+# end
+print("\npandas groupby any():", p_flags, "| pandas sets:", p_sets)
+assert p_flags == p_sets == having
+print("asserts passed")
+```
+**Output (my run):**
+```text
+HAVING with conditional sums: [1, 5]
+EXISTS / EXISTS / NOT EXISTS: [1, 5]
+INTERSECT then EXCEPT:        [1, 5]
+
+wrong versions:
+  IN ('A','B') AND <> 'C'                  [None, 1, 2, 3, 4, 5]
+  = 'A' AND = 'B'                          []
+  IN ('A','B'), COUNT(*) >= 2              [None, 1, 2, 3, 5]
+  COUNT(DISTINCT) = 2, C never looked at   [None, 1, 2, 5]
+
+pandas groupby any(): [1, 5] | pandas sets: [1, 5]
+asserts passed
+```
+
+**Edge cases:**
+- **`WHERE product IN ('A','B') AND product <> 'C'`** filters single rows. The second test adds nothing, and everyone who bought A or B comes back, including customer 2 and the guest group.
+- **`WHERE product = 'A' AND product = 'B'`** is always empty: one row cannot hold two values.
+- **Counting rows** (`COUNT(*) >= 2`) lets customer 3 in (A twice). `COUNT(DISTINCT product) = 2` fixes that but still ignores C, so customer 2 stays.
+- **NULL customer_id:** `GROUP BY` puts all guests in one group, which here has A and B and would qualify; filter it out. The `EXISTS` form drops it by itself, because `NULL = NULL` is not true. `INTERSECT` and `EXCEPT` treat NULLs as equal, so the set form needs the `IS NOT NULL` filter too (Q29).
+- **NULL product:** the conditional sums and `NOT EXISTS` ignore it; decide whether an unknown product should block a customer.
+
+**Then explain:**
+- **Why HAVING:** `WHERE` sees one row at a time; `HAVING` sees the whole group, where "has at least one A" is a meaningful test.
+- **EXISTS form:** it reads like the sentence (semi-join, semi-join, anti-join) and is easy to extend. `DISTINCT` is needed because the outer table has one row per purchase; selecting from a `customers` table instead would avoid it.
+- **Which to write:** the `HAVING` form reads the table once in a single grouping and grows by one line per product; the `EXISTS` form can use an index on `(customer_id, product)`. Which is faster depends on the engine and data (not measured here).
+- **pandas:** `any()` per customer is the `> 0` test; `~flags["c"]` is the `= 0` test. The set version is the same logic with `&` and `-`.
+
+**Follow-ups:**
+- *Bought A but never B?* Drop one condition: `A > 0` and `B = 0`.
+- *Bought all products in a list of any length?* That is relational division (Part 3 Q14).
+- *A before B?* Then the order matters: compare the first purchase dates with `MIN(CASE ...)` (Part 8 Q7).
+- *Why not `NOT IN` for the C condition?* It works only if the subquery can never return NULL (Q2).
+
+**Common mistakes:**
+- Testing all three products in `WHERE`.
+- Using `IN ('A','B')` with `COUNT(*)`.
+- Forgetting that the guest rows form a group.
+- Returning one row per purchase instead of one row per customer.
