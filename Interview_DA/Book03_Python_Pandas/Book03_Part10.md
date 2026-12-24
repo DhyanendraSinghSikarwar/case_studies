@@ -48,7 +48,7 @@ print(reversed_text)
 **Explain simply:**
 - *Palindrome*: a word like "madam" that is the same forwards and backwards.
 - `word[::-1]` gives the reversed word; `==` compares the two texts.
-- This basic version is case-sensitive: "Madam" would fail (Q42 handles case, spaces and punctuation).
+- This basic version is case-sensitive: "Madam" would fail ({{Q42}} handles case, spaces and punctuation).
 **Sample data:** `word = "madam"`
 **Code (what you write in the interview):**
 ```python
@@ -104,7 +104,7 @@ print(character_counts)
 
 ### Q4 ⭐⭐⭐ 🟢 Write code to count the frequency of each word in a sentence using a dictionary.
 **Asked at:** commonly asked (no company-specific report found); a word-frequency task is on PracHub, and Tiger Analytics reports mention duplicate-frequency questions (Glassdoor summary, unverified).
-**What the interviewer is checking:** Same counter pattern as Q3, but on words: do you know `split()`?
+**What the interviewer is checking:** Same counter pattern as {{Q3}}, but on words: do you know `split()`?
 **Say this in the interview:** "I split the sentence into words, then count each word in a dictionary using get with a default of zero."
 **Explain simply:**
 - `split()` with no argument cuts text at any whitespace and returns a list of words.
@@ -129,7 +129,7 @@ print(word_counts)
 **Alternative:** `Counter(sentence.split())` from the `collections` module.
 **Likely follow-ups:**
 - *Case-insensitive?* `sentence.lower().split()`.
-- *Most common word?* Sort the items by count (see Q16).
+- *Most common word?* Sort the items by count (see {{Q16}}).
 **Common mistakes:** Splitting on `" "` (gives empty strings if there are double spaces); not lowering case so "Team" and "team" are separate.
 
 ### Q5 ⭐⭐⭐ 🟢 Write code to find the largest number in a list without using max().
@@ -233,7 +233,7 @@ False
 - *Primes up to 100?* Call the function in a loop, or use the Sieve of Eratosthenes.
 **Common mistakes:** Treating 1 (or 0, negatives) as prime; forgetting `+ 1` in `range`, which skips the square root itself (breaks 4 and 9).
 
-### Q8 ⭐⭐⭐ 🟢 Write the FizzBuzz program: print 1 to 30, but Fizz for multiples of 3, Buzz for multiples of 5 and FizzBuzz for both.
+### Q8 ⭐⭐ 🟢 Write the FizzBuzz program: print 1 to 30, but Fizz for multiples of 3, Buzz for multiples of 5 and FizzBuzz for both.
 **Asked at:** commonly asked (no company-specific report found); FizzBuzz is on Dataford as a Python drill.
 **What the interviewer is checking:** Ordering of conditions: do you test the "both" case first?
 **Say this in the interview:** "I loop 1 to 30 and check divisibility by 15 first, because those numbers are multiples of both 3 and 5. Then 3, then 5, else the number itself."
@@ -300,7 +300,7 @@ FizzBuzz
 **What the interviewer is checking:** Counter dictionary, then filtering on count greater than 1.
 **Say this in the interview:** "First I count every value in a dictionary. Then I keep only the ones whose count is more than one."
 **Explain simply:**
-- Step 1 is the same counting loop as Q3 and Q4.
+- Step 1 is the same counting loop as {{Q3}} and {{Q4}}.
 - Step 2 filters the counts: a value is a duplicate if it appears at least twice.
 - Two simple steps are easier to explain than one clever line.
 **Sample data:** `values = [101, 102, 101, 103, 102, 101, 104]`
@@ -331,7 +331,7 @@ print(duplicates)
 - *Huge list?* This is one pass, so it scales fine.
 **Common mistakes:** Using `list.count()` inside a loop (works but slow, it rescans the list each time); reporting a unique value as a duplicate by using `>= 1`.
 
-### Q10 ⭐⭐⭐ 🟢 Write code to count the vowels and consonants in a string.
+### Q10 ⭐⭐ 🟢 Write code to count the vowels and consonants in a string.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you handle case and ignore non-letters?
 **Say this in the interview:** "I lowercase the text, skip anything that is not a letter, and count a letter as a vowel if it is in 'aeiou', otherwise a consonant."
@@ -368,7 +368,7 @@ Consonants: 8
 **Alternative:** `sum(1 for c in text.lower() if c in "aeiou")` for vowels only.
 **Likely follow-ups:**
 - *Is "y" a vowel?* Say the assumption out loud; here it counts as a consonant.
-- *Count each vowel separately?* Use a dictionary as in Q3.
+- *Count each vowel separately?* Use a dictionary as in {{Q3}}.
 **Common mistakes:** Counting spaces as consonants; forgetting uppercase vowels.
 
 ### Q11 ⭐⭐⭐ 🟢 What is the difference between a list and a tuple, and what does mutable versus immutable mean?
@@ -379,7 +379,7 @@ Consonants: 8
 - *Mutable*: the object can be changed after creation (list, dictionary, set).
 - *Immutable*: it cannot (tuple, string, number); you can only make a new one.
 - Lists use `[ ]`, tuples use `( )`.
-- Because a tuple never changes, it can be a dictionary key; a list cannot.
+- Because a tuple never changes, it can be a dictionary key (as long as everything inside it is also immutable); a list cannot.
 - Tuples are slightly smaller and faster, and signal "do not modify this".
 **Sample data:** a list and a tuple of skills.
 **Code (what you write in the interview):**
@@ -434,11 +434,11 @@ print(squares_of_evens)
 ```
 **What it means:** Both give the squares of 2, 4 and 6; the comprehension is the loop on one line.
 **Likely follow-ups:**
-- *Dictionary comprehension?* `{n: n ** 2 for n in numbers}` (see Q29).
+- *Dictionary comprehension?* `{n: n ** 2 for n in numbers}` (see {{Q29}}).
 - *Is it faster?* Usually a bit, but readability is the main reason.
 **Common mistakes:** Putting the `if` before the `for`; stuffing nested logic into one unreadable line.
 
-### Q13 ⭐⭐⭐ 🟢 Write code to find the factorial of a number.
+### Q13 ⭐⭐ 🟢 Write code to find the factorial of a number.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Loop basics and the 0! = 1 edge case.
 **Say this in the interview:** "Factorial of n is 1 x 2 x ... x n. I start the result at 1 and multiply by each number up to n. Zero factorial is 1, which this handles naturally."
@@ -464,7 +464,7 @@ print(factorial(0))
 1
 ```
 **What it means:** 5! is 120 and 0! is defined as 1.
-**Alternative:** `math.factorial(5)` from the standard library; or recursion (see Q51).
+**Alternative:** `math.factorial(5)` from the standard library; or recursion (see {{Q51}}).
 **Likely follow-ups:**
 - *Negative input?* Factorial is not defined; raise an error.
 - *Very large n?* Python integers do not overflow, but the number gets huge.
@@ -495,7 +495,7 @@ else:
 Anagrams
 ```
 **What it means:** Both words contain the same letters the same number of times.
-**Alternative:** Count the letters of each with a dictionary (Q3) and compare the two dictionaries; this is faster for long strings (one pass instead of sorting).
+**Alternative:** Count the letters of each with a dictionary ({{Q3}}) and compare the two dictionaries; this is faster for long strings (one pass instead of sorting).
 **Likely follow-ups:**
 - *Ignore spaces?* Remove them first with `.replace(" ", "")`.
 - *Time complexity?* Sorting is n log n; counting is n.
@@ -532,11 +532,13 @@ print(second_largest)
 **Alternative:** `sorted(set(salaries))[-2]`: shortest, but sorts everything and fails if there is only one distinct value.
 **Likely follow-ups:**
 - *Can it be done in one pass?* Yes, track the largest and second largest together.
-- *Interviewer says no max()?* Use the Q5 loop for the first step.
+- *Typical follow-up: "Now do it on a DataFrame column."* `df["salary"].drop_duplicates().nlargest(2).iloc[-1]`; say what you return when there is only one distinct value (this line gives that one value, so check the count first).
+- *Typical follow-up: "And in SQL?"* `SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees)`, which returns NULL when there is no second value.
+- *Interviewer says no max()?* Use the {{Q5}} loop for the first step.
 **Common mistakes:** Returning the second item of a sorted list without removing duplicates (gives 61000); crashing on a list with fewer than two distinct values.
 
 ### Q16 ⭐⭐⭐ 🟡 Write a function that takes a list of words and returns each word's count, then prints the three most frequent words, without using Counter.
-**Asked at:** PracHub "count word frequency and print top three words" (snippet only); Counter-free variants are a standard follow-up to Q4.
+**Asked at:** PracHub "count word frequency and print top three words" (snippet only); Counter-free variants are a standard follow-up to {{Q4}}.
 **What the interviewer is checking:** A clean function, a manual counter, and sorting a dictionary by value.
 **Say this in the interview:** "The function counts into a dictionary and returns it. Then I sort the items by count, highest first, and print the first three."
 **Explain simply:**
@@ -706,7 +708,7 @@ print(total)
 **What it means:** The digits 4, 8, 2 and 5 add up to 19.
 **Alternative:** `sum(int(digit) for digit in str(4825))`. Shorter, and fine to give if the interviewer allows converting to a string.
 **Likely follow-ups:** 1) *What about a negative number?* Use `abs(number)` first, otherwise the loop never runs. 2) *What about 0?* The loop does not run and the answer is 0, which is correct.
-**Common mistakes:** Using `/` instead of `//` (gives a decimal and the loop never ends cleanly); changing `number` and then trying to print the original afterwards.
+**Common mistakes:** Using `/` instead of `//` (gives decimals, so the loop runs hundreds of extra times and the total is wrong); changing `number` and then trying to print the original afterwards.
 
 ### Q21 ⭐⭐ 🟢 How do you swap the values of two variables in Python, with and without a temporary variable?
 **Asked at:** commonly asked (no company-specific report found).
@@ -1567,7 +1569,7 @@ print(a is b)
 True
 ```
 **What it means:** There is only one list; `a` and `b` are two names for it.
-**Likely follow-ups:** 1) *Would it differ with integers?* `b = a` then `b = b + 1` leaves `a` alone, because ints are immutable and `+` makes a new object. 2) *How to copy?* See the shallow copy question next.
+**Likely follow-ups:** 1) *Would it differ with integers?* `b = a` then `b = b + 1` leaves `a` alone, because ints are immutable and `+` makes a new object. 2) *How to copy?* Use a shallow or deep copy ({{Q47}}).
 **Common mistakes:** Thinking `b = a` duplicates the data; passing a list into a function and being surprised the function changed it.
 
 ### Q47 ⭐⭐ 🟡 What is the difference between a shallow copy and a deep copy?
@@ -2022,7 +2024,7 @@ print(result)
 **Alternative:** `sorted(numbers, key=lambda x: x == 0)` also works because the sort is stable (False sorts before True).
 **Likely follow-ups:**
 - *Do it without a new list?* Keep a write position; copy each non-zero forward, then fill the rest with zeros.
-**Common mistakes:** Using `sort()` (changes the order of the other numbers); removing zeros while looping (see Q68).
+**Common mistakes:** Using `sort()` (changes the order of the other numbers); removing zeros while looping (see {{Q68}}).
 
 ### Q61 ⭐ 🟡 Write code to swap the keys and values of a dictionary, and say what goes wrong if values repeat.
 **Asked at:** commonly asked (no company-specific report found).
@@ -2399,7 +2401,7 @@ print(list(counter))
 **Explain simply:**
 - In Python a function can be passed around like any value.
 - `@timer` above `def total_payroll` is shorthand for `total_payroll = timer(total_payroll)`.
-- `*args, **kwargs` lets the wrapper accept any arguments and pass them on (see Q50).
+- `*args, **kwargs` lets the wrapper accept any arguments and pass them on (see {{Q50}}).
 - Typical uses: timing, logging, checking permissions.
 **Sample data:** `salaries = [40000, 35000, 60000]`
 **Code (what you write in the interview):**

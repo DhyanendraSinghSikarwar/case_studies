@@ -1,6 +1,6 @@
 # Book 3 — Python & pandas for Analysts | Part 11: Jupyter, APIs, Excel Automation, Using AI Assistants Correctly 🟡
 
-**Target:** 40 questions | **Actual:** 48 questions
+**Target:** 40 questions | **Actual:** 49 questions
 **Scope:** Jupyter notebook basics, calling APIs and handling JSON, Python-driven Excel automation with pandas and openpyxl, and using AI assistants safely for analysis code.
 
 ### Q1 ⭐⭐⭐ 🟢 What is a Jupyter Notebook, and why do data analysts use it?
@@ -15,8 +15,8 @@
 - Think of it as Excel's "see it instantly" feel, but with code that can handle far more rows.
 **What it means:** it is a workbench for exploring data and showing your working.
 **Likely follow-ups:**
-- *Any downside?* Cells can be run in any order, which can give wrong results (see Q26).
-- *What would you use for a daily automatic job?* A `.py` script (see Q27).
+- *Any downside?* Cells can be run in any order, which can give wrong results (see {{Q26}}).
+- *What would you use for a daily automatic job?* A `.py` script (see {{Q27}}).
 **Common mistakes:** saying it is "a programming language" (it is a tool that runs Python), or treating it as the right place for scheduled jobs.
 
 ### Q2 ⭐⭐⭐ 🟢 How do you use ChatGPT or another AI assistant to help you write pandas code?
@@ -24,14 +24,14 @@
 **What the interviewer is checking:** Do you use AI as a helper you control, not a source you trust blindly.
 **Say this in the interview:** "I describe my table and the goal in plain words, using column names and a few fake rows, never real employee data. Then I read the code, run it on a small sample, and check the answer by hand before I use it."
 **Explain simply:**
-- **Give context:** column names, data types, what each row means, what result I want (see Q16).
-- **Use fake or masked sample rows:** protect employee data (see Q17).
+- **Give context:** column names, data types, what each row means, what result I want (see {{Q16}}).
+- **Use fake or masked sample rows:** protect employee data (see {{Q17}}).
 - **Ask for explanation:** "explain each line" helps me learn and catch mistakes.
-- **Review and test:** run on a small sample, compare with a manual count (see Q3 and Q8).
+- **Review and test:** run on a small sample, compare with a manual count (see {{Q3}} and {{Q8}}).
 - **Good uses:** syntax I forgot, error messages, first drafts, explaining unfamiliar code.
 **What it means:** AI speeds up typing; I remain responsible for the numbers.
 **Likely follow-ups:**
-- *Would you paste your whole file?* No, see Q17.
+- *Would you paste your whole file?* No, see {{Q17}}.
 - *What if it gives an error?* Paste the error message (no real data) and ask what it means, then read the fix before applying it.
 **Common mistakes:** copying code straight into a report, sharing real salaries or names, or asking vague questions like "analyse my data".
 
@@ -41,7 +41,7 @@
 **Say this in the interview:** "The big risk is code that runs and looks fine but gives a wrong number. So I read it line by line, test on a tiny table where I know the answer, check edge cases, and compare the total with Excel or a manual count."
 **Explain simply:**
 - **Wrong logic:** for example dividing by the wrong headcount, or averaging averages.
-- **Hallucination:** AI invents a function or option that does not exist (see Q31).
+- **Hallucination:** AI invents a function or option that does not exist (see {{Q31}}).
 - **Outdated code:** uses old pandas methods that were removed or changed.
 - **Silent data issues:** blanks, duplicates and text-typed numbers are ignored without warning.
 - **Privacy:** pasting real employee data into a public tool leaks it.
@@ -52,7 +52,7 @@
 - *Would you still use AI?* Yes, for drafts and syntax, never as the final judge.
 **Common mistakes:** trusting code because there is no error message, and testing only on the full real file where you cannot see mistakes.
 
-### Q4 ⭐⭐⭐ 🟢 What is the difference between a code cell and a Markdown cell in Jupyter?
+### Q4 ⭐⭐ 🟢 What is the difference between a code cell and a Markdown cell in Jupyter?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Basic notebook literacy.
 **Say this in the interview:** "A code cell holds Python that runs and shows output. A Markdown cell holds formatted text, like headings and notes, which I use to explain what the code does."
@@ -63,15 +63,15 @@
 - A third type, "Raw", is plain text that is never formatted or run; rarely used.
 **What it means:** code cells calculate, Markdown cells communicate.
 **Likely follow-ups:**
-- *How do you switch the type?* In command mode press `M` for Markdown and `Y` for code (see Q10).
+- *How do you switch the type?* In command mode press `M` for Markdown and `Y` for code (see {{Q10}}).
 **Common mistakes:** typing notes inside a code cell (it causes a syntax error) or forgetting to run a Markdown cell so it still shows raw symbols.
 
-### Q5 ⭐⭐⭐ 🟡 What does "Restart kernel and run all" do, and why should you do it before sharing a notebook?
+### Q5 ⭐⭐ 🟡 What does "Restart kernel and run all" do, and why should you do it before sharing a notebook?
 **Asked at:** commonly asked (no company-specific report found); a 2025 academic study on notebook use discusses "restart and run all" (snippet only).
 **What the interviewer is checking:** Do you know how to prove a notebook works from top to bottom.
 **Say this in the interview:** "It clears Python's memory and then runs every cell in order from the top. I do it before sharing so I know the notebook gives the same results for someone else, not just on my machine with leftover variables."
 **Explain simply:**
-- **Kernel:** the Python engine behind the notebook that remembers your variables (see Q9).
+- **Kernel:** the Python engine behind the notebook that remembers your variables (see {{Q9}}).
 - **Restart:** wipes that memory, so old variables and deleted cells' leftovers vanish.
 - **Run all:** runs cells top to bottom in order.
 - **Why it matters:** if a cell depended on something you ran earlier but later deleted, it now fails, and you find the problem before your colleague does.
@@ -140,9 +140,9 @@ print(all_months)
 - **Step 1, read:** pull the raw attendance files from a fixed folder.
 - **Step 2, clean:** fix dates, remove duplicates, handle blanks.
 - **Step 3, calculate:** attendance percentage, absentees, department totals.
-- **Step 4, save:** write the report to Excel with formatting (see Q38).
+- **Step 4, save:** write the report to Excel with formatting (see {{Q38}}).
 - **Step 5, check:** row counts and totals match the source, otherwise stop and alert someone.
-- **Step 6, schedule:** run automatically (see Q43).
+- **Step 6, schedule:** run automatically (see {{Q43}}).
 **Sample data:** one month of attendance, three employees, 22 working days.
 **Code (what you write in the interview):**
 ```python
@@ -233,7 +233,7 @@ Name: left_flag, dtype: float64
 - **Memory:** variables like `employees` live in the kernel, not in the file.
 - **Restart:** clears all variables and imports; you must rerun the cells.
 - **Interrupt:** stops a long-running cell without clearing memory.
-- **When to restart:** the notebook is stuck, memory is full, or you want a clean test (see Q5).
+- **When to restart:** the notebook is stuck, memory is full, or you want a clean test (see {{Q5}}).
 **What it means:** restart = fresh Python session, same notebook file.
 **Likely follow-ups:**
 - *Does restart delete the outputs?* Not unless you choose "clear outputs".
@@ -244,14 +244,14 @@ Name: left_flag, dtype: float64
 **What the interviewer is checking:** Real hands-on use.
 **Say this in the interview:** "Shift+Enter runs a cell and moves on. In command mode, A adds a cell above, B below, D D deletes, M switches to Markdown and Y back to code. Esc enters command mode."
 **Explain simply:**
-- **Two modes:** edit mode (typing in the cell, green border) and command mode (cell selected, blue border; press Esc).
+- **Two modes:** edit mode (typing in the cell, you see a text cursor) and command mode (the cell is selected but you are not typing; press Esc). Border colours differ between Jupyter versions, so do not rely on them.
 - **Shift+Enter:** run cell and select the next one.
 - **Ctrl+Enter:** run cell and stay on it.
 - **A / B:** insert cell above / below (command mode).
 - **D, D:** delete the selected cell (press D twice).
 - **M / Y:** change cell to Markdown / code.
 - **Z:** undo a cell deletion.
-**What it means:** these few keys let me work without the mouse. In JupyterLab and VS Code the shortcuts are mostly the same (from memory, unverified).
+**What it means:** these few keys let me work without the mouse. JupyterLab and the current Notebook keep the same basic keys; VS Code is mostly the same (VS Code part from memory, unverified).
 **Likely follow-ups:**
 - *Where do you see all shortcuts?* Command mode, press H.
 **Common mistakes:** pressing A or D while still in edit mode (it types letters instead), which confuses beginners.
@@ -270,7 +270,7 @@ Name: left_flag, dtype: float64
 **What it means:** install once, import every time you use it.
 **Likely follow-ups:**
 - *How do you check what is installed?* `pip list` or `pip show openpyxl`.
-- *Why use a virtual environment?* See Q36.
+- *Why use a virtual environment?* See {{Q36}}.
 **Common mistakes:** installing in one Python and running another (so "module not found" persists), and forgetting to restart the kernel.
 
 ### Q12 ⭐⭐ 🟢 What is an API, explained simply for a non-technical person?
@@ -280,12 +280,12 @@ Name: left_flag, dtype: float64
 **Explain simply:**
 - **API:** a set of rules for one program to ask another program for data or actions.
 - **Request:** my question, sent to a web address (URL).
-- **Response:** the answer, usually in JSON (see Q14).
+- **Response:** the answer, usually in JSON (see {{Q14}}).
 - **Why analysts care:** pull fresh data automatically instead of downloading files by hand.
 - **Example:** fetch today's exchange rate, or list employees from an HR system.
 **What it means:** it is a safe, controlled doorway to someone else's data.
 **Likely follow-ups:**
-- *Do you always need a key?* Many APIs need an API key or token to know who is asking (see Q40).
+- *Do you always need a key?* Many APIs need an API key or token to know who is asking (see {{Q40}}).
 **Common mistakes:** giving a definition full of jargon, or confusing an API with a database.
 
 ### Q13 ⭐⭐ 🟢 How do you fetch data from a REST API in Python using the requests library?
@@ -296,9 +296,9 @@ Name: left_flag, dtype: float64
 - **REST API:** an API you call with a normal web address and standard actions; `GET` means "give me data".
 - **requests:** the Python library for making these calls (`pip install requests`).
 - **timeout:** stops the code waiting forever if the server is slow.
-- **raise_for_status():** raises an error if the server replied with a failure code (see Q21).
+- **raise_for_status():** raises an error if the server replied with a failure code (see {{Q21}}).
 - **.json():** turns the reply into Python dictionaries and lists.
-**Sample data:** a small test file `employees.json` served on my own computer at `http://localhost:8000`, standing in for a real service. With a real API you only change the URL (and add an API key, see Q40).
+**Sample data:** a small test file `employees.json` served on my own computer at `http://localhost:8000`, standing in for a real service. With a real API you only change the URL (and add an API key, see {{Q40}}).
 **Code (what you write in the interview):**
 ```python
 import requests
@@ -318,11 +318,11 @@ print(data)
 200
 {'employees': [{'id': 1, 'name': 'Asha', 'department': 'HR'}, {'id': 2, 'name': 'Ravi', 'department': 'IT'}]}
 ```
-**What it means:** status 200 means success, and `data` is now a Python dictionary I can turn into a DataFrame (see Q19).
+**What it means:** status 200 means success, and `data` is now a Python dictionary I can turn into a DataFrame (see {{Q19}}).
 **Likely follow-ups:**
 - *How do you send filters?* Use `params={"department": "HR"}`.
-- *How do you handle failures?* See Q21.
-**Common mistakes:** no `timeout`, not checking the status, and putting the API key in the code (see Q40).
+- *How do you handle failures?* See {{Q21}}.
+**Common mistakes:** no `timeout`, not checking the status, and putting the API key in the code (see {{Q40}}).
 
 ### Q14 ⭐⭐ 🟢 What is JSON, and how does it differ from a CSV file?
 **Asked at:** commonly asked (no company-specific report found).
@@ -332,7 +332,7 @@ print(data)
 - **JSON:** `{"name": "Asha", "skills": ["Excel", "SQL"]}`; keys and values, with lists and nested objects allowed. It maps to Python dictionaries and lists.
 - **CSV:** each line is a row, values separated by commas; every row has the same columns.
 - **Difference:** JSON handles nested, uneven data; CSV is flat, smaller and simpler.
-- **Converting:** nested JSON must be flattened before it fits a table (see Q20).
+- **Converting:** nested JSON must be flattened before it fits a table (see {{Q20}}).
 **Code (what you write in the interview):**
 ```python
 import json
@@ -363,7 +363,7 @@ id,name
 ### Q15 ⭐⭐ 🟢 What is the difference between openpyxl and pandas when working with Excel files?
 **Asked at:** commonly asked (no company-specific report found); the DataCamp Python Excel tutorial describes this split (snippet only).
 **What the interviewer is checking:** Do you pick the right tool: tables versus cells and formatting.
-**Say this in the interview:** "pandas treats a sheet as a table of data: read it, calculate, write it back. openpyxl works on the workbook itself: individual cells, formulas, fonts, colours, column widths. pandas actually uses openpyxl underneath to read and write `.xlsx`."
+**Say this in the interview:** "pandas treats a sheet as a table of data: read it, calculate, write it back. openpyxl works on the workbook itself: individual cells, formulas, fonts, colours, column widths. pandas uses openpyxl underneath to read `.xlsx` by default, and to write it unless XlsxWriter is installed."
 **Explain simply:**
 - **pandas:** best for analysis; one line to read a sheet into a DataFrame and one to save.
 - **openpyxl:** best for editing a specific cell, adding formulas, and formatting.
@@ -407,7 +407,7 @@ Sales Team
 ```
 **What it means:** pandas answered "how many per department"; openpyxl changed one cell. Different jobs.
 **Likely follow-ups:**
-- *Which for a formatted report?* pandas to write the data, then openpyxl to format (see Q38).
+- *Which for a formatted report?* pandas to write the data, then openpyxl to format (see {{Q38}}).
 **Common mistakes:** using openpyxl to analyse thousands of rows cell by cell, or expecting pandas to preserve formatting.
 
 ### Q16 ⭐⭐ 🟢 What information should you give an AI assistant in a prompt to get useful pandas code?
@@ -425,10 +425,10 @@ Sales Team
 **Example prompt:** "I have a pandas DataFrame `employees` with columns employee_id (int), department (text), left_company ('Yes'/'No'). Sample rows: (1, 'Sales', 'Yes'), (2, 'Sales', 'No'), (3, 'HR', 'No'). Give me code that returns attrition rate as a percentage per department, rounded to 1 decimal, sorted highest first. Use pandas 3. Add comments."
 **What it means:** a precise prompt gets code close to correct; a vague prompt gets guesses.
 **Likely follow-ups:**
-- *Why fake rows?* To protect privacy (see Q17).
+- *Why fake rows?* To protect privacy (see {{Q17}}).
 **Common mistakes:** vague prompts ("analyse my data"), leaving out column names, pasting real data, and not stating the output format.
 
-### Q17 ⭐⭐ 🟢 Should you paste real employee data such as salaries or names into a public AI tool? What is the safe alternative?
+### Q17 ⭐⭐⭐ 🟢 Should you paste real employee data such as salaries or names into a public AI tool? What is the safe alternative?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you understand that employee data is confidential and you can still use AI help safely.
 **Say this in the interview:** "No. Salaries and names are personal data, and a public tool sends them outside the company. I would share only the column names, a few made-up rows, or an anonymised sample, and ask for code. I run that code myself on the real file."
@@ -437,7 +437,7 @@ Sales Team
 - The AI does not need real data to write code. It needs the structure: column names, data types, and what you want.
 - Safe options: (1) describe the columns in words; (2) paste 3 to 5 invented rows; (3) anonymise a real sample (drop names, replace IDs, turn exact salary into a band); (4) use a company-approved AI tool, if IT has provided one.
 - Always run the AI's code on the real file on your own machine, not inside the chat.
-**Sample data:** `employees.csv` with employee_id, name, department, monthly_salary, status (5 rows, as in Q18).
+**Sample data:** `employees.csv` with employee_id, name, department, monthly_salary, status (5 rows, as in {{Q18}}).
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -527,7 +527,7 @@ print(employees.head())
 - JSON is text in a standard format: `{"name": "Asha"}` is one record (a dictionary of key and value). A list of those is many records.
 - `response.json()` converts that text to Python objects. `json.loads(text)` does the same for text you already hold.
 - A list of flat dictionaries maps straight to a DataFrame: each dictionary is a row, each key a column.
-- If the records are nested, or hidden under a key like `"data"`, see Q20.
+- If the records are nested, or hidden under a key like `"data"`, see {{Q20}}.
 **Sample data:** a mock API reply held as text. **The live API call was not run here**; with a real API the first line would be `records = requests.get(url, timeout=10).json()`.
 **Code (what you write in the interview):**
 ```python
@@ -550,8 +550,8 @@ print(employees)
 **What it means:** Two records became two rows, ready for filtering and grouping.
 **Likely follow-ups:**
 - *Reply is `{"data": [...]}`?* Use `pd.DataFrame(reply["data"])`.
-- *Nested fields?* `pd.json_normalize` (next question).
-**Common mistakes:** Passing the raw `response` object or the raw text string to `DataFrame`; forgetting to check the status first (Q21); not looking at the JSON structure before converting.
+- *Nested fields?* `pd.json_normalize` ({{Q20}}).
+**Common mistakes:** Passing the raw `response` object or the raw text string to `DataFrame`; forgetting to check the status first ({{Q21}}); not looking at the JSON structure before converting.
 
 ### Q20 ⭐⭐ 🟡 How do you flatten nested JSON from an API into a DataFrame using json_normalize?
 **Asked at:** commonly asked (no company-specific report found)
@@ -594,7 +594,7 @@ print(employees)
 **What the interviewer is checking:** That your script does not break silently or hang forever when the API misbehaves.
 **Say this in the interview:** "I always set a `timeout`, call `raise_for_status()` so error codes become errors, and wrap it in try/except to catch a timeout or a bad status and handle it cleanly."
 **Explain simply:**
-- Every reply has a status code (200 means OK; 4xx and 5xx mean problems, see Q22).
+- Every reply has a status code (200 means OK; 4xx and 5xx mean problems, see {{Q22}}).
 - `raise_for_status()` does nothing on success and raises an error on 4xx/5xx, so you cannot use bad data by accident.
 - Without `timeout`, `requests` can wait forever. A timeout (in seconds) makes it give up.
 - try/except means: try this, and if this specific error happens, do the fallback instead of crashing.
@@ -627,7 +627,7 @@ Request timed out, try again later
 slow -> None
 ```
 **What it means:** Success returns data; a 404 and a timeout are reported and return `None` instead of crashing the report.
-**Alternative:** For temporary problems (timeout, 429, 500), retry 2 or 3 times with a pause (`time.sleep`) before giving up.
+**Alternative:** For temporary problems (timeout, 429, 500), retry 2 or 3 times with a pause (`time.sleep`) before giving up. If the server cannot be reached at all, `requests` raises `requests.exceptions.ConnectionError`, which the code above does not catch; add it, or catch `requests.exceptions.RequestException` to cover all request errors.
 **Likely follow-ups:**
 - *Why not just check `status_code == 200`?* You can, but `raise_for_status` is shorter and covers every error code.
 - *Should you retry a 401 or 404?* No; retrying will not fix a wrong key or address.
@@ -697,7 +697,7 @@ print(all_sheets["Attendance"])
 - Column arithmetic works on the whole column at once, no loop needed.
 - Save to a new file name so the original stays safe.
 - `index=False` stops pandas writing its 0, 1, 2 row numbers as an extra column.
-**Sample data:** `employees.xlsx`, same 5 employees as Q18.
+**Sample data:** `employees.xlsx`, same 5 employees as {{Q18}}.
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -754,7 +754,7 @@ print(pd.ExcelFile("hr_report.xlsx").sheet_names)
 **What it means:** One workbook, two sheets, ready to email. (The last print is only to confirm the sheets here.)
 **Likely follow-ups:**
 - *Add a sheet to an existing file?* `pd.ExcelWriter("file.xlsx", mode="a", engine="openpyxl")`.
-- *Formatting?* Use openpyxl afterwards (Q29).
+- *Formatting?* Use openpyxl afterwards ({{Q29}}).
 **Common mistakes:** Calling `to_excel("same.xlsx")` twice (second call replaces the first file); forgetting the `with` so nothing is saved; sheet names longer than 31 characters.
 
 ### Q26 ⭐⭐ 🟡 What is out-of-order execution in Jupyter, and how can it give you wrong results?
@@ -765,7 +765,7 @@ print(pd.ExcelFile("hr_report.xlsx").sheet_names)
 - The kernel (the program running your code) keeps variables in memory. Cells are not automatically re-run in sequence.
 - The number beside each cell (`In [5]`) shows the real order it ran in.
 - If you re-run a cell that changes data (a raise, a filter), it applies again on top of the earlier change.
-- Fix: before trusting or sharing, use "Restart kernel and run all" (Q5) so the notebook runs once from the top.
+- Fix: before trusting or sharing, use "Restart kernel and run all" ({{Q5}}) so the notebook runs once from the top.
 **Sample data:** three cells shown below. Here I ran them as a plain script in the same order to get the output (not inside a live notebook).
 **Code (what you write in the interview):**
 ```python
@@ -806,7 +806,7 @@ print(employees["monthly_salary"].sum())
 | Runs | Cell by cell, in any order | Top to bottom, every time |
 | Shows | Code, tables, charts and notes together | Only what you print or save |
 | Best for | Exploring data, learning, sharing findings | Repeatable jobs, scheduling, automation |
-| Risk | Out-of-order cells (Q26) | Harder to inspect step by step |
+| Risk | Out-of-order cells ({{Q26}}) | Harder to inspect step by step |
 
 - A script runs from a terminal with `python monthly_report.py`, and can be scheduled (Windows Task Scheduler, cron).
 - A common flow: explore in a notebook, then copy the clean steps into a script.
@@ -879,7 +879,7 @@ Asha
 **What it means:** I read Asha's name and changed her status in a copy of the file (saved under a new name to protect the original).
 **Likely follow-ups:**
 - *Loop through rows?* `for row in sheet.iter_rows(values_only=True):`.
-- *Why not pandas?* See Q15: pandas for tables, openpyxl for formatting and single cells.
+- *Why not pandas?* See {{Q15}}: pandas for tables, openpyxl for formatting and single cells.
 **Common mistakes:** Forgetting `save`; expecting the saved file to keep charts or macros (openpyxl may drop some); reading a formula cell without `data_only=True` and getting the formula text; saving over the original file.
 
 ### Q30 ⭐⭐ 🟡 Write code to loop through a list of department names and save each department's data to a separate Excel file.
@@ -923,7 +923,7 @@ Saved Finance with 1 rows
 **Explain simply:**
 - The AI predicts likely text; it does not look things up or run code, so it can invent names that sound right.
 - Typical signs: `AttributeError` (method does not exist), an unknown argument, or code that runs but does something different from what was claimed.
-- Dangerous case: it runs without error but the logic is subtly wrong (see Q32).
+- Dangerous case: it runs without error but the logic is subtly wrong (see {{Q32}}).
 - Checks: run on a tiny sample, look up the function in the official docs, ask the AI to explain each line, and compare with a number you know.
 **Sample data:** a 3-row list of names, one repeated.
 **Code (what you write in the interview):**
@@ -945,11 +945,11 @@ False
 0  Asha
 2  Ravi
 ```
-**What it means:** `remove_duplicates` does not exist; the real method is `drop_duplicates`. Another case I confirmed here: `DataFrame.append`, which older tutorials use, raises `AttributeError` in pandas 3.0.5 because it was removed (use `pd.concat`).
+**What it means:** `remove_duplicates` does not exist; the real method is `drop_duplicates`. Another case I confirmed here: `DataFrame.append`, which older tutorials use, raises `AttributeError` today because it was removed in pandas 2.0 (use `pd.concat`).
 **Likely follow-ups:**
 - *Does a successful run mean the code is right?* No; check the result against a known number.
 - *Does pasting the error back help?* Often yes, but still verify the fix.
-**Common mistakes:** Copying code without running it; trusting an answer because it sounds sure; using outdated syntax from old tutorials; pasting real employee data to "help" the AI (Q17).
+**Common mistakes:** Copying code without running it; trusting an answer because it sounds sure; using outdated syntax from old tutorials; pasting real employee data to "help" the AI ({{Q17}}).
 
 ### Q32 ⭐⭐ 🟡 What would you do if an AI assistant suggests code that gives a different number from your manual Excel calculation?
 **Asked at:** commonly asked (no company-specific report found)
@@ -995,12 +995,12 @@ print(employees["monthly_salary"].sum())   # total after removing the repeat
 **What the interviewer is checking:** Do you treat a notebook as a document other people must trust, not just scratch paper?
 **Say this in the interview:** "I put a title and purpose at the top, explain each section in a Markdown cell, list the input files and the libraries needed, keep cells in a clean top-to-bottom order, and finish with 'Restart kernel and run all' so I know it really runs."
 **Explain simply:**
-- **Markdown cell:** a cell for plain-text notes (headings, bullets), not code (see Q4).
+- **Markdown cell:** a cell for plain-text notes (headings, bullets), not code (see {{Q4}}).
 - **Top cell:** title, author, date, one-line purpose, and what the output is (for example "monthly attrition by department").
 - **Setup cell:** all `import` lines together, and the input file names in one place, so a colleague changes one line, not ten.
 - **Section headings and short comments:** say *why* a step exists ("remove test employees"), not just what the code does.
-- **Requirements:** list library versions in a `requirements.txt` file (see Q36) and say which Python version you used.
-- **Last check:** Kernel > Restart and run all (see Q5); fix anything that breaks.
+- **Requirements:** list library versions in a `requirements.txt` file (see {{Q36}}) and say which Python version you used.
+- **Last check:** Kernel > Restart and run all (see {{Q5}}); fix anything that breaks.
 
 **Sample data:** a typical notebook skeleton (Markdown cells shown as comments).
 **Code (what you write in the interview):**
@@ -1017,8 +1017,8 @@ input_file = "hr_data.xlsx"          # change this line to use another file
 ```
 **What it means:** A stranger can read the purpose, see which file to change, and re-run from the top without asking me anything.
 **Likely follow-ups:**
-- *Would you share the .ipynb or an HTML copy?* HTML for managers (Q35), the notebook plus requirements for colleagues who will re-run it.
-- *Where do you keep passwords?* Never in the notebook (see Q40).
+- *Would you share the .ipynb or an HTML copy?* HTML for managers ({{Q35}}), the notebook plus requirements for colleagues who will re-run it.
+- *Where do you keep passwords?* Never in the notebook (see {{Q40}}).
 
 **Common mistakes:** No explanation at all; file paths like `C:\Users\me\Desktop` that only work on one laptop; leaving old, unused cells; never checking a full re-run.
 
@@ -1062,14 +1062,14 @@ plt.show()
 - **HTML export:** one file that opens in any browser, with charts and tables included. No Python needed to read it.
 - **PDF:** needs extra software installed (LaTeX), so many people open the HTML and use Print > Save as PDF instead.
 - **Command line:** `jupyter nbconvert --to html report.ipynb`. Add `--no-input` to hide the code cells.
-- Clean up first: Restart and run all (Q5), delete scratch cells, add Markdown headings.
+- Clean up first: Restart and run all ({{Q5}}), delete scratch cells, add Markdown headings.
 
 **Sample data:** none needed.
 **Code (what you write in the interview):**
 ```
 jupyter nbconvert --to html --no-input monthly_report.ipynb
 ```
-**Output:** creates `monthly_report.html` next to the notebook. (Not run here: nbconvert is not installed in this environment, so the command is from memory, unverified.)
+**Output:** creates `monthly_report.html` next to the notebook (checked by running it with nbconvert).
 **What it means:** The manager gets a clean web page with tables and charts, without the code.
 **Likely follow-ups:**
 - *Is there any data risk?* Yes, the HTML contains every output shown, including names or salaries. Check before emailing.
@@ -1158,7 +1158,7 @@ workbook.save("salary_report.xlsx")
 **Output:** no printed output; the file is saved. Reading it back showed: header bold = `True`, column A width = `18.0`, B2 format = `#,##0.00`.
 **What it means:** The file opens in Excel with a bold header, readable widths and formatted salaries.
 **Likely follow-ups:**
-- *Can pandas alone do this?* Only a little (with `xlsxwriter`); openpyxl is the usual tool for editing styles.
+- *Can pandas do this without openpyxl?* Yes, when writing a new file, through the XlsxWriter engine; openpyxl is the usual tool for editing an existing file.
 
 **Common mistakes:** Formatting before saving the pandas file (the later `to_excel` overwrites it); forgetting `workbook.save`; leaving the file open in Excel, which blocks saving.
 
@@ -1275,7 +1275,7 @@ print(employees)
 **What it means:** Three requests (2 + 2 + 1 rows) plus one empty page gave all 5 employees in one table.
 **Likely follow-ups:**
 - *What if the API gives a "next" URL?* Loop while that URL exists.
-- *How do you avoid hitting the rate limit?* Add a pause (Q42).
+- *How do you avoid hitting the rate limit?* Add a pause ({{Q42}}).
 
 **Common mistakes:** Only reading page 1 and assuming that is all the data; infinite loop when the stop condition never triggers; appending DataFrames in the loop (slow).
 
@@ -1285,7 +1285,7 @@ print(employees)
 **Say this in the interview:** "Rate limiting means the API allows only a certain number of requests per minute. In a loop I add `time.sleep` between calls, and if I get a 429 error I wait and retry with a growing delay."
 **Explain simply:**
 - **Rate limit:** a cap such as 60 calls per minute, to protect the service from overload.
-- Going over it returns status **429 "Too Many Requests"** (see Q22), and repeated abuse can get your key blocked.
+- Going over it returns status **429 "Too Many Requests"** (see {{Q22}}), and repeated abuse can get your key blocked.
 - Simple fix: `time.sleep(1)` between calls. 1 call per second is 60 per minute.
 - Better: on a 429, wait (many APIs send a `Retry-After` header with the seconds), double the wait each retry, and give up after a few tries (called **exponential backoff**).
 
@@ -1355,7 +1355,7 @@ Output: `Too many requests, waiting 1 seconds`, `Too many requests, waiting 2 se
 **What it means:** Every Monday at 8:00 the script runs and its messages go to a log file.
 **Likely follow-ups:**
 - *What if the laptop is off?* The job is missed, so use a server or a company scheduler.
-- *Where do credentials go?* Environment variables, not the script (Q40).
+- *Where do credentials go?* Environment variables, not the script ({{Q40}}).
 
 **Common mistakes:** Relying on relative paths that break when the scheduler starts from a different folder; no logging; scheduling a notebook instead of a script.
 
@@ -1373,6 +1373,14 @@ Output: `Too many requests, waiting 1 seconds`, `Too many requests, waiting 2 se
 **Sample data:** `employees` with 5 made-up rows (name, department, status): Asha HR Active, Ravi Sales Left, Meena Sales Active, Karan Finance Active, Divya HR Left.
 **Code (what you write in the interview):**
 ```python
+import pandas as pd
+
+employees = pd.DataFrame({
+    "name": ["Asha", "Ravi", "Meena", "Karan", "Divya"],
+    "department": ["HR", "Sales", "Sales", "Finance", "HR"],
+    "status": ["Active", "Left", "Active", "Active", "Left"],
+})
+
 # Code the AI explained as "keeps employees who left, then counts them by department"
 left = employees[employees["status"] == "Left"]
 print(len(employees), len(left))          # does the row count drop like the AI said?
@@ -1399,9 +1407,9 @@ dtype: int64
 **Explain simply:**
 - **Copy first:** never experiment on the original.
 - **Read the notes and imports:** which libraries and which input files does it need? Check for a `requirements.txt`.
-- **Environment:** make a virtual environment (Q36) and `pip install -r requirements.txt`.
+- **Environment:** make a virtual environment ({{Q36}}) and `pip install -r requirements.txt`.
 - **Paths:** replace paths like `C:\Users\former_colleague\...` with files you have.
-- **Run all:** Kernel > Restart and run all (Q5); read the first error, fix it, repeat.
+- **Run all:** Kernel > Restart and run all ({{Q5}}); read the first error, fix it, repeat.
 - **Compare:** the totals should match the old saved outputs (headcount, sums). If not, find out why before using it.
 - **Security check:** look for hard-coded passwords or keys and do not run code you do not understand on live data.
 
@@ -1421,7 +1429,7 @@ dtype: int64
 - **concat** stacks the daily tables into one long table.
 - **Absenteeism %** = absent days / working days x 100. A True/False "is absent" column averages to exactly that share.
 - `ExcelWriter` lets you write several sheets into one file; `groupby` on department makes one table per sheet.
-- Then openpyxl formats (see Q38).
+- Then openpyxl formats (see {{Q38}}).
 
 **Sample data:** 3 daily files (3, 4, 5 Nov 2026) with employee_id, name, department, status. Asha is present all 3 days, Ravi is absent on 2 of 3, Meena absent on 2 of 3, John present all 3. Asha and Ravi are in HR; Meena and John are in IT.
 **Code (what you write in the interview):**
@@ -1490,7 +1498,7 @@ Header cells were confirmed bold.
 **What it means:** The best tool is the simplest one that the team can maintain. Automating a broken or unclear process just makes mistakes faster, so I document the manual steps first.
 **Likely follow-ups:**
 - *Example?* Monthly attendance from 30 site files: Python (or Power Query). A one-time payroll check of one file: Excel.
-- *What about maintenance?* Whoever builds it must hand over notes and tests (Q33).
+- *What about maintenance?* Whoever builds it must hand over notes and tests ({{Q33}}).
 
 **Common mistakes:** Automating a task done once; building in Python something nobody else can maintain; ignoring how often the input format changes.
 
@@ -1500,15 +1508,15 @@ Header cells were confirmed bold.
 **Say this in the interview:** "I describe the problem and the table structure with fake data, ask for code, then I review it line by line, test it on a small case I can check by hand, compare it with my own Excel numbers, and document it. I never paste real employee data, and I never delegate the definitions, the final numbers or the conclusions."
 **Explain simply:**
 1. **Define first (me):** what the report must show, e.g. attrition rate by department, and the exact definition (leavers / average headcount).
-2. **Prompt:** give the goal, column names and types, 5 rows of **made-up** data, the pandas version, the output format wanted, and rules ("do not modify the original table"). See Q16.
+2. **Prompt:** give the goal, column names and types, 5 rows of **made-up** data, the pandas version, the output format wanted, and rules ("do not modify the original table"). See {{Q16}}.
 3. **Review:** read every line; look for functions that do not exist, wrong filters, wrong divisors, silent NaN handling, changed row counts.
 4. **Test:** run on the tiny table and check by hand; compare with an Excel pivot on a real extract (done locally); test edge cases (empty department, duplicates, missing dates).
 5. **Reconcile:** totals must match the source and HR's own numbers before anything is shared.
-6. **Document:** Markdown notes, assumptions, source files, version, and a note that AI helped, then Restart and run all (Q5).
+6. **Document:** Markdown notes, assumptions, source files, version, and a note that AI helped, then Restart and run all ({{Q5}}).
 7. **Review by a person** before it goes to management.
 
 **Never delegate:**
-- Pasting real names, IDs, salaries or health data into a public tool (use fake or masked data or a company-approved tool; see Q17).
+- Pasting real names, IDs, salaries or health data into a public tool (use fake or masked data or a company-approved tool; see {{Q17}}).
 - Business definitions and policy judgement (who counts as an employee, what is "absent").
 - Checking that the numbers are right, and signing off the result.
 - Conclusions or recommendations that affect people (hiring, pay, performance, dismissal), and anything requiring legal or ethical decisions.
@@ -1516,7 +1524,54 @@ Header cells were confirmed bold.
 **Sample data:** none needed.
 **What it means:** AI speeds up first drafts; I stay accountable for the number, and the data stays protected.
 **Likely follow-ups:**
-- *What if AI and Excel disagree?* Reconcile row by row until the cause is found (Q32), never just pick the nicer number.
+- *What if AI and Excel disagree?* Reconcile row by row until the cause is found ({{Q32}}), never just pick the nicer number.
 - *What if the company bans external AI?* Use the approved internal tool, or ask for logic and pseudocode only, no data.
 
 **Common mistakes:** Trusting code that "runs without errors" (it can run and still be wrong); pasting real employee files; no tests; no record of how the report was built.
+
+### Q49 ⭐⭐ 🟡 Walk me through an analysis where you used an AI assistant. Where was it wrong, and how did you check?
+**Asked at:** typical AI-use question in 2026 question lists (a KORE1 2026 article lists this chain, snippet only); not a specific company's question.
+**What the interviewer is checking:** Can you give one real example, name the mistake, and show the check that caught it?
+**Say this in the interview:** "I asked an assistant for the company attrition rate. Its code ran, but it averaged the department rates, so a two-person team counted as much as a ten-person team. I caught it by counting leavers and headcount by hand. I changed it to all leavers divided by all employees, and I shared only made-up rows with the tool." This is a template: tell your own real case.
+**Explain simply:**
+- A good answer has five parts: the task, what the AI gave, how you checked, what you fixed, what data you kept private.
+- The mistake here is an "average of averages": each department gets the same weight, whatever its size.
+- Code like this raises no error, so only a second calculation shows it.
+**Sample data:** 12 made-up employees: Sales has 10 people and 5 leavers; HR has 2 people and no leavers. The company definition here is leavers divided by headcount.
+**Code (what you write in the interview):**
+```python
+import pandas as pd
+
+# one row per employee: 10 in Sales, 2 in HR
+employees = pd.DataFrame({
+    "department": ["Sales"] * 10 + ["HR"] * 2,
+    "left_flag": [1] * 5 + [0] * 5 + [0] * 2,
+})
+
+# what the assistant wrote: average of the department rates
+ai_rate = employees.groupby("department")["left_flag"].mean().mean() * 100
+print("AI version:", round(ai_rate, 1))
+
+# correct company rate: all leavers / all employees
+true_rate = employees["left_flag"].mean() * 100
+print("Correct:", round(true_rate, 1))
+
+# hand check from the counts
+print(employees.groupby("department")["left_flag"].agg(["sum", "count"]))
+```
+**Output:**
+```
+AI version: 25.0
+Correct: 41.7
+            sum  count
+department            
+HR            0      2
+Sales         5     10
+```
+**What it means:** The assistant's 25.0% was far too low. 5 leavers out of 12 employees is 41.7%.
+**Likely follow-ups:**
+- *What did you give the tool?* Column names, types and a few invented rows, never real names or salaries ({{Q17}}).
+- *How do you check when you do not know the answer?* Compare with a second method, such as a pivot table, and test on a tiny table ({{Q3}}).
+- *What if you have never had a case?* Say so, then show on a small example how you would check it.
+**Common mistakes:** Saying "AI has never been wrong for me"; inventing a story; describing the tool instead of your check.
+

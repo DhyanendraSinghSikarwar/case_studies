@@ -1,6 +1,6 @@
 # Book 3 — Python & pandas for Analysts | Part 7: Dates & Time Series in pandas 🟡
 
-**Target:** 40 questions | **Actual:** 46 questions
+**Target:** 40 questions | **Actual:** 47 questions
 **Scope:** parsing and extracting dates, date arithmetic, filtering by date, resampling, shift, rolling windows, month-over-month growth and time zones in pandas, with HR and sales examples.
 
 ### Q1 ⭐⭐⭐ 🟢 How do you convert a text column of dates to a proper datetime column in pandas?
@@ -30,8 +30,8 @@ dtype: object
 ```
 **What it means:** the column is now a datetime type (older pandas shows `datetime64[ns]`; same idea, different time precision).
 **Likely follow-ups:**
-- *What if some values are bad?* Use `errors="coerce"` (Q7).
-- *What if the format is unusual?* Pass `format=` (Q22) or `dayfirst=True` (Q21).
+- *What if some values are bad?* Use `errors="coerce"` ({{Q7}}).
+- *What if the format is unusual?* Pass `format=` ({{Q22}}) or `dayfirst=True` ({{Q21}}).
 **Common mistakes:** not assigning the result back, so the column stays text; assuming a CSV date column is already a date.
 
 ### Q2 ⭐⭐⭐ 🟢 Write code to read a CSV with a joining_date column and make pandas parse it as a date while loading.
@@ -72,7 +72,7 @@ dtype: object
 **Explain simply:**
 - **Accessor:** a prefix (`.dt`) that opens a group of date tools on a column, like `.str` for text.
 - `year`, `month`, `day` are attributes (no brackets); `day_name()` is a method (brackets).
-- It only works on a datetime column, not text (see Q31).
+- It only works on a datetime column, not text (see {{Q31}}).
 **Sample data:** three joining dates.
 **Code (what you write in the interview):**
 ```python
@@ -97,7 +97,7 @@ print(employees)
 **What it means:** each joining date is split into year, month, day and the name of the weekday.
 **Likely follow-ups:**
 - *How do I get the month name?* `.dt.month_name()`.
-- *What does `.dt.weekday` give?* A number, Monday = 0 to Sunday = 6.
+- *How do you get the weekday as a number?* `.dt.day_of_week`, Monday = 0 to Sunday = 6. (The older spellings `.dt.weekday` and `.dt.dayofweek` show a deprecation warning on pandas 3.1.)
 **Common mistakes:** writing `day_name` without brackets; using `.dt` on a text column; forgetting that weekday numbers start at 0 for Monday.
 
 ### Q4 ⭐⭐⭐ 🟢 Write code to calculate the number of days between date_of_joining and date_of_exit for each employee.
@@ -172,7 +172,7 @@ print(employees)
 ```
 **What it means:** Asha has been here about 6.8 years, Meena about 1.3.
 **Likely follow-ups:**
-- *How do you get whole completed years?* Use `// 365.25`-style floor division, or `np.floor`.
+- *How do you get whole completed years?* Compare the calendar, not the day count: `today.year - d.dt.year`, then subtract 1 where this year's anniversary has not come yet. Floor division by 365.25 gives 0 for someone on their exact first anniversary (365 days, checked).
 - *For people who left?* Use the exit date instead of today where it exists.
 **Common mistakes:** dividing by 365 and drifting over long periods; using `.dt.year` differences (2026 minus 2020 ignores the month); leaving the time part in "today".
 
@@ -183,7 +183,7 @@ print(employees)
 **Explain simply:**
 - **Period "M":** a whole month (2026-01) instead of an exact day, so all January orders share one label.
 - **groupby then sum:** pile the rows by month, then add each pile.
-- The date column must already be datetime (Q1).
+- The date column must already be datetime ({{Q1}}).
 **Sample data:** five orders across January to March.
 **Code (what you write in the interview):**
 ```python
@@ -212,6 +212,7 @@ Freq: M, Name: amount, dtype: int64
 **Likely follow-ups:**
 - *Why not group by `.dt.month`?* It mixes January 2025 and January 2026 together.
 - *Why "ME" and not "M"?* In pandas 3 "M" raises an error (verified); use "ME" for month-end.
+- *Typical follow-up: "Your total does not match Finance's. Why might that be?"* A different date column (order date or invoice date), cancelled or returned orders, duplicate rows, or dates that failed to convert and dropped out of the groupby.
 **Common mistakes:** grouping by month number across several years; running it on a text date column.
 
 ### Q7 ⭐⭐⭐ 🟡 What does errors="coerce" do in pd.to_datetime, and how do you find which rows failed to convert?
@@ -247,7 +248,7 @@ print(failed_rows)
 **What it means:** two rows could not be converted; I can now fix them or ask the data owner.
 **Likely follow-ups:**
 - *What does `errors="ignore"` do?* It no longer works in pandas 3 (on 3.0.5 it raised an error when I ran it); use coerce.
-- *What if many rows fail?* Check the format; the data may be day-first (Q21).
+- *What if many rows fail?* Check the format; the data may be day-first ({{Q21}}).
 **Common mistakes:** coercing and moving on without checking the NaT rows; counting NaT without comparing to the original blanks.
 
 ### Q8 ⭐⭐⭐ 🟡 What is the difference between resample and groupby in pandas for time-based aggregation?
@@ -292,7 +293,7 @@ Freq: ME, Name: amount, dtype: int64
 ```
 **What it means:** groupby hides February; resample shows it as 0, which matters for charts and averages.
 **Likely follow-ups:**
-- *Can you do both together?* Yes, `pd.Grouper(freq="ME")` inside groupby (Q42).
+- *Can you do both together?* Yes, `pd.Grouper(freq="ME")` inside groupby ({{Q42}}).
 - *Which is faster?* Not a deciding factor at interview scale.
 **Common mistakes:** calling resample on a text column or without a datetime index; missing that empty months vanish in groupby.
 
@@ -365,8 +366,9 @@ print(sales)
 ```
 **What it means:** sales grew 20% in February, fell 10% in March and grew 25% in April.
 **Likely follow-ups:**
-- *Why is January NaN?* No earlier month to compare with (Q24).
-- *Raw orders, not monthly?* Resample to months first (Q9), then `pct_change`.
+- *Why is January NaN?* No earlier month to compare with ({{Q24}}).
+- *Typical follow-up: "Sales are down 20% this month. What do you check first?"* Whether the month is complete: comparing 10 days of this month with a full last month always looks like a fall. Then check for missing data loads before looking for a business reason.
+- *Raw orders, not monthly?* Resample to months first ({{Q9}}), then `pct_change`.
 **Common mistakes:** forgetting to sort by date; dividing by the current month instead of the previous one; forgetting that a 0 in the previous month gives infinity.
 
 ### Q11 ⭐⭐⭐ 🟡 How do you calculate a 7-day rolling average of daily orders in pandas?
@@ -409,7 +411,7 @@ print(orders)
 ```
 **What it means:** on 7 January the average over the first seven days is 28.6; the line rises smoothly toward 35.6.
 **Likely follow-ups:**
-- *What if days are missing?* Rolling counts rows, not days; fill the missing dates first (Q28).
+- *What if days are missing?* `rolling(7)` counts rows, not days. Fill the missing dates first ({{Q28}}), or set the date as the index and use `rolling("7D")`, which looks back 7 calendar days.
 - *Centre the window?* Add `center=True`.
 **Common mistakes:** unsorted data; counting rows when days are missing; reading the NaN rows as errors.
 
@@ -496,7 +498,7 @@ date
 - **start / end:** the first and last date (end is included).
 - **periods:** how many dates you want, as an alternative to `end`.
 - **freq:** the step: "D" day, "W" week, "MS" month start, "ME" month end, "B" business day.
-- Handy for building a full calendar to find or fill missing dates (Q28).
+- Handy for building a full calendar to find or fill missing dates ({{Q28}}).
 **Sample data:** none needed; the code creates the dates itself.
 **Code (what you write in the interview):**
 ```python
@@ -519,7 +521,7 @@ DatetimeIndex(['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01'], dtype='d
 **Likely follow-ups:**
 - *Only working days?* `freq="B"` (Monday to Friday; it does not know public holidays).
 - *Use it in a DataFrame?* `pd.DataFrame({"date": pd.date_range(...)})`.
-**Common mistakes:** giving `end` and `periods` together with `start` (too many inputs); mixing up "MS" and "ME"; using the removed "M" code.
+**Common mistakes:** giving `start`, `end`, `periods` and `freq` all at once (pandas allows only three of the four); mixing up "MS" and "ME"; using the removed "M" code.
 
 ### Q15 ⭐⭐ 🟢 How do you find the earliest and latest date in a column and the span between them?
 **Asked at:** commonly asked (no company-specific report found).
@@ -594,7 +596,7 @@ datetime64[us]
 **What it means:** the column is `datetime64`, one value is a `Timestamp`, and the gap between two is a `Timedelta` of 552 days.
 **Likely follow-ups:**
 - *What is the `[us]` or `[ns]`?* The time precision (microseconds or nanoseconds); pandas 3 often shows `us`, older versions `ns`.
-- *What is a Period?* A whole span such as "March 2026" (Q45).
+- *What is a Period?* A whole span such as "March 2026" ({{Q45}}).
 **Common mistakes:** mixing up Timestamp (a moment) and Timedelta (a duration); treating the `datetime64` dtype as a single value.
 
 ### Q17 ⭐⭐ 🟢 How do you check whether a column is stored as text or as datetime?
@@ -641,12 +643,13 @@ True
 
 ### Q18 ⭐⭐ 🟢 Write code to add a new column that flags weekend dates (Saturday or Sunday) in an attendance table.
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Can you use `.dt.dayofweek` and a simple comparison to build a True/False flag?
-**Say this in the interview:** "pandas numbers weekdays from Monday as 0 to Sunday as 6, so weekend means 5 or more. I compare `dt.dayofweek >= 5` and store it in a new column."
+**What the interviewer is checking:** Can you use `.dt.day_of_week` and a simple comparison to build a True/False flag?
+**Say this in the interview:** "pandas numbers weekdays from Monday as 0 to Sunday as 6, so weekend means 5 or more. I compare `dt.day_of_week >= 5` and store it in a new column."
 **Explain simply:**
-- `.dt.dayofweek` gives a number for each date: Monday 0, Tuesday 1, ... Saturday 5, Sunday 6.
+- `.dt.day_of_week` gives a number for each date: Monday 0, Tuesday 1, ... Saturday 5, Sunday 6.
+- Older code writes `.dt.dayofweek`; it still runs, but pandas 3.1 warns that it is deprecated (checked on 3.1.2).
 - `>= 5` gives True for Saturday and Sunday, False for the rest.
-- The column must already be a datetime (see Q1).
+- The column must already be a datetime (see {{Q1}}).
 **Sample data:** five days of attendance with the headcount present.
 **Code (what you write in the interview):**
 ```python
@@ -658,7 +661,7 @@ attendance = pd.DataFrame({
 })
 
 # Monday is 0 and Sunday is 6, so 5 and 6 are the weekend
-attendance["is_weekend"] = attendance["date"].dt.dayofweek >= 5
+attendance["is_weekend"] = attendance["date"].dt.day_of_week >= 5
 print(attendance)
 ```
 **Output:**
@@ -746,7 +749,7 @@ print(orders)
 ```
 **What it means:** The new column shows dates in the 05-Nov-2026 style for display or export.
 **Likely follow-ups:**
-- *How do you go the other way?* `pd.to_datetime(text, format="%d-%b-%Y")` (see Q22).
+- *How do you go the other way?* `pd.to_datetime(text, format="%d-%b-%Y")` (see {{Q22}}).
 - *Why not format first and then sort?* Text sorts alphabetically ("01-Apr" before "01-Jan" is wrong order by date); sort by the real date, then format.
 **Common mistakes:** Formatting early and then trying to use `.dt` on the text; using `%m` when you want the month name (`%b`); using `.strftime` without `.dt` on a Series.
 
@@ -781,7 +784,7 @@ print(raw)
 **Likely follow-ups:**
 - *What if the file mixes both layouts?* Ask the data owner; do not guess. Parse each source with its own format.
 - *Best fix at the source?* Use ISO format `YYYY-MM-DD`, which is never ambiguous.
-**Common mistakes:** Accepting the default and not noticing days and months swapped when the day is 12 or less; using `dayfirst=True` on ISO dates like 2026-04-03.
+**Common mistakes:** Accepting the default and not noticing days and months swapped when the day is 12 or less; using `dayfirst=True` on ISO dates (in a test on pandas 3, `"2026-04-03"` with `dayfirst=True` became 4 March).
 
 ### Q22 ⭐⭐ 🟡 How do you parse a date column stored in a custom format such as 20260315 or 15-Mar-26?
 **Asked at:** commonly asked (no company-specific report found)
@@ -816,7 +819,7 @@ print(dates)
 ```
 **What it means:** Both custom layouts were read into real dates. If the compact column were integers, use `dates["compact"].astype(str)` first (verified: this also gives 2026-03-15).
 **Likely follow-ups:**
-- *What if a few rows do not match?* Add `errors="coerce"` and look at the NaT rows (see Q7).
+- *What if a few rows do not match?* Add `errors="coerce"` and look at the NaT rows (see {{Q7}}).
 - *Why give a format at all?* It is faster and avoids wrong guesses.
 **Common mistakes:** Using `%Y` for a two-digit year (use `%y`); using `%m` for a month name (use `%b`); passing integers without converting to text.
 
@@ -859,7 +862,7 @@ print(daily)
 **Likely follow-ups:**
 - *Is the column a float now?* Yes, NaN forces decimals (120.0).
 - *How do you shift within a group (per employee)?* `df.groupby("employee")["col"].shift(1)`.
-**Common mistakes:** Not sorting by date first; missing days in the data, so "previous row" is not "yesterday" (reindex to all days first, see Q28); forgetting the first row is NaN.
+**Common mistakes:** Not sorting by date first; missing days in the data, so "previous row" is not "yesterday" (reindex to all days first, see {{Q28}}); forgetting the first row is NaN.
 
 ### Q24 ⭐⭐ 🟡 How do you use pct_change on monthly data, and why is the first value NaN?
 **Asked at:** commonly asked (no company-specific report found)
@@ -987,7 +990,7 @@ print(sales)
 ```
 **What it means:** 2025 reaches 300 by December. In 2026 the running total starts again at 150, so the last row shows 500 year to date.
 **Likely follow-ups:**
-- *How do you do it by financial year?* Group by the financial year label instead (Q27).
+- *How do you do it by financial year?* Group by the financial year label instead ({{Q27}}).
 - *Running total per employee or region too?* `groupby(["region", "year"])`.
 **Common mistakes:** Calling `cumsum()` without `groupby` (it never restarts); not sorting by date first.
 
@@ -1178,7 +1181,7 @@ print(pd.DataFrame(results))
 1  2026-02                   3        1           33.3
 2  2026-03                   3        1           33.3
 ```
-**What it means:** Each month, 1 of 3 starting employees left, so monthly attrition is 33.3%. (Small sample on purpose; real monthly rates are usually 1-3%.) Annual attrition is not 12 times the monthly rate; compute it from leavers in the year over average headcount.
+**What it means:** Each month, 1 of 3 starting employees left, so monthly attrition is 33.3%. (Small sample on purpose; real monthly rates are normally far lower than this.) Annual attrition is not 12 times the monthly rate; compute it from leavers in the year over average headcount.
 **Likely follow-ups:**
 - *What if starting headcount is 0?* The division fails or gives inf; guard with an `if`.
 - *Why a loop?* It is easy to explain line by line; a vectorised version exists but is harder to defend live.
@@ -1190,8 +1193,8 @@ print(pd.DataFrame(results))
 **Say this in the interview:** "The column is still text, so `.dt` does not work. I convert it with `pd.to_datetime` first, then use `.dt`."
 **Explain simply:**
 - `.dt` is a set of date tools (year, month, weekday). It only works on real datetime columns.
-- The error means the column is text (`str`/`object`) or numbers. Check with `df.dtypes` (Q17).
-- Reading a CSV gives text for dates unless you use `parse_dates` (Q2).
+- The error means the column is text (`str`/`object`) or numbers. Check with `df.dtypes` ({{Q17}}).
+- Reading a CSV gives text for dates unless you use `parse_dates` ({{Q2}}).
 **Sample data:** joining dates that were loaded as text.
 **Code (what you write in the interview):**
 ```python
@@ -1215,7 +1218,7 @@ Name: joining_date, dtype: int32
 (Before the fix, running `.dt.year` raised: `AttributeError: Can only use .dt accessor with datetimelike values`, verified.)
 **What it means:** After conversion, `.dt.year` works and returns 2024 for both rows.
 **Likely follow-ups:**
-- *What if conversion fails on some rows?* Use `errors="coerce"` and inspect the NaT rows (Q7).
+- *What if conversion fails on some rows?* Use `errors="coerce"` and inspect the NaT rows ({{Q7}}).
 - *How do you avoid it when loading a CSV?* Use `pd.read_csv(..., parse_dates=["joining_date"])`.
 **Common mistakes:** Using `.dt` on the whole DataFrame instead of one column; converting but not assigning the result back to the column.
 
@@ -1265,7 +1268,7 @@ print(result)
 **Explain simply:**
 - `asfreq("D")` means: give me one row per day. Existing values are kept as they are; new days get NaN (empty).
 - `resample("W")` means: group the days into weeks, then calculate (sum, mean, count) on each group.
-- asfreq throws away nothing but also adds up nothing. Going from daily to weekly with asfreq just keeps one day per week, which silently drops data.
+- asfreq never adds anything up. Going from daily to weekly with asfreq keeps only the value on one day per week and silently drops the rest.
 - Use asfreq to fill the calendar; use resample to summarise.
 **Sample data:** Hours worked on three days, with 3 Jan and 4 Jan missing. (created inside the code)
 **Code (what you write in the interview):**
@@ -1807,7 +1810,7 @@ dtype: datetime64[us]
 - A bucket has a left edge and a right edge, for example 00:00 to 03:00.
 - `closed="left"`: the left edge belongs to the bucket (00:00 in, 03:00 out). `closed="right"`: the right edge belongs (03:00 in, 00:00 out).
 - `label` only changes the name shown (the left or right edge); it never moves data.
-- Defaults: left and left for hours, days and month-start; right and right for month-end (`ME`), quarter-end, year-end and weekly (`ME` and weekly checked by running; quarter-end and year-end from the pandas docs, not run here).
+- Defaults: left and left for hours, days and month-start; right and right for month-end (`ME`), quarter-end, year-end and weekly (`ME`, `QE`, `YE` and weekly checked by running).
 **Sample data:** Six hourly readings, each worth 1. (created inside the code)
 **Code (what you write in the interview):**
 ```python
@@ -1837,3 +1840,55 @@ Freq: 3h, dtype: int64
 1. Why does month-end default to right? A month-end label like 31 Jan should include 31 Jan itself.
 2. When do I need to change them? When timestamps are exact boundaries, such as midnight login times or a cut-off hour.
 **Common mistakes:** Changing label and expecting totals to change (only closed moves data). Not noticing different defaults between `MS` and `ME`.
+
+### Q47 ⭐⭐ 🟡 Write code to find employees who were absent 3 or more working days in a row.
+**Asked at:** commonly asked (no company-specific report found); a typical "consecutive days" live task.
+**What the interviewer is checking:** Can you find an unbroken run of rows, not just count absences in total.
+**Say this in the interview:** "I sort by employee and date, start a new block number whenever the status or the employee changes, then group the absent rows by that block and keep blocks of 3 or more."
+**Explain simply:**
+- **Run (streak):** rows next to each other with the same value.
+- `status != status.shift()` is True where a row differs from the row above, so a new run starts there.
+- `cumsum()` turns those True values into a block number: every row in one run gets the same number.
+- Then it is a normal groupby: first date, last date and number of days per block.
+- "In a row" here means consecutive rows of the attendance sheet, so a weekend with no rows does not break the run. Say this aloud and ask if it is what they want.
+**Sample data:** six working days for two people, `P` = present, `A` = absent (created inside the code).
+**Code (what you write in the interview):**
+```python
+import pandas as pd
+
+attendance = pd.DataFrame({
+    "name": ["Asha"] * 6 + ["Ravi"] * 6,
+    "date": list(pd.bdate_range("2026-11-05", periods=6)) * 2,
+    "status": ["P", "A", "A", "A", "P", "P",
+               "A", "P", "A", "A", "P", "A"],
+})
+
+attendance = attendance.sort_values(["name", "date"])
+absent = attendance["status"] == "A"
+
+# A new block starts whenever the status or the employee changes
+new_block = (attendance["status"] != attendance["status"].shift()) | (
+    attendance["name"] != attendance["name"].shift()
+)
+attendance["block"] = new_block.cumsum()
+
+streaks = (
+    attendance[absent]
+    .groupby(["name", "block"])["date"]
+    .agg(from_date="min", to_date="max", days="size")
+    .reset_index()
+)
+
+print(streaks[streaks["days"] >= 3].drop(columns="block"))
+```
+**Output:**
+```text
+   name  from_date    to_date  days
+0  Asha 2026-11-06 2026-11-10     3
+```
+**What it means:** Asha was absent on 6, 9 and 10 November (Friday, Monday, Tuesday). Ravi has four absences but never three together, so a simple total would have picked the wrong person.
+**Likely follow-ups:**
+- *What if a working day has no row at all?* Build the full calendar first ({{Q28}}) and decide whether a blank means absent.
+- *Give only the longest run per employee?* Sort `streaks` by `days` and keep the first row per name.
+- *How would you do this in SQL?* The same idea, called "gaps and islands": `ROW_NUMBER()` or `LAG()` to mark where a new run starts.
+**Common mistakes:** Counting total absences; forgetting to sort; letting one employee's run continue into the next employee.

@@ -13,8 +13,8 @@
 - **Stage 3 (weeks 9-16):** a real project on HR data, plus charts and a short write-up.
 - Honest message: basics take months of regular practice; mastery comes from using it at work.
 **Likely follow-ups:**
-- *Which resource helped most?* Name one or two you really used (see Q7).
-- *What is still weak?* Name one topic honestly (see Q2).
+- *Which resource helped most?* Name one or two you really used (see {{Q7}}).
+- *What is still weak?* Name one topic honestly (see {{Q2}}).
 **Common mistakes:** Listing ten courses and no project; claiming "two weeks"; giving a timeline you cannot back with something you built.
 
 ### Q2 ⭐⭐⭐ 🟢 How would you rate yourself in Python out of 10, and why?
@@ -23,11 +23,11 @@
 **Say this in the interview:** "I would say 6 out of 10 for data-analyst work. I am comfortable cleaning data, filtering, grouping, merging and making charts in pandas. I am still building depth in writing my own functions and in performance on large files." This is a template. Pick your own number (5 to 7 is typical for a fresher) and name strengths you have actually shown.
 **Explain simply:**
 - Give 2 strengths, each backed by something you did, and 1 named gap with what you are doing about it.
-- A self-check rubric you can use (be honest, answer from memory without searching): can you load a CSV, handle blank values, remove duplicates, filter rows, group and average, merge two tables, and explain each line aloud? 3 or 4 of 6 is about a 4; all 6 without help is about a 6 or 7.
+- A self-check rubric you can use (be honest, answer from memory without searching): can you load a CSV, handle blank values, remove duplicates, filter rows, group and average, merge two tables, and explain each line aloud? 3 or 4 of the 6 tasks is about a 4; 5 or 6 without help is about a 6 or 7.
 - 9 or 10 invites hard follow-ups you may not survive.
 **Likely follow-ups:**
 - *Why not higher?* Name a real gap: "I have not yet written code for large datasets."
-- *Prove the number.* Walk through one analysis end to end (see Q4).
+- *Prove the number.* Walk through one analysis end to end (see {{Q4}}).
 **Common mistakes:** Claiming 9/10 then missing a basic `groupby`; being vague ("average"); rating low with no plan.
 
 ### Q3 ⭐⭐⭐ 🟢 You come from HR with no programming background. How did you learn Python?
@@ -37,11 +37,11 @@
 **Explain simply:**
 - Learn through questions you care about; Python becomes a tool, not a subject.
 - Compare with Excel: if the code and the Excel result match, you understand it.
-- You do not need to become a software engineer; analyst Python is mostly pandas (see Q14).
+- You do not need to become a software engineer; analyst Python is mostly pandas (see {{Q14}}).
 - Your HR knowledge (what a sensible attrition rate looks like) catches errors that pure coders miss.
 **Likely follow-ups:**
-- *How many hours a week?* Be specific and true (see Q9).
-- *Did you get stuck?* Yes; give one example and the fix (see Q5).
+- *How many hours a week?* Be specific and true (see {{Q9}}).
+- *Did you get stuck?* Yes; give one example and the fix (see {{Q5}}).
 **Common mistakes:** Apologising for the HR background; saying "I have no programming background" and stopping, instead of showing what you built.
 
 ### Q4 ⭐⭐⭐ 🟢 Walk me through a Python or pandas project you built from start to finish.
@@ -181,7 +181,7 @@ Name: count, dtype: int64
 - **Weeks 6-7, cleaning:** blanks, duplicates, wrong data types, text clean-up, dates.
 - **Weeks 8-9, analysis:** `groupby`, `merge`, pivot tables, `value_counts`.
 - **Weeks 10-11, charts and Excel/SQL links:** matplotlib or seaborn; read and write Excel.
-- **Weeks 12-14, projects** (see Q4) and **weeks 15-16, interview practice:** timed problems, explaining code aloud.
+- **Weeks 12-14, projects** (see {{Q4}}) and **weeks 15-16, interview practice:** timed problems, explaining code aloud.
 - Why this order: you cannot clean a table you cannot load, and you cannot explain results you cannot chart.
 **Likely follow-ups:**
 - *What did you skip?* Classes, web frameworks, deep learning (for later, if ever).
@@ -194,10 +194,10 @@ Name: count, dtype: int64
 **Say this in the interview:** "About 6 to 8 hours a week, mostly in short daily sessions plus one longer weekend block, and roughly 100 practice problems and 3 small projects so far." These numbers are placeholders. Quote your own true hours and count; if you are early in the journey, say the plan you are following.
 **Explain simply:** A daily practice plan (about 1 hour on weekdays, 2 hours on weekend):
 - **10 min:** review yesterday's code, retype one snippet from memory.
-- **35 min:** one new topic from the roadmap (Q8), typing every example.
+- **35 min:** one new topic from the roadmap ({{Q8}}), typing every example.
 - **15 min:** 1 or 2 small problems on the topic, solved without looking.
-- **Weekend:** 2 hours on your project; Sunday, write down 3 things learned.
-- Maths: 5 weekdays x 1 hour + 3 hours weekend = about 8 hours a week, about 32 hours a month.
+- **Weekend:** 2 hours on your project, then write down 3 things you learned.
+- Maths: 5 weekdays x 1 hour + 2 hours at the weekend = about 7 hours a week, about 28 hours in four weeks.
 - Consistency beats length: 1 hour daily beats 7 hours on Sunday.
 **Likely follow-ups:**
 - *Is the count the point?* No; quality and explaining solutions matter more.
@@ -257,7 +257,7 @@ No     3
 Yes    2
 Name: count, dtype: int64
 ```
-**What it means:** 5 rows, 4 columns, no blanks, 2 leavers. Output shown is from pandas 3.0.5; older pandas 2.x prints `DataFrame` as `pandas.core.frame.DataFrame` and text columns as `object`.
+**What it means:** 5 rows, 4 columns, no blanks, 2 leavers. Output shown is from pandas 3.0.5; older pandas 2.x prints `DataFrame` as `pandas.core.frame.DataFrame` and text columns as `object`. The memory figure also varies with your setup.
 **Likely follow-ups:**
 - *What did you find in it?* Quote a real finding from your own run.
 - *Any quality issues?* Mention blanks, duplicates, odd values you checked.
@@ -280,7 +280,7 @@ jupyter lab
 - **Alternatives:** Anaconda (one big installer with most data libraries included), Google Colab (free, browser, nothing to install), VS Code with the Python extension.
 - Check it works: `import pandas as pd` then `pd.__version__` in a cell.
 **Likely follow-ups:**
-- *Why a virtual environment?* So an upgrade for one project does not break another (see Q29).
+- *Why a virtual environment?* So an upgrade for one project does not break another (see {{Q29}}).
 - *Colab vs local?* Colab is fastest to start; local gives you files and control.
 **Common mistakes:** Installing into the wrong Python; forgetting to activate the environment; installing everything globally.
 
@@ -345,7 +345,7 @@ tenure_band
 
 - **Unlearn 1:** no cell addresses like B2; you name columns.
 - **Unlearn 2:** no formula dragging; one line works on every row.
-- **Unlearn 3:** blanks are `NaN` (not a number marker), and they quietly skip in averages.
+- **Unlearn 3:** blanks show as `NaN` (the missing-value marker), and averages silently skip them.
 - **Unlearn 4:** nothing is saved or visible until you print or write it out.
 **Sample data:** 4 employees plus a department bonus table.
 **Code (what you write in the interview):**
@@ -400,7 +400,7 @@ Name: bonus_amount, dtype: float64
 - *Would you learn ML?* Basics for understanding, in the next phase.
 **Common mistakes:** Over-claiming ML skills; under-learning pandas basics; saying "I know everything".
 
-### Q15 ⭐⭐ 🟢 How do you use AI assistants to learn Python without depending on them?
+### Q15 ⭐⭐⭐ 🟢 How do you use AI assistants to learn Python without depending on them?
 **Asked at:** commonly asked (no company-specific report found); sources suggest "use AI as a tutor, not a code generator" is a common stance (DataCamp webinar snippet, 2025-26, unverified).
 **What the interviewer is checking:** Do you understand your code, or only paste it?
 **Say this in the interview:** "I use AI as a tutor. I try first myself, then ask it to explain an error or review my code, and I never paste code I cannot explain line by line. I verify results on a small example or in Excel. In a live test I would rely on my own knowledge." Describe your real habits honestly.
@@ -413,7 +413,7 @@ Name: bonus_amount, dtype: float64
 - **Privacy:** never paste real employee data into an AI tool; use made-up or anonymised samples.
 **Likely follow-ups:**
 - *What if AI gives wrong code?* Check against the official docs and a small test.
-- *Is using AI cheating in interviews?* Follow the interview rules; if not allowed, do not use it.
+- *Is using AI cheating in interviews?* Follow the interview rules; if not allowed, do not use it. Ask the recruiter before the round whether AI, documentation or a second screen is allowed.
 **Common mistakes:** Pasting AI code you cannot explain; sharing confidential data; never practising without it.
 
 ### Q16 ⭐⭐ 🟡 How do you learn a pandas function or library you have never used before?
@@ -449,7 +449,7 @@ print(employees)
 3  Kiran   55000          2.0
 ```
 **What it means:** Ravi earns most so he gets rank 1. I could predict this by hand, so I trust the function and can now use it on the full payroll.
-**Likely follow-ups:** 1) *What if the docs are confusing?* Read the "Examples" section at the bottom, or search the error text, then test the idea on the tiny table. 2) *Do you use AI?* As a tutor to explain, then I verify by running (see Q15).
+**Likely follow-ups:** 1) *What if the docs are confusing?* Read the "Examples" section at the bottom, or search the error text, then test the idea on the tiny table. 2) *Do you use AI?* As a tutor to explain, then I verify by running (see {{Q15}}).
 **Common mistakes:** Pasting a Stack Overflow or chatbot answer straight onto real data without a tiny test; never reading the parameters (for example missing that ties get the average rank by default).
 
 ### Q17 ⭐⭐ 🟡 How do you check that your pandas output is correct when there is no answer key?
@@ -458,7 +458,7 @@ print(employees)
 **Say this in the interview:** "I never trust a result just because the code ran. I reconcile it: do the parts add up to the total I get another way, does the row count make sense, are there hidden duplicates, and does one group match when I calculate it separately. Finally I ask if the number is sensible for HR, for example attrition of 150% is impossible."
 **Explain simply:**
 - **Reconcile:** the sum of department totals must equal the overall total.
-- **Count rows before and after** every filter or merge. A merge that adds rows usually means duplicate keys (Q20).
+- **Count rows before and after** every filter or merge. A merge that adds rows usually means duplicate keys ({{Q20}}).
 - **Spot-check one group** with a separate, simpler calculation, or compare with Excel on a small slice.
 - **Sanity check against business sense:** negative headcount, tenure of 80 years, percentages above 100.
 - **Look for blanks (missing values)**; they are silently skipped by `sum` and `mean`, which can hide a problem.
@@ -504,7 +504,7 @@ print(employees[employees["department"] == "Sales"]["salary"].sum())
 - **Days 12-13:** mock interview with a friend or by recording yourself explaining; redo failed problems.
 - **Day 14:** light revision of your cheat sheet; sleep.
 - Practice on free platforms such as StrataScratch, DataLemur, HackerRank (from memory, unverified: check what is free today).
-**Likely follow-ups:** 1) *What if you only have 1 hour a day?* Cut breadth: skip advanced topics, keep groupby, merge, cleaning. 2) *How do you know you are ready?* Q27's self-test.
+**Likely follow-ups:** 1) *What if you only have 1 hour a day?* Cut breadth: skip advanced topics, keep groupby, merge, cleaning. 2) *How do you know you are ready?* {{Q27}}'s self-test. 3) *Typical follow-up: what if AI is allowed in the round?* Practise both ways: alone, and with an assistant where you explain and check every line it writes.
 **Common mistakes:** Watching videos instead of typing; memorising answers instead of the method; never practising speaking while coding.
 
 ### Q19 ⭐⭐ 🟡 What do you do in a live coding test when you blank on syntax or hit an error you cannot fix?
@@ -542,7 +542,7 @@ print([name for name in dir(employees["salary"]) if "sort" in name])
 **Explain simply:**
 - Structure: **what happened, how I noticed, how I found the cause, the fix, what I do now.**
 - The most common real cause is a merge (joining two tables on a shared column) on a key that repeats, which duplicates rows.
-- Detection came from a reconciliation check (Q17), not from an error message; wrong results often raise no error.
+- Detection came from a reconciliation check ({{Q17}}), not from an error message; wrong results often raise no error.
 - Other genuine causes: numbers stored as text, blanks skipped, wrong filter condition, date format mix-ups.
 **Sample data:** employees and a training table where employee 2 appears twice (see code).
 **Code (what you write in the interview):**
@@ -575,7 +575,7 @@ Payroll after merge: 215000
 Payroll after fix: 155000
 ```
 **What it means:** The merge counted Ravi's 60,000 twice (155,000 + 60,000 = 215,000). After reducing the training table to one row per employee, payroll is correct again.
-**Likely follow-ups:** 1) *How do you prevent it?* Check keys are unique, or add `validate="one_to_one"` to the merge, which raises an error if a key repeats on either side (I ran this on pandas 3.0.5; for the example above, `one_to_many` is the correct setting for the employee-to-training merge). 2) *Did anyone act on the wrong number?* Answer truthfully; caught before sharing is the best story.
+**Likely follow-ups:** 1) *How do you prevent it?* State what you expect in the merge. `validate="one_to_one"` raises an error if a key repeats on either side, so on the raw training table it would have caught this bug; `validate="one_to_many"` would let the repeats through. 2) *Did anyone act on the wrong number?* Answer truthfully; caught before sharing is the best story.
 **Common mistakes:** Saying "I never make mistakes"; blaming the data without proof; telling a bug story with no lesson.
 
 ### Q21 ⭐⭐ 🟡 What is your plan to improve your Python over the next three months?
@@ -587,9 +587,9 @@ Payroll after fix: 155000
 - **Weeks 5-8, projects:** one cleaning-and-summary project and one attrition analysis with charts; write a short findings note for each.
 - **Weeks 9-12, job mode:** timed mocks, a script that automates a recurring report, read other people's notebooks on Kaggle (from memory, unverified: check the link).
 - **Measure:** problems solved, projects finished, mock-test score; not hours watched.
-- **Stop line:** analyst level; leave machine learning for later (Q14).
+- **Stop line:** analyst level; leave machine learning for later ({{Q14}}).
 **Likely follow-ups:** 1) *What if you fall behind?* Cut scope, never the daily habit. 2) *What after three months?* Learn what the team uses, for example plotting libraries or database connections.
-**Common mistakes:** A plan with ten courses and no output; promising 4 hours a day while working full time (Q25).
+**Common mistakes:** A plan with ten courses and no output; promising 4 hours a day while working full time ({{Q25}}).
 
 ### Q22 ⭐ 🟢 Which platforms have you practised Python on (HackerRank, LeetCode, Kaggle, StrataScratch)?
 **Asked at:** commonly asked (no company-specific report found).
@@ -601,7 +601,7 @@ Payroll after fix: 155000
 - **HackerRank:** basic Python, string and list problems, and the format many companies use for online tests.
 - **LeetCode:** algorithm practice; useful for easy-level lists and strings, less so for analyst roles.
 - Prefer platforms that give you a table to manipulate over pure puzzle sites.
-**Likely follow-ups:** 1) *How many problems?* Give an honest number (Q9). 2) *Favourite problem?* Describe one you truly solved.
+**Likely follow-ups:** 1) *How many problems?* Give an honest number ({{Q9}}). 2) *Favourite problem?* Describe one you truly solved.
 **Common mistakes:** Listing platforms you only signed up for; claiming a ranking you do not have.
 
 ### Q23 ⭐ 🟢 Have you shared your Python work publicly, for example on GitHub or Kaggle?
@@ -613,7 +613,7 @@ Payroll after fix: 155000
 - Each project should state: question, data source, steps, 2-3 findings, how to run it.
 - Never upload confidential employee data. Use public or made-up data.
 - Keep a clean notebook: run top to bottom, remove failed experiments, add short comments.
-**Likely follow-ups:** 1) *Walk me through one.* Use the Q4 structure. 2) *Is Git hard?* Learn four commands: add, commit, push, and pull.
+**Likely follow-ups:** 1) *Walk me through one.* Use the {{Q4}} structure. 2) *Is Git hard?* Learn four commands: add, commit, push, and pull.
 **Common mistakes:** Publishing real employee data; an empty repository; a notebook full of errors and no explanation.
 
 ### Q24 ⭐ 🟢 Do Python certifications help, and have you done any?
@@ -634,7 +634,7 @@ Payroll after fix: 155000
 **Say this in the interview:** "Small and daily beats big and rare: 30 to 40 minutes on weekdays, a longer block on one weekend day, and I look for a work task to automate with Python, such as a monthly headcount report. Real tasks keep skills alive better than tutorials." (Replace with your real routine.)
 **Explain simply:**
 - **Time slot:** the same time each day (for example before work) so it becomes a habit.
-- **Apply at work:** replace one repeated Excel task with a script, keeping the Excel version to compare (Q17).
+- **Apply at work:** replace one repeated Excel task with a script, keeping the Excel version to compare ({{Q17}}).
 - **Keep a log:** one line a day of what you practised; it motivates you and gives talking points.
 - **Review monthly:** redo an old problem from memory, since forgetting is normal.
 - Respect company data rules: no confidential data in public tools.
@@ -694,11 +694,11 @@ Name: left, dtype: float64
 - **Test 1, load and inspect (5 min):** read a CSV; show shape, types, blanks, duplicates.
 - **Test 2, clean (15 min):** fix types and dates, handle blanks, drop duplicates, tidy text.
 - **Test 3, answer (20 min):** attrition by department, average salary by grade, top 5 by tenure, using `groupby`, `merge`, `sort_values`.
-- **Test 4, check (10 min):** reconcile totals and row counts (Q17).
+- **Test 4, check (10 min):** reconcile totals and row counts ({{Q17}}).
 - **Test 5, explain (10 min):** say the findings in plain words for a manager.
 - **Pass mark:** correct answers, no searching for basic syntax, two fresh datasets in a row.
 - **Also tick:** 3 finished projects, 50+ solved problems (your own target; numbers are a guide, not a rule), one mock interview done.
-**Likely follow-ups:** 1) *What if you fail part of it?* Drill that part for a week and retest. 2) *Is perfect needed?* No; analyst roles need accuracy and clear explanation, not advanced algorithms (Q14).
+**Likely follow-ups:** 1) *What if you fail part of it?* Drill that part for a week and retest. 2) *Is perfect needed?* No; analyst roles need accuracy and clear explanation, not advanced algorithms ({{Q14}}).
 **Common mistakes:** Judging readiness by courses finished; never testing under a timer without notes.
 
 ### Q28 ⭐ 🟡 How would you teach Python basics to a non-technical colleague in four weeks?

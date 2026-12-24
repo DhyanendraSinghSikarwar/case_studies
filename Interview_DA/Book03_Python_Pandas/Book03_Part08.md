@@ -78,7 +78,7 @@ plt.show()
 **Output:** (plot rendered with a non-display backend, ran with no errors) One line with 12 dots, rising to a peak of 25 in September and falling to 8 in December.
 **What it means:** Hiring peaks in the third quarter and slows at year end.
 **Alternative:** `monthly_hires.plot(x="month", y="hires", marker="o")` does the same from pandas.
-**Likely follow-ups:** 1) *What if months are real dates?* Convert with `pd.to_datetime` so they sort and format correctly (see Q33). 2) *Why not a bar chart?* Bars also work, but a line shows trend better.
+**Likely follow-ups:** 1) *What if months are real dates?* Convert with `pd.to_datetime` so they sort and format correctly (see {{Q33}}). 2) *Why not a bar chart?* Bars also work, but a line shows trend better.
 **Common mistakes:** Month names sorted alphabetically (Apr, Aug, Dec...) after a groupby; missing months leaving gaps; no axis labels.
 
 ### Q4 ⭐⭐⭐ 🟢 How do you add a title, axis labels and a legend to a matplotlib chart?
@@ -112,7 +112,7 @@ plt.show()
 **Output:** (plot rendered with a non-display backend, ran with no errors) Two lines titled "Hires and Exits by Month" with labelled axes and a legend box listing Hires and Exits.
 **What it means:** A reader can tell the chart's topic, what each axis is, and which line is which without asking you.
 **Likely follow-ups:** 1) *Where does the legend go?* `plt.legend(loc="upper right")`. 2) *Why is my legend empty?* No `label=` was given.
-**Common mistakes:** Calling `plt.legend()` without labels (warning: "No artists with labels found"); calling title before the plot is drawn in a different figure.
+**Common mistakes:** Calling `plt.legend()` without labels (warning: "No artists with labels found"); adding the title after `plt.show()`, so it lands on a new empty figure.
 
 ### Q5 ⭐⭐⭐ 🟢 Write code to draw a histogram of employee salaries and explain how you choose the number of bins.
 **Asked at:** commonly asked (no company-specific report found); topic appears in general matplotlib/seaborn question banks (TechPrep, Testbook).
@@ -172,11 +172,11 @@ plt.show()
 ```
 **Output:** (plot rendered with a non-display backend, ran with no errors) Eight dots climbing steadily from bottom left to top right.
 **What it means:** More experience goes with higher salary in this sample, a strong positive relationship.
-**Alternative:** `sns.scatterplot(data=employees, x="years_experience", y="salary")`, which also lets you colour by department with `hue` (Q31).
-**Likely follow-ups:** 1) *How do you quantify it?* `employees.corr()` gives the correlation. 2) *Many overlapping points?* Use `alpha=0.3` (Q44).
+**Alternative:** `sns.scatterplot(data=employees, x="years_experience", y="salary")`, which also lets you colour by department with `hue` ({{Q31}}).
+**Likely follow-ups:** 1) *How do you quantify it?* `employees.corr()` gives the correlation. 2) *Many overlapping points?* Use `alpha=0.3` ({{Q44}}).
 **Common mistakes:** Swapping the axes; using a line chart for unordered points; reading correlation as causation.
 
-### Q7 ⭐⭐⭐ 🟢 How do you save a chart as an image file in matplotlib, and why does savefig sometimes save a blank image?
+### Q7 ⭐⭐ 🟢 How do you save a chart as an image file in matplotlib, and why does savefig sometimes save a blank image?
 **Asked at:** commonly asked (no company-specific report found); topic appears in general matplotlib/seaborn question banks (TechPrep, Testbook).
 **What the interviewer is checking:** Knowing `plt.savefig` and the order of calls.
 **Say this in the interview:** "I use `plt.savefig('name.png')`. It must come before `plt.show()`, because in a normal script `show()` closes the figure, so saving afterwards writes an empty canvas."
@@ -205,7 +205,7 @@ plt.show()
 **Likely follow-ups:** 1) *Transparent background?* `transparent=True`. 2) *Save as PDF?* Change the extension.
 **Common mistakes:** `savefig` after `show`; relative file path ending up in an unexpected folder; low dpi blurry slides.
 
-### Q8 ⭐⭐⭐ 🟢 What does plt.show() do, and is it needed in a Jupyter notebook?
+### Q8 ⭐⭐ 🟢 What does plt.show() do, and is it needed in a Jupyter notebook?
 **Asked at:** commonly asked (no company-specific report found); topic appears in general matplotlib/seaborn question banks (TechPrep, Testbook).
 **What the interviewer is checking:** Whether you understand when a chart is displayed.
 **Say this in the interview:** "`plt.show()` opens the chart window and displays everything drawn so far. In a Jupyter notebook the chart usually appears automatically at the end of the cell, so it is not required, but I still add it because it hides the extra text line and works the same in scripts."
@@ -213,7 +213,7 @@ plt.show()
 - In a plain `.py` script nothing appears on screen until `plt.show()` runs.
 - In Jupyter, the inline backend displays the figure when the cell finishes.
 - Without `show()` in a notebook you may see a line like `<Axes: ...>` printed above the chart; `show()` removes it.
-- `show()` also ends the figure, so the next plot starts fresh (and `savefig` must come first, Q7).
+- `show()` also ends the figure, so the next plot starts fresh (and `savefig` must come first, {{Q7}}).
 **Likely follow-ups:** 1) *Why does my script finish with no chart?* `plt.show()` is missing, or the backend has no display (server). 2) *Chart shows twice in notebook?* Remove the extra display call.
 **Common mistakes:** Forgetting `show()` in a script; calling `savefig` after it.
 
@@ -231,10 +231,10 @@ plt.show()
 
 - HR examples: monthly headcount (line), attrition by department (bar), salary spread (histogram), experience vs pay (scatter).
 - Pick the chart from the question you are answering, not from what looks fancy.
-**Likely follow-ups:** 1) *Parts of a whole?* Stacked bar, or a pie only for 2 to 3 slices (Q22). 2) *Compare distributions across groups?* Boxplot or violin.
+**Likely follow-ups:** 1) *Parts of a whole?* Stacked bar, or a pie only for 2 to 3 slices ({{Q22}}). 2) *Compare distributions across groups?* Boxplot or violin.
 **Common mistakes:** Line chart for categories; pie chart with many slices; histogram for categories.
 
-### Q10 ⭐⭐⭐ 🟡 What is the difference between plt.plot() and fig, ax = plt.subplots(), and which style do you prefer?
+### Q10 ⭐⭐ 🟡 What is the difference between plt.plot() and fig, ax = plt.subplots(), and which style do you prefer?
 **Asked at:** commonly asked (no company-specific report found); topic appears in general matplotlib/seaborn question banks (TechPrep, Testbook).
 **What the interviewer is checking:** Whether you know the two matplotlib interfaces and can justify one.
 **Say this in the interview:** "`plt.plot()` is the quick state-based style: matplotlib tracks the 'current' chart for you. `fig, ax = plt.subplots()` is the object style: I hold the figure and the chart in variables. I prefer the second because it is explicit, and it scales to several charts on one page."
@@ -261,7 +261,7 @@ plt.show()
 ```
 **Output:** (plot rendered with a non-display backend, ran with no errors) A single line chart with the title and labels.
 **What it means:** Same picture as the `plt.plot` version, but every setting is attached to a named object.
-**Likely follow-ups:** 1) *How do you draw 4 charts?* `fig, axes = plt.subplots(2, 2)` (Q25). 2) *Does pandas accept `ax`?* Yes, `df.plot(ax=ax)`.
+**Likely follow-ups:** 1) *How do you draw 4 charts?* `fig, axes = plt.subplots(2, 2)` ({{Q25}}). 2) *Does pandas accept `ax`?* Yes, `df.plot(ax=ax)`.
 **Common mistakes:** Mixing `plt.title` and `ax.set_title` across subplots; forgetting `plt.subplots` returns two things.
 
 ### Q11 ⭐⭐⭐ 🟡 Write code to draw a correlation heatmap of the numeric columns of a DataFrame using seaborn.
@@ -296,7 +296,7 @@ plt.show()
 ```
 **Output:** (plot rendered with a non-display backend, ran with no errors) A 3 by 3 coloured grid with the department column excluded. The numbers printed in the cells: age and tenure 0.97, age and salary 0.99, tenure and salary 1.00 (rounded; diagonal 1.00).
 **What it means:** In this small sample age, tenure and salary all rise together. Correlation is not cause.
-**Likely follow-ups:** 1) *Customise it?* See Q42. 2) *Which correlation method?* `method="spearman"` for ranks or skewed data.
+**Likely follow-ups:** 1) *Customise it?* See {{Q42}}. 2) *Which correlation method?* `method="spearman"` for ranks or skewed data.
 **Common mistakes:** Passing the raw DataFrame to `sns.heatmap`; leaving text columns in (error in recent pandas without `numeric_only`); forgetting `annot=True`.
 
 ### Q12 ⭐⭐⭐ 🟡 Write code to draw a boxplot of salary by department in seaborn, and explain how to read it.
@@ -328,7 +328,7 @@ plt.show()
 ```
 **Output:** (plot rendered with a non-display backend, ran with no errors) Three boxes. IT sits highest with a single dot far above at 150; HR is the lowest and tightest; Sales is the widest.
 **What it means:** IT pays most but has one extreme earner; Sales pay varies a lot; HR pay is similar across people.
-**Likely follow-ups:** 1) *Find the outlier rows?* See Q34. 2) *Boxplot vs violin?* Q35.
+**Likely follow-ups:** 1) *Find the outlier rows?* See {{Q34}}. 2) *Boxplot vs violin?* {{Q35}}.
 **Common mistakes:** Calling the line in the box the mean (it is the median); swapping x and y; treating outliers as errors without checking.
 
 ### Q13 ⭐⭐⭐ 🟡 How do you plot directly from a pandas DataFrame, and how do you plot the result of a groupby?
@@ -363,7 +363,7 @@ plt.show()
 ```
 **Output:** (plots rendered with a non-display backend, ran with no errors) First a histogram of the six salaries; second a bar chart with HR 45,000, IT 65,000, Sales 45,000 (alphabetical by department).
 **What it means:** IT has the highest average salary.
-**Likely follow-ups:** 1) *Several groups side by side?* `groupby(...).mean().plot(kind="bar")` on a DataFrame. 2) *Sort the bars?* `sort_values()` first (Q14).
+**Likely follow-ups:** 1) *Several groups side by side?* `groupby(...).mean().plot(kind="bar")` on a DataFrame. 2) *Sort the bars?* `sort_values()` first ({{Q14}}).
 **Common mistakes:** Trying to plot the `groupby` object before aggregating; wrong `kind` spelling; forgetting that the index becomes the x-axis.
 
 ### Q14 ⭐⭐⭐ 🟡 Write code to plot attrition rate by department as a bar chart sorted from highest to lowest.
@@ -399,7 +399,7 @@ plt.show()
 ```
 **Output:** (plot rendered with a non-display backend, ran with no errors) Three bars in this order, values checked by running: Sales 50.0, IT 33.3, HR 0.0.
 **What it means:** Half of Sales left, one third of IT, nobody in HR; Sales needs attention first.
-**Likely follow-ups:** 1) *Small teams?* Show headcount too, as 1 leaver in 3 people is noisy. 2) *Add a company average line?* Q40.
+**Likely follow-ups:** Typical interview chain: "Sales shows 50%. What do you tell the manager?" Say it is 2 leavers out of 4, so it is a signal to check, not a conclusion. 1) *Small teams?* Show headcount too, as 1 leaver in 3 people is noisy. 2) *Add a company average line?* {{Q40}}.
 **Common mistakes:** Plotting counts instead of rates; sorting after plotting (no effect); not sorting at all; forgetting to say the time period.
 
 ### Q15 ⭐⭐ 🟢 What is the standard way to import matplotlib and seaborn, and what is pyplot?
@@ -417,7 +417,7 @@ import seaborn as sns
 ```
 **Output:** No output (the imports run silently).
 **What it means:** From now on `plt.` and `sns.` give access to the plotting functions.
-**Likely follow-ups:** 1) *Do I need matplotlib to use seaborn?* It must be installed, but you still import `plt` to title, size and save. 2) *Notebook magic?* `%matplotlib inline` (Q24).
+**Likely follow-ups:** 1) *Do I need matplotlib to use seaborn?* It must be installed, but you still import `plt` to title, size and save. 2) *Notebook magic?* `%matplotlib inline` ({{Q24}}).
 **Common mistakes:** `import matplotlib as plt` (no plotting functions); `import seaborn as sb` then calling `sns`; forgetting the install.
 
 ### Q16 ⭐⭐ 🟢 How do you change the figure size of a chart?
@@ -477,7 +477,7 @@ plt.show()
 ```
 **Output:** (plot rendered with a non-display backend, ran with no errors) A bar chart whose four long department names are tilted 45 degrees and fully visible.
 **What it means:** The reader can read every department name without overlap.
-**Likely follow-ups:** 1) *Dates on the x-axis?* Use `fig.autofmt_xdate()` (Q33). 2) *Why not rotate 90?* Harder to read; 30 to 45 is easier.
+**Likely follow-ups:** 1) *Dates on the x-axis?* Use `fig.autofmt_xdate()` ({{Q33}}). 2) *Why not rotate 90?* Harder to read; 30 to 45 is easier.
 **Common mistakes:** Rotating without `ha="right"` (labels look shifted); no `tight_layout` so labels are cut; calling `xticks` before the plot exists.
 
 ### Q18 ⭐⭐ 🟢 How do you plot multiple lines on the same chart with a legend, for example hires and exits per month?
@@ -898,7 +898,7 @@ Sales      53250.0
 Name: salary, dtype: float64
 ```
 **Likely follow-ups:** 1) *Can barplot show a total?* Yes: `estimator="sum"`. 2) *Can countplot split by a second category?* Yes: add `hue="left"`.
-**Common mistakes:** Passing a `y` to `countplot` (error); thinking `barplot` shows totals; ignoring the error bars.
+**Common mistakes:** Passing both `x` and `y` to `countplot` (error); thinking `barplot` shows totals; ignoring the error bars.
 
 ### Q27 ⭐⭐ 🟡 Write code to draw a histogram with a density curve (KDE) in seaborn and split it by a category using hue.
 **Asked at:** commonly asked (no company-specific report found); appears in matplotlib/seaborn question banks (TechPrep, Testbook, PythonGuides; snippet-level only)
@@ -942,7 +942,7 @@ sns.histplot(data=employees, x="salary", hue="left", kde=True, stat="density", c
 plt.show()
 ```
 **Likely follow-ups:** 1) *How do you change the number of bins?* `bins=15`. 2) *How do you stack instead of overlay?* `multiple="stack"`.
-**Common mistakes:** Using the deprecated `distplot` (see Q28); comparing raw counts of groups with different sizes; too few rows for a meaningful curve.
+**Common mistakes:** Using the deprecated `distplot` (see {{Q28}}); comparing raw counts of groups with different sizes; too few rows for a meaningful curve.
 
 ### Q28 ⭐⭐ 🟡 What is the difference between histplot, displot and the deprecated distplot in seaborn?
 **Asked at:** commonly asked (no company-specific report found); appears in matplotlib/seaborn question banks (TechPrep, Testbook, PythonGuides; snippet-level only)
@@ -1085,7 +1085,7 @@ revenue_long = revenue.melt(id_vars="region", var_name="year", value_name="reven
 sns.barplot(data=revenue_long, x="region", y="revenue", hue="year")
 plt.show()
 ```
-**Likely follow-ups:** 1) *How do you add values on top?* `bar_label` for each container (see Q20). 2) *How do you widen the bars?* `width=0.8`.
+**Likely follow-ups:** 1) *How do you add values on top?* `bar_label` for each container (see {{Q20}}). 2) *How do you widen the bars?* `width=0.8`.
 **Common mistakes:** Forgetting `x="region"` (pandas silently drops the text column and labels the groups 0, 1, 2, 3 instead of the region names); using wide data in seaborn; leaving the labels rotated and hard to read.
 
 ### Q31 ⭐⭐ 🟡 What is the hue parameter in seaborn, and how do you use it on a scatter plot?
@@ -1235,7 +1235,7 @@ plt.show()
 **Explain simply:**
 - A **boxplot** draws the middle 50% of values as a box. The line inside is the median. Whiskers reach to the furthest value inside the limits; dots beyond are flagged.
 - **Q1** and **Q3** are the 25th and 75th percentiles. The **IQR** (interquartile range) is Q3 minus Q1, the width of the box.
-- The standard rule: a value is an outlier if it is below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR. That is exactly where the whiskers stop.
+- The standard rule: a value is an outlier if it is below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR. The whiskers stop at the last real value inside those limits, so every dot you see is outside them.
 - An outlier is not automatically an error. Check it: a data-entry typo (12000 instead of 120000) or a real executive salary? Decide whether to fix, keep, or report it separately.
 **Sample data:**
 ```python
@@ -1596,7 +1596,7 @@ sns.heatmap(correlations, mask=hide_upper, annot=True, fmt=".2f",
             cmap="coolwarm", center=0, vmin=-1, vmax=1)
 plt.show()
 ```
-**Output:** (chart only, no printed output). Lower triangle only: age, tenure and salary all about 0.99 correlated with each other, engagement about -0.94 with each.
+**Output:** (chart only, no printed output). Lower triangle only: age, tenure and salary all about 0.99 correlated with each other, engagement between about -0.93 and -0.95 with each.
 **What it means:** Older, longer-tenured staff earn more and, in this sample, report lower engagement. Correlation is not cause.
 **Alternative:** `sns.heatmap(correlations, annot=True, cmap="Blues")` without a mask is fine for a quick look.
 **Likely follow-ups:**

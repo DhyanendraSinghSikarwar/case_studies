@@ -1,6 +1,6 @@
 # Book 3 — Python & pandas for Analysts | Part 9: EDA End-to-End Tasks (Live-Coding Style) 🟡🔴
 
-**Target:** 50 questions | **Actual:** 54 questions
+**Target:** 50 questions | **Actual:** 55 questions
 **Scope:** end-to-end exploratory data analysis tasks in pandas as asked in live-coding and take-home rounds: load, inspect, clean, summarise, compare groups, chart and explain findings, using HR, payroll, attendance and sales data.
 
 ### Q1 ⭐⭐⭐ 🟢 You are given a CSV file you have never seen. What are the first five things you do in pandas to understand it?
@@ -85,10 +85,11 @@ HR       2
 NaN      1
 Name: count, dtype: int64
 ```
+(The memory usage figure varies with your setup.)
 **What it means:** 8 employees, no duplicates, one missing Department and one missing MonthlyIncome; I would note both before going further.
 **Likely follow-ups:**
-- *What if the file is huge?* Read a sample first with `nrows=1000` (see Q47).
-- *What do you do after these five?* Write down questions to answer (Q5).
+- *What if the file is huge?* Read a sample first with `nrows=1000` (see {{Q47}}).
+- *What do you do after these five?* Write down questions to answer ({{Q5}}).
 **Common mistakes:** jumping straight to charts; trusting `describe()` without checking types first (a numeric column read as text is silently left out); forgetting that `describe()` ignores missing values.
 
 ### Q2 ⭐⭐⭐ 🟢 Write code to load employees.csv and print its shape, column dtypes and the number of missing values per column.
@@ -99,7 +100,7 @@ Name: count, dtype: int64
 - **dtype:** the data type of a column (`int64` whole numbers, `float64` decimals, `str` text).
 - **`isna()`:** gives True where a value is missing; `sum()` counts the Trues.
 - **Why MonthlyIncome is `float64`:** a column with a blank cannot be whole numbers, so pandas uses decimals with `NaN` (not a number) for the blank.
-**Sample data:** same `employees.csv` as Q1 (8 rows, one blank Department, one blank MonthlyIncome).
+**Sample data:** same `employees.csv` as {{Q1}} (8 rows, one blank Department, one blank MonthlyIncome).
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -168,7 +169,7 @@ Attrition rate: 37.5%
 **Likely follow-ups:**
 - *What about blanks in Attrition?* `len(hr)` counts them as stayers; I would drop or investigate them first.
 - *Is this annual attrition?* Only if the data covers one year; otherwise say the period.
-**Common mistakes:** dividing by the number of "No" rows; forgetting to multiply by 100; spelling differences ("yes", "Yes ") making the count too low (clean text first, see Q14).
+**Common mistakes:** dividing by the number of "No" rows; forgetting to multiply by 100; spelling differences ("yes", "Yes ") making the count too low (clean text first, see {{Q14}}).
 
 ### Q4 ⭐⭐⭐ 🟡 Write code to find the attrition rate by department and sort the departments from highest to lowest.
 **Asked at:** commonly asked (no company-specific report found).
@@ -216,12 +217,12 @@ Name: Left, dtype: float64
 **Say this in the interview:** "I start with a business question, load and check quality, calculate the overall attrition rate, split it by department, overtime, income and tenure, and then recommend where HR should act, with the caveat that this shows links, not causes."
 **Explain simply:**
 - **1. Question first:** "Who leaves and why might they?" so the work has a goal.
-- **2. Load and inspect:** shape, types, missing values, duplicates (Q1).
+- **2. Load and inspect:** shape, types, missing values, duplicates ({{Q1}}).
 - **3. Clean:** remove duplicates, fix text and dates, decide on missing values.
-- **4. Overall rate:** one headline number (Q3).
-- **5. Split by groups:** department, overtime, age band, income, tenure (Q4, Q21, Q22).
+- **4. Overall rate:** one headline number ({{Q3}}).
+- **5. Split by groups:** department, overtime, age band, income, tenure ({{Q4}}, {{Q21}}, {{Q22}}).
 - **6. Compare leavers and stayers:** averages of income, age, tenure.
-- **7. Recommend:** two or three actions, plus limits (small groups, correlation is not causation, Q46).
+- **7. Recommend:** two or three actions, plus limits (small groups, correlation is not causation, {{Q46}}).
 **Sample data:** `hr_attrition.csv`, 10 employees with Department, OverTime, MonthlyIncome, Attrition.
 **Code (what you write in the interview):**
 ```python
@@ -283,10 +284,12 @@ No     56000.000000
 Yes    32666.666667
 Name: MonthlyIncome, dtype: float64
 ```
+(The memory usage figure varies with your setup.)
 **What it means:** 30% left overall; Sales and overtime workers leave most, and leavers earn less on average. My recommendation: look at Sales workload and overtime first, and pay for the lowest earners, while saying 10 rows is only an illustration.
 **Likely follow-ups:**
 - *What chart would you add?* Bar chart of attrition by department, boxplot of income by Attrition.
-- *How do you end?* Three findings, one recommendation each, and one caveat (Q11).
+- *How do you end?* Three findings, one recommendation each, and one caveat ({{Q11}}).
+- *Typical variant: "You may use an AI assistant for this."* Ask what you are allowed to paste into it, never paste real employee data, run every line yourself, and check one headline number by hand (for example count the leavers) before you present it.
 **Common mistakes:** listing code output without a conclusion; not mentioning group sizes; claiming overtime "causes" attrition.
 
 ### Q6 ⭐⭐⭐ 🟡 Write code to check for duplicate rows in a DataFrame, count them, and remove them while keeping the first occurrence.
@@ -462,7 +465,7 @@ Name: count, dtype: int64
 ```
 **What it means:** same 5 rows before and after, so nothing was added or lost; but one employee has an unknown department that I must report and fix.
 **Likely follow-ups:**
-- *What if the row count rose?* A key repeated in the right table; `validate` would have raised an error (see Q28).
+- *What if the row count rose?* A key repeated in the right table; `validate` would have raised an error (see {{Q28}}).
 - *Why not an inner merge?* It would silently drop employee 5.
 **Common mistakes:** using the default inner merge; checking only that the code ran; not looking at keys with different types (text "10" vs number 10) or stray spaces.
 
@@ -512,7 +515,7 @@ Department -> fill with 'Unknown'
 ```
 **What it means:** the code only suggests; I confirm with the business first (for example Manager may be blank because many staff have no manager, so I would ask before dropping).
 **Likely follow-ups:**
-- *Why add a missing flag?* The fact that salary is blank may itself matter (Q42).
+- *Why add a missing flag?* The fact that salary is blank may itself matter ({{Q42}}).
 - *Why not just drop all rows with blanks?* You may lose a big share of the data and bias the result.
 **Common mistakes:** one rule for every column; filling with the average when salaries are skewed; not asking what a blank means.
 
@@ -718,7 +721,7 @@ Offered               1          50.0
 **What it means:** 60% of applicants pass screening, 67% of those get interviewed, and half of interviewed candidates get an offer. The first stage has no previous stage, so it shows `NaN`.
 **Likely follow-ups:**
 - *Overall conversion?* Last stage divided by first: 1 / 5 = 20%.
-- *Where is the biggest drop?* Interview to offer: only 50% move on, so half are lost there (screening loses 40%, interview loses 33%). That is where I would investigate.
+- *Where is the biggest drop?* Interviewed to Offered: only 50% move on. The earlier steps lose 40% (Applied to Screened) and 33% (Screened to Interviewed). That is where I would look first, while saying 2 candidates is far too few to conclude anything.
 **Common mistakes:** using `count` when candidates can repeat; letting stages sort alphabetically; dividing by the first stage when asked for step-to-step rates.
 
 ### Q16 ⭐⭐ 🟢 What is the difference between df.info(), df.describe() and df.head(), and what does each tell you in the first minutes of EDA?
@@ -768,6 +771,7 @@ min    40000.000000
 75%    60000.000000
 max    70000.000000
 ```
+(The memory usage figure varies with your setup.)
 **What it means:** `info` shows Salary has 3 of 4 values; `describe` shows its count is also 3 and the average is about 53,333 (blank ignored).
 **Likely follow-ups:**
 - *What does `describe` miss?* Text columns, unless `include="all"`; use `value_counts()` for them.
@@ -783,7 +787,7 @@ max    70000.000000
 - **`select_dtypes(exclude="number")`:** everything that is not a number.
 - **`dropna=False`:** shows the missing count as its own row (`NaN`).
 - Version note (verified on pandas 3.0.5): `include="object"` still works but warns, because text is now the `str` type. `exclude="number"` works on old and new versions, but it also picks up date columns.
-**Sample data:** `employees.csv` from Q1.
+**Sample data:** `employees.csv` from {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -834,7 +838,7 @@ Name: count, dtype: int64
 - **Median:** the middle value; not pulled up by a few very big values.
 - **Standard deviation (std):** how spread out values are around the mean; large means very different values.
 - **Mean far from median:** a sign of skew or outliers.
-**Sample data:** `employees.csv` from Q1 (numeric columns EmployeeID, Age, MonthlyIncome).
+**Sample data:** `employees.csv` from {{Q1}} (numeric columns EmployeeID, Age, MonthlyIncome).
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -1203,7 +1207,7 @@ Sales            0     1
 **Likely follow-ups:**
 1. Crosstab or pivot table? Same counts here; crosstab is shorter for plain counts, pivot_table is more flexible for sums and averages.
 2. How to add totals? Add `margins=True` to crosstab.
-**Common mistakes:** Using the full date as columns instead of the year. Forgetting to convert text to dates. Using `pivot_table` without `aggfunc='count'`: the default is the average, which fails on dates or text.
+**Common mistakes:** Using the full date as columns instead of the year. Forgetting to convert text to dates. Using `pivot_table` without `aggfunc='count'`: the default is the average, which raises an error on text and is meaningless for a count of joiners.
 
 ### Q27 ⭐⭐ 🟡 Write code to identify the columns that have only one unique value or a unique value for every row, and explain why you would drop them.
 **Asked at:** commonly asked (no company-specific report found)
@@ -1271,7 +1275,7 @@ departments = pd.DataFrame({
     "dept_name": ["HR", "IT", "IT Ops"],
 })
 
-# Plain merge: 3 employees become 4 rows
+# Plain merge: 3 employees become 5 rows
 merged = employees.merge(departments, on="dept_id", how="left", indicator=True)
 print(len(employees), "->", len(merged))
 print(merged["_merge"].value_counts())
@@ -1305,12 +1309,12 @@ Duplicates in right:
 ### Q29 ⭐⭐ 🟡 You get a SettingWithCopyWarning while creating a new column on a filtered DataFrame during EDA. Why does it happen and how do you fix it?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you understand copies versus views and can write safe code.
-**Say this in the interview:** "The warning means I may be changing a slice of another table, so pandas is not sure what happens. I fix it by taking an explicit .copy() of the filtered table, or by using .loc on the original."
+**Say this in the interview:** "In pandas 2 the warning means I may be changing a slice of another table, so pandas is not sure which one I mean. I fix it with an explicit .copy() of the filtered table, or with .loc on the original. In pandas 3 the warning is gone because a filtered table always behaves as a copy."
 **Explain simply:**
 - Filtering creates a new table that may share data with the original; writing to it was ambiguous in older pandas, hence the warning.
 - Fix: `filtered = df[df['department'] == 'IT'].copy()` and then add columns to `filtered`.
 - To change the original table, use `df.loc[condition, 'column'] = value`.
-- Verified here on pandas 3: the original table is not changed and no warning appears, because pandas 3 always copies on write. Older 2.x versions can warn, so writing `.copy()` is still good habit (2.x behaviour from memory, unverified).
+- Verified here on pandas 3: the original table is not changed and no warning appears, because pandas 3 always copies on write. pandas 2.x does warn (checked on 2.2.3), so writing `.copy()` is still a good habit.
 **Sample data:** Four employees; we want a bonus column only for the IT slice.
 **Code (what you write in the interview):**
 ```python
@@ -1348,11 +1352,11 @@ False
 ### Q30 ⭐⭐ 🟡 You get a KeyError for a column name that you can clearly see in the file. What are the likely causes (spaces, case, encoding) and how do you fix them?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you debug dirty column names methodically instead of guessing.
-**Say this in the interview:** "First I print the column list to see exactly what the names are. Usually there is a hidden space, a different capital letter, or an invisible character at the start of the file."
+**Say this in the interview:** "First I print the column list to see exactly what the names are. Usually there is a hidden space or a different capital letter, and sometimes an invisible character."
 **Explain simply:**
 - Print `df.columns.tolist()`; quotes reveal leading and trailing spaces such as `'Salary '`.
 - Case matters: `Salary` and `salary` are different names.
-- A file saved by Excel with a BOM (an invisible marker) can make the first column look like `\ufeffEmployee ID`. Reload with `encoding='utf-8-sig'`.
+- A BOM is an invisible marker that Excel can put at the start of a CSV. `pd.read_csv` removes it for you (checked on pandas 2.2.3 and 3.0.6), but other tools may not, and then the first name looks like `\ufeffEmployee ID`. Reading with `encoding='utf-8-sig'` removes it.
 - Fix by cleaning names once after loading: `strip()` and `lower()`.
 **Sample data:** A table whose names have a leading and a trailing space.
 **Code (what you write in the interview):**
@@ -1441,7 +1445,7 @@ import pandas as pd
 sales = pd.DataFrame({
     "order_date": ["2026-01-05", "2026-01-20", "2026-02-11",
                    "2026-02-25", "2026-03-08", "2026-03-30"],
-    "revenue": [1000, 500, 1200, 600, 1000, 800],
+    "revenue": [1000, 500, 1200, 600, 1000, 700],
 })
 sales["order_date"] = pd.to_datetime(sales["order_date"])
 
@@ -1461,13 +1465,14 @@ Best month: 2026-02 1800
 order_date
 2026-01     NaN
 2026-02    20.0
-2026-03     0.0
+2026-03    -5.6
 Freq: M, Name: revenue, dtype: float64
 ```
-**What it means:** February was best with 1,800 revenue; it grew 20% over January (1,500), and March (1,800) was flat (0%).
+**What it means:** February was best with 1,800 revenue; it grew 20% over January (1,500), and March (1,700) fell 5.6%.
 **Likely follow-ups:**
-1. What if months are missing? Reindex to a full month range first.
-2. Year-over-year growth? `pct_change(12)` on monthly data.
+1. What if two months tie for best? `idxmax()` returns only the first one; use `monthly_revenue[monthly_revenue == monthly_revenue.max()]` to see all.
+2. What if months are missing? Reindex to a full month range first.
+3. Year-over-year growth? `pct_change(12)` on monthly data.
 **Common mistakes:** Grouping by month name only, which mixes years. Forgetting to convert dates first. Reading the NaN in the first month as an error.
 
 ### Q33 ⭐⭐ 🟡 Write code to check whether two DataFrames (for example last month and this month employee lists) have employees present in one but missing in the other.
@@ -2046,7 +2051,7 @@ print(income_by_department)
 12
 {'HR': 146000, 'IT': 142000, 'Sales': 138000}
 ```
-**What it means:** the whole file was processed three chunks at a time, never fully in memory, and we still got totals per department.
+**What it means:** the file was processed in three chunks, one at a time, so it was never fully in memory, and we still got totals per department.
 **Likely follow-ups:**
 - *Median per department?* Does not combine across chunks; use a sample or a database.
 - *When do you stop using pandas?* Files far beyond memory: SQL, Parquet, or tools like Dask.
@@ -2106,7 +2111,7 @@ print(middle)
 ```
 **What it means:** you get a quick, light preview without loading the whole file.
 **Likely follow-ups:**
-- *Whole file in pieces?* `chunksize` (see Q45).
+- *Whole file in pieces?* `chunksize` (see {{Q45}}).
 - *Speed up types?* Pass `dtype`.
 **Common mistakes:** `skiprows=5` (removes the header too), mistyped column names in `usecols`, treating the first rows as representative.
 
@@ -2170,9 +2175,9 @@ with pd.ExcelWriter("hr_report.xlsx") as writer:
 ### Q50 ⭐ 🟡 Which pandas profiling or auto-EDA tools do you know, and why should you still do manual EDA in an interview?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Awareness of tools, plus judgment that tools do not replace thinking.
-**Say this in the interview:** "I know ydata-profiling (formerly pandas-profiling), sweetviz and D-Tale; they give a quick overview, but I still do manual EDA because the tool does not know the business question or the data quirks."
+**Say this in the interview:** "I know ydata-profiling (formerly pandas-profiling, now renamed fg-data-profiling), sweetviz and D-Tale; they give a quick overview, but I still do manual EDA because the tool does not know the business question or the data quirks."
 **Explain simply:**
-- **ydata-profiling:** one command makes an HTML report of missing values, distributions and correlations.
+- **ydata-profiling:** one command makes an HTML report of missing values, distributions and correlations. In 2026 the package was renamed to `fg-data-profiling` (PyPI, December 2026); older tutorials and many people still use the old name.
 - **sweetviz:** compares two datasets (for example leavers versus stayers). **D-Tale:** an interactive table in the browser. (Names from memory, not run here.)
 - **Why still manual:** the tool will not say that salary of 0 is an error, that "P" and "Present" are the same, or which metric answers the business question.
 - **In an interview:** installing packages or internet access may not be allowed, and the interviewer wants to see your thinking.
@@ -2181,7 +2186,7 @@ with pd.ExcelWriter("hr_report.xlsx") as writer:
 **Likely follow-ups:**
 - *Downsides?* Slow on big data, heavy output, no business context.
 - *Would you use it at work?* Yes for first scan, then verify the findings by hand.
-**Common mistakes:** naming the tool but not its limits, pasting the report as the final analysis, using the old name only.
+**Common mistakes:** naming the tool but not its limits, pasting the report as the final analysis, installing the old package name without checking.
 
 ### Q51 ⭐ 🟡 In a take-home EDA assignment given 48 hours, how do you decide what to include in your final report, and what do you leave out?
 **Asked at:** commonly asked (no company-specific report found).
@@ -2337,3 +2342,68 @@ Hyderabad          4        1            25.0
 - *Which test?* Fisher exact test for small counts, chi-square for larger ones.
 - *Would you report it?* Yes, with the counts and a clear warning.
 **Common mistakes:** saying "Hyderabad is worse" from 1 leaver, showing only percentages, comparing counts (Bengaluru has more leavers just because it is bigger).
+
+### Q55 ⭐⭐⭐ 🔴 Revenue fell compared with last month. Using pandas, how do you find where the fall came from?
+**Asked at:** commonly asked (no company-specific report found); a typical case-style live task.
+**What the interviewer is checking:** Do you check the data first, then break the change into parts, instead of guessing reasons.
+**Say this in the interview:** "First I check that both months are complete. Then I compare revenue by region or product to see where the money was lost, and split that part into fewer orders or smaller orders. Only then do I talk about reasons."
+**Explain simply:**
+- **Step 1, is the data right?** A half-loaded month always looks like a fall. Check the first and last date, row counts and duplicates.
+- **Step 2, where?** Pivot revenue by a segment (region, product, channel) with one column per month, and subtract.
+- **Step 3, why there?** Revenue = number of orders x average order value, so see which of the two moved.
+- **Step 4, what next?** Give one likely explanation to check, not a confirmed cause.
+**Sample data:** 13 orders for two regions in October and November 2026 (created inside the code).
+**Code (what you write in the interview):**
+```python
+import pandas as pd
+
+sales = pd.DataFrame({
+    "order_date": pd.to_datetime([
+        "2026-10-03", "2026-10-10", "2026-10-17", "2026-10-31",
+        "2026-10-05", "2026-10-20", "2026-10-30",
+        "2026-11-04", "2026-11-11", "2026-11-18", "2026-11-30",
+        "2026-11-06", "2026-11-28",
+    ]),
+    "region": ["North"] * 4 + ["South"] * 3 + ["North"] * 4 + ["South"] * 2,
+    "revenue": [1000, 1100, 900, 1000, 2000, 2100, 1900,
+                1000, 1050, 950, 1000, 1900, 2100],
+})
+sales["month"] = sales["order_date"].dt.to_period("M")
+
+# 1. Is the data complete? First and last date in each month
+print(sales.groupby("month")["order_date"].agg(["min", "max"]))
+
+# 2. Which region lost the money?
+by_region = sales.pivot_table(index="region", columns="month",
+                              values="revenue", aggfunc="sum")
+by_region["change"] = by_region.iloc[:, 1] - by_region.iloc[:, 0]
+print(by_region)
+
+# 3. Fewer orders, or smaller orders?
+drivers = sales.groupby(["region", "month"])["revenue"].agg(
+    orders="count", average_order="mean")
+print(drivers)
+```
+**Output:**
+```text
+               min        max
+month                        
+2026-10 2026-10-03 2026-10-31
+2026-11 2026-11-04 2026-11-30
+month   2026-10  2026-11  change
+region                          
+North      4000     4000       0
+South      6000     4000   -2000
+                orders  average_order
+region month                         
+North  2026-10       4         1000.0
+       2026-11       4         1000.0
+South  2026-10       3         2000.0
+       2026-11       2         2000.0
+```
+**What it means:** total revenue fell from 10,000 to 8,000 (20%). All of it is in South, where orders went from 3 to 2 while the average order stayed at 2,000. I would tell the manager: "The fall is one fewer order in South; I am checking whether it was lost, delayed or not yet loaded."
+**Likely follow-ups:**
+- *"What if every region fell?"* Cut by another column (product, channel, new or returning customer), and compare with the same month last year for seasonality.
+- *"November has only 30 days and October 31. Does that matter?"* Compare revenue per day, or per working day, as well.
+- *"What would you do in SQL instead?"* `GROUP BY region` with one `SUM(CASE WHEN month = ... THEN revenue END)` column per month.
+**Common mistakes:** jumping to a business reason before checking the data; showing only the total; comparing a part month with a full month.
