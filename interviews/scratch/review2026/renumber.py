@@ -122,7 +122,8 @@ class Mapper:
                 post = re.match(r'\)?\s+(?:of|in|from)\s+(?:Book\s*(\d)\s+)?Part\s+(\d+)', after)
                 if post:
                     b_, p_ = int(post[1] or book), int(post[2])
-                elif re.match(r'\s+(above|below|here|in this part|of this part)\b', after) or \
+                elif not re.search(r'Parts?\s+\d+,?\s*$', before) and \
+                        re.match(r'\s+(above|below|here|in this part|of this part)\b', after) or \
                         re.search(r"this part(?:'s)?:?\s*$", before):
                     b_, p_ = here
                 elif cur_p is None and cur_b == book and (
@@ -157,8 +158,14 @@ class Mapper:
                 fence = not fence
                 res.append(line)
             elif fence:
-                if re.match(r'\s*(#|--)', line):
+                if re.match(r'\s*(#|--)', line) or re.match(r'\s*"""Q\d', line):
                     line = self.line(line, p.book, p.part, where)
+                else:  # code: trailing comment in full; elsewhere only explicit "Part N Qm"
+                    cut = re.search(r'\s{2,}(#|--)\s', line)
+                    head, tail = (line[:cut.start()], line[cut.start():]) if cut else (line, '')
+                    head = re.sub(r'(?:\bBook\s*\d\s+)?\bPart\s+\d{1,2}\s+Q\d{1,3}\b',
+                                  lambda m: self.line(m[0], p.book, p.part, where), head)
+                    line = head + (self.line(tail, p.book, p.part, where) if tail else '')
                 res.append(line)
             else:
                 h = HEAD.match(line) if item and i == 0 else None
