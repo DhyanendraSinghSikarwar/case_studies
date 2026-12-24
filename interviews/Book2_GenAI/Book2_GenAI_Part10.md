@@ -1,9 +1,11 @@
-# Book 2 — Part 10: Deployment (vLLM, TGI, quantization, batching, speculative decoding, latency and cost)
+# Book 2 — Part 10: Deployment (vLLM, SGLang, quantization, batching, speculative decoding, latency and cost)
 
 **Topic:** serving LLMs in production: prefill vs decode, KV-cache memory and capacity planning, PagedAttention and the vLLM block manager, continuous batching, chunked prefill, prefix caching, latency metrics and SLOs, quantization (INT8, INT4, FP8, GPTQ, AWQ, bitsandbytes, KV-cache quantization), speculative decoding, parallelism, serving frameworks (vLLM, TGI, TensorRT-LLM, SGLang, llama.cpp), multi-LoRA, constrained decoding cost, streaming, autoscaling, cost per million tokens, benchmarking, long context, disaggregation, and design and diagnosis questions
-**Target:** 45  |  **Actual:** 49 (⭐⭐⭐ 16, ⭐⭐ 21, ⭐ 12)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Target:** 45  |  **Actual:** 50 (⭐⭐⭐ 17, ⭐⭐ 21, ⭐ 12)  |  **Date:** 2026-12-24  |  **Status:** Answers written (Wave B), Wave C review done, 2026 refresh done
 
-Scope note: earlier parts introduced these ideas and deferred depth to this part; answers here go deeper and cross-reference, not repeat. Part 1 covers the KV cache and its growth (Q6), prefill vs decode mechanism (Q7), MQA/GQA (Q10), FlashAttention (Q11), KV and parameter maths (Q15), KV-reduction levers (Q23), API prompt caching (Q24), long-context breakage (Q30), arithmetic intensity and batching (Q32), MLA (Q33), MoE serving trade-offs (Q34), a KV-cache decoding loop (Q35), FlashAttention's online softmax (Q43) and multi-token prediction (Q45). Part 2 covers token costs (Q5), training parallelism (Q34) and test-time compute (Q43). Part 3 covers constrained decoding at the logit level (Q22), prompt-level cost cuts (Q36) and slow grammar compilation (Q40). Part 4 covers NF4 and QLoRA (Q6), merging adapters (Q13), the fine-tuned-small-model break-even (Q25) and merged vs multi-LoRA serving (Q32). Part 6 covers the RAG latency budget (Q31) and cost estimate (Q32); Part 7 covers reranker serving (Q21); Part 8 covers agent cost and latency (Q37); Part 9 covers evaluation cost (Q33) and is where quantized-model quality checks get their eval method. Part 10 owns engine internals, serving-side capacity and cost maths, quantization for inference, speculative decoding, framework choice and production diagnosis. Book 4 owns generic MLOps, Docker and Kubernetes, so autoscaling and rollout questions here stay LLM-specific (signals, KV memory, cold starts); monitoring and tracing depth goes to Part 11. Engines, flags, supported hardware, framework status (TGI's docs now say maintenance mode) and benchmark numbers change quickly: answers must hedge current-state claims and tell the reader to check live docs. Headline numbers (vLLM 2-4x, Orca 36.9x, speculative 2-3x, Medusa and EAGLE speedups, DistServe 7.4x, Sarathi-Serve gains, GPTQ and AWQ speedups) are the authors' reported results in their stated setups and must be labelled as such. No GPU prices appear; cost questions use symbolic or clearly hypothetical numbers.
+Scope note: earlier parts introduced these ideas and deferred depth to this part; answers here go deeper and cross-reference, not repeat. Part 1 covers the KV cache and its growth (Part 1 Q6), prefill vs decode mechanism (Part 1 Q7), MQA/GQA (Part 1 Q10), FlashAttention (Part 1 Q11), KV and parameter maths (Part 1 Q15), KV-reduction levers (Part 1 Q23), API prompt caching (Part 1 Q24), long-context breakage (Part 1 Q30), arithmetic intensity and batching (Part 1 Q32), MLA (Part 1 Q33), MoE serving trade-offs (Part 1 Q34), a KV-cache decoding loop (Part 1 Q35), FlashAttention's online softmax (Part 1 Q43) and multi-token prediction (Part 1 Q45). Part 2 covers token costs (Part 2 Q5), training parallelism (Part 2 Q34) and test-time compute (Part 2 Q43). Part 3 covers constrained decoding at the logit level (Part 3 Q22), prompt-level cost cuts (Part 3 Q36) and slow grammar compilation (Part 3 Q40). Part 4 covers NF4 and QLoRA (Part 4 Q6), merging adapters (Part 4 Q13), the fine-tuned-small-model break-even (Part 4 Q25) and merged vs multi-LoRA serving (Part 4 Q32). Part 6 covers the RAG latency budget (Part 6 Q31) and cost estimate (Part 6 Q32); Part 7 covers reranker serving (Part 7 Q21); Part 8 covers agent cost and latency (Part 8 Q37); Part 9 covers evaluation cost (Part 9 Q33) and is where quantized-model quality checks get their eval method. Part 10 owns engine internals, serving-side capacity and cost maths, quantization for inference, speculative decoding, framework choice and production diagnosis. Book 4 owns generic MLOps, Docker and Kubernetes, so autoscaling and rollout questions here stay LLM-specific (signals, KV memory, cold starts); monitoring and tracing depth goes to Part 11. Engines, flags, supported hardware, framework status (TGI's docs now say maintenance mode) and benchmark numbers change quickly: answers must hedge current-state claims and tell the reader to check live docs. Headline numbers (vLLM 2-4x, Orca 36.9x, speculative 2-3x, Medusa and EAGLE speedups, DistServe 7.4x, Sarathi-Serve gains, GPTQ and AWQ speedups) are the authors' reported results in their stated setups and must be labelled as such. No GPU prices appear; cost questions use symbolic or clearly hypothetical numbers.
+
+2026 refresh (2026-12-24, search snippets only): TGI is in maintenance mode, so it is now a legacy option here; the AutoAWQ repository is deprecated in favour of llm-compressor; Llama-2 and Llama-3 shapes in this part are older models used only as worked arithmetic. Re-check current engine docs before quoting any of them.
 
 Evidence limits: no candidate-reported deployment questions were found (searches for Glassdoor, Blind and Reddit reports returned only job postings and prep guides); the "Asked at" tags are company types, and where an interview-prep guide describes a prompt this is marked as a guide, not a candidate report. The guides are commercial or institute pages that say their numbers are illustrative. Star ratings blend topic frequency across guides with judgement. See research_notes/Book2_Part10_sources.md for which pages were opened.
 
@@ -488,6 +490,7 @@ prefill 4096 tokens: compute 183.8 ms vs weight read 7.0 ms -> weight-only bits 
 - **AWQ (arXiv 2306.00978 abstract):** weight-only; observes that about 1% of channels, chosen by activation magnitude, are salient, and scales them to protect them; no backpropagation. The authors report TinyChat over 3x vs HF FP16 on desktop and mobile GPUs (authors' claim).
 - **bitsandbytes:** LLM.int8() (vector-wise quantization plus 16-bit outlier decomposition; memory roughly halved) and NF4 (quantile-based 4-bit, Part 4 Q6). No calibration step; convenient. I recall it is often not the fastest serving path, check your engine.
 - **Hardware/kernels:** in the vLLM quantization docs I read on 2026-10-24, AWQ was listed for Turing to Hopper, GPTQ for Volta to Hopper, and Marlin kernels for Ampere and newer (tables change by release, check live docs).
+- **Tooling has moved:** the AutoAWQ repository's README says it is deprecated and no longer maintained; vLLM's docs point to llm-compressor for producing AWQ (and GPTQ-style and FP8) checkpoints. So AWQ the method is still current, but do not start new work on the AutoAWQ library (from search snippets).
 - **Choosing:** serving, throughput matters: AWQ/GPTQ (or FP8 on supported GPUs, Q23) with a kernel your engine supports; fine-tuning on a small GPU: NF4 + QLoRA; quick experiments: bitsandbytes. Calibration data should look like production; then validate (Q10).
 
 **Example:** run below on one synthetic layer (out 64, in 128, four high-magnitude input channels, 4-bit signed): round-to-nearest relative output error 0.1141; AWQ-style scaling (scale exponent 0.3, chosen on calibration data) 0.0935; GPTQ-style error feedback 0.0815. On gaussian weights with block-64 scales, a quantile 4-bit grid (my simplified NF4-like grid, not the exact bitsandbytes table) has MSE 0.00844 vs 0.01153 for uniform INT4.
@@ -560,7 +563,7 @@ gaussian weights, block-64: MSE uniform-INT4 0.01153 vs quantile-4bit 0.00844
 **Say this first (1 line):** I compare the quantized model with the full-precision model on the same prompts, paired, overall and per slice (long context, retrieval, code, languages, structured output), re-measure latency on the target hardware, ship behind a canary with a rollback threshold, because the average can hide a large drop in one slice.
 
 **Then explain:**
-- **Task evals, paired:** run both models on the same golden set (Part 9 Q2) and analyse the difference per item with a paired bootstrap or exact sign test (Part 9 Q28, Q38), with the set size in mind (Part 9 Q26). Regression gates are Part 9 Q14.
+- **Task evals, paired:** run both models on the same golden set (Part 9 Q2) and analyse the difference per item with a paired bootstrap or exact sign test (Part 9 Q28, Part 9 Q38), with the set size in mind (Part 9 Q26). Regression gates are Part 9 Q14.
 - **Slices:** one prep guide (PracHub, a scenario, not a candidate report) describes a quantized model failing long-context retrieval; quantization error can show up in long contexts and in rare languages (from memory, check), code, math, tool-call formatting and refusals. Include these slices explicitly.
 - **Calibration data:** should resemble production inputs; calibrating on the wrong text is a silent failure.
 - **Performance:** re-measure TTFT, TPOT and throughput with the real kernels on the real GPU (Q30); a smaller checkpoint without a good kernel may not be faster.
@@ -700,7 +703,7 @@ alpha=0.9: g=2,c=0.05:2.46x  g=4,c=0.05:3.41x  g=8,c=0.05:4.38x  | g=4,c=0.3:1.8
 - **vLLM (docs read 2026-10-24):** prefix caching, chunked prefill (on by default in V1 per the tuning docs), multi-LoRA, structured outputs (xgrammar, guidance), a broad quantization list, disaggregated prefilling.
 - **SGLang (paper arXiv 2312.07104):** RadixAttention KV reuse and compressed finite-state machines for structured output; the authors report up to 6.4x throughput (their benchmarks, their setup).
 - **TensorRT-LLM (NVIDIA docs):** in-flight batching, paged KV cache, FP8 on H100+, speculative decoding, LoRA, chunked prefill, guided decoding; NVIDIA GPUs only, vendor-optimised.
-- **TGI (HF docs):** continuous batching, Flash and Paged Attention, tensor parallel, SSE streaming, bitsandbytes and GPTQ; the banner says maintenance mode and points to vLLM, SGLang, llama.cpp and MLX. TGI v3's 13x vs vLLM on 200k-token prompts is a vendor-reported number on one benchmark; do not generalise it.
+- **TGI (HF docs), legacy:** continuous batching, Flash and Paged Attention, tensor parallel, SSE streaming, bitsandbytes and GPTQ; the banner says maintenance mode and points to vLLM, SGLang, llama.cpp and MLX. A third-party article says the GitHub repository was also archived in March 2026; I did not confirm that. TGI v3's 13x vs vLLM on 200k-token prompts is a vendor-reported number on one benchmark; do not generalise it.
 - **llama.cpp / Ollama:** C/C++ with GGUF, 1.5-8 bit quantization, CPU+GPU hybrid, many backends, OpenAI-compatible server; for local, edge and single-user use (Q36).
 - **How I decide:** (1) hardware, (2) must-have features (LoRA, structured output, prefix reuse, your quant format), (3) team and ops effort, (4) project health, (5) an open-loop benchmark on my traffic (Q30). I quote no cross-engine speed numbers because I did not verify any.
 
@@ -940,7 +943,7 @@ sticky      : hit rate 81%, requests per replica [48, 12]
 - **Use KV heads, not attention heads.** GQA shares each K/V head across several query heads, so the cache shrinks by (attention heads / KV heads). Using attention heads overstates a GQA model's cache (the bug planted in Q43).
 - **Pool size:** gpu_memory_utilization x GPU memory x number of GPUs, minus weights, minus an overhead term for activations and CUDA graphs. The overhead I use (2 GiB per GPU) is an assumption; real engines measure it at startup.
 - **Per sequence:** per-token bytes x context, rounded up to whole blocks. Concurrency is the pool divided by that, and it is a ceiling for sequences at that full context; shorter sequences pack more.
-- **Levers:** dtype (FP8 KV halves it, Q22), context length (linear), GQA/MQA/MLA (Part 1 Q10, Q33), tensor parallelism (weights split across GPUs leave more pool, Q17).
+- **Levers:** dtype (FP8 KV halves it, Q22), context length (linear), GQA/MQA/MLA (Part 1 Q10, Part 1 Q33), tensor parallelism (weights split across GPUs leave more pool, Q17).
 - Model configurations and parameter counts below are from memory, check against the model cards. The A100-class 80 GiB capacity is an assumption.
 
 **Example (hand-worked first):** Llama-2-7B style, 32 layers, 32 KV heads, head dim 128, FP16: 2 x 32 x 32 x 128 x 2 = 524,288 bytes = 0.5 MiB per token, so 4,096 tokens = 2 GiB per sequence. That matches the roughly 2 GB the NVIDIA engineering blog gives for Llama 2 7B at 4,096 tokens (as summarised when read). A GQA model with 8 KV heads, same shape: 128 KiB per token, 4x smaller. A 70B-class model (80 layers, 8 KV heads): 320 KiB per token.
@@ -1432,7 +1435,7 @@ max_num_seqs | mean TTFT | p99 TTFT | mean ITL (ms) | tokens/s (toy)
 - **Why it happens:** admission looks at prompts, but sequences keep growing during decode, so a pool that fit every prompt can still run out later. Block allocation happens at block boundaries, so pressure shows up suddenly.
 - **Two recovery styles:** recompute (drop the victim's blocks, re-prefill prompt plus generated tokens later) or swap (copy blocks to host memory and back). As of the vLLM docs read on 2026-10-24, preemption by recompute is the V1 default; check live docs and your version.
 - **Cost to tail latency:** the victim loses its progress and waits in the queue again, and recompute competes with new prefill. Preemption raises p99 more than p50; many preemptions mean the pool is undersized for the workload.
-- **What to tune and watch:** lower max_num_seqs or max_num_batched_tokens, keep gpu_memory_utilization high enough for the pool, quantize the KV cache (Q22), add an admission watermark (admit only if free blocks exceed the prompt need plus a reserve), and alert on KV-cache usage and preemption counts. I did not see a preemption counter on the vLLM metrics design page I read; check what your version exports.
+- **What to tune and watch:** lower max_num_seqs or max_num_batched_tokens, keep gpu_memory_utilization high enough for the pool, quantize the KV cache (Q22), add an admission watermark (admit only if free blocks exceed the prompt need plus a reserve), and alert on KV-cache usage and preemption counts. vLLM's metrics docs list `vllm:num_preemptions_total` and `vllm:kv_cache_usage_perc` (from search snippets); confirm the names on your version's `/metrics` endpoint.
 - **Victim choice:** the newest request is typically preempted so older ones can finish; this is a policy choice you should state.
 
 **Example:** a synthetic seeded workload (120 requests, prompts of 60 to 300 tokens, outputs of 40 to 260, 16-token blocks). With a 400-block pool and no reserve there are 66 preemptions and 11,478 recomputed tokens; a 12-block admission reserve cuts that to 19 preemptions and 3,655 recomputed tokens. But p99 latency barely moves (625 vs 618 ticks at 400 blocks, and 1,735 vs 1,817 ticks at 160 blocks): in this toy, total capacity drives latency, and the reserve mainly trades fewer preemptions for slower admission.
@@ -3260,7 +3263,7 @@ allocation failures although total free space was enough (4000 alloc/free events
 - **Per-tensor:** one `s`. Simple, but every weight gets the same step size, so small-magnitude rows are coarsely represented if any single weight is large.
 - **Per-channel (per output row):** one `s` per row, applied after the integer matmul. Cost is a vector of scales; accuracy is usually clearly better.
 - **What I measure:** MSE, max abs error, and relative error of `X @ W.T` against the float result on synthetic activations (weight-only quantization: X stays float).
-- **Honest scoping:** my outlier is a whole output row scaled 40x (assumed). Outliers that matter most in LLMs are activation channels (input features), which per-output-channel weight scales do not fix; LLM.int8() (separate 16-bit outlier path) and SmoothQuant (migrate activation outliers into weights offline) address that, per their abstracts. See Part 10 Q8, Q9, Q23.
+- **Honest scoping:** my outlier is a whole output row scaled 40x (assumed). Outliers that matter most in LLMs are activation channels (input features), which per-output-channel weight scales do not fix; LLM.int8() (separate 16-bit outlier path) and SmoothQuant (migrate activation outliers into weights offline) address that, per their abstracts. See Part 10 Q8, Part 10 Q9, Part 10 Q23.
 
 **Example:** from the run. Well-behaved Gaussian weights: per-tensor MSE 4.357e-08, relative matmul error 0.01042; per-channel MSE 2.232e-08, relative error 0.00743. That is a modest gain. With one row scaled 40x, the per-tensor step grows from 0.000723 to 0.0184 (25x), MSE rises to 2.823e-05 (about 650x) and relative matmul error to 0.09644, while per-channel stays at 0.00679. On the 255 normal rows, per-tensor MSE is 2.823e-05 vs 2.234e-08 per-channel (about 1,260x). The max abs error is identical (0.00920) for both, because it comes from the outlier row itself: max error hides the damage, MSE on the normal rows shows it.
 
@@ -3343,7 +3346,7 @@ per-tensor step size A vs B: 0.0007234631 0.018402208
 - **Acceptance rate:** per-token acceptance is a = sum_x min(p(x), q(x)) = 1 - TV(p, q). The code checks both forms agree (0.78).
 - **Tokens per step with draft length g:** the target verifies all g drafted tokens in one pass; you keep the accepted prefix plus one more token (the resampled one on a rejection, or a bonus token if all g were accepted). With independent acceptance that is `sum_{i=0..g} a^i`.
 - **What the toy simplifies:** the same p and q at every position (real acceptance varies by token and context, so the formula uses an average a); no draft cost (that is Q42); no KV cache.
-- **Related:** the mechanism and variants are Part 10 Q11 and Q24.
+- **Related:** the mechanism and variants are Part 10 Q11 and Part 10 Q24.
 
 **Example:** from the run, a = 0.78. Emitted-token frequencies over 400,000 samples match the target to within 0.0009 per token (a 5-sigma noise band for the worst bin is about 0.0039), while the draft q differs from p by up to 0.15. Tokens per step: g=1 measured 1.777 vs formula 1.780; g=4 measured 3.233 vs 3.233; g=8 measured 4.051 vs 4.060.
 
@@ -3411,7 +3414,7 @@ draft length 8: measured tokens/step 4.051   formula (1-a^(g+1))/(1-a) = 4.060
 
 **Then explain:**
 - **Derivation:** let N be the number of leading accepted tokens among g drafts. P(N >= i) = a^i, so E[N] = a + a^2 + ... + a^g. You always get one extra token (the resampled or bonus one), so E[tokens] = 1 + E[N] = sum_{i=0..g} a^i = (1 - a^(g+1)) / (1 - a). As g grows it tends to 1 / (1 - a).
-- **Cost:** g sequential draft forwards at c each, plus one target verification of g+1 positions. Assume verification costs about 1 target step because decode is memory-bound (Part 10 Q1, Q33). That assumption weakens at large batch sizes where the verifier becomes compute-bound.
+- **Cost:** g sequential draft forwards at c each, plus one target verification of g+1 positions. Assume verification costs about 1 target step because decode is memory-bound (Part 10 Q1, Part 10 Q33). That assumption weakens at large batch sizes where the verifier becomes compute-bound.
 - **Speedup:** S(g) = (1 - a^(g+1)) / ((1 - a)(g*c + 1)). This matches the improvement factor I remember from Leviathan et al. (from memory, check the paper); the derivation here stands on its own.
 - **Best g:** maximise S over integer g; there is no neat closed form, so scan g. Higher a and cheaper drafts push the best g up.
 - **Checks in the code:** brute-force enumeration of all accept/reject patterns equals the closed form, and Monte Carlo agrees to three decimals.
@@ -3498,14 +3501,14 @@ a=0.8 c=0.05 by g: [1.71, 2.22, 2.57, 2.8, 3.04, 3.09, 2.95]
 **Say this first (1 line):** I would reject this script on eight counts: the KV estimate is off by 4x in the wrong direction, the benchmark is not measuring what real traffic does, it reports the wrong statistic, and the server code has three operational bugs (per-request model load, blocking call in async, no output cap) plus a memory setting with no headroom.
 
 **Then explain:** (each with the fix and a number from the toy run; shape and constants are assumed)
-- **1. KV size uses attention heads (64) instead of KV heads (8):** with grouped-query attention only KV heads are cached (Part 1 Q10, Q15). 8x too big.
+- **1. KV size uses attention heads (64) instead of KV heads (8):** with grouped-query attention only KV heads are cached (Part 1 Q10, Part 1 Q15). 8x too big.
 - **2. Ignores dtype bytes:** elements are not bytes. fp16 is 2 bytes, fp8 cache 1. Together with bug 1 the buggy figure is 1,310,720 vs the correct 327,680 bytes per token: 4.0x too big (8x from heads, 0.5x from the missing dtype). A wrong estimate here either wastes capacity or, if the errors go the other way, causes OOM.
 - **3. Closed-loop benchmark with one repeated prompt:** the prefix cache hits 100% so prefill looks free; real traffic has different prompts. Use a realistic length and prefix distribution, open-loop arrivals (Part 10 Q30).
-- **4. Mean latency only:** report p50/p95/p99 TTFT and TPOT per percentile and SLO (Part 10 Q2, Q16).
+- **4. Mean latency only:** report p50/p95/p99 TTFT and TPOT per percentile and SLO (Part 10 Q2, Part 10 Q16).
 - **5. Model loaded per request:** load once at startup, share across requests; a real load reads tens of GB.
 - **6. Blocking call in an async handler:** it stalls the event loop, so concurrent requests serialise. Await the engine call or push blocking work to an executor.
 - **7. No `max_tokens`:** one runaway generation holds KV blocks and a slot. Cap per request and per tenant.
-- **8. GPU memory fraction 1.0:** leaves nothing for CUDA context and other non-pool memory; use a fraction below 1 and leave headroom (Part 10 Q3, Q47). Engine semantics of `gpu_memory_utilization` as of the docs read on 2026-10-24: check live docs.
+- **8. GPU memory fraction 1.0:** leaves nothing for CUDA context and other non-pool memory; use a fraction below 1 and leave headroom (Part 10 Q3, Part 10 Q47). Engine semantics of `gpu_memory_utilization` as of the docs read on 2026-10-24: check live docs.
 
 **Example:** the buggy script (illustrative, not run) looked like this; the Code block demonstrates each bug with a toy number.
 ```
@@ -3604,7 +3607,7 @@ for util in (1.0, 0.9):
 
 **Then explain:**
 - **Clarify first:** requests per second N, prompt and output length distributions (not means), shared prefixes, streaming or not, TTFT and TPOT targets at which percentile, model and quality bar, burstiness, regions. Without these, the plan is a guess.
-- **Capacity maths:** (1) the TPOT SLO bounds step time, which bounds the batch size; the KV pool bounds concurrent sequences (Part 10 Q4, Q15); take the smaller. (2) Replica-seconds per request at that batch = decode share + prefill. (3) Replicas = N / (replica capacity x target utilisation); keep headroom for bursts, failures and deploys. (4) Check with Little's law, L = lambda x W, that in-flight sequences per replica stay under the KV cap.
+- **Capacity maths:** (1) the TPOT SLO bounds step time, which bounds the batch size; the KV pool bounds concurrent sequences (Part 10 Q4, Part 10 Q15); take the smaller. (2) Replica-seconds per request at that batch = decode share + prefill. (3) Replicas = N / (replica capacity x target utilisation); keep headroom for bursts, failures and deploys. (4) Check with Little's law, L = lambda x W, that in-flight sequences per replica stay under the KV cap.
 - **Engine and scheduling:** an engine with continuous batching, paged KV and chunked prefill (vLLM, SGLang, TensorRT-LLM, check current docs; framework choice is Part 10 Q12). Tune the batched-token budget: small favours inter-token latency, large favours TTFT and throughput (vLLM optimisation docs, as of 2026-10-24, check live). Separate pools for long-context or batch traffic (Q20, Q32).
 - **Caching and routing:** prefix caching with cache-aware, load-bounded routing (Q14, Q37); response and semantic caches only where acceptable (Q28).
 - **Autoscaling:** scale on queue depth, running and waiting requests and KV usage, not GPU utilisation; account for cold start (weights load) with warm spares (Q27). Admission control and token-based limits protect the SLO under overload (Q29).
@@ -3776,7 +3779,7 @@ candidate B (1.5% break, 6.8% fix): pass 0.809 -> 0.805, paired diff -0.0040, SE
 - **Why utilisation is useless here:** a GPU that is busy is not necessarily doing useful work; it can be recomputing prefixes or prefilling a giant prompt while others wait (Part 10 Q2 on metrics, Q1 on phases).
 - **Step 1, queue vs compute:** TTFT = queue time + prefill time (+ network). If queue time carries p99, you are over capacity or blocked behind something big; if prefill time carries it, requests got more expensive (cache hit dropped, longer prompts).
 - **Step 2, what changed:** compare the before and after of (a) arrival rate and token rate, (b) prefix-cache hit rate (a template change that puts a timestamp or user id early in the prompt breaks prefix reuse, Part 10 Q14), (c) prompt-length percentiles (a long tail), (d) per-tenant uncached-token share (a noisy tenant), (e) preemptions and KV usage (Q21), (f) the deploy diff (flags such as the batched-token budget, chunked prefill, memory fraction).
-- **Metrics to read:** the vLLM metrics doc lists queue time, running and waiting requests, KV-cache usage and TTFT histograms; it did not list a preemption counter on the page I read, so check whether your version exports one.
+- **Metrics to read:** the vLLM metrics docs list queue time, running and waiting requests, KV-cache usage (`vllm:kv_cache_usage_perc`), a preemption counter (`vllm:num_preemptions_total`) and TTFT histograms. Names can change between releases, so check your `/metrics` output.
 - **Fix by cause:** capacity (add replicas, scale on queue signals, Q27); cache (fix the template so shared text comes first; route by prefix, Q37); long tail (separate pool, chunked prefill, input-length limits); noisy tenant (per-tenant budgets and fair scheduling, Q29, Q49); preemptions (lower max concurrency, more KV, quantize KV, Q22).
 - **Toy triage (synthetic, assumed constants, one FCFS prefill queue; shows which signal moves, not a real engine):** 20 tenants, prefill = 0.05 ms per uncached token + 10 ms.
 
@@ -3943,10 +3946,10 @@ C. pool 20480 blocks of 2 MiB; headroom 8192 blocks; leak 0.1% of requests at 5.
 **Say this first (1 line):** Going from 8k to 200k context multiplies KV memory by about 24x, prefill compute by far more (attention grows quadratically), and shrinks how many users fit per node, so the design must separate long requests into their own pool, reuse prefixes, cap and degrade deliberately, and measure quality at length before promising it.
 
 **Then explain:**
-- **Memory:** KV grows linearly with tokens (Part 1 Q15, Q23). Concurrency per node falls in proportion, so long sessions pin lots of HBM.
+- **Memory:** KV grows linearly with tokens (Part 1 Q15, Part 1 Q23). Concurrency per node falls in proportion, so long sessions pin lots of HBM.
 - **Prefill compute:** linear layers cost about 2 x parameters x tokens; causal attention adds about 2 x layers x d_model x tokens^2, which overtakes the linear part at about params / (layers x d_model) tokens (about 107k in the toy). TTFT therefore grows faster than linearly (Part 1 Q30; Part 10 Q31).
 - **Cost and caching:** reuse the conversation prefix across turns (prefix caching, Q14) or you re-pay prefill on every turn; but a cached session pins its KV, so only a limited number of sessions fit in HBM and the rest need offload or recompute.
-- **Model and system levers:** a model with GQA/MLA or sliding-window layers (Part 1 Q10, Q33), KV quantization (Q22), chunked prefill (Q20), disaggregated prefill/decode (Q32), sequence parallelism, a separate long-context pool so a few giants do not hurt short chat (Q46).
+- **Model and system levers:** a model with GQA/MLA or sliding-window layers (Part 1 Q10, Part 1 Q33), KV quantization (Q22), chunked prefill (Q20), disaggregated prefill/decode (Q32), sequence parallelism, a separate long-context pool so a few giants do not hurt short chat (Q46).
 - **Degradation and limits:** per-plan context caps, summarise or drop old turns, retrieval instead of stuffing (Part 6), token-based rate limits (Q29), queue and warn for long requests rather than time out silently.
 - **Quality at length:** models can degrade with position and length (Part 1 Q30). Evaluate on your tasks with the answer position varied and distractors present, per length bucket; a simple needle test is necessary but not sufficient; re-run after quantizing KV or changing the model.
 - **Toy (all hardware numbers assumed, not measured):** a 70B-class GQA model (80 layers, d_model 8192, 8 KV heads, head dim 128), an 8-GPU node of 80 GiB each, 300 TFLOP/s effective per GPU, 2.0 TB/s HBM per GPU.
@@ -4116,4 +4119,63 @@ free                 12.70 (  0%)                0.80 (  0%)               45.00
 - *What about a tenant that needs guaranteed latency?* A dedicated replica pool with its own autoscaling, billed as such.
 
 **Common mistakes:** request-count limits; strict priority with no budgets (starvation); one shared FIFO; ignoring per-tenant adapters in cache and routing; averaging SLOs across tenants so one tenant's pain disappears.
+
+### Q50 ⭐⭐⭐ 🟡 How does serving a reasoning model, with long hidden "thinking" output, change capacity planning, latency SLOs and cost, and what controls do you add?
+**Asked at:** inference-platform teams and product companies using reasoning models; expert gap-check, no candidate report found
+**Say this first (1 line):** The thinking tokens are ordinary output tokens for the engine: they hold KV memory for much longer, use decode throughput, delay the first visible answer and cost money, so I budget them per request type and plan capacity on the real length distribution.
+
+**Then explain:**
+- **Why it matters:** decode is one token per step per sequence, so a request that generates thousands of extra tokens stays in the batch far longer. Concurrency goes up for the same arrival rate (Little's law: in-flight requests = arrival rate x time in system).
+- **KV memory:** KV grows with every generated token, so long outputs cut how many sequences fit and make preemption more likely (Part 10 Q4, Part 10 Q21).
+- **Latency:** time to first token can look fine while the user waits a long time for the first word of the answer. Track time to first answer token as its own SLO, and stream a progress signal.
+- **Cost:** reasoning tokens are generally billed or counted as output tokens even when you do not see them (check your provider's usage fields). Record them separately (Part 11 Q13).
+- **Controls:** a thinking budget or effort setting per route; route easy requests to no-thinking or a small model (Part 10 Q28); a hard max output length; separate queues or pools for long and short requests so long ones do not delay short ones; admission control that reserves for the expected output, not only the prompt; and an eval that shows the extra thinking actually improves this task.
+- **Measure before you cap:** too tight a budget can cut a response off mid-reasoning and return nothing useful. Count truncated responses.
+
+**Example:** from the run (every input assumed): with no thinking, 5 requests per second need about 11 GiB of KV, one replica. If 20% of requests think for 8,000 tokens, the need rises to about 137 GiB (three replicas by memory) and total decode output goes from 2,000 to 10,000 tokens per second. The slow group waits about 160 seconds for the first word of the answer. A replica's decode throughput has to be benchmarked too: memory is only one of the two limits.
+
+**Code:** (run with `python3 -I`; stdlib only; every number is an assumption, not a measurement)
+```python
+# Capacity effect of hidden "thinking" tokens. All inputs are ASSUMED; steady state, no queueing, no prefix cache.
+import math
+KV_KIB_PER_TOKEN = 128      # a Llama-3-8B-like shape at fp16 (older model, arithmetic only)
+POOL_GIB = 55               # KV memory per replica
+PROMPT, ANSWER = 2000, 400  # tokens
+TPS = 50                    # decode tokens per second seen by one request
+TTFT = 0.5                  # seconds to the first generated token
+RATE = 5.0                  # requests per second arriving
+
+def plan(mix):              # mix: list of (share of traffic, thinking tokens)
+    seq_tokens_in_flight = 0.0
+    for share, think in mix:
+        gen = think + ANSWER
+        secs = TTFT + gen / TPS
+        avg_kv_tokens = PROMPT + gen / 2                 # KV grows linearly while generating
+        seq_tokens_in_flight += share * RATE * secs * avg_kv_tokens   # Little's law, weighted by KV held
+    gib = seq_tokens_in_flight * KV_KIB_PER_TOKEN / 1024 ** 2
+    out = sum(s * (t + ANSWER) for s, t in mix)
+    first_answer = [TTFT + t / TPS for _, t in mix]
+    return out, max(first_answer), gib, math.ceil(gib / POOL_GIB)
+
+print(f"{'traffic':30} {'out tok/req':>11} {'worst first-answer s':>21} {'KV GiB':>7} {'KV replicas':>11} {'out tok/s total':>15}")
+for name, mix in [("no thinking", [(1.0, 0)]), ("all think 2k", [(1.0, 2000)]), ("all think 8k", [(1.0, 8000)]),
+                  ("80% none, 20% think 8k", [(0.8, 0), (0.2, 8000)])]:
+    out, wait, gib, reps = plan(mix)
+    print(f"{name:30} {out:11.0f} {wait:21.1f} {gib:7.0f} {reps:11d} {RATE * out:15.0f}")
+```
+**Output (my run):**
+```
+traffic                        out tok/req  worst first-answer s  KV GiB KV replicas out tok/s total
+no thinking                            400                   0.5      11           1            2000
+all think 2k                          2400                  40.5      95           2           12000
+all think 8k                          8400                 160.5     638          12           42000
+80% none, 20% think 8k                2000                 160.5     137           3           10000
+```
+
+**Follow-ups:**
+- *Does prefix caching help?* It saves prefill and KV for the shared prompt; it does not shorten the generated thinking.
+- *Can you drop the thinking from history?* In many chat setups earlier reasoning is not resent, which keeps the next prompt short; follow the model's documented rules, because some tool-use flows require it to be passed back.
+- *Which metric would you alert on?* Time to first answer token per route, reasoning tokens per request (p95), truncation rate and preemptions.
+
+**Common mistakes:** planning capacity on visible answer length; reporting only time to first token; one global output limit for all routes; assuming more thinking always improves quality; forgetting that decode throughput, not only KV memory, can be the limit.
 

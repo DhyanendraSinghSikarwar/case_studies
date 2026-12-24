@@ -1,9 +1,9 @@
 # Book 2 — Part 06: RAG Basics (chunking, embeddings, vector databases, retrieval)
 
 **Topic:** why and how RAG works, the end-to-end pipeline, chunking, parsing and ingestion, embeddings and embedding-model choice, vector databases and ANN indexes (HNSW, IVF, PQ), retrieval basics (similarity, top-k, filtering, access control), prompting the generator, evaluation basics, debugging, cost and latency, index sizing and operations, and RAG security basics.
-**Target:** 50  |  **Actual:** 53 (⭐⭐⭐ 15, ⭐⭐ 27, ⭐ 11)  |  **Date:** 2026-10-24  |  **Status:** Wave A done; Wave B answers written (Q1-Q53); Wave C review done (see review_notes/Book2_Part06_review.md)
+**Target:** 50  |  **Actual:** 54 (⭐⭐⭐ 15, ⭐⭐ 28, ⭐ 11)  |  **Date:** 2026-12-24  |  **Status:** reviewed and refreshed 2026-12-24 (see review_notes/review2026/Book2_GenAI_Part06.md)
 
-Scope note: Book 1 already covers general ANN indexes (B1P07-Q20), cosine vs dot product vs Euclidean (B1P07-Q16, B1P09-Q38), BM25 vs dense vs hybrid in search (B1P07-Q26), bi-encoder vs cross-encoder (B1P07-Q37, B1P09-Q45), embeddings for semantic search (B1P09-Q19) and embedding operations (B1P07-Q49); answers here must be RAG-specific, cross-reference those and not repeat them. Part 4 Q1 owns the prompting vs RAG vs fine-tuning ladder (Q13 here covers RAG vs long context and RAG-specific cases); Part 1 Q19 owns lost-in-the-middle; Part 3 owns prompt and tool design and prompt-injection basics (Q34); Part 5 covers guardrails. Advanced RAG (hybrid fusion, reranker depth, GraphRAG, query rewriting, multi-hop) is Part 7; evaluation depth (RAGAS, LLM-as-judge, benchmarks) is Part 9; injection, monitoring and LLMOps depth is Part 11; serving is Part 10. Vector-store products, prices and library parameter names change quickly: answers must hedge product claims and say to check current docs. Source articles contain errors that answers must not repeat (see the sources note: an HNSW memory figure that is wrong by an order of magnitude, an unsupported hybrid-search improvement claim, and embedding prices that will go stale).
+Scope note: Book 1 already covers general ANN indexes (Book 1 Part 7 Q20), cosine vs dot product vs Euclidean (Book 1 Part 7 Q16, Book 1 Part 9 Q38), BM25 vs dense vs hybrid in search (Book 1 Part 7 Q26), bi-encoder vs cross-encoder (Book 1 Part 7 Q37, Book 1 Part 9 Q45), embeddings for semantic search (Book 1 Part 9 Q19) and embedding operations (Book 1 Part 7 Q49); answers here must be RAG-specific, cross-reference those and not repeat them. Part 4 Q1 owns the prompting vs RAG vs fine-tuning ladder (Q13 here covers RAG vs long context and RAG-specific cases); Part 1 Q19 owns lost-in-the-middle; Part 3 owns prompt and tool design and prompt-injection basics (Part 3 Q34); Part 5 covers guardrails. Advanced RAG (hybrid fusion, reranker depth, GraphRAG, query rewriting, multi-hop) is Part 7; evaluation depth (RAGAS, LLM-as-judge, benchmarks) is Part 9; injection, monitoring and LLMOps depth is Part 11; serving is Part 10. Vector-store products, prices and library parameter names change quickly: answers must hedge product claims and say to check current docs. Compute memory figures yourself, do not promise a fixed gain from hybrid search, and treat prices as stale by default.
 
 ---
 
@@ -126,7 +126,7 @@ Overlap 6 of 10 is extreme and only chosen to make the toy rescue visible; real 
 
 ### Q4 ⭐⭐⭐ 🟡 How do you choose chunk size and overlap? Compare fixed-size, recursive, structure-aware, semantic and parent-document chunking.
 **Asked at:** all types; product, GCC, GenAI startups
-**Say this first (1 line):** I start from a reported default (about 256-512 tokens with 10-20 percent overlap, or 200-500 with 50-100 overlap, per prep guides), pick the strategy that respects my document structure, then tune size and overlap by measuring recall@k and MRR on a golden set.
+**Say this first (1 line):** I start from a reported default (about 256-512 tokens with 10-20 percent overlap, or 200-500 with 50-100 overlap), pick the strategy that respects my document structure, then tune size and overlap by measuring recall@k and MRR on a golden set.
 
 **Then explain:**
 
@@ -137,6 +137,8 @@ Overlap 6 of 10 is extreme and only chosen to make the toy rescue visible; real 
 | Structure-aware | Split on headings, sections, table or code boundaries | Manuals, policies, markdown, HTML | Needs a good parser; sections can be huge |
 | Semantic (Q48) | Split where adjacent-sentence similarity drops | Topic-shifting text | Extra embedding cost; gains are not guaranteed |
 | Parent-document (Q18) | Embed small child chunks, return the larger parent for the prompt | Precise match plus rich context | More storage and logic; parent may be long |
+| Contextual retrieval (Part 7 Q11) | Prepend a short LLM-written description of the chunk's place in the document before indexing | Chunks that are ambiguous on their own ("it grew 3%") | Extra LLM cost at ingest; redo when documents change |
+| Late chunking (Jina, arXiv 2409.04701) | Run a long-context embedding model over the whole document, then mean-pool token vectors per chunk | Keeps document context inside each chunk vector, no LLM calls | Needs a long-context embedder and token-level access; bounded by its context length |
 
 - **These ranges are reported starting points, not laws.** Tune with retrieval metrics (Q47), not by feel.
 - **Overlap** protects facts that straddle a boundary but duplicates storage and top-k results.
@@ -206,10 +208,10 @@ Note the character-level overlap starts mid-word ("efunded"); real splitters ove
 **Say this first (1 line):** An embedding is a vector produced by a model so that texts with similar meaning land close together; dense retrieval embeds the query and ranks chunks by closeness, and indexing and querying must share one model because each model defines its own private coordinate system.
 
 **Then explain:**
-- **Why it works:** the encoder is trained so related texts (a question and its answer passage, paraphrases) end up near each other, so "refund window" can match "return period" with no shared words, which keyword search cannot do. Background in B1P09-Q19.
+- **Why it works:** the encoder is trained so related texts (a question and its answer passage, paraphrases) end up near each other, so "refund window" can match "return period" with no shared words, which keyword search cannot do. Background in Book 1 Part 9 Q19.
 - **Why the same model:** dimensions, axes and scales are arbitrary per model. Query vector from model B compared with document vectors from model A is comparing numbers from unrelated spaces; even same-dimension vectors are meaningless. This is a classic bug after "upgrading the embedding model" without re-indexing.
 - **Consequence:** changing the model means re-embedding the whole corpus and rebuilding the index.
-- **Limits:** dense models can miss exact identifiers and rare terms; that is why hybrid search exists (Part 7; B1P07-Q26).
+- **Limits:** dense models can miss exact identifiers and rare terms; that is why hybrid search exists (Part 7; Book 1 Part 7 Q26).
 
 **Example:** In the toy below, two embedders differ only in their hash seed. Same-embedder retrieval finds the right doc; mixed embedders drop to near chance.
 
@@ -326,7 +328,7 @@ With only 12 golden questions the differences are noisy; a real golden set needs
 - **What it does:** insert, update, delete (CRUD) of vectors plus metadata (source, date, tenant, permissions); ANN search for top-k; filtered search; persistence and replication in the server products.
 - **Options:**
   - *Dedicated vector store:* built for scale, filtering and ANN tuning; another system to run or pay for.
-  - *pgvector (vector search inside Postgres):* one system, SQL joins and transactions with existing data; the techinterview article reports it as fine under about 1M vectors, which I treat as reported guidance, not a limit. Check current docs for index types and limits.
+  - *pgvector (vector search inside Postgres):* one system, SQL joins and transactions with existing data; often quoted as fine up to about a million vectors, which is a rule of thumb rather than a limit; many teams run it well beyond that with enough memory. It has HNSW and IVFFlat indexes, and since version 0.8.0 iterative index scans that keep searching when a filter removes too many results (check the current release).
   - *In-process library (e.g. FAISS):* fastest to start, no server; you manage persistence, metadata, concurrency and deletes yourself.
 - **Decision criteria:** scale and growth, filtering and access control, hybrid (keyword plus vector) support, operations and on-call cost, consistency needs (is a new document searchable immediately?), cost, team skills.
 - **Hedge:** product features change quickly; I confirm against current docs and run a load test with my own data.
@@ -388,13 +390,13 @@ A real store would use an ANN index and must decide whether filters apply before
 ### Q8 ⭐⭐⭐ 🟡 How do approximate nearest-neighbour indexes work for RAG (HNSW, IVF, product quantization), and what are their recall and latency knobs?
 **Asked at:** product, GenAI startups, platform teams
 **Say this first (1 line):** ANN indexes skip most of the corpus to find near neighbours fast, trading a little recall for large speed and memory gains: HNSW walks a layered graph, IVF searches only the nearest k-means cells, and PQ compresses vectors into short codes.
-General ANN background is in B1P07-Q20; here is the RAG-focused view.
+General ANN background is in Book 1 Part 7 Q20; here is the RAG-focused view.
 
 **Then explain:**
-- **HNSW:** per its paper abstract, a stack of proximity graphs over nested subsets with random, exponentially decaying layer assignment, with logarithmic complexity scaling stated in the abstract; it outperforms earlier open-source vector-only methods and NSW. Knobs: M (links per node), efConstruction (build-time search width), efSearch (query-time width). Per the guide, only efSearch is tunable on a live index; raising it buys recall for latency. Cost: memory for the graph on top of the vectors.
+- **HNSW:** per its paper abstract, a stack of proximity graphs over nested subsets with random, exponentially decaying layer assignment, with logarithmic complexity scaling stated in the abstract; it outperforms earlier open-source vector-only methods and NSW. Knobs: M (links per node), efConstruction (build-time search width), efSearch (query-time width). efSearch can be changed per query, while M and efConstruction are fixed when the index is built; raising efSearch buys recall for latency. Cost: memory for the graph on top of the vectors.
 - **IVF:** k-means splits vectors into nlist cells; at query time search the nprobe nearest cells. Boundary problem: a true neighbour sitting in a cell I did not probe is missed; raise nprobe.
 - **PQ:** split each vector into sub-vectors and store a one-byte code per sub-vector. For 768 float32 dims: 768 x 4 = 3,072 bytes raw versus 96 bytes as 96 one-byte codes, a 32x reduction, at some accuracy loss (often a shortlist is reranked with full vectors).
-- **Sizing check:** 100M x 768 x 4 bytes = 307.2 GB raw before any graph links, so memory planning matters (one source article understated this; I compute it myself).
+- **Sizing check:** 100M x 768 x 4 bytes = 307.2 GB raw before any graph links, so memory planning matters (compute it, do not guess).
 - **Recall must be measured against exact search** on sampled production queries, and quoted with its k.
 
 **Example:** In the synthetic run below (clustered random vectors, 20,000 x 32 dims, nlist 64), nprobe=1 scans about 2 percent of the vectors with recall@10 around 0.90; nprobe=2 gives 0.99. The data is well separated by construction, so real embeddings need more probes; the shape of the trade-off is the point.
@@ -460,7 +462,7 @@ Exact search here is a single numpy matrix product, so it is unusually fast; at 
 ### Q9 ⭐⭐⭐ 🟡 Which similarity metric do you use for embeddings (cosine, dot product, L2), and how do you pick top-k or a similarity threshold?
 **Asked at:** all types
 **Say this first (1 line):** I follow the metric the embedding model was trained with, usually cosine; on L2-normalised vectors cosine equals dot product and L2 distance gives the same ranking, so I normalise once and use dot product for speed.
-Full metric comparison is B1P07-Q16 and B1P09-Q38; this is the RAG angle.
+Full metric comparison is Book 1 Part 7 Q16 and Book 1 Part 9 Q38; this is the RAG angle.
 
 **Then explain:**
 - **Identities:** for unit vectors, cos(a,b) = a.b, and ||a-b||^2 = 2 - 2 a.b, so L2 distance is a monotone function of cosine: same ranking.
@@ -516,7 +518,7 @@ The 0.5 threshold is arbitrary here; real values depend on the model.
 **Say this first (1 line):** I build a golden set of real questions with labelled relevant chunks and score the retriever alone with recall@k, precision@k, MRR and nDCG, so a bad answer can be blamed on retrieval or generation instead of one blended number.
 
 **Then explain:**
-- **Golden set:** a few hundred real questions, each with the gold chunk ids (or answer spans), ideally with graded relevance. Reported guidance from prep articles; size depends on your risk.
+- **Golden set:** a few hundred real questions, each with the gold chunk ids (or answer spans), ideally with graded relevance. A common rule of thumb; size depends on your risk.
 - **Metric choice:** recall@k for coverage (did the needed chunk make it in at all, the ceiling for generation); precision@k for noise in the prompt; MRR for how high the first relevant hit is; nDCG when relevance is graded and position matters.
 - **Chunk level versus answer-span level:** a chunk can be "relevant" but not contain the answer sentence; span-level checks are stricter and catch wrong-chunk-right-document cases. Chunk ids change when I re-chunk, so label with stable document and span references.
 - **Generation separately:** faithfulness and answer relevancy (Part 9).
@@ -618,7 +620,7 @@ E -> stale/missing index: gold chunk not in the index
 ### Q12 ⭐⭐⭐ 🟡 How do you prompt the generator in a RAG system (grounding, permission to say "I don't know", citations, context ordering)?
 **Asked at:** all types
 **Say this first (1 line):** I tell the model to answer only from the numbered sources, give it explicit permission to say it does not know, ask for citations by source number (ideally with a short supporting quote), and put the most relevant chunks where the model will use them best.
-General prompt and tool design is Part 3 Q4/Q5; lost-in-the-middle is Part 1 Q19.
+General prompt and tool design is Part 3 Q4 and Part 3 Q5; lost-in-the-middle is Part 1 Q19.
 
 **Then explain:**
 - **Grounding instruction:** "use only the sources below"; without it the model mixes in its own memory.
@@ -1169,7 +1171,7 @@ jaccard(original, mirror) = 0.68
 **Say this first (1 line):** Tie every chunk to its document id and version, update a document by deleting its old chunks and inserting the new ones, and handle removals with deletes or tombstones; otherwise old chunks stay in the index and outdated or deleted text keeps surfacing.
 
 **Then explain:**
-- **Why stale chunks survive:** if chunk ids come from content hashes, an edited paragraph gets a new id and the old chunk stays. Upserting by id replaces nothing. This is the failure mode the prep articles flag: deleted or updated documents still surface.
+- **Why stale chunks survive:** if chunk ids come from content hashes, an edited paragraph gets a new id and the old chunk stays. Upserting by id replaces nothing. This is a well-known failure mode: deleted or updated documents still surface.
 - **Update:** delete by `doc_id` (or by filter), then insert the new chunks; or insert the new version and switch a `current_version` flag atomically, then clean up the old.
 - **Delete:** hard delete by doc id, or a tombstone (a marker saying "deleted") that the query filter excludes, with a background job that removes the data later. Some ANN stores mark deletes lazily, so check how your store handles them.
 - **TTL:** an expiry timestamp on chunks (news, prices); a filter excludes expired chunks, a job removes them.
@@ -1232,7 +1234,7 @@ after deleting doc 'hr', chunks left: 0
 **Say this first (1 line):** Vectors from different embedding models live in different spaces (often with different dimensions), so you cannot mix them; you migrate by building a second index with the new model, backfilling, shadow-evaluating on the golden set, cutting over, and keeping the old index for rollback.
 
 **Then explain:**
-- **Why incompatible:** each model learns its own coordinate system. Even with the same dimension, cosine between a vector from model A and one from model B is meaningless. Different dimensions fail with a shape error or, worse, a silent truncation. See B1P07-Q49 for embedding operations in general.
+- **Why incompatible:** each model learns its own coordinate system. Even with the same dimension, cosine between a vector from model A and one from model B is meaningless. Different dimensions fail with a shape error or, worse, a silent truncation. See Book 1 Part 7 Q49 for embedding operations in general.
 - **Safe migration:** (1) create a new index or collection; (2) re-embed all documents with the new model (backfill), and dual-write new or changed documents to both; (3) shadow queries: send live traffic to both and compare recall and answer quality on the golden set (Q10); (4) switch queries atomically (blue-green); (5) keep the old index until the new one has proven stable; then delete.
 - **Query side:** the query encoder must switch at the same moment as the index you point it at; a config flag naming the model per index prevents mismatches.
 - **Cost:** re-embedding the whole corpus is a real compute and time bill; estimate chunks times tokens first.
@@ -1285,7 +1287,7 @@ dimension mismatch -> ValueError matmul: Input operand 1 has a mismatch in its c
 **Then explain:**
 - **Asymmetry:** a query like "refund time" and a passage about refunds are different kinds of text. Some models expect an instruction or prefix on the query, on the document, or on both; some use two encoders. Which ones, and the exact strings, differ by model: check the model card and test with and without.
 - **Same preprocessing:** use the same tokenizer, truncation and max length rules at index and query time, and do not skip the prefix for one side. A forgotten prefix usually degrades quality quietly with no error.
-- **Normalisation:** if the index uses dot product, vectors with a large norm win regardless of meaning. L2-normalise both sides (then dot product equals cosine) unless the model card says otherwise. See B1P07-Q16 on metrics.
+- **Normalisation:** if the index uses dot product, vectors with a large norm win regardless of meaning. L2-normalise both sides (then dot product equals cosine) unless the model card says otherwise. See Book 1 Part 7 Q16 on metrics.
 - **Query length:** very short or vague queries embed poorly; query rewriting or expansion (Part 7) can help.
 - **Long documents:** the embedder truncates at its max input length, so text beyond it is invisible; chunk to fit.
 
@@ -1333,7 +1335,7 @@ same ranking when only the query is scaled: True
 
 **Then explain:**
 - **Maths:** fp32 = 4 B, fp16 = 2 B, int8 = 1 B, 1-bit = d/8 B, PQ = number of codes (one byte each in the usual setup). For d=768 that is 3,072, 1,536, 768, 96 and (for 96 codes) 96 bytes per vector.
-- **Scale:** 100M x 768 x 4 B is about 307 GB raw (not "low terabytes", as one prep article says); 10M is about 31 GB. HNSW graph links and metadata add on top, so budget more than the raw figure.
+- **Scale:** 100M x 768 x 4 B is about 307 GB raw (not terabytes); 10M is about 31 GB. HNSW graph links and metadata add on top, so budget more than the raw figure.
 - **Truncating dimensions:** only safe if the model was trained for it (Matryoshka-style training, from memory, packs the most information in the leading coordinates; check the model card). Cutting arbitrary models naively can hurt a lot.
 - **Quantisation:** int8 usually costs little recall; binary and PQ cost more and are often followed by reranking a shortlist with full vectors.
 - **Always measure** recall@k against exact search on sampled production queries; the same compression behaves differently on different data.
@@ -1470,7 +1472,7 @@ query with a flat tail   -> k = 5
 - **Budget:** context window minus system prompt, question, chat history and answer room. Count tokens with the model's tokenizer; larger contexts cost more and add latency.
 - **Packing:** sort by score and add chunks while they fit; a chunk that does not fit may be skipped in favour of a smaller one that does. Dedupe first (Q24).
 - **Truncation policy:** drop lowest-scored whole chunks first; if you must cut a chunk, cut at a sentence boundary and mark it as truncated; never cut a table row or a number.
-- **Ordering:** lost-in-the-middle (Part 1 Q19) is a reported effect where models use information in the middle of a long context less well; so put the best chunks first and last, keep k small, and do not rely on it as a law for every model.
+- **Ordering:** lost-in-the-middle (Part 1 Q19) is a reported effect where models use information in the middle of a long context less well; so put the best chunks first and last and keep k small. Results on newer long-context models are mixed (often weaker for simple lookups), so test on your model rather than treating it as a law.
 - **Format:** label each chunk with an id and source (needed for citations, Q26), and separate chunks clearly from instructions.
 - **Compress** only if needed (summarise or extract), as it can lose details.
 
@@ -1699,7 +1701,7 @@ The raw query puts the right chunk nowhere in the top 2. The toy only shows the 
 - *Rewriting adds latency. What then?* Use a small fast model, skip it when the message is already standalone (no pronouns, long enough), and cache. It is one extra short LLM call.
 - *Where do filters come from?* Session state (selected product, tenant, user's language) or entities the rewriter extracts, then validated against known values.
 
-**Common mistakes:** retrieving on the raw follow-up; sending the full history to the retriever; letting the rewriter invent entities; not logging the rewritten query; forgetting that a filter must come from trusted state, not just from user text (access control is a separate Part 6 question).
+**Common mistakes:** retrieving on the raw follow-up; sending the full history to the retriever; letting the rewriter invent entities; not logging the rewritten query; forgetting that a filter must come from trusted state, not just from user text (access control is Q15).
 
 ### Q29 ⭐⭐ 🟡 When does keyword search (BM25) beat dense retrieval in RAG, and why do teams combine them (hybrid search basics)?
 **Asked at:** all types; product, GenAI startups
@@ -1709,8 +1711,8 @@ The raw query puts the right chunk nowhere in the top 2. The toy only shows the 
 - **BM25 (sparse):** scores a chunk by the query words it contains, weighted by rarity (IDF) and with saturation on repeated words. An exact code like "E4021" is a very rare token, so it scores high. It cannot match "reimbursement" to "refund".
 - **Dense:** embeds meaning, so paraphrase and typos work. But a learned embedder often treats an unfamiliar code as noise, so "E4021" can land near "E4099". Exact identifiers are its weak spot.
 - **Why combine:** real queries mix both kinds, and you do not know in advance which. Run both retrievers, then merge.
-- **Reciprocal rank fusion (RRF):** score = sum over rankers of 1/(k + rank). It uses ranks, not raw scores, so BM25 scores and cosine scores need no calibration. k = 60 is a commonly used constant (from memory, not re-verified here); it just damps the weight of the very top ranks.
-- **Do not promise a percentage gain.** How much hybrid helps depends on your corpus and queries; measure recall@k on your own golden set (Q40). Weighting, tuning and fusion alternatives are Part 7; the general search view is B1P07-Q26.
+- **Reciprocal rank fusion (RRF):** score = sum over rankers of 1/(k + rank). It uses ranks, not raw scores, so BM25 scores and cosine scores need no calibration. k = 60 is the constant used in the original RRF paper (Cormack et al., 2009) and a common default; it just damps the weight of the very top ranks.
+- **Do not promise a percentage gain.** How much hybrid helps depends on your corpus and queries; measure recall@k on your own golden set (Q40). Weighting, tuning and fusion alternatives are Part 7; the general search view is Book 1 Part 7 Q26.
 
 **Example:** Support bot. Query "E4021": BM25 puts the E4021 chunk first, the toy dense model puts a different error chunk first, and RRF restores the right one at rank 1. Query "need reimbursement please": no word overlaps the refund chunk, so BM25 scores everything 0, while the dense toy finds it; RRF keeps it at rank 1.
 
@@ -1806,9 +1808,9 @@ In the second query BM25 scored every chunk 0, so its "top" d1 is just a tie bro
 
 **Then explain:**
 - **Two stages:** stage 1 (bi-encoder vector search, BM25 or both) pulls maybe 50 candidates cheaply, because document vectors are precomputed. Stage 2 scores each (query, candidate) pair and keeps the top few.
-- **Why a cross-encoder is more accurate:** it reads query and document together in one forward pass, so every query word can attend to every document word. A bi-encoder compresses each side into one vector separately and loses detail (bi- vs cross-encoder: B1P07-Q37).
+- **Why a cross-encoder is more accurate:** it reads query and document together in one forward pass, so every query word can attend to every document word. A bi-encoder compresses each side into one vector separately and loses detail (bi- vs cross-encoder: Book 1 Part 7 Q37).
 - **Why not use it on everything:** it needs one forward pass per pair and nothing can be precomputed. Over millions of chunks that is far too slow, so it only sees the shortlist.
-- **Latency:** cost is roughly (number of candidates) x (per-pair time), reduced by batching and GPUs. A prep guide gives "retrieve about 50, rerank to about 5, adds roughly 50-200 ms" as a reported example, not a law; measure on your hardware, model and chunk length.
+- **Latency:** cost is roughly (number of candidates) x (per-pair time), reduced by batching and GPUs. "Retrieve about 50, rerank to about 5, adds roughly 50-200 ms" is an often-quoted example, not a law; measure on your hardware, model and chunk length.
 - **Trade-off:** more candidates raise recall of the shortlist but add latency; fewer candidates are quick but cap the best case. Choose from a recall@50 vs recall@20 measurement, not by habit. Rerankers in depth: Part 7.
 
 **Example:** Corpus of 1M chunks. Rerank all of them at an assumed 1 ms per pair and you wait about 1,000 s (about 17 minutes). Rerank 50 and you wait about 0.05 s serial. The assumed numbers are only for the arithmetic.
@@ -2060,7 +2062,7 @@ monthly query bill (USD, 1M queries) at k=5 vs k=20, chunk 512: 12392 vs 35432
 - **IVF-PQ:** product quantisation (PQ) splits a vector into sub-vectors and stores one small code per sub-vector. With 96 one-byte codes per vector, 3,072 bytes shrink to 96 (32x). Plus ids and centroids it is about 5 GB. Distances become approximate, so recall drops; a common remedy is to rerank a shortlist with the full vectors read from disk (HNSW/IVF/PQ mechanics: Q8).
 - **Decision for a 128 GB node with 25% headroom:** HNSW-fp32 no; HNSW-int8 yes (about 45 GB); IVF-PQ yes (about 5 GB). Final choice depends on measured recall at your latency target (Q34), on whether you need filtering, and on how often data updates.
 - **Not forgetting:** metadata, the original text (usually stored elsewhere), replicas, and build-time memory, which is higher than serving memory. Or shard across nodes.
-- **Source correction:** one prep article says 100M x 768-dim float32 is "the low terabytes" before links. It is about 307 GB raw (hundreds of GB). Always compute it yourself; this is the kind of slip an interviewer may test.
+- **A common slip:** calling 100M x 768-dim float32 "terabytes". It is about 307 GB raw (hundreds of GB) before links. Always compute it yourself; an interviewer may test this.
 
 **Example:** "Does 50M chunks fit in 128 GB?" Raw fp32 is 153.6 GB, already over. Quantise to int8 (38.4 GB) and add HNSW links (6.4 GB) and ids (0.4 GB): about 45 GB, comfortable. Or IVF-PQ at about 5 GB leaves room to keep full vectors on SSD for reranking.
 
@@ -2075,7 +2077,7 @@ HEADROOM = 1.25              # allowance for allocator slack, OS, query buffers 
 
 raw_fp32 = N * D * 4
 int8     = N * D * 1
-pq_code  = N * 96            # 96 one-byte codes per vector (as in the prep-guide example)
+pq_code  = N * 96            # 96 one-byte codes per vector (a typical example setting)
 ids      = N * 8             # 64-bit id per vector
 hnsw_links = N * 2 * M * 4   # base layer: up to 2*M neighbour ids of 4 bytes; upper layers add a few %
 ivf_centroids = 65_536 * D * 4   # nlist=65,536 coarse centroids in fp32 (assumed)
@@ -2113,21 +2115,21 @@ Correction check: 100M x 768 x 4 bytes = 307 GB raw (hundreds of GB, not 'low te
 - *Does int8 hurt quality?* It can; measure recall@k against the fp32 index on sampled queries before adopting.
 - *Why is build memory higher?* Graph construction and PQ training hold extra structures and training samples; check your library's docs.
 
-**Common mistakes:** forgetting the 4 bytes per float; mixing GB and GiB; counting only vectors and ignoring graph and ids; assuming PQ is lossless; stating a memory figure without the formula; trusting an article's number without recomputing.
+**Common mistakes:** forgetting the 4 bytes per float; mixing GB and GiB; counting only vectors and ignoring graph and ids; assuming PQ is lossless; stating a memory figure without the formula; trusting a quoted number without recomputing.
 
 ### Q34 ⭐⭐ 🟡 How do you tune recall against latency (efSearch, nprobe) and measure recall for a live index without ground truth?
 **Asked at:** product, platform teams
 **Say this first (1 line):** Pick the query-time knob (efSearch for HNSW, nprobe for IVF), sweep it, and plot recall against latency on real queries, where "truth" is an exact flat search run offline on a sample.
 
 **Then explain:**
-- **The knobs:** efSearch (HNSW) is how wide the graph search is; nprobe (IVF) is how many coarse clusters you scan. Bigger means higher recall and more latency. A prep guide says efSearch is the one HNSW knob you can change on a live index; M and efConstruction are fixed at build time. Check your library's docs, as names and behaviour vary.
+- **The knobs:** efSearch (HNSW) is how wide the graph search is; nprobe (IVF) is how many coarse clusters you scan. Bigger means higher recall and more latency. In HNSW, efSearch can change per query; M and efConstruction are fixed at build time. Check your library's docs, as names and behaviour vary.
 - **Define recall properly:** recall@k = |ANN top-k intersect exact top-k| / k. It means nothing without k, and it measures agreement with exact vector search, not answer quality.
 - **No labels needed:** sample real production queries, run them through the live ANN index, then run the same queries through an exact (flat) index offline, and compare. No human labels are needed for this index-level recall.
-- **Pick the operating point:** find the cheapest setting that meets the target (for example, recall@10 at least 0.95 at your p95 latency). The prep guide's claim that 0.95 to 0.99 can cost several times more latency is illustrative, not a law; the sweep below shows the same shape: gains flatten while cost keeps rising.
+- **Pick the operating point:** find the cheapest setting that meets the target (for example, recall@10 at least 0.95 at your p95 latency). Going from 0.95 to 0.99 often costs several times the latency (illustrative, not a law); the sweep below shows the shape: gains flatten while cost keeps rising.
 - **Repeat on a schedule:** data and query mix drift, and inserts degrade IVF centroids and HNSW graphs, so re-measure weekly or after big ingests, and alert on drops.
 - **Two kinds of recall:** index recall (this question) is not retrieval recall against labelled relevant chunks (Q10). A perfect ANN index still fails if the embedding model is wrong.
 
-**Example:** In the run below (synthetic data), nprobe 8 gives recall@10 of 0.44 at 0.17 ms, nprobe 64 gives 0.90 at 1.46 ms, and nprobe 128 gives 0.99 at 2.77 ms. If the target were 0.95, you would pick between 64 and 128 and then re-run the sweep on your real data.
+**Example:** In the run below (synthetic data), nprobe 8 gives recall@10 of 0.44 at 0.18 ms, nprobe 64 gives 0.90 at 1.42 ms, and nprobe 128 gives 0.99 at 3.06 ms. If the target were 0.95, you would pick between 64 and 128 and then re-run the sweep on your real data.
 
 **Code:** (run; SYNTHETIC Gaussian-cluster vectors, IVF written from scratch in numpy; timings are machine-specific and not comparable to a real FAISS or HNSW system)
 ```python
@@ -2135,7 +2137,7 @@ import time
 import numpy as np
 rng = np.random.default_rng(0)
 
-# SYNTHETIC data: 60k vectors, d=64, Gaussian clusters. Timings are machine-specific.
+# SYNTHETIC data: 60k vectors, d=32, Gaussian clusters. Timings are machine-specific.
 N, D, NLIST, K, NQ = 60_000, 32, 256, 10, 200
 centres = rng.normal(size=(400, D)) * 0.6
 X = (centres[rng.integers(0, 400, N)] + rng.normal(size=(N, D))).astype(np.float32)
@@ -2367,7 +2369,7 @@ The case-sensitive sanitiser catches the plain line but misses the lower-case va
   - **Overlong context:** relevant text is in the middle and gets underused (Part 1 Q19).
   - **Over-trust:** the model states a confident answer from weak evidence because the prompt never allowed "I don't know".
 - **Mitigations:** better retrieval (hybrid, rerank, chunking, filters); smaller k with higher quality; a grounding prompt that says answer only from the context and abstain otherwise; citations so claims are checkable; a verification pass (check each claim against the context, Q39); resolve conflicts before generation; abstain when retrieval scores are low.
-- **Diagnose by stage:** the prep articles use "15% hallucination on legal questions" as an example scenario. I would not start with the model; I would label a sample of the bad answers by first failing stage, then fix the biggest bucket.
+- **Diagnose by stage:** a typical scenario is "15% hallucination on legal questions". I would not start with the model; I would label a sample of the bad answers by first failing stage, then fix the biggest bucket.
 - **Measure it:** per-stage metrics (context recall, faithfulness) beat one end-to-end accuracy number.
 
 **Example:** For the 15% legal scenario, pull about 150 wrong answers. Say a third are retrieval misses (fix chunking and hybrid search), a fifth are ignored context (tighten the prompt, add citation checking). The tally below uses random synthetic cases just to show the procedure: attribute each failure to the first failing stage in pipeline order, and attack the biggest bucket first.
@@ -2378,7 +2380,7 @@ import random
 from collections import Counter
 random.seed(1)
 
-# SYNTHETIC labelled cases: 1,000 questions, ~15% wrong answers (the article's example rate). Flags are random,
+# SYNTHETIC labelled cases: 1,000 questions, ~15% wrong answers (the scenario's example rate). Flags are random,
 # generated to look plausible; the point is the attribution procedure, not these proportions.
 cases = []
 for i in range(1000):
@@ -2429,7 +2431,7 @@ unsupported answers: 164 of 1000 (16.4%)
 **Then explain:**
 - **Two different problems:** an old version of the same document is outdated (pick the newer). Two different documents that disagree are a conflict (decide by authority, or surface both).
 - **Metadata to keep:** lineage or document id, version, effective date (and end date), source authority (policy beats a forum post), and a deleted/superseded flag. Without these fields the system cannot decide; the embedding does not know which paragraph is current.
-- **Do it before generation:** filter or collapse to the current version per lineage at retrieval time, so the model never sees superseded text. Also drop chunks of deleted documents (a prep guide flags stale deleted or updated documents surfacing as a key failure).
+- **Do it before generation:** filter or collapse to the current version per lineage at retrieval time, so the model never sees superseded text. Also drop chunks of deleted documents (stale deleted or updated documents surfacing is a key failure).
 - **Respect effective dates:** a policy effective next year is not yet in force; use an "as of" date, which also lets you answer questions about a past date.
 - **Real conflicts:** tell the user ("the policy says 30 days, the FAQ says 14; the policy is authoritative"), cite both, or escalate. Never average numbers or merge the two into one confident sentence.
 - **Operational:** keep ingestion in sync (delete on update, re-embed on change), and log conflict rate as a data-quality signal for the content owners.
@@ -2499,7 +2501,7 @@ ship_days: 5 [cite ship_v1]
 - **Faithfulness (groundedness):** break the answer into claims and check each against the retrieved context. A faithful answer can still be wrong if the retrieved context was wrong or incomplete.
 - **Answer relevance:** does the answer actually respond to the question, or does it ramble or answer a neighbouring question?
 - **Correctness:** compare with a reference answer from the golden set (Q40); this needs labels, so it is run on the golden set rather than on all traffic.
-- **Diagnosis map (from the prep article, which uses the RAGAS metric set):**
+- **Diagnosis map (using the RAGAS metric set, Part 9):**
 
 | Symptom | Likely stage |
 |---|---|
@@ -2572,7 +2574,7 @@ The proxy catches the added claim but misses the wrong number (45 vs 30 days: wo
 - **Include unanswerable queries:** the correct behaviour is to abstain. Without them you only reward systems that always answer.
 - **Synthetic questions (generated by an LLM from chunks):** cheap and handy for bootstrapping, but they are easier than real ones, they copy the chunk's wording so lexical overlap inflates BM25 and dense scores, and they cover only what exists. Use them to supplement, validate a sample by hand, and never as the only test.
 - **Hygiene:** remove near-duplicate questions, record the corpus and index version, keep a frozen test split, and version the set (label changes are changes to the benchmark). Review disagreements between labellers.
-- **How many:** the prep article reports a few hundred real questions. The numbers below show why: the uncertainty on a recall estimate shrinks slowly with n, and differences smaller than that width are not reliable. Comparing two systems on the same queries (paired) is more sensitive than comparing two separate intervals.
+- **How many:** a few hundred real questions is a common starting size. The numbers below show why: the uncertainty on a recall estimate shrinks slowly with n, and differences smaller than that width are not reliable. Comparing two systems on the same queries (paired) is more sensitive than comparing two separate intervals.
 
 **Example:** An estimate of recall@5 = 0.80 from 50 queries has a 95% Wilson interval of about 0.67 to 0.89. From 300 queries it is about 0.75 to 0.84. So a "+0.03 improvement" seen on 50 queries tells you very little.
 
@@ -2754,6 +2756,7 @@ print("eval cases from thumbs-down:", cases)
 - **PII in logs (Q41):** query text, retrieved text and answers all contain user data. Redact, set short retention, restrict who can read traces, and keep audit logs of who queried and which chunk ids were returned (ids, not text).
 - **Deletion requests:** a delete must remove the vectors, the chunk text, caches and backups on a schedule, and the index must really drop them (tombstones and compaction, Q20). I verify it with a test that queries for the deleted text. This is engineering, not legal advice; compliance rules differ by country and contract.
 - **Encryption:** in transit (TLS) and at rest, with keys managed by the cloud or your KMS; per-tenant keys where the contract needs it.
+- **Where it sits in OWASP:** the LLM Top 10 (2026 edition) keeps prompt injection as LLM01 and lists sensitive information disclosure as LLM02 (Part 11 Q8).
 - **Injection:** a retrieved document can carry instructions and try to get data out. Least-privilege tools, no secrets in the prompt, output checks (Q36, Part 11).
 - **Embedding inversion:** a stolen vector store may leak part of the text (Q53), so treat the store as sensitive.
 
@@ -2942,7 +2945,7 @@ assert all(len(toy_tokens(c)) <= 150 for c in chunk_by_tokens(code_, 150)); prin
 
 **Then explain:**
 - **Why post-filtering fails:** if only 20 percent of chunks pass the filter, a top-10 list holds about 2 passing items on average. The other 8 were nearer but not allowed. The survivors are also not the true best 10 among allowed chunks. With a 1 percent filter you often get zero.
-- **Why pre-filtering is not free:** apply the filter first and then search a plain HNSW graph. The graph was built over all vectors, so removing most nodes breaks the paths the search walks. The reported effect (from the HNSW and IVF guide I read, not measured by me) is latency spikes or too few results. Filter-aware implementations handle this in different ways; check your engine's docs.
+- **Why pre-filtering is not free:** apply the filter first and then search a plain HNSW graph. The graph was built over all vectors, so removing most nodes breaks the paths the search walks. The reported effect is latency spikes or too few results. Filter-aware implementations handle this in different ways; for example pgvector added iterative index scans in 0.8.0, which keep scanning until enough rows pass the filter or a limit is hit. Check your engine's docs.
 - **Remedies, with trade-offs:**
 
 | Remedy | How it helps | Cost |
@@ -3000,7 +3003,7 @@ run(0.20); run(0.01)
 
 **Follow-ups:**
 - *Why not always raise k?* Cost grows with k, and for a 0.1 percent filter you would need k in the thousands. At that point partition or scan.
-- *Does a strict filter break HNSW recall?* It can, since the nodes that remain may not be connected well; this is reported in the guide and engine-specific, so test it.
+- *Does a strict filter break HNSW recall?* It can, since the nodes that remain may not be connected well; this is widely reported and engine-specific, so test it.
 - *Where do you check the result count?* Log results-per-query and the filter selectivity (Q41); fewer than k results is an alert.
 
 **Common mistakes:** filtering after top-k and calling it fixed because the answer looked fine; only measuring recall for unfiltered queries; over-fetching with no cap; treating the access-control filter like a ranking hint; forgetting that selectivity differs by tenant, so a design that works for the big tenant fails for the small one.
@@ -3011,7 +3014,7 @@ run(0.20); run(0.01)
 
 **Then explain:**
 - **Size first:** 800e6 x 768 x 4 bytes = 2.46 TB. fp16 is 1.23 TB and int8 is 614 GB, still too big. So I must compress or spread the data.
-- **Index choice (per the HNSW/IVF guide, as reported):** flat under about 1M vectors, HNSW when latency matters and RAM allows, IVF-Flat for tens of millions, IVF-PQ for hundreds of millions to billions. At 800M, IVF-PQ is the match. HNSW needs full vectors for its distance computations plus a graph (about 205 GB of links alone for M=32 under my assumption), so it does not fit here.
+- **Index choice (rules of thumb):** flat under about 1M vectors, HNSW when latency matters and RAM allows, IVF-Flat for tens of millions, IVF-PQ for hundreds of millions to billions. At 800M, IVF-PQ is the match. HNSW needs full vectors for its distance computations plus a graph (about 205 GB of links alone for M=32 under my assumption), so it does not fit here.
 - **How IVF-PQ works:** IVF splits the space into cells (nlist) and searches only the nprobe nearest cells. PQ cuts each vector into 96 pieces and stores one byte per piece (a pointer to the nearest of 256 small centroids), so 3,072 bytes become 96 bytes (32x). Distances are approximate.
 - **Memory (assumed nlist of 2^20, 8-byte ids):** codes 76.8 GB + ids 6.4 GB + centroids 3.2 GB = about 86 GB, which fits in 200 GB with room for the OS, caches and the rerank pipeline. 32 bytes per vector would be about 35 GB total (lower recall).
 - **Recover recall:**
@@ -3022,6 +3025,7 @@ run(0.20); run(0.01)
   - more cells (nlist) with a matching nprobe.
 - **Sharding:** if QPS or latency needs more than one box, split by id range or by cluster, query all shards in parallel and merge top-k. Cost is fan-out latency (the slowest shard sets p99) and more machines. Keeping full fp32 in RAM would need about 18 machines under my 70 percent usable-RAM assumption, which is why compression plus SSD rerank is usually cheaper.
 - **Check the SSD:** a shortlist of 100 at 1000 QPS is 100,000 random reads per second (307 MB/s), a sensible load for NVMe drives but check the drive spec. Many engines offer a disk-based index mode; check current docs.
+- **Alternatives to name:** a DiskANN-style index (compressed vectors in RAM, graph and full vectors on SSD) is built for this shape; 1-bit quantisation such as RaBitQ or binary codes (about 96 bytes for 768 dimensions before extra factors, check the implementation) with a full-precision rerank is another common option. Benchmark them against IVF-PQ on your data.
 
 **Example:** I answer in order: (1) raw 2.46 TB, does not fit; (2) IVF-PQ at 96 B per vector gives about 86 GB in RAM; (3) full vectors on SSD, rerank top 100 to 200; (4) measure recall@10 against exact search on a 1M sample of real queries and tune nprobe and shortlist until recall and p95 meet the target; (5) shard if QPS demands it. Then I say what I would not trust without a test: the recall the compression gives on my data.
 
@@ -3069,18 +3073,18 @@ print(f"Sharded IVF-PQ(96) over 4 machines: {GB(N*96+IDS+cent)/4:.1f} GB per mac
 
 | Lever | Cost |
 |---|---|
-| Raise efSearch (HNSW) or nprobe (IVF) | more latency per query; no rebuild; the only knob you can change on a live index per the guide |
+| Raise efSearch (HNSW) or nprobe (IVF) | more latency per query; no rebuild; the cheapest knob to change |
 | Rerank a bigger shortlist with full-precision vectors (when the index stores compressed codes) | more reads and compute; recovers PQ or quantisation loss |
 | Less aggressive PQ (more bytes per vector), or none | more memory |
 | Raise M and efConstruction (HNSW) | rebuild, more memory, slower indexing |
 | More cells (nlist) with a matching nprobe (IVF) | rebuild and retrain |
-| Flat (exact) search for small shards | linear cost, fine under about 1M vectors per the guide |
+| Flat (exact) search for small shards | linear cost, usually fine under about 1M vectors |
 | Hybrid retrieval (add BM25) to rescue misses the dense vector never finds (Q29) | extra index and fusion; it fixes retrieval misses, not ANN error |
 
-- **Diminishing returns:** the guide reports that going 0.80 to 0.95 costs modestly while 0.95 to 0.99 can cost several times the latency (reported, illustrative, not a law). My synthetic sweep shows the same shape.
+- **Diminishing returns:** going from 0.80 to 0.95 usually costs modestly while 0.95 to 0.99 can cost several times the latency (illustrative, not a law). My synthetic sweep shows the same shape.
 - **Order of work:** measure the baseline curve, pick the smallest efSearch/nprobe that reaches 0.97 at the p95 latency budget, and only if the latency is too high change the index build.
 
-**Example:** my synthetic IVF (50,000 vectors, 128 cells, run on one machine) gave recall@10 of 0.915 at nprobe 8 (0.13 ms/query), 0.963 at nprobe 16 (0.28 ms), 0.986 at nprobe 32 (0.53 ms) and 1.000 at nprobe 64 (1.48 ms). So 0.97 sits between nprobe 16 and 32, at roughly 2 to 4 times the latency of the 0.915 setting. In a real system I would run the same sweep on my own data and queries and choose the point that fits the latency budget.
+**Example:** my synthetic IVF (50,000 vectors, 128 cells, run on one machine) gave recall@10 of 0.915 at nprobe 8, 0.963 at nprobe 16, 0.986 at nprobe 32 and 1.000 at nprobe 64. So 0.97 sits between nprobe 16 and 32, at roughly 2 to 5 times the latency of the 0.915 setting (timings in the output block are machine-specific). In a real system I would run the same sweep on my own data and queries and choose the point that fits the latency budget.
 
 **Code:** (executed, standalone, numpy; SYNTHETIC clustered vectors, a toy IVF built from scratch; timings are machine-specific and only the shape of the curve matters)
 ```python
@@ -3114,7 +3118,7 @@ for nprobe in (1, 2, 4, 8, 16, 32, 64, 128):
 
 **Follow-ups:**
 - *Will rerank help an HNSW index that stores full vectors?* No, it already scores with full vectors; reranking helps a compressed or two-stage index and, with a cross-encoder, relevance (Q30), which is a different problem.
-- *efSearch vs efConstruction?* efSearch is a query-time knob; efConstruction and M are build-time and need a rebuild (reported in the guide and general HNSW practice).
+- *efSearch vs efConstruction?* efSearch is a query-time knob; efConstruction and M are build-time and need a rebuild (general HNSW practice).
 - *How do you know 0.97 is enough?* Link it to the end-to-end metric: does answer quality (Q39) improve when ANN recall goes from 0.90 to 0.97? If not, the bottleneck is elsewhere.
 
 **Common mistakes:** tuning ANN recall when the embedder or chunking is the problem; quoting recall without k; measuring on random queries instead of real ones; raising efSearch without checking p95 and p99; rebuilding the index first when a query-time knob would do; forgetting that filters change recall (Q44).
@@ -3134,7 +3138,7 @@ for nprobe in (1, 2, 4, 8, 16, 32, 64, 128):
 - **Significance:** the same queries are scored under both settings, so the differences are paired. A paired bootstrap resamples queries (keeping each query's two outcomes together) and gives a confidence interval for the difference. With a few hundred queries, small differences are often noise.
 - **Confounders:** different token budgets; the parser or cleaning changed at the same time; golden set built from text near chunk boundaries of one chunker (bias, Q40); overlap duplicates inflating hit rate; tuning on the same queries you report; query types that behave differently (lookup vs summary, so report by segment).
 
-**Example:** I compare 256, 512 and 1024-token chunks on 300 real support queries, with a fixed 3,000-token prompt budget. Result: 512 has the best span-hit and answer correctness, 256 is slightly better on lookup questions and worse on how-to questions. The bootstrap CI for 512 vs 256 on span-hit is wide on lookup-only queries (few of them) and I say so instead of declaring a winner. In my toy below (SYNTHETIC, keyword-matching, so small chunks win there; it says nothing about real corpora) the difference between 60-word and 20-word chunks was -0.293 with a 95% CI of [-0.387, -0.200], and with a fixed k the 20-word chunks also used far fewer context words (60 vs 164), which is exactly the confounder I would control in a real study.
+**Example (hypothetical):** I compare 256, 512 and 1024-token chunks on 300 real support queries, with a fixed 3,000-token prompt budget. Suppose 512 has the best span-hit and answer correctness, 256 is slightly better on lookup questions and worse on how-to questions. The bootstrap CI for 512 vs 256 on span-hit is wide on lookup-only queries (few of them) and I say so instead of declaring a winner. In my toy below (SYNTHETIC, keyword-matching, so small chunks win there; it says nothing about real corpora) the difference between 60-word and 20-word chunks was -0.293 with a 95% CI of [-0.387, -0.200], and with a fixed k the 20-word chunks also used far fewer context words (60 vs 164), which is exactly the confounder I would control in a real study.
 
 **Code:** (executed, standalone, numpy; SYNTHETIC documents and a TOY hashed bag-of-words retriever)
 ```python
@@ -3204,7 +3208,7 @@ for x, y in [(60, 20), (120, 60)]:
   - Threshold sensitivity: a percentile always creates breaks even in a document with one topic; a fixed threshold depends on the embedder.
   - Embedder dependence: breakpoints come from the same kind of model that you later retrieve with, so errors correlate.
   - Structure ignored: headings, tables and lists already give cleaner boundaries for free (Q4, Q17).
-- **Evidence (from memory, not verified):** I recall mixed reports: some experiments show gains on certain datasets and others show no gain or a loss against simple fixed or recursive splitting once cost is counted. I quote no numbers here. The honest answer is "it can help for long, unstructured, multi-topic text, and I would A/B it with the method in Q47".
+- **Evidence:** Qu, Tu and Bao, "Is Semantic Chunking Worth the Computational Cost?" (Findings of NAACL 2025, arXiv 2410.13070) found that its benefits were inconsistent across retrieval and answer-generation tasks and often did not justify the extra cost; fixed-size splitting was competitive. Results depend on the corpus. The honest answer is "it can help for long, unstructured, multi-topic text, and I would A/B it with the method in Q47".
 - **My default:** structure-aware or recursive chunking with sensible size and overlap, and parent-document retrieval (Q18). I try semantic chunking when documents are long unstructured transcripts or emails, and keep it only if span-hit and answer quality improve on the golden set at acceptable cost.
 
 **Example:** a 35-sentence synthetic support text with 4 uneven topic sections (7, 12, 5 and 9 sentences). Fixed 7-sentence chunks cut it at sentences 7, 14, 21, 28: it gets the first boundary right, then slices the 12-sentence section in the middle (F1 0.29, tolerance one sentence). Semantic breakpoints on 3-sentence windows found boundaries 8, 23 and 24 (F1 0.80), and on single sentences 7, 19 and 22 (F1 0.67). Look at the weakness too: the windowed version produced a 1-sentence chunk, which is the unstable-size problem. This is a TOY on bag-of-words vectors with very clean topics; real text is messier.
@@ -3259,7 +3263,7 @@ fixed = set(range(7, len(sents), 7)); print(f"fixed 7-sentence chunks: boundarie
 | Approach | How | Strength | Risk |
 |---|---|---|---|
 | Map-reduce | per-document call that extracts or summarises with the question, then one combine call | parallel, simple, scales to many documents | each map call does not see the other documents, so cross-document links can be lost |
-| Hierarchical or tree summarisation (RAPTOR-style, from memory, not verified: summarise chunks, then summaries of summaries, and retrieve across levels) | multiple levels of summaries | good for "what is the overall theme" | extra ingest cost; summary errors propagate |
+| Hierarchical or tree summarisation (RAPTOR-style, Part 7 Q27: cluster and summarise chunks, then summaries of summaries, and retrieve across levels) | multiple levels of summaries | good for "what is the overall theme" | extra ingest cost; summary errors propagate |
 | Iterative refinement | read document 1, write a draft, update it with document 2, and so on | keeps one running answer | sequential, slow; early drafts bias later ones; order effects |
 | Retrieve relevant spans only | search then answer | cheapest, best citations | misses facts that no chunk matches well |
 | Query decomposition | split into sub-questions, retrieve for each, then combine (Part 7) | multi-hop questions | more calls and failure points |
@@ -3484,7 +3488,7 @@ print("held-out: 500 queries vs a pool of 3500 passages; training used 600 other
 **Say this first (1 line):** Embeddings are not anonymised: a vector is a compressed copy of the text, and research shows an attacker with the vectors can partially reconstruct the original text (embedding inversion). So I treat the vector store as sensitive as the source documents: access control, encryption, redaction before embedding, and no casual sharing, with noise or privacy techniques as a costly extra.
 
 **Then explain:**
-- **What inversion is:** given an embedding (and often query access to the same or a similar embedding model), train or run a model that outputs text whose embedding is close to the target. Work in this area (Vec2Text-style iterative correction, from memory, not verified) reported recovering a large share of short texts, in some settings exact text. I do not quote numbers; real results depend on the embedder, text length and attacker access. The Analytics Vidhya question list names embedding inversion among privacy risks in enterprise RAG.
+- **What inversion is:** given an embedding (and often query access to the same or a similar embedding model), train or run a model that outputs text whose embedding is close to the target. Morris et al. ("Text Embeddings Reveal (Almost) As Much As Text", EMNLP 2023, arXiv 2310.06816) used iterative correction (Vec2Text) and reported recovering 92% of 32-token inputs exactly in their best setting. That is one setting; real results depend on the embedder, text length and attacker access.
 - **Why it matters:** many teams assume "only numbers are stored, so it is safe" and then send vectors to a third party, put them in a shared bucket, or give analysts broad read access. Even without full reconstruction, vectors leak membership (is this document in the index?), topics and attributes.
 - **Related risks:** the chunk text and metadata stored next to the vectors (often far more readable than any inversion); logs and caches with queries; cross-tenant leakage through a missing filter (Q42); extraction of the corpus through many queries to a public endpoint (rate limits, authentication, no raw vector returned by the API); prompt injection to exfiltrate retrieved text (Q36).
 - **Mitigations:**
@@ -3529,3 +3533,97 @@ print("example doc words:", [vocab[i] for i in docs[0]])
 
 **Common mistakes:** saying embeddings are anonymous or irreversible; securing the app but leaving the vector database open; sending raw vectors to third parties; relying on noise without measuring the quality cost; ignoring the plain text stored beside the vectors; treating the toy result as a model of real attacks.
 
+### Q54 ⭐⭐ 🟡 Do you still need a vector index? Compare agentic search (the model uses keyword, file or query tools in a loop) with embedding-based RAG.
+**Asked at:** GenAI startups, product, agent and coding-assistant teams
+**Say this first (1 line):** It depends on the corpus and the budget: agentic search works well when content has exact identifiers and structure the model can navigate and freshness matters, a vector (or hybrid) index works well for large, prose-heavy corpora with varied wording and tight latency, and many systems give the agent both.
+
+**Then explain:**
+
+| | One-shot RAG (index, retrieve, answer) | Agentic search (tools in a loop) |
+|---|---|---|
+| Retrieval | one or two calls decided by your pipeline | the model searches, reads, reformulates, follows references |
+| Index to build | chunk, embed, keep fresh | often none beyond what exists (file system, grep, SQL, search API) |
+| Latency and tokens | low and predictable | several model turns, many tokens read |
+| Strength | paraphrase, huge corpora, high query volume | multi-hop, exact symbols, always-current data |
+| Weakness | stale or badly chunked index, one chance to retrieve | misses synonyms it does not think to try, can wander |
+| Permissions | filter in the index (Q15) | enforced inside every tool, not by the prompt |
+
+- **Why it is asked now:** some coding assistants (Claude Code is the public example) search files with grep-style tools instead of a local embedding index. Some recent preprints also report keyword-search agents doing competitively with RAG on their tasks; treat them as task-specific.
+- **"Agentic" does not mean "no index".** The tool can be BM25, hybrid or vector search; large repositories and document stores usually still benefit from an index, because scanning everything is slow and costly.
+- **How I decide:** take real questions, run both, compare answer correctness, p95 latency, tokens per answer and the upkeep of the index. Cap the loop (steps, tokens, time) and log every tool call.
+- **Common middle ground:** hybrid search as one tool, exact-match and file-read as others, and a one-shot fast path for simple questions (routing, Part 7 Q13).
+
+**Example:** "Where is the refund window set?" One-shot search returns the refund function but not the config value it reads. An agent reads the function, searches for the name it calls, then for the constant, and lands on the settings file. For "how long to be reimbursed?" the same keyword agent finds nothing, because no file uses those words.
+
+**Code:** (executed, standard library; TOY: hand-written synonym table stands in for embeddings, hand-written rules stand in for the agent; no LLM)
+```python
+# TOY: one-shot lexical search, a bag-of-concepts "vector" search, and a keyword loop that reads files and
+# follows what it finds. No LLM and no real embedding model: synonym table and agent rules are hand-written.
+import math, re
+FILES = {
+ "billing/refunds.py": "def issue_refund(order): check_window(order) then gateway.reverse_charge(order)",
+ "billing/window.py":  "def check_window(order): limit = settings.RETURN_LIMIT_DAYS",
+ "config/settings.py": "RETURN_LIMIT_DAYS = 30",
+ "docs/faq.md":        "Customers can get money back if they send the item back in time.",
+ "docs/shipping.md":   "Parcels ship in two days. Track the parcel online.",
+}
+def words(t): return re.findall(r"[a-z]+", t.lower())          # splits check_window into check, window
+
+def lexical(query, k=2):                                        # idf-weighted word overlap
+    q = set(words(query))
+    df = {w: sum(w in words(t) for t in FILES.values()) for w in q}
+    s = {f: sum(math.log(1 + len(FILES) / df[w]) for w in q if w in words(t)) for f, t in FILES.items()}
+    return [f for f, v in sorted(s.items(), key=lambda x: -x[1]) if v > 0][:k]
+
+CONCEPT = {"refund": "money", "money": "money", "reimbursed": "money", "return": "return",
+           "send": "return", "days": "time", "time": "time", "long": "time", "parcel": "ship", "ship": "ship"}
+def vec(t):
+    v = {}
+    for w in words(t):
+        c = CONCEPT.get(w)
+        if c: v[c] = v.get(c, 0) + 1
+    return v
+def dense(query, k=2):                                          # stands in for an embedding model
+    q = vec(query)
+    def cos(d):
+        dot = sum(q[c] * d.get(c, 0) for c in q)
+        return dot / (math.hypot(*q.values()) * math.hypot(*d.values())) if dot else 0.0
+    s = {f: cos(vec(t)) for f, t in FILES.items()}
+    return [f for f, v in sorted(s.items(), key=lambda x: -x[1]) if v > 0][:k]
+
+def agent(first_query, max_steps=4):                            # search, read, follow identifiers to definitions
+    seen, todo = [], lexical(first_query, k=1)
+    while todo and len(seen) < max_steps:
+        f = todo.pop(0)
+        if f in seen: continue
+        seen.append(f)
+        for name in re.findall(r"\b(?:check_\w+|[A-Z]+_[A-Z_]+)\b", FILES[f]):     # "grep" for the definition
+            todo += [g for g, t in FILES.items() if re.search(rf"(def {name}\b|^{name} =)", t)]
+    return seen
+
+TASKS = [("what limits issue_refund", "config/settings.py"),
+         ("how long to be reimbursed", "docs/faq.md")]
+for q, gold in TASKS:
+    print(f"query: {q!r}   needs: {gold}")
+    for name, got in [("one-shot lexical", lexical(q)), ("one-shot dense", dense(q)), ("keyword agent", agent(q))]:
+        print(f"  {name:17s} found={gold in got!s:5s} {got}")
+```
+Output from my run:
+```
+query: 'what limits issue_refund'   needs: config/settings.py
+  one-shot lexical  found=False ['billing/refunds.py']
+  one-shot dense    found=False ['billing/refunds.py', 'docs/faq.md']
+  keyword agent     found=True  ['billing/refunds.py', 'billing/window.py', 'config/settings.py']
+query: 'how long to be reimbursed'   needs: docs/faq.md
+  one-shot lexical  found=False []
+  one-shot dense    found=True  ['docs/faq.md', 'billing/refunds.py']
+  keyword agent     found=False []
+```
+Both failures are built in to show the mechanisms: following identifiers beats one shot on a multi-hop code question, and concept matching beats keywords on a paraphrase. It is not evidence about which is better overall; a real agent would also retry with synonyms.
+
+**Follow-ups:**
+- *Why not just use a long context?* It works for small corpora (Q13); cost grows with every query and permissions are harder to apply.
+- *What breaks in production for agentic search?* Cost spikes, loops, tool output carrying injected instructions (Q36), and unfiltered tools that expose data the user may not see.
+- *How is it evaluated?* Final-answer correctness plus trajectory metrics: steps, tokens, whether the needed source was actually read (Part 8 for agent evaluation).
+
+**Common mistakes:** saying vector databases are obsolete; comparing without counting tokens and latency; giving the agent a search tool with no tenant filter; no step limit.

@@ -2,11 +2,11 @@
 
 **Topic:** Azure ML (workspace, compute instances and clusters, datastores and data assets, environments, jobs, components and pipelines in YAML v2 and SDK v2, managed online and batch endpoints, model registry, MLflow integration, AutoML, sweep jobs, Responsible AI dashboard, managed identity and RBAC, managed virtual network and private endpoints, Azure DevOps and GitHub integration, SDK v1 to v2 migration, Azure OpenAI at the boundary only), Google Vertex AI (Workbench, custom training, Vertex Pipelines and KFP, online and batch prediction, Model Registry, Feature Store, Experiments, Model Monitoring, Vizier tuning, AutoML, BigQuery ML at the boundary, IAM and service accounts, VPC Service Controls and Private Service Connect, Gemini at the boundary only), and the cross-cloud layer (service mapping with AWS SageMaker by concept only, vendor lock-in, multi-cloud, portability through containers, MLflow and KFP, identity models, networking, governance, India Region and data-residency concerns, choosing a platform, migration)
 
-**Target:** 35  |  **Actual:** 35 (⭐⭐⭐ 14, ⭐⭐ 15, ⭐ 6)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 35  |  **Actual:** 35 (⭐⭐⭐ 14, ⭐⭐ 15, ⭐ 6)  |  **Date:** 2026-10-26, reviewed 2026-12-24  |  **Status:** Answered and reviewed
 
 Scope note: Part 1 owns Git and pytest for ML code; Part 2 owns Docker; Part 3 owns Kubernetes and Helm; Part 4 owns DVC, MLflow and registry basics; Part 5 owns pipelines and orchestration concepts including KFP; Part 6 owns serving mechanics, latency, shadow, canary and rollout; Part 7 owns CI workflows and promotion gates; Part 8 owns monitoring, drift detection and alerting; Part 9 owns feature-store concepts, Kafka and Spark; Part 10 owns AWS and SageMaker depth (compared here by concept only); Part 12 owns cost, security and system design in depth; Book 1 owns ML theory; Book 2 owns LLM serving, RAG and the use of Azure OpenAI or Gemini; Book 3 owns SQL; Book 6 owns product and business. This part owns the managed Azure ML and Vertex AI services as used to train, register, deploy and govern models, and how to compare, choose between and move across clouds; where a question touches another part it says so and stays at service level.
 
-Evidence limits: WebFetch of learn.microsoft.com failed (getaddrinfo ENOTFOUND), so no vendor page was opened and every external source is a WebSearch snippet only (see research_notes/Book4_Part11_sources.md). No page was found that reports exact Azure ML or Vertex AI questions asked by a named company, so 'Asked at' tags name source types (prep-site question lists, vendor docs, comparison articles, job-posting patterns, certification-style families), not verified company reports. Execution limit: no Azure or Google credentials exist and none were used. In fresh venvs under /tmp/claude-0/b11p11 (Python 3.13.17) pip installed azure-ai-ml 1.35.2, azure-identity 1.26.0 (azure-storage-blob 12.31.0, later downgraded to 12.19.0 when mlflow 3.17.2 and azureml-mlflow 1.60.0 were added), google-cloud-aiplatform 1.165.1, google-cloud-storage 3.17.1, kfp 2.17.3, kfp-pipeline-spec 2.17.3 and google-cloud-pipeline-components 2.22.0, gcp-storage-emulator 2026.7.19 (own venv), and npm installed azurite 3.37.0 (node v22.22.0, npm 10.9.4). Ran offline and for real: Azure SDK v2 object construction (Environment, command job, dsl.pipeline, ManagedOnlineEndpoint, ManagedOnlineDeployment, AmlCompute, Data, Model, BatchEndpoint, Workspace entity, automl.classification, sweep with Bandit policy), load_job, load_component, load_online_endpoint, load_online_deployment and load_environment on YAML with the SDK's offline _validate() (a misspelt key raised ValidationError 'Unknown field'; endpoint, deployment and environment entities have no _validate); DefaultAzureCredential constructs but get_token fails with no credentials; MLClient(credential=None) raises ValueError; mlflow with the azureml:// tracking URI scheme accepted and a real run logged to a local sqlite store (the plain file store is gated behind MLFLOW_ALLOW_FILE_STORE in mlflow 3.17.2); Azurite blob emulator upload and download with the public development account key through azure-storage-blob; KFP compile to JSON and YAML for a two-component pipeline and for google-cloud-pipeline-components CustomTrainingJobOp and EndpointCreateOp, the KFP local SubprocessRunner (add(1,2) gave 3), Vertex CustomJobSpec proto built and printed with to_json, gcp-storage-emulator accepting google-cloud-storage writes and reads through STORAGE_EMULATOR_HOST, and gcloud 570.0.0 help text. Findings: constructing aiplatform.PipelineJob, CustomJob or Endpoint without init and credentials fails (GoogleAuthError for project, then DefaultCredentialsError); with init plus google.auth AnonymousCredentials the objects build offline, CustomJob and HyperparameterTuningJob build, but PipelineJob.submit tried a real Cloud Storage call and returned 400 for a too-short bucket name and 401 for the API, so anonymous calls reached public Google endpoints and were refused; CustomJob takes service_account and network at run or submit, not in the constructor; azure hosts were refused by the sandbox proxy (management.azure.com connect_rejected). NOT executed: every real Azure or Google call, workspaces, projects, jobs, pipelines, endpoints, quotas, Regions, networking, IAM and RBAC enforcement, AutoML, Responsible AI dashboard, monitoring, Feature Store, BigQuery ML, Azure OpenAI and Gemini, the az CLI and az ml extension (not installed), and all prices. Azurite and gcp-storage-emulator mock storage APIs only: they do not model Entra, IAM, private networking or consistency. Write cloud behaviour from official docs, hedge as 'check current docs', give no prices, and label what ran against what.
+Evidence limits: WebFetch of learn.microsoft.com failed (getaddrinfo ENOTFOUND), so no vendor page was opened and every external source is a WebSearch snippet only (see research_notes/Book4_Part11_sources.md). Review note (2026-12-24): Google renamed Vertex AI to **Gemini Enterprise Agent Platform** (April 2026) and Microsoft renamed Azure AI Foundry to **Microsoft Foundry**; this part keeps 'Vertex AI' because the Python package and classes still say `aiplatform`. Code outputs show the library versions of the original runs; I re-ran most scripts offline on azure-ai-ml 1.36.0, google-cloud-aiplatform 2.13.0 and kfp 2.18.3 with the same results apart from version strings and dictionary order. No page was found that reports exact Azure ML or Vertex AI questions asked by a named company, so 'Asked at' tags name source types (prep-site question lists, vendor docs, comparison articles, job-posting patterns, certification-style families), not verified company reports. Execution limit: no Azure or Google credentials exist and none were used. In fresh virtual environments (Python 3.13.17) pip installed azure-ai-ml 1.35.2, azure-identity 1.26.0 (azure-storage-blob 12.31.0, later downgraded to 12.19.0 when mlflow 3.17.2 and azureml-mlflow 1.60.0 were added), google-cloud-aiplatform 1.165.1, google-cloud-storage 3.17.1, kfp 2.17.3, kfp-pipeline-spec 2.17.3 and google-cloud-pipeline-components 2.22.0, gcp-storage-emulator 2026.7.19 (own venv), and npm installed azurite 3.37.0 (node v22.22.0, npm 10.9.4). Ran offline and for real: Azure SDK v2 object construction (Environment, command job, dsl.pipeline, ManagedOnlineEndpoint, ManagedOnlineDeployment, AmlCompute, Data, Model, BatchEndpoint, Workspace entity, automl.classification, sweep with Bandit policy), load_job, load_component, load_online_endpoint, load_online_deployment and load_environment on YAML with the SDK's offline _validate() (a misspelt key raised ValidationError 'Unknown field'; endpoint, deployment and environment entities have no _validate); DefaultAzureCredential constructs but get_token fails with no credentials; MLClient(credential=None) raises ValueError; mlflow with the azureml:// tracking URI scheme accepted and a real run logged to a local sqlite store (the plain file store is gated behind MLFLOW_ALLOW_FILE_STORE in mlflow 3.17.2); Azurite blob emulator upload and download with the public development account key through azure-storage-blob; KFP compile to JSON and YAML for a two-component pipeline and for google-cloud-pipeline-components CustomTrainingJobOp and EndpointCreateOp, the KFP local SubprocessRunner (add(1,2) gave 3), Vertex CustomJobSpec proto built and printed with to_json, gcp-storage-emulator accepting google-cloud-storage writes and reads through STORAGE_EMULATOR_HOST, and gcloud 570.0.0 help text. Findings: constructing aiplatform.PipelineJob, CustomJob or Endpoint without init and credentials fails (GoogleAuthError for project, then DefaultCredentialsError); with init plus google.auth AnonymousCredentials the objects build offline, CustomJob and HyperparameterTuningJob build, but PipelineJob.submit tried a real Cloud Storage call and returned 400 for a too-short bucket name and 401 for the API, so anonymous calls reached public Google endpoints and were refused; CustomJob takes service_account and network at run or submit, not in the constructor; azure hosts were refused by the sandbox proxy (management.azure.com connect_rejected). NOT executed: every real Azure or Google call, workspaces, projects, jobs, pipelines, endpoints, quotas, Regions, networking, IAM and RBAC enforcement, AutoML, Responsible AI dashboard, monitoring, Feature Store, BigQuery ML, Azure OpenAI and Gemini, the az CLI and az ml extension (not installed), and all prices. Azurite and gcp-storage-emulator mock storage APIs only: they do not model Entra, IAM, private networking or consistency. Write cloud behaviour from official docs, hedge as 'check current docs', give no prices, and label what ran against what.
 
 ---
 
@@ -17,6 +17,7 @@ Evidence limits: WebFetch of learn.microsoft.com failed (getaddrinfo ENOTFOUND),
 **Then explain:**
 - Start from the lifecycle, not the product names: data, environment, train, tune, register, deploy, monitor. Every cloud has a managed piece for each step. Say the table, then say where it bends.
 - Where it is not one to one: (1) Azure ML has a workspace object that owns data, models, environments and endpoints; Vertex has no workspace, the project and region are the boundary; (2) Azure has standing compute objects (cluster, instance), Vertex training takes a machine spec per job; (3) Azure has datastores and data assets, Vertex mostly takes Cloud Storage or BigQuery paths; (4) an Azure environment is a versioned asset, Vertex and SageMaker use a container image.
+- Naming, as of December 2026: Google presents Vertex AI as part of **Gemini Enterprise Agent Platform** (April 2026), Azure ML keeps its name while Azure AI Foundry is now **Microsoft Foundry**, and SageMaker was renamed **SageMaker AI** (December 2024). Say 'Vertex AI, now under Agent Platform' once and move on.
 - Names that sound alike but are not the same: "Pipelines" on Vertex is a KFP spec; on Azure ML it is a pipeline job of components in Azure's own YAML. "Model Monitoring" differs in what it watches and how you configure it.
 - Failure mode: answering with a marketing table and no caveats. Interviewers then ask "so what breaks if I move from one to the other?" and the honest answer is the SDK objects, registry metadata and IAM, not the model file.
 - SageMaker is by concept only here. Part 10 owns its depth. Cells marked "check current docs" in the table may have changed; product names move often.
@@ -219,6 +220,7 @@ Not executed: creating a workspace, the companion resources, RBAC, any `MLClient
 - What I measured offline: with no `init` the PipelineJob raised a project error; after `init` without credentials it raised `DefaultCredentialsError`; with `AnonymousCredentials` the PipelineJob and CustomJob objects built. Building an object proves nothing about access.
 - In CI: use Workload Identity Federation (the CI platform's OIDC token trades for a short-lived credential for a service account), not a downloaded key file. Part 7 owns CI design; Q25 shows the workflow.
 - Failure modes: bucket and job in different regions, staging bucket missing, a key file committed to the repo, the job service account lacking bucket access.
+- SDK version trap: `google-cloud-aiplatform` 2.x arrived in mid-2026. Google moved generative AI to the `google-genai` SDK and agent features to a separate `google-cloud-agentplatform` package, and scheduled the `vertexai.generative_models` family for removal (those modules were still importable in the 2.13.0 I installed). Pin the major version and read the migration guide before upgrading. The ML objects in this part (`CustomJob`, `Model`, `Endpoint`, `PipelineJob`) built offline as before on 2.13.0.
 
 **Example:** Project `fake-project`, region `asia-south1`, bucket `gs://fake-bucket-name`. A job created in `asia-south1` with a staging bucket in another region fails or costs extra to cross, check current docs. Which regions have which accelerators: check current docs.
 
@@ -416,9 +418,10 @@ Not executed: the `az` CLI (not installed here), submit, compute, the datastore 
 - Compute instance: one VM per user, interactive, should have idle shutdown on. Compute cluster (AmlCompute): `min_instances`, `max_instances`, idle time before scale-down; multi-node training and queued jobs. Serverless: you give instance type and count on the job, no cluster object. Attached Kubernetes: your own cluster, your own ops.
 - Nightly 4-hour GPU job: cluster with `min_instances=0` and a sensible `max_instances`. Notebook user: a compute instance with idle shutdown and a schedule. Quota is per VM family per Region; check current docs.
 - Cost of min 0: the first job waits for node allocation and image pull. How long depends on the VM family, region capacity and image size, so I would measure it, not quote a number. For a nightly job the wait does not matter. For many short jobs per hour it does; then keep warm nodes (min above 0) and accept idle time.
+- Retirements to know: the older V100 NCv3 sizes (`Standard_NC6s_v3` and family) were retired from 30 September 2025 (a few regions later), and low-priority nodes in Azure ML clusters ended on 31 March 2026, so old answers that save money with them are dated. Use dedicated cluster nodes, and check current docs for any Spot option.
 - Failure modes: quota too low for the GPU family so jobs sit queued, `max_instances` too high with no quota guard, instance left running over a weekend, scale-to-zero cluster used for latency-sensitive work.
 
-**Example:** Nightly 4-hour job at 02:00 on a 2-node cluster with 5 minutes idle time: nodes spin up at job start and release after the idle window. A `Standard_NC6s_v3`-style size is used only as an example name; whether it exists in your Region: check current docs.
+**Example:** Nightly 4-hour job at 02:00 on a 2-node cluster with 5 minutes idle time: nodes spin up at job start and release after the idle window. `Standard_NC4as_T4_v3` is used only as an example name; whether it exists in your Region and has quota: check current docs.
 
 **Code:** two entities built offline, assertions on scale-to-zero, and a toy selection rule. The rule is my own simplification, not Microsoft guidance.
 ```python
@@ -428,7 +431,7 @@ import azure.ai.ml as m
 from azure.ai.ml.entities import AmlCompute, ComputeInstance
 print("azure-ai-ml", m.__version__)
 
-cluster = AmlCompute(name="gpu-nightly", size="Standard_NC6s_v3", min_instances=0, max_instances=2,
+cluster = AmlCompute(name="gpu-nightly", size="Standard_NC4as_T4_v3", min_instances=0, max_instances=2,
                      idle_time_before_scale_down=300, tier="dedicated")
 assert cluster.min_instances == 0, "scale to zero needs min 0"
 assert cluster.max_instances >= 1
@@ -454,14 +457,14 @@ for w in ({"interactive": True, "gpu": False, "duration_h": 8, "runs_per_day": 1
     print(w, "->", pick(w))
 
 # a bad config is caught only by our own check; the entity itself accepts it offline
-bad = AmlCompute(name="oops", size="Standard_NC6s_v3", min_instances=2, max_instances=1)
+bad = AmlCompute(name="oops", size="Standard_NC4as_T4_v3", min_instances=2, max_instances=1)
 print("entity accepts min>max offline:", bad.min_instances, bad.max_instances, "| our check:", "min <= max" if bad.min_instances <= bad.max_instances else "REJECT min>max")
 ```
 
-**Output (my run):** (azure-ai-ml 1.35.2.)
+**Output (my run):** (azure-ai-ml 1.36.0.)
 ```
-azure-ai-ml 1.35.2
-cluster: gpu-nightly amlcompute Standard_NC6s_v3 min 0 max 2 idle_s 300 tier dedicated
+azure-ai-ml 1.36.0
+cluster: gpu-nightly amlcompute Standard_NC4as_T4_v3 min 0 max 2 idle_s 300 tier dedicated
 instance: dev-asha computeinstance Standard_DS3_v2 idle shutdown min 60
 {'interactive': True, 'gpu': False, 'duration_h': 8, 'runs_per_day': 1} -> compute instance (one user, idle shutdown on)
 {'interactive': False, 'gpu': True, 'duration_h': 4, 'runs_per_day': 1} -> compute cluster min=0 (or serverless if quota is pooled and you want no cluster to manage)
@@ -1697,7 +1700,7 @@ Not executed: no Workbench instance, Colab Enterprise runtime or compute instanc
 - **Azure side:** a managed feature store is its own workspace type. You define a feature store entity, a feature set (with a transformation spec) and materialise to offline and online stores. SDK shape: `FeatureStore`, `FeatureStoreEntity`, `FeatureSet`. Not one-to-one with Vertex, check current docs for status.
 - **Failure modes:** online and offline values drift if sync is slow, a sync schedule that is too rare serves stale features, a point-in-time-wrong join leaks the future (Part 9 owns that), and building on a deprecated service means a forced migration on someone else's calendar.
 
-**Example:** a fraud team has features in BigQuery and online serving on the legacy store. Today is 2026-10-26. By the snippet dates the store is past its "no new features" mark, so the checker below says HIGH: plan the migration this quarter. A design on Bigtable-backed serving says ok. Hand check: 26 Oct 2026 is after 17 May 2026 and before 17 Feb 2027, so HIGH, not BLOCKER.
+**Example:** a fraud team has features in BigQuery and online serving on the legacy store. Today is 2026-12-24. By the snippet dates the store is past its "no new features" mark, so the checker below says HIGH: plan the migration this quarter. A design on Bigtable-backed serving says ok. Hand check: 24 Dec 2026 is after 17 May 2026 and before 17 Feb 2027, so HIGH, not BLOCKER, but only 55 days remain to the sunset date, so in practice the migration should already be running.
 
 **Code:** two scripts, run with two different venvs (gcp and az). Nothing was created in any cloud.
 ```python
@@ -1735,7 +1738,7 @@ def risk(design: dict, today: date) -> str:
 
 for d in [{"online_serving": "legacy_featurestore"}, {"online_serving": "bigtable"},
           {"online_serving": "optimized_online_serving"}]:
-    for t in (date(2026, 1, 1), date(2026, 10, 26), date(2027, 3, 1)):
+    for t in (date(2026, 1, 1), date(2026, 12, 24), date(2027, 3, 1)):
         print(t, d["online_serving"], "->", risk(d, t))
 
 # ---- q19_azure_featurestore.py ----
@@ -1753,23 +1756,23 @@ fset = FeatureSet(name="txn_agg", version="1", entities=["azureml:account:1"],
 print(type(fset).__name__, fset.name, fset.version, fset.entities)
 ```
 
-**Output (my run):** `python -I` in venvs with google-cloud-aiplatform 1.165.1 and azure-ai-ml 1.35.2. Proto and entity objects were built offline. Not executed: the docs-deprecations page (the snippets were the only source, WebFetch failed earlier), any real Feature Store, BigQuery, Bigtable, sync job or Azure materialisation. Dates are from snippets and hedged.
+**Output (my run):** `python -I` in venvs with google-cloud-aiplatform 2.13.0 and azure-ai-ml 1.36.0. Proto and entity objects were built offline. Not executed: the docs-deprecations page (the snippets were the only source, WebFetch failed earlier), any real Feature Store, BigQuery, Bigtable, sync job or Azure materialisation. Dates are from snippets and hedged.
 ```text
 $ python -I q19_gcp_featurestore.py
-google-cloud-aiplatform 1.165.1
+google-cloud-aiplatform 2.13.0
 {"bigQuerySource": {"uri": "bq://my-proj.fs_demo.user_features", "entityIdColumns": ["user_id"]}, "syncConfig": {"cron": "0 */6 * * *"}, "name": "", "etag": "", "labels": {}, "serviceAgentType": 0, "serviceAccountEmail": "", "satisfiesPzs": false, "satisfiesPzi": false}
 2026-01-01 legacy_featurestore -> LOW: not deprecated yet by the snippet dates
-2026-10-26 legacy_featurestore -> HIGH: no new features expected, plan the migration this quarter
+2026-12-24 legacy_featurestore -> HIGH: no new features expected, plan the migration this quarter
 2027-03-01 legacy_featurestore -> BLOCKER: past the snippet sunset date, migrate now
 2026-01-01 bigtable -> ok: not on the legacy services (still check current docs)
-2026-10-26 bigtable -> ok: not on the legacy services (still check current docs)
+2026-12-24 bigtable -> ok: not on the legacy services (still check current docs)
 2027-03-01 bigtable -> ok: not on the legacy services (still check current docs)
 2026-01-01 optimized_online_serving -> LOW: not deprecated yet by the snippet dates
-2026-10-26 optimized_online_serving -> HIGH: no new features expected, plan the migration this quarter
+2026-12-24 optimized_online_serving -> HIGH: no new features expected, plan the migration this quarter
 2027-03-01 optimized_online_serving -> BLOCKER: past the snippet sunset date, migrate now
 
 $ python -I q19_azure_featurestore.py
-azure-ai-ml 1.35.2
+azure-ai-ml 1.36.0
 FeatureStore fs-demo centralindia
 FeatureStoreEntity account 1 ['accountID']
 FeatureSet txn_agg 1 ['azureml:account:1']
@@ -1791,7 +1794,7 @@ FeatureSet txn_agg 1 ['azureml:account:1']
 **Say this first (1 line):** Both services compare production data to a baseline on a schedule, on a sample, against thresholds, and send an alert; neither one gives you labels, business metrics or retraining, so those stay your job.
 
 **Then explain:**
-- **Vertex Model Monitoring (v1 objects):** baseline is the training dataset (BigQuery, Cloud Storage) for skew, or the previous window for drift. You set per-feature thresholds, a sampling rate for logged requests, a schedule interval, and an alert config (email, Cloud Monitoring channels). There is also a newer monitoring design; check current docs which one your project should use, I could not confirm its status.
+- **Vertex Model Monitoring (v1 objects):** baseline is the training dataset (BigQuery, Cloud Storage) for skew, or the previous window for drift. You set per-feature thresholds, a sampling rate for logged requests, a schedule interval, and an alert config (email, Cloud Monitoring channels). A newer v2 design (a model-monitor resource not tied to one endpoint) was still described as preview in the documentation snippets I saw, with v1 the generally available one; check the current status before choosing.
 - **Azure ML model monitoring:** a monitor schedule runs a monitor definition on Spark compute. The definition has a target (endpoint deployment), signals (data drift, data quality, prediction drift, feature attribution drift, model performance) with metric thresholds, and an alert notification. Production data comes from collected inference data.
 - **Not done for you:** collecting ground truth, computing business KPIs, deciding the retrain trigger, running the retrain, rollback. Delayed labels mean model performance signals lag (Part 8).
 - **Failure modes:** no baseline means nothing to compare, a sample rate that is too low misses rare classes, thresholds copied from a blog fire daily and get muted, alerts to a mailbox nobody reads, schema change in logged data breaks the job silently.
@@ -2550,7 +2553,7 @@ vertex_custom_job <- data lives in Blob storage, not BQ: default: data not in wa
 **Say this first (1 line):** Migration is a client-code rewrite, not a data move: the workspace, storage and registered assets stay, and I rewrite v1 scripts (Dataset, Estimator, ScriptRunConfig, Pipeline) as v2 YAML or `azure-ai-ml` objects (data assets, command jobs, components, pipeline jobs), one pipeline at a time.
 
 **Then explain:**
-- Dates, as seen in search snippets only (no page opened, check current docs): SDK v1 deprecated 31 Mar 2025 with support ending 30 Jun 2026, CLI v1 ended 30 Sep 2025. If those hold, v1 is already out of support today, so the plan is urgent, not optional.
+- Dates, as seen in search snippets only (no page opened, check current docs): SDK v1 deprecated 31 Mar 2025 with support ending 30 Jun 2026, CLI v1 ended 30 Sep 2025. Both dates have passed. Existing v1 code can keep running, but it is unsupported and can break, so the plan is urgent, not optional.
 - Vocabulary map:
 
 | v1 | v2 |
@@ -2739,7 +2742,7 @@ healthy -> none
 
 **Then explain:**
 - What personal data enters ML: customer IDs, phone, email, location, device IDs, free text, images, labels from agents. Features can still identify a person even when names are dropped. Serving logs often hold raw request payloads, which is the usual leak.
-- DPDP Act 2023 as reported by the search snippets (not opened, check current law): cross-border transfer is allowed unless a country is restricted by notification; stricter sector rules (for example RBI directions for payment data) are preserved; there is no blanket localisation. The commencement date for the transfer provisions differs by source (one reported 13 May 2027), so verify. Ask your legal team before treating any of this as settled.
+- DPDP Act 2023 as reported by the search snippets (not opened, check current law): cross-border transfer is allowed unless a country is restricted by notification; stricter sector rules (for example RBI directions for payment data) are preserved; there is no blanket localisation. The DPDP Rules were notified on 13 November 2025 and most obligations were reported to start on 13 May 2027, under five months from now (December 2026); proposals to shorten some timelines were reported in 2026 without a confirmed notification, so verify on the MeitY site. Ask your legal team before treating any of this as settled.
 - Region choice: Azure has Indian Regions (for example Central India, South India) and GCP has asia-south1 and asia-south2. I do not assert that Azure ML, Vertex AI, a GPU type or any feature is available there: check current docs and the service's Region list per feature.
 - Easy-to-miss places: log and metric sinks, backup or geo-redundant pairs (a paired Region may be outside India), container registries, model artifacts in multi-region buckets, monitoring or telemetry sent to a global service, support or experiment-tracking SaaS, notebooks on laptops.
 - Policy as code: encode org rules (which classes may live where) and run them on every config. Unknown or undeclared location should fail, not pass.
@@ -2830,21 +2833,48 @@ bad-config   [personal] -> FAIL
 - Book 2 owns: prompt design, retrieval and chunking, agent tool use, and the design of LLM evaluation sets and judges.
 - Failure modes: version silently retired, quota hit at launch, key pasted into a notebook, logs holding customer data, no per-feature cost split, no fallback when the provider is slow.
 - Azure OpenAI and Gemini on Vertex AI differ in model names, quota model and access setup; I did not verify any of that live, check current docs.
+- Names: Azure OpenAI is now offered inside **Microsoft Foundry** (formerly Azure AI Foundry), and Gemini on Vertex AI sits under **Gemini Enterprise Agent Platform**. In code, call Gemini through the `google-genai` SDK, not the older `vertexai.generative_models` modules.
 
 **Example:** support-assistant launches on a pinned model version. The CI gate runs the Book 2 eval set and fails the release if the pass rate drops. Three weeks before the provider's published retirement date, a calendar alert fires and the team re-runs the gate on the replacement.
 
 **Code:**
 ```yaml
-# q31_checklist.yaml (full file in code/; first lines shown by the validator)
+# q31_checklist.yaml
+# Pre-launch checklist: hosted foundation model (Azure OpenAI or Gemini on Vertex AI). Platform side only.
+# Prompting, RAG, agents, LLM evaluation design: Book 2.
 service: support-assistant
 provider: azure_openai          # or gemini_on_vertex
 owner: ml-platform-team
 mlops_owns:
+  - id: identity
+    check: Workload uses a managed identity or service account, not a shared API key in code
+    evidence: role assignment / IAM binding listed
+  - id: network
+    check: Private endpoint or PSC decided; public access state recorded
+    evidence: network diagram or config export
+  - id: quota_region
+    check: Quota and Region requested and approved for peak traffic; fallback Region decided
+    evidence: quota screenshot or ticket (check current docs for limits)
   - id: model_version
     check: Model name and version pinned; retirement date tracked with an alert before it
     evidence: calendar entry or ticket (dates change; check current docs)
-  # ... 7 more items: identity, network, quota_region, eval_gate, logging, cost_attribution, fallback
-book2_owns: [prompting, rag, agents, llm_evaluation_design]
+  - id: eval_gate
+    check: A release is blocked unless the Book 2 eval suite passes on the pinned version
+    evidence: CI job link
+  - id: logging
+    check: Request logging policy set (what is stored, who reads it, retention) and PII handling agreed
+    evidence: policy link
+  - id: cost_attribution
+    check: Calls tagged per team or feature so spend can be split; budget alert set
+    evidence: tag scheme
+  - id: fallback
+    check: Timeout, retry with backoff and a degraded answer path exist
+    evidence: runbook section
+book2_owns:
+  - prompting
+  - rag
+  - agents
+  - llm_evaluation_design
 called_real_endpoint: false
 ```
 ```python
@@ -2970,6 +3000,8 @@ rows = sorted(((score(a), a["name"], a["rework"]) for a in INV["assets"]), rever
 for s, n, d in rows: print(f"exit cost {s}/5  {n:32s} rework size (our guess) {d}")
 print("average:", round(sum(r[0] for r in rows) / len(rows), 2), "| portable formats lower asset cost, not the ops cost of on-call, IAM, quotas")
 ```
+
+Save the three `# ---- q32_*.py ----` sections as separate files (they take different arguments: an output `.yaml` path, a work folder, and nothing).
 
 **Output (my run):** KFP 2.17.3 in the gcp venv, MLflow 3.17.2 in the az venv with a local sqlite backend (swapping the tracking URI is the only line that changes per cloud; I did not try azureml:// or a hosted server), and the inventory in plain Python. Nothing was submitted to any cloud. An MLflow type-hint warning was filtered from the pasted output.
 ```

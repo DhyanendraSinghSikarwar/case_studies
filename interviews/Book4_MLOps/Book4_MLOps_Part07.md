@@ -17,6 +17,7 @@ Evidence limits: the pages found could not be opened (WebFetch failed with getad
 - **CI (continuous integration):** on every pull request, check the things you own: code (lint, unit tests), data (schema, nulls, ranges on a sample), the pipeline (a tiny smoke train that runs end to end). Fast, cheap, blocks the merge.
 - **CD (continuous delivery or deployment):** take a model that passed evaluation and move it toward users: register it, pass the gate, deploy the serving image or move a pointer. Delivery means a human approves the last step. Deployment means no human.
 - **CT (continuous training):** the extra ML loop. Retrain on a schedule, on new data, or on a drift alert, then evaluate, register, gate. It runs with no commit at all.
+- **What runs when:** a pull request stops at `smoke-train`. The `if:` on `full-train` skips it on PRs, and the jobs that `needs` it are skipped with it, so only the nightly run goes on to `deploy`.
 - **Why ML differs:** three things change, not one: code, data and model. Same commit plus new data gives a different model. A bad upstream column breaks the model while every unit test is still green. So CI needs data tests, and CD needs a metric gate, not only "tests pass".
 - **What ships:** CI ships nothing, it gives a yes or no. CD ships a model artifact plus a serving image. CT ships a new model version into the registry.
 - **Hand-off:** Part 5 (orchestration) takes over the scheduled, long, multi-step training run (the `full-train` to `register` stages). Part 8 (monitoring) takes over after `deploy`: the monitor stage is not a CI job, it watches live traffic and fires CT.
@@ -28,7 +29,10 @@ Evidence limits: the pages found could not be opened (WebFetch failed with getad
 Workflow YAML:
 ```yaml
 name: ml-stage-map
-on: [pull_request]
+on:
+  pull_request:
+  schedule:
+    - cron: "30 20 * * *"      # nightly CT run
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -47,6 +51,7 @@ jobs:
     steps: [{run: python train.py --smoke}]
   full-train:
     needs: smoke-train
+    if: github.event_name != 'pull_request'   # skipped on PRs, and so is every job that needs it
     runs-on: ubuntu-latest
     steps: [{run: python train.py --full}]
   evaluate:
@@ -136,12 +141,13 @@ actionlint exit=0
 **Say this first (1 line):** A workflow is a YAML file in `.github/workflows/` with a trigger (`on`), one or more `jobs` that each pick a runner (`runs-on`) and run `steps`, where a step either calls an action (`uses`) or runs a shell command (`run`); you can lint it offline with actionlint and check-jsonschema.
 
 **Then explain:**
-- **Where:** `.github/workflows/*.yml` on the default branch of the repo. One file, one workflow.
+- **Where:** `.github/workflows/*.yml` in the repo, one workflow per file. For `push` and `pull_request` the run uses the file from the commit being tested; `schedule` and the manual button need the file on the default branch (Q4).
 - **`on`:** what starts it (`pull_request`, `schedule`, ...; Q4). **`jobs`:** a map of jobs. Jobs run in parallel unless one has **`needs`** pointing at another.
 - **`runs-on`:** the runner label (`ubuntu-latest`, or a self-hosted label). **`steps`:** run in order on the same machine. A **step** is `uses: owner/action@ref` (reuse) or `run:` (a shell command). **`with`** passes inputs to an action, **`env`** sets environment variables.
 - **`permissions`:** what the `GITHUB_TOKEN` may do. Set `contents: read` at the top and widen per job only.
 - **`matrix`:** one job definition fanned out over values (here Python 3.11 and 3.12). `fail-fast: false` lets the other cells finish when one fails.
 - **YAML 1.1 trap:** PyYAML reads the bare key `on` as the boolean `True`, so `wf["on"]` raises KeyError or `.get("on")` is `None`. GitHub itself handles it fine. Fix in your own tooling: look up `True` as well, or use a parser with YAML 1.2 rules.
+- **Action versions:** majors move. These workflows use the newest majors I found in late 2026 (checkout v7, setup-python v7, upload-artifact v7, download-artifact v8, cache v6). Recent majors run on Node 24, so an old self-hosted runner needs an update first; check each action's releases page.
 - **Limit of linting:** actionlint and the schema check syntax and expressions. They cannot tell you the job will pass on a real runner, or that a secret exists.
 
 **Example:** Good file: a PR triggers `test`, which runs on two Python versions, restores the pip cache keyed on `requirements.txt`, runs `ruff` then `pytest`. Bad file: three planted mistakes. `pull_requests` (extra s) is not an event, `needs: tests` points at a job called `test`, and the PR title is pasted straight into a `run` script, which lets a PR author inject shell commands. actionlint reports all three; the schema check reports the event only (it checks structure, not expression safety or job names).
@@ -168,8 +174,8 @@ jobs:
       matrix:
         python: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -349,8 +355,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
       - run: ruff check .
@@ -360,8 +366,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
       - run: pytest -m slow -q              # full training: alerts, does not block PRs
@@ -401,18 +407,19 @@ ok -- validation done
 - Unregistered markers: pytest only warns by default, and `-m "not slow"` still runs a mistyped one.
 - Letting the nightly job fail for weeks with nobody owning it.
 
-### Q4 ⭐⭐⭐ 🟡 Workflow triggers for an ML repository. Explain push, pull_request, paths and branches filters, schedule (cron is UTC and only runs from the default branch), workflow_dispatch with inputs, workflow_run, repository_dispatch, release and workflow_call, and choose triggers for a repo that has code CI on every PR, a nightly training, a manual 'retrain now' button and a retrain when new data lands. Explain pull_request versus pull_request_target (why the second is dangerous with untrusted fork code) and why a schedule trigger may silently stop on an inactive repository (check current docs). Validate every trigger block with actionlint and check-jsonschema and show the output.
+### Q4 ⭐⭐⭐ 🟡 Workflow triggers for an ML repository. Explain push, pull_request, paths and branches filters, schedule (cron is UTC unless you set a timezone, and it runs only from the default branch), workflow_dispatch with inputs, workflow_run, repository_dispatch, release and workflow_call, and choose triggers for a repo that has code CI on every PR, a nightly training, a manual 'retrain now' button and a retrain when new data lands. Explain pull_request versus pull_request_target (why the second is dangerous with untrusted fork code) and why a schedule trigger may silently stop on an inactive repository (check current docs). Validate every trigger block with actionlint and check-jsonschema and show the output.
 **Asked at:** GitHub documentation and blog (docs.github.com OIDC in AWS, 'control deployments' on environments and protection rules, github.blog reusable workflows, aws-actions configure-aws-credentials marketplace page; search snippets only, docs.github.com could not be opened because WebFetch failed with getaddrinfo ENOTFOUND); official docs, not interview reports; DevOps, MLOps and ML engineer roles that own CI/CD | Expert extension: no source found for the exact question; the topic follows from the GitHub and MLflow behaviour tested in this sandbox and from general CI/CD practice, and Wave B must verify against current docs; MLOps, ML platform and ML engineer roles, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** Use `pull_request` with `paths` for code CI, `schedule` for nightly training, `workflow_dispatch` for the manual button and `repository_dispatch` for new data; avoid `pull_request_target` with fork code.
 
 **Then explain:**
 - **`push` / `pull_request`:** the code CI triggers. `branches` filters by branch, `paths` by changed files, so a docs edit does not train a model. If a required check is skipped by a `paths` filter, check current docs for how branch protection treats it.
-- **`schedule`:** cron, in **UTC**, and only runs from the **default branch**. On an inactive repository GitHub may disable scheduled workflows after a period of no activity (check current docs), so a "nightly" job can silently stop.
+- **`schedule`:** cron, in **UTC** unless you add the optional `timezone` key with an IANA name (added in March 2026, per the GitHub changelog), and only from the **default branch**. In a public repository GitHub disables scheduled workflows after 60 days with no repository activity (per the docs as quoted in search results), so a "nightly" job can silently stop. Scheduled runs can also start late under load.
 - **`workflow_dispatch`:** a manual button with typed `inputs` (string, boolean, choice). **`repository_dispatch`:** an API call from outside (a data pipeline says "new data landed") with a `client_payload`. **`workflow_run`:** start after another workflow finishes. **`release`:** on publish. **`workflow_call`:** makes the workflow callable from other workflows (reusable workflows).
-- **`pull_request` vs `pull_request_target`:** the first runs the merge result with a read-only token and no secrets for fork PRs. The second runs in the context of the **base** repo, with secrets and a write-capable token. If it checks out and runs the fork's code, an outsider runs code with your secrets. Use it only for things like labelling, and never run untrusted code in it.
+- **`pull_request` vs `pull_request_target`:** the first runs the merge result with a read-only token and no secrets for fork PRs. The second runs the workflow file from the **default branch** in the context of the base repo, with secrets and a token that can write. If it checks out and runs the fork's code, an outsider runs code with your secrets. Use it only for things like labelling.
+- **2026 guard rails (check the current docs):** from 2 December 2026 GitHub blocks `pull_request_target` by default in public repositories unless an Actions event policy allows it, and `actions/checkout` v7 refuses to check out fork PR code in it (and in `workflow_run` started by a PR) unless you set `allow-unsafe-pr-checkout: true`. A hand-written `git fetch` of the fork is not covered, so review is still needed.
 - **Failure modes:** `branch:` instead of `branches:`, a bad cron, a boolean input with a string default, a `schedule` that never runs because the file is not on the default branch.
 
-**Example:** Repo needs: (1) code CI on every PR touching code: `ci.yml` (`pull_request`, `paths`). (2) Nightly training at 20:30 UTC (02:00 IST): `schedule` in `train.yml`. (3) A "retrain now" button: `workflow_dispatch` with `data_version` and `full` inputs. (4) Retrain when new data lands: the data job calls `repository_dispatch` with type `new-data`. All three training triggers share one `train.yml`, which can also be called by other workflows via `workflow_call`. `after_ci.yml` shows `workflow_run` and `release`. `risky_target.yml` is the pattern to avoid: lint accepts it.
+**Example:** Repo needs: (1) code CI on every PR touching code: `ci.yml` (`pull_request`, `paths`). (2) Nightly training at 02:00 IST: `schedule` with `timezone: "Asia/Kolkata"` in `train.yml`. (3) A "retrain now" button: `workflow_dispatch` with `data_version` and `full` inputs. (4) Retrain when new data lands: the data job calls `repository_dispatch` with type `new-data`. All three training triggers share one `train.yml`, which can also be called by other workflows via `workflow_call`. `after_ci.yml` shows `workflow_run` and `release`. `risky_target.yml` is the pattern to avoid: lint accepts it.
 
 **Code:**
 Workflow YAML:
@@ -432,7 +439,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pip install -r requirements.txt && pytest -m "not slow" -q
 
 # ===== train.yml =====
@@ -454,7 +461,8 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "30 20 * * *"
+    - cron: "0 2 * * *"             # 02:00 in the zone below
+      timezone: "Asia/Kolkata"      # optional; without it cron is UTC
   repository_dispatch:
     types: [new-data]
 permissions:
@@ -466,7 +474,7 @@ jobs:
       DATA_VERSION: ${{ inputs.data_version || github.event.client_payload.data_version || 'latest' }}
       FULL: ${{ inputs.full || github.event_name == 'schedule' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python train.py --data "$DATA_VERSION" --full "$FULL"
 
 # ===== after_ci.yml =====
@@ -498,9 +506,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.sha }}   # untrusted fork code
+          ref: ${{ github.event.pull_request.head.sha }}   # untrusted fork code: checkout v7 refuses this by default
       - run: pip install -r requirements.txt && pytest
 
 # ===== bad_triggers.yml =====
@@ -586,7 +594,7 @@ schema exit=1
 ```
 
 **Follow-ups:**
-- *IST night run?* Cron has no time zone; convert (IST is UTC+5:30).
+- *IST night run?* Set `timezone: "Asia/Kolkata"` next to `cron`. On a setup without that key, such as an older GitHub Enterprise Server, convert by hand (IST is UTC+5:30, so 02:00 IST is `30 20 * * *`).
 - *Can I trigger one workflow from another?* `workflow_run`, `workflow_call` or `repository_dispatch`. `workflow_call` is the clearest.
 - *Why does GITHUB_TOKEN not trigger new runs?* Events created with the default token generally do not start new workflow runs (check current docs); use a GitHub App or PAT if you need chaining.
 
@@ -608,7 +616,7 @@ schema exit=1
 - **`GITHUB_TOKEN`:** a short-lived, per-run token. Set `permissions: contents: read` at the top and add `id-token: write`, `pull-requests: write` only on the job that needs it.
 - **Script injection:** `${{ github.event.pull_request.title }}` is replaced by text **before** the shell runs. A title with `"; curl ... ;` becomes code. Fix: put the value in `env:` and use `"$PR_TITLE"` in the script. Branch names (`github.head_ref`), issue titles and commit messages are attacker-controlled too.
 - **After a leak:** rotate the secret first. Deleting the log or the run does not un-leak it, because copies and caches exist. Then find the cause and review what the credential could access.
-- **Supply chain:** the March 2025 `tj-actions/changed-files` incident (CVE-2025-30066, from security vendor write-ups; I did not open them) involved tags being re-pointed to malicious code. Pin third-party actions to a full commit SHA, not a tag.
+- **Supply chain:** the March 2025 `tj-actions/changed-files` incident (CVE-2025-30066, from security vendor write-ups; I did not open them) involved tags being re-pointed to malicious code, and in March 2026 attackers did the same to most version tags of `aquasecurity/trivy-action` (CVE-2026-33634). Pin third-party actions to a full commit SHA, not a tag.
 
 **Example:** A PR titled `x"; echo INJECTED; "` hits the unsafe workflow. The runner builds the script text `echo "PR title is x"; echo INJECTED; ""`, so the second `echo` is a command. In the safe version the title only ever lives in `$PR_TITLE`, so it is printed as plain text. The demo script reproduces exactly this with a harmless `echo` (no real secrets anywhere).
 
@@ -675,9 +683,10 @@ python -I mask_demo.py
 # Simulates what the runner does: the unsafe form pastes the title INTO the script text first.
 TITLE='x"; echo INJECTED-COMMAND-RAN; echo "'
 echo "--- unsafe: expression pasted into the script text"
-printf 'echo "PR title is %s"\n' "$TITLE" > /tmp/claude-0/b7_q01_10/unsafe_step.sh
-cat /tmp/claude-0/b7_q01_10/unsafe_step.sh
-bash /tmp/claude-0/b7_q01_10/unsafe_step.sh
+d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
+printf 'echo "PR title is %s"\n' "$TITLE" > "$d/unsafe_step.sh"
+cat "$d/unsafe_step.sh"
+bash "$d/unsafe_step.sh"
 echo "--- safe: value passed as an environment variable"
 PR_TITLE="$TITLE" bash -c 'echo "PR title is $PR_TITLE"'
 ```
@@ -729,12 +738,13 @@ split  -> token=s3cr3t -token-123
 **Then explain:**
 - **Flow:** (1) job has `permissions: id-token: write`; (2) the action requests a JWT from GitHub's OIDC provider; (3) it calls the cloud's token service (on AWS, `AssumeRoleWithWebIdentity`) with that JWT; (4) the cloud verifies the signature and claims against the trust policy; (5) it returns credentials that expire. `id-token: write` only lets the job fetch a token. It grants no cloud access by itself.
 - **Claims that matter:** `iss` (GitHub's token issuer), `aud` (the audience, e.g. `sts.amazonaws.com`), `sub` (who: `repo:ORG/REPO:environment:production`, or `...:ref:refs/heads/main`, or `...:pull_request`), plus `ref`, `repository`.
+- **Immutable `sub` (2026):** repositories created after 15 July 2026, and ones renamed or transferred after that date, get IDs inside the names: `repo:ORG@<owner_id>/REPO@<repo_id>:environment:production` (older ones can opt in). A name-only trust pattern then denies everything, so copy the real `sub` of your repo and check the current docs.
 - **Pin `sub`:** if the trust policy only checks `aud`, or uses `repo:*`, any repository on GitHub can get a token that satisfies it. Pin the org, repo and, best, the **environment**, because environment protection rules (Q7) then gate who can assume the role.
 - **Equivalents (concept level, check current docs):** Azure uses a federated identity credential on an app registration; GCP uses workload identity federation with a provider condition on the repository claim.
 - **Failure modes:** missing `id-token: write` (the action cannot get a token); `sub` pattern too wide; role policy too wide even with a good trust policy; wrong `aud`; a reusable workflow changing the `sub` you expected (check current docs).
 - Part 10 owns IAM depth.
 
-**Example:** Trust policy pins `repo:acme/churn-model:environment:production`. The table below (from the matcher) shows who can assume the role under three policies. Only the production environment job passes the pinned policy. The repo-wide pattern lets feature branches and PR jobs in, and `repo:*` also lets another repo in.
+**Example:** Trust policy pins `repo:acme/churn-model:environment:production`. The table below (from the matcher) shows who can assume the role under three policies. Only the production environment job passes the pinned policy. The repo-wide pattern lets feature branches and PR jobs in, and `repo:*` also lets another repo in. The last row is the same production job from a repo with the immutable format: the old name-only patterns deny it (IDs 111 and 222 are invented).
 
 **Code:**
 Workflow YAML:
@@ -750,7 +760,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::123456789012:role/gha-model-deploy
           aws-region: ap-south-1
@@ -792,6 +802,7 @@ samples = {
   "staging env job":      {"aud": "sts.amazonaws.com", "sub": "repo:acme/churn-model:environment:staging"},
   "other repo job":   {"aud": "sts.amazonaws.com", "sub": "repo:attacker/churn-model:environment:production"},
   "wrong audience":       {"aud": "sts.example.com",   "sub": "repo:acme/churn-model:environment:production"},
+  "immutable-format sub": {"aud": "sts.amazonaws.com", "sub": "repo:acme@111/churn-model@222:environment:production"},
 }
 policies = {"pinned": PIN, "repo-wide": "repo:acme/churn-model:*", "unpinned": "repo:*"}
 print(f"{'claims':22}" + "".join(f"{k:>10}" for k in policies))
@@ -823,6 +834,7 @@ PR job                      deny     ALLOW     ALLOW
 staging env job             deny     ALLOW     ALLOW
 other repo job              deny      deny     ALLOW
 wrong audience              deny      deny      deny
+immutable-format sub        deny      deny     ALLOW
 ```
 
 **Follow-ups:**
@@ -847,6 +859,7 @@ wrong audience              deny      deny      deny
 - **Scoped secrets:** a production credential lives only in the `production` environment, so staging jobs and PR jobs cannot read it.
 - **Pipeline shape:** train, evaluate (gate), deploy-staging, deploy-production with `needs` chaining them. Use `concurrency` so two releases do not overlap.
 - **What approval does not prove:** the reviewer clicked, not that the model is good. Put the gate report in the job summary (`$GITHUB_STEP_SUMMARY`) and upload it as an artifact so the reviewer sees metrics, champion versus candidate, and the data version before approving. Record who approved (the deployment history shows it).
+- **How many approvals:** one approval from the listed reviewers (up to six people or teams) lets the job run, as the GitHub docs are quoted in search results. If you need two independent approvals, add a second gated job with a different reviewer list, or check approvals in your own code.
 - **Failure modes:** the self-reviewer problem (the person who triggered the run approves it; check the "prevent self-review" setting in current docs); a typo in the environment name silently creates a new, unprotected environment (check current docs); approvals that expire while a run waits.
 
 **Example:** Release run: `train` and `evaluate` run unattended and `evaluate` writes the gate table to the summary. `deploy-staging` runs with the staging environment. `deploy-production` waits; the reviewer reads the gate table, then approves; the job starts, gets production secrets, and moves the `champion` alias. If the reviewer rejects, the run stops and no production credential was ever exposed.
@@ -867,20 +880,20 @@ jobs:
   train:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python train.py --out model.joblib
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: {name: model, path: model.joblib}
   evaluate:
     needs: train
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with: {name: model}
       - run: python gate.py --candidate metrics.json --champion champion.json | tee gate_report.txt
       - run: cat gate_report.txt >> "$GITHUB_STEP_SUMMARY"     # reviewer sees this
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: {name: gate-report, path: gate_report.txt}
   deploy-staging:
     needs: evaluate
@@ -969,9 +982,9 @@ bad exit=1
 - **`actions/cache`:** `path` (what to save), `key` (exact match), `restore-keys` (prefix fallbacks, restore an older cache and then save a new one under the new key). **`hashFiles('requirements.txt')`** makes the key change exactly when the file changes.
 - **Easiest path:** `actions/setup-python` with `cache: pip` and `cache-dependency-path` does this for pip for you.
 - **Bad keys:** a constant key (`pip-v1`) serves stale wheels forever, since a hit never re-saves. A key with the run id never hits. A good key changes with the dependency set only.
-- **Scope:** as I understand it, a branch can restore caches made on itself or on its base or default branch, but not caches from unrelated sibling branches (check current docs). Repository cache storage is limited and old caches are evicted (check current docs for the size).
+- **Scope and size:** as I understand it, a branch can restore caches made on itself or on its base or default branch, but not caches from unrelated sibling branches. A repository gets 10 GB free and admins can raise the limit for a charge (since November 2025); old entries are evicted (check current docs).
 - **Do not cache:** models and datasets. They are large, evicted without warning, and a cache hit has no lineage. Use the model registry or a DVC remote (Part 4). Do not cache anything secret.
-- **Failure modes:** a poisoned cache (anything that can write to a cache the default branch later restores can plant files, so keep untrusted code away from those caches); a cache restored on a different Python or OS version (put them in the key).
+- **Failure modes:** a poisoned cache (anything that can write to a cache the default branch later restores can plant files; since June 2026 runs started by untrusted events in the default-branch scope get a read-only cache token, but still keep untrusted code away from shared caches); a cache restored on a different Python or OS version (put them in the key).
 - Docker layer caching is Part 2.
 
 **Example:** `requirements.txt` has three pins. The key is `pip-Linux-<hash>`. Run 2 reads the same file and gets the same key: cache hit. Bump scikit-learn from 1.5.2 to 1.6.0 and the hash, so the key, changes: a miss, so pip reinstalls, then saves the new cache. `restore-keys: pip-Linux-` could restore the old cache first so only the changed wheel downloads.
@@ -987,15 +1000,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Option A: let setup-python manage the pip cache (simple, keyed on the requirements file)
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.txt
       # Option B: explicit cache, for a tool setup-python does not know (here: ruff's cache)
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .ruff_cache
           key: ruff-${{ runner.os }}-${{ hashFiles('requirements.txt', 'pyproject.toml') }}
@@ -1017,7 +1030,7 @@ def hash_files(paths):
 def key(os_name, paths):
     return f"pip-{os_name}-{hash_files(paths)[:12]}"
 
-d = pathlib.Path(tempfile.mkdtemp(prefix="b7q08_", dir="/tmp/claude-0/b7_q01_10"))
+d = pathlib.Path(tempfile.mkdtemp(prefix="b7q08_"))
 req = d / "requirements.txt"
 req.write_text("scikit-learn==1.5.2\nnumpy==2.0.2\npandas==2.2.3\n")
 k1 = key("Linux", [req]); print("run 1      :", k1)
@@ -1078,7 +1091,9 @@ noisy key  : pip-Linux-<run_id> changes every run -> never hits
 - **Change router:** a small function maps changed paths to pipelines, so a docs edit runs nothing and a training config change runs CT but not a rebuild. Unknown paths fall back to the cheap code CI (fail safe).
 - **Failure modes:** the model needs a new feature column that the image's code does not know about (model and code must be compatible, so test the pair); a dependency bump changes both; an alias move with no gate.
 
-**Example:** | Path | Trigger | Built | Tested | Deployed | Approver |
+**Example:**
+
+| Path | Trigger | Built | Tested | Deployed | Approver |
 |---|---|---|---|---|---|
 | Code-only change | PR to main | image (if serving code changed) | lint, unit, data, smoke | image, via rollout | code reviewer |
 | Model-only change (new hyperparameters, config) | PR to the config, or manual dispatch | model version in registry | smoke, full train, gate | alias move, no image build | model owner at the gate or environment |
@@ -1214,7 +1229,9 @@ $ python -I router.py deploy/alias.yaml
 - **Exit code:** `sys.exit(1)` on any failure; the workflow step fails, later steps (promote) do not run. Print a table so a human can see why.
 - The thresholds are example policy values, not benchmarks.
 
-**Example:** | Case | Candidate AUC | Champion AUC | Result |
+**Example:**
+
+| Case | Candidate AUC | Champion AUC | Result |
 |---|---|---|---|
 | good | 0.853 | 0.850 | PASS (drop -0.003, i.e. better) |
 | regress | 0.830 | 0.850 | FAIL: drop 0.020 above max 0.005 (floor 0.80 still met) |
@@ -1329,7 +1346,7 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Promotion gate (non-zero exit fails the job)
         run: python gate.py --candidate candidate.json --champion champion.json
       - name: Promote (runs only if the gate step passed)
@@ -1424,11 +1441,11 @@ actionlint exit=0
 - Why an alias and not a rebuild: the alias is a pointer. Serving code and image stay the same. Check current MLflow docs for how stages are deprecated; I use aliases and tags only.
 - The script refuses in three cases: version does not exist, version has no `gate=passed` tag, or the alias is already on that version (a no-op that exits 0, so a re-run of the workflow is safe).
 - Audit: `promoted_by` (the `GITHUB_ACTOR`), `promoted_run` (a URL built from `GITHUB_REPOSITORY` and `GITHUB_RUN_ID`) and a UTC timestamp go on the version as tags. The previous champion gets a `replaced_by` tag.
-- Failure modes: a tag is only a convention, so anyone with registry write access can set `gate=passed` by hand (lock down who may write tags). Serving must reload or restart to see a new alias target. Two promotions at once can race (see the concurrency answer).
+- Failure modes: a tag is only a convention, so anyone with registry write access can set `gate=passed` by hand (lock down who may write tags). Serving must reload or restart to see a new alias target. Two promotions at once can race (see Q19).
 
 **Example:** the registry has `churn` v1 (never gated) and v2 (tagged `gate=passed`). Promote v1: refused. Promote v99: refused. Promote v2: `champion` goes from unset to 2. Run it again: no-op. Hand check: only one of the three requests had both an existing version and the tag, so only one moves the alias.
 
-**Code:** (one python block with the seed and promote scripts; one yaml block for the workflow; one bash block for the commands I ran)
+**Code:** the seed and promote scripts, the workflow that calls them, and the commands I ran.
 ```python
 # ===== q11/seed.py =====
 """Seed a local sqlite registry with two versions of 'churn' (stand-in for the training job)."""
@@ -1524,8 +1541,8 @@ jobs:
     env:
       MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install mlflow
@@ -1608,11 +1625,13 @@ alias champion -> 2
 - Rehearse it. A rollback path that was never run usually fails at the worst time: missing permission, alias name typo, stale cache in serving.
 - Write an append-only ledger of every promotion and rollback: from, to, who, why, when. Rollback is then a new row, not an edit. The audit trail survives.
 - Edge cases: "previous" is ambiguous after a rollback (my function uses the last different version, so rolling back twice toggles). An explicit target version avoids surprises. A rollback with no reason is refused. If the old artifact is gone, refuse and change nothing.
-- Rollout mechanics (canary, shadow) belong to the serving part and Kubernetes rollbacks to the Kubernetes part. Here I only show the model-level step and how a manual workflow calls it.
+- Rollout mechanics (canary, shadow) belong to Part 6 and Kubernetes rollbacks to Part 3. Here I only show the model-level step and how a manual workflow calls it.
 
 **Example:** ledger rows say promote v1, v2, v3. Bad news at v3. `rollback --version 1` writes a fourth row (from 3, to 1, reason "v3 and v2 both bad") and `current()` is 1. The first three rows are untouched. Hand check: 3 promote rows plus 1 rollback row is 4 rows; my demo run below also did a second rollback, which is why the final count there is 5.
 
-**Code:** (python block with the ledger and its tests; yaml block for the manual workflow; bash for the commands)
+The ledger here is a local file to keep the example small. A fresh runner starts empty and `contents: read` cannot push it back, so in a real system keep the ledger in a database, object storage or registry tags.
+
+**Code:** a promotion ledger with tests, the manual rollback workflow, and the commands.
 ```python
 # ===== q12/ledger.py =====
 """Append-only promotion ledger (JSON lines) with rollback. Pure python, no registry needed."""
@@ -1755,8 +1774,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Roll back
@@ -1774,7 +1793,7 @@ python3 -I ledger.py --ledger l.jsonl --who asha --reason 'v3 and v2 both bad' -
 actionlint rollback.yml
 ```
 
-**Output (my run):** (pytest 9.1.1, Python 3.13; actionlint exited 0). The `workflow_dispatch` run on GitHub and the `production` environment are **not executed**. In real use the same job also moves the registry alias (the promotion script from the previous question) and reloads serving; the ledger alone does not change any model.
+**Output (my run):** (pytest 9.1.1, Python 3.13; actionlint exited 0). The `workflow_dispatch` run on GitHub and the `production` environment are **not executed**. In real use the same job also moves the registry alias (the promotion script in Q11) and reloads serving; the ledger alone does not change any model.
 ```text
 $ pytest -q
 ......                                                                   [100%]
@@ -1820,7 +1839,7 @@ champion now 3 rows 5
 
 **Example:** the alert fires 2 hours after the last train: `go=false, cooldown: last train 2h ago, need 24h`. Same alert 6 days later with 9000 new rows: `go=true`. Hand check: 2 < 24 hours so blocked; 144 hours and 9000 >= 5000 rows so allowed.
 
-**Code:** (yaml for the workflow; python for the decision function and tests; bash for the commands)
+**Code:** the workflow, the retrain-decision function with its tests, and the commands.
 ```yaml
 # ===== q13/ct.yml =====
 name: continuous-training
@@ -1846,8 +1865,8 @@ jobs:
     outputs:
       go: ${{ steps.d.outputs.go }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - id: d
@@ -1860,7 +1879,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120          # cost cap on one run
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "train, evaluate, register a CANDIDATE. Promotion is a separate gated job."
 ```
 ```python
@@ -1991,14 +2010,14 @@ dict_keys(['schedule', 'workflow_dispatch', 'repository_dispatch'])
 - Steps: checkout, `docker/setup-buildx-action`, `docker/login-action` (GHCR with `GITHUB_TOKEN` and `packages: write`, or a cloud registry with OIDC), `docker/metadata-action` for tags, `docker/build-push-action`.
 - Tags: the git SHA (unique, traceable) plus a semantic version on release tags. `latest` is a moving target and I avoid deploying it.
 - Push policy: `push: true` only when the event is not a pull request. PRs build and scan, which also means forks do not get registry credentials.
-- Scan: build once with `load: true` into the runner, scan that image, fail with a non-zero exit on HIGH or CRITICAL (I use Trivy as the example; the action version I wrote is a placeholder, pin a version or SHA you have checked). Only then push. `ignore-unfixed` is a policy choice, say it out loud.
+- Scan: build once with `load: true` into the runner, scan that image, fail with a non-zero exit on HIGH or CRITICAL (I use Trivy as the example. In March 2026 attackers re-pointed most `trivy-action` version tags to credential-stealing code (CVE-2026-33634) and the old tags without a `v` prefix were removed, so pin a full commit SHA that you checked; the `@v0.36.0` tag below is only for readability). Only then push. `ignore-unfixed` is a policy choice, say it out loud.
 - Digest: the push step outputs `digest`; the job re-exports it as a job output; deploy uses `repo/churn-api@${DIGEST}`. A tag can be overwritten, a digest cannot refer to different content.
 - Failure modes: scan job passes because the image scanned is not the image pushed (rebuilt differently); `digest` is empty on PRs (no push, so guard the deploy job); the cache (`type=gha`) can serve stale layers if the base image is not refreshed.
-- Dockerfile, tag and scanning concepts belong to the Docker part; here it is just the Actions job.
+- Dockerfile, tag and scanning concepts belong to Part 2; here it is just the Actions job.
 
 **Example:** push to `main` at commit `ab12cd3`: image `ghcr.io/org/repo/churn-api:sha-ab12cd3` is pushed and the deploy job runs `...churn-api@sha256:<digest>`. A pull request builds and scans but skips login, push and deploy. Hand check: the `if: github.event_name != 'pull_request'` appears on login, push and deploy, three places.
 
-**Code:** (yaml for the workflow; bash for what I could really run)
+**Code:** the workflow, and the commands I could really run.
 ```yaml
 # ===== q14/build-image.yml =====
 name: build-serving-image
@@ -2019,23 +2038,23 @@ jobs:
     outputs:
       digest: ${{ steps.push.outputs.digest }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
         if: github.event_name != 'pull_request'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository }}/churn-api
           tags: |
             type=sha
             type=semver,pattern={{version}}
       - name: Build (no push) for scanning
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           load: true
@@ -2043,7 +2062,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Scan, fail on HIGH or CRITICAL
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0        # pin to a full commit SHA in real use
         with:
           image-ref: churn-api:scan
           severity: HIGH,CRITICAL
@@ -2052,7 +2071,7 @@ jobs:
       - id: push
         name: Push (main and tags only)
         if: github.event_name != 'pull_request'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
@@ -2117,11 +2136,11 @@ ERROR: failed to connect to the docker API at unix:///var/run/docker.sock; check
 - Rule of thumb for the bump: the highest-impact label wins. No label means no release (refuse). An unknown label is an error, not a guess.
 - Tag in git with an annotated tag (`git tag -a`) so the message records the release id. `git describe --tags` then gives `model-v2.0.0` at the tag and `model-v2.0.0-1-g<sha>` one commit later.
 - Failure modes: sorting tags as strings puts `1.10.0` before `1.2.0` (use `--sort=v:refname`); two teams use different rules for "retrain is MINOR or PATCH"; a schema change shipped as MINOR breaks callers.
-- Package versioning for a Python library is in the first part; this is the model and data contract.
+- Package versioning for a Python library is in Part 1; this is the model and data contract.
 
 **Example:** start at `0.0.0`. Labels `input-schema-change` gives 1.0.0. `retrain-new-data` gives 1.1.0, then 1.2.0. `preprocessing-bugfix` gives 1.2.1. A release with both `input-schema-change` and `retrain-new-data` gives 2.0.0. Hand check: MAJOR resets minor and patch to 0.
 
-**Code:** (python block with the bump script and tests; bash block for the git demo)
+**Code:** the version-bump script with tests, and a short git demo.
 ```python
 # ===== q15/bump.py =====
 """Decide a model version bump from change labels, tag a git repo, build a composite release id."""
@@ -2257,13 +2276,14 @@ Deleted tag 'model-v1.10.0' (was b86e966)
 - Reusable workflow: `on: workflow_call` with typed `inputs`, declared `secrets` and `outputs`. Called as `uses: org/repo/.github/workflows/ml-ci.yml@v1`. It gets its own jobs and its own runners. `secrets: inherit` passes the caller's secrets along (fine inside one org, risky across trust boundaries).
 - Composite action: `action.yml` with `runs: using: composite` and a list of steps. It runs inside the caller's job, shares the filesystem and runner, and is called with `uses:` as a step. Good for small repeated steps like "set up Python and install".
 - Differences to say out loud: reusable = own job and runner, can take secrets and give outputs, shows as a separate job in the UI. Composite = same job, no own runner. Nesting depth limits and access rules for private or cross-repo reuse exist; the numbers differ between sources, so check current docs.
+- Limits (raised November 2025, check current docs): up to 10 levels of nesting counting the caller, and 50 reusable workflows per run; GitHub Enterprise Server can be lower.
 - Versioning: callers use `@v1` (a moving major tag you own) or a full commit SHA. A branch ref like `@main` means one bad merge breaks every repository at once. Cut `v1.2.0`, move `v1` after a canary repo has passed.
 - Failure modes: a typo in an input name (actionlint catches it for same-repo callees, see output); a missing required secret; the shared repo not allowing access from callers (a repo setting, check current docs).
 - What each tool checked: actionlint read both files, and it resolved the local callee to find the wrong input name. check-jsonschema (vendored GitHub workflow schema) only checks the shape of each file, so it passed the bad caller.
 
 **Example:** twenty repos call `ml-ci.yml@v1`. You fix a bug and move `v1` to the new commit: all twenty get the fix on their next run. If the fix was wrong, you move `v1` back. If they had used `@main`, the bad commit would have hit all twenty immediately.
 
-**Code:** (one yaml block with the three valid files and one deliberately bad caller; bash for the checks)
+**Code:** three valid files and one deliberately bad caller, then the checks.
 ```yaml
 # ===== q16/.github/workflows/ml-ci.yml =====
 name: ml-ci (reusable)
@@ -2294,8 +2314,8 @@ jobs:
     outputs:
       coverage: ${{ steps.cov.outputs.pct }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ inputs.python-version }}
           cache: pip
@@ -2391,14 +2411,14 @@ exit=0
 - Axes multiply: 2 OS x 2 Python x 2 scikit-learn = 8 jobs. `exclude` removes combinations. `include` adds a combination, or adds extra keys to matching ones (like a `run_slow` flag).
 - `fail-fast: true` (default) cancels the other jobs when one fails; for a compatibility matrix I set `false` to see every failure. `max-parallel` caps how many run at once, which helps shared runners.
 - Pick the corners: lowest and highest supported versions of scikit-learn or torch, oldest and newest Python. The middle versions rarely find anything new.
-- Cost: every extra axis value doubles or triples the minutes. Windows and macOS runners have different billing rules; check current docs.
-- GPU jobs: scarce, slow to start and expensive when idle. Run them on a separate workflow or a nightly schedule on a labelled runner (see the self-hosted runner answer), not on every PR in the matrix.
-- Failure modes: an `include` entry that does not match any combination becomes its own extra job; a version string like `3.10` written without quotes in YAML becomes the number `3.1`.
+- Cost: each new axis multiplies the job count by its number of values, so minutes grow fast. Windows and macOS runners have different billing rules; check current docs.
+- GPU jobs: scarce, slow to start and expensive when idle. Run them on a separate workflow or a nightly schedule on a labelled runner (Q20), not on every PR in the matrix.
+- Failure modes: an `include` entry that does not match any combination becomes its own extra job; a version string like `3.10` written without quotes in YAML becomes the number `3.1`. (Python 3.10 reached end of life in October 2026, so it is not in this matrix.)
 - My expander script follows the simple rule: include entries whose axis values match existing combinations add their extra keys, otherwise they become new jobs. GitHub has finer rules for edge cases; check current docs.
 
-**Example:** as written: 2 x 2 x 2 = 8, minus the excluded `windows + 3.10` pair (2 jobs, one per scikit-learn value) = 6 jobs; the `include` only adds `run_slow` to one of them. Add a `numpy: [1.26, 2.1]` axis: 16 - 4 = 12 jobs. Hand check matches the script output.
+**Example:** as written: 2 x 2 x 2 = 8, minus the excluded `windows + 3.11` pair (2 jobs, one per scikit-learn value) = 6 jobs; the `include` only adds `run_slow` to one of them. Add a `numpy: [2.1, 2.4]` axis: 16 - 4 = 12 jobs. Hand check matches the script output.
 
-**Code:** (yaml for the workflow; python for the expander and tests; bash for the commands)
+**Code:** the workflow, a small matrix expander with tests, and the commands.
 ```yaml
 # ===== q17/matrix.yml =====
 name: ml-matrix
@@ -2412,19 +2432,19 @@ jobs:
       max-parallel: 4
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.10", "3.12"]
-        sklearn: ["1.3.2", "1.6.1"]
+        python: ["3.11", "3.13"]
+        sklearn: ["1.6.1", "1.9.1"]
         exclude:
           - os: windows-latest
-            python: "3.10"
+            python: "3.11"
         include:
           - os: ubuntu-latest
-            python: "3.12"
-            sklearn: "1.6.1"
+            python: "3.13"
+            sklearn: "1.9.1"
             run_slow: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -2446,7 +2466,7 @@ def expand(matrix):
     combos = [c for c in combos if not any(all(c.get(k) == v for k, v in e.items()) for e in exclude)]
     for inc in include:
         # simplified include rule: an entry whose axis values match existing combos adds its extra keys to them
-        matched = [c for c in combos if all(c[k] == v for k, v in inc.items() if k in axes)]
+        matched = [c for c in combos if all(c.get(k) == v for k, v in inc.items() if k in axes)]
         if matched:
             for c in matched:
                 c.update({k: v for k, v in inc.items() if k not in axes})
@@ -2466,7 +2486,7 @@ if __name__ == "__main__":
     wf = yaml.safe_load(open(sys.argv[1]))
     mx = wf["jobs"]["test"]["strategy"]["matrix"]
     show("as written", mx)
-    more = dict(mx); more["numpy"] = ["1.26", "2.1"]
+    more = dict(mx); more["numpy"] = ["2.1", "2.4"]
     show("add one axis (numpy x2)", more)
 
 # ===== q17/test_expand.py =====
@@ -2544,11 +2564,11 @@ $ python3 -I expand.py matrix.yml
 - Artifacts are not a model store: they expire, they have no versions, no aliases, no lineage, and access is tied to the repository. The final `promote` job registers a durable copy and moves the alias.
 - Name artifacts with the run id and attempt so a re-run does not mix files. `if-no-files-found: error` fails the upload if the model was not written.
 - Cache is a different tool: it speeds up dependency installs (keyed, may be evicted) and should not carry models between jobs.
-- Failure modes: v4 artifacts are scoped to the run, so a download in another workflow run needs extra settings (check current docs); a missing `needs:` means the output expression is undefined, and actionlint says so (see output).
+- Failure modes: since `upload-artifact` v4, artifacts are scoped to the run, so a download in another workflow run needs extra settings (check current docs); a missing `needs:` means the output expression is undefined, and actionlint says so (see output).
 
 **Example:** `train` writes `out/model.joblib` and `out/metrics.json`, uploads them as `model-<run>-<attempt>`. `evaluate` downloads that name, runs the gate script, and writes `passed=true|false`. `promote` runs only if `passed == 'true'`, downloads the same artifact and registers it. Hand check: three jobs, one artifact name, one output (`run_id`) crossing two job boundaries.
 
-**Code:** (yaml for the workflow; bash for the validation)
+**Code:** the workflow and the validation commands.
 ```yaml
 # ===== q18/train-eval-promote.yml =====
 name: train-eval-promote
@@ -2562,8 +2582,8 @@ jobs:
     outputs:
       run_id: ${{ steps.t.outputs.run_id }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -2571,7 +2591,7 @@ jobs:
         run: |
           python train.py --out out/
           echo "run_id=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: model-${{ steps.t.outputs.run_id }}
           path: |
@@ -2585,8 +2605,8 @@ jobs:
     outputs:
       passed: ${{ steps.g.outputs.passed }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: model-${{ needs.train.outputs.run_id }}
           path: in/
@@ -2604,8 +2624,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: model-${{ needs.train.outputs.run_id }}
           path: in/
@@ -2649,7 +2669,7 @@ exit=1
 **Common mistakes:**
 - Treating artifacts as the model registry.
 - Passing big files through job outputs.
-- Same artifact name across matrix jobs (v4 errors on name clashes; check current docs).
+- Same artifact name across matrix jobs (since v4 the upload errors on a name clash; check current docs).
 - Forgetting `needs:` and getting an empty output.
 
 ### Q19 ⭐⭐ 🟡 Concurrency in GitHub Actions and races in model promotion. Explain concurrency groups with cancel-in-progress true for PR CI (a newer push replaces the older run) and false for deployments (never cancel a half-finished promotion), the one-running-one-pending behaviour of a group, that concurrency is separate from environments, and the stale-run problem (an older run finishing after a newer one and moving the alias backwards). Show the workflow, validate with actionlint, then demonstrate a compare-and-set promotion on a local sqlite MLflow registry that refuses to move champion to a version older than the current one, with a pytest, and run it.
@@ -2657,7 +2677,7 @@ exit=1
 **Say this first (1 line):** I cancel superseded PR runs but never cancel a promotion in flight, and I make the promotion itself refuse to move the alias backwards, because an older run can finish after a newer one.
 
 **Then explain:**
-- A concurrency group allows one running and at most one pending run per group; a newer pending run replaces the older pending one (details: check current docs). `cancel-in-progress: true` cancels the running one too.
+- By default a concurrency group holds one running and one pending run, and a newer pending run replaces the older pending one. `cancel-in-progress: true` cancels the running one too. Since May 2026 `queue: max` keeps up to 100 runs pending instead (not allowed together with `cancel-in-progress: true`); the actionlint 1.7.12 used here does not know that key yet, so it is not in the YAML below.
 - PR CI: `true`, a new push replaces the old run and saves minutes. Deployment: `false`, killing a half-finished promotion can leave the alias or a rollout in a mixed state.
 - Concurrency is separate from environments. An environment gives approvals and secrets scoping; the concurrency group gives mutual exclusion. Use both on a promotion job.
 - The stale-run problem: run A starts (v2), run B starts (v3), B finishes first, A finishes late and moves the alias back to v2. Serialising helps but does not fully stop it, because pending runs can still arrive in an unexpected order or be re-run by hand.
@@ -2666,7 +2686,7 @@ exit=1
 
 **Example:** B (v3) promotes first, then A (v2). Without the check the alias ends on v2 (wrong). With the check A prints `REFUSED: v2 is older than current champion v3`, exits 3, and champion stays v3. Hand check: 2 < 3, so refuse.
 
-**Code:** (yaml for the workflow; python for the script and pytest; bash for the commands)
+**Code:** the workflow, a promotion script with pytest, and the commands.
 ```yaml
 # ===== q19/concurrency.yml =====
 name: churn-ci-and-deploy
@@ -2683,7 +2703,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: echo "tests"
   promote:
     if: github.event_name == 'push'
@@ -2697,7 +2717,7 @@ jobs:
       MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI }}
       VERSION: ${{ vars.CANDIDATE_VERSION }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python cas_promote.py --uri "$MLFLOW_TRACKING_URI" --name churn --version "$VERSION"
 ```
 ```python
@@ -2848,7 +2868,7 @@ naive set_registered_model_alias leaves champion at v2
 
 **Example:** push to main triggers `gpu-smoke`. A runner with labels `self-hosted, linux, gpu` picks it up, runs `nvidia-smi`, then the GPU test. On a laptop or hosted runner the same test shows `SKIPPED ... no CUDA device`. Hand check: the three labels in `runs-on` all must match the runner.
 
-**Code:** (yaml for the workflow and the actionlint config; python for the test; bash for the commands)
+**Code:** the workflow, the actionlint config, a test, and the commands.
 ```yaml
 # ===== q20/.github/workflows/gpu-smoke.yml =====
 name: gpu-smoke
@@ -2863,7 +2883,7 @@ jobs:
     runs-on: [self-hosted, linux, gpu]
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: nvidia-smi
       - run: pytest -q tests/test_gpu.py
 
@@ -2913,7 +2933,7 @@ s                                                                        [100%]
 SKIPPED [1] tests/test_gpu.py:8: no CUDA device on this runner
 1 skipped in 0.01s
 
-$ check-jsonschema --builtin-schema vendor.github-workflows
+$ check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/gpu-smoke.yml
 ok -- validation done
 ```
 
@@ -3013,7 +3033,7 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python gate.py --config configs/gates.yaml
         env:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
@@ -3030,7 +3050,7 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python gate.py --threshold 0.80
         env:
           API_KEY: abcd1234efgh5678ijkl
@@ -3091,6 +3111,7 @@ The bad tree fails on three missing files, one hard-coded threshold and two secr
 
 - Staying put is a good answer when: a Jenkins estate already works and has people to run it; a self-managed GitLab holds code, registry and CI together; or a data-residency or security rule wants everything in your network. In India, some regulated sectors have such rules. I would not state a specific regulation from memory; check the company's policy and current official sources.
 - Cost of moving is real: rewrite pipelines, rebuild secrets and permissions, retrain people. The YAML is the easy part; the surrounding practice is the hard part.
+- Waiting for a human in Jenkins: an `input` step inside `steps` keeps the stage's agent busy while it waits. Put `input` at stage level with per-stage agents (`agent none` at the top) so a pending approval does not hold a machine; the short Jenkinsfile below does not do this.
 - Failure modes: Jenkins plugin upgrades breaking pipelines, a snowflake Jenkins server nobody can rebuild, GitHub Actions marketplace actions pinned to a mutable tag, and GPU runners left idle.
 - The ML pipeline is the same on all three: train, test (gate), promote. Only the syntax differs.
 
@@ -3108,9 +3129,9 @@ jobs:
   train:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python train.py --out model.pkl
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: model
           path: model.pkl
@@ -3118,8 +3139,8 @@ jobs:
     needs: train
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: model
       - run: python gate.py --model model.pkl
@@ -3128,7 +3149,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python promote.py --alias champion
         env:
           MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
@@ -3210,7 +3231,7 @@ print("gitlab references all valid")
 **Output (my run):**
 
 ```text
-$ python3 -I check_pipelines.py
+$ python3 -I check_pipelines.py github-workflow.yml .gitlab-ci.yml
 github keys: ['name', True, 'jobs']
 github 'on' key present as string: False | as boolean True: True
 github jobs: {'train': None, 'test': 'train', 'promote': 'test'}
@@ -3514,13 +3535,13 @@ def test_break_glass_still_needs_second_person_and_leaves_a_mark(reg):
     assert tags["break_glass"] == "true"
 
 # --- q24/demo.py ---
-import os, sys
+import os, sys, tempfile
 os.environ["MLFLOW_DISABLE_TELEMETRY"] = "true"
 sys.path.insert(0, ".")
 import mlflow
 from mlflow import MlflowClient
 from approve import PromotionRefused, approve, promote
-uri = "sqlite:////tmp/claude-0/b7_q21_30/q24/m.db"
+uri = f"sqlite:///{tempfile.mkdtemp(prefix='q24_')}/m.db"
 mlflow.set_tracking_uri(uri); mlflow.set_registry_uri(uri)
 c = MlflowClient(uri, uri)
 c.create_registered_model("churn")
@@ -3539,23 +3560,17 @@ print("champion ->", c.get_model_version_by_alias("churn", "champion").version)
 ```
 ```bash
 # --- q24/run.sh ---
-V=/tmp/claude-0/b7p07/v/bin
-D=$(dirname "$(readlink -f "$0")")
+PY=${PY:-python3}              # a venv with mlflow, scikit-learn and pytest
 export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1 PYTHONDONTWRITEBYTECODE=1
-rm -rf /tmp/claude-0/b7_q21_30/q24; mkdir -p /tmp/claude-0/b7_q21_30/q24
-cd $D
-echo '$ pytest -q -p no:cacheprovider test_approve.py'; $V/pytest -q -p no:cacheprovider test_approve.py 2>&1 | tail -5
-echo '$ python3 -I demo.py'; $V/python -I demo.py 2>&1 | grep -v -i "alembic\|INFO\|warn"
+cd "$(dirname "$(readlink -f "$0")")"
+echo '$ pytest -q -p no:cacheprovider test_approve.py'; $PY -m pytest -q -p no:cacheprovider test_approve.py 2>&1 | tail -1
+echo '$ python3 -I demo.py'; $PY -I demo.py 2>&1 | grep -v -i "alembic\|INFO\|warn"
 ```
-**Output (my run):** MLflow 3.17.2, sqlite registry in `/tmp/claude-0/b7_q21_30/q24`, `MLFLOW_DISABLE_TELEMETRY=true`. I filtered MLflow's log lines from the demo output.
+**Output (my run):** MLflow 3.19.0 and pytest 9.2.0, a sqlite registry in a temporary directory, `MLFLOW_DISABLE_TELEMETRY=true`. I filtered MLflow's log lines from the demo output.
 
 ```text
 $ pytest -q -p no:cacheprovider test_approve.py
-  /tmp/claude-0/b7p07/v/lib/python3.13/site-packages/mlflow/store/tracking/sqlalchemy_store.py:327: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
-    sqlalchemy.orm.configure_mappers()
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-4 passed, 1 warning in 8.03s
+4 passed in 8.18s
 $ python3 -I demo.py
 registered churn v1 author=asha
 REFUSED: approver 'asha' is the author; a second person must approve
@@ -3882,7 +3897,7 @@ Not executed: real traffic splitting, Argo Rollouts, Flagger, KServe or a servic
 - Small groups: with n too small the metric is noise. Enforce a minimum group size and send small groups to manual review instead of passing silently. Confidence intervals help; here I use a minimum count.
 - No-worse-than-champion per slice: the candidate's TPR in each slice may not drop more than a small tolerance against the champion.
 - When overall AUC improves but one slice regresses: do not ship automatically. Look for cause (data coverage, a feature that behaves differently), consider retraining with more data for that slice, or ship only with explicit sign-off and a documented reason. Do not average the problem away.
-- Regulation: for Indian lending or hiring models, check current official sources (regulator circulars, data protection law). I am not quoting any rule here.
+- Regulation: for Indian lending or hiring models, check current official sources. RBI issued final model risk management guidance on 3 December 2026 (per search results), and the DPDP Rules 2025 are being phased in. I am not quoting the text of either here.
 - Failure modes: using a protected attribute as a feature without thinking, proxies (pincode) that still leak, testing on a stale sample, and a gate with so many metrics that everything fails and people disable it.
 
 **Example:** Fair candidate: groups A, B, C all around 35 percent selected and TPR about 0.71, so it passes. Unfair candidate: group C is pushed down; its selection rate is 0.144 against 0.350 for group A (ratio 0.41), so the gate fails on ratio, TPR gap, FPR gap and slice regression.
@@ -4029,7 +4044,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pytest
 
 # --- q28/broken/missing_needs.yml ---
@@ -4069,7 +4084,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Show context
         if: ${{ inputs.debug }}
         run: |
@@ -4148,7 +4163,7 @@ exit=0
 $ python3 -I -c "import yaml;print(list(yaml.safe_load(open(\"pre-commit-config.yaml\"))))"
 ['https://github.com/rhysd/actionlint', 'https://github.com/python-jsonschema/check-jsonschema']
 ```
-The key lesson is in the middle: check-jsonschema says `ok` for the missing-`needs` file and the unknown-label file, while actionlint catches both. The schema check cannot know that job `test` does not exist or that `gpu` is not a configured label. For the unknown label the fix is a `.github/actionlint.yaml` with `self-hosted-runner: labels: [gpu]` (see the self-hosted runner question). The pre-commit config was only parsed with PyYAML (last lines of the output file); the hooks were not run. A real run of any workflow was not executed.
+The key lesson is in the middle: check-jsonschema says `ok` for the missing-`needs` file and the unknown-label file, while actionlint catches both. The schema check cannot know that job `test` does not exist or that `gpu` is not a configured label. For the unknown label the fix is a `.github/actionlint.yaml` with `self-hosted-runner: labels: [gpu]` (see Q20). The pre-commit config was only parsed with PyYAML (last lines of the output file); the hooks were not run. A real run of any workflow was not executed.
 
 **Follow-ups:**
 - *Why does GitHub not show an error for a bad `on:`?* Depends on the typo; some invalid files show a red "workflow file issue", others just never trigger. Lint before pushing.
@@ -4171,9 +4186,10 @@ The key lesson is in the middle: check-jsonschema says `ok` for the missing-`nee
 - CODEOWNERS: `models/`, `configs/` and the gate-threshold file need the ML lead (or a risk owner). Turn on "require review from code owners" in branch protection. Changing a threshold then needs the owner's approval.
 - The trap: a workflow with `paths:` filters does not start for a docs-only PR. If its job is marked required, the check never reports and the PR shows "Expected, waiting for status" forever. A skipped job via `if:` reports as skipped (which counts as passing), but a workflow that never started reports nothing. Check current docs for the exact behaviour.
 - The fix: the workflow always runs (no `paths:` on the trigger), a first job computes changed files, heavy jobs use `if:` on that output, and a final job `ci-ok` with `if: always()` and `needs: [...]` fails if any needed job failed or was cancelled. Only `ci-ok` is required.
+- `needs.*.result` sees only the jobs listed directly, so list the change-detection job too. If `changes` fails, `model-gate` is skipped, and a `ci-ok` that does not list `changes` would pass a broken PR.
 - Failure modes: `ci-ok` missing `if: always()`. When a needed job fails, a dependent job without it is skipped, and a skipped job reports as success, so the required check goes green on a broken PR (verify in a sandbox repo). Also admins allowed to bypass, and fork PRs having restricted secrets.
 
-**Example:** Docs-only PR: `lint` passes, `model-gate` is skipped by the changes check, `ci-ok` runs and passes, PR is mergeable. A PR that changes `configs/gates.yaml`: `model-gate` runs and if it fails, `ci-ok` fails.
+**Example:** Docs-only PR: `lint` passes, `model-gate` is skipped by the changes check, `ci-ok` runs and passes, so the PR is mergeable once it has its review. A PR that changes `configs/gates.yaml`: `model-gate` runs and if it fails, `ci-ok` fails.
 
 **Code:** the workflow with the summary job, a trap workflow for contrast, and a Python mirror of the summary rule to check the truth table by hand. CODEOWNERS is shown inside the comment of the YAML block as an example.
 
@@ -4197,7 +4213,7 @@ jobs:
     outputs:
       model: ${{ steps.diff.outputs.model }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: diff
@@ -4211,7 +4227,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pip install ruff && ruff check .
 
   model-gate:
@@ -4219,13 +4235,13 @@ jobs:
     if: needs.changes.outputs.model == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python gate.py --config configs/gates.yaml
 
   ci-ok:
     # The ONLY check marked "required" in branch protection.
     if: always()
-    needs: [lint, model-gate]
+    needs: [changes, lint, model-gate]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any needed job failed or was cancelled (skipped is fine)
@@ -4244,7 +4260,7 @@ jobs:
   model-gate:                              # required check name stays "Expected - Waiting"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python gate.py
 ```
 ```python
@@ -4253,19 +4269,20 @@ jobs:
 def ci_ok(results):
     return not any(r in ("failure", "cancelled") for r in results)
 
-cases = [
-    ("docs-only PR: lint success, model-gate skipped", ["success", "skipped"]),
-    ("model PR, all green", ["success", "success"]),
-    ("model-gate failure", ["success", "failure"]),
-    ("lint cancelled", ["cancelled", "success"]),
+cases = [                     # results in the order: changes, lint, model-gate
+    ("docs-only PR: model-gate skipped", ["success", "success", "skipped"]),
+    ("model PR, all green", ["success", "success", "success"]),
+    ("model-gate failure", ["success", "success", "failure"]),
+    ("lint cancelled", ["success", "cancelled", "success"]),
+    ("changes job failed, model-gate skipped", ["failure", "success", "skipped"]),
 ]
 for name, r in cases:
     print(f"{name:50s} -> {'mergeable' if ci_ok(r) else 'blocked'}")
 ```
 ```bash
 # --- q29/run.sh ---
-V=/tmp/claude-0/b7p07/v/bin
-D=$(dirname "$(readlink -f "$0")"); cd $D
+V=${V:-.venv/bin}              # a venv with actionlint-py and check-jsonschema
+cd "$(dirname "$(readlink -f "$0")")"
 echo '$ actionlint ci.yml'; $V/actionlint ci.yml; echo "exit=$?"
 echo '$ check-jsonschema --builtin-schema vendor.github-workflows ci.yml'; $V/check-jsonschema --builtin-schema vendor.github-workflows ci.yml; echo "exit=$?"
 echo "\$ python3 -I summary_rule.py"; $V/python -I summary_rule.py
@@ -4279,10 +4296,11 @@ $ check-jsonschema --builtin-schema vendor.github-workflows ci.yml
 ok -- validation done
 exit=0
 $ python3 -I summary_rule.py
-docs-only PR: lint success, model-gate skipped     -> mergeable
+docs-only PR: model-gate skipped                   -> mergeable
 model PR, all green                                -> mergeable
 model-gate failure                                 -> blocked
 lint cancelled                                     -> blocked
+changes job failed, model-gate skipped             -> blocked
 $ actionlint trap.yml (valid file, but a trap in branch protection)
 exit=0
 ```
@@ -4313,6 +4331,7 @@ Both workflows are syntactically valid; the trap is a behaviour of branch protec
 - Measure first: per-job duration and how often each job runs. Optimise the top one, not the one that annoys you.
 - Levers: path filters (docs-only PRs skip heavy jobs), dependency cache, test splitting across shards, a tiny smoke dataset in PR CI, heavy jobs nightly or on merge, `cancel-in-progress` so an old push does not keep burning minutes, a smaller runner for lint, and fail-fast ordering (lint before tests).
 - Wall-clock and billed minutes are different. Sharding cuts wall-clock but total billed minutes stay about the same (or rise a bit from setup repeated per shard). Skipping, caching and cancelling cut billed minutes.
+- `paths-ignore` saves the whole run, but if a required check lives in that workflow it stays pending on a docs-only PR (Q29). Use the summary-job pattern there.
 - Do not lose coverage: if the full-data run moves to nightly, someone must own the nightly failure, and releases must still run it.
 - Failure modes: a cache that never hits (key changes every run), a smoke dataset that no longer catches real bugs, a nightly job nobody watches, and a matrix that grows because someone added another Python version.
 - Billing: minutes are rounded per job and depend on runner type (OS, size, hosted or self-hosted). I use no prices; check current docs.
@@ -4335,7 +4354,7 @@ AFTER = [("lint", 1, 1.5), ("unit", 3, 7.0), ("integration-smoke-data", 1, 5.0),
 NIGHTLY_HEAVY = [("integration-full-data", 1, 20.0)]
 NIGHTS = 7
 
-DOCS_ONLY_SHARE = 0.30     # PRs that touch no code (path filter skips the heavy jobs)
+DOCS_ONLY_SHARE = 0.30     # PRs that touch no code (paths-ignore means no run at all)
 CANCELLED_SHARE = 0.40     # pushes superseded by a newer push (cancel-in-progress)
 CANCELLED_COST = 0.30      # fraction of a full run a cancelled run still burns
 
@@ -4353,7 +4372,7 @@ def after():
     full = pushes * (1 - CANCELLED_SHARE)
     cancelled = pushes * CANCELLED_SHARE * CANCELLED_COST
     code_share = 1 - DOCS_ONLY_SHARE
-    pr_cost = (full + cancelled) * (code_share * run_minutes(AFTER) + DOCS_ONLY_SHARE * math.ceil(1.0))
+    pr_cost = (full + cancelled) * code_share * run_minutes(AFTER)
     return pr_cost + NIGHTS * run_minutes(NIGHTLY_HEAVY)
 
 
@@ -4377,9 +4396,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   lint:
+    if: github.event_name == 'pull_request'   # so the nightly run skips lint, unit and smoke
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pip install ruff && ruff check .
   unit:
     needs: lint                       # fail fast: cheap check first
@@ -4389,10 +4409,10 @@ jobs:
       matrix:
         shard: [1, 2, 3]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt pytest pytest-split
       - run: pytest --splits 3 --group ${{ matrix.shard }}
@@ -4401,13 +4421,13 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python train.py --data data/smoke.csv --max-rows 2000
   integration-full:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python train.py --data data/full.csv
 ```
 **Output (my run):**
@@ -4415,8 +4435,8 @@ jobs:
 ```text
 $ python3 -I ci_cost.py
 before: 67 billed min per run x 150 runs = 10050 min/week
-after : 2592 min/week (PR runs + 7 nightly full-data runs)
-saving: 7458 min/week = 74%
+after : 2559 min/week (PR runs + 7 nightly full-data runs)
+saving: 7491 min/week = 75%
 wall clock critical path before: 43 min if serial (jobs can also run in parallel)
 $ actionlint ci_fast.yml
 exit=0
@@ -4428,7 +4448,7 @@ The saving percentage comes from my assumptions (30 percent docs-only PRs, 40 pe
 **Follow-ups:**
 - *Does sharding cut cost?* It cuts waiting time. Cost can go up slightly.
 - *How do you keep a smoke dataset honest?* Sample it from real data, include known bad cases, and run the full set nightly.
-- *Self-hosted to save money?* Maybe, but you pay in maintenance and security (Part on runners); compare honestly.
+- *Self-hosted to save money?* Maybe, but you pay in maintenance and security (Q20); compare honestly.
 
 **Common mistakes:**
 - Optimising before measuring.
@@ -4441,16 +4461,17 @@ The saving percentage comes from my assumptions (30 percent docs-only PRs, 40 pe
 **Say this first (1 line):** A tag like `@v4` can be moved by whoever controls that repo, so I pin every third-party action to a full 40-character commit SHA, give each workflow the least permissions it needs, never run untrusted PR code with secrets, and never unpickle a model I did not produce.
 
 **Then explain:**
-- **Tags are mutable, SHAs are not.** In the March 2025 tj-actions/changed-files compromise (CVE-2025-30066, per incident write-ups; I read search snippets, not the advisory itself) the attacker repointed existing version tags to malicious code. Anyone on `@v45` pulled it on the next run. People pinned to a SHA were safe unless they updated to a bad SHA during the window.
+- **Tags are mutable, SHAs are not.** In the March 2025 tj-actions/changed-files compromise (CVE-2025-30066, per incident write-ups; I read search snippets, not the advisory itself) the attacker repointed existing version tags to malicious code. Anyone on `@v45` pulled it on the next run. People pinned to a SHA were safe unless they updated to a bad SHA during the window. It happened again in March 2026: most version tags of `aquasecurity/trivy-action` were re-pointed to credential-stealing code (CVE-2026-33634, per the advisory as quoted in search results).
 - **Pinning needs upkeep.** A SHA never updates by itself. Let Dependabot or Renovate open PRs that bump the SHA (keep the version in a trailing comment so humans can read it). Review the diff of the action, not just the number.
 - **Permissions and triggers.** Set `permissions: contents: read` at the top, and widen per job only where needed (`id-token: write`, `packages: write`). `pull_request_target` runs with the base repo's secrets and a writable token, so never check out the PR head code in it. If a job needs both, split it into two workflows.
+- **Platform controls (check current docs).** An organisation or repository policy can require full-SHA pinning (GitHub changelog, August 2025). `actions/checkout` v7 and the default block on `pull_request_target` in public repositories close common fork attacks (Q4), but not a hand-written fetch of fork code.
 - **Dependencies.** Pin Python deps in a lock file and install with `pip install --require-hashes`, so a swapped package fails the hash check. The same idea applies to base images (use a digest).
-- **ML-specific: pickle.** Loading a pickle runs code. A model file from a bucket, a hub or a PR artifact can own the CI runner. Prefer formats that hold only tensors (safetensors, ONNX), verify a SHA-256 against the registry, and for torch check the current `weights_only` behaviour in the docs.
+- **ML-specific: pickle.** Loading a pickle runs code. A model file from a bucket, a hub or a PR artifact can own the CI runner. Prefer formats that hold only tensors (safetensors, ONNX), verify a SHA-256 against the registry, and for torch keep `weights_only=True` (the default since PyTorch 2.6).
 - **Failure modes.** The scanner below is a lint, not a guarantee. It cannot see a SHA that is itself malicious, a compromised dependency inside a pinned action, or a `run:` step that downloads and executes a script. actionlint does not flag any of these either (shown below).
 
 **Example:** `uses: tj-actions/changed-files@v45` means "run whatever that tag points to today". `uses: actions/checkout@<40 hex chars> # v4.2.2` means "run exactly this commit". If the maintainer's account is hijacked tomorrow, the first changes under you and the second does not.
 
-**Code:** scanner (flags non-SHA `uses:`, missing `permissions`, `pull_request_target`, unhashed `pip install`), sample workflows, and a harmless pickle demo. The SHAs in the good sample are examples I recalled from the checkout and setup-python releases, not verified here; always copy a SHA from the action's own releases page.
+**Code:** scanner (flags non-SHA `uses:`, missing `permissions`, `pull_request_target`, unhashed `pip install`), sample workflows, and a harmless pickle demo. The SHAs in the good sample are from older releases (checkout v4.2.2, setup-python v5.3.0) that I recalled and did not verify; always copy a SHA from the action's own releases page.
 ```python
 # --- file: scan_workflows.py ---
 
@@ -4540,7 +4561,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
       - uses: tj-actions/changed-files@v45
@@ -4564,7 +4585,7 @@ exit=0
 .github/workflows/ci.yml: 6 problem(s)
   - no permissions block (top level or job: test)
   - trigger pull_request_target: never check out PR head code with it
-  - test step 1: 'actions/checkout@v4' not pinned to a 40-char SHA
+  - test step 1: 'actions/checkout@v7' not pinned to a 40-char SHA
   - test step 2: 'tj-actions/changed-files@v45' not pinned to a 40-char SHA
   - test step 3: 'some-org/ml-helper@main' not pinned to a 40-char SHA
   - test step 5: pip install without --require-hashes
@@ -4593,9 +4614,9 @@ exit=0
 **Say this first (1 line):** An SBOM lists what is inside the image, a signature proves who produced it, provenance proves how and from which commit it was built, and the cluster should verify all that at deploy time before it runs the image.
 
 **Then explain:**
-- **SBOM** (software bill of materials): a machine-readable component list, in SPDX or CycloneDX. It answers "are we affected by this new CVE?" without unpacking images. Tools like Syft generate it from an image (concept here, not run). A list made only from your lock file misses OS packages in the base image.
+- **SBOM** (software bill of materials): a machine-readable component list, in SPDX or CycloneDX. It answers "are we affected by this new CVE?" without unpacking images. CycloneDX and SPDX both have newer spec versions than some tools emit (this demo writes 1.5), so check what the consumer accepts. Tools like Syft generate it from an image (concept here, not run). A list made only from your lock file misses OS packages in the base image.
 - **Signature vs provenance.** A signature says "this exact digest was signed by identity X". Provenance (an in-toto or SLSA-style attestation) says "built by workflow W from commit C with these inputs". A signature alone does not tell you the build was clean; provenance alone is useless if nobody checks it.
-- **Keyless signing with cosign.** The job uses its GitHub OIDC token (`id-token: write`) to get a short-lived certificate tied to the workflow identity, so there is no long-lived signing key to leak. The signing event goes to a public transparency log. Check current Sigstore docs for details.
+- **Keyless signing with cosign.** The job uses its GitHub OIDC token (`id-token: write`) to get a short-lived certificate tied to the workflow identity, so there is no long-lived signing key to leak. The signing event goes to a public transparency log. `cosign-installer` v4 is needed for Cosign v3, which writes a new signature bundle format by default, so check that your verifiers are new enough.
 - **SLSA levels.** A graded scale for build integrity. Names and requirements change between versions, so I say "we aim for provenance from a hosted, isolated build" and check the current spec for the level.
 - **Verify at deploy.** An admission policy (Kyverno, Sigstore policy-controller, Gatekeeper, at concept level) rejects images that lack a valid signature from the expected workflow identity. Verify by digest, never by tag.
 - **For models.** Hash the weights file (SHA-256), store the hash in the registry and in the SBOM as a component (CycloneDX has a machine-learning-model component type; check the spec version), and sign the artifact or the image that bundles it. A changed hash means a changed model.
@@ -4632,10 +4653,9 @@ if __name__ == "__main__":
     doc = sbom(sys.argv[1], sys.argv[2])
     print(json.dumps(doc, indent=2))
     print("component count:", len(doc["components"]))
-    before = sha256(sys.argv[2])
-    pathlib.Path(sys.argv[2]).write_bytes(b"model-weights-v1 TAMPERED")
-    after = sha256(sys.argv[2])
-    print("hash changed after tamper:", before != after)
+    copy = pathlib.Path(sys.argv[2] + ".tampered")     # change a copy, not the real model
+    copy.write_bytes(b"model-weights-v1 TAMPERED")
+    print("hash changed after tamper:", sha256(sys.argv[2]) != sha256(copy))
 ```
 ```yaml
 name: sign-model-image
@@ -4656,9 +4676,14 @@ jobs:
       IMAGE: ghcr.io/example-org/churn-serving
       DIGEST: ${{ vars.IMAGE_DIGEST }}   # in a real job: output of the build job
     steps:
-      - uses: sigstore/cosign-installer@v3        # pin to a SHA in real use
+      - uses: sigstore/cosign-installer@v4        # pin to a SHA in real use
       - name: Sign image by digest (keyless)
         run: cosign sign --yes "$IMAGE@$DIGEST"
+      - name: Build provenance attestation
+        uses: actions/attest@v4
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ env.DIGEST }}
       - name: Attach SBOM as attestation
         run: cosign attest --yes --type cyclonedx --predicate sbom.json "$IMAGE@$DIGEST"
       - name: Verify as the deploy side would
@@ -4714,7 +4739,7 @@ check-jsonschema --builtin-schema vendor.github-workflows sign.yml
 }
 component count: 4
 hash changed after tamper: True
-== sha256sum on the untouched file
+== sha256sum model.bin (the original, after the script ran)
 6903dfbdfe04273eedd148c9cfd6053c7960caa17d0166ac75fde62c8ea6292d  model.bin
 == actionlint sign.yml
 exit=0
@@ -4808,7 +4833,7 @@ jobs:
   bump:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: example-org/ml-deploy-config
           token: ${{ secrets.CONFIG_REPO_TOKEN }}   # narrow token for the config repo only
@@ -4820,6 +4845,8 @@ jobs:
         run: |
           python scripts/bump_values.py values.yaml "$DIGEST" "$MODEL_VERSION"
           git switch -c "bump-model-$MODEL_VERSION"
+          git config user.name "release-bot"
+          git config user.email "release-bot@users.noreply.github.com"   # a fresh runner has no git identity
           git commit -am "deploy: churn model $MODEL_VERSION"
           git push origin HEAD
           gh pr create --fill
@@ -5021,7 +5048,7 @@ def alias(a):
     except Exception: return None
 def show(tag): print(f"{tag:<28} staging={alias('staging')} champion={alias('champion')}")
 show("start")
-try: promote(c, "churn", 2, "champion", "dhyan", led)
+try: promote(c, "churn", 2, "champion", "asha", led)
 except PromotionError as e: print("refused:", e)
 print(promote(c, "churn", 1, "staging", "ci", led)); print(promote(c, "churn", 1, "champion", "ci", led)); show("v1 staging then champion")
 print(promote(c, "churn", 2, "staging", "ci", led)); show("v2 in staging")
@@ -5148,7 +5175,7 @@ jobs:
       MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI }}
       DATA_VERSION: ${{ vars.DATA_VERSION }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Train, register, stamp lineage
         env:
           IMAGE_DIGEST: ${{ needs.build.outputs.digest }}
@@ -5177,7 +5204,7 @@ exit=0
 
 **Follow-ups:**
 - *Where is the prediction-to-version link stored?* In the prediction log or response, next to the request id.
-- *Can the tag say "approved by"?* Yes, that belongs to the approval-tags answer in this part; keep it in the same tag set.
+- *Can the tag say "approved by"?* Yes, see Q24 for approval tags; keep them in the same tag set.
 - *What if the model is retrained with the same code?* Same SHA, different data version and run id, which is why you need all of them.
 
 **Common mistakes:**
@@ -5238,6 +5265,16 @@ def test_quarantined_example():
     assert _accuracy(None, None) >= 0.95   # known flaky, tracked in an issue, runs nightly only
 ```
 ```bash
+# --- file: repeat.sh ---
+#!/usr/bin/env bash
+# usage: ./repeat.sh TEST_NAME N   -> run one test in N fresh pytest processes and count failures
+fails=0
+for i in $(seq "$2"); do
+  python -I -m pytest -q -p no:cacheprovider "test_flaky.py::$1" >/dev/null 2>&1 || fails=$((fails+1))
+done
+echo "$1: $fails failures in $2 runs"
+```
+```bash
 python -I -m pytest -q -p no:cacheprovider test_flaky.py -m "not quarantine"   # the PR gate
 python -I -m pytest -q -p no:cacheprovider test_flaky.py -m quarantine         # the nightly job
 ./repeat.sh test_flaky_exact_threshold 50
@@ -5277,7 +5314,7 @@ test_fixed_statistical: 0 failures in 50 runs
 - **Change detection.** Either workflow `paths:` filters (cheap, but one workflow per model) or a step that runs `git diff --name-only origin/<base>...HEAD` and a script that maps paths to models. The script is testable; YAML filters are not.
 - **Dynamic matrix.** The plan job writes `matrix=<json>` to `$GITHUB_OUTPUT`; the test job uses `strategy: matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}`.
 - **Shared code.** A change in `libs/`, `ci/`, `pyproject.toml` or a lock file triggers all models. If model B imports model A, the dependency map must say so.
-- **Empty change.** A docs-only PR gives an empty `include`, and GitHub rejects an empty matrix (check current docs), so the plan job also outputs `any=true/false` and the test job is skipped when false. Then the required check must still go green: use an `all-green` job with `if: always()`.
+- **Empty change.** A docs-only PR gives an empty `include`, and GitHub rejects an empty matrix (check current docs), so the plan job also outputs `any=true/false` and the test job is skipped when false. Then the required check must still go green: use an `all-green` job with `if: always()` that also demands `plan` succeeded, because a failed `plan` only skips `test`.
 - **Per-model versioning.** Tags like `churn-v1.2.0`; a release workflow on `tags: ["churn-v*"]` builds only that model. Needs `fetch-depth: 0` so the diff has history.
 - **Failure modes.** Shallow clone makes `git diff` fail; renames show as delete plus add; matrix job names change per PR, so branch protection cannot require them directly (hence the summary job).
 
@@ -5318,7 +5355,7 @@ jobs:
       matrix: ${{ steps.m.outputs.matrix }}
       any: ${{ steps.m.outputs.any }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: m
@@ -5335,14 +5372,17 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pytest models/${{ matrix.model }} -q
   all-green:                      # one stable required check for branch protection
     needs: [plan, test]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - run: test "${{ needs.test.result }}" != "failure" && test "${{ needs.test.result }}" != "cancelled"
+      - run: |
+          test "${{ needs.plan.result }}" = "success"      # if planning failed, test was only skipped
+          test "${{ needs.test.result }}" != "failure"
+          test "${{ needs.test.result }}" != "cancelled"
 ```
 ```bash
 printf 'libs/common/metrics.py\nmodels/ltv/config.yaml\n' | python -I changed_models.py
@@ -5404,14 +5444,14 @@ ok -- validation done
 | Rollback | Revert the config commit or move the alias back; previous image and artifact retained by policy |
 | Audit | Immutable run logs, gate report artifacts, ledger of promotions, approvals from environment history; retention period by policy |
 | Secrets | Environment-scoped, short-lived, none for forks; no data in logs |
-| Runners | Hosted for PRs (no secrets); ephemeral self-hosted inside the network for training; never self-hosted on public repos |
+| Runners | Hosted for PRs (no secrets, only synthetic or anonymised samples); ephemeral self-hosted inside the network for every job that reads bank data or the registry; never self-hosted on public repos |
 | Cost | Path filters, smoke on PR and full on schedule, cancel-in-progress on PRs, idle runners scaled to zero |
 
 - **Concept only here:** every cloud, cluster, approval and runner item. What ran is the lint of the skeleton below.
-- **Regulation:** RBI and other regulator expectations on model risk, data localisation and audit are not quoted from memory; check current official guidance with the compliance team.
+- **Regulation:** RBI issued final Guidance on Regulatory Principles for Model Risk Management on 3 December 2026 (per search results): it covers AI and third-party models and expects a board-approved policy, a model inventory, risk tiering and independent validation. Read the circular and confirm the dates with compliance; data localisation and audit rules also need a current check.
 - **Failure modes:** a gate that cannot be edited without review but whose data can (check data tests too); one person holding both author and approver roles; a retrain that silently changes a feature definition.
 
-**Example:** Friday 20:30 UTC the schedule fires. Data tests pass, the model trains, the gate compares it to the champion and checks fairness. It goes to `staging` (alias moves), then shadow and canary checks, then waits for two model-risk reviewers on `production`. After approval the alias moves and a PR to the config repo is opened; the controller deploys the pinned version.
+**Example:** Friday 20:30 UTC the schedule fires. Data tests pass, the model trains, the gate compares it to the champion and checks fairness. It goes to `staging` (alias moves), then shadow and canary checks, then waits for a model-risk reviewer on `production` (GitHub needs one approval from the listed reviewers; if policy needs two, add a second gated job). After approval the alias moves and a PR to the config repo is opened; the controller deploys the pinned version.
 
 **Code:** the skeleton of the main workflow. Python helper modules named in `run:` lines (`gates`, `promote`, `rollout_check`, `open_gitops_pr`) are placeholders, not written here.
 ```yaml
@@ -5435,7 +5475,7 @@ jobs:
   data-tests:
     runs-on: [self-hosted, linux, train]     # private runner inside the bank network (concept)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - env:
           SNAPSHOT: ${{ inputs.data_version || vars.LATEST_SNAPSHOT }}
         run: python -m ci.data_tests --snapshot "$SNAPSHOT"
@@ -5445,7 +5485,7 @@ jobs:
     outputs:
       version: ${{ steps.reg.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - env:
           SNAPSHOT: ${{ inputs.data_version || vars.LATEST_SNAPSHOT }}
         run: python -m train --snapshot "$SNAPSHOT"
@@ -5453,19 +5493,19 @@ jobs:
         run: python -m register --name credit-risk >> "$GITHUB_OUTPUT"
   gate:
     needs: train
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, train]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Floor, champion regression, stability (PSI), fairness slices
         run: python -m gates --candidate "${{ needs.train.outputs.version }}" --policy policy/gates.yaml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gate-report
           path: gate_report.json
   staging:
     needs: [train, gate]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, train]
     environment: staging
     permissions:
       contents: read
@@ -5474,19 +5514,19 @@ jobs:
       - run: python -m promote --version "${{ needs.train.outputs.version }}" --alias staging
   shadow-canary:
     needs: [train, staging]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, train]
     environment: shadow
     steps:
       - run: python -m rollout_check --version "${{ needs.train.outputs.version }}" --stages shadow,canary5
   production:
     needs: [train, shadow-canary]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, train]
     environment: production           # required reviewers: model risk, not the author
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python -m promote --version "${{ needs.train.outputs.version }}" --alias champion --require-approver
       - name: Open the GitOps PR (the cluster controller does the deploy)
         run: python -m open_gitops_pr --version "${{ needs.train.outputs.version }}"
@@ -5506,14 +5546,15 @@ check-jsonschema --builtin-schema vendor.github-workflows weekly-retrain.yml
 **Output (my run):** actionlint 1.7.12 flags the self-hosted label until `actionlint.yaml` declares it (long label list trimmed in the paste); the vendored GitHub schema check passes. PyYAML shows the `on` key loaded as a boolean. Not executed: any job (no runner, no environment, no OIDC, no registry, no cluster).
 ```text
 == actionlint, no config
-weekly-retrain.yml:17:35: label "train" is unknown. available labels are "windows-latest", "windows-latest-8-c
+weekly-retrain.yml:18:35: label "train" is unknown. available labels are "windows-latest", "windows-latest-8-c
    |
-17 |     runs-on: [self-hosted, linux, train]     # private runner inside the bank network (concept)
+18 |     runs-on: [self-hosted, linux, train]     # private runner inside the bank network (concept)
    |                                   ^~~~~~
-weekly-retrain.yml:25:35: label "train" is unknown. available labels are "windows-latest", "windows-latest-8-c
+weekly-retrain.yml:26:35: label "train" is unknown. available labels are "windows-latest", "windows-latest-8-c
    |
-25 |     runs-on: [self-hosted, linux, train]
+26 |     runs-on: [self-hosted, linux, train]
    |                                   ^~~~~~
+(the same message repeats for the other four jobs, at lines 38, 50, 59 and 65)
 == actionlint with actionlint.yaml (label train declared)
 exit=0
 ok -- validation done
@@ -5540,10 +5581,10 @@ top-level key types: ['str', 'bool', 'str', 'str', 'str']
 
 | # | Symptom | Check first | Likely causes | Fix |
 |---|---|---|---|---|
-| 1 | Scheduled retrain never fired | Actions tab: is the workflow listed and enabled? Is the file on the default branch? | Cron is UTC; `schedule` only runs from the default branch; invalid YAML; Actions or the workflow disabled (a schedule can stop on inactive repos, check current docs); delays at busy times | Merge to default branch, re-enable, add `workflow_dispatch` as a manual fallback, alert on "no run in N days" |
-| 2 | OIDC: cannot assume role | Workflow `permissions` for `id-token: write`, then the `sub` and `aud` in the token vs the trust policy | Missing `id-token: write`; job uses `environment:` so `sub` has the environment form; wrong repo or renamed repo; `aud` mismatch; wrong role ARN or region | Match the `sub` exactly (function below); fix permissions |
+| 1 | Scheduled retrain never fired | Actions tab: is the workflow listed and enabled? Is the file on the default branch? | Cron is UTC unless `timezone` is set; `schedule` only runs from the default branch; invalid YAML; Actions or the workflow disabled (GitHub disables schedules on inactive public repos); delays at busy times; a public repo with 60 days of no activity | Merge to default branch, re-enable, add `workflow_dispatch` as a manual fallback, alert on "no run in N days" |
+| 2 | OIDC: cannot assume role | Workflow `permissions` for `id-token: write`, then the `sub` and `aud` in the token vs the trust policy | Missing `id-token: write`; job uses `environment:` so `sub` has the environment form; wrong repo or renamed repo; immutable `sub` with numeric IDs on repos created or renamed after 15 July 2026 (Q6); `aud` mismatch; wrong role ARN or region | Match the `sub` exactly (function below); fix permissions |
 | 3 | Fork PR has an empty secret | Is the PR from a fork? | GitHub does not pass secrets to fork PRs (by design) | Run secret-free checks on forks; maintainers re-run trusted checks on a branch in the main repo; avoid `pull_request_target` with fork code |
-| 4 | Required check pending after docs-only change | Does the workflow have a `paths` filter? | A path-filtered workflow never ran, so the required check never reports | Always-running summary job (see the branch-protection answer in this part) or no path filter on the required workflow |
+| 4 | Required check pending after docs-only change | Does the workflow have a `paths` filter? | A path-filtered workflow never ran, so the required check never reports | Always-running summary job (Q29) or no path filter on the required workflow |
 | 5 | CI green, prod model worse | Gate report: which data, which slices; then training-serving skew | Gate set stale or leaked; offline metric is not the business metric; feature skew; no slice check; label delay | Fix the gate, compare shadow output, add monitoring (Part 8), roll back first |
 | 6 | Overlapping promotions, older model won | Run timestamps and the promotion ledger | No `concurrency` group; promote step is not compare-and-set | `concurrency` with `cancel-in-progress: false`; refuse to move the alias to an older version |
 
@@ -5553,7 +5594,7 @@ top-level key types: ['str', 'bool', 'str', 'str', 'str']
 
 **Example:** `repo:acme/churn:ref:refs/heads/main` against a trust that pins `repo:acme/churn:environment:production` is exactly the case where a job without `environment:` is rejected. The function below prints that reason in one line.
 
-**Code:** `diagnose` compares `iss`, `aud` and `sub` to the trust and explains the likely shape of the mismatch; pytest covers match, ref token, environment form, pull-request token, wrong repo plus wrong audience; two workflows differ only in `permissions`.
+**Code:** `diagnose` compares `iss`, `aud` and `sub` to the trust and explains the likely shape of the mismatch; pytest covers match, ref token, environment form, pull-request token, wrong repo plus wrong audience and the immutable format; a small demo prints three diagnoses; two workflows differ only in `permissions`.
 ```python
 # --- file: oidc_diag.py ---
 
@@ -5576,7 +5617,9 @@ def diagnose(claims, trust):
         shape = sub_shape(sub)
         want_repo = trust["sub"][0].split(":")[1]
         got_repo = sub.split(":")[1]
-        if got_repo != want_repo:
+        if "@" in got_repo and got_repo.replace("/", "@").split("@")[::2] == want_repo.split("/"):
+            findings.append(f"sub {sub!r} uses the immutable format with IDs; the trust pins names only ({want_repo!r})")
+        elif got_repo != want_repo:
             findings.append(f"sub repo {got_repo!r} is not {want_repo!r} (renamed, moved or forked repo?)")
         elif shape == "environment":
             findings.append(f"sub {sub!r} uses the environment form; a job with `environment:` no longer sends ref:..., "
@@ -5618,6 +5661,22 @@ def test_pull_request_token():
 def test_other_repo_and_wrong_audience():
     f = diagnose(claims("repo:acme/other:environment:production", aud="sts.example.com"), TRUST)
     assert any("aud mismatch" in x for x in f) and any("sub repo" in x for x in f)
+
+def test_immutable_format_is_named():
+    f = diagnose(claims("repo:acme@111/churn@222:environment:production"), TRUST)
+    assert "immutable format" in f[0]
+
+# --- file: demo_diag.py ---
+
+from oidc_diag import diagnose
+
+TRUST = {"sub": ["repo:acme/churn:environment:production"], "aud": "sts.amazonaws.com",
+         "iss": "https://token.actions.githubusercontent.com"}
+for sub in ["repo:acme/churn:ref:refs/heads/main", "repo:acme/churn:pull_request",
+            "repo:acme@111/churn@222:environment:production"]:     # IDs are invented
+    print(sub)
+    for finding in diagnose({"sub": sub, "aud": TRUST["aud"], "iss": TRUST["iss"]}, TRUST):
+        print("  ->", finding)
 ```
 ```yaml
 # --- file: no-permissions.yml ---
@@ -5631,7 +5690,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::123456789012:role/gha-deploy
           aws-region: ap-south-1
@@ -5651,7 +5710,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::123456789012:role/gha-deploy
           aws-region: ap-south-1
@@ -5659,6 +5718,7 @@ jobs:
 ```
 ```bash
 python -I -m pytest -q -p no:cacheprovider test_oidc_diag.py
+PYTHONPATH=. python demo_diag.py
 actionlint no-permissions.yml; actionlint with-permissions.yml
 check-jsonschema --builtin-schema vendor.github-workflows no-permissions.yml
 ```
@@ -5666,18 +5726,20 @@ check-jsonschema --builtin-schema vendor.github-workflows no-permissions.yml
 **Output (my run):** the tests and both lint tools ran. Both workflows pass both tools, which is the point: the missing `id-token: write` is invisible to them. Not executed: a real OIDC token, a cloud trust policy, schedules, forks, branch protection, any real incident. The fork and schedule rows come from GitHub documentation as I know it; check current docs.
 ```text
 == pytest
-5 passed in 0.01s
+6 passed in 0.02s
 == no-permissions.yml
 actionlint exit=0
 ok -- validation done
 == with-permissions.yml
 actionlint exit=0
 ok -- validation done
-== two live diagnoses
+== demo_diag.py
 repo:acme/churn:ref:refs/heads/main
   -> sub 'repo:acme/churn:ref:refs/heads/main' is a ref token for another branch or tag than the trust allows ['repo:acme/churn:environment:production']
 repo:acme/churn:pull_request
   -> sub 'repo:acme/churn:pull_request' is a pull_request token; trust only allows ['repo:acme/churn:environment:production'] (usually correct: PRs should not assume deploy roles)
+repo:acme@111/churn@222:environment:production
+  -> sub 'repo:acme@111/churn@222:environment:production' uses the immutable format with IDs; the trust pins names only ('acme/churn')
 ```
 
 **Follow-ups:**
@@ -5825,14 +5887,14 @@ jobs:
   deterministic:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pytest evals/deterministic -q       # format, schema, banned content; no API key, runs on forks too
   judged:
     needs: deterministic
     if: github.event.pull_request.head.repo.full_name == github.repository   # forks get no secrets
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: LLM-as-judge on a sampled subset, repeated
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -5845,7 +5907,13 @@ python -I eval_gate.py golden.jsonl            # exit 0 on pass, 1 on fail
 python -I -m pytest -q -p no:cacheprovider test_eval_gate.py
 actionlint llm-ci.yml
 ```
-`golden.jsonl` is in `code/q40/` (four small cases with `must_contain` and `expect_json_keys`).
+`golden.jsonl`, the four cases the commands above read:
+```text
+{"id": "g1", "input": "Refund for order 118?", "must_contain": ["refund"], "expect_json_keys": ["answer", "source"]}
+{"id": "g2", "input": "Reset my password", "must_contain": ["reset"], "expect_json_keys": ["answer", "source"]}
+{"id": "g3", "input": "Delivery time to Pune?", "must_contain": ["days"], "expect_json_keys": ["answer", "source"]}
+{"id": "g4", "input": "Cancel subscription", "must_contain": ["cancel"], "expect_json_keys": ["answer", "source"]}
+```
 
 **Output (my run):** stub model and stub judge only, so the numbers show the mechanism, not the quality of any real LLM. pytest 9.1.1, actionlint 1.7.12.
 ```text

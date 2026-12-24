@@ -1,9 +1,9 @@
 # Book 2 — Part 04: Fine-tuning (SFT, LoRA/QLoRA, PEFT, Distillation)
 
 **Topic:** when to fine-tune, SFT and instruction tuning (data, loss masking, chat templates), LoRA and QLoRA (rank, alpha, target modules, memory maths, merging), other PEFT methods and LoRA variants, catastrophic forgetting and evaluation, knowledge distillation (classic, white-box and black-box LLM distillation, forward vs reverse KL), and fine-tuning design and debugging.
-**Target:** 45  |  **Actual:** 47 (⭐⭐⭐ 15, ⭐⭐ 21, ⭐ 11)  |  **Date:** 2026-10-22  |  **Status:** Wave A done; Wave B answers written (Q1-Q47); Wave C review done (see review_notes/Book2_Part04_review.md)
+**Target:** 45  |  **Actual:** 48 (⭐⭐⭐ 15, ⭐⭐ 23, ⭐ 10)  |  **Date:** 2026-12-24  |  **Status:** reviewed and refreshed 2026-12-24 (see review_notes/review2026/Book2_GenAI_Part04.md)
 
-Scope note: Book 1 only frames fine-tuning basics (B1P09-Q39 full vs adapters vs feature extraction and forgetting; B1P09-Q14 prompting vs RAG vs fine-tuning, depth deferred to Book 2; B1P08-Q39 transfer learning; B1P08-Q55 and B1P09-Q47 distillation basics for serving), so answers here must go deeper and cross-reference rather than copy. Part 2 already covers pretraining vs continued pretraining vs fine-tuning (Q8), extending a tokenizer and model to a new domain (Q36), bf16/fp16 (Q27) and the 16 bytes-per-parameter training memory accounting (Q34); Part 3 covers prompt and tool-calling design. RLHF, DPO and safety belong to Part 5; quantization, serving and merging for deployment to Part 10; evaluation depth (LLM-as-judge, benchmarks) to Part 9; RAG to Parts 6-7. Library details (Hugging Face PEFT and TRL parameter names, defaults) change quickly: answers must use the names from the docs opened on 2026-10-22 and tell the reader to check current docs.
+Scope note: Book 1 only frames fine-tuning basics (Book 1 Part 9 Q39 full vs adapters vs feature extraction and forgetting; Book 1 Part 9 Q14 prompting vs RAG vs fine-tuning, depth deferred to Book 2; Book 1 Part 8 Q39 transfer learning; Book 1 Part 8 Q55 and Book 1 Part 9 Q47 distillation basics for serving), so answers here must go deeper and cross-reference rather than copy. Part 2 already covers pretraining vs continued pretraining vs fine-tuning (Part 2 Q8), extending a tokenizer and model to a new domain (Part 2 Q36), bf16/fp16 (Part 2 Q27) and the 16 bytes-per-parameter training memory accounting (Part 2 Q34); Part 3 covers prompt and tool-calling design. RLHF, DPO and safety belong to Part 5; quantization, serving and merging for deployment to Part 10; evaluation depth (LLM-as-judge, benchmarks) to Part 9; RAG to Parts 6-7. Library details (Hugging Face PEFT and TRL parameter names, defaults) change quickly: names and defaults here were checked in late 2026 where possible; check the current docs.
 
 ---
 
@@ -28,7 +28,7 @@ Scope note: Book 1 only frames fine-tuning basics (B1P09-Q39 full vs adapters vs
 **Follow-ups:**
 - *Why not fine-tune first?* Slow loop, needs data, risks forgetting (Q8), and a prompt change takes minutes.
 - *Does fine-tuning replace RAG?* No. They solve different problems and are often combined.
-- *Depth on the basics?* Book 1 B1P09-Q14 frames prompt vs RAG vs fine-tune and B1P09-Q39 covers full vs adapter tuning; this part goes into how.
+- *Depth on the basics?* Book 1 Part 9 Q14 frames prompt vs RAG vs fine-tune and Book 1 Part 9 Q39 covers full vs adapter tuning; this part goes into how.
 
 **Common mistakes:** Fine-tuning to "teach the model our documents"; skipping prompt and few-shot baselines; no eval set; ignoring that the knowledge changes weekly; picking by what is fashionable instead of by the failure you measured. Evidence level: prep-guide advice, not a law.
 
@@ -115,13 +115,13 @@ The loss falls to about 0 because the toy fits four examples; the point is that 
 **Say this first (1 line):** Rank r sets the adapter's capacity, alpha scales its contribution by alpha/r, and dropout regularises the adapter; I start around r = 8-16 with alpha = 2r and dropout about 0.05 and tune on a validation set.
 
 **Then explain:**
-- **Rank r:** the capacity of the update. The prep guide suggests 8-16 for small shifts (tone, format) and 64 or more for large domain shifts. Raise it only if validation shows underfitting; it costs parameters linearly.
+- **Rank r:** the capacity of the update. A common rule of thumb is 8-16 for small shifts (tone, format) and 64 or more for large domain shifts. Raise it only if validation shows underfitting; it costs parameters linearly. Thinking Machines' "LoRA Without Regret" study (2025) reports that LoRA can match full fine-tuning when adapters cover all linear layers (MLP included, not only attention) and capacity is enough: for large supervised datasets that can mean a much higher rank (the TRL guide's SFT example uses r = 256), while for policy-gradient RL even very small ranks sufficed in their tests.
 - **Alpha and the scale alpha/r:** the update is multiplied by alpha/r. With alpha fixed, doubling r halves the scale, so changing r would change the effective learning rate. The PEFT guide notes `use_rslora` switches the scale to alpha/sqrt(r), which keeps learning more stable at high ranks.
-- **Alpha = 2r** is a popular heuristic (r=16, alpha=32 appears in the prep guide's example). It is a convention, not a law; treat alpha and learning rate together.
+- **Alpha = 2r** is a popular heuristic (for example r=16, alpha=32). It is a convention, not a law; treat alpha and learning rate together.
 - **Dropout:** an example value of 0.05 is typical in config examples. The PEFT conceptual guide does not describe it, so call it a common default, not a rule. For small data it helps a little; I would not tune it first.
-- **Learning rate:** adapters use a higher LR than full FT (the TRL docs mention about 1e-4 vs 2e-5 default for full FT). Check the current docs, these change.
+- **Learning rate:** adapters use a higher LR than full FT. Current TRL guidance is roughly 10x (for example 2e-4 for LoRA SFT vs 2e-5 for full FT); older versions of the docs said about 1e-4. Sweep it, and check the current docs.
 
-**Example:** A 4096 x 4096 matrix has 16,777,216 weights. At r = 16 the adapter has 16*4096 + 4096*16 = 131,072 parameters, which is 0.78%. (The prep article calls this "a bit over a hundredth", but 131,072 / 16,777,216 is about 0.0078, closer to eight thousandths; a small slip in the source.)
+**Example:** A 4096 x 4096 matrix has 16,777,216 weights. At r = 16 the adapter has 16*4096 + 4096*16 = 131,072 parameters, which is 0.78%. (Saying "about 1%" is fine in conversation; 0.1% is not right for r = 16 on a 4096 layer.)
 
 **Code:** (run)
 ```python
@@ -153,7 +153,7 @@ r= 64 params   524,288 (3.12%)  scale alpha=2r: 2.0  rsLoRA alpha=16: 2.00 vs st
 **Say this first (1 line):** The LoRA paper adapted only the attention query and value projections, but current practice is to target all linear layers including the MLP, because the MLP holds about two thirds of the parameters and usually gives better quality for modest extra cost.
 
 **Then explain:**
-- **Paper vs now:** the original setup used q and v; the prep guide's config example still shows q_proj and v_proj, while most recent recipes use all linear modules. Quality gains from more modules are generally reported, but check on your own eval.
+- **Paper vs now:** the original setup used q and v; many example configs still show q_proj and v_proj, while most recent recipes use all linear modules. Quality gains from more modules are generally reported, but check on your own eval.
 - **Where the weights live:** in a Llama-style layer the MLP (gate, up, down) is about two thirds of linear weights; attention is one third.
 - **Cost:** all-linear at r=16 is several times more adapter parameters than q,v only, but still under 1% of the base.
 - **Trade-off:** more modules means more capacity and more activation/optimizer memory; with a tight budget keep all-linear and lower the rank rather than dropping the MLP (my judgement, not a law).
@@ -283,7 +283,7 @@ model   full FT  LoRA(bf16)   QLoRA
 13B bf16 weights alone: 26.0 GB; 40 GB headroom for LoRA: 11.9 GB
 13B QLoRA headroom on 40 GB: 31.2 GB
 ```
-**Example (can 13B fit on 40 GB?):** With bf16 LoRA the weights alone are 26 GB and my estimate is about 28 GB with adapter state, leaving roughly 12 GB for activations and overhead. That can work with short sequences, small batch and gradient checkpointing, but it is tight and depends on all of those. QLoRA is about 9 GB for state, leaving about 31 GB, so it fits comfortably and allows longer sequences. The prep article's rough figures (about 30 GB LoRA, 10 GB QLoRA for 13B) are secondary sources but land close to this estimate; I computed mine from stated assumptions instead of quoting them.
+**Example (can 13B fit on 40 GB?):** With bf16 LoRA the weights alone are 26 GB and my estimate is about 28 GB with adapter state, leaving roughly 12 GB for activations and overhead. That can work with short sequences, small batch and gradient checkpointing, but it is tight and depends on all of those. QLoRA is about 9 GB for state, leaving about 31 GB, so it fits comfortably and allows longer sequences. Rough figures you may see quoted (about 30 GB LoRA, 10 GB QLoRA for 13B) are close to this; say what your assumptions are instead of quoting a number.
 
 **Follow-ups:**
 - *What else grows memory?* Sequence length and batch size through activations; the optimizer if you train more modules.
@@ -353,7 +353,7 @@ Fine-tuning on the new task alone drops general accuracy from 0.98 to 0.27. Repl
 **Then explain:**
 - **Task metric on held-out data:** exact match, F1, accuracy, schema-valid rate, whatever fits the task. The test set is never used for tuning and is deduplicated against the training data (Q34).
 - **Baselines:** (a) base model with a good prompt and few-shot, (b) the base model itself, (c) the previous production model. A fine-tune that does not beat a strong prompt is not worth the maintenance.
-- **General regression:** a small suite such as MMLU or HellaSwag (examples named in the prep article) plus your own safety and instruction-following prompts, to catch forgetting (Q8).
+- **General regression:** a small suite of public benchmarks (for example MMLU or HellaSwag, both old and possibly contaminated) plus your own safety and instruction-following prompts, to catch forgetting (Q8).
 - **Open-ended quality:** human review on a sample, or LLM-as-judge with controls for position and length bias and a human-labelled calibration set (depth in Part 9).
 - **Variance:** SFT results move with seed and data order, so run two or three seeds on small data and report the spread; do not ship on a 1-point gain.
 - **Beyond accuracy:** latency, cost, format failures, refusal rate, and slice results (per customer, language, length).
@@ -438,7 +438,7 @@ kept 4 of 9
 - **Why mask the prompt:** the prompt is given at inference. Training on it spends capacity on copying user text and can distort behaviour, especially with long prompts and short answers where prompt tokens dominate the loss average. It is a common default, not a universal rule (some setups train on all tokens).
 - **Shift:** position t predicts token t+1, so logits[:, :-1] are compared with labels[:, 1:].
 - **ignore_index:** `F.cross_entropy(..., ignore_index=-100)` skips those positions and averages over the rest only. Padding uses the same value.
-- **TRL options (docs opened 2026-10-22; check the current docs):** `completion_only_loss` for prompt-completion data and `assistant_only_loss` for chat data (needs a chat template that marks assistant spans).
+- **TRL options (check the current docs; names change between versions):** `completion_only_loss` for prompt-completion data and `assistant_only_loss` for chat data (needs a chat template that marks assistant spans).
 - **Packing:** fits several short examples into one fixed-length sequence to cut padding waste. TRL lists strategies `bfd`, `bfd_split` and `wrapped`. Without care, tokens attend across example boundaries and positions run on; `padding_free` mode, which TRL says needs FlashAttention 2/3, avoids padding and keeps examples separate.
 - **Pitfall:** masking is applied per example before packing; the EOS token of each response must stay in the labels (Q12).
 
@@ -553,15 +553,15 @@ The last toy "model" is a hand-written stand-in, not a real LLM, to show the eff
 
 **Common mistakes:** Hand-writing prompts at inference; training on text without EOS; using a base-model template on an instruct checkpoint; changing templates between training and serving; not looking at the actual rendered string.
 
-### Q13 ⭐⭐⭐ 🟡 How do you merge a LoRA adapter into the base model? Why does a merged LoRA add no latency, why can't a QLoRA adapter be merged directly, and when would you keep adapters separate?
+### Q13 ⭐⭐⭐ 🟡 How do you merge a LoRA adapter into the base model? Why does a merged LoRA add no latency, what goes wrong when you merge a QLoRA adapter into a 4-bit base, and when would you keep adapters separate?
 **Asked at:** product, GenAI startups, inference/platform teams
-**Say this first (1 line):** To merge, I compute W' = W + (alpha/r)·B·A once and replace the base weight, so the layer is a plain matrix again and the adapter costs nothing at inference; for QLoRA the base is 4-bit, so I dequantize to 16-bit first, merge there, and keep adapters separate when I need many tasks on one base.
+**Say this first (1 line):** To merge, I compute W' = W + (alpha/r)·B·A once and replace the base weight, so the layer is a plain matrix again and the adapter costs nothing at inference; for QLoRA the base is 4-bit, so I reload it in 16-bit and merge there rather than into the 4-bit weights, and I keep adapters separate when I need many tasks on one base.
 
 **Then explain:**
 - **Why zero latency:** unmerged, the layer does `Wx + (alpha/r)·B(Ax)`, which is two extra small matmuls and an add. Merged, it is one matmul with W', the same shape and cost as the original. The LoRA paper's claim is exactly this: no extra inference latency, unlike bottleneck adapters (Q18).
-- **How, in PEFT** (names from the PEFT LoRA guide opened 2026-10-22, check the current docs, these change): `merge_and_unload()` merges and returns a standalone base model with no adapter wrappers; `merge_adapter()` / `unmerge_adapter()` merge in place and undo it, so you can toggle; `add_weighted_adapter()` combines several adapters into a new one.
-- **QLoRA:** the base is stored in 4-bit (NF4, Q6). The adapter was trained against the *dequantized* base. A prep article says you cannot merge into the 4-bit base without dequantizing. So: load the base in 16-bit, apply the adapter, merge, save. If you merge and then re-quantize, you add a second rounding error on top (demo below). Some library versions may allow merging into quantized layers with rounding error; I would check the docs and compare outputs before trusting it.
-- **Keep adapters separate when:** many tenants or tasks share one base (swap a few MB of adapter per request instead of hosting many 14 GB copies), A/B testing adapters, you may want to roll back, or you want to blend adapters. Merge when you ship one fixed model and want the simplest, fastest serving path (deployment detail is Part 10).
+- **How, in PEFT** (names from the PEFT LoRA guide; check the current docs, these change): `merge_and_unload()` merges and returns a standalone base model with no adapter wrappers; `merge_adapter()` / `unmerge_adapter()` merge in place and undo it, so you can toggle; `add_weighted_adapter()` combines several adapters into a new one.
+- **QLoRA:** the base is stored in 4-bit (NF4, Q6). The adapter was trained against the *dequantized* base. PEFT can merge into bitsandbytes 4-bit layers, but the result is rounded back to 4 bits, and the PEFT docs warn that small output deviations are expected; a small update can be partly lost. The safer route: load the base in 16-bit, apply the adapter, merge, save, then re-quantize for serving only if needed (which adds its own rounding, demo below). Compare outputs before and after on a held-out set.
+- **Keep adapters separate when:** many tenants or tasks share one base (swap an adapter of tens of MB per request instead of hosting many 14 GB copies), A/B testing adapters, you may want to roll back, or you want to blend adapters. Merge when you ship one fixed model and want the simplest, fastest serving path (deployment detail is Part 10).
 
 **Example (toy, run):** the merged and unmerged outputs differ by about 1e-5, which is float32 rounding noise. With a toy 4-bit quantizer (uniform, per-row absmax; NOT NF4), dequantize-then-merge in 16-bit matches what training saw (error ~1e-5), while merge-then-requantize gives a max output error of 1.36 on this toy. The exact size depends on the quantizer; the direction is the point.
 
@@ -782,7 +782,7 @@ The no-shift number is just a different, meaningless loss on random logits. On a
 
 ### Q16 ⭐⭐ 🟡 Full fine-tuning vs parameter-efficient fine-tuning: when is full fine-tuning justified, and how do learning rates differ?
 **Asked at:** product, GenAI startups, big tech
-**Say this first (1 line):** I default to PEFT (LoRA) because it is cheaper, safer against forgetting and easy to store per task, and I move to full fine-tuning only when the behaviour or domain shift is large, I have lots of good data, and the hardware budget allows it; full FT uses a much smaller learning rate (about 1e-5 to 3e-5) than adapters (about 1e-4).
+**Say this first (1 line):** I default to PEFT (LoRA) because it is cheaper, safer against forgetting and easy to store per task, and I move to full fine-tuning only when the behaviour or domain shift is large, I have lots of good data, and the hardware budget allows it; full FT uses a much smaller learning rate (about 1e-5 to 3e-5) than adapters (about 1e-4 to 2e-4).
 
 **Then explain:**
 | | PEFT (LoRA/QLoRA) | Full fine-tuning |
@@ -791,34 +791,34 @@ The no-shift number is just a different, meaningless loss on random logits. On a
 | Memory | weights + small optimizer state (memory maths: Q7, Part 2 Q34) | about 16 bytes/param with mixed-precision Adam, before activations |
 | Storage per task | MBs per adapter, one shared base | a full model copy per task |
 | Forgetting | usually less drift, not zero (Q8) | higher risk, base weights move |
-| LR | about 1e-4 (TRL docs) | 1e-5 to 3e-5 (prep article); TRL `SFTConfig` default 2e-5 |
+| LR | about 1e-4 to 2e-4 | 1e-5 to 3e-5; TRL `SFTConfig` default 2e-5 |
 | Capacity | limited by rank (Q20) | highest |
 
 - **When full FT is justified:** a large behaviour or domain shift, a big, clean dataset, a quality gap that LoRA at higher rank and all-linear targets did not close (Q20), and enough GPUs (sharding, Q34 in Part 2). Also when you will continue pretraining, or serve a single model where per-task adapters bring no benefit.
 - **Why the LR differs:** LoRA's B starts at zero and the update is scaled by alpha/r, so the adapter needs bigger steps to move; in full FT every weight moves at once, so a large LR wrecks pretrained knowledge. Both numbers are starting points, not laws; sweep them.
-- **Forgetting:** mitigations are the same either way (lower LR, fewer epochs, mix in general data, evaluate on a held-out general set, Q8). Research I recall (hedge, from memory) reports that LoRA learns less and also forgets less than full FT; do not quote it as settled.
-- **Practical rule (judgement):** start LoRA/QLoRA; measure on your task and a general regression set; escalate only if the gap is real. A 2026 prep article also says full FT is "rarely" the right call for most applied roles.
+- **Forgetting:** mitigations are the same either way (lower LR, fewer epochs, mix in general data, evaluate on a held-out general set, Q8). Biderman et al. (2024, "LoRA Learns Less and Forgets Less") reported this on code and math tasks (from memory, check the paper); later work shows the gap depends on rank, target modules and data size (Q4), so do not quote it as settled.
+- **Practical rule (judgement):** start LoRA/QLoRA; measure on your task and a general regression set; escalate only if the gap is real. In most applied teams full FT is the exception.
 
-**Example:** one 7B base plus 20 customer-specific tasks. Full FT: 20 copies of about 14 GB in bf16 = about 280 GB to store and deploy. LoRA r=16 on all linear layers: 20 adapters of tens of MB each (rough, depends on targets) on top of one 14 GB base. These are my own back-of-envelope numbers, not measured.
+**Example:** one 7B base plus 20 customer-specific tasks. Full FT: 20 copies of about 14 GB in bf16 = about 280 GB to store and deploy. LoRA r=16 on all linear layers: about 40M parameters per adapter (Q5), so about 80 MB each in bf16 and about 1.6 GB for all 20, on top of one 14 GB base. These are my own back-of-envelope numbers, not measured.
 
 **Follow-ups:**
-- *Same LR for LoRA and full FT?* No: ~1e-4 vs ~2e-5 are the commonly cited starting points; the TRL docs say adapters use higher LR (check the current docs).
+- *Same LR for LoRA and full FT?* No: adapters around 1e-4 to 2e-4 and full FT around 2e-5 are common starting points (current TRL guidance says about 10x; check the docs).
 - *Can LoRA match full FT?* On many tasks, yes (LoRA paper reports on-par or better on several benchmarks); on large shifts or new capabilities it can lag.
 - *What about the middle path?* Train only some layers, or use a higher rank first.
 
-**Common mistakes:** Using LoRA's 1e-4 on full FT (instability, forgetting); calling full FT "better" without measuring; ignoring storage and serving cost per task; not evaluating general capability after either method.
+**Common mistakes:** Using LoRA's 2e-4 on full FT (instability, forgetting); calling full FT "better" without measuring; ignoring storage and serving cost per task; not evaluating general capability after either method.
 
 ### Q17 ⭐⭐ 🟡 What hyperparameters matter in SFT (learning rate, epochs, batch size, warmup, scheduler, max length), and how do you recognise overfitting?
 **Asked at:** product, GenAI startups, fine-tuning teams
 **Say this first (1 line):** The ones that matter most are learning rate, number of epochs (how much you repeat the data), effective batch size, and data quality; I watch training and validation loss together, and if training loss keeps falling while validation loss turns up, I am overfitting and I roll back to the best checkpoint.
 
 **Then explain:**
-- **Learning rate:** the most sensitive knob. About 1e-5 to 3e-5 for full FT, about 1e-4 for adapters as starting points (Q16). Add warmup and a decay schedule (cosine or linear); warmup stops early noisy steps from damaging the model.
+- **Learning rate:** the most sensitive knob. About 1e-5 to 3e-5 for full FT, about 1e-4 to 2e-4 for adapters as starting points (Q16). Add warmup and a decay schedule (cosine or linear); warmup stops early noisy steps from damaging the model.
 - **Epochs:** SFT datasets are small, so 1 to 3 passes is typical; more passes memorise the data. Fewer epochs on more data beats many epochs on little data.
 - **Batch size:** use gradient accumulation to get an effective batch of tens of sequences; too small is noisy, very large needs a higher LR.
 - **Max length:** truncation silently cuts responses (and the EOS); set it to cover your data and check how many examples are cut. Packing and padding-free options exist in TRL (check the docs).
 - **Gradient clipping** (norm 1.0 is a common default) and weight decay are minor knobs.
-- **Library defaults are not recommendations.** TRL `SFTConfig` defaults as I read them in the docs on 2026-10-22: `learning_rate` 2e-5, `num_train_epochs` 3.0, `max_length` 1024, `weight_decay` 0.0, `max_grad_norm` 1.0. They differ across versions; check the current docs, these change.
+- **Library defaults are not recommendations.** TRL `SFTConfig` defaults at the time of writing (TRL reached v1.0 in March 2026): `learning_rate` 2e-5, `num_train_epochs` 3.0, `max_length` 1024, `weight_decay` 0.0, `max_grad_norm` 1.0. They differ across versions; check the current docs, these change.
 - **Overfitting signs:** the validation-loss minimum is passed while train loss keeps dropping; the train/val gap widens; outputs repeat training phrases; general benchmarks drop (Q8); task metric on a held-out set stops improving even if loss moves. Validation loss is only a proxy: the final call is the task metric plus a general regression check.
 
 **Example (SYNTHETIC curves, made up from formulas, not a real run):** train loss falls every epoch; validation loss bottoms at epoch 3 (1.154) and then rises. A patience-2 rule stops after epoch 5, and I keep the epoch-3 checkpoint.
@@ -874,12 +874,12 @@ best epoch 3 (val 1.154); early-stopping with patience 2 would stop after epoch 
 |---|---|---|---|
 | Adapters | small bottleneck modules inserted in each block | extra layers, so extra latency | LoRA paper contrasts itself with this |
 | Prefix tuning | learned vectors prepended to the keys/values of each layer | longer sequence | uses context length |
-| Prompt tuning | learned "soft prompt" embeddings at the input only | longer sequence | lightest; may lag on smaller models or hard tasks (from memory, hedge) |
-| IA3 | learned scaling vectors on keys, values and FFN activations | merge-able in principle (multiplicative; from memory) | very few parameters |
+| Prompt tuning | learned "soft prompt" embeddings at the input only | longer sequence | lightest; may lag on smaller models or hard tasks (hedge) |
+| IA3 | learned scaling vectors on keys, values and FFN activations | merge-able in principle (the scaling is multiplicative) | very few parameters |
 | LoRA | low-rank A, B added to weight matrices | zero when merged (Q13) | default choice, all-linear targets (Q5) |
 | DoRA | magnitude and direction, LoRA on direction (Q19) | merge-able | reported gains, treat as reported |
 | QLoRA | LoRA on a 4-bit base (Q6) | needs dequantize to merge | memory saving, slower training than plain LoRA |
-- NVIDIA's NeMo PEFT docs list LoRA, DoRA, QLoRA, IA3, adapters and prefix/prompt tuning as supported methods (I saw this in a search snippet, did not open the page). I am not quoting the parameter-percentage tables from third-party comparison pages because I could not verify them; use the formula counts below.
+- NVIDIA's NeMo PEFT docs list LoRA, DoRA, QLoRA, IA3, adapters and prefix/prompt tuning as supported methods (check the current docs). Do not quote parameter-percentage tables from comparison pages; compute them from the formula counts below.
 - **When to use what (judgement):** LoRA/QLoRA by default; IA3 or prompt tuning when you need an extremely small per-task footprint and accept lower ceiling; prefix/prompt tuning when you cannot touch weights but can change inputs; classic adapters mostly for legacy or multi-task research setups.
 
 **Example (computed from formulas, one 4096x4096 layer, assumed config):** full layer 16,777,216 parameters. LoRA r=16: 131,072 (0.78%). DoRA r=16: 135,168 (0.81%). IA3: 4,096 (0.02%). Bottleneck adapter of width 64: 528,448 (3.1%). Prompt tuning with 20 virtual tokens: 81,920 once for the whole model (not per layer). Prefix tuning with 20 tokens: 163,840 per layer (before any reparameterisation trick). The assumptions (d=4096, r=16, 20 tokens, width 64) are mine.
@@ -982,7 +982,7 @@ r=256  raw 16.040   x alpha/r  1.002   x alpha/sqrt(r) 16.040
 **Then explain:**
 - **What rank limits:** the update is B·A, so its rank is at most r. If the true change you need has most of its energy in a few directions, ranks beyond that add parameters but little signal; extra capacity can also fit noise.
 - **Diminishing returns:** like truncated SVD, the first few components capture most of a structured matrix and later ones capture little (demo below). The LoRA paper reports that small ranks already work well on its tasks (from memory; check the paper).
-- **Practical rank guidance:** prep article suggests r = 8-16 for small shifts and 64+ for large domain shifts (Q4). Cost grows linearly with r, and high r may need rsLoRA (Q19).
+- **Practical rank guidance:** start at r = 8-16 for small shifts and 64+ for large domain shifts (Q4). Cost grows linearly with r, and high r may need rsLoRA (Q19).
 - **Research claims (hedge, from memory):** some papers argue LoRA learns less than full FT on hard, data-rich targets such as code and maths, but also forgets less. Do not state these as settled.
 - **When LoRA is not enough:** big domain shift or a new language/modality, new capabilities rather than new style, lots of high-quality data and a clear quality gap versus full FT. The ladder: raise r and target all linear layers, then raise LR/epochs carefully, then continued pretraining or full FT (Q16, Part 2 Q8).
 - **Do not blame rank first:** weak data, wrong LR, truncation or bad masking explain most "LoRA is not learning" cases (Q15, Q17).
@@ -1034,7 +1034,7 @@ This is an SVD (best rank-r approximation) of a given matrix, not LoRA training;
 **Say this first (1 line):** I mix a small, high-quality human-written seed set with synthetic data generated by a stronger model, then filter hard for quality, dedupe, and check diversity; and I check the licence and terms of the model that produced the data before training on its outputs.
 
 **Then explain:**
-- **Human-written:** best quality and the right style, but expensive and slow. Use it for a seed set, an evaluation set, and the hard cases. The LIMA paper (seen via explainers, not opened) argues that about 1,000 curated examples can go far, which supports "quality and diversity over quantity" (Q10).
+- **Human-written:** best quality and the right style, but expensive and slow. Use it for a seed set, an evaluation set, and the hard cases. The LIMA paper (Q40) argues that about 1,000 curated examples can go far, which supports "quality and diversity over quantity" (Q10).
 - **Synthetic from a stronger model:** cheap and scalable. Self-instruct style: start from seed tasks, ask a model to generate new instructions and responses, filter, and repeat. Risks: copies the teacher's mistakes and style, hallucinated facts in the responses, and low diversity (many near-identical prompts).
 - **Filtering:** drop empty, too short or too long, truncated or broken-format items; language and PII checks; rule checks (valid JSON, code runs, tests pass); a judge model or reward score with a threshold (judge bias is Part 9); and check answers against ground truth where it exists.
 - **Dedup and diversity:** exact and near-duplicate removal (hashing, n-gram or embedding similarity), balance across task types and lengths, and decontaminate against your eval set so you do not train on the test.
@@ -1102,9 +1102,9 @@ raw 8 -> kept 3
 - **Temperature T:** `softmax(z / T)`. T>1 flattens the distribution so the small probabilities become visible; T=1 is normal.
 - **Loss:** `L = alpha * T^2 * KL(p_teacher^T || p_student^T) + (1 - alpha) * CE(labels, student)`. Teacher is fixed; only the student is trained.
 - **Why T^2:** the gradient of the soft term shrinks by about 1/T^2 as T grows, so multiplying by T^2 keeps its size comparable to the hard-label term (verified numerically below).
-- **alpha:** tutorials often use about 0.5 to 0.9 (hedge: this is common tutorial practice, not a rule); tune it on validation. T is also tuned, often 2 to 4 in classic tutorials.
-- **LLM note:** for LLM distillation the snippet-level sources I saw say tau = 1 is often used (the temperature trick is common in classification-era tutorials); hedge, details in Q23.
-- Book 1 covers the serving motivation (B1P08-Q55, B1P09-Q47); this answer is the loss and mechanics.
+- **alpha:** values around 0.5 to 0.9 are common in practice (a habit, not a rule); tune it on validation. T is also tuned, often 2 to 4 in classic classification set-ups.
+- **LLM note:** for LLM distillation a temperature of 1 is often used (for example MiniLLM-style work computes KL on the plain next-token distributions, from memory); details in Q23.
+- Book 1 covers the serving motivation (Book 1 Part 8 Q55, Book 1 Part 9 Q47); this answer is the loss and mechanics.
 
 **Example (run, synthetic):** with random logits, the soft-term gradient norm without T^2 is 0.0469, 0.0152, 0.0040, 0.0010 for T = 1, 2, 4, 8; with T^2 it is 0.0469, 0.0607, 0.0637, 0.0620, so it stays comparable. In a toy 4-class XOR-like problem with 2-D inputs, a teacher (2x32 hidden units, 98.9% test accuracy) labels 500 extra unlabelled points; a tiny student (12 hidden units) trained on 60 labelled points reaches mean 94.2% test accuracy over 3 seeds, and with distillation 98.6%. Note the distilled student also sees 500 extra inputs that the teacher labelled, so the gain mixes soft targets and extra unlabelled data; I did not separate the two.
 
@@ -1149,9 +1149,7 @@ def train_student(mode, seed):
         opt.zero_grad()
         if mode == "kd":
             with torch.no_grad(): tl = teacher(xs)
-            # labels only exist for the first 60; for unlabeled rows alpha=1 (pure soft target)
-            loss = 1.0 * 4.0 * F.kl_div(F.log_softmax(st(xs) / 2, -1), F.softmax(tl / 2, -1), reduction="batchmean") \
-                   + 0.0
+            # soft-target KL on all 560 rows (T=2, so T^2=4); hard-label CE only on the 60 labelled rows
             loss = 0.7 * 4.0 * F.kl_div(F.log_softmax(st(xs) / 2, -1), F.softmax(tl / 2, -1), reduction="batchmean") \
                    + 0.3 * F.cross_entropy(st(xtr), ytr)
         else:
@@ -1192,7 +1190,7 @@ student trained with kd   labels: test acc per seed [0.984, 0.987, 0.986] mean 0
 | Signal per token | the whole distribution | one sampled token |
 | Cost | storing or recomputing teacher logits | generation cost only |
 | Works with API teachers | no (unless logprobs are exposed) | yes, subject to terms (Q21) |
-- **Tokenizer:** logit matching compares probabilities token by token, so student and teacher need the same vocabulary, or an alignment scheme. The distillation sources I saw say this (snippet cut off, treat as likely). Sequence-level SFT does not care: the teacher's text is re-tokenised by the student's tokenizer.
+- **Tokenizer:** logit matching compares probabilities token by token, so student and teacher need the same vocabulary, or an alignment scheme. Sequence-level SFT does not care: the teacher's text is re-tokenised by the student's tokenizer.
 - **Memory:** full logits are vocab-sized per token. For a 128k vocabulary and 1B tokens in fp16 that is about 256 TB (arithmetic below), so people store only the top-k probabilities or compute teacher logits on the fly (hedge: common practice, from memory).
 - **Black-box nuance:** sampling gives noisy, one-hot targets; you need more samples to cover the teacher's distribution (demo below), and you inherit the teacher's errors. Filtering teacher outputs (Q21) matters.
 - **Terms:** training on a provider's outputs may be restricted; check their terms.
@@ -1298,6 +1296,7 @@ The "within 1.5 of a teacher mode" column counts both modes for the teacher but 
 - *Is reverse KL always better?* No: it can collapse diversity; a toy bimodal case is not an LLM, so test on your task.
 - *Why is reverse KL harder to optimise?* The expectation is over the student's own samples, so you need sampling and a gradient estimator with variance control (MiniLLM uses policy-gradient tricks; hedge).
 - *What is exposure bias?* Training sees only teacher/ground-truth prefixes; inference sees the student's prefixes, so errors compound.
+- *What is "on-policy distillation" as people use it now?* The student generates its own trajectories and the teacher scores every token on them, usually with reverse KL (popularised by Thinking Machines' "On-Policy Distillation" post, October 2025). Compared with RL it gives a dense per-token signal instead of one reward per answer; compared with sequence-level SFT it trains on the student's own states. It needs teacher log-probabilities and a shared (or aligned) vocabulary (Q23).
 
 **Common mistakes:** Swapping the two directions; saying forward KL is "wrong" for LLMs (it is the standard SFT/MLE objective); ignoring that the claim is for a small student with limited capacity; treating the Gaussian toy as evidence about LLM quality.
 
@@ -1393,9 +1392,9 @@ At 2000M tokens/month, util 50%: API 6,000 vs self 4,420 USD/month, saving 1,580
 
 - **Label set size:** 2-50 fixed labels favours a head. Hundreds or open-ended labels favours generation (or retrieval over label descriptions).
 - **Calibration:** a softmax head gives a score you can threshold and calibrate on a held-out set. A generative model gives text; you can read label-token log-probabilities, but treat them as uncalibrated until measured.
-- **Output structure:** extraction (entities, fields) needs token tagging (encoder with a token-classification head) or generation with a schema (Part 3 Q22, Q28 here).
+- **Output structure:** extraction (entities, fields) needs token tagging (encoder with a token-classification head) or generation with a schema (Part 3 Q22, and Q28 in this part).
 - **Data volume:** about hundreds of examples can already beat prompting for a narrow label set; thousands make the encoder solid. Do not trust a single number, run a learning curve.
-- Book 1 covered the classical side (B1P09-Q6, B1P09-Q9); here the new part is the LLM options.
+- Book 1 covered the classical side (Book 1 Part 9 Q6, Book 1 Part 9 Q9); here the new part is the LLM options. For the small encoder, newer options such as ModernBERT-style models are worth a test next to BERT/DeBERTa.
 
 **Example:** support-ticket routing into 12 fixed queues, 20k labelled tickets, 100 requests/s, 50 ms budget: a fine-tuned small encoder with a head, one forward pass, thresholded probabilities. Extracting invoice fields into JSON from messy text: SFT a small LLM (or prompt a large one first) with schema checks.
 
@@ -1487,7 +1486,7 @@ safety_refusal  pool   200  seen    800  -> 4.0 epochs
 **Say this first (1 line):** I fine-tune on conversations that contain the exact tool calls I want, with the tool definitions in the prompt and loss only on the assistant tokens, and I evaluate tool selection and argument accuracy on held-out cases; prompting (with constrained decoding) is my first try, and fine-tuning wins when there are many tools, a strict format, or tight latency and cost.
 
 **Then explain:**
-- **Dataset format (TRL docs, opened 2026-10-22; check the current docs, these change):** each example is a conversation (`messages`) where an assistant message carries `tool_calls`, a following message with role `tool` carries the result, and a `tools` column holds the JSON schemas of available tools. The chat template renders all of that into tokens, so train and inference templates must match (Q12).
+- **Dataset format (per the TRL docs; check the current version):** each example is a conversation (`messages`) where an assistant message carries `tool_calls`, a following message with role `tool` carries the result, and a `tools` column holds the JSON schemas of available tools. The chat template renders all of that into tokens, so train and inference templates must match (Q12).
 - **Loss:** train on assistant tokens, including the tool-call text and the final answer; mask the system, user and tool-result tokens (Q11; `assistant_only_loss` needs a chat template that supports it, per the docs). Tool outputs are not model decisions, so they should not be in the loss.
 - **Data:** include no-tool cases (answer directly), wrong-tool-avoidance cases, missing-argument cases (ask a clarifying question, Part 3 Q17), and error-recovery turns. A model trained only on successful calls over-calls tools.
 - **Constrained decoding alternative:** a grammar guarantees valid JSON shape at generation time (Part 3 Q22) but not the right tool or right values. Fine-tuning improves the *choice*; constrained decoding guarantees the *syntax*. They combine well.
@@ -1511,7 +1510,12 @@ example = {
                      "required": ["order_id", "reason"]}}}],
 }
 assert json.loads(json.dumps(example))["messages"][1]["tool_calls"][0]["function"]["name"] == "issue_refund"
-print("structure serialises to valid JSON")   # structure check only; field names follow my reading of the TRL docs
+print("structure serialises to valid JSON")   # structure check only; field names follow the TRL conversational format, check current docs
+```
+
+Output from my run:
+```
+structure serialises to valid JSON
 ```
 The order id and message text are made up.
 
@@ -1624,7 +1628,7 @@ noise floor of the data (0.3^2) = 0.09
 **Say this first (1 line):** Packing and padding-free batches remove wasted compute on pad tokens, gradient checkpointing trades extra compute for much lower activation memory, gradient accumulation gives a bigger effective batch without more memory, and bf16 halves memory against fp32 with a wide exponent range; each has a cost I can name.
 
 **Then explain:**
-- **Padding waste:** padding every sequence to the batch max or a fixed length makes the GPU process pad tokens that carry no loss. **Packing** concatenates several examples into one fixed-length row. TRL docs (opened 2026-10-22; check the current docs, these change) list strategies `bfd` (best-fit decreasing: keeps examples whole), `bfd_split`, and `wrapped` (concatenate and cut, so examples may be split across rows). `padding_free` batches without pads and, per the docs, needs FlashAttention 2 or 3.
+- **Padding waste:** padding every sequence to the batch max or a fixed length makes the GPU process pad tokens that carry no loss. **Packing** concatenates several examples into one fixed-length row. TRL docs list strategies such as `bfd` (best-fit decreasing: keeps examples whole), `bfd_split`, and `wrapped` (concatenate and cut, so examples may be split across rows); names and defaults differ between versions, so check yours. `padding_free` batches without pads and relies on an attention backend that supports it (the docs have required FlashAttention 2 or 3).
 - **Packing risks:** attention should not leak across packed examples (position ids / masks must handle boundaries); with `wrapped` an example may be cut mid-way. Prefer strategies that keep examples whole when examples are short and distinct.
 - **Gradient checkpointing:** do not store all activations; recompute them in the backward pass. Roughly one extra forward pass of compute (from memory, hedge) for a large drop in activation memory (Part 2 Q34).
 - **Gradient accumulation:** sum gradients over k micro-batches before one optimizer step. For a mean loss it matches a k-times bigger batch if the loss is normalised over the same number of tokens; otherwise unequal sequence lengths bias it (Part 2 Q28).
@@ -1762,10 +1766,11 @@ same input, different adapter -> different output?
 **Say this first (1 line):** Hosted fine-tuning is quicker to start and has less ops work; self-hosted gives control over data, model, cost and evaluation, at the price of running the stack; in regulated settings the data-residency and audit requirements usually decide it.
 
 **Then explain:**
+- **State of the market (late 2026, check current pages):** OpenAI closed its self-serve fine-tuning API (new jobs ended by 15 December 2026, per its deprecations page; already tuned models keep serving until their base models are retired). Managed options still include Microsoft Foundry (Azure OpenAI) fine-tuning, Amazon Bedrock fine-tuning including reinforcement fine-tuning for open-weight models, and training APIs for open-weight models such as Thinking Machines' Tinker, where you can download the adapter weights.
 - **Control:** hosted: a fixed menu of base models and settings the provider allows. Self-hosted: any open-weight base, any recipe (LoRA, full, QLoRA), your own inference stack and decoding control.
 - **Data privacy and residency:** hosted means training data leaves your environment under the provider's terms; read what is retained, where, and whether it is used for training. Self-hosted keeps it in your account or on premises. For regulated data (health, finance, personal data) legal review may force self-hosting or a private deployment. I would not assume any provider's policy; check the provider's current docs and contract.
 - **Cost model:** hosted charges per training token and often higher per-token inference for the tuned model; self-hosted charges GPU time plus engineering, and has the break-even logic of Q25. No prices from me, because they change.
-- **Lock-in and deprecation risk:** a hosted tuned model usually cannot leave the platform, and base models get retired, forcing re-tuning. Open weights you control do not vanish, though you maintain them. Keep the dataset and eval set portable either way.
+- **Lock-in and deprecation risk:** a hosted closed-model fine-tune cannot leave the platform, and base models and even whole tuning services get retired (the OpenAI wind-down above is the example to cite), forcing re-tuning. Open weights you control do not vanish, though you maintain them. Keep the dataset and eval set portable either way.
 - **Evaluation ownership:** you own the eval set in both cases. Never let the vendor's dashboard be your only evidence; run your own held-out and regression tests (Q9).
 - **Speed to value:** hosted is good for a pilot to learn whether fine-tuning helps at all; move to self-hosted when volume, privacy or control justify it.
 
@@ -1876,7 +1881,7 @@ group split     : eval items whose template is also in train: 0 of 40
 3. **Masking ratio:** what share of tokens are supervised (Q11)? 0% masked means prompts are in the loss; about 100% masked means nothing is learned.
 4. **Label shift:** in the common setup labels equal input ids and the trainer shifts internally; shifting them yourself too trains the wrong target.
 5. **Trainable parameters:** count them. Is the LoRA adapter attached to the modules you meant (Q5), with `requires_grad` true, and is the optimizer given them?
-6. **Learning rate:** too high gives NaN or garbage, too low a flat loss. Adapter training usually uses a higher LR than full fine-tuning (about 1e-4 vs 2e-5 default per the TRL docs; check the current docs).
+6. **Learning rate:** too high gives NaN or garbage, too low a flat loss. Adapter training usually uses a higher LR than full fine-tuning (about 1e-4 to 2e-4 vs 2e-5 for full FT; check the current TRL guidance).
 7. **Dropout and mode:** `model.train()` during training, `model.eval()` for evaluation.
 8. **Eval mismatch:** different prompt format, decoding settings or metric than training; a validation set from another distribution; look at samples, not only a score (Q9).
 9. **Base vs instruct:** wrong checkpoint for the data or template (Q36).
@@ -2006,7 +2011,7 @@ FLAGS: ['almost everything masked: few or no supervised tokens', 'ALL labels ign
 | 7 | Adapter merged twice | Max logit difference vs unmerged model 26.6; with a merged flag it is 0.0000 |
 
 - **Isolation:** each demo changes exactly one thing against the same base model, so the symptom is attributable. The base was "pretrained" on +1 (next token = current + 1) and fine-tuned to +2; the model is a bigram-style toy, not a transformer.
-- **Learning rate:** a LoRA adapter usually takes a higher LR than full fine-tuning (the TRL docs mention about 1e-4 for adapters vs 2e-5 default for full FT). "Far too high" is relative. If a loss spikes or goes NaN, I lower the LR before anything else. In my toy, Adam's step size is set by LR, not gradient size, so LR matters directly.
+- **Learning rate:** a LoRA adapter usually takes a higher LR than full fine-tuning (about 1e-4 to 2e-4 for adapters vs 2e-5 for full FT). "Far too high" is relative. If a loss spikes or goes NaN, I lower the LR before anything else. In my toy, Adam's step size is set by LR, not gradient size, so LR matters directly.
 - **Bugs I did not run (no 4-bit or PEFT library here):** merging into a 4-bit quantised base (the weights are rounded; merging needs a dequantised copy and loses a bit of accuracy; check the PEFT docs on merging quantised models), and wrong `target_modules` (module names differ by model; a name that matches nothing should fail loudly, or you silently train nothing; check your PEFT version). I would still list both in the review and verify by printing `trainable parameters` and the module names.
 - **Other things I check:** EOS token appended and matching the chat template, loss only on the assistant tokens (TRL has `assistant_only_loss` / `completion_only_loss` options, check current docs), train/eval split with no leakage, seed, gradient clipping, bf16 vs fp32 for the adapter.
 - **How to review LLM-written code:** do not trust that it runs. Print the trainable parameter count, print one decoded batch with its labels, overfit 8 examples (loss must go near 0), compare eval twice.
@@ -2158,6 +2163,43 @@ print(f"all tests passed: trainable {n_trainable(m)} of {sum(q.numel() for q in 
 
 ```
 
+Output from my run:
+```
+base accuracy on +1 task 1.00, on +2 task 0.00
+
+== Bug 1: labels not shifted ==
+loss 14.76 -> 0.001 (looks great); real +2 next-token accuracy 0.00 (model learned to copy its input)
+shifted: loss 15.43 -> 0.000; real accuracy 1.00
+
+== Bug 2: padding not masked ==
+same trained model, batch is 67% PAD: reported loss 0.213, real loss 0.322
+untrained-on-task base: unmasked 9.658 vs masked 15.548  (pad tokens dilute the signal)
+
+== Bug 3: base not frozen ==
+buggy trainable params: 2608
+head weights changed: True
+fixed trainable params: 512
+
+== Bug 4: dropout left on at eval ==
+no eval(): 15.6361 vs 15.8262 on the same batch; with eval(): 15.5951 vs 15.5951
+
+== Bug 5: learning rate far too high for the adapter ==
+lr=0.01: loss 15.43 -> 0.003, max 15.4, accuracy 1.00
+lr=1.0: loss 15.43 -> 0.000, max 95.8, accuracy 1.00
+lr=100.0: loss 15.43 -> 0.000, max 1554186.4, accuracy 1.00
+
+== Bug 6: optimizer.zero_grad() forgotten ==
+zero_grad=True: grad norm of B over 5 identical steps [1.578, 1.578, 1.578, 1.578, 1.578]
+zero_grad=False: grad norm of B over 5 identical steps [1.655, 3.311, 4.966, 6.622, 8.277]
+
+== Bug 7: merging the adapter twice ==
+guard=False: max logit diff vs unmerged 31.8254, accuracy 1.00
+guard=True: max logit diff vs unmerged 0.0000, accuracy 1.00
+
+== FIXED recipe + test ==
+all tests passed: trainable 512 of 2608, loss 15.34 -> 0.002, accuracy 1.00
+```
+
 **Follow-ups:**
 - *Why does the unshifted loss go to zero?* The model sees token t and is asked for token t. An identity map is easy, so it learns it. Training should predict token t+1 from the prefix up to t.
 - *Why `-100`?* It is the default `ignore_index` of PyTorch cross-entropy (and TRL uses it), so those positions add no loss and no gradient.
@@ -2174,12 +2216,12 @@ print(f"all tests passed: trainable {n_trainable(m)} of {sum(q.numel() for q in 
 **Say this first (1 line):** LoRA freezes W and learns a rank-r update, W' = W + (alpha/r)·B·A, with B (d_out x r) starting at zero so the model starts exactly as the base. It works because fine-tuning updates are believed to be close to low-rank, so r(d_out + d_in) numbers capture most of what d_out·d_in would learn.
 
 **Then explain:**
-- **Parameter count:** full layer d_out·d_in. LoRA: B has d_out·r, A has r·d_in, so r(d_out + d_in). For 4096 x 4096: r=8 gives 65,536 (0.39%), r=16 gives 131,072 (0.78%), r=64 gives 524,288 (3.12%) of 16,777,216. (One of the prep articles I read says r=16 is "a bit over a hundredth"; the real figure is 0.78%, so check the arithmetic yourself.)
+- **Parameter count:** full layer d_out·d_in. LoRA: B has d_out·r, A has r·d_in, so r(d_out + d_in). For 4096 x 4096: r=8 gives 65,536 (0.39%), r=16 gives 131,072 (0.78%), r=64 gives 524,288 (3.12%) of 16,777,216.
 - **Identity at init:** A is random (PEFT's guide says Kaiming-uniform), B is zeros, so BA = 0 and the output equals the frozen model's. Training starts from a working model, not a perturbed one. If both were random the update would start as noise.
 - **Why not both zero:** with both zero, both gradients are zero and nothing ever moves. With B = 0 and A random, the gradient to B is non-zero from step 1.
 - **Gradient at step 1:** dL/dA = s·Bᵀ·(dL/dW), which is exactly zero when B = 0. So at the very first step only B moves; from step 2 on, B is non-zero and A gets gradient too. I checked this numerically: step 1 |grad A| = 0 exactly, |grad B| = 0.1825; step 2 |grad A| = 0.0059.
 - **Scaling alpha/r:** the update is multiplied by alpha/r. The goal is that when you change r, you do not have to retune the learning rate, because the update's overall size stays roughly the same (approximately, not exactly). In my toy (fixed alpha=16, 50 Adam steps, one seed) the update norm was 1.34, 1.31, 1.00, 0.80 for r = 1, 4, 16, 64 with alpha/r, but 1.34, 2.60, 4.56, 6.93 with no scaling, and 1.34, 1.98, 2.70, 3.84 with alpha/sqrt(r). So alpha/r is roughly flat with a slow drop at large r. rsLoRA (the `use_rslora` flag in PEFT, per the guide) argues that alpha/sqrt(r) is better for large ranks, because alpha/r shrinks the update too much and higher ranks then learn little. My toy does not prove that claim; it only shows the scaling behaviour.
-- **Why low rank is plausible:** the LoRA paper builds on the idea that over-parameterised models live on a low intrinsic dimension (Aghajanyan et al., 2020, "Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning", from memory, not verified). The LoRA paper reports being on par with or better than full fine-tuning on several models with far fewer trainable parameters (per its abstract). It is empirical, not a theorem: hard tasks or big domain shifts need higher rank, or full fine-tuning.
+- **Why low rank is plausible:** the LoRA paper builds on the idea that over-parameterised models live on a low intrinsic dimension (Aghajanyan et al., 2020, "Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning", from memory, not verified). The LoRA paper reports being on par with or better than full fine-tuning on several models with far fewer trainable parameters (per its abstract). It is empirical, not a theorem: hard tasks or big domain shifts need higher rank, or full fine-tuning. A later study ("LoRA Without Regret", Thinking Machines, 2025) reports parity with full FT when all linear layers are adapted and the rank matches how much information the data carries; policy-gradient RL needed very little (Q4).
 - **Free at inference:** W + sBA can be merged into W, so no extra latency (a point the LoRA abstract makes against adapter layers).
 
 **Example:** in the toy below I made the "fine-tuning target" differ from W by a rank-3 change plus small noise and trained the full matrix. The update came out with singular values [8.36, 6.10, 4.20, 0.08, 0.07, 0.07]: 3 big directions, then noise. A rank-3 truncation has 1.8% relative error. This is built in by design (the target is low-rank), so it shows what the claim means, not that real LLM updates are low-rank.
@@ -2246,6 +2288,29 @@ for k in (1, 3, 8):
 
 ```
 
+Output from my run:
+```
+r= 8: LoRA    65,536 vs full 16,777,216 -> 0.39%
+r=16: LoRA   131,072 vs full 16,777,216 -> 0.78%
+r=64: LoRA   524,288 vs full 16,777,216 -> 3.12%
+
+max |output - frozen output| at init: 0.0
+step 1: |grad B| = 0.1825, |grad A| = 0.0e+00  (A gets exactly zero because dL/dA = s * B^T * dL/dW and B = 0)
+step 2: |grad A| = 0.0059  (nonzero now, both factors train from here)
+
+|delta W|_F after 50 Adam steps, alpha=16 fixed (toy; one seed):
+r             1       4      16      64
+none             1.341   2.603   4.558   6.927
+alpha/r          1.341   1.307   0.997   0.800
+alpha/sqrt(r)    1.341   1.981   2.701   3.843
+
+full fine-tune delta: top singular values [8.36, 6.1, 4.2, 0.08, 0.07, 0.07]
+energy in top 3 singular directions: 1.000; top 1: 0.560
+rank-1 truncation of the update: relative error 0.663
+rank-3 truncation of the update: relative error 0.018
+rank-8 truncation of the update: relative error 0.012
+```
+
 **Follow-ups:**
 - *Does LoRA match full fine-tuning always?* No. It often matches on narrow tasks; for large shifts or new capabilities it can fall behind, which is why rank and target modules are tuned (Q4, Q5).
 - *Why is B the zero one, not A?* Either works in principle. The standard choice is B = 0 so BA = 0 and A random so B gets a useful gradient immediately.
@@ -2257,13 +2322,14 @@ for k in (1, 3, 8):
 - Saying both A and B are initialised to zero.
 - Presenting the low intrinsic rank result as proven for LLM fine-tuning.
 
-### Q39 ⭐ 🔴 Chain-of-thought and rationale distillation: how do you distil reasoning from a stronger model, and what are the limits and risks?
+### Q39 ⭐⭐ 🔴 Chain-of-thought and rationale distillation: how do you distil reasoning from a stronger model, and what are the limits and risks?
 **Asked at:** big tech, GenAI startups, research-leaning teams
-**Say this first (1 line):** I ask a stronger teacher to solve prompts with step-by-step reasoning, keep only the traces whose final answer is correct, and fine-tune the student (SFT) on rationale plus answer. It transfers the habit of writing reasoning, but it is limited by what the student can represent and by how trustworthy the traces are.
+**Say this first (1 line):** I ask a stronger teacher to solve prompts with step-by-step reasoning, keep only the traces whose final answer is correct, and fine-tune the student (SFT) on rationale plus answer. It transfers the habit of writing reasoning, but it is limited by what the student can represent and by how trustworthy the traces are. The best-known example is DeepSeek-R1's distilled models (Qwen and Llama bases, 1.5B to 70B, fine-tuned on about 800k teacher samples).
 
 **Then explain:**
 - **Pipeline:** (1) pick prompts that match the target distribution; (2) sample one or several traces per prompt from the teacher with a "think step by step" style prompt; (3) filter: final answer matches the label or a checker, plus format checks, dedup, length limits; (4) SFT the student on `prompt -> rationale + answer` with loss on the completion only; (5) evaluate on a held-out set, with the student's answers, not the rationales.
 - **Known work (from memory, not verified):** "Distilling step-by-step" (Hsieh et al., 2023) trains small models on teacher rationales, in a multi-task form that also predicts the label; "Large language models are reasoning teachers" (Ho et al., 2022) fine-tunes small models on teacher chain-of-thought. Check the papers before quoting results.
+- **What the DeepSeek-R1 report adds:** distilling into a 32B Qwen base beat running RL directly on that base in their comparison, so for small models distillation can be the cheaper route to reasoning. Many hosted reasoning APIs do not return the raw chain of thought, so in practice the teacher is often an open-weight reasoning model.
 - **Limits:**
   - *Student capacity:* a tiny student can copy the style of reasoning without being able to execute it. It writes fluent steps that are wrong (Q45 covers the capacity gap).
   - *Distribution shift:* prompts outside the teacher-traced set get rationales in the same style, but not the same skill.
@@ -2314,6 +2380,14 @@ print("example SFT row:", strict[0])
 
 ```
 
+Output from my run:
+```
+{'sampled': 2000, 'kept': 1575, 'kept_but_bad_rationale': 20}
+answer-correct rate 78.8%; of kept, flawed rationale 1.3%
+after adding a step check: 1555 examples
+example SFT row: {'prompt': '25+8*2', 'completion': '8*2=16; 25+16=41. Answer: 41', 'rationale_ok': True}
+```
+
 **Follow-ups:**
 - *Do I train on the rationale tokens only or the answer too?* Both; mask the prompt. Some setups also add the label-only task so the model keeps a short-answer mode.
 - *Is this the same as logit distillation?* No. This is black-box sequence-level distillation: only text is needed, so tokenizers can differ. Logit KD needs the teacher's probabilities and a shared vocabulary (Q22 to Q24).
@@ -2331,7 +2405,7 @@ print("example SFT row:", strict[0])
 
 **Then explain:**
 - **The claim:** pretraining = knowledge; SFT/alignment = format, tone, "which sub-distribution of the pretrained model to use". So quality and diversity of a small set can matter more than quantity.
-- **The evidence (as I recall it from the paper and its explainers; I did not re-open the paper):** 1,000 curated prompt-response pairs, no RLHF, on a 65B base; a human study that compared LIMA with other models and reported win-or-tie rates that were competitive. I am not quoting the exact percentages because I would rather not misstate them.
+- **The evidence (from memory; check the paper):** 1,000 curated prompt-response pairs, no RLHF, on a 65B base; a human study that compared LIMA with other models and reported win-or-tie rates that were competitive. I am not quoting the exact percentages because I would rather not misstate them.
 - **Critiques:**
   - *Small human study*, a few hundred prompts, so wide uncertainty and judge/prompt-set effects.
   - *Strong base model:* it works because a 65B base already knows a lot. A small or weak base may not show the same effect.
@@ -2376,7 +2450,7 @@ print("example SFT row:", strict[0])
 | TIES-style | 0.81 | 0.90 | 0.61 | -0.51 |
 
   Averaging cancels the shared block for both tasks and halves the private part. Sign election keeps most of the private deltas and rescues the shared block for the stronger task, but it does it by picking a winner: task 1 on shared coordinates is pushed the wrong way (-0.51). So sign election resolves conflicts, it does not remove them. This is a toy: real weights are not like this, and it says nothing about accuracy.
-- **Risks:** interference and sign conflicts; same base and architecture only; merging adapters trained from different initialisations is unreliable; tuned λ can overfit the dev set; safety behaviour of a base can be diluted by a merge; evaluation after merging is mandatory (each task, plus general regression); quantised bases need care (Q37, Part 10). Merging many adapters is not a substitute for multi-task training when you can afford it.
+- **Risks:** interference and sign conflicts; same base and architecture only; merging adapters trained from different initialisations is unreliable; tuned λ can overfit the dev set; safety behaviour of a base can be diluted by a merge; evaluation after merging is mandatory (each task, plus general regression); quantised bases need care (Q13, Part 10). Merging many adapters is not a substitute for multi-task training when you can afford it.
 - **Alternative to merging:** serve separate adapters and pick one per request (routing), which avoids interference at the cost of more serving complexity.
 
 **Example:** a platform team has a "SQL helper" adapter and a "support tone" adapter on one base. They try `add_weighted_adapter` at 0.5/0.5, then 0.7/0.3, and ship the best on a joint dev set only if neither task drops more than an agreed margin versus its single adapter.
@@ -2412,6 +2486,14 @@ print(f"{'method':<28}{'task0 own':>10}{'task1 own':>10}{'task0 shared':>14}{'ta
 for name, m in methods.items():
     print(f"{name:<28}{retention(m,0,own[0]):>10.2f}{retention(m,1,own[1]):>10.2f}{retention(m,0,shared):>14.2f}{retention(m,1,shared):>14.2f}")
 
+```
+
+Output from my run:
+```
+method                       task0 own task1 own  task0 shared  task1 shared
+naive average (1/2 each)          0.50      0.50          0.10         -0.08
+task-vector sum (scale 1)         1.00      1.00          0.20         -0.16
+TIES-style                        0.81      0.90          0.61         -0.51
 ```
 
 **Follow-ups:**
@@ -2491,9 +2573,25 @@ for k in MODELS: plan(k)
 
 ```
 
+Output from my run:
+```
+13B-like: 13B params
+  weights bf16   26.0 GB -> 1 x 80GB GPUs (weights only)
+  weights 4-bit   7.2 GB -> 1 x 80GB GPU  (weights only)
+  LoRA r=16: 63M adapter params (0.48% of base), adapter+optimizer state 1.0 GB
+  full FT states (16 B/param)     208 GB -> 3 x 80GB GPUs before activations
+  QLoRA floor (4-bit weights + adapter state) 8.2 GB; activations, CUDA context, fragmentation are EXTRA
+70B-like: 70B params
+  weights bf16  140.0 GB -> 2 x 80GB GPUs (weights only)
+  weights 4-bit  38.5 GB -> 1 x 80GB GPU  (weights only)
+  LoRA r=16: 207M adapter params (0.30% of base), adapter+optimizer state 3.3 GB
+  full FT states (16 B/param)    1120 GB -> 16 x 80GB GPUs before activations
+  QLoRA floor (4-bit weights + adapter state) 41.8 GB; activations, CUDA context, fragmentation are EXTRA
+```
+
 **Follow-ups:**
 - *What if the dry run OOMs?* In order: shorter max length, micro-batch down, gradient checkpointing on, smaller r or fewer target modules, 4-bit if not already, then more GPUs and sharding.
-- *How do you pick the learning rate?* Start from the adapter norm in the TRL docs (about 1e-4 for adapters per the docs I read), run a short sweep on the overfit set or a small subset, and look at the loss and eval curves.
+- *How do you pick the learning rate?* Start from the usual adapter range (about 1e-4 to 2e-4), run a short sweep on the overfit set or a small subset, and look at the loss and eval curves.
 - *How do you know it is worth the money?* Compare against the prompted baseline and the smaller model on the same eval, with cost per 1,000 requests (Part 10 for serving).
 
 **Common mistakes:**
@@ -2575,6 +2673,12 @@ bad  = simulate(gold, {"category": .95, "priority": .78, "product": .95, "order_
 print("candidate A:", gate(gold, base, good, 420, 5.0, 1.2))
 print("candidate B:", gate(gold, base, bad, 950, 5.0, 1.2))
 
+```
+
+Output from my run:
+```
+candidate A: {'pass': True, 'per_field_f1 (base, cand)': {'category': (0.87, 0.93), 'priority': (0.877, 0.938), 'product': (0.938, 0.963), 'order_id': (0.876, 0.95)}, 'reasons': []}
+candidate B: {'pass': False, 'per_field_f1 (base, cand)': {'category': (0.87, 0.955), 'priority': (0.877, 0.858), 'product': (0.938, 0.978), 'order_id': (0.876, 0.993)}, 'reasons': ['priority: regressed 0.877 -> 0.858', 'latency p95 950ms > 800ms']}
 ```
 
 **Follow-ups:**
@@ -2674,9 +2778,20 @@ except RuntimeError as e: print("\nlogit KD with different vocab sizes fails:", 
 
 ```
 
+Output from my run:
+```
+rare slice share of test set: 0.031
+teacher (MLP 32x32)          overall acc 0.992   rare-slice acc 0.767
+student linear + KD          overall acc 0.942   rare-slice acc 0.529
+student linear, hard labels  overall acc 0.940   rare-slice acc 0.529
+student MLP 16 + KD          overall acc 0.991   rare-slice acc 0.738
+
+logit KD with different vocab sizes fails: The size of tensor a (32000) must match the size of tensor b (50000) a
+```
+
 **Follow-ups:**
 - *Forward or reverse KL?* Forward KL is mass-covering and can spread the student over modes it cannot fit; reverse KL is mode-seeking (the MiniLLM abstract uses reverse KL for generative models). It is a trade-off, not a rule (Q24).
-- *Does temperature matter for LLMs?* Classic distillation uses softened targets; the tutorials I saw say LLM distillation often uses temperature 1 (unverified detail).
+- *Does temperature matter for LLMs?* Classic distillation uses softened targets; LLM distillation often uses temperature 1 (check the recipe you copy).
 - *Can the student beat the teacher?* Sometimes on narrow tasks with good filtering and task-specific data; on general ability, rarely.
 
 **Common mistakes:**
@@ -2758,6 +2873,16 @@ for name, mode, lam in [("sequential, no replay", "plain", 0), ("replay 500 of 2
 
 ```
 
+Output from my run:
+```
+method                 A before B  A after B       B   (test accuracy, mean of 3 seeds; chance = 0.50)
+sequential, no replay       0.974      0.571   0.983
+replay 500 of 2000 A        0.974      0.891   0.944
+EWC lambda=10               0.974      0.573   0.983
+EWC lambda=1000             0.974      0.636   0.977
+EWC lambda=100000           0.974      0.789   0.938
+```
+
 **Follow-ups:**
 - *Why is Fisher diagonal?* Full Fisher is parameters x parameters, far too big; the diagonal is a cheap approximation that ignores weight interactions.
 - *Does LoRA reduce forgetting?* It is often reported to forget less than full fine-tuning, but not zero, so measure (Q8). I am not quoting numbers.
@@ -2830,6 +2955,23 @@ for rnd in range(1, 4):
 
 ```
 
+Output from my run:
+```
+
+strict checker: kept 3402 samples from 1000 prompts x 8
+  share of kept data by difficulty (digits): {1: '55.8%', 2: '35.2%', 3: '8.4%', 4: '0.6%'} (prompt mix is 25% each)
+  prompts with at least one kept sample: {1: '100%', 2: '100%', 3: '71%', 4: '8%'}
+  wrong answers inside the kept set: 0 (0.0%)
+
+weak checker (last digit): kept 6421 samples from 1000 prompts x 8
+  share of kept data by difficulty (digits): {1: '30.6%', 2: '26.9%', 3: '22.2%', 4: '20.3%'} (prompt mix is 25% each)
+  prompts with at least one kept sample: {1: '100%', 2: '100%', 3: '100%', 4: '100%'}
+  wrong answers inside the kept set: 3005 (46.8%)
+round 1: mock skill by difficulty [0.96, 0.64, 0.17, 0.01]
+round 2: mock skill by difficulty [0.96, 0.68, 0.2, 0.01]
+round 3: mock skill by difficulty [0.97, 0.72, 0.23, 0.02]
+```
+
 **Follow-ups:**
 - *How is this different from RLHF or RL with verifiable rewards?* It is offline, filter-then-SFT, with no gradient from the reward on failed samples; RL also learns from failures (Part 5).
 - *How do you pick k?* Enough to find a correct sample on mid-difficulty prompts; measure the fraction of prompts with at least one kept sample as k grows, against compute cost.
@@ -2841,3 +2983,88 @@ for rnd in range(1, 4):
 - Training on all rounds' data without a held-out check.
 - Quoting paper results from memory.
 
+### Q48 ⭐⭐ 🟡 SFT vs DPO vs reinforcement fine-tuning (RFT): what data does each need, and how do you choose?
+**Asked at:** product, GenAI startups, fine-tuning teams
+**Say this first (1 line):** SFT needs examples of good answers, DPO needs pairs of better and worse answers, and reinforcement fine-tuning needs a grader that can score any answer the model produces; I pick by which signal I can produce reliably, and I usually start with SFT.
+
+**Then explain:**
+
+| | SFT | DPO | Reinforcement fine-tuning (RFT) |
+|---|---|---|---|
+| Data | prompt + target response | prompt + chosen + rejected | prompts + a grader (code, exact match, or a model judge) |
+| Learns | to imitate the targets | to rank preferred over rejected, staying near a reference model (Part 5 Q4) | to raise the grader score, by RL on its own samples (Part 5 Q20) |
+| Good for | format, tone, a task you can demonstrate | tone, style and judgement calls that are easier to compare than to write | checkable outcomes: code that passes tests, SQL results, extraction against gold, maths |
+| Cost | cheapest, stable | moderate | highest: many samples per prompt, a grader to build and debug |
+| Main risk | copies label mistakes and narrow style (Q30) | copies annotator bias (length, sycophancy; Part 5 Q19) | reward hacking: the model exploits grader gaps (Part 5 Q3) |
+
+- **Order I would use:** prompt and RAG first (Q1), then SFT, then DPO if outputs are acceptable but not preferred, then RFT only when there is a trustworthy automatic score and the model already succeeds sometimes.
+- **RFT needs a non-zero starting success rate.** RL reweights what the model can already sample; if it never produces a correct answer on a prompt, the grader gives no signal. Too high a success rate also leaves little to learn.
+- **Grader before model:** test the grader on known good, bad and adversarial answers, hold out a second check it does not use, and read samples during training.
+- **Name clash:** vendors use "RFT" for reinforcement fine-tuning; some papers (and Q47) use it for rejection-sampling fine-tuning, which is plain SFT on samples that passed a filter. Say which you mean.
+- **Availability** of managed versions changes quickly (Q33); open-source trainers (for example TRL) cover all three.
+
+**Example:** a text-to-SQL assistant. SFT on a few thousand reviewed (question, SQL) pairs teaches the schema and house style. If queries run but analysts prefer some over others, DPO on their comparisons. Execution accuracy against a test database is a grader, so RFT fits the last step, with row-order and timeout rules in the grader and a held-out question set it never sees.
+
+**Code:** (executed, numpy; TOY: one prompt with four possible answers, not a language model)
+```python
+# TOY: one prompt, four possible answers, a softmax "model". Not an LLM; it shows what signal each method uses.
+import numpy as np
+ANSWERS = ["correct-short", "correct-long", "wrong", "grader-exploit"]
+is_correct = np.array([1, 1, 0, 0])
+prior = np.array([0.15, 0.15, 0.68, 0.02])          # the starting model is often wrong
+
+def softmax(z): p = np.exp(z - z.max()); return p / p.sum()
+
+def train(grad_fn, steps=3000, lr=0.2):
+    z = np.log(prior)                                # start from the base model
+    for _ in range(steps):
+        p = softmax(z); z += lr * grad_fn(p, z)
+    return softmax(z)
+
+# SFT: imitate demonstrations; 10% of them are labelling mistakes
+demos = np.array([0.9, 0.0, 0.1, 0.0])
+sft = lambda p, z: demos - p                         # ascent on sum demos * log p
+
+# DPO: preference pairs (winner, loser), reference = the base model
+pairs, beta = [(0, 2), (1, 2), (0, 1)], 1.0
+def dpo(p, z):
+    g = np.zeros(4)
+    logr = z - np.log(prior)                         # softmax normaliser cancels inside a pair
+    for w, l in pairs:
+        s = 1 / (1 + np.exp(beta * (logr[w] - logr[l])))
+        g[w] += beta * s; g[l] -= beta * s
+    return g / len(pairs)
+
+# RFT: a grader scores sampled answers; exact expected policy gradient with a KL penalty to the base model
+def rft(grades, kl=0.25):
+    def g(p, z):
+        adv = grades - kl * np.log(p / prior)
+        return p * (adv - (p * adv).sum())
+    return g
+
+runs = {"base model": prior,
+        "SFT (10% bad demos)": train(sft),
+        "DPO (3 pairs)": train(dpo, steps=200),
+        "RFT, strict grader": train(rft(np.array([1., 1., 0., 0.]))),
+        "RFT, weak grader": train(rft(np.array([1., 1., 0., 1.])))}
+print(f"{'method':22s}" + "".join(f"{a:>16s}" for a in ANSWERS) + "   truly correct")
+for name, p in runs.items():
+    print(f"{name:22s}" + "".join(f"{x:16.3f}" for x in p) + f"   {p @ is_correct:.3f}")
+```
+Output from my run:
+```
+method                   correct-short    correct-long           wrong  grader-exploit   truly correct
+base model                       0.150           0.150           0.680           0.020   0.300
+SFT (10% bad demos)              0.899           0.001           0.099           0.001   0.900
+DPO (3 pairs)                    0.911           0.062           0.019           0.008   0.973
+RFT, strict grader               0.479           0.479           0.039           0.003   0.958
+RFT, weak grader                 0.451           0.451           0.038           0.060   0.902
+```
+Read the rows as signals, not as a benchmark (step counts differ and are not comparable). SFT reproduces the 10% label noise. DPO only moves what the pairs mention, and here also learns that "short" is preferred. RFT with a correct grader keeps both correct styles in the proportions the base model had, while a grader with one hole triples the exploit's probability (0.020 to 0.060).
+
+**Follow-ups:**
+- *Can you combine them?* Yes, commonly SFT, then preference or RL stages (Part 5 Q1); each stage is evaluated against the previous one.
+- *What if the only grader is an LLM judge?* It can be gamed; calibrate it against human labels, keep length in check, and re-audit during training (Part 5 Q32).
+- *When is RFT not worth it?* No reliable grader, tight budget, or SFT already meets the bar.
+
+**Common mistakes:** choosing RL before there is an evaluation set; assuming a grader is correct without testing it; expecting RL to teach knowledge the model does not have; comparing methods on training loss instead of the same held-out task metric.

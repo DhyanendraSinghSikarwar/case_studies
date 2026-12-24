@@ -1,11 +1,11 @@
 # Book 4 — Part 10: AWS for ML: S3, EC2, Lambda, SageMaker, ECR/ECS, IAM
 
 **Topic:** AWS for ML engineers: S3 (storage classes, versioning, lifecycle, presigned URLs, multipart upload, consistency, bucket policies, encryption, data lake layout, read patterns for training data), EC2 (instance families, GPU instances, spot and checkpointing, AMIs, EBS and instance store, placement groups, Auto Scaling groups), Lambda (limits, cold starts, container images, layers, event sources, concurrency), SageMaker (training jobs, processing, pipelines, real-time, serverless, asynchronous and batch transform inference, multi-model endpoints, model registry, Studio, managed spot training, Model Monitor, Feature Store and Ground Truth at service level), ECR, ECS, Fargate and EKS comparison, IAM (users, roles, policies, least privilege, trust policies, STS assume-role, instance profiles, IRSA, permission boundaries, SCPs, ABAC, policy evaluation logic), VPC basics (subnets, security groups, NACLs, endpoints, NAT), CloudWatch and CloudTrail, Step Functions, Batch, Athena, Glue and Redshift at boundary level, Secrets Manager, Parameter Store and KMS, cost basics without prices, Bedrock at the boundary with Book 2, and design and incident questions
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 20, ⭐⭐ 20, ⭐ 10)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 50  |  **Actual:** 51 (⭐⭐⭐ 20, ⭐⭐ 21, ⭐ 10)  |  **Date:** 2026-10-26, reviewed 2026-12-24  |  **Status:** Answered and reviewed
 
 Scope note: Part 1 owns Git, pre-commit and pytest for ML code; Part 2 owns Docker; Part 3 owns Kubernetes and Helm; Part 4 owns DVC, MLflow and registry basics; Part 5 owns pipelines, scheduling and orchestration (Airflow, Prefect, Kubeflow); Part 6 owns serving mechanics, latency and error metrics, shadow, canary and rollout; Part 7 owns CI workflows, promotion gates and GitHub OIDC to AWS; Part 8 owns monitoring, drift detection and alerting; Part 9 owns feature-store concepts, Kafka and Spark; Part 11 owns Azure ML and GCP Vertex AI; Part 12 owns cost, security and system design in depth; Book 1 owns ML theory; Book 2 owns LLM serving, RAG and Bedrock usage; Book 3 owns SQL and pandas; Book 6 owns product and business. This part owns AWS services and IAM as used to store data, train, host and secure ML systems; where a question touches another part it says so and stays at service level.
 
-Evidence limits: WebFetch of docs.aws.amazon.com failed (getaddrinfo ENOTFOUND), so no AWS page was opened and every external source is a WebSearch snippet only (see research_notes/Book4_Part10_sources.md). No page was found that reports exact AWS-for-ML questions asked by a named company, so 'Asked at' tags name source types (prep-site question banks, vendor docs, job postings, certification-style families), not verified company reports. Execution limit: no AWS account or credentials exist; in a fresh venv under /tmp/claude-0/b10p10 (Python 3.13.17) pip installed boto3 1.43.118, botocore 1.43.118, moto 5.2.4 (plus moto[server] and Flask 3.1.3) and awscli 1.46.2 (its own botocore 1.43.62), so Wave B can really run boto3 and aws CLI calls against moto with fake keys in decorator mode and in server mode (moto_server on a local port; aws --endpoint-url worked for S3, IAM, STS and SageMaker list calls). In moto these ran: S3 versioning, delete markers, lifecycle, default KMS encryption, multipart (EntityTooSmall for small parts), presigned GET and POST, conditional put, Glacier-class GET raising InvalidObjectState, explicit Deny bucket policy enforced as 403; IAM roles, inline policies, permissions boundary, instance profiles, access-key deactivation; STS assume_role (trust policy not checked: a role trusting another account was assumed); SQS visibility timeout; ECR repo with immutable tags and lifecycle; ECS Fargate task definition; Lambda create, config, layers and reserved concurrency (invoke needs Docker and did not execute code); SageMaker training, processing, transform, model, endpoint config (real-time, async, serverless shapes), endpoint, model package group with approval, pipeline, feature group (needs offline store config) and invoke_endpoint (canned 'body'); CloudWatch metrics and alarms; Secrets Manager, SSM, KMS (generate_data_key, grants); Step Functions, EC2, VPC, subnets, security groups, S3 gateway endpoint, spot request, Auto Scaling, Athena, Glue, Redshift records, Organizations SCP objects. In moto these were NOT implemented or not enforced: IAM simulate_principal_policy, CloudTrail lookup_events, SageMaker monitoring schedules, labeling jobs and the feature-store runtime, EC2 placement groups, Bedrock list_foundation_models, Lambda real execution, SageMaker real training and endpoints, real networking and VPC routing, and IAM policy enforcement unless auth enforcement is switched on (it denied an implicit-deny CreateBucket when set_initial_no_auth_action_count was used). A pure-Python IAM evaluator sketch is in scratch/B4P10_wavea/iam_eval_sketch.py (13 cases pass; simplified). Real AWS behaviour, quotas, limits, Regions, networking and prices were not executed: write them from official docs, hedge as 'check current docs', and give no prices. The sandbox environment variables hold placeholder AWS keys; no real AWS call was made.
+Evidence limits: WebFetch of docs.aws.amazon.com failed (getaddrinfo ENOTFOUND), so no AWS page was opened and every external source is a WebSearch snippet only (see research_notes/Book4_Part10_sources.md). No page was found that reports exact AWS-for-ML questions asked by a named company, so 'Asked at' tags name source types (prep-site question banks, vendor docs, job postings, certification-style families), not verified company reports. Execution limit: no AWS account or credentials exist; in a fresh virtual environment (Python 3.13.17) pip installed boto3 1.43.118, botocore 1.43.118, moto 5.2.4 (plus moto[server] and Flask 3.1.3) and awscli 1.46.2 (its own botocore 1.43.62), so the answers really run boto3 and aws CLI calls against moto with fake keys in decorator mode and in server mode (moto_server on a local port; aws --endpoint-url worked for S3, IAM, STS and SageMaker list calls). In moto these ran: S3 versioning, delete markers, lifecycle, default KMS encryption, multipart (EntityTooSmall for small parts), presigned GET and POST, conditional put, Glacier-class GET raising InvalidObjectState, explicit Deny bucket policy enforced as 403; IAM roles, inline policies, permissions boundary, instance profiles, access-key deactivation; STS assume_role (trust policy not checked: a role trusting another account was assumed); SQS visibility timeout; ECR repo with immutable tags and lifecycle; ECS Fargate task definition; Lambda create, config, layers and reserved concurrency (invoke needs Docker and did not execute code); SageMaker training, processing, transform, model, endpoint config (real-time, async, serverless shapes), endpoint, model package group with approval, pipeline, feature group (needs offline store config) and invoke_endpoint (canned 'body'); CloudWatch metrics and alarms; Secrets Manager, SSM, KMS (generate_data_key, grants); Step Functions, EC2, VPC, subnets, security groups, S3 gateway endpoint, spot request, Auto Scaling, Athena, Glue, Redshift records, Organizations SCP objects. In moto these were NOT implemented or not enforced: IAM simulate_principal_policy, CloudTrail lookup_events, SageMaker monitoring schedules, labeling jobs and the feature-store runtime, EC2 placement groups, Bedrock list_foundation_models, Lambda real execution, SageMaker real training and endpoints, real networking and VPC routing, and IAM policy enforcement unless auth enforcement is switched on (it denied an implicit-deny CreateBucket when set_initial_no_auth_action_count was used). A simplified pure-Python IAM evaluator is printed in Q7 (`iam_eval_sketch.py`; extended version in Q47); save those files next to the scripts that import them. Real AWS behaviour, quotas, limits, Regions, networking and prices were not executed: write them from official docs, hedge as 'check current docs', and give no prices. The sandbox environment variables hold placeholder AWS keys; no real AWS call was made. Review note (2026-12-24): dated points (service renames, new features, limits) were checked by web search snippets only, not by opening AWS pages; check current docs before relying on them.
 
 ---
 
@@ -29,6 +29,7 @@ Evidence limits: WebFetch of docs.aws.amazon.com failed (getaddrinfo ENOTFOUND),
 
 - Raw data: immutable, large, read once to build features. Tier down after a month or two. Curated features and the current training snapshot: Standard. Old snapshots: Infrequent or Glacier Instant. Model artifacts: Standard for the deployed version, older versions can tier down.
 - Failure modes: moving tiny objects to IA classes (a minimum billable object size applies, check docs), deleting before the minimum duration (you still pay for the minimum), putting the only copy in One Zone-IA (an AZ loss loses it), and forgetting that Glacier Flexible and Deep Archive objects must be restored before a GET (the call fails until restored).
+- Know the one outlier too: **S3 Express One Zone** (in 'directory buckets') is a single-AZ, low-latency class for hot data such as shuffle files or data read repeatedly during training. It is not a cold tier and not the place for the only copy (check current docs).
 - Lifecycle rules do the moving. Always add AbortIncompleteMultipartUpload, because half-finished uploads sit there invisibly and cost storage.
 
 **Example:** `raw/` objects: Standard for 30 days, then Standard-IA, then Glacier at day 90. `tmp/` scratch objects: expire at day 14. Both prefixes abort incomplete multipart uploads after a few days. A 100-day-old raw file is therefore in Glacier, and a training job that needs it must plan a restore first.
@@ -75,14 +76,14 @@ with mock_aws():
 #!/bin/sh
 # usage: sh q01_cli.sh  (starts moto_server on 8501, runs the aws CLI with fake keys, stops it)
 export AWS_ACCESS_KEY_ID=testing AWS_SECRET_ACCESS_KEY=testing AWS_DEFAULT_REGION=us-east-1
-V=/tmp/claude-0/b10p10/v/bin
-$V/moto_server -p 8501 >/tmp/claude-0/b10_q01_10/moto.log 2>&1 &
+# needs: pip install 'moto[server]' awscli
+moto_server -p 8501 >moto.log 2>&1 &
 PID=$!
 for i in 1 2 3 4 5 6 7 8 9 10; do curl -s -o /dev/null http://127.0.0.1:8501/ && break; sleep 1; done
 E="--endpoint-url http://127.0.0.1:8501"
-$V/aws $E s3 mb s3://ml-lake-cli
-$V/aws $E s3api put-bucket-lifecycle-configuration --bucket ml-lake-cli --lifecycle-configuration file://lifecycle.json
-$V/aws $E s3api get-bucket-lifecycle-configuration --bucket ml-lake-cli --query 'Rules[0].[ID,Filter.Prefix,Transitions[0].StorageClass,AbortIncompleteMultipartUpload.DaysAfterInitiation]' --output text
+aws $E s3 mb s3://ml-lake-cli
+aws $E s3api put-bucket-lifecycle-configuration --bucket ml-lake-cli --lifecycle-configuration file://lifecycle.json
+aws $E s3api get-bucket-lifecycle-configuration --bucket ml-lake-cli --query 'Rules[0].[ID,Filter.Prefix,Transitions[0].StorageClass,AbortIncompleteMultipartUpload.DaysAfterInitiation]' --output text
 kill $PID
 ```
 
@@ -113,14 +114,14 @@ What moto does not do: it stores and returns the rule but never moves or expires
 
 ### Q2 ⭐⭐⭐ 🟢 S3 data model and consistency: why S3 is an object store with a flat key space (prefixes are not folders), what 'strong read-after-write consistency' means after the December 2020 change and what it does not give you (no atomic multi-object commit, no rename, no locking, last-writer-wins), and what that implies for a training job that reads a dataset while another job is still writing it. Show overwrite, list-after-put and a conditional put (If-None-Match) against moto and say clearly that a mock cannot prove S3's real consistency.
 **Asked at:** S3 interview question banks (novelvista '100+ Top AWS S3 Interview Questions', adaface, ccbp.in, a techinterview.org 'System Design Interview: Object Storage (Amazon S3)' post, AWS developer exam-prep study guides; search snippets only, not opened; WebFetch of docs.aws.amazon.com failed with getaddrinfo ENOTFOUND); editorial prep sites, not verified candidate reports; cloud, data and ML engineer roles at IT-services firms, product companies and GCCs | AWS S3 documentation topics as summarised by prep guides (versioning and delete markers, lifecycle transitions and expiry, multipart upload, presigned URLs, strong read-after-write consistency since December 2020; search snippets only, not opened, exact limits not verified); vendor docs and prep notes, not interview reports; cloud, data and ML platform roles
-**Say this first (1 line):** S3 is a flat key-value object store with strong read-after-write consistency per object, but no rename, no locks and no multi-object transactions, so a reader of a dataset must not trust "it exists, so it is complete".
+**Say this first (1 line):** S3 is a flat key-value object store with strong read-after-write consistency per object, but no rename in ordinary buckets, no locks and no multi-object transactions, so a reader of a dataset must not trust "it exists, so it is complete".
 
 **Then explain:**
 - Flat key space: `data/part-0.csv` is one key string. "Folders" are a convention: listing with a prefix and a delimiter gives you the folder view. Empty-folder markers are just zero-byte keys.
 - Strong consistency (since December 2020): after a successful PUT or DELETE, any later GET or LIST sees it. Before that, list-after-put and overwrite reads could be stale.
-- What it does not give: atomic commit of many objects, rename (it is copy plus delete, two calls), locking, or protection from lost updates. Two writers to one key: last writer wins.
+- What it does not give: atomic commit of many objects, rename (in general-purpose buckets it is copy plus delete, two calls; only S3 Express One Zone directory buckets have an atomic `RenameObject`, added June 2025), locking, or protection from lost updates. Two writers to one key: last writer wins.
 - Training job reading while another writes: the job can list a half-written dataset and train on partial data. Fix with a commit marker: write all parts, then write a manifest or `_SUCCESS` last, and readers only trust prefixes that have it. Or write to a new versioned prefix and never overwrite.
-- Conditional writes: `If-None-Match: *` on PUT gives "create only if absent", enough for a simple lock or leader claim. Real S3 support and its edge cases: check current docs.
+- Conditional writes: `If-None-Match: *` on PUT gives "create only if absent", and `If-Match: <ETag>` (added November 2024) gives compare-and-swap on an existing object. A losing writer gets 412 Precondition Failed. That is enough for a simple leader claim or a manifest pointer swap, but not for a transaction over many objects. Edge cases: check current docs.
 
 **Example:** writer makes 4 parts, crashes after 2, never writes the manifest. The reader sees 2 parts in a listing but no manifest, so it skips the run. Without the manifest rule it would train on half the data and nobody would notice.
 
@@ -201,7 +202,7 @@ A mock runs in one process and one thread, so it cannot show S3's real consisten
 
 **Common mistakes:**
 - Saying S3 is eventually consistent (old answer).
-- Treating prefixes as real folders, or rename as atomic.
+- Treating prefixes as real folders, or assuming a rename is atomic (in ordinary buckets it is copy plus delete).
 - Reading a prefix while it is being written.
 - Claiming a mock proves consistency.
 
@@ -280,6 +281,7 @@ Note: moto stores and returns both documents faithfully. It does not enforce eit
 **Say this first (1 line):** The execution role is the IAM role SageMaker assumes to act for your job: trusted by `sagemaker.amazonaws.com`, with just enough permission to read inputs, write outputs, pull the image and write logs, and the launcher needs `iam:PassRole` to hand it over.
 
 **Then explain:**
+- Naming: the service was renamed **Amazon SageMaker AI** in December 2024. The `sagemaker` API namespace, CLI commands and this service principal did not change.
 - Trust policy: Principal `{"Service": "sagemaker.amazonaws.com"}`, action `sts:AssumeRole`. Without it SageMaker cannot use the role and job creation fails.
 - Minimum permissions: S3 read on the input prefix (plus ListBucket with a prefix condition), S3 write on the output prefix, ECR pull actions for the image (and `ecr:GetAuthorizationToken` on `*`), CloudWatch Logs create stream and put events. Add KMS if encrypted (Q8).
 - `iam:PassRole`: when you call CreateTrainingJob with a RoleArn, IAM checks that *you* may pass that role. Without that check anyone who can create jobs could pass an admin role and escalate. Scope it to the one role ARN and add `iam:PassedToService`.
@@ -288,13 +290,13 @@ Note: moto stores and returns both documents faithfully. It does not enforce eit
 
 **Example:** Training role can GetObject on `ml-data/train/a.csv` (allow) but not PutObject there (deny). The launcher can pass `sm-exec` to SageMaker but not to EC2 and not an `admin` role.
 
-**Code:** (the evaluator is a copy of `scratch/B4P10_wavea/iam_eval_sketch.py`, saved here as `code/iam_eval.py`, simplified)
+**Code:** (the evaluator is `iam_eval_sketch.py`, printed in Q7 and saved next to this script; simplified)
 ```python
 # q04.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, sys
-from iam_eval import evaluate
+from iam_eval_sketch import evaluate
 
 ROLE_ARN = "arn:aws:iam::123456789012:role/sm-exec"
 TRUST = {"Version": "2012-10-17", "Statement": [{"Effect": "Allow",
@@ -468,6 +470,7 @@ No training ran: moto returned Completed instantly and invented a ModelArtifacts
 - *Where does an input channel appear?* Under `/opt/ml/input/data/<channel>`. Input modes File, Pipe, FastFile change how data arrives (Q36).
 - *How do you pass secrets?* Not as hyperparameters (they are visible in the job description); use Secrets Manager (Q18).
 - *Spot?* `EnableManagedSpotTraining` with checkpoints (Q14).
+- *And the SageMaker Python SDK?* This answer uses boto3, the low-level API. Version 3 of the `sagemaker` SDK replaced `Estimator`, `Model` and `Predictor` with `ModelTrainer` and `ModelBuilder` and is not backward compatible with 2.x, so pin the version you use (check the migration guide).
 
 **Common mistakes:**
 - Non-string hyperparameter values.
@@ -480,7 +483,7 @@ No training ran: moto returned Completed instantly and invented a ModelArtifacts
 **Say this first (1 line):** Pick the endpoint type from traffic shape and latency need: real-time for steady low latency, serverless for rare small traffic, asynchronous for big or slow requests, and batch transform for offline scoring with no endpoint at all.
 
 **Then explain:**
-- Real-time: always-on instances, lowest and steadiest latency, you pay while it is up, you autoscale instance count, no scale to zero.
+- Real-time: always-on instances, lowest and steadiest latency, you pay while it is up, you autoscale instance count. It can scale to zero instances only if it hosts **inference components** with managed instance scaling (since late 2024); requests that arrive at zero fail until an instance is provisioned, which takes minutes.
 - Serverless: scales to zero, cold starts on the first call after idle, limited memory and concurrency settings, for spiky or rare traffic. Limits on payload and timeout: check current docs.
 - Asynchronous: requests go to a queue and results to S3; large payloads and long processing; can scale to zero instances (check docs); caller polls or gets a notification.
 - Batch transform: a job over an S3 prefix, writes outputs to S3, nothing stays running.
@@ -563,79 +566,137 @@ Not emulated: no instances, no autoscaling, no real latency, no cold start, no q
 
 ### Q7 ⭐⭐⭐ 🟡 IAM policy evaluation logic: explain the order of evaluation (explicit deny anywhere wins, then organisation SCPs, resource-based policies, identity-based policies, permissions boundaries, session policies, and implicit deny by default), same-account versus cross-account differences, and the role-trust-policy exception. Use the pure-Python evaluator to run ten cases (allow, implicit deny, explicit deny beating allow, SCP ceiling, boundary ceiling, session policy intersection, cross-account needing both sides) and print the decisions; mark clearly that the sketch is simplified.
 **Asked at:** IAM interview and policy-evaluation sources (AWS IAM 'Policy evaluation logic' pages on docs.aws.amazon.com and docs.aws.eu, tutorialsdojo 'How AWS IAM Handles Conflicting IAM Policies', advancedweb.hu 'IAM policy evaluation logic explained with examples', barkingiguana 'How IAM Policy Evaluation Actually Works', community.aws and hidekazu-konishi IAM glossary; search snippets only, not opened); vendor docs and study guides, not verified candidate reports; cloud, DevOps, security and MLOps roles at IT-services firms, product companies and GCCs | AWS certification-style question families (AWS Certified Machine Learning Engineer Associate and Specialty, Developer Associate and Solutions Architect exam-prep notes, mentioned as a source type only; no exam questions reproduced; search snippets only)
-**Say this first (1 line):** IAM decides in this order in spirit: any explicit Deny wins, then every ceiling (SCP, boundary, session) must allow, and then something must actually grant, otherwise it is an implicit deny.
+**Say this first (1 line):** IAM decides in this order in spirit: any explicit Deny wins, then every ceiling (SCP, RCP, boundary, session) must allow, and then something must actually grant, otherwise it is an implicit deny.
 
 **Then explain:**
 - Default is deny. An allow must exist. An explicit Deny anywhere (identity, resource, SCP, boundary, session) beats every Allow.
-- Ceilings, not grants: SCPs (organisation), permissions boundaries (on a user or role) and session policies (on an assumed session) only limit. The effective permission is the intersection. They never grant anything.
+- Ceilings, not grants: SCPs (organisation, limit your principals), RCPs (resource control policies, organisation, limit access to your resources, including by outside principals; only for some services), permissions boundaries (on a user or role) and session policies (on an assumed session) only limit. The effective permission is the intersection. They never grant anything.
 - Same account: an identity policy allow or a resource policy allow is enough (with the boundary and session caveats). Cross-account: both the caller's identity policy and the resource policy must allow.
 - Exceptions to "one allow is enough": role trust policies (the trust policy must name the caller), and KMS key policies (the key policy must allow, directly or by enabling IAM). SCPs do not apply to the management account. Check current docs for the full flowchart.
 - Failure modes: forgetting the SCP ceiling, expecting a boundary to grant, and debugging only the identity policy when a bucket policy denies.
 
 **Example:** boundary allows only `ec2:*`, identity policy allows `s3:*`, so `s3:GetObject` is denied. Add `s3:*` to the boundary and it is allowed.
 
-**Code:** (evaluator in `code/iam_eval.py` is a copy of the Wave A sketch)
+**Code:** one file, `iam_eval_sketch.py`: the evaluator, then the cases under `__main__`. Later questions import `evaluate` from it.
 ```python
-# q07.py
-import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from iam_eval import evaluate
+# iam_eval_sketch.py: save under this name. Run it to see the cases; other scripts import evaluate() from it.
+"""Teaching sketch of AWS IAM policy evaluation. Simplified: Action/Resource wildcards, four condition operators;
+no NotAction/NotResource, no policy variables, no RCPs, no KMS key-policy or trust-policy rules. Not AWS."""
+import fnmatch
 
-def P(action, resource="*", effect="Allow", cond=None):
-    s = {"Effect": effect, "Action": action, "Resource": resource}
-    if cond: s["Condition"] = cond
-    return {"Version": "2012-10-17", "Statement": [s]}
-OBJ = "arn:aws:s3:::ml-data/train/x.csv"
-ROLE = "arn:aws:iam::111111111111:role/trainer"
-RP_ROLE = {"Statement": [{"Effect": "Allow", "Principal": {"AWS": ROLE}, "Action": "s3:GetObject", "Resource": "*"}]}
-CASES = [
- ("1 identity allow",                      dict(identity=[P("s3:GetObject")]), "Allow"),
- ("2 nothing says allow (implicit deny)",  dict(identity=[]), "Deny"),
- ("3 allow + explicit deny -> deny",       dict(identity=[P("s3:*"), P("s3:GetObject", effect="Deny")]), "Deny"),
- ("4 SCP ceiling lacks s3",                dict(identity=[P("s3:*")], scps=[P("ec2:*")]), "Deny"),
- ("5 SCP allows + identity allows",        dict(identity=[P("s3:*")], scps=[P("*")]), "Allow"),
- ("6 SCP explicit deny",                   dict(identity=[P("s3:*")], scps=[P("*"), P("s3:*", effect="Deny")]), "Deny"),
- ("7 boundary lacks s3",                   dict(identity=[P("s3:*")], boundary=P("ec2:*")), "Deny"),
- ("8 boundary allows s3, identity allows", dict(identity=[P("s3:*")], boundary=P("s3:*")), "Allow"),
- ("9 session policy narrows to Put",       dict(identity=[P("s3:*")], session=P("s3:PutObject")), "Deny"),
- ("10 same-account resource policy alone", dict(identity=[], resource_policy=RP_ROLE, principal_arn=ROLE), "Allow"),
- ("11 cross-account, resource side only",  dict(identity=[], resource_policy=RP_ROLE, principal_arn=ROLE, same_account=False), "Deny"),
- ("12 cross-account, both sides",          dict(identity=[P("s3:GetObject")], resource_policy=RP_ROLE, principal_arn=ROLE, same_account=False), "Allow"),
- ("13 cross-account, identity side only",  dict(identity=[P("s3:GetObject")], same_account=False), "Deny"),
-]
-for name, kw, want in CASES:
-    d, why = evaluate("s3:GetObject", OBJ, **kw)
-    assert d == want, (name, d, why)
-    print(f"{name:42s} {d:5s} | {why}")
-print(len(CASES), "cases, all as expected")
-print("Sketch limits: no NotAction/NotResource, no policy variables, few condition operators,")
-print("no resource-policy-vs-boundary corner cases beyond one rule, trust policies and KMS key policies not modelled.")
+def _list(x): return x if isinstance(x, list) else [x]
+def _match(pats, val): return any(fnmatch.fnmatchcase(val, p) for p in _list(pats))
+
+def _cond_ok(cond, ctx):
+    for op, kv in (cond or {}).items():
+        for k, vals in kv.items():
+            have = ctx.get(k)
+            vals = [str(v) for v in _list(vals)]
+            if op == "StringEquals": ok = have in vals
+            elif op == "StringNotEquals": ok = have not in vals      # a missing key counts as not equal
+            elif op == "StringLike": ok = have is not None and any(fnmatch.fnmatchcase(have, v) for v in vals)
+            elif op == "Bool": ok = str(have).lower() in [v.lower() for v in vals]
+            else: raise NotImplementedError(op)
+            if not ok: return False
+    return True
+
+def _hit(policy, action, resource, ctx, effect):
+    return any(s["Effect"] == effect and _match(s["Action"], action) and _match(s["Resource"], resource)
+               and _cond_ok(s.get("Condition"), ctx) for s in _list(policy.get("Statement", [])))
+
+def _rp_grants(rp, action, resource, ctx, arn):
+    for s in _list(rp.get("Statement", [])):
+        pr = s.get("Principal")
+        named = pr == "*" or (isinstance(pr, dict) and (arn in _list(pr.get("AWS", [])) or "*" in _list(pr.get("AWS", []))))
+        if named and s["Effect"] == "Allow" and _hit({"Statement": [s]}, action, resource, ctx, "Allow"):
+            return True
+    return False
+
+def _skips_boundary(arn):
+    # same account: a resource-policy grant to an IAM user ARN or to a role SESSION ARN is not limited by the
+    # boundary's implicit deny; a grant to the ROLE ARN is limited
+    return bool(arn) and (":user/" in arn or ":assumed-role/" in arn)
+
+def evaluate(action, resource, ctx=None, identity=(), boundary=None, scps=(), session=None,
+             resource_policy=None, same_account=True, principal_arn=None):
+    """Return (decision, reason). Order: explicit deny anywhere -> SCPs -> boundary and session -> allow."""
+    ctx = ctx or {}
+    pols = list(identity) + list(scps) + [p for p in (boundary, session, resource_policy) if p]
+    if any(_hit(p, action, resource, ctx, "Deny") for p in pols):
+        return "Deny", "explicit deny"
+    for i, scp in enumerate(scps):
+        if not _hit(scp, action, resource, ctx, "Allow"):
+            return "Deny", f"implicit deny: SCP level {i} does not allow"
+    rp_allow = bool(resource_policy) and _rp_grants(resource_policy, action, resource, ctx, principal_arn)
+    ident_allow = any(_hit(p, action, resource, ctx, "Allow") for p in identity)
+    if boundary and not _hit(boundary, action, resource, ctx, "Allow") \
+            and not (rp_allow and same_account and _skips_boundary(principal_arn)):
+        return "Deny", "implicit deny: outside permissions boundary"
+    if session and not _hit(session, action, resource, ctx, "Allow"):
+        return "Deny", "implicit deny: outside session policy"
+    if same_account:
+        if ident_allow or rp_allow: return "Allow", "identity or resource policy allows (same account)"
+        return "Deny", "implicit deny: nothing allows"
+    if ident_allow and rp_allow: return "Allow", "cross-account: identity AND resource policy allow"
+    return "Deny", "implicit deny: cross-account needs both sides"
+
+if __name__ == "__main__":
+    def P(action, resource="*", effect="Allow"):
+        return {"Version": "2012-10-17", "Statement": [{"Effect": effect, "Action": action, "Resource": resource}]}
+    def RP(arn):
+        return {"Statement": [{"Effect": "Allow", "Principal": {"AWS": arn}, "Action": "s3:GetObject", "Resource": "*"}]}
+    OBJ = "arn:aws:s3:::ml-data/train/x.csv"
+    ROLE = "arn:aws:iam::111111111111:role/trainer"
+    SESSION = "arn:aws:sts::111111111111:assumed-role/trainer/job1"
+    CASES = [
+     ("1 identity allow",                      dict(identity=[P("s3:GetObject")]), "Allow"),
+     ("2 nothing says allow (implicit deny)",  dict(identity=[]), "Deny"),
+     ("3 allow + explicit deny -> deny",       dict(identity=[P("s3:*"), P("s3:GetObject", effect="Deny")]), "Deny"),
+     ("4 SCP ceiling lacks s3",                dict(identity=[P("s3:*")], scps=[P("ec2:*")]), "Deny"),
+     ("5 SCP allows + identity allows",        dict(identity=[P("s3:*")], scps=[P("*")]), "Allow"),
+     ("6 SCP explicit deny",                   dict(identity=[P("s3:*")], scps=[P("*"), P("s3:*", effect="Deny")]), "Deny"),
+     ("7 boundary lacks s3",                   dict(identity=[P("s3:*")], boundary=P("ec2:*")), "Deny"),
+     ("8 boundary allows s3, identity allows", dict(identity=[P("s3:*")], boundary=P("s3:*")), "Allow"),
+     ("9 session policy narrows to Put",       dict(identity=[P("s3:*")], session=P("s3:PutObject")), "Deny"),
+     ("10 same-account resource policy alone", dict(resource_policy=RP(ROLE), principal_arn=ROLE), "Allow"),
+     ("11 cross-account, resource side only",  dict(resource_policy=RP(ROLE), principal_arn=ROLE, same_account=False), "Deny"),
+     ("12 cross-account, both sides",          dict(identity=[P("s3:GetObject")], resource_policy=RP(ROLE), principal_arn=ROLE, same_account=False), "Allow"),
+     ("13 cross-account, identity side only",  dict(identity=[P("s3:GetObject")], same_account=False), "Deny"),
+     ("14 resource grant to ROLE ARN, boundary lacks s3",    dict(boundary=P("ec2:*"), resource_policy=RP(ROLE), principal_arn=ROLE), "Deny"),
+     ("15 resource grant to SESSION ARN, boundary lacks s3", dict(boundary=P("ec2:*"), resource_policy=RP(SESSION), principal_arn=SESSION), "Allow"),
+    ]
+    for name, kw, want in CASES:
+        d, why = evaluate("s3:GetObject", OBJ, **kw)
+        assert d == want, (name, d, why)
+        print(f"{name:52s} {d:5s} | {why}")
+    print(len(CASES), "cases, all as expected")
 ```
 
-**Output (my run):** pure Python, thirteen cases (I ran more than ten).
+**Output (my run):** pure Python, fifteen cases (I ran more than ten).
 ```
-1 identity allow                           Allow | identity or resource policy allows (same account)
-2 nothing says allow (implicit deny)       Deny  | implicit deny: nothing allows
-3 allow + explicit deny -> deny            Deny  | explicit deny
-4 SCP ceiling lacks s3                     Deny  | implicit deny: SCP level 0 does not allow
-5 SCP allows + identity allows             Allow | identity or resource policy allows (same account)
-6 SCP explicit deny                        Deny  | explicit deny
-7 boundary lacks s3                        Deny  | implicit deny: outside permissions boundary
-8 boundary allows s3, identity allows      Allow | identity or resource policy allows (same account)
-9 session policy narrows to Put            Deny  | implicit deny: outside session policy
-10 same-account resource policy alone      Allow | identity or resource policy allows (same account)
-11 cross-account, resource side only       Deny  | implicit deny: cross-account needs both sides
-12 cross-account, both sides               Allow | cross-account: identity AND resource policy allow
-13 cross-account, identity side only       Deny  | implicit deny: cross-account needs both sides
-13 cases, all as expected
-Sketch limits: no NotAction/NotResource, no policy variables, few condition operators,
-no resource-policy-vs-boundary corner cases beyond one rule, trust policies and KMS key policies not modelled.
+1 identity allow                                     Allow | identity or resource policy allows (same account)
+2 nothing says allow (implicit deny)                 Deny  | implicit deny: nothing allows
+3 allow + explicit deny -> deny                      Deny  | explicit deny
+4 SCP ceiling lacks s3                               Deny  | implicit deny: SCP level 0 does not allow
+5 SCP allows + identity allows                       Allow | identity or resource policy allows (same account)
+6 SCP explicit deny                                  Deny  | explicit deny
+7 boundary lacks s3                                  Deny  | implicit deny: outside permissions boundary
+8 boundary allows s3, identity allows                Allow | identity or resource policy allows (same account)
+9 session policy narrows to Put                      Deny  | implicit deny: outside session policy
+10 same-account resource policy alone                Allow | identity or resource policy allows (same account)
+11 cross-account, resource side only                 Deny  | implicit deny: cross-account needs both sides
+12 cross-account, both sides                         Allow | cross-account: identity AND resource policy allow
+13 cross-account, identity side only                 Deny  | implicit deny: cross-account needs both sides
+14 resource grant to ROLE ARN, boundary lacks s3     Deny  | implicit deny: outside permissions boundary
+15 resource grant to SESSION ARN, boundary lacks s3  Allow | identity or resource policy allows (same account)
+15 cases, all as expected
 ```
-The sketch is simplified: it models Action and Resource wildcards, three condition operators, one boundary corner case and one resource-policy rule. It is a teaching model, not AWS. Real enforcement and the policy simulator: not executed.
+The sketch is simplified: Action and Resource wildcards, four condition operators, one rule for the boundary and resource-policy corner case, no RCPs, no trust or KMS key-policy rules. It is a teaching model, not AWS. Real enforcement and the policy simulator: not executed.
 
 **Follow-ups:**
 - *Does an SCP grant access?* No, only limits.
-- *Resource policy plus boundary?* If the resource policy names the role ARN directly, same-account access can work without boundary allow; naming the account root does not. Check current docs.
+- *Resource policy plus boundary?* It depends on which ARN the resource policy names (same account). A grant to the **role ARN** is still limited by the boundary's implicit deny (case 14). A grant to the **role session ARN**, or to an IAM user ARN, is not (case 15). An explicit Deny in the boundary always wins. Check current docs.
+- *SCPs and full policy language?* Since September 2025 SCPs support conditions, resource ARNs and `NotAction` in Allow statements and `NotResource`, so older 'SCP Allow cannot have conditions' answers are dated (check current docs).
 - *What tool helps?* IAM Policy Simulator and Access Analyzer in real AWS.
 
 **Common mistakes:**
@@ -652,20 +713,20 @@ The sketch is simplified: it models Action and Resource wildcards, three conditi
 - Bucket vs object ARNs: `arn:aws:s3:::ml-data` is the bucket, used by `s3:ListBucket`. `arn:aws:s3:::ml-data/train/*` is objects, used by `s3:GetObject` and `PutObject`. Putting ListBucket on the object ARN does nothing.
 - Prefix control for listing is a Condition (`s3:prefix`), because the resource is the bucket.
 - Wildcard traps: `ml-data*` also matches `ml-data-prod`; `s3:*` on `*` is admin for S3; a prefix `train*` also matches `trainer/`.
-- SSE-KMS: the role also needs `kms:Decrypt` (read) and `kms:GenerateDataKey` (write) on the key, and the key policy must allow it. Missing KMS is the classic AccessDenied with S3 permission present.
+- SSE-KMS: the role also needs `kms:Decrypt` (read) and `kms:GenerateDataKey` (write) on the key, and the key policy must allow it. Missing KMS is the classic AccessDenied with S3 permission present. A multipart upload to an SSE-KMS bucket needs `kms:Decrypt` as well as `kms:GenerateDataKey` on the writer side.
 - Verify in real AWS with IAM Access Analyzer (policy validation and findings) and the policy simulator, and by reading CloudTrail denials. Not executed here.
 - moto does not enforce IAM unless you switch auth enforcement on; otherwise every call passes as if admin.
 
 **Example:** the evaluator run shows GetObject on `train/a.csv` allowed, on `models/` denied, ListBucket with prefix `train/` allowed but with an empty prefix denied, and the wildcard trap allowing deletes on a neighbouring bucket.
 
-**Code:**
+**Code:** Needs `iam_eval_sketch.py` from Q7 next to the script.
 ```python
 # q08.py
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.update(AWS_ACCESS_KEY_ID="testing", AWS_SECRET_ACCESS_KEY="testing", AWS_DEFAULT_REGION="us-east-1")
 import json
-from iam_eval import evaluate
+from iam_eval_sketch import evaluate
 POLICY = {"Version": "2012-10-17", "Statement": [
  {"Sid": "ListOnlyTrainPrefix", "Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::ml-data",
   "Condition": {"StringLike": {"s3:prefix": ["train/*", "train/"]}}},
@@ -854,6 +915,7 @@ Important: moto did not check the trust policy at all. The role trusted a differ
 
 **Then explain:**
 - GET or PUT presign: the URL pins method, bucket, key, expiry. Whoever holds it can do it. The permission used is the signer's at request time.
+- Sign with Signature Version 4 (set `signature_version="s3v4"`; in my run without it, boto3 produced the old `AWSAccessKeyId`/`Signature` form for this us-east-1 bucket). A SigV4 presigned URL can live at most 7 days (check current docs).
 - Lifetime with an assumed role: the URL stops working when the signing credentials expire, even if you asked for a longer expiry. Long-lived presigns need an IAM user key (not recommended) or regenerate on demand.
 - Restricting uploads: presigned POST with a signed policy: `content-length-range`, key prefix, content type. Presigned PUT cannot do a size range.
 - Pitfalls: URLs end up in logs, referrers and chat; long expiry; signer loses the permission or is deleted, so the URL fails; no per-user identity in the access log.
@@ -867,17 +929,18 @@ Important: moto did not check the trust policy at all. The role trusted a differ
 import os
 os.environ.update(AWS_ACCESS_KEY_ID="testing", AWS_SECRET_ACCESS_KEY="testing", AWS_DEFAULT_REGION="us-east-1")
 import boto3, requests
+from botocore.config import Config
 from urllib.parse import urlparse, parse_qs
 from moto import mock_aws
 
 with mock_aws():
-    s3 = boto3.client("s3")
+    s3 = boto3.client("s3", config=Config(signature_version="s3v4"))
     s3.create_bucket(Bucket="share-demo")
     s3.put_object(Bucket="share-demo", Key="reports/r1.txt", Body=b"hello report")
     url = s3.generate_presigned_url("get_object", Params={"Bucket": "share-demo", "Key": "reports/r1.txt"}, ExpiresIn=300)
     q = parse_qs(urlparse(url).query)
     print("GET url query params:", sorted(q))
-    print("Expires param is an epoch-seconds value:", q["Expires"][0].isdigit())
+    print("algorithm:", q["X-Amz-Algorithm"][0], "| X-Amz-Expires (seconds from signing):", q["X-Amz-Expires"][0])
     r = requests.get(url); print("GET with requests:", r.status_code, r.content)
     # PUT presign
     purl = s3.generate_presigned_url("put_object", Params={"Bucket": "share-demo", "Key": "uploads/u1.txt"}, ExpiresIn=300)
@@ -903,7 +966,7 @@ with mock_aws():
 import time
 from unittest import mock
 with mock_aws():
-    s3 = boto3.client("s3"); s3.create_bucket(Bucket="share-demo"); s3.put_object(Bucket="share-demo", Key="k", Body=b"v")
+    s3 = boto3.client("s3", config=Config(signature_version="s3v4")); s3.create_bucket(Bucket="share-demo"); s3.put_object(Bucket="share-demo", Key="k", Body=b"v")
     url = s3.generate_presigned_url("get_object", Params={"Bucket": "share-demo", "Key": "k"}, ExpiresIn=1)
     time.sleep(2.2)
     r = requests.get(url); print("GET after expiry:", r.status_code, "(moto)" )
@@ -911,14 +974,14 @@ with mock_aws():
 
 **Output (my run):** moto 5.2.4, requests against the mock.
 ```
-GET url query params: ['AWSAccessKeyId', 'Expires', 'Signature']
-Expires param is an epoch-seconds value: True
+GET url query params: ['X-Amz-Algorithm', 'X-Amz-Credential', 'X-Amz-Date', 'X-Amz-Expires', 'X-Amz-Signature', 'X-Amz-SignedHeaders']
+algorithm: AWS4-HMAC-SHA256 | X-Amz-Expires (seconds from signing): 300
 GET with requests: 200 b'hello report'
 PUT with requests: 200
 object now: b'uploaded by a client with no keys'
 POST url: https://share-demo.s3.amazonaws.com/
-POST fields: ['AWSAccessKeyId', 'Content-Type', 'key', 'policy', 'signature']
-POST policy conditions: [['content-length-range', 1, 1048576], {'Content-Type': 'text/plain'}, ['starts-with', '$key', 'uploads/'], {'bucket': 'share-demo'}, ['starts-with', '$key', 'uploads/']]
+POST fields: ['Content-Type', 'key', 'policy', 'x-amz-algorithm', 'x-amz-credential', 'x-amz-date', 'x-amz-signature']
+POST policy conditions: [['content-length-range', 1, 1048576], {'Content-Type': 'text/plain'}, ['starts-with', '$key', 'uploads/'], {'bucket': 'share-demo'}, ['starts-with', '$key', 'uploads/'], {'x-amz-algorithm': 'AWS4-HMAC-SHA256'}, {'x-amz-credential': 'FOOBARKEY/20261224/us-east-1/s3/aws4_request'}, {'x-amz-date': '20261224T055230Z'}]
 POST upload: 204
 POST 2 MB (condition max 1 MiB) status in moto: 204
 GET after expiry: 200 (moto)
@@ -926,7 +989,7 @@ GET after expiry: 200 (moto)
 Honest read: moto accepted a 2 MB POST against a 1 MiB `content-length-range` condition (204) and still served a GET after a 1-second expiry (200). Real S3 enforces both (`EntityTooLarge`, `AccessDenied` on expiry, as far as I know; check current docs). That is a mock gap, not S3 behaviour. Real signature verification: not executed.
 
 **Follow-ups:**
-- *Query parameters?* This run (older-style signing): `AWSAccessKeyId`, `Signature`, `Expires`. Newer SigV4 URLs use `X-Amz-*` names. Depends on client config.
+- *Query parameters?* SigV4: `X-Amz-Algorithm`, `X-Amz-Credential`, `X-Amz-Date`, `X-Amz-Expires`, `X-Amz-SignedHeaders`, `X-Amz-Signature`. An `AWSAccessKeyId`, `Expires`, `Signature` URL is the legacy SigV2 form.
 - *How to revoke one URL?* You cannot; revoke the signer's permission or credentials, or use a short expiry.
 - *Browser uploads?* Presigned POST plus a CORS rule.
 
@@ -946,7 +1009,7 @@ Honest read: moto accepted a 2 MB POST against a 1 MiB `content-length-range` co
 - **Restore:** delete the delete marker (by its VersionId). The previous version becomes current again. Or copy an old version over the key. Both are cheap and need no backup system.
 - **Suspended:** new writes get the version id `null` and overwrite the previous null version. Old versions made earlier stay. Suspending does not turn the clock back.
 - **Lifecycle:** keeps the current version and the old (noncurrent) ones are handled by their own rules: `NoncurrentVersionExpiration`, transitions of noncurrent versions, and cleanup of expired delete markers. Without it, versions pile up quietly. Check current docs for exact rule fields.
-- **MFA delete and Object Lock:** MFA delete asks for an MFA code to permanently delete a version or change versioning state. Object Lock (needs versioning, set up at bucket creation as the docs describe) gives WORM retention: governance mode can be bypassed by users with special permission, compliance mode cannot be shortened by anyone. Both protect against mistakes and bad actors, not against a wrong dataset.
+- **MFA delete and Object Lock:** MFA delete asks for an MFA code to permanently delete a version or change versioning state. Object Lock (needs versioning; enabled at bucket creation or, since November 2023, on an existing bucket, where objects already there stay unlocked until you set retention on them) gives WORM retention: governance mode can be bypassed by users with special permission, compliance mode cannot be shortened by anyone. Both protect against mistakes and bad actors, not against a wrong dataset.
 - **Reproducibility:** a key name is not a dataset. Record `bucket + key + VersionId` (or a manifest listing them) in the run metadata, and read with `VersionId=`. Failure mode: deleting that old version by id, or a lifecycle rule expiring it, breaks reproduction. Pair with Object Lock or a retention rule when you must keep it.
 
 **Example:** Key `train.csv` gets v1, then v2. Delete it: 2 versions plus 1 delete marker, plain GET fails, v2 still readable by id. Remove the marker and the GET returns v2 again. Permanently delete v2 by id and v1 becomes current. (Numbers are in the output below.)
@@ -1065,7 +1128,7 @@ What moto differs on or does not show: an unversioned object has no VersionId he
 **Then explain:**
 - **Limits to know (all: check current docs):** memory range, timeout cap, deployment size for zip versus container image, `/tmp` size, request and response payload size, and account concurrency. They have changed over the years and sources I looked at disagree on wording, so I do not quote them from memory.
 - **Cold start:** a new execution environment must start, load the runtime and your code, then run init code. Later calls on a warm environment skip that. For ML it gets worse with big dependencies and loading a model file in init.
-- **Levers:** load the model once outside the handler (warm calls reuse it), keep dependencies small, use a container image when libraries are large, put shared libraries in layers, and use provisioned concurrency to keep environments initialised (you pay for readiness; check the docs on the cost model).
+- **Levers:** load the model once outside the handler (warm calls reuse it), keep dependencies small, use a container image when libraries are large, put shared libraries in layers, use SnapStart where it fits (Python 3.12+ since November 2024: Lambda snapshots the initialised environment and resumes from it; it cannot be combined with provisioned concurrency), and use provisioned concurrency to keep environments initialised (you pay for readiness; check the docs on the cost model).
 - **Wrong tool when:** the model needs a GPU, is large, needs sustained throughput with tight p99, or needs long runs beyond the timeout cap. Then use SageMaker endpoints or containers on ECS/EKS. Lambda is fine for a tiny model with spiky traffic.
 - **Failure modes:** throttling when concurrency is exhausted, timeouts on first request after a deploy, memory too low so CPU is also low (CPU scales with memory; check docs).
 
@@ -1679,18 +1742,39 @@ if __name__ == "__main__":
     sys.exit(1 if hits else 0)
 ```
 
-**Output (my run):** Sandbox: Python 3.13.17, boto3 1.43.118, moto 5.2.4 (decorator mode `mock_aws`, fake keys, no real AWS contact, no moto server needed for these), run with `python3 -I`. Secrets and SSM calls, then the scanner on two demo files in `code/demo_inputs/` (all values are fake; the scanner is a heuristic and misses obfuscated or high-entropy secrets):
+Demo inputs, saved in `demo_inputs/`:
+```text
+# demo_inputs/Dockerfile
+FROM python:3.12-slim
+ENV DB_PASSWORD=Sup3rS3cretPw
+ARG API_KEY=FAKE-abcdef123456
+ARG AWS_ACCESS_KEY_ID=AKIAFAKEFAKEFAKE1234
+ENV MODEL_URI=s3://ml-data/models/m1/
+ENV DB_PASSWORD_FILE=/run/secrets/db_password
+RUN pip install -r requirements.txt
+```
+```text
+# demo_inputs/train.env
+# fake values for a demo
+DB_HOST=db.internal
+DB_PASSWORD=${DB_PASSWORD}
+SLACK_TOKEN=xoxb-FAKE-111-222-333
+export API_KEY=FAKE-key-0000
+```
+(The `# demo_inputs/...` first line is a label, not part of the file; line numbers below count from the next line.)
+
+**Output (my run):** Sandbox: Python 3.13.17, boto3 1.43.118, moto 5.2.4 (decorator mode `mock_aws`, fake keys, no real AWS contact, no moto server needed for these), run with `python3 -I`. Secrets and SSM calls, then the scanner on the two demo files shown below (all values are fake; the scanner is a heuristic and misses obfuscated or high-entropy secrets):
 ```
 secret stages: ['AWSCURRENT'] | value: {"user":"etl","password":"FAKE-rotated-pw"}
 versions with stages: ["['AWSCURRENT']", "['AWSPREVIOUS']"]
 ssm without decryption: type SecureString version 1 | value starts: kms:alias/
 ssm with decryption   : FAKE-api-key-123
 Not emulated: IAM/KMS checks on these reads, real rotation Lambda, CloudTrail audit.
-/tmp/claude-0/b10_q11_20/q18/Dockerfile:2: hardcoded value for DB_PASSWORD
-/tmp/claude-0/b10_q11_20/q18/Dockerfile:3: hardcoded value for API_KEY
-/tmp/claude-0/b10_q11_20/q18/Dockerfile:4: aws-access-key-id-shape
-/tmp/claude-0/b10_q11_20/q18/train.env:4: hardcoded value for SLACK_TOKEN
-/tmp/claude-0/b10_q11_20/q18/train.env:5: hardcoded value for API_KEY
+demo_inputs/Dockerfile:2: hardcoded value for DB_PASSWORD
+demo_inputs/Dockerfile:3: hardcoded value for API_KEY
+demo_inputs/Dockerfile:4: aws-access-key-id-shape
+demo_inputs/train.env:4: hardcoded value for SLACK_TOKEN
+demo_inputs/train.env:5: hardcoded value for API_KEY
 5 finding(s)
 ```
 Commands run: `python3 -I q18_secrets.py` style (venv python) and `python3 -I secret_scan.py <Dockerfile> <train.env>` (exit code 1 when findings). Note the scanner ignored `DB_PASSWORD_FILE` (a path pointer) and the `${DB_PASSWORD}` reference. moto does not enforce IAM or KMS on these reads; the `kms:alias/...` value for the undecrypted parameter is moto's representation. **Real rotation, KMS enforcement and audit are not executed.**
@@ -1807,7 +1891,7 @@ moto implements metrics, alarms and log filtering. **CloudTrail `lookup_events` 
 
 **Example:** Role policy is perfect, bucket has default SSE-KMS, key policy names a different role: S3 checks pass, the first denying layer is the KMS key policy. Fix: add the role to the key policy (or key policy delegating to IAM) and `kms:Decrypt` on the role.
 
-**Code:**
+**Code:** Needs `iam_eval_sketch.py` from Q7 next to the script.
 ```python
 # --- file: code/q20_accessdenied_checklist.py ---
 """AccessDenied checklist as code. Reuses the simplified evaluator (iam_eval_sketch.py, copied unmodified).
@@ -1897,7 +1981,7 @@ for name, cfg in SCEN:
 print("\nSimplified: Block Public Access, Region redirects and ACLs are modelled as flags, not real evaluation.")
 ```
 
-**Output (my run):** Pure-Python only (no AWS, no moto), Python 3.13.17. It copies `code/iam_eval_sketch.py` unmodified from the Wave A sketch. Real output:
+**Output (my run):** Pure-Python only (no AWS, no moto), Python 3.13.17. It imports `iam_eval_sketch.py` from Q7. Real output:
 ```
 fixed / healthy config                           -> PASS (no layer denies)
 job really runs as a different role              -> DENY at real caller
@@ -1921,7 +2005,7 @@ objects owned by another account                 -> DENY at object ownership
 
 Simplified: Block Public Access, Region redirects and ACLs are modelled as flags, not real evaluation.
 ```
-Simplified: the evaluator is the Wave A sketch (no NotAction, policy variables or most operators); KMS, VPC endpoint policy, Block Public Access, Region and Ownership are small rules or flags I wrote, not real AWS evaluation. The order shown is a debugging order, not AWS's internal order. **Real CloudTrail, the policy simulator and Access Analyzer are not executed.** For reference, moto only enforces IAM when auth enforcement is switched on, so it cannot reproduce this failure by default.
+Simplified: the evaluator is the Q7 sketch (no NotAction, policy variables or most operators); KMS, VPC endpoint policy, Block Public Access, Region and Ownership are small rules or flags I wrote, not real AWS evaluation. The order shown is a debugging order, not AWS's internal order. **Real CloudTrail, the policy simulator and Access Analyzer are not executed.** For reference, moto only enforces IAM when auth enforcement is switched on, so it cannot reproduce this failure by default.
 
 **Follow-ups:**
 - *The role policy looks right, still denied?* Look for an explicit deny in SCP, boundary or bucket policy, then KMS.
@@ -2015,7 +2099,7 @@ lifecycle read-back: {'DaysAfterInitiation': 7}
 **Say this first (1 line):** An Auto Scaling group keeps a fleet of EC2 instances between a min and a max, built from a launch template, and a scaling policy moves desired capacity. It is for self-managed workers; SageMaker endpoints have their own autoscaling.
 
 **Then explain:**
-- **Launch template vs launch configuration:** the template is versioned and the current choice; launch configurations are legacy (check current docs for current status). Pin a version or use `$Latest` knowingly.
+- **Launch template vs launch configuration:** the template is versioned and the current choice; launch configurations are legacy: they get no new features, and accounts created on or after 1 October 2024 cannot create them at all. Pin a version or use `$Latest` knowingly.
 - **Capacity:** min is the floor, max is the ceiling, desired is what the group tries to run now. Scaling policies only change desired inside min and max.
 - **Health checks:** EC2 status checks by default; ELB checks if behind a load balancer. The grace period stops the group killing a GPU node that is still loading a model. Too short a grace period gives a replace-loop.
 - **Policies:** target tracking (hold a metric near a value, simplest), step (different actions per alarm size), scheduled (known peaks, like a nightly batch). Queue depth per worker is often a better metric for batch workers than CPU.
@@ -2516,7 +2600,7 @@ job defs: ['embed-job:1']
 
 **Example:** Bucket ml-secure-data: partner account 222222222222 may read `train/*` only. With a Deny on `train/*` the GET returns 403 but `other/` still returns 200.
 
-**Code:**
+**Code:** Needs `iam_eval_sketch.py` from Q7 next to the script.
 
 ```json
 {
@@ -2609,16 +2693,17 @@ TLS ctx: ('Allow', 'identity or resource policy allows (same account)')
 **Say this first (1 line):** None of the three grants anything. A permissions boundary and a session policy cap one identity; an SCP caps a whole account or OU. Effective access is what the identity policy allows and every cap also allows, and any explicit deny wins.
 
 **Then explain:**
-- **Permissions boundary:** set by an IAM admin on a user or role; maximum permissions that role can ever have. Does not grant. Does not limit resource policies naming the exact principal ARN (check current docs).
+- **Permissions boundary:** set by an IAM admin on a user or role; maximum permissions that role can ever have. Does not grant. In the same account, a resource policy that grants to an IAM user ARN or to a role session ARN is not limited by the boundary's implicit deny; a grant to the role ARN is limited (Q7). Check current docs.
 - **SCP:** set in AWS Organizations on accounts or OUs; a ceiling over all principals there. It does not apply to the management account, and does not grant. Service-linked roles are exempt (check current docs).
 - **Session policy:** passed when assuming a role or federating; narrows that session only, as an intersection with the role's permissions.
 - **Delegation:** let ML engineers create roles `ml-*`, but only with the boundary attached, and deny changing or removing the boundary. Then a role they create with AdministratorAccess is still capped to S3, SageMaker, logs and ECR reads.
+- **RCPs, the fourth cap:** since November 2024 AWS Organizations also has resource control policies, which cap what anyone (including outsiders) can do to your resources in supported services such as S3, STS, KMS, SQS and Secrets Manager. SCPs cap your principals; RCPs cap access to your resources. Neither grants.
 - **Guardrail:** a Deny on `iam:CreateRole` when `iam:PermissionsBoundary` is not the approved ARN (as an SCP or identity-policy deny). Also protect the boundary policy itself from edits, which this sketch does not show.
 - **Failure modes:** boundary missing `iam:PassRole` where the job needs it; forgetting that SCP and boundary only cut, so a role with an empty identity policy still has nothing.
 
 **Example:** Engineer creates `ml-trainer` with the boundary: allowed. Without it: denied. Attaching AdministratorAccess to ml-trainer is allowed as an action, but its iam:CreateUser and ec2:RunInstances are outside the boundary, so denied.
 
-**Code:**
+**Code:** Needs `iam_eval_sketch.py` from Q7 next to the script.
 
 ```python
 import json, os, sys
@@ -2665,7 +2750,7 @@ row("session policy: PutObject (out of scope)", "s3:PutObject", "arn:aws:s3:::ml
 row("session policy alone, role has no identity allow", "s3:GetObject", "arn:aws:s3:::ml-data/train/a", identity=[], session=sess)
 ```
 
-**Output (my run):** Ran with `python3 -I` from an empty temp dir, Python 3.13.17, boto3 1.43.118, moto 5.2.4, fake keys, in-process `mock_aws()` (no moto server needed, no network to AWS). Moto is API shape only: Simplified evaluator (copied from the Wave A sketch; I added only `StringNotEquals` in my copy). Not handled: NotAction/NotResource, policy variables, most condition operators and set operators, the boundary-vs-resource-policy rules beyond the principal-ARN case, session-policy details for role chaining, service-linked roles, SCPs at several OU levels beyond a simple list, implicit-deny nuances for iam:PassRole. Real IAM: not executed.
+**Output (my run):** Ran with `python3 -I` from an empty temp dir, Python 3.13.17, boto3 1.43.118, moto 5.2.4, fake keys, in-process `mock_aws()` (no moto server needed, no network to AWS). The script uses only the simplified evaluator from Q7 (no AWS calls). Not handled: NotAction/NotResource, policy variables, most condition operators and set operators, the boundary-vs-resource-policy rules beyond the principal-ARN case, session-policy details for role chaining, service-linked roles, SCPs at several OU levels beyond a simple list, implicit-deny nuances for iam:PassRole. Real IAM: not executed.
 
 ```text
 -- engineer (identity policy) creating roles
@@ -2730,7 +2815,7 @@ except Exception as e:
 print("chain order in this botocore:", names) if %r else None
 '''
 
-tmp = tempfile.mkdtemp(dir="/tmp/claude-0/b10_q31_40")
+tmp = tempfile.mkdtemp()
 creds_file = os.path.join(tmp, "credentials")
 open(creds_file, "w").write("[default]\naws_access_key_id = AKIAFAKEFILEKEY0000\naws_secret_access_key = fakesecretfile\n")
 tok = os.path.join(tmp, "token"); open(tok, "w").write("fake.jwt.token")
@@ -2798,7 +2883,7 @@ NOT executed: IMDS (disabled), web identity / IRSA / Pod Identity (need an STS e
 - **Reserved:** carves a slice out of the pool for one function. Guarantee (others cannot take it) and cap (the function cannot exceed it). Setting it to 0 effectively switches the function off. It costs nothing extra by itself.
 - **Provisioned:** keeps pre-initialised environments warm to dodge cold starts; it is billed while provisioned, applies to a version or alias, and is separate from reserved (check current docs).
 - **Throttling differs by source:** synchronous caller gets a 429 and must retry; asynchronous events are queued and retried by Lambda for a while, then go to a DLQ or on-failure destination; SQS pollers back off and the messages reappear after the visibility timeout, and can land in the queue's DLQ after the max receive count even though the code never ran. So set visibility timeout above function timeout and a sensible max receive count.
-- **Scaling speed** is bounded too (burst then steady increase; check current docs), so reserved is not the only brake. For SQS there is also a per-mapping maximum concurrency setting; moto accepted that shape (see run).
+- **Scaling speed** is bounded too: each function can add up to 1,000 execution environments every 10 seconds (changed in late 2023 from the older burst-then-500-per-minute model; check current docs), so reserved is not the only brake. For SQS there is also a per-mapping maximum concurrency setting; moto accepted that shape (see run).
 
 **Example:** Hand-check the simulation: 20 messages per second for 20 s is 400 messages; each takes 3 s and holds one database connection. Unlimited-ish (100): peak 60 running (20 x 3), database limit 10 is exceeded. Reserved 10: running never passes 10, 400 messages drain at about 10/3 per second, so about 120 s (run says 121). The cost of protection is a 330-message peak backlog and a longer drain, which is the right place for waiting.
 
@@ -3126,7 +3211,7 @@ same query without a partition filter reads: 120
 
 **Then explain:**
 - **Why small files hurt:** one GET per object, per-request latency, and ListObjectsV2 returns a limited page of keys (a thousand per call; check current docs), so enumerating a million keys alone is a thousand calls. Requests also have rate and billing dimensions (check current docs).
-- **Fixes:** pack samples into shards (tar for WebDataset, Parquet row groups); use ranged GETs and parallel reads inside a shard; spread load with sensible prefixes; cache hot shards on local NVMe or EBS; avoid listing at start by shipping a manifest.
+- **Fixes:** pack samples into shards (tar for WebDataset, Parquet row groups); use ranged GETs and parallel reads inside a shard; spread load with sensible prefixes; cache hot shards on local NVMe or EBS; avoid listing at start by shipping a manifest. Newer options to name: **S3 Express One Zone** (single-AZ, low latency) for hot training data, and **Mountpoint for Amazon S3** when code wants a file path (it is not a full POSIX file system; check current docs).
 - **SageMaker input modes:** File copies the data to the instance volume before training; Pipe streams it (older, framework-limited); FastFile exposes S3 objects as files read on demand. Which one wins depends on dataset size and access pattern; check current docs.
 - **Failure modes:** shards too large for random access, shuffling across shards done wrong (poor mixing), training stalling on cold reads, request throttling when thousands of workers start together.
 
@@ -3444,9 +3529,9 @@ Not executed: DNS resolution to endpoint ENIs, routing, the actual hang/timeout 
 
 **Example:** Hand-check from the output: S3 with identity and bucket policy allows; remove either and it denies. Same shape for ECR, KMS and AssumeRole. The last case shows an explicit Deny in the bucket policy beating both allows.
 
-**Code:** Uses the simplified evaluator copied from `scratch/B4P10_wavea/iam_eval_sketch.py` (copy kept beside the script). Dev account 111111111111 and prod 222222222222 are fake. Run with `python3 -I` from the venv (boto3 1.43.118, moto 5.2.4); fake keys only.
+**Code:** Uses the simplified evaluator `iam_eval_sketch.py` from Q7 (saved beside the script). Dev account 111111111111 and prod 222222222222 are fake. Run with `python3 -I` from the venv (boto3 1.43.118, moto 5.2.4); fake keys only.
 ```python
-# Q40: cross-account promotion. Uses the simplified evaluator (copied from scratch/B4P10_wavea). Principal: role in DEV or PROD.
+# Q40: cross-account promotion. Uses the simplified evaluator from Q7. Principal: role in DEV or PROD.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iam_eval_sketch import evaluate
@@ -3637,7 +3722,7 @@ ok   no secrets (KEY/SECRET/PASSWORD)
 
 **Example:** Policy allows one model in `us-east-1`. Calling that model: allowed. Another model: implicit deny. Same model in `eu-west-1`: denied by the Region condition (see output).
 
-**Code:** IAM check, `invoke_model` on the mock, a VPC endpoint record, and a probe of which Bedrock control-plane calls the mock implements.
+**Code:** IAM check, `invoke_model` on the mock, a VPC endpoint record, and a probe of which Bedrock control-plane calls the mock implements. Needs `iam_eval_ext.py` from Q47 next to the script.
 ```python
 """Q42: Bedrock boundary. moto mock, fake keys. API shape only."""
 import os, sys, json
@@ -3734,6 +3819,7 @@ list_foundation_models: NotImplementedError: The list_foundation_models action h
 - AZ choice matters: capacity differs per AZ and per Region, and a multi-AZ cluster adds latency. Capacity reservations or capacity blocks can guarantee GPUs for a window (check current docs); GPU quota and capacity surprises are common.
 - Spot is a poor fit for tightly coupled multi-node jobs: one reclaimed node can kill the whole job (Q14 covers single-node checkpointing).
 - The bottleneck is often I/O: many workers reading small files from S3 (Q36) and checkpoints written as one big blob. Shard data, cache on local NVMe, write sharded checkpoints, keep the checkpoint interval a trade-off.
+- Managed alternative to raw EC2: **SageMaker HyperPod** (persistent clusters run with Slurm or EKS, with health checks and automatic replacement of faulty nodes, and in late 2025 'checkpointless' recovery). Name it when the question is about long multi-node training; check current docs for what your orchestrator supports.
 - Algorithm and parallelism strategy (data, tensor, pipeline) belong to Books 1 and 2.
 
 **Example:** Spec asks for 4 nodes, EFA on, strategy `cluster`, all in `ap-south-1a`. If you changed the strategy to `spread`, the checker flags it: EFA multi-node training normally wants a cluster group.
@@ -3783,6 +3869,7 @@ with mock_aws():
           "| EfaSupported:", it.get("NetworkInfo", {}).get("EfaSupported"))
 ```
 ```yaml
+# q43_cluster_spec.yaml
 # Spec for a multi-node training cluster. Field names are OUR schema, mapped to EC2 API fields in the checker.
 # Instance type, EFA support and capacity are examples only: check current docs and your account quotas.
 cluster:
@@ -4130,7 +4217,96 @@ PASS  123456789012.dkr.ecr.us-east-1.amazonaws.com/ml/pd-model:v1@ pinned by dig
 
 **Example:** team-a principal reading a team-a object: allow. team-b reading team-a data: deny. Principal with no `team` tag: deny. Training job created with `team=team-b` by a team-a principal: deny. With tag-editing allowed, team-b re-tags the object to `team-b` and then reads it: both steps allow.
 
-**Code:** the ABAC policy and cases (`q47_abac.py`) use the extended evaluator `iam_eval_ext.py` (in code/), derived from the Wave A sketch.
+**Code:** first the extended evaluator, saved as `iam_eval_ext.py` (Q42, Q48, Q49 and Q50 use it too), then the ABAC policy and cases (`q47_abac.py`).
+```python
+# iam_eval_ext.py: save under this name; several later scripts import evaluate() from it.
+"""Extended version of iam_eval_sketch.py: adds NotAction, NotResource, policy variables (${aws:PrincipalTag/team}),
+negated and IfExists condition operators, Null, Date operators, principal-aware resource-policy Deny and the
+management-account SCP exemption. STILL SIMPLIFIED: no KMS key-policy or trust-policy rules, no RCPs, no VPC
+endpoint policies, no Block Public Access, no service-linked roles, few condition operators. Not AWS."""
+import fnmatch
+from datetime import datetime
+
+def L(x): return x if isinstance(x, list) else [x]
+
+def _sub(s, ctx):
+    s = str(s)
+    for k, v in ctx.items():
+        s = s.replace("${" + k + "}", str(v))
+    return s
+
+def _pmatch(pats, val, ctx):
+    return any(fnmatch.fnmatchcase(val, _sub(p, ctx)) for p in L(pats))
+
+def _dt(x): return datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+
+def _cond_ok(cond, ctx):
+    for op, kv in (cond or {}).items():
+        if_exists = op.endswith("IfExists"); base = op[:-8] if if_exists else op
+        for k, vals in kv.items():
+            have = ctx.get(k)
+            vals = [_sub(v, ctx) for v in L(vals)]
+            if base == "Null":
+                ok = (have is None) == (vals[0].lower() == "true")
+            elif have is None:
+                ok = if_exists or base in ("StringNotEquals", "StringNotLike", "ArnNotLike", "ArnNotEquals")
+            elif base in ("StringEquals", "ArnEquals"): ok = have in vals
+            elif base in ("StringLike", "ArnLike"): ok = any(fnmatch.fnmatchcase(have, v) for v in vals)
+            elif base in ("StringNotEquals", "ArnNotEquals"): ok = have not in vals
+            elif base in ("StringNotLike", "ArnNotLike"): ok = not any(fnmatch.fnmatchcase(have, v) for v in vals)
+            elif base == "Bool": ok = str(have).lower() in [v.lower() for v in vals]
+            elif base == "DateLessThan": ok = _dt(have) < _dt(vals[0])
+            elif base == "DateGreaterThan": ok = _dt(have) > _dt(vals[0])
+            else: raise NotImplementedError(op)
+            if not ok: return False
+    return True
+
+def _principal_ok(s, principal_arn):
+    pr = s.get("Principal")
+    if pr is None: return True              # identity-based or SCP statement: no Principal element
+    if pr == "*": return True
+    if not isinstance(pr, dict) or not principal_arn: return False
+    acct = principal_arn.split(":")[4] if principal_arn.count(":") >= 4 else ""
+    for p in L(pr.get("AWS", [])):
+        if p == "*" or p == principal_arn or p == f"arn:aws:iam::{acct}:root": return True
+    return False
+
+def _hit(policy, action, resource, ctx, effect, principal_arn=None):
+    for s in L(policy.get("Statement", [])):
+        if s["Effect"] != effect: continue
+        a_ok = (not _pmatch(s["NotAction"], action, ctx)) if "NotAction" in s else _pmatch(s["Action"], action, ctx)
+        r_ok = (not _pmatch(s["NotResource"], resource, ctx)) if "NotResource" in s else _pmatch(s.get("Resource", "*"), resource, ctx)
+        if a_ok and r_ok and _principal_ok(s, principal_arn) and _cond_ok(s.get("Condition"), ctx):
+            return True
+    return False
+
+def _skips_boundary(arn):
+    # same account: a resource-policy grant to an IAM user ARN or to a role SESSION ARN is not limited by the
+    # boundary's implicit deny; a grant to the ROLE ARN is limited
+    return bool(arn) and (":user/" in arn or ":assumed-role/" in arn)
+
+def evaluate(action, resource, ctx=None, identity=(), boundary=None, scps=(), session=None, resource_policy=None,
+             same_account=True, principal_arn=None, management_account=False):
+    ctx = dict(ctx or {})
+    if principal_arn: ctx.setdefault("aws:PrincipalArn", principal_arn)
+    scps = [] if management_account else list(scps)      # SCPs do not affect the management account
+    pols = list(identity) + scps + ([boundary] if boundary else []) + ([session] if session else [])
+    if any(_hit(p, action, resource, ctx, "Deny") for p in pols) or \
+       (resource_policy and _hit(resource_policy, action, resource, ctx, "Deny", principal_arn)):
+        return "Deny", "explicit deny"
+    for i, scp in enumerate(scps):
+        if not _hit(scp, action, resource, ctx, "Allow"): return "Deny", f"implicit deny: SCP level {i} has no allow"
+    rp_allow = bool(resource_policy) and _hit(resource_policy, action, resource, ctx, "Allow", principal_arn)
+    ident_allow = any(_hit(p, action, resource, ctx, "Allow") for p in identity)
+    if boundary is not None and not _hit(boundary, action, resource, ctx, "Allow") and not (rp_allow and same_account and _skips_boundary(principal_arn)):
+        return "Deny", "implicit deny: outside permissions boundary"
+    if session is not None and not _hit(session, action, resource, ctx, "Allow"):
+        return "Deny", "implicit deny: outside session policy"
+    if same_account:
+        return ("Allow", "identity or resource policy allows (same account)") if (ident_allow or rp_allow) else ("Deny", "implicit deny: nothing allows")
+    if ident_allow and rp_allow: return "Allow", "cross-account: identity AND resource policy allow"
+    return "Deny", "implicit deny: cross-account needs both sides" + ("" if ident_allow or rp_allow else " (neither present)")
+```
 ```python
 """Q47: ABAC with the extended evaluator + moto session-tag shape. Simplified evaluator; see 'not modelled' list at the end."""
 import os, sys, json
@@ -4221,6 +4397,8 @@ tags on the role vs on the session precedence, tag policies, and anything in a r
 **Then explain:**
 - An action is allowed only if every SCP level on the path allows it (and an identity or resource policy also allows it). An explicit deny in any SCP wins.
 - The management account is not restricted by SCPs, so keep workloads out of it.
+- Pair SCPs with **RCPs** (resource control policies, November 2024) for a data perimeter: an RCP can deny access to your S3 buckets, KMS keys and so on from principals outside the organisation, which an SCP cannot do because it only binds your own principals. RCPs cover only some services (check the current list).
+- Since September 2025 SCPs accept the full IAM policy language (conditions and `NotAction` in Allow statements, `NotResource`), so write the simplest form that works and test it.
 - Region guardrail: deny everything outside approved Regions, with `NotAction` for global services (IAM, Organizations, and so on) so you do not break them. The right list of global-service actions changes; check current docs.
 - Org and audit guardrails: deny `organizations:LeaveOrganization` and the CloudTrail stop, delete, update and event-selector actions.
 - Create-time rules: deny a create call when a required tag is absent (`Null` on `aws:RequestTag/<k>`). Encryption-on-create rules depend on condition keys that exist per action; check current docs.
@@ -4229,7 +4407,7 @@ tags on the role vs on the session precedence, tag policies, and anything in a r
 
 **Example:** Everything below uses an AdministratorAccess-like identity policy. Training in ap-south-1: allowed. In us-east-1: denied. Same as BreakGlass: allowed. `iam:ListRoles` in us-east-1: allowed (global service exempt). Stopping CloudTrail: denied, except for BreakGlass. Leaving the org: denied unless the caller is the management account.
 
-**Code:** the SCP document (JSON) and the script that validates it, creates it in moto and runs the cases.
+**Code:** the SCP document (JSON) and the script that validates it, creates it in moto and runs the cases. Needs `iam_eval_ext.py` from Q47 next to the script.
 ```python
 """Q48: SCP documents, structural validation, moto organizations, evaluator runs. Real SCP enforcement NOT executed."""
 import os, sys, json
@@ -4284,6 +4462,7 @@ for name, act, ctx, who, mgmt in rows:
     print(f"{name:36s} {d[0]:5s} {d[1]}")
 print("\nSimplified: no Organizations hierarchy (root -> OU -> account all need an allow), no service-linked-role exemption, no condition-key availability per action.")
 ```
+Save as `scp_ml_org.json` next to the script:
 ```json
 {"Version": "2012-10-17", "Statement": [
  {"Sid": "DenyOutsideApprovedRegions", "Effect": "Deny",
@@ -4345,7 +4524,7 @@ Simplified: no Organizations hierarchy (root -> OU -> account all need an allow)
 
 **Example:** Hand-check: the dev training role has no allow on the prod bucket and the bucket policy denies any writer other than the promoter, so a PUT to `acme-ml-prod-models/approved/credit_v7.tar.gz` by the training role is denied twice. The promoter, which has an identity allow in shared and a bucket allow in prod, is allowed.
 
-**Code:** the role and permission matrix (YAML) and the checker (`q49_check.py`) with the extended evaluator.
+**Code:** the role and permission matrix (YAML) and the checker (`q49_check.py`) with the extended evaluator. Needs `iam_eval_ext.py` from Q47 next to the script.
 ```python
 """Q49: validate the role matrix with pyyaml, then run evaluator cases: the dev training role must not write to prod."""
 import os, sys
@@ -4390,6 +4569,7 @@ assert run("data-eng role reads prod model bucket", "data-eng-pipeline", "s3:Get
 print("\nTraining role cannot write to prod: shown on the simplified model above (denied twice: no allow on the bucket side, plus an explicit deny). Real AWS also applies SCPs, KMS and endpoint policies: not executed.")
 ```
 ```yaml
+# q49_matrix.yaml
 # Role and permission matrix for a lending/payments ML platform (illustrative; account ids are fake)
 accounts:
   shared: {id: "333333333333", purpose: "ECR, CI roles, org logging, artifacts promoted from dev"}
@@ -4451,13 +4631,14 @@ Training role cannot write to prod: shown on the simplified model above (denied 
 **Then explain:**
 - First: what kind of credential is it? An IAM role has no long-term access key. A leaked key beginning with `AKIA` belongs to an IAM user; one beginning with `ASIA` is a temporary credential from a role session. The first you deactivate and delete; the second you cannot deactivate, so you revoke older sessions (below).
 - Order: (1) confirm with CloudTrail which calls that key or session made, and from where (the first look, since you must not lose evidence); (2) deactivate the key (do not delete it yet if you want it for evidence, check your process); (3) for role sessions, attach a deny with `aws:TokenIssueTime` before "now", which cuts all older sessions; new legitimate sessions still work; (4) rotate any secrets the key could read; (5) review S3, SageMaker, IAM changes and look for persistence (new users, keys, roles, trust policy edits, endpoints, cross-account grants); (6) remove the key from the repo and history, though treat it as public forever; (7) add detection.
+- AWS may act first: for keys found exposed in public places, it can attach the managed policy `AWSCompromisedKeyQuarantine` (versioned, e.g. V3) to the IAM user and notify you. It blocks only some high-risk actions and does not deactivate the key, so it is not the fix.
 - Afterward: use roles and short-lived credentials (Q3, Q9, Q31), secret scanning and push protection, permissions boundaries and least privilege (Q8, Q30), SCP guardrails (Q48), alarms on unusual API activity.
 - Edge cases: a long-term user key has no `TokenIssueTime`, so the deny-before-time policy does not stop it; deactivation does. CloudTrail has delivery delay and may not record every data event unless enabled (check current docs).
 - Security design in depth is Part 12.
 
 **Example:** Cutoff 10:00. A session issued at 09:00 is denied; one issued at 10:30 is allowed. A long-term key (no issue time in the request) is not touched by this policy: deactivate it.
 
-**Code:** the drill (moto server on port 8541, `aws` CLI and boto3, the evaluator and a small scanner).
+**Code:** the drill (moto server on port 8541, `aws` CLI and boto3, the evaluator and a small scanner). Needs `pip install 'moto[server]' awscli` and `iam_eval_ext.py` from Q47 next to it.
 ```python
 """Q50: leaked key incident drill. moto_server on port 8541 (fake keys), aws CLI + boto3, scanner, time-conditioned deny via evaluator."""
 import os, sys, re, json, subprocess, time, shutil
@@ -4539,3 +4720,87 @@ line 3: ASIA**** (temporary credential)
 
 **Common mistakes:** deleting before reading CloudTrail; forgetting temporary sessions are still valid; rotating the key but ignoring what it read; no review for persistence; blaming the developer instead of removing long-term keys.
 
+---
+
+### Q51 ⭐⭐ 🟡 What does Amazon Bedrock AgentCore provide, and when would you use it instead of hosting an agent runtime yourself (containers on ECS or EKS, or Lambda)?
+**Asked at:** Editorial: added in the 2026 refresh from the trend note (agent platform questions for AWS ML and LLM roles). No interview report naming AgentCore was found; AWS documentation topics from web search snippets only, pages not opened.
+**Say this first (1 line):** AgentCore is AWS's managed plumbing for running agents (isolated session runtime, memory, tool gateway, agent identity, policy and observability) that works with any framework or model; I would use it to avoid building that plumbing, and self-host when I need control it does not give or must stay portable.
+
+**Then explain:**
+- First separate two things. **Bedrock** is the model API (Q42). **AgentCore** is for running the agent: your code, its sessions, its tools and its permissions. The agent can call a model that is not on Bedrock.
+- **Runtime:** hosts your agent or tool server, with each user session in its own microVM (isolated CPU, memory and file system) and sessions of up to 8 hours on the default compute. State that must outlive a session goes to Memory.
+- **Memory:** short-term events per session and long-term records you can retrieve later.
+- **Gateway:** turns existing APIs and Lambda functions into tools an agent can call (MCP style), so authentication and logging sit in one place.
+- **Identity:** an identity for the agent workload, inbound auth for callers, and outbound OAuth or API keys for third-party tools, so secrets are not in the prompt or the code.
+- **Policy** (generally available March 2026): rules checked at the Gateway before a tool call runs. This is the control to name for "the model decided to do something it should not".
+- **Also:** observability (traces and metrics), evaluations, and managed browser and code-interpreter sandboxes. The service has grown quickly; check the current list, Regions and quotas.
+- **Self-host when:** you already run a strong Kubernetes platform, need a feature or Region it lacks, must run the same stack on another cloud, or your agent is a simple request-response call that a Lambda or one container serves. Then you own session isolation, state, tool auth, approval, audit and sandboxing of generated code.
+- **Failure modes either way:** one broad IAM role shared by all agents, secrets in the context window, no human approval on write actions, no spend or rate limit, no trace of which tool call did what.
+
+**Example:** a support agent may read tickets freely, but a refund needs a second person, and anything else is refused. In AgentCore that is a Gateway with policy rules plus an identity per agent. Self-hosted, you write the gate yourself, which is what the second half of the code does.
+
+**Code:** part 1 reads API names from the installed SDK's service model (no AWS call), so the component names are checked against something real. Part 2 is a toy self-hosted tool gate, not AgentCore and not Cedar policy syntax.
+```python
+# q51.py: (1) read AgentCore API names from the installed SDK (offline); (2) the minimum a self-hosted tool gateway needs
+import json, time, hashlib
+import boto3, botocore
+
+ses = boto3.session.Session(aws_access_key_id="testing", aws_secret_access_key="testing", region_name="us-east-1")
+want = {"bedrock-agentcore-control": ["CreateAgentRuntime", "CreateGateway", "CreateGatewayTarget", "CreatePolicyEngine",
+                                      "CreatePolicy", "CreateMemory", "CreateWorkloadIdentity", "CreateOauth2CredentialProvider"],
+        "bedrock-agentcore": ["InvokeAgentRuntime", "CreateEvent", "RetrieveMemoryRecords", "StartCodeInterpreterSession",
+                              "StartBrowserSession", "GetWorkloadAccessToken"]}
+print("boto3", boto3.__version__, "| botocore", botocore.__version__)
+for service, ops in want.items():
+    have = set(ses.client(service).meta.service_model.operation_names)
+    print(f"{service}: {len(have)} operations; names I checked that are absent: {[o for o in ops if o not in have]}")
+
+# self-hosted version of one piece: every tool call passes a gate that knows the agent's identity, and is logged
+RULES = {"support-agent": {"read_ticket": "allow", "refund": "approve"}}     # anything not listed is denied
+LOG, PREV = [], "0" * 64
+def gate(agent, tool, args, approved_by=None):
+    global PREV
+    rule = RULES.get(agent, {}).get(tool, "deny")
+    if rule == "approve":
+        rule = "allow" if approved_by and approved_by != agent else "needs_approval"
+    rec = {"agent": agent, "tool": tool, "args": args, "decision": rule, "approved_by": approved_by, "prev": PREV}
+    PREV = hashlib.sha256(json.dumps(rec, sort_keys=True).encode()).hexdigest()
+    LOG.append(rec)
+    return rule
+
+calls = [("support-agent", "read_ticket", {"id": 7}, None),
+         ("support-agent", "refund", {"id": 7, "amount": 50}, None),
+         ("support-agent", "refund", {"id": 7, "amount": 50}, "support-agent"),
+         ("support-agent", "refund", {"id": 7, "amount": 50}, "lead-asha"),
+         ("support-agent", "delete_customer", {"id": 7}, "lead-asha"),
+         ("unknown-agent", "read_ticket", {"id": 7}, None)]
+for agent, tool, args, who in calls:
+    print(f"{agent:14s} {tool:16s} approved_by={str(who):14s} -> {gate(agent, tool, args, who)}")
+print(len(LOG), "calls logged, each record carries the hash of the previous one")
+```
+
+**Output (my run):** run with `python -I`, offline. The operation counts depend on the SDK version and will differ in yours. No AgentCore resource was created, and moto was not used. Part 2 is my own stand-in.
+```text
+boto3 1.45.8 | botocore 1.45.8
+bedrock-agentcore-control: 175 operations; names I checked that are absent: []
+bedrock-agentcore: 82 operations; names I checked that are absent: []
+support-agent  read_ticket      approved_by=None           -> allow
+support-agent  refund           approved_by=None           -> needs_approval
+support-agent  refund           approved_by=support-agent  -> needs_approval
+support-agent  refund           approved_by=lead-asha      -> allow
+support-agent  delete_customer  approved_by=lead-asha      -> deny
+unknown-agent  read_ticket      approved_by=None           -> deny
+6 calls logged, each record carries the hash of the previous one
+```
+
+**Follow-ups:**
+- *Runtime or Lambda for an agent?* Lambda for short, stateless steps (note its time cap, Q12); a session-isolated runtime when a conversation holds state, streams for a long time or runs generated code.
+- *How is this different from Bedrock Agents?* Bedrock Agents, now called Agents Classic, is the earlier configure-an-agent service. AWS closed it to new customers on 30 July 2026 and recommends AgentCore; existing customers can keep running it, without new features (search snippet of AWS docs, check the current page).
+- *What are the equivalents elsewhere?* Microsoft's Foundry Agent Service and Google's Agent Runtime (formerly Vertex AI Agent Engine). Map by function, not by name (check current docs).
+- *Portability?* Keep agent logic and tool contracts (MCP) independent of the host, so the gateway and runtime can be swapped.
+
+**Common mistakes:**
+- Calling AgentCore a model or a framework.
+- Trusting the system prompt to enforce permissions instead of a policy outside the model.
+- One execution role for every agent.
+- Quoting limits or Region coverage from memory.

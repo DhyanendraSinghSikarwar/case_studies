@@ -1,11 +1,11 @@
 # Book 4 — Part 2: Docker for ML (images, layers, multi-stage builds, GPU, Compose and security)
 
 **Topic:** containerising ML work: images and layers, build caching, multi-stage builds, base-image and CUDA choices, the NVIDIA Container Toolkit, size reduction, reproducibility, secrets and security, healthchecks, volumes, networking, Compose, registries and debugging
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 17, ⭐⭐ 18, ⭐ 10)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 16, ⭐⭐ 20, ⭐ 9)  |  **Date:** 2026-12-24  |  **Status:** Answered; refreshed December 2026
 
 Scope note: Part 1 owns Git, packaging and testing; Part 3 owns Kubernetes and Helm (only pointers here); Part 7 owns CI/CD design (only cache and lint fragments here); Part 10 owns AWS (ECR and IAM details); Book 2 owns LLM serving internals; Book 3 owns SQL; Book 6 owns product and business.
 
-Evidence limits: the free pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND), so every source is a search snippet only (see research_notes/Book4_Part02_sources.md). No page was found that reports exact Docker questions asked by a named company; one PracHub snippet labels a layer-caching question as an eBay applied scientist question, which is unverified. 'Asked at' tags therefore name source types (guides, docs, job postings), not verified company reports. Execution limit: the Docker CLI is installed but there is no Docker daemon in this sandbox (docker info fails), so no image was built or run; Wave B may run hadolint, docker compose config, buildx and --help output, and Python scripts, and must label everything else 'not executed'.
+Evidence limits: the free pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND), so every source is a search snippet only (see research_notes/Book4_Part02_sources.md). No page was found that reports exact Docker questions asked by a named company; one PracHub snippet labels a layer-caching question as an eBay applied scientist question, which is unverified. 'Asked at' tags therefore name source types (guides, docs, job postings), not verified company reports. Execution limit: the Docker CLI is installed but there is no Docker daemon in this sandbox (docker info fails), so no image was built or run; The answers therefore run only hadolint, docker compose config, buildx and --help output, and Python scripts, and label everything else 'not executed'.
 
 ---
 
@@ -407,7 +407,8 @@ hadolint exit code: 0
 - **full python image** includes compilers and tools: big; fine for a builder stage, not for runtime.
 - **distroless** has no shell and no package manager: smaller attack surface, harder to debug. Debug with a debug variant, an ephemeral debug container, or `docker cp`. Worth it once the service is stable and you have a scanning and debug story. Python distroless needs care with the venv and the interpreter path.
 - **ubuntu:** familiar and good when you need system packages or CUDA (Q5). Heavier than slim.
-- **Tag choice:** pin minor version and OS release, such as `python:3.11-slim-bookworm`. Avoid `latest` and bare `3`, which change under you. For strict reproducibility add the digest (Q8). Check current docs for supported Python versions and OS releases.
+- **Tag choice:** pin minor version and OS release, such as `python:3.11-slim-bookworm`. Avoid `latest` and bare `3`, which change under you. For strict reproducibility add the digest (Q8).
+- **Dated detail:** the examples here use Debian 12 (bookworm) tags. Debian 13 (trixie) is now the current stable release and the default for the official `python` images, so start new services on a `-slim-trixie` tag after testing. Python 3.11 only gets security fixes, so prefer a newer minor version if your libraries support it. Vendors also publish hardened, minimal images (for example Docker Hardened Images, made free in December 2025) as another starting point.
 - **My defaults:** sklearn API: `python:3.11-slim-bookworm`, install pinned wheels, run as non-root. PyTorch service: same base, with the right torch wheel (CPU-only index for CPU serving; for GPU see Q5).
 
 **Example:** The script below asks pip's own tag logic which platform tags this box accepts (glibc, so `manylinux`) and what an alpine box (`musllinux_1_2`) would accept. A wheel named `...manylinux2014_x86_64.whl` is accepted by the first and rejected by the second. So pip on alpine falls back to the source package.
@@ -504,6 +505,7 @@ hadolint exit code: 0
 - **Pip wheel carries CUDA.** The Linux PyTorch wheels ship the CUDA user-space libraries they need (check the current PyTorch install page for the index URL and CUDA tag). So the image only needs Python, the wheel, and a host with an NVIDIA driver and the NVIDIA Container Toolkit. The driver is never in the image (Q6).
 - **Picking:** (1) python-slim plus the right wheel index: simplest, you control Python, usually the choice for pure inference. (2) `pytorch/pytorch` images: convenient, bundles tested versions, but bigger and you inherit its Python and OS. (3) `nvidia/cuda` runtime plus pip: when you need system CUDA libs, TensorRT, or NVIDIA's exact userland. Use a multi-stage with `devel` as builder and `runtime` as final if you must compile.
 - **Size.** Roughly: slim plus CUDA wheel is large because the wheel itself is large (GBs); `devel` is the biggest; CPU-only wheel is much smaller. Measure with `docker images` or `docker history` on your build (not done here).
+- **Dated detail:** recent PyTorch releases (2.11 onwards) make a CUDA 13 build the default Linux wheel on PyPI. CUDA 13 needs driver branch 580 or newer and drops Maxwell, Pascal and Volta GPUs. An unpinned rebuild can therefore break an older server: pin the torch version and the index URL, and check which CUDA 12.x indexes are still published.
 - **Failure modes:** `devel` in production (big, more CVEs); wheel built for a CUDA newer than the host driver supports; forgetting `--gpus` at run time; CPU wheel installed so `is_available()` is False.
 - **Cannot test without a GPU:** `torch.cuda.is_available()`, a real forward pass on GPU, nvidia-smi inside the container, memory limits, NCCL. You can still lint, build and import-test on CPU.
 
@@ -612,6 +614,7 @@ ModuleNotFoundError: No module named 'torch'
 **Then explain:**
 - **Toolkit.** The NVIDIA Container Toolkit (host package) provides the runtime hook and `nvidia-ctk`. `nvidia-ctk runtime configure --runtime=docker` registers the runtime in `/etc/docker/daemon.json`; restart Docker after.
 - **`--gpus all`** (or `--gpus 1`, or `device=0`) tells Docker to use that runtime for this container: it mounts the GPU device nodes and the host driver libraries (libcuda, nvidia-smi) in.
+- **CDI.** Recent toolkit versions describe GPUs with the Container Device Interface (CDI) and newer defaults use it; Docker can then also take `--device nvidia.com/gpu=all`. Behaviour depends on your Docker and toolkit versions, so check the release notes before debugging an upgrade.
 - **Who owns what.** Host: kernel driver, libcuda. Image: CUDA runtime, cuDNN, your framework. Rule of thumb: the CUDA version in the container may be *older* than what the driver supports, but not newer. (CUDA also has minor-version and forward-compat rules; check current NVIDIA docs for the exact compatibility table.)
 - **Env vars.** `NVIDIA_VISIBLE_DEVICES` picks GPUs (`all`, `0,1`, `none`). `NVIDIA_DRIVER_CAPABILITIES` picks features (`compute,utility` for CUDA and nvidia-smi; `video` for NVENC). NVIDIA's own images preset them; a plain python-slim image does not, so set them or pass `--gpus`.
 - **Debug 1: `could not select device driver "" with capabilities: [[gpu]]`.** Docker does not know the nvidia runtime. Toolkit missing, or not configured, or Docker not restarted. Check `docker info | grep -i runtimes`.
@@ -971,7 +974,7 @@ hadolint exit code: 1
 **Then explain:**
 - **Why ARG leaks.** `docker history` and `docker inspect` show the build steps and ENV values. A build `ARG` used in a `RUN` is recorded in that step's command text and can end up in the layer or in provenance data. An `ENV` is stored in the image config permanently and every container sees it.
 - **Why a later `RUN rm` fails.** Layers are append-only. The file or token was written in an earlier layer; the `rm` layer only hides it. Anyone can read the earlier layer from the image tarball.
-- **Build-time fix.** BuildKit secret mounts: `RUN --mount=type=secret,id=pip_token ...` makes the secret available as a file (default `/run/secrets/<id>`) for that one `RUN` only. It is not written into a layer. Supply it with `docker build --secret id=pip_token,env=PIP_TOKEN` or `src=file`. Needs BuildKit, the default in current Docker; check current docs.
+- **Build-time fix.** BuildKit secret mounts: `RUN --mount=type=secret,id=pip_token ...` makes the secret available as a file (default `/run/secrets/<id>`) for that one `RUN` only. It is not written into a layer. Supply it with `docker build --secret id=pip_token,env=PIP_TOKEN` or `src=file`. Needs BuildKit, the default in current Docker. Newer Dockerfile syntax can also expose a secret as an environment variable for one `RUN` (`env=` on the mount); check current docs.
 - **Runtime secrets.** Pass at run time: environment variables from `--env-file` or the orchestrator, mounted secret files, or fetched from a secret manager (cloud IAM-based) at start. Env vars can still leak via `docker inspect` or crash dumps, so files or a manager are safer. Never bake keys into the image or the repo.
 - **`.dockerignore` must list `.env`**, keys and credentials: `COPY . .` would otherwise copy them into a layer.
 - **Failure modes:** a secret echoed in build logs; a token in a `pip.conf` copied into the image; secrets in the build context sent to a remote builder; rotating a leaked secret is the only real fix once an image is pushed.
@@ -1083,7 +1086,7 @@ hadolint exit code: 0
 - **`--cap-drop ALL`**, add back only what you need (a model API needs none, binding port 8000 needs none). **`--security-opt no-new-privileges`** stops setuid tricks gaining rights.
 - **Never `--privileged`** (nearly full host access) and never mount `/var/run/docker.sock` (whoever has it controls the host Docker).
 - **Image scan in CI** (Trivy, Grype or your registry's scanner; check current docs) fails the build on high severity findings. Scanning finds known CVEs only.
-- **What breaks under read-only for ML apps:** libraries that write caches on first use: matplotlib config dir, Hugging Face / transformers cache, torch hub, `~/.cache`, pip, joblib temp, `__pycache__`, and `/tmp`. Symptom: `OSError: [Errno 30] Read-only file system`. Fix: point cache env vars at a tmpfs path (`MPLCONFIGDIR`, `HF_HOME`, `XDG_CACHE_HOME`), set `PYTHONDONTWRITEBYTECODE=1`, and mount the model directory read-only from a volume. Size the tmpfs: it counts against memory.
+- **What breaks under read-only for ML apps:** libraries that write caches on first use: matplotlib config dir, Hugging Face / transformers cache, torch hub, `~/.cache`, pip, joblib temp, `__pycache__`, and `/tmp`. Symptom: `OSError: [Errno 30] Read-only file system`. Fix: point cache env vars at a tmpfs path (`MPLCONFIGDIR`, `HF_HOME`, `XDG_CACHE_HOME`; the older `TRANSFORMERS_CACHE` is no longer read by transformers v5), set `PYTHONDONTWRITEBYTECODE=1`, and mount the model directory read-only from a volume. Size the tmpfs: it counts against memory.
 - **Failure modes:** a non-root user cannot bind port 80 (use 8000+); volume owned by root so the app cannot read it; `cap-drop ALL` breaks something needing `NET_BIND_SERVICE`.
 
 **Example:** The compose file sets every control. The audit script reads it back and prints PASS or FAIL per control. I made a bad copy (`read_only: false`, `privileged: true`) and it reports two failures. `docker compose config` normalised the file (it drops `privileged: false` because that is the default).
@@ -1094,7 +1097,7 @@ hadolint exit code: 0
 FROM python:3.11-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     HOME=/home/app XDG_CACHE_HOME=/tmp/cache MPLCONFIGDIR=/tmp/mpl \
-    HF_HOME=/tmp/hf TRANSFORMERS_CACHE=/tmp/hf
+    HF_HOME=/tmp/hf
 RUN groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 --create-home app
 WORKDIR /app
 COPY requirements.txt .
@@ -1350,7 +1353,7 @@ hadolint exit code: 0
 **Say this first (1 line):** Liveness says the process is alive; readiness says the model is loaded and can predict; a Docker HEALTHCHECK should test readiness with a start period longer than model load, and Compose can then wait for it with depends_on condition: service_healthy.
 
 **Then explain:**
-- **HEALTHCHECK options.** `--interval` how often to run; `--timeout` when one check counts as failed; `--start-period` grace time at start where failures do not count toward retries; `--retries` consecutive failures before the status becomes `unhealthy`. States: `starting`, `healthy`, `unhealthy`.
+- **HEALTHCHECK options.** `--interval` how often to run; `--timeout` when one check counts as failed; `--start-period` grace time at start where failures do not count toward retries; `--retries` consecutive failures before the status becomes `unhealthy`; newer Docker also has `--start-interval` for faster checks during the start period. States: `starting`, `healthy`, `unhealthy`.
 - **Liveness versus readiness.** Liveness: should this process be restarted? Readiness: should it get traffic? A model server loading for 90 s is alive but not ready. Docker has one HEALTHCHECK, so choose readiness for it, or run both endpoints and let the orchestrator use each.
 - **Good readiness endpoint:** returns 503 until the model object exists, then 200 after a tiny real predict. Do not make it call a slow or expensive path, and do not depend on downstream services, or one outage marks every replica unhealthy.
 - **No curl in slim.** Use a tiny `healthcheck.py` with `urllib` (stdlib), or install curl on purpose. Use exec-form `CMD [...]` in HEALTHCHECK.
@@ -1529,7 +1532,7 @@ hadolint exit code: 0
 - `depends_on` without `condition`, which only waits for the container to *start*.
 - Health checks that call the database or other services.
 
-### Q13 ⭐⭐⭐ 🟡 Volumes, bind mounts and tmpfs for ML containers. Where do you put training data, checkpoints, the model registry download cache and logs, and why? Compare named volumes, bind mounts (host path, UID and permission issues, slow on Docker Desktop) and tmpfs, what survives docker rm, the -v versus --mount syntax, how to back up a volume, and the read-only mount for input data. Show a run command that trains with data mounted read-only, checkpoints in a named volume, and a non-root user that can write there.
+### Q13 ⭐⭐ 🟡 Volumes, bind mounts and tmpfs for ML containers. Where do you put training data, checkpoints, the model registry download cache and logs, and why? Compare named volumes, bind mounts (host path, UID and permission issues, slow on Docker Desktop) and tmpfs, what survives docker rm, the -v versus --mount syntax, how to back up a volume, and the read-only mount for input data. Show a run command that trains with data mounted read-only, checkpoints in a named volume, and a non-root user that can write there.
 **Asked at:** Editorial Docker interview guides (Techoral 'Docker Interview Questions 2026', Cloud Soft Solutions 2026 guide, KodeKloud, Adaface, MentorCruise; search snippets only, not opened); guides, not verified candidate reports; DevOps, MLOps and ML engineer screens, including IT-services and GCC hiring
 **Say this first (1 line):** Data goes in as a read-only bind mount, checkpoints go in a named volume, scratch goes in tmpfs, logs go to stdout, and the container runs as a fixed non-root UID that owns the volume.
 
@@ -1657,7 +1660,8 @@ $ python3 -I q13_volumes.py
 - **Ports:** `ports:` is for the host's benefit. Service-to-service traffic needs none. Postgres is not published at all. The MLflow UI and MinIO console are bound to `127.0.0.1` so only this machine can open them. Only the API is open on all interfaces.
 - **Startup order:** `depends_on` with `condition: service_healthy` waits until the dependency's healthcheck passes. A plain `depends_on` only waits for the container to start, not for the database to accept connections.
 - **Config:** one `.env` via `env_file` for local use. Caveat: `env_file` hands every variable to that service, so a real project splits files per service. Never commit real secrets.
-- **Failure modes:** `$VAR` in a list-form `command` is not expanded (no shell), so I pass the Postgres URL through `environment:` where Compose interpolates it; healthcheck tools missing in an image (check `curl` or `mc` exists, else use Python); MinIO bucket must exist before MLflow logs artifacts (a one-shot init service or `mc mb`); `latest` tags in the file are for the demo only.
+- **Failure modes:** `$VAR` in a list-form `command` is not expanded (no shell), so I pass the Postgres URL through `environment:` where Compose interpolates it; healthcheck tools missing in an image (check `curl` or `mc` exists, else use Python); MinIO bucket must exist before MLflow logs artifacts (a one-shot init service or `mc mb`); MLflow 3.5 and later rejects unknown Host headers, so calls to `http://mlflow:5000` get `403 Invalid Host header` until you add `--allowed-hosts` (reproduced below); Postgres 18 images changed the data directory, so check the volume mount path if you move off 16.
+- **MinIO is no longer a safe default:** upstream stopped publishing community images in late 2025 and archived the repository in 2026. Use a maintained rebuild or another S3-compatible store (for example SeaweedFS or Garage), and adjust `command` and `healthcheck` to match.
 
 **Example:** `docker compose up` starts Postgres and MinIO first. When both are healthy MLflow starts. When MLflow's `/health` answers, the API starts. A bad `depends_on` typo (`mlfow`) is caught by the pyyaml check below, as the second output shows.
 
@@ -1677,7 +1681,7 @@ services:
       timeout: 3s
       retries: 10
   minio:
-    image: minio/minio:latest          # pin a dated release tag in real use
+    image: ${MINIO_IMAGE:?set a maintained MinIO-compatible image}   # upstream no longer publishes images
     command: server /data --console-address ":9001"
     env_file: .env
     volumes:
@@ -1697,7 +1701,8 @@ services:
       MLFLOW_S3_ENDPOINT_URL: http://minio:9000   # service name, not localhost
       MLFLOW_BACKEND_STORE_URI: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       MLFLOW_ARTIFACTS_DESTINATION: s3://mlflow-artifacts   # env names: check current MLflow docs
-    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000"]   # no shell, so no $VAR here
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000",
+              "--allowed-hosts", "mlflow:5000,localhost:*,127.0.0.1:*"]   # no shell, so no $VAR here
     networks: [mlnet]
     ports:
       - "127.0.0.1:5000:5000"
@@ -1735,6 +1740,7 @@ MINIO_ROOT_USER=minioadmin
 MINIO_ROOT_PASSWORD=change-me-local-only
 AWS_ACCESS_KEY_ID=minioadmin
 AWS_SECRET_ACCESS_KEY=change-me-local-only
+MINIO_IMAGE=registry.example.com/infra/minio:pinned   # placeholder: your own build or a maintained rebuild
 ```
 ```python
 # Q14: pyyaml checks on the compose file: depends_on targets exist, ports, networks, volumes, env_file.
@@ -1760,7 +1766,7 @@ for n, s in svcs.items():
 print("ERRORS:" if errs else "all checks passed", *errs, sep="\n" if errs else " ")
 ```
 
-**Output (my run):** `docker compose config` ran for real (it needs no daemon). Starting the stack was **not executed** (no daemon, and images such as `postgres`, `minio` and MLflow were not pulled). The two Dockerfiles in `build:` are one-line stubs only so that `config` can resolve them.
+**Output (my run):** `docker compose config` ran for real (it needs no daemon). Starting the stack was **not executed** (no daemon, and images such as `postgres`, MinIO and MLflow were not pulled). The two Dockerfiles in `build:` are one-line stubs only so that `config` can resolve them.
 ```text
 $ docker compose -f q14/docker-compose.yml config > q14_config.out
 (exit 0; normalised file, 4 services, 2 volumes, 1 network; env_file values expanded into each service)
@@ -1780,6 +1786,16 @@ api: depends_on unknown service mlfow
 api: waits for mlfow healthy but mlfow has no healthcheck
 ```
 
+The MLflow Host check was reproduced without Docker (December 2026): MLflow 3.19.0 started locally, the same experiments request sent with different `Host` headers.
+```text
+== default
+  Host: 127.0.0.1:5055  -> HTTP 200
+  Host: localhost:5000  -> HTTP 200
+  Host: mlflow:5000     -> Invalid Host header - possible DNS rebinding attack detected [HTTP 403]
+== --allowed-hosts "mlflow:5000,localhost:*,127.0.0.1:*"
+  Host: mlflow:5000     -> HTTP 200
+```
+
 **Follow-ups:**
 - *Why not `sleep 10` before MLflow?* It is a guess. A healthcheck is a fact.
 - *Does `depends_on` keep working after startup?* No. If Postgres dies later, MLflow is not restarted. Use restart policies and retries in the app.
@@ -1788,7 +1804,7 @@ api: waits for mlfow healthy but mlfow has no healthcheck
 **Common mistakes:**
 - `localhost` for another service.
 - Publishing Postgres to the world "for debugging".
-- Using `latest` and getting a different MinIO next week.
+- Using `latest`, or an image nobody maintains any more.
 - Putting credentials in the compose file itself.
 - Forgetting named volumes, then losing the DB on `docker compose down -v`.
 
@@ -1915,6 +1931,7 @@ The checker prints 5 findings: two from the Dockerfile, and the localhost URL, t
 | Secrets | None at runtime; registry pull credentials only | Storage access to fill it | Needs a token at runtime for the model store |
 - **Small sklearn model (MBs):** bake it. One digest equals one tested thing.
 - **Medium transformer (about 2 GB):** bake if the registry is close and you ship rarely. If code ships weekly and the model monthly, put the model in its own layer (copied before the code, so the weekly rebuild reuses it) or download to a cache volume. Judgement call; say so in the interview.
+- **A fourth option, model as an OCI artifact:** push the weights to the registry as their own image or artifact and mount it read-only (Kubernetes image volumes, stable since v1.36; recent Docker has `--mount type=image`, check current docs). You get digest pinning and registry auth without growing the app image.
 - **Big LLM (about 30 GB):** do not bake. Very large layers are slow to push and pull, and some registries have size limits (check current docs). Use a shared volume, a node-local cache filled by a daemonset, or a download with caching.
 - **Safe startup download:** pin an exact version and a sha256 (not `latest`), retry with backoff, write to a temp file then rename, verify the checksum before use, and only flip readiness when the model is loaded. If it fails, exit non-zero so the orchestrator restarts instead of serving garbage.
 - **Failure modes:** a half-downloaded file loaded as a model; two replicas starting together and downloading the same 30 GB; the store being down during an autoscale event; a token that expired.
@@ -2018,7 +2035,7 @@ bad.bin exists: False
 - Baking a 30 GB model and then wondering why scale-out takes 20 minutes.
 - Putting the model-store token in the image.
 
-### Q17 ⭐⭐⭐ 🟢 .dockerignore and the build context. docker build sends the whole directory to the daemon; a repo with data/ (20 GB), .git, models/ and notebooks makes every build slow, and COPY . leaks .env into the image. Explain the build context, what .dockerignore does and its pattern rules (including ! exceptions), why it also helps the cache, and how to check what would be sent without a daemon. Write a .dockerignore for an ML repo and a Python script that lists which files it would exclude (use a simplified matcher and say what it does not cover).
+### Q17 ⭐⭐ 🟢 .dockerignore and the build context. docker build sends the whole directory to the daemon; a repo with data/ (20 GB), .git, models/ and notebooks makes every build slow, and COPY . leaks .env into the image. Explain the build context, what .dockerignore does and its pattern rules (including ! exceptions), why it also helps the cache, and how to check what would be sent without a daemon. Write a .dockerignore for an ML repo and a Python script that lists which files it would exclude (use a simplified matcher and say what it does not cover).
 **Asked at:** Editorial Docker interview guides (Techoral 'Docker Interview Questions 2026', Cloud Soft Solutions 2026 guide, KodeKloud, Adaface, MentorCruise; search snippets only, not opened); guides, not verified candidate reports; DevOps, MLOps and ML engineer screens, including IT-services and GCC hiring
 **Say this first (1 line):** `docker build .` tars the whole context directory and sends it to the builder; `.dockerignore` removes files from that tarball, so builds are faster, caches stay valid and secrets like `.env` cannot be copied in.
 
@@ -2143,7 +2160,7 @@ $ python3 -I q17_ignore.py <tmp-tree> <file containing only '*.ipynb'>  # filter
 - Ignoring `requirements.txt` by accident with a broad pattern.
 - Believing `.dockerignore` protects secrets that are passed as `ARG`.
 
-### Q18 ⭐⭐ 🟢 Container versus virtual machine, for an ML engineer. Explain namespaces (pid, net, mnt), cgroups (cpu, memory), a shared host kernel, startup time and isolation trade-offs, why a container cannot ship its own kernel or GPU driver, and what that means for a model that needs a specific CUDA driver. Say when a VM or a micro-VM is the better boundary (untrusted code, multi-tenant notebooks).
+### Q18 ⭐⭐⭐ 🟢 Container versus virtual machine, for an ML engineer. Explain namespaces (pid, net, mnt), cgroups (cpu, memory), a shared host kernel, startup time and isolation trade-offs, why a container cannot ship its own kernel or GPU driver, and what that means for a model that needs a specific CUDA driver. Say when a VM or a micro-VM is the better boundary (untrusted code, multi-tenant notebooks).
 **Asked at:** Editorial Docker interview guides (Techoral 'Docker Interview Questions 2026', Cloud Soft Solutions 2026 guide, KodeKloud, Adaface, MentorCruise; search snippets only, not opened); guides, not verified candidate reports; DevOps, MLOps and ML engineer screens, including IT-services and GCC hiring
 **Say this first (1 line):** A container is an ordinary process on the host kernel, isolated by namespaces and limited by cgroups; a VM boots its own kernel on virtual hardware, so it is heavier but a stronger boundary.
 
@@ -2153,7 +2170,7 @@ $ python3 -I q17_ignore.py <tmp-tree> <file containing only '*.ipynb'>  # filter
 - **Shared kernel:** every container on a host runs on the same kernel. A kernel bug or a misconfigured privileged container affects the host. A container cannot ship its own kernel.
 - **Speed and size:** a container starts in about the time it takes to start a process (no boot, no OS). A VM boots an OS. Containers are smaller because they hold only userland files.
 - **GPU consequence:** the GPU driver is a kernel module on the host, so the image cannot contain it. The image carries the CUDA runtime and libraries; the host supplies the driver, and the container toolkit exposes the device files. A model needing a newer CUDA than the host driver supports fails no matter how the image is built (Q6).
-- **When to use a VM or micro-VM:** running untrusted code (user-submitted notebooks, other tenants' models), hard multi-tenant isolation, different kernel requirements, or compliance rules. Sandboxed runtimes (gVisor, Kata, Firecracker-style micro-VMs; check current docs for each) sit between the two.
+- **When to use a VM or micro-VM:** running untrusted code (user-submitted notebooks, other tenants' models), hard multi-tenant isolation, different kernel requirements, or compliance rules. Sandboxed runtimes (gVisor, Kata, Firecracker-style micro-VMs; check current docs for each) sit between the two. For sandboxing code written by LLM agents see Book 2 Part 8 Q41.
 - **Failure modes:** `--privileged`, mounting `docker.sock`, or host PID/network namespaces remove the isolation you thought you had. Limits are not automatic: without `--memory`, one container can use the whole host RAM.
 
 **Example:** The script below shows this process's namespace IDs, its cgroup paths and the kernel release (the same kernel a container here would use), then starts a command in a **new PID namespace** using `unshare`, where it sees itself as PID 1 while the host sees a normal PID. That is the container trick without Docker.
@@ -2238,7 +2255,7 @@ host pid of this script: 13078
 # NOT EXECUTED (no daemon)
 docker run --rm --gpus all --memory 16g --memory-swap 16g --shm-size 2g myorg/trainer:1.4.0
 # or: --ipc=host (less isolation)
-docker inspect -f '{{{{.State.OOMKilled}}}} {{{{.State.ExitCode}}}}' train
+docker inspect -f '{{.State.OOMKilled}} {{.State.ExitCode}}' train
 dmesg | grep -i 'killed process'
 ```
 ```python
@@ -2591,7 +2608,7 @@ $ docker push --help | grep -E -- '--all-tags'
 echo "$REGISTRY_TOKEN" | docker login ghcr.io -u myuser --password-stdin
 docker push ghcr.io/myorg/churn-api:1.14.0
 docker pull ghcr.io/myorg/churn-api:1.14.0
-# pull-through cache / mirror: set in /etc/docker/daemon.json  {{"registry-mirrors": ["https://mirror.example.com"]}}
+# pull-through cache / mirror: set in /etc/docker/daemon.json  {"registry-mirrors": ["https://mirror.example.com"]}
 ```
 ```python
 # Q23: (1) parse image references the way the docker CLI normalises them, (2) simulate a retention policy and layer-shared storage.
@@ -2717,7 +2734,7 @@ ignored:
 # --- file: .pre-commit-config.yaml ---
 repos:
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.12.0          # check current docs for the latest tag
+    rev: v2.17.0          # check the hadolint releases page for the latest tag
     hooks:
       - id: hadolint-docker   # runs the linter in a container; use id: hadolint if the binary is installed
 
@@ -2726,8 +2743,8 @@ jobs:
   lint-dockerfile:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: hadolint/hadolint-action@v3.1.0   # check current docs for versions
+      - uses: actions/checkout@v7              # pin a commit SHA in real use
+      - uses: hadolint/hadolint-action@v3.1.0   # check the repo for the current version
         with:
           dockerfile: Dockerfile
           failure-threshold: warning
@@ -2899,7 +2916,7 @@ sys.exit(1 if problems else 0)
               count: 1
     shm_size: "8589934592"
     user: 1001:1001
-        source: /home/user/case_studies/interviews/scratch/B4P02_Q24-34/code/q25
+        source: <code>/q25
         source: ds-home
         source: /data/shared
         read_only: true
@@ -2908,6 +2925,14 @@ sys.exit(1 if problems else 0)
 --- missing token must fail
 error while interpolating services.jupyter.environment.JUPYTER_TOKEN: required variable JUPYTER_TOKEN is missing a value: set a token
 --- pyyaml check
+named volumes used: ['ds-home']
+problems: none
+exit=0
+--- UID/GID of this sandbox user, to show what --user would get
+0
+0
+--- bash -n syntax check of run.sh
+run.sh syntax OK
 ```
 
 **Follow-ups:**
@@ -3418,9 +3443,9 @@ OK
 | `docker builder prune` | build cache |
 | `docker volume prune` | unused anonymous volumes (`-a` adds named volumes: possible data loss) |
 | `docker system prune` | stopped containers, unused networks, dangling images, build cache |
-| `docker system prune -a --volumes` | the above plus all unused images and unused volumes. Dangerous on a box with checkpoints in volumes |
+| `docker system prune -a --volumes` | the above plus all unused images and unused anonymous volumes (named volumes are kept in current Docker; very old versions removed them too) |
 
-  - **Safe habit.** Run `docker system df` first, prune images with `--filter until=...` on a schedule, keep checkpoints on a bind mount or object store, and keep `/var/lib/docker` on its own disk so a full disk does not take the OS down.
+  - **Safe habit.** Run `docker system df` first, prune images with `--filter until=...` on a schedule, keep checkpoints on a bind mount or object store, and keep Docker's data on its own disk so a full disk does not take the OS down. Fresh installs of Docker Engine 29 use the containerd image store, which keeps images under `/var/lib/containerd`, so moving only `/var/lib/docker` is no longer enough.
   - **Failure mode.** `prune -a` also removes the old image you wanted for a rollback. Keep the last known-good tag in use or in the registry.
 
 **Example:** a training container prints 200 bytes per step for a month with no `max-size`. The file grows forever. With `50m x 3` the same container can never hold more than 150 MiB.
@@ -3446,7 +3471,7 @@ docker container prune                   # stopped containers
 docker builder prune                     # build cache
 docker volume prune                      # unused anonymous volumes (add -a for named ones: data loss risk)
 docker system prune                      # stopped containers, unused networks, dangling images, build cache
-docker system prune -a --volumes         # the dangerous one: also unused images AND unused volumes
+docker system prune -a --volumes         # the dangerous one: also ALL unused images and unused anonymous volumes
 # per-container override of the default log settings:
 docker run --log-driver json-file --log-opt max-size=50m --log-opt max-file=3 model-api:1.4.0
 
@@ -3586,7 +3611,7 @@ services:
               count: 1
               capabilities: [gpu]
   prometheus:
-    image: prom/prometheus:v2.53.0
+    image: prom/prometheus:v3.5.0      # example tag; check current releases
     profiles: ["monitoring"]          # only starts with --profile monitoring
   notebook:
     image: jupyter-gpu:dev
@@ -3697,6 +3722,7 @@ failed to connect to the docker API at unix:///var/run/docker.sock; check if the
 - **Base image drives most findings.** A newer base tag or a slimmer base (Q4) removes many at once. A multi-stage build keeps compilers out of the final image. Findings that exist only in the builder stage are not shipped, so scan the final image.
 - **Triage.** Ask four questions: is there a fix, is the package in the runtime stage, is the vulnerable code reachable in how we use it (a CVE in a library we never call), and how bad is it. A scanner flags presence, not exploitability. VEX statements can record "not affected" (concept).
   - **Rebuild on a schedule.** A CVE can appear next week against an image you built last month. A weekly rebuild and rescan picks up patched bases.
+  - **The scanner is a dependency too.** In March 2026 a Trivy release, the version tags of its GitHub Action and some Docker Hub images were replaced with credential-stealing code. Pin scanners by digest or commit SHA and give the scan job no secrets it does not need (see Part 1 Q41).
   - **Signing.** `cosign` signs an image digest, and a cluster policy can refuse unsigned images. Concept level here. Sign the digest, not the tag, since a tag can move (Q22).
 - **CI gate.** Agree a policy, for example: fail on CRITICAL, fail on HIGH when a fix exists, allow with an owner, a reason and an expiry date. Expiry matters, otherwise waivers live forever.
   - **Limits.** A clean scan is not a secure model server. Scanners miss unknown flaws, secrets in layers (needs a secrets scan), and misconfig like running as root.
@@ -3825,14 +3851,14 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3          # a BuildKit builder that supports cache export
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4          # a BuildKit builder that supports cache export
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6            # check current docs for action versions
+      - uses: docker/build-push-action@v7            # pin commit SHAs in real use; check current majors
         with:
           context: .
           push: ${{ github.event_name != 'pull_request' }}
@@ -3904,7 +3930,7 @@ print("empty runner cache, code-only change :", build(run2, set()))
 print("restored cache, code-only change     :", build(run2, set(shared)))
 ```
 
-**Output (my run):** buildx v0.38.1, Python 3.13.17, PyYAML 6.0.3. No build ran (no daemon or registry). What ran: `--help` for the cache flags, a PyYAML check of the workflow file, and my toy cache-key simulation. Action versions in the YAML (`@v3`, `@v4`, `@v6`) are what I remember, so check current docs. Pyyaml reads the key `on` as boolean `True`, which the first line of output shows. Use `wf[True]` or quote `"on"` when scripting against workflows.
+**Output (my run):** buildx v0.38.1, Python 3.13.17, PyYAML 6.0.3. No build ran (no daemon or registry). What ran: `--help` for the cache flags, a PyYAML check of the workflow file, and my toy cache-key simulation. Action major versions in the YAML were current in search results in December 2026 (not run), so check the repos before pinning. Pyyaml reads the key `on` as boolean `True`, which the first line of output shows. Use `wf[True]` or quote `"on"` when scripting against workflows.
 ```text
 --- docker buildx build --help (cache flags)
       --cache-from stringArray        External cache sources (e.g.,
@@ -3950,7 +3976,7 @@ OK
   - Debug on a node with `crictl` (and `ctr` for containerd), not `docker ps`. Some node-level scripts that call `docker` break.
   - GPU access in a cluster comes from the NVIDIA device plugin plus the toolkit configured for containerd. There is no `--gpus` flag in a pod spec. You request `nvidia.com/gpu` in resources (details in Part 3).
 - **What does not exist in a cluster.** `docker.sock` in pods: nodes may have no Docker at all, and the socket is root-equivalent on the node (Q36). `docker compose`: it is a one-host tool. Docker-in-Docker needs privileged containers and is a security risk.
-- **How to build images inside a cluster.** Daemonless or rootless builders: BuildKit (rootless mode), Buildah, Kaniko. Kaniko's upstream project status changed recently (I recall it being archived, check current status). Or build outside the cluster in CI and only deploy there.
+- **How to build images inside a cluster.** Daemonless or rootless builders: BuildKit (rootless mode), Buildah, Kaniko. Google archived the original Kaniko repository in June 2025 (Chainguard maintains a fork), so do not pick it for new work without checking who maintains your copy. Or build outside the cluster in CI and only deploy there.
   - **Failure mode.** A CI job that mounts the host `docker.sock` into a build pod stops working on a containerd node. Worse, it works on some nodes and not others.
 
 **Example:** the team's `Jenkinsfile` mounts `/var/run/docker.sock` into a pod and runs `docker build`. After the cluster upgrade the nodes use containerd, the socket does not exist, and the job fails. The app images are fine. Fix: switch the build to a daemonless builder or build in CI outside the cluster.
@@ -4313,7 +4339,7 @@ Reading it: the `Plugins` list (buildx, compose) is client-side. `Server:` is em
 **Then explain:**
 - **Content-addressable storage:** the name of a blob is the hash of its bytes. Same bytes = same name = stored once. That is why two images with the same base share it, and why a registry can skip uploading a layer it already has.
 - **Layer:** a tar of filesystem changes. Two hashes exist: the **blob digest** (of the compressed tar, what the registry stores) and the **diff_id** (of the uncompressed tar, listed in the config).
-- **Config JSON:** env, cmd, entrypoint, architecture, `rootfs.diff_ids` and `history`. The image ID is the hash of this config.
+- **Config JSON:** env, cmd, entrypoint, architecture, `rootfs.diff_ids` and `history`. In classic Docker storage the image ID is the hash of this config; with the containerd image store (default on fresh Engine 29 installs) the ID you see can be the manifest or index digest instead.
 - **Manifest:** points to the config digest and the ordered layer digests. The digest you pin (`image@sha256:...`) is the manifest's hash. A multi-arch tag points to an index of manifests.
 - **Build history** (`docker history`) comes from the config `history` array: one entry per instruction with `created_by`; `ENV` and `CMD` entries are marked as empty layers (no tar).
 - **`docker save`** writes a tarball with these blobs plus a `manifest.json` (newer versions may write an OCI layout; check your version).
@@ -4604,7 +4630,7 @@ Reading it: with `exec`, `[entrypoint] pid=` and `[server] pid=` are the same nu
 **Follow-ups:**
 - *`CMD` vs `ENTRYPOINT`?* ENTRYPOINT is the fixed program; CMD is the default arguments that `docker run image args` can replace. The script gets CMD as `"$@"`.
 - *Why not `sleep 10` instead of waiting?* Too short breaks, too long wastes time. Poll with a deadline.
-- *Model download on every start?* Put weights on a volume, check before download (the script is idempotent), or bake them in (Q43).
+- *Model download on every start?* Put weights on a volume, check before download (the script is idempotent), or bake them in (Q16).
 
 **Common mistakes:**
 - Forgetting `exec`, then wondering why stop takes 10 seconds.
@@ -4836,7 +4862,7 @@ api
 proxy
 ```
 
-Reading it: the array model with fork-after-load costs about one copy (total close to the parent's 215 MB). The same fork with a pass over millions of Python objects costs about 3.7x the parent (509 vs 139 MB) because refcount writes break copy-on-write. The "4 separate loads" line is the cost without preload. Detected limit 4.0 is the host CPU count here because this sandbox has no cgroup `cpu.max` file; inside a limited container the script would read the quota.
+Reading it: the array model with fork-after-load costs about one copy (total 226 MB against a parent of 213 MB). The same fork with a pass over millions of Python objects costs about 3.7x the parent (507 vs 137 MB) because refcount writes break copy-on-write. The "4 separate loads" line is the cost without preload. Detected limit 4.0 is the host CPU count here because this sandbox has no cgroup `cpu.max` file; inside a limited container the script would read the quota.
 
 **Follow-ups:**
 - *Why `--preload` can hurt?* Anything created before the fork (threads, DB connections, CUDA contexts) is shared in a broken way. Open them after fork, in each worker.
@@ -5042,7 +5068,7 @@ Interpreting honestly: on this machine the first block says only "no NVIDIA driv
 - Forgetting `--gpus all` (or the compose reservation) and blaming the image.
 - Installing the CPU wheel by accident (`+cpu` suffix).
 
-### Q43 ⭐ 🔴 Containerising an LLM or embedding server (container angle only; serving internals belong to Book 2). Cover a GPU image for a vLLM-style or Ollama-style server, where the Hugging Face cache and model weights live (volume), the gated-model token as a runtime secret, shm and ipc settings, healthcheck with a long warm-up, image size versus weight size, and pinning versions. Show a compose file; validate it by script; actually starting it is not executed.
+### Q43 ⭐⭐ 🔴 Containerising an LLM or embedding server (container angle only; serving internals belong to Book 2). Cover a GPU image for a vLLM-style or Ollama-style server, where the Hugging Face cache and model weights live (volume), the gated-model token as a runtime secret, shm and ipc settings, healthcheck with a long warm-up, image size versus weight size, and pinning versions. Show a compose file; validate it by script; actually starting it is not executed.
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** I keep the image small and pinned, put weights in a volume, pass the Hugging Face token at runtime, give the container enough shared memory, and use a healthcheck with a long start period because loading the model takes minutes.
 
@@ -5178,11 +5204,11 @@ Reading it: the good file passes all seven checks; the bad copy fails the pin an
 | build | `docker build -t img:1 -f Dockerfile --target final .` | build; `docker history img` shows layers |
 | ship | `docker tag img:1 reg/img:1` then `docker push reg/img:1` | name and upload |
 | offline | `docker save -o img.tar img:1` / `docker load -i img.tar` | move an image as a file |
-| clean | `docker rm web`, `docker rmi img:1`, `docker system prune -a --volumes` | remove container, image, or everything unused (careful: `--volumes` deletes data) |
+| clean | `docker rm web`, `docker rmi img:1`, `docker system prune -a --volumes` | remove container, image, or everything unused (careful: it deletes all unused images, and `--volumes` also anonymous volumes) |
 
 - **Order of a session:** build -> run -> ps -> logs -> exec -> inspect/stats -> stop -> rm -> tag/push -> prune.
 - **Without a daemon:** `docker --help`, any `docker <cmd> --help`, `docker compose config` work. `build`, `run`, `ps`, `exec`, `logs`, `push`, `history`, `save`, `load`, `stats`, `system prune` need a daemon: **not executed**.
-- **Failure mode:** `docker system prune -a --volumes` removes unused volumes, including a model-cache volume. Name volumes you care about and mount them to a running container, or do not prune with `--volumes`.
+- **Failure mode:** `docker system prune -a --volumes` removes every unused image and unused anonymous volumes. It keeps named volumes in current Docker; `docker volume prune -a` or `docker compose down -v` is what removes a named model-cache volume.
 - **Failure mode:** `docker stop` that takes 10 seconds means the app ignored SIGTERM (Q38).
 
 **Example:** "Container exits immediately." `docker ps -a` shows `Exited (1)`; `docker logs web` shows the traceback; `docker inspect --format '{{.State.ExitCode}}' web` gives the code; `docker run --rm -it --entrypoint sh img` to look inside.
@@ -5275,7 +5301,7 @@ Reading it: `ALL OK` means the flags exist in this client version, nothing more.
 - **Protect from a bad base:** immutable tags, projects pin by tag or digest, canary projects built against the candidate first, a `previous` base kept available, rollback = change one line. Updates arrive as PRs, never as a silent change.
 - **Failure modes:** `:latest` base in a project; a base built on a CUDA the fleet drivers cannot run; an unpinned base apt update changing libs between builds; no owner for the base.
 
-**Example:** Base `2026.10` (CUDA 12.4, Python 3.12). The `fraud` project is on it, the `vision` project is on the 12.6 base but the fleet driver tops out at CUDA 12.4, and `legacy` is on a deprecated base. The check script flags the last two; `fraud` is ok.
+**Example:** Base `2026.10` (CUDA 12.8, Python 3.12). The `fraud` project is on it, the `vision` project is on the CUDA 13.0 base but the fleet driver tops out at CUDA 12.8, and `legacy` is on a deprecated base. The check script flags the last two; `fraud` is ok.
 
 **Code:** the folder layout (text), a base Dockerfile (hadolint ran on it), the matrix file (YAML) and the check script (Python).
 ```text
@@ -5297,12 +5323,14 @@ projects/                         # one repo or folder per team
 # ===== base/Dockerfile =====
 # syntax=docker/dockerfile:1
 # Platform base image. Tag below is an EXAMPLE: check Docker Hub for current nvidia/cuda tags.
-ARG CUDA_TAG=12.4.1-runtime-ubuntu22.04
+ARG CUDA_TAG=12.8.1-runtime-ubuntu24.04     # Ubuntu 24.04 ships Python 3.12
 FROM nvidia/cuda:${CUDA_TAG}
 ENV DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1
 RUN apt-get update \
- && apt-get install -y --no-install-recommends python3 python3-pip \
- && rm -rf /var/lib/apt/lists/*
+ && apt-get install -y --no-install-recommends python3 python3-venv \
+ && rm -rf /var/lib/apt/lists/* \
+ && python3 -m venv /opt/venv                 # system pip refuses installs on 24.04 (PEP 668)
+ENV PATH=/opt/venv/bin:$PATH
 COPY constraints.txt /etc/ml-constraints.txt
 ENV PIP_CONSTRAINT=/etc/ml-constraints.txt
 LABEL org.example.base.version="2026.10"
@@ -5315,12 +5343,12 @@ RUN pip install torch==2.9.0
 ```yaml
 # ===== matrix.yaml =====
 # Compatibility matrix: owned by the platform team. Versions are EXAMPLES, check vendor docs.
-fleet_driver_min_cuda: "12.4"        # newest CUDA the oldest driver in the fleet supports
+fleet_driver_min_cuda: "12.8"        # newest CUDA the oldest driver in the fleet supports
 bases:
-  "2026.10": {cuda: "12.4", python: "3.12", torch_cuda: "12.4", status: current}
-  "2026.09": {cuda: "12.4", python: "3.12", torch_cuda: "12.4", status: previous}
+  "2026.10": {cuda: "12.8", python: "3.12", torch_cuda: "12.8", status: current}
+  "2026.09": {cuda: "12.8", python: "3.12", torch_cuda: "12.8", status: previous}
   "2026.04": {cuda: "11.8", python: "3.10", torch_cuda: "11.8", status: deprecated}
-  "2026.07": {cuda: "12.6", python: "3.12", torch_cuda: "12.6", status: current}
+  "2026.07": {cuda: "13.0", python: "3.12", torch_cuda: "13.0", status: current}
 ```
 
 ```python
@@ -5364,11 +5392,11 @@ if __name__ == "__main__":
 ```text
 $ python3 -I check_matrix.py matrix.yaml demo/projects; echo "exit=$?"
 project  base     cuda  status      result
-fraud    2026.10  12.4  current     ok
+fraud    2026.10  12.8  current     ok
 legacy   2026.04  11.8  deprecated  deprecated base
-vision   2026.07  12.6  current     CUDA 12.6 newer than fleet driver supports (12.4)
+vision   2026.07  13.0  current     CUDA 13.0 newer than fleet driver supports (12.8)
 PROBLEM: legacy -> deprecated base
-PROBLEM: vision -> CUDA 12.6 newer than fleet driver supports (12.4)
+PROBLEM: vision -> CUDA 13.0 newer than fleet driver supports (12.8)
 exit=1
 
 $ hadolint --ignore DL3008 base/Dockerfile; echo "hadolint exit=$?"

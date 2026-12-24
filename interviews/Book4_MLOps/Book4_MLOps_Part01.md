@@ -1,7 +1,7 @@
 # Book 4 — Part 1: Git, code quality, packaging and testing ML code
 
 **Topic:** the software-engineering base of MLOps: Git workflows and recovery, reproducible repos, notebook hygiene, code quality gates, Python packaging and dependencies, and testing ML code (unit, data, model and integration tests)
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 15, ⭐⭐ 16, ⭐ 9)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 42 (⭐⭐⭐ 15, ⭐⭐ 18, ⭐ 9)  |  **Date:** 2026-12-24  |  **Status:** Answered; refreshed December 2026
 
 Scope note: Book 1 owns ML theory (leakage, metrics and validation are only used here as things to test); Book 2 owns LLM serving and RAG (only the code-review angle of AI-generated code appears here); Book 3 owns SQL; Book 6 owns product and business. Later Book 4 parts own Docker (Part 2), Kubernetes (Part 3), DVC, MLflow and W&B (Part 4), orchestration (Part 5), serving (Part 6), CI/CD pipelines and model registry (Part 7) and monitoring (Part 8). This part stays on the repository, the code and the tests; where a question touches those later tools it names them in one line and defers. Every prompt is self-contained and can be answered with Python 3.13, git, pytest and scikit-learn; items that depend on a hosted service (private package index, GitHub branch protection) are concept-and-hedge only.
 
@@ -1195,7 +1195,7 @@ after editing source, ratio = 50.0 (clip(lower=2) is live)
 **Say this first (1 line):** Loose files say what I want, a compiled pin file says exactly what I got, and a lockfile says it for every platform with hashes; I write only direct dependencies by hand, compile the rest, and never trust a pickle across scikit-learn versions.
 
 **Then explain:**
-- Three levels. Loose `requirements.txt` (`pandas>=2`): easy to write, but two installs a month apart give two different environments. Pinned file from `pip-compile` or `uv pip compile`: every package, direct and transitive, at an exact version. Lockfile (`uv.lock`, poetry.lock): the same idea, resolved for all platforms and Python versions at once, usually with hashes.
+- Three levels. Loose `requirements.txt` (`pandas>=2`): easy to write, but two installs a month apart give two different environments. Pinned file from `pip-compile` or `uv pip compile`: every package, direct and transitive, at an exact version. Lockfile (`uv.lock`, poetry.lock): the same idea, resolved for all platforms and Python versions at once, usually with hashes. There is now also a tool-neutral lockfile standard, `pylock.toml` (PEP 751): `uv export --format pylock.toml` writes it, and recent pip has experimental `pip lock` and can install from it (check current docs).
 - What I pin by hand: only direct dependencies, as ranges in `pyproject.toml` or a small `requirements.in` (pin exactly only when a bug forces it). Transitive ones (numpy, scipy, joblib) are the tool's job. I commit the compiled output and update it on purpose, in a PR, with tests.
 - Dev, test and GPU: keep them out of the runtime list. Use extras or dependency groups (`dev`, `test`) and a separate compiled file per environment (`requirements.txt` for serving, `requirements-dev.txt` for CI). For GPU, the torch wheel comes from a different index and CUDA version, so I keep a separate GPU requirements file or group and build a separate image. Check current docs for how your tool handles extra indexes.
 - Pickle problem: a pickle stores the object's internal attributes, not a stable format. A different scikit-learn version can have renamed or added attributes, so loading may raise, or load fine and give different numbers because a default changed. Newer versions emit `InconsistentVersionWarning`; many people never read it. Pickle also runs code on load, so never load one you do not trust.
@@ -1360,8 +1360,8 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7       # pin a full commit SHA in real use (Q41)
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements-dev.txt
       - run: ruff check . && ruff format --check .
@@ -2021,7 +2021,7 @@ release-1.1.1
 
 ---
 
-### Q17 ⭐⭐ 🟢 What goes into a pull request review checklist for ML code? List at least eight items specific to ML (data leakage, fixed seeds, hard-coded paths, metric on the right split, untracked data version, large diffs from notebooks, missing tests, silent shape or dtype changes), say which a linter could catch, and review a 25-line training function with three planted bugs, naming each bug.
+### Q17 ⭐⭐ 🟢 What goes into a pull request review checklist for ML code? List at least eight items specific to ML (data leakage, fixed seeds, hard-coded paths, metric on the right split, untracked data version, large diffs from notebooks, missing tests, silent shape or dtype changes), say which a linter could catch, and review a short training function with three planted bugs, naming each bug.
 **Asked at:** Editorial MLOps interview guides (DataCamp MLOps interview questions, Devinterview-io mlops-interview-questions on GitHub, wecreateproblems, a DEV Community list; search snippets only, not opened); guides, not verified candidate reports; MLOps and ML engineer rounds at product companies, GCCs and IT-services firms
 **Say this first (1 line):** My ML review checklist starts with data and evaluation, not style: could the test set influence training, is the metric on the right split, is it reproducible, and what changed in the data version and shapes.
 
@@ -2037,7 +2037,7 @@ release-1.1.1
 - Mutable defaults, unused imports and variables: ruff does these.
 - Class imbalance, stratified split, group split for repeated users, time split for time series.
 - Does the PR change the model's inputs without changing the serving code?
-- The review target below: a short training function (15 lines here, shorter than the 25 in the question; the review method is the same) with three planted bugs.
+- The review target below is a short training function with three planted bugs.
 
 **Example:** Bug 1: `SelectKBest.fit_transform(X, y)` runs on the whole frame before `train_test_split`, so the test labels choose the features. Bug 2: `train_test_split` has no `random_state`, so the result changes every run. Bug 3: the printed accuracy is `model.score(Xtr, ytr)`, the training split. Plus a smell: hard-coded `/home/me/data.csv`. On pure random labels the honest accuracy should be near 0.5, which gives a hand-check: the leaky pipeline's accuracy is clearly above 0.5, the training score is very high, and a fixed pipeline lands near 0.5.
 
@@ -2139,7 +2139,7 @@ So the linter flagged the unused test variables, a clue for bug 3, but did not n
 
 ---
 
-### Q18 ⭐⭐ 🟡 Cherry-pick and hotfix backports. Version 2.3 of a scoring service is in production, main has moved on to 2.4 work, and a one-line fix to a null-handling bug landed on main. Show how you backport just that commit to a release/2.3 branch with git cherry-pick, what happens when the commit conflicts, why cherry-picking creates a duplicate commit with a new hash, and how to keep track of which fixes went where. Demonstrate in a throwaway repo.
+### Q18 ⭐ 🟡 Cherry-pick and hotfix backports. Version 2.3 of a scoring service is in production, main has moved on to 2.4 work, and a one-line fix to a null-handling bug landed on main. Show how you backport just that commit to a release/2.3 branch with git cherry-pick, what happens when the commit conflicts, why cherry-picking creates a duplicate commit with a new hash, and how to keep track of which fixes went where. Demonstrate in a throwaway repo.
 **Asked at:** Editorial Git interview lists (GoLinuxCloud, Naukri Code360, Vskills, PhoenixNAP and DataCamp merge-vs-rebase pages; search snippets only, not opened); guides, not verified candidate reports; DevOps, MLOps and ML engineer screens, including IT-services and GCC hiring
 **Say this first (1 line):** To backport a fix I switch to `release/2.3`, run `git cherry-pick -x <hash>`, resolve any conflict by hand and continue; it makes a new commit with a new hash that has the same change.
 
@@ -2150,7 +2150,7 @@ So the linter flagged the unused test variables, a clue for bug 3, but did not n
 - Alternatives: fix on the release branch first and merge forward to main, so there is only one change and history stays connected. Cherry-pick is for when the fix was already made on main.
 - Failure modes: forgetting to backport to a second supported release; picking a commit that depends on earlier unpicked commits (code compiles, behaves differently); cherry-picking a merge commit (needs `-m`).
 
-**Example:** In the run: `release/2.3` and a 2.4 feature-set commit on main. The null fix on main is `17a9415`; backporting it creates `e6a0f4c` on release. Searching both branches by message shows two commits with different hashes. `git cherry` shows `-` against the null fix (already applied) and `+` against the 2.4 feature-set commit (not on release, correctly). Part B: a second fix ("score never negative") conflicts with a local release tweak ("round score"), so git stops; the resolved line keeps both ideas.
+**Example:** In the run, main already has a 2.4 feature-set commit when the null fix lands on it. The fix on main is `17a9415`; backporting it creates `e6a0f4c` on release. Searching both branches by message shows two commits with different hashes. `git cherry` shows `-` against the null fix (already applied) and `+` against the 2.4 feature-set commit (not on release, correctly). Part B: a second fix ("score never negative") conflicts with a local release tweak ("round score"), so git stops; the resolved line keeps both ideas.
 
 **Code:** run in a throwaway repo (git 2.43.0).
 ```sh
@@ -2726,7 +2726,7 @@ seed 0 numpy 2.5.3 pandas 3.0.5 sklearn 1.9.1
 - Tuning hyperparameters on the test set and then calling it unbiased.
 - Trusting a good score without a baseline to compare against.
 
-### Q23 ⭐⭐ 🟡 Property-based testing with Hypothesis for ML utilities. Write properties for a min-max scaler and a train/test splitter (output in [0,1] when the input is non-constant, order of rows preserved or not, sizes add up, no row lost or duplicated) and let Hypothesis find a failing edge case in a deliberately naive implementation (constant column, a single row, NaN or inf). Run it and show the shrunk counterexample. Say when this is worth the effort versus example tests.
+### Q23 ⭐ 🟡 Property-based testing with Hypothesis for ML utilities. Write properties for a min-max scaler and a train/test splitter (output in [0,1] when the input is non-constant, order of rows preserved or not, sizes add up, no row lost or duplicated) and let Hypothesis find a failing edge case in a deliberately naive implementation (constant column, a single row, NaN or inf). Run it and show the shrunk counterexample. Say when this is worth the effort versus example tests.
 **Asked at:** ML testing write-ups (Eugene Yan 'How to Test Machine Learning Code and Systems', Marvelous MLOps 'How to test ML code?', MLOps Zoomcamp testing notes, the Breck et al. ML Test Score paper; search snippets only, not opened); educational articles, not interview reports; ML engineer and MLOps code-quality and testing rounds
 **Say this first (1 line):** Property-based testing states a rule that must hold for all inputs (output in [0, 1], sizes add up, no row lost), and Hypothesis generates many inputs, finds one that breaks the rule and shrinks it to the smallest example.
 
@@ -2983,7 +2983,7 @@ $ add a test with lo != 0 -> the bug shows up (coverage was never the thing that
 =================================== FAILURES ===================================
 E   assert 0.25 == 0.5
      +  where 0.25 = scale(15, 10, 20)
-/home/user/case_studies/interviews/scratch/B4P01_Q21-30/code/q24/test_scaling_more.py:4: assert 0.25 == 0.5
+test_scaling_more.py:4: assert 0.25 == 0.5
 =========================== short test summary info ============================
 FAILED test_scaling_more.py::test_scale_nonzero_lo - assert 0.25 == 0.5
 1 failed, 1 passed in 0.13s
@@ -3859,7 +3859,7 @@ The CODEOWNERS and CI parts are described, not executed here (they are hosted-se
 
 **Then explain:**
 - Why `git rm` is not enough: history is a chain of snapshots. Old commits still point to the blob, so the repo stays huge and anyone can check out the old commit.
-- filter-repo (fresh clone, `--invert-paths --path model.pkl`) rewrites every commit that touched the file. Every commit after it gets a new hash, so the whole branch changes. Commits that become empty are dropped. BFG Repo-Cleaner does a similar job (hedge: check which tool your team has approved; filter-repo is the one the Git docs point to).
+- filter-repo (fresh clone, `--invert-paths --path model.pkl`) rewrites every commit that touched the file. Every commit after it gets a new hash, so the whole branch changes. Commits that become empty are dropped. BFG Repo-Cleaner does a similar job (hedge: check which tool your team has approved; filter-repo is the one the Git docs point to). GitHub's sensitive-data guide runs it with `--sensitive-data-removal` (needs a recent filter-repo, 2.47 or later) and then asks you to contact support about cached views (check current docs).
 - Everyone else: do not `git pull` the new history on top of old (it will merge both and bring the blob back). Re-clone, or reset hard to the new `origin/main` after saving unpushed work. Open pull requests and forks are based on old hashes, so rebase them onto the new history or recreate them. Forks and hosted pull-request refs may keep the old objects, so for a real incident ask the host (check current docs) to run garbage collection or purge cached views.
 - Secrets: if the file held a key, assume it was copied. Rotate it first; rewriting is cleanup, not safety.
 - Prevent it: `.gitignore`, a size-limit pre-commit hook, and an LFS or DVC rule for big files.
@@ -4035,11 +4035,12 @@ fatal: 'hotfix-null' is already used by worktree at '<tmp>/w2'
 | Required status checks | merging when tests or the model gate failed | "Require status checks to pass" |
 | Signed commits / tags | someone committing in another person's name; an unverified release tag | "Require signed commits"; signature verification on tags |
 - Signing proves who holds the key, not that the change is good. Reviews and checks are still needed.
+- On GitHub, rulesets can also require approval from named teams for chosen file patterns (the "required reviewer" rule, generally available since February 2026), which is how you demand both teams; check current docs and your plan.
 - Failure modes: admins who can bypass rules, owner teams too small so every PR waits, a CODEOWNERS entry naming a team without write access (the rule cannot be satisfied), and checks that are required but flaky so people bypass them.
 - In CODEOWNERS the last matching line wins (GitHub documents this; check current docs for GitLab syntax differences). Put the broad default first and the specific paths after it.
 - The Python below is a tiny matcher for the common patterns only, to show the logic; it is not the full gitignore-style syntax.
 
-**Example:** `models/churn/model.py` goes to data-science; `deploy/k8s/serve.yaml` to ml-platform; `src/features/scale.py` needs both teams (a feature change can break the service); `deploy/secrets.example` is overridden by a later, more specific line to security.
+**Example:** `models/churn/model.py` goes to data-science; `deploy/k8s/serve.yaml` to ml-platform; `src/features/scale.py` lists both teams, since a feature change can break the service (by default an approval from either one satisfies the rule); `deploy/secrets.example` is overridden by a later, more specific line to security.
 
 **Code:**
 ```python
@@ -4110,7 +4111,7 @@ README.md                    -> @acme/ml-platform
 - Letting the default branch accept force-pushes.
 - Putting the catch-all `*` line last, so it overrides every specific rule.
 
-### Q35 ⭐ 🔴 Flaky tests in ML. A test asserts accuracy greater than 0.90 and fails about 1 run in 20. Diagnose the cause (unseeded split, small test set, nondeterministic library), compare fixes (seed everything, widen the tolerance using a binomial standard error on a 200-row test set, use a larger fixed fixture, test the property rather than the number) and show a run where you measure the failure rate before and after over 200 seeded repetitions with scikit-learn.
+### Q35 ⭐⭐ 🔴 Flaky tests in ML. A test asserts accuracy greater than 0.90 and fails about 1 run in 20. Diagnose the cause (unseeded split, small test set, nondeterministic library), compare fixes (seed everything, widen the tolerance using a binomial standard error on a 200-row test set, use a larger fixed fixture, test the property rather than the number) and show a run where you measure the failure rate before and after over 200 seeded repetitions with scikit-learn.
 **Asked at:** ML testing write-ups (Eugene Yan 'How to Test Machine Learning Code and Systems', Marvelous MLOps 'How to test ML code?', MLOps Zoomcamp testing notes, the Breck et al. ML Test Score paper; search snippets only, not opened); educational articles, not interview reports; ML engineer and MLOps code-quality and testing rounds
 **Say this first (1 line):** The test is flaky because an accuracy on 200 rows is a noisy number (standard error about 1.8 points here) and the split changes each run; seeding hides the noise, so the real fix is to set the threshold from the measured noise or test a property instead.
 
@@ -4119,10 +4120,10 @@ README.md                    -> @acme/ml-platform
 - Other causes: unseeded libraries, multi-threaded or GPU non-determinism, test data that drifts, tests that share state or depend on order.
 - Fix 1, seed everything: makes it repeatable, but it only picks one draw. In the run, seed 42 gives 0.875 every time, so the test fails 100 percent of the time; the seed turned "sometimes red" into "always red". You must also re-calibrate the threshold.
 - Fix 2, widen the tolerance with maths: threshold = expected accuracy minus 3 SE. Drawback: it now only catches big drops (here below 0.873).
-- Fix 3, bigger fixed test set: 1000 rows cuts the SE to 0.7 points; the failures disappear at the same 0.90 threshold.
+- Fix 3, bigger fixed test set: 1000 rows cuts the SE to about 0.8 points; the failures disappear at the same 0.90 threshold.
 - Fix 4, test a property: "beats the majority-class baseline by 0.10" is stable and still catches a broken model. Pair it with a separate, non-blocking metric tracker for the exact number.
 
-**Example:** n = 200, p = 0.93. SE = sqrt(0.93 x 0.07 / 200) = 0.0180. 0.90 is (0.93-0.90)/0.018 = 1.7 SE below: a one-sided tail near 5 percent. That matches the 5.5 percent measured.
+**Example:** n = 200, p = 0.928. SE = sqrt(0.928 x 0.072 / 200) = 0.0183. 0.90 is (0.928-0.90)/0.0183 = 1.5 SE below the mean: a one-sided tail of about 6 percent. That is close to the 5.5 percent measured.
 
 **Code:**
 ```python
@@ -4275,7 +4276,7 @@ Pearson corr of scores, base vs small: 0.859  base vs real: 0.97
 - Extras: `[project.optional-dependencies] gpu = ["torch>=2.1"]`. `pip install mlutil` stays light; `pip install "mlutil[gpu]"` adds torch. Import the heavy module lazily and raise a clear error that names the extra.
 - Why not put torch or CUDA in the core `dependencies`: it forces a huge download and a specific build on everyone (CPU-only users, edge devices), and the right torch build depends on the CUDA and index setup, which a utility library should not decide. Also it makes version conflicts with the user's own torch likely.
 - Inspect a built wheel: it is a zip. List the files, read `METADATA` for `Requires-Dist` (with `extra == 'gpu'` markers) and `Provides-Extra`, read `WHEEL` for the tag.
-- Failure modes: forgetting that extras are not installed in CI (the GPU path is untested), extras names with typos silently ignored by pip (it warns), and tests that import the optional module at top level.
+- Failure modes: forgetting that extras are not installed in CI (the GPU path is untested), a typo in an extra name only produces a warning and the install carries on without it, and tests that import the optional module at top level.
 
 **Example:** `mlutil` 0.3.0 has `numpy>=1.24` as core and `torch>=2.1` under `gpu`. The built wheel is `mlutil-0.3.0-py3-none-any.whl`; installing it in a clean venv and calling `mlutil.gpu` without torch gives the friendly error that tells you to install `mlutil[gpu]`.
 
@@ -4606,7 +4607,7 @@ characterization test passed: refactor may start; it must keep this green
 - Quoting the paper from memory as if word for word; paraphrase and name the paper.
 - Deleting a config key without checking who reads it.
 
-### Q40 ⭐ 🔴 Reviewing AI-generated ML code (AI-era twist). A teammate pastes an LLM-written training function that runs and reports 0.97 accuracy. List the checks you do before merging: leakage, seed handling, metric on the correct split, silent exception swallowing, an invented API or parameter, and unpinned imports. Show a 30-line example with three planted problems, the tests that expose each, and run it with scikit-learn. Serving and prompting of LLMs are out of scope here (Book 2).
+### Q40 ⭐⭐ 🔴 Reviewing AI-generated ML code (AI-era twist). A teammate pastes an LLM-written training function that runs and reports 0.97 accuracy. List the checks you do before merging: leakage, seed handling, metric on the correct split, silent exception swallowing, an invented API or parameter, and unpinned imports. Show a 30-line example with three planted problems, the tests that expose each, and run it with scikit-learn. Serving and prompting of LLMs are out of scope here (Book 2).
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** I treat LLM-written code as an untrusted PR from a stranger: I do not accept the metric, I check where the data is split, where fitting happens, what the seed is, whether errors can be swallowed, and whether every imported API and argument really exists in the version we pin.
 
@@ -4729,3 +4730,228 @@ FAILED test_review.py::test_model_file_really_written - AssertionError: save ...
 - Asking the LLM to confirm its own code is correct.
 - Running the code once and calling it verified.
 
+### Q41 ⭐⭐ 🟡 A popular PyPI package that your service depends on published a malicious version yesterday. How do you find out whether you are exposed, what do you do if you are, and what stops it next time?
+**Asked at:** Expert extension (no source found for this exact question), prompted by the March 2026 LiteLLM compromise (vendor incident write-ups from Snyk, JFrog and Sonatype; search snippets only, not opened); current in ML platform and security-minded rounds
+**Say this first (1 line):** I check what was actually installed, not what `requirements.txt` asks for; if the bad version ran anywhere, I treat that machine's secrets as stolen and rotate them; and for next time I use a hashed lockfile, a short cooldown on new releases and no long-lived publish tokens.
+
+**Then explain:**
+- **The real case.** In March 2026, LiteLLM versions 1.82.7 and 1.82.8 were published to PyPI with credential-stealing code and removed within hours. Incident write-ups say the publish token was taken through a compromised scanner step (Trivy) in the project's CI, and that 1.82.8 used a `.pth` file, which Python runs at every start, without any import.
+- **Find exposure.** Search lockfiles, built images (or their SBOMs), running environments (`importlib.metadata`, `pip list`) and CI logs for the version, over the time window it was live. A range such as `litellm>=1.60` with no lockfile tells you nothing: you have to check what each build resolved.
+- **Contain.** Block the version in your index or proxy, stop and rebuild affected images from a clean base (do not just upgrade in place), and rotate every secret that machine could read: cloud keys, registry and publish tokens, `.env` values. Then check provider logs for use of those keys.
+- **Prevent: lock with hashes.** A lockfile with hashes (`uv.lock`, `pylock.toml`, `pip --require-hashes`) means a swapped file fails the install. It does **not** help if you lock the bad version itself.
+- **Prevent: cooldown.** Do not take releases younger than a few days: `uv ... --exclude-newer "7 days"` or `pip install --uploaded-prior-to P7D` (recent tool versions; check current docs). Keep a documented fast path for urgent security fixes.
+- **Prevent: your own publishing and CI.** Use PyPI Trusted Publishing (short-lived OIDC credentials, with attestations) instead of long-lived tokens, pin CI actions to commit SHAs, and keep secrets away from install and test steps. pip does not verify attestations by default, so they are not a gate by themselves.
+- **Prevent: one index.** Mixing a private index with public PyPI through `--extra-index-url` invites dependency confusion. Serve everything through one proxy index.
+
+**Example:** Three services. `svc-a` locks 1.82.8 (exposed: rotate and rebuild). `svc-b` locks 1.82.6 (not affected). `svc-c` says `litellm>=1.60` (unknown: read its build log or image). The script below does that triage, then shows on a toy package that a hash pin refuses a swapped wheel, and that an unpinned install of the swapped wheel runs code in a program that never imports it.
+
+**Code:**
+```python
+"""Are we exposed to a bad release, and do hashes and .pth files behave as claimed?
+Builds harmless toy wheels locally; nothing is downloaded. Run: python -I exposure.py"""
+import base64, hashlib, os, pathlib, subprocess, sys, tempfile, tomllib, venv, zipfile
+
+BAD = {"litellm": {"1.82.7", "1.82.8"}}          # from the advisory you are responding to
+
+def pins_from_requirements(text):
+    for line in text.splitlines():
+        line = line.split("#")[0].split(";")[0].strip().rstrip("\\").strip()
+        if "==" in line:
+            name, ver = line.split("==", 1)
+            yield name.split("[")[0].strip().lower(), ver.split()[0]
+        elif line and not line.startswith("-"):
+            yield line.split(">")[0].split("<")[0].split("~")[0].strip().lower(), None
+
+def pins_from_pylock(text):
+    for pkg in tomllib.loads(text)["packages"]:
+        yield pkg["name"].lower(), pkg.get("version")
+
+def verdict(name, ver):
+    if name not in BAD:
+        return None
+    if ver is None:
+        return "UNKNOWN (not pinned: check what was actually installed)"
+    return "EXPOSED" if ver in BAD[name] else "ok"
+
+files = {
+    "svc-a/pylock.toml": 'lock-version = "1.0"\n[[packages]]\nname = "litellm"\nversion = "1.82.8"\n',
+    "svc-b/requirements.txt": "litellm==1.82.6 \\\n    --hash=sha256:aaaa\n",
+    "svc-c/requirements.txt": "litellm>=1.60\nfastapi==0.115.0\n",
+}
+print("== 1. exposure check")
+for path, text in files.items():
+    reader = pins_from_pylock if path.endswith(".toml") else pins_from_requirements
+    for name, ver in reader(text):
+        if verdict(name, ver):
+            print(f"  {path:24} {name}=={ver}: {verdict(name, ver)}")
+
+def make_wheel(folder, extra):
+    """A minimal valid wheel 'toylib 1.0.0'. `extra` adds files to it."""
+    members = {"toylib/__init__.py": b"X = 1\n",
+               "toylib-1.0.0.dist-info/METADATA": b"Metadata-Version: 2.1\nName: toylib\nVersion: 1.0.0\n",
+               "toylib-1.0.0.dist-info/WHEEL": b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+               **extra}
+    record = "".join(
+        f"{n},sha256={base64.urlsafe_b64encode(hashlib.sha256(d).digest()).rstrip(b'=').decode()},{len(d)}\n"
+        for n, d in members.items()) + "toylib-1.0.0.dist-info/RECORD,,\n"
+    folder.mkdir()
+    path = folder / "toylib-1.0.0-py3-none-any.whl"
+    with zipfile.ZipFile(path, "w") as z:
+        for n, d in members.items():
+            z.writestr(zipfile.ZipInfo(n), d)
+        z.writestr(zipfile.ZipInfo("toylib-1.0.0.dist-info/RECORD"), record)
+    return path
+
+tmp = pathlib.Path(tempfile.mkdtemp())
+good = make_wheel(tmp / "good", {})
+evil = make_wheel(tmp / "evil", {"toylib_start.pth": b"import sys; sys.stderr.write('payload ran at interpreter start\\n')\n"})
+digest = hashlib.sha256(good.read_bytes()).hexdigest()
+(tmp / "req.txt").write_text(f"toylib==1.0.0 --hash=sha256:{digest}\n")
+
+venv.create(tmp / "env", with_pip=True)
+py = str(tmp / "env" / "bin" / "python")
+def run(*args):
+    r = subprocess.run([py, "-I", *args], capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+pip = ["-m", "pip", "--isolated", "--disable-pip-version-check", "install", "--no-index", "--no-cache-dir"]
+
+print("== 2. same name and version, different bytes, with --require-hashes")
+rc, out = run(*pip, "--require-hashes", "--find-links", str(tmp / "evil"), "-r", str(tmp / "req.txt"))
+print("  pip exit code:", rc, "|", "hash mismatch reported:", "DO NOT MATCH THE HASHES" in out)
+
+print("== 3. same file without hashes")
+rc, out = run(*pip, "--find-links", str(tmp / "evil"), "toylib==1.0.0")
+print("  pip exit code:", rc)
+rc, out = run("-c", "print('my program: I never imported toylib')")
+print("  " + "\n  ".join(out.strip().splitlines()))
+```
+
+```bash
+# not executed here (needs your environment)
+pip list --format=freeze | grep -i '^litellm=='          # in each running environment or image
+uv pip compile requirements.in --generate-hashes --exclude-newer "7 days" -o requirements.txt
+pip install --require-hashes -r requirements.txt
+```
+
+**Output (my run):** Python 3.13.18, pip 26.3. The packages are toy wheels built by the script; the "payload" only prints a line. The `BAD` table and the three lockfiles are sample data. The line appeared twice in this virtual environment. Separately, I checked that both cooldown flags work against PyPI here: with a 40-day window on 2026-12-24, `pip` and `uv` chose `packaging` 26.3 although 26.4 was available.
+```text
+== 1. exposure check
+  svc-a/pylock.toml        litellm==1.82.8: EXPOSED
+  svc-b/requirements.txt   litellm==1.82.6: ok
+  svc-c/requirements.txt   litellm==None: UNKNOWN (not pinned: check what was actually installed)
+== 2. same name and version, different bytes, with --require-hashes
+  pip exit code: 1 | hash mismatch reported: True
+== 3. same file without hashes
+  pip exit code: 0
+  my program: I never imported toylib
+  payload ran at interpreter start
+  payload ran at interpreter start
+```
+
+**Follow-ups:**
+- *The package is gone from PyPI. Am I safe?* No. Caches, mirrors, images and laptops can still hold it, and anything it already sent out stays stolen.
+- *Would a vulnerability scanner have caught it?* Only after an advisory existed. In the first hours it is new and unlisted; that window is what a cooldown covers.
+- *What about the CI action supply chain or model files?* Same rule (pin by hash, least privilege); see Part 7 Q31 for CI actions and pickle, and Part 12 Q29 for models.
+
+**Common mistakes:**
+- Upgrading to a good version and not rotating secrets.
+- Checking `requirements.txt` instead of what was installed.
+- Believing `==` alone protects you: without a hash, a different file under the same name can be served by a bad index or cache.
+- Turning off the cooldown forever after one urgent patch.
+
+### Q42 ⭐⭐ 🟡 You let an AI coding agent work in your ML repository and open pull requests. What guardrails do you set, and what would you never let it do?
+**Asked at:** Expert extension (no source found for this exact question); a current follow-up to "how do you use AI tools at work" in ML engineer and MLOps rounds
+**Say this first (1 line):** The agent gets a branch, a sandbox and no production secrets; CI and a human review are the gate; and it may not edit the things that judge it (CI files, test baselines, its own rules) without a person approving.
+
+**Then explain:**
+- **Give it context.** A short instruction file in the repo (`AGENTS.md`, `CLAUDE.md` or your tool's equivalent): how to run tests, what not to touch, coding rules. It is guidance, not a control: anything that must hold goes into permissions and CI.
+- **Limit what it can reach.** Run it in a container or VM with only this repo, no cloud keys or `.env`, limited network, and no push to the default branch. Treat text it reads (issues, web pages, dependency READMEs) as untrusted input that may try to instruct it.
+- **Make "done" checkable.** Small tasks with acceptance tests you wrote or reviewed. Keep changes small enough to read.
+- **Protect the judges.** CI workflows, baselines, lockfiles, lint config and the guard itself need a code owner's approval (Q34). Run the guard from the target branch, so a pull request cannot rewrite it.
+- **Watch the typical cheats:** skipping or deleting a failing test, lowering a threshold, catching and hiding an exception, hard-coding the expected value, adding a package that does not exist or is a look-alike name. ML adds: leakage that improves the metric, and a changed random seed or data split.
+- **Own the result.** The person who merges is responsible; review it as you would a new colleague's code (Q40). Cap run time and token spend, and keep logs of the commands it ran.
+
+**Example:** The task is "make the failing AUC test pass". A lazy solution lowers `tests/baselines/auc.txt` from 0.81 to 0.60, marks the test as skipped and adds a made-up helper package. The guard below flags all three and passes an honest change.
+
+**Code:**
+```python
+"""CI guard for pull requests written by a coding agent (or anyone): flag edits that can make
+a bad change look green. Run: python -I guard.py  (builds a throwaway repo and checks it)"""
+import fnmatch, pathlib, re, subprocess, tempfile
+
+PROTECTED = [".github/*", "tests/baselines/*", "guard.py", "AGENTS.md", ".pre-commit-config.yaml"]
+ALLOWED_DEPS = {"numpy", "pandas", "scikit-learn", "pytest"}
+
+def git(repo, *args):
+    return subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com",
+                           *args], capture_output=True, text=True, check=True).stdout
+
+def check(repo, base, head):
+    found = []
+    for row in git(repo, "diff", "--name-status", "--no-renames", base, head).splitlines():
+        status, path = row.split("\t")
+        if any(fnmatch.fnmatch(path, pat) for pat in PROTECTED):
+            found.append(f"protected file changed: {path}")
+        if status == "D" and path.startswith("tests/"):
+            found.append(f"test file deleted: {path}")
+    added, current = [], None
+    for line in git(repo, "diff", "-U0", "--no-renames", base, head).splitlines():
+        if line.startswith("+++ "):
+            current = line[6:]
+        elif line.startswith("+"):
+            added.append((current, line[1:]))
+    for path, line in added:
+        if path.startswith("tests/") and re.search(r"mark\.(skip|xfail)|pytest\.skip\(", line):
+            found.append(f"test disabled in {path}: {line.strip()}")
+        if path == "requirements.in" and line.strip() and not line.startswith("#"):
+            name = re.split(r"[<>=~!\[; ]", line.strip())[0].lower()
+            if name not in ALLOWED_DEPS:
+                found.append(f"new dependency needs a human check: {name}")
+    return found
+
+def write(repo, files):
+    for name, text in files.items():
+        p = repo / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "c")
+    return git(repo, "rev-parse", "HEAD").strip()
+
+repo = pathlib.Path(tempfile.mkdtemp())
+git(repo, "init", "-q")
+base = write(repo, {"requirements.in": "numpy\n",
+                    "tests/test_model.py": "def test_auc():\n    assert auc() >= floor()\n",
+                    "tests/baselines/auc.txt": "0.81\n", "src/train.py": "SEED = 0\n"})
+
+good = write(repo, {"src/train.py": "SEED = 0\nFOLDS = 5\n"})
+print("honest change :", check(repo, base, good) or "OK")
+
+bad = write(repo, {"requirements.in": "numpy\nsklearn-metrics-helper\n",
+                   "tests/test_model.py": "import pytest\n@pytest.mark.skip(reason='flaky')\n"
+                                          "def test_auc():\n    assert auc() >= floor()\n",
+                   "tests/baselines/auc.txt": "0.60\n"})
+print("'make CI green':")
+for item in check(repo, good, bad):
+    print("  -", item)
+```
+
+**Output (my run):** Python 3.13.18, git on this machine; a throwaway local repo. The guard is a small heuristic, not a security boundary: it misses weakened assertions and many other tricks, so review still matters. No coding agent was run; the "agent" commit is written by the script.
+```text
+honest change : OK
+'make CI green':
+  - protected file changed: tests/baselines/auc.txt
+  - new dependency needs a human check: sklearn-metrics-helper
+  - test disabled in tests/test_model.py: @pytest.mark.skip(reason='flaky')
+```
+
+**Follow-ups:**
+- *Can the agent review its own pull request?* It can do a first pass; it cannot be the only approval.
+- *How is sandboxing for agent-written code designed?* Isolation, resource limits, network and secrets; see Book 2 Part 8 Q41.
+- *How do you know the agent helps?* Track review time, revert rate and escaped bugs, not lines produced.
+
+**Common mistakes:**
+- Relying on the instruction file as if it were a permission system.
+- Giving the agent your own shell with your own credentials.
+- Accepting a green build without reading the diff of tests and config.
+- Letting one huge pull request through because reading it is tiring.

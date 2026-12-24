@@ -1,15 +1,15 @@
 # Book 4 — Part 4: Data and model versioning: DVC, MLflow, W&B
 
 **Topic:** data and model versioning and experiment tracking: DVC (remotes, dvc.yaml stages, params, metrics, cache, pipelines, experiments, reproducibility), MLflow (tracking, autolog, artifacts, model registry, aliases versus stages, signatures, projects, local serving), Weights & Biases (runs, sweeps, artifacts, offline mode), data versioning alternatives (lakeFS, Delta and Iceberg time travel at concept level, Git LFS), dataset and model lineage, reproducible experiments, comparing runs, model cards
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 15, ⭐⭐ 17, ⭐ 8)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 41 (⭐⭐⭐ 10, ⭐⭐ 19, ⭐ 12)  |  **Date:** 2026-12-24
 
 Scope note: Part 1 owns Git and the general reproducibility checklist; Part 2 owns Docker and the MLflow compose stack; Part 5 owns pipeline orchestration (Airflow, Kubeflow, Prefect); Part 6 owns serving frameworks; Part 7 owns CI/CD and promotion gates; Part 8 owns model monitoring; Parts 10 and 11 own AWS, Azure and GCP services; Part 12 owns cost and system design in depth; Book 2 owns LLM internals; Book 3 owns SQL; Book 6 owns product and business.
 
-Evidence limits: the pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND for dvc.org), so every source is a search snippet only (see research_notes/Book4_Part04_sources.md). No page was found that reports exact DVC, MLflow or W&B questions asked by a named company at an India or global ML role; 'Asked at' tags therefore name source types (editorial guides, docs, job postings), not verified company reports. Execution limit: pip install worked through the proxy, so Wave B can really run DVC 3.67.1 (local repo, local-directory remote, repro, params and metrics diff, exp run), MLflow 3.17.2 (sqlite backend, autolog, registry aliases, signatures, mlflow models predict, a local mlflow server on localhost) and W&B 0.31.0 in offline mode, with scikit-learn 1.9.1 on Python 3.13. Everything needing cloud buckets, remote servers, SSO, hosted W&B, Docker builds, Spark or lakeFS must be labelled 'not executed'.
+Evidence limits: the pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND for dvc.org), so every source is a search snippet only (see research_notes/Book4_Part04_sources.md). No page was found that reports exact DVC, MLflow or W&B questions asked by a named company at an India or global ML role; 'Asked at' tags therefore name source types (editorial guides, docs, job postings), not verified company reports. Code was run locally with DVC 3.67.1 (local repo and local-directory remote), MLflow 3.17.2 (SQLite backend and a localhost server; Q10 and Q41 use MLflow 3.19.0), W&B 0.31.0 in offline mode, scikit-learn 1.9.1 and Python 3.13. Anything needing cloud buckets, remote servers, SSO, hosted W&B, Docker builds, Spark or lakeFS is labelled 'not executed'.
 
 ---
 
-### Q1 ⭐⭐⭐ 🟢 Why version data and models, and why Git alone is not enough. A team has a 2 GB training CSV, a model file and code. Explain what goes wrong when data lives in a shared folder (silent edits, no link between model and data), what DVC puts in Git (small .dvc pointer files with an md5 hash, plus dvc.lock) versus where the bytes go (the DVC cache and a remote), and what dvc add, git add and git commit each do in order. Show a real dvc add in a throwaway repo and the contents of the .dvc file. Remote servers and cloud buckets are not executed here.
+### Q1 ⭐⭐⭐ 🟢 Why version data and models, and why is Git alone not enough?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** Git stores code well but chokes on big binary files and has no idea which data produced which model, so DVC keeps a tiny pointer file with a hash in Git and keeps the real bytes in a cache and a remote.
 
@@ -26,7 +26,6 @@ Evidence limits: the pages found could not be opened (WebFetch failed with getad
 **Code:**
 ```bash
 set -e
-export PATH=/tmp/claude-0/ven/v/bin:$PATH
 W=$(mktemp -d); cd $W
 git init -q; git config user.email a@b.c; git config user.name demo
 python3 -I - <<'PY'
@@ -92,7 +91,7 @@ Remote servers and cloud buckets: not executed (covered in Q2 with a local-direc
 - Running `dvc add` and thinking the data is backed up. It is only in the local cache until you `dvc push`.
 - Saying "DVC stores the data in Git". It stores a pointer in Git.
 
-### Q2 ⭐⭐⭐ 🟢 DVC remotes: dvc remote add, dvc push and dvc pull. Explain what a remote is (S3, GCS, Azure, SSH, a plain local directory), the default remote, how push uploads only missing hashes, how pull restores files for the checked-out Git commit, and what lives in .dvc/config (shared, committed) versus .dvc/config.local (secrets, ignored). Run the full cycle against a local-directory remote, delete the workspace file and cache, and restore it with dvc pull. Cloud remotes and credentials are not executed; show the S3 config lines hedged.
+### Q2 ⭐⭐ 🟢 How do DVC remotes work (dvc remote add, push, pull)?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** A DVC remote is shared storage for the cached files (S3, GCS, Azure, SSH or even a folder); `dvc push` uploads what the remote is missing, `dvc pull` downloads exactly what the checked-out Git commit points to.
 
@@ -108,7 +107,6 @@ Remote servers and cloud buckets: not executed (covered in Q2 with a local-direc
 **Code:**
 ```bash
 set -e
-export PATH=/tmp/claude-0/ven/v/bin:$PATH
 W=$(mktemp -d); R=$(mktemp -d); cd $W
 git init -q; git config user.email a@b.c; git config user.name demo
 python3 -I -c "
@@ -190,7 +188,7 @@ S3 remote: only the config lines were written (`s3demo` with a fake key in `conf
 - Assuming `git push` also sends the data.
 - Pulling on a commit whose data was never pushed. Result: "missing files" error.
 
-### Q3 ⭐⭐⭐ 🟡 Write a DVC pipeline in dvc.yaml with prepare, train and evaluate stages. Explain cmd, deps, outs, params, metrics and plots, how dvc.lock records the exact hashes that were run, and how dvc repro decides which stages to re-run (changed dep, param or command) and which to skip. Show the DAG with dvc dag and what happens when you edit only the evaluate script. Run it for real on a tiny numpy or sklearn dataset and show the repro output.
+### Q3 ⭐⭐⭐ 🟡 How do you write a DVC pipeline in dvc.yaml (prepare, train, evaluate), and what does dvc repro skip?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** `dvc.yaml` declares stages as commands with their inputs and outputs, `dvc.lock` records the exact hashes of the last run, and `dvc repro` re-runs only the stages whose inputs, params or command changed.
 
@@ -202,9 +200,48 @@ S3 remote: only the config lines were written (`s3demo` with a fake key in `conf
 - Failure modes: a file used by the script but not listed in `deps` (DVC will not notice changes), outputs written to places not listed in `outs`, a non-deterministic script that changes the output hash on every run, two stages writing the same output.
 - `metrics` and `plots` use `cache: false` in my file so small files stay in Git for easy diffs. That is a choice, not a rule.
 
+- Version note: scikit-learn 1.10 warns that `C` in `LogisticRegression` is deprecated in favour of `alpha = 1/C` (removal announced for 1.14). The book's examples still use `C`; change it when you upgrade.
+
 **Example:** Three stages: prepare makes `prepared.npz`, train makes `model.joblib`, evaluate writes `metrics.json` and `roc.csv`. After an edit to `evaluate.py`, I expect exactly one stage to run. The output shows that: two "skipping" lines, one "Running stage 'evaluate'".
 
-**Code:** The three scripts are small numpy/sklearn files (in `code/proj/`: `prepare.py`, `train.py`, `evaluate.py`, each reads its keys from `params.yaml`).
+**Code:** Save the files below in a folder `proj/`: three small scripts (each reads its own keys from `params.yaml`), `dvc.yaml`, `params.yaml`, then run the shell steps.
+
+`prepare.py`:
+```python
+import numpy as np, yaml
+p = yaml.safe_load(open("params.yaml"))["prepare"]
+rng = np.random.default_rng(p["seed"])
+X = rng.normal(size=(400, 3))
+y = (X[:, 0] + 0.5 * X[:, 1] + rng.normal(scale=0.5, size=400) > 0).astype(int)
+cut = int(400 * (1 - p["test_frac"]))
+np.savez("prepared.npz", Xtr=X[:cut], ytr=y[:cut], Xte=X[cut:], yte=y[cut:])
+print("prepared", cut, "train rows")
+```
+`train.py`:
+```python
+import numpy as np, yaml, joblib
+from sklearn.linear_model import LogisticRegression
+p = yaml.safe_load(open("params.yaml"))["train"]
+d = np.load("prepared.npz")
+m = LogisticRegression(C=p["C"], max_iter=200).fit(d["Xtr"], d["ytr"])
+joblib.dump(m, "model.joblib")
+print("trained with C =", p["C"])
+```
+`evaluate.py`:
+```python
+import json, numpy as np, joblib
+from sklearn.metrics import accuracy_score, roc_curve, roc_auc_score
+d = np.load("prepared.npz"); m = joblib.load("model.joblib")
+s = m.predict_proba(d["Xte"])[:, 1]
+json.dump({"accuracy": round(float(accuracy_score(d["yte"], s > .5)), 4),
+           "auc": round(float(roc_auc_score(d["yte"], s)), 4)}, open("metrics.json", "w"), indent=2)
+fpr, tpr, _ = roc_curve(d["yte"], s)
+with open("roc.csv", "w") as f:
+    f.write("fpr,tpr\n" + "".join(f"{a:.4f},{b:.4f}\n" for a, b in zip(fpr, tpr)))
+print("evaluated")
+```
+
+`dvc.yaml`:
 ```yaml
 stages:
   prepare:
@@ -239,16 +276,18 @@ stages:
           x: fpr
           y: tpr
           cache: false
-
+```
+`params.yaml`:
+```yaml
 prepare:
   seed: 7
   test_frac: 0.25
 train:
   C: 1.0
 ```
+Shell steps:
 ```bash
 set -e
-export PATH=/tmp/claude-0/ven/v/bin:$PATH
 W=$(mktemp -d); cp proj/* $W/; cd $W
 git init -q; git config user.email a@b.c; git config user.name demo
 dvc init -q; git add -A; git commit -qm init
@@ -368,7 +407,7 @@ No remote was used.
 - Declaring whole `params.yaml` instead of keys, so any edit triggers a rerun (see Q4).
 - Not committing `dvc.lock`. Then nobody can reproduce the run.
 
-### Q4 ⭐⭐⭐ 🟡 Parameters and metrics in DVC. Explain params.yaml, how a stage declares only the keys it uses (train.lr) so that unrelated edits do not trigger a re-run, metrics files (JSON or YAML) versus plots, and dvc params diff and dvc metrics diff between the workspace and HEAD or between two Git revisions. Run a pipeline, change one parameter, re-run, and show both diffs. Say what a skeptical interviewer will ask: what if the metric file is not tracked, or the param key is misspelled (a missing key is an error)?
+### Q4 ⭐⭐ 🟡 How do parameters and metrics work in DVC (params.yaml, metrics diff, plots)?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** `params.yaml` holds the knobs, a stage lists only the keys it uses, and `dvc params diff` and `dvc metrics diff` show what changed in knobs and results between the workspace and a Git revision.
 
@@ -384,7 +423,6 @@ No remote was used.
 **Code:** Same project as Q3 (`code/proj`), shell steps below.
 ```bash
 set -e
-export PATH=/tmp/claude-0/ven/v/bin:$PATH
 W=$(mktemp -d); cp proj/* $W/; cd $W
 git init -q; git config user.email a@b.c; git config user.name demo
 dvc init -q; git add -A; git commit -qm init
@@ -457,7 +495,7 @@ metrics.json
 - Metrics file in `.gitignore` or `cache: true` unthinkingly, then Git history has no numbers to diff.
 - Typo in a key and assuming DVC will skip it.
 
-### Q5 ⭐⭐⭐ 🟡 Reproduce a model trained six months ago. You have a Git tag, a dvc.lock and a remote. Give the exact sequence (git checkout tag, dvc checkout or dvc pull, dvc repro or dvc repro --dry) and what makes it fail in real life: the remote was garbage-collected, the Python or library versions drifted, a data source outside DVC changed, random seeds, GPU nondeterminism. Show a local demo that checks out an old commit and restores the data and the model hash. This extends Part 1's reproducibility checklist with the DVC mechanics.
+### Q5 ⭐⭐⭐ 🟡 How do you reproduce a model trained six months ago from a Git tag, dvc.lock and a remote?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** Check out the Git tag, then `dvc pull` (or `dvc checkout` if the cache has it) to get the exact data and model for that commit, then `dvc status` or `dvc repro` to prove it matches `dvc.lock`.
 
@@ -473,7 +511,6 @@ metrics.json
 **Code:** Same project as Q3.
 ```bash
 set -e
-export PATH=/tmp/claude-0/ven/v/bin:$PATH
 W=$(mktemp -d); R=$(mktemp -d); cp proj/* $W/; cd $W
 git init -q -b main; git config user.email a@b.c; git config user.name demo
 dvc init -q; dvc remote add -d store $R/store -q; git add -A; git commit -qm init
@@ -489,7 +526,7 @@ git -c advice.detachedHead=false checkout -q v1
 dvc status
 dvc checkout
 echo "md5 of model.joblib on disk now:"; md5sum model.joblib | cut -c1-32
-echo "--- repro dry-run check (is v1 reproducible without retraining?)"
+echo "--- status check (is v1 reproducible without retraining?)"
 dvc status
 echo "--- fresh clone, pull from remote"
 cd $(mktemp -d); git -c advice.detachedHead=false clone -q $W fresh; cd fresh; git -c advice.detachedHead=false checkout -q v1
@@ -521,7 +558,7 @@ evaluate:
 M       model.joblib
 md5 of model.joblib on disk now:
 8ceac560346ba3243217c578149a59d5
---- repro dry-run check (is v1 reproducible without retraining?)
+--- status check (is v1 reproducible without retraining?)
 Data and pipelines are up to date.
 --- fresh clone, pull from remote
 dvc.lock
@@ -561,7 +598,7 @@ The same model md5 `8ceac560...` appeared in an earlier run of the Q3 pipeline. 
 - Running `dvc gc -w -c` on a shared remote without checking what other branches and tags need.
 - Forgetting the environment: same DVC files, different scikit-learn, different model.
 
-### Q6 ⭐⭐⭐ 🟡 MLflow Tracking basics. Explain experiments, runs, parameters, metrics (with steps), tags, artifacts, the difference between the backend store (runs, params, metrics) and the artifact store (files), and the run_id. Write a script that logs params, a metric history, a text file and a matplotlib or JSON artifact to a local sqlite backend, then reads them back with MlflowClient and search_runs. Say what happens if you call log_param twice with a different value for the same key in one run (it raises an error). Hosted tracking servers are not executed.
+### Q6 ⭐⭐⭐ 🟡 MLflow Tracking basics: experiments, runs, params, metrics, artifacts, backend store versus artifact store
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** MLflow Tracking records runs inside experiments: params (inputs, set once), metrics (numbers, can have steps), tags (labels), and artifacts (files); the backend store keeps the structured data and the artifact store keeps the files.
 
@@ -637,7 +674,7 @@ files: ['mlflow.db', 'mlruns']
 - Logging a number as a param so you cannot sort or chart it.
 - Different metric names between runs (`val_acc` vs `valid_acc`), so comparison breaks.
 
-### Q7 ⭐⭐⭐ 🟡 MLflow autolog with scikit-learn. Explain what mlflow.sklearn.autolog() records (estimator params, training metrics, the score, optionally the model and signature, input example, tags), what it does not (your custom metric on a test set, data version, git commit), how it behaves with cross-validation or GridSearchCV (child runs), and the pitfalls: several fit() calls in one run, forgetting the autolog call before fit, and logging huge models by default. Run it on a small dataset, list what ended up in the run, and say which flags you would set (log_models, log_datasets). Version-specific behaviour: state the MLflow version that ran.
+### Q7 ⭐⭐ 🟡 What does mlflow.sklearn.autolog() record, and what does it not record?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** `mlflow.sklearn.autolog()` logs the estimator's params, training metrics and some artifacts automatically on `fit`, but it does not know your test set, your data version or your git state unless you log them.
 
@@ -726,7 +763,7 @@ parent artifacts: ['cv_results.csv', 'estimator.html', 'training_confusion_matri
 - Trusting `training_score` as model quality. It is training data.
 - Fitting several models in one run and reading the params as if they described the last one.
 
-### Q8 ⭐⭐⭐ 🟡 MLflow Model Registry: registered models, versions, aliases and the deprecated stages. Explain how log_model with registered_model_name creates versions, why the old Staging/Production stages are deprecated in favour of aliases such as champion and challenger and tags, how serving code loads models:/name@champion so that promotion means moving an alias (and rollback means moving it back), and what the older models:/name/Production URI did. Show it with a local sqlite registry. The registry needs a database backend, so say why a plain file store is not enough. CI promotion workflows belong to Part 7.
+### Q8 ⭐⭐⭐ 🟡 How does the MLflow Model Registry work (versions, aliases, and why stages are deprecated)?
 **Asked at:** MLflow Model Registry sources (mlflow.org registry docs, MLflow GitHub issue on stage deprecation, ZenML MLflow registry page, Databricks community and knowledge-base posts; search snippets only, not opened); docs and community posts, not interview reports; MLOps roles using MLflow or Databricks
 **Say this first (1 line):** The registry gives each model name numbered versions, and today you promote by moving an alias like `champion` to a version, not by moving it through the deprecated Staging and Production stages.
 
@@ -735,7 +772,7 @@ parent artifacts: ['cv_results.csv', 'estimator.html', 'training_confusion_matri
 - Alias = a movable name pointing to one version, e.g. `champion`, `challenger`. Tags = free key/value notes on a version (`validated=true`).
 - Serving code loads `models:/clf@champion` once and never changes. Promote = `set_registered_model_alias("clf","champion",2)`. Rollback = set it back to 1. My run shows predictions flip to the other model and back (`[0]`, `[1]`, `[0]`).
 - Stages (`None/Staging/Production/Archived`) are deprecated since MLflow 2.9. In 3.17.2 the old call still ran here and printed a deprecation note, and `models:/clf/Production` still loaded. Treat that as legacy: new code should use aliases, and a later version may remove it (check current docs).
-- The registry needs a database backend (SQLite, Postgres...). The plain file store is in maintenance mode and the registry is meant for DB backends (see Q10).
+- Put the registry on a database backend (SQLite, Postgres). Older material says the registry cannot run on the file store at all; in the versions I ran it can once you opt in (Q32), but the file store is in maintenance mode, so do not build on it (Q10).
 - Failure modes: moving an alias with no gate (any script can swap production), serving code pinned to a version number so rollbacks need a deploy, deleting a version that an alias still points at. Promotion gates and CI belong to Part 7.
 
 **Example:** Version 1 trained with C=0.01, version 2 with C=100. For `x=1.5`, v1 predicts 0 and v2 predicts 1. `champion` points to 1, then to 2, then back to 1. The serving script is the same all three times.
@@ -821,7 +858,7 @@ models:/clf/Production loaded
 - Loading `models:/clf/2` in the app, so every promotion needs a code change.
 - Registering without a signature (Q9).
 
-### Q9 ⭐⭐⭐ 🟡 MLflow model signatures and input examples. Explain what a signature is (input and output schema, column-based or tensor-based, optional params), infer_signature, how pyfunc enforces the schema at predict time (missing column, wrong type, safe type casting such as int to float), why a model with no signature can be registered but is harder to serve safely, and what autolog infers. Show a model logged with a signature, a call with a missing column that fails with a clear error, and a call that is auto-cast. Run it locally.
+### Q9 ⭐⭐ 🟡 What are MLflow model signatures and input examples, and how are they enforced?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** A signature is the model's input and output schema stored with it, and the pyfunc wrapper checks incoming data against it at predict time, so a missing column or a bad type fails with a clear error instead of a wrong answer.
 
@@ -915,19 +952,20 @@ no-signature model, missing column -> ERROR: ValueError The feature names should
 - Believing "no signature = no problem".
 - Disabling schema enforcement when it throws errors instead of fixing the caller.
 
-### Q10 ⭐⭐⭐ 🟡 Where does MLflow keep its data? Compare the local file store (./mlruns), a sqlite or Postgres backend store, an artifact root on local disk or S3-compatible object storage, and a tracking server in between (mlflow server with --backend-store-uri and --default-artifact-root, and proxied artifact access). Explain why the registry needs a database, why recent MLflow 3.x versions treat the file store as maintenance mode and raise an error unless an environment variable allows it (check current docs), and what a team that starts with ./mlruns has to migrate. Show a local sqlite run and a local mlflow server on localhost; S3 and remote servers are not executed.
+### Q10 ⭐⭐⭐ 🟡 Where does MLflow keep its data (file store, SQL backend, artifact store, tracking server)?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** MLflow keeps structured run data in a backend store and files in an artifact store; the old `./mlruns` file store is in maintenance mode, so start with SQLite (or Postgres) and put a tracking server in front when a team shares it.
 
 **Then explain:**
-- File store: folders and `meta.yaml` files under `./mlruns`. Simple, but no registry, weak search, and in 3.17.2 it raises an error unless `MLFLOW_ALLOW_FILE_STORE=true` (shown). Check current docs for how this changes.
-- SQL backend (`sqlite:///mlflow.db`, Postgres, MySQL): one DB with about 65 tables here (runs, params, metrics, registry, and more). Needed for the registry, transactions and safe concurrent writers. SQLite is fine for one person, Postgres for a team.
-- Artifact root: a local folder, or S3-compatible and other cloud object storage. Only the location is in the DB.
-- Tracking server: `mlflow server --backend-store-uri ... --default-artifact-root ...`. Clients point at `http://host:port`. With proxied artifact access (the server relays artifact uploads), clients do not need cloud credentials. Needs auth in front for real use (reverse proxy, SSO); not shown here.
-- Migrating from `./mlruns`: the error names `mlflow migrate-filestore`. I did not run it, so test it on a copy first.
-- Failure modes: SQLite on a network share (locks), two teams writing one file store, artifact root on a laptop path that other users cannot reach, a server with no auth on a public IP.
+- File store: folders and `meta.yaml` files under `./mlruns`. Simple, but weak at search and concurrent writes, and deprecated. Since MLflow 3.7.0 the default tracking URI is `sqlite:///mlflow.db`, and recent versions raise an error for `./mlruns` unless `MLFLOW_ALLOW_FILE_STORE=true` (shown).
+- SQL backend (SQLite, Postgres, MySQL): runs, params, metrics, registry and more in tables (72 here on 3.19.0). Gives transactions and safer concurrent writers. SQLite is fine for one person, Postgres for a team.
+- Artifact store: a local folder, or S3-compatible and other cloud object storage. The database only holds the location.
+- Tracking server, two artifact modes. `--default-artifact-root` (a path or `s3://...`) gives experiments that direct URI, so every client writes there itself and needs access and credentials. `--artifacts-destination` (served by default) gives experiments an `mlflow-artifacts:/` URI, so the server relays the bytes and clients need no cloud credentials.
+- From 3.5 the server also checks the Host header and CORS origin (`--allowed-hosts`, `--cors-allowed-origins`). That is not authentication: put a reverse proxy or SSO in front (not shown).
+- Migrating from `./mlruns`: the error names `mlflow migrate-filestore` (Q37 runs it). Test on a copy first.
+- Failure modes: SQLite on a network share (locks), two teams writing one file store, an artifact root that is a laptop path other users cannot reach, a server with no auth on a public IP.
 
-**Example:** The same tiny run went to four places: file store (ok only with the env var), SQLite (`mlflow.db`, 1 run in the `runs` table), local folder artifacts, and a server on `127.0.0.1:5081` whose `/health` said OK and which wrote `a.txt` under its own `art/` folder.
+**Example:** The same tiny run went to five places: the file store (ok only with the env var), SQLite, a local folder, a server started with `--default-artifact-root` (the run got a plain path, so the client wrote the file) and a server started with `--artifacts-destination` (the run got `mlflow-artifacts:/`, so the server wrote it).
 
 **Code:** The client is the same file for every URI. The server runs in a shell script.
 ```python
@@ -947,7 +985,7 @@ u = c.get_run(rid).info.artifact_uri
 print("artifact_uri:", re.sub(r"[0-9a-f]{32}", "<run_id>", u.replace(os.getcwd(), "<cwd>")))
 ```
 ```bash
-export PATH=/tmp/claude-0/ven/v/bin:$PATH MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1
 HERE=$PWD
 W=$(mktemp -d); cd $W
 echo "=== A. plain file store, default settings"
@@ -962,56 +1000,67 @@ import sqlite3; c=sqlite3.connect('mlflow.db')
 t=[r[0] for r in c.execute(\"select name from sqlite_master where type='table'\")]
 print(sorted(t)[:9], '... total', len(t))
 print('runs in db:', c.execute('select count(*) from runs').fetchone()[0])"
-echo "=== D. local tracking server on localhost:5081"
-mlflow server --backend-store-uri sqlite:///srv.db --default-artifact-root ./art --host 127.0.0.1 --port 5081 > server.log 2>&1 &
-SP=$!
-for i in $(seq 1 40); do curl -s http://127.0.0.1:5081/health >/dev/null && break; sleep 1; done
-echo -n "    /health -> "; curl -s http://127.0.0.1:5081/health; echo
-python3 -I $HERE/q10_client.py http://127.0.0.1:5081 2>&1 | grep -v -E 'INFO|WARN|warn|View'
-echo "    artifact files on server disk:"; find art -type f | sed 's#^#    #'
-kill $SP; wait $SP 2>/dev/null
+serve () {   # serve <port> <db> <artifact flag> <dir>
+  mlflow server --backend-store-uri sqlite:///$2 $3 $4 --host 127.0.0.1 --port $1 --workers 1 > server$1.log 2>&1 &
+  SP=$!
+  for i in $(seq 1 60); do curl -s http://127.0.0.1:$1/health >/dev/null && break; sleep 1; done
+  echo -n "    /health -> "; curl -s http://127.0.0.1:$1/health; echo
+  python3 -I $HERE/q10_client.py http://127.0.0.1:$1 2>&1 | grep -v -E 'INFO|WARN|warn|View'
+  echo "    files under $4:"; find $4 -type f | sed 's#[0-9a-f]\{32\}#<run_id>#; s#^#    #'
+  kill $SP; wait $SP 2>/dev/null
+}
+echo "=== D. server with --default-artifact-root (client writes the files itself)"
+serve 5081 srv.db --default-artifact-root ./art
+echo "=== E. server with --artifacts-destination (server proxies the files)"
+serve 5082 srv2.db --artifacts-destination ./proxied
 ```
 
-**Output (my run):** mlflow 3.17.2. Case A shows the real exception (shortened). `<cwd>` stands for a temp dir.
+**Output (my run):** mlflow 3.19.0. Case A shows the real exception (cut at 330 characters). `<cwd>` stands for a temp dir; experiment and run ids differ on each run.
 ```text
 === A. plain file store, default settings
 mlflow.exceptions.MlflowException: The filesystem tracking backend (e.g., './mlruns') is in maintenance mode and will not receive further updates. Please migrate to a database backend (e.g., 'sqlite:///mlflow.db') to access the latest MLflow features. The `mlflow migrate-filestore` tool migrates your existing data losslessly. Se
 === B. file store with MLFLOW_ALLOW_FILE_STORE=true
 ok: runs = 1 | artifacts: ['a.txt']
-artifact_uri: file://<cwd>/fs2/713620244018705718/<run_id>/artifacts
+artifact_uri: file://<cwd>/fs2/865066143918812982/<run_id>/artifacts
     layout:
 .
 ./.trash
 ./0
 ./0/meta.yaml
 ./<exp_id>
-./<exp_id>/fc9d10d4e598427f9f2439725e9ca0ec
+./<exp_id>/48d2405342fc44c085c88ae955c0509a
 === C. sqlite backend
 ok: runs = 1 | artifacts: ['a.txt']
 artifact_uri: <cwd>/mlruns/1/<run_id>/artifacts
     tables (sample):
-['alembic_version', 'assessments', 'budget_policies', 'datasets', 'endpoint_bindings', 'endpoint_model_mappings', 'endpoint_tags', 'endpoints', 'entity_associations'] ... total 65
+['alembic_version', 'assessments', 'budget_policies', 'datasets', 'endpoint_bindings', 'endpoint_model_mappings', 'endpoint_tags', 'endpoints', 'entity_associations'] ... total 72
 runs in db: 1
-=== D. local tracking server on localhost:5081
+=== D. server with --default-artifact-root (client writes the files itself)
     /health -> OK
 ok: runs = 1 | artifacts: ['a.txt']
 artifact_uri: <cwd>/art/1/<run_id>/artifacts
-    artifact files on server disk:
-    art/1/26a13aecd49645eeba86e757b8e9d1b1/artifacts/a.txt
+    files under ./art:
+    ./art/1/<run_id>/artifacts/a.txt
+=== E. server with --artifacts-destination (server proxies the files)
+    /health -> OK
+ok: runs = 1 | artifacts: ['a.txt']
+artifact_uri: mlflow-artifacts:/1/<run_id>/artifacts
+    files under ./proxied:
+    ./proxied/1/<run_id>/artifacts/a.txt
 ```
-Not executed: S3 or other cloud artifact roots, Postgres, remote servers, authentication, and `mlflow migrate-filestore`. Validation that did run: SQLite backend, file store, and a localhost server with an uploaded artifact.
+Not executed: S3 or other cloud artifact stores, Postgres, a server on another machine, authentication.
 
 **Follow-ups:**
 - *Why not just share the SQLite file?* Concurrent writers and network file systems break it. Use Postgres behind a server.
 - *Where do large models go?* The artifact store, not the DB.
-- *Managed MLflow?* Databricks, Azure ML and SageMaker offer hosted MLflow. Not executed here, check each vendor's docs.
+- *Managed MLflow?* Databricks, Azure ML and Amazon SageMaker AI offer it. Not executed here, check each vendor's docs.
 
 **Common mistakes:**
 - Treating the artifact store and backend store as one thing.
-- Starting a server without `--default-artifact-root` and then finding artifacts in a path clients cannot read.
+- Giving a shared server a local-path `--default-artifact-root`: clients then write to that path on their own machines.
 - Setting `MLFLOW_ALLOW_FILE_STORE=true` forever instead of migrating.
 
-### Q11 ⭐⭐⭐ 🟡 Compare experiments and pick the best run. You ran 30 training runs with different learning rates and feature sets. Show how to query them (mlflow.search_runs with a filter string and order_by, MlflowClient.search_runs), how to use parent and child runs for a tuning job, what makes runs comparable (same data split, same metric definition, tags for data version), how the UI compare view helps, and why picking the highest validation score of 30 tries is optimistic (selection bias, use a held-out test set once). Run a small tuning loop locally and print the best run's params.
+### Q11 ⭐⭐⭐ 🟡 You ran 30 training runs. How do you compare them and pick a winner honestly?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** I log every trial as a child run under one parent run, query them with a filter and order_by, and pick the best on validation. Then I score that one winner on a held-out test set, once, because the best of 30 is an optimistic number.
 
@@ -1022,7 +1071,7 @@ Not executed: S3 or other cloud artifact roots, Postgres, remote servers, authen
 - **UI compare view:** select runs, click Compare. You get a parallel-coordinates plot, a scatter of param vs metric, and a table of diffs. It is good for spotting that "lr above 0.1 always hurts". It does not fix a bad experiment design.
 - **Selection bias:** the max of 30 noisy scores is biased upward. Some of the lead is luck. So the validation score of the winner is not my estimate of production performance. The estimate comes from a test set I touch once, after the choice is made. Failure mode: peeking at test for every trial turns the test set into a second validation set.
 
-**Example:** 3 feature sets x 5 learning rates = 15 child runs (I cap at 15 here to keep it small; 30 works the same). The best child is `all20`, lr 0.001. Its validation AUC is the biggest of 15 numbers. In the second script, 30 models with NO skill (random scores) still give a best validation AUC well above 0.5 just from picking the max. A fresh test set shows no skill.
+**Example:** 3 feature sets x 5 learning rates = 15 child runs (I cap at 15 here to keep it small; 30 works the same). The best child is `all20`, lr 0.001. Its validation AUC is the biggest of 15 numbers. In the second script, 30 models with NO skill (random scores) still give a best validation AUC above 0.5 (0.576 in my run) just from picking the max. A fresh test set shows no skill.
 
 **Code:**
 ```python
@@ -1105,15 +1154,15 @@ In this run test AUC (0.8716) happened to come out above validation (0.8523). Th
 - Reporting the best validation score as the expected production score.
 - Evaluating on the test set inside the loop.
 - Filtering params as numbers (`params.lr > 0.01`). Params are strings.
-- Forgetting `nested=True`, so child runs fail or replace the parent.
+- Forgetting `nested=True`: starting a second run while the parent is active raises an error.
 
-### Q12 ⭐⭐⭐ 🟡 Weights & Biases basics for an ML engineer: wandb.init, config, wandb.log, run, project, entity, artifacts and the dashboard. Compare with MLflow (hosted SaaS first, rich dashboards, sweeps built in, closed source with self-host options; MLflow open source and self-hosted first; check current plans). Show the same training loop instrumented with wandb in offline mode (WANDB_MODE=offline), what files appear locally, and how wandb sync uploads them later. Live logging to wandb.ai needs an account and network and is not executed here.
+### Q12 ⭐⭐ 🟡 Weights & Biases basics (runs, config, logging, artifacts, offline mode). How does it differ from MLflow?
 **Asked at:** Weights & Biases sources (techinterview.org 'Weights & Biases Interview Guide', KDnuggets 'Weights & Biases crash course', TWIML podcast on managing ML artifacts, wandb.ai articles; search snippets only, not opened); guide and docs, not verified candidate reports; ML engineer and MLOps roles at AI-lab and product companies
 **Say this first (1 line):** W&B is a hosted experiment tracker: `wandb.init` starts a run inside a project, `wandb.log` streams metrics, `config` holds hyperparameters, and artifacts version datasets and models. Same job as MLflow tracking, with a stronger dashboard and built-in sweeps.
 
 **Then explain:**
 - **Vocabulary:** *entity* is the user or team that owns the data. *Project* groups runs. *Run* is one execution. *config* is the inputs (lr, epochs). *summary* is the final value per metric. *Artifact* is a versioned file or folder with lineage (which run produced it, which run used it).
-- **Versus MLflow:** W&B is SaaS first with rich dashboards, reports, sweeps (`wandb sweep`, `wandb agent`) and team features. It is closed source, and self-hosting exists (check current plans and terms). MLflow is open source and self-hosted first, with a model registry that is a core feature. Many teams use MLflow for the registry and one of the two for dashboards. Check current docs for pricing and limits.
+- **Versus MLflow:** W&B is SaaS first with rich dashboards, reports, sweeps (`wandb sweep`, `wandb agent`) and team features. The service is proprietary (the client SDK is open source), CoreWeave has owned W&B since 2025, and self-hosting options exist (check current plans and terms). MLflow is open source and self-hosted first, with a model registry that is a core feature. Many teams use MLflow for the registry and one of the two for dashboards. Check current docs for pricing and limits.
 - **Offline mode:** `WANDB_MODE=offline` or `mode="offline"` writes everything to a local `wandb/offline-run-...` folder and uploads nothing. Later `wandb sync <run dir>` uploads it. Good for clusters with no internet.
 - **Failure modes:** no `wandb.finish()` leaves the run open (in scripts it closes on exit, in notebooks do it yourself). Offline runs never appear online until synced. Logging every step of a big job floods storage, so log every N steps. Never commit the API key.
 
@@ -1182,7 +1231,7 @@ The `.wandb` file is the binary log that `wandb sync` reads. Entity is empty off
 - Expecting offline runs to show online without `wandb sync`.
 - Logging each batch for a multi-day job.
 
-### Q13 ⭐⭐⭐ 🟡 DVC versus Git LFS versus MLflow artifacts: which one for what. Compare where the bytes live, how a version is pinned (pointer file, LFS pointer, run artifact URI), pipelines and reproducibility, storage backends, cost and quota behaviour (Git LFS bandwidth and storage limits on hosts, check current terms), and team workflow. Give a decision table for a 5 GB dataset, a 300 MB model checkpoint, a nightly metrics file and a plot. Show the .gitattributes line for LFS and a dvc add for the same file; LFS push to a host is not executed.
+### Q13 ⭐⭐⭐ 🟡 DVC versus Git LFS versus MLflow artifacts: which one for what?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** Git LFS swaps big files for small pointers inside Git and keeps the bytes on the Git host. DVC keeps its own pointer file and cache and stores the bytes in storage you choose, and it adds pipelines. MLflow artifacts store files per run and are for outputs of runs, not for versioning inputs.
 
@@ -1192,6 +1241,7 @@ The `.wandb` file is the binary log that `wandb sync` reads. Entity is empty off
 - **Pipelines and reproducibility:** only DVC defines stages (`dvc.yaml`), tracks deps and outputs, and re-runs what changed. LFS and MLflow do not.
 - **Cost and quota:** LFS hosts commonly cap storage and bandwidth, and every clone or CI checkout downloads through LFS. Check the current terms of your host. With DVC the cost is your own storage bill, and you control egress. MLflow artifact cost is the same as DVC remote cost.
 - **Team workflow:** LFS is nearly invisible after `git lfs install`. DVC needs `dvc push` and `dvc pull` besides Git, which is more steps and a classic "forgot to push" failure. MLflow is for sharing and comparing results, not for `git checkout` of a data version.
+- **Current ownership:** lakeFS announced it was acquiring the DVC project in November 2025. DVC stays open source under the same licence.
 
 **Example:** decision table.
 
@@ -1257,7 +1307,7 @@ The 2 MB file in LFS is a 3-line pointer in Git. In DVC it is a 6-line `.dvc` fi
 - Putting the same file under both LFS and DVC.
 - Forgetting `dvc push`, so teammates get a pointer with no bytes.
 
-### Q14 ⭐⭐⭐ 🟡 DVC and MLflow together: who owns what? A teammate says 'we do not need both'. Explain the split (DVC versions data and defines the reproducible pipeline through Git; MLflow records runs, compares them and registers models; W&B overlaps with the MLflow side), where they overlap (metrics, params, experiments, model files), and a clean repo layout where dvc.yaml runs train.py, train.py logs to MLflow, and the MLflow run stores the Git SHA and DVC data hash. Build this tiny setup, run dvc repro, and show one MLflow run plus the dvc.lock entry. Remote servers are not executed.
+### Q14 ⭐⭐⭐ 🟡 DVC and MLflow together: who owns what?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** We need both, because they do different jobs. DVC versions data and defines the reproducible pipeline through Git. MLflow records each run, compares runs, and registers models. The glue is two tags on every MLflow run: the Git SHA and the DVC data hash.
 
@@ -1315,8 +1365,8 @@ print("run", run.info.run_id, "-> churn v%d" % v)
 ```
 ```bash
 set -e
-P=/home/user/case_studies/interviews/scratch/B4P04_Q11-20/code/q14_proj
-git init -q . && dvc init -q && cp $P/train.py $P/lineage.py .
+# run in an empty folder that holds train.py (above) and lineage.py (Q15)
+git init -q . && dvc init -q
 python -I -c "
 import numpy as np, pandas as pd
 r = np.random.default_rng(0); x = r.normal(size=(300, 2))
@@ -1423,7 +1473,7 @@ Read the `dvc.lock` entry: it pins the md5 of `data.csv`, `train.py`, the param,
 - Ignoring the dirty flag, then trusting a SHA that does not match the code that ran.
 - Two systems of record for the same thing (model registered in both).
 
-### Q15 ⭐⭐⭐ 🔴 Dataset and model lineage: for any production model, answer 'which data, which code, which parameters?'. Explain how you wire Git commit, DVC data hash, params and MLflow run together (log the commit SHA and the .dvc or dvc.lock hash as MLflow tags, mlflow.log_input with a dataset, set tags on the registered version), how W&B artifacts record lineage automatically, and what lineage still misses (upstream raw tables, feature code outside Git). Build a small script that records the tags in a run and then, given a model version, prints the dataset hash and commit. Run it locally with DVC and MLflow.
+### Q15 ⭐⭐⭐ 🔴 For any production model, how do you answer 'which data, which code, which parameters?'
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** I write three facts onto every training run and every registered model version: the Git commit, the DVC data hash, and the params. Then a model version answers "which data, code, params?" in one lookup, and I can re-check it against Git.
 
@@ -1494,7 +1544,7 @@ Version 2 shows `dirty=True` and the commit of the previous state. That is the h
 - Not checking the dirty flag.
 - Claiming "full lineage" when raw upstream tables and feature code are not covered.
 
-### Q16 ⭐⭐ 🟡 How the DVC cache works. Explain content-addressable storage (files stored under .dvc/cache by md5 hash), why identical files are stored once, link types (reflink, hardlink, symlink, copy) and the trade-off between disk use and safety when you edit a linked file, what dvc checkout does, dvc status versus dvc status -c, and dvc gc and what it deletes (workspace-referenced hashes are kept; check flags). Show the cache layout after dvc add and a dvc gc dry demonstration. Run it locally.
+### Q16 ⭐⭐ 🟡 How does the DVC cache work (content addressing, link types, gc)?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** DVC's cache is a content-addressable store: each file is stored once under `.dvc/cache` at a path made from its md5, and the workspace file is a link or a copy of that object. Same content, same hash, one stored copy.
 
@@ -1606,23 +1656,23 @@ Note: the dry run prints "Removing ..." and "Removed 1 objects" wording, but the
 - Confusing `dvc status` with `dvc status -c`.
 - Thinking `.dvc/cache` goes into Git. It is git-ignored; only `.dvc` files go in.
 
-### Q17 ⭐⭐ 🟡 DVC experiments: dvc exp run, dvc exp show, dvc exp diff, dvc exp apply and dvc exp branch. Explain how experiments are stored as hidden Git refs rather than commits, how -S train.lr=0.1 overrides a parameter, queueing several runs, and when to promote an experiment to a normal commit. Contrast with logging runs to MLflow or W&B. Run two experiments with different parameters locally and show the experiment table. Hedge: experiment UI features changed across DVC versions; state the version that ran.
+### Q17 ⭐⭐ 🟡 How do DVC experiments work (dvc exp run, show, diff, apply)?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** `dvc exp run` runs the pipeline with changed params, records the result as an experiment kept in hidden Git refs, not as a commit on my branch. I compare with `dvc exp show` and `dvc exp diff`, then promote the winner with `dvc exp apply` and a normal commit, or `dvc exp branch`.
 
 **Then explain:**
 - **Storage:** each experiment is a Git commit stored under `refs/exps/...`. `git branch` and `git log` do not show them, so I can try 50 ideas with no branch clutter. Data outputs go to the DVC cache like normal.
-- **Override params:** `dvc exp run -S train.C=0.01` changes `params.yaml` for that run only. `-n name` names it. `--queue` stores runs and `dvc exp run --run-all` executes them (`-j` for parallel; check current docs).
+- **Override params:** `dvc exp run -S train.C=0.01` writes the override into `params.yaml`; a normal run happens in your workspace, so the change stays there (my output shows `M params.yaml`). Queued and `--temp` runs use a temporary copy. `-n name` names it. `--queue` stores runs and `dvc exp run --run-all` executes them (`-j` for parallel; check current docs).
 - **Compare:** `dvc exp show` prints a table (params and metrics, one row per experiment under its base commit). `dvc exp diff a b` compares two. Output format and options changed between DVC versions, so treat this as DVC 3.67.1 behaviour and check current docs.
 - **Promote:** `dvc exp apply <name>` writes that experiment's params, lock and outputs into the workspace, then I `git commit` normally. `dvc exp branch <name> <branch>` creates a Git branch from it. Share with `dvc exp push` and `dvc exp pull` (needs a Git remote, not run here).
-- **Versus MLflow or W&B:** DVC experiments are tied to the Git-plus-pipeline state and reproduce exactly. They are local-first and Git-shaped, with a basic table. MLflow and W&B give a server, dashboards, many users, step-by-step metric curves and a registry. Many teams use both. Failure mode: `dvc exp run` leaves the result in your workspace (dirty), and if you forget to apply or commit, the "winner" lives only in a hidden ref (which `git gc` or a lost laptop can take).
+- **Versus MLflow or W&B:** DVC experiments are tied to the Git-plus-pipeline state and reproduce exactly. They are local-first and Git-shaped, with a basic table. MLflow and W&B give a server, dashboards, many users, step-by-step metric curves and a registry. Many teams use both. Failure mode: `dvc exp run` leaves the result in your workspace (dirty), and if you never apply or commit, the "winner" lives only in a hidden ref under `refs/exps`, which a normal `git push` does not send (use `dvc exp push`), so a lost laptop loses it.
 
 **Example:** baseline `C=1.0` gives cv_acc 0.6 on a small noisy synthetic dataset. Experiments: `C=0.01` gives 0.7, `C=100` gives 0.55, and queued `0.1` gives 0.6583 and `10` gives 0.5667. Winner is `C=0.01`, apply it and commit `params.yaml`, `dvc.lock`, `metrics.json`. Small data, so the gaps are within noise; do not read much into them.
 
 **Code:**
 ```bash
 git init -q . && dvc init -q
-cp /home/user/case_studies/interviews/scratch/B4P04_Q11-20/code/q17_train.py train.py
+# train.py is the Python file shown below; save it in this folder first
 printf 'train:\n  C: 1.0\n' > params.yaml
 dvc stage add -q -n train -d train.py -p train.C -M metrics.json python train.py
 git add -A; git commit -qm base
@@ -1717,7 +1767,7 @@ To switch to the new branch run:
 - Reading tiny metric differences as real wins (see Q11).
 - Using the experiment table as a long-term record: refs get cleaned with `dvc exp gc` (check flags).
 
-### Q18 ⭐⭐ 🟡 DVC pipeline pitfalls. Explain what goes wrong with undeclared dependencies (the stage never re-runs), outputs that are not tracked, stages that read a file the stage did not declare, always_changed, frozen stages, cache: false outputs for metrics, foreach and matrix stages for per-fold or per-model runs, and a non-deterministic stage that makes repro look different every time. Show a deliberately broken dvc.yaml with a missing dependency and prove the stale result with a real run, then fix it.
+### Q18 ⭐⭐ 🟡 What are the common DVC pipeline pitfalls?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** DVC only re-runs a stage when something it declared has changed, so any file the code reads but the stage did not list is invisible to DVC and the result goes stale with no warning.
 
@@ -1872,7 +1922,7 @@ In section 3 the frozen stage did not re-run after `data.txt` changed (still 18,
 - Leaving a stage frozen after debugging.
 - `always_changed` on an early stage, which re-runs the whole pipeline.
 
-### Q19 ⭐⭐ 🟡 Versioning a folder of many files with DVC: dvc add on a directory, the .dir manifest, why adding a directory with 100,000 small files is slow, options to keep it manageable (archive shards, parquet, WebDataset style tar files), what happens to the version when one file changes, and how dvc get, dvc import and dvc.api.open let another repo read a pinned version of the data. Show it with a tiny local dataset and a local remote. Large scale behaviour is not executed; do not quote speed numbers.
+### Q19 ⭐ 🟡 How do you version a folder with very many files in DVC?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** `dvc add folder` stores each file as its own cache object and writes a `.dir` manifest that lists every file's hash. The folder's version is the hash of that manifest, so one changed file gives a new manifest and a new folder hash, but only the changed file is stored again.
 
@@ -1980,7 +2030,7 @@ image-3 edited
 - Forgetting `dvc push` on the producer, so consumers cannot fetch.
 - Hand-editing the folder after `dvc add` and not re-adding.
 
-### Q20 ⭐⭐ 🟡 A team workflow with DVC and Git. Two people change the training data and the params on different branches. Explain what shows up in the pull request (the .dvc file or dvc.lock hash change, never the data), how merge conflicts in dvc.lock or .dvc files are resolved (re-run dvc repro, do not hand-merge hashes), who must dvc push before the PR is reviewed, a CI step that checks dvc status -c, and what a reviewer can and cannot see in the diff. Reproduce a dvc.lock conflict in a throwaway repo. CI platforms are not executed here; Part 7 owns CI design.
+### Q20 ⭐⭐ 🟡 Two people change data and params on different branches. How does a DVC and Git team workflow handle it?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** In the PR you only see small text changes: the new hash in the `.dvc` file or `dvc.lock`, plus params and metrics. The data never appears in the diff, so the author must `dvc push` before review, and a conflict in `dvc.lock` is fixed by re-running `dvc repro`, never by hand-merging hashes.
 
@@ -2094,7 +2144,7 @@ exit=0
 - Trusting the exit code of `dvc status -c` in CI.
 - Reviewing only code and ignoring the `.dvc` and `dvc.lock` diff.
 
-### Q21 ⭐⭐ 🟡 MLflow Projects and mlflow run. Explain the MLproject file (name, entry points, parameters with types and defaults, environment as conda, virtualenv or Docker), how mlflow run executes an entry point and logs it as a run with the source and git commit, and why many teams now prefer plain scripts, DVC or an orchestrator over MLflow Projects (hedge). Write an MLproject for a train.py with two parameters and run it with the local environment manager if it works here; say exactly what ran.
+### Q21 ⭐ 🟡 What are MLflow Projects, and what does mlflow run do?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** An MLproject file is a small YAML recipe: a name, entry points with typed parameters, and an environment. `mlflow run` reads it, creates a run, and executes the command with the parameters filled in.
 **Then explain:**
@@ -2134,8 +2184,8 @@ with mlflow.start_run():          # under `mlflow run` this attaches to the run 
 ```
 ```bash
 set -e
-source "$(dirname "$0")/../env.sh"
-W=$(mktemp -d /tmp/claude-0/b4q21.XXXX); cp "$(dirname "$0")"/{MLproject,train.py} $W/; cd $W
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
+W=$(mktemp -d); cp "$(dirname "$0")"/{MLproject,train.py} $W/; cd $W
 export MLFLOW_TRACKING_URI=sqlite:///mlflow.db
 mlflow --version
 mlflow run . --env-manager local --experiment-name proj -P C=0.5 2>&1 | grep -v '^$' | tail -8
@@ -2174,7 +2224,7 @@ source.name: /tmp/claude-0/b4q21.Kn4c | source.type: PROJECT
 - Forgetting that `train.py` must call `mlflow.log_*` itself (or autolog). The CLI creates the run but does not know your metrics.
 - Hard-coding the tracking URI in `train.py`, so the CLI and the script write to different places.
 
-### Q22 ⭐⭐ 🟡 MLflow model flavors and pyfunc. Explain the MLmodel file (flavors, signature, run_id, environment files such as requirements.txt and conda.yaml), why the python_function flavor gives one predict interface over sklearn, xgboost, pytorch and custom code, and how to write a custom pyfunc model (PythonModel with load_context and predict) that bundles preprocessing and the model so serving cannot skew. Show the folder a logged model produces, and a custom pyfunc that is loaded and called locally.
+### Q22 ⭐⭐ 🟡 What are MLflow model flavors and pyfunc, and when do you write a custom PythonModel?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** The MLmodel file is the model's manifest. It lists the flavors (ways to load the model), the signature and the environment files. The `python_function` flavor gives every model one `predict` call, and a custom PythonModel lets me ship the preprocessing together with the model.
 **Then explain:**
@@ -2238,13 +2288,13 @@ print("plain sklearn pyfunc on the same raw rows:", mlflow.pyfunc.load_model(f"r
 ```bash
 set -e
 D=$(cd "$(dirname "$0")"; pwd)
-source "$D/../env.sh"
-W=$(mktemp -d /tmp/claude-0/b4q22.XXXX); cd $W
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
+W=$(mktemp -d); cd $W
 python3 -I "$D/q22.py" 2>&1 | sed "s/\x1b\[[0-9;]*m//g" | grep -v "INFO\|Downloading\|color_warning"
 ```
 **Output (my run):** Real run (MLflow 3.17.2, sqlite tracker in a temp dir; warnings kept as printed, the per-line INFO logs were filtered out).
 ```text
-/tmp/claude-0/ven/v/lib/python3.13/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: Add type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Che ...[line cut for the book]
+.../site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: Add type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Che ...[line cut for the book]
 2026/10/26 14:05:37 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code ...[line cut for the book]
 files in the pyfunc model folder:
    MLmodel
@@ -2298,7 +2348,7 @@ type_hint_from_example: false
 ['python_function', 'sklearn']
 
 custom pyfunc on RAW (unscaled) rows: [0, 1, 2] | truth: [0, 1, 2]
-/tmp/claude-0/ven/v/lib/python3.13/site-packages/sklearn/utils/validation.py:2823: UserWarning: X has feature names, but LogisticRegression was fitted without feature names
+.../site-packages/sklearn/utils/validation.py:2823: UserWarning: X has feature names, but LogisticRegression was fitted without feature names
   warnings.warn(
 plain sklearn pyfunc on the same raw rows: [1, 2, 2] (no scaler inside, so skew risk)
 ```
@@ -2312,7 +2362,7 @@ plain sklearn pyfunc on the same raw rows: [1, 2, 2] (no scaler inside, so skew 
 - Loading bundled files in `predict` instead of `load_context`, so they are read on every request.
 - Ignoring `requirements.txt` in the model folder and then being surprised that load fails on a different Python.
 
-### Q23 ⭐⭐ 🟡 Serving an MLflow model locally. Explain mlflow models serve, mlflow models predict and the REST /invocations request formats (dataframe_split, dataframe_records, inputs; check the docs for the version), environment managers (local, virtualenv, uv or conda), and what mlflow models build-docker produces (Docker is not available here). Run mlflow models predict on a registered model locally and, if feasible, serve it on localhost and post one request. Part 6 owns serving frameworks and production design; keep this to what MLflow itself provides. Docker builds are not executed.
+### Q23 ⭐⭐ 🟡 How do you serve an MLflow model locally, and what does /invocations accept?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** MLflow itself gives me `mlflow models predict` for a batch file and `mlflow models serve` for a small REST server with `/ping` and `/invocations`. For real production serving I would use a proper serving stack (Part 6).
 **Then explain:**
@@ -2339,8 +2389,8 @@ print("registered iris_clf v1, alias champion")
 ```
 ```bash
 D=$(cd "$(dirname "$0")"; pwd)
-source "$D/../env.sh"
-W=$(mktemp -d /tmp/claude-0/b4q23.XXXX); cd $W
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
+W=$(mktemp -d); cd $W
 export MLFLOW_TRACKING_URI=sqlite:///mlflow.db
 python3 -I "$D/make_model.py" 2>&1 | grep -v "INFO\|Downloading\|WARNING"
 echo "--- mlflow models predict (batch, CLI) ---"
@@ -2390,24 +2440,24 @@ missing column:
 - Serving with `--env-manager local` and assuming the libraries match training.
 - Pointing a service at `models:/name/latest` or a version number and then not knowing which model is live. Use an alias.
 
-### Q24 ⭐⭐ 🟡 MLflow artifacts in depth: log_artifact, log_artifacts, log_figure, log_text, log_dict, log_table, artifact URIs, how artifact_location is fixed when an experiment is created, proxied artifact serving (--serve-artifacts) versus clients holding their own S3 credentials, and the problem of artifacts written by a client that cannot reach the server's path. Show a local run that logs a figure, a dict and a CSV and then downloads them with mlflow.artifacts.download_artifacts. S3 and proxy mode against a remote server are not executed.
+### Q24 ⭐ 🟡 How do MLflow artifacts work (logging APIs, artifact URIs, artifact_location, proxied access)?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** An artifact is any file attached to a run. The tracking store keeps the run row; the artifact store keeps the bytes, at a location fixed when the experiment is created.
 **Then explain:**
 - APIs: `log_artifact` (one file), `log_artifacts` (a folder), `log_figure`, `log_text`, `log_dict`, `log_table`. All write under `<artifact_location>/<run_id>/artifacts/...`. `download_artifacts` and `load_text` read them back.
 - `artifact_location` is set at experiment creation (a default under `./mlruns`, or `--default-artifact-root` on a server, or the `artifact_location` argument as I did). Changing the server flag later does not move old experiments.
-- With a remote server there are two modes. Direct access: the client writes to S3 itself and needs its own credentials. Proxied access (`--serve-artifacts`): the client talks only to the server, which holds the credentials. Check current docs for flags and defaults. Not executed here (needs S3 and a remote server).
+- With a remote server there are two modes. Direct access: the client writes to S3 itself and needs its own credentials. Proxied access (`--artifacts-destination`, serving is on by default): the client talks only to the server, which holds the credentials. Check current docs for flags and defaults. Not executed here (needs S3 and a remote server).
 - Classic failure: the client logs to a path that only the server can see, for example a server folder `/srv/art`. The client then tries to create `/srv/art` on its own machine and gets a permission or missing-path error. Proxied mode avoids this.
 - Do not put huge files or secrets in artifacts. Artifacts are as widely readable as the store.
 **Example:** After the run, the listing should show six folders: `cfg`, `notes`, `outputs`, `plots`, `shards` (two files from `log_artifacts`) and `tables`. Hand check: `shards/part0.txt` and `part1.txt` exist because the loop wrote two files.
 **Code:** A run that logs a figure, a dict, a text note, a CSV, a folder and a table to a custom `artifact_location`, lists them, then downloads three of them. Needs matplotlib (it was installed here).
 ```python
 # Q24: artifact logging APIs, artifact_location fixed at experiment creation, download back.
-import os, json, mlflow, pandas as pd
+import os, json, pathlib, mlflow, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
-exp_id = mlflow.create_experiment("art", artifact_location="file:///tmp/claude-0/b4q24_art_root")
+exp_id = mlflow.create_experiment("art", artifact_location=pathlib.Path("art_root").resolve().as_uri())
 exp = mlflow.get_experiment(exp_id)
 print("artifact_location fixed at creation:", exp.artifact_location)
 with mlflow.start_run(experiment_id=exp_id) as run:
@@ -2437,15 +2487,14 @@ print("text back:", mlflow.artifacts.load_text(f"runs:/{rid}/notes/readme.txt"))
 ```
 ```bash
 D=$(cd "$(dirname "$0")"; pwd)
-source "$D/../env.sh"
-rm -rf /tmp/claude-0/b4q24_art_root
-W=$(mktemp -d /tmp/claude-0/b4q24.XXXX); cd $W
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
+W=$(mktemp -d); cd $W
 python3 -I "$D/q24.py" 2>&1 | grep -v "INFO\|Downloading"
 ```
-**Output (my run):** Real run, MLflow 3.17.2, local file artifact root.
+**Output (my run):** Real run, MLflow 3.19.0, local file artifact root. `<W>` stands for the temp working folder; the run id differs each time.
 ```text
-artifact_location fixed at creation: file:///tmp/claude-0/b4q24_art_root
-run artifact_uri: file:///tmp/claude-0/b4q24_art_root/09ab9c5dedff4590a99061ca4384dda8/artifacts
+artifact_location fixed at creation: file://<W>/art_root
+run artifact_uri: file://<W>/art_root/06eca096473a4b32a372fdcfb3ec9372/artifacts
 listing:
 cfg/
   cfg/config.json
@@ -2460,7 +2509,7 @@ shards/
   shards/part1.txt
 tables/
   tables/eval.json
-downloaded -> dl/config.json {'lr': 0.1, 'features': ['a', 'b']}
+downloaded -> dl/cfg/config.json {'lr': 0.1, 'features': ['a', 'b']}
 csv back: {'id': [1, 2], 'pred': [0.2, 0.9]}
 text back: hello run
 ```
@@ -2474,7 +2523,7 @@ Not executed: S3 or other object stores, `--serve-artifacts` against a remote se
 - Giving every laptop its own S3 keys instead of using proxied access.
 - Logging a 5 GB dataset into every run.
 
-### Q25 ⭐⭐ 🟡 Governing the model registry beyond aliases: descriptions, tags (validation_status, data_version, owner), model version tags, who can register or move an alias (permissions need an authenticated server or a managed platform; check current docs), the audit question 'who moved champion to version 7 and when', and rollback by moving the alias back. Show a script that registers two versions, tags them, moves the alias and prints the version history with timestamps from the client API. Automated promotion gates belong to Part 7; authentication on a server is not executed.
+### Q25 ⭐⭐ 🟡 How do you govern a model registry beyond aliases (tags, permissions, approvals, audit)?
 **Asked at:** MLflow Model Registry sources (mlflow.org registry docs, MLflow GitHub issue on stage deprecation, ZenML MLflow registry page, Databricks community and knowledge-base posts; search snippets only, not opened); docs and community posts, not interview reports; MLOps roles using MLflow or Databricks
 **Say this first (1 line):** Aliases say which version is live, but governance needs more: tags for status and owner, a note for every move, and permissions on who may move an alias. The audit trail is mostly something I add myself.
 **Then explain:**
@@ -2534,8 +2583,8 @@ print("\nmodel description:", rm.description, "| aliases map:", rm.aliases)
 ```
 ```bash
 D=$(cd "$(dirname "$0")"; pwd)
-source "$D/../env.sh"
-W=$(mktemp -d /tmp/claude-0/b4q25.XXXX); cd $W
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
+W=$(mktemp -d); cd $W
 python3 -I "$D/q25.py" 2>&1 | grep -v "INFO\|Downloading\|WARNING\|Registered model\|Created version\|^$"
 ```
 **Output (my run):** Real run, MLflow 3.17.2, sqlite registry. Timestamps are from my run.
@@ -2570,7 +2619,7 @@ Not executed: authentication, permissions and any server that records who made a
 - Putting status only in the model name (`iris_prod_v2`).
 - Letting every data scientist move `champion` from a notebook.
 
-### Q26 ⭐⭐ 🟡 Weights & Biases sweeps. Explain a sweep config (method grid, random or bayes, metric goal, parameter ranges and distributions), wandb.sweep, wandb.agent and running agents on several machines, early termination (Hyperband), and cost control (max runs). Compare with Optuna and with MLflow plus Optuna. Write a sweep configuration and validate it with a Python script (parse YAML, check ranges and the metric name); wandb.sweep and agents need an account and network and are not executed.
+### Q26 ⭐ 🟡 How do Weights & Biases sweeps work?
 **Asked at:** Weights & Biases sources (techinterview.org 'Weights & Biases Interview Guide', KDnuggets 'Weights & Biases crash course', TWIML podcast on managing ML artifacts, wandb.ai articles; search snippets only, not opened); guide and docs, not verified candidate reports; ML engineer and MLOps roles at AI-lab and product companies
 **Say this first (1 line):** A W&B sweep is a hyperparameter search run by W&B. I write a config (method, metric, parameters), call `wandb.sweep`, then run one or more `wandb.agent` processes that pull the next set of parameters.
 **Then explain:**
@@ -2661,8 +2710,8 @@ except Exception as e:
 ```
 ```bash
 D=$(cd "$(dirname "$0")"; pwd)
-source "$D/../env.sh"
-W=$(mktemp -d /tmp/claude-0/b4q26.XXXX); cd $W; cp $D/sweep.yaml .
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
+W=$(mktemp -d); cd $W; cp $D/sweep.yaml .
 python3 -I "$D/validate_sweep.py"
 echo "--- wandb.sweep with no account (WANDB_MODE=offline) ---"
 timeout 60 python3 -I "$D/try_sweep.py" 2>&1 | tail -3
@@ -2690,7 +2739,7 @@ Not executed: `wandb.sweep` and `wandb.agent` for real (they need an account and
 - A grid sweep over continuous ranges.
 - Leaving agents running overnight with no run cap.
 
-### Q27 ⭐⭐ 🟡 W&B Artifacts and lineage. Explain Artifact(type, name), add_file, add_dir, log_artifact, use_artifact, the automatic versions v0, v1 and aliases such as latest, the lineage graph between runs and artifacts, references to files in S3 without copying, and how this compares to DVC (pointers in Git) and MLflow (artifacts attached to a run). Show the code and test what can be done offline (building an Artifact object locally and checking its digest or file manifest, if the library allows); logging to the service is not executed.
+### Q27 ⭐ 🟡 How do W&B Artifacts record lineage?
 **Asked at:** Weights & Biases sources (techinterview.org 'Weights & Biases Interview Guide', KDnuggets 'Weights & Biases crash course', TWIML podcast on managing ML artifacts, wandb.ai articles; search snippets only, not opened); guide and docs, not verified candidate reports; ML engineer and MLOps roles at AI-lab and product companies
 **Say this first (1 line):** A W&B Artifact is a versioned bundle of files. `log_artifact` creates a version (v0, v1, ...), `use_artifact` consumes one, and W&B draws the lineage graph between runs and artifacts for you.
 **Then explain:**
@@ -2736,8 +2785,8 @@ print("\nnot run: run.log_artifact(a2, aliases=['latest']) / run.use_artifact('t
 ```
 ```bash
 D=$(cd "$(dirname "$0")"; pwd)
-source "$D/../env.sh"
-W=$(mktemp -d /tmp/claude-0/b4q27.XXXX); cd $W
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
+W=$(mktemp -d); cd $W
 timeout 90 python3 -I "$D/q27.py" 2>&1 | tail -30
 ```
 **Output (my run):** Real offline run. Nothing was uploaded. The first line is wandb's own progress message.
@@ -2765,13 +2814,13 @@ Not executed: `run.log_artifact`, `run.use_artifact`, version numbers and aliase
 - Using references for data that can change, with no checksum.
 - Assuming offline mode gives versions; they appear after sync or log.
 
-### Q28 ⭐⭐ 🟡 Choosing an experiment tracker: MLflow, Weights & Biases, Neptune, Comet, TensorBoard, or a cloud-native one (SageMaker Experiments, Vertex AI Experiments, Azure ML). Give a decision table: self-hosting effort, cost model, collaboration and dashboards, registry features, access control, data residency, lock-in and portability (MLflow format as common ground). Add the India angle: data protection obligations under the Digital Personal Data Protection Act and company rules on sending metadata to a foreign SaaS (hedge, not legal advice) and the common use of MLflow on Databricks, Azure ML or SageMaker in IT-services and GCC teams. Pure comparison; nothing is executed.
+### Q28 ⭐⭐ 🟡 How do you choose an experiment tracker (MLflow, W&B, cloud-native, others)?
 **Asked at:** Bengaluru and India MLOps job postings that list DVC, MLflow and experiment tracking (weekday.works, builtinbengaluru, GrabJobs listings seen while researching Parts 2 and 3; snippets only) plus editorial MLOps guides; postings show required skills, not interview questions; IT-services firms, GCCs and AI product companies in India
 **Say this first (1 line):** I choose the tracker by who runs it and who may see the data. MLflow is the open, self-hosted default. W&B is the polished hosted one. Cloud-native trackers fit if the whole stack is on one cloud.
 **Then explain:**
 - Decision table (my summary, hedged; check each vendor's current plans and terms; no prices here):
 
-| Criterion | MLflow | W&B | Neptune / Comet | TensorBoard | Cloud-native (SageMaker, Vertex, Azure ML) |
+| Criterion | MLflow | W&B | Comet (and similar SaaS) | TensorBoard | Cloud-native (SageMaker AI, Vertex, Azure ML) |
 |---|---|---|---|---|---|
 | Hosting | You host it, or a managed one | Hosted first; self-host option | Hosted first | Local files | Inside the cloud account |
 | Setup effort | Server, database, artifact store, auth | Almost none | Almost none | None | Low, but cloud lock-in |
@@ -2781,8 +2830,9 @@ Not executed: `run.log_artifact`, `run.use_artifact`, version numbers and aliase
 | Data residency | Wherever you deploy | Depends on plan and region; check | Same | Local | Region of the cloud account |
 | Portability | MLflow model format is a common ground | Export APIs exist | Export APIs exist | Event files | Often MLflow-compatible; check |
 
+- Dated names to get right: Neptune was bought by OpenAI and its hosted service shut down in March 2026. Vertex AI is now part of Google's Gemini Enterprise Agent Platform. SageMaker is now SageMaker AI and offers managed MLflow; check the status of the older SageMaker Experiments before choosing it.
 - Questions that decide it: can metadata (run names, params, sometimes sample data) leave our network? who patches and backs up the server? do we need a registry and approvals? how many users?
-- India angle (hedge, not legal advice): the Digital Personal Data Protection Act means that if run metadata or logged samples contain personal data, sending it to a foreign SaaS needs a review with the privacy or legal team. Many IT-services and GCC teams use MLflow on Databricks, Azure ML or SageMaker because it sits inside an approved cloud account (this is my observation of the market, not sourced).
+- India angle (hedge, not legal advice): the Digital Personal Data Protection Act means that if run metadata or logged samples contain personal data, sending it to a foreign SaaS needs a review with the privacy or legal team. The DPDP Rules were notified in November 2025, with most obligations applying 18 months later (check the current notification). Many IT-services and GCC teams use MLflow on Databricks, Azure ML or SageMaker because it sits inside an approved cloud account (this is my observation of the market, not sourced).
 - Failure mode: picking a tracker because the demo looked nice, then finding that logged samples contain customer data.
 **Example:** A bank team with strict data rules and 15 data scientists on Azure: managed MLflow in Azure ML, no SaaS egress. A three-person startup with GPUs on rented machines: W&B hosted free tier (check current terms) for speed.
 **Code:** No code. This is a pure comparison.
@@ -2792,12 +2842,13 @@ Not executed: `run.log_artifact`, `run.use_artifact`, version numbers and aliase
 - *Can I switch later?* Params and metrics export easily; dashboards and reports do not. Keep the model in MLflow format and the data in DVC.
 - *Do I need both MLflow and W&B?* Usually not (Q14). Some teams use W&B for experiments and MLflow for the registry; that doubles the logging code.
 - *Self-host W&B?* An option exists on some plans; check current terms.
+- *What if your tracker vendor shuts down?* Export runs early, keep models in MLflow format and data in DVC, and keep the logging calls behind one small wrapper. Neptune users had to do this in 2026.
 **Common mistakes:**
 - Comparing price lists from memory.
 - Ignoring data residency until a security review.
 - Treating the tracker as the system of record for data versions.
 
-### Q29 ⭐⭐ 🟡 Model cards and documentation for a registered model. Explain what a model card contains (intended use, training data and version, metrics overall and per slice, limitations, ethical considerations, owner, how to retrain), why it should be generated from the run and registry data rather than written by hand, and how to attach it as an MLflow artifact or tag and as a markdown file in the repo. Write a script that builds a model card from an MLflow run and registered version (params, metrics, tags, signature) and run it. Hedge the template source (Mitchell et al. model cards; check current docs).
+### Q29 ⭐ 🟡 What goes in a model card, and how do you generate it from the run and the registry?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** A model card is a short, standard document about a model: what it is for, what data it was trained on, how well it works (overall and on slices), its limits and its owner. I generate the factual parts from MLflow so it cannot drift from the run.
 **Then explain:**
@@ -2860,8 +2911,8 @@ print("slice sizes in the test set: short petal =", int(short.sum()), ", long pe
 ```
 ```bash
 D=$(cd "$(dirname "$0")"; pwd)
-source "$D/../env.sh"
-W=$(mktemp -d /tmp/claude-0/b4q29.XXXX); cd $W
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
+W=$(mktemp -d); cd $W
 python3 -I "$D/q29.py" 2>&1 | grep -v "INFO\|Downloading\|WARNING\|Registered model\|Created version"
 ```
 **Output (my run):** Real run, MLflow 3.17.2. The git SHA and data version are made-up demo strings.
@@ -2915,20 +2966,20 @@ slice sizes in the test set: short petal = 15 , long petal = 30
 - One overall number and no slices.
 - No owner and no retrain instructions.
 
-### Q30 ⭐⭐ 🔴 Table-format time travel versus ML data versioning: Delta Lake and Apache Iceberg time travel (query a table as of a version or timestamp, snapshots, retention and vacuum or expire-snapshots limits) versus DVC (file-level pointers) and lakeFS (branches over an object store). Explain which you use for an analytics table that feeds a feature pipeline, which for an image dataset, which for a training snapshot that must exist for years, and what happens when old snapshots are vacuumed. Concept level only: no Spark, Delta or Iceberg cluster is available here; a pure-Python toy snapshot table can be run to show the idea.
+### Q30 ⭐⭐ 🔴 Delta or Iceberg time travel versus ML data versioning: what can each one reproduce?
 **Asked at:** Data-versioning comparison write-ups (lakeFS blog 'scalable data version control', kanerika data versioning tools, pdpspectra 'DVC vs lakeFS', jisaku glossary; search snippets only, not opened); vendor-written or low-quality blogs, treat specifics with caution; data and ML platform roles
 **Say this first (1 line):** Delta and Iceberg give time travel over one table, inside the table format, until old snapshots are vacuumed. DVC pins whole files by hash in Git. lakeFS branches a whole object store. I pick by the data shape and by how long the snapshot must live.
 **Then explain:**
 - Delta Lake and Iceberg: every commit writes a new snapshot (a manifest listing immutable data files). You query a version or a timestamp (`VERSION AS OF`, `TIMESTAMP AS OF` in Delta; Iceberg has the same idea; check current docs for syntax). Concept level here: no cluster available.
 - Retention: `VACUUM` (Delta) and `expire_snapshots` (Iceberg) delete files no kept snapshot needs. After that, time travel to the older version fails. Defaults and safe minimums exist; check current docs.
 - DVC: file or folder level, content-hash pointers in Git, bytes in a cache and remote. It lasts as long as the remote keeps the hash and Git keeps the tag. It does not understand rows.
-- lakeFS: branches, commits and merges over an object store, zero-copy; good for ingest-validate-merge on lots of files. Some sources report a changed stewardship of DVC (unverified; check news).
+- lakeFS: branches, commits and merges over an object store, zero-copy; good for ingest-validate-merge on lots of files. lakeFS also took over the DVC project (announced November 2025; DVC stays open source).
 - Choice: analytics table feeding features: Delta or Iceberg (rows, schema evolution, SQL). Image dataset: DVC or lakeFS (files). Training snapshot that must live for years: copy that snapshot out to a protected, immutable location and pin it by hash (DVC tag, or a table version that is explicitly excluded from vacuum); never rely on the default retention.
 - Failure mode (shown below): the snapshot a model was trained on shares files with other versions; one vacuum removes them and the model can no longer be reproduced.
 **Example:** Version 0 has ids 1 and 2. Version 1 adds id 3. Version 2 rewrites the first file (id 2 changes from 20 to 25). Training used version 1. Vacuum keeping only the latest version deletes `data-v0-0.json`, which v1 also needs. Hand check: both v0 and v1 now fail.
-**Code:** A pure-Python toy snapshot table (about 40 lines): immutable data files, one manifest per version, `read(version)`, `read(ts=...)` and `vacuum`. It teaches the idea only; it is not Delta or Iceberg code.
+**Code:** A pure-Python toy snapshot table: immutable data files, one manifest per version, `read(version)`, `read(ts=...)` and `vacuum`. It teaches the idea only; it is not Delta or Iceberg code.
 ```python
-# Q30: toy snapshot table (Delta/Iceberg idea in 60 lines): immutable data files + a manifest per version.
+# Q30: toy snapshot table (the Delta/Iceberg idea): immutable data files + a manifest per version.
 import json, os, tempfile, time
 class ToyTable:
     def __init__(self, root): self.root = root; os.makedirs(root, exist_ok=True); self.log = []   # log[i] = manifest of version i
@@ -2957,7 +3008,7 @@ class ToyTable:
         for f in gone: os.remove(os.path.join(self.root, f))
         return sorted(gone)
 
-t = ToyTable(tempfile.mkdtemp(prefix="toy_", dir="/tmp/claude-0"))
+t = ToyTable(tempfile.mkdtemp(prefix="toy_"))
 v0 = t.commit(add=[[{"id": 1, "amt": 10}, {"id": 2, "amt": 20}]]); time.sleep(0.05); mid = time.time(); time.sleep(0.05)
 v1 = t.commit(add=[[{"id": 3, "amt": 30}]])
 v2 = t.commit(add=[[{"id": 1, "amt": 10}, {"id": 2, "amt": 25}]], remove=["data-v0-0.json"])   # rewrite file: id 2 amt 20 -> 25
@@ -2972,7 +3023,7 @@ for v in (1, 0):
 ```
 ```bash
 D=$(cd "$(dirname "$0")"; pwd)
-source "$D/../env.sh"
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1   # mlflow, python3 and wandb on PATH
 python3 -I "$D/toy_table.py"
 ```
 **Output (my run):** Real run of the toy. It shows retention behaviour, not any real table format.
@@ -2995,7 +3046,7 @@ Not executed: Delta Lake, Iceberg, lakeFS, Spark. Validation that did run: the t
 - Pinning only the table name and not the version or snapshot id in the training record.
 - Running vacuum with a very short retention to save space, with a long-running job still reading.
 
-### Q31 ⭐⭐ 🔴 Why can the same code, seed and data give a different metric, and how do you prove it with run comparison? Explain nondeterminism sources (multithreaded reductions, GPU kernels, hash ordering, data loader order, library versions), how to log the environment (pip freeze, python version, hardware) to the run, how to repeat a run five times and report mean and spread, and when to use a statistical test instead of reading a 0.002 difference. Run a small sklearn experiment with two seeds and a repeat loop, log everything to MLflow and compare. GPU determinism is not executed.
+### Q31 ⭐⭐ 🔴 Same code, seed and data, different metric. Why, and how do you prove it?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** Same seed does not mean same result once the environment, the hardware, the thread order or the data order changes, so I log all of those to the run, repeat the run with several seeds, and compare means and spread before I believe a 0.002 gap.
 
@@ -3107,7 +3158,7 @@ Reading it: the float sum shows the order effect (2.0 versus 2.0000000000000004)
 - Reporting the best seed.
 - Testing many configs and quoting an uncorrected p-value.
 
-### Q32 ⭐⭐ 🟡 Debugging scenarios for versioning tools, in the order you would check. (1) dvc pull says files are missing from the remote. (2) dvc repro re-runs everything although nothing changed. (3) dvc.lock shows a conflict. (4) MLflow UI shows runs but artifacts are missing or cannot be opened. (5) registering a model fails with a backend error. (6) a run logs to ./mlruns instead of the tracking server. Give a table symptom, likely cause, command to confirm, fix. Reproduce at least three of these locally and show the real error text.
+### Q32 ⭐⭐ 🟡 How do you debug common DVC and MLflow failures (missing files, constant re-runs, registry errors)?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** I go from the cheapest check to the dearest: read the exact error, confirm with one command (`dvc status -c`, `dvc status`, `mlflow.get_tracking_uri()`), then fix the cause, not the symptom.
 
@@ -3122,7 +3173,7 @@ Reading it: the float sum shows the order effect (2.0 versus 2.0000000000000004)
 | 2 | `dvc repro` re-runs a stage with no edits | Stage depends on a whole `params.yaml` instead of keys; `dvc.lock` missing or not committed; `always_changed: true`; a dependency folder that changes | `dvc status` (shows which dep changed); `dvc repro --dry` | Use `-p key`; commit `dvc.lock`; remove `always_changed`; move temp files out of the dep |
 | 3 | `dvc.lock` conflict | Two branches ran the same stage with different inputs and Git merged text | `grep -n '<<<<<<<' dvc.lock`; `dvc status` fails to parse | Resolve the real input first (params, data), take one side, `dvc repro` to regenerate the lock, commit |
 | 4 | MLflow UI lists runs, artifacts missing or will not open | Artifact root was deleted, moved, or is a path the client or server cannot reach | `run.info.artifact_uri`; `list_artifacts`; check the bucket or folder | Restore the location, or use a proxied artifact setup (`--serve-artifacts`, check docs); keep artifact root stable |
-| 5 | Registering a model fails with a backend error | Registry needs a database backend; bad DB path or permission; server down; old schema | `mlflow.get_tracking_uri()`, `curl <server>/health`, DB file path and permissions | Point at a database store or a running server; run `mlflow db upgrade` after a version bump |
+| 5 | Registering a model fails with a backend error | File store not opted in (`MLFLOW_ALLOW_FILE_STORE`); bad DB path or permission; server down; old schema (`mlflow db upgrade`) | `mlflow.get_tracking_uri()`, `curl <server>/health`, DB file path and permissions | Point at a database store or a running server; run `mlflow db upgrade` after a version bump |
 | 6 | Run logs to a local store, not the team server | `MLFLOW_TRACKING_URI` not set, so the default store was used | `print(mlflow.get_tracking_uri())` | Set the env var in the job; fail fast if it is unset |
 
 **Example:** Case 2 in my run. With `-d params.yaml` the stage re-ran after I changed a key (`noise`) that the script never reads. With `-p lr` it stayed up to date after the same edit. One flag, no more false re-runs.
@@ -3329,7 +3380,7 @@ What the output shows, and honest notes:
 - Cleaning the artifact bucket while the tracking DB still lists the runs.
 - Debugging the UI before checking which tracking URI the code used.
 
-### Q33 ⭐ 🔴 lakeFS and branch-based data versioning at concept level: repositories, branches, commits, merges over an object store, zero-copy branching, hooks that run quality checks before merge, and how it differs from DVC (a Git-side pointer file per dataset). Some sources say lakeFS has taken over DVC stewardship (reported in late 2025 snippets, unverified; check current news). Draw the flow for 'ingest to a branch, validate, merge to main' and write a toy in-memory branch and merge simulation in Python and run it. lakeFS itself is not installed here and nothing is executed against it.
+### Q33 ⭐ 🔴 What does lakeFS add for data versioning, and how does it differ from DVC?
 **Asked at:** Data-versioning comparison write-ups (lakeFS blog 'scalable data version control', kanerika data versioning tools, pdpspectra 'DVC vs lakeFS', jisaku glossary; search snippets only, not opened); vendor-written or low-quality blogs, treat specifics with caution; data and ML platform roles
 **Say this first (1 line):** lakeFS puts Git-style branches, commits and merges on top of an object store, so a whole data lake is versioned without copying files; DVC instead keeps one small pointer file in Git per dataset or pipeline output.
 
@@ -3338,7 +3389,7 @@ What the output shows, and honest notes:
 - Flow: ingest to a branch, validate, then merge to main. Consumers read main, so they never see half-written or failed data. A failed check leaves main untouched.
 - Versus DVC: DVC works from the developer's Git repo and a cache and remote; it is file or pipeline oriented and ties data to code commits. lakeFS is a service for the shared lake; it ties versions to the repository, not to your Git repo. They can be combined.
 - Delta or Iceberg time travel versions one table, lakeFS versions the repository across tables and formats. Check current docs for what each supports.
-- A claim that lakeFS took over DVC stewardship appeared in late-2025 search snippets from vendor-written sources. I could NOT verify it. Say "I have seen it reported, please check current news" if asked.
+- lakeFS announced in November 2025 that it was acquiring the DVC project; DVC stays open source under the same licence. The two tools are still separate, with the split above.
 - Failure modes: concurrent writers to one branch; a merge conflict on the same path; hooks that are too slow; forgetting that a rollback of data does not roll back the model trained on it.
 - lakeFS is not installed here and nothing was run against it. The toy below only shows the idea.
 
@@ -3450,12 +3501,12 @@ Reading it: branching added no blobs; one new file added exactly one blob; the b
 - Merging without a validation gate.
 - Not recording the data commit in the model run.
 
-### Q34 ⭐ 🔴 Cost, retention and safety of the data and artifact store behind DVC and MLflow: bucket versioning, lifecycle rules, what dvc gc -c does to a shared remote (it can delete data another branch still needs), who is allowed to delete, backups, and tracking-server retention for old runs. Give a policy table for a 20-person team and a script that lists which cache hashes are referenced by a list of Git revisions and which are unreferenced. Run it against a local DVC repo; cloud lifecycle features are not executed (check current docs, no prices).
+### Q34 ⭐ 🔴 How do you control cost, retention and safety of the DVC remote and the MLflow store?
 **Asked at:** DVC official docs and tutorials (dvc.org 'Metrics, Plots, and Parameters' get-started page, OneUptime 'How to Configure DVC for Data Versioning' 2026, UCL data version control lecture, DAGsHub pipelines tutorial; search snippets only, not opened); docs and tutorials, not interview reports; MLOps and data science roles
 **Say this first (1 line):** `dvc gc` deletes whatever your chosen Git revisions do not reference, so on a shared remote I never run it with the default scope; I list what each revision needs first, and I run it dry.
 
 **Then explain:**
-- Defaults are dangerous: `dvc gc -w` keeps only what the current workspace (checked-out commit) needs. With `-c` it also deletes from the remote. Other branches, tags and teammates lose data they still need. Use `-A` (all branches and tags) or `--rev` lists, and run `--dry` first. Check `dvc gc --help` for your version.
+- Defaults are dangerous: `dvc gc -w` keeps only what the current workspace (checked-out commit) needs. With `-c` it also deletes from the remote. Other branches, tags and teammates lose data they still need. Widen the scope with `-a` (all branch tips), `-T` (all tags), `-A` (every commit) or `--rev`, and run `--dry` first. It only sees commits in your clone, so fetch all branches and tags before running it. Check `dvc gc --help` for your version.
 - Cloud bucket features (versioning, lifecycle rules, replication, object lock) are the safety net. They differ by provider. **Not executed here**; check current docs. I give no prices.
 - Who may delete: nobody in a team deletes by hand; one scheduled job with a reviewed scope does. Write access for many, delete access for few.
 - Backups: back up the tracking database and the artifact store separately. Losing either one breaks the link between runs and files.
@@ -3465,7 +3516,7 @@ Reading it: branching added no blobs; one new file added exactly one blob; the b
 | Item | Policy for a 20-person team | Owner |
 |---|---|---|
 | DVC remote bucket | Versioning on; no human delete rights; gc by one job only | Platform |
-| gc scope | `-A` plus protected release tags, always `--dry` first, review the list | Platform + lead DS |
+| gc scope | `-A` (all commits), or `-a -T` to keep only branch tips and tags; always `--dry` first, review the list | Platform + lead DS |
 | Lifecycle rules | Move cold data to cheaper class after N days (check provider docs); never expire versions tagged as release | Platform |
 | MLflow DB | Daily backup, restore drill each quarter | Platform |
 | MLflow artifacts | Same bucket policy; delete runs only via a retention job | Platform |
@@ -3531,7 +3582,7 @@ echo "--- report: main only"; python -I $2 . main
 echo; echo "--- report: main + feature branch"; python -I $2 . main feature
 echo; echo "--- dvc gc dry run, workspace only (keeps just what main HEAD needs), cloud remote"
 dvc gc -w -c -f --dry 2>&1 | tail -6
-echo "--- dvc gc dry run, all branches and tags"
+echo "--- dvc gc dry run, all commits"
 dvc gc -A -c -f --dry 2>&1 | tail -4
 ```
 
@@ -3560,13 +3611,13 @@ unreferenced      : 1  (a 'dvc gc' candidate, but ONLY for these revisions)
 referenced but not in cache: 0
 
 --- dvc gc dry run, workspace only (keeps just what main HEAD needs), cloud remote
-Removing /tmp/claude-0/b4p04/q34/repo/.dvc/cache/files/md5/95/5b491ba0e40766a98a6593293fc922
+Removing <W>/repo/.dvc/cache/files/md5/95/5b491ba0e40766a98a6593293fc922
 Removed 2 objects from repo cache.
 No unused 'legacy' cache to remove.
-Removing /tmp/claude-0/b4p04/q34/remote/files/md5/95/5b491ba0e40766a98a6593293fc922
+Removing <W>/remote/files/md5/95/5b491ba0e40766a98a6593293fc922
 Removed 1 objects from remote.
 No unused cache to remove from remote.
---- dvc gc dry run, all branches and tags
+--- dvc gc dry run, all commits
 No unused 'repo' cache to remove.
 No unused 'legacy' cache to remove.
 No unused cache to remove from remote.
@@ -3575,7 +3626,7 @@ No unused cache to remove from remote.
 Notes: my report only scanned the revisions I named, so with `main` and `feature` it called the v1 tag's object unreferenced, while `dvc gc -A` kept it. The lesson is to name every revision that matters. In dry mode the DVC message said "Removed N objects"; I checked and the files were still there (5 files before and after). Cloud lifecycle and bucket versioning: not executed.
 
 **Follow-ups:**
-- *Safest gc?* A scheduled job, `-A` plus a protected tag list, dry run reviewed first.
+- *Safest gc?* A scheduled job in a freshly fetched clone, `-A`, with the dry-run list reviewed first.
 - *Do I need gc?* Storage grows with every data version; gc plus a retention policy keeps it bounded.
 - *Can bucket versioning save a bad gc?* Often yes, if enabled before the delete and not expired. Check provider docs.
 
@@ -3585,14 +3636,14 @@ Notes: my report only scanned the revisions I named, so with `main` and `feature
 - Forgetting that unpushed branches hold the only copy of some data.
 - Backing up the MLflow database but not the artifacts.
 
-### Q35 ⭐ 🔴 Versioning in the GenAI era: datasets, prompts and evaluation sets for LLM fine-tuning and RAG. Explain what you version (the fine-tuning JSONL, the prompt template, the eval set, the embedding model and index build), Hugging Face dataset revisions and commit hashes, DVC for the JSONL, MLflow or W&B for prompts and eval results (prompt registry and tracing features exist; hedge by version), and how to tie an answer-quality regression to a prompt or data change. Show a small script that hashes a prompt file and eval set and logs both to an MLflow run. Hosted LLM calls are not executed. Book 2 owns LLM internals.
+### Q35 ⭐⭐ 🔴 What do you version for GenAI work (datasets, prompts, eval sets, models)?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** In GenAI work the model is only one input, so I version the data, the prompt, the eval set and the retrieval build as separate things, and I put a hash of each on every eval run so a quality drop points to a changed input.
 
 **Then explain:**
 - What to version: fine-tuning JSONL (DVC or a dataset hub revision), prompt templates (Git, plus a hash on the run), eval set (frozen, with a version id), embedding model name and revision, chunking settings and the index build id, base model id or revision.
 - Hugging Face datasets and models have Git-style revisions (commit hash); pin the commit, not "main". Hub calls were **not executed** here.
-- Tools: MLflow and W&B both have newer features for prompts, tracing and LLM evaluation; they differ by version, so check current docs. The simple way that works anywhere: file hash as a tag plus the file as an artifact.
+- Tools: MLflow 3 has a prompt registry, tracing and `mlflow.genai` evaluation (Q41); W&B has Weave for the same jobs. Names and APIs move quickly, so check current docs. The simple way that works anywhere: file hash as a tag plus the file as an artifact.
 - Tie a regression to a cause: two runs with the same eval-set hash and different prompt hashes means the prompt did it. Different eval hashes means the comparison is invalid.
 - Failure modes: editing the eval set in place; a prompt living only in a notebook; an index rebuilt silently when the embedding model changed; judge-model drift when an LLM judge is itself updated.
 - Hosted LLM calls were not run. My script uses a fake function in place of the model so the logging logic is what is tested. Book 2 owns LLM internals.
@@ -3658,7 +3709,7 @@ metric delta   : -0.5
 - Pointing at a model or dataset "main" instead of a pinned revision.
 - Forgetting the chunking and index settings.
 
-### Q36 ⭐ 🔴 Running MLflow for a team in production: a tracking server behind a reverse proxy, Postgres backend, S3 or compatible artifact store, authentication (basic auth plugin or SSO through a proxy), backups of the database, upgrades with mlflow db upgrade, and the alternatives of managed MLflow (Databricks, Azure ML, SageMaker). Give an architecture table and a server start command; run a local server with sqlite on localhost and log a run to it. Postgres, S3, SSO and anything remote are not executed. Part 2 owns the Docker Compose stack for it.
+### Q36 ⭐⭐ 🔴 How do you run MLflow for a team in production?
 **Asked at:** MLflow official docs and tutorials (mlflow.org tracking, autolog and model registry pages, MLflow 3.1.3 autolog docs, MLflow 2.11 model signature docs, DataTalksClub MLOps Zoomcamp experiment-tracking module, Azure ML MLflow training pages; search snippets only, not opened); docs and course material, not interview reports; MLOps and ML platform roles
 **Say this first (1 line):** For a team I run a tracking server on a database (Postgres) with an object store for artifacts behind an authenticating reverse proxy, back up both, and upgrade the schema deliberately; or I buy it managed.
 
@@ -3700,13 +3751,13 @@ import mlflow, sys
 from mlflow.tracking import MlflowClient
 mlflow.set_tracking_uri(sys.argv[1]); mlflow.set_experiment("team-demo")
 with mlflow.start_run(run_name="via-server") as r:
-    mlflow.log_param("owner", "dhyan"); mlflow.log_metric("acc", 0.91); mlflow.log_text("model card draft", "card.txt")
+    mlflow.log_param("owner", "asha"); mlflow.log_metric("acc", 0.91); mlflow.log_text("model card draft", "card.txt")
     print("run", r.info.run_id[:8], "artifact_uri:", r.info.artifact_uri.replace(sys.argv[2], "<ROOT>"))
 c = MlflowClient()
 print("runs via server API:", [(x.info.run_name, x.data.metrics) for x in c.search_runs([c.get_experiment_by_name("team-demo").experiment_id])])
 print("artifacts:", [f.path for f in c.list_artifacts(r.info.run_id)])
 ```
-Production-shaped start command (**not executed**; Postgres and S3 not available here, hostnames are placeholders):
+Production-shaped start command (**not executed**; Postgres and S3 not available here, hostnames are placeholders). Bind `0.0.0.0` only behind the proxy, and from MLflow 3.5 add `--allowed-hosts` with the public host name, or requests with that Host header are rejected:
 ```text
 mlflow server --backend-store-uri postgresql://USER:PASS@db-host:5432/mlflow --artifacts-destination s3://my-bucket/mlflow --host 0.0.0.0 --port 5000
 ```
@@ -3737,7 +3788,7 @@ Postgres, S3, SSO, TLS and anything remote: not executed.
 - Running the server with no auth on a public IP.
 - Upgrading the image without `db upgrade`.
 
-### Q37 ⭐ 🔴 Migrating: from ./mlruns to a database backend (mlflow migrate-filestore, check current docs), from registry stages to aliases (transition_model_version_stage to set_registered_model_alias, models:/name/Production to models:/name@alias), and from Git LFS to DVC. For each, say what breaks (hard-coded URIs in serving code, run IDs, access control), the order of steps, and how to verify with a before and after comparison of run counts and metrics. Run the file store to sqlite migration locally if the command works in the installed version and show real output or the real error.
+### Q37 ⭐ 🔴 How do you migrate from ./mlruns, registry stages or Git LFS without losing history?
 **Asked at:** MLflow Model Registry sources (mlflow.org registry docs, MLflow GitHub issue on stage deprecation, ZenML MLflow registry page, Databricks community and knowledge-base posts; search snippets only, not opened); docs and community posts, not interview reports; MLOps roles using MLflow or Databricks
 **Say this first (1 line):** Before any migration I count runs and compare metrics, then move, then count and compare again, and I keep the old data until the after-check passes.
 
@@ -3758,7 +3809,7 @@ Postgres, S3, SSO, TLS and anything remote: not executed.
 
 **Code:**
 ```bash
-set -u; W=$1; rm -rf $W; mkdir -p $W/remote; cd $W; export PATH=/tmp/claude-0/ven/v/bin:$PATH
+set -u; W=$1; rm -rf $W; mkdir -p $W/remote; cd $W
 git init -q -b main; git config user.email a@b.c; git config user.name t
 git lfs install --local >/dev/null 2>&1
 git lfs track "*.csv" >/dev/null; printf 'a,b\n1,2\n' > big.csv
@@ -3795,7 +3846,25 @@ c.set_registered_model_alias("clf", "champion", 1)
 print("models:/clf@champion predicts", mlflow.pyfunc.load_model("models:/clf@champion").predict([[0]]))
 print("alias lookup ->", c.get_model_version_by_alias("clf", "champion").version)
 ```
-Helpers `q37_make_fs.py` and `q37_count.py` (create three runs; count and print) are in the code folder.
+Helpers used by the migration steps:
+
+`q37_make_fs.py`:
+```python
+import mlflow, os
+os.environ["MLFLOW_ALLOW_FILE_STORE"] = "true"   # recent MLflow refuses ./mlruns without this
+mlflow.set_tracking_uri("file:./mlruns"); mlflow.set_experiment("legacy-exp")
+for i, acc in enumerate([0.80, 0.85, 0.90]):
+    with mlflow.start_run(run_name=f"r{i}"):
+        mlflow.log_param("depth", i + 2); mlflow.log_metric("acc", acc); mlflow.log_text("x", "n.txt")
+```
+`q37_count.py`:
+```python
+import mlflow, sys
+mlflow.set_tracking_uri(sys.argv[1])
+df = mlflow.search_runs(experiment_names=["legacy-exp"], order_by=["metrics.acc"])
+print(sys.argv[1], "runs:", len(df), "acc:", list(df["metrics.acc"]), "depth:", list(df["params.depth"]))
+print("artifact uri of first run:", df["artifact_uri"].iloc[0].replace(sys.argv[2], "<CWD>"))
+```
 
 **Output (my run):** with `MLFLOW_ALLOW_FILE_STORE=true` for the old store. Versions that ran: Python 3.13, dvc 3.67.1, mlflow 3.17.2, wandb 0.31.0, scikit-learn 1.9.1, tracked in a sqlite backend. Check current docs for newer behaviour.
 ```text
@@ -3859,7 +3928,7 @@ Not executed: migration of a registry from a file store, and anything on a serve
 - Moving LFS files without checking a clean clone.
 - Migrating without a before and after count.
 
-### Q38 ⭐ 🔴 Design question: a tracking and versioning platform for 50 data scientists across three teams. Cover naming conventions for experiments, mandatory tags (git SHA, data hash, owner, project), one shared MLflow server or per-team servers, DVC remotes per project, a model registry with aliases, retention and cost, access control, a golden dataset for regression, onboarding docs and templates, and how a model moves from experiment to registered version to deployment (Part 7 owns CI/CD detail). Give a component table with owners and a script that checks that a run has all mandatory tags and flags the ones that do not. Pure design; the script runs locally.
+### Q38 ⭐ 🔴 Design a tracking and versioning platform for 50 data scientists across three teams
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** One shared tracking server with a naming rule and a few mandatory tags, enforced by code, plus per-project DVC remotes and a registry with aliases, so any model can be traced to code, data and owner.
 
@@ -3921,7 +3990,20 @@ for e in c.search_experiments():
 print(f"{bad} of {total} runs fail the policy"); sys.exit(1 if bad else 0)
 ```
 
-**Output (my run):** local sqlite store with the three seeded runs (seed script `q38_seed.py` in the code folder). Versions that ran: Python 3.13, dvc 3.67.1, mlflow 3.17.2, wandb 0.31.0, scikit-learn 1.9.1, tracked in a sqlite backend. Check current docs for newer behaviour.
+Seed script `q38_seed.py` (one good run, one with a missing tag, one badly named):
+```python
+import mlflow, sys
+mlflow.set_tracking_uri(sys.argv[1])
+def run(exp, tags):
+    mlflow.set_experiment(exp)
+    with mlflow.start_run(): mlflow.set_tags(tags); mlflow.log_metric("auc", 0.9)
+good = {"git_sha": "a1b2c3d", "data_hash": "0f9e8d7c6b5a", "owner": "asha", "project": "churn"}
+run("risk/churn/baseline", good)
+run("risk/churn/baseline", {k: v for k, v in good.items() if k != "data_hash"})
+run("Quick Test", {**good, "git_sha": "latest"})
+```
+
+**Output (my run):** local sqlite store with the three seeded runs. Versions that ran: Python 3.13, dvc 3.67.1, mlflow 3.17.2, wandb 0.31.0, scikit-learn 1.9.1, tracked in a sqlite backend. Check current docs for newer behaviour.
 ```text
 FAIL run=64f41fdb owner=asha: experiment name 'Quick Test' is not team/project/purpose; bad git_sha='latest'
 FAIL run=42c3b17a owner=asha: missing data_hash
@@ -3941,7 +4023,7 @@ exit code of the check: 1
 - One shared remote with write access for everyone.
 - No owner for the platform.
 
-### Q39 ⭐ 🟡 MLOps versioning skills in India hiring: what do job postings and screens ask about DVC, MLflow and W&B, and how do you build proof without a company budget? Summarise the skills lists seen in Bengaluru-style postings (not interview reports), then give a lab plan: a repo with a DVC pipeline and local remote, an MLflow sqlite tracker with a registry alias, an offline W&B run, a model card, and a README that explains lineage. Include a skills-to-lab table and what free tiers allow (check current terms). Run the core of the lab locally.
+### Q39 ⭐ 🟡 How do you prove DVC, MLflow and W&B skills for India MLOps roles with no company budget?
 **Asked at:** Bengaluru and India MLOps job postings that list DVC, MLflow and experiment tracking (weekday.works, builtinbengaluru, GrabJobs listings seen while researching Parts 2 and 3; snippets only) plus editorial MLOps guides; postings show required skills, not interview questions; IT-services firms, GCCs and AI product companies in India
 **Say this first (1 line):** I show the tools working together in one small public repo: a DVC pipeline with a local remote, an MLflow tracker with a registry alias, an offline W&B run, a model card and a README that explains the lineage.
 
@@ -3967,7 +4049,7 @@ exit code of the check: 1
 **Code:**
 ```bash
 set -u; W=$1; SRC=$(cd "$(dirname "$0")" && pwd); rm -rf $W; mkdir -p $W/repo $W/remote; cd $W/repo
-export PATH=/tmp/claude-0/ven/v/bin:$PATH MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1 WANDB_SILENT=true
+export MLFLOW_DISABLE_TELEMETRY=true MLFLOW_DISABLE_AGENT_HINT=1 WANDB_SILENT=true
 git init -q -b main; git config user.email a@b.c; git config user.name t
 cp $SRC/params.yaml $SRC/prepare.py $SRC/train.py .
 dvc init -q; dvc remote add -d loc $W/remote >/dev/null; printf 'mlflow.db\nmlruns/\nwb/\n__pycache__/\n' > .gitignore
@@ -4018,7 +4100,20 @@ open("MODEL_CARD.md", "w").write(f"""# demo-clf model card (generated)
 - Limits: synthetic data; no fairness or drift analysis done.
 """)
 ```
-Also in `code/q39_lab/`: `params.yaml`, `prepare.py`.
+`prepare.py`:
+```python
+import numpy as np, pandas as pd
+from sklearn.datasets import make_classification
+X, y = make_classification(n_samples=400, n_features=8, n_informative=4, random_state=0)
+pd.DataFrame(X).assign(y=y).to_csv("data.csv", index=False)
+```
+`params.yaml`:
+```yaml
+train:
+  C: 1.0
+  max_iter: 200
+  seed: 7
+```
 
 **Output (my run):** whole lab in a temp dir. Versions that ran: Python 3.13, dvc 3.67.1, mlflow 3.17.2, wandb 0.31.0, scikit-learn 1.9.1, tracked in a sqlite backend. Check current docs for newer behaviour.
 ```text
@@ -4076,7 +4171,7 @@ Notes: `search_model_versions` showed an empty alias list but `get_model_version
 - Claiming results from one split with no caveat.
 - Listing tools you cannot explain.
 
-### Q40 ⭐ 🔴 Data lineage beyond one repo: OpenLineage and Marquez at concept level (jobs, runs, datasets, facets emitted by Airflow, Spark and dbt), how that differs from ML-run lineage in MLflow or W&B, and when a regulated team (banking, insurance, health) needs both for audit questions like 'which models used this customer table before it was corrected'. Give a small JSON event in the OpenLineage style (field names hedged, check the spec) and a script that walks a lineage graph from a dataset to every downstream model. No lineage server is available; nothing is executed against one.
+### Q40 ⭐ 🔴 How does OpenLineage-style data lineage differ from ML run lineage, and when do you need both?
 **Asked at:** Data-versioning comparison write-ups (lakeFS blog 'scalable data version control', kanerika data versioning tools, pdpspectra 'DVC vs lakeFS', jisaku glossary; search snippets only, not opened); vendor-written or low-quality blogs, treat specifics with caution; data and ML platform roles
 **Say this first (1 line):** OpenLineage records which job read which datasets and wrote which datasets across the whole data stack, while MLflow or W&B records which run produced which model; a regulated team needs both to answer "which models used this table before it was corrected".
 
@@ -4185,3 +4280,91 @@ not affected: ['model:fraud@v12']
 - No retention plan for lineage events.
 - Believing every job emits events.
 
+---
+
+### Q41 ⭐⭐ 🟡 What changed in MLflow 3, and how do you upgrade a 2.x project safely?
+**Asked at:** Expert extension (no source found for this exact question); likely in MLOps and ML platform loops at teams that ran MLflow 2 for years
+**Say this first (1 line):** MLflow 3 makes the logged model a first-class object and adds GenAI features (prompt registry, tracing, evaluation), so I upgrade by backing up the database, migrating the schema, and testing every place that assumes a model lives under its run.
+
+**Then explain:**
+- `log_model` takes `name=`; `artifact_path=` still works on 3.19.0 but logs a deprecation warning.
+- A logged model has its own ID and URI (`models:/m-...`). Its files are no longer listed as run artifacts, so scripts that walk `list_artifacts(run_id)` to find the model break. `runs:/<run_id>/<name>` still loaded in my run.
+- Metrics can be attached to the model (`model_id=`), so one model can carry results from several runs or datasets.
+- Removed in 3.x per the breaking-changes page (snippet only, check it): MLflow Recipes, the `fastai` and `mleap` flavors, and `run_uuid` (use `run_id`).
+- Defaults changed: the tracking URI is SQLite, and the `./mlruns` file store needs an opt-in (Q10).
+- GenAI: a prompt registry with versions and aliases, `@mlflow.trace` spans, and `mlflow.genai` evaluation. These move fastest, so pin the version.
+- Upgrade order: read the breaking-changes page; pin client and server; back up the database; run `mlflow db upgrade <db-url>` on a copy; run your pipelines and serving tests against it; upgrade the server, then the clients. A schema migration is not something to rely on undoing, so the backup is the rollback.
+- Failure modes: old client scripts reading model files from the run, dashboards filtering on run artifacts, serving images pinned to 2.x loading models written by 3.x.
+
+**Example:** A nightly job did `download_artifacts(run_id, "model")` to copy the model into an image. After the upgrade I switch it to the registry URI `models:/clf@champion`, which also survives the next change of storage layout.
+
+**Code:**
+```python
+# Q41: what a 2.x habit looks like on MLflow 3 (local SQLite, nothing hosted)
+import logging, warnings
+logging.disable(logging.WARNING); warnings.filterwarnings("ignore")
+import mlflow, mlflow.sklearn
+from mlflow import MlflowClient
+from sklearn.linear_model import LogisticRegression
+
+print("mlflow", mlflow.__version__)
+print("default tracking URI:", mlflow.get_tracking_uri().split(":")[0])
+mlflow.set_experiment("q41")
+X, y = [[0.0], [1.0], [2.0], [3.0]], [0, 0, 1, 1]
+
+# 1) A model is now its own object with its own ID, not just a file under the run
+with mlflow.start_run() as run:
+    info = mlflow.sklearn.log_model(LogisticRegression().fit(X, y), name="clf")
+    mlflow.log_metric("acc", 1.0, model_id=info.model_id)
+print("model_uri  :", info.model_uri[:12] + "...")
+print("run files  :", [f.path for f in MlflowClient().list_artifacts(run.info.run_id)])
+lm = mlflow.get_logged_model(info.model_id)
+print("LoggedModel:", lm.name, "| metrics:", [(m.key, m.value) for m in lm.metrics],
+      "| from this run:", lm.source_run_id == run.info.run_id)
+print("old runs:/ URI still loads:",
+      mlflow.pyfunc.load_model(f"runs:/{run.info.run_id}/clf").predict([[3.0]]).tolist())
+
+# 2) Prompts have their own registry with versions and aliases
+for text in ("Answer briefly: {{question}}", "Answer from the context only: {{question}}"):
+    mlflow.genai.register_prompt(name="support-answer", template=text)
+mlflow.genai.set_prompt_alias("support-answer", alias="production", version=1)
+p = mlflow.genai.load_prompt("prompts:/support-answer@production")
+print("prompt v%d :" % p.version, p.format(question="refund window?"))
+
+# 3) Tracing: decorate the functions, then query the spans
+@mlflow.trace
+def retrieve(q):
+    return ["30 days"]
+
+@mlflow.trace
+def answer(q):
+    return f"Refunds: {retrieve(q)[0]}"
+
+answer("refund window?")
+mlflow.flush_trace_async_logging()
+trace = mlflow.get_trace(mlflow.get_last_active_trace_id())
+print("trace spans:", [s.name for s in trace.data.spans], "| state:", trace.info.state.value)
+```
+
+**Output (my run):** MLflow 3.19.0, local SQLite; the model id is random.
+```text
+mlflow 3.19.0
+default tracking URI: sqlite
+model_uri  : models:/m-54...
+run files  : []
+LoggedModel: clf | metrics: [('acc', 1.0)] | from this run: True
+old runs:/ URI still loads: [1]
+prompt v1 : Answer briefly: refund window?
+trace spans: ['answer', 'retrieve'] | state: OK
+```
+Not executed: `mlflow db upgrade` on a real 2.x database, a remote server, and `mlflow.genai.evaluate` (it needs a model or judge endpoint).
+
+**Follow-ups:**
+- *Do I need the prompt registry if prompts are in Git?* No. It helps when non-engineers edit prompts or when you want an alias switch without a deploy. Pick one source of truth.
+- *How do you roll the upgrade back?* Restore the database backup and redeploy the old server and client pins.
+- *What about stages?* Move to aliases before upgrading further (Q8, Q37).
+
+**Common mistakes:**
+- Upgrading the client libraries in one team while others stay on 2.x against the same server, without testing that mix.
+- Running the schema migration with no backup.
+- Saying "MLflow 3 is only for LLMs". The model object and defaults affect classic ML too.

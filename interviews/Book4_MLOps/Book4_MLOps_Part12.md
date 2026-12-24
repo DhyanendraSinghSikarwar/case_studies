@@ -353,7 +353,7 @@ combined prefilter 150 + cache 30%: 94500
 **Say this first (1 line):** A regulated credit model moves through fixed gates, each gate needs named evidence and a named signer, and the pipeline refuses to move forward if any evidence is missing or the same person signed twice.
 
 **Then explain:**
-- Gates and evidence: lineage (lineage id, data snapshot; Part 4 Q15) then development (dev report, signed by the model owner), independent validation (validation report, signed by the validator), approval (approval record from the committee; Part 8 Q41 for governance), shadow or champion-challenger period (shadow report), deployment (deploy record, release approver separate from model owner; Part 7 Q38 and Q24), monitoring (drift and performance reports) and retirement (reason and sign-off).
+- Gates and evidence: lineage (lineage id, data snapshot; Part 4 Q15) then development (dev report, signed by the model owner), independent validation (validation report, signed by the validator), approval (approval record from the committee; Part 8 Q41 for governance), shadow or champion-challenger period (shadow report), deployment (deploy record, release approver separate from model owner; Part 7 Q38 and Part 7 Q24), monitoring (drift and performance reports) and retirement (reason and sign-off).
 - Separation of duties (Part 7 Q24): the approver must not be the validator or builder; the deployer must not be the approver. The state machine enforces this in code.
 - Refusal is the point: a missing field, a skipped gate or a duplicate signer returns an error and the state does not change. Tests prove each refusal.
 - Failure modes: evidence stored as free text that nobody checks, a gate bypassed under delivery pressure, retirement forgotten so old models keep scoring.
@@ -438,8 +438,8 @@ OK
 
 **Then explain:**
 - Bias: only the top 0.5 percent are reviewed, so labels for frauds the model missed arrive only via chargeback; the training set reflects the old model's choices (selection bias). Fraud is 0.1 percent so classes are rare; use weights or sampling and PR metrics.
-- Train on matured windows: use transactions old enough that most labels have arrived (for example older than 45 days, or older than a chosen maturity point), plus recent data with a censoring flag or down-weighting. Features are built point-in-time (Part 9 Q6, Q34) so no future leakage.
-- Before labels arrive (Part 8 Q43, Q8): watch input drift, score distribution, flag rate, analyst-confirmed rate, and early proxies such as customer complaints.
+- Train on matured windows: use transactions old enough that most labels have arrived (for example older than 45 days, or older than a chosen maturity point), plus recent data with a censoring flag or down-weighting. Features are built point-in-time (Part 9 Q6, Part 9 Q34) so no future leakage.
+- Before labels arrive (Part 8 Q43, Part 8 Q8): watch input drift, score distribution, flag rate, analyst-confirmed rate, and early proxies such as customer complaints.
 - Retraining trigger (Part 5 Q30): schedule plus drift or business triggers, and a gate that the new model beats the champion on matured data.
 - Sim result: with all labels on a 7-45 day delay, apparent recall (caught and labelled / all eventual frauds) is 0.000 at day 7 and 0.054 at day 14, against a true recall of 0.339. If confirmed flagged cases arrive faster than chargebacks, recall among labelled cases only looks too high (1.000 at day 7), a bias in the other direction.
 - Scoring note (30 pts, Set F Q3, 12 min): full for explaining delay and selection bias (8), matured-window training with point-in-time features (8), pre-label monitoring and retrain trigger (6), the simulation and both bias directions (8). Partial for naming delay without a fix.
@@ -502,7 +502,7 @@ cohort true recall: 0.339
 
 **Then explain:**
 - Causes: notebooks reserved by default and left idle, oversized requests (a whole GPU for a small job), no queue or preemption policy, small jobs each holding a full card, data-loading stalls that keep the GPU waiting on the CPU.
-- Levers: quotas with borrowing, time-boxed leases, sharing (time-slicing or MIG where the hardware supports it; check current docs), bin-packing, scale-to-zero node pools, checkpoint-and-preempt for long jobs. Kubernetes mechanics: Part 3 Q15, Q20, Q21.
+- Levers: quotas with borrowing, time-boxed leases, sharing (time-slicing or MIG where the hardware supports it; check current docs), bin-packing, scale-to-zero node pools, checkpoint-and-preempt for long jobs. Kubernetes mechanics: Part 3 Q15, Part 3 Q20, Part 3 Q21.
 - Measure waste: GPU-hours held minus GPU-hours busy, by team and job kind, from scheduler data and GPU utilisation metrics. Report idle-held hours per team (showback).
 - Failure modes: preemption without checkpointing loses work; time-slicing gives no memory isolation, so one job can hurt another; leases that are too short annoy users.
 - Honest point: leasing frees capacity; utilisation percent rises only when waiting jobs use the freed hours.
@@ -628,7 +628,7 @@ arrivals 8000 = 4000 + 4000; capacity over 120 s = 9600
 **Then explain:**
 - Scanner: regex rules for known shapes (AWS key id, URL with password, JWT-shaped tokens, private key headers) plus an entropy check on assigned values. All keys here are fake.
 - Run result: it found the fake AWS key, the database URL password and the JWT signing key (by entropy). One false positive: a README placeholder ("your-api-key-goes-here-please", entropy 3.51), and a harmless base64 greeting also flagged. One miss: a password built by concatenating two strings in a history diff, which no regex sees.
-- Remediation order: (1) revoke and rotate, assume it leaked; (2) rewrite history and invalidate forks, or accept that rewriting is not enough; (3) pre-commit and CI secret scanning; (4) secrets manager and short-lived credentials via roles (Part 10 Q18, Part 7 Q5, Q6, Part 2 Q9 for Docker build secrets).
+- Remediation order: (1) revoke and rotate, assume it leaked; (2) rewrite history and invalidate forks, or accept that rewriting is not enough; (3) pre-commit and CI secret scanning; (4) secrets manager and short-lived credentials via roles (Part 10 Q18, Part 7 Q5, Part 7 Q6, Part 2 Q9 for Docker build secrets).
 - Why deleting is not a fix: the secret lives in old commits, clones, CI logs and image layers.
 - Failure modes: rotating only the key but not checking logs for use, secrets baked in image layers.
 
