@@ -2,7 +2,7 @@
 
 **Topic:** Python DSA for product-company interviews: the node class (ListNode with __slots__) and the test harness, identity versus equality, building lists from arrays and printing safely on cycles, the dummy (sentinel) node technique, reversing a list (iterative and recursive), reversing between positions and in k-groups, Floyd cycle detection with the cycle start and its proof, cycle and tail length, removing a cycle, the middle node, palindrome list in O(1) space, merging two sorted lists and k sorted lists (a heap only as the merge tool), removing the n-th node from the end, removing duplicates (sorted, all-duplicated, unsorted), partition, rotate, reorder, odd-even, swap in pairs, adding two numbers (reverse and forward digit order), intersection of two lists, deleting a node given only that node, copying a list with random pointers (hash map and O(1) extra space), flattening a multilevel doubly linked list, sorting a list (top-down and O(1)-space bottom-up merge sort, insertion sort), doubly linked list operations with sentinels, the LRU cache idea at concept level, and why recursion on long lists fails in Python
 
-**Target:** 35  |  **Actual:** 35 (⭐⭐⭐ 13, ⭐⭐ 13, ⭐ 9)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 35  |  **Actual:** 35 (⭐⭐⭐ 11, ⭐⭐ 16, ⭐ 8)  |  **Date:** 2026-10-27, refreshed 2026-12-24  |  **Status:** Answered
 
 Scope note: this part owns pointer manipulation on singly and doubly linked lists. Fast and slow pointers on ARRAYS belong to Part 2 (the circular array loop is cross-referenced only as 'Part 2 Q44', checked against its heading), and the value-range plus Floyd solution of find the duplicate number is Part 1 ('Part 1 Q28', checked against its heading; here Floyd is on node pointers). Part 4 owns stacks and queues, Part 5 binary search, Part 7 trees, Part 8 heaps, intervals and greedy (the merge-k question uses `heapq` only as a merge tool and heap theory is left to Part 8), Part 9 graphs (cycle detection in graphs), and Part 14 owns design problems (the LRU cache here is concept level only: why a doubly linked list plus a dict gives O(1), not the class design). Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Conventions: every prompt states its list as a Python array in the examples and uses `class ListNode: __slots__ = ('val', 'next')` with constructor `ListNode(val, next)`; cyclic examples are written as an array plus `pos` (the index the tail points back to, -1 for none); random-pointer nodes are written [val, random_index]; the multilevel list is written as a nested array in which a list item is the child list of the node before it. Questions that say 'in place' require the result to consist of the same node objects, which the tests verify by node identity, together with an acyclicity check and a step cap so a broken solution fails instead of hanging. Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example was run against node-based reference solutions and independent brute-force code on Python lists (scratch/B5P06_wavea/check_examples.py, python3 -I) before freezing, together with randomised cross-checks (500 random lists for most operations, 300 for the sorts' stability, doubly linked list and LRU checks) and exhaustive checks of claims: Floyd's slow and fast pointers meet after exactly t steps, where t is the smallest positive multiple of the cycle length lambda that is at least the tail length mu, for every mu in 0..15 and lambda in 1..15 (240 pairs), the restart step returns the cycle start for all of them, and t <= mu + lambda (equality only at mu = 0), which bounds the moves in the cycle-length question; merge-k tie order (lower list index first) in both the heap and the divide-and-conquer versions; stability of both merge sorts and insertion sort by node identity; the recursive reverse raising RecursionError at 2000 nodes under the default limit of 1000 while the iterative one handles 10^5; that a ListNode has no __dict__ and rejects new attributes; that equal-valued nodes compare unequal; and that a value-set cycle check would be wrong (a list [1,1,1] has repeated values but no cycle). The prompts state their uniqueness assumptions: the middle of an even list is the second middle, sorts and partitions are stable, merge ties favour the first list, intersection means shared node objects, and remove-n-th, rotate, reorder and the like have exactly one result list. Questions are paraphrased from well-known problems and named by common names only.
 
@@ -460,7 +460,7 @@ cross-check ok (1000 random pairs with many ties, stability and identity checked
 - Why no cycle means fast ends: the list is finite, so fast reaches None.
 - Compare with `is`, never values.
 
-**Complexity:** Time O(n): slow enters the cycle after mu steps and then fast closes a gap smaller than lambda, so under mu + lambda steps in total, and mu + lambda is at most n. Space O(1).
+**Complexity:** Time O(n): slow enters the cycle after mu steps and then fast closes a gap smaller than lambda, so at most mu + lambda steps in total, and mu + lambda is at most n. Space O(1).
 
 **Dry run:** `[3,2,0,-4]`, tail points to index 1. Positions: slow=3, fast=3. Step 1: slow=2, fast=0. Step 2: slow=0, fast=2 (fast went -4 then back to 2). Step 3: slow=-4, fast=-4. Same node: True.
 
@@ -586,7 +586,7 @@ mu=5, lambda=7: slow and fast first meet after 7 steps
 **Follow-ups:**
 - Where does the cycle start? Floyd's second phase, the next questions in this part.
 - Cycle length? After they meet, walk one pointer around until it returns: count the steps.
-- Why not fast moving 3? The gap would shrink by 2 per step. If the cycle length is even and the gap is odd, it hops over 0 forever and they never meet. Step 2 changes the gap by exactly 1, so it cannot miss.
+- Would fast moving 3 also work? From the same head, yes: at step t the two are on the same node once t >= mu and lambda divides 3t - t = 2t, so they still meet. The often-quoted "it can jump over slow forever" applies when they start apart: the gap then changes by 2 per step, so with an even cycle an odd gap never becomes 0. Speed 2 closes the gap by exactly 1, so it meets from any starting offset.
 
 **Common mistakes:**
 - Loop condition `while fast.next` without checking `fast`.
@@ -1184,7 +1184,7 @@ int() of a 5000-digit string raises ValueError under the default limit
 - Reading `.val` of a None list.
 - Returning `dummy` instead of `dummy.next`.
 
-### Q9 ⭐⭐⭐ 🟡 Reorder list. Nodes are `ListNode(val, next)`. Rearrange a list L0 -> L1 -> ... -> Ln-1 IN PLACE (1 <= len <= 5*10^4, node values may repeat; do not modify values, only links) into L0 -> Ln-1 -> L1 -> Ln-2 -> L2 -> ... Use three steps: find the middle, reverse the second half, interleave the two halves; state exactly where the list is cut so odd lengths put the extra node in the first half. O(n) time, O(1) space; the tests check node identity. Example: [1,2,3,4] -> [1,4,2,3]; [1,2,3,4,5] -> [1,5,2,4,3]; [1] -> [1]; [1,2] -> [1,2].
+### Q9 ⭐⭐ 🟡 Reorder list. Nodes are `ListNode(val, next)`. Rearrange a list L0 -> L1 -> ... -> Ln-1 IN PLACE (1 <= len <= 5*10^4, node values may repeat; do not modify values, only links) into L0 -> Ln-1 -> L1 -> Ln-2 -> L2 -> ... Use three steps: find the middle, reverse the second half, interleave the two halves; state exactly where the list is cut so odd lengths put the extra node in the first half. O(n) time, O(1) space; the tests check node identity. Example: [1,2,3,4] -> [1,4,2,3]; [1,2,3,4,5] -> [1,5,2,4,3]; [1] -> [1]; [1,2] -> [1,2].
 **Asked at:** Linked-list pattern guides and question roundups (techinterview.org linked-list patterns page covering reverse, merge, cycle detection, fast-slow pointers and dummy nodes; a Substack linked-list prep post; techiedelight linked-list question list; a Questions100 linked-list category; DEV Community linked-list posts; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial content, not verified company reports | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
 
 **Pattern:** Find the middle, reverse the second half, merge the two halves alternately. Three small list routines in sequence.
@@ -1336,7 +1336,7 @@ length 50000 ok
 
 **Common mistakes:**
 - Not cutting the list at the middle.
-- Using `while fast and fast.next`, which makes the first half too short for even n or puts the middle in the wrong half.
+- Mixing up the two middle loops and then cutting in the wrong place. The weave needs the second half to be no longer than the first. (`while fast and fast.next` with the cut AFTER `slow` also works, with a longer first half for even n; cutting BEFORE `slow` does not.)
 - Losing `first.next` or `second.next` before relinking.
 - Changing values instead of links (the prompt forbids it).
 
@@ -1915,7 +1915,7 @@ random cross-check ok (500 cases + k=100, N=10^4)
 - Leaving stale links when you reuse nodes. In the heap code the last popped node's `next` is already None, so `tail.next = None` is a harmless safety line; in other rearrangements a missing final `= None` makes a cycle.
 - Merging with `<=` on the wrong side and breaking stability.
 
-### Q13 ⭐⭐⭐ 🔴 Reverse nodes in k-groups. Nodes are `ListNode(val, next)`. Given a list (1 <= len <= 5000) and an integer k with 1 <= k <= len, reverse the nodes k at a time and return the new head; if fewer than k nodes remain at the end, leave that last group as it is. Only links may change, not values (tests check identity). Use a dummy head, a `group_prev` pointer, a check that k nodes remain before reversing, and a reversal of exactly k nodes that reconnects both ends. O(n) time, O(1) space; mention the recursive version and its O(n/k) stack. Example: [1,2,3,4,5], k=2 -> [2,1,4,3,5]; [1,2,3,4,5], k=3 -> [3,2,1,4,5]; [1,2,3], k=1 -> [1,2,3]; [1,2,3,4], k=4 -> [4,3,2,1].
+### Q13 ⭐⭐ 🔴 Reverse nodes in k-groups. Nodes are `ListNode(val, next)`. Given a list (1 <= len <= 5000) and an integer k with 1 <= k <= len, reverse the nodes k at a time and return the new head; if fewer than k nodes remain at the end, leave that last group as it is. Only links may change, not values (tests check identity). Use a dummy head, a `group_prev` pointer, a check that k nodes remain before reversing, and a reversal of exactly k nodes that reconnects both ends. O(n) time, O(1) space; mention the recursive version and its O(n/k) stack. Example: [1,2,3,4,5], k=2 -> [2,1,4,3,5]; [1,2,3,4,5], k=3 -> [3,2,1,4,5]; [1,2,3], k=1 -> [1,2,3]; [1,2,3,4], k=4 -> [4,3,2,1].
 
 **Asked at:** Linked-list pattern guides and question roundups (techinterview.org linked-list patterns page covering reverse, merge, cycle detection, fast-slow pointers and dummy nodes; a Substack linked-list prep post; techiedelight linked-list question list; a Questions100 linked-list category; DEV Community linked-list posts; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial content, not verified company reports | Candidate-reported rounds on Naukri Code360 (an Amazon on-campus March 2021 entry listing flatten of a multilevel list with child pointers; an Amazon December 2021 entry tied to adding two numbers held as lists; Flipkart 2020 and 2021 entries naming reverse linked list, one with an O(n) time O(1) space follow-up and one solved first with a stack; plus a LeetCode discuss Flipkart SDE-1 June 2024 report of a Reverse Linked List II variant given node values instead of positions; snippets only, not opened; candidate-reported, unverified, not evidence of current practice)
 
@@ -2530,7 +2530,7 @@ random cross-check ok (500 cases + 10^4 equal values)
 
 **Follow-ups:**
 - Other problems where a dummy removes a head case? Merge two sorted lists (Q3), remove the n-th from the end (Q5), remove all duplicated values (Q24), partition (Q21), all in this part.
-- Recursive version? `head.next = f(head.next, val); return head.next if head.val == val else head`; neat, but depth n (see Q26 in this part).
+- Recursive version? after the `if head is None: return None` base case, `head.next = f(head.next, val); return head.next if head.val == val else head`; neat, but depth n (see Q26 in this part).
 - Is the dummy always worth it? If the head can never change (Q15), you can skip it.
 
 **Common mistakes:**
@@ -3384,7 +3384,6 @@ without l.next = None, acyclic? False
 
 **Common mistakes:**
 - Forgetting `l.next = None` (cycle, or an infinite print).
-- Appending a node and then reading `head.next` after something changed it: here `head = head.next` runs right after the append and only the previous tail's `next` was changed, so it is safe; the unsafe one is the missing cut above.
 - Using `<=` instead of `<`.
 - Returning `head` instead of `small_d.next`.
 
@@ -3533,7 +3532,7 @@ cross-check ok
 - Forgetting `k %= n` (a loop to k, or walking off the end).
 - Off-by-one in the walk: `n - k - 1` steps from the head, not `n - k`.
 - Leaving the ring closed when `k % n == 0`.
-- On a Python list, `a[-k:] + a[:-k]` with `k = 0` gives `a[-0:]` (the whole list) plus `a[:-0]` (empty), which happens to be right here, but with `k == n` after reduction you must still reduce first; handle `k % n == 0` explicitly.
+- On a Python list, `a[-k:] + a[:-k]` is only right for 0 <= k <= n (k = 0 works by luck: `a[-0:]` is the whole list and `a[:-0]` is empty), so do `k %= n` first.
 
 ### Q23 ⭐⭐ 🟡 Add two numbers stored in forward order. Nodes are `ListNode(val, next)`. Two non-empty lists (1 <= len <= 100, digits 0-9, no leading zeros except 0 itself) hold non-negative integers with the MOST significant digit first. Return their sum as a new list in the same order WITHOUT reversing the inputs. Give two ways: push the digits on two stacks (Python lists) and add from the end building the result by head insertion, and reverse-add-reverse (which mutates the inputs unless you restore them); say which preserves the inputs and what each costs in space. Example: [7,2,4,3] and [5,6,4] -> [7,8,0,7] (7243 + 564 = 7807); [2,4,3] and [5,6,4] -> [8,0,7]; [0] and [0] -> [0]; [9,9] and [1] -> [1,0,0].
 **Asked at:** Linked-list pattern guides and question roundups (techinterview.org linked-list patterns page covering reverse, merge, cycle detection, fast-slow pointers and dummy nodes; a Substack linked-list prep post; techiedelight linked-list question list; a Questions100 linked-list category; DEV Community linked-list posts; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial content, not verified company reports | Candidate-reported rounds on Naukri Code360 (an Amazon on-campus March 2021 entry listing flatten of a multilevel list with child pointers; an Amazon December 2021 entry tied to adding two numbers held as lists; Flipkart 2020 and 2021 entries naming reverse linked list, one with an O(n) time O(1) space follow-up and one solved first with a stack; plus a LeetCode discuss Flipkart SDE-1 June 2024 report of a Reverse Linked List II variant given node values instead of positions; snippets only, not opened; candidate-reported, unverified, not evidence of current practice)
@@ -3555,7 +3554,7 @@ cross-check ok
 - Mutates the inputs: after the first reversal the old head is the tail. Reverse them again before returning to leave the caller's lists as they were.
 - Extra space: only the output nodes (O(1) besides them), versus O(m + n) for the stacks.
 
-**Complexity:** Both are O(m + n) time. Stacks: O(m + n) extra space. Reverse version: O(1) extra besides the output, but four reversals plus the add.
+**Complexity:** Both are O(m + n) time. Stacks: O(m + n) extra space. Reverse version: O(1) extra besides the output, but five reversals (two inputs, two restores, one for the sum) plus the add.
 
 **Dry run:** [7,2,4,3] + [5,6,4]. Stacks: [7,2,4,3] and [5,6,4].
 - pop 3 + 4 = 7, carry 0, result 7. pop 4 + 6 = 10, digit 0, carry 1, result 0 -> 7.
@@ -4806,7 +4805,7 @@ sentinels intact after emptying: True
 
 ---
 
-### Q30 ⭐ 🟡 LRU cache: the linked-list idea (concept only). A cache of capacity c supports `get(key)` and `put(key, value)` in O(1), evicting the least recently used key when full; a `get` or `put` of a key makes it the most recently used. Explain at concept level why a hash map alone cannot find the least recently used key in O(1) and a list alone cannot find a key in O(1), how a doubly linked list (most recent at the head side, with sentinels) plus a dict key -> node gives O(1) for both, what pointer moves `get` and `put` perform, and why a SINGLY linked list is not enough (you need the previous node to unlink). Mention that `collections.OrderedDict` does the same internally and that the full class design and thread-safety discussion belong to the design part of this book (Part 14). Example with capacity 2: put(1,1), put(2,2), get(1) -> 1, put(3,3) evicts key 2, get(2) -> -1, put(4,4) evicts key 1, get(1) -> -1, get(3) -> 3, get(4) -> 4.
+### Q30 ⭐⭐ 🟡 LRU cache: the linked-list idea (concept only). A cache of capacity c supports `get(key)` and `put(key, value)` in O(1), evicting the least recently used key when full; a `get` or `put` of a key makes it the most recently used. Explain at concept level why a hash map alone cannot find the least recently used key in O(1) and a list alone cannot find a key in O(1), how a doubly linked list (most recent at the head side, with sentinels) plus a dict key -> node gives O(1) for both, what pointer moves `get` and `put` perform, and why a SINGLY linked list is not enough (you need the previous node to unlink). Mention that `collections.OrderedDict` does the same internally and that the full class design and thread-safety discussion belong to the design part of this book (Part 14). Example with capacity 2: put(1,1), put(2,2), get(1) -> 1, put(3,3) evicts key 2, get(2) -> -1, put(4,4) evicts key 1, get(1) -> -1, get(3) -> 3, get(4) -> 4.
 **Asked at:** Linked-list pattern guides and question roundups (techinterview.org linked-list patterns page covering reverse, merge, cycle detection, fast-slow pointers and dummy nodes; a Substack linked-list prep post; techiedelight linked-list question list; a Questions100 linked-list category; DEV Community linked-list posts; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial content, not verified company reports | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
 **Pattern:** Hash map plus doubly linked list. The map finds a node by key in O(1). The list keeps use order, so the oldest is at one end and moving a node to the other end is O(1).
 
@@ -4826,7 +4825,7 @@ sentinels intact after emptying: True
 - Why doubly: to unlink a node you must set its predecessor's `next`. In a singly linked list you only reach the predecessor by walking from the head, O(n). The `prev` pointer makes unlinking O(1) from a node you already hold.
 - Sentinels remove the empty-list and one-node special cases (see Q29).
 - `collections.OrderedDict` does the same inside. `move_to_end` and `popitem(last=False)` give a short version, which the code includes as a reference.
-- Full class design, interfaces and thread safety belong to Part 14, not here.
+- Full class design, interfaces and thread safety belong to Part 14, not here (see Part 14 Q4 and Part 14 Q5).
 
 **Complexity:** `get` and `put` are O(1) average time (dict average O(1), list steps O(1)). Space O(c) for the map and the nodes. The brute force costs O(c) per operation.
 
@@ -5708,7 +5707,7 @@ no cycle, n = 10 : moves = 25
 - Repeated values do not matter. Everything is by node identity, and the random test uses lots of equal values on purpose.
 
 **Follow-ups:**
-- Why must fast move exactly 2? Any step difference d works if gcd conditions hold, but 2 gives difference 1 per step, so it can never jump over slow inside the cycle.
+- Must fast move exactly 2? No. From the same head any speed s >= 2 meets, because at a step t that is a multiple of lambda and at least mu, st - t = (s - 1)t is also a multiple of lambda. Speed 2 is standard because the gap closes by 1 per step, whatever the starting offset. The pair (mu, lambda) analysis and the move count here assume speed 2.
 - How do you get the cycle start without counting? That is Q6: phase 3 alone.
 - What about a cycle in an array of jumps? Part 2 Q44.
 

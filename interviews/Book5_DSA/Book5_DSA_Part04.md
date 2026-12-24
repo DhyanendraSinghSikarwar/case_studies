@@ -2,7 +2,7 @@
 
 **Topic:** Python DSA for product-company interviews: bracket matching and validation (valid parentheses, minimum removals, longest valid parentheses), stacks with extra O(1) powers (min stack, max stack with popMax), stack-based parsing and evaluation (reverse Polish notation, calculators with parentheses and with all four operators, decode string, simplify path, exclusive time of functions, backspace compare, adjacent-duplicate removal), queue and stack implemented from each other (queue via two stacks, stack via queues), ring buffers (circular queue, circular deque), monotonic stack (next greater and next smaller, circular next greater, daily temperatures, stock span, previous and next smaller indices, largest rectangle in a histogram, maximal rectangle in a binary matrix, trapping rain water by layers, sum of subarray minimums, visible people, the 132 pattern), monotonic-greedy string problems (remove k digits, remove duplicate letters), car fleet and asteroid-style stack simulation, monotonic deque as a reusable class and as DP speed-up (jump game with window maximum), validate stack sequences, BFS-level queue idiom and undo/redo plus browser history at concept level only, and Python specifics (list as stack, deque versus list.pop(0), queue.Queue versus deque thread-safety, recursion limit versus explicit stack and the recursion-to-stack recipe)
 
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 13, ⭐⭐ 16, ⭐ 11)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 8, ⭐⭐ 21, ⭐ 11)  |  **Date:** 2026-10-27, refreshed 2026-12-24  |  **Status:** Answered
 
 Scope note: this part owns stacks, queues, deques and the monotonic stack and queue patterns, plus the Python specifics around them. Part 2 already owns the plain sliding-window-maximum prompt, trapping rain water by prefix/suffix maxima and two pointers, shortest subarray with sum at least k (deque over prefix sums) and the two-deque max-minus-min window (cross-referenced here only as 'Part 2 Q14, Q16, Q43', each checked against its heading; none of those prompts is repeated, and the questions here are the stack version of rain water, a reusable monotonic-queue class with the duplicate rule, and a different deque DP, the jump game with window maximum). Part 3 owns the single-pass calculator without stack design (cross-referenced as 'Part 3 Q13', checked against its heading; the calculator questions here are the stack-of-contexts versions with parentheses). Part 1 owns hashing; Part 5 binary search; Part 7 trees (iterative traversals belong there, so the explicit-stack question here uses nested lists); Part 8 heaps, intervals and greedy; Part 9 graphs (the BFS-level question here is the queue idiom on a tiny hand-built dict, concept level only); Part 14 owns design problems (undo/redo and browser history here are concept level with two stacks). Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example in every prompt was run against brute-force or independent reference code (scratch/B5P04_wavea/check_examples.py, python3 -I) before freezing, including a check that CPython's default recursion limit of 1000 raises RecursionError on a 5000-deep chain and that floor division gives -4 for 7 // -2; all examples passed on the first full run after one flawed car-fleet reference simulation (my own checker bug, not a prompt example) was rewritten. Questions are paraphrased from well-known problems and named by common names only.
 
@@ -1220,7 +1220,7 @@ Observed on Python 3.13: the default recursion limit is 1000, and the recursive 
 - Not restoring the outer text on `]` (losing the text before the bracket).
 - Using string `+=` in a loop on big outputs; collect pieces in a list and join once.
 
-### Q9 ⭐⭐⭐ 🟡 Simplify Unix path. `path` is an absolute Unix-style path (starts with '/', up to 3000 characters of letters, digits, '.', '_' and '/'). Return the canonical path: single leading '/', no trailing '/', repeated slashes collapsed, '.' dropped, '..' goes up one level (at the root it stays at the root), and a name made only of three or more dots is an ordinary name. Split on '/' and use a stack of names. Example: '/home/' -> '/home'; '/home//foo/' -> '/home/foo'; '/a/./b/../../c/' -> '/c'; '/../' -> '/'; '/.../a/../b/c/../d/./' -> '/.../b/d'.
+### Q9 ⭐⭐ 🟡 Simplify Unix path. `path` is an absolute Unix-style path (starts with '/', up to 3000 characters of letters, digits, '.', '_' and '/'). Return the canonical path: single leading '/', no trailing '/', repeated slashes collapsed, '.' dropped, '..' goes up one level (at the root it stays at the root), and a name made only of three or more dots is an ordinary name. Split on '/' and use a stack of names. Example: '/home/' -> '/home'; '/home//foo/' -> '/home/foo'; '/a/./b/../../c/' -> '/c'; '/../' -> '/'; '/.../a/../b/c/../d/./' -> '/.../b/d'.
 **Asked at:** Stack and queue question roundups (igotanoffer.com stacks-and-queues list naming bracket balancing and max stack, interviewing.io queue page, educative stack-queue chapter; search snippets only, not opened); prep content, not company reports | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
 
 **Pattern:** Stack of path components. `..` means "undo the most recent directory", which is a pop.
@@ -1345,7 +1345,7 @@ All five prompt examples are correct. The `normpath` line is observed on Python 
 - Returning `''` for the root instead of `'/'`.
 - Leaving a trailing slash, or only collapsing double slashes with `replace` (which misses `///`).
 
-### Q10 ⭐⭐⭐ 🟡 Next greater element in a circular array. `nums` is circular (after the last element comes the first), 1 <= len <= 10^4, values may repeat. For each index return the first strictly greater value met when walking forward around the circle at most once, or -1. Loop over indices 0..2n-1 with `i % n` while keeping a decreasing stack of indices, pushing only during the first pass; explain why one extra lap is enough and why a later pass must not push. Example: [1,2,1] -> [2,-1,2]; [1,2,3,4,3] -> [2,3,4,-1,4]; [5,5] -> [-1,-1].
+### Q10 ⭐⭐ 🟡 Next greater element in a circular array. `nums` is circular (after the last element comes the first), 1 <= len <= 10^4, values may repeat. For each index return the first strictly greater value met when walking forward around the circle at most once, or -1. Loop over indices 0..2n-1 with `i % n` while keeping a decreasing stack of indices, pushing only during the first pass; explain why one extra lap is enough and why a later pass must not push. Example: [1,2,1] -> [2,-1,2]; [1,2,3,4,3] -> [2,3,4,-1,4]; [5,5] -> [-1,-1].
 **Asked at:** Monotonic-stack pattern guides and practice lists (techinterview.org monotonic-stack pages, Hello Interview monotonic stack page, talentd.in monotonic-stack topic list, a Scribd stack-and-queue list; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial and list content, not verified company reports | Stack and queue question roundups (igotanoffer.com stacks-and-queues list naming bracket balancing and max stack, interviewing.io queue page, educative stack-queue chapter; search snippets only, not opened); prep content, not company reports
 
 **Pattern:** Monotonic stack, with the array treated as circular by looping over indices `0..2n-1` and using `i % n`. Same "first greater to the right" idea as the subset version, but the right side wraps around.
@@ -1486,7 +1486,7 @@ All three prompt examples are correct. The measurement shows that pushing during
 - Looping only `n` times, which misses answers that wrap around.
 - Forgetting `i % n` and indexing past the end.
 
-### Q11 ⭐⭐⭐ 🔴 Basic calculator with parentheses. `s` is a valid expression of non-negative integers, '+', '-', parentheses and spaces, where '-' may also be unary right after '(' or at the start (for example '-(2+3)'); evaluate it with a stack (up to 3*10^5 characters, so no recursion). Keep a running result and a current sign; on '(' push the result and the sign and reset, on ')' pop and combine. Part 3 Q13 does the version without parentheses in one pass with no stack design; this question is the stack-of-contexts version. Example: '1 + 1' -> 2; ' 2-1 + 2 ' -> 3; '(1+(4+5+2)-3)+(6+8)' -> 23; '-(2+3)' -> -5; '2-(5-6)' -> 3.
+### Q11 ⭐⭐ 🔴 Basic calculator with parentheses. `s` is a valid expression of non-negative integers, '+', '-', parentheses and spaces, where '-' may also be unary right after '(' or at the start (for example '-(2+3)'); evaluate it with a stack (up to 3*10^5 characters, so no recursion). Keep a running result and a current sign; on '(' push the result and the sign and reset, on ')' pop and combine. Part 3 Q13 does the version without parentheses in one pass with no stack design; this question is the stack-of-contexts version. Example: '1 + 1' -> 2; ' 2-1 + 2 ' -> 3; '(1+(4+5+2)-3)+(6+8)' -> 23; '-(2+3)' -> -5; '2-(5-6)' -> 3.
 **Asked at:** Monotonic-stack pattern guides and practice lists (techinterview.org monotonic-stack pages, Hello Interview monotonic stack page, talentd.in monotonic-stack topic list, a Scribd stack-and-queue list; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial and list content, not verified company reports | Stack and queue question roundups (igotanoffer.com stacks-and-queues list naming bracket balancing and max stack, interviewing.io queue page, educative stack-queue chapter; search snippets only, not opened); prep content, not company reports
 
 **Pattern:** Stack of contexts. Each `(` starts a fresh sub-expression; the stack remembers what was going on outside it (the running result and the sign in front of the bracket).
@@ -1667,7 +1667,7 @@ All five examples in the prompt are correct. Observed on Python 3.13: the recurs
 - Resetting `sign` to 1 on `(` but forgetting `result = 0`.
 - Using recursion and hitting the limit on deep input.
 
-### Q12 ⭐⭐⭐ 🔴 Largest rectangle in a histogram. `heights` is a list of n non-negative integers (n <= 10^5), each bar of width 1; return the area of the largest axis-aligned rectangle that fits inside the bars. Use an increasing stack of indices: when a shorter bar arrives, pop and compute the rectangle whose height is the popped bar, whose right edge is the current index and whose left edge is the new stack top; show the sentinel bar of height 0 that flushes the stack, and why each bar is the limiting height of exactly one best rectangle. Give the O(n^2) brute force (try every pair of edges) as the checker. Example: [2,1,5,6,2,3] -> 10; [2,4] -> 4; [1,1,1,1] -> 4; [0] -> 0; [6,2,5,4,5,1,6] -> 12.
+### Q12 ⭐⭐ 🔴 Largest rectangle in a histogram. `heights` is a list of n non-negative integers (n <= 10^5), each bar of width 1; return the area of the largest axis-aligned rectangle that fits inside the bars. Use an increasing stack of indices: when a shorter bar arrives, pop and compute the rectangle whose height is the popped bar, whose right edge is the current index and whose left edge is the new stack top; show the sentinel bar of height 0 that flushes the stack, and why each bar is the limiting height of exactly one best rectangle. Give the O(n^2) brute force (try every pair of edges) as the checker. Example: [2,1,5,6,2,3] -> 10; [2,4] -> 4; [1,1,1,1] -> 4; [0] -> 0; [6,2,5,4,5,1,6] -> 12.
 **Asked at:** Monotonic-stack pattern guides and practice lists (techinterview.org monotonic-stack pages, Hello Interview monotonic stack page, talentd.in monotonic-stack topic list, a Scribd stack-and-queue list; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial and list content, not verified company reports | Stack and queue question roundups (igotanoffer.com stacks-and-queues list naming bracket balancing and max stack, interviewing.io queue page, educative stack-queue chapter; search snippets only, not opened); prep content, not company reports
 
 **Pattern:** Monotonic (increasing) stack, nearest smaller bar on each side. Every bar is the limiting height of exactly one best rectangle, and the stack finds that rectangle's two edges.
@@ -1784,7 +1784,7 @@ All five examples in the prompt are correct.
 - Forgetting the sentinel and never flushing the last bars.
 - Storing heights instead of indices, so the width cannot be computed.
 
-### Q13 ⭐⭐⭐ 🔴 Trapping rain water with a stack. `height` is a list of n non-negative bar heights (n <= 2*10^4). Return the total water trapped, computed layer by layer with a decreasing stack of indices: when a taller bar arrives, pop the bottom of a basin, and the water above it is (min of the two walls - bottom) times the horizontal distance between the walls. Part 2 Q14 holds the prefix/suffix and two-pointer versions, which are not repeated; here say what the stack version computes differently (horizontal layers versus vertical columns) and why it is still O(n). Example: [0,1,0,2,1,0,1,3,2,1,2,1] -> 6; [4,2,0,3,2,5] -> 9; [3,0,2] -> 2; [1,2,3] -> 0.
+### Q13 ⭐⭐ 🔴 Trapping rain water with a stack. `height` is a list of n non-negative bar heights (n <= 2*10^4). Return the total water trapped, computed layer by layer with a decreasing stack of indices: when a taller bar arrives, pop the bottom of a basin, and the water above it is (min of the two walls - bottom) times the horizontal distance between the walls. Part 2 Q14 holds the prefix/suffix and two-pointer versions, which are not repeated; here say what the stack version computes differently (horizontal layers versus vertical columns) and why it is still O(n). Example: [0,1,0,2,1,0,1,3,2,1,2,1] -> 6; [4,2,0,3,2,5] -> 9; [3,0,2] -> 2; [1,2,3] -> 0.
 **Asked at:** Monotonic-stack pattern guides and practice lists (techinterview.org monotonic-stack pages, Hello Interview monotonic stack page, talentd.in monotonic-stack topic list, a Scribd stack-and-queue list; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial and list content, not verified company reports | Stack and queue question roundups (igotanoffer.com stacks-and-queues list naming bracket balancing and max stack, interviewing.io queue page, educative stack-queue chapter; search snippets only, not opened); prep content, not company reports
 
 **Pattern:** Monotonic (non-increasing) stack of indices. The stack holds the left walls of basins that are still open; a taller bar closes the lowest open basin.
@@ -2115,7 +2115,7 @@ The prompt example is correct (both classes return `[None, None, 2, 2, False, 1,
 **Follow-ups:**
 - *Amortised O(1) possible?* Not for both calls with queue-only operations; alternating push and pop on a big stack keeps paying O(n). The reverse conversion, queue from two stacks, does get amortised O(1) (see Q3).
 - *Which Python container for the queue?* `collections.deque`, so `popleft` is O(1). A list with `pop(0)` would add another O(n) per dequeue (see Q4).
-- *Do it with recursion?* The call stack is a stack already, so a "queue from one stack" can use recursion; not asked here, and depth limits apply.
+- *And a queue from a single stack?* The call stack can serve as the second stack, so recursion works, but each dequeue is O(n) and deep queues hit the recursion limit.
 
 **Common mistakes:**
 - Rotating `len` times instead of `len - 1` (the new item goes back behind the old ones, so nothing changes).
@@ -2423,7 +2423,7 @@ All four examples in the prompt are correct.
 - Why it is minimal: each dropped bracket is provably unmatched in the greedy matching, and no valid string can keep an unmatched bracket without breaking balance, so you need at least that many deletions. The count of dropped indices equals the minimum (my brute force confirms this).
 - Count-only variant, no stack: two counters. `open_` counts unmatched `(` so far; on `)` with `open_ > 0` decrement it, else increment `extra`. Minimum removals = `open_ + extra`. Same logic, you just do not remember which indices.
 
-**A correction to the prompt:** the prompt says the dropped set is unique so the answer is unique. That is not true in general. For `'(a(b(c)d)'` three strings are valid with one deletion: `'a(b(c)d)'`, `'(ab(c)d)'` and `'(a(bc)d)'`. For `'lee(t(c)o)de)'` there are also three. What is unique is the minimum number of deletions, and what is deterministic is the stack algorithm's output (the examples in the prompt are exactly that output). In an interview, say "any valid minimal answer is accepted" and, if the problem needs one specific answer, say which tie rule you use (this one drops the unmatched closers and the leftmost-unmatched openers it finds). The prompt examples themselves are all correct as outputs of this algorithm.
+**The answer is not unique:** for `'(a(b(c)d)'` three strings are valid with one deletion: `'a(b(c)d)'`, `'(ab(c)d)'` and `'(a(bc)d)'`. For `'lee(t(c)o)de)'` there are also three. Only the minimum number of deletions is unique; the stack algorithm's output is deterministic (the prompt examples are exactly that output). In an interview, say "any valid minimal answer is accepted", and if one specific answer is required, state the tie rule (this code drops every unmatched closer and every opener still on the stack at the end).
 
 **Complexity:** Time O(n): one scan, plus one pass to rebuild; set membership is O(1). Space O(n) for the stack and the drop set. Count-only variant: O(n) time, O(1) space.
 
@@ -2545,7 +2545,7 @@ print("random cross-check passed: 500 cases")
 exhaustive check passed: 9841 strings; 2615 of them have more than one valid minimal answer
 random cross-check passed: 500 cases
 ```
-All four examples in the prompt are correct as outputs of the stack algorithm. The output shows that each is one of possibly several valid minimal answers (the prompt's "answer is unique" sentence is wrong, see above). The exhaustive run over every string on the alphabet `a`, `(`, `)` up to length 8 found 2,615 of 9,841 strings with more than one valid minimal answer.
+All four examples in the prompt are correct as outputs of the stack algorithm. The output shows that each is one of possibly several valid minimal answers. The exhaustive run over every string on the alphabet `a`, `(`, `)` up to length 8 found 2,615 of 9,841 strings with more than one valid minimal answer.
 
 **Edge cases:**
 - No parentheses: unchanged. Empty string: empty.
@@ -3547,7 +3547,7 @@ All four examples in the prompt are correct.
 **Optimal:**
 - Explicit stack: `stack = [(x, 1)]`. Pop `(lst, d)`; for each element, an int adds `e * d`; a list pushes `(e, d + 1)`. The order of visiting does not matter for a sum.
 - Observed on Python 3.13: `sys.getrecursionlimit()` is 1000 and the recursive version raised `RecursionError` on the 5000-deep chain (output below).
-- Why raising the limit is risky: it only moves the ceiling. Each frame uses memory, and if the limit is above what the machine can hold, the process can crash outright instead of raising a clean error. The classic danger is a C-stack overflow in recursion that passes through C code (for example recursive `repr`, `copy.deepcopy`, or `json`), which can be a hard crash. I observed that with the limit raised to 10000 the same recursive function returned the right answer on this machine; I did not try to force a crash.
+- Why raising the limit is risky: it only moves the ceiling. Each level uses memory, and recursion that passes through C code (recursive `repr`, `copy.deepcopy`, `json`, C extensions) also uses the C stack. CPython 3.12 added a C-stack guard and 3.14 changed it to measure real stack depth (from search snippets of CPython's stack-protection notes, not run here), so a clean `RecursionError` is the usual outcome on new versions, but older versions, extensions and small thread stacks can still crash the process. I observed that with the limit raised to 10000 the same recursive function returned the right answer on this machine; I did not try to force a crash.
 - A detail I hit while testing: writing the recursion with `sum(... for ...)` costs two frames per level (the function and the generator), so it hits the limit at half the depth. A plain `for` loop costs one.
 - General recipe, recursion to stack: push the initial call's arguments; loop: pop, do the work, push each child call's arguments. For pre-order work that is all. For post-order work (the answer needs the children's results), push a marker entry first, then the children; when the marker pops, all children are already done, so combine their results. Reversing the push order gives left-to-right order if order matters.
 
@@ -3655,7 +3655,7 @@ The three examples in the prompt are correct (the 5000-chain gives 35000).
 - Wide but shallow input: the stack stays small; only a chain makes it deep.
 
 **Follow-ups:**
-- *Why not just raise the limit?* It is a band-aid: memory grows per frame, and deep recursion through C code can crash the process. Use it only for a known bound.
+- *Why not just raise the limit?* It is a band-aid: memory grows per frame, and deep recursion through C code can still crash on older versions or extensions. Use it only for a known bound.
 - *Tail-call elimination?* CPython does not do it, so a tail-recursive function still uses a frame per call.
 - *Post-order, for example max depth?* Push `(node, False)` then children; when `(node, True)` pops, children's results are ready. The same recipe appears in iterative tree traversals (Part 7).
 
@@ -3942,7 +3942,7 @@ All five examples in the prompt are correct.
 
 **Optimal:**
 - `heights[j]` = number of consecutive '1' cells in column `j` ending at the current row. A '0' resets it to 0, else add 1.
-- For each row, run the histogram stack: keep indices with increasing heights. When a bar `h` arrives and the top is taller, pop the top: its height is the rectangle height, its width runs from the new top + 1 to the current index - 1. A sentinel bar of height 0 at the end flushes the stack.
+- For each row, run the histogram stack: keep indices with increasing heights. When a bar `h` arrives and the top is at least as tall, pop the top: its height is the rectangle height, its width runs from the new top + 1 to the current index - 1. A sentinel bar of height 0 at the end flushes the stack.
 - Why the reduction is correct: any all-ones rectangle has a bottom row `r`. In that row, its width-w, height-h shape sits under a histogram of consecutive 1s whose bars over those columns are all at least `h`. So it is a rectangle in the histogram of row `r`. Conversely every histogram rectangle is all ones. Taking the max over all rows covers every bottom row.
 - Invariant (histogram): the stack heights are strictly increasing, and when a bar is popped, everything between its neighbours on the stack is at least as tall, so the rectangle is maximal.
 
@@ -4186,7 +4186,7 @@ All three examples in the prompt are correct.
 - Making both sides strict or both non-strict, which double-counts or loses subarrays with equal minimums.
 - Multiplying `(j - L)` by `(R - L)` instead of `(R - j)`.
 - Forgetting the sentinel pass for elements still on the stack.
-- Taking the modulus of only part of the product (fine in Python, but skipping it at the end is wrong).
+- Forgetting the final modulus. Python ints do not overflow, so reducing once at the end is enough; in a fixed-width language reduce at every step.
 
 ### Q30 ⭐ 🟢 The BFS level-order queue idiom, at concept level. Graph algorithms belong to Part 9, so do not solve a graph problem here; instead show the queue idiom on a hand-built adjacency dict: use `collections.deque`, mark nodes visited when they are enqueued (not when dequeued), and snapshot `len(queue)` at the start of each round to separate levels. Return the nodes grouped by level and the hop distance of each node from the source, and say why a list with `pop(0)` would be wrong for large inputs. Example: graph {'A':['B','C'],'B':['D'],'C':['D','E'],'D':['F'],'E':['F'],'F':[]} from 'A' -> levels [['A'],['B','C'],['D','E'],['F']] and distance of 'F' = 3.
 **Asked at:** Python container docs and explainers (docs.python.org collections mirror saying list pop(0) and insert(0, v) cost O(n) and deque gives O(1) at both ends, Real Python deque article, dev.to deque-versus-list timing post; snippets only, not opened; the queue module docs were NOT found, so queue.Queue claims rest on editor knowledge plus the sandbox run) | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
@@ -4355,11 +4355,11 @@ The example in the prompt is correct (levels as given, distance of F is 3). The 
 - Using `len(queue)` inside the loop condition of the level loop instead of taking the snapshot first, so the level grows while it is being processed.
 - Forgetting to mark the source as seen.
 
-### Q31 ⭐ 🟡 queue.Queue versus collections.deque, and thread-safety. Compare them for a producer-consumer pipeline: `queue.Queue` is built for threads (internal lock, blocking `get` and `put`, optional `maxsize`, `task_done` and `join`), while `deque` has atomic single `append` and `popleft` in CPython (an implementation detail, not a blocking API) and silently drops from the opposite end when `maxlen` is set. State when each is right and why a check-then-act on a deque (`if d: d.popleft()`) is still a race across threads. Also name `asyncio.Queue` as the coroutine version. Example: `q = queue.Queue(maxsize=2)`; put(1), put(2); put_nowait(3) -> raises queue.Full; get() -> 1; `d = deque(maxlen=2)`; append 1, 2, 3 -> deque([2, 3]).
+### Q31 ⭐ 🟡 queue.Queue versus collections.deque, and thread-safety. Compare them for a producer-consumer pipeline: `queue.Queue` is built for threads (internal lock, blocking `get` and `put`, optional `maxsize`, `task_done` and `join`), while `deque` has thread-safe single `append` and `popleft` (but it is not a blocking API) and silently drops from the opposite end when `maxlen` is set. State when each is right and why a check-then-act on a deque (`if d: d.popleft()`) is still a race across threads. Also name `asyncio.Queue` as the coroutine version. Example: `q = queue.Queue(maxsize=2)`; put(1), put(2); put_nowait(3) -> raises queue.Full; get() -> 1; `d = deque(maxlen=2)`; append 1, 2, 3 -> deque([2, 3]).
 **Asked at:** Python container docs and explainers (docs.python.org collections mirror saying list pop(0) and insert(0, v) cost O(n) and deque gives O(1) at both ends, Real Python deque article, dev.to deque-versus-list timing post; snippets only, not opened; the queue module docs were NOT found, so queue.Queue claims rest on editor knowledge plus the sandbox run) | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
 **Pattern:** Choosing the right queue for the job: a thread-safe blocking channel (`queue.Queue`), a fast single-thread buffer (`collections.deque`), or a coroutine channel (`asyncio.Queue`). This is a container-semantics question, not an algorithm.
 
-**Say this first (1 line):** "For threads that must wait for each other I use `queue.Queue`, because it has a lock, blocking `get` and `put`, a size bound and `task_done`/`join`. A `deque` is a fast buffer with atomic single operations in CPython, but `if d: d.popleft()` is still a race, and `maxlen` silently drops the old end."
+**Say this first (1 line):** "For threads that must wait for each other I use `queue.Queue`, because it has a lock, blocking `get` and `put`, a size bound and `task_done`/`join`. A `deque` is a fast buffer with thread-safe single appends and pops, but `if d: d.popleft()` is still a race, and `maxlen` silently drops the old end."
 
 **Brute force:** A plain `list` guarded by your own `threading.Lock` and `Condition`. It works, but you rewrite what `Queue` already ships, and `list.pop(0)` is O(n). That is the thing `Queue` (backed by a `deque` inside) replaces.
 
@@ -4371,7 +4371,7 @@ The example in the prompt is correct (levels as given, distance of F is 3). The 
 | Single thread, BFS, sliding window, undo history | `deque` | O(1) at both ends, no lock cost |
 | Keep only the last k items | `deque(maxlen=k)` | a full append drops the item at the opposite end, silently |
 | Many coroutines in one event loop | `asyncio.Queue` | `await put/get` suspends the coroutine, not the thread; not thread-safe |
-- Facts I rely on: `deque.append` and `deque.popleft` are each atomic in CPython. That is an implementation detail of the GIL build, not a documented blocking API, so I do not design around it.
+- Facts I rely on: the `collections` docs describe deque appends and pops from either end as thread-safe (search snippet, page not opened). That covers one call at a time only: nothing blocks, and a sequence of calls is not atomic.
 - Invariant for check-then-act: a safe sequence is one atomic call. `if d: d.popleft()` is two steps. Another thread can empty the deque between them. Write `try: d.popleft() except IndexError` instead.
 - The code forces that race deterministically with a `Barrier` so the output does not depend on luck.
 
@@ -4542,7 +4542,7 @@ Observed on Python 3.13.17 in this sandbox: the `Full` and `Empty` exceptions, t
 **Follow-ups:**
 - "Why not use `multiprocessing.Queue`?" It crosses process boundaries by pickling items, so use it for processes, not threads.
 - "Which queue gives a priority order?" `queue.PriorityQueue` (a min-heap behind the same blocking API); `LifoQueue` gives stack order.
-- "Is `deque` safe if I only ever use `append` and `popleft` from different threads?" Each call is atomic in CPython, so a single producer and consumer work, but you must handle `IndexError` and you get no blocking. I would still pick `Queue` unless profiling shows lock cost matters.
+- "Is `deque` safe if I only ever use `append` and `popleft` from different threads?" Each call is thread-safe, so a single producer and consumer work, but you must handle `IndexError` and you get no blocking. I would still pick `Queue` unless profiling shows lock cost matters.
 
 **Common mistakes:**
 - Writing `if d: d.popleft()` across threads.
@@ -4849,7 +4849,7 @@ The counts of valid pop orders for n = 0..7 are 1, 1, 2, 5, 14, 42, 132, 429, wh
 - If `popped` held values not in `pushed`, the stack would never empty, so False, but the prompt guarantees same values.
 
 **Follow-ups:**
-- "What if values repeat?" Greedy still works for matching by value, but the proof by "buried values" needs care; with duplicates I would compare by index of first occurrence or just trust the simulation, and test it against the exhaustive search.
+- "What if values repeat?" Greedy popping is no longer safe. With `pushed=[0,1,0,2]` and `popped=[0,2,1,0]` the greedy pops the first 0 at once and answers False, yet push 0, push 1, push 0, pop, push 2, pop, pop, pop produces it. You need a search over (next push index, matched pops, stack), or an O(n^3) interval DP.
 - "Can you do it in O(1) space?" Reuse the front of `pushed` as the stack with a stack-pointer index, so the extra space is O(1) but the input is destroyed.
 - "How many valid pop orders exist?" The n-th Catalan number, as the output shows.
 
@@ -4982,7 +4982,7 @@ Both prompt examples matched. In the random test the generator builds each log f
 **Edge cases:**
 - A function that starts and ends in the same unit (`0:start:0`, `0:end:0`) gets 1 unit.
 - A child that starts at the same unit as its parent: the parent gets 0 for that unit and the child owns it.
-- Idle gaps between top-level calls are not counted (the second test with ids at 0..3 then 7..9 gives 7).
+- Idle gaps between top-level calls are not counted (the assert with calls over units 0..3 and 7..9 gives 7).
 - Recursion: the same id on the stack several times.
 - Logs are in time order, so no sorting is needed.
 
@@ -5520,7 +5520,7 @@ All four prompt examples matched, including the nested one that gives -12. The r
   - Main stack `s` and a parallel stack `m` of running maximums (`m[-1]` is the max of everything below and including the top).
   - `popMax`: remember `mx = m[-1]`, pop from `s` into a buffer until the top equals `mx`, pop that one, then push the buffered values back in original order (which also rebuilds `m`).
 - Design B, heap with lazy deletion (O(log n) amortised):
-  - Give every pushed item an id. The stack holds ids; a max-heap holds `(-value, -id)` so the largest value comes first and, among equals, the newest id (the topmost one) comes first.
+  - Give every pushed item an id. The stack holds ids; a max-heap holds `(-value, -id)` so the largest value comes first and, among equals, the newest id (the topmost one) comes first. (`heapq` is a min-heap, hence the negation; Python 3.14 added `heappush_max` and `heappop_max`, which make it unnecessary there. Not used here: my run is on 3.13.)
   - `pop` and `popMax` do not remove the item from the other structure. They put its id into a `dead` set. Before reading a stack top or a heap top, discard entries whose id is dead.
   - Each id is discarded from each structure at most once, so the total cost is amortised O(log n) per operation (the heap dominates).
 - Invariant for B: the live items are exactly the ids not in `dead`; both structures contain a superset of them, in the correct order.
@@ -5694,7 +5694,7 @@ The example produced the values stated in the prompt (`None` marks the push call
 - The prompt says pop, top and the max calls are never made on an empty stack, so no empty checks are needed.
 
 **Follow-ups:**
-- "Can `popMax` be O(1)?" Not with this interface in general; O(log n) is the usual target. A pure linked list of equal values per distinct maximum is a different structure.
+- "Can `popMax` be O(1)?" Not together with O(1) `push`: pushing n numbers and calling `popMax` n times would sort them in O(n), which a comparison sort cannot do. O(log n) is the usual target.
 - "What about a plain max-only stack (no `popMax`)?" The parallel running-max stack alone gives O(1) for everything, like Min Stack.
 - "Why a tie-break by id in the heap?" Without it the heap could remove an older duplicate and the stack order would be wrong.
 
@@ -5710,7 +5710,7 @@ The example produced the values stated in the prompt (`None` marks the push call
 **Asked at:** Monotonic-stack pattern guides and practice lists (techinterview.org monotonic-stack pages, Hello Interview monotonic stack page, talentd.in monotonic-stack topic list, a Scribd stack-and-queue list; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); tutorial and list content, not verified company reports | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
 **Pattern:** Monotonic stack scanned from the right. The stack holds the people to the right that are still visible candidates for someone further left: the nearest person is on top, and heights increase toward the bottom.
 
-**Say this first (1 line):** "Scan from the right with a stack whose heights grow taller toward the bottom.For person i, every shorter person I pop is one I can see, and the first taller person left on the stack is one more I can see. Then push i. O(n)."
+**Say this first (1 line):** "Scan from the right with a stack whose heights grow taller toward the bottom. For person i, every shorter person I pop is one I can see, and the first taller person left on the stack is one more I can see. Then push i. O(n)."
 
 **Brute force:** For each i, for each j > i, check that every person between is shorter than both: O(n^3) as written (O(n^2) with a running maximum). Too slow for n = 10^5. It is my checker.
 
@@ -5948,6 +5948,6 @@ The three prompt examples gave False, True, True as stated. The exhaustive check
 **Common mistakes:**
 - Scanning from the left and forgetting which role a value plays.
 - Using `<=` instead of `<` when comparing with `third`.
-- Wrapping `third = max(third, popped)` is unnecessary: popped values only ever increase over the scan, because everything left on the stack is at least as large as the element that just popped. Plain assignment is correct.
+- Pushing or popping before testing `x < third`, or over-engineering the update: popped values never decrease over the scan, so plain assignment `third = popped` is enough (no `max` needed).
 - Initialising `third` to 0 and wrongly rejecting negatives.
 
