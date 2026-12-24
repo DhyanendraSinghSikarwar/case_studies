@@ -1,11 +1,11 @@
 # Book 4 — Part 3: Kubernetes basics for ML, Helm and autoscaling
 
 **Topic:** running ML on Kubernetes: pods, Deployments, Services, Ingress, ConfigMaps and Secrets, requests and limits, probes, GPU scheduling and the device plugin, node selectors, taints and tolerations, Jobs and CronJobs for training, HPA, VPA, KEDA and cluster autoscaling, PVCs, namespaces and RBAC, rolling and canary updates, Helm charts, values and templating, debugging CrashLoopBackOff, OOMKilled and Pending, KServe and Kubeflow at concept level
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 15, ⭐⭐ 16, ⭐ 9)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 43 (⭐⭐⭐ 16, ⭐⭐ 20, ⭐ 7)  |  **Date:** 2026-12-24  |  **Status:** Answered; refreshed December 2026
 
 Scope note: Part 2 owns Docker images; Part 5 owns pipeline orchestration (Airflow, Kubeflow Pipelines detail); Part 6 owns serving frameworks (FastAPI, Triton, BentoML); Part 7 owns CI/CD design; Part 8 owns model monitoring; Parts 10 and 11 own AWS, Azure and GCP services; Part 12 owns cost and system design in depth; Book 2 owns LLM serving internals; Book 3 owns SQL; Book 6 owns product and business.
 
-Evidence limits: the free pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND), so every source is a search snippet only (see research_notes/Book4_Part03_sources.md). No page was found that reports exact Kubernetes questions asked by a named company at an India or global ML role; 'Asked at' tags therefore name source types (editorial guides, docs, job postings), not verified company reports. Execution limit: there is no cluster, kubectl or helm in this sandbox. Wave B can really run YAML parsing, the kubernetes-validate Python library (offline schema check, tested with Kubernetes 1.30 and 1.37 schemas) and pure-Python simulations; everything that needs a cluster or helm must be labelled 'not executed'.
+Evidence limits: the free pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND), so every source is a search snippet only (see research_notes/Book4_Part03_sources.md). No page was found that reports exact Kubernetes questions asked by a named company at an India or global ML role; 'Asked at' tags therefore name source types (editorial guides, docs, job postings), not verified company reports. Execution limit: there is no cluster, kubectl or helm in this sandbox. The answers really run YAML parsing, the kubernetes-validate Python library (offline schema check) and pure-Python simulations; everything that needs a cluster or helm is labelled 'not executed'. Version notes: the newest Kubernetes release at the December 2026 refresh is 1.38 (16 December 2026), while the validator's bundled schemas used here end at 1.37; feature stages quoted as 'stable since 1.xx' come from search snippets, so confirm them for your cluster.
 
 ---
 
@@ -17,7 +17,7 @@ Evidence limits: the free pages found could not be opened (WebFetch failed with 
 - **Who does what.** Pod = one or more containers sharing network and storage; it is disposable and has a new IP each time. ReplicaSet = 'keep exactly 3 pods with these labels'. Deployment = owns ReplicaSets, one per version, and moves between them on a rollout or rollback. Ownership chain: Deployment owns ReplicaSet owns Pods (visible in `ownerReferences`).
 - **Why not a bare Pod.** A bare pod has no controller. If it crashes past restart policy, or its node dies, nobody recreates it. A Deployment pod gets replaced, and you get rolling updates and rollback for free.
 - **Delete one pod.** The ReplicaSet sees 2 of 3, creates a new pod with a new name and a new IP. The Service drops the dead pod from its endpoints and adds the new one when it is Ready, so clients keep using the same address.
-- **Service = label selector, not a list of pods.** `selector: app=ml-api` picks every Ready pod with that label. ClusterIP: virtual IP reachable inside the cluster only (default). NodePort: opens the same port on every node. LoadBalancer: asks the cloud for an external load balancer (check your cloud's docs for cost and behaviour).
+- **Service = label selector, not a list of pods.** `selector: app=ml-api` picks every Ready pod with that label. The matching addresses are kept in EndpointSlice objects (the older Endpoints API is deprecated since 1.33). ClusterIP: virtual IP reachable inside the cluster only (default). NodePort: opens the same port on every node. LoadBalancer: asks the cloud for an external load balancer (check your cloud's docs for cost and behaviour).
 - **Failure modes.** Selector typo or a label missing on the pod template: the Service has zero endpoints, requests hang or are refused, and YAML validation still passes. `targetPort` pointing at the wrong port: same symptom. Readiness probe missing: traffic reaches pods that are still loading the model. Changing a Deployment's `spec.selector` after creation is rejected (immutable).
 
 **Example:** Deployment asks for 3 replicas, labels `app=ml-api`. Pods: a, b, c. You delete b.
@@ -145,7 +145,8 @@ python3 -I owner_sim.py
 
 # NOT EXECUTED here (no cluster, no kubectl):
 # kubectl apply -f ml-api.yaml
-# kubectl get deploy,rs,pods,svc,endpoints -l app=ml-api
+# kubectl get deploy,rs,pods,svc -l app=ml-api
+# kubectl get endpointslices -l kubernetes.io/service-name=ml-api
 # kubectl delete pod <one-pod-name>   # then watch the ReplicaSet make a new one
 ```
 
@@ -167,7 +168,7 @@ after kill : ['ml-api-7d9f-01', 'ml-api-7d9f-03'] (2 pods, 1 missing)
 reconciled : ['ml-api-7d9f-01', 'ml-api-7d9f-03', 'ml-api-7d9f-04'] (new name, same count)
 bare pod after delete: [] (nobody recreates it)
 ```
-Not executed here: `kubectl apply`, `kubectl get pods`, `kubectl delete pod`, and `kubectl get endpoints` (no cluster, no kubectl in this sandbox). What did run: schema validation of the manifest (kubernetes-validate 1.37.0, `--strict`, which rejects unknown fields; it checks schema only, not whether the image exists or the Service finds pods), my own label/port cross-check, and the toy ReplicaSet loop (a model of the idea, not the real controller).
+Not executed here: `kubectl apply`, `kubectl get pods`, `kubectl delete pod`, and `kubectl get endpointslices` (no cluster, no kubectl in this sandbox). What did run: schema validation of the manifest (kubernetes-validate 1.37.0, `--strict`, which rejects unknown fields; it checks schema only, not whether the image exists or the Service finds pods), my own label/port cross-check, and the toy ReplicaSet loop (a model of the idea, not the real controller).
 
 **Follow-ups:**
 - **What does `kubectl delete deployment` do to the pods?** It deletes the Deployment; the garbage collector removes its ReplicaSets and pods through the owner references. The Service stays, with no endpoints.
@@ -192,6 +193,7 @@ Not executed here: `kubectl apply`, `kubectl get pods`, `kubectl delete pod`, an
 - **QoS classes.** Guaranteed: every container has cpu and memory, requests equal to limits. BestEffort: nothing set at all. Burstable: everything else (for example memory limit only, or request below limit). Under node memory pressure the kubelet evicts BestEffort first, then Burstable pods using more than they requested, and Guaranteed last (the exact ranking also looks at usage over request and priority; check current docs).
 - **Requests too high:** pods sit Pending, nodes look 'full' while real usage is low, money wasted. **Too low:** many pods packed on one node, noisy neighbours, CPU starvation, evictions when the node runs short.
 - **Failure modes for ML.** Memory limit set to the model size only: load spikes, copies and request buffers push you over, OOMKilled. Tiny CPU limit on a model server: every request is slow because of throttling, yet CPU graphs look 'fine'. Many teams set a memory limit equal to the request and avoid a tight CPU limit; that is a policy choice, so state your reason.
+- **Resizing.** Changing CPU or memory used to mean a new pod. In-place pod resize is stable since 1.35, so a running container can often be resized without a restart (memory changes can still need one, depending on the container's resize policy; see Q18).
 
 **Example:** Model file is 2 GB in memory. Pick memory request = limit = 3Gi (2 GB weights + about 1 GB for runtime, tensors, request buffers). CPU request 1, limit 2.
 - Requests and limits differ for CPU, so QoS is **Burstable**, even though memory is equal.
@@ -267,7 +269,6 @@ def qty(s):
     return float(m.group(1)) * UNITS[m.group(2)]
 
 def qos(pod_spec):
-    ctrs = pod_spec["containers"] + pod_spec.get("initContainers", [])
     any_set, all_guaranteed = False, True
     for c in pod_spec["containers"]:
         r = c.get("resources", {})
@@ -357,8 +358,8 @@ Not executed: applying the manifests, `kubectl describe pod` (which prints the Q
 
 **Then explain:**
 - **Order.** 1) `kubectl get pod` (restarts, status). 2) `kubectl describe pod` (Last State: Terminated, Reason, Exit Code; Events at the bottom: probe failures, pull errors, OOM). 3) `kubectl logs <pod>` for the current attempt, then `kubectl logs <pod> --previous` for the one that just died, since the current container may have no output yet. 4) Only then guess: reproduce the image locally with `docker run`.
-- **Backoff.** Kubelet restarts a failing container with delays that double from about 10 s to a cap of about 5 minutes (check current docs); it resets after the container runs cleanly for a while. So a pod that crashes in a second shows long gaps between attempts, and 'Running' for a moment can be a lie.
-- **Exit codes.** 1 = app error (read the log). 127/126 = command not found / not executable (entrypoint). 137 = SIGKILL (OOMKilled, or killed by liveness/eviction). 143 = SIGTERM. 0 on a Deployment pod still loops, because Deployments expect the container to keep running.
+- **Backoff.** Kubelet restarts a failing container with delays that double from about 10 s to a cap of about 5 minutes (check current docs); it resets after the container runs cleanly for a while. Newer releases let a node lower that cap (kubelet `crashLoopBackOff.maxContainerRestartPeriod`, beta since 1.35; check your cluster). So a pod that crashes in a second shows long gaps between attempts, and 'Running' for a moment can be a lie.
+- **Exit codes.** 1 = app error (read the log). 127/126 = command not found / not executable (entrypoint). 137 = SIGKILL (OOMKilled, or a liveness restart where the app did not stop on SIGTERM in time; a liveness restart can also show 143 or 0). 143 = SIGTERM. 0 on a Deployment pod still loops, because Deployments expect the container to keep running.
 - **Usual ML causes.** Model file missing (wrong mount path, init download failed). Wrong command or args. Import error (dependency missing in image). Bad env var or missing Secret/ConfigMap (that shows as `CreateContainerConfigError`, not a crash). Liveness probe killing a container that is still loading weights. OOM while loading the model.
 - **Failure modes of the debugging itself.** Reading only current logs (empty because it just restarted). Deleting the pod, which wipes the evidence of Last State. Assuming 137 always means OOM: check the Reason line.
 
@@ -570,7 +571,7 @@ Not executed: `kubectl describe pod`, `kubectl top pod` and a real OOM. What ran
 
 **Follow-ups:**
 - **Does a memory request protect me from OOM?** No. Only the limit triggers the container OOM kill. The request affects scheduling and eviction order.
-- **Pod OOMs only at start?** Peak during model load (read file plus build tensors). Size for the load peak, or load in a streaming way, or use a bigger limit only during startup via an init step.
+- **Pod OOMs only at start?** Peak during model load (read file plus build tensors). Size for the load peak, or load in a streaming way, or convert or shard the weights in an init container (it has its own limit), or raise the limit and resize down after startup with in-place resize where your cluster supports it.
 - **How do I stop dataloader shared-memory crashes?** Mount an `emptyDir` with `medium: Memory` at `/dev/shm` and count its size in the limit (check your runtime's behaviour).
 
 **Common mistakes:**
@@ -587,9 +588,9 @@ Not executed: `kubectl describe pod`, `kubectl top pod` and a real OOM. What ran
 
 **Then explain:**
 - **Order I check.** 1) Event text (`kubectl describe pod`, Events). 2) Resources: Insufficient cpu, memory or `nvidia.com/gpu`. 3) Taints without tolerations. 4) nodeSelector or affinity that matches no node. 5) PVC unbound (StorageClass, zone). 6) Pod-count cap ('Too many pods'). 7) Quota: if a ResourceQuota blocks you, the **pod is never created**: look at the ReplicaSet events (`FailedCreate ... exceeded quota`), not at a Pending pod.
-- **Reading the message.** `0/5 nodes are available: 3 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint ...`. The 0/5 says no node passed. The numbers after it sum to the node count: each node is listed once under the first filter it failed. Wording varies by Kubernetes version, so read, do not pattern-match blindly.
+- **Reading the message.** `0/5 nodes are available: 3 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint ...`. The 0/5 says no node passed. Each number counts nodes rejected for that reason. A node that is short of both CPU and memory is counted under both, so the numbers can add up to more than the node count. Wording varies by Kubernetes version, so read, do not pattern-match blindly.
 - **Eligibility, not capacity.** Often the cluster has room but your pod is not allowed on those nodes (taints, selector, zone of the PVC). Adding nodes does not fix that.
-- **Image problems are not Pending.** A pod that was scheduled and cannot pull its image shows `ErrImagePull` / `ImagePullBackOff` (status Pending phase but the node is chosen). Check events for 'Successfully assigned' to separate the two.
+- **Image problems are not a scheduling problem.** A pod that was scheduled and cannot pull its image shows `ErrImagePull` / `ImagePullBackOff` in the STATUS column (the pod phase is still Pending, but a node is already chosen). Check events for 'Successfully assigned' to separate the two.
 - **Failure modes.** Cluster autoscaler adds nothing because the pod can never fit any node shape (request bigger than the largest node, or GPU label wrong). A GPU pod Pending forever because the GPU nodes are tainted and the pod has no toleration.
 
 **Example:** Message: `0/5 nodes are available: 3 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint {nvidia.com/gpu: present}.`
@@ -846,7 +847,7 @@ python3 -I probes.py
 
 # NOT EXECUTED here (no cluster, no kubectl):
 # kubectl apply -f model-server.yaml
-# kubectl get endpoints model-server -w
+# kubectl get endpointslices -l kubernetes.io/service-name=model-server -w
 ```
 
 **Output (my run):**
@@ -890,7 +891,7 @@ Not executed: kubelet probe behaviour, restarts and endpoint removal (no cluster
 
 **Example:** ConfigMap `THRESHOLD: "0.62"`. The Deployment reads it with `envFrom`.
 - Edit it to "0.70": running pods still use 0.62 (env is fixed at start).
-- The hash of the config data changes (00131ed2432d8c33 becomes 8be2d7a7357668d7 in the output), the annotation changes with it, so the pod template changes and a rollout starts. Same data in a different key order gives the same hash because the script sorts keys.
+- The hash of the config data changes (70d1b4c6019984de becomes accb30fb49f098b6 in the output), the annotation changes with it, so the pod template changes and a rollout starts. Same data in a different key order gives the same hash because the script sorts keys.
 - The dummy token `bm90LWEtcmVhbC10b2tlbg==` decodes to `not-a-real-token`: one line of Python, no key needed.
 
 **Code:**
@@ -901,7 +902,7 @@ kind: ConfigMap
 metadata:
   name: scorer-config
 data:
-  MODEL_URI: "models:/churn/Production"
+  MODEL_URI: "models:/churn@champion"   # MLflow alias; registry stages are deprecated
   LOG_LEVEL: "info"
   THRESHOLD: "0.62"
 ---
@@ -996,10 +997,10 @@ INFO config.yaml passed for resource deployment/scorer against version 1.37
 
 $ python3 -I secret_demo.py config.yaml
 REGISTRY_TOKEN: stored as 'bm90LWEtcmVhbC10b2tlbg==' -> decoded 'not-a-real-token'   (anyone with get-secret RBAC can do this)
-config hash before: 00131ed2432d8c33
-config hash after : 8be2d7a7357668d7 -> template changes, Deployment rolls
+config hash before: 70d1b4c6019984de
+config hash after : accb30fb49f098b6 -> template changes, Deployment rolls
 same data, other key order: True
-annotation now: {'checksum/config': '8be2d7a7357668d7'}
+annotation now: {'checksum/config': 'accb30fb49f098b6'}
 
 $ kubernetes-validate --strict config.rendered.yaml
 INFO config.rendered.yaml passed for resource configmap/scorer-config against version 1.37
@@ -1029,8 +1030,9 @@ Not executed: applying, `kubectl rollout restart`, kubelet file refresh, etcd en
 **Then explain:**
 - **Device plugin.** A DaemonSet (often installed by the NVIDIA GPU Operator) runs on GPU nodes and tells the kubelet how many `nvidia.com/gpu` the node has. The scheduler then treats that like any other countable resource. Versions and install methods change: check current NVIDIA docs.
 - **Limits, whole numbers.** Extended resources cannot be overcommitted: you write them under `limits` (a request, if set, must equal the limit; if only limit is set, request defaults to it). Only integers: `0.5` is invalid. Sharing one GPU needs time-slicing (no memory or fault isolation between pods) or MIG (hardware partitions with their own resource names such as `nvidia.com/mig-1g.10gb`), both configured by the platform.
-- **Taints keep the pool clean.** A taint such as `nvidia.com/gpu=present:NoSchedule` stops web pods and cron jobs from occupying expensive nodes. Many managed Kubernetes offerings add this taint to GPU pools by themselves (check yours).
+- **Taints keep the pool clean.** A taint such as `nvidia.com/gpu=present:NoSchedule` stops web pods and cron jobs from occupying expensive nodes. Some managed Kubernetes offerings add this taint to GPU pools by themselves (check yours).
 - **Steering.** Toleration says 'I am allowed there'. It does not attract the pod. A nodeSelector or node affinity says 'I want nodes with this label'. For GPU pods you want both, plus the GPU resource request, which itself already limits placement to nodes that advertise GPUs.
+- **The newer route: DRA.** Dynamic Resource Allocation (core API stable since 1.34) lets a pod claim a device by its attributes instead of only counting `nvidia.com/gpu` (Q43). The device plugin is still very common, so know both.
 - **Failure modes.** Toleration key typo: pod Pending with 'untolerated taint'. Label missing: Pending with 'didn't match node selector'. GPU requested but driver or plugin pod not running: node shows 0 GPUs, Pending 'Insufficient nvidia.com/gpu'. A tolerating CPU-only pod can still land on a GPU node, because a toleration does not require a GPU.
 
 **Example:** Node `gpu-node-1` has taint `nvidia.com/gpu=present:NoSchedule` and label `pool=gpu`.
@@ -1135,7 +1137,6 @@ python3 -I tolerates.py gpu-serving.yaml
 # kubectl label nodes gpu-node-1 pool=gpu
 # kubectl apply -f gpu-serving.yaml
 # kubectl describe node gpu-node-1 | grep -A8 Allocatable
-# Node taint and label commands (not executed): `kubectl taint nodes gpu-node-1 nvidia.com/gpu=present:NoSchedule` and `kubectl label nodes gpu-node-1 pool=gpu`.
 ```
 
 **Output (my run):**
@@ -1175,7 +1176,7 @@ Not executed: tainting nodes, the device plugin, any GPU scheduling (no GPU and 
 - **Formula.** `desired = ceil(current x currentMetric / targetMetric)`. If the ratio is within a tolerance of 1.0 (default 10 percent; check your version) nothing changes. Result is clamped to `minReplicas`..`maxReplicas`. The controller syncs about every 15 s by default (cluster setting).
 - **Requests must exist.** CPU Utilization is usage divided by the container's **request**. No request, no percentage: the HPA reports unknown and does nothing. Pods with several containers: every container needs a request. Also needs metrics-server (or another metrics API provider); without it you see `<unknown>` targets.
 - **Behaviour block.** `scaleUp` can be quick (no wait, double each minute in the example). `scaleDown` uses a stabilisation window: it picks the highest recommendation over the window (300 s here), so a short dip does not kill pods you will need again. `policies` cap how many pods or what percent can change per period.
-- **Why CPU is a poor signal for model servers.** A GPU-bound model can be saturated at low CPU. A queue-bound or batching server has latency growing while CPU is flat. Cold starts are slow, so reacting late hurts. Better signals: requests in flight, queue length, GPU utilisation, or latency, via custom/external metrics or KEDA (see the autoscaling Qs in this part).
+- **Why CPU is a poor signal for model servers.** A GPU-bound model can be saturated at low CPU. A queue-bound or batching server has latency growing while CPU is flat. Cold starts are slow, so reacting late hurts. Better signals: requests in flight, queue length, GPU utilisation, or latency, via custom/external metrics or KEDA (Q18, Q19).
 - **Failure modes.** Request set too low: utilisation reads 300 percent and HPA hits max. Not-ready pods and fresh pods are treated specially (pods without metrics are treated conservatively, which damps the change; check the HPA docs for details). HPA and a manually set `replicas` in the Deployment fight each other on every apply. Max replicas larger than quota or GPU capacity: new pods Pending.
 
 **Example:** By hand: 4 pods at 90 percent, target 60 percent. Ratio 1.5, 4 x 1.5 = 6, so desired 6 (inside min 2..max 10).
@@ -1321,7 +1322,7 @@ Not executed: the real HPA, metrics-server, and applying the manifest (no cluste
 
 **Follow-ups:**
 - **HPA vs VPA vs cluster autoscaler?** HPA changes replica count. VPA changes requests and limits (often needs pod restarts; do not run it on the same CPU/memory metric as HPA). Cluster autoscaler adds or removes nodes for Pending pods.
-- **Can HPA scale to zero?** Not in the standard setup (minReplicas must be 1 or more unless a feature gate is on; check your version). KEDA is the usual route.
+- **Can HPA scale to zero?** Since 1.37 the `HPAScaleToZero` feature is beta and on by default: `minReplicas: 0` works with an object or external metric (a queue length, for example), not with CPU or memory, because zero pods have no usage. On older clusters it needs a feature gate, so KEDA is still the usual route (Q19).
 - **Multiple metrics?** HPA computes a desired count per metric and takes the largest.
 
 **Common mistakes:**
@@ -1342,7 +1343,7 @@ Not executed: the real HPA, metrics-server, and applying the manifest (no cluste
 - **Readiness gates the rollout.** The controller creates new pods, waits for Ready, then removes old ones. If new pods never become Ready, the rollout stalls with old pods still serving (after `progressDeadlineSeconds` it is marked failed but nothing is rolled back by itself).
 - **Commands (not executed here).** `kubectl rollout status deploy/x`, `kubectl rollout history deploy/x`, `kubectl rollout undo deploy/x [--to-revision=N]`. Undo makes the Deployment use the previous ReplicaSet's template again.
 - **The real danger.** A model that loads, answers 200, and returns bad predictions passes readiness and the rollout completes. Readiness proves liveness of serving, not quality. You catch it with a canary plus metrics (error rate, latency, prediction distribution, business proxy; see Part 8) and an easy rollback.
-- **Canary options.** Plain Kubernetes: two Deployments behind one Service whose selector matches both; traffic split follows replica ratio (roughly, since connection reuse skews it, and you cannot do 1 percent without 100 pods). Ingress or service mesh: weighted routing, exact percentages (check your controller's docs). KServe: `canaryTrafficPercent` on the predictor (check current KServe docs for the schema); also header routing in meshes.
+- **Canary options.** Plain Kubernetes: two Deployments behind one Service whose selector matches both; traffic split follows replica ratio (roughly, since connection reuse skews it, and you cannot do 1 percent without 100 pods). Ingress or service mesh: weighted routing, exact percentages (check your controller's docs). Gateway API: `weight` on the `backendRefs` of an HTTPRoute (Q42). Tools such as Argo Rollouts or Flagger automate the steps and the rollback. KServe: `canaryTrafficPercent` on the predictor, a feature of the Knative mode (check current KServe docs); also header routing in meshes.
 - **Failure modes.** `maxUnavailable: 0` with no spare quota: surge pods Pending, rollout stuck. GPU models: surge needs a free GPU per extra pod; with no spare GPU set `maxSurge: 0, maxUnavailable: 1` and accept reduced capacity. Large models: every new pod loads weights, so a big surge makes a slow, expensive rollout.
 
 **Example:** Rolling, 4 replicas, maxSurge 1, maxUnavailable 0: at most 5 pods, at least 4 ready. Steps: 1 new created, once ready 1 old removed, repeat: the output shows old 4,3,3,2,2,1,1,0 and new 1,1,2,2,3,3,4,4.
@@ -1549,9 +1550,9 @@ Not executed: the rollout, rollout status/history/undo, the canary and KServe (n
 
 **Then explain:**
 - **Chart layout.** `Chart.yaml` (name, chart version, appVersion), `values.yaml` (defaults), `templates/` (YAML with Go-template holes), `_helpers.tpl` (named snippets such as a shared name). `charts/` holds sub-charts.
-- **The commands.** `helm lint` checks the chart. `helm template` renders YAML on your laptop, no cluster. `helm install` renders and creates a release. `helm upgrade` renders again and applies a new revision. `helm rollback N` makes a NEW revision with the content of revision N. Add `--atomic` or `--wait` so a failed upgrade is not left half done (check `helm upgrade --help`).
+- **The commands.** `helm lint` checks the chart. `helm template` renders YAML on your laptop, no cluster. `helm install` renders and creates a release. `helm upgrade` renders again and applies a new revision. `helm rollback N` makes a NEW revision with the content of revision N. Add `--wait` plus roll-back-on-failure so a failed upgrade is not left half done: `--atomic` in Helm 3, renamed `--rollback-on-failure` in Helm 4 (check `helm upgrade --help`).
 - **Values order, lowest to highest.** Chart `values.yaml`, then each `-f file` in the order given, then `--set`. Maps merge key by key. Scalars and lists are replaced whole. `--set` turns `true`, `null` and plain integers into non-strings, so a tag like `20260101` becomes a number (quote it in the template, or use `--set-string`).
-- **Where state lives.** Helm 3 has no Tiller (the in-cluster server of Helm 2). The client talks to the API server with your kubeconfig, and each revision is saved as a Secret named like `sh.helm.release.v1.<release>.v<N>` in the release namespace (default storage driver). So RBAC on that namespace is what protects releases. Helm 4 exists; the basics here carry over, but check its release notes.
+- **Where state lives.** Helm 3 and 4 have no Tiller (the in-cluster server of Helm 2). The client talks to the API server with your kubeconfig, and each revision is saved as a Secret named like `sh.helm.release.v1.<release>.v<N>` in the release namespace (default storage driver). So RBAC on that namespace is what protects releases. Helm 4 (released November 2025) is the current major version; Helm 3 gets security fixes only, ending in early 2027 (check the Helm blog). The chart basics here carry over, but Helm 4 renames some flags and changes how it applies manifests (server-side apply for new releases; check its notes).
 - **ML-platform failure modes.** Values drift (someone `kubectl edit`s a live Deployment and the next upgrade overwrites it). `--reuse-values` on upgrade hides new chart defaults. A bad model that still passes readiness is NOT undone by `rollback` unless the image tag was in the chart values. A rollback does not touch a database or PVC contents. Huge rendered manifests can hit the size limit of a stored release; keep big files out of templates.
 
 **Example:** Hand-check the merge. Defaults: `replicaCount: 2`, memory limit `2Gi`, tag `1.4.1`, gpu off. `prod.yaml` sets replicas 3, gpu on, memory limit `8Gi`. Command adds `--set image.tag=1.4.2 --set replicaCount=5`. Result: replicas **5** (`--set` wins), memory limit **8Gi** (file beats default), memory request still `1Gi` (a map merges, untouched keys survive), tag **1.4.2**, and the rendered Deployment gains `nvidia.com/gpu: 1` plus a GPU toleration. With default values there are 0 lines mentioning nvidia.
@@ -1679,8 +1680,6 @@ Render supports ONLY what the chart uses: {{ .Values.a.b }}, {{ .Release.Name }}
 Usage: helm_mimic.py values | helm_mimic.py CHART [-f file] [--set a.b=c] [--release name]"""
 import re, sys, glob, os, copy
 import yaml
-
-import copy
 
 def deep_merge(base, over):
     out = copy.deepcopy(base)
@@ -1904,10 +1903,10 @@ bash -n: helm_commands.sh syntax OK
 **Say this first (1 line):** A Job runs a pod to completion with retries and a deadline; a CronJob is a Job factory on a cron schedule, and for training you set the retry, deadline, cleanup and concurrency fields on purpose.
 
 **Then explain:**
-- **Job fields.** `completions` (how many successful pods), `parallelism` (how many at once), `backoffLimit` (retries before the Job is Failed; I recall the default is 6, check docs), `activeDeadlineSeconds` (hard time cap for the whole Job, wins over retries), `ttlSecondsAfterFinished` (auto-delete the finished Job and its pods), `restartPolicy` must be `OnFailure` or `Never`, never `Always`.
+- **Job fields.** `completions` (how many successful pods), `parallelism` (how many at once), `backoffLimit` (retries before the Job is Failed; the default is 6), `activeDeadlineSeconds` (hard time cap for the whole Job, wins over retries), `ttlSecondsAfterFinished` (auto-delete the finished Job and its pods), `restartPolicy` must be `OnFailure` or `Never`, never `Always`.
 - **On failure.** `Never`: the failed pod stays for `kubectl logs` and the Job creates a NEW pod. `OnFailure`: the container restarts inside the same pod. Both count towards `backoffLimit`, with growing delays between retries. A crashing GPU job with no deadline can burn GPU time for a long while.
-- **On node loss.** The pod is gone or stuck; the Job controller creates a replacement pod, which starts from zero unless your code resumes from a checkpoint on a PVC or object storage. Newer clusters have a pod failure policy to treat node disruption differently from app errors (check your version).
-- **CronJob fields.** `schedule` (5-field cron), `timeZone` (IANA name; without it the controller's zone is used; supported in current releases, check yours), `concurrencyPolicy` (`Allow` overlaps, `Forbid` skips if the last run is still going, `Replace` kills the old one), `startingDeadlineSeconds` (how late a run may start before it is counted as missed), `successfulJobsHistoryLimit` and `failedJobsHistoryLimit`, `suspend`.
+- **On node loss.** The pod is gone or stuck; the Job controller creates a replacement pod, which starts from zero unless your code resumes from a checkpoint on a PVC or object storage. `podFailurePolicy` (stable since 1.31) lets you treat node disruption differently from app errors, for example not counting a preemption against `backoffLimit`.
+- **CronJob fields.** `schedule` (5-field cron), `timeZone` (IANA name; without it the controller's zone is used; stable since 1.27), `concurrencyPolicy` (`Allow` overlaps, `Forbid` skips if the last run is still going, `Replace` kills the old one), `startingDeadlineSeconds` (how late a run may start before it is counted as missed), `successfulJobsHistoryLimit` and `failedJobsHistoryLimit`, `suspend`.
 - **Failure modes.** Overlapping nightly runs fighting for one GPU and one PVC. Missed runs after controller downtime (with many missed runs the CronJob can stop scheduling; `startingDeadlineSeconds` limits the counting window). Cron in UTC while the team thinks in IST. A finished Job never cleaned up, so hundreds of old pods pile up. `schedule` with both day-of-month and day-of-week set means OR, not AND.
 
 **Example:** `schedule: "30 1 * * *"` with `timeZone: Asia/Kolkata` runs at 01:30 IST every day. IST is UTC+5:30, so that is 20:00 UTC the day before. Hand-check: 01:30 minus 5:30 = 20:00 previous day, and the script prints exactly that. Trace one night with `Forbid`: if last night's run is still going at 01:30, tonight's is skipped, not queued. With `backoffLimit: 1` the pod may run twice at most before the Job is Failed.
@@ -2088,7 +2087,7 @@ INFO bad-cron.yaml passed for resource cronjob/sloppy-retrain against version 1.
 
 **Follow-ups:**
 - **Job or Deployment for training?** Job: it ends, retries and reports success. A Deployment would restart a finished process forever.
-- **How do you run 8 workers of one training task?** Indexed Job or a training operator (Kubeflow, see later parts); for tightly coupled GPU jobs you also need gang scheduling so half the workers do not sit holding GPUs.
+- **How do you run 8 workers of one training task?** Indexed Job or a training operator (Kubeflow, Q30); for tightly coupled GPU jobs you also need gang scheduling so half the workers do not sit holding GPUs.
 - **Why `Replace` rarely?** It kills a run that may be nearly done. `Forbid` is the safer default for training.
 
 **Common mistakes:**
@@ -2104,10 +2103,10 @@ INFO bad-cron.yaml passed for resource cronjob/sloppy-retrain against version 1.
 
 **Then explain:**
 - **The pieces.** PV = the real storage object. PVC = the request ('50Gi, this access mode, this class'). StorageClass = the recipe for dynamic provisioning: a PVC with a class makes the provisioner create a PV and bind it. The pod only names the PVC.
-- **Access modes.** `ReadWriteOnce` (RWO): mountable read-write by ONE NODE at a time (several pods on that node can share it). `ReadOnlyMany` (ROX): many nodes read. `ReadWriteMany` (RWX): many nodes read and write. Cloud block disks are usually RWO only; RWX and ROX need a shared file backend. Which one your cluster supports is a storage-driver question, check current docs. There is also a ReadWriteOncePod mode in newer versions.
+- **Access modes.** `ReadWriteOnce` (RWO): mountable read-write by ONE NODE at a time (several pods on that node can share it). `ReadOnlyMany` (ROX): many nodes read. `ReadWriteMany` (RWX): many nodes read and write. Cloud block disks are usually RWO only; RWX and ROX need a shared file backend. Which one your cluster supports is a storage-driver question, check current docs. There is also a `ReadWriteOncePod` mode (stable since 1.29) that limits a volume to a single pod.
 - **Lifetime.** Pod dies, PVC and data stay. Delete the PVC and the PV's `reclaimPolicy` decides: `Delete` removes the disk, `Retain` keeps it for manual cleanup. `emptyDir` dies with the pod. Zonal disks also pin the pod to one zone; `WaitForFirstConsumer` creates the disk where the pod lands.
 - **A Pending PVC blocks the pod.** Typical causes: no such StorageClass, no default class, no provisioner or driver, quota exhausted, no PV matches the size or mode, or (normal!) `WaitForFirstConsumer` waiting for a pod. The pod event says 'unbound immediate PersistentVolumeClaims' or similar.
-- **For many serving replicas, three options.** (1) One ROX/RWX volume holding the model: one copy, but needs shared storage and a populate step. (2) Init container downloads from object storage into `emptyDir`: simple and stateless, but every pod downloads and node disk is used N times. (3) Bake the model into the image: fastest start, big images. Pick by model size and how often it changes.
+- **For many serving replicas, three options.** (1) One ROX/RWX volume holding the model: one copy, but needs shared storage and a populate step. (2) Init container downloads from object storage into `emptyDir`: simple and stateless, but every pod downloads and node disk is used N times. (3) Bake the model into the image: fastest start, big images. (4) Package the model as an OCI artifact and mount it as an `image` volume (stable since 1.36): versioned in the registry, cached on the node, read-only (check your runtime supports it). Pick by model size and how often it changes.
 
 **Example:** Made-up numbers: a 20 GiB model, 4 replicas on 4 nodes. Option 2 (emptyDir): 4 downloads and 80 GiB of node disk in total, and every restart downloads again. Option 1 (one ROX volume): 1 copy, 20 GiB, no download on restart, but needs a backend that supports ROX. If instead you give all 4 replicas one RWO claim, pods on other nodes cannot mount it and stay `ContainerCreating` or Pending. The checker below flags exactly that.
 
@@ -2269,7 +2268,7 @@ $ python3 -I check_storage.py bad-storage.yaml
 - **Routing.** Host and path rules. `pathType: Prefix` matches `/docs` and `/docs/x`; `Exact` matches one path. The controller does not rewrite paths unless asked (annotation, controller-specific), so the app must really serve `/v1/predict`.
 - **TLS.** `tls.secretName` points to a Secret of type `kubernetes.io/tls`. The controller terminates TLS and talks plain HTTP to the pod by default. Certificates are often issued by an add-on such as cert-manager.
 - **Big inference payloads.** Proxies have a default body-size cap and read timeout, and they are small defaults for images, audio or long model calls. Annotation names are controller-specific (the ones in my file are for the community NGINX controller; check its current docs). For streaming or very long calls, also check the cloud load balancer's idle timeout.
-- **Direction.** Gateway API (Gateway, HTTPRoute) is the newer, more expressive model and is where new features go. I also recall the community ingress-nginx project announcing its retirement; check its current status before choosing a controller.
+- **Direction.** Gateway API (Gateway, HTTPRoute) is the newer, more expressive model and is where new features go; the Ingress API still works but is frozen. The community `ingress-nginx` controller was retired: its maintenance ended in March 2026, with no further releases or security fixes. Do not pick it for new work, and plan a migration if you run it (Q42). (F5's NGINX Ingress Controller is a different project.)
 - **Failure modes.** No controller installed (ADDRESS stays empty). Wrong `ingressClassName`. Backend Service name or port typo gives 404/503 from the proxy. Readiness failing, so the Service has no endpoints. Path prefix mismatch.
 
 **Example:** Request `https://ml.example.com/v1/predict` -> controller matches host `ml.example.com`, longest prefix `/v1/predict` -> Service `model-svc` port 80 -> `targetPort` 8080 on a ready pod. Request `/docs/swagger` -> prefix `/docs` -> `docs-svc` port named `http`. Hand-check in the broken file below: the Ingress names `model-svc` but the Service was renamed `model-service`, so the proxy would have no backend, and the second rule asks for port 8000 while the Service exposes 80.
@@ -2300,7 +2299,7 @@ kind: Ingress
 metadata:
   name: ml-api
   annotations:
-    # Controller-specific. These names are for the community NGINX ingress controller; check its current docs.
+    # Controller-specific. These names are for community ingress-nginx, retired in 2026 (Q42): other controllers use other names.
     nginx.ingress.kubernetes.io/proxy-body-size: "50m"      # big feature payloads or small images
     nginx.ingress.kubernetes.io/proxy-read-timeout: "120"   # seconds to wait for a slow model
 spec:
@@ -2406,9 +2405,9 @@ problems: 3
 **Then explain:**
 - **Step 1: the event.** `kubectl describe pod` shows the scheduler's reason per node group ('Insufficient nvidia.com/gpu', 'untolerated taint', 'didn't match node selector'). Wording changes by version. Start there, not with dashboards.
 - **Idle but held.** A GPU is 'busy' to the scheduler the moment a pod requests it, even if `nvidia-smi` shows 0 percent (a forgotten notebook). Dashboards that read utilisation show 'idle'; the scheduler counts requests.
-- **Name mismatch.** Time-sliced GPUs still use `nvidia.com/gpu` (more of them); MIG slices use their own names (for example `nvidia.com/mig-1g.10gb`, names depend on mode and GPU, check the GPU Operator docs). A pod asking for `nvidia.com/gpu` never lands on a node that only advertises MIG names.
+- **Name mismatch.** Time-sliced GPUs usually still use `nvidia.com/gpu` (more of them), unless the plugin is set to rename them; MIG slices use their own names (for example `nvidia.com/mig-1g.10gb`, names depend on mode and GPU, check the GPU Operator docs). A pod asking for `nvidia.com/gpu` never lands on a node that only advertises MIG names. Where DRA is used instead (Q43), check the pod's ResourceClaim and the ResourceSlices, not the node's `nvidia.com/gpu` count.
 - **Plumbing.** Taint without toleration, node selector or affinity mismatch, the device plugin DaemonSet not running or crashing on a node (the node then advertises 0 GPUs), driver or container-runtime misconfigured (pod is scheduled but fails at start, a different symptom), the GPU limit written on the wrong container or an init container, a namespace ResourceQuota on `requests.nvidia.com/gpu`.
-- **Fragmentation.** GPUs are whole integers on one node. A 4-GPU pod needs 4 free on ONE node; 6 free split 2+2+2 is useless. Fixes: bin-pack (scheduler scoring, dedicated pools for big jobs), run big jobs first, quota and queueing (Kueue-style, later parts), smaller jobs, or defragment by moving small pods.
+- **Fragmentation.** GPUs are whole integers on one node. A 4-GPU pod needs 4 free on ONE node; 6 free split 2+2+2 is useless. Fixes: bin-pack (scheduler scoring, dedicated pools for big jobs), run big jobs first, quota and queueing (Kueue-style, Q30), smaller jobs, or defragment by moving small pods.
 
 **Example:** Inventory (made up): gpu-a 8 GPUs with 6 used, gpu-b 4 with 2 used, gpu-c 4 with 2 used, gpu-d plugin down (advertises none), mig-e advertises only MIG slices, cpu-f is a CPU node, train-g has 8 free GPUs but a `dedicated=training` taint. A pod wants 4 GPUs. Hand-check: free GPUs on eligible nodes are 2+2+2 = 6 in total, largest block 2, need 4 -> fragmentation, even though 'dashboard shows idle GPUs' (train-g, mig-e and a notebook holding 2).
 
@@ -2871,11 +2870,11 @@ mismatches: 0
 | Tool | What it scales | Trigger | Cost of acting |
 |---|---|---|---|
 | HPA | pod count | metric vs target (CPU, memory, custom, external) | new pods, cold start |
-| VPA | pod CPU and memory requests (and limits) | observed usage history | pod restart in Auto/Recreate modes (newer versions may support in-place resize, check docs) |
+| VPA | pod CPU and memory requests (and limits) | observed usage history | eviction and restart in `Recreate` mode; `InPlaceOrRecreate` tries an in-place resize first (check your VPA version) |
 | Cluster Autoscaler | node count | Pending pods that fit a new node; underused nodes | minutes for a node, more for GPU |
 
 - **VPA parts.** The recommender reads usage (metrics server, optionally Prometheus history) and computes targets with bounds. The updater evicts pods whose requests are far from the target. The admission controller sets requests on new pods. `updateMode: "Off"` gives recommendations only, in the VPA object's status.
-- **Why Auto mode is risky for ML.** It restarts pods to apply new sizes, so a model server reloads its weights and drops warm cache, and a restart storm hits you when usage shifts. Prefer `Off` and apply the numbers through your deploy pipeline, or use `Initial` (sets size only at pod creation).
+- **Why evicting modes are risky for ML.** `Recreate` (and the old `Auto` value, deprecated in recent VPA releases) restarts pods to apply new sizes, so a model server reloads its weights and drops warm cache, and a restart storm hits you when usage shifts. Prefer `Off` and apply the numbers through your deploy pipeline, or use `Initial` (sets size only at pod creation).
 - **VPA plus HPA conflict.** If both act on CPU or memory they chase each other: HPA adds pods because per-pod CPU is high while VPA raises the CPU request, which lowers the ratio. Use HPA on a custom metric (requests per second, queue length, latency) and VPA for resources, or VPA in recommendation mode only.
 - **Cluster Autoscaler.** Sees Pending pods that cannot fit, simulates adding a node from a node group, and scales up. It removes nodes that stay underused when their pods can be moved. It works from pod REQUESTS, so wrong requests mean wrong node counts.
 - **Right-sizing ML pods.** Memory is the dangerous resource: too low gives OOMKilled (exit 137); too high wastes expensive nodes. Request = limit for memory is a safe habit; CPU limits are debated. Base memory on peaks, not averages.
@@ -2910,7 +2909,6 @@ spec:
 A simplified model of what a recommender does, not the VPA algorithm itself."""
 import math, statistics
 
-MIB = 1
 def percentile(xs, p):
     xs = sorted(xs); k = math.ceil(p / 100 * len(xs)) - 1
     return xs[max(k, 0)]
@@ -2938,7 +2936,7 @@ print(f"limit = request is the safe habit for memory: limit {rec} MiB")
 import yaml
 vpa = yaml.safe_load(open("vpa.yaml"))
 mode = vpa["spec"]["updatePolicy"]["updateMode"]
-print(f"vpa.yaml parses; updateMode={mode!r}; valid mode: {mode in ('Off', 'Initial', 'Recreate', 'Auto')}; recommend-only: {mode == 'Off'}")
+print(f"vpa.yaml parses; updateMode={mode!r}; valid mode: {mode in ('Off', 'Initial', 'Recreate', 'InPlaceOrRecreate', 'Auto')}; recommend-only: {mode == 'Off'}")
 ```
 
 **Output (my run):**
@@ -2962,7 +2960,7 @@ vpa.yaml parses; updateMode='Off'; valid mode: True; recommend-only: True
 **Follow-ups:**
 - **Pod was OOMKilled, what does VPA do?** It records the event and raises the memory recommendation; you still need a sane limit and a fix if memory leaks.
 - **Which metric for HPA on an inference service?** Requests per second per pod or queue/latency signals beat CPU, especially for GPU-bound models (CPU stays low while the GPU is saturated).
-- **Can you scale to zero with HPA?** Not in the standard setup; that is KEDA territory (next question group).
+- **Can you scale to zero with HPA?** From 1.37, yes for object or external metrics (beta, on by default), but not from CPU or memory. KEDA remains the common choice (Q19).
 
 **Common mistakes:**
 - HPA and VPA both on CPU for the same Deployment.
@@ -2971,18 +2969,18 @@ vpa.yaml parses; updateMode='Off'; valid mode: True; recommend-only: True
 - Expecting Cluster Autoscaler to react to high CPU usage; it reacts to Pending pods and requests.
 - Setting requests far above real use 'to be safe', then paying for empty nodes.
 
-### Q19 ⭐⭐ 🔴 KEDA for ML inference and batch workers. Explain how KEDA reads an external signal (Kafka lag, SQS depth, Redis list length, Prometheus query) and drives an HPA, why it can scale to zero and an ordinary HPA cannot, activation threshold versus scaling threshold, the cost of a cold start when a GPU pod must load a model (tens of seconds to minutes, hedged), and when to keep minReplicaCount at 1. Give a ScaledObject manifest for a queue-driven batch scorer and a Python simulation of replica count against queue length with a messages-per-pod target; KEDA itself is not executed.
+### Q19 ⭐⭐ 🔴 KEDA for ML inference and batch workers. Explain how KEDA reads an external signal (Kafka lag, SQS depth, Redis list length, Prometheus query) and drives an HPA, how its scale-to-zero differs from the HPA's own, activation threshold versus scaling threshold, the cost of a cold start when a GPU pod must load a model (tens of seconds to minutes, hedged), and when to keep minReplicaCount at 1. Give a ScaledObject manifest for a queue-driven batch scorer and a Python simulation of replica count against queue length with a messages-per-pod target; KEDA itself is not executed.
 **Asked at:** Autoscaling write-ups (techinterview.org 'System Design Interview: Kubernetes Autoscaling (HPA, VPA, KEDA, Cluster Autoscaler)', AWS EKS ML inference autoscaling HPA and KEDA guide, CloudNativeNow KEDA articles, dev.to VPA/HPA/KEDA patterns; search snippets only, not opened); editorial and vendor docs, not verified candidate reports; senior MLOps and platform loops
-**Say this first (1 line):** KEDA watches an external signal such as queue depth, drives an HPA for you, and can take a workload to zero and back, which a plain HPA cannot do.
+**Say this first (1 line):** KEDA watches an external signal such as queue depth, drives an HPA for you, and takes a workload to zero and back on any cluster version, with many ready-made scalers.
 
 **Then explain:**
 - **How it works.** You create a `ScaledObject` pointing at a Deployment, with triggers. KEDA's operator polls the signal (`pollingInterval`), creates and manages an HPA for 1 to N replicas using an external metric, and itself handles the 0 to 1 and 1 to 0 steps. Triggers exist for Kafka, SQS, Redis lists, Prometheus queries and many more (check the current scaler list).
 - **Two thresholds.** The scaling target (for example `queueLength: 50` messages per pod) decides how many replicas: roughly `ceil(messages / target)`. The activation threshold decides whether to leave zero at all (for SQS `activationQueueLength`, default 0, so any message wakes it). `cooldownPeriod` is the wait with no activity before going to zero.
-- **Why plain HPA cannot do zero.** HPA needs running pods to compute per-pod metrics and normally has a minimum of 1 (scale-to-zero exists only behind a feature gate in some versions, check docs). KEDA's activation step handles the empty case.
+- **What about the plain HPA?** With CPU or memory it cannot go to zero: no pods means no usage to measure. Since 1.37 `HPAScaleToZero` is beta and on by default, so `minReplicas: 0` works with object or external metrics (before that it needed a feature gate). You then still have to run a metrics adapter that serves the queue length; KEDA ships the scalers, the activation step and authentication.
 - **Cold-start cost for ML.** A GPU pod from zero needs: a node (maybe a scale-up of minutes), image pull, driver and plugin readiness, then model load. That can be tens of seconds to several minutes (hedged, depends on image and model size). For batch scoring that is fine. For latency-sensitive APIs keep `minReplicaCount: 1` (or more) and scale on latency or RPS.
 - **Failure modes.** Kafka: replicas above the partition count do nothing. Queue consumers killed mid-message on scale-down: the message reappears after the visibility timeout, so make processing idempotent and give a graceful shutdown. Credentials in the trigger need a TriggerAuthentication. A flapping signal causes thrash: tune cooldown and the HPA scale-down behaviour. KEDA being down means no scaling from zero.
 
-**Example:** Made-up inputs: target 50 messages per pod, each ready pod finishes 40 messages per tick (30 s), a new pod needs 4 ticks (2 min) to be ready, max 10. Messages arrive: 100 per tick for 4 ticks, then 400 per tick for 3 ticks. At the first tick with 100 messages the desired count is ceil(100/50) = 2; queue 400 gives 8; queue 720 gives 16, capped at 10. With `minReplicaCount: 0` the first message waits 120 s (the cold start); with 1 warm pod it is processed at once. After the burst, replicas stay up through the scale-down window and the cooldown before dropping to zero (the table shows 10 pods from tick 6, 8 pods at tick 20 and zero at tick 21).
+**Example:** Made-up inputs: target 50 messages per pod, each ready pod finishes 40 messages per tick (30 s), a new pod needs 4 ticks (2 min) to be ready, max 10. Messages arrive: 100 per tick for 4 ticks, then 400 per tick for 3 ticks. At the first tick with 100 messages the desired count is ceil(100/50) = 2; a backlog of 400 gives 8; a backlog of 800 gives 16, capped at 10 (the table's `queue` column shows what is left after that tick's processing). With `minReplicaCount: 0` the first message waits 120 s (the cold start); with 1 warm pod it is processed at once. After the burst, replicas stay up through the scale-down window and the cooldown before dropping to zero (the table shows 10 pods from tick 6, 8 pods at tick 20 and zero at tick 21).
 
 **Code:**
 ```yaml
@@ -3340,7 +3338,7 @@ data:
           - name: nvidia.com/gpu
             replicas: 4
 ---
-# Pod asking for ONE MIG slice. Resource name depends on GPU model and MIG strategy (mixed).
+# Pod asking for ONE MIG slice. Resource name depends on GPU model and MIG strategy (mixed); 2g.10gb matches the 40 GB example card.
 apiVersion: v1
 kind: Pod
 metadata:
@@ -3357,7 +3355,7 @@ spec:
       image: registry.example.com/small-model:1.0
       resources:
         limits:
-          nvidia.com/mig-1g.10gb: 1
+          nvidia.com/mig-2g.10gb: 1
 ```
 
 ```python
@@ -3394,7 +3392,7 @@ for p in MIG_GB:
 ```
 
 **Output (my run):**
-**Not executed:** the device plugin, GPU Operator, time-slicing and MIG need a GPU node and a cluster. Nothing here talks to a GPU. What did run: the VRAM script (it also parses the ConfigMap's embedded YAML and reads `replicas`), and `kubernetes-validate --strict` on the ConfigMap and Pod (kubernetes-validate 1.37.0). The validator checks schema only; it cannot know whether `nvidia.com/mig-1g.10gb` exists on your nodes.
+**Not executed:** the device plugin, GPU Operator, time-slicing and MIG need a GPU node and a cluster. Nothing here talks to a GPU. What did run: the VRAM script (it also parses the ConfigMap's embedded YAML and reads `replicas`), and `kubernetes-validate --strict` on the ConfigMap and Pod (kubernetes-validate 1.37.0). The validator checks schema only; it cannot know whether `nvidia.com/mig-2g.10gb` exists on your nodes.
 
 ```text
 $ python3 -I vram_fit.py
@@ -3413,7 +3411,7 @@ exit code: 0
 ```
 
 **Follow-ups:**
-- **Can I get a fraction of a GPU with a plain request?** No. `nvidia.com/gpu` is an integer. Fractions come from time-slicing replicas, MIG, MPS, or newer Dynamic Resource Allocation (DRA), whose status depends on your Kubernetes version.
+- **Can I get a fraction of a GPU with a plain request?** No. `nvidia.com/gpu` is an integer. Fractions come from time-slicing replicas, MIG, MPS, or Dynamic Resource Allocation (DRA, core stable since 1.34, Q43); which sharing modes a DRA driver offers depends on the driver version.
 - **Time-slicing or MIG for multi-tenant?** MIG, because of memory and fault isolation. Time-slicing is for trusted users and dev work.
 - **Why taint GPU nodes?** So only pods that tolerate `nvidia.com/gpu` land on them; otherwise cheap CPU pods use the expensive node.
 
@@ -3655,15 +3653,15 @@ template contains 'include ': True
 
 ### Q23 ⭐⭐ 🟡 Helm upgrade safety and release management: helm upgrade --install, --atomic, --wait, --timeout, --dry-run, helm diff as a plugin, helm history and rollback, hooks (pre-install, pre-upgrade Jobs for database or model migrations) and their pitfalls, and keeping one chart with per-environment values files (values-dev.yaml, values-prod.yaml). Explain what rollback does and does not undo (it restores manifests, not data or external state), and a failed hook leaving a release in a bad state. Give a CI-style command sequence and a script that checks values files share the same keys. Helm is not executed here.
 **Asked at:** Editorial Helm interview guides (KodeKloud, Hyring, TechPrep '213 Helm interview questions', ClimbTheLadder, InterviewPrep.org, OneUptime Helm rollback guide; search snippets only, not opened); guides, not verified candidate reports; DevOps and MLOps screens
-**Say this first (1 line):** I upgrade with `helm upgrade --install --atomic --wait --timeout`, review a `helm diff` first, keep one chart with per-environment values files, and remember rollback restores manifests only, not data or external state.
+**Say this first (1 line):** I upgrade with `helm upgrade --install --wait --timeout` plus rollback-on-failure (`--atomic` in Helm 3, `--rollback-on-failure` in Helm 4), review a `helm diff` first, keep one chart with per-environment values files, and remember rollback restores manifests only, not data or external state.
 
 **Then explain:**
-- **The command.** `helm upgrade --install` creates the release if missing and upgrades otherwise, so CI uses one command. `--wait` waits until pods are Ready. `--timeout` caps the wait. `--atomic` rolls back automatically if the upgrade fails (it implies waiting). `--dry-run` renders without applying; the `helm diff` plugin (install separately) shows what would change against the live release.
-- **History.** Helm 3 stores each revision as a Secret in the release namespace. `helm history` lists them (default history cap is about 10; check current docs). `helm rollback NAME REV` makes a **new** revision with the old manifests.
+- **The command.** `helm upgrade --install` creates the release if missing and upgrades otherwise, so CI uses one command. `--wait` waits until pods are Ready. `--timeout` caps the wait. `--atomic` (renamed `--rollback-on-failure` in Helm 4; the old name warns) rolls back automatically if the upgrade fails. `--dry-run` renders without applying; the `helm diff` plugin (install separately) shows what would change against the live release.
+- **History.** Helm stores each revision as a Secret in the release namespace. `helm history` lists them (default history cap is about 10; check current docs). `helm rollback NAME REV` makes a **new** revision with the old manifests.
 - **What rollback does not undo.** Database or schema migrations, model files in object storage, PVC contents, a Job that already ran, anything created by hooks (hook resources are not part of the release manifest). If the new model wrote data in a new format, rollback of pods will not fix it.
 - **Hooks.** Annotations such as `helm.sh/hook: pre-upgrade` run a Job before the upgrade. Useful for migrations. Pitfalls: a failed hook fails the release; the hook Job is not rolled back; leftover Jobs block re-runs unless you set `helm.sh/hook-delete-policy`; hooks must be idempotent; ordering uses `hook-weight`.
 - **Per-environment values.** One chart, `-f values-dev.yaml` or `-f values-prod.yaml`. Later files win; maps merge, lists replace. Keep the same key set everywhere so no environment silently falls back to a default.
-- **Failure modes:** an interrupted upgrade leaves the release in `pending-upgrade`, and the next upgrade says another operation is in progress (fix with rollback, or inspect the release Secrets; check current docs); `--atomic` with a too-short timeout rolls back a healthy but slow model load; `--wait` does not prove the model gives good predictions.
+- **Failure modes:** an interrupted upgrade leaves the release in `pending-upgrade`, and the next upgrade says another operation is in progress (fix with rollback, or inspect the release Secrets; check current docs); rollback-on-failure with a too-short timeout rolls back a healthy but slow model load; `--wait` does not prove the model gives good predictions.
 
 **Example:** `values-prod.yaml` has `gpu.type: a100` but `values-dev.yaml` does not. The key check script reports `gpu.type` missing in dev. Either add it to the base `values.yaml` with a default or remove it. Otherwise the template that reads `.Values.gpu.type` renders `<nil>` or empty in dev only.
 
@@ -3715,7 +3713,7 @@ helm template "$RELEASE" ./chart -f "values-${ENV}.yaml" > rendered.yaml
 kubernetes-validate --strict rendered.yaml                           # offline schema check (pip install kubernetes-validate)
 helm diff upgrade "$RELEASE" ./chart -n "$NS" -f "values-${ENV}.yaml"   # needs the helm-diff plugin
 helm upgrade --install "$RELEASE" ./chart -n "$NS" --create-namespace \
-  -f "values-${ENV}.yaml" --atomic --wait --timeout 10m           # --atomic rolls back on failure
+  -f "values-${ENV}.yaml" --rollback-on-failure --wait --timeout 10m   # Helm 4 name; Helm 3: --atomic
 helm history "$RELEASE" -n "$NS" --max 5
 # Manual escape hatch if a bad release got through:
 #   helm rollback "$RELEASE" <REVISION> -n "$NS" --wait
@@ -3765,7 +3763,7 @@ helm: not installed
 ```
 
 **Follow-ups:**
-- **`--atomic` or `--wait`?** `--atomic` includes the wait and adds auto-rollback. In CI I use `--atomic`.
+- **Rollback-on-failure or only `--wait`?** `--wait` only reports the failure; rollback-on-failure also restores the previous revision. In CI I use both.
 - **Why `helm diff`?** To see the real change before it lands, including values that moved by accident.
 - **How do I roll back a model?** Roll back the release (old image or model URI), then check data and caches yourself.
 
@@ -3784,7 +3782,7 @@ helm: not installed
 - **PDB.** Limits **voluntary** disruptions: `kubectl drain`, autoscaler scale-down, upgrades. `minAvailable: 2` (or `maxUnavailable`) makes the eviction API refuse to go below that. It does **not** stop node crashes, OOM kills or spot reclaim.
 - **Cordon and drain.** `cordon` marks the node unschedulable. `drain` cordons and evicts pods, respecting PDBs. DaemonSet pods need `--ignore-daemonsets`; emptyDir data is lost, so `--delete-emptydir-data` is required.
 - **Shutdown sequence.** Pod goes Terminating, it is removed from Service endpoints, the `preStop` hook runs, then SIGTERM goes to each container's main process. After `terminationGracePeriodSeconds` (default 30 s, counted from the start of termination, preStop included) comes SIGKILL.
-- **Why traffic still arrives.** Endpoint removal spreads to kube-proxy, ingress and mesh proxies **asynchronously**, so for a moment requests still land. A short `preStop: sleep` (and failing readiness on SIGTERM) bridges the gap, then the app drains.
+- **Why traffic still arrives.** Endpoint removal spreads to kube-proxy, ingress and mesh proxies **asynchronously**, so for a moment requests still land. A short `preStop` sleep (and failing readiness on SIGTERM) bridges the gap, then the app drains. Newer versions have a built-in `preStop: {sleep: {seconds: 10}}`, so the image needs no `sleep` binary (check your version).
 - **PID 1 trap.** If the app is behind `sh -c`, the shell may not forward SIGTERM. Use `exec`, or a tiny init such as tini. A process that is PID 1 in a container gets no default SIGTERM action, so without a handler it is just killed later by SIGKILL.
 - **Long training pod.** A drain evicts it like any pod. Without a checkpoint it loses progress. Save a checkpoint on SIGTERM (and keep the grace period long enough), checkpoint on a schedule, and use the cluster's "do not evict" annotation for work that cannot move (names vary by autoscaler; check current docs).
 - **Failure modes:** `minAvailable` equal to replicas gives zero allowed disruptions, so drains hang forever; a grace period shorter than preStop plus drain time truncates requests; one replica plus a PDB blocks node upgrades.
@@ -3918,7 +3916,7 @@ exit code: 0
 - **PriorityClass.** Higher number wins. When a high-priority pod cannot fit, the scheduler may **preempt** (evict) lower-priority pods. Give batch `preemptionPolicy: Never` so batch never kicks others out. Evicted batch pods must tolerate restarts (checkpoints).
 - **Failure modes:** hard anti-affinity with replicas greater than nodes leaves pods Pending; with a rolling update `maxSurge: 1` the extra pod also needs a free node, so rollouts stall; a hard zone spread with one zone lacking capacity leaves pods Pending even when other zones have room; preemption can kill a long training run.
 
-**Example:** 3 nodes in zones a, b, c and 3 replicas: one per zone, nothing Pending (scenario A). 2 nodes and 3 replicas with HARD one-per-node anti-affinity: 1 pod Pending (C). 3 nodes, 3 replicas, hard anti-affinity, rolling update with one surge pod makes 4 pods: 1 Pending until an old pod terminates (D). That is why I use soft anti-affinity plus topology spread for the day-to-day rule.
+**Example:** 3 nodes in zones a, b, c and 3 replicas: one per zone, nothing Pending (scenario A). 2 nodes and 3 replicas with HARD one-per-node anti-affinity: 1 pod Pending (C). 3 nodes, 3 replicas, hard anti-affinity, rolling update with one surge pod makes 4 pods: the fourth is Pending (D). With the default 25 percent `maxUnavailable`, which rounds down to 0 for 3 replicas, no old pod is removed until the new one is Ready, so the rollout is stuck; set `maxUnavailable: 1` or use the soft rule. That is why I use soft anti-affinity plus topology spread for the day-to-day rule.
 
 **Code:**
 ```yaml
@@ -4058,7 +4056,7 @@ exit code: 0
 
 **Then explain:**
 - **Flat network.** Each pod has an IP and can reach any other pod IP without NAT. The CNI plugin builds that. Pod IPs change when pods restart, so you never hard-code them.
-- **Service.** A ClusterIP is a virtual IP. kube-proxy (iptables, IPVS, or an eBPF replacement in some CNIs) turns it into one of the Ready pod IPs listed in EndpointSlices. Only Ready pods are listed.
+- **Service.** A ClusterIP is a virtual IP. kube-proxy (iptables or nftables mode; IPVS mode is deprecated since 1.35; some CNIs replace kube-proxy with eBPF) turns it into one of the Ready pod IPs listed in EndpointSlices. Only Ready pods are listed.
 - **DNS.** CoreDNS names a Service `model-api.ml-serving.svc.cluster.local`. In the same namespace `model-api` is enough; across namespaces use `model-api.ml-serving`. A **headless** Service (`clusterIP: None`) returns the pod IPs directly; StatefulSets use it for per-pod names.
 - **NetworkPolicy.** Allow-lists only. Once any policy selects a pod for Ingress, that pod accepts only what some policy allows. Default-deny is `podSelector: {}` with no rules. Then add an allow rule for the gateway.
 - **CNI support.** Policies are enforced by the CNI. Some CNIs (Calico, Cilium and others) enforce them; a basic one may accept the YAML and silently do nothing. Check your CNI.
@@ -4197,7 +4195,7 @@ exit code: 0
 - Applying default-deny egress and then wondering why DNS lookups fail.
 - Expecting a policy in one namespace to protect other namespaces.
 
-### Q27 ⭐⭐ 🟡 Debugging a Service that returns nothing: pods are Running but the endpoint times out. Give the ordered checks: label selector matches pod labels, kubectl get endpoints is empty because pods are not Ready, targetPort versus containerPort versus the port the app binds, app listening on 127.0.0.1 instead of 0.0.0.0, readiness probe failing, NetworkPolicy, Ingress path rewrite and wrong backend port. Provide a script that cross-checks a Service selector and ports against a Deployment manifest and reports the mismatch, with a deliberately broken sample. kubectl is not executed.
+### Q27 ⭐⭐ 🟡 Debugging a Service that returns nothing: pods are Running but the endpoint times out. Give the ordered checks: label selector matches pod labels, the EndpointSlice is empty because pods are not Ready, targetPort versus containerPort versus the port the app binds, app listening on 127.0.0.1 instead of 0.0.0.0, readiness probe failing, NetworkPolicy, Ingress path rewrite and wrong backend port. Provide a script that cross-checks a Service selector and ports against a Deployment manifest and reports the mismatch, with a deliberately broken sample. kubectl is not executed.
 **Asked at:** Kubernetes troubleshooting write-ups (techinterview.org 'What Kubernetes interviewers actually ask once you are past pods', OneUptime CrashLoopBackOff and OOMKilled guide 2026, vervecopilot, devopsboys; search snippets only, not opened); scenario-style 'here is what kubectl get pods prints, what next' rounds; editorial, not verified candidate reports; DevOps, SRE and MLOps loops
 **Say this first (1 line):** I walk the path from the outside in: do the pods match the Service selector, are they Ready so endpoints are not empty, do the ports line up, is the app bound to 0.0.0.0, then NetworkPolicy and Ingress, and I bypass the Service with a port-forward to split the problem.
 
@@ -4351,7 +4349,7 @@ kubectl: not installed
 - **Node-local cache.** A DaemonSet pre-pulls into a `hostPath` so later pods on that node start fast. Costs: hostPath is a security and cleanup problem, cache invalidation is yours.
 - **Shared volume.** ReadOnlyMany or ReadWriteMany PVC (needs a storage class that supports it; check your cloud). No per-pod download, but all pods hit one storage backend, and its throughput is shared.
 - **Stream weights.** Some servers can load straight from object storage during start-up, overlapping download and load. Less disk, but start time depends on the network.
-- **Newer option.** Recent Kubernetes versions added an image volume source to mount an OCI artifact as a read-only volume; it was feature-gated at first. Check current docs before relying on it.
+- **Image volumes.** An `image` volume mounts an OCI artifact as a read-only volume (stable since 1.36), so weights are versioned and pinned by digest in your registry without being part of the server image. The first pull on a node still costs the full size; check your runtime and registry support.
 - **Failure modes:** `latest` in the model URI so replicas created at different times load different models; startup probe too short, so the pod is killed mid-load; many pods starting at once overload the object store (thundering herd).
 
 **Example:** Made-up numbers: 20 GB model, 4 replicas on 4 nodes, shared source cap 2 GB/s. Cold image pull of 22 GB at (0.5 GB/s each) gives 44 s, plus 20 s load: 64 s. Init container: 4 s image + 40 s download + 20 s load: 64 s. Node cache hit: 4 + 10 + 20 = 34 s. Baked image already cached on the node: just the 20 s load. The point is the ranking and what dominates, not the seconds.
@@ -4472,8 +4470,9 @@ exit code: 0
 **Say this first (1 line):** KServe turns "serve this model" into one InferenceService resource: it creates the serving pods, pulls the model from storageUri, wires autoscaling and canary traffic, so you do not hand-write the Deployment, Service and HPA, at the price of extra moving parts.
 
 **Then explain:**
+- **Project status.** KServe moved out of Kubeflow and is a CNCF incubating project. For large LLMs it also has a separate `LLMInferenceService` resource (Q41).
 - **InferenceService.** Has a **predictor** (the model server), and optionally a **transformer** (pre and post processing) and **explainer**. The predictor names a `modelFormat` (sklearn, a Triton model, and so on) and a `storageUri`. A runtime is chosen for that format, and a storage initializer fetches the model into the pod.
-- **Modes.** In Serverless mode it sits on **Knative** (scale-to-zero, concurrency-based autoscaling, revisions) and usually a service mesh or gateway. In raw deployment mode it makes plain Deployments with an HPA: simpler, but no scale-to-zero (HPA cannot go to zero). Which features work in which mode depends on the version; check current docs.
+- **Modes.** In Knative mode (older name: Serverless) it sits on **Knative** (scale-to-zero, concurrency-based autoscaling, revisions) and usually a service mesh or gateway. In the other mode (called `RawDeployment` in older versions, `Standard` in current docs) it makes plain Deployments with an HPA: simpler, but without Knative's request-driven scale-to-zero. Which features work in which mode depends on the version; check current docs.
 - **Canary.** `canaryTrafficPercent: 10` sends 10% to the newest revision and 90% to the last good one. Raise it step by step, then remove the field to promote. Setting it to 0 sends all traffic to the previous revision, which is how you back off (check current docs for exact behaviour).
 - **What you gain over Deployment + Service + HPA:** one resource per model, standard model download, revisions and traffic splitting, scale-to-zero, a common inference protocol, a pluggable runtime list.
 - **What it costs:** Knative and often Istio or another gateway to run and upgrade, CRDs, extra debugging layers, version coupling. For one or two models a plain Deployment may be easier.
@@ -4492,7 +4491,7 @@ metadata:
   name: fraud-sklearn
   namespace: ml-serving
   annotations:
-    serving.kserve.io/deploymentMode: Serverless     # Knative-backed; RawDeployment = plain Deployment + HPA
+    serving.kserve.io/deploymentMode: Serverless     # Knative-backed; newer releases call the modes Knative and Standard
 spec:
   predictor:
     minReplicas: 1                 # 0 allows scale-to-zero in Serverless mode
@@ -4590,10 +4589,10 @@ exit code: 0
 **Say this first (1 line):** Distributed training on Kubernetes needs all pods of a job to start together, so I use a PyTorchJob for the pods, a queue such as Kueue to admit the whole job against quota, checkpointing for restarts, and I watch /dev/shm and NCCL settings.
 
 **Then explain:**
-- **PyTorchJob.** A custom resource from the Kubeflow Training Operator: a Master and N Workers. The operator creates the pods and injects the distributed env (master address, world size, rank). A job for 8 GPUs at 2 GPUs per pod is 4 pods.
-- **Gang scheduling.** Pods are scheduled one at a time by default. Two big jobs can each grab half the GPUs and both wait forever for the rest: a deadlock holding GPUs. Gang scheduling (all or nothing) avoids it. Options: Kueue (admits a job only when its whole ask fits quota), Volcano, or scheduler plugins.
+- **PyTorchJob and TrainJob.** PyTorchJob (the older Kubeflow Training Operator, v1) is still what many clusters run. Its successor, Kubeflow Trainer v2, replaces the per-framework resources with one `TrainJob` that points to a reusable runtime; the two APIs are not compatible, so new work should look at Trainer v2 first. PyTorchJob has a Master and N Workers. The operator creates the pods and injects the distributed env (master address, world size, rank). A job for 8 GPUs at 2 GPUs per pod is 4 pods.
+- **Gang scheduling.** Pods are scheduled one at a time by default. Two big jobs can each grab half the GPUs and both wait forever for the rest: a deadlock holding GPUs. Gang scheduling (all or nothing) avoids it. Options: Kueue (admits a job only when its whole ask fits quota), Volcano, scheduler plugins, or Kubernetes' own Workload/PodGroup gang scheduling (beta in 1.37 and 1.38, still opt-in). Kueue's admission is a quota check, not placement: to avoid a partial start, also use its wait-for-pods-ready setting or topology-aware scheduling (check the docs).
 - **Kueue.** You define a ResourceFlavor, a **ClusterQueue** with quota (for example 8 GPUs), and a namespaced **LocalQueue**. A job labelled with the queue name stays suspended until quota is free. Quota is bookkeeping, not capacity: a job can be admitted and its pods still be Pending if the nodes are missing.
-- **Node loss and restarts.** Use a restart policy suited to the job, write checkpoints to a PVC or object storage, and resume with auto-detect on start. Without that, one lost node restarts from step 0.
+- **Node loss and restarts.** Use a restart policy suited to the job, write checkpoints to shared storage (a `ReadWriteMany` PVC or object storage, because the pods sit on different nodes), and resume with auto-detect on start. Without that, one lost node restarts from step 0.
 - **Pitfalls.** `/dev/shm` is tiny by default, so PyTorch dataloader workers crash; mount a memory `emptyDir` there. NCCL needs pods to reach each other, the right network interface and (for fast links) RDMA setup; use `NCCL_DEBUG` to diagnose. Mixed GPU types in one job make the slowest set the speed.
 - **Failure modes:** partial start deadlock; quota says yes but no nodes; a worker is evicted by preemption or spot reclaim and the whole job restarts; checkpoints written to local disk vanish with the node.
 
@@ -4602,8 +4601,9 @@ exit code: 0
 **Code:**
 ```yaml
 # ---- train.yaml ----
-# SKETCHES. Kubeflow Training Operator and Kueue are CRDs; field names change by version. Check current docs.
-apiVersion: kueue.x-k8s.io/v1beta1
+# SKETCHES. Kubeflow Training Operator (v1) and Kueue are CRDs; field names change by version. Check current docs.
+# The bert-ckpt claim must be ReadWriteMany: all four pods mount it, possibly from different nodes.
+apiVersion: kueue.x-k8s.io/v1beta2
 kind: ResourceFlavor
 metadata:
   name: a100-nodes
@@ -4611,7 +4611,7 @@ spec:
   nodeLabels:
     gpu-type: a100
 ---
-apiVersion: kueue.x-k8s.io/v1beta1
+apiVersion: kueue.x-k8s.io/v1beta2
 kind: ClusterQueue
 metadata:
   name: team-ml
@@ -4626,7 +4626,7 @@ spec:
             - {name: memory, nominalQuota: 512Gi}
             - {name: nvidia.com/gpu, nominalQuota: "8"}
 ---
-apiVersion: kueue.x-k8s.io/v1beta1
+apiVersion: kueue.x-k8s.io/v1beta2
 kind: LocalQueue
 metadata:
   name: team-ml-queue
@@ -4751,9 +4751,9 @@ gang=False: held pods {'A': 1, 'B': 1}, free GPUs 0, running none, stuck-holding
 gang=True: held pods {'A': 2, 'B': 0}, free GPUs 0, running ['A'], stuck-holding none
 
 $ kubernetes-validate --strict train.yaml; echo "exit code: $?"
-WARN train.yaml Couldn't find schema for kind ResourceFlavor with api version kueue.x-k8s.io/v1beta1 for kubernetes version 1.37
-WARN train.yaml Couldn't find schema for kind ClusterQueue with api version kueue.x-k8s.io/v1beta1 for kubernetes version 1.37
-WARN train.yaml Couldn't find schema for kind LocalQueue with api version kueue.x-k8s.io/v1beta1 for kubernetes version 1.37
+WARN train.yaml Couldn't find schema for kind ResourceFlavor with api version kueue.x-k8s.io/v1beta2 for kubernetes version 1.37
+WARN train.yaml Couldn't find schema for kind ClusterQueue with api version kueue.x-k8s.io/v1beta2 for kubernetes version 1.37
+WARN train.yaml Couldn't find schema for kind LocalQueue with api version kueue.x-k8s.io/v1beta2 for kubernetes version 1.37
 WARN train.yaml Couldn't find schema for kind PyTorchJob with api version kubeflow.org/v1 for kubernetes version 1.37
 exit code: 0
 ```
@@ -4769,7 +4769,7 @@ exit code: 0
 - Assuming queue quota guarantees free nodes.
 - Treating a validator warning on CRDs as a pass.
 
-### Q31 ⭐⭐ 🟡 Kubeflow at concept level: what the pieces are (Pipelines, Notebooks, Training Operator, Katib for hyperparameter search, KServe), how they differ from using plain Jobs plus Argo or Airflow, the cost of running the full platform (many components, Istio, multi-user auth), and the honest 2026 view that many teams adopt individual pieces rather than the whole stack. Give a one-page decision table for 'when Kubeflow, when managed services such as SageMaker or Vertex, when plain Kubernetes Jobs'. Part 5 owns pipeline detail. No source here reports a company's exact question; nothing is executed.
+### Q31 ⭐⭐ 🟡 Kubeflow at concept level: what the pieces are (Pipelines, Notebooks, Trainer (formerly Training Operator), Katib for hyperparameter search, KServe), how they differ from using plain Jobs plus Argo or Airflow, the cost of running the full platform (many components, Istio, multi-user auth), and the honest 2026 view that many teams adopt individual pieces rather than the whole stack. Give a one-page decision table for 'when Kubeflow, when managed services such as SageMaker or Vertex, when plain Kubernetes Jobs'. Part 5 owns pipeline detail. No source here reports a company's exact question; nothing is executed.
 **Asked at:** KServe and Kubeflow references (OneUptime canary model rollouts with KServe, Canonical 'what is KFServing', Arena docs for KServe, KServe v0.5.0 release notes, AMD AIM Engine autoscaling docs, Kubeflow Training Operator job-scheduling docs, Cast.ai Kueue article; search snippets only, not opened); docs and vendor blogs, not interview reports; MLOps roles on Kubeflow or KServe stacks
 **Say this first (1 line):** Kubeflow is a toolbox for ML on Kubernetes (pipelines, notebooks, training operators, hyperparameter search, serving), and in 2026 most teams adopt one or two pieces, not the whole platform, because the full stack is heavy to run.
 
@@ -4777,15 +4777,15 @@ exit code: 0
 - The pieces, in one line each:
   - **Pipelines (KFP):** define a workflow of steps, run each step as a pod, track runs. Part 5 owns the detail.
   - **Notebooks:** per-user Jupyter pods in their own namespace.
-  - **Training Operator:** custom resources such as PyTorchJob and TFJob. It creates the worker pods and wires the ranks and addresses for distributed training.
+  - **Trainer:** distributed training. Trainer v2 has one `TrainJob` resource plus reusable runtimes; the older Training Operator has PyTorchJob, TFJob and so on (Q30). Both create the worker pods and wire ranks and addresses.
   - **Katib:** hyperparameter search. It launches many trials as Jobs and reads the metric from each.
-  - **KServe:** an `InferenceService` resource for model serving (autoscaling, canary, scale-to-zero via Knative in some modes; check current docs).
+  - **KServe:** an `InferenceService` resource for model serving (autoscaling, canary, scale-to-zero via Knative in some modes). It started in Kubeflow and is now its own CNCF incubating project, often installed alone.
 - Versus plain Jobs plus Argo or Airflow: a Job runs one container to completion. Argo or Airflow adds the DAG. Kubeflow adds ML-specific resources on top (distributed-training wiring, trial loops, a model-serving CRD). If you only need "run this script on a schedule", Kubeflow adds nothing you need.
 - The cost of the full platform: many components, a service mesh dependency in the usual install (Istio, check current docs), multi-user auth and profiles, a lot of CRDs to upgrade, and one team that must own all of it. Upgrades across components are the pain.
-- Honest 2026 view: teams cherry-pick. KServe alone for serving, Training Operator alone for distributed jobs, KFP or Argo alone for pipelines. This is my reading of the field, not a survey.
+- Honest 2026 view: teams cherry-pick. KServe alone for serving, Kubeflow Trainer alone for distributed jobs, KFP or Argo alone for pipelines. This is my reading of the field, not a survey.
 - Failure modes: installing the whole platform for a 5-person team; version skew between components and the Kubernetes version; a broken auth layer locking everyone out of notebooks; nobody owning upgrades.
 
-**Example:** A 40-person data science group on a company cluster with a platform team wants notebooks, GPU training and serving behind one login. Kubeflow pieces fit. A 4-person team on AWS with no platform engineer: use the managed service (SageMaker or Vertex), because the cluster itself becomes their second job. A team with one nightly retraining script: a CronJob and a Job template. The script below encodes this reasoning as four toy rules, and the manifest is the "plain Job" option.
+**Example:** A 40-person data science group on a company cluster with a platform team wants notebooks, GPU training and serving behind one login. Kubeflow pieces fit. A 4-person team with no platform engineer: use their cloud's managed service (SageMaker AI on AWS; Vertex AI, renamed Gemini Enterprise Agent Platform in 2026, on Google Cloud), because the cluster itself becomes their second job. A team with one nightly retraining script: a CronJob and a Job template. The script below encodes this reasoning as four toy rules, and the manifest is the "plain Job" option.
 
 **Decision table (one page):**
 
@@ -4873,14 +4873,14 @@ D: 6 DS, platform team, nightly job
    because: small scope, simple batch training
 
 kubernetes-validate --strict q31_job.yaml (exit 0 )
-INFO /home/user/case_studies/interviews/scratch/B4P03_Q31-40/code/q31_job.yaml passed for resource job/train-churn-001 against version 1.37
+INFO <code>/q31_job.yaml passed for resource job/train-churn-001 against version 1.37
 ```
 ```text
 INFO q31_job.yaml passed for resource job/train-churn-001 against version 1.37
 ```
 
 **Follow-ups:**
-- *What does the Training Operator add over a plain Job?* It creates a set of pods with the roles and environment a distributed framework expects (master, workers) and handles the job as one unit. A plain Job knows nothing about ranks. Gang scheduling needs a queue such as Kueue or Volcano on top (check current docs).
+- *What does a training operator add over a plain Job?* It creates a set of pods with the roles and environment a distributed framework expects (master, workers) and handles the job as one unit. A plain Job knows nothing about ranks. Gang scheduling needs a queue such as Kueue or Volcano on top (check current docs).
 - *Is Katib worth it?* Only if you run many trials on a shared cluster. For a handful of trials, a script with Optuna in one Job is simpler.
 - *Why not just use SageMaker?* If data, IAM and the team already live in that cloud and nobody wants to run a cluster, that is often right. Say so.
 
@@ -5002,7 +5002,7 @@ MISSING README with run steps
 **Then explain:**
 - **Stable identity:** pods are `name-0`, `name-1`, ... and keep those names across restarts. A **headless Service** (`clusterIP: None`) gives each pod its own DNS name, `name-0.svc.ns.svc.cluster.local`, so peers can find a specific member.
 - **Ordered startup:** with the default `OrderedReady` policy, pod 1 starts only after pod 0 is Ready, and scale-down goes in reverse. `podManagementPolicy: Parallel` removes the ordering when you do not need it.
-- **volumeClaimTemplates:** each replica gets its own PVC (`data-vecdb-0`, `data-vecdb-1`, ...). If pod 1 is rescheduled, it reattaches to `data-vecdb-1`. PVCs are kept on scale-down by default (there is a retention policy setting; check current docs), so scaling down does not free the disks.
+- **volumeClaimTemplates:** each replica gets its own PVC (`data-vecdb-0`, `data-vecdb-1`, ...). If pod 1 is rescheduled, it reattaches to `data-vecdb-1`. PVCs are kept on scale-down by default (the `persistentVolumeClaimRetentionPolicy` field, stable since 1.32, can change that), so scaling down does not free the disks.
 - **Why they roll slowly:** rolling update goes one pod at a time, in reverse ordinal order, and waits for Ready each time. A slow readiness probe is paid once per replica. With `ReadWriteOnce` volumes, a pod moving to another node must wait for the disk to detach and attach.
 - **Why not for a stateless model server:** it does not need identity or per-pod disks, and ordered, one-at-a-time rolling just makes deploys slow. A Deployment can surge and replace pods in parallel, and an HPA scales it freely.
 - **Failure modes:** a pod stuck Pending because its zone-bound PVC cannot attach on the free node; a broken pod 0 blocking pods 1 and 2 from ever starting; deleting a StatefulSet and forgetting the PVCs (cost, and stale data on re-create).
@@ -5229,6 +5229,7 @@ INFO q34_daemonset.yaml passed for resource daemonset/gpu-node-agent against ver
 
 **Then explain:**
 - **The hardening list:** `runAsNonRoot`, `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`, `capabilities.drop: ["ALL"]`, `seccompProfile: RuntimeDefault`, no `hostNetwork` or `privileged`, `automountServiceAccountToken: false` when the pod never calls the API, images pinned by tag or digest from a private registry with `imagePullSecrets`.
+- **User namespaces:** `hostUsers: false` (stable since 1.36, Linux) maps root inside the container to an unprivileged user on the node, which limits the damage of a breakout. Test GPU and volume drivers with it first.
 - **Pod Security Standards:** three levels: privileged (anything), baseline (blocks the known-dangerous), restricted (current hardening best practice). Enforced per namespace with Pod Security Admission labels (`pod-security.kubernetes.io/enforce: restricted`). Use `warn` and `audit` modes first to see what would break.
 - **What breaks for ML:**
   - Read-only root: libraries want to write caches (`HF_HOME`, `~/.cache`, `/tmp`, compiled kernels). Point env vars at an `emptyDir` mount.
@@ -5363,13 +5364,31 @@ INFO q35_bad.yaml passed for resource pod/infer-sloppy against version 1.37
 **Then explain:**
 - **Right-sizing:** VPA in recommendation mode shows what a pod really used versus what it asked for. Use it as advice, not as automatic restarts for latency-sensitive pods. GPU memory and utilisation need GPU metrics, not VPA.
 - **Spot or preemptible nodes for training:** cheaper but can vanish with short notice. It works only if the job **checkpoints** and can resume. Keep serving on on-demand nodes.
-- **Scale-to-zero for idle endpoints:** HPA alone cannot go to zero (its minimum is 1 by default); KEDA or a serverless layer like Knative/KServe can (check current docs). The price is a **cold start**: node start if needed, image pull, weights load into GPU memory. Keep one warm replica if latency matters.
+- **Scale-to-zero for idle endpoints:** An HPA cannot go to zero on CPU or memory (from 1.37 it can on object or external metrics); KEDA or a serverless layer like Knative/KServe is the common route. The price is a **cold start**: node start if needed, image pull, weights load into GPU memory. Keep one warm replica if latency matters.
 - **Structure:** separate CPU and GPU node pools (taint the GPU pool); ResourceQuota per team; `ttlSecondsAfterFinished` on Jobs; clean up orphaned PVCs and load balancers (they bill while idle). Part 12 owns cost design in depth.
 - **Failure modes:** spot reclaim with no checkpoint loses hours; scale-to-zero on an endpoint with a strict latency target; a "temporary" notebook holding a GPU for weeks; deleted workloads leaving PVCs and load balancers.
 
 **Example (made-up round numbers, unit is GPU-hours not money):** 2 GPU replicas always on: 2 x 24 = 48 GPU-h per day. Traffic only 6 hours a day. Scale to zero outside traffic: 2 x 6 = 12 GPU-h, plus 2 cold starts of 3 minutes each on 2 GPUs = 0.2, so 12.2 GPU-h. Saving 35.8 GPU-h (about 75 percent), paid for with a 3-minute wait for the first request after idle. A middle road: keep 1 warm replica, which costs 1 x 24 + 1 x 6 = 30 GPU-h and no cold start for the first user.
 
-**Code:** a script that computes idle GPU-hours from an hourly log (one row = one GPU for one hour, util below 10 percent counts as idle; the threshold is a policy choice) and the arithmetic above.
+**Code:** a script that computes idle GPU-hours from an hourly log (one row = one GPU for one hour, util below 10 percent counts as idle; the threshold is a policy choice) and the arithmetic above. The log file `q36_util_log.csv`:
+```text
+hour,pod,gpu_util_pct
+0,infer-a,2
+0,infer-b,0
+1,infer-a,1
+1,infer-b,0
+2,infer-a,0
+2,infer-b,0
+9,infer-a,60
+9,infer-b,55
+10,infer-a,70
+10,infer-b,65
+11,infer-a,5
+11,infer-b,3
+12,train-x,95
+13,train-x,92
+14,train-x,0
+```
 ```python
 """Q36: idle GPU-hours from an hourly utilisation log (one row = one GPU for one hour), plus the always-on vs scale-to-zero example.
 All numbers are made up. Cost unit is 'GPU-hour' so no prices are needed."""
@@ -5398,7 +5417,7 @@ print(f"price of it  : first request after idle waits about {cold_min} min unles
 python3 -I q36_idle.py
 ```
 
-**Output (my run):** ran with a made-up 15-row log (CSV in `code/q36_util_log.csv`). Hand check: infer-a has 6 rows, util 2, 1, 0, 60, 70, 5, so 4 are below 10 percent. Cloud billing, VPA, KEDA and spot behaviour are **not executed**: no cluster, no cloud account.
+**Output (my run):** ran with the made-up 15-row log above. Hand check: infer-a has 6 rows, util 2, 1, 0, 60, 70, 5, so 4 are below 10 percent. Cloud billing, VPA, KEDA and spot behaviour are **not executed**: no cluster, no cloud account.
 ```text
 pod       gpu-hours  idle  idle %
 infer-a           6     4      67
@@ -5426,7 +5445,7 @@ price of it  : first request after idle waits about 3 min unless one replica is 
 **Say this first (1 line):** EKS, AKS and GKE all run the control plane for you and differ in how they handle GPU node pools, pod-to-cloud identity, load balancers and storage; I pick managed Kubernetes when I need the Kubernetes API itself, and SageMaker or Vertex when I would rather not run a cluster.
 
 **Then explain:**
-- **Control plane:** the cloud runs and upgrades the API server and etcd; you manage node pools (or let an autopilot-style mode manage them; check current docs). Upgrade cadence and support windows differ; check current docs.
+- **Control plane:** the cloud runs and upgrades the API server and etcd; you manage node pools, or let a managed-node mode do it (EKS Auto Mode, AKS Automatic, GKE Autopilot; check what each supports for GPUs). Upgrade cadence and support windows differ; check current docs.
 - **GPU node pools:** a separate pool with GPU instance types, tainted so only GPU pods land there, with the NVIDIA driver and device plugin installed (some clouds preinstall, some need the GPU Operator or an add-on; check current docs).
 - **Pod identity:** pods should get short-lived cloud credentials through the ServiceAccount, not static keys. Names: IRSA (and EKS Pod Identity) on EKS, Workload Identity on GKE, Azure Workload Identity on AKS. The manifest pattern is an annotation on the ServiceAccount (hedge the exact keys).
 - **Load balancer and storage integrations:** a Service of type LoadBalancer or an Ingress provisions a cloud load balancer; PVCs map to cloud disks through a CSI driver. Disks are zonal, so a pod can be stuck if its zone has no GPU capacity.
@@ -5442,7 +5461,7 @@ price of it  : first request after idle waits about 3 min unless one replica is 
 | Pod identity | IRSA / Pod Identity | Workload Identity | Workload Identity |
 | Load balancer | cloud LB via controller or in-tree | cloud LB | cloud LB |
 | Block storage | EBS via CSI | Azure Disk via CSI | Persistent Disk via CSI |
-| Pick instead | SageMaker | Azure ML | Vertex AI |
+| Pick instead | SageMaker AI | Azure ML | Vertex AI (renamed Gemini Enterprise Agent Platform) |
 
 All cells are from memory and hedged. Check current docs.
 
@@ -5507,7 +5526,7 @@ INFO q37_sa.yaml passed for resource serviceaccount/trainer-aks against version 
 
 ---
 
-### Q38 ⭐ 🔴 Observability for ML on Kubernetes: kubectl top and metrics-server, Prometheus scraping of the model's /metrics endpoint, GPU metrics through DCGM exporter (hedge), liveness of dashboards versus alerts, events and logs retention, and the four signals to alert on for a model service (latency, errors, saturation, and a model-quality proxy). Give a ServiceMonitor or scrape-config sketch, a Python prometheus-style metrics text parser and PromQL examples for p95 latency and GPU utilisation (hedged). Not executed on a cluster; Part 8 owns model monitoring.
+### Q38 ⭐⭐ 🔴 Observability for ML on Kubernetes: kubectl top and metrics-server, Prometheus scraping of the model's /metrics endpoint, GPU metrics through DCGM exporter (hedge), liveness of dashboards versus alerts, events and logs retention, and the four signals to alert on for a model service (latency, errors, saturation, and a model-quality proxy). Give a ServiceMonitor or scrape-config sketch, a Python prometheus-style metrics text parser and PromQL examples for p95 latency and GPU utilisation (hedged). Not executed on a cluster; Part 8 owns model monitoring.
 **Asked at:** Autoscaling write-ups (techinterview.org 'System Design Interview: Kubernetes Autoscaling (HPA, VPA, KEDA, Cluster Autoscaler)', AWS EKS ML inference autoscaling HPA and KEDA guide, CloudNativeNow KEDA articles, dev.to VPA/HPA/KEDA patterns; search snippets only, not opened); editorial and vendor docs, not verified candidate reports; senior MLOps and platform loops
 **Say this first (1 line):** Metrics-server gives quick CPU and memory (`kubectl top`), Prometheus scrapes the model's `/metrics`, a GPU exporter such as DCGM gives GPU metrics, and I alert on four signals: latency, errors, saturation and a model-quality proxy.
 
@@ -5532,7 +5551,20 @@ sum(rate(http_requests_total{code=~"5.."}[5m])) / sum(rate(http_requests_total[5
 avg by (pod) (DCGM_FI_DEV_GPU_UTIL)
 ```
 
-**Code:** a ServiceMonitor sketch and a Python parser for the text format with a histogram quantile, as above.
+**Code:** a ServiceMonitor sketch and a Python parser for the text format with a histogram quantile, as above. The sample scrape `q38_metrics.txt`:
+```text
+# HELP http_request_duration_seconds Request latency
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{route="/predict",le="0.05"} 600
+http_request_duration_seconds_bucket{route="/predict",le="0.1"} 850
+http_request_duration_seconds_bucket{route="/predict",le="0.25"} 940
+http_request_duration_seconds_bucket{route="/predict",le="0.5"} 985
+http_request_duration_seconds_bucket{route="/predict",le="+Inf"} 1000
+http_request_duration_seconds_count{route="/predict"} 1000
+http_requests_total{route="/predict",code="200"} 970
+http_requests_total{route="/predict",code="500"} 30
+model_prediction_score_mean 0.61
+```
 ```yaml
 # Prometheus Operator CRD (monitoring.coreos.com/v1). Needs the operator installed: not executed. Check current docs for fields.
 apiVersion: monitoring.coreos.com/v1
@@ -5586,7 +5618,7 @@ except ValueError as e: print("bad input   :", e)
 python3 -I q38_parse.py
 ```
 
-**Output (my run):** the parser ran on a sample file (`code/q38_metrics.txt`); the numbers match the hand calculation. The ServiceMonitor was only parsed with PyYAML: it is a CRD, so `kubernetes-validate` has no schema for it, and Prometheus, PromQL, DCGM and `kubectl top` are **not executed**: no cluster.
+**Output (my run):** the parser ran on the sample scrape above; the numbers match the hand calculation. The ServiceMonitor was only parsed with PyYAML: it is a CRD, so `kubernetes-validate` has no schema for it, and Prometheus, PromQL, DCGM and `kubectl top` are **not executed**: no cluster.
 ```text
 samples parsed: 9
 p95 latency  : 0.3056 s
@@ -5605,7 +5637,7 @@ ServiceMonitor {'port': 'http', 'path': '/metrics', 'interval': '15s'}
 
 ---
 
-### Q39 ⭐ 🔴 Design question: an ML platform on Kubernetes for 30 data scientists with 16 shared GPUs. Cover namespaces and quotas per team, a Kueue-style queue or priority classes, GPU node pools with taints, notebook pods with idle culling, a training Job template, KServe or plain Deployments for serving, a shared model registry, a Helm chart per service type, HPA and KEDA rules, and cost visibility. Draw it as a table of components and owners and give a script that checks a team request against its GPU quota. Pure design; nothing is executed.
+### Q39 ⭐⭐ 🔴 Design question: an ML platform on Kubernetes for 30 data scientists with 16 shared GPUs. Cover namespaces and quotas per team, a Kueue-style queue or priority classes, GPU node pools with taints, notebook pods with idle culling, a training Job template, KServe or plain Deployments for serving, a shared model registry, a Helm chart per service type, HPA and KEDA rules, and cost visibility. Draw it as a table of components and owners and give a script that checks a team request against its GPU quota. Pure design; nothing is executed.
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** One cluster, a namespace and GPU quota per team, a tainted GPU pool, a queue (Kueue-style) or priority classes for fairness, notebooks that cull when idle, Jobs for training, a Deployment or KServe for serving, and cost visibility per namespace; 16 GPUs for 30 people means sharing and queueing are the design.
 
@@ -5615,7 +5647,7 @@ ServiceMonitor {'port': 'http', 'path': '/metrics', 'interval': '15s'}
 - **Idle culling:** stop notebooks with no activity for N hours, release the GPU, keep the PVC.
 - **Training:** a Job template (checkpointing, TTL, resource requests, a queue label). Serving: Deployments with HPA for simple cases, KServe if you want canary and scale-to-zero (check current docs).
 - **Shared things:** model registry (one place for versions), Helm chart per service type (training, serving, notebook), HPA and KEDA rules for serving, cost visibility by namespace labels.
-- **Failure modes:** one team hoards GPUs by holding idle notebooks; quotas sum above 16 and nobody can run; no preemption so a long job blocks serving; quota set on limits not requests; fragmentation (4 free GPUs spread over 4 nodes cannot run an 8-GPU job).
+- **Failure modes:** one team hoards GPUs by holding idle notebooks; quotas sum above 16 and nobody can run; no preemption so a long job blocks serving; a GPU quota written without the `requests.` prefix (the only form allowed for extended resources); fragmentation (4 free GPUs spread over 4 nodes cannot run an 8-GPU job).
 
 **Example (components and owners):**
 
@@ -5687,6 +5719,7 @@ INFO q39_quota.yaml passed for resource resourcequota/gpu-quota against version 
 ```
 
 **Follow-ups:**
+- *Would you use DRA?* On a new cluster it is worth evaluating: claims can ask for a GPU by attributes such as memory, and quotas can cap claims per DeviceClass (Q43). Check that your driver and your queueing tool support it.
 - *Time-slicing or MIG to share a GPU?* Time-slicing has no memory or fault isolation; MIG (on supported GPUs) gives hardware isolation. Use for small inference and notebooks; check current docs.
 - *How do you stop hoarding?* Quotas, idle culling, a max runtime on GPU notebooks, and a usage report per team.
 - *Why a queue, not just quota?* Quota says no; a queue says wait, and lets idle capacity be used.
@@ -5700,17 +5733,48 @@ INFO q39_quota.yaml passed for resource resourcequota/gpu-quota against version 
 **Say this first (1 line):** Kubernetes minor versions go out of support quickly, so upgrades are routine; before each one I scan manifests and chart output for removed API versions, validate against the target version, drain nodes carefully, and confirm the GPU driver and device plugin work with the new node image.
 
 **Then explain:**
-- **Short support window:** minor releases come several times a year and each is supported for a limited time (check current docs for the window; managed clouds add their own dates). Staying behind means no patches, and skipping minors is not allowed for control planes (upgrade one minor at a time).
+- **Short support window:** about three minor releases a year, each patched upstream for roughly 14 months (check the release page; managed clouds add their own dates and paid extended support). Staying behind means no patches, and skipping minors is not allowed for control planes (upgrade one minor at a time).
 - **API removals:** beta APIs get removed. Examples (hedged, from my memory of the deprecation guide, check current docs): `extensions/v1beta1` Ingress (removed in 1.22), `batch/v1beta1` CronJob (1.25), `autoscaling/v2beta1` HPA (1.25), `autoscaling/v2beta2` HPA (1.26), `policy/v1beta1` PodSecurityPolicy (1.25). Apply of an old manifest then fails after the upgrade.
 - **Before the upgrade:** render Helm charts to YAML and scan it; run a validator against the target version; look for old apiVersions in charts you pinned and fix or bump the chart; also check stored objects and clients (CI scripts, operators) that still call old APIs.
-- **Nodes:** upgrade the control plane first, then nodes (kubelet may be at most a few minors behind; check the version skew policy). Drain a node: cordon it, evict pods respecting PodDisruptionBudgets, upgrade or replace the node, uncordon. Training pods without checkpoints lose work on drain.
+- **Nodes:** upgrade the control plane first, then nodes (the kubelet may be up to three minor versions older than the API server, never newer; check the version skew policy). Drain a node: cordon it, evict pods respecting PodDisruptionBudgets, upgrade or replace the node, uncordon. Training pods without checkpoints lose work on drain.
+- **Not only APIs:** read the release notes for removed flags, feature gates and runtime requirements (for example IPVS proxy mode is deprecated since 1.35, and a new release can require a newer containerd or CRI-O).
 - **GPU stack:** a new node image can bring a different kernel and driver. Check that the driver, container toolkit and device plugin (or GPU Operator) versions support it, test on one canary node, and keep the old image to roll back.
 - **Failure modes:** a chart with an old apiVersion fails at install after the upgrade; PDB with `maxUnavailable: 0` blocks drain forever; drain kills a long training job; GPU nodes come back without `nvidia.com/gpu` capacity.
 
 **Example:** the file below has an HPA at `autoscaling/v2beta2` and a CronJob at `batch/v1beta1`. Scan says: both removed (1.26 and 1.25 in my table). The validator agrees: the CronJob has no schema from 1.25 onward, while the HPA validates against 1.25 but not against 1.26 or 1.37. The fix is to move to `autoscaling/v2` and `batch/v1`, and re-validate.
 
-**Code:** a removed-API scanner plus a strict multi-version validation through the `kubernetes_validate` Python API. The removal table is only examples. The bundled schemas here cover 1.25 to 1.37; 1.24 raised an `IndexError` when I tried it, so I left it out.
+**Code:** a removed-API scanner plus a strict multi-version validation through the `kubernetes_validate` Python API. The removal table is only examples. The schemas used here cover 1.25 to 1.37; 1.24 raised an `IndexError` when I tried it, so I left it out (1.38 is newer than this library release). The script reads three files in `q40_manifests/`: `ok_deploy.yaml`, `old_ingress.yaml` and `old_hpa_cronjob.yaml`.
 ```yaml
+# ----- q40_manifests/ok_deploy.yaml -----
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: model-api}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: model-api}}
+  template:
+    metadata: {labels: {app: model-api}}
+    spec:
+      containers:
+      - name: api
+        image: registry.example.com/model-api:1.2.0
+        resources: {requests: {cpu: 100m, memory: 256Mi}}
+```
+```yaml
+# ----- q40_manifests/old_ingress.yaml -----
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata: {name: model-api}
+spec:
+  rules:
+  - host: models.example.com
+    http:
+      paths:
+      - path: /
+        backend: {serviceName: model-api, servicePort: 80}
+```
+```yaml
+# ----- q40_manifests/old_hpa_cronjob.yaml -----
 apiVersion: autoscaling/v2beta2
 kind: HorizontalPodAutoscaler
 metadata: {name: model-api}
@@ -5827,3 +5891,358 @@ INFO q40_manifests/ok_deploy.yaml passed for resource deployment/model-api again
 
 ---
 
+### Q41 ⭐⭐⭐ 🔴 You must serve a large LLM (say a 70B model) on Kubernetes. What breaks with a plain Deployment, Service and HPA, and what do KServe's LLMInferenceService and llm-d add?
+**Asked at:** Expert extension based on 2026 platform changes (llm-d and KServe announcements and docs; search snippets only, not opened); not a verified company report; ML platform, MLOps and LLMOps loops
+**Say this first (1 line):** One replica may need several GPUs and minutes to start, round-robin wastes the prefix cache and CPU-based HPA scales on the wrong signal, so I need model-aware routing and autoscaling, which is what the LLM serving layers such as llm-d with KServe add.
+
+**Then explain:**
+- **Size first.** 70 billion parameters at 16 bits is about 140 GB of weights before any KV cache, so one replica spans several GPUs (or uses a quantised model on fewer). KV cache grows with users times context length (Book 2 Part 1 Q6). This decides node shape and parallelism before any YAML.
+- **What breaks with the plain setup:**
+  - A replica can be a multi-GPU pod, or a group of pods on several nodes that must start and fail together (LeaderWorkerSet is the usual building block).
+  - Start-up is minutes (image, weights), so you need startup probes, cached or mounted weights (Q28) and warm replicas.
+  - A Service balances connections, not work. Requests differ hugely in length, and a replica that already holds a long system prompt in its cache is the cheaper one to send to.
+  - CPU utilisation says little about a GPU inference server. Scale on waiting requests, KV-cache use or latency (Q19).
+- **What the LLM layers add:**
+  - **Inference-aware routing:** the Gateway API Inference Extension adds an `InferencePool` resource (v1, stable) with an endpoint picker that chooses a replica from queue length and cache state.
+  - **llm-d:** a CNCF Sandbox project (March 2026) built around vLLM and that extension: cache-aware scheduling and prefill/decode disaggregation.
+  - **KServe `LLMInferenceService`:** one resource that describes model, router, decode pods and optional prefill pods, using llm-d pieces underneath.
+- **Disaggregation.** Prefill (reading the prompt) is compute heavy; decode (writing tokens) is limited by memory bandwidth. Separate pools scale independently, at the price of moving KV cache over the network. Do not start with it: first measure whether long prompts are hurting your decode latency.
+- **Failure modes:** prefix routing that pins all traffic to one replica (keep a load cap); autoscaler slower than the model load; preemption of one pod of a multi-node group; CRD versions that move quickly, so pin them.
+
+**Example:** For a Llama-style 70B shape (80 layers, 8 KV heads of size 128, 16-bit), one cached token costs 2 x 80 x 8 x 128 x 2 = 327,680 bytes. 10 users with 4,000 tokens need about 13 GB; 100 users with 8,000 tokens need about 262 GB, more than the weights. The toy router below sends 2,000 requests from 12 tenants to 4 replicas: round-robin hits the prefix cache 32 percent of the time, prefix-aware routing with a load cap 94 percent.
+
+**Code:**
+```python
+"""(1) Why a 70B-class model does not fit one small GPU. (2) Why round-robin wastes a prefix cache.
+A toy: made-up traffic, no GPU, no vLLM, no llm-d."""
+import random
+from collections import OrderedDict
+
+# --- 1. memory: a 70B Llama-style config: 80 layers, 8 KV heads of size 128, 16-bit values
+params, layers, kv_heads, head_dim, bytes_per = 70e9, 80, 8, 128, 2
+weights_gb = params * bytes_per / 1e9
+kv_per_token = 2 * layers * kv_heads * head_dim * bytes_per        # 2 = one key and one value
+print(f"weights, 16-bit      : {weights_gb:.0f} GB")
+print(f"KV cache per token   : {kv_per_token:,} bytes")
+for users, ctx in [(10, 4000), (100, 8000)]:
+    print(f"KV cache {users:>3} x {ctx} tok: {users * ctx * kv_per_token / 1e9:6.1f} GB")
+
+# --- 2. routing: 4 replicas, 12 tenants, each tenant has its own long system prompt
+REPLICAS, TENANTS, CACHE_SLOTS, PREFIX_TOK, OWN_TOK = 4, 12, 4, 2000, 200
+random.seed(0)
+traffic = [random.randrange(TENANTS) for _ in range(2000)]
+
+def simulate(policy):
+    caches = [OrderedDict() for _ in range(REPLICAS)]   # LRU of tenant prefixes per replica
+    recent = []                                         # replicas used by the last 8 requests = "load"
+    hits, computed, served = 0, 0, [0] * REPLICAS
+    for i, tenant in enumerate(traffic):
+        load = [recent.count(r) for r in range(REPLICAS)]
+        if policy == "round-robin":
+            r = i % REPLICAS
+        elif policy == "least-loaded":
+            r = min(range(REPLICAS), key=lambda x: (load[x], x))
+        else:                                           # prefix-aware, unless that replica is too busy
+            warm = [x for x in range(REPLICAS) if tenant in caches[x] and load[x] <= 3]
+            r = min(warm or range(REPLICAS), key=lambda x: (load[x], x))
+        if tenant in caches[r]:
+            hits += 1; computed += OWN_TOK; caches[r].move_to_end(tenant)
+        else:
+            computed += PREFIX_TOK + OWN_TOK; caches[r][tenant] = True
+            if len(caches[r]) > CACHE_SLOTS: caches[r].popitem(last=False)
+        served[r] += 1
+        recent = (recent + [r])[-8:]
+    return hits / len(traffic), computed, max(served) / (len(traffic) / REPLICAS)
+
+print(f"\n{'policy':14}{'prefix hit rate':>16}{'prompt tokens computed':>24}{'busiest / mean':>16}")
+for p in ("round-robin", "least-loaded", "prefix-aware"):
+    h, c, imb = simulate(p)
+    print(f"{p:14}{h:>15.0%}{c:>24,}{imb:>16.2f}")
+```
+```yaml
+# Sketch of a KServe LLMInferenceService. Field names from search snippets and memory: check the KServe docs
+# for your version. Only parsed with PyYAML, not validated or applied.
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: chat-llm
+spec:
+  model:
+    uri: hf://meta-llama/Llama-3.1-8B-Instruct   # example model id
+  replicas: 2                # decode (or combined) replicas
+  router:
+    scheduler: {}            # endpoint picker: routes by queue depth and cache state
+  template:                  # decode pods
+    containers:
+      - name: main
+        resources:
+          limits: {nvidia.com/gpu: 1}
+  prefill:                   # optional: separate prefill pods (disaggregated serving)
+    replicas: 1
+    template:
+      containers:
+        - name: main
+          resources:
+            limits: {nvidia.com/gpu: 1}
+```
+
+**Output (my run):** the Python ran. It is a toy (made-up traffic, "load" = the last 8 requests, a 4-entry prefix cache per replica); it is not vLLM or llm-d and its percentages are not benchmarks. KServe, llm-d, GPUs and the YAML are **not executed** (PyYAML parse only).
+```text
+weights, 16-bit      : 140 GB
+KV cache per token   : 327,680 bytes
+KV cache  10 x 4000 tok:   13.1 GB
+KV cache 100 x 8000 tok:  262.1 GB
+
+policy         prefix hit rate  prompt tokens computed  busiest / mean
+round-robin               32%               3,124,000            1.00
+least-loaded              34%               3,038,000            1.33
+prefix-aware              94%                 644,000            1.06
+```
+
+**Follow-ups:**
+- *Do I always need llm-d?* No. One small model on one GPU behind a Deployment is fine. It pays off with several replicas, long shared prefixes or very large models.
+- *What do you autoscale on?* Queue length and KV-cache use from the model server, with a warm minimum; check the metric names of your server.
+- *Where do vLLM internals fit?* Book 2 owns them; this question is about the cluster layer around it.
+
+**Common mistakes:** sizing from weights and forgetting KV cache; HPA on CPU; a liveness probe that kills the pod while it loads; adopting prefill/decode disaggregation before measuring anything.
+
+---
+
+### Q42 ⭐⭐ 🟡 The community ingress-nginx controller has been retired. How would you move a model API from Ingress to Gateway API, and what does not carry over?
+**Asked at:** Expert extension based on the 2025 to 2026 retirement announcements (Kubernetes blog; search snippets only, not opened); not a verified company report; DevOps, platform and MLOps loops
+**Say this first (1 line):** Inventory the Ingresses and their annotations, pick a Gateway API implementation, translate to Gateway plus HTTPRoute, test both side by side, then move DNS, because annotations are the part that does not translate by itself.
+
+**Then explain:**
+- **What happened.** Maintenance of `ingress-nginx` ended in March 2026: no more releases or security fixes. Existing installs keep running, which is the risk. The Ingress API itself still works.
+- **Object split.** `GatewayClass` (which implementation) and `Gateway` (listeners, TLS) belong to the platform team; `HTTPRoute` (hosts, paths, backends) belongs to the app team. Attaching across namespaces is controlled by the listener's `allowedRoutes`, and referencing a backend or Secret in another namespace needs a `ReferenceGrant`.
+- **Better than annotations:** weighted `backendRefs` give a standard canary, and header matches and request timeouts are fields. Body-size limits, auth and rate limits are still implementation-specific policies.
+- **Migration order.** 1) `kubectl get ingress -A` and list every annotation. 2) Choose an implementation and check its conformance. 3) Convert, using `ingress2gateway` (1.0 released March 2026) as a first draft. 4) Run the new Gateway on its own address and replay real requests, including large payloads and slow calls. 5) Shift DNS gradually and keep the old path for rollback.
+- **Failure modes:** a dropped `configuration-snippet` that was doing auth or header work; different default timeouts and body limits breaking big inference payloads; path matching differences; streaming responses being buffered.
+
+**Example:** The script converts an Ingress with two paths and three annotations, adds a 10 percent canary for the model service (weights 90 and 10), turns the read timeout into a request timeout, and reports what a person must still decide.
+
+**Code:**
+```python
+"""Translate one ingress-nginx style Ingress into Gateway API objects and list what does NOT translate.
+A teaching sketch; the maintained tool for real migrations is ingress2gateway."""
+import yaml
+
+INGRESS = """
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ml-api
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+    nginx.ingress.kubernetes.io/configuration-snippet: "more_set_headers 'X-Model: v2';"
+spec:
+  ingressClassName: nginx
+  tls: [{hosts: [ml.example.com], secretName: ml-example-com-tls}]
+  rules:
+  - host: ml.example.com
+    http:
+      paths:
+      - {path: /v1/predict, pathType: Prefix, backend: {service: {name: model-svc, port: {number: 80}}}}
+      - {path: /docs, pathType: Prefix, backend: {service: {name: docs-svc, port: {number: 80}}}}
+"""
+PREFIX = "nginx.ingress.kubernetes.io/"
+
+def convert(ing, canary=None):
+    name, spec, ann = ing["metadata"]["name"], ing["spec"], ing["metadata"].get("annotations", {})
+    notes = []
+    tls = spec["tls"][0]
+    gateway = {"apiVersion": "gateway.networking.k8s.io/v1", "kind": "Gateway",
+               "metadata": {"name": "public"},
+               "spec": {"gatewayClassName": "REPLACE-WITH-YOUR-CLASS",
+                        "listeners": [{"name": "https", "protocol": "HTTPS", "port": 443, "hostname": tls["hosts"][0],
+                                       "tls": {"mode": "Terminate", "certificateRefs": [{"name": tls["secretName"]}]}}]}}
+    rules = []
+    for p in spec["rules"][0]["http"]["paths"]:
+        svc = p["backend"]["service"]
+        refs = [{"name": svc["name"], "port": svc["port"]["number"]}]
+        if canary and svc["name"] == canary["stable"]:
+            refs[0]["weight"] = 100 - canary["percent"]
+            refs.append({"name": canary["new"], "port": svc["port"]["number"], "weight": canary["percent"]})
+        kind = {"Prefix": "PathPrefix", "Exact": "Exact"}[p["pathType"]]
+        rule = {"matches": [{"path": {"type": kind, "value": p["path"]}}], "backendRefs": refs}
+        if PREFIX + "proxy-read-timeout" in ann:
+            rule["timeouts"] = {"request": ann[PREFIX + "proxy-read-timeout"] + "s"}
+        rules.append(rule)
+    for key in ann:
+        short = key.removeprefix(PREFIX)
+        if short == "proxy-read-timeout":
+            notes.append(f"{short}: mapped to timeouts.request, which limits the WHOLE request, not the gap between reads")
+        elif short == "proxy-body-size":
+            notes.append(f"{short}: no standard field; use your implementation's policy resource")
+        else:
+            notes.append(f"{short}: NOT translated; rewrite by hand (raw nginx config has no equivalent)")
+    route = {"apiVersion": "gateway.networking.k8s.io/v1", "kind": "HTTPRoute", "metadata": {"name": name},
+             "spec": {"parentRefs": [{"name": "public"}], "hostnames": [spec["rules"][0]["host"]], "rules": rules}}
+    return gateway, route, notes
+
+if __name__ == "__main__":
+    gw, route, notes = convert(yaml.safe_load(INGRESS), canary={"stable": "model-svc", "new": "model-v2-svc", "percent": 10})
+    print(yaml.safe_dump_all([gw, route], sort_keys=False))
+    print("review by hand:")
+    for n in notes:
+        print(" -", n)
+```
+
+**Output (my run):** the converter ran. Gateway API objects are CRDs: nothing was validated against their schema or applied (**not executed**: no cluster, no controller).
+```text
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: public
+spec:
+  gatewayClassName: REPLACE-WITH-YOUR-CLASS
+  listeners:
+  - name: https
+    protocol: HTTPS
+    port: 443
+    hostname: ml.example.com
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - name: ml-example-com-tls
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ml-api
+spec:
+  parentRefs:
+  - name: public
+  hostnames:
+  - ml.example.com
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /v1/predict
+    backendRefs:
+    - name: model-svc
+      port: 80
+      weight: 90
+    - name: model-v2-svc
+      port: 80
+      weight: 10
+    timeouts:
+      request: 120s
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /docs
+    backendRefs:
+    - name: docs-svc
+      port: 80
+    timeouts:
+      request: 120s
+
+review by hand:
+ - proxy-body-size: no standard field; use your implementation's policy resource
+ - proxy-read-timeout: mapped to timeouts.request, which limits the WHOLE request, not the gap between reads
+ - configuration-snippet: NOT translated; rewrite by hand (raw nginx config has no equivalent)
+```
+
+**Follow-ups:**
+- *Does a request timeout equal the old read timeout?* No. The old one limited the gap between reads; the new field limits the whole request, so long streaming answers need care.
+- *Can both run at once?* Yes, on different load balancer addresses, which is how you test before moving DNS.
+- *Do you have to move to Gateway API?* No. Another maintained Ingress controller is valid, but annotations differ there too.
+
+**Common mistakes:** assuming the manifests keep working unchanged on another controller; converting with a tool and not reviewing the annotations; switching DNS with no rollback; believing the Ingress API was removed.
+
+---
+
+### Q43 ⭐⭐ 🔴 What is Dynamic Resource Allocation (DRA), and how is asking for a GPU through it different from nvidia.com/gpu and the device plugin?
+**Asked at:** Expert extension based on Kubernetes release notes (DRA graduation; search snippets only, not opened); not a verified company report; GPU platform and MLOps loops
+**Say this first (1 line):** The device plugin gives the scheduler a count of identical things, while DRA publishes each device with its attributes and lets a pod claim "a GPU with these properties", which the scheduler then allocates.
+
+**Then explain:**
+- **Status.** The core DRA API (`resource.k8s.io/v1`) is stable since Kubernetes 1.34. You still need a vendor DRA driver, and driver features mature on their own schedule (check the NVIDIA DRA driver docs).
+- **Objects.** `ResourceSlice`: the driver publishes devices and attributes. `DeviceClass`: an admin-defined class. `ResourceClaim` or `ResourceClaimTemplate`: what a workload asks for, with CEL selectors. The pod lists the claim and each container references it.
+- **What it solves.** Mixed GPU pools without one node label per model, asking by memory size, sharing one claim between containers, and partitioned or shared devices where the driver supports them.
+- **What it does not solve.** It does not create capacity, give gang scheduling (Q30) or remove fragmentation.
+- **Migration.** Device plugin requests keep working and are still very common. Do not let both mechanisms hand out the same GPUs unless your versions support it (1.37 added stable support for serving the old extended-resource name through DRA; check).
+- **Failure modes:** a selector no device matches leaves the pod Pending; a driver missing on a node means no ResourceSlice; dashboards and quotas built on `requests.nvidia.com/gpu` stop counting DRA claims.
+
+**Example:** A pool has 16, 16, 24, 40 and 80 GiB GPUs and the model needs 40 GiB. Counting GPUs, the toy gives the first three pods small cards and they fail at model load. Selecting by memory, two pods get the 40 and 80 GiB cards and the third waits.
+
+**Code:** the claim and pod, then a toy allocator. `gpu.nvidia.com` is the class name the NVIDIA driver publishes (check your install).
+```yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: one-big-gpu
+spec:
+  spec:
+    devices:
+      requests:
+      - name: gpu
+        exactly:
+          deviceClassName: gpu.nvidia.com      # published by the vendor's DRA driver
+          selectors:
+          - cel:
+              expression: "device.capacity['gpu.nvidia.com'].memory.compareTo(quantity('40Gi')) >= 0"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: serve-dra
+spec:
+  resourceClaims:
+  - name: gpu
+    resourceClaimTemplateName: one-big-gpu     # each pod gets its own claim
+  containers:
+  - name: server
+    image: registry.example.com/llm-server:3.2
+    resources:
+      claims:
+      - name: gpu
+```
+```python
+"""Count-based (device plugin) vs attribute-based (DRA style) allocation on a made-up inventory."""
+GPUS = [("node-a", "T4", 16), ("node-a", "T4", 16), ("node-b", "L4", 24), ("node-c", "A100", 40), ("node-c", "A100", 80)]
+NEED_GIB = 40
+
+def by_count(free):                       # nvidia.com/gpu: 1 -> any GPU counts the same
+    return free[0] if free else None
+
+def by_selector(free, min_gib):           # DRA: keep only devices whose attributes match, else stay Pending
+    return next((g for g in free if g[2] >= min_gib), None)
+
+for label, pick in [("count only      ", by_count), (f"memory >= {NEED_GIB} GiB", lambda f: by_selector(f, NEED_GIB))]:
+    free = list(GPUS)
+    for pod in ("pod-1", "pod-2", "pod-3"):
+        g = pick(free)
+        if g is None:
+            print(f"{label} {pod}: Pending (no device matches)")
+            continue
+        free.remove(g)
+        ok = "ok" if g[2] >= NEED_GIB else f"fails at model load: needs {NEED_GIB} GiB"
+        print(f"{label} {pod}: {g[0]} {g[1]} {g[2]} GiB -> {ok}")
+```
+
+**Output (my run):** the allocator ran and `kubernetes-validate --strict` accepted both objects (schema only; it does not check the CEL expression or that the class exists). No cluster, driver or GPU: scheduling is **not executed**.
+```text
+count only       pod-1: node-a T4 16 GiB -> fails at model load: needs 40 GiB
+count only       pod-2: node-a T4 16 GiB -> fails at model load: needs 40 GiB
+count only       pod-3: node-b L4 24 GiB -> fails at model load: needs 40 GiB
+memory >= 40 GiB pod-1: node-c A100 40 GiB -> ok
+memory >= 40 GiB pod-2: node-c A100 80 GiB -> ok
+memory >= 40 GiB pod-3: Pending (no device matches)
+
+$ kubernetes-validate --strict dra.yaml
+INFO dra.yaml passed for resource resourceclaimtemplate/one-big-gpu against version 1.37
+INFO dra.yaml passed for resource pod/serve-dra against version 1.37
+```
+
+**Follow-ups:**
+- *Claim or claim template?* A template creates one claim per pod. A standalone claim is shared by the pods that name it.
+- *Do I need it for one GPU type and whole GPUs?* Not really. The device plugin is simpler; DRA pays off with mixed hardware or sharing.
+- *How do you check what is available?* List ResourceSlices and ResourceClaims; `kubectl describe node` alone will not show the whole picture.
+
+**Common mistakes:** saying DRA replaced the device plugin everywhere; forgetting the vendor driver; expecting DRA to fix gang scheduling; leaving quota and cost reports on the old resource name.
+
+---
