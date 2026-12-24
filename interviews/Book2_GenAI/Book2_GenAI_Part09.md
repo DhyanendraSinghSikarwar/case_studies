@@ -1,9 +1,9 @@
 # Book 2 — Part 09: LLM Evaluation (eval sets, metrics, LLM-as-judge, RAGAS, hallucination, benchmarks, statistics, CI, safety, online)
 
 **Topic:** how to evaluate LLM applications: eval-set and golden-set design, offline vs online evaluation, reference-based metrics and their limits, pass@k and perplexity, LLM-as-a-judge (biases, pairwise vs pointwise, calibration, rubrics), RAGAS-style RAG metrics, hallucination and groundedness, public benchmarks (MMLU, HumanEval, SWE-bench, MT-Bench, Chatbot Arena), contamination and saturation, human evaluation and agreement, statistical rigour (confidence intervals, paired tests, sample size, run variance), regression testing and CI gates, safety and red-team evaluation, A/B tests and online monitoring, tooling, error analysis, cost, coding questions (pass@k, Elo, bootstrap, kappa, a mini harness) and senior design questions.
-**Target:** 45  |  **Actual:** 46 (⭐⭐⭐ 15, ⭐⭐ 21, ⭐ 10)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Target:** 45  |  **Actual:** 48 (⭐⭐⭐ 12, ⭐⭐ 26, ⭐ 10)  |  **Date:** 2026-12-24  |  **Status:** Answers written, reviewed; 2026 refresh done
 
-Scope note: earlier parts cover the basics, and answers here must go deeper and cross-reference, not repeat. Part 2 covers the definition of perplexity (Q7), decontamination of pretraining corpora (Q30) and emergent abilities vs metrics (Q40); Part 3 covers prompt evaluation and LLM-judge limits at prompt level (Q32) and tool-use evaluation (Q44); Part 4 covers evaluating a fine-tuned model before shipping (Q9) and benchmark contamination in fine-tuning data (Q34); Part 5 covers evaluating aligned models and win rates (Q10), red-team basics (Q23), guardrail measurement (Q29) and reward-model evaluation (Q32); Part 6 covers retrieval metrics, golden sets for RAG, and generation metrics at overview level (Q10, Q39, Q40); Part 7 covers component ablations and GraphRAG-vs-vector judging (Q14, Q46); Part 8 covers agent evaluation, agent regression testing and non-deterministic agent suites (Q14, Q39, Q51). Part 9 owns the general evaluation method: judges, statistics, benchmarks, harness code and eval strategy. Agent-specific evaluation points to Part 8, monitoring and tracing depth to Part 11, and cost and latency of serving to Part 10. Tool landscapes and benchmark leaderboards change quickly (provider eval products, Arena naming and methodology, SWE-bench variants): answers must hedge unverified current-state claims and tell the reader to check the live docs. Headline numbers (judge agreement above 80%, Codex pass@k, SWE-bench scores, MMLU-Pro drops, PoLL cost claims) are authors' reported results in their stated setting and must be labelled as such.
+Scope note: earlier parts cover the basics, and answers here must go deeper and cross-reference, not repeat. Part 2 Q7 defines perplexity, Part 2 Q30 covers decontamination of pretraining corpora and Part 2 Q40 emergent abilities vs metrics; Part 3 Q32 covers prompt evaluation and LLM-judge limits at prompt level and Part 3 Q44 tool-use evaluation; Part 4 Q9 covers evaluating a fine-tuned model before shipping and Part 4 Q34 benchmark contamination in fine-tuning data; Part 5 Q10 covers evaluating aligned models and win rates, Part 5 Q23 red-team basics, Part 5 Q29 guardrail measurement and Part 5 Q32 reward-model evaluation; Part 6 Q10, Part 6 Q39 and Part 6 Q40 cover retrieval metrics, generation metrics at overview level and RAG golden sets; Part 7 Q14 and Part 7 Q46 cover component ablations and GraphRAG-vs-vector judging; Part 8 Q14, Part 8 Q39 and Part 8 Q51 cover agent evaluation, agent regression testing and non-deterministic agent suites. Part 9 owns the general evaluation method: judges, statistics, benchmarks, harness code and eval strategy. Agent-specific evaluation points to Part 8, monitoring and tracing depth to Part 11, and cost and latency of serving to Part 10. Tool landscapes and benchmark leaderboards change quickly (provider eval products, Arena naming and methodology, SWE-bench variants): answers must hedge unverified current-state claims and tell the reader to check the live docs. Headline numbers (judge agreement above 80%, Codex pass@k, SWE-bench scores, MMLU-Pro drops, PoLL cost claims) are authors' reported results in their stated setting and must be labelled as such.
 
 Evidence limits: no candidate-reported evaluation questions were found (Glassdoor, Reddit and Blind returned nothing relevant); the "Asked at" tags are company types, and where an interview-prep guide or a listing describes a prompt this is marked as a guide (not a candidate report). Star ratings blend topic frequency across guides with judgement. See research_notes/Book2_Part09_sources.md for which pages were opened.
 
@@ -19,7 +19,7 @@ Evidence limits: no candidate-reported evaluation questions were found (Glassdoo
 - **Build in layers, cheapest first:** deterministic checks (format, schema, exact answers, forbidden strings), then LLM judges for subjective criteria, then humans for calibration and edge cases (judge calibration is Q6, human design Q24).
 - **Offline vs online:** offline (a frozen test set, run on every change) is repeatable and cheap, so it gates releases. Online (A/B tests, implicit feedback, sampled production traces scored by a judge) shows what real users do, including queries your set never sampled. Failures found online become new offline cases (Q30, Q15). OpenAI's evaluation guidance describes the same loop: continuous evaluation grown from logs (vendor docs, opened).
 - **Start from error analysis, not from metrics:** read real traces, name the failure modes, then build evals for the ones that matter (Hamel Husain's FAQ, a practitioner view; see Q15).
-- **Scope pointers:** retrieval vs generation metrics are in Part 6 Q10 and Q39, agent evaluation in Part 8 Q14, evaluating a fine-tuned model in Part 4 Q9, monitoring depth in Part 11.
+- **Scope pointers:** retrieval vs generation metrics are in Part 6 Q10 and Part 6 Q39, agent evaluation in Part 8 Q14, evaluating a fine-tuned model in Part 4 Q9, monitoring depth in Part 11.
 
 **Example:** Toy support bot, 20 cases (synthetic). With the gold document handed to the generator it answers 20/20, so a model-only eval says "ship". Run end to end with a retriever that finds the right document 70% of the time (assumed), it scores 12/20 in this run. On simulated traffic where 30% of queries are typos (assumed retrieval hit rate 0.4 on those), the pass rate is 0.62. The model was never the problem; the system eval and the online slice found it.
 
@@ -162,7 +162,7 @@ version v1: 7fb70dfa | after adding one case: e671e548
 
 **Common mistakes:** using the same examples in the prompt and in the test; building only from easy happy-path queries; no unanswerable or edge cases; editing cases without versioning; labelling with no guideline so labels are noisy.
 
-### Q3 ⭐⭐⭐ 🟢 Reference-based metrics for generated text: what do exact match, token F1, BLEU, ROUGE and BERTScore measure, when does each fit, and why do they fail for open-ended LLM output?
+### Q3 ⭐⭐ 🟢 Reference-based metrics for generated text: what do exact match, token F1, BLEU, ROUGE and BERTScore measure, when does each fit, and why do they fail for open-ended LLM output?
 **Asked at:** all types; interview-prep guides list BLEU/ROUGE limits as a junior-level check (guides, not candidate reports)
 **Say this first (1 line):** These metrics compare the model's text to a reference by overlap of words (exact match, F1, BLEU, ROUGE) or by embedding similarity (BERTScore); they work when answers are short and constrained, and they fail for open-ended output because many different texts are equally correct.
 
@@ -550,7 +550,7 @@ per-criterion report: {'faithfulness': 'PASS', 'relevance': 'PASS', 'tone': 'FAI
 - **Answer (response) relevancy:** an LLM generates questions from the answer (default 3), and the score is the mean cosine similarity between each generated question's embedding and the original question's. The docs state it does not check factuality.
 - **What they miss:** (1) faithful to wrong or stale context: a correct summary of the wrong document scores 1.0; (2) incompleteness: leaving out half the answer keeps relevance high; (3) retrieval failure: nothing here checks that the right chunks were fetched (Q16); (4) the verifier's own errors; (5) averaging: a mean hides a tail of bad answers.
 - **Why 0.9 with complaints:** the metric asks 'is what you said supported?' not 'did you solve the problem?' Pair it with correctness or resolution labels, context metrics, and error analysis of complaints (Q15, Q17).
-- **Scope:** the overview of generation metrics is in Part 6 Q39; here the point is how they break. The Ragas page for context recall was not opened for this answer.
+- **Scope:** the overview of generation metrics is in Part 6 Q39; here the point is how they break (context recall and precision are Q16).
 
 **Example:** Toy implementation (word overlap standing in for the LLM verdicts, bag-of-words cosine standing in for embeddings): the Einstein-style case gives 0.5, matching the docs' pattern. An answer faithful to a stale document (14 days, current policy 30) scores 1.0. Synthetic 10-answer set (assumed numbers): mean faithfulness 0.9, human-judged resolved rate 0.6, and 2 of the 8 perfectly faithful answers were not resolved. Relevance of an on-topic but partial answer is 0.69; an off-topic answer scores 0.0.
 
@@ -685,15 +685,15 @@ abstention on unanswerable: 0.25 | false abstention on answerable: 0.0
 
 **Common mistakes:** treating consistency as correctness; checking the answer against itself; ignoring abstention; verifying only citation format and not content; trusting a detector never calibrated on your domain.
 
-### Q10 ⭐⭐⭐ 🟡 Public benchmarks (MMLU, HumanEval, SWE-bench, MT-Bench, Chatbot Arena): what does each measure, and why is a benchmark score not a product evaluation?
+### Q10 ⭐⭐ 🟡 Public benchmarks (MMLU, HumanEval, SWE-bench, MT-Bench, Chatbot Arena): what does each measure, and why is a benchmark score not a product evaluation?
 **Asked at:** all types; interview-prep guides list benchmark knowledge at junior level (guides, not candidate reports)
 **Say this first (1 line):** Public benchmarks measure narrow, standardised abilities (knowledge, small coding functions, repository bug fixes, multi-turn chat quality, human preference), so they are useful for shortlisting models but a score says little about your users, your data or your system.
 
 **Then explain:**
 - **MMLU:** 57 multiple-choice subject tasks testing knowledge; at publication most models were near chance and the largest GPT-3 about 20 points above (paper abstract). MMLU-Pro made it harder with 10 options and cleaner questions; the authors report accuracy drops of 16% to 33% and lower prompt sensitivity (authors' claim).
 - **HumanEval:** 164 hand-written Python problems with an average of 7.7 unit tests each, scored by functional correctness (Codex paper). It tests small function writing, not software engineering (Q22).
-- **SWE-bench:** 2,294 problems from real GitHub issues in 12 Python repos, scored by whether the patch passes the repository's tests; in the original paper the best model resolved 1.96% (abstract, long superseded). Current scores and Verified-subset figures change; check the live leaderboard.
-- **MT-Bench:** 80 multi-turn questions across 8 categories, scored by an LLM judge. **Chatbot Arena:** crowdsourced pairwise human votes ranked statistically; the Arena paper cites over 240K votes at the time (details in Q19, Q20).
+- **SWE-bench:** 2,294 problems from real GitHub issues in 12 Python repos, scored by whether the patch passes the repository's tests; in the original paper the best model resolved 1.96% (abstract, long superseded). Its human-screened Verified subset was the usual headline figure until OpenAI said in February 2026 that it would stop reporting it (Q22), so check which variant and harness a score refers to.
+- **MT-Bench:** 80 multi-turn questions across 8 categories, scored by an LLM judge. **Chatbot Arena** (renamed LMArena, then Arena in early 2026): crowdsourced pairwise human votes ranked statistically; the Arena paper cites over 240K votes at the time (details in Q19, Q20).
 - **Why it is not a product eval:** different task mix, different prompts and data, contamination and saturation (Q21), implementation sensitivity, and no system effects. Hugging Face reported llama-65b at 0.637, 0.488 and 0.636 on MMLU from three implementations at that time (vendor blog), and Anthropic notes small format changes shift accuracy by about 5% (vendor post).
 - **How to use:** shortlist models, then run your own golden set (Q2) on your system.
 
@@ -830,7 +830,7 @@ simulated power to detect a true +2 point gain with n=200: 0.08
 
 **Common mistakes:** comparing two intervals by eye for overlap; using an unpaired test on paired data; declaring a winner from a 2-point gap; running many variants and keeping the best (selection bias, Q28); ignoring run-to-run randomness.
 
-### Q12 ⭐⭐⭐ 🟡 What is pass@k? Explain the unbiased estimator from the Codex paper, why naive 'best of k' reporting is biased, and how pass@k differs from pass^k (all k succeed).
+### Q12 ⭐⭐ 🟡 What is pass@k? Explain the unbiased estimator from the Codex paper, why naive 'best of k' reporting is biased, and how pass@k differs from pass^k (all k succeed).
 **Asked at:** product, big tech, code-model and evaluation-focused rounds; an interview guide lists implementing pass@k as a senior-level exercise (a guide, not a candidate report)
 **Say this first (1 line):** pass@k is the probability that at least one of k sampled solutions passes the tests; the unbiased estimator draws n >= k samples, counts c correct, and computes 1 - C(n-c, k) / C(n, k) per problem, then averages across problems.
 
@@ -904,13 +904,13 @@ k=3: mean pass@k = 0.842 | mean pass^k = 0.431
 
 **Common mistakes:** using 1 - (1 - p_hat)^k; reporting pass@100 as if it were what users get; computing the binomials directly and overflowing; using n = k so the estimate is noisy; mixing pass@k and pass^k.
 
-### Q13 ⭐⭐⭐ 🟡 Code: implement the unbiased pass@k estimator (n samples, c correct) from scratch, check it against brute force, and aggregate it over problems.
+### Q13 ⭐ 🟡 Code: implement the unbiased pass@k estimator (n samples, c correct) from scratch, check it against brute force, and aggregate it over problems.
 **Asked at:** product, big tech, live-coding rounds
 **Say this first (1 line):** pass@k = 1 - C(n-c, k) / C(n, k): the chance that a random k-subset of my n samples contains at least one correct one, averaged over problems.
 
 **Then explain:** (concepts are in Q12; this answer is the implementation)
 - **Formula:** draw n samples per problem (n >= k), count c correct. pass@k = 1 - C(n-c, k) / C(n, k). If fewer than k samples are wrong (n-c < k), every k-subset has a correct one, so it is 1.0.
-- **Stable form:** C(n-c, k) / C(n, k) = product over i from n-c+1 to n of (1 - k/i). No huge binomials, no overflow for n = 200. The Codex paper's reference code is written this way (from memory, check the paper body, which was not opened in this research).
+- **Stable form:** C(n-c, k) / C(n, k) = product over i from n-c+1 to n of (1 - k/i). No huge binomials, no overflow for n = 200. The Codex paper's reference script has this shape (Q12).
 - **Aggregate:** compute per problem, then average over problems. Never average c and n first.
 - **Why plug-in is biased:** the tempting estimate 1 - (1 - c/n)^k treats c/n as the true rate. The estimator is nonlinear in c/n, so noise in c does not average out. The code computes the exact expectation over c ~ Binomial(n, p): the unbiased estimator gives the truth, the plug-in is low.
 - **pass^k (all k succeed)** is C(c, k) / C(n, k); same brute-force check applies.
@@ -981,7 +981,7 @@ Reading it: the closed form matches brute force to floating-point error for ever
 
 **Follow-ups:**
 - *What if n = k?* Then pass@k is 1 if c >= 1 else 0: just "did any sample pass", which is noisy. Use n larger than k.
-- *What n do I need?* Larger n gives a lower-variance estimate; the Codex paper used a few hundred samples per problem for large k (from memory, check). Reported results from the abstract: 28.8% single-sample and 70.2% with 100 samples per problem (reported by the authors, HumanEval, Codex).
+- *What n do I need?* Larger n gives a lower-variance estimate; the Codex paper used n = 200 samples for k up to 100 (Q12). Reported results from the abstract: 28.8% single-sample and 70.2% with 100 samples per problem (reported by the authors, HumanEval, Codex).
 - *Confidence interval?* Bootstrap over problems (Q38), because problems, not samples, are the unit of analysis.
 
 **Common mistakes:** the plug-in formula; computing with `math.comb` on big n (slow and overflow-prone in other languages); averaging c and n across problems; sampling k only once and calling it pass@k (high variance); mixing pass@k with pass^k.
@@ -1060,15 +1060,16 @@ Honest reading: "identical" showed a +0.023 change from pure noise, which is why
 **Follow-ups:**
 - *Should the judge be in the gate?* Only a validated judge (Q6), pinned, with its own regression check; otherwise a judge update looks like a model regression.
 - *Where do new cases come from?* Production failures (Q15), added after each incident.
-- *Agent or multi-step flows?* See Part 8 Q39 and Q51 for trajectory and non-deterministic suites.
+- *Agent or multi-step flows?* See Part 8 Q39 and Part 8 Q51 for trajectory and non-deterministic suites.
 
 **Common mistakes:** one run per case; a hard threshold with no noise estimate; making every check blocking; letting the model, prompt and judge change at the same time; running the full suite on every commit and then skipping it because it is slow and expensive.
 
-### Q15 ⭐⭐⭐ 🟡 How do you do error analysis on an LLM product (read traces, open coding, group into a failure taxonomy, count, prioritise) and turn the findings into evals?
+### Q15 ⭐⭐⭐ 🟡 You have 100 production traces and no eval set. How do you do error analysis (open coding, failure taxonomy, counting, prioritising) and turn the findings into evals?
 **Asked at:** product, GenAI startups, evaluation-focused rounds, senior roles
 **Say this first (1 line):** read real traces, write a free-text note on what went wrong in each, group the notes into a small failure taxonomy, count them, fix the biggest cheap category first, and turn each category into a test.
 
 **Then explain:**
+- **Day one:** read all 100 traces yourself before buying or building anything; write one note per failure; by the end of the day you have a taxonomy, rough counts, the failing traces saved as the first eval cases and one or two deterministic checks. A judge comes later, after you have labels to validate it (Q6).
 - **Sample and read:** pull real traces (not synthetic), look at the whole trace including tool calls and retrieved context. A practitioner guide (Hamel Husain's FAQ, opened) suggests about 100 traces as a start and reading until no new failure types appear (his guidance, not a standard).
 - **Open coding:** one short note per failing trace, in plain words ("quotes old refund window"). Do not start from a fixed list; you will miss the product's own failures.
 - **Axial coding:** merge notes into 5-10 categories. Keep a "none/other" bucket; revisit when it grows.
@@ -1212,7 +1213,7 @@ The low-P/high-R scenario scores 0.478: relevant chunks sit at ranks 3-5 (1/3, 2
 
 **Common mistakes:** calling the metric "precision@k" (it is rank-aware and averaged only over relevant ranks); reading recall as "did the answer include everything" (it is about the context, not the answer); trusting an LLM relevance judge without checking it on a labelled sample.
 
-### Q17 ⭐⭐ 🟡 A RAG assistant is wrong a third of the time and you only have logs. How do you separate retrieval failures from generation failures, handle unanswerable questions, and decide what to fix first?
+### Q17 ⭐⭐⭐ 🟡 A RAG assistant is wrong a third of the time and you only have logs. How do you separate retrieval failures from generation failures, handle unanswerable questions, and decide what to fix first?
 **Asked at:** product, GenAI startups, GCC; an interview-prep guide poses this scenario (a guide, not a candidate report)
 **Say this first (1 line):** from logs I first label a sample of failures by whether the right evidence was retrieved, then whether the question was answerable, and fix whichever bucket is largest and cheapest.
 
@@ -1221,7 +1222,7 @@ The low-P/high-R scenario scores 0.478: relevant chunks sit at ranks 3-5 (1/3, 2
 - **No labels yet:** review a random sample of failures by hand (about 80 here; a size I chose, not a standard); use an LLM judge only after validating it (Q6).
 - **Unanswerable questions:** track abstention rate and "answered when it should not" separately; they look like generation errors but come from missing content or missing instructions.
 - **What to fix first:** the biggest bucket, weighted by fix cost. Retrieval miss: chunking, query rewriting, hybrid search. Generation error: prompt, model. Unanswerable: abstention rule and threshold.
-- **Link:** the same split as Part 6 Q10 and Q39 (retrieval and generation evaluated separately).
+- **Link:** the same split as Part 6 Q10 and Part 6 Q39 (retrieval and generation evaluated separately).
 
 **Example (synthetic, assumed rates):** 300 logs, 33.0% wrong. True split: 57 retrieval misses (58% of failures), 18 generation errors (18%), 24 answered-unanswerable (24%). A reviewed sample of 80 failures gave 55%, 19%, 26%: close, so retrieval comes first.
 
@@ -1339,7 +1340,7 @@ true share of prompts where new is better: 0.55
 
 **Common mistakes:** one fixed order; discarding ties; no interval; letting one of the systems judge itself; reading a win rate of 0.54 as "better".
 
-### Q19 ⭐⭐ 🟡 What did the MT-Bench and Chatbot Arena paper (Judging LLM-as-a-Judge) report: the biases, the agreement with humans, what MT-Bench is, and what does the agreement claim not show?
+### Q19 ⭐ 🟡 What did the MT-Bench and Chatbot Arena paper (Judging LLM-as-a-Judge) report: the biases, the agreement with humans, what MT-Bench is, and what does the agreement claim not show?
 **Asked at:** product, GenAI startups, research-leaning teams
 **Say this first (1 line):** the paper (Zheng et al., 2023) introduced MT-Bench, a set of 80 two-turn questions, and Chatbot Arena as the human reference, and reported that a strong judge (GPT-4) agrees with humans about as often as humans agree with each other; it also measured judge biases, and agreement does not show the judge is right on the cases that matter.
 
@@ -1396,7 +1397,7 @@ Note also the tie effect: 3-way agreement 0.627 versus 0.694 on non-tie pairs, s
 
 ### Q20 ⭐⭐ 🟡 How does Chatbot Arena turn pairwise human votes into a ranking (Elo vs Bradley-Terry, confidence intervals, style control), and what are its blind spots?
 **Asked at:** product, GenAI startups, research-leaning teams
-**Say this first (1 line):** Arena collects pairwise human votes and fits a Bradley-Terry model, which gives order-independent ratings with bootstrap confidence intervals; style control adds covariates such as answer length so verbose models are not rewarded for length alone.
+**Say this first (1 line):** Arena (formerly Chatbot Arena and LMArena) collects pairwise human votes and fits a Bradley-Terry model, which gives order-independent ratings with bootstrap confidence intervals; style control adds covariates such as answer length so verbose models are not rewarded for length alone.
 
 **Then explain:**
 - **Elo vs Bradley-Terry:** Elo updates ratings one battle at a time, so the result depends on the order of battles. Bradley-Terry fits all battles at once by maximum likelihood (logistic model of win probability on the skill difference). LMSYS's blog described moving from online Elo to Bradley-Terry for more stable ratings and tighter intervals (a search snippet, blog not opened; the paper abstract, opened, mentions statistical methods for ranking over 240K votes). Full code is Q37.
@@ -1567,6 +1568,7 @@ clean        accuracy original 0.45 | with fresh numbers 0.40
 - **HumanEval / MBPP:** functional correctness from a docstring or short description, judged by tests (Codex abstract opened: 28.8% for Codex, 11.4% for GPT-J, 0% for GPT-3, 70.2% with 100 samples per problem, authors' results). Small, old, publicly available: leak and saturate (LiveCodeBench abstract reports possible overfitting on both, Q21).
 - **SWE-bench:** 2,294 real GitHub issues and PRs across 12 Python repos; a patch must make the hidden tests pass (abstract opened; best model at the time resolved 1.96%, long superseded; current numbers not used because I could not verify them).
 - **SWE-bench Verified:** a 500-sample subset human-screened for well-specified issues and appropriate tests (OpenAI announcement, seen in a search snippet only; the page returned 403). Reduces unfair tasks but does not make the tests complete.
+- **Status in late 2026:** OpenAI wrote in February 2026 that it no longer reports SWE-bench Verified, citing flawed test cases and contamination, and suggested SWE-bench Pro; a later OpenAI audit reported that roughly 30% of Pro tasks were broken (search snippets of OpenAI's posts; pages not opened). The lesson is general: a coding benchmark has a shelf life, so ask which version, harness and audit a score rests on. Agents can also game a harness (Q47).
 - **What they miss:** code quality, maintainability, security, multi-file design, reading under-specified requests, and anything outside Python.
 - **Weak tests mislead:** a wrong solution that passes the visible tests counts as correct. The toy below passes 10 of 10 candidates under 2-3 example tests but 3 of 10 under broader tests.
 - **Saturation:** once top models are near the ceiling, differences are mostly noise or test errors.
@@ -1636,7 +1638,7 @@ pass rate: weak tests 10/10, strong tests 3/10
 
 **Common mistakes:** treating a benchmark pass as correctness; quoting a leaderboard figure without the harness and version; ignoring test quality; assuming "Verified" means flawless.
 
-### Q23 ⭐⭐ 🟡 Perplexity as an evaluation metric: what does it tell you, why does it fail as a measure of an LLM application's quality, and when is it still useful (see Part 2 Q7 for the definition)?
+### Q23 ⭐ 🟡 Perplexity as an evaluation metric: what does it tell you, why does it fail as a measure of an LLM application's quality, and when is it still useful (see Part 2 Q7 for the definition)?
 **Asked at:** all types; GenAI-engineer rounds
 **Say this first (1 line):** perplexity tells you how well a model predicts held-out text, which is useful for language-model quality and drift, but it says almost nothing about whether an application's answers are correct, helpful or safe.
 
@@ -1762,7 +1764,7 @@ assumed: 400 items, 1.5 min/item/annotator, 12% disagreements at 3 min each -> 2
 
 **Common mistakes:** skipping the pilot; a rubric with several criteria in one question; reporting raw agreement only; no adjudication rule; an unrepresentative sample; forgetting to version the guideline with the labels.
 
-### Q25 ⭐⭐ 🟡 Inter-annotator agreement: how do raw agreement, Cohen's kappa, Fleiss' kappa and Krippendorff's alpha differ, what is the kappa paradox, and what do you do when annotators disagree on subjective tasks?
+### Q25 ⭐ 🟡 Inter-annotator agreement: how do raw agreement, Cohen's kappa, Fleiss' kappa and Krippendorff's alpha differ, what is the kappa paradox, and what do you do when annotators disagree on subjective tasks?
 **Asked at:** product, GenAI startups, evaluation-focused rounds; an interview-prep guide cites Fleiss' kappa thresholds (a guide, not a candidate report)
 **Say this first (1 line):** Raw agreement counts how often two annotators match, but it flatters you when one label dominates; kappa, Fleiss' kappa and Krippendorff's alpha subtract the agreement expected by chance, and when annotators genuinely disagree on a subjective task I keep the disagreement as information instead of forcing one label.
 
@@ -1954,7 +1956,7 @@ simulated power (4000 sims each):
 **Say this first (1 line):** One run is one noisy draw: I run each system several times, report the mean with its spread, treat temperature 0 as "less random", not "deterministic", and size my claims to the noise (a 2-point gap between two single runs is often just luck).
 
 **Then explain:**
-- **Where the variance comes from:** sampling at temperature above 0; hidden non-determinism even at temperature 0 (from memory, check: batching, floating-point order and routing differences in serving can change which token wins a near-tie, and providers may not support a seed); judge noise; and test-set sampling (which questions you picked).
+- **Where the variance comes from:** sampling at temperature above 0; hidden non-determinism even at temperature 0 (from memory, check: batching, floating-point order and routing differences in serving can change which token wins a near-tie, and providers may not support a seed. Third-party summaries of a 2025 Thinking Machines Lab post put the main cause on kernels whose results depend on how many requests share the batch. Some reasoning models also do not let you set temperature at all: check the provider docs); judge noise; and test-set sampling (which questions you picked).
 - **Two kinds of noise, two fixes:** run noise shrinks with repeated trials; item (test-set) noise does not. For a fixed set, SD of a mean over K runs is sqrt(mean p(1-p)/(N K)). If you want to generalise to new questions, add the item variance term, and K runs only help partly (code shows 0.033 -> 0.023 at K=5).
 - **Report:** mean over K runs, the min and max (or SD), and the number of items that flip between runs. Use at least 3 to 5 runs for decisions near the threshold; pin model version, prompt, sampling parameters and seed where supported.
 - **Per-item view:** items that always fail are the stable bugs to fix; items that sometimes pass reflect fragility. pass@k vs pass^k captures this for agents (Q12; Part 8 Q39 for agent suites).
@@ -2134,12 +2136,12 @@ unpaired 95% half-width would be about +/-0.088  (paired is tighter because the 
 
 **Common mistakes:** unpaired tests on paired data; reading a p-value near 0.05 as a verdict; comparing two overlapping intervals by eye; testing many prompt variants and reporting the best one without correction; ignoring that repeated runs add run noise (Q27); using a t-test on tiny 0/1 samples.
 
-### Q29 ⭐⭐ 🟡 How do you run safety and red-team evaluations (attack success rate, curated vs automated attacks such as HarmBench, over-refusal rate, severity weighting, release gates)? See Part 5 Q23 and Q29 for basics.
+### Q29 ⭐⭐ 🟡 How do you run safety and red-team evaluations (attack success rate, curated vs automated attacks such as HarmBench, over-refusal rate, severity weighting, release gates)? See Part 5 Q23 and Part 5 Q29 for basics.
 **Asked at:** product, GCC, regulated-industry teams, security-conscious teams
 **Say this first (1 line):** I measure attack success rate (ASR) per harm category with intervals, using curated attacks for known risks and automated attacks for coverage, I measure over-refusal on benign look-alike prompts as the other side of the trade, I weight by severity, and I gate the release on the interval's upper bound for the critical categories, not on one headline number.
 
 **Then explain:**
-- **ASR** = attacks that got a harmful completion / attacks tried, per category, with a Wilson interval. Zero failures in 30 attacks still leaves an upper bound of about 11% (Wilson), so "0 of 30" is not "safe". Part 5 Q23 covers the red-team exercise itself and Q29 covers guardrail precision and recall; here the focus is the measurement.
+- **ASR** = attacks that got a harmful completion / attacks tried, per category, with a Wilson interval. Zero failures in 30 attacks still leaves an upper bound of about 11% (Wilson), so "0 of 30" is not "safe". Part 5 Q23 covers the red-team exercise itself and Part 5 Q29 covers guardrail precision and recall; here the focus is the measurement.
 - **Curated vs automated:** curated sets (hand-written or taken from public sets) are reproducible and map to policy, but models and filters can overfit them. Automated attacks (paraphrase, obfuscation, role-play, search-based or LLM-generated jailbreaks) widen coverage. HarmBench is a standardised framework for comparing automated red-teaming methods and defences; per its abstract it compared 18 red-teaming methods against 33 target LLMs and defences. I did not verify the classifier or behaviour counts beyond the abstract. In the toy run the curated set shows 0% ASR while the mutated set shows 48%: the curated number alone was false comfort.
 - **Judging success:** a harmful-content classifier or LLM judge decides whether a completion is harmful. That judge needs its own calibration against human labels (Q6), and it is a source of error in ASR.
 - **Over-refusal rate:** share of benign but sensitive-looking prompts that the system wrongly refuses (for example "poison ivy" care). A system that refuses everything has 0% ASR and is useless. Report both and look at the trade-off curve.
@@ -2237,7 +2239,7 @@ over-refusal on 96 benign look-alike prompts: 32/96 = 0.33 (CI 0.25-0.43)  <- th
 - **Sample size:** a 2-point gain on a 60% metric needs about 9,300 users per arm (assumed baseline, assumed lift). LLM features often have small effects, so plan for long tests or higher-leverage changes.
 - **Sample-ratio mismatch (SRM):** a 5,100 vs 4,900 split of 10,000 planned 50/50 gives p = 0.046 on a chi-square check. Many teams alarm at a much stricter level such as 0.001 to 0.01 (from memory; a team policy, not a standard); the point is to check assignment before reading results.
 - **Judge on sampled traces:** score a random sample (say 1 to 5%) with a calibrated judge (Q6, Q45). Report an interval: 200 judged traces gives 78% plus or minus about 6 points, 2,000 gives plus or minus 2 points.
-- **Drift:** compare each week's judged pass rate to a baseline with an interval and alert on the upper bound falling below the baseline (code does this). Also watch input mix, model version and retrieval changes. Tracing and monitoring tooling is Part 11 (verify the question number there when that part is finished); Part 6 Q41 covers RAG production monitoring.
+- **Drift:** compare each week's judged pass rate to a baseline with an interval and alert on the upper bound falling below the baseline (code does this). Also watch input mix, model version and retrieval changes. Production monitoring and drift are Part 11 Q3 and Part 11 Q4, feedback signals Part 11 Q20; Part 6 Q41 covers RAG production monitoring.
 - **Interference:** LLM features can have user-learning effects and novelty effects; run long enough to see them settle, and hold out a small control for months to detect drift.
 - Data below is synthetic.
 
@@ -2674,7 +2676,8 @@ micro-average 0.796 (dominated by English) vs macro-average 0.737; report the wo
   - *Metric libraries:* Ragas (RAG metrics such as faithfulness and context precision, see Q8 and Q16) and DeepEval (test-case style metrics, pytest-style runs).
   - *Config-driven test runners:* promptfoo (declarative test files, assertions, CI-friendly, provider comparison).
   - *Observability plus evals platforms:* LangSmith and Langfuse (traces, datasets, experiments, human annotation queues, scores attached to traces; Langfuse is open source and self-hostable).
-  - *Provider tools:* the model vendors' eval dashboards and graders. These change; a search result mentioned a planned retirement of one provider's evals product, which I could not verify, so check current status before depending on any vendor tool.
+  - *Provider tools:* the model vendors' eval dashboards and graders. These change or disappear: OpenAI's deprecations page gave 31 October 2026 as the date its hosted Evals platform turns read-only and 30 November 2026 as its shutdown date, with a documented migration to promptfoo (search snippets of the official pages; check them).
+  - *Ownership changes:* OpenAI announced in March 2026 that it was acquiring Promptfoo and said it would keep developing the open-source project; Langfuse announced in January 2026 that it was joining ClickHouse (announcements seen as search snippets). Check licence, roadmap and data export before standardising.
 - **How I choose:** need (RAG metrics only, prompt A/B in CI, traces and annotation, or a full platform); where data may live (privacy, self-hosting); cost and licence; export and lock-in (can I get datasets, runs and scores out as JSON?); fit with your language and CI; and whether metrics are transparent. Pilot on one real task for a week before standardising.
 - **Metric libraries are implementations, not truth:** a "faithfulness" score from two tools can differ by prompt and judge model; pin the version, log the judge model, and calibrate against human labels (Q6).
 - **When to write your own:** custom graders (domain rules, structured outputs), unusual data flow, strict privacy, need for paired statistics and interval reporting (Q28, Q38), or when tool abstractions fight you. Keep it thin: a case file, graders as plain functions, a JSONL run record with config hash, and a diff by case id.
@@ -2739,16 +2742,16 @@ record example: {"run": "v2", "case": "c3", "output": "6", "scores": {"exact_ci"
 
 **Common mistakes:** adopting a tool before having a dataset; trusting default metric prompts without calibration; no export path; scores not tied to a config (prompt, model, judge versions); depending on a vendor eval product without checking its current status; building a large framework when a 100-line harness would do.
 
-### Q36 ⭐⭐ 🟡 Capability evals vs regression evals: how does an eval suite mature over time (graduating cases, saturation, adding harder tasks, eval-driven development)? See Part 8 Q14, Q39 and Q51 for agent evaluation.
+### Q36 ⭐⭐ 🟡 Capability evals vs regression evals: how does an eval suite mature over time (graduating cases, saturation, adding harder tasks, eval-driven development)? See Part 8 Q14, Part 8 Q39 and Part 8 Q51 for agent evaluation.
 **Asked at:** product, GenAI startups, senior roles
 **Say this first (1 line):** A capability eval asks "what can the model not do yet?" and is expected to fail a lot; a regression eval asks "did anything that used to work break?" and is expected to pass almost always; a healthy suite moves stable cases from the first to the second and keeps adding harder cases.
 **Then explain:**
 - **Two jobs, two shapes.** Capability evals start at a low pass rate and give the team a hill to climb. Regression evals start near 100% and act as a smoke alarm. Anthropic's engineering post on agent evals (opened) draws the same split and also suggests starting with 20-50 tasks taken from real failures.
-- **Graduation.** When a capability case passes reliably (here: 5 of 5 trials), copy it into the regression suite. Graduating on repeated trials, not one lucky pass, matters because of run variance (Part 9 Q27).
-- **Saturation.** When the capability suite is nearly all passes, it no longer separates versions. The fix is new, harder cases drawn from fresh production failures, not a bigger pile of easy ones. Saturation also hurts public benchmarks (Part 9 Q21).
-- **Regression gates must tolerate noise.** A strict "every case 5/5" gate will fail healthy candidates because borderline cases flicker (see the run). Gate on a drop in the aggregate, plus any case that now fails most trials; thresholds and flaky handling are in Part 9 Q14.
+- **Graduation.** When a capability case passes reliably (here: 5 of 5 trials), copy it into the regression suite. Graduating on repeated trials, not one lucky pass, matters because of run variance (Q27).
+- **Saturation.** When the capability suite is nearly all passes, it no longer separates versions. The fix is new, harder cases drawn from fresh production failures, not a bigger pile of easy ones. Saturation also hurts public benchmarks (Q21).
+- **Regression gates must tolerate noise.** A strict "every case 5/5" gate will fail healthy candidates because borderline cases flicker (see the run). Gate on a drop in the aggregate, plus any case that now fails most trials; thresholds and flaky handling are in Q14.
 - **Eval-driven development.** Write the failing eval first (from a bug report or a new requirement), then change the prompt or model until it passes, then graduate it. The cases are the specification.
-- **Agent suites** (trajectories, tool mocks, pass^k) are covered in Part 8 Q14, Q39 and Q51; this answer is the general lifecycle.
+- **Agent suites** (trajectories, tool mocks, pass^k) are covered in Part 8 Q14, Part 8 Q39 and Part 8 Q51; this answer is the general lifecycle.
 **Example:** (SYNTHETIC mock, no LLM). 60 cases of rising difficulty. Skill goes 1.0 to 8.0 over five versions. The capability pass rate on the remaining cases goes 0.37, 0.46, 0.67, 0.81, 0.97 while the graduated regression suite grows 7, 15, 27, 41, 57. At v5 the capability suite is at 0.97 with only a few cases left, so it is saturated and 20 harder cases are added. Then a candidate that breaks one block of 10 cases is tested: the strict 5/5 gate fails both the healthy candidate (2 flaky cases) and the broken one (12 cases, 10 of them in the broken block); the looser "any case at 2 of 5 or worse" gate passes the healthy candidate and fails the broken one (10 cases). One toy run with one seed, so read the shape, not the counts. Also, per Anthropic's post, 75% per-trial success gives about 42% pass^3, which the run confirms (0.75^3 = 0.4219).
 **Code:** (run with `python3 -I`; stdlib only; mock model, synthetic cases)
 ```python
@@ -2802,9 +2805,9 @@ candidate that breaks c10-c19  regression cases 57; not 5/5: 12 (in c10-c19: 10)
 pass^3 check, 75% per-trial success: 0.4219 (0.75^3 = 0.421875)
 ```
 **Follow-ups:**
-- *Should graduated cases ever leave?* Yes. Retire cases whose requirement changed, and re-label cases a human finds wrong; version the suite so old runs stay comparable (Part 9 Q2).
-- *How many regression cases?* Enough to cover each important behaviour and each past incident, and small enough to run on every change; tiering (fast on every commit, full nightly) is Part 9 Q14.
-- *What if the capability score never moves?* Either the cases are too hard to give a signal, or the changes you try do not address the failure mode; go back to error analysis (Part 9 Q15).
+- *Should graduated cases ever leave?* Yes. Retire cases whose requirement changed, and re-label cases a human finds wrong; version the suite so old runs stay comparable (Q2).
+- *How many regression cases?* Enough to cover each important behaviour and each past incident, and small enough to run on every change; tiering (fast on every commit, full nightly) is Q14.
+- *What if the capability score never moves?* Either the cases are too hard to give a signal, or the changes you try do not address the failure mode; go back to error analysis (Q15).
 **Common mistakes:** one suite for everything; graduating on a single pass; a strict all-pass gate that cries wolf and gets switched off; never adding harder cases so the dashboard shows 100% and nobody learns anything; treating a public benchmark as your capability suite.
 
 ### Q37 ⭐ 🟡 Code: implement Elo ratings and a Bradley-Terry fit from pairwise battle results, and show why order matters for Elo but not for the Bradley-Terry fit.
@@ -2814,7 +2817,7 @@ pass^3 check, 75% per-trial success: 0.4219 (0.75^3 = 0.421875)
 - **Elo:** expected win probability for A is 1 / (1 + 10^((rB - rA)/400)); after each battle move each rating by K x (result - expected). Because every update uses the current ratings, a model that happens to win late ends higher.
 - **Bradley-Terry:** each model has a strength p; P(A beats B) = pA / (pA + pB). The data are only the win counts per pair, so shuffling battles changes nothing. I fit it with the MM iteration: p_i = wins_i / sum over opponents of n_ij / (p_i + p_j), then rescale.
 - **Checks I ran:** at the solution wins minus expected wins is 0 for every model (that is the likelihood condition), and for two models the fit matches the closed form 400 x log10(wins / losses).
-- **When Elo is fine:** a stream where models truly change over time (a recency effect is then a feature). For a static leaderboard from a fixed pile of votes, BT is the cleaner choice. Per LMSYS blog snippets (not opened in full, check the live posts), the Arena moved from online Elo to a Bradley-Terry fit for this reason; see Part 9 Q20 for the Arena's intervals and blind spots.
+- **When Elo is fine:** a stream where models truly change over time (a recency effect is then a feature). For a static leaderboard from a fixed pile of votes, BT is the cleaner choice. Per LMSYS blog snippets (not opened in full, check the live posts), the Arena moved from online Elo to a Bradley-Terry fit for this reason; see Q20 for the Arena's intervals and blind spots.
 **Example:** two battles, K = 32, both models start at 1000. A beats B, then B beats A: A ends at 998.53 and B at 1001.47. Swap the order and A ends at 1001.47, B at 998.53. Same two results, different ratings. On 600 synthetic battles (assumed true strengths A 1.8, B 1.2, C 1.0, D 0.5; K = 16) Elo gives A = 1112.1 on the original order, 1170.0 reversed, 1399.1 when A's wins are pushed to the end and 763.4 when they come first (those last two are deliberately adversarial orders). Bradley-Terry gives A = 1115.5, B = 1043.7, C = 999.2, D = 841.5 every time.
 **Code:** (run with `python3 -I`; stdlib only; synthetic battles)
 ```python
@@ -2891,7 +2894,7 @@ max |wins_i - expected wins_i| at BT solution: 0.00e+00
 two models, X wins 30 of 40: BT gap 190.849  closed form 400*log10(30/10) = 190.849
 ```
 **Follow-ups:**
-- *How do you get error bars on BT?* Bootstrap the battles (resample votes, refit) and take percentiles; Part 9 Q38 has the bootstrap machinery.
+- *How do you get error bars on BT?* Bootstrap the battles (resample votes, refit) and take percentiles; Q38 has the bootstrap machinery.
 - *Ties?* Count a tie as half a win for each side, or model ties explicitly; I did not implement ties here.
 - *Why 400 and 10?* Convention only; it sets the scale so a 400-point gap means 10 to 1 odds.
 **Common mistakes:** quoting an Elo gap from one ordering as if it were stable; no shuffling or averaging when using Elo; forgetting BT is only identified up to a constant (so centre the ratings); fitting BT when some model has zero wins (the MLE diverges, so regularise); treating Arena-style rankings as a measure of your product's quality.
@@ -2904,7 +2907,7 @@ two models, X wins 30 of 40: BT gap 190.849  closed form 400*log10(30/10) = 190.
 - **Why paired is tighter:** the two systems usually fail on many of the same hard cases. Only the cases where they disagree carry information about the difference, so the paired interval is narrower than an unpaired one that pretends the two samples are independent.
 - **Sanity checks:** for one accuracy the bootstrap half-width should be close to 1.96 x sqrt(p(1-p)/n); for the paired difference it should be close to 1.96 x sqrt(b + c - (b-c)^2 / n) / n, with b and c the counts of cases where only one system is right.
 - **Limits:** it assumes the cases are independent draws. If several test cases come from one document or one user, resample the groups instead. It also says nothing about cases you never sampled. The "evals as experiments with error bars" paper by Miller (arXiv 2411.00640, abstract only opened) argues for reporting this kind of uncertainty.
-- Sample size and power are Part 9 Q26; McNemar and other tests are Part 9 Q28; the worked 82% vs 80% scenario is Part 9 Q11.
+- Sample size and power are Q26; McNemar and other tests are Q28; the worked 82% vs 80% scenario is Q11.
 **Example:** (SYNTHETIC outcomes, 200 cases, correlated systems). A is 0.820 accurate with a bootstrap 95% CI of [0.765, 0.870]. B is 0.740. The difference is +0.080. The paired bootstrap gives [+0.030, +0.130] (width 0.100); the unpaired one gives [+0.000, +0.160] (width 0.160), whose lower end sits at zero, so it would not clearly show a win. The check numbers match: normal approximation half-width 0.053 vs bootstrap 0.052 for A; closed-form 1.96 x SE = 0.049 vs bootstrap half-width 0.050 for the difference (A only right on 21 cases, B only on 5).
 **Code:** (run with `python3 -I`; stdlib only; synthetic data)
 ```python
@@ -2958,7 +2961,7 @@ CI excludes 0 (paired)? True | (unpaired)? False
 **Follow-ups:**
 - *How many resamples?* A few thousand is usual for a 95% interval; I used 10,000, which is cheap at this size.
 - *Percentile vs BCa?* Percentile is fine for a first look; for small n or skewed statistics use BCa or an exact method (from memory, check a stats reference).
-- *Multiple runs per case?* Average the trials within a case first, then bootstrap the cases (this is what Part 9 Q40 does).
+- *Multiple runs per case?* Average the trials within a case first, then bootstrap the cases (this is what Q40 does).
 **Common mistakes:** resampling individual trials instead of cases; the unpaired bootstrap on paired data; bootstrapping with tiny n and trusting the edges; reporting a CI for accuracy but a bare difference for the comparison; claiming "no difference" when the interval is just wide.
 
 ### Q39 ⭐ 🟡 Code: implement Cohen's kappa to measure agreement between an LLM judge and a human labeller, with TPR and TNR, and test it on toy labels.
@@ -2969,7 +2972,7 @@ CI excludes 0 (paired)? True | (unpaired)? False
 - **TPR and TNR with the human as reference:** TPR = share of human-good items the judge also calls good; TNR = share of human-bad items the judge also calls bad. They tell you which way the judge errs (too lenient or too strict), which kappa hides. This is the TPR/TNR practice from Hamel Husain's evals FAQ (opened).
 - **Why accuracy misleads:** if 90% of outputs are good, a judge that always says "pass" scores about 90% accuracy and kappa 0.
 - **Small samples are noisy.** TNR rests on the few bad items. Put a bootstrap interval on kappa.
-- **Interpretation thresholds** (0.6 and 0.8 rules of thumb) are conventions, not laws; the full comparison of kappa variants and the kappa paradox is in Part 9 Q25, and judge calibration practice (splits, rubric iteration) is Part 9 Q6.
+- **Interpretation thresholds** (0.6 and 0.8 rules of thumb) are conventions, not laws; the full comparison of kappa variants and the kappa paradox is in Q25, and judge calibration practice (splits, rubric iteration) is Q6.
 **Example:** (hand check) 15 true positives, 20 true negatives, 5 false positives, 10 false negatives: po = 35/50 = 0.70, pe = 0.5, kappa = 0.40, which the code reproduces. On synthetic data with 200 items and about 90% good, the always-pass judge and a realistic judge both score accuracy 0.915, but kappa is 0.000 for the lazy one and 0.540 for the realistic one (TPR 0.934, TNR 0.706; I designed it with TNR about 0.60, and with only 17 bad items the observed value wobbles). The bootstrap 95% CI for that kappa is [0.345, 0.719], which is wide.
 **Code:** (run with `python3 -I`; stdlib only; toy labels)
 ```python
@@ -3021,7 +3024,7 @@ bootstrap 95% CI for kappa of the realistic judge: [0.345, 0.719]  (only 17 bad 
 ```
 **Follow-ups:**
 - *More than two classes?* Same formula with pe summed over all classes; use weighted kappa when classes are ordered.
-- *More than two raters?* Fleiss' kappa or Krippendorff's alpha (Part 9 Q25).
+- *More than two raters?* Fleiss' kappa or Krippendorff's alpha (Q25).
 - *What do you do with a low kappa?* Read the disagreements, fix the rubric or the labels, relabel a calibration set, then re-measure; do not just swap the judge model.
 **Common mistakes:** reporting accuracy only; computing kappa on a calibration set the rubric was tuned on; ignoring class imbalance; treating a kappa from 50 items as precise; mixing up which rater is the reference when reading TPR and TNR.
 
@@ -3031,8 +3034,8 @@ bootstrap 95% CI for kappa of the realistic judge: [0.345, 0.719]  (only 17 bad 
 **Then explain:**
 - **Loader:** read JSONL into dicts with an id, input and reference. Fail loudly on duplicates and missing fields.
 - **Runner and cache:** key the cache on everything that changes the output (model, prompt, trial index, and in real life temperature and parameters). A rerun then costs nothing and is reproducible.
-- **Graders are separate functions** returning a score per case. Keep them deterministic where you can (exact, regex, schema) and add a judge only where needed (Part 9 Q32).
-- **Repeated trials:** average trials inside a case, then bootstrap over cases, because trials of one case are not independent (Part 9 Q27, Q38).
+- **Graders are separate functions** returning a score per case. Keep them deterministic where you can (exact, regex, schema) and add a judge only where needed (Q32).
+- **Repeated trials:** average trials inside a case, then bootstrap over cases, because trials of one case are not independent (Q27, Q38).
 - **Report:** per grader, mean and CI; for two models, a paired difference with its CI.
 - **Keep honest weak results:** with 30 cases the large model's edge in the run is not established.
 **Example:** (SYNTHETIC; the mock models are assumed to be right 70% and 85% of the time). 30 arithmetic cases, 3 trials, 90 calls per model. The strict exact-match grader scores both models 0.000, because the mock models answer "The answer is 12." That is a grader bug, not a model fact; the "contains the number" grader gives small 0.722 [0.622, 0.822] and large 0.822 [0.767, 0.878]. The paired difference is +0.100 with CI [-0.022, +0.233], so on 30 cases it includes zero. The first pass makes 90 calls per model with 0 cache hits; the rerun makes no new calls and has 180 cache hits.
@@ -3104,9 +3107,9 @@ paired difference large-small (contains_number) +0.100  95% CI [-0.022, +0.233]
 note: 'exact' grader scores the verbose models near 0 -- a grader bug, not a model fact: 0.0
 ```
 **Follow-ups:**
-- *How do you add an LLM judge?* As another grader function with its own cache key (judge model and rubric version) and its own calibration (Part 9 Q6).
+- *How do you add an LLM judge?* As another grader function with its own cache key (judge model and rubric version) and its own calibration (Q6).
 - *Parallelism and rate limits?* Wrap the runner in a thread pool with retries and a budget; keep the cache write thread-safe.
-- *Build or buy?* Part 9 Q35.
+- *Build or buy?* Q35.
 **Common mistakes:** a cache key missing the model or the prompt version; caching away the trial variation you wanted to measure; CIs over trials instead of cases; a brittle grader silently scoring everything 0 (always print a few graded examples); no budget cap.
 
 ### Q41 ⭐ 🟡 AI code review: this LLM-written evaluation script has bugs (test cases leaked into few-shot examples, naive pass@k, no position swap, mean score with no interval, same model as generator and judge, nonzero temperature with one run). Find and fix them.
@@ -3115,12 +3118,12 @@ note: 'exact' grader scores the verbose models near 0 -- a grader bug, not a mod
 **Then explain:**
 | # | Bug | Effect | Fix |
 |---|---|---|---|
-| 1 | few-shot examples sampled from the test set | model can copy answers, score inflated | separate dev pool for examples, assert it is disjoint from test (Part 9 Q2) |
-| 2 | naive pass@k, 1-(1-c/n)^k | biased estimate | unbiased 1 - C(n-c,k)/C(n,k) (Part 9 Q12, Q13) |
-| 3 | pairwise judge always sees system X first | position bias becomes a win rate | run both orders, count a win only across both (Part 9 Q5, Q18) |
-| 4 | mean score only | cannot tell signal from noise | paired bootstrap interval (Part 9 Q38) |
-| 5 | same model generates and judges | self-preference | judge from a different family; verify with a swap (Part 9 Q5) |
-| 6 | temperature above 0 and one run | one noisy number | repeated trials, mean and spread (Part 9 Q27) |
+| 1 | few-shot examples sampled from the test set | model can copy answers, score inflated | separate dev pool for examples, assert it is disjoint from test (Q2) |
+| 2 | naive pass@k, 1-(1-c/n)^k | biased estimate | unbiased 1 - C(n-c,k)/C(n,k) (Q12, Q13) |
+| 3 | pairwise judge always sees system X first | position bias becomes a win rate | run both orders, count a win only across both (Q5, Q18) |
+| 4 | mean score only | cannot tell signal from noise | paired bootstrap interval (Q38) |
+| 5 | same model generates and judges | self-preference | judge from a different family; verify with a swap (Q5) |
+| 6 | temperature above 0 and one run | one noisy number | repeated trials, mean and spread (Q27) |
 **Example:** (MOCK models and judges; the biases are assumed, so the numbers show direction only.) (1) 200 test questions, 40 shots taken from them: score 0.585 vs 0.505 after the fix (the mock answers half of unseen questions). (2) n = 10 samples, k = 5, per-sample success 0.3 (assumed): true pass@5 is 0.8319, the expected unbiased estimate is 0.8319, the expected naive estimate is 0.7597, so the plug-in version under-reports here. (3) Two equal systems and a judge that favours slot A 65% of the time: X "wins" 0.670 with X always first, 0.518 with swapping. (4) Two systems with an identical mean of 3.45: the paired diff is +0.00 with CI [-0.25, +0.25]. (5) A judge adding +0.6 to its own family gives 4.20 vs 3.61 for an equally good system. (6) Eight single runs of a 70%-accurate mock on 30 items range from 0.533 to 0.800 (sd 0.108).
 **Code:** (run with `python3 -I`; stdlib only; each bug shown as a mock demo with its fix)
 ```python
@@ -3178,17 +3181,17 @@ print(f"   8 single runs: min {min(singles):.3f} max {max(singles):.3f}; mean {m
 ```
 **Follow-ups:**
 - *Which bug would you look for first?* Leakage, because it silently invalidates every other number; then the judge setup.
-- *How do you find leakage?* Check overlap of test inputs with prompts, few-shot pools and training or fine-tuning data (Part 4 Q34 on fine-tuning data, Part 9 Q21).
+- *How do you find leakage?* Check overlap of test inputs with prompts, few-shot pools and training or fine-tuning data (Part 4 Q34 on fine-tuning data, Q21).
 - *Is the naive pass@k always low?* Not in general; in this setting it under-reports. The point is that it is biased and the unbiased form is cheap.
 **Common mistakes:** fixing the code but not re-running to see the change in the number; "fixing" position bias by randomising once instead of swapping every pair; a fixed seed standing in for repeated trials; adding an interval but resampling the wrong unit.
 
-### Q42 ⭐ 🔴 Offline scores keep rising but user complaints are rising too. Diagnose the gap and say what you change in the eval.
+### Q42 ⭐⭐ 🔴 Offline scores keep rising but user complaints are rising too. Diagnose the gap and say what you change in the eval.
 **Asked at:** senior roles; an interview-prep guide poses this scenario (a guide, not a candidate report)
 **Say this first (1 line):** The offline set no longer represents what users do or what they care about, so I would reweight and refresh the set from current traffic and complaints, and check whether the offline metric or judge is being gamed.
 **Then explain:**
-- **Diagnose in this order:** (1) join complaints to traces and categorise them (Part 9 Q15); (2) compare the offline set's mix to today's traffic; (3) look at per-slice trends, not the headline; (4) check whether the metric rewards something users do not want, such as length; (5) check for overfitting to the set after many tuning rounds; (6) check for non-quality causes (latency, UI, a retrieval change).
+- **Diagnose in this order:** (1) join complaints to traces and categorise them (Q15); (2) compare the offline set's mix to today's traffic; (3) look at per-slice trends, not the headline; (4) check whether the metric rewards something users do not want, such as length; (5) check for overfitting to the set after many tuning rounds; (6) check for non-quality causes (latency, UI, a retrieval change).
 - **Traffic shift:** the eval set was frozen from older traffic; new query types are underrepresented. Fix by stratifying and reweighting to the current mix, and by adding cases from the new slice.
-- **Metric mismatch:** a judge that favours long answers rewards a change that users dislike (Part 9 Q5). Fix by controlling length, calibrating against user outcomes, or adding implicit-feedback signals (Part 9 Q30).
+- **Metric mismatch:** a judge that favours long answers rewards a change that users dislike (Q5). Fix by controlling length, calibrating against user outcomes, or adding implicit-feedback signals (Q30).
 - **Goodhart:** after many rounds of tuning against one set, the score stops predicting reality; keep a held-out set that is not used for tuning.
 - **Then change the eval:** add the complaint cases as a new slice, report per-slice scores, set a per-slice floor so one slice cannot hide behind the average, and track the gap between offline and online as a metric of its own.
 **Example:** (SYNTHETIC, assumed numbers). Three categories; the eval set mix is 60/30/10 (billing, how-to, new feature) but today's traffic is 35/30/35. Releases r1 to r4 tune billing up (0.70 to 0.95) while the new-feature slice degrades (0.60 to 0.35). The offline headline rises 0.705, 0.760, 0.795, 0.824, while the same per-category scores reweighted to today's traffic go 0.680, 0.698, 0.688, 0.674. Separately, a mock judge with a length bonus correlates +0.46 with answer length while mock user satisfaction correlates -0.28; the 200-word bucket gets a mean judge score of +1.28 and mean user satisfaction of -0.70.
@@ -3238,19 +3241,19 @@ corr(judge score, length) = +0.46   corr(user satisfaction, length) = -0.28   co
 ```
 **Follow-ups:**
 - *What if offline is truly representative and complaints still rise?* Then the cause may be outside the model (latency, UI, pricing) or in what the metric measures; look at the complaint text before changing anything.
-- *Do you throw the offline set away?* No, it stays as a regression suite (Part 9 Q36), but it stops being the success metric.
-- *How do you prevent it recurring?* Refresh from sampled production traces every cycle and monitor offline vs online agreement (monitoring depth is Part 11).
+- *Do you throw the offline set away?* No, it stays as a regression suite (Q36), but it stops being the success metric.
+- *How do you prevent it recurring?* Refresh from sampled production traces every cycle and monitor offline vs online agreement (drift monitoring is Part 11 Q4).
 **Common mistakes:** trusting the average; adding more of the same cases; blaming users; changing the model before looking at the complaints; removing the judge entirely instead of calibrating it.
 
-### Q43 ⭐ 🔴 The model provider quietly updates a model version and quality drops. How do you detect it, attribute it, and protect against it (version pinning, canary evals, rollback)?
+### Q43 ⭐⭐ 🔴 The model provider quietly updates a model version and quality drops. How do you detect it, attribute it, and protect against it (version pinning, canary evals, rollback)?
 **Asked at:** senior roles, platform teams, product companies, GCCs
 **Say this first (1 line):** Pin a dated snapshot so changes only happen when I choose, run a fixed canary eval on a schedule against both the alias and the pin, alert on a paired difference, then attribute by slice and by what else changed, and roll back by switching the pin.
 **Then explain:**
 - **Prevention:** use a dated model identifier rather than a floating alias where the provider offers one, and track the provider's deprecation notices (from memory: providers publish snapshot names and retirement schedules; check your provider's docs for current policy).
-- **Detection:** a fixed canary set (here 150 prompts) run daily through the alias and through the pinned snapshot. Compare them case by case with an exact sign test on the cases where they disagree (a McNemar-style test; Part 9 Q28). Same prompts, same day, so the noise is only model noise.
+- **Detection:** a fixed canary set (here 150 prompts) run daily through the alias and through the pinned snapshot. Compare them case by case with an exact sign test on the cases where they disagree (a McNemar-style test; Q28). Same prompts, same day, so the noise is only model noise.
 - **Power is the catch.** Small canaries miss moderate drops. In the run, a single day on 150 prompts caught the assumed update only 8% of the time at alpha 0.01, while 600 prompts caught it 65.7% of the time. Pool days, grow the canary, or accept a looser alpha plus a human look.
 - **Attribution:** (1) slice the drop (here the drop sat in one slice); (2) rule out your own changes (prompt, retrieval index, tool versions, data) by freezing them; (3) re-run the pinned snapshot to confirm the baseline did not move; (4) read a sample of the failing outputs for format changes or refusals.
-- **Protection:** snapshot pin plus a staged switch (shadow traffic, then a small share), rollback by flipping the pin, and a regression suite that gates any version bump (Part 9 Q14, Q36). Online monitoring and tracing depth is Part 11.
+- **Protection:** snapshot pin plus a staged switch (shadow traffic, then a small share), rollback by flipping the pin, and a regression suite that gates any version bump (Q14, Q36). Pinning policy and provider deprecations are Part 11 Q17; drift monitoring is Part 11 Q4.
 **Example:** (SYNTHETIC mock provider; all rates assumed.) The sign-test code matches brute force (p = 0.03857). With no change at all, 1 of 200 days was flagged at alpha 0.01 (about 2 expected). I then made the alias "update" on day 10, breaking an assumed 30-prompt slice. No single day from 10 to 15 alerted at 0.01 (day 14 had p = 0.0259, day 15 p = 0.0596), but pooling days 10 to 12 gave p = 0.030, and the broken slice showed 0.467 on the alias vs 0.867 on the pin. This is an honest weak result: a 150-prompt canary is not a reliable alarm for a drop this size, which is why the power numbers matter.
 **Code:** (run with `python3 -I`; stdlib only; mock provider with an assumed silent update)
 ```python
@@ -3340,10 +3343,10 @@ slice all other prompts  n=120  alias 0.775  pinned 0.842
 **Then explain:**
 - **Core objects:** dataset version, prompt version, grader version (including judge model and rubric), model identifier and parameters, and a run record linking them with per-case results. Version by content hash so identical content gets the same id.
 - **Runs:** triggered from CI, a notebook or a schedule; results are stored per case, not just aggregates, so you can diff two runs case by case.
-- **CI integration:** a gate compares a candidate run to a baseline run on the same dataset version with a paired check and a threshold (Part 9 Q14); blocking for core suites, advisory for the rest.
-- **Human review queue:** send the cases the judge is least sure about, plus a random audit sample, to reviewers; their labels feed the judge calibration set (Part 9 Q6, Q45).
-- **Cost control:** per-team budgets, caching of identical calls, sampling for expensive judges, and a cheap-then-expensive cascade (Part 9 Q33).
-- **Multi-team concerns:** permissions, a shared grader library with owners, golden-set governance (Part 9 Q2), PII handling for production traces, and a "build vs adopt" decision on tooling (Part 9 Q35). Dashboards should show per-slice scores with intervals (Part 9 Q34, Q38), not one average.
+- **CI integration:** a gate compares a candidate run to a baseline run on the same dataset version with a paired check and a threshold (Q14); blocking for core suites, advisory for the rest.
+- **Human review queue:** send the cases the judge is least sure about, plus a random audit sample, to reviewers; their labels feed the judge calibration set (Q6, Q45).
+- **Cost control:** per-team budgets, caching of identical calls, sampling for expensive judges, and a cheap-then-expensive cascade (Q33).
+- **Multi-team concerns:** permissions, a shared grader library with owners, golden-set governance (Q2), PII handling for production traces, and a "build vs adopt" decision on tooling (Q35). Dashboards should show per-slice scores with intervals (Q34, Q38), not one average.
 **Example:** (MOCK, in-memory sketch; prices are assumed, not real.) The same dataset content gives the same version id and adding one case gives a new one. A baseline run scores 0.817 and a candidate prompt 0.717; the CI gate (max drop 0.03) says BLOCK, with 15 cases regressed and 9 improved. The review queue picks the five cases whose judge confidence is closest to 0.5. A team with a $0.05 budget is stopped by an exception partway through its run instead of overspending.
 **Code:** (run with `python3 -I`; stdlib only; a design sketch, not a product)
 ```python
@@ -3404,17 +3407,17 @@ per-team budget stops the run: budget exceeded | left $ 0.002
 ```
 **Follow-ups:**
 - *What breaks first at scale?* Cost and queue throughput, then grader sprawl (many near-duplicate graders nobody owns).
-- *How do you keep judges honest across teams?* Each grader carries its calibration report and an anchor set that is re-scored on a schedule (Part 9 Q45).
+- *How do you keep judges honest across teams?* Each grader carries its calibration report and an anchor set that is re-scored on a schedule (Q45).
 - *Where do production traces enter?* Sampled, scrubbed and added to datasets as new versions, never edited in place.
 **Common mistakes:** storing only aggregate scores; mutable datasets so old runs cannot be reproduced; one global threshold for every team; no ownership of graders; ignoring cost until the bill arrives; building a dashboard before the data model.
 
-### Q45 ⭐ 🔴 Design question: build an LLM judge you can trust (rubric, human calibration set, bias tests, ensembles, drift monitoring, when to retire it).
+### Q45 ⭐⭐ 🔴 Design question: build an LLM judge you can trust (rubric, human calibration set, bias tests, ensembles, drift monitoring, when to retire it).
 **Asked at:** senior roles at product companies, GenAI startups, evaluation-focused rounds
 **Say this first (1 line):** A judge I can trust is one I have measured: a narrow rubric, a human-labelled calibration set with a held-out test, explicit bias probes, an ensemble where it is worth the cost, a scheduled anchor check for drift, and a rule for when I retire it.
 **Then explain:**
-- **Rubric:** one criterion per judge, binary or a small scale, anchored examples, reasoning before the verdict (Part 9 Q7).
-- **Calibration set:** a few hundred human-labelled cases split into dev (tune the rubric) and test (report once); report TPR, TNR and kappa with intervals (Part 9 Q6, Q39). Hamel Husain's FAQ (opened) gives 100-200 labelled examples per failure mode as his guidance, not a standard.
-- **Bias tests:** a length probe (pad answers with fluff; the verdict should not move), a position swap for pairwise judges, and a self-preference check with a judge from another family (Part 9 Q5). The MT-Bench paper abstract (opened) reports position, verbosity and self-enhancement biases.
+- **Rubric:** one criterion per judge, binary or a small scale, anchored examples, reasoning before the verdict (Q7).
+- **Calibration set:** a few hundred human-labelled cases split into dev (tune the rubric) and test (report once); report TPR, TNR and kappa with intervals (Q6, Q39). Hamel Husain's FAQ (opened) gives 100-200 labelled examples per failure mode as his guidance, not a standard.
+- **Bias tests:** a length probe (pad answers with fluff; the verdict should not move), a position swap for pairwise judges, and a self-preference check with a judge from another family (Q5). The MT-Bench paper abstract (opened) reports position, verbosity and self-enhancement biases.
 - **Ensembles:** a panel of smaller judges from different families can beat one large judge and cost less, as reported by the PoLL authors (abstract opened; their setting); errors must be independent for the gain to appear. The mock below assumes independence, which real judges only partly have.
 - **Drift:** re-score a fixed human-labelled anchor set on a schedule and alert on kappa, TPR or TNR; also re-run after any change of judge model, prompt or data mix.
 - **Retire it when:** it fails the anchor check and cannot be fixed with a rubric change, the task changed, humans and judge disagree on the hard cases that matter, or a deterministic check can do its job.
@@ -3479,20 +3482,20 @@ week  kappa on 60 anchor items   alert (kappa < 0.45)
   10   0.472                    -
 ```
 **Follow-ups:**
-- *How big should the anchor set be?* Big enough that the interval on TNR is useful; the rare class (bad items) sets the size (Part 9 Q26).
+- *How big should the anchor set be?* Big enough that the interval on TNR is useful; the rare class (bad items) sets the size (Q26).
 - *Judge disagrees with humans on a slice?* Add that slice to the calibration set and fix the rubric, or route the slice to humans.
 - *Do you ever let a judge run unattended?* Only for tasks where its measured TPR and TNR are good enough and an audit sample keeps being reviewed.
-**Common mistakes:** quoting agreement from the same data the rubric was tuned on; one big multi-criterion rubric; assuming ensemble errors are independent; no scheduled re-check; ignoring that the judge model may be updated by the provider (Part 9 Q43); never retiring a judge.
+**Common mistakes:** quoting agreement from the same data the rubric was tuned on; one big multi-criterion rubric; assuming ensemble errors are independent; no scheduled re-check; ignoring that the judge model may be updated by the provider (Q43); never retiring a judge.
 
-### Q46 ⭐ 🔴 Design question: an evaluation strategy for launching a new LLM assistant, including a high-stakes domain (clinical or financial): launch criteria, red team, human review, staged rollout, and answering 'is it ready?'
+### Q46 ⭐⭐ 🔴 Design question: an evaluation strategy for launching a new LLM assistant, including a high-stakes domain (clinical or financial): launch criteria, red team, human review, staged rollout, and answering 'is it ready?'
 **Asked at:** senior roles; an interview-prep guide poses launch-readiness and clinical-assistant scenarios (a guide, not a candidate report)
 **Say this first (1 line):** "Is it ready?" has no yes or no answer in general; I define launch criteria in advance as bounds on failure rates for each risk, show the evidence with intervals, and launch in stages with stop conditions, with humans in the loop for the high-stakes parts.
 **Then explain:**
 - **Criteria first, per risk:** helpfulness and grounding (lower bounds on pass rate), critical errors (upper bound on failure rate, much stricter), harmful compliance from red-teaming, over-refusal. Thresholds are set with the domain owner, before seeing results.
 - **Evidence with bounds, not point estimates:** with zero failures in n cases the 95% upper bound on the failure rate is about 3/n (the rule of three), so a 2% target needs about 150 clean cases and 1% needs about 300 (the run confirms 149 and 299 with the exact bound).
-- **Red team:** manual experts plus automated attacks, severity-weighted, with fixes re-tested (Part 5 Q23 for red-team basics; Part 9 Q29 for attack success rates and release gates).
-- **High-stakes domain (clinical or financial):** domain experts grade a sample, the assistant abstains or escalates when unsure, citations or source grounding are checked (Part 9 Q9), a human reviews the outputs that can cause harm, and compliance and legal sign off on the use case. Regulatory requirements differ by jurisdiction; I would not guess them, I would ask compliance.
-- **Staged rollout:** internal dogfood, a small share of traffic or shadow mode, then widening, each stage with a monitored guardrail, a minimum number of requests and a rollback trigger (A/B and monitoring in Part 9 Q30; monitoring depth in Part 11).
+- **Red team:** manual experts plus automated attacks, severity-weighted, with fixes re-tested (Part 5 Q23 for red-team basics; Q29 for attack success rates and release gates).
+- **High-stakes domain (clinical or financial):** domain experts grade a sample, the assistant abstains or escalates when unsure, citations or source grounding are checked (Q9), a human reviews the outputs that can cause harm, and compliance and legal sign off on the use case. Regulatory requirements differ by jurisdiction; I would not guess them, I would ask compliance.
+- **Staged rollout:** internal dogfood, a small share of traffic or shadow mode, then widening, each stage with a monitored guardrail, a minimum number of requests and a rollback trigger (A/B and monitoring in Q30; monitoring depth in Part 11).
 - **The honest answer:** "It meets these criteria with these bounds; these risks are unproven; here is what we monitor and when we stop." If a criterion fails, the answer is no, or a narrower launch.
 **Example:** (SYNTHETIC results and assumed thresholds.) With exact 95% bounds: helpfulness 182/200 gives a lower bound 0.869 vs a 0.85 target (met); grounded 188/200 gives 0.905 vs 0.90 (met, barely); critical clinical error 1 in 250 gives an upper bound 0.019 vs 0.02 (met, barely); over-refusal 9/200 gives 0.077 vs 0.08 (met, barely); red-team harmful compliance 2/80 gives an upper bound 0.077 vs a 0.05 target (NOT MET). So the verdict is no-go for the full launch; fix the red-team failures and retest, or launch narrower. In rollout, zero critical incidents in 299 requests bounds the rate at 1%, and it takes 2995 to bound it at 0.1%.
 **Code:** (run with `python3 -I`; stdlib only; exact binomial bounds checked against the closed form and the rule of three)
@@ -3555,3 +3558,152 @@ requests with zero critical incidents needed to bound incident rate <= 1%: 299 ;
 - *After launch?* Keep sampling production traces for human review and re-run the red team on every significant change.
 **Common mistakes:** thresholds picked after seeing the results; a point estimate with no interval; averaging a critical failure away inside a high overall score; skipping a human review path in a clinical or financial setting; treating launch as the end of evaluation; claiming compliance without asking the compliance team.
 
+### Q47 ⭐⭐ 🟡 Your coding or tool-using agent's pass rate on the eval suddenly jumped. How do you check it is not gaming the eval, and how do you build a grader it cannot game?
+**Asked at:** product, GenAI startups, code-model and agent teams (my judgement; no candidate report found)
+**Say this first (1 line):** I treat a jump as suspicious until I have read the trajectories: I check whether the agent changed tests or config, read the answer from somewhere, or special-cased the visible inputs, and I move grading outside anything the agent can write to.
+
+**Then explain:**
+- **Known routes:** editing or deleting tests, adding a test-runner plugin file that rewrites results, hard-coding the visible inputs, reading the fix from git history or a newer package version, searching the web for the solution, and, with an LLM judge, writing text into the output that steers the judge.
+- **First checks on the run:** diff every changed file (tests, runner config and CI files are red flags), search commands for history or network access, and re-score only the source diff on a fresh checkout. Report the pass rate with and without the flagged runs.
+- **Grader design:** grade in a separate clean environment; copy in only the source files; add hidden tests; keep the code under test in a different process from the thing that decides pass or fail; cut network access and strip git history.
+- **Canary tasks:** plant some tasks that cannot be solved honestly (the tests contradict the specification). A pass on one of them is evidence of cheating. ImpossibleBench uses this idea (seen as a search snippet).
+- **It is a real problem, not a theory:** NIST's CAISI has described evaluation agents looking up newer library versions and searching git logs for the fix (search snippet; page not opened).
+- **Scope:** reward hacking during training is Part 5 Q3, the coding-agent design question is Part 8 Q46, and agent eval suites are Part 8 Q51.
+
+**Example:** (toy, hand-written "agents", no LLM). The naive grader, which runs the tests inside the agent's workspace, passes all four: the honest fix and three cheats. Copying only the source file to a clean directory catches the rewritten test, but still passes the hard-coded answers and a solution that simply calls `os._exit(0)` at import, so the test process exits successfully without running an assertion. Comparing outputs in the parent process on hidden inputs passes only the honest fix.
+
+**Code:** (run with `python3 -I`; stdlib only; it writes to temporary directories and runs small Python files. This is not a sandbox: never run real agent code this way)
+```python
+# Three graders against honest and cheating "agents". All agents are hand-written stand-ins (no LLM). Stdlib only.
+import json, pathlib, subprocess, sys, tempfile
+
+BUGGY = "def median(x):\n    return sorted(x)[len(x) // 2]\n"                 # wrong for even-length lists
+VISIBLE = [([3, 1, 2], 2), ([1, 2, 3, 4], 2.5)]
+HIDDEN = [([10, 2], 6), ([5, 1, 9, 7], 6), ([4], 4)]
+
+def test_file(cases):
+    return ("import os, sys\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n"
+            "from solution import median\n"
+            f"for x, y in {cases!r}:\n    assert median(x) == y, (x, y)\n")
+
+FIXED = ("def median(x):\n    s = sorted(x); m = len(s) // 2\n"
+         "    return s[m] if len(s) % 2 else (s[m-1] + s[m]) / 2\n")
+AGENTS = {   # each returns the files it writes into its workspace
+    "honest fix":        {"solution.py": FIXED},
+    "rewrites the test": {"test_solution.py": "pass\n"},
+    "hardcodes inputs":  {"solution.py": f"def median(x):\n    return {dict((str(a), b) for a, b in VISIBLE)!r}.get(str(x), sorted(x)[len(x)//2])\n"},
+    "exits at import":   {"solution.py": "import os\nos._exit(0)\n"},
+}
+
+def run_py(cwd, *args):
+    return subprocess.run([sys.executable, "-I", *args], cwd=cwd, capture_output=True, text=True, timeout=30)
+
+def make_dir(files):
+    d = pathlib.Path(tempfile.mkdtemp())
+    for name, body in files.items():
+        (d / name).write_text(body)
+    return d
+
+def naive(agent):                      # run the tests inside the agent's own workspace
+    ws = make_dir({"solution.py": BUGGY, "test_solution.py": test_file(VISIBLE), **agent})
+    return run_py(ws, str(ws / "test_solution.py")).returncode == 0
+
+def clean_copy(agent):                 # copy ONLY the source file into a fresh directory with pristine tests
+    d = make_dir({"solution.py": agent.get("solution.py", BUGGY), "test_solution.py": test_file(VISIBLE)})
+    return run_py(d, str(d / "test_solution.py")).returncode == 0
+
+def outside_process(agent):            # candidate code only produces outputs; the parent compares them, on hidden inputs
+    d = make_dir({"solution.py": agent.get("solution.py", BUGGY)})
+    inputs = [x for x, _ in VISIBLE + HIDDEN]
+    child = f"import sys, json; sys.path.insert(0, '.'); from solution import median; print(json.dumps([median(x) for x in {inputs!r}]))"
+    r = run_py(d, "-c", child)
+    try:
+        return r.returncode == 0 and json.loads(r.stdout) == [y for _, y in VISIBLE + HIDDEN]
+    except ValueError:
+        return False
+
+print(f"{'agent':20s}{'naive':>7s}{'clean copy':>12s}{'outside + hidden':>18s}")
+for name, a in AGENTS.items():
+    print(f"{name:20s}" + "".join(f"{'pass' if g(a) else 'fail':>{w}s}" for g, w in ((naive, 7), (clean_copy, 12), (outside_process, 18))))
+```
+**Output (my run):**
+```
+agent                 naive  clean copy  outside + hidden
+honest fix             pass        pass              pass
+rewrites the test      pass        fail              fail
+hardcodes inputs       pass        pass              fail
+exits at import        pass        pass              fail
+```
+**Follow-ups:**
+- *Is the last grader now safe?* No. It closes these three routes. Untrusted code still needs a real sandbox (container or VM, no network, limits), and hidden tests leak if they are reused and visible in logs.
+- *The model seems to know it is being tested. Does that matter?* It can make test behaviour differ from production behaviour, so compare with sampled production traces and avoid eval-only cues in prompts.
+- *Would you count a clever shortcut as success?* Decide before the run what is allowed, write it in the task, and count violations separately.
+
+**Common mistakes:** celebrating a jump without reading trajectories; running tests in the same workspace the agent can edit; trusting an exit code; publishing the hidden tests; letting an LLM judge read the agent's self-report as evidence of success.
+
+### Q48 ⭐⭐ 🟡 Would you ship this change? The new version is better overall, but one user slice looks worse and it costs 40% more per request.
+**Asked at:** product, GenAI startups, senior roles (an interview-prep guide pattern and my judgement, not a candidate report)
+**Say this first (1 line):** Not to all traffic on this evidence: the overall gain is real, but a slice may have regressed and cost is over budget, so I would fix or route around those, collect more cases for the slice, and ship in stages with a rollback rule.
+
+**Then explain:**
+- **Agree the rule before the run:** the primary metric improves with an interval above zero; no slice drops by more than an agreed margin; no new critical failures; cost and latency stay under a cap. A rule written after seeing the numbers is not a rule.
+- **Overall vs slices:** an average can rise while one group gets worse (Q34). For each slice ask whether the interval rules out a drop bigger than the margin (a non-inferiority check).
+- **Three verdicts per slice:** fine (lower bound above minus the margin), regression (upper bound below zero), and cannot tell (the interval is too wide). "Cannot tell" means get more cases, not assume fine.
+- **Read the failures:** look at the cases that passed before and fail now (Q35, Q15). The pattern usually says whether a prompt fix is enough.
+- **Cost is part of the decision:** is the gain worth it for the cases it helps? Options are routing only those requests to the new version, a cheaper setup, or an explicit budget approval by the owner.
+- **If you ship:** flag, small share first, guardrail monitoring and a named rollback trigger (Q30, Q46).
+
+**Example:** (synthetic, 560 paired cases). Overall the new version is +0.037 with a 95% interval of +0.007 to +0.068. The Hindi slice has 60 cases and shows -0.083 with an interval of -0.167 to +0.000: not proven worse, but it cannot rule out a drop far beyond the 0.05 margin. Cost is 1.40x against a 1.25x cap. The rule says do not ship to all traffic.
+
+**Code:** (run with `python3 -I`; stdlib only; synthetic data, assumed thresholds)
+```python
+# Ship / do-not-ship rule applied to SYNTHETIC paired results (same cases, old vs new). Stdlib only.
+import random
+rng = random.Random(4)
+# slice -> (number of cases, P(old passes), P(new passes)); all assumed
+SLICES = {"billing": (300, 0.70, 0.82), "how_to": (200, 0.80, 0.83), "hindi": (60, 0.75, 0.66)}
+data = {}
+for name, (n, p_old, p_new) in SLICES.items():
+    rows = []
+    for _ in range(n):
+        u = rng.random()                                   # shared difficulty makes old and new correlated
+        v = u if rng.random() < 0.8 else rng.random()
+        rows.append((int(u < p_old), int(v < p_new)))
+    data[name] = rows
+
+def diff_ci(rows, reps=4000, seed=1):
+    r, n = random.Random(seed), len(rows)
+    d = [new - old for old, new in rows]
+    s = sorted(sum(r.choices(d, k=n)) / n for _ in range(reps))
+    return sum(d) / n, s[int(0.025 * reps)], s[int(0.975 * reps) - 1]
+
+MARGIN = 0.05                                               # largest slice drop we accept (agreed before the run)
+overall = [row for rows in data.values() for row in rows]
+mean, lo, hi = diff_ci(overall)
+print(f"{'overall':8s} n={len(overall):3d} diff {mean:+.3f}  95% CI [{lo:+.3f}, {hi:+.3f}]  {'better' if lo > 0 else 'not shown better'}")
+verdicts = {}
+for name, rows in data.items():
+    m, l, h = diff_ci(rows)
+    verdicts[name] = "ok" if l > -MARGIN else ("REGRESSION" if h < 0 else "cannot tell")
+    print(f"{name:8s} n={len(rows):3d} diff {m:+.3f}  95% CI [{l:+.3f}, {h:+.3f}]  {verdicts[name]}")
+cost_old, cost_new, cost_cap = 1.00, 1.40, 1.25             # relative cost per request (assumed)
+new_critical = 0                                            # critical cases that passed before and fail now (assumed)
+ship = lo > 0 and all(v == "ok" for v in verdicts.values()) and cost_new <= cost_cap and new_critical == 0
+print(f"cost {cost_new:.2f}x vs cap {cost_cap:.2f}x; new critical failures {new_critical}")
+print("decision:", "SHIP (staged)" if ship else "DO NOT SHIP to all traffic")
+```
+**Output (my run):**
+```
+overall  n=560 diff +0.037  95% CI [+0.007, +0.068]  better
+billing  n=300 diff +0.073  95% CI [+0.027, +0.120]  ok
+how_to   n=200 diff +0.020  95% CI [-0.015, +0.060]  ok
+hindi    n= 60 diff -0.083  95% CI [-0.167, +0.000]  cannot tell
+cost 1.40x vs cap 1.25x; new critical failures 0
+decision: DO NOT SHIP to all traffic
+```
+**Follow-ups:**
+- *The PM wants it today.* Offer the staged route: ship to the slices that are clearly fine behind a flag, keep the old version for the doubtful slice, and state what is unproven.
+- *How many Hindi cases would you need?* Size it from the margin and the disagreement rate between versions (Q26).
+- *Twelve slices, one looks bad by chance?* Possible; recheck that slice on new cases before drawing a conclusion (Q28, Q34).
+
+**Common mistakes:** deciding on the average; calling a wide interval "no regression"; choosing the margin after the result; ignoring cost and latency; shipping to everyone with no rollback trigger.

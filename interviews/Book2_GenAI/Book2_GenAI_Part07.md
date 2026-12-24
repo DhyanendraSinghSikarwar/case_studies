@@ -1,9 +1,9 @@
 # Book 2 — Part 07: Advanced RAG (hybrid search, reranking, GraphRAG, query rewriting)
 
 **Topic:** hybrid retrieval and fusion (BM25, learned sparse, dense, RRF, weighted fusion), reranking (cross-encoders, late interaction, LLM rerankers, serving), query transformation (rewriting, HyDE, multi-query, step-back, decomposition, routing), contextual retrieval and index-time enrichment, hierarchical and graph-based retrieval (RAPTOR, GraphRAG, knowledge graphs), multi-hop, agentic, adaptive and corrective RAG, context compression, long-document strategies, evaluation, cost and safety of advanced pipelines.
-**Target:** 45  |  **Actual:** 50 (⭐⭐⭐ 15, ⭐⭐ 26, ⭐ 9)  |  **Date:** 2026-10-24  |  **Status:** Wave A done; Wave B answers written (Q1-Q50); Wave C review done (see review_notes/Book2_Part07_review.md)
+**Target:** 45  |  **Actual:** 51 (⭐⭐⭐ 13, ⭐⭐ 27, ⭐ 11)  |  **Date:** 2026-12-24  |  **Status:** Answers written, reviewed; 2026 refresh done
 
-Scope note: Part 6 already covers RAG basics, including hybrid search basics (Q29), reranking basics (Q30), multi-turn query rewriting (Q28), semantic chunking (Q48), answering from 10 documents (Q49) and embedding fine-tuning (Q52); answers here must go deeper and cross-reference, not repeat. Book 1 covers hybrid search in general search (B1P07-Q26), bi-encoder vs cross-encoder (B1P07-Q37, B1P09-Q45) and LLM reranking for recommendation (B1P07-Q43). Agents, planning and MCP belong to Part 8; evaluation depth (RAGAS, LLM-as-judge, benchmarks) to Part 9; serving to Part 10; injection, monitoring and LLMOps to Part 11. Many headline numbers in this area come from vendor blogs or authors' own abstracts (for example the Contextual Retrieval percentages, GraphRAG's judged comprehensiveness, RAPTOR's QuALITY gain): answers must label them as reported claims with their setting and must not quote blog figures such as HyDE's latency overhead as facts. Techniques and product names change quickly: hedge product claims and say to check current docs.
+Scope note: Part 6 already covers RAG basics, including hybrid search basics (Part 6 Q29), reranking basics (Part 6 Q30), multi-turn query rewriting (Part 6 Q28), semantic chunking (Part 6 Q48), answering from 10 documents (Part 6 Q49) and embedding fine-tuning (Part 6 Q52); answers here must go deeper and cross-reference, not repeat. Book 1 covers hybrid search in general search (Book 1 Q26), bi-encoder vs cross-encoder (Book 1 Q37, Book 1 Part 9 Q45) and LLM reranking for recommendation (Book 1 Q43). Agents, planning and MCP belong to Part 8; evaluation depth (RAGAS, LLM-as-judge, benchmarks) to Part 9; serving to Part 10; injection, monitoring and LLMOps to Part 11. Many headline numbers in this area come from vendor blogs or authors' own abstracts (for example the Contextual Retrieval percentages, GraphRAG's judged comprehensiveness, RAPTOR's QuALITY gain): answers must label them as reported claims with their setting and must not quote blog figures such as HyDE's latency overhead as facts. Techniques and product names change quickly: hedge product claims and say to check current docs.
 
 ---
 
@@ -22,7 +22,7 @@ Scope note: Part 6 already covers RAG basics, including hybrid search basics (Q2
 
 - **Do not stack everything.** Each stage adds p95 latency and a new thing to break. Tag failures on a golden set (Part 6 Q40), find the biggest bucket, fix that, re-measure.
 - **Route by question.** Simple lookups take the cheap path; only hard-looking queries pay for rewriting, decomposition or a loop.
-- **Basics are in Part 6** (debugging a wrong answer Q11, a minimal pipeline Q14, hybrid basics Q29, reranking basics Q30); this part goes deeper on each stage.
+- **Basics are in Part 6** (debugging a wrong answer Part 6 Q11, a minimal pipeline Part 6 Q14, hybrid basics Part 6 Q29, reranking basics Part 6 Q30); this part goes deeper on each stage.
 
 ```mermaid
 flowchart LR
@@ -244,7 +244,7 @@ weighted (A trusted 3x), k=60: ['u', 'w', 'v']
 
 **Common mistakes:** 0-based ranks; counting duplicate hits in one list twice; fusing a list from a ranker that matched nothing; treating k = 60 as a law instead of a tunable constant.
 
-### Q4 ⭐⭐⭐ 🟡 Weighted (alpha) fusion of retrieval scores: why raw scores cannot be mixed, how do you normalise, and how do you tune alpha?
+### Q4 ⭐⭐ 🟡 Weighted (alpha) fusion of retrieval scores: why raw scores cannot be mixed, how do you normalise, and how do you tune alpha?
 **Asked at:** product, GenAI startups, search teams
 **Say this first (1 line):** BM25 scores and cosine scores live on different scales, so adding them lets the bigger scale win; I normalise each list per query (min-max or z-score), combine as alpha x dense + (1 - alpha) x BM25, and tune alpha on a labelled query set with a grid, reporting recall@k with confidence intervals.
 
@@ -327,10 +327,10 @@ TEST alpha=0.5    recall@3 = 0.730  95% CI [0.665, 0.790]  (n=200)
 **Say this first (1 line):** A cross-encoder reads query and document together and outputs a relevance score, which is far more accurate than comparing two precomputed vectors but needs one model pass per candidate, so I retrieve n candidates cheaply and rerank them down to k for the prompt.
 
 **Then explain:**
-- **Why it is more accurate:** joint encoding lets every query token attend to every document token; a bi-encoder compresses each side separately (B1P07-Q37). Basics: Part 6 Q30.
+- **Why it is more accurate:** joint encoding lets every query token attend to every document token; a bi-encoder compresses each side separately (Book 1 Q37). Basics: Part 6 Q30.
 - **Candidate count n:** latency is about n x per-pair cost (batching and GPUs help). Larger n raises shortlist recall but adds time; pick n from a recall@n curve. The shortlist is a ceiling: a gold chunk that is not retrieved cannot be rescued.
 - **Fine-tuning:** train on (query, relevant, hard-negative) triples, where hard negatives are near-misses from your own first stage; this teaches the model the distinctions your corpus actually needs. Needs labelled queries.
-- **Prove it helps:** before/after recall@k, MRR and nDCG@k on the golden set, then end-to-end faithfulness and answer quality, with p95 latency next to it (Part 6 Q40, Q31).
+- **Prove it helps:** before/after recall@k, MRR and nDCG@k on the golden set, then end-to-end faithfulness and answer quality, with p95 latency next to it (Part 6 Q40, Part 6 Q31).
 - **Failure modes:** truncation of long chunks, domain shift, language mismatch, rewarding chunks that restate the query (Q45).
 
 **Example:** Toy corpus of 960 invented chunks, 60 queries. First stage is bag-of-words overlap; the second stage is a proximity scorer (a stand-in, not a trained model). With n = 20: MRR 0.175 to 0.983 and nDCG@10 0.232 to 0.983. With n = 5 the shortlist only contains the gold chunk 28% of the time, so MRR reaches only 0.283. Latency arithmetic with ASSUMED 10 ms per pair: n = 50 costs 500 ms serial, n = 200 costs 2 s, before batching.
@@ -549,7 +549,7 @@ MRR over 3 cases: {'original': 0.333, 'rewritten': 0.667, 'fused (RRF)': 0.611}
 
 **Common mistakes:** rewriting everything; dropping the original query; judging by a few hand-picked examples instead of a split metric; ignoring the added LLM call in the latency budget.
 
-### Q8 ⭐⭐⭐ 🟡 What is HyDE (hypothetical document embeddings)? How does it work, when does it help, and what does it cost?
+### Q8 ⭐⭐ 🟡 What is HyDE (hypothetical document embeddings)? How does it work, when does it help, and what does it cost?
 **Asked at:** all types; product, GenAI startups
 **Say this first (1 line):** HyDE asks an LLM to write a hypothetical answer passage, embeds that passage instead of the short query, and retrieves real documents near it; the fake text is only a search aid and is never used as evidence.
 
@@ -610,7 +610,7 @@ returned passage for query 1: Thermal throttling reduces CPU clock speed when di
 
 **Common mistakes:** feeding the hypothetical text to the answerer; using HyDE on exact-code queries; assuming it beats a fine-tuned retriever (the abstract says comparable); quoting blog gain numbers as facts.
 
-### Q9 ⭐⭐⭐ 🟡 What are multi-query retrieval and query expansion, and how do you combine the results of several query variants?
+### Q9 ⭐⭐ 🟡 What are multi-query retrieval and query expansion, and how do you combine the results of several query variants?
 **Asked at:** product, GenAI startups
 **Say this first (1 line):** Multi-query asks an LLM for N rephrasings of the question, retrieves for each, and fuses the ranked lists with RRF and removes duplicates, trading N searches and one LLM call for higher recall.
 
@@ -1063,7 +1063,7 @@ interaction (gain from both minus sum of single gains): -0.04
 - **BM25:** IDF times a saturated term frequency with length normalisation. k1 = 1.5 and b = 0.75 are common defaults (from memory, not re-verified here).
 - **Dense:** here a TOY (hashed bag-of-words, random projection, plus a hand-written synonym map that fakes paraphrase awareness). It shows the fusion mechanics only; it says nothing about real embedding quality.
 - **RRF:** uses ranks only, so no calibration. Weakness: a ranker with no signal (BM25 scoring all zeros on a paraphrase query) still gets a rank order and votes.
-- **Weighted fusion:** min-max each score list to [0,1], then alpha * sparse + (1 - alpha) * dense. It uses score gaps, so it can do better, but it needs normalisation and tuning of alpha (Part 7 Q4, Q17).
+- **Weighted fusion:** min-max each score list to [0,1], then alpha * sparse + (1 - alpha) * dense. It uses score gaps, so it can do better, but it needs normalisation and tuning of alpha (Q4, Q17).
 - **Report by query type:** exact-token queries and paraphrase queries behave differently; one overall number hides that.
 
 **Example:** Toy set of 12 chunks and 10 queries (5 exact like "ZX-900", 5 paraphrase like "how do I get reimbursement"). BM25 gets all exact queries and almost none of the paraphrases; the toy dense is the reverse. Plain RRF recovered the exact queries but only 2 of 5 paraphrases in the top 3, because BM25's all-zero list still voted. Skipping a zero-signal ranker lifted it to 4 of 5. With 10 queries and a hand-built embedder, do not conclude that weighted beats RRF in general; the point is the mechanics and the per-type view.
@@ -1180,16 +1180,16 @@ weighted a=0.5      1.00   0.90   | 1.00 1.00   | 1.00 0.80
 
 **Common mistakes:** fusing raw BM25 and cosine scores; sorting ties arbitrarily and calling it signal; reporting one blended metric; tuning alpha and k on 10 queries; presenting a toy-embedding result as evidence about a real model.
 
-### Q16 ⭐⭐ 🟡 What does learned sparse retrieval (SPLADE-style) add over BM25, and where does it fit in a hybrid stack?
+### Q16 ⭐ 🟡 What does learned sparse retrieval (SPLADE-style) add over BM25, and where does it fit in a hybrid stack?
 **Asked at:** product, search teams, research-leaning teams
 **Say this first (1 line):** A learned sparse model turns text into a sparse vector over the vocabulary with learned term weights, including expansion terms the text never said, so you keep an inverted index but can match "reimbursement" to a document that says "refund".
 
 **Then explain:**
-- **Sourcing:** the details below are mostly from memory. After drafting I opened the SPLADE abstract (arXiv 2107.05720): it describes a first-stage ranker based on explicit sparsity regularisation and a log-saturation effect on term weights, reports results competitive with state-of-the-art dense and sparse methods and highly sparse representations, and gives no numbers; it does not spell out the expansion mechanism or index serving, so those parts remain from memory. Check the paper before relying on specifics.
+- **Sourcing:** the details below are mostly from memory. The SPLADE abstract (arXiv 2107.05720) describes a first-stage ranker based on explicit sparsity regularisation and a log-saturation effect on term weights, reports results competitive with state-of-the-art dense and sparse methods and highly sparse representations, and gives no numbers; it does not spell out the expansion mechanism or index serving, so those parts remain from memory. Check the paper before relying on specifics.
 - **What the model does (as I recall):** a transformer scores, for each vocabulary term, how relevant it is to the text. After a non-linearity and a sparsity-encouraging penalty, most weights are zero. The remaining weights cover original words and expansion words, with learned importance rather than plain counts.
 - **Why it helps:** BM25 only matches words that literally appear. Expansion terms bridge vocabulary mismatch while keeping exact-term behaviour and the cheap inverted-index machinery. Weights are also inspectable (you can see which terms fired).
 - **Costs:** you need a model forward pass at index time and at query time, and expansion makes posting lists longer than plain BM25. Domain shift can matter, as for any learned model.
-- **In a hybrid stack:** it can replace BM25 as the sparse leg, or sit beside it, then fuse with dense (Part 7 Q2, Q3). It does not remove the need to test exact identifiers like "E4021".
+- **In a hybrid stack:** it can replace BM25 as the sparse leg, or sit beside it, then fuse with dense (Q2, Q3). It does not remove the need to test exact identifiers like "E4021".
 
 **Example:** Toy only. A refund chunk says "refund". The user types "reimbursement". Plain term matching finds nothing. If indexing adds "reimbursement" with weight 0.6 to the refund chunk, the query now matches with score 0.6. A real model learns such expansions from data; here I hand-wrote them.
 
@@ -1263,7 +1263,7 @@ doc 0 expanded vector: {'refund': 1.0, 'reimbursement': 0.6, 'money': 0.4, 'retu
 
 **Common mistakes:** claiming SPLADE is "just BM25 with synonyms" (the weights are learned, not a thesaurus); quoting benchmark numbers from memory; forgetting index-time model cost; assuming it solves exact identifiers; calling a hand-made map SPLADE.
 
-### Q17 ⭐⭐ 🟡 Which score-normalisation methods exist for fusion (min-max, z-score, rank-based), and how does each fail?
+### Q17 ⭐ 🟡 Which score-normalisation methods exist for fusion (min-max, z-score, rank-based), and how does each fail?
 **Asked at:** product, search teams
 **Say this first (1 line):** BM25 and cosine scores live on different scales, so before a weighted sum you normalise (min-max, z-score, percentile) or drop scores and fuse ranks (RRF); each has a failure mode, mostly outliers and the size of the candidate set.
 
@@ -1273,9 +1273,9 @@ doc 0 expanded vector: {'refund': 1.0, 'reimbursement': 0.6, 'money': 0.4, 'retu
 - **Rank-based (RRF):** sum of 1/(k + rank). Immune to outliers and scale. It throws away score gaps: a huge margin of victory counts the same as a tiny one, and a ranker with no signal still votes (Q15).
 - **Percentile or empirical CDF:** map each score to its fraction of the list at or below it. Robust to outliers and keeps order, but it is effectively rank-based (it also discards gaps) and needs enough candidates.
 - **Top-k truncation:** normalising over only the top-5 makes the 5th document get 0 by construction, whatever its real score. Normalise over a fixed, reasonably large candidate depth and keep it the same between tuning and serving.
-- **Practical rule:** start with RRF, move to normalised weighted fusion only when a labelled set shows it wins (Part 7 Q4).
+- **Practical rule:** start with RRF, move to normalised weighted fusion only when a labelled set shows it wins (Q4).
 
-**Example:** All numbers SYNTHETIC. Ten candidates. In the normal case BM25 and a toy cosine list agree that doc 1 is best. Now doc 0 gets a BM25 score of 40 (an exact-ID hit) while others stay between 1.5 and 8.1. Min-max maps docs 1, 2, 3 to 0.16, 0.14, 0.12, so BM25 stops discriminating among them and doc 0 jumps to first. Z-score has the same problem. The percentile map and RRF keep doc 1 first. But note the trade-off: if that 40 really is a perfect exact match, ranks throw away the evidence that makes it special.
+**Example:** All numbers SYNTHETIC. Ten candidates. In the normal case BM25 ranks doc 0 first and the toy cosine list ranks doc 4 first, but doc 1 is second in both, so the fused list puts doc 1 on top. Now doc 0 gets a BM25 score of 40 (an exact-ID hit) while others stay between 1.5 and 7.5. Min-max maps docs 1, 2, 3 to 0.16, 0.14, 0.12, so BM25 stops discriminating among them and doc 0 jumps to first. Z-score has the same problem. The percentile map and RRF keep doc 1 first. But note the trade-off: if that 40 really is a perfect exact match, ranks throw away the evidence that makes it special.
 
 **Code:** (run; synthetic score lists, numpy only)
 ```python
@@ -1401,7 +1401,7 @@ n= 50: final recall@5 ~ recall@n * 0.8 = 0.783
 ```
 
 **Follow-ups:**
-- *Recall@n is 0.7 and will not rise?* Fix stage 1: hybrid, query rewriting, better chunking (Part 7 Q2, Q7), not a bigger n.
+- *Recall@n is 0.7 and will not rise?* Fix stage 1: hybrid, query rewriting, better chunking (Q2, Q7), not a bigger n.
 - *Fixed n or adaptive?* Some systems cut candidates by a score threshold or run a cheap reranker first (cascade, Q21); measure whether it keeps recall.
 - *Is it per query type?* Yes, tail queries may need deeper n; look at the curve per slice.
 
@@ -1416,7 +1416,7 @@ n= 50: final recall@5 ~ recall@n * 0.8 = 0.783
 - **Pairwise:** the LLM picks the better of two documents. Comparisons are easier for the model, but a full sort needs many pairs (up to about n log n with a smart sort, n squared for all pairs), so it is expensive.
 - **Listwise:** put the whole candidate list in one prompt, ask for a ranking. One call, sees candidates against each other, but long prompts, context limits, so sliding windows are used for long lists. Outputs can be malformed or drop items; check and repair.
 - **Position bias and variance:** models often favour documents placed early (or sometimes late) in the prompt, and the same input can give different rankings across runs. Mitigations: shuffle the order across several passes and aggregate ranks, fix temperature to 0, validate output format. Each mitigation multiplies cost.
-- **Versus a cross-encoder:** a cross-encoder scores pairs in one fast forward pass, is deterministic, and can be fine-tuned cheaply on your data (Q20). The LLM adds instruction-following (for example "prefer the newest policy"), but you pay in tokens and p95 latency. Measure the gain on your golden set against that cost (Q14); the recommender view is in B1P07-Q43, not repeated here.
+- **Versus a cross-encoder:** a cross-encoder scores pairs in one fast forward pass, is deterministic, and can be fine-tuned cheaply on your data (Q20). The LLM adds instruction-following (for example "prefer the newest policy"), but you pay in tokens and p95 latency. Measure the gain on your golden set against that cost (Q14); the recommender view is in Book 1 Q43, not repeated here.
 - **When to use which:** cross-encoder by default. LLM listwise for a small final shortlist (say 10-20 chunks) when rules are subtle, quality matters more than latency, or you lack training data. Pointwise LLM when you need an explainable relevance grade. Pairwise rarely, for small tie-breaking sets.
 
 **Example:** Everything MOCK (no real LLM). Ten candidates with known grades. The mock reranker scores each by true relevance plus noise plus a bonus for appearing early in the prompt. When the single best candidate sits in slot 0 it is ranked first 99% of the time, in slot 9 only 88%. In a harder test where the first stage puts the best documents last, one pass gives mean NDCG@3 of 0.902; eight shuffled passes aggregated give 0.999. But eight passes in the same order also give 0.993, so in this mock most of the gain is just averaging the noise, and shuffling adds the rest. The price is 8x the calls. These numbers are properties of my mock, not of any real model.
@@ -1651,10 +1651,10 @@ D) cascade (ASSUMED): cheap model 0.05 ms/pair on 150, expensive on top 30 only
 
 **Then explain:**
 - **Idea:** specific questions contain details (IDs, dates, names) that match specific passages, but the answer often needs a principle or policy that is written in general terms and shares few words with the question. A step-back query reaches that background.
-- **Versus HyDE (Part 7 Q8):** HyDE generates a hypothetical answer document and embeds that, aiming at answer-shaped text. Step-back generates a more abstract question, aiming at background and principles.
+- **Versus HyDE (Q8):** HyDE generates a hypothetical answer document and embeds that, aiming at answer-shaped text. Step-back generates a more abstract question, aiming at background and principles.
 - **Versus decomposition (Q10):** decomposition splits one question into several sub-questions that each need their own evidence (multi-hop). Step-back produces one broader question and keeps the original.
 - **Evidence level:** the idea comes from the prompting literature and is described in practitioner blogs, which I only saw as search snippets. I did not open a paper, so I would not quote gains; test it on your golden set.
-- **Practical use:** run the original and the step-back query, fuse (RRF, Part 7 Q3), and keep the original as a fallback. Cost: one extra LLM call plus one extra retrieval, so use it when a router sees a "specific question that needs a rule" shape (Q23), not on every query.
+- **Practical use:** run the original and the step-back query, fuse (RRF, Q3), and keep the original as a fallback. Cost: one extra LLM call plus one extra retrieval, so use it when a router sees a "specific question that needs a rule" shape (Q23), not on every query.
 - **Failure modes:** a too-abstract query pulls generic text that crowds out the specific chunk; the rewriter can drift to a different topic; it adds latency.
 
 **Example:** MOCK, toy keyword retrieval. User asks "Why did my 2 GB video upload return 413 on the Basic plan?" The chunk that explains plan-wise size limits never says "413" or "video". A mocked step-back "What are the upload size limits for each plan?" puts the limits chunk at rank 1. Over three toy questions, background recall@1 is 0/3 for the original, 3/3 for step-back alone (by construction of my hand-written mock), and 2/3 when fusing both, with recall@2 reaching 3/3 for the fused list. The fused list kept the specific chunk too, which a step-back-only strategy would lose.
@@ -1732,7 +1732,7 @@ background doc recall@2: original=2/3  step-back only=3/3  original+step-back (R
 
 **Follow-ups:**
 - *When does it hurt?* On simple lookups where the specific chunk is the answer: the abstract query adds noise and cost. Gate it with a router (Q23).
-- *Difference from multi-query (Part 7 Q9)?* Multi-query makes paraphrases at the same level; step-back changes the abstraction level.
+- *Difference from multi-query (Q9)?* Multi-query makes paraphrases at the same level; step-back changes the abstraction level.
 - *How do you evaluate it?* Ablation on the golden set (Q14): recall@k and answer quality with and without, split by query type, plus the added latency.
 
 **Common mistakes:** replacing the original query with the step-back one; using it on every query; quoting blog-level gains as facts; confusing it with HyDE; letting the LLM rewrite drift off-topic without a check.
@@ -1742,9 +1742,9 @@ background doc recall@2: original=2/3  step-back only=3/3  original+step-back (R
 **Say this first (1 line):** A router looks at the query and picks a pipeline (cheap lookup, multi-step, or whole-corpus summary), with a confidence threshold and a safe default, and you evaluate it both as a classifier (accuracy, confusion matrix) and end to end (answer quality, latency, cost).
 
 **Then explain:**
-- **Why:** expensive techniques (decomposition, agent loops, GraphRAG-style global search) are wasted on a "what is the refund window?" question, and a plain lookup fails on "summarise the main themes". Routing spends compute only where needed (see also Part 7 Q7, and the agent-loop trade-off in Q13).
+- **Why:** expensive techniques (decomposition, agent loops, GraphRAG-style global search) are wasted on a "what is the refund window?" question, and a plain lookup fails on "summarise the main themes". Routing spends compute only where needed (see also Q7, and the agent-loop trade-off in Q13).
 - **Router types:** (1) rules (regex, keywords, query length): fast and transparent, brittle; (2) a trained classifier on labelled queries: cheap at serve time, needs labels; (3) an LLM that picks a route: flexible with no training data, but adds latency and cost and can be inconsistent; (4) embedding similarity to route prototypes (average of example queries per route): no training, easy to extend, quality depends on the embedder and the examples.
-- **Routes:** for example FAQ/lookup (hybrid + rerank), multi-hop (decomposition, Q10), global summary (hierarchical or graph-based retrieval, Part 7 Q12, Q27).
+- **Routes:** for example FAQ/lookup (hybrid + rerank), multi-hop (decomposition, Q10), global summary (hierarchical or graph-based retrieval, Q12, Q27).
 - **Threshold and fallback:** if the best route similarity is below a threshold, or the router is unsure, use a default (typically the robust hybrid-plus-rerank path), not a random route. Log fallbacks to find new route types.
 - **Evaluate:** label a few hundred real queries by route; report per-route precision and recall and the confusion matrix, focusing on costly mistakes (for example global queries sent to a plain lookup). Then run end-to-end ablations: router vs always-default vs always-expensive on answer quality, p95 latency and cost (Q14).
 
@@ -1940,7 +1940,7 @@ Six dialogues is far too small for real conclusions; it demonstrates the metrics
 **Say this first (1 line):** Index-time enrichment means paying once, at ingestion, to attach extra text or fields to each chunk (likely questions, a summary, entities, keywords, metadata) so that user queries match it better; the trade-off is index cost, storage, staleness and the risk of wrong generated content.
 
 **Then explain:**
-- **Hypothetical questions per chunk (doc2query-style, from memory, not re-verified here):** an LLM writes questions the chunk could answer, and you index them with the chunk (or as separate vectors pointing back to it). User questions are question-shaped, so they match question text better than statement text. This is related to HyDE (Part 7 Q8) but done offline instead of at query time.
+- **Hypothetical questions per chunk (doc2query-style, from memory, not re-verified here):** an LLM writes questions the chunk could answer, and you index them with the chunk (or as separate vectors pointing back to it). User questions are question-shaped, so they match question text better than statement text. This is related to HyDE (Q8) but done offline instead of at query time.
 - **Summaries:** a short summary per chunk or section helps matching for long or dense chunks, and feeds hierarchical retrieval (Q27). The Contextual Retrieval post reported that generic document summaries gave little gain, so test it.
 - **Entities and keywords:** extracted names, IDs and terms support exact matching and filtering (hybrid, Q15).
 - **Metadata:** title, section path, date, source, access tags. Cheap, deterministic, and gives filters and freshness rules. Lighter than LLM-generated context (Q26).
@@ -2037,7 +2037,7 @@ index size (words): plain = 89  enriched = 178
 **Say this first (1 line):** Generate a short context for every chunk from its whole document, make it cheap by caching the document prompt once across that document's chunks (as the original post describes) or by using lighter options like title and section path, and prove it pays off with an ablation before running it on the full corpus.
 
 **Then explain:**
-- **What the post describes (opened page, Anthropic, Sep 2024):** an LLM reads the whole document plus one chunk and writes a short chunk-specific context (50-100 tokens) that is prepended before embedding and before BM25 indexing (basics and reported gains: Part 7 Q11). Prompt caching lets the document be loaded once and reused for all its chunks, which is what makes this practical. The post's cost estimate depends on its own assumptions; do not treat it as a price.
+- **What the post describes (opened page, Anthropic, Sep 2024):** an LLM reads the whole document plus one chunk and writes a short chunk-specific context (50-100 tokens) that is prepended before embedding and before BM25 indexing (basics and reported gains: Q11). Prompt caching lets the document be loaded once and reused for all its chunks, which is what makes this practical. The post's cost estimate depends on its own assumptions; do not treat it as a price.
 - **Caching mechanics:** put the document at the start of the prompt (the cacheable prefix) and the chunk and instruction at the end. Each call then pays a cheap cached read for the document instead of the full input price. Details (cache lifetime, minimum sizes, discount rates) are provider-specific and change: check the current documentation.
 - **Lighter alternatives:** prepend the document title and section path (free, deterministic, no hallucination risk); prepend a short generated document-level summary (one call per document, not per chunk; the post reported that generic summaries gave little gain, so test it); or generate context only for chunk types that need it (tables, numbered clauses, pronoun-heavy text).
 - **Batch generation:** run ingestion as an asynchronous batch job if the provider offers a batch mode, group chunks by document so the cache is reused, and checkpoint so failures do not repeat work.
@@ -2107,7 +2107,7 @@ doc_tokens= 50000: caching/no-caching = 0.17
 
 **Common mistakes:** generating context before running a small ablation; putting the chunk before the document in the prompt (breaks the cacheable prefix); ignoring that the cost scales with documents times chunks per document; no review of generated context for hallucination; forgetting to re-embed and re-index BM25 after adding context; quoting a vendor dollar estimate as a price.
 
-### Q27 ⭐⭐ 🟡 What is RAPTOR (hierarchical summary trees)? How is the tree built, how is it queried, and how does it compare with GraphRAG?
+### Q27 ⭐ 🟡 What is RAPTOR (hierarchical summary trees)? How is the tree built, how is it queried, and how does it compare with GraphRAG?
 **Asked at:** product, GenAI startups, research-leaning teams
 **Say this first (1 line):** RAPTOR builds a tree over your chunks: it embeds and clusters them, has an LLM summarise each cluster, then repeats on the summaries, so retrieval can pull from detailed leaves or high-level summaries depending on the question.
 **Then explain:**
@@ -2217,6 +2217,7 @@ Four mock summariser calls built a 3-cluster level and a root. In the run, a sum
 - **Cost driver:** the extraction step needs an LLM call over every chunk, so cost scales with corpus size. This is reported by explainers; the docs page does not discuss cost, so I would measure it on a sample. Community summaries add calls on top.
 - **Staleness:** new or edited documents change entities and possibly communities, so summaries go stale. Refresh cost is a reported concern: re-extract changed chunks, then re-cluster and re-summarise affected communities, or rebuild on a schedule.
 - **Tuning:** the docs recommend prompt tuning on your own data, because the default extraction prompts will miss your domain's entity types.
+- **Cheaper variant:** Microsoft Research has described LazyGraphRAG, which skips the up-front summarisation and does the LLM work at query time; its blog claims indexing cost similar to vector RAG and about 0.1% of full GraphRAG (the authors' claim, seen in search snippets; check what the current library ships).
 
 **Example:** 100,000 chunks means on the order of 100,000 extraction calls before any summary. At an assumed 1,000 input and 300 output tokens each, that is around 100M input and 30M output tokens just for extraction. Run it on 1,000 chunks first, look at the extracted entities, tune the prompt, then scale.
 
@@ -2539,7 +2540,7 @@ The guarded loop stopped at hop 3 once a "located in" fact was held. The unguard
 
 **Common mistakes:** no max-hop limit; letting the generator grade its own sufficiency; dropping the original question from later queries; re-retrieving the same documents; using loops for questions that one search answers.
 
-### Q32 ⭐⭐ 🟡 What are adaptive and self-reflective retrieval (Self-RAG, reflection tokens), and what simpler prompt-based alternatives exist?
+### Q32 ⭐ 🟡 What are adaptive and self-reflective retrieval (Self-RAG, reflection tokens), and what simpler prompt-based alternatives exist?
 **Asked at:** product, GenAI startups, research-leaning teams
 **Say this first (1 line):** Adaptive retrieval means the system decides whether and when to retrieve instead of always fetching a fixed top-k; Self-RAG trains one language model to do that and to critique its own output using special reflection tokens, and prompt-based gates give a cheaper approximation.
 **Then explain:**
@@ -2717,7 +2718,7 @@ Direct support survives down to keeping 20% of sentences, while indirect support
 - **Hierarchical retrieval:** stage 1 picks the right documents (or sections) using document-level vectors, titles or summaries; stage 2 searches chunks only inside them. It cuts the candidate pool and removes look-alike chunks from unrelated documents. Ceiling: if stage 1 misses the document, stage 2 cannot recover (the same shortlist ceiling as reranking).
 - **Map-reduce:** run a question over every part and combine the partial answers. Right for "summarise all" or "list all risks", costly (one call per part). **Refine:** go through parts in order and update a running answer. Cheaper in parallelism terms but sequential and order-sensitive. Skeleton for both: Part 6 Q49, not repeated here.
 - **Summary indexes:** pre-built summaries at several levels (RAPTOR in Q27, communities in Q28) let broad questions hit one node instead of many chunks.
-- **Long-context models:** if the relevant documents fit, sending them whole is simpler, but cost grows per query and quality can degrade for evidence in the middle (Part 1 Q19, Q36 here).
+- **Long-context models:** if the relevant documents fit, sending them whole is simpler, but cost grows per query and quality can degrade for evidence in the middle (Q36 here and Part 1 Q19).
 - **Pick by question type:** lookup goes to hierarchical or flat retrieval; "across all documents" goes to map-reduce or summary indexes; "compare two contracts" goes to fetching both documents in full.
 
 **Example:** 5,000 contracts, each about 40 chunks (200,000 chunks). "What is the notice period in the Acme contract?" Stage 1 finds the Acme contract by title and entity metadata; stage 2 searches its 40 chunks. Flat search over 200,000 chunks might return the notice clause of a different company's near-identical contract.
@@ -2787,11 +2788,11 @@ The hierarchical path beats flat here because the decoys carry the same detail w
 
 **Common mistakes:** flat search over everything with no document context; map-reduce for simple lookups; no safeguard when stage 1 misses; building summaries and trusting them without links back to the source; ignoring that every map call costs money.
 
-### Q36 ⭐⭐ 🟡 When is RAG unnecessary because the corpus fits in the context window? Work through the cost and quality trade-off at scale.
+### Q36 ⭐⭐⭐ 🟡 When is RAG unnecessary because the corpus fits in the context window? Work through the cost and quality trade-off at scale.
 **Asked at:** product, GenAI startups, GCC
 **Say this first (1 line):** If the whole knowledge base is small (the Contextual Retrieval post suggests under about 200,000 tokens), is mostly static and has no per-user permissions, putting it all in the prompt with prompt caching can beat building RAG; as corpus size, query volume, update rate or access control grow, RAG wins.
 **Then explain:**
-- **The reported guidance:** Anthropic's Contextual Retrieval post suggests skipping RAG and including the entire knowledge base in the prompt when it is under about 200,000 tokens. That is a vendor suggestion at the time of writing; context limits and prices change, so check current numbers.
+- **The reported guidance:** Anthropic's Contextual Retrieval post suggests skipping RAG and including the entire knowledge base in the prompt when it is under about 200,000 tokens. That is a vendor suggestion from a 2024 post. Windows of about 1M tokens are now common, so more corpora fit; fitting is still not the same as being cheap or accurate, so check current limits and prices.
 - **Cost:** full-prompt cost per query is about (corpus tokens + question) x input price. RAG cost is about (k chunks x chunk size + question) x price, plus the retrieval stack. Caching a static prefix can cut the repeat cost of the corpus (reported; the discount and cache lifetime depend on the provider, so check terms).
 - **Quality:** more context is not free. Models can miss evidence buried in the middle of a long prompt (Part 1 Q19), and latency rises with prompt length even when cached. Retrieval can give a cleaner, shorter context, though retrieval itself can miss.
 - **Things that favour RAG:** the corpus is large or grows; documents change often (cache invalidates on any change to the prefix); different users may see different documents (permissions and per-user filtering are easier with a retrieval filter than by building one prompt per user); you need citations to specific passages; high query volume.
@@ -3562,7 +3563,7 @@ The tests cover: the happy path, the simple question taking the single path, ste
 | GraphRAG-style | LLM extracts entities and relations per chunk, groups them into communities, pre-writes community summaries; a global query maps over summaries then reduces (as the paper's abstract describes) | Highest: an LLM call per chunk, plus summaries | Medium: many map calls and one reduce | Strong on themes and connections; costly to build and to refresh (Q12, Q28) |
 | Map-reduce over chunk summaries | Summarise each chunk, summarise groups of summaries up to a top level; answer from the top level or map over a level | Medium: one call per chunk plus a reduce tree | Low to medium | No graph, simpler, loses cross-document entity links |
 | RAPTOR-style tree | Recursively embed, cluster and summarise chunks; retrieve across levels (abstract; its 20 percent QuALITY gain is the authors' claim, on a question-answering benchmark, not global sensemaking) | Medium | Low (retrieval) | Good for multi-level questions; clusters are by similarity, not entities |
-| Long context | Put the corpus in the prompt | None | Highest per query, and the whole corpus every time | Check current model limits (they change); 1M tokens is at or over many limits, quality can drop on very long prompts, and one vendor suggests skipping RAG only under about 200,000 tokens (reported) |
+| Long context | Put the corpus in the prompt | None | Highest per query, and the whole corpus every time | Many current models advertise about 1M tokens and many less (check today's limits); this corpus would fill or overflow the window, quality can drop on very long prompts, and one vendor suggests skipping RAG only under about 200,000 tokens (reported) |
 
 - **How I choose:**
   - *Question mix:* mostly local or lookup, with rare global ones, means hybrid RAG plus an on-demand map-reduce for the rare global question. Global questions as the main use means a pre-built summary hierarchy (GraphRAG-style or a cheaper tree).
@@ -3634,7 +3635,7 @@ print("weekly refresh (ASSUMED 5 percent of chunks change):  GraphRAG-style %.2f
 
 **Common mistakes:** quoting the paper's gains as if they hold on any corpus; comparing options without counting indexing cost and refresh; assuming long context removes the need to design (it still costs per query and quality varies); ignoring the question mix; forgetting that the model's context limit is a number to check today, not to remember.
 
-### Q45 ⭐ 🔴 When does reranking hurt? Discuss calibration, domain shift, truncation, flipping a correct top-1, and how you detect it.
+### Q45 ⭐⭐ 🔴 When does reranking hurt? Discuss calibration, domain shift, truncation, flipping a correct top-1, and how you detect it.
 **Asked at:** product, GenAI startups, senior roles
 **Say this first (1 line):** A reranker hurts when it is judged on text it was not trained for (domain shift), when its input is cut off so the evidence never reaches it, or when its raw scores are treated as comparable across queries; I find this with a paired win/loss/tie table of rerank against the first-stage ranking on labelled queries, sliced by query type, and I guard with blending, gating and a fallback.
 
@@ -3647,7 +3648,7 @@ print("weekly refresh (ASSUMED 5 percent of chunks change):  GraphRAG-style %.2f
 - **How I detect it:** on a labelled set, take the first-stage ranking as the baseline and compare per query, paired: win (baseline wrong, rerank right), loss (baseline right, rerank wrong), tie (same). Net wins say whether reranking helps; the loss count says what it breaks. Then slice: by query type, length, domain, document length, language, identifier queries. An aggregate gain can hide a losing slice. Add a bootstrap or sign test for whether the win-loss difference is real (see Part 9 for evaluation depth).
 - **Safeguards:** blend the reranker score with the first-stage score (normalise each per query first); rerank only when the first stage is uncertain (small gap between its top scores) or skip rerank for identifier queries; keep a fallback to the fused list on timeout or low-confidence; monitor win/loss online with a small holdback; fine-tune on domain pairs.
 
-**Example:** my synthetic run (assumed distributions, not a real reranker): over 1,000 queries the reranker looks good overall, 321 wins against 178 losses (net +143) and top-1 accuracy up from 0.43 to 0.57. Sliced, it has +234 net on the general slice but -68 on domain jargon and -23 on long documents (where the evidence was truncated away 60 percent of the time). A blend of the two scores gave 0.49 on domain and 0.47 on long documents (against 0.20 and 0.32 for pure reranking) and kept 0.90 on general. Gating alone was in between, and blend plus gating did not beat blending alone in this toy, which is a reminder to test the safeguards too.
+**Example:** my synthetic run (assumed distributions, not a real reranker): over 1,000 queries the reranker looks good overall, 321 wins against 178 losses (net +143) and top-1 accuracy up from 0.43 to 0.57. Sliced, it has +234 net on the general slice but -68 on domain jargon and -23 on long documents (where the evidence was truncated away 60 percent of the time). A blend of the two scores gave 0.49 on domain and 0.47 on long documents (against 0.20 and 0.32 for pure reranking) and kept 0.90 on general. Gating alone was in between, and blend plus gating did not beat blending alone overall in this toy, which is a reminder to test the safeguards too.
 
 **Code:** (executed, standalone, numpy; SYNTHETIC scores from assumed distributions. The per-query scale and offset on reranker scores mimic non-comparable scores. It shows the analysis method, not any real model's behaviour)
 ```python
@@ -3800,7 +3801,7 @@ The last lines show the cost side with assumed numbers: the graph-style system c
 
 **Common mistakes:** one mixed average across question types; single-order judging; ignoring answer length; using the generator's own model as the only judge; no human spot check; leaving indexing cost out; comparing against untuned vector RAG; reporting a single run.
 
-### Q47 ⭐ 🔴 How do you make agentic RAG safe (tool permissions, injection through multi-hop tool results, budgets, audit)?
+### Q47 ⭐⭐ 🔴 How do you make agentic RAG safe (tool permissions, injection through multi-hop tool results, budgets, audit)?
 **Asked at:** security-conscious teams, product, senior roles
 **Say this first (1 line):** I assume the model can be fooled, so safety comes from controls outside it: least-privilege tools per role, schema-checked arguments, a rule that tool results are data and never authority, human approval for anything that writes, hard budgets with recorded stop reasons, a sandbox for anything that executes code, validated outputs and an audit log of every call.
 
@@ -4131,3 +4132,89 @@ for name, b in rows:
 
 **Common mistakes:** quoting storage per passage as if it were one vector; forgetting the 100x token multiplier; ignoring index overheads; assuming compression is lossless; scanning everything instead of generating candidates first; quoting a speedup versus cross-encoders as if it were versus bi-encoders; treating the LITE and residual-compression figures as verified.
 
+### Q51 ⭐⭐ 🟡 "Agentic search beat our vector index": when do you let an agent search with grep and file reads, and when do you still need an index?
+**Asked at:** GenAI startups, developer-tool and coding-agent teams
+**Say this first (1 line):** Agentic search lets the model search live data with exact tools (list, grep, read) and refine over several turns, so nothing goes stale; an index is one retrieval step that handles paraphrase and huge corpora; I choose by corpus size, rate of change, wording mismatch and latency budget, and often give the agent both.
+
+**Then explain:**
+
+| | Agent with grep and read | Vector or hybrid index |
+|---|---|---|
+| Freshness | reads the current file | stale until re-embedded |
+| Exact names, ids, error codes | strong | dense alone is weak; hybrid helps (Q2) |
+| Paraphrase ("how do we return money") | weak unless the model guesses synonyms | strong |
+| Cost per question | several turns, more tokens and latency | one cheap lookup |
+| Build and upkeep | none | chunking, embedding, sync, permissions |
+| Scale | scanning grows with the corpus | built for millions of chunks |
+
+- **Why coding agents lean on grep:** code is full of exact identifiers, changes every few minutes and has structure (paths, imports) the model can follow. The Claude Code team has said publicly that agentic search did better for them than a local vector index; I saw this only in search snippets, and it is one team on one task type.
+- **It is still RAG:** retrieval then generation. What changed is who chooses the query, and how many times.
+- **Middle grounds:** expose semantic search as one more tool; put a BM25 or trigram index behind grep for very large trees; index stable documents and grep the live ones.
+- **Controls:** cap turns and returned characters, filter by the user's permissions inside the tool (not in the prompt), and treat file contents as untrusted text (Q47).
+- **How I decide:** run both on the same golden set and report answer quality, tokens, p95 latency and staleness failures (Q14, Q38).
+
+**Example:** A function is renamed after the index was built. The index still returns the old definition with full confidence; grep on the live files finds the new one. Then a user asks about "money back", and the code only says "refund": grep finds nothing until the model adds the synonym.
+
+**Code:** (executed, stdlib only; TOY. The "index" is a bag-of-words snapshot with a hand-made synonym table standing in for embeddings, and the "agent" is a fixed list of patterns standing in for a model)
+```python
+# TOY comparison of a snapshot index and live grep. The synonym table stands in for an embedding model.
+import re, math
+files = {"pay.py": "def refund_order(order_id):\n    # refund the customer payment\n    return gateway.reverse(order_id)",
+         "ship.py": "def track_parcel(order_id):\n    return courier.status(order_id)",
+         "auth.py": "def reset_password(user):\n    return mailer.send_link(user)"}
+SYN = {"money": "refund", "back": "refund", "return": "return", "delivery": "parcel"}
+
+def vec(text):
+    v = {}
+    for w in re.findall(r"[a-z]+", text.lower()):
+        w = SYN.get(w, w); v[w] = v.get(w, 0) + 1
+    n = math.sqrt(sum(x * x for x in v.values())) or 1
+    return {k: x / n for k, x in v.items()}
+
+INDEX = {name: (vec(text), text) for name, text in files.items()}          # built ONCE, holds a copy of the text
+
+def index_search(q):
+    qv = vec(q)
+    name, (_, text) = max(INDEX.items(), key=lambda kv: sum(qv.get(w, 0) * x for w, x in kv[1][0].items()))
+    return name, text.splitlines()[0]
+
+def grep(pattern):                                                          # reads the LIVE files
+    return [(n, line.strip()) for n, t in files.items() for line in t.splitlines() if re.search(pattern, line, re.I)]
+
+def agent_search(patterns, max_turns=3):                                    # try patterns in order; a model would choose them
+    for turn, p in enumerate(patterns[:max_turns], 1):
+        hits = grep(p)
+        if hits: return turn, hits[0]
+    return len(patterns[:max_turns]), None
+
+# the code changes AFTER the index was built
+files["pay.py"] = files["pay.py"].replace("refund_order(order_id)", "refund_order_v2(order_id, reason)")
+
+stale = index_search("refund order function")
+live = agent_search([r"def refund_order"])
+print("index      :", stale)
+print("grep (live):", live)
+assert "v2" not in stale[1] and "v2" in live[1][1]
+
+print("paraphrase, index      :", index_search("how do we give money back"))
+print("paraphrase, one grep   :", agent_search(["money back"]))
+print("paraphrase, with retries:", agent_search(["money back", "reimburs", "refund"]))
+assert agent_search(["money back"])[1] is None and agent_search(["money back", "reimburs", "refund"])[0] == 3
+print("checks passed")
+```
+Output (my run):
+```
+index      : ('pay.py', 'def refund_order(order_id):')
+grep (live): (1, ('pay.py', 'def refund_order_v2(order_id, reason):'))
+paraphrase, index      : ('pay.py', 'def refund_order(order_id):')
+paraphrase, one grep   : (1, None)
+paraphrase, with retries: (3, ('pay.py', 'def refund_order_v2(order_id, reason):'))
+checks passed
+```
+
+**Follow-ups:**
+- *Does a long context window remove both?* Only when the corpus is small and stable enough to send each time (Q36).
+- *How do you keep an index fresh?* Update on change events, store a content hash per chunk, and re-embed only what changed (Part 6 Q19).
+- *What do you log?* Every search pattern, the files read, turns used and the stop reason.
+
+**Common mistakes:** saying "RAG is dead"; comparing grep with an untuned dense index; forgetting tokens and latency across turns; letting the search tool read files the user cannot; generalising a code result to support documents.
