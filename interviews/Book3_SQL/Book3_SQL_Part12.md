@@ -1,9 +1,9 @@
 # Book 3 — Part 12: Company-style mixed mock sets (FAANG, fintech, e-commerce), SQL and pandas
 
 **Topic:** timed mock SETS of five questions each that mix joins, subqueries, windows, date and cohort logic, islands and streaks, funnels, recursion and reshaping from Parts 1 to 10, always answered in SQL (SQLite 3.45) and pandas 3.0 with the two results asserted equal
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 16, ⭐⭐ 16, ⭐ 8)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 14, ⭐⭐ 21, ⭐ 5)  |  **Reviewed:** 2026-12-24
 
-How the sets work: there are 8 sets of 5 questions (3 FAANG-style, 3 fintech, 2 e-commerce). Each question is tagged `[Set F1, Q1 of 5, 5 min, 10 pts]`. Questions are listed by star rating (⭐⭐⭐ first) as the book requires, so the five questions of a set are scattered through the file; to run a set as a mock, collect its tag. Inside a set, Q1 is the warm-up (10 pts), Q2 and Q3 are the middle (20 pts each) and Q4 and Q5 are the hard pair (25 pts each): 100 points per set. Suggested scoring per question: 40 percent for a correct query on the stated seed data, 20 percent for naming and handling the edge case the prompt seeds (ties, NULLs, duplicates, empty groups), 20 percent for the pandas equivalent, 10 percent for saying the assumption out loud before coding, 10 percent for a one-line check (row count or total). Time budgets are practice targets set by this book, not any company's published rules.
+How the sets work: there are 8 sets of 5 questions (3 FAANG-style, 3 fintech, 2 e-commerce). Each question is tagged `[Set F1, Q1 of 5, 5 min, 10 pts]`. Question numbers are fixed, so the five questions of a set are scattered through the file; to run a set as a mock, collect its tag. Stars show how often the pattern comes up, so they are not in sorted order. Inside a set, Q1 is the warm-up (10 pts), Q2 and Q3 are the middle (20 pts each) and Q4 and Q5 are the hard pair (25 pts each): 100 points per set. Suggested scoring per question: 40 percent for a correct query on the stated seed data, 20 percent for naming and handling the edge case the prompt seeds (ties, NULLs, duplicates, empty groups), 20 percent for the pandas equivalent, 10 percent for saying the assumption out loud before coding, 10 percent for a one-line check (row count or total). Time budgets are practice targets set by this book, not any company's published rules.
 
 | Set | Theme | Questions | Time | Points |
 |---|---|---|---|---|
@@ -18,12 +18,12 @@ How the sets work: there are 8 sets of 5 questions (3 FAANG-style, 3 fintech, 2 
 
 Scope note: this part integrates, it does not reteach. Each prompt names the earlier question it builds on (Part N Qn) and every such reference was checked against the headings of Book3_SQL_Part01 to Part11. Part 11 (plans and indexes) is not re-tested here; in a real round, finish with one sentence on which index you would add.
 
-Evidence limits: no free source was found that reports the exact SQL questions asked by a named company, and the guides found could not be opened (see research_notes/Book3_Part12_sources.md). The sets are therefore expert designs in the style of publicly described formats (business-framed SQL, joins and aggregations first, then CASE, subqueries and windows; reconciliation, duplicates and fraud rules for payments; cohorts, returns and repeat purchase for e-commerce). 'Asked at' tags name source types, not companies that asked these exact questions. No salary figures. Anything on engines other than SQLite stays hedged text, not executed.
+Evidence limits: no source was found that reports the exact SQL questions a named company asked, and the guides below were seen only as search snippets (see research_notes/Book3_Part12_sources.md). The sets are therefore expert designs in the style of publicly described formats (business-framed SQL, joins and aggregations first, then CASE, subqueries and windows; reconciliation, duplicates and fraud rules for payments; cohorts, returns and repeat purchase for e-commerce). 'Asked at' lines name roles and source types, not companies that asked these exact questions. Anything on engines other than SQLite is hedged text, not executed. In current loops you may also be asked to review a query an AI assistant wrote: after any question here, ask yourself how you would check such a draft (row count, one hand-computed row, a NULL, duplicate and tie case; Part 11 Q36).
 
 ---
 
-### Q1 ⭐⭐⭐ 🔴 [Set F1, Q5 of 5, 10 min, 25 pts] Friend suggestions (Meta-style social graph). friends(user_id, friend_id) stores each friendship once with user_id < friend_id; users(user_id, name). Return every pair (a, b) with a < b who are not friends but have at least 2 mutual friends, with the mutual-friend count, ordered by count descending then a, b. Seed 8 users and 11 friendships, including a user with no friends and a pair with exactly one mutual friend. Solve in SQL (UNION ALL to make the edge list symmetric, then a self join, as in Part 2 Q37 and Part 2 Q15) and in pandas (merge on the shared friend). State how you stop a pair appearing twice.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q1 ⭐⭐ 🔴 [Set F1, Q5 of 5, 10 min, 25 pts] Friend suggestions (Meta-style social graph). friends(user_id, friend_id) stores each friendship once with user_id < friend_id; users(user_id, name). Return every pair (a, b) with a < b who are not friends but have at least 2 mutual friends, with the mutual-friend count, ordered by count descending then a, b. Seed 8 users and 11 friendships, including a user with no friends and a pair with exactly one mutual friend. Solve in SQL (UNION ALL to make the edge list symmetric, then a self join, as in Part 2 Q37 and Part 2 Q15) and in pandas (merge on the shared friend). State how you stop a pair appearing twice.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Make the friendship list symmetric with UNION ALL, self join it on the shared friend with `a < b` so each pair shows up once, drop pairs that are already friends with NOT EXISTS, and keep `HAVING COUNT(*) >= 2`.
 
 **Schema and sample data:**
@@ -176,7 +176,7 @@ asserts passed (same order: mutual desc, a, b)
 ```
 
 **Edge cases:**
-- **Each pair once:** the join condition `e1.p < e2.p` keeps (2, 3) and drops (3, 2), and it also drops the self pair (2, 2). With `<>` instead, my run returned 12 rows: the 5 real pairs twice plus the already-friends pair (4, 5) twice.
+- **Each pair once:** the join condition `e1.p < e2.p` keeps (2, 3) and drops (3, 2), and it also drops the self pair (2, 2). With `<>` and no already-friends filter (the `naive` query), my run returned 12 rows: the 5 real pairs twice plus the already-friends pair (4, 5) twice.
 - **Already friends:** the friends table stores only `user_id < friend_id`, so the anti-join can test `(e1.p, e2.p)` directly because `e1.p < e2.p` has the same orientation. If a table stored both directions this check would still work, but the edge list would be doubled.
 - **Duplicate friendship rows** would inflate the count (the same mutual friend counted twice). Use `UNION` instead of `UNION ALL` for the edge list, or `COUNT(DISTINCT e1.f)`.
 - **User with no friends** (user 8) never appears in any join, so never in the output. A user with one friend can never be in a pair with 2 mutual friends.
@@ -204,7 +204,7 @@ asserts passed (same order: mutual desc, a, b)
 - Not saying how the duplicate pair is avoided; the prompt asks for it.
 
 ### Q2 ⭐⭐⭐ 🔴 [Set F2, Q5 of 5, 12 min, 25 pts] Campaign coverage (Google Ads-style). flights(advertiser_id, campaign_id, start_date, end_date) holds inclusive date ranges per campaign; ranges of one advertiser may overlap or touch. Return, per advertiser, the number of distinct calendar days with at least one live campaign, and the merged ranges. Seed 3 advertisers, one with nested ranges, one with ranges that touch (end 2025-03-10, next start 2025-03-11) and one with a single range. Solve in SQL (LAG running-max island technique from Part 7 Q16) and pandas (sort, cummax, cumsum groups from Part 7 Q28). Say how you treat touching ranges.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Sort each advertiser's ranges by start, compare each start with the running maximum of the earlier end dates (not the previous end), start a new island when the gap is more than one day, then merge by island and add up the days; I treat touching ranges (end 03-10, start 03-11) as one range because there is no uncovered day between them.
 
 **Schema and sample data:**
@@ -429,8 +429,8 @@ asserts passed (compared in order advertiser_id, range_start)
 - Not saying how touching ranges are treated.
 - Starting the island flag for the first row incorrectly (NULL comparison is not true, so it must be tested with IS NULL).
 
-### Q3 ⭐⭐⭐ 🔴 [Set F3, Q5 of 5, 12 min, 25 pts] Org size roll-up (Amazon-style hierarchy). employees(emp_id, name, manager_id) with a CEO whose manager_id is NULL, 12 employees and 4 levels, plus one employee row whose manager_id points to an id that does not exist. For every manager return the number of direct reports and the number of all reports below them (any depth), and list the orphan row separately. Use a recursive CTE (Part 9 Q4 and Q9) and a pandas version using an iterative frame walk. Order by total reports descending, then emp_id.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q3 ⭐⭐ 🔴 [Set F3, Q5 of 5, 12 min, 25 pts] Org size roll-up (Amazon-style hierarchy). employees(emp_id, name, manager_id) with a CEO whose manager_id is NULL, 12 employees and 4 levels, plus one employee row whose manager_id points to an id that does not exist. For every manager return the number of direct reports and the number of all reports below them (any depth), and list the orphan row separately. Use a recursive CTE (Part 9 Q4 and Q9) and a pandas version using an iterative frame walk. Order by total reports descending, then emp_id.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Build the (manager, any report below) pairs with a recursive CTE that starts from the direct edges and walks one level down each step, then count with `SUM(depth = 1)` for direct reports and `COUNT(*)` for all reports; the orphan row is listed by a separate NOT EXISTS query.
 
 **Schema and sample data:**
@@ -600,7 +600,7 @@ asserts passed (order: total_reports desc, emp_id)
 - **Leaves:** they have 0 reports and are not returned. If the prompt wants every employee with 0, LEFT JOIN `employees` to the result and COALESCE.
 - **Cycles:** a manager loop (A reports to B, B to A) makes `UNION ALL` recursion run forever in SQL; add a depth limit (`WHERE d.depth < 20`) or track the path. The pandas loop has the same risk, so the code asserts that the level never exceeds the row count.
 - **An orphan's own reports** would still be rolled up under the orphan (it exists as a row), as a separate detached tree.
-- **Output type:** `read_sql` gives integers here; in pandas the manager id first becomes a float because the column holds NULL, so the code casts it back before comparing.
+- **Output type:** `read_sql` returns `manager_id` as float64 because the column holds a NULL (the CEO), so the code casts `mgr` back to int before comparing.
 
 **Then explain:**
 - **Recursive CTE shape:** an anchor (direct edges) plus a recursive step that joins the CTE to `employees` on `manager_id = d.emp`. The `mgr` column is carried unchanged, so every row says "this employee is somewhere below that manager".
@@ -622,8 +622,8 @@ asserts passed (order: total_reports desc, emp_id)
 - No cycle guard.
 - Using `UNION` and expecting depth to dedupe (different depths are different rows).
 
-### Q4 ⭐⭐⭐ 🔴 [Set F3, Q4 of 5, 12 min, 25 pts] Customers who bought every product on a list (Amazon-style relational division, Part 3 Q14 and Q35). orders(order_id, customer_id), order_items(order_id, product_id), featured(product_id) with 3 featured products. Return the customers who bought all 3 featured products at least once, including customers who bought one product twice and a customer with duplicate rows who bought only 2 products. Give the double NOT EXISTS version and the GROUP BY/HAVING COUNT(DISTINCT) version, plus pandas. Explain what changes if the featured list is empty.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q4 ⭐⭐ 🔴 [Set F3, Q4 of 5, 12 min, 25 pts] Customers who bought every product on a list (Amazon-style relational division, Part 3 Q14 and Q35). orders(order_id, customer_id), order_items(order_id, product_id), featured(product_id) with 3 featured products. Return the customers who bought all 3 featured products at least once, including customers who bought one product twice and a customer with duplicate rows who bought only 2 products. Give the double NOT EXISTS version and the GROUP BY/HAVING COUNT(DISTINCT) version, plus pandas. Explain what changes if the featured list is empty.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Relational division: a customer qualifies when no featured product exists that they did not buy (double NOT EXISTS), or when the count of DISTINCT featured products they bought equals the number of featured products (GROUP BY and HAVING); both give customers 1 and 3 on the seed.
 
 **Schema and sample data:**
@@ -784,7 +784,7 @@ empty featured -> NOT EXISTS: [1, 2, 3, 4, 5] | HAVING: [] | pandas merge/nuniqu
 
 **Then explain:**
 - **Double NOT EXISTS reads as:** there is no featured product for which there is no purchase by this customer. It is the textbook division form and handles duplicates for free.
-- **HAVING form:** join items to featured, group by customer, and compare `COUNT(DISTINCT f.product_id)` with `(SELECT COUNT(*) FROM featured)`. It is shorter and usually faster, but only correct with DISTINCT and fails differently on an empty list.
+- **HAVING form:** join items to featured, group by customer, and compare `COUNT(DISTINCT f.product_id)` with `(SELECT COUNT(*) FROM featured)`. It is shorter and often faster (check the plan), but only correct with DISTINCT and fails differently on an empty list.
 - **Which to pick:** HAVING when the list is a small stable table; NOT EXISTS when you must be vacuously correct or when the list is dynamic and you want the semantics to be obvious. Say both and the empty-list difference, which is what the prompt asks for.
 - **pandas:** `drop_duplicates` before `nunique`, then compare with `len(featured)`; the set version `featured_set <= customer_set` is the NOT EXISTS reading.
 - Part 3 Q14 and Q35 cover division in general; this question adds duplicates and the empty list.
@@ -802,7 +802,7 @@ empty featured -> NOT EXISTS: [1, 2, 3, 4, 5] | HAVING: [] | pandas merge/nuniqu
 - Not thinking about the empty featured list.
 
 ### Q5 ⭐⭐⭐ 🔴 [Set T1, Q5 of 5, 12 min, 25 pts] Velocity check (payments fraud rule). card_txns(txn_id, card_id, txn_ts TEXT 'YYYY-MM-DD HH:MM:SS', amount, status). Flag every card that has 3 or more APPROVED transactions inside any 10-minute window (window inclusive of the first transaction, 10:00:00 to 10:10:00 counts as 10 minutes), returning card_id, window start and count. Seed 4 cards including one with exactly 3 transactions spread over 10 minutes 1 second and one with a declined transaction that would otherwise make 3. Solve in SQL (LAG with offset 2 or a self join, Part 5 Q3 and Part 5 Q39) and pandas (shift or rolling on a time index). Note the SQLite 3.45 limit on RANGE frames over text timestamps.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Keep only APPROVED rows, turn the timestamp text into integer seconds, and for each approved transaction count approved transactions of the same card between its time and its time plus 600 seconds, inclusive; flag cards where that count is 3 or more.
 
 **Schema and sample data:**
@@ -1030,7 +1030,7 @@ asserts passed (self join = RANGE-on-seconds = pandas searchsorted; LAG(2) = shi
 - Reporting overlapping windows as separate fraud events without saying so.
 
 ### Q6 ⭐⭐⭐ 🔴 [Set T1, Q4 of 5, 12 min, 25 pts] Ledger versus bank settlement file (reconciliation). ledger(txn_id, amount_paise, txn_date) and bank_file(bank_ref, txn_id, amount_paise, settled_date). Produce one result with a status per txn_id: MATCHED, AMOUNT_MISMATCH, MISSING_IN_BANK, MISSING_IN_LEDGER or DUPLICATE_IN_BANK (bank_file lists the same txn_id twice). Seed 8 ledger rows and 9 bank rows covering every status. Emulate FULL OUTER JOIN in SQLite (Part 2 Q16 and Q32, compare Part 2 Q44) and use outer merge with indicator=True in pandas, deduplicating before the compare. Assert both give the same statuses.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Collapse the bank file to one row per txn_id first, then FULL OUTER JOIN it to the ledger and label each txn_id with a CASE in a fixed order: missing in bank, missing in ledger, duplicate in bank, amount mismatch, matched.
 
 **Schema and sample data:**
@@ -1239,8 +1239,8 @@ asserts passed (FULL JOIN = UNION ALL emulation = pandas; compared after orderin
 - Putting the amount test before the duplicate test without saying it.
 - Using `WHERE b.txn_id IS NULL OR l.txn_id IS NULL` and calling it a reconciliation (that shows only the missing ones).
 
-### Q7 ⭐⭐⭐ 🔴 [Set T2, Q5 of 5, 12 min, 25 pts] Currency conversion at the rate valid on the day. fx_rates(currency, valid_from, rate_to_inr) is a history table (a rate applies from valid_from until the next row for that currency) and payments(payment_id, currency, paid_on, amount). Compute amount_inr using the latest rate on or before paid_on, show a payment with no earlier rate as NULL (not 0), and a payment made on the exact valid_from date. Seed 2 currencies with 3 rates each and 7 payments. Solve in SQL (correlated subquery or range join, Part 2 Q26, and the nearest-earlier idea of Part 2 Q36) and pandas merge_asof (Part 2 Q36). Assert both agree.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+### Q7 ⭐⭐ 🔴 [Set T2, Q5 of 5, 12 min, 25 pts] Currency conversion at the rate valid on the day. fx_rates(currency, valid_from, rate_to_inr) is a history table (a rate applies from valid_from until the next row for that currency) and payments(payment_id, currency, paid_on, amount). Compute amount_inr using the latest rate on or before paid_on, show a payment with no earlier rate as NULL (not 0), and a payment made on the exact valid_from date. Seed 2 currencies with 3 rates each and 7 payments. Solve in SQL (correlated subquery or range join, Part 2 Q26, and the nearest-earlier idea of Part 2 Q36) and pandas merge_asof (Part 2 Q36). Assert both agree.
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** For each payment take the latest fx row of the same currency with `valid_from <= paid_on` (correlated subquery with ORDER BY valid_from DESC LIMIT 1, or a LEAD-based range join) and multiply; no earlier rate leaves NULL, and pandas does the same with `merge_asof(by=currency, direction='backward')`.
 
 **Schema and sample data:**
@@ -1406,7 +1406,7 @@ with allow_exact_matches=False payment 2 gets rate 83.0 (should be 84.5)
 - **No earlier rate:** the subquery returns NULL, and `amount * NULL` is NULL, so the amount stays NULL, not 0 (payments 5 and 7). A 0 would silently understate revenue.
 - **After the last row:** the last rate carries on forever (payment 4). In a real system decide on a staleness limit.
 - **Duplicate valid_from for the same currency:** the subquery's LIMIT 1 would pick arbitrarily and the range join would return two rows per payment; add a unique key on `(currency, valid_from)`.
-- **Rounding:** `ROUND(x, 2)` in SQLite and `Series.round(2)` in pandas can differ on exact halves (Part 10 found 703.125 gives 703.13 in SQLite and 703.12 in pandas); none of these seven products sits on a half. Money should be integer paise in a real table.
+- **Rounding:** `ROUND(x, 2)` in SQLite and `Series.round(2)` in pandas can differ on exact halves (Part 10 found 703.125 gives 703.13 in SQLite and 703.12 in pandas); none of these amounts sits on a half at 2 decimals. Money should be integer paise in a real table.
 - **Types:** `merge_asof` needs matching key dtypes (both datetime here) and both frames sorted on their keys.
 
 **Then explain:**
@@ -1414,7 +1414,7 @@ with allow_exact_matches=False payment 2 gets rate 83.0 (should be 84.5)
 - **Range join:** `LEAD(valid_from)` turns the history into half-open ranges `[valid_from, valid_to)`; the payment matches the range that contains its date. A LEFT JOIN keeps unmatched payments with a NULL rate. It scales better when the payment table is large and the join can use the range.
 - **pandas:** `merge_asof` is exactly the "nearest earlier" join (Part 2 Q36); the result order follows the sorted left frame, so the code sorts back by `payment_id` before comparing.
 - **Why not a plain join:** an equality join on the date would match only payments made exactly on a rate change.
-- **Other engines:** PostgreSQL, SQL Server and Snowflake accept the same correlated subquery (some prefer `TOP 1` or `FETCH FIRST 1 ROW ONLY`); ASOF JOIN exists in some engines (not executed here).
+- **Other engines (not executed here):** PostgreSQL accepts the correlated subquery as written; SQL Server has no `LIMIT`, so write `SELECT TOP (1) ... ORDER BY valid_from DESC`; some warehouses restrict correlated subqueries, where the `LEAD` range join is the safer form. Snowflake and DuckDB also have an `ASOF JOIN`; check the current docs.
 - **Scoring note (Set T2, Q5 of 5, 25 pts, by the part header rubric):** 10 points for a correct query on the seed data (all 7 payments with the right rate, NULL where none), 5 for naming and handling the seeded edge case, 5 for the pandas version, 2.5 for stating the assumption before coding, 2.5 for a one-line check. Partial credit: joining on equality earns little; a subquery that uses `<` instead of `<=` fails payments 2 and 6 and loses the exact-date edge points; returning 0 instead of NULL loses the NULL points
 
 **Follow-ups:**
@@ -1429,8 +1429,8 @@ with allow_exact_matches=False payment 2 gets rate 83.0 (should be 84.5)
 - Showing 0 for missing rates.
 - Calling `merge_asof` on unsorted or differently typed keys.
 
-### Q8 ⭐⭐⭐ 🔴 [Set T2, Q4 of 5, 12 min, 25 pts] Double-entry ledger audit. journal_lines(entry_id, line_no, account, debit_paise, credit_paise, posted_at) where every entry should sum debits equal credits, and account(account, kind). Return (a) entries that do not balance with the difference, and (b) for account 'WALLET' the first posting at which the running balance (credits minus debits) became negative, if ever, resolving two lines posted at the same second by (entry_id, line_no) (Part 5 Q6 and Q12). Seed 6 entries, one unbalanced and one with a tie in posted_at. Give SQL and pandas, and say why you must not use RANGE framing for the running balance.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+### Q8 ⭐⭐ 🔴 [Set T2, Q4 of 5, 12 min, 25 pts] Double-entry ledger audit. journal_lines(entry_id, line_no, account, debit_paise, credit_paise, posted_at) where every entry should sum debits equal credits, and account(account, kind). Return (a) entries that do not balance with the difference, and (b) for account 'WALLET' the first posting at which the running balance (credits minus debits) became negative, if ever, resolving two lines posted at the same second by (entry_id, line_no) (Part 5 Q6 and Q12). Seed 6 entries, one unbalanced and one with a tie in posted_at. Give SQL and pandas, and say why you must not use RANGE framing for the running balance.
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** (a) GROUP BY entry_id and keep entries where SUM(debit) differs from SUM(credit); (b) for WALLET compute the running SUM of credit minus debit with an explicit ROWS frame ordered by posted_at, entry_id, line_no and take the first row below zero; never RANGE, because tied rows would get the same balance and hide the dip.
 
 **Schema and sample data:**
@@ -1617,7 +1617,7 @@ asserts passed (order posted_at, entry_id, line_no)
 - Returning the lowest balance instead of the first posting that went below zero (a different question).
 
 ### Q9 ⭐⭐⭐ 🔴 [Set T3, Q5 of 5, 15 min, 25 pts] pandas-first risk table (then the SQL). txns DataFrame(txn_id, customer_id, txn_date, amount) and customers DataFrame(customer_id, city) with a customer who has no transactions and a transaction whose customer_id is missing from customers. Build, per customer, the amount in the 30 days up to and including 2025-06-30, the share of that city's 30-day total, and the rank within city (ties share a rank, Part 4 Q2 and Q14, pandas Part 4 Q31). Keep customers with zero amount, treat the orphan transaction explicitly, and show the equivalent SQL on SQLite. Assert equal rows, order city then rank then customer_id.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Start from the pandas frames: filter the transactions to 2025-06-01 to 2025-06-30, sum per customer, map onto the customers table so a customer with no transactions gets 0, divide by the city total and rank within city with `method='min'`; the SQL is a LEFT JOIN from customers to the pre-aggregated window plus SUM() OVER and RANK() OVER.
 
 **Schema and sample data (pandas DataFrames first; to_sql creates the SQLite tables):**
@@ -1800,8 +1800,8 @@ asserts passed (order: city, city_rank, customer_id)
 - Off-by-one on the 30 days.
 - ROW_NUMBER instead of RANK, so tied customers get different ranks.
 
-### Q10 ⭐⭐⭐ 🔴 [Set T3, Q4 of 5, 12 min, 25 pts] Dormant then back (resurrection). wallet_activity(customer_id, activity_date) with possibly several rows per day. For each month of 2025 (spine of 6 months from Jan) return new customers, active customers who were also active the previous month, resurrected customers (active, not active last month, but active before that) and churned customers (active last month, not this month). Seed 8 customers. Builds on Part 6 Q33 and Part 6 Q18; SQL with a month spine and pandas with set operations on monthly sets. Define each bucket in one sentence first.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+### Q10 ⭐⭐ 🔴 [Set T3, Q4 of 5, 12 min, 25 pts] Dormant then back (resurrection). wallet_activity(customer_id, activity_date) with possibly several rows per day. For each month of 2025 (spine of 6 months from Jan) return new customers, active customers who were also active the previous month, resurrected customers (active, not active last month, but active before that) and churned customers (active last month, not this month). Seed 8 customers. Builds on Part 6 Q33 and Part 6 Q18; SQL with a month spine and pandas with set operations on monthly sets. Define each bucket in one sentence first.
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Define the buckets first: new (first ever active month is this one), retained (active this month and last month), resurrected (active this month, not last month, but active in some earlier month), churned (active last month and not this month); then compute each from monthly distinct customer sets over a month spine.
 
 **Schema and sample data:**
@@ -1973,7 +1973,7 @@ asserts passed (order: month)
 - Starting the spine from the first month with data, so empty months are missing.
 
 ### Q11 ⭐⭐⭐ 🔴 [Set E1, Q5 of 5, 12 min, 25 pts] Checkout funnel with order (e-commerce). events(user_id, event_ts, event_name) with names view, add_to_cart, checkout, purchase. Return the number of users reaching each step in strict order (a later step counts only if it happens after the earlier step for the same user, Part 8 Q7 and Q9), plus step-to-step and overall conversion. Seed 10 users, including a user who purchases before adding to cart and a user with two views. Solve in SQL (MIN(CASE) per step) and pandas (groupby min per step), assert equal.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** For each user take the earliest `view`, then the earliest `add_to_cart` that is strictly later than that view, then the earliest `checkout` later than that, then the earliest `purchase` later than that; count users who got through each step, and divide by the previous step and by step 1.
 
 **Schema and sample data:** (assumption said out loud: a step only counts if its time is strictly later than the time of the step before it, so two events with the same timestamp do not count as "in order"; users who never viewed are not in the funnel.)
@@ -2132,7 +2132,7 @@ assert passed: SQL == pandas, rows in step order
 - Forgetting that the first step's step-conversion is undefined.
 
 ### Q12 ⭐⭐⭐ 🔴 [Set E1, Q4 of 5, 12 min, 25 pts] Net revenue after returns without fan-out. orders(order_id, customer_id, order_date, shipping_fee), order_items(item_id, order_id, product_id, qty, unit_price) and returns(return_id, item_id, qty_returned, refund_amount) where one item can have two partial returns. Return net revenue per order (items minus refunds, shipping excluded) and the share of orders with any return. Show the naive three-table join total, why it is wrong (Part 2 Q12, Part 8 Q10), then the pre-aggregated version in SQL and pandas. Seed 5 orders.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** Aggregate each child table to the order grain first (item total per order, refund total per order), then join the two one-row-per-order results to `orders`; a direct three-table join repeats an item's line total once for every return row of that item and overstates revenue.
 
 **Schema and sample data:** (assumption: net revenue = sum of `qty * unit_price` minus the sum of `refund_amount`, shipping excluded; "orders with any return" counts orders that have at least one return row.)
@@ -2282,8 +2282,8 @@ asserts passed: per-order table (ordered by order_id) and share row equal
 - Dividing the number of return rows (4 here) by orders instead of orders with a return (3 of 5).
 - Letting a NULL refund turn net revenue NULL.
 
-### Q13 ⭐⭐⭐ 🔴 [Set E2, Q5 of 5, 12 min, 25 pts] Stock never below zero. inventory_moves(move_id, sku, move_date, qty_change) with receipts positive, sales negative, several moves per day per sku. For each sku return the first date the running stock fell below zero, or NULL if it never did, and the lowest running stock (Part 5 Q22). Resolve same-day ordering by move_id and state the assumption. Seed 3 skus. SQL (running SUM, then MIN over a filter) and pandas (cumsum per group), assert equal.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+### Q13 ⭐⭐ 🔴 [Set E2, Q5 of 5, 12 min, 25 pts] Stock never below zero. inventory_moves(move_id, sku, move_date, qty_change) with receipts positive, sales negative, several moves per day per sku. For each sku return the first date the running stock fell below zero, or NULL if it never did, and the lowest running stock (Part 5 Q22). Resolve same-day ordering by move_id and state the assumption. Seed 3 skus. SQL (running SUM, then MIN over a filter) and pandas (cumsum per group), assert equal.
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** Take a running sum of `qty_change` per sku ordered by `(move_date, move_id)`, then per sku return the earliest date among rows where the running total is below zero (NULL if none) and the minimum running total.
 
 **Schema and sample data:** (assumption: moves on the same day are applied in `move_id` order, so a sale logged before a receipt on the same day is a real dip; the end-of-day view is a different question, shown for contrast. "Below zero" means strictly less than 0, so a stock of exactly 0 is fine.)
@@ -2398,8 +2398,8 @@ assert passed: equal, rows ordered by sku (NULL and NaN normalised to None befor
 - Filtering the running total in `WHERE` and dropping skus that never went negative.
 - Comparing a date-ordered running sum with a plain cumsum on unsorted data in pandas.
 
-### Q14 ⭐⭐⭐ 🔴 [Set E2, Q4 of 5, 15 min, 25 pts] Seller scorecard in one query (Part 8 Q41 style). sellers(seller_id, name, tier), orders(order_id, seller_id, placed_at, delivered_at, promised_by, status), reviews(order_id, rating). For each seller return orders, cancel rate, late-delivery rate among delivered orders (delivered_at > promised_by), average rating (only rated orders), and rank by late rate within seller tier. Seed 4 sellers with a seller with zero delivered orders (rate NULL, not 0) and an order with two reviews rows. SQL with CTEs and pandas, asserts equal.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+### Q14 ⭐⭐ 🔴 [Set E2, Q4 of 5, 15 min, 25 pts] Seller scorecard in one query (Part 8 Q41 style). sellers(seller_id, name, tier), orders(order_id, seller_id, placed_at, delivered_at, promised_by, status), reviews(order_id, rating). For each seller return orders, cancel rate, late-delivery rate among delivered orders (delivered_at > promised_by), average rating (only rated orders), and rank by late rate within seller tier. Seed 4 sellers with a seller with zero delivered orders (rate NULL, not 0) and an order with two reviews rows. SQL with CTEs and pandas, asserts equal.
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** Build three small per-seller aggregates (order counts, per-order average rating, then rates with `NULLIF` on the denominators), left-join them from `sellers` so no seller disappears, and rank by late rate within tier with a `RANK()` that sorts NULLs last.
 
 **Schema and sample data:** (assumptions said out loud: cancel rate = cancelled orders / all orders; late rate = orders with `delivered_at > promised_by` / delivered orders, so delivering exactly on the promised date is on time; an order with two review rows counts once, with the average of its ratings; rank 1 = highest late rate, i.e. worst, and a seller with no delivered orders gets no rank.)
@@ -2567,7 +2567,7 @@ assert passed: equal, rows ordered by tier, late_rank (NULL last), seller_id
 - Ranking without saying which end is rank 1.
 
 ### Q15 ⭐⭐⭐ 🔴 [Set F1, Q4 of 5, 10 min, 25 pts] Seven-day rolling active users (Meta-style growth metric). events(user_id, event_date) over 14 days with several rows per user per day. For every day from day 7 to day 14 return the number of distinct users active in the trailing 7 days including that day, using a date spine so days with no events still appear (Part 8 Q33, Part 5 Q45). Solve in SQL (range join to the spine) and pandas, and say why a plain 7-row window on the daily distinct count is wrong.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Make a date spine for days 7 to 14, join each spine day to the events from the previous six days and itself (`BETWEEN d - 6 days AND d`), and count distinct users; summing daily distinct counts over a 7-row window is wrong because one user active on three days is counted three times.
 
 **Schema and sample data:** (assumption: "trailing 7 days including that day" means the day itself and the six days before it; the data runs 2025-03-01 to 2025-03-14, with no events at all on 03-04, 03-07 and 03-11. The seed has 6 users and several rows per user per day.)
@@ -2692,7 +2692,7 @@ assert passed: equal, rows in day order
 - **Why a 7-row window is wrong:** it adds up daily distinct counts. In the output the `w_spine` column (7-row sum with a full spine) shows 6 or 7 on days where the true 7-day distinct count is 4 or 5, because user 1 is counted on each day they were active. Distinct counts cannot be added across days; you need the distinct count of the union.
 - **A 7-row window without a spine is wrong in a second way:** the frame is 7 *rows*, not 7 *days*; with missing days it reaches back further (`w_nospine`, 8 to 10 here), and the days without events have no row at all (NULL in the `LEFT JOIN`).
 - **Cost:** the range join compares each spine day with up to 7 days of events; fine for a metric table, but at scale people keep a daily "user activity" table (user, day) first, then join that.
-- **Dialects (not executed here):** PostgreSQL would build the spine with `generate_series`, BigQuery with `GENERATE_DATE_ARRAY`, and most engines do not allow `COUNT(DISTINCT ...)` as a window function (PostgreSQL rejects it, from memory), which is why the range join is the portable answer. SQLite does not allow it either.
+- **Dialects (not executed here):** PostgreSQL would build the spine with `generate_series`, BigQuery with `GENERATE_DATE_ARRAY`, and many engines restrict `COUNT(DISTINCT ...)` as a window function, especially with a sliding frame (PostgreSQL rejects it, from memory, and so does SQLite), which is why the range join is the portable answer.
 - **Scoring note (Set F1, Q4 of 5, 25 pts):** about 10 points for the eight right counts (4, 4, 4, 4, 4, 5, 5, 5), 5 for the spine and the days-with-no-events handling, 5 for pandas asserted equal, 2.5 for stating that the window is the day plus six earlier days, 2.5 for the "why not a 7-row window" sentence (or a check that the metric never exceeds total distinct users, 6). Giving the 7-row-window numbers earns partial credit only.
 
 **Follow-ups:**
@@ -2708,7 +2708,7 @@ assert passed: equal, rows in day order
 - Starting the spine at day 1 and then reporting the partial windows of days 1 to 6.
 
 ### Q16 ⭐⭐⭐ 🔴 [Set F2, Q4 of 5, 12 min, 25 pts] Longest daily streak (Google-style engagement). searches(user_id, search_ts TEXT) with several searches per day. Return per user the longest run of consecutive calendar days with at least one search, with the run start and end, ties broken by the earlier run (Part 7 Q6 and Q7, and the duplicate-days trap of Part 7 Q8). Seed 5 users including one with a one-day gap and one with 3 searches on the same day. SQL (date minus ROW_NUMBER) and pandas, asserting equal.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Reduce searches to distinct (user, day), number each user's days with `ROW_NUMBER`, subtract that number of days from the date so every consecutive run shares one constant, group by that constant to get run start, end and length, and keep the longest run per user, earliest first on ties.
 
 **Schema and sample data:** (assumption: a day counts if it has at least one search; the calendar day is the first 10 characters of the timestamp; a tie in length keeps the earlier run.)
@@ -2834,8 +2834,8 @@ assert passed: equal, rows ordered by user_id
 - Breaking ties arbitrarily (no second order key) so the answer changes between runs.
 - Forgetting that the `DENSE_RANK` or `ROW_NUMBER` order must be by day, not by user.
 
-### Q17 ⭐⭐ 🟡 [Set F1, Q3 of 5, 8 min, 20 pts] Top 2 posters per country with ties (Meta-style). users(user_id, country), posts(post_id, user_id, created_at). Return the users whose post count in March 2025 is within the top 2 distinct counts of their country (dense rank, ties all kept, Part 4 Q4 and Q45). Seed 8 users in 3 countries with a three-way tie and a user with zero posts (excluded). SQL and pandas, order by country, count descending, user_id.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q17 ⭐⭐⭐ 🟡 [Set F1, Q3 of 5, 8 min, 20 pts] Top 2 posters per country with ties (Meta-style). users(user_id, country), posts(post_id, user_id, created_at). Return the users whose post count in March 2025 is within the top 2 distinct counts of their country (dense rank, ties all kept, Part 4 Q4 and Q45). Seed 8 users in 3 countries with a three-way tie and a user with zero posts (excluded). SQL and pandas, order by country, count descending, user_id.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Count each user's March posts, then `DENSE_RANK()` those counts per country in descending order and keep rank 1 and 2: dense rank means ties share a rank and no rank number is skipped, so a three-way tie for second place keeps all three.
 
 **Schema and sample data:** (assumptions: March means `created_at >= '2025-03-01'` and `< '2025-04-01'`, a half-open range that also catches a post at 23:59:59 on 03-31 and excludes one at 00:00:00 on 04-01; users with no March post are not ranked.) The 24 post rows are generated in the Code block from per-user counts, shown here as a table; the `users` rows are literal.
@@ -2958,10 +2958,9 @@ assert passed: equal, rows ordered by country, posts desc, user_id
 - `<= '2025-03-31'` on a timestamp column.
 - Ranking before filtering to March.
 
-### Q18 ⭐⭐ 🟡 [Set F1, Q2 of 5, 8 min, 20 pts] Day-1 retention by signup date (Part 6 Q12, Q13). users(user_id, signup_date) and logins(user_id, login_date). For each signup date return signups, users who logged in exactly the next calendar day, and the rate rounded to 2 decimals; a signup date with zero retained users must still show 0.00. Seed 9 users over 3 days including a user who logs in two days after only and a user with duplicate login rows. SQL and pandas.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q18 ⭐⭐⭐ 🟡 [Set F1, Q2 of 5, 8 min, 20 pts] Day-1 retention by signup date (Part 6 Q12, Q13). users(user_id, signup_date) and logins(user_id, login_date). For each signup date return signups, users who logged in exactly the next calendar day, and the rate rounded to 2 decimals; a signup date with zero retained users must still show 0.00. Seed 9 users over 3 days including a user who logs in two days after only and a user with duplicate login rows. SQL and pandas.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** For each signup date count distinct signups and count distinct users who have a login dated exactly signup date plus one day, with a `LEFT JOIN` to the logins and `COUNT(DISTINCT CASE ...)` so duplicate login rows are harmless and a date with nobody retained still appears with 0.00.
- 
 **Schema and sample data:** (assumption: day 1 means the next calendar day only; logging in on the signup day or two days later does not count; the rate is retained users divided by all users who signed up that day, and it is rounded to 2 decimals.)
 ```sql
 CREATE TABLE users(user_id INTEGER PRIMARY KEY, signup_date TEXT);
@@ -3056,7 +3055,7 @@ assert passed: equal, rows ordered by signup_date
 
 **Then explain:**
 - **Why a LEFT JOIN from users:** an inner join to logins would drop users who never came back and inflate the rate (and drop the 0.00 row).
-- **Rounding:** `ROUND(2/3, 2)` is 0.67 in both engines. Rounding of exact halves can differ (SQLite and pandas disagree on, for example, 703.125, see Part 10), so keep the raw ratio if you need to compare cohorts.
+- **Rounding:** `ROUND(2.0/3, 2)` is 0.67 in SQLite and pandas rounds the same value to 0.67 (note that `2/3` without the `.0` is integer division and gives 0 in SQLite). Rounding of exact halves can differ (SQLite and pandas disagree on, for example, 703.125, see Part 10), so keep the raw ratio if you need to compare cohorts.
 - **Dialects (not executed here):** PostgreSQL would write `u.signup_date + 1` (date plus integer) and MySQL `DATE_ADD(u.signup_date, INTERVAL 1 DAY)`; `COUNT(DISTINCT CASE ...)` works in both.
 - **Scoring note (Set F1, Q2 of 5, 20 pts):** about 8 points for the three right rows (0.67, 0.33, 0.00), 4 for the seeded edge cases (duplicate logins, the zero-retention date), 4 for pandas asserted equal, 2 for stating the day-1 definition and denominator, 2 for a check (retained never exceeds signups; signups add up to 9).
 
@@ -3071,8 +3070,8 @@ assert passed: equal, rows ordered by signup_date
 - Using `BETWEEN signup_date AND signup_date + 1` (includes day 0).
 - Dividing by users who logged in at all, not by all signups.
 
-### Q19 ⭐⭐ 🟡 [Set F2, Q3 of 5, 8 min, 20 pts] Sessions per user (Google-style). events(user_id, event_ts) and a 30-minute inactivity timeout; a gap of exactly 30 minutes starts a new session (Part 7 Q11, Q12). Return per user the session count and average events per session. Seed 3 users with a boundary gap exactly 30:00 and one with a single event. SQL (LAG then cumulative flag) and pandas (diff, gt, cumsum). Assert equal; state the rounding of the average.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q19 ⭐⭐⭐ 🟡 [Set F2, Q3 of 5, 8 min, 20 pts] Sessions per user (Google-style). events(user_id, event_ts) and a 30-minute inactivity timeout; a gap of exactly 30 minutes starts a new session (Part 7 Q11, Q12). Return per user the session count and average events per session. Seed 3 users with a boundary gap exactly 30:00 and one with a single event. SQL (LAG then cumulative flag) and pandas (diff, gt, cumsum). Assert equal; state the rounding of the average.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Order each user's events by time, take the gap to the previous event in whole seconds, flag a new session when there is no previous event or the gap is at least 1800 seconds, take a running sum of the flags as the session id, then count sessions and events per user.
 
 **Schema and sample data:** (assumption: timeout rule = a gap of 30:00 or more starts a new session, so exactly 30:00 is a new session and 29:59 is not; the average is events (rows) per session, rounded to 2 decimals; duplicate timestamps count as separate events.)
@@ -3186,10 +3185,10 @@ if the rule were gap > 30 min (strict), user 1 would have 2 sessions
 - Forgetting the first event of each user (NULL gap).
 
 ### Q20 ⭐⭐ 🟡 [Set F2, Q2 of 5, 8 min, 20 pts] Second most searched term per category (Part 4 Q5, Q46). searches(search_id, category, term). Return the second highest distinct count of searches per category and the term(s) at that rank, showing categories with only one distinct count as NULL rather than dropping them. Seed 3 categories with a tie for the top, a tie for second and a category with a single term. SQL and pandas.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Count searches per (category, term), `DENSE_RANK()` those counts per category in descending order, and `LEFT JOIN` the list of categories to the rows with rank 2, so a category with fewer than two distinct counts still appears, with NULL.
 
-**Schema and sample data:** (assumption: "second most searched" means the second highest distinct count, so ties for first do not use up rank 2; terms tied at that count are all returned, one row each.) The 24 search rows are generated in the Code block from the counts below.
+**Schema and sample data:** (assumption: "second most searched" means the second highest distinct count, so ties for first do not use up rank 2; terms tied at that count are all returned, one row each.) The 26 search rows are generated in the Code block from the counts below.
 ```sql
 CREATE TABLE searches(search_id INTEGER PRIMARY KEY, category TEXT, term TEXT);
 ```
@@ -3207,7 +3206,7 @@ CREATE TABLE searches(search_id INTEGER PRIMARY KEY, category TEXT, term TEXT);
 - shoes: counts 5, 5, 3, 3, 1. Distinct counts: 5, 3, 1. Dense ranks: A and B are 1, C and D are 2, E is 3. Second highest distinct count = 3 and the terms are C and D (two rows).
 - phones: X = 4 (rank 1), Y = 2 (rank 2): one row, (phones, 2, Y).
 - books: one term, one distinct count, no rank 2: (books, NULL, NULL).
-- A plain `LIMIT 1 OFFSET 1` or `ROW_NUMBER() = 2` over the terms would return one arbitrary term per category (for shoes, the second of the two tied leaders, B), not C and D, and nothing sensible for books.
+- A plain `LIMIT 1 OFFSET 1` or `ROW_NUMBER() = 2` over the terms would return a single term per category (for shoes, one of the two tied leaders, not C and D) and nothing at all for books.
 
 **Code:** run with `python3 -I`.
 ```python
@@ -3299,8 +3298,8 @@ assert passed: equal, rows ordered by category, term
 - `WHERE rk = 2` after a left join.
 - Counting search rows when the question means distinct users; here each row is one search, as the prompt says.
 
-### Q21 ⭐⭐ 🟡 [Set F3, Q3 of 5, 8 min, 20 pts] Month-over-month revenue with a missing month (Amazon-style, Part 5 Q16, Part 6 Q6). orders(order_id, order_date, amount) over Jan to May 2025 where April has no orders. Return month, revenue, previous month revenue and growth percent; April must appear with 0 and May's growth must be NULL when the previous month is zero. SQL with a month spine and pandas (resample or reindex), asserting equal.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q21 ⭐⭐⭐ 🟡 [Set F3, Q3 of 5, 8 min, 20 pts] Month-over-month revenue with a missing month (Amazon-style, Part 5 Q16, Part 6 Q6). orders(order_id, order_date, amount) over Jan to May 2025 where April has no orders. Return month, revenue, previous month revenue and growth percent; April must appear with 0 and May's growth must be NULL when the previous month is zero. SQL with a month spine and pandas (resample or reindex), asserting equal.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Build a month spine (Jan to May) so April exists, LEFT JOIN the orders and `COALESCE` the sum to 0, then `LAG` the previous month and divide by `NULLIF(prev, 0)`, so growth is NULL when there is nothing to grow from.
 
 **Schema and sample data:**
@@ -3457,7 +3456,7 @@ pandas 120.0 / 0.0 gives: inf (inf, not NaN, so the zero must be masked)
 - Relying on `resample` to cover a range it does not know about.
 
 ### Q22 ⭐⭐ 🟡 [Set F3, Q2 of 5, 8 min, 20 pts] Best-selling product per category per month (Part 4 Q15). order_items(order_id, product_id, qty), orders(order_id, order_date), products(product_id, category). Return per category and month the product with the most units, all products on ties, for Jan and Feb 2025 only. Seed 6 products in 2 categories with a tie in one month. SQL (RANK in a CTE) and pandas (groupby, rank method='min').
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Aggregate units per category, month and product, then `RANK()` descending inside each (category, month) and keep rank 1; `RANK` (not `ROW_NUMBER`) keeps every tied product.
 
 **Schema and sample data:**
@@ -3619,8 +3618,8 @@ with ROW_NUMBER instead of RANK: 4 rows vs 6 with RANK
 - Filtering the month in a way that includes 2025-03-01 or misses 2025-02-28 timestamps.
 - In pandas, `rank()` default is `average`, which gives 1.5 for a tie and then `== 1` finds nothing.
 
-### Q23 ⭐⭐ 🟡 [Set T1, Q3 of 5, 8 min, 20 pts] Latest transaction per user with the balance after it (Part 4 Q9, Part 5 Q12). bank_txns(txn_id, user_id, txn_ts, signed_amount). Return one row per user: last txn_id, last timestamp and the account balance after it. Two transactions can share the same timestamp (break by txn_id). Seed 3 users. SQL (window running sum plus ROW_NUMBER) and pandas (cumsum, groupby tail), asserting equal.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+### Q23 ⭐⭐⭐ 🟡 [Set T1, Q3 of 5, 8 min, 20 pts] Latest transaction per user with the balance after it (Part 4 Q9, Part 5 Q12). bank_txns(txn_id, user_id, txn_ts, signed_amount). Return one row per user: last txn_id, last timestamp and the account balance after it. Two transactions can share the same timestamp (break by txn_id). Seed 3 users. SQL (window running sum plus ROW_NUMBER) and pandas (cumsum, groupby tail), asserting equal.
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Compute the running balance with `SUM(...) OVER (PARTITION BY user ORDER BY txn_ts, txn_id ROWS ...)` and a `ROW_NUMBER()` in descending order of the same key, then keep row number 1; the `txn_id` in the order is the tiebreaker.
 
 **Schema and sample data:**
@@ -3757,7 +3756,7 @@ user 1, default frame, ORDER BY txn_ts only (txn_id, balance): [(1, 1000), (2, 5
 - In pandas, calling `cumsum` before sorting, or `groupby.last()` which skips NaN per column instead of returning a whole row.
 
 ### Q24 ⭐⭐ 🟡 [Set T1, Q2 of 5, 8 min, 20 pts] Duplicate payment detector. payments(payment_id, user_id, merchant, amount, paid_at TEXT). A payment is a suspected duplicate if the same user paid the same merchant the same amount within 5 minutes of an earlier payment (Part 7 Q26 style for adjacent events). Return the later payment ids with the earlier payment id they duplicate. Seed 7 rows including a triple duplicate and a same-amount payment 6 minutes later. SQL (self join or LAG) and pandas (shift within groups).
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Partition by (user, merchant, amount), order by time, use `LAG` to get the previous matching payment and flag the row when the gap is 300 seconds or less; a self join over all earlier matches is the alternative but returns a pair for every earlier payment in the window.
 
 **Schema and sample data:**
@@ -3905,7 +3904,7 @@ payment 4 is 6:00 after payment 3, so it is not flagged; gap in seconds: 360
 
 **Follow-ups:**
 - Count of duplicates per user? Group the flagged rows by user.
-- Why not a `RANGE` window of 5 minutes? SQLite cannot do `RANGE` with an interval over text timestamps (Part 5 and the set note); PostgreSQL 11 and later accepts `RANGE BETWEEN INTERVAL '5 minutes' PRECEDING AND CURRENT ROW` on a timestamp column (not executed here).
+- Why not a `RANGE` window of 5 minutes? SQLite `RANGE` offsets need a numeric `ORDER BY`, so you would order by integer seconds as in Q5, not by the text timestamp; PostgreSQL 11 and later accepts `RANGE BETWEEN INTERVAL '5 minutes' PRECEDING AND CURRENT ROW` on a timestamp column (not executed here).
 - Make it idempotent for retries? That is a data-quality design point: a unique idempotency key beats detecting duplicates after the fact.
 
 **Common mistakes:**
@@ -3914,8 +3913,8 @@ payment 4 is 6:00 after payment 3, so it is not flagged; gap in seconds: 360
 - Missing the amount (or merchant) in the partition.
 - In pandas, shifting without sorting first, or shifting across groups instead of inside them.
 
-### Q25 ⭐⭐ 🟡 [Set T2, Q3 of 5, 8 min, 20 pts] Days past due buckets (lending). loans(loan_id, due_date, paid_date NULL) as of 2025-06-30. Bucket each loan: PAID_ON_TIME, PAID_LATE, CURRENT, DPD_1_30, DPD_31_60, DPD_61_PLUS using days between due_date and paid_date or the as-of date (Part 6 Q3, Part 1 Q10). Seed 9 loans on every boundary (due exactly 30 and 31 days ago). SQL with CASE and julianday, pandas with pd.cut and an explicit as-of date; assert equal and state the boundary rule.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+### Q25 ⭐⭐ 🟡 [Set T2, Q3 of 5, 8 min, 20 pts] Days past due buckets (lending). loans(loan_id, due_date, paid_date NULL) as of 2025-06-30. Bucket each loan: PAID_ON_TIME, PAID_LATE, CURRENT, DPD_1_30, DPD_31_60, DPD_61_PLUS using days between due_date and paid_date or the as-of date (Part 6 Q3, Part 1 Q24). Seed 9 loans on every boundary (due exactly 30 and 31 days ago). SQL with CASE and julianday, pandas with pd.cut and an explicit as-of date; assert equal and state the boundary rule.
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Compute days past due as the as-of date minus the due date for unpaid loans and map it with a CASE whose edges are 0, 30 and 60; paid loans are PAID_ON_TIME when `paid_date <= due_date`, else PAID_LATE.
 
 **Schema and sample data:**
@@ -4077,11 +4076,11 @@ PAID_ON_TIME    1
 **Then explain:**
 - Order the CASE branches so the paid cases come first; a paid loan must never reach the days-past-due branches.
 - The as-of date is a parameter, not `date('now')`, so results are reproducible. The SQL binds it by name (`:as_of`).
-- Part 6 Q3 is the date difference, Part 1 Q10 the CASE bucketing.
+- Part 6 Q3 is the date difference, Part 1 Q24 the CASE bucketing.
 - Scoring note (Set T2, Q3 of 5, 20 pts): about 8 pts for all 9 buckets right; 4 pts for the boundary days (30, 31, 60, 61) landing correctly and paid loans handled before the DPD branches; 4 pts for pandas `pd.cut` (or `np.select`) matching; 2 pts for stating the boundary rule first; 2 pts for a count check (9 loans, bucket counts add to 9). Partial credit: correct buckets for unpaid loans only.
 
 **Follow-ups:**
-- Weighted exposure per bucket? Sum the outstanding amount per bucket (Part 2 Q5 style).
+- Weighted exposure per bucket? Sum the outstanding amount per bucket, and LEFT JOIN from a list of buckets if empty ones must show 0 (Part 2 Q5 style).
 - Why a parameter instead of today's date? Reproducible reports and tests.
 - Month-end snapshots for every month? Cross join the loans with a spine of as-of dates, not executed here.
 
@@ -4092,7 +4091,7 @@ PAID_ON_TIME    1
 - Letting paid loans fall into the DPD branches because the NULL check came last.
 
 ### Q26 ⭐⭐ 🟡 [Set T2, Q2 of 5, 8 min, 20 pts] Running balance with same-timestamp ties (Part 5 Q6). acct_txns(txn_id, account_id, txn_ts, amount_paise) where deposits are positive. Return each transaction with a running balance per account in a deterministic order, and show what a RANGE-framed or ORDER BY txn_ts-only version returns when two rows share a timestamp. Seed 2 accounts with a tie. Give SQL and pandas and say which tie rule you chose.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Use `SUM(amount) OVER (PARTITION BY account ORDER BY txn_ts, txn_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`; ordering by the timestamp alone uses the default `RANGE` frame, which gives tied rows the same balance.
 
 **Schema and sample data:**
@@ -4223,7 +4222,7 @@ account 1 with the tie broken by txn_id DESC (txn_id, balance): [(1, 10000), (2,
 - Believing `ROWS` fixes ties by itself; it does not define the order inside the tie.
 
 ### Q27 ⭐⭐ 🟡 [Set T3, Q3 of 5, 8 min, 20 pts] Cohort retention counts, months 0 to 2 (Part 6 Q10, Q11). wallet_topups(customer_id, topup_date). Cohort = month of first top-up; return cohort_month, month_offset 0 to 2 and distinct customers active. Missing offsets must show 0, and cohorts too young to observe offset 2 must show NULL as of 2025-04-30. Seed 8 customers across Jan and Feb 2025 cohorts. SQL and pandas, asserting equal.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Find each customer's first top-up month, count distinct active customers per (cohort, month offset) from a 0 to 2 offsets list, return 0 where nobody was active, and return NULL where the offset month is not finished by the as-of date.
 
 **Schema and sample data:**
@@ -4396,7 +4395,7 @@ asserts passed (ordered by cohort_month, month_offset)
 ```
 
 **Edge cases:**
-- Premise check: the question asks for NULL for cohorts too young as of 2025-04-30, but with only January and February cohorts and offsets 0 to 2, every offset month (the latest is April, which ends on 04-30) is already finished, so no NULL appears. I show the NULL rule with an earlier as-of date (2025-03-31) where February offset 2 is NULL. With a March cohort in the data, March offset 2 (May) would be NULL on 2025-04-30.
+- No NULL appears as of 2025-04-30: with only January and February cohorts and offsets 0 to 2, the latest offset month is April, which ends on 04-30, so every cell is already observable. The run shows the NULL rule with an earlier as-of date (2025-03-31), where February offset 2 is NULL. With a March cohort in the data, its offset 2 (May) would be NULL on 2025-04-30.
 - Zero versus NULL: zero means observed and nobody came back (third run: January offset 1 is 0); NULL means not observable yet. Mixing them makes young cohorts look like churn.
 - Observable rule used: the offset month is complete when its last day is on or before the as-of date, written `date(cohort || '-01', '+k months', '-1 day') <= :as_of` (so a mid-month as-of date makes that month NULL).
 - Duplicates: a customer topping up three times in a month counts once (`DISTINCT` over customer and month); customer 3 has two January rows.
@@ -4412,7 +4411,7 @@ asserts passed (ordered by cohort_month, month_offset)
 **Follow-ups:**
 - Retention percent? Divide by the offset 0 count; keep NULL for unobserved cells (Part 6 Q11).
 - Month offset when the cohort is defined by signup, not first top-up? Same shape, different source of the cohort month.
-- Why not `DATEDIFF` in months? SQLite has none; Postgres `age` or `DATE_DIFF` variants exist (not executed here).
+- Why not `DATEDIFF` in months? SQLite has no month `DATEDIFF`; PostgreSQL has `age()`, BigQuery `DATE_DIFF`, SQL Server and Snowflake `DATEDIFF` (not executed here).
 
 **Common mistakes:**
 - Returning no row for an offset nobody reached, which hides a zero.
@@ -4421,7 +4420,7 @@ asserts passed (ordered by cohort_month, month_offset)
 - Off-by-one on the offset (month 1 is the month after the first top-up, not the same month).
 
 ### Q28 ⭐⭐ 🟡 [Set T3, Q2 of 5, 8 min, 20 pts] Chargeback rate by merchant category without fan-out (Part 8 Q10, Q11). merchants(merchant_id, category), card_payments(payment_id, merchant_id, amount), chargebacks(chargeback_id, payment_id, amount) with one payment having two chargeback rows. Return per category the payment count, the number of payments with any chargeback, the rate and the chargeback amount. Show the naive join count and then the correct one. SQL and pandas.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Pre-aggregate the chargebacks to one row per payment before joining, then count payments with `COUNT(*)` and payments with a chargeback with `COUNT(cb.payment_id)`; joining the raw chargebacks repeats the payment and inflates its counts.
 
 **Schema and sample data:**
@@ -4598,7 +4597,7 @@ pandas naive merge rows: 10 vs payments: 9
 - Reporting NULL instead of 0 for the chargeback amount.
 
 ### Q29 ⭐⭐ 🟡 [Set E1, Q3 of 5, 8 min, 20 pts] Repeat purchase and days to second order (Part 6 Q20, Part 8 Q21). orders(order_id, customer_id, order_date, status). Exclude CANCELLED orders. Return the share of customers with 2 or more orders and the average days between first and second order among them. Seed 8 customers including one whose first order was cancelled and a same-day second order. SQL and pandas, and state the denominator.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** Drop CANCELLED orders first, number each customer's remaining orders by date, take the first and second dates per customer, and divide customers with a second order by customers with at least one non-cancelled order; the average gap uses only those repeaters.
 
 **Schema and sample data:**
@@ -4747,7 +4746,7 @@ customers with any order (incl. cancelled-only): 8 -> share on that denominator:
 
 **Follow-ups:**
 - Repeat within 30 days only? Add `days <= 30` to the numerator; the denominator question gets sharper because young customers cannot have repeated yet (Part 6).
-- Median days instead of average? SQLite has no median function; use a `ROW_NUMBER` or percentile in pandas (not run here).
+- Median days instead of average? The SQLite 3.45 used here has no built-in median; rank with `ROW_NUMBER` and `COUNT(*) OVER ()` and average the middle one or two rows, or use pandas `median()` (not run here).
 - Repeat rate by acquisition month? Group the same table by the first-order month.
 
 **Common mistakes:**
@@ -4757,7 +4756,7 @@ customers with any order (incl. cancelled-only): 8 -> share on that denominator:
 - Averaging days over non-repeaters as 0.
 
 ### Q30 ⭐⭐ 🟡 [Set E1, Q2 of 5, 8 min, 20 pts] GMV, AOV and cancelled share (Part 8 Q4). orders(order_id, customer_id, order_date, status, amount) with statuses DELIVERED, CANCELLED, RETURNED. Report per month GMV (all orders), net revenue (DELIVERED only), AOV on net orders and the cancelled share by count. Seed 10 orders over 2 months. SQL with conditional aggregation and pandas with named aggregations; say which denominator each metric uses.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** Group by month with conditional aggregation: GMV is the sum over all orders, net revenue the sum over DELIVERED only, AOV is net revenue divided by delivered orders, and the cancelled share is cancelled orders divided by all orders.
 
 **Schema and sample data:**
@@ -4900,7 +4899,7 @@ AOV if you divide by ALL orders instead of delivered: [120.0, 70.0]
 - Silently excluding returned orders from GMV without saying so.
 
 ### Q31 ⭐⭐ 🟡 [Set E2, Q3 of 5, 8 min, 20 pts] Valid coupon on the order date (Part 6 Q39). coupons(code, start_date, end_date, pct_off) and orders(order_id, order_date, coupon_code, amount). Return each order with the coupon status VALID, EXPIRED, NOT_STARTED, UNKNOWN_CODE or NO_COUPON, and the discounted amount for valid ones. Seed 7 orders on the start and end dates (inclusive). SQL with a LEFT JOIN condition in ON, not WHERE (Part 2 Q3), and pandas.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** Join on the coupon code only (in ON), keep every order, then decide the status with a CASE that compares the order date to the coupon window with inclusive ends; the date test never goes in WHERE.
 
 **Schema and sample data:**
@@ -5072,7 +5071,7 @@ assert passed: SQL equals pandas after sorting by order_id; 7 rows in, 7 rows ou
 - Computing the discount as `amount * pct_off / 100` (that is the discount, not the discounted amount) or with integer division.
 
 ### Q32 ⭐⭐ 🟡 [Set E2, Q2 of 5, 8 min, 20 pts] Frequently bought together pairs (Part 2 Q37). order_items(order_id, product_id) with duplicate rows possible for the same product in one order. Return the pairs of products bought together in at least 2 orders, each pair once with its order count, ordered by count descending. Seed 6 orders with a duplicate row. SQL (self join on a.product_id < b.product_id with DISTINCT orders) and pandas (merge or combinations). Assert equal.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** De-duplicate to distinct (order, product) first, self join on the same order with `a.product_id < b.product_id` so each pair appears once, group by the pair and keep `COUNT(*) >= 2`.
 
 **Schema and sample data:**
@@ -5213,8 +5212,8 @@ assert passed: same rows in the same order (count desc, p1, p2)
 - Putting `COUNT(*) >= 2` in WHERE instead of HAVING.
 - Forgetting the tie-break, so the printed order changes between runs.
 
-### Q33 ⭐ 🟢 [Set F1, Q1 of 5, 5 min, 10 pts] Daily active users excluding test accounts (Part 8 Q1). users(user_id, is_test), events(user_id, event_ts TEXT). Return DAU per day for 5 days with days that only have test users shown as 0. Seed 6 users and 12 events including a user with several events per day and an event whose user_id is not in users (decide and state). SQL and pandas.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q33 ⭐⭐ 🟢 [Set F1, Q1 of 5, 5 min, 10 pts] Daily active users excluding test accounts (Part 8 Q1). users(user_id, is_test), events(user_id, event_ts TEXT). Return DAU per day for 5 days with days that only have test users shown as 0. Seed 6 users and 12 events including a user with several events per day and an event whose user_id is not in users (decide and state). SQL and pandas.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** Inner join events to the non-test users, take `COUNT(DISTINCT user_id)` per day, and LEFT JOIN that onto a generated calendar so a day with only test users shows 0; an unknown user_id is excluded and I say so.
 
 **Schema and sample data:**
@@ -5351,16 +5350,16 @@ assert passed: 5 rows, ordered by day; day 2025-06-03 is 0 because only test use
 - **Scoring note (Set F1, 10 pts; this book's own rubric, not a company's):** 4 for a correct query, 2 for the seeded edge case, 2 for the pandas version, 1 for stating the assumption, 1 for the check. Full marks: DAU 2, 1, 0, 2, 1 with the zero day present, and the unknown-user decision stated. Partial: correct counts but a missing 06-03 row (no calendar) loses the edge-case marks; counting events instead of users fails the main query.
 
 **Follow-ups:**
-- *How would you do MAU?* Same shape on a month key, or a rolling 30-day distinct count (Part 8 Q7 style; windows with DISTINCT are not available in SQLite, so a self join or a pre-deduplicated day table is needed).
+- *How would you do MAU?* Same shape on a month key, or a rolling 30-day distinct count (Part 8 Q1 and Q33; windows with DISTINCT are not available in SQLite, so a self join or a pre-deduplicated day table is needed).
 - *How do you flag unknown ids?* A separate query: events where `user_id NOT IN` (or NOT EXISTS) users, reported to the data owners.
 
 **Common mistakes:**
 - `COUNT(user_id)` instead of `COUNT(DISTINCT user_id)`.
 - Filtering test users in WHERE after the calendar join, which deletes the zero days.
-- Silently keeping unknown ids because a LEFT JOIN plus `is_test <> 1` ignores NULLs (NULL <> 1 is NULL, so the row disappears, the opposite of what many expect).
+- Writing `LEFT JOIN users ... WHERE u.is_test <> 1` and expecting unknown ids to be kept: `NULL <> 1` is NULL, so those rows disappear anyway.
 
-### Q34 ⭐ 🟢 [Set F2, Q1 of 5, 5 min, 10 pts] Click-through rate with a zero guard (Part 1 Q6). impressions(campaign_id, impressions), clicks(campaign_id, clicks) where one campaign has no click row and one has 0 impressions. Return CTR per campaign rounded to 4 decimals, NULL when impressions are 0, and 0 when there is no click row. SQL (LEFT JOIN, COALESCE, NULLIF) and pandas, assert equal.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q34 ⭐⭐ 🟢 [Set F2, Q1 of 5, 5 min, 10 pts] Click-through rate with a zero guard (Part 1 Q6). impressions(campaign_id, impressions), clicks(campaign_id, clicks) where one campaign has no click row and one has 0 impressions. Return CTR per campaign rounded to 4 decimals, NULL when impressions are 0, and 0 when there is no click row. SQL (LEFT JOIN, COALESCE, NULLIF) and pandas, assert equal.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** LEFT JOIN clicks onto impressions, `COALESCE(clicks, 0)` for the missing click row, divide by `NULLIF(impressions, 0)` so zero impressions gives NULL, then round to 4 decimals.
 
 **Schema and sample data:**
@@ -5477,8 +5476,8 @@ assert passed: NULL in SQL equals NaN in pandas for campaigns 3 and 6
 - `COALESCE(ctr, 0)` around the ratio, hiding the undefined case as 0.
 - Inner joining clicks, losing campaign 2.
 
-### Q35 ⭐ 🟢 [Set F3, Q1 of 5, 5 min, 10 pts] Customers with no orders in 2025 (Part 2 Q2, Part 3 Q3). customers(customer_id, name) and orders(order_id, customer_id, order_date) where one order row has customer_id NULL. Return customers with no 2025 orders using NOT EXISTS, show that NOT IN returns nothing because of the NULL, and give the pandas version. Seed 6 customers.
-**Asked at:** Editorial interview-prep guides on FAANG-style SQL rounds (Interview Query Amazon/Google/Meta SQL pages, Glassdoor and 1point3acres thread listings; search snippets only, not opened); guides and anecdotal listings, not verified candidate reports; analyst, data scientist and data engineer rounds
+### Q35 ⭐⭐⭐ 🟢 [Set F3, Q1 of 5, 5 min, 10 pts] Customers with no orders in 2025 (Part 2 Q2, Part 3 Q3). customers(customer_id, name) and orders(order_id, customer_id, order_date) where one order row has customer_id NULL. Return customers with no 2025 orders using NOT EXISTS, show that NOT IN returns nothing because of the NULL, and give the pandas version. Seed 6 customers.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on editorial FAANG-style SQL prep guides and thread listings (search snippets); no candidate reports.
 **Say this first (1 line):** `NOT EXISTS` with the 2025 date range inside the subquery returns the right customers; `NOT IN` returns nothing as soon as the subquery contains one NULL, because `x NOT IN (..., NULL)` is never true.
 
 **Schema and sample data:**
@@ -5609,7 +5608,7 @@ assert passed: NOT EXISTS = pandas ~isin = guarded NOT IN, ordered by customer_i
 - Using `BETWEEN` with a year-end date on timestamps.
 
 ### Q36 ⭐ 🟢 [Set T1, Q1 of 5, 5 min, 10 pts] Payment success rate by merchant (Part 1 Q10). payments(payment_id, merchant_id, status) with status SUCCESS, FAILED or NULL. Return per merchant attempts, successes, and success rate counting NULL status as not success and in a second column excluding NULL from the denominator. Seed 8 payments over 3 merchants. SQL (conditional aggregation) and pandas.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Conditional aggregation: `COUNT(*)` for attempts, `SUM(CASE WHEN status = 'SUCCESS' THEN 1 ELSE 0 END)` for successes, then divide by `COUNT(*)` (NULL counted as not success) and by `NULLIF(COUNT(status), 0)` (NULL excluded).
 
 **Schema and sample data:**
@@ -5732,7 +5731,7 @@ assert passed: ordered by merchant_id; m3 has rate_all 0.0 and rate_known NULL/N
 - Dropping NULL rows in WHERE before counting attempts.
 
 ### Q37 ⭐ 🟢 [Set T2, Q1 of 5, 5 min, 10 pts] Outstanding balance per loan (Part 2 Q5). loans(loan_id, principal) and repayments(repayment_id, loan_id, amount). Return every loan including those with no repayment, the paid total (0 not NULL) and the outstanding amount, and mark overpaid loans. Seed 5 loans. SQL (LEFT JOIN with COALESCE, pre-aggregated to avoid fan-out) and pandas.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Aggregate repayments to one row per loan first, LEFT JOIN that to loans, `COALESCE(paid, 0)`, outstanding is principal minus paid and a loan is overpaid when paid is greater than principal.
 
 **Schema and sample data:**
@@ -5841,7 +5840,7 @@ assert passed: 5 loans, ordered by loan_id; orphan repayment for loan 99 appears
 ```
 
 **Edge cases:**
-- **Fan-out:** joining raw repayments to loans repeats loan 1's principal on two rows, so `SUM(principal)` becomes 4,200 instead of 3,200 (printed). Pre-aggregation avoids it (Part 8 Q11).
+- **Fan-out:** joining raw repayments to loans repeats loan 1's principal on two rows, so `SUM(principal)` becomes 4,200 instead of 3,200 (printed). Pre-aggregation avoids it (Part 8 Q10).
 - **No repayments:** loan 2 gets 0, not NULL, thanks to COALESCE; `principal - NULL` would otherwise be NULL.
 - **Exactly paid:** paid equals principal is not overpaid (strict `>`).
 - **Orphan rows:** repayment 99 is excluded here; reconciling it is a separate check (anti-join from repayments to loans).
@@ -5862,7 +5861,7 @@ assert passed: 5 loans, ordered by loan_id; orphan repayment for loan 99 appears
 - Using `>=` for overpaid.
 
 ### Q38 ⭐ 🟢 [Set T3, Q1 of 5, 5 min, 10 pts] New versus returning active customers per month (Part 6 Q14). wallet_activity(customer_id, activity_date) over Jan to Mar 2025. For each month return customers whose first ever activity month is that month (new) and those active earlier (returning). Seed 7 customers with duplicate rows per day. SQL and pandas.
-**Asked at:** Fintech prep pages (Brex interview guide on techinterview.org, DBS data analyst guide on Interview Query, Dataford transactions list, Let's Data Science Stripe practice set; search snippets only, not opened); editorial guides, not candidate reports; payments and banking analyst and data rounds
+**Asked at:** Payments and banking analyst and data rounds. Based on fintech prep guides and practice lists (search snippets); no candidate reports.
 **Say this first (1 line):** Reduce to distinct (customer, month), get each customer's first month, then per month count customers whose month equals the first month (new) and those where it is later (returning).
 
 **Schema and sample data:**
@@ -5993,7 +5992,7 @@ assert passed: 3 rows ordered by month
 - **Scoring note (Set T3, 10 pts; this book's own rubric, not a company's):** 4 for a correct query, 2 for the seeded edge case, 2 for the pandas version, 1 for stating the assumption, 1 for the check. Full marks: 3/0, 2/2, 2/3 with duplicates removed and customer 2 counted as returning in March. Partial: a count that includes duplicate rows, or a returning definition that requires activity in the previous month, is partial.
 
 **Follow-ups:**
-- *Retention rate?* Returning customers in month m divided by active customers in month m-1 (a different definition, Part 6 Q10).
+- *Retention rate?* Customers active in both m and m-1, divided by those active in m-1. `returning_customers` is not that numerator, because it also counts people who skipped m-1 (Q10 splits them out; Part 6 Q18).
 - *Why use the month text and not a date function?* Text `YYYY-MM` is portable and sorts; `DATE_TRUNC` exists in PostgreSQL, BigQuery and Snowflake but not in SQLite (not executed here).
 
 **Common mistakes:**
@@ -6002,7 +6001,7 @@ assert passed: 3 rows ordered by month
 - Using the min over the filtered window only.
 
 ### Q39 ⭐ 🟢 [Set E1, Q1 of 5, 5 min, 10 pts] Orders and revenue by status (Part 1 Q4). orders(order_id, customer_id, status, amount) with some NULL amounts. Return orders, orders with an amount, revenue and average amount per status, showing how COUNT(*), COUNT(amount) and AVG treat the NULLs. Seed 8 orders. SQL and pandas (count versus size, mean skipna).
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** `COUNT(*)` counts rows, `COUNT(amount)` counts non-NULL amounts, `SUM` and `AVG` skip NULLs, so the average is over the orders that have an amount, not over all orders.
 
 **Schema and sample data:**
@@ -6130,7 +6129,7 @@ assert passed: ordered by status; SHIPPED revenue NULL equals NaN only with min_
 - In pandas, using `len` or `size` when `count` is meant, or trusting `sum()` for an all-NaN group.
 
 ### Q40 ⭐ 🟢 [Set E2, Q1 of 5, 5 min, 10 pts] Cart abandonment rate (Part 8 Q27). events(session_id, event_name, event_ts) with add_to_cart and purchase events. Return the share of sessions with an add_to_cart that never reached purchase, and the share where purchase happened before add_to_cart (data anomaly). Seed 8 sessions. SQL (EXISTS or conditional aggregation) and pandas.
-**Asked at:** E-commerce SQL prep pages (Let's Data Science e-commerce and marketplace list, a Dev Genius article, user-uploaded Scribd question sets; search snippets only, not opened); editorial guides and uploads of unknown provenance, not verified candidate reports; analyst and data scientist rounds at Indian and global e-commerce firms
+**Asked at:** Analyst and data scientist rounds at e-commerce firms. Based on e-commerce SQL prep pages and user-uploaded question sets of unknown provenance (search snippets); no candidate reports.
 **Say this first (1 line):** Per session take the first add_to_cart time and first purchase time with conditional aggregation; among sessions with an add, abandoned means no purchase at all and the anomaly means the first purchase is earlier than the first add.
 
 **Schema and sample data:**

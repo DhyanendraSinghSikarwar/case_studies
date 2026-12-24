@@ -1,16 +1,16 @@
 # Book 3 — Part 11: Query optimisation, indexes, execution plans and partitioning, with pandas performance
 
 **Topic:** reading EXPLAIN QUERY PLAN (SCAN, SEARCH, covering index, temp b-tree, co-routine, materialize, automatic index, bloom filter), CREATE INDEX variants (single, composite, covering, partial, expression, UNIQUE, COLLATE NOCASE), the leftmost-prefix rule and column order, selectivity, ANALYZE and sqlite_stat1, skew and stale statistics, sargability (functions on columns, LIKE, type conversion, OR, != and NOT IN), IN versus EXISTS versus JOIN and anti-join forms, ORDER BY with LIMIT, OFFSET versus keyset pagination, covering indexes, join keys and fan-out, correlated subqueries, CTE materialisation, window sort cost, write cost and batching, N+1 queries, rowid versus WITHOUT ROWID, VACUUM and page counts, hints, plan caching, WAL locking, VM-step counts with set_progress_handler as a deterministic cost proxy, pandas performance (vectorisation, dtypes and category, chunked reading, merge versus map, query versus masks, copy-on-write, SQL push-down), and concept-level, not-executed coverage of partitioning, clustering and sort keys, columnar storage, materialised views, execution plans in PostgreSQL, MySQL and SQL Server, bitmap and hash joins, parameter sniffing and isolation.
-**Target:** 35  |  **Actual:** 35 (⭐⭐⭐ 14, ⭐⭐ 15, ⭐ 6)  |  **Date:** 2026-10-25  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 35  |  **Actual:** 36 (⭐⭐⭐ 12, ⭐⭐ 19, ⭐ 5)  |  **Reviewed:** 2026-12-24
 
 Scope note: this part owns query cost, plans and physical design. Part 1 to Part 3 own the query logic that these questions optimise: Part 2 Q2 (anti-join), Q8 (semi-join), Q12 (fan-out inflates SUM), Q13 (the chasm trap), Q17 (join order) and Q18 (join to an aggregated derived table); Part 3 Q3 (NOT IN NULL trap), Q4 (EXISTS versus IN), Q32 (reusing one CTE twice) and Q39 (correlated subquery performance); Part 4 Q39 (top N and pagination with ROW_NUMBER) and Q40 (window function performance concept) already gave short concept answers that these questions extend with plans and VM-step counts. Data engineering topics beyond SQL (Spark, Kafka, orchestration) belong to Book 4.
 
-Evidence limits: no candidate-reported questions were found. Sources are the SQLite documentation (EXPLAIN QUERY PLAN, query planner, optimizer overview, CREATE INDEX, ANALYZE, WITHOUT ROWID), PostgreSQL docs (using-explain, indexes-multicolumn) and the MySQL EXPLAIN output page for contrast only, the pandas 'Enhancing performance' and 'Scaling to large datasets' guides (all opened), editorial SQL-optimisation interview guides (opened, none claims candidate reports) and search snippets on partitioning, clustering and parameter sniffing (not opened). 'Asked at' tags are source types, not company reports. Environment (checked by running): SQLite 3.45.1 and pandas 3.0.5; no PostgreSQL, MySQL, SQL Server or DuckDB. Every non-SQLite engine statement must be labelled 'not executed'. Timings are machine-specific; VM-step counts and plans are the deterministic evidence. See research_notes/Book3_Part11_sources.md for the plan texts and numbers checked in Wave A.
+Evidence limits: no candidate-reported questions were found. 'Asked at' lines name source types (SQLite, PostgreSQL, MySQL and pandas documentation, editorial SQL-optimisation guides, search snippets) or editor judgement, never company reports, and the stars are an editorial estimate of how often a topic comes up. Environment (checked by running): SQLite 3.45.1 and pandas 3.0.5; no PostgreSQL, MySQL, SQL Server or DuckDB, so every statement about another engine is labelled as not executed. Timings are machine-specific; VM-step counts and plans are the deterministic evidence.
 
 ---
 
 ### Q1 ⭐⭐⭐ 🟢 Read EXPLAIN QUERY PLAN: orders(order_id INTEGER PRIMARY KEY, customer_id, order_date TEXT, status, amount) with 200,000 seeded rows and customers(customer_id INTEGER PRIMARY KEY, name, city) with 20,000 rows. Print the plan for SELECT * FROM orders WHERE customer_id = 5 before and after CREATE INDEX ix_cust ON orders(customer_id), then for SELECT customer_id, order_id (covering), SELECT ... ORDER BY amount, SELECT DISTINCT status and GROUP BY status. Explain every wording you see (SCAN, SEARCH, USING INDEX, USING COVERING INDEX, USE TEMP B-TREE FOR ORDER BY / DISTINCT / GROUP BY), what the parenthesised (customer_id=?) tells you, that the plan text is for humans and its format may change between releases, and how the same ideas read in PostgreSQL (Seq Scan, Index Scan, Index Only Scan, Sort) and MySQL (type ALL versus ref, key, Using index, Using filesort), both described and not executed.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** `EXPLAIN QUERY PLAN` shows how SQLite will read each table: `SCAN` means every row, `SEARCH ... USING INDEX (col=?)` means a B-tree lookup on that column, `COVERING INDEX` means the index alone answered the query, and `USE TEMP B-TREE FOR ...` means an extra sort or de-duplication step.
 
 **Schema and sample data:**
@@ -33,7 +33,7 @@ The Code block generates 20,000 customers and 200,000 orders with `random.seed(1
 - `DISTINCT status` and `GROUP BY status` stay `SCAN orders | USE TEMP B-TREE FOR DISTINCT / GROUP BY` even after the new index, because that index does not contain `status`.
 - `ORDER BY customer_id LIMIT 10` changes from `SCAN orders | USE TEMP B-TREE FOR ORDER BY` to `SCAN orders USING INDEX ix_cust`: reading the index in order gives sorted output, so the sort step disappears.
 
-**Code:** run with `python3 -I`; the plan helper adds trailing spaces to the SQL text because Python's sqlite3 statement cache can replay a stale plan after `CREATE INDEX` or `DROP INDEX` on identical text (seen in the Wave A environment checks).
+**Code:** run with `python3 -I`; the plan helper adds trailing spaces to the SQL text because Python's sqlite3 statement cache can replay a stale plan after `CREATE INDEX` or `DROP INDEX` on identical text (Q34 shows this).
 ```python
 # Q1: read EXPLAIN QUERY PLAN output on a 200,000-row orders table.
 import random
@@ -173,7 +173,7 @@ Comparison for the assert: rows from SQL, the boolean mask and the indexed `.loc
 - Quoting plan wording as if it were the same across SQLite, PostgreSQL and MySQL.
 
 ### Q2 ⭐⭐⭐ 🟢 What does an index buy you and what does it cost? Using orders(order_id, customer_id, order_date, status, amount) with 100,000 seeded rows, show by running that a lookup WHERE customer_id = 5 costs about 300,000 SQLite VM steps as a scan (count them with Connection.set_progress_handler) and a few dozen with an index, and that inserting 100,000 rows costs more VM steps and more time with 0, 1, 2 and 3 indexes (timings labelled machine-specific). Report page_count and the index size (dbstat, or page_count before and after CREATE INDEX). Explain the two binary searches per matched row, the lookup-versus-write trade-off, when NOT to add an index (tiny table, low-selectivity column, write-heavy table, an index that is a prefix of another) and why 'always index every column' is wrong.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** An index turns a read of every row into a few B-tree steps (here about 300,000 VM steps down to 89), and you pay for it on every write, in extra VM steps, time and disk pages, so index the columns your real queries filter, join and sort on, not every column.
 
 **Schema and sample data:**
@@ -304,7 +304,7 @@ Comparison for the assert: SQL scan rows, SQL indexed rows, the pandas mask and 
 - **What it buys:** an equality or range lookup in O(log n) steps plus the matching rows, ordered output without a sort, and a covering read that skips the table.
 - **What it costs:** extra disk space (`i3` here is 625 pages, about 64 percent of the table's 976), slower `INSERT`, `UPDATE` and `DELETE`, and more work for the planner and for `VACUUM`/backup.
 - **When NOT to add one:** a tiny table (a scan is one or two pages), a low-selectivity column (booleans, status flags) used alone, a write-heavy table where reads are rare, and an index that is a left prefix of an existing composite index (`(a)` when `(a, b)` exists; Q4 shows why the longer index already serves it).
-- **Why "index everything" is wrong:** every index multiplies write cost and storage, most will never be chosen by the planner, and the planner can only use one or two per table per query, so unused indexes are pure cost.
+- **Why "index everything" is wrong:** every index multiplies write cost and storage, many will never be chosen by the planner (for each table in a query it normally uses one, OR-optimisation aside), and an unused index is pure cost.
 - **Other engines (not executed here):** PostgreSQL and MySQL show the same trade-off, plus index bloat and vacuum or replication costs; I have not measured them.
 
 **Follow-ups:**
@@ -319,7 +319,7 @@ Comparison for the assert: SQL scan rows, SQL indexed rows, the pandas mask and 
 - Indexing a column with two or three distinct values and expecting a speed-up.
 
 ### Q3 ⭐⭐⭐ 🟡 Sargability: events(event_id, user_id, event_time TEXT 'YYYY-MM-DD HH:MM:SS', event_type, payload) with 300,000 rows and an index on event_time. For each of these predicates print the plan and say whether the index can be used: strftime('%Y-%m', event_time) = '2024-03', substr(event_time,1,7) = '2024-03', date(event_time) = '2024-03-05', event_time LIKE '2024-03%', COALESCE(event_time,'x') = ..., user_id + 0 = 5, and the rewrite event_time >= '2024-03-01' AND event_time < '2024-04-01'. Explain why a function on the column hides the index (the planner would need the function's value for every row), the half-open range rewrite that also works for timestamps, and the alternative of an expression index on the exact same expression. Hedge YEAR(), DATE_TRUNC and CAST(... AS DATE) behaviour in MySQL, PostgreSQL, SQL Server, BigQuery and Snowflake as not executed.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** An index is sorted by the stored column value, so a predicate must compare the bare column to a constant for the planner to jump into it; wrap the column in a function and SQLite must compute the function for every row, so it scans (1.2 million VM steps here, against 2,464 for the half-open range on one day).
 
 **Schema and sample data:**
@@ -474,7 +474,7 @@ Comparison for the assert: the three March predicates must return the same count
 - Reading `SCAN ... COVERING INDEX` as a seek.
 
 ### Q4 ⭐⭐⭐ 🟡 Composite indexes and the leftmost-prefix rule: orders(order_id, customer_id, status, order_date, amount) with 200,000 rows and a single index ix(customer_id, status, order_date). For about ten predicates (customer_id=?; customer_id=? AND status=?; status=? alone; order_date range alone; customer_id=? AND order_date>?; customer_id>? AND status=?; customer_id=? AND status IN (...) AND order_date>?; ORDER BY only) print the plan and say which columns of the index each one uses and why (equality columns, then at most one range column, then nothing further; no gaps). Show that SQLite can skip-scan a missing leading column only after ANALYZE and when the leading column has few distinct values, and say PostgreSQL's multicolumn B-tree rule and MySQL's key_len reading are the same idea (described, not executed).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; PostgreSQL docs using-explain and indexes-multicolumn and MySQL EXPLAIN output page (opened, used for contrast only); official documentation, not candidate reports; product company and GCC data engineer rounds
+**Asked at:** Data engineer rounds. Based on SQLite documentation, PostgreSQL and MySQL documentation; no candidate reports.
 **Say this first (1 line):** A composite index `(a, b, c)` is sorted by `a`, then `b` within `a`, then `c` within `b`, so a query can use equality on the leading columns, then at most one range column, and nothing after the first range or gap: here `customer_id = 5` alone or with `status` seeks, `status` alone or `order_date` alone scans.
 
 **Schema and sample data:**
@@ -616,7 +616,7 @@ Comparison for the assert: the pandas `MultiIndex` selection, the pandas mask an
 **Then explain:**
 - **The rule:** equality columns (including `IN` lists) from the left with no gaps, then one range column, then nothing. This is the same as a sorted phone book: you cannot find "all Raos" without knowing the first name's range.
 - **What each tested predicate used:** `customer_id=?` (1 column); `customer_id=? AND status=?` (2); all three equal (3); `status` alone (0, scan); date range alone (0, scan); `customer_id=?` and `order_date>?` (1, gap); `customer_id>?` and `status=?` (1, range column ends the prefix); `customer_id=? AND status IN AND order_date>` (3); `customer_id=? AND status>? AND order_date>?` (2).
-- **PostgreSQL (described, not executed here):** its multicolumn B-tree has the same prefix idea, with the leading column's condition limiting how much of the index is scanned efficiently. The docs I opened describe a newer skip-scan capability in one version; I do not state which versions have it.
+- **PostgreSQL (described, not executed here):** its multicolumn B-tree has the same prefix idea, with the leading column's condition limiting how much of the index is scanned efficiently. PostgreSQL 18 added skip scan for multicolumn B-tree indexes, so an omitted leading column no longer rules the index out there either; it pays off mainly when that column has few distinct values.
 - **MySQL (described, not executed here):** `EXPLAIN` shows `key_len`, the number of bytes of the index key used, so a short `key_len` against the full index length tells you only a prefix is in play; same idea as the bracket text in the SQLite plan.
 
 **Follow-ups:**
@@ -631,7 +631,7 @@ Comparison for the assert: the pandas `MultiIndex` selection, the pandas mask an
 - Putting the highest-cardinality column first by reflex without checking the queries.
 
 ### Q5 ⭐⭐⭐ 🟡 Design one composite index for one query: orders(order_id, customer_id, status, order_date, amount) with 200,000 rows and the query SELECT order_id, amount FROM orders WHERE status = 'shipped' AND order_date >= '2024-06-01' AND order_date < '2024-07-01' ORDER BY order_date LIMIT 50, and a second query WHERE customer_id = ? ORDER BY order_date DESC LIMIT 10. Compare (status), (order_date), (order_date, status), (status, order_date) and (status, order_date, amount, order_id) by printing plans and counting VM steps. State the rule (equality columns first, then the range or sort column, then covering columns), why putting the highest-cardinality column first is a heuristic and not the rule, why one equality column before a range column removes the sort, and what happens to the ORDER BY when the range column is not the sort column.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** Build the index in the order equality columns, then the range or sort column, then covering columns: for the first query that is `(status, order_date, amount, order_id)`, which dropped the cost from 780,147 VM steps (no index) to 370 and needs no sort and no table lookup.
 
 **Schema and sample data:**
@@ -766,7 +766,7 @@ Comparison for the assert: the full unlimited SQL result, ordered by `order_date
 **Edge cases:**
 - **LIMIT with ties.** All 50 rows have the same `order_date`, so which 50 rows you get is not defined by `ORDER BY order_date` alone. Add a tiebreaker (`ORDER BY order_date, order_id`) if the pages must be stable.
 - **Range column is not the sort column.** For `WHERE status = 'shipped' AND order_date range ORDER BY amount LIMIT 50` with `(status, order_date, amount)` the plan was `SEARCH ... (status=? AND order_date>? AND order_date<?) | USE TEMP B-TREE FOR ORDER BY` (34,323 steps): once the range is applied the entries are in date order, not amount order, so a sort returns. The index `(status, amount, order_date)` gave `SEARCH ... (status=?)` with no sort and 3,193 steps, because rows within one status come out in amount order and SQLite filters the date as it goes and stops after 50. Which design is better depends on how many rows pass the date filter; here shipped June orders are about 8 percent of shipped orders, so the walk by amount stops early.
-- **`(order_date)` alone is competitive here** (1,217 steps) because the first 50 days' rows fall quickly; with a rarer status it would walk far more rows to find 50 matches.
+- **`(order_date)` alone is competitive here** (1,217 steps) because the first 50 `shipped` rows from 1 June are found quickly; with a rarer status it would walk far more rows to find 50 matches.
 - **DESC.** `ORDER BY order_date DESC` on `(customer_id, order_date)` ran without a sort: SQLite can read an index backwards.
 - **`(order_date)` as the only index for Query 2** is the worst candidate (770,763 steps): it walks the dates backwards looking for customer 5.
 - **Write cost:** each of these indexes slows inserts (Q2); six candidates here do not mean create six.
@@ -779,18 +779,18 @@ Comparison for the assert: the full unlimited SQL result, ordered by `order_date
 - **Other engines (not executed here):** PostgreSQL and MySQL follow the same equality-then-range reasoning for B-trees; SQL Server calls the extra columns `INCLUDE` columns and PostgreSQL has `INCLUDE` too (described from memory, not executed).
 
 **Follow-ups:**
-- *Where would `LIMIT 50 OFFSET n` go wrong?* It still walks `n` entries (Part 4 Q39 compares OFFSET pagination with keyset pagination).
+- *Where would `LIMIT 50 OFFSET n` go wrong?* It still walks `n` entries (Q12 compares OFFSET with keyset pagination, and so does Part 4 Q39).
 - *What if the query also filters `amount > 100`?* Put `amount` in the index after the date column only as a covering column; it cannot be a second range.
 - *How do you decide between two designs?* Plan, then VM steps or measured runtime on a realistic copy, then write cost.
 
 **Common mistakes:**
 - Putting the range column before the equality column.
 - Believing the high-cardinality column must always lead.
-- Creating separate single-column indexes and expecting SQLite to combine them for an `AND` (the planner generally uses one index per table for `AND`; the docs I opened say it does not intersect indexes).
+- Creating separate single-column indexes and expecting SQLite to combine them for an `AND` (the planner generally uses one index per table for `AND`; it does not intersect two indexes).
 - Trusting a plan without checking the step count or runtime.
 
-### Q6 ⭐⭐⭐ 🟡 LIKE and indexes: users(user_id, email, name, city) with 100,000 rows and indexes on email and name. Print plans for name LIKE 'Asha%', name LIKE '%Rao', name LIKE '%Rao%', lower(name) = 'asha rao', and show the SQLite-specific trap that LIKE 'Asha%' still scans on a plain index because LIKE is case-insensitive and the index uses BINARY collation, then fix it with an index on name COLLATE NOCASE (and, separately, with PRAGMA case_sensitive_like = ON, noting the pragma changes query results). Explain why a leading wildcard cannot use a B-tree, the prefix-range rewrite (name >= 'Asha' AND name < 'Ashb'), the expression-index route for lower(name), the reversed-string trick for suffix search, and where full-text search (FTS5 is compiled into this SQLite; check) or trigram indexes (PostgreSQL pg_trgm, not executed) take over.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+### Q6 ⭐⭐ 🟡 LIKE and indexes: users(user_id, email, name, city) with 100,000 rows and indexes on email and name. Print plans for name LIKE 'Asha%', name LIKE '%Rao', name LIKE '%Rao%', lower(name) = 'asha rao', and show the SQLite-specific trap that LIKE 'Asha%' still scans on a plain index because LIKE is case-insensitive and the index uses BINARY collation, then fix it with an index on name COLLATE NOCASE (and, separately, with PRAGMA case_sensitive_like = ON, noting the pragma changes query results). Explain why a leading wildcard cannot use a B-tree, the prefix-range rewrite (name >= 'Asha' AND name < 'Ashb'), the expression-index route for lower(name), the reversed-string trick for suffix search, and where full-text search (FTS5 is compiled into this SQLite; check) or trigram indexes (PostgreSQL pg_trgm, not executed) take over.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** A B-tree index can only seek on a known prefix, so `LIKE 'Asha%'` can use an index but `LIKE '%Rao'` cannot; and in SQLite even the prefix form scans on a plain index, because `LIKE` ignores case while the index uses BINARY collation, so you need an index declared `COLLATE NOCASE`.
 
 **Schema and sample data:**
@@ -966,8 +966,8 @@ Comparison for the assert: all result sets are lists of `user_id` sorted ascendi
 - Wrapping the column in `lower()` and keeping a plain index.
 - Writing the prefix range with a wrong upper bound (`'Asha~'` or the wrong increment).
 
-### Q7 ⭐⭐⭐ 🟡 Implicit type conversion and an index that is not used: a(id INTEGER PRIMARY KEY, k TEXT, v INT) with 5,000 rows holding '1'..'5000' in k and b(id INTEGER PRIMARY KEY, k INTEGER, w INT) with 50,000 rows, with an index on a.k and one on b.k. Print plans for WHERE a.k = 42, WHERE a.k = '42', WHERE b.k = '42', a join a.k = b.k on mismatched declared types, and a join with b.k + 0 or b.k || '' on the join key. Show by running which of these keep the index in SQLite (column affinity is applied to the comparison, so a plain comparison against a literal still uses the index) and which break it (an expression on the join key flips the join order). Then explain why the same mismatch is a classic index killer in other engines (MySQL string column compared with a number, SQL Server implicit conversion by data type precedence, PostgreSQL cast of the column side), hedged and not executed, and how to check for it (the plan, warnings) and fix it (match the types, cast the literal not the column).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+### Q7 ⭐⭐ 🟡 Implicit type conversion and an index that is not used: a(id INTEGER PRIMARY KEY, k TEXT, v INT) with 5,000 rows holding '1'..'5000' in k and b(id INTEGER PRIMARY KEY, k INTEGER, w INT) with 50,000 rows, with an index on a.k and one on b.k. Print plans for WHERE a.k = 42, WHERE a.k = '42', WHERE b.k = '42', a join a.k = b.k on mismatched declared types, and a join with b.k + 0 or b.k || '' on the join key. Show by running which of these keep the index in SQLite (column affinity is applied to the comparison, so a plain comparison against a literal still uses the index) and which break it (an expression on the join key flips the join order). Then explain why the same mismatch is a classic index killer in other engines (MySQL string column compared with a number, SQL Server implicit conversion by data type precedence, PostgreSQL cast of the column side), hedged and not executed, and how to check for it (the plan, warnings) and fix it (match the types, cast the literal not the column).
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** In SQLite a plain comparison of an indexed column with a literal of the other type still used the index in every case I ran, because the column's affinity is applied to the literal; what broke the plan was an expression on the join key, which flipped the join order and cost about 2.6 times the steps; in MySQL, SQL Server and PostgreSQL the same mismatch can disable the index (hedged, not executed here), so match the types and cast the literal, never the column.
 
 **Schema and sample data:**
@@ -1090,7 +1090,7 @@ Comparison for the assert: the pandas merge (after casting the key to `int64`) a
 
 **Edge cases:**
 - **Same plan, different answer.** I inserted a row with `k = '042'` into the TEXT column. `a.k = 42` and `a.k = '42'` both found only the real `'42'` row (the literal 42 becomes `'42'`, which is not `'042'`), but in the join `a.k = b.k` the `'042'` row matched the 12 `b` rows with `k = 42`, because column-to-column comparison applies numeric affinity to the TEXT side. `a.k = CAST(b.k AS TEXT)` matched 0 for that row. So the same data gives different results depending on how the comparison is written, a correctness trap before it is a performance one.
-- **The premise to correct:** the question's framing says a mismatch is a classic index killer. In SQLite it was not, in any of the literal comparisons I ran; it is a risk in other engines (below).
+- **Do not over-claim:** a type mismatch is often called a classic index killer. In SQLite it was not, in any of the literal comparisons I ran; it is a risk in other engines (below).
 - **`CAST(b.k AS TEXT)`** also flipped the order (399,998 steps), as expected for an expression on `b.k`.
 - **Results were checked with `COUNT(*)` where the plan shows a covering index;** with `SELECT *` the plan lines read `USING INDEX` without `COVERING`.
 - **The join count of 50,000** means every `b` row found a match in `a`, because every `b.k` is in 1 to 5000.
@@ -1113,7 +1113,7 @@ Comparison for the assert: the pandas merge (after casting the key to `int64`) a
 - Trusting `COUNT(*)` equality without checking edge keys such as leading zeros.
 
 ### Q8 ⭐⭐⭐ 🟡 IN versus EXISTS versus JOIN versus DISTINCT for a semi-join: customers(customer_id, name, city) with 20,000 rows and orders(order_id, customer_id, status, amount) with 200,000 rows, with and without an index on orders(customer_id). Return customers who have at least one 'placed' order using IN (subquery), EXISTS (correlated), a JOIN with DISTINCT, and a JOIN with GROUP BY. Print each plan (LIST SUBQUERY, CORRELATED SCALAR SUBQUERY, USE TEMP B-TREE FOR DISTINCT), count VM steps, assert identical results, and show that a plain JOIN without DISTINCT returns duplicate customers. Say that modern optimisers often turn IN and EXISTS into the same semi-join (state what SQLite actually printed, and hedge the PostgreSQL and MySQL behaviour as not executed), so the interview answer is 'check the plan', and when DISTINCT over a join is the costly way. Cross-reference Part 3 Q4 (EXISTS versus IN) and Part 2 Q8 (semi-join).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** IN, EXISTS, JOIN + DISTINCT and JOIN + GROUP BY all return the same customers, and which is cheapest depends on the engine and the indexes, so the interview answer is "write the clearest form (EXISTS or IN), then check the plan"; in SQLite with an index on `(customer_id, status)` EXISTS was cheapest (255,412 steps against about 733,000 to 1.0 million), but without a useful index it is the one that explodes.
 
 **Schema and sample data:**
@@ -1282,7 +1282,7 @@ Comparison for the assert: every SQL form must equal the `IN` result, sorted; th
 - Testing only with an index that does not cover the filter column.
 
 ### Q9 ⭐⭐⭐ 🔴 NOT IN versus NOT EXISTS versus LEFT JOIN ... IS NULL, as plans and as results: customers(customer_id, name) with 20,000 rows and orders(order_id, customer_id, amount) with 200,000 rows where 3,000 customers have no orders and orders.customer_id contains a few NULLs in a second run. Print the plan of each anti-join with and without an index on orders(customer_id) (USING INDEX ... FOR IN-OPERATOR, CORRELATED SCALAR SUBQUERY, LEFT-JOIN), count VM steps and show that NOT IN returns zero rows once the subquery contains a NULL while the other two do not. Explain why the three are not interchangeable in the presence of NULLs, which one to default to and why, and that the efficiency comparison depends on the engine (hedge anti-join operators in PostgreSQL, MySQL, SQL Server and Spark, not executed). Cross-reference Part 3 Q3 (NOT IN NULL trap) and Part 2 Q2 (anti-join).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** `NOT EXISTS` and `LEFT JOIN ... IS NULL` find customers with no orders, and `NOT IN` finds them too until the subquery contains one NULL, after which `NOT IN` returns zero rows (I ran it: 3,000 rows become 0 after adding three orders with a NULL customer), so default to `NOT EXISTS`.
 
 **Schema and sample data:**
@@ -1456,7 +1456,7 @@ Comparison for the assert: results are sorted lists of `(customer_id, name)`; th
 - Declaring one form "fastest" without a plan and a step count.
 
 ### Q10 ⭐⭐⭐ 🔴 Debug 'my index is not used': orders(order_id, customer_id, status, order_date, amount, code TEXT) with 200,000 rows and indexes on customer_id, (status, order_date), code and a partial index on (customer_id) WHERE status = 'cancelled'. For seven complaints (a function on the column, a leading-wildcard LIKE, a predicate on the second column of a composite index only, OR across two different columns, a NOT/!= predicate on a column where 90% of rows match, a query that does not repeat the partial index's WHERE, and an index that exists but stale statistics make the planner prefer another path) print the plan, name the cause and give the fix. Include the case where a scan is the right choice (low selectivity: the index would touch most of the table) and show it with VM steps. Finish with a checklist an interviewer would accept (plan first, predicate shape, types, column order, statistics, selectivity, then hints), noting INDEXED BY exists but is a last resort.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** Read the plan first, then check seven things in order: is the predicate sargable (no function on the column), does the LIKE have a fixed prefix, is the filter on the leading column of the index, is it an OR across unindexed columns, would the index touch most of the table anyway, does the query repeat the partial index's WHERE, and are the statistics current; a scan is the right answer when the index would visit most of the table.
 
 **Schema and sample data:** 200,000 seeded rows (the full generator is in the Code block; `random.Random(11)`), status 90% delivered, 6% placed, 3% cancelled, 1% returned. A tiny hand-checkable slice of the same shape:
@@ -1727,7 +1727,7 @@ INDEXED BY ix_st_dt (forced)
 ```
 
 **Edge cases:**
-- **Stale EXPLAIN is real.** In my Wave A checks, re-running the identical `EXPLAIN QUERY PLAN` text after `DROP INDEX` still printed the old plan on the same connection. In section 7 above, the same connection that ran `ANALYZE` printed `SCAN w` for `b = 500`, while a fresh connection printed `SEARCH w USING INDEX ix_b (b=?)`. So after any index or statistics change, read the plan on a new connection. I did not find the cause in the documentation; this is observed behaviour of the Python 3.13 / SQLite 3.45.1 combination.
+- **Stale EXPLAIN is real.** In my checks, re-running the identical `EXPLAIN QUERY PLAN` text after `DROP INDEX` still printed the old plan on the same connection. In section 7 above, the same connection that ran `ANALYZE` printed `SCAN w` for `b = 500`, while a fresh connection printed `SEARCH w USING INDEX ix_b (b=?)`. So after any index or statistics change, read the plan on a new connection. I did not find the cause in the documentation; this is observed behaviour of the Python 3.13 / SQLite 3.45.1 combination.
 - **Skip-scan surprise.** Before `ANALYZE`, `order_date = '2024-03-05'` against `(status, order_date)` is a `SCAN orders` (604,818 steps). After `ANALYZE` SQLite chose `SEARCH ... (ANY(status) AND order_date=?)` (6,669 steps), a skip-scan that probes each of the four status values. A dedicated `ix_dt` index cost 6,647 steps, the same order of magnitude here only because status has four values; with thousands of status values the skip-scan would be bad (SQLite uses it only when the leading column has few distinct values per its statistics).
 - **`!=` never uses the index in these runs**, even for `status != 'delivered'` (10% of rows, 761,201 steps). Rewriting it as `status IN ('placed','cancelled','returned')` gave `SCAN orders` after `ANALYZE` (1,761,211 steps, slower than the `!=` scan) because the planner's single average estimate (50,000 rows per status) made three probes look as expensive as a scan.
 - **Partial index with `IN`.** `status IN ('cancelled')` did not use `ix_part`, `status = 'cancelled'` did; `customer_id = 5` alone scanned when only the partial index existed (600,125 steps vs 34).
@@ -1754,8 +1754,8 @@ INDEXED BY ix_st_dt (forced)
 - Reading a plan from an old connection after changing indexes or statistics.
 - Quoting step counts as wall-clock time.
 
-### Q11 ⭐⭐⭐ 🟡 ORDER BY with LIMIT, with and without an index: orders(order_id, customer_id, order_date, amount) with 200,000 rows. Print plans and count VM steps for ORDER BY amount LIMIT 10 (USE TEMP B-TREE FOR ORDER BY), the same after CREATE INDEX on amount, ORDER BY order_date DESC LIMIT 10 with an index on order_date (the index is read backwards), WHERE customer_id = ? ORDER BY order_date with only an index on customer_id (temp b-tree for the matches) versus an index on (customer_id, order_date) (no sort), and a missing LIMIT. Explain why LIMIT without ORDER BY gives arbitrary rows, why a sort of K rows costs K log K, the 'top-N heap' idea (described for PostgreSQL top-N heapsort, not executed), and why ORDER BY + LIMIT is only cheap when an index delivers the order.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+### Q11 ⭐⭐ 🟡 ORDER BY with LIMIT, with and without an index: orders(order_id, customer_id, order_date, amount) with 200,000 rows. Print plans and count VM steps for ORDER BY amount LIMIT 10 (USE TEMP B-TREE FOR ORDER BY), the same after CREATE INDEX on amount, ORDER BY order_date DESC LIMIT 10 with an index on order_date (the index is read backwards), WHERE customer_id = ? ORDER BY order_date with only an index on customer_id (temp b-tree for the matches) versus an index on (customer_id, order_date) (no sort), and a missing LIMIT. Explain why LIMIT without ORDER BY gives arbitrary rows, why a sort of K rows costs K log K, the 'top-N heap' idea (described for PostgreSQL top-N heapsort, not executed), and why ORDER BY + LIMIT is only cheap when an index delivers the order.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** `ORDER BY ... LIMIT k` is cheap only when an index already delivers the rows in the requested order, so the engine can stop after k rows; otherwise it must read and sort everything (a temp b-tree in SQLite), and `LIMIT` without `ORDER BY` returns arbitrary rows.
 
 **Schema and sample data:** 200,000 seeded rows (generator in the Code block). Hand-checkable slice:
@@ -1915,7 +1915,7 @@ after CREATE INDEX on amount (same SQL text)
 - **Cost of a sort:** sorting n rows is about n log n comparisons; keeping only the best k with a heap is about n log k, and reading from an index in order is about k. PostgreSQL has a "top-N heapsort" node for `ORDER BY ... LIMIT` (described, not executed here); SQLite prints only `USE TEMP B-TREE FOR ORDER BY` and I did not measure whether it limits the size of the sorter, so I do not claim it.
 - **Index order:** a B-tree index is sorted, so it can be read forwards or backwards; `DESC` on the query does not need a `DESC` index (my run: `order_date DESC` used the plain `ix_dt` with no sort step).
 - **Rule of thumb:** put the equality columns first and the ORDER BY column next, `(customer_id, order_date)`, so the matching rows come out already sorted.
-- **pandas:** `sort_values` sorts everything; `nsmallest/nlargest` avoids a full sort for small k (Wave A timed 3 ms against 11 ms on 200,000 rows, machine-specific, not re-run here).
+- **pandas:** `sort_values` sorts everything; `nsmallest/nlargest` avoids a full sort for small k (I did not time the two in this run).
 
 **Follow-ups:**
 - *What if I need page 5,000?* OFFSET still pays for the skipped rows; see Q12 and Part 4 Q39.
@@ -1928,8 +1928,8 @@ after CREATE INDEX on amount (same SQL text)
 - Indexing `(order_date, customer_id)` when the query filters on `customer_id` and sorts by `order_date`: the sort column must come after the equality column.
 - Assuming the index helps when there is no `LIMIT` and every row must be returned.
 
-### Q12 ⭐⭐⭐ 🟡 Pagination: OFFSET versus keyset. feed(post_id INTEGER PRIMARY KEY, created_at TEXT, user_id, title) with 200,000 rows and an index on (created_at, post_id). Show page 1, page 5,000 and page 9,000 with LIMIT 20 OFFSET n and with a keyset WHERE (created_at, post_id) < (?, ?) ORDER BY created_at DESC, post_id DESC LIMIT 20; print plans and VM steps for each (OFFSET steps grow with the page number, keyset steps stay flat), assert both return the same page, and show what goes wrong with keyset when the sort key is not unique (rows skipped or repeated) and the tie-break column fix. State the trade-offs (no jump to page N, no total count, stable under inserts) and when OFFSET is acceptable. Cross-reference Part 4 Q39 (top N and pagination with ROW_NUMBER).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+### Q12 ⭐⭐ 🟡 Pagination: OFFSET versus keyset. feed(post_id INTEGER PRIMARY KEY, created_at TEXT, user_id, title) with 200,000 rows and an index on (created_at, post_id). Show page 1, page 5,000 and page 9,000 with LIMIT 20 OFFSET n and with a keyset WHERE (created_at, post_id) < (?, ?) ORDER BY created_at DESC, post_id DESC LIMIT 20; print plans and VM steps for each (OFFSET steps grow with the page number, keyset steps stay flat), assert both return the same page, and show what goes wrong with keyset when the sort key is not unique (rows skipped or repeated) and the tie-break column fix. State the trade-offs (no jump to page N, no total count, stable under inserts) and when OFFSET is acceptable. Cross-reference Part 4 Q39 (top N and pagination with ROW_NUMBER).
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** OFFSET makes the engine read and throw away every skipped row, so page N costs about N times page 1; keyset (seek) pagination remembers the last row's sort key and starts from there, so every page costs about the same, but you must sort by a unique key and you cannot jump to page N.
 
 **Schema and sample data:** 200,000 posts, `created_at` taking about 20,000 distinct values (so it repeats about 10 times each). Hand-checkable slice:
@@ -1946,7 +1946,7 @@ SELECT post_id, created_at FROM feed ORDER BY created_at DESC, post_id DESC LIMI
 -- KEY
 SELECT post_id, created_at FROM feed WHERE (created_at, post_id) < (?, ?) ORDER BY created_at DESC, post_id DESC LIMIT 20
 ```
-The row-value comparison `(a, b) < (?, ?)` is standard SQL and SQLite supports it (from memory: added in 3.15, not checked here).
+The row-value comparison `(a, b) < (?, ?)` is standard SQL and SQLite supports it (added in SQLite 3.15).
 
 **pandas answer:** `ordered = df.sort_values(["created_at", "post_id"], ascending=False)`, then page n is `ordered.iloc[off:off+20]`. pandas always has the whole frame in memory, so slicing is cheap; the pandas frame is the oracle for the page contents and for the "which rows were missed" counts.
 
@@ -2099,7 +2099,7 @@ keyset page 2 after the inserts equals the old page 2: True
 - Forgetting that the query must match the index order, or the planner sorts all candidate rows.
 
 ### Q13 ⭐⭐⭐ 🟡 SELECT * versus needed columns, and covering indexes: orders(order_id, customer_id, order_date, status, amount, notes TEXT of about 300 characters) with 100,000 rows. Compare SELECT * and SELECT customer_id, order_date, amount WHERE customer_id = ? with an index on (customer_id), then on (customer_id, order_date, amount): print plans (USING INDEX versus USING COVERING INDEX), VM steps and the index size from page counts. Explain what covering means, why it can avoid the table lookup entirely, the cost (a wider index, slower writes, more pages to cache), why SELECT * defeats it (and breaks when columns are added), and the INCLUDE / included-columns syntax in PostgreSQL and SQL Server and the clustered-index behaviour in MySQL InnoDB (secondary indexes carry the primary key), all hedged and not executed.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** A covering index contains every column the query reads, so the engine answers from the index alone and never touches the wide table row; `SELECT *` cannot be covered unless the index holds every column, and it also changes meaning when someone adds a column.
 
 **Schema and sample data:** 100,000 rows, `notes` about 300 characters (average 299.9 in my run). Slice:
@@ -2261,7 +2261,7 @@ notes column alone: 34894798
 
 **Follow-ups:**
 - *Why not cover everything?* Wider indexes cost writes and cache; cover the hottest queries only.
-- *Does `COUNT(*)` use the narrowest index?* In SQLite the plan scans the smallest covering index (Wave A observed this; not re-run in this block).
+- *Does `COUNT(*)` use the narrowest index?* In SQLite the plan scans the smallest covering index (not re-run in this block).
 - *How do you detect missing coverage?* In the plan: `USING INDEX` (with lookup) versus `USING COVERING INDEX`.
 
 **Common mistakes:**
@@ -2271,7 +2271,7 @@ notes column alone: 34894798
 - Judging by row counts instead of pages and bytes read.
 
 ### Q14 ⭐⭐⭐ 🟡 pandas performance basics: a seeded DataFrame of 200,000 rows (int column a, float column b, string column s with four values). Compute a*b with a vectorised expression, df.apply(axis=1), a list comprehension over iterrows and over itertuples, and Series.map; time each with time.perf_counter (label timings machine-specific and report only the order of magnitude and ranking), assert all give the same values, and explain why iterrows builds a Series per row and loses dtypes, why apply(axis=1) is a Python loop in disguise, when vectorising is impossible (use itertuples, numpy.where/select, np.vectorize caveats, or push to SQL). Also compare s.str.upper() with s.map(str.upper) and say when .str methods are not faster than a plain loop. Mention the pandas guide's advice to vectorise first and its 100,000-row rule of thumb for eval(); do not quote its benchmark numbers as yours.
-**Asked at:** pandas user guide pages 'Enhancing performance' and 'Scaling to large datasets' (opened); official documentation, not candidate reports; data scientist and analytics engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Data analyst, data scientist and analytics engineer rounds. Based on the pandas user guide, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** Vectorise first (one operation on whole columns in compiled code); `apply(axis=1)` and `iterrows` run a Python function once per row, so they are orders of magnitude slower on 200,000 rows, and when a formula really cannot be vectorised, use `np.where`/`np.select`, `itertuples` or `zip`, or push the work to SQL.
 
 **Schema and sample data:** a seeded frame `rng = np.random.default_rng(14)` with 200,000 rows: `a` int64 (1 to 99), `b` float64 (0 to 10, 3 decimals), `s` one of four colours. A hand-checkable slice:
@@ -2419,7 +2419,7 @@ SQL a*b equals pandas a*b for all 200000 rows
 - **Ranking, not numbers.** On this machine the order was: numpy arrays and the vectorised expression (under 1 ms), then `zip` loop and `Series.map` (tens of ms), `itertuples` (about 100 ms or more), `apply(axis=1)` (hundreds of ms to about 1 s) and `iterrows` (several seconds). Across three runs while I built this answer the milliseconds moved by up to a factor of 2 (for example `apply` 790 to 1,075 ms, `np.vectorize` 45 to 90 ms), but the groups kept their order (vectorised, then loops over arrays, then `itertuples`, then `apply`, then `iterrows`). The gap between vectorised and `apply` was three orders of magnitude.
 - **`zip` beat `itertuples`.** Iterating plain columns with `zip` was faster than `itertuples` in every run; both beat `apply(axis=1)` and `iterrows` by a wide margin. If a loop is unavoidable, loop over arrays or tuples, never over row Series.
 - **`iterrows` loses dtypes.** Each row is a Series, so a mixed row becomes `object` (int stays a Python int but the Series dtype is object) and a numeric row upcasts: in my run an int column was returned as `float64` in the numeric-only frame. `itertuples` kept `int`, `float`, `str`.
-- **`np.vectorize` is not speed.** For a three-way tiered formula `np.select` took 3.2 ms, a Python loop 31.4 ms and `np.vectorize` 90.1 ms in the printed run (an earlier run had the loop and `vectorize` about equal); I recall the NumPy docs calling `vectorize` a convenience wrapper that is essentially a for loop (from memory); the measurement agrees.
+- **`np.vectorize` is not speed.** For a three-way tiered formula `np.select` took 3.2 ms, a Python loop 31.4 ms and `np.vectorize` 90.1 ms in the printed run (an earlier run had the loop and `vectorize` about equal); the NumPy docs describe `vectorize` as a convenience that is essentially a for loop, and the measurement agrees.
 - **`.str` is not automatically faster.** `.str.upper()` 36.7 ms, `map(str.upper)` 22.3 ms, `apply(lambda)` 27.5 ms on 200,000 short strings (the three were within a factor of 1.7 of each other in every run, and `.str` was never clearly ahead): all of them run Python string code per element in these pandas 3 default string columns. Converting to `category` and renaming the four categories took 0.2 ms, because the work is done on four labels, not 200,000 rows.
 - **`query()` versus a mask.** At 200,000 rows the printed run had a mask at 3.1 ms and `query()` at 6.0 ms (earlier runs: 2.4 and 4.1 ms). The pandas guide says `eval()`/`query()` pays off for large frames (it quotes a rule of thumb around 100,000 rows); at this size I measured no win, so I do not claim one.
 
@@ -2428,7 +2428,7 @@ SQL a*b equals pandas a*b for all 200000 rows
 - **Why `apply(axis=1)` is a loop in disguise:** it iterates rows and calls your function each time; only `apply` on a column with a NumPy ufunc-style function or on groups with a built-in is cheap.
 - **When vectorising is impossible:** row-dependent control flow (use `np.where`/`np.select`, or `map` on a small lookup), stateful or recursive formulas (use `itertuples`/`zip`, or a numeric library), external calls (batch them), or push the logic into SQL/the database.
 - **The pandas guide's advice:** vectorise first, use `eval`/`query` for big frames and consider Cython or Numba only for hot loops (I did not use Numba here; I do not quote the guide's benchmark numbers).
-- **Memory vs time:** `category` and downcasting help memory too (see Wave A's `memory_usage` checks in the sources note; Q13 shows `usecols`).
+- **Memory vs time:** `category` and downcasting help memory too (Q28 measures this with `memory_usage`; Q13 shows `usecols`).
 
 **Follow-ups:**
 - *What would you do for a custom rule per row?* Express it as `np.select` conditions; if impossible, `zip` over columns.
@@ -2442,7 +2442,7 @@ SQL a*b equals pandas a*b for all 200000 rows
 - Assuming `.str` methods or `np.vectorize` are vectorised.
 
 ### Q15 ⭐⭐ 🟡 Join keys, join order and automatic indexes: customers(customer_id INTEGER PRIMARY KEY, name, city) 20,000 rows, orders(order_id, customer_id, order_date, status, amount) 200,000 rows, order_items(item_id, order_id, product_id, qty) 600,000 rows. For the three-table join filtered on customers.city = 'Pune', print the plan with no foreign-key indexes, then with PRAGMA automatic_index = OFF, then with indexes on orders(customer_id) and order_items(order_id), and after ANALYZE. Note which table becomes the outer loop each time, when SQLite builds an automatic index or a BLOOM FILTER, count VM steps, and show how a CROSS JOIN fixes the join order. Explain nested-loop joins with an inner index lookup (SQLite's only join method) versus hash and merge joins in PostgreSQL, MySQL 8 and SQL Server (described, not executed), and why a missing foreign-key index is the usual cause of a join that slows as tables grow. Cross-reference Part 2 Q17 (multiple joins and join order).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; PostgreSQL docs using-explain and indexes-multicolumn and MySQL EXPLAIN output page (opened, used for contrast only); official documentation, not candidate reports; product company and GCC data engineer rounds
+**Asked at:** Data engineer rounds. Based on SQLite documentation, PostgreSQL and MySQL documentation; no candidate reports.
 **Say this first (1 line):** SQLite joins with nested loops: for each row of the outer table it looks up the inner table, so the join is fast only when the inner side has an index on the join column; a missing foreign-key index is the usual reason a join gets slower as tables grow.
 
 **Schema and sample data:** customers 20,000, orders 200,000, order_items 600,000, all seeded (generator in the Code block). Slice:
@@ -2635,7 +2635,7 @@ pandas self-merge count: 973
 - Reading a plan without running `ANALYZE` and trusting the planner's guess.
 
 ### Q16 ⭐⭐ 🔴 Design indexes for a query mix: orders(order_id, customer_id, status, order_date, amount) with 300,000 rows and three workload queries: Q_a: WHERE customer_id = ? ORDER BY order_date DESC LIMIT 20 (a frequent customer page); Q_b: WHERE status = 'placed' AND order_date < ? (an ops backlog report, status 'placed' is about 3% of rows); Q_c: SELECT status, COUNT(*), SUM(amount) FROM orders WHERE order_date >= ? AND order_date < ? GROUP BY status (a daily dashboard). Propose a minimal index set, justify every column and its order, show plans and VM steps before and after, show the cost of the extra indexes on a bulk insert, and say which proposed index you would drop (redundant prefix, partial index alternative for the rare status) and what you would check in production (the plan, the slow-query log, index usage statistics: described for other engines, not executed).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** Design indexes from the workload: for each query put the equality column first, then the range or sort column, add trailing columns only if they make the query covering, drop any index that is a prefix of another, use a partial index for a rare status, and weigh every index against its write cost.
 
 **Schema and sample data:** 300,000 seeded rows; status is 80% delivered, 15% shipped, 3% placed (2.98% measured), 2% cancelled. Slice:
@@ -2829,8 +2829,8 @@ apc.db [('ix_a', 1615), ('ix_c', 2763), ('ix_p', 43)]
 - Keeping prefix-redundant indexes.
 - Measuring only reads and ignoring insert/update cost.
 
-### Q17 ⭐⭐ 🟡 Selectivity, cardinality and ANALYZE: events(event_id, user_id, event_type, country, event_time) with 300,000 seeded rows where user_id has about 20,000 distinct values, country has 5, and event_type has 3 values with one rare. Run ANALYZE and read sqlite_stat1 (the 'N k1 k2' stat string means rows and average rows per distinct key prefix), compute the selectivity of each index by hand and compare to the stat, show a plan that changes after ANALYZE (for example a join order or a skip-scan), and explain PRAGMA optimize, PRAGMA analysis_limit and that statistics are not updated automatically as data changes. Explain the equivalent ideas in PostgreSQL (pg_stats, ANALYZE, histograms), MySQL (ANALYZE TABLE, histograms) and SQL Server (statistics objects), hedged and not executed, and why the ranking 'index on the more selective column' is a heuristic.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; PostgreSQL docs using-explain and indexes-multicolumn and MySQL EXPLAIN output page (opened, used for contrast only); official documentation, not candidate reports; product company and GCC data engineer rounds
+### Q17 ⭐ 🟡 Selectivity, cardinality and ANALYZE: events(event_id, user_id, event_type, country, event_time) with 300,000 seeded rows where user_id has about 20,000 distinct values, country has 5, and event_type has 3 values with one rare. Run ANALYZE and read sqlite_stat1 (the 'N k1 k2' stat string means rows and average rows per distinct key prefix), compute the selectivity of each index by hand and compare to the stat, show a plan that changes after ANALYZE (for example a join order or a skip-scan), and explain PRAGMA optimize, PRAGMA analysis_limit and that statistics are not updated automatically as data changes. Explain the equivalent ideas in PostgreSQL (pg_stats, ANALYZE, histograms), MySQL (ANALYZE TABLE, histograms) and SQL Server (statistics objects), hedged and not executed, and why the ranking 'index on the more selective column' is a heuristic.
+**Asked at:** Data engineer rounds. Based on SQLite documentation, PostgreSQL and MySQL documentation; no candidate reports.
 **Say this first (1 line):** The planner picks plans from statistics, and in SQLite those live in `sqlite_stat1` as strings like `'300000 15'` (total rows, then the average number of rows per distinct key prefix); they are a snapshot made by `ANALYZE`, not updated as data changes, and "index the more selective column" is only a heuristic built on those averages.
 
 **Schema and sample data:** 300,000 events, `user_id` about 20,000 distinct, `country` 5 values, `event_type` 3 values (70% view, 29% click, 1% purchase), `event_time` hourly strings. Indexes `ix_user(user_id)`, `ix_type(event_type)`, `ix_country_time(country, event_time)`. Slice:
@@ -3001,8 +3001,8 @@ stat1 after PRAGMA optimize: [('a', 'ia', '51000 510')]
 - **Before ANALYZE there is no `sqlite_stat1`** (the table does not exist yet; my code prints `None`) and the planner uses built-in defaults.
 - **Skip-scan appears only with statistics.** `event_time = '2024-03-05 10:00'` (second column of `ix_country_time`) was `SCAN events` (900,253 steps) before and `SEARCH ... (ANY(country) AND event_time=?)` (423 steps) after `ANALYZE`: with only 5 countries and 60,000 rows each, probing each country is cheap. A skip-scan on a high-cardinality first column would be hopeless; the planner decides from the stat.
 - **Statistics are not updated.** After inserting 100,000 rows for one new user, `ix_user` still said `300000 15`, though the true count for that user was 100,000.
-- **`PRAGMA optimize`.** In the events database (300,000 to 400,000 rows) it did nothing (empty result, stat unchanged). In a second small database where a table grew from 1,000 to 51,000 rows after `ANALYZE`, `PRAGMA optimize(0x03)` listed `ANALYZE "main"."a"` and `PRAGMA optimize` ran it (`'1000 10'` became `'51000 510'`). So it re-analyses only when it judges the size change large; I did not determine the exact threshold, and the documentation says its behaviour changed in later releases (I did not verify 3.46).
-- **`PRAGMA analysis_limit = 400`** makes `ANALYZE` examine only about 400 index entries per index and gives approximate values: the stat strings became `'426466 401 8'`, `'361380 401'` and `'398400 15'`, with row counts that are estimates (the true table then had 400,000 rows). The averages for `ix_user` (15) and the composite's last column (8) stayed close, but the second numbers (401 for `country` and for `event_type`, against 60,000 and 100,000 without the limit) are far off; I did not investigate why, so treat limited stats as coarse. Use it on big tables to bound the cost of `ANALYZE`, and treat the numbers as approximate.
+- **`PRAGMA optimize`.** In the events database (300,000 to 400,000 rows) it did nothing (empty result, stat unchanged). In a second small database where a table grew from 1,000 to 51,000 rows after `ANALYZE`, `PRAGMA optimize(0x03)` listed `ANALYZE "main"."a"` and `PRAGMA optimize` ran it (`'1000 10'` became `'51000 510'`). So it re-analyses only when it judges the size change large; I did not determine the exact threshold, and behaviour changed in SQLite 3.46.0, where `PRAGMA optimize` also applies its own temporary analysis limit (not run here; check the docs for your version).
+- **`PRAGMA analysis_limit = 400`** makes `ANALYZE` examine only about 400 index entries per index and gives approximate values: the stat strings became `'426466 401 8'`, `'361380 401'` and `'398400 15'`, with row counts that are estimates (the true table then had 400,000 rows). The averages for `ix_user` (15) and the composite's last column (8) stayed close, but the second numbers (401 for `country` and for `event_type`, against 60,000 and 100,000 without the limit) are far off, most likely because the sample stops after about 400 entries that all hold the same value in a low-cardinality column (my inference), so treat limited stats as coarse. Use it on big tables to bound the cost of `ANALYZE`, and treat the numbers as approximate.
 - **Fixed plans.** Stat strings can be written by hand in `sqlite_stat1` (documented); I did not run that.
 - **Rare value, equal estimate:** the plan for `purchase` and `view` was the same `SEARCH ... ix_type (event_type=?)`, which is right for the rare value and a poor choice for the common one (1.89M steps vs a scan).
 
@@ -3010,7 +3010,7 @@ stat1 after PRAGMA optimize: [('a', 'ia', '51000 510')]
 - **Reading `'N k1 k2'`:** N rows in the index; k1 rows per distinct value of the first column; k2 rows per distinct pair, and so on. A low last number means the index is close to unique.
 - **Selectivity:** the fraction of rows a predicate keeps; low-cardinality columns (country) are poor index keys by themselves, high-cardinality ones (user_id) good. But the average per key is not the count for a particular key: skew breaks it (Q18).
 - **Why the ranking is a heuristic:** it ignores correlation between columns (a rare event type may be concentrated in one country), skew, the data layout, caching, and whether the index is covering.
-- **Other engines (hedged, not executed):** PostgreSQL keeps per-column statistics in `pg_stats` (most common values, histograms, distinct estimates) refreshed by `ANALYZE` and autovacuum; MySQL has `ANALYZE TABLE` and, from 8.0, histograms that you create explicitly; SQL Server keeps statistics objects (histograms) per index and column, and updates them automatically after enough changes. So those engines can see skew that the SQLite average hides; SQLite can too with the optional stat4 build option, which this build may not include (not checked).
+- **Other engines (hedged, not executed):** PostgreSQL keeps per-column statistics in `pg_stats` (most common values, histograms, distinct estimates) refreshed by `ANALYZE` and autovacuum; MySQL has `ANALYZE TABLE` and, from 8.0, histograms that you create explicitly; SQL Server keeps statistics objects (histograms) per index and column, and updates them automatically after enough changes. So those engines can see skew that the SQLite average hides; SQLite can too with the optional `stat4` build option, which this build lacks (`ENABLE_STAT4` is not in `PRAGMA compile_options`).
 - **Operational advice:** run `ANALYZE` after bulk loads and large deletes; use `PRAGMA optimize` before closing short-lived connections (SQLite docs advice, from memory).
 
 **Follow-ups:**
@@ -3025,7 +3025,7 @@ stat1 after PRAGMA optimize: [('a', 'ia', '51000 510')]
 - Comparing plans without running `ANALYZE` first, or reading them on an old connection.
 
 ### Q18 ⭐⭐ 🔴 Skew, stale statistics and cardinality-estimation errors: orders(order_id, customer_id, status, amount) with 200,000 rows where status is 'delivered' for 98% and 'cancelled' for 0.5% (seeded), with an index on status. Show that SQLite estimates the same number of rows for every status value from sqlite_stat1 averages (read the stat), print the plan for status = 'cancelled' and status = 'delivered' and compare real row counts and VM steps for the index path versus NOT INDEXED, then show what happens after a bulk update changes the distribution and before ANALYZE is re-run. Explain INDEXED BY and NOT INDEXED as hints (and that INDEXED BY errors if the index cannot be used, check by running), the unary + trick, and the concept of cardinality-estimation errors producing a bad join order. Describe PostgreSQL EXPLAIN ANALYZE estimated versus actual rows and plan hints in other engines as not executed.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; PostgreSQL docs using-explain and indexes-multicolumn and MySQL EXPLAIN output page (opened, used for contrast only); official documentation, not candidate reports; product company and GCC data engineer rounds
+**Asked at:** Data engineer rounds. Based on SQLite documentation, PostgreSQL and MySQL documentation; no candidate reports.
 **Say this first (1 line):** SQLite's `sqlite_stat1` stores one average per index ("200000 50000": rows, then rows per distinct status), so every status value gets the same estimate whether it matches 0.5% or 98% of the table; the index is great for the rare value and pointless for the common one, and `INDEXED BY`, `NOT INDEXED` and unary `+` are blunt overrides.
 
 **Schema and sample data:** 200,000 orders; status is 98% delivered, 1% placed, 0.5% returned, 0.5% cancelled (measured: 97.98, 1.0, 0.53, 0.5 %), plus `customers` (20,000) for the join-order part. Slice:
@@ -3147,7 +3147,7 @@ c = sqlite3.connect(path); c.execute("ANALYZE"); c.commit(); c.close()
 print("after ANALYZE (still 4 distinct values, so the average is unchanged):", stat()["ix_status"])
 c = sqlite3.connect(path)
 c.execute("UPDATE orders SET status = 'S' || (order_id % 40) WHERE status = 'delivered'"); c.commit()
-print("after splitting 'delivered' into 40 labels, stat1 not refreshed:", stat()["ix_status"])
+print("after splitting 'delivered' by order_id % 40, stat1 not refreshed:", stat()["ix_status"])
 c.execute("ANALYZE"); c.commit(); c.close()
 print("after ANALYZE:", stat()["ix_status"], "| distinct statuses:", sqlite3.connect(path).execute("SELECT COUNT(DISTINCT status) FROM orders").fetchone()[0])
 ```
@@ -3178,7 +3178,7 @@ true counts now: {'cancelled': 99002, 'delivered': 97941, 'placed': 1990, 'retur
   status = 'cancelled' (stale stats)           steps   891,097 rows   99,002 | SEARCH orders USING INDEX ix_status (status=?)
   status = 'cancelled' NOT INDEXED             steps 1,194,090 rows   99,002 | SCAN orders
 after ANALYZE (still 4 distinct values, so the average is unchanged): 200000 50000
-after splitting 'delivered' into 40 labels, stat1 not refreshed: 200000 50000
+after splitting 'delivered' by order_id % 40, stat1 not refreshed: 200000 50000
 after ANALYZE: 200000 8696 | distinct statuses: 23
 ```
 
@@ -3187,10 +3187,10 @@ after ANALYZE: 200000 8696 | distinct statuses: 23
 - **Bulk update, same statistics.** After setting `delivered` to `cancelled` for every even `order_id`, `cancelled` held 99,002 rows (about half the table) and the stat still said `200000 50000`, as it should: four distinct values is still four, so even a fresh `ANALYZE` printed the same string. The plan for `cancelled` stayed `SEARCH ... USING INDEX ix_status`, which cost 891,097 steps against 1,194,090 for a scan; at half the table the index was still slightly cheaper in steps but likely more expensive in real life for the reasons above (not measured). Freshness did not matter here; skew did.
 - **When statistics do go stale.** After splitting `delivered` into many labels (23 distinct statuses afterwards), the old stat still said `200000 50000` and re-running `ANALYZE` produced `200000 8696`. That is the stale-statistics case: distinct count changes are visible, distribution changes are not.
 - **Join order.** For `o.status = 'cancelled' AND c.city = 'Pune'` the planner chose customers first (`SEARCH c USING COVERING INDEX ix_city`, then `SEARCH o USING INDEX ix_cust`): 105,434 steps. Forcing orders first with `CROSS JOIN` gave `SEARCH o USING INDEX ix_status (status=?)` then a bloom filter and a primary-key probe of customers: 71,254 steps, about a third fewer. The planner's choice was not catastrophic here; it would be if the estimate was off by a larger factor. Same 82 result rows as the pandas merge.
-- **Row estimates across engines (not executed here).** PostgreSQL stores most-common values and histograms, so `EXPLAIN ANALYZE` shows estimated versus actual rows per plan node and a big gap flags the problem; it has no plan hints in core (extensions exist); MySQL has optimizer hints and index hints; SQL Server has `OPTION` hints and plan guides; Oracle has hints. I have not run any of these.
+- **Row estimates across engines (not executed here).** PostgreSQL stores most-common values and histograms, so `EXPLAIN ANALYZE` shows estimated versus actual rows per plan node and a big gap flags the problem; it has traditionally had no query hints (the `pg_hint_plan` extension adds them, and PostgreSQL 19 adds the contrib module `pg_plan_advice` for steering plans); MySQL has optimizer hints and index hints; SQL Server has `OPTION` hints and plan guides; Oracle has hints. I have not run any of these.
 
 **Then explain:**
-- **Why one number per index:** `ANALYZE` stores the average; a histogram (the optional `stat4` build option) would let SQLite see the skew; I did not check whether this build has it.
+- **Why one number per index:** `ANALYZE` stores the average; a histogram (the optional `stat4` build option) would let SQLite see the skew; this build lacks it (`ENABLE_STAT4` is not in `PRAGMA compile_options`).
 - **What a bad estimate does:** a wrong row estimate propagates into join order, join method and index choice; the costs multiply down the plan, which is how a small estimate error becomes a 100-times-slower query.
 - **Overrides in order of preference:** fix the query shape, refresh statistics, add a better index or a partial index (`WHERE status = 'cancelled'`, Q10); `INDEXED BY` / `NOT INDEXED` / unary `+` last, because they freeze today's data distribution into the SQL text.
 - **In an interview:** say "estimate versus actual rows is the first thing I compare" (PostgreSQL `EXPLAIN ANALYZE`, described), and that row-count estimates of the first mistaken node are the root cause, not the slowest node.
@@ -3206,8 +3206,8 @@ after ANALYZE: 200000 8696 | distinct statuses: 23
 - Re-running `ANALYZE` and expecting it to fix skew when the stat stores only averages.
 - Blaming the slowest operator instead of the first wrong estimate.
 
-### Q19 ⭐⭐ 🟡 Fan-out joins and pre-aggregation: customers(customer_id, name) 20,000 rows, orders(order_id, customer_id, order_total) 100,000 rows and order_items(item_id, order_id, qty, price) 400,000 rows. A report wants per-customer order count, revenue from orders and item quantity. Show the naive three-table join with SUM(order_total) over-counting (assert the wrong total), the plan and VM steps, the fix by pre-aggregating each child table in a derived table or CTE before joining, assert both fixed forms agree with a pandas groupby, and compare VM steps. Explain that fan-out is both a correctness and a cost problem (row count multiplication), why aggregating before joining shrinks the join input, and how to check the grain of each side. Cross-reference Part 2 Q12 (fan-out inflates SUM), Q13 (the chasm trap) and Q18 (join to an aggregated derived table).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+### Q19 ⭐⭐⭐ 🟡 Fan-out joins and pre-aggregation: customers(customer_id, name) 20,000 rows, orders(order_id, customer_id, order_total) 100,000 rows and order_items(item_id, order_id, qty, price) 400,000 rows. A report wants per-customer order count, revenue from orders and item quantity. Show the naive three-table join with SUM(order_total) over-counting (assert the wrong total), the plan and VM steps, the fix by pre-aggregating each child table in a derived table or CTE before joining, assert both fixed forms agree with a pandas groupby, and compare VM steps. Explain that fan-out is both a correctness and a cost problem (row count multiplication), why aggregating before joining shrinks the join input, and how to check the grain of each side. Cross-reference Part 2 Q12 (fan-out inflates SUM), Q13 (the chasm trap) and Q18 (join to an aggregated derived table).
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** A three-table join multiplies each order row by its item rows, so any order-level column (SUM(order_total)) is counted once per item; aggregate each child to the grain of the key you join on (one row per customer) before joining, and the totals are right and the join input is smaller.
 
 **Schema and sample data:**
@@ -3471,7 +3471,7 @@ no FK indexes, CTE             VM steps  11716107
 - Joining two sibling child tables to one parent and aggregating after the join.
 
 ### Q20 ⭐⭐ 🔴 Rewrite a slow correlated subquery: employees(emp_id, dept_id, salary, hire_date) with 50,000 rows. Return employees earning more than their department average using (a) a correlated scalar subquery in WHERE, (b) a join to a pre-aggregated department-average derived table, and (c) AVG() OVER (PARTITION BY dept_id). Print each plan with and without an index on (dept_id, salary), count VM steps (the correlated form re-runs once per outer row), assert identical results, and show that SQLite does not build an automatic index for the correlated inner scan in this shape (print what it prints). Say when the engine decorrelates automatically (hedged for PostgreSQL, SQL Server, MySQL, not executed) and why you should not rely on it. Cross-reference Part 3 Q39 (correlated subquery performance).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** The correlated scalar subquery re-runs the department average once per outer row (about n*n work with no index, n times an index range with one), while a derived table or a window computes each department once; SQLite does not decorrelate for you and builds no automatic index for that inner scan, so rewrite it.
 
 **Schema and sample data:**
@@ -3671,12 +3671,12 @@ asserts passed: every form run returned the pandas rows (compared sorted by emp_
 
 **Common mistakes:**
 - Assuming the optimiser will decorrelate the subquery.
-- Reading a plan from a stale statement cache: this run varies the EXPLAIN text so SQLite cannot return an old plan (see the sources note).
+- Reading a plan from a stale statement cache: this run varies the EXPLAIN text so SQLite cannot return an old plan (see Q34).
 - Comparing with >= and then wondering why ties appear.
 - Running the quadratic form at full size 'just to see'; measure it on small sizes and extrapolate, labelled as an estimate.
 
 ### Q21 ⭐⭐ 🟡 OR, UNION ALL, IN, != and NOT IN as access paths: orders(order_id, customer_id, status, order_date, amount) with 200,000 rows and indexes on customer_id, order_date and status. Print the plan and VM steps for customer_id = 5 OR customer_id = 7 (rewritten to IN), customer_id = 5 OR order_date = '2024-05-05' (MULTI-INDEX OR), customer_id = 5 OR amount > 400 (one unindexed term forces a scan), the UNION ALL rewrite with a guard against double counting versus plain UNION (dedupe cost, USE TEMP B-TREE), status != 'delivered' where 98% match, status NOT IN ('a','b') and status IN (list of the other values). Explain why OR across columns is only fast when every branch is indexable, why UNION removes duplicates at a cost, why inequality predicates rarely use indexes well and that UNION ALL needs mutually exclusive branches (or a NOT condition) for correctness. Hedge index-merge in MySQL and bitmap-OR in PostgreSQL as not executed.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** OR is fast only when every branch has an index (SQLite turns same-column ORs into IN and different indexed columns into a MULTI-INDEX OR), one unindexed term forces a scan, UNION ALL needs mutually exclusive branches to stay correct, UNION pays a temp B-tree to deduplicate, and != / NOT IN on a column that matches 98% of rows is a scan whichever way you write it.
 
 **Schema and sample data:**
@@ -3859,13 +3859,13 @@ asserts passed: every query returned the pandas filter's order_ids (compared sor
 **Edge cases:**
 - The double-count demonstration needed one forced row: with random data the two branches rarely overlap, so an unguarded UNION ALL can look right in a test and be wrong in production.
 - NOT IN with a NULL in the list returns no rows (three-valued logic, see Part 3 Q3); the list here has none. `!=` and NOT IN exclude rows where status is NULL; there are none in this data.
-- The status mix is seeded 98/1/1 percent (195,960 delivered, 1,976 cancelled, 2,064 returned in the run), so 'rare values' are 2% in total, not 0.5%.
+- The status mix is seeded 98/1/1 percent (195,960 delivered, 1,976 cancelled, 2,064 returned in the run), so the two rare statuses are about 2% of rows in total.
 
 **Then explain:**
 - Plans and VM steps (200,000 rows, indexes on customer_id, order_date, status): `customer_id = 5 OR customer_id = 7` became one `SEARCH ... USING COVERING INDEX ix_cust (customer_id=?)`, 25 rows, 133 steps (SQLite rewrote the OR into IN). Two different indexed columns gave `MULTI-INDEX OR / INDEX 1 / INDEX 2`, 613 rows, 5,541 steps. With the unindexed `amount > 400` as one OR term the plan was `SCAN orders`, 40,185 rows, 1,080,349 steps: one unindexed branch ruins the whole OR.
 - UNION ALL (guarded) took 4,265 steps and UNION 4,926; the UNION plan says `UNION USING TEMP B-TREE`, the cost of removing duplicates. Both branches used an index. UNION ALL is only correct when the branches cannot return the same row, or when you add the NOT condition shown.
 - Inequality: `status != 'delivered'` matched 4,040 rows (2%) but the plan was `SCAN orders USING COVERING INDEX ix_status`, 608,089 steps, essentially identical to `NOT INDEXED` (608,088). SQLite did not seek an index for !=. `status IN ('cancelled','returned')` used `SEARCH ... (status=?)` and took 16,188 steps, about 38 times fewer, but it needs the complete list of other values and silently misses new statuses. `NOT IN ('cancelled','returned')` returns 98% of the table (195,960 rows, 1,785,914 steps), where no index can help: reading most of the table is what it costs.
-- Why OR across columns is only fast when every branch is indexable: each branch needs its own index lookup, merged by rowid; one unindexed term needs a scan to evaluate, which makes the index lookups pointless. SQLite documents the MULTI-INDEX OR strategy; it does not intersect indexes for AND (see the sources note).
+- Why OR across columns is only fast when every branch is indexable: each branch needs its own index lookup, merged by rowid; one unindexed term needs a scan to evaluate, which makes the index lookups pointless. SQLite documents the MULTI-INDEX OR strategy; it does not intersect indexes for AND.
 - Other engines, not executed: MySQL has an index_merge optimisation (union, intersection) and PostgreSQL combines indexes with bitmap OR / bitmap AND scans; both are hedged here because I only ran SQLite. Whether either is chosen depends on statistics.
 - Rewriting with UNION ALL is a manual way to get what MULTI-INDEX OR does automatically: use it only when you have shown that the original OR is slow and the branches are exclusive.
 
@@ -3880,8 +3880,8 @@ asserts passed: every query returned the pandas filter's order_ids (compared sor
 - Expecting an index to help `!=` or `NOT IN` on a column where most rows match.
 - Wrapping an indexed column in a function inside the OR and then blaming OR.
 
-### Q22 ⭐⭐ 🟡 Partial, expression and unique indexes: orders(order_id, customer_id, status, order_date, amount, email TEXT) with 200,000 rows where status = 'placed' is about 3% of rows and email is mixed case. Create (1) a partial index ON orders(order_date) WHERE status = 'placed', (2) an expression index on lower(email) and (3) a UNIQUE index on email with some NULLs. Print which queries use each (the query's WHERE must imply the index's WHERE; show that status IN ('placed'), status != 'delivered' and a bound parameter status = ? behave as they actually do on 3.45.1, by running), compare index size from page counts against a full index, show lower(email) = ? using the expression index only when the expression matches exactly, and show that UNIQUE allows several NULLs. Explain the benefits (smaller index, cheaper writes for the rest of the table) and hedge PostgreSQL partial and expression index details and SQL Server filtered indexes as not executed.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+### Q22 ⭐ 🟡 Partial, expression and unique indexes: orders(order_id, customer_id, status, order_date, amount, email TEXT) with 200,000 rows where status = 'placed' is about 3% of rows and email is mixed case. Create (1) a partial index ON orders(order_date) WHERE status = 'placed', (2) an expression index on lower(email) and (3) a UNIQUE index on email with some NULLs. Print which queries use each (the query's WHERE must imply the index's WHERE; show that status IN ('placed'), status != 'delivered' and a bound parameter status = ? behave as they actually do on 3.45.1, by running), compare index size from page counts against a full index, show lower(email) = ? using the expression index only when the expression matches exactly, and show that UNIQUE allows several NULLs. Explain the benefits (smaller index, cheaper writes for the rest of the table) and hedge PostgreSQL partial and expression index details and SQL Server filtered indexes as not executed.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** A partial index is used only when the query's WHERE clearly implies the index's WHERE (in SQLite 3.45.1 `status = 'placed'` and a bound `status = ?` qualify, `IN ('placed')` and `!=` did not), an expression index is used only when the query contains the exact same expression, and a UNIQUE index treats NULLs as distinct so it allows several.
 
 **Schema and sample data:**
@@ -4095,7 +4095,7 @@ insert 100,000 'delivered' rows, no index     : progress callbacks 1400003, inde
 - Size (dbstat, 4,096-byte pages): partial ix_placed 29 pages (118,784 bytes) against full ix_full 926 pages (3,792,896 bytes), about 3% of the size; ix_lower_email and ux_email 1,438 pages each; the table 2,740 pages.
 - Write cost: a partial index is only maintained for rows that satisfy its WHERE, so inserts and updates of the other 97% do not touch it. In a 100,000-row insert of non-'placed' rows the partial index ended with 1 page against 516 for the full index, and wall time was 363 ms against 432 ms (no index: 245 ms; machine-specific single runs). The VM-step proxy did NOT show a difference (2,000,003 callbacks for both), because the progress handler counts jump-style opcodes and the cheap skip is not visible there; do not use steps for this comparison.
 - Benefits: smaller index, cheaper writes for rows outside the predicate, and a UNIQUE rule that can be limited to a subset (e.g. one active row per customer, not run here).
-- Other engines, not executed: PostgreSQL partial and expression indexes have the same idea (the planner must be able to prove the query predicate implies the index predicate, and parameterised queries and generic plans can change that; check with EXPLAIN there). SQL Server filtered indexes are similar but are reported to be restricted for parameterised queries unless the plan is recompiled, and SQL Server and PostgreSQL treat NULLs in unique indexes differently (SQL Server allows one NULL in a unique index; PostgreSQL allows many, and newer versions have NULLS NOT DISTINCT). All of this is from memory and was not run.
+- Other engines, not executed: PostgreSQL partial and expression indexes have the same idea (the planner must be able to prove the query predicate implies the index predicate, and parameterised queries and generic plans can change that; check with EXPLAIN there). SQL Server filtered indexes are similar but are reported to be restricted for parameterised queries unless the plan is recompiled, and SQL Server and PostgreSQL treat NULLs in unique indexes differently (SQL Server allows one NULL in a unique index; PostgreSQL allows many by default, and version 15 and later can declare `NULLS NOT DISTINCT`). None of this was run.
 
 **Follow-ups:**
 - What is the risk of an expression index? (Every query and every ORM must write the same expression; a different function or collation silently scans.)
@@ -4109,7 +4109,7 @@ insert 100,000 'delivered' rows, no index     : progress callbacks 1400003, inde
 - Counting a partial index as free: the table still pays for all other indexes.
 
 ### Q23 ⭐⭐ 🟡 Write cost: batching inserts and transactions. Insert 100,000 seeded rows into events(event_id, user_id, event_type, event_time) in a file-backed SQLite database in four ways: one INSERT and commit per row (use 2,000 rows only), a single transaction with execute in a loop, executemany inside one transaction, and executemany after creating indexes versus creating the indexes afterwards. Report VM steps (deterministic) and wall-clock timings labelled machine-specific, show PRAGMA journal_mode and synchronous, explain why per-row commits are slow (each commit syncs to disk), why bulk loads add indexes after loading, parameter binding (prepared statements) versus string formatting, and mention multi-row INSERT, COPY (PostgreSQL), LOAD DATA (MySQL) and bulk-load paths in warehouses as not executed.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** Each commit forces a sync to disk, so one commit per row costs milliseconds per row, while one transaction (with executemany and bound parameters) costs microseconds per row; load first, create indexes afterwards, and never build SQL with string formatting.
 
 **Schema and sample data:**
@@ -4286,12 +4286,12 @@ asserts passed: every load produced the same row count and SUM(user_id) as the p
 
 **Common mistakes:**
 - Calling commit inside the loop 'to be safe'.
-- Leaving autocommit on with the Python default and wondering why it is slow (each INSERT outside a transaction commits).
+- Running in autocommit mode (`isolation_level=None`, or `autocommit=True`) with no explicit `BEGIN`, so every INSERT commits on its own. Python's default mode instead opens a transaction before an INSERT and keeps it until `commit()`.
 - Building SQL with f-strings.
 - Quoting wall-clock timings as if they were deterministic.
 
 ### Q24 ⭐⭐ 🟡 The N+1 query pattern from application code: customers(customer_id, name) 100 seeded rows and orders(order_id, customer_id, amount) 1,000 rows. Write the loop that fetches the customer list and then runs one query per customer, count the statements with Connection.set_trace_callback (101), then replace it with one JOIN/GROUP BY query (1 statement) and with one IN (?, ?, ...) batched query, assert the same data, and print the plan of the per-customer lookup. Explain why N+1 is a round-trip problem that grows with network latency (the SQLite example is in-process so its time is misleading: say so), the ORM lazy-loading origin and eager-loading fixes (described, no ORM executed), batching limits on IN lists (SQLite's variable limit, check compile options), and the pandas equivalent of looping over rows with read_sql per row versus one read_sql plus merge.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** N+1 is one query for the list plus one query per row, 101 statements here against 1 (JOIN + GROUP BY) or 2 (a batched IN); in-process SQLite hides the cost, but against a networked database every extra statement is a round trip, so latency multiplies by N.
 
 **Schema and sample data:**
@@ -4476,8 +4476,8 @@ asserts passed: both pandas versions equal (sorted by customer_id)
 - Putting 100,000 ids into one IN list without checking the engine's limit.
 - Looping over DataFrame rows and calling the database inside the loop.
 
-### Q25 ⭐⭐ 🟡 CTE materialisation and subquery flattening: orders(order_id, customer_id, order_date, amount) with 200,000 rows and an index on customer_id. Print the plan for a CTE referenced twice (MATERIALIZE or CO-ROUTINE), for the same CTE written AS MATERIALIZED and AS NOT MATERIALIZED, for a filter applied outside a GROUP BY subquery (WHERE customer_id = 5 on top of the aggregate) and for the equivalent subquery inlined, and count VM steps. State what SQLite does with a CTE used once (flattened like a subquery) versus several times, the predicate push-down limits (a LIMIT or DISTINCT inside blocks it), and that PostgreSQL 12+ inlines single-use CTEs and MATERIALIZED/NOT MATERIALIZED exist there too (hedged, not executed), while older PostgreSQL treated a CTE as an optimisation fence. Cross-reference Part 3 Q32 (reusing one CTE twice).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+### Q25 ⭐⭐ 🟡 CTE materialisation and subquery flattening: orders(order_id, customer_id, order_date, amount) with 200,000 rows and an index on customer_id. Print the plan for a CTE referenced twice (MATERIALIZE or CO-ROUTINE), for the same CTE written AS MATERIALIZED and AS NOT MATERIALIZED, for a filter applied outside a GROUP BY subquery (WHERE customer_id = 5 on top of the aggregate) and for the equivalent subquery inlined, and count VM steps. State what SQLite does with a CTE used once (flattened like a subquery) versus several times, what limits predicate push-down (test a LIMIT, a DISTINCT, a window and an aggregate inside), and that PostgreSQL 12+ inlines single-use CTEs and MATERIALIZED/NOT MATERIALIZED exist there too (hedged, not executed), while older PostgreSQL treated a CTE as an optimisation fence. Cross-reference Part 3 Q32 (reusing one CTE twice).
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** In SQLite 3.45.1 a CTE (or subquery) used once is run as a co-routine and a filter on its grouping column is pushed down into it, a CTE used twice is materialised once by default (AS NOT MATERIALIZED re-runs it for each reference, which here doubled the steps), and a LIMIT or an aggregate condition inside blocks the push-down.
 
 **Schema and sample data:**
@@ -4669,7 +4669,7 @@ asserts passed: every CTE or subquery form matched the pandas result (compared s
 **Then explain:**
 - CTE referenced twice (200,000 rows, index on customer_id): the default plan was `MATERIALIZE t / SCAN orders USING INDEX ix_cust / SCAN t / SCALAR SUBQUERY 2 / SCAN t`, 2,385,659 steps, identical to AS MATERIALIZED. AS NOT MATERIALIZED showed `CO-ROUTINE t` twice and took 4,465,655 steps, because the whole GROUP BY ran twice. So for several uses SQLite materialises by default.
 - A filter outside a GROUP BY subquery on the grouping column (`WHERE customer_id = 5`) was pushed into the subquery: plan `CO-ROUTINE (subquery-1) / SEARCH orders USING INDEX ix_cust (customer_id=?)`, 138 steps, against 125 for the hand-inlined form. The CTE used once with the same filter gave the identical plan and 138 steps: used once, a CTE behaves like a subquery. Adding AS MATERIALIZED to that single-use CTE disabled the push-down: `MATERIALIZE t / SCAN orders`, 2,180,011 steps (computing all 19,999 groups to keep one), close to the unfiltered aggregate (2,080,004 steps).
-- Push-down limits observed (outer filter `customer_id = 5`): a LIMIT inside the subquery blocked it (`SCAN orders`, 1,800,040 steps, against 63 without the LIMIT, because the filter after a LIMIT is a different question). A filter on an aggregate result (`s > 2000`) cannot be pushed below the GROUP BY (2,178,912 steps, 13,890 rows). In this version a DISTINCT inside did NOT block a filter on one of the distinct columns (161 steps), and a window with the filter on its PARTITION BY column was pushed down too (349 steps); I did not test a filter on the rank value alone. The premise 'DISTINCT blocks push-down' is therefore only partly true: I tested the case where the filtered column is part of the DISTINCT list, and it did push.
+- Push-down limits observed (outer filter `customer_id = 5`): a LIMIT inside the subquery blocked it (`SCAN orders`, 1,800,040 steps, against 63 without the LIMIT, because the filter after a LIMIT is a different question). A filter on an aggregate result (`s > 2000`) cannot be pushed below the GROUP BY (2,178,912 steps, 13,890 rows). In this version a DISTINCT inside did NOT block a filter on one of the distinct columns (161 steps), and a window with the filter on its PARTITION BY column was pushed down too (349 steps); I did not test a filter on the rank value alone. So do not say 'DISTINCT blocks push-down' without testing: with the filtered column in the DISTINCT list, it did push.
 - PostgreSQL, not executed here: from version 12 a single-use CTE that has no side effects is inlined and treated like a subquery, and MATERIALIZED and NOT MATERIALIZED exist there too; before 12, a CTE was an optimisation fence (always materialised). MySQL and SQL Server behaviour is not discussed here because it was not checked.
 - Cross-reference Part 3 Q32 (reusing one CTE twice).
 
@@ -4684,7 +4684,7 @@ asserts passed: every CTE or subquery form matched the pandas result (compared s
 - Reading a plan once and generalising: the plan changes with the SQLite version and the data.
 
 ### Q26 ⭐⭐ 🔴 Window-function sort cost and top-N per group plans: sales(sale_id, region, product_id, sale_date, amount) with 300,000 rows, 50 regions. Print plans and VM steps for the top 3 sales per region using (a) ROW_NUMBER() OVER (PARTITION BY region ORDER BY amount DESC) filtered in an outer query, with no index, with an index on (region, amount DESC), (b) a correlated COUNT subquery, and (c) a correlated IN subquery with ORDER BY ... LIMIT 3 (check by running what each accepts and prints). Explain that a window needs rows ordered by the partition and order keys so the cost is a sort unless an index supplies the order, why one extra ORDER BY on a different key means a second sort, and why filtering the rank after the window cannot be pushed before it. Cross-reference Part 4 Q40 (window function performance concept) and Part 4 Q39 (top N and pagination).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** A window function needs rows ordered by partition then order key, so unless an index supplies that order the plan sorts the whole table; an outer filter on the rank cannot run before the window, so the window still reads all 300,000 rows, and the correlated COUNT form grows quadratically.
 
 **Schema and sample data:**
@@ -4950,7 +4950,7 @@ asserts passed: all forms equal the pandas sort + groupby.head(3) (compared in o
 - Comparing plans for a statement text the connection has already planned (this run varies the text).
 
 ### Q27 ⭐⭐ 🟡 Push SQL work down before loading into pandas: a SQLite orders table with 500,000 seeded rows (order_id, customer_id, order_date, status, amount) and the task 'monthly revenue for delivered orders in 2024'. Compare (a) pd.read_sql of the whole table then pandas filter and groupby, (b) read_sql with WHERE and GROUP BY in SQL, (c) read_sql with chunksize (stream and aggregate per chunk), and (d) read_sql with only the columns needed. Assert the three results equal, report rows transferred, df.memory_usage(deep=True) and timings labelled machine-specific, and explain when to push down (filters, aggregations, joins on indexed keys, sampling) and when pandas is better (iterative exploration, logic hard to express in SQL), and why chunked aggregation only works for decomposable aggregates (sum and count, not median).
-**Asked at:** pandas user guide pages 'Enhancing performance' and 'Scaling to large datasets' (opened); official documentation, not candidate reports; data scientist and analytics engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Data analyst, data scientist and analytics engineer rounds. Based on the pandas user guide, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** Filter, aggregate and join in the database before the rows reach pandas: pulling 500,000 rows to compute 12 monthly totals moved 500,000 rows and 70 MB while the GROUP BY query moved 12 rows, and chunked reading saves memory, not time; chunked aggregation only works for decomposable aggregates such as sum and count.
 
 **Schema and sample data:**
@@ -5115,7 +5115,6 @@ mean from decomposed (sum, count): 2507.8495; direct mean: 2507.8495
 - Honest observations: selecting columns alone (d) saved only 8 MB because the two dropped columns are integers, while the string columns order_date and status dominate the memory (pandas 3 uses the `str` dtype). The biggest saving is moving the filter (e) and the aggregation (b) to the database. No index was created here, so (b) still scanned the table in SQLite; an index on (status, order_date) would help but was not measured.
 - Push down: filters, aggregations, joins on indexed keys, sampling and `LIMIT`; it reduces transferred rows and memory and uses the engine's indexes. Pandas is better for iterative exploration (re-slicing the same data many times after one load), logic that is awkward in SQL (complex reshaping, custom Python functions) and when the data is already small.
 - Chunked aggregation works for decomposable aggregates (sum, count, min, max, and mean via sum and count): partial results combine exactly. The run shows mean from decomposed (sum, count) equal to the direct mean (2507.8495). A median does not decompose: the mean of 50,000-row chunk medians equalled the true median here only by chance (every chunk is a random sample of the same distribution); the counterexample with chunks [1,2,9] and [3,4,5,6,7] gives a true median of 4.5 and a mean of chunk medians of 3.5.
-- Source note: the pandas guides named in the Asked-at line were opened for ideas only; no numbers from them are used.
 
 **Follow-ups:**
 - Would you use chunksize with a GROUP BY already in SQL? (Not needed: the result is small.)
@@ -5129,7 +5128,7 @@ mean from decomposed (sum, count): 2507.8495; direct mean: 2507.8495
 - Forgetting that SELECT * of text columns costs far more memory than the integer columns.
 
 ### Q28 ⭐⭐ 🟡 pandas memory and loading: a seeded 500,000-row DataFrame with ids, a string column with 20 distinct values (city), a status column with 4 values, an int column with values 0 to 100, a float column and a timestamp column. Show df.memory_usage(deep=True) per column (object or default str versus category), downcast with pd.to_numeric(downcast=...) and astype('category'), the size before and after, the risk of downcasting (overflow wrap in numpy casts, loss of precision in float32), and read_csv with usecols, dtype, parse_dates and chunksize on a CSV written in the run, aggregating per chunk. Explain why categoricals shrink low-cardinality text, when they do not (high cardinality), and how groupby behaves on categoricals (observed and sort arguments; check by running the pandas 3.0.5 default). Quote the pandas 'Scaling to large datasets' guide only for the ideas, not its numbers.
-**Asked at:** pandas user guide pages 'Enhancing performance' and 'Scaling to large datasets' (opened); official documentation, not candidate reports; data scientist and analytics engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Data analyst, data scientist and analytics engineer rounds. Based on the pandas user guide, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** Load fewer columns, give low-cardinality text a `category` dtype and numbers the smallest safe integer or float type, and read big files in chunks of decomposable aggregates; the price is overflow and precision risks you must check, and categoricals only pay off when there are far fewer distinct values than rows.
 
 **Schema and sample data:** the pandas frame has `id`, `city` (20 distinct strings), `status` (4 values), `score` (int 0 to 100), `amount` (float) and `ts` (timestamp), 500,000 rows from `np.random.default_rng(28)`. The same data goes into SQLite as `t` for the cross-check, and a 6-row mini file for the hand walk-through:
@@ -5361,8 +5360,8 @@ Reading the output: the two text columns were 28,000,000 and 27,249,606 bytes (t
 - Forgetting `observed` and `sort` on categorical groupbys and being surprised by dropped or reordered groups.
 - Summing means across chunks instead of sums and counts.
 
-### Q29 ⭐⭐ 🔴 Diagnose a slow report end to end: a dashboard query on orders(order_id, customer_id, order_date, status, amount) 300,000 rows, customers(customer_id, name, city, segment) 20,000 rows and order_items(item_id, order_id, product_id, qty, price) 900,000 rows: revenue and distinct customers per city and month for the last 6 months, delivered orders only, top 10 cities by revenue. 'It took 2 seconds last year and 40 seconds now.' With no indexes except primary keys, print the plan, count VM steps, find each problem in order (function on the date column, missing foreign-key indexes, fan-out through order_items inflating counts, SELECT of unused columns, no pre-aggregation, a sort for the top-N), fix one thing at a time re-measuring VM steps after each, and assert the final result equals a pandas computation. Describe the loop (baseline, read the plan, change one thing, re-measure, re-check the results) and what you would ask about in a real system (table sizes, data growth, existing indexes, the engine, concurrency).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+### Q29 ⭐⭐⭐ 🔴 Diagnose a slow report end to end: a dashboard query on orders(order_id, customer_id, order_date, status, amount) 300,000 rows, customers(customer_id, name, city, segment) 20,000 rows and order_items(item_id, order_id, product_id, qty, price) 900,000 rows: revenue and distinct customers per city and month for the last 6 months, delivered orders only, top 10 cities by revenue. 'It took 2 seconds last year and 40 seconds now.' With no indexes except primary keys, print the plan, count VM steps, find each problem in order (function on the date column, missing foreign-key indexes, fan-out through order_items inflating counts, SELECT of unused columns, no pre-aggregation, a sort for the top-N), fix one thing at a time re-measuring VM steps after each, and assert the final result equals a pandas computation. Describe the loop (baseline, read the plan, change one thing, re-measure, re-check the results) and what you would ask about in a real system (table sizes, data growth, existing indexes, the engine, concurrency).
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** Measure first (plan and VM steps), then change one thing at a time and re-check the result, because the fan-out through `order_items` both wastes work and makes the revenue wrong, while the index and date fixes only change cost.
 
 **Schema and sample data:**
@@ -5719,7 +5718,7 @@ VM steps by step: S0 baseline 9,512,523; S1 sargable date 8,972,842; S2 plus ind
 - Joining a child table "just in case" and aggregating a parent column.
 
 ### Q30 ⭐ 🟡 pandas groupby, merge, query and sorting performance choices: a seeded DataFrame of 500,000 rows (key with 1,000 values, category column with 4 values, value float) and a 1,000-row lookup table. Compare, with timings labelled machine-specific and equal results asserted: merge versus Series.map for adding one lookup column, groupby(sort=True) versus sort=False, groupby on a category column with observed=True or False, boolean mask versus df.query versus df.eval (and the 100,000-row guidance from the pandas docs), sort_values().head(k) versus nlargest(k), and an index-aligned operation versus a column operation. Show a chained assignment (df[df.a > 0]['b'] = 1) under pandas 3.0.5 copy-on-write: what happens to the original frame, and the .loc fix. Say which of these differences matter at which size.
-**Asked at:** pandas user guide pages 'Enhancing performance' and 'Scaling to large datasets' (opened); official documentation, not candidate reports; data scientist and analytics engineer rounds; SQL optimisation interview guides (DbVisualizer, PracHub, DataDriven, techinterview.org, DesignGurus, Interview Kickstart, opened; they are editorial guides, none says it reports real candidate questions); guides, not candidate reports; analyst, data scientist and data engineer rounds at Indian IT-services firms, GCCs and product companies
+**Asked at:** Data analyst, data scientist and analytics engineer rounds. Based on the pandas user guide, editorial SQL optimisation guides; no candidate reports.
 **Say this first (1 line):** At 500,000 rows most of these choices differ by milliseconds, so choose by correctness and clarity (map for one lookup column, observed and sort stated explicitly, `.loc` for writes, `nlargest` for top-k) and keep the speed arguments for when sizes are much larger.
 
 **Schema and sample data:**
@@ -5895,7 +5894,7 @@ SQL LEFT JOIN labels and GROUP BY key sums equal pandas (sorted by key / label)
 - Merge duplicates: a duplicate key in the lookup adds 513 rows to the result (500,000 rows over 1,000 keys, one duplicated key) while `map` raises. Missing keys give NaN in both.
 - `groupby(sort=False)` returns groups in first-appearance order; the values equal the sorted result after `sort_index()` (asserted). In my run the two timings were about equal at 1,000 groups, so sorting 1,000 labels is not the cost.
 - Categorical groupby in pandas 3.0.5: the default equals `observed=True`; `observed=False` only adds rows for unused categories (a zero row for an added category). In my run `observed=False` was faster than `observed=True` on a four-value category (2.66 against 5.90 ms), which I did not investigate; I would not choose between them on speed, choose on whether you need the empty groups.
-- `query` and `eval` need the columns to be valid names and are strings, so refactoring tools cannot see them; both gave the same rows as the mask (asserted). Their documented purpose (the pandas 'Enhancing performance' guide, opened) is large frames: it gives roughly 100,000 rows as the size where `eval` starts to help. I did not reproduce that gain: at 500,000 rows my run had the mask at 3.17 ms against `query` 5.77 ms, and `eval('value * 2 + key')` at 3.42 ms against 1.82 ms for plain operators. numexpr is not installed here, so `eval` and `query` ran without that accelerator; the 100,000-row guidance assumes it is available, which may explain why I saw no gain.
+- `query` and `eval` need the columns to be valid names and are strings, so refactoring tools cannot see them; both gave the same rows as the mask (asserted). Their documented purpose (the pandas 'Enhancing performance' guide) is large frames: it gives roughly 100,000 rows as the size where `eval` starts to help. I did not reproduce that gain: at 500,000 rows my run had the mask at 3.17 ms against `query` 5.77 ms, and `eval('value * 2 + key')` at 3.42 ms against 1.82 ms for plain operators. numexpr is not installed here, so `eval` and `query` ran without that accelerator; the 100,000-row guidance assumes it is available, which may explain why I saw no gain.
 - Alignment: `x + y` with a shuffled copy of the same labels aligned by label (correct, slower), the positional numpy add paired the wrong rows (results differ, asserted). With duplicate or missing labels alignment adds NaN or errors.
 - `nlargest(10, "value")` with ties keeps the first by default (`keep="first"`), while `sort_values().head()` ties follow the sort's stability; the top values matched here (asserted).
 
@@ -5919,7 +5918,7 @@ SQL LEFT JOIN labels and GROUP BY key sums equal pandas (sorted by key / label)
 - Assuming `query` is always faster than a boolean mask (it was slower at 500,000 rows here).
 
 ### Q31 ⭐ 🟡 Storage layout in SQLite: rowid tables versus WITHOUT ROWID, page counts and VACUUM. Create kv(a TEXT, b INTEGER, c TEXT, PRIMARY KEY (a, b)) as a rowid table and as WITHOUT ROWID with 100,000 seeded rows, print plans (USING INDEX sqlite_autoindex versus USING PRIMARY KEY), page_count and dbstat sizes of each, and show that a lookup on b alone scans. Then DELETE half the rows and show page_count does not shrink until VACUUM (freelist_count, PRAGMA auto_vacuum noted), and report the sizes before and after. Explain the docs' guidance (non-integer or composite keys with small rows benefit; single INTEGER PRIMARY KEY does not; no AUTOINCREMENT; the 1/20 of a page rule of thumb), and that this is the SQLite version of a clustered index (SQL Server clustered index and MySQL InnoDB clustered primary key, PostgreSQL heap plus CLUSTER, described, not executed).
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation; no candidate reports.
 **Say this first (1 line):** A WITHOUT ROWID table stores the rows inside the primary-key b-tree (SQLite's clustered-index form), which here halved the file for a composite text key with small rows, but it does not help a lookup on a non-leading key column, and deleting rows does not shrink the file until `VACUUM`.
 
 **Schema and sample data:**
@@ -6053,7 +6052,7 @@ DELETE half the rows (b odd), then VACUUM
 - A single `INTEGER PRIMARY KEY` is already the rowid, so WITHOUT ROWID adds nothing there (docs); do not add `AUTOINCREMENT` unless you need never-reused ids, and it is not available on WITHOUT ROWID tables.
 
 **Then explain:**
-- The docs' guidance (SQLite WITHOUT ROWID page, opened): a non-integer or composite primary key with small rows benefits; a single INTEGER primary key does not; no AUTOINCREMENT; the one-twentieth-of-a-page rule of thumb for row size.
+- The docs' guidance (SQLite WITHOUT ROWID page): a non-integer or composite primary key with small rows benefits; a single INTEGER primary key does not; no AUTOINCREMENT; the one-twentieth-of-a-page rule of thumb for row size.
 - This is SQLite's clustered index: the table data is the primary-key b-tree, so range scans on the key read neighbouring rows from neighbouring pages. Other engines, described and not executed here: SQL Server has one clustered index per table (data ordered by that key) and nonclustered indexes pointing to it; MySQL InnoDB always clusters on the primary key and its secondary indexes carry the primary key value; PostgreSQL tables are heaps, and `CLUSTER` reorders a table once by an index without keeping it ordered afterwards.
 - Why the rowid layout costs space: the key is stored in the table (as columns) and again in the autoindex, and every autoindex entry also carries the rowid.
 - Space is not returned by `DELETE`: SQLite reuses free pages for new rows, so the file stays as large as the high-water mark until `VACUUM`.
@@ -6069,8 +6068,8 @@ DELETE half the rows (b odd), then VACUUM
 - Expecting a lookup on the second key column to use the composite primary key.
 - Running `VACUUM` on a live database without budgeting the extra disk and the lock.
 
-### Q32 ⭐ 🔴 Partitioning, pruning and clustering at concept level, with an emulation. events(event_id, user_id, event_time, event_type, payload) has 2 billion rows in a warehouse or OLTP database; most queries filter on a date range, some on user_id. Explain range, list and hash partitioning, what partition pruning needs (a predicate on the partition key in a form the optimiser can evaluate: a function or implicit cast on the key can defeat it), partition-wise indexes (local versus global), the small-partitions problem, how partitioning helps deletes and retention (drop a partition), and how it differs from an index. Cover clustering or sort keys (BigQuery clustering, Snowflake micro-partition pruning and clustering keys, Redshift sort and distribution keys), columnar storage (read only needed columns, compression) and materialised views, all hedged as not executed with no vendor numbers. Emulate pruning in SQLite with monthly tables ev_2024_01 ... and a UNION ALL view: print the plans for a one-month filter and a cross-month filter (SQLite probes every branch of the view with its own index; say what you observe) and show that a query that names the right table directly touches only that table.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; Partitioning and clustering and parameter-sniffing explainers (Dataford, a Substack post, Medium, SQLServerCentral, SQLShack, Red Gate; search snippets only, not opened); guides, not candidate reports; data engineer rounds at product companies and GCCs
+### Q32 ⭐⭐ 🔴 Partitioning, pruning and clustering at concept level, with an emulation. events(event_id, user_id, event_time, event_type, payload) has 2 billion rows in a warehouse or OLTP database; most queries filter on a date range, some on user_id. Explain range, list and hash partitioning, what partition pruning needs (a predicate on the partition key in a form the optimiser can evaluate: a function or implicit cast on the key can defeat it), partition-wise indexes (local versus global), the small-partitions problem, how partitioning helps deletes and retention (drop a partition), and how it differs from an index. Cover clustering or sort keys (BigQuery clustering, Snowflake micro-partition pruning and clustering keys, Redshift sort and distribution keys), columnar storage (read only needed columns, compression) and materialised views, all hedged as not executed with no vendor numbers. Emulate pruning in SQLite with monthly tables ev_2024_01 ... and a UNION ALL view: print the plans for a one-month filter and a cross-month filter (SQLite probes every branch of the view with its own index; say what you observe) and show that a query that names the right table directly touches only that table.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, partitioning and parameter-sniffing explainers (search snippets); no candidate reports.
 **Say this first (1 line):** Partitioning splits one logical table so the engine can skip whole pieces (pruning) and drop old data cheaply, but pruning only works when the query's predicate is on the partition key in a form the optimiser can evaluate; SQLite has no partitioning, and my monthly-table emulation shows it probes every branch of the view while a query that names the right table touches one.
 
 **Schema and sample data:**
@@ -6213,6 +6212,7 @@ all counts equal pandas
 
 **Follow-ups:**
 - What if most queries filter on `user_id`? (Partition or cluster by it, or by a hash of it; date partitioning no longer helps those queries, as the `user_id` plan above shows.)
+- The warehouse bill jumped and a query scans far more than it returns. What do you check? (Not executed here: the bytes or partitions scanned in the query history or profile against the table size; whether the filter hits the partition or clustering key with no function or cast on it; `SELECT *` on a columnar table; a join that multiplies rows before it filters; a dashboard re-running the same heavy query that a summary table or materialised view could serve. Counter names differ by warehouse, so check the current docs.)
 - How do you add next month's partition and drop old ones safely? (Create it ahead of time; detach or drop the oldest; automate and test.)
 - What about skew? (A hot partition or a hash with few distinct values; not run here.)
 
@@ -6223,8 +6223,8 @@ all counts equal pandas
 - Thinking SQLite prunes a UNION ALL view (it did not here), or that partitioning replaces indexes.
 - Quoting vendor speed-ups without a measurement.
 
-### Q33 ⭐ 🔴 Plans in other engines and join algorithms: given only text descriptions (not executed), explain how to read PostgreSQL EXPLAIN (ANALYZE, BUFFERS) (cost, rows, width, actual time, loops, shared hit versus read, estimate-versus-actual row gaps), MySQL EXPLAIN with the type, key, key_len, rows, filtered and Extra columns and EXPLAIN FORMAT=JSON, and a SQL Server graphical plan (index seek versus scan, key lookup, estimated versus actual rows, spills). Compare nested-loop, hash and merge joins (when each wins, memory use, sorted inputs), bitmap index scans, and index-only scans, and contrast with what SQLite actually prints (nested loops, automatic index, bloom filter, co-routine, materialize; run three example plans). Explain why EXPLAIN ANALYZE executes the statement (wrap writes in a transaction you roll back) and that plan text is not a stable interface. No vendor numbers.
-**Asked at:** PostgreSQL docs using-explain and indexes-multicolumn and MySQL EXPLAIN output page (opened, used for contrast only); official documentation, not candidate reports; product company and GCC data engineer rounds; Partitioning and clustering and parameter-sniffing explainers (Dataford, a Substack post, Medium, SQLServerCentral, SQLShack, Red Gate; search snippets only, not opened); guides, not candidate reports; data engineer rounds at product companies and GCCs
+### Q33 ⭐⭐ 🔴 Plans in other engines and join algorithms: given only text descriptions (not executed), explain how to read PostgreSQL EXPLAIN (ANALYZE, BUFFERS) (cost, rows, width, actual time, loops, shared hit versus read, estimate-versus-actual row gaps), MySQL EXPLAIN with the type, key, key_len, rows, filtered and Extra columns and EXPLAIN FORMAT=JSON, and a SQL Server graphical plan (index seek versus scan, key lookup, estimated versus actual rows, spills). Compare nested-loop, hash and merge joins (when each wins, memory use, sorted inputs), bitmap index scans, and index-only scans, and contrast with what SQLite actually prints (nested loops, automatic index, bloom filter, co-routine, materialize; run three example plans). Explain why EXPLAIN ANALYZE executes the statement (wrap writes in a transaction you roll back) and that plan text is not a stable interface. No vendor numbers.
+**Asked at:** Data engineer rounds. Based on PostgreSQL and MySQL documentation, partitioning and parameter-sniffing explainers (search snippets); no candidate reports.
 **Say this first (1 line):** Read a plan from the inside out and compare estimated with actual rows; the join algorithm (nested loop, hash, merge) follows from the sizes, the indexes and the sort order, and SQLite prints only a simple nested-loop family, so the other engines' plan reading below is described, not executed.
 
 **Schema and sample data:**
@@ -6356,13 +6356,13 @@ SQLite version: 3.45.1
 ```
 
 **Edge cases:**
-- In this run the plan for join 2 was the same before and after `ANALYZE`; the earlier research run (a different schema) saw a bloom filter appear only after `ANALYZE` in a different schema, so do not generalise from either.
+- In this run the plan for join 2 was the same before and after `ANALYZE`; with other schemas and sizes `ANALYZE` can change it, so do not generalise from one run.
 - Plan text is not a stable interface: the SQLite documentation says the format may change between versions (this run is SQLite 3.45.1), and other engines' output differs by version and settings. Parse plans only for diagnosis, not in programs.
 - `EXPLAIN QUERY PLAN` in SQLite does not execute the statement (the row count stayed 20,000 after explaining a `DELETE`), while `EXPLAIN ANALYZE` in PostgreSQL does execute it (next section).
 
 **Then explain:** (everything about other engines is not executed here, with no vendor numbers)
-- PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)`: each plan node shows `cost=start..total`, estimated `rows` and `width` (average row bytes), and with ANALYZE also `actual time=first..last`, actual `rows` and `loops` (the node ran that many times, so multiply per-loop figures). `BUFFERS` adds `shared hit` (pages found in the cache) and `read` (pages fetched from outside it). The first thing to look at is the gap between estimated and actual rows: a large gap means stale or insufficient statistics and usually explains a bad join choice.
-- MySQL `EXPLAIN`: per table, `type` (the access method: `const`, `eq_ref`, `ref`, `range`, `index`, `ALL`, from best to worst in general), `key` (index chosen) and `key_len` (how much of a composite index is used), `rows` (estimate), `filtered` (estimated percentage kept after other conditions) and `Extra` (for example `Using index` for covering, `Using filesort`, `Using temporary`, `Using where`). `EXPLAIN FORMAT=JSON` gives the same with cost details and nesting. I read these from the MySQL manual page, not by running MySQL.
+- PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)`: each plan node shows `cost=start..total`, estimated `rows` and `width` (average row bytes), and with ANALYZE also `actual time=first..last`, actual `rows` and `loops` (the node ran that many times, so multiply per-loop figures). `BUFFERS` adds `shared hit` (pages found in the cache) and `read` (pages fetched from outside it); from PostgreSQL 18, `EXPLAIN ANALYZE` includes buffer counts without being asked. The first thing to look at is the gap between estimated and actual rows: a large gap means stale or insufficient statistics and usually explains a bad join choice.
+- MySQL `EXPLAIN`: per table, `type` (the access method: `const`, `eq_ref`, `ref`, `range`, `index`, `ALL`, from best to worst in general), `key` (index chosen) and `key_len` (how much of a composite index is used), `rows` (estimate), `filtered` (estimated percentage kept after other conditions) and `Extra` (for example `Using index` for covering, `Using filesort`, `Using temporary`, `Using where`). `EXPLAIN FORMAT=JSON` gives the same with cost details and nesting. These come from the MySQL documentation, not from running MySQL.
 - SQL Server graphical plan: operators read right to left; index seek (jumps to matching keys) versus scan (reads the structure), a key lookup (extra trip to the clustered index for columns the nonclustered index lacks), estimated versus actual rows on each operator, and spill warnings when sort or hash work exceeded its memory grant and went to disk.
 - Nested loop, hash and merge joins: a nested loop does one probe of the inner side per outer row, so it wins when the outer side is small and the inner side has a good index (plan 1 above). A hash join builds a hash table on the smaller input and probes it with the other, so it wins on large unsorted inputs, uses memory proportional to the build side and can spill. A merge join walks two inputs sorted on the join key, so it wins when both are already sorted (from an index or a prior sort) and the output is large; it uses little memory but needs the order. SQLite implements nested loops only (with automatic indexes and bloom filters as substitutes for the hash idea).
 - Bitmap index scans (PostgreSQL) combine several index conditions into a bitmap of pages and then read the table pages in physical order, a middle path between an index scan and a full scan; index-only scans return the answer from the index without table access when the visibility information allows it (the PostgreSQL docs concept; SQLite's equivalent is the `COVERING INDEX` line).
@@ -6381,7 +6381,7 @@ SQLite version: 3.45.1
 - Parsing plan text in application code.
 
 ### Q34 ⭐ 🔴 Plan caching, parameter sniffing, hints and prepared statements. In SQLite: show that sqlite3 caches prepared statements by SQL text, that a parameterised LIKE ? is re-planned when the bound value changes (the optoverview note), that EXPLAIN QUERY PLAN of an identical statement text after a CREATE INDEX or DROP INDEX in the same connection can show a stale plan (check by running; a changed SQL text or a fresh connection shows the real plan), and use INDEXED BY, NOT INDEXED and the unary plus as the SQLite hints. Then describe, not executed, SQL Server parameter sniffing (a plan compiled for the first parameter value is reused for atypical values; symptoms, OPTION (RECOMPILE), plan guides and the idea of parameter-sensitive plans), PostgreSQL generic versus custom plans for prepared statements, MySQL optimizer hints and index hints, why hints are a last resort, and why string-built SQL both risks injection and defeats plan reuse.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; Partitioning and clustering and parameter-sniffing explainers (Dataford, a Substack post, Medium, SQLServerCentral, SQLShack, Red Gate; search snippets only, not opened); guides, not candidate reports; data engineer rounds at product companies and GCCs
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation, partitioning and parameter-sniffing explainers (search snippets); no candidate reports.
 **Say this first (1 line):** In SQLite the plan follows the bound value and the index set, but Python's `sqlite3` statement cache can make an identical `EXPLAIN QUERY PLAN` text show a stale plan after a `DROP INDEX`, and hints (`INDEXED BY`, `NOT INDEXED`, unary plus) override the planner, so they should be a last resort backed by a measurement.
 
 **Schema and sample data:**
@@ -6532,8 +6532,8 @@ print("   all hint variants return the same count as pandas:", exp_c)
 
 **Then explain:** (everything below about other engines is not executed here, with no versions or numbers)
 - The Python `sqlite3` module keeps a cache of prepared statements keyed by the SQL text (the `cached_statements` argument to `connect`; I set it to 0 above to switch it off), which is why a changed text or a fresh connection recompiles and an identical text can reuse an old compiled statement.
-- SQL Server parameter sniffing: when a parameterised query or procedure is first compiled, the optimiser looks at the first parameter value and caches a plan built for it; later calls with very different values (a rare value, then a very common one) reuse a plan that may be wrong for them. Symptoms: the same procedure is fast for some inputs and slow for others, the slow plan appears after a restart or recompile, and the estimated row counts in the cached plan do not match the actuals for the slow call. Mitigations: `OPTION (RECOMPILE)` (compile each time, trading CPU for plan quality), plan guides, query hints, restructuring (for example separate procedures for the skewed cases), and newer parameter-sensitive plan features that keep several plans for one statement.
-- PostgreSQL prepared statements: the server can plan a prepared statement for each execution with the actual values (a custom plan) or reuse one generic plan; it compares the cost and, after a few executions, may switch to the generic plan. A skewed parameter can make the generic plan poor.
+- SQL Server parameter sniffing: when a parameterised query or procedure is first compiled, the optimiser looks at the first parameter value and caches a plan built for it; later calls with very different values (a rare value, then a very common one) reuse a plan that may be wrong for them. Symptoms: the same procedure is fast for some inputs and slow for others, the slow plan appears after a restart or recompile, and the estimated row counts in the cached plan do not match the actuals for the slow call. Mitigations: `OPTION (RECOMPILE)` (compile each time, trading CPU for plan quality), plan guides, query hints, restructuring (for example separate procedures for the skewed cases), and Parameter Sensitive Plan optimisation (SQL Server 2022, compatibility level 160), which keeps several plans for one statement; SQL Server 2025 adds Optional Parameter Plan Optimization (level 170) for the `@p IS NULL OR col = @p` pattern.
+- PostgreSQL prepared statements: the server can plan a prepared statement for each execution with the actual values (a custom plan) or reuse one generic plan; it compares the cost and, after a few executions, may switch to the generic plan. A skewed parameter can make the generic plan poor; the `plan_cache_mode` setting can force custom or generic plans.
 - MySQL: optimizer hints in comments and index hints (`USE INDEX`, `FORCE INDEX`, `IGNORE INDEX`) to steer a plan.
 - Why hints are a last resort: they freeze a decision while data and statistics change, hide the underlying problem (stale statistics, a missing index), and break when an index is renamed or dropped. Prefer fixing statistics, indexes and the query shape; keep a hint only with a comment, a measurement and a plan to revisit it. My SQLite run shows the risk: both hints made the status query about 100 times more VM steps than the planner's choice.
 - String-built SQL: concatenating values into the text is open to injection and, because each value yields a different statement text, it prevents reuse of a cached plan or prepared statement (each text is compiled separately); bound parameters fix both, at the cost of the parameter-sniffing question above.
@@ -6549,8 +6549,8 @@ print("   all hint variants return the same count as pandas:", exp_c)
 - Building SQL by string concatenation.
 - Assuming a plan for one parameter value is right for all values.
 
-### Q35 ⭐ 🔴 Locking and isolation at concept level, with what SQLite can demonstrate: in a file-backed SQLite database in the default rollback-journal mode, show that a reader holding an open read transaction blocks a writer's commit ('database is locked', use a short timeout) and that in WAL mode the writer commits while the reader keeps its snapshot; read PRAGMA journal_mode, the wal and shm files and busy_timeout. Explain why long transactions hurt (locks, table bloat or undo growth, replication lag), the cost of CREATE INDEX on a live table (ONLINE and CONCURRENTLY options in other engines, hedged and not executed), MVCC versus lock-based isolation, the read-committed and repeatable-read anomalies (dirty, non-repeatable and phantom reads) in a table, and a deadlock example in words. Note what SQLite does not provide (row-level locking, a server) and keep every non-SQLite claim hedged without versions or numbers.
-**Asked at:** SQLite documentation pages (opened: eqp.html EXPLAIN QUERY PLAN, queryplanner.html, optoverview.html, lang_createindex.html, lang_analyze.html, withoutrowid.html); official documentation, not candidate reports; analyst, data scientist and data engineer rounds
+### Q35 ⭐⭐ 🔴 Locking and isolation at concept level, with what SQLite can demonstrate: in a file-backed SQLite database in the default rollback-journal mode, show that a reader holding an open read transaction blocks a writer's commit ('database is locked', use a short timeout) and that in WAL mode the writer commits while the reader keeps its snapshot; read PRAGMA journal_mode, the wal and shm files and busy_timeout. Explain why long transactions hurt (locks, table bloat or undo growth, replication lag), the cost of CREATE INDEX on a live table (ONLINE and CONCURRENTLY options in other engines, hedged and not executed), MVCC versus lock-based isolation, the read-committed and repeatable-read anomalies (dirty, non-repeatable and phantom reads) in a table, and a deadlock example in words. Note what SQLite does not provide (row-level locking, a server) and keep every non-SQLite claim hedged without versions or numbers.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation; no candidate reports.
 **Say this first (1 line):** In SQLite's default rollback-journal mode a reader holding an open read transaction stops a writer from committing, while in WAL mode the writer commits and the reader keeps its snapshot; other engines use row-level locks and MVCC, which SQLite does not have, and those parts below are described, not executed.
 
 **Schema and sample data:**
@@ -6687,7 +6687,7 @@ In the output, the `final table` line holds 150 for the rollback-journal run and
 **Edge cases:**
 - Only one writer at a time in both modes: a second `BEGIN IMMEDIATE` while another writer was open gave `database is locked`. Readers do not block writers in WAL mode, but writers still queue behind each other.
 - In WAL mode a reader whose snapshot went stale cannot upgrade to a writer: after another connection committed a change, the reader's `UPDATE` failed with `database is locked` (a snapshot conflict); the reader must roll back and retry on a fresh transaction.
-- An uncommitted writer does not block readers: the research run saw a reader succeed during an uncommitted writer transaction in both modes; this run does not repeat that.
+- A writer that has not yet committed does not normally block readers: in rollback-journal mode readers are shut out only while it writes the database file (at commit, or if its cache spills), and in WAL mode they are not. From the SQLite documentation; this run does not test it.
 - `PRAGMA journal_mode` returns the mode in effect; WAL is persistent in the database file, while `busy_timeout` is per connection (the `timeout` argument sets it). The `-wal` and `-shm` files are the write-ahead log and its shared-memory index; the WAL is merged into the main file at a checkpoint.
 - Reading inside versus outside a transaction: an autocommit reader saw 1 and then 2 for two SELECTs with a commit between them, while a reader inside `BEGIN` on a WAL database saw 2 and 2 even though another connection then committed 3. That is the SQLite version of non-repeatable reads (autocommit) versus a stable snapshot (inside a transaction).
 
@@ -6704,7 +6704,7 @@ In the output, the `final table` line holds 150 for the rollback-journal run and
 | Phantom read (same predicate returns different rows) | possible | possible | possible in the textbook definition; some engines prevent it | not possible |
 
 - A deadlock in words: transaction A updates row 1 and then wants row 2; transaction B updated row 2 and now wants row 1; each waits for the other, so the engine detects the cycle and aborts one with an error that the application must retry. Prevent it by touching rows in a consistent order and keeping transactions short. SQLite avoids the classic form by returning `database is locked` (busy) instead of waiting forever, as the stale-snapshot upgrade showed.
-- What SQLite does not provide: row-level locking (locks are at database level; WAL allows one writer plus many readers), a server process, or the isolation-level menu of server databases (I believe SQLite transactions behave as serializable; I did not test isolation levels here).
+- What SQLite does not provide: row-level locking (locks are at database level; WAL allows one writer plus many readers), a server process, or the isolation-level menu of server databases (SQLite documents its transactions as serializable; I did not test that here).
 
 **Follow-ups:**
 - How do you tune the wait? (`busy_timeout`, short transactions, `BEGIN IMMEDIATE` for writers; I used 100 ms only to keep the demo fast.)
@@ -6718,3 +6718,260 @@ In the output, the `final table` line holds 150 for the rollback-journal run and
 - Starting an online index build without checking its transaction restrictions.
 - Treating the isolation-level table as identical across engines.
 
+
+---
+
+### Q36 ⭐⭐ 🟡 An AI assistant rewrote a slow query and says the two are equivalent and the new one is faster. The old query returns, for every customer with no refunded order, the number and total of their delivered orders (0 and 0 if none). How do you check the rewrite before you ship it?
+**Asked at:** Analyst, data scientist and data engineer rounds (editor judgement; no candidate report found).
+
+**Say this first (1 line):** I treat the rewrite as untrusted code: state what one output row means and which rows must appear, diff old and new results both ways on real data and on a small fixture built to break it (NULL keys, no-match rows, repeated values), and compare plans and cost only after the results agree.
+
+**Schema and sample data:**
+```sql
+CREATE TABLE customers(customer_id INTEGER PRIMARY KEY);
+CREATE TABLE orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER, status TEXT, amount INTEGER);
+INSERT INTO customers VALUES (1),(2),(3),(4);
+INSERT INTO orders VALUES (1,1,'delivered',50),(2,1,'delivered',50),(3,2,'placed',10),
+ (4,3,'delivered',30),(5,3,'refunded',5),(6,4,'delivered',20),
+ (7,NULL,'refunded',7);   -- a guest refund
+```
+
+**SQL answer:** the old query and the assistant's rewrite are `OLD` and `AI` in the Code block. The rewrite has three mistakes, and the corrected version (`FIXED`) is:
+```sql
+SELECT c.customer_id, COUNT(o.order_id) AS n, COALESCE(SUM(o.amount), 0) AS total
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'delivered'
+WHERE NOT EXISTS (SELECT 1 FROM orders r
+                   WHERE r.customer_id = c.customer_id AND r.status = 'refunded')
+GROUP BY c.customer_id
+ORDER BY c.customer_id
+```
+| The rewrite did | What goes wrong | Fix |
+|---|---|---|
+| `JOIN` | customers with no delivered order vanish | `LEFT JOIN`, with the status filter in `ON` |
+| `SUM(DISTINCT o.amount)` | two real orders of 50 count once | plain `SUM` |
+| `NOT IN (SELECT customer_id ...)` | one NULL in the list and no row passes | `NOT EXISTS` |
+
+**pandas answer:** `oracle()` in the Code block states the rule a second, independent way: drop customers that appear in the refunded rows, group the delivered rows, then left-join the customer list and fill 0.
+
+**Example:** on the seven rows above, the old query returns (1, 2, 100), (2, 0, 0), (4, 1, 20); customer 3 has a refund. Without the guest refund the rewrite returns (1, 2, 50) and (4, 1, 20): customer 1's total is halved and customer 2 is gone. With the guest refund it returns nothing at all. On the "friendly" data a quick check might use (no NULLs, no repeated amounts, everyone has a delivered order) the two queries agree exactly.
+
+**Code:** run with `python3 -I`.
+```python
+import random
+import sqlite3
+from collections import Counter
+
+import pandas as pd
+
+OLD = """
+SELECT c.customer_id,
+       (SELECT COUNT(*) FROM orders o
+         WHERE o.customer_id = c.customer_id AND o.status = 'delivered') AS n,
+       (SELECT COALESCE(SUM(o.amount), 0) FROM orders o
+         WHERE o.customer_id = c.customer_id AND o.status = 'delivered') AS total
+FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders r
+                   WHERE r.customer_id = c.customer_id AND r.status = 'refunded')
+ORDER BY c.customer_id"""
+
+AI = """
+SELECT c.customer_id, COUNT(o.order_id) AS n, SUM(DISTINCT o.amount) AS total
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'delivered'
+WHERE c.customer_id NOT IN (SELECT customer_id FROM orders WHERE status = 'refunded')
+GROUP BY c.customer_id
+ORDER BY c.customer_id"""
+
+FIXED = """
+SELECT c.customer_id, COUNT(o.order_id) AS n, COALESCE(SUM(o.amount), 0) AS total
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'delivered'
+WHERE NOT EXISTS (SELECT 1 FROM orders r
+                   WHERE r.customer_id = c.customer_id AND r.status = 'refunded')
+GROUP BY c.customer_id
+ORDER BY c.customer_id"""
+
+# one bug at a time: put each of the three mistakes back into FIXED
+NE = """NOT EXISTS (SELECT 1 FROM orders r
+                   WHERE r.customer_id = c.customer_id AND r.status = 'refunded')"""
+NI = "c.customer_id NOT IN (SELECT customer_id FROM orders WHERE status = 'refunded')"
+ONE_BUG = {
+    "INNER JOIN": FIXED.replace("LEFT JOIN", "JOIN"),
+    "SUM(DISTINCT)": FIXED.replace("SUM(o.amount)", "SUM(DISTINCT o.amount)"),
+    "NOT IN": FIXED.replace(NE, NI),
+}
+assert all(q != FIXED for q in ONE_BUG.values())
+
+
+def load(customers, orders):
+    con = sqlite3.connect(":memory:")
+    con.execute("CREATE TABLE customers(customer_id INTEGER PRIMARY KEY)")
+    con.execute("CREATE TABLE orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER,"
+                " status TEXT, amount INTEGER)")
+    con.executemany("INSERT INTO customers VALUES (?)", [(c,) for c in customers])
+    con.executemany("INSERT INTO orders VALUES (?,?,?,?)",
+                    [(i, *row) for i, row in enumerate(orders, 1)])
+    return con
+
+
+def rows(con, sql):
+    return con.execute(sql).fetchall()
+
+
+def diff(old, new):
+    """Multiset difference in both directions, so duplicate rows are not hidden."""
+    a, b = Counter(old), Counter(new)
+    return sorted((a - b).elements()), sorted((b - a).elements())
+
+
+def oracle(customers, orders):
+    """Independent pandas version of the written rule."""
+    o = pd.DataFrame(orders, columns=["customer_id", "status", "amount"])
+    bad = set(o.loc[o.status == "refunded", "customer_id"].dropna())
+    d = o[o.status == "delivered"].groupby("customer_id")["amount"].agg(["size", "sum"])
+    out = pd.DataFrame({"customer_id": [c for c in customers if c not in bad]})
+    out = out.join(d, on="customer_id").fillna(0).astype("int64")
+    return [tuple(map(int, r)) for r in out.itertuples(index=False)]
+
+
+# 1. the friendly data a quick check would use
+happy_c = [1, 2, 3]
+happy_o = [(1, "delivered", 10), (1, "delivered", 20), (2, "delivered", 30),
+           (3, "delivered", 40), (3, "refunded", 5)]
+con = load(happy_c, happy_o)
+print("friendly data   old:", rows(con, OLD))
+print("friendly data   new:", rows(con, AI))
+assert diff(rows(con, OLD), rows(con, AI)) == ([], [])
+
+# 2. a fixture built to break it
+adv_c = [1, 2, 3, 4]
+adv_o = [(1, "delivered", 50), (1, "delivered", 50),   # equal amounts
+         (2, "placed", 10),                            # no delivered order
+         (3, "delivered", 30), (3, "refunded", 5),     # must be excluded
+         (4, "delivered", 20)]
+guest = (None, "refunded", 7)                          # NULL key
+for label, orders in (("no NULL yet", adv_o), ("with a guest refund", adv_o + [guest])):
+    con = load(adv_c, orders)
+    old, new = rows(con, OLD), rows(con, AI)
+    assert old == oracle(adv_c, orders) == rows(con, FIXED)
+    print(f"\n{label}\n  old:", old, "\n  new:", new)
+    only_old, only_new = diff(old, new)
+    print("  only in old:", only_old, "\n  only in new:", only_new)
+
+# 3. many small random datasets: which mistake shows up how often?
+rng = random.Random(36)
+caught = Counter()
+TRIALS = 1000
+for _ in range(TRIALS):
+    cust = [1, 2, 3, 4, 5]
+    orders = [(None if rng.random() < 0.05 else rng.randint(1, 5),
+               rng.choice(["delivered", "delivered", "placed", "refunded"]),
+               rng.choice([10, 20, 30]))
+              for _ in range(rng.randint(3, 12))]
+    con = load(cust, orders)
+    old = rows(con, OLD)
+    assert old == oracle(cust, orders) == rows(con, FIXED)
+    for name, sql in ONE_BUG.items():
+        caught[name] += diff(old, rows(con, sql)) != ([], [])
+    caught["all three together"] += diff(old, rows(con, AI)) != ([], [])
+    con.close()
+print(f"\ndatasets (of {TRIALS}) where the results differ:")
+for name, n in caught.items():
+    print(f"  {name:<20}{n:>5}")
+
+# 4. only now compare cost, at a larger size
+rng = random.Random(7)
+big_c = list(range(1, 20_001))
+big_o = [(rng.randint(1, 20_000), rng.choices(["delivered", "placed", "refunded"], [85, 13, 2])[0],
+          rng.randint(1, 500)) for _ in range(200_000)]
+con = load(big_c, big_o)
+con.execute("CREATE INDEX ix_o ON orders(customer_id, status, amount)")
+
+
+def steps(sql):
+    n = [0]
+
+    def tick():
+        n[0] += 1
+        return 0
+
+    con.set_progress_handler(tick, 1)
+    out = rows(con, sql)
+    con.set_progress_handler(None, 1)
+    return out, n[0]
+
+
+old, s_old = steps(OLD)
+new, s_new = steps(FIXED)
+ai, s_ai = steps(AI)
+assert diff(old, new) == ([], []) and old == oracle(big_c, big_o)
+print(f"\n20,000 customers, 200,000 orders, index (customer_id, status, amount): rows {len(old)}")
+print(f"  VM steps  old {s_old:,} | assistant's rewrite {s_ai:,} | fixed rewrite {s_new:,}")
+print("  assistant's rewrite versus old, rows that differ:", [len(x) for x in diff(old, ai)])
+
+# the same two-way diff written in SQL (counts protect duplicates)
+SQL_DIFF = f"""
+WITH a AS (SELECT customer_id, n, total, COUNT(*) AS k FROM ({OLD}) GROUP BY 1, 2, 3),
+     b AS (SELECT customer_id, n, total, COUNT(*) AS k FROM ({FIXED}) GROUP BY 1, 2, 3)
+SELECT 'only old' AS side, * FROM (SELECT * FROM a EXCEPT SELECT * FROM b)
+UNION ALL
+SELECT 'only new', * FROM (SELECT * FROM b EXCEPT SELECT * FROM a)"""
+assert rows(con, SQL_DIFF) == []
+print("SQL two-way diff, old versus fixed:", rows(con, SQL_DIFF))
+```
+
+**Output (my run):**
+```text
+friendly data   old: [(1, 2, 30), (2, 1, 30)]
+friendly data   new: [(1, 2, 30), (2, 1, 30)]
+
+no NULL yet
+  old: [(1, 2, 100), (2, 0, 0), (4, 1, 20)] 
+  new: [(1, 2, 50), (4, 1, 20)]
+  only in old: [(1, 2, 100), (2, 0, 0)] 
+  only in new: [(1, 2, 50)]
+
+with a guest refund
+  old: [(1, 2, 100), (2, 0, 0), (4, 1, 20)] 
+  new: []
+  only in old: [(1, 2, 100), (2, 0, 0), (4, 1, 20)] 
+  only in new: []
+
+datasets (of 1000) where the results differ:
+  INNER JOIN            860
+  SUM(DISTINCT)         226
+  NOT IN                 72
+  all three together    908
+
+20,000 customers, 200,000 orders, index (customer_id, status, amount): rows 16346
+  VM steps  old 1,652,044 | assistant's rewrite 6,144,543 | fixed rewrite 2,231,004
+  assistant's rewrite versus old, rows that differ: [1086, 1084]
+SQL two-way diff, old versus fixed: []
+```
+
+**Edge cases:**
+- A two-way difference needs counts. `EXCEPT` removes duplicates, so a query that returns a row twice can look identical; group and count first (the `SQL_DIFF` query), or compare `Counter`s in Python.
+- An empty difference on today's data proves nothing about tomorrow's: here `NOT IN` only fails once a refunded row has a NULL customer, which happened in 72 of the 1,000 random datasets.
+- Compare column names, types and row order too if anything downstream depends on them.
+- Run old and new against the same snapshot; on a live table, rows that arrive between the two runs show up as false differences.
+- The speed claim was wrong here as well: with the index the rewrite used about 3.7 times the VM steps of the old query, and even the fixed version used about 35% more. VM steps are SQLite's work count, not time, and other engines plan differently (not executed).
+
+**Then explain:**
+- **Order of checks:** the written rule and grain first (one row per customer without a refund); then results on real data (row count, totals, two-way diff); then a fixture of the edge rows; then many small random datasets; only then plans, VM steps or timing.
+- **Why the small fixture matters:** you can work out the right answer by hand, so it tests the old query too. The old query is the reference only if it is correct.
+- **Why random small data:** many tiny tables hit NULLs, ties and missing matches far more often than one large realistic sample would if those cases are rare.
+- **The oracle:** a second implementation from the written rule (pandas here) catches the case where old and new share the same mistake.
+- **For the assistant:** give it the schema, the grain, the NULL and duplicate rules and the test fixture, and ask for the rewrite to pass it. You still own the result.
+- Related: Q9 (NOT IN and NULLs), Q19 (fan-out), Part 3 Q3, Part 8 Q10.
+
+**Follow-ups:**
+- *The tables are too big to diff in full?* Diff a hash or a handful of aggregates per key range or per day first, then drill into the ranges that differ.
+- *The results differ but the new one is right?* Then the old query had a bug: agree the rule with the owner of the metric and record the change.
+- *How do you keep it equivalent?* Put the fixture and the diff in the project's tests.
+
+**Common mistakes:**
+- Checking only that the query runs and the first rows look sensible.
+- Comparing row counts alone.
+- Testing on data with no NULLs, duplicates or unmatched rows.
+- Shipping for speed without measuring it.

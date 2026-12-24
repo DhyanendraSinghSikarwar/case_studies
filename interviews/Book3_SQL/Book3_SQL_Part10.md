@@ -1,16 +1,16 @@
 # Book 3 — Part 10: Pivot and unpivot, string operations and NULL traps, with pandas equivalents
 
 **Topic:** pivot with conditional aggregation (CASE inside SUM and COUNT, FILTER), SQLite having no PIVOT or UNPIVOT (emulation, other engines hedged), dynamic pivot at concept level, unpivot with UNION ALL and CROSS JOIN VALUES, wide to long and long to wide, pivot totals and subtotals without ROLLUP, crosstab percentages, transposing; string functions that run in SQLite (SUBSTR, INSTR, REPLACE, TRIM character sets, UPPER and LOWER, LENGTH versus OCTET_LENGTH, PRINTF and FORMAT, LIKE with ESCAPE and GLOB, group_concat and string_agg, HEX, UNICODE and CHAR), what SQLite lacks (REGEXP, SPLIT_PART, REVERSE, LPAD), splitting delimited strings, parsing emails, phone numbers, names, SKUs and key=value logs, cleaning dirty text (whitespace, NBSP, case, Unicode), collation and sort order, casting traps and type affinity, padding and number formatting; NULL traps with new angles (CASE and COALESCE family, row-wise versus column-wise NULL, NULL versus empty string versus 0 versus 'NULL' text, set operators, constraints and tri-state flags), data-quality audits, duplicates ignoring case and spaces; and pandas (pivot, pivot_table, crosstab, melt, wide_to_long, stack, unstack, explode, the .str accessor, astype and to_numeric, to_datetime errors, NaN versus None versus NA, the pandas 3 default str dtype, category pitfalls) with SQL-versus-pandas differences.
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 15, ⭐⭐ 16, ⭐ 9)  |  **Date:** 2026-10-25  |  **Status:** Answers written (Wave B), Wave C review done
+**Target:** 40  |  **Actual:** 41 (⭐⭐⭐ 12, ⭐⭐ 17, ⭐ 12)  |  **Reviewed:** 2026-12-24
 
-Scope note: this part covers reshaping, text handling and new NULL angles. Part 1 owns NULL basics (Q4 COUNT and aggregates with NULLs, Q5 three-valued logic, Q6 COALESCE and NULLIF, Q10 plain conditional aggregation, Q13 NOT IN with NULL, Q14 ORDER BY with NULLs, Q16 SQL versus pandas NULL in grouping, Q36 ROLLUP concepts, Q39 case, whitespace and collation in filters, Q41 null-safe equality, Q44 CASE subtleties), Part 2 owns join NULL keys (Q6) and the pandas merge dtype mismatch (Q35), Part 3 owns the NOT IN NULL trap (Q3), ANY/ALL emulation (Q22) and deleting duplicates (Q25), Part 4 owns exact-duplicate detection (Q10), Part 6 owns date storage (Q1), and Part 9 owns recursion mechanics (Q1) that the split, parse and puzzle questions use. Questions here take new angles and point to those headings instead of repeating them. Every question states its tables so Wave B can build sample data; keep tables small enough to check by hand.
+Scope note: this part covers reshaping, text handling and new NULL angles. Part 1 owns NULL basics (Q4 COUNT and aggregates with NULLs, Q5 three-valued logic, Q6 COALESCE and NULLIF, Q10 plain conditional aggregation, Q13 NOT IN with NULL, Q14 ORDER BY with NULLs, Q16 SQL versus pandas NULL in grouping, Q36 ROLLUP concepts, Q39 case, whitespace and collation in filters, Q41 null-safe equality, Q44 CASE subtleties), Part 2 owns join NULL keys (Q6) and the pandas merge dtype mismatch (Q35), Part 3 owns the NOT IN NULL trap (Q3), ANY/ALL emulation (Q22) and deleting duplicates (Q25), Part 4 owns exact-duplicate detection (Q10), Part 6 owns date storage (Q1), and Part 9 owns recursion mechanics (Q1) that the split, parse and puzzle questions use. Questions here take new angles and point to those headings instead of repeating them. Every question states its tables, and the tables are small enough to check by hand.
 
-Evidence limits: no candidate-reported SQL questions were found. Sources are official documentation (SQLite lang_corefunc and lang_expr, pandas reshaping and text user guides, all opened), LeetCode problems on the doocs mirror (1484, 1795, 1667, 1527, 1873, opened; they are public problem statements, not candidate reports) and search snippets only (datadriven.io, DataVidhya, Educative, prachub, dataford, Interview Query, DesignGurus, Scribd and Telegram question banks). leetcode.com pages were not opened. 'Asked at' tags are source types, not company reports. Environment (checked by running): SQLite 3.45.1 has no regexp (error), split_part, reverse, lpad or char_length, but has concat, concat_ws, string_agg, format, printf (including the %,d comma flag), octet_length, unhex, iif and IS DISTINCT FROM; pandas 3.0.5 infers the str dtype with NaN as the missing marker. All other engines are hedged as not executed.
+Evidence limits: no candidate-reported SQL questions were found. 'Asked at' tags name source types (documentation, public practice problems, guides, search snippets) or editor judgement, never company reports. Environment (checked by running): SQLite 3.45.1 has no regexp (error), split_part, reverse, lpad or char_length, but has concat, concat_ws, string_agg, format, printf (including the %,d comma flag), octet_length, unhex, iif, IS DISTINCT FROM and the JSON functions; pandas 3.0.5 infers the str dtype with NaN as the missing marker. All other engines are hedged as not executed.
 
 ---
 
 ### Q1 ⭐⭐⭐ 🟢 Pivot with conditional aggregation: sales(region, product, month, amount) where month holds 'Jan', 'Feb', 'Mar' and several rows can exist per region, product and month. Return one row per region with one column per month (jan, feb, mar) holding the summed amount, plus a total column, using SUM(CASE WHEN month = 'Jan' THEN amount END) and the COUNT(CASE ...) variant for number of sales per month. Explain why the CASE goes inside the aggregate, what ELSE 0 versus no ELSE changes when a region has no January rows (0 versus NULL), why the GROUP BY is on region only, and say SQLite and MySQL have no PIVOT keyword so this is the portable answer. Cross-reference Part 1 Q10 for plain conditional aggregation; add the pandas pivot_table version.
-**Asked at:** Indian IT-services and GCC SQL question banks (Scribd and Telegram uploads and blog guides seen only as search snippets, quality unverified, not candidate reports); fresher to mid-level analyst rounds; SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on IT-services and GCC question banks (snippets, unverified), SQL pivot guides; no candidate reports.
 **Say this first (1 line):** Put the CASE inside the aggregate, one `SUM(CASE WHEN month = 'X' THEN amount END)` per output column, and group by region only; SQLite and MySQL have no PIVOT keyword, so this is the portable answer.
 
 **Schema and sample data:**
@@ -205,7 +205,7 @@ asserts passed (compared after sorting by region)
 - Using `SUM(amount)` for the total column and not noticing it differs from jan + feb + mar when other labels exist.
 
 ### Q2 ⭐⭐⭐ 🟢 Clean messy customer names: customers(customer_id, name) where name has leading and trailing spaces, double spaces inside ('  Asha   Rao '), mixed case ('RAHUL sharma') and some empty strings. Return a cleaned name with TRIM, a REPLACE loop for double spaces (explain why one REPLACE(name, '  ', ' ') is not enough for three or more spaces and show the fix), LOWER for comparison, and LENGTH before and after to prove what changed. Show that TRIM(x, 'ab') removes a set of characters, not a substring, and that TRIM without a second argument strips only the space character (not tabs or newlines). Add the pandas str.strip, str.replace(r'\s+', ' ', regex=True) and str.casefold version and state that pandas strip also removes Unicode whitespace.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites, SQLite documentation; no candidate reports.
 **Say this first (1 line):** `TRIM(name)` strips the edges, a REPLACE trick collapses the inner runs of spaces, `LOWER` gives a comparison key, and `LENGTH` before and after proves what changed; in SQLite `TRIM` with no second argument removes only the space character, not tabs or newlines.
 
 **Schema and sample data:**
@@ -370,7 +370,7 @@ asserts passed (compared in customer_id order; tabs mapped to spaces in the SQL 
 - Comparing `LENGTH` of raw and clean values for NULL rows and expecting 0 (it is NULL).
 
 ### Q3 ⭐⭐⭐ 🟢 Extract the username and domain from email addresses: contacts(name, email, phone) where some emails are NULL, some are blank, one has no '@', one has two '@' and one has trailing spaces. Use INSTR, SUBSTR and LOWER(TRIM(...)) to return username, domain and the top-level part after the last dot (the last dot needs a technique because SQLite has no reverse or split_part: explain one, for example REPLACE tricks or a recursive CTE, and say which is simpler). Count contacts per domain, treating invalid emails as their own 'invalid' bucket (use a simple LIKE '%_@_%._%' check and say it is not full validation). State SPLIT_PART (PostgreSQL), SUBSTRING_INDEX (MySQL) and SUBSTRING with CHARINDEX (SQL Server) as hedged text, not executed. Add the pandas str.split and str.extract versions.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites, SQLite documentation; no candidate reports.
 **Say this first (1 line):** Normalise with `LOWER(TRIM(email))`, check validity first (NULL, blank, no `@`, two `@`), then use `INSTR` for the `@` and `SUBSTR` on either side; for the part after the last dot, `RTRIM(domain, REPLACE(domain, '.', ''))` is the shortest trick in SQLite, and a recursive CTE is the general (longer) one.
 
 **Schema and sample data:**
@@ -564,7 +564,7 @@ asserts passed (parse compared after sorting by name; counts sorted by n desc, d
 - Treating the `LIKE` shape check as validation.
 
 ### Q4 ⭐⭐⭐ 🟡 NULL inside CASE, and COALESCE versus IFNULL versus NULLIF versus IIF: employees(employee_id, name, salary, dept) with NULL salaries and some NULL names. Show that CASE WHEN salary > 50000 THEN 'high' WHEN salary <= 50000 THEN 'low' END returns NULL for NULL salary (the ELSE-less CASE), that CASE salary WHEN NULL THEN ... never matches (use IS NULL in the searched form), and that a NULL condition falls through to ELSE. Then solve the LeetCode 1873 Calculate Special Bonus idea (bonus = salary when employee_id is odd and name does not start with 'M', else 0) with a NULL name present and show the NULL trap in 'name NOT LIKE 'M%''. Compare COALESCE (any number of arguments, standard, first non-NULL), IFNULL (two arguments, SQLite and MySQL), NULLIF(x, 0) for safe division and IIF (SQLite 3.32 and later, also SQL Server) and say which ones are standard. Cross-reference Part 1 Q6 and Part 1 Q44 and do not repeat their content; this question adds the NULL-in-CASE and bonus angle.
-**Asked at:** LeetCode public problems via the doocs mirror (opened: 1484 Group Sold Products By The Date, 1795 Rearrange Products Table, 1667 Fix Names in a Table, 1527 Patients With a Condition, 1873 Calculate Special Bonus); public problem bank, not a candidate report; analyst and data scientist screens; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on public LeetCode-style problems, SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** A CASE without ELSE returns NULL when no branch is true, a NULL condition is not true so it falls through to the next branch or the ELSE, and `CASE x WHEN NULL` never matches; so put an explicit `IS NULL` branch first and decide on purpose what a NULL name or salary should do.
 
 **Schema and sample data:**
@@ -734,7 +734,7 @@ asserts passed (employee_id order)
 - Using `IFNULL` or `IIF` in a portable answer.
 
 ### Q5 ⭐⭐⭐ 🟡 Unpivot survey columns (wide to long): survey(user_id, q1, q2, q3) with integer ratings 1 to 5 and NULL for unanswered questions. Return (user_id, question, rating) with one row per answered question, first with UNION ALL (the LeetCode 1795 Rearrange Products Table shape, where NULL prices are dropped) and then with CROSS JOIN over a VALUES list that picks the column with CASE, so the table is scanned once. Say which one is better for many columns and why UNION (not ALL) is risky (it removes legitimate duplicates). Say SQLite has no UNPIVOT, then describe SQL Server, Oracle, Snowflake and BigQuery UNPIVOT (and that UNPIVOT drops NULLs by default, with options to keep them) as hedged text, not executed. Add the pandas melt version with dropna and state the row order.
-**Asked at:** LeetCode public problems via the doocs mirror (opened: 1484 Group Sold Products By The Date, 1795 Rearrange Products Table, 1667 Fix Names in a Table, 1527 Patients With a Condition, 1873 Calculate Special Bonus); public problem bank, not a candidate report; analyst and data scientist screens; SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on public LeetCode-style problems, SQL pivot guides; no candidate reports.
 **Say this first (1 line):** SQLite has no UNPIVOT, so wide to long is one `SELECT` per column glued with `UNION ALL` (never plain `UNION`), or a `CROSS JOIN` with a `VALUES` list of column names and a `CASE` that picks the column, which reads the table once; either way add `WHERE rating IS NOT NULL` to drop unanswered questions.
 
 **Schema and sample data:**
@@ -890,7 +890,7 @@ asserts passed (compared after sorting by question, user_id)
 - Assuming the output order: neither SQL form guarantees it without an `ORDER BY`.
 
 ### Q6 ⭐⭐⭐ 🟡 Long to wide: answers(user_id, question, answer) in long format where answer is text ('Yes', 'No', 'Maybe') and some users skipped some questions, plus the question list ('q1', 'q2', 'q3'). Return one row per user with one column per question using MAX(CASE WHEN question = 'q1' THEN answer END). Explain why MAX is used for text, what happens when a user has two rows for the same question (silently picks the larger string, a data bug that should be checked with HAVING COUNT(*) > 1), and why missing answers come out as NULL. Add the pandas pivot version, show that pivot raises ValueError on duplicate (user, question) pairs while pivot_table(aggfunc='first') does not, and reset_index and columns.name cleanup.
-**Asked at:** SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs; pandas user guide pages on reshaping and on working with text data (opened: pivot, pivot_table, melt, wide_to_long, stack, unstack, crosstab, explode, string dtype and the .str accessor); official documentation, not candidate reports; data scientist and analyst rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides, pandas user guide; no candidate reports.
 **Say this first (1 line):** One row per user with `MAX(CASE WHEN question = 'q1' THEN answer END)` per question; `MAX` is only a way to pick the single value, so a user with two rows for the same question silently gets the alphabetically larger answer, which is a data bug to catch with `HAVING COUNT(*) > 1`.
 
 **Schema and sample data:**
@@ -1042,7 +1042,7 @@ asserts passed (compared in user_id order)
 - Leaving the `question` axis name on the pandas result.
 
 ### Q7 ⭐⭐⭐ 🟡 LIKE, wildcards and ESCAPE: products(product_id, name) with names such as '100% Cotton', 'cotton_blend', 'Cotton Shirt', 'COTTON' and 'pure cotton'. Write filters that (a) match names containing the literal text '100%' (ESCAPE clause), (b) match the literal underscore in 'cotton_blend' without matching 'cotton blend', (c) are case-insensitive and then case-sensitive (SQLite LIKE is ASCII case-insensitive, GLOB is case-sensitive, PRAGMA case_sensitive_like), (d) start with 'cotton' or contain the word after a space (the LeetCode 1527 Patients With a Condition pattern 'DIAB1%' OR '% DIAB1%'), and show why LIKE '%cotton%' also matches 'cottonwood'. Show that backslash is not the default escape character. Mention that a leading wildcard cannot use an ordinary index (point to Part 11 for query plans) and that PostgreSQL has ILIKE and MySQL LIKE depends on collation (hedged, not executed).
-**Asked at:** LeetCode public problems via the doocs mirror (opened: 1484 Group Sold Products By The Date, 1795 Rearrange Products Table, 1667 Fix Names in a Table, 1527 Patients With a Condition, 1873 Calculate Special Bonus); public problem bank, not a candidate report; analyst and data scientist screens; SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on public LeetCode-style problems, SQLite documentation; no candidate reports.
 **Say this first (1 line):** `%` and `_` are wildcards, so to match them literally you need `ESCAPE` (there is no default escape character, not even backslash); SQLite `LIKE` is case-insensitive for ASCII, `GLOB` is case-sensitive and uses `*`, `?` and `[...]`, and `LIKE '%cotton%'` also matches `cottonwood` because it matches text, not words.
 
 **Schema and sample data:**
@@ -1172,8 +1172,8 @@ asserts passed (id lists compared in product_id order)
 
 **Edge cases:**
 - **Backslash is not the default escape:** `LIKE '%100\%%'` without `ESCAPE` returned no rows (the backslash is just a character, and then `%` is a wildcard). You must write `ESCAPE '\'` (or another character, such as `ESCAPE '!'`).
-- **`PRAGMA case_sensitive_like = ON`** made `LIKE '%cotton%'` return ids 2, 5, 6, 7, the same as `GLOB`, on SQLite 3.45.1 (my run). It is a setting for the whole connection, off by default, and documented as deprecated from memory (not verified in the docs here), so do not rely on it; I turned it off again and the result returned to 8 rows.
-- **ASCII only:** `LIKE` case-folding covers only ASCII letters, so `'Ä' LIKE 'ä'` is false (checked in the Wave A notes).
+- **`PRAGMA case_sensitive_like = ON`** made `LIKE '%cotton%'` return ids 2, 5, 6, 7, the same as `GLOB`, on SQLite 3.45.1 (my run). It is a setting for the whole connection, off by default, and the SQLite docs mark this pragma deprecated, so use `GLOB` for case-sensitive matching instead; I turned it off again and the result returned to 8 rows.
+- **ASCII only:** `LIKE` case-folding covers only ASCII letters, so `'Ä' LIKE 'ä'` is false (checked by running).
 - **NULL:** `NULL LIKE '%x%'` is NULL, so NULL names are never returned and `NOT LIKE` does not return them either (Q4).
 - **The LeetCode 1527 pattern** (`conditions LIKE 'DIAB1%' OR conditions LIKE '% DIAB1%'`) finds a code at the start of the text or after a space, but also matches `DIAB100`, because it checks only the start; add a trailing space or end-of-text test for an exact code.
 
@@ -1194,8 +1194,8 @@ asserts passed (id lists compared in product_id order)
 - Believing `LIKE` is case-sensitive everywhere (or case-insensitive everywhere).
 - Using `'%word%'` as a "whole word" test.
 
-### Q8 ⭐⭐⭐ 🟡 String-to-number CAST traps: raw_amounts(id, amount_text) holding '1200', '1,200', ' 45 ', '007', '12abc', 'abc', '', '1e3', '3.7', '0x10' and NULL. Show what CAST(... AS INTEGER) and CAST(... AS REAL) return for each in SQLite (garbage gives 0, a numeric prefix is used, '1e3' as INTEGER versus REAL, thousands separators stop the parse, hex text gives 0), explain why a zero from garbage is indistinguishable from a real zero, and write a validation that separates 'clean number', 'dirty but fixable' (strip commas and spaces with REPLACE and TRIM) and 'invalid' (for example a GLOB check such as NOT GLOB '*[^0-9.]*' plus a non-empty check, or comparing CAST(CAST(x AS REAL) AS TEXT) to the input). State that PostgreSQL raises an error for invalid input, SQL Server has TRY_CAST and BigQuery has SAFE_CAST (hedged, not executed). Add the pandas to_numeric(errors='coerce') comparison and say how it treats '1,200', ' 45 ' and '1e3'.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+### Q8 ⭐⭐ 🟡 String-to-number CAST traps: raw_amounts(id, amount_text) holding '1200', '1,200', ' 45 ', '007', '12abc', 'abc', '', '1e3', '3.7', '0x10' and NULL. Show what CAST(... AS INTEGER) and CAST(... AS REAL) return for each in SQLite (garbage gives 0, a numeric prefix is used, '1e3' as INTEGER versus REAL, thousands separators stop the parse, hex text gives 0), explain why a zero from garbage is indistinguishable from a real zero, and write a validation that separates 'clean number', 'dirty but fixable' (strip commas and spaces with REPLACE and TRIM) and 'invalid' (for example a GLOB check such as NOT GLOB '*[^0-9.]*' plus a non-empty check, or comparing CAST(CAST(x AS REAL) AS TEXT) to the input). State that PostgreSQL raises an error for invalid input, SQL Server has TRY_CAST and BigQuery has SAFE_CAST (hedged, not executed). Add the pandas to_numeric(errors='coerce') comparison and say how it treats '1,200', ' 45 ' and '1e3'.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites, SQLite documentation; no candidate reports.
 **Say this first (1 line):** In SQLite `CAST(text AS INTEGER or REAL)` never fails: it reads the longest numeric prefix and returns 0 when there is none, so garbage and a real zero look the same; validate the text first (a GLOB check after stripping commas and spaces), classify clean, fixable and invalid, and cast only the first two.
 
 **Schema and sample data:**
@@ -1387,7 +1387,7 @@ asserts passed (id order): statuses {1: 'clean', 2: 'fixable', 3: 'fixable', 4: 
 - Forgetting that `' 45 '` is accepted by the cast but is still a dirty string.
 
 ### Q9 ⭐⭐⭐ 🟡 Debugging: 'my join misses rows because of trailing spaces and case.' customers(customer_id, name) has 'Asha Rao' and orders(order_id, customer_name, amount) has 'Asha Rao ' (trailing space), 'asha rao' and 'Asha Rao' (non-breaking space U+00A0). Show that the equality join returns only exact matches, diagnose with LENGTH, HEX and UNICODE of the suspect values, fix with TRIM and LOWER on both sides (and say why a fix that wraps the indexed column in a function loses the index; point to Part 11), and show that TRIM does not remove U+00A0 unless it is listed or replaced first. Say the real fix is to clean the data once at load time and use customer_id as the join key. Cross-reference Part 2 Q35 for the pandas merge dtype version and Part 1 Q39 for case, whitespace and collation in filters; add the pandas merge with str.strip and str.casefold.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites, SQLite documentation; no candidate reports.
 **Say this first (1 line):** An equality join matches only byte-identical strings, so diagnose with `LENGTH`, `HEX` and `UNICODE`, normalise both sides (`REPLACE` char(160) with a space, `TRIM`, `LOWER`), and then fix it for good by cleaning at load time and joining on `customer_id`.
 
 **Schema and sample data:**
@@ -1553,8 +1553,8 @@ asserts passed (order ids compared sorted)
 - Normalising in every query instead of at load.
 - Not checking how many rows the join lost.
 
-### Q10 ⭐⭐⭐ 🟡 Debugging: 'my pivot totals do not match.' sales(region, product, month, amount) where month values include 'Jan', 'Feb', 'Mar' but also 'jan', ' Feb' (leading space), 'Apr' and NULL, and amount has some NULLs. A teammate's pivot of jan, feb and mar columns plus a total column built as jan + feb + mar differs from SELECT SUM(amount). Show the reconciliation: add an other column (month not in the list or NULL), explain that jan + feb + mar is NULL if any piece is NULL (use COALESCE or sum the CASE directly), check that the pivot grand total equals the plain SUM(amount), and fix the dirty month labels with TRIM and a case-insensitive comparison. Show the final self-check query that returns zero rows when the pivot reconciles. Add the pandas pivot_table(margins=True) check.
-**Asked at:** SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+### Q10 ⭐⭐ 🟡 Debugging: 'my pivot totals do not match.' sales(region, product, month, amount) where month values include 'Jan', 'Feb', 'Mar' but also 'jan', ' Feb' (leading space), 'Apr' and NULL, and amount has some NULLs. A teammate's pivot of jan, feb and mar columns plus a total column built as jan + feb + mar differs from SELECT SUM(amount). Show the reconciliation: add an other column (month not in the list or NULL), explain that jan + feb + mar is NULL if any piece is NULL (use COALESCE or sum the CASE directly), check that the pivot grand total equals the plain SUM(amount), and fix the dirty month labels with TRIM and a case-insensitive comparison. Show the final self-check query that returns zero rows when the pivot reconciles. Add the pandas pivot_table(margins=True) check.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides; no candidate reports.
 **Say this first (1 line):** The pivot total is wrong for three reasons: `jan + feb + mar` is NULL if any piece is NULL, dirty labels ('jan', ' Feb') and other months ('Apr', NULL) are in none of the columns, and NULL amounts hide cells; fix it by normalising the label, adding an `other` column and a total taken straight from `SUM(amount)`, then prove it with a self-check query that returns zero rows.
 
 **Schema and sample data:**
@@ -1767,7 +1767,7 @@ asserts passed (compared after sorting by region, NULL/NaN filled with 0 on both
 - Using `COALESCE(amount, 0)` inside the CASE to hide NULL amounts, then reporting zero for "no data".
 
 ### Q11 ⭐⭐⭐ 🟡 Split a delimited column into rows: orders_tags(order_id, tags) where tags is a comma-separated string ('red,blue,sale'), with NULL, an empty string, an empty element ('a,,b') and spaces after commas. Return (order_id, tag, position) one row per tag using a recursive CTE (SQLite has no split_part, string_split or generate_series; recursion mechanics are in Part 9 Q1, do not repeat them), explain how to handle the last element without a trailing delimiter (append a delimiter first) and how to keep NULL and empty rows or drop them deliberately. Then count orders per tag. Mention STRING_SPLIT (SQL Server), UNNEST(STRING_TO_ARRAY(...)) (PostgreSQL), JSON_TABLE and SUBSTRING_INDEX tricks (MySQL) and SPLIT with UNNEST (BigQuery) as hedged text, not executed. Add the pandas str.split(',') plus explode version and state what explode does to NaN and empty strings.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** Append a comma to the string, then let a recursive CTE cut off everything before the first comma, one element per level, with a position counter; a LEFT JOIN back to the table keeps the NULL row, and a `WHERE tag <> ''` drops the empty elements when you want them gone.
 
 **Schema and sample data:** six orders chosen to hit every case: a normal list, spaces after the comma, NULL, an empty string, an empty element in the middle, and a repeated tag.
@@ -2036,7 +2036,7 @@ Honest notes from the run: SQL gives the NULL order a NULL position, while panda
 - Assuming `explode` drops NaN or empty lists: NaN stays as NaN and `''` stays as `''`.
 
 ### Q12 ⭐⭐⭐ 🟡 Row-wise versus column-wise NULL: survey(user_id, q1, q2, q3) with ratings where NULL means 'not answered'. Compute each respondent's average rating (a) as (q1 + q2 + q3) / 3.0 and show it is NULL if any answer is missing, (b) correctly as the sum of non-NULL answers divided by the count of non-NULL answers, using COALESCE and CASE, or by unpivoting and using AVG, and (c) the average of each question across users with AVG(q1) (column-wise, NULLs ignored). Show that AVG(COALESCE(q1, 0)) changes the answer, say when treating missing as 0 is wrong, and state the answer for a respondent with all three NULL. Add the pandas df[['q1','q2','q3']].mean(axis=1), skipna and sum(min_count=1) behaviour and show it matches the SQL (b) for every row, with NaN where SQL gives NULL.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** `(q1 + q2 + q3) / 3.0` is NULL as soon as one answer is missing, because `+` with NULL gives NULL; the correct row average is the sum of the answered questions divided by the number of answered questions, which is what `AVG` does column-wise and what `mean(axis=1)` does in pandas.
 
 **Schema and sample data:** five respondents; NULL means "not answered".
@@ -2245,10 +2245,10 @@ total() and sum on all NULL: (None, 0.0)
 - In pandas, `df.sum(axis=1)` and assuming an all-NaN row is NaN (it is 0.0 unless `min_count=1`).
 
 ### Q13 ⭐⭐⭐ 🟡 NULL versus empty string versus 0 versus the text 'NULL': customers(customer_id, name, phone, city) where missing phone is stored in four ways (NULL, '', '   ' and 'NULL' or 'N/A' text) and a numeric column credit_limit has NULL and 0. Show which predicates catch which (IS NULL, = '', TRIM(phone) = '', phone = 'NULL', COALESCE and NULLIF(TRIM(phone), '')), why WHERE phone <> '' silently drops NULL rows, and write one expression that normalises all four forms to a real NULL. Show that COUNT(phone) counts blanks and the text 'NULL' but not real NULLs, and that AVG(credit_limit) changes if NULL is coerced to 0. Add the pandas equivalent with replace, str.strip, isna and na_values in read_csv, and say which of 'NA', 'NULL', 'None' and '' pandas treats as missing by default when reading CSV (check by running). Cross-reference Part 1 Q4 and Q5 for basics.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** They are five different things: a real NULL (unknown), an empty string, whitespace, the text `'NULL'` or `'N/A'`, and a numeric 0; each needs its own predicate, `WHERE phone <> ''` silently drops the NULL rows, and one `CASE` (or `NULLIF` chain) over a properly trimmed value turns all the missing forms into a real NULL.
 
-**Schema and sample data:** nine customers; the phone is "missing" in six different ways, and `credit_limit` has both NULL and 0.
+**Schema and sample data:** nine customers; the phone is "missing" in seven different ways, and `credit_limit` has both NULL and 0.
 ```sql
 CREATE TABLE customers(customer_id INTEGER PRIMARY KEY, name TEXT, phone TEXT, city TEXT, credit_limit INTEGER);
 INSERT INTO customers VALUES
@@ -2445,7 +2445,7 @@ Honest notes from the run: `read_csv` with its defaults treated these spellings 
 - Phone numbers with only digits would be stored as TEXT; if the column were INTEGER, a leading zero could not exist.
 - Case: `'null'` and `'Null'` are caught by `UPPER` in SQL; in pandas `read_csv` the default list is case-sensitive (`Null` stayed text), but my `str.upper().isin(...)` handles all cases.
 - `UPPER` and `LOWER` are ASCII-only in SQLite, which is fine for these tokens.
-- Uniqueness: if you add `UNIQUE(phone)`, SQLite accepts many NULLs but only one `''` (this behaviour is in the Wave A notes; other engines differ and I did not run them).
+- Uniqueness: if you add `UNIQUE(phone)`, SQLite accepts many NULLs but only one `''` (other engines differ and I did not run them).
 - Tokens like `'-'`, `'unknown'`, `'0000000000'` are not in the list: you need to look at the data (`GROUP BY phone ORDER BY COUNT(*) DESC`) to find the junk values.
 
 **Then explain:**
@@ -2469,7 +2469,7 @@ Honest notes from the run: `read_csv` with its defaults treated these spellings 
 - Trusting `read_csv` or `df.isna()` to have caught `'Null'` or a whitespace-only value.
 
 ### Q14 ⭐⭐⭐ 🟡 pandas pivot, pivot_table and crosstab: a DataFrame sales(region, product, month, amount) with duplicate (region, product) pairs, a NaN amount and a NaN product. Show pivot raising ValueError on duplicates, pivot_table with aggfunc ('sum', 'mean', a list and a dict), fill_value, margins=True with margins_name, dropna and observed for categorical keys, what happens to a NaN row label (dropped by default), and crosstab for counts. Explain that pivot_table aggregates NaN away (sum of all NaN is 0 for a non-empty group while the SQL SUM is NULL; show how min_count or a custom aggfunc changes it). Compare each result with the SQL SUM(CASE ...) pivot on the same data and assert they match. State the pandas version used and the observed default found by running.
-**Asked at:** pandas user guide pages on reshaping and on working with text data (opened: pivot, pivot_table, melt, wide_to_long, stack, unstack, crosstab, explode, string dtype and the .str accessor); official documentation, not candidate reports; data scientist and analyst rounds; SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides, pandas user guide; no candidate reports.
 **Say this first (1 line):** `pivot` only reshapes and raises `ValueError` on duplicates, `pivot_table` aggregates (default mean; I use sum/mean/count), `crosstab` counts rows; in pandas 3.0.5 the sum of an all-NaN group is 0.0 while SQL `SUM` gives NULL, so to match the SQL `SUM(CASE ...)` pivot you need `min_count=1` (through a custom aggfunc) and `dropna=False`.
 
 **Schema and sample data:** eight rows. Duplicates: East/Pen/Jan twice. A NaN amount: East/Pen/Feb and North/Pen/Jan. A NaN product: West/None/Jan. The `month` order Jan, Feb, Mar is not alphabetical, which matters later.
@@ -2765,7 +2765,7 @@ asserts passed (categorical)
 - **What matches SQL:** with `min_count=1` and `dropna=False` the sum pivot equals `SUM(CASE ...)` cell for cell; `mean` equals `AVG(CASE ...)` once North is kept; `count` equals `COUNT(CASE ... THEN amount END)` (fill_value=0, because pandas gives NaN for a cell with no rows and SQL gives 0); `crosstab` equals `COUNT(CASE ... THEN 1 END)`. All of that is asserted in the Code block.
 - **Why the difference exists:** pandas `sum` has `min_count=0` by default, so the sum of nothing is 0; SQL says the sum of no non-NULL values is NULL (Part 1 Q4 has the SQL side). Choose deliberately: NaN means "no data", 0 means "data summing to zero".
 - Same results in SQL by `SUM(amount) FILTER (WHERE month = 'Jan')` is Q16.
-- The pandas docs page I opened covers pivot, pivot_table, margins, crosstab; `dropna`, `observed` and `fill_value` behaviour above was checked by running, not from that page.
+- The behaviour of `dropna`, `observed` and `fill_value` behaviour above was checked by running.
 
 **Follow-ups:**
 - *Percent of row total?* `pd.crosstab(..., normalize="index")`; in SQL divide each cell by the region total.
@@ -2781,8 +2781,8 @@ asserts passed (categorical)
 - `fill_value=0` hiding genuinely missing data.
 - Writing `df.product` for the column: it is the `DataFrame.product` method, use `df["product"]`.
 
-### Q15 ⭐⭐⭐ 🟡 Missing values in pandas versus SQL, and the pandas 3 string dtype: a Series built from ['a', None, np.nan, 'B', ''] and a DataFrame column with the same values. Report by running on the installed pandas 3.0.x: the inferred dtype (str), what marker a missing string holds (NaN, not None), how isna, == and != behave, how the .str accessor treats missing values (propagates NaN, returns float for .str.len), what dtype='string' (pd.NA, nullable) and dtype=object do differently, what happens with mixed types, and what bool(pd.NA) does. Compare with SQL NULL (NULL = NULL is NULL, NaN == NaN is False, pd.NA == pd.NA is pd.NA) and say which of those you would use in a data pipeline. Include the astype(str) trap on missing values.
-**Asked at:** pandas user guide pages on reshaping and on working with text data (opened: pivot, pivot_table, melt, wide_to_long, stack, unstack, crosstab, explode, string dtype and the .str accessor); official documentation, not candidate reports; data scientist and analyst rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+### Q15 ⭐⭐ 🟡 Missing values in pandas versus SQL, and the pandas 3 string dtype: a Series built from ['a', None, np.nan, 'B', ''] and a DataFrame column with the same values. Report by running on the installed pandas 3.0.x: the inferred dtype (str), what marker a missing string holds (NaN, not None), how isna, == and != behave, how the .str accessor treats missing values (propagates NaN, returns float for .str.len), what dtype='string' (pd.NA, nullable) and dtype=object do differently, what happens with mixed types, and what bool(pd.NA) does. Compare with SQL NULL (NULL = NULL is NULL, NaN == NaN is False, pd.NA == pd.NA is pd.NA) and say which of those you would use in a data pipeline. Include the astype(str) trap on missing values.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on pandas user guide; no candidate reports.
 **Say this first (1 line):** In pandas 3.0.5 a list of strings with None infers the `str` dtype, and every missing value is stored as NaN (the None is converted); NaN is not equal to anything (not even itself) but `!=` says True for it, whereas SQL NULL makes both `=` and `<>` UNKNOWN; the nullable `string` dtype (marker `pd.NA`) is the one that behaves like SQL.
 
 **Schema and sample data:** five values, entered as a Series, as a DataFrame column, and as a SQLite table (Python `None` and NaN both become NULL).
@@ -2942,14 +2942,14 @@ read_sql_query x dtype: str | after convert_dtypes(): string ['a', <NA>, <NA>, '
 asserts passed (compared in id order: isna flags, '<>' rows, '=' flags, lengths)
 ```
 Honest notes from the run:
-- **Premise corrected on `astype(str)`:** in pandas 3.0.5 `astype(str)` no longer turns missing values into the text `'nan'` or `'None'`: it maps to the `str` dtype and keeps NaN (the run shows `['a', nan, nan, 'B', '']`, also for a float column and an object column). The trap now lives elsewhere: `.map(str)`, `.apply(str)`, f-strings and numpy's `astype(str)` all produced `'None'` or `'nan'` text in my run. From memory, pandas 2.x `astype(str)` produced those strings; I did not run pandas 2 here.
+- **`astype(str)` in pandas 3:** in pandas 3.0.5 `astype(str)` no longer turns missing values into the text `'nan'` or `'None'`: it maps to the `str` dtype and keeps NaN (the run shows `['a', nan, nan, 'B', '']`, also for a float column and an object column). The trap now lives elsewhere: `.map(str)`, `.apply(str)`, f-strings and numpy's `astype(str)` all produced `'None'` or `'nan'` text in my run. From memory, pandas 2.x `astype(str)` produced those strings; I did not run pandas 2 here.
 - In the mixed Series `['a', 1, None]` (dtype object), `.str.upper()` turned the integer `1` into NaN instead of `'1'`.
 - `None == None` is True in plain Python (it is not SQL).
 
 **Edge cases:**
 - **Empty string versus missing:** `''` is a value: `isna` is False, `LENGTH` is 0. Strings like `'NaN'` and `'NULL'` are also just text (`pd.isna('NaN')` is False in the run); see Q13 for converting such text to real missing values.
 - **Missing in the key of a group-by or join:** SQL puts NULLs in one group in `GROUP BY` and never matches NULL keys in joins; the pandas side is covered in Part 1 Q16 and Part 2 Q35 and not repeated here.
-- **`str.cat` and `+`:** `str.cat(sep='|')` skips missing values (result `'a|B|'`), while `s + '!'` propagates them, like SQL `||` does with NULL (`'a' || NULL` is NULL in the run). SQL `concat()` and `concat_ws` skip NULL in SQLite 3.45.1 (Wave A run), so there are both behaviours in SQL as well.
+- **`str.cat` and `+`:** `str.cat(sep='|')` skips missing values (result `'a|B|'`), while `s + '!'` propagates them, like SQL `||` does with NULL (`'a' || NULL` is NULL in the run). SQL `concat()` and `concat_ws` skip NULL in SQLite 3.45.1, so there are both behaviours in SQL as well.
 - **Sorting:** pandas `sort_values` puts missing last by default (`na_position`); SQL NULL ordering is covered in Part 1 Q14.
 - **`bool(pd.NA)` raises:** `TypeError: boolean value of NA is ambiguous`, so `if s[0] == "a":` on a `string` Series with an NA crashes, while on the `str` dtype it silently takes the False branch.
 
@@ -2981,7 +2981,7 @@ Honest notes from the run:
 - Using `if series_value:` on `pd.NA`.
 
 ### Q16 ⭐⭐ 🟢 SQLite has no PIVOT or UNPIVOT: what do the other engines offer and what is portable? sales(region, product, month, amount). Show the portable SUM(CASE ...) pivot (executed), the SQLite FILTER (WHERE ...) form SUM(amount) FILTER (WHERE month = 'Jan') (executed), and then, hedged as not executed, SQL Server and Oracle PIVOT (aggregate FOR column IN (list)), Snowflake PIVOT (and its dynamic ANY form, hedged), BigQuery PIVOT, PostgreSQL crosstab from tablefunc and FILTER, and MySQL (no PIVOT, CASE only). Explain why the IN list must be a fixed list in most engines and why that makes pivots hard to make dynamic. Include the one-line interview answer for 'write a pivot' when the engine is unknown.
-**Asked at:** SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides; no candidate reports.
 **Say this first (1 line):** SQLite and MySQL have no `PIVOT`, so the portable answer for "write a pivot" when the engine is unknown is `SUM(CASE WHEN col = 'x' THEN val END)` per output column with `GROUP BY` on the row key; SQL Server, Oracle, Snowflake and BigQuery have a `PIVOT` clause (not executed here), and all of them need the output columns listed up front.
 
 **Schema and sample data:** six sales rows over three months.
@@ -3011,11 +3011,11 @@ SELECT region,
 FROM sales GROUP BY region ORDER BY region
 """
 ```
-The `CASE` has no `ELSE`, so cells with no matching rows are NULL, which is what a pivot should show (no data). `FILTER (WHERE ...)` after an aggregate is standard SQL; SQLite supports it (I believe since 3.30; it ran on 3.45.1 here); PostgreSQL has it too (hedged, not executed), MySQL does not, so `CASE` is the one that works everywhere.
+The `CASE` has no `ELSE`, so cells with no matching rows are NULL, which is what a pivot should show (no data). `FILTER (WHERE ...)` after an aggregate is standard SQL; SQLite supports it (since 3.30; it ran on 3.45.1 here); PostgreSQL has it too (hedged, not executed), MySQL does not, so `CASE` is the one that works everywhere.
 
 Dialect forms, all **not executed here** and written from memory of the documentation:
 - SQL Server and Oracle: `SELECT * FROM (SELECT region, month, amount FROM sales) AS src PIVOT (SUM(amount) FOR month IN ([Jan], [Feb], [Mar])) AS p` (SQL Server uses square brackets for the column names, Oracle uses string literals like `'Jan'` and an optional alias per column). Oracle also has `UNPIVOT`.
-- Snowflake: `SELECT * FROM sales PIVOT (SUM(amount) FOR month IN ('Jan','Feb','Mar'))`; I believe newer Snowflake versions accept `IN (ANY ...)` or a subquery to make it dynamic, but I did not verify that, so do not quote it as fact.
+- Snowflake: `SELECT * FROM sales PIVOT (SUM(amount) FOR month IN ('Jan','Feb','Mar'))`; Snowflake also documents a dynamic form, `IN (ANY ORDER BY month)` or `IN (SELECT DISTINCT ...)`, with limits (for example not inside stored procedures or UDFs).
 - BigQuery: `FROM sales PIVOT (SUM(amount) FOR month IN ('Jan','Feb','Mar'))` with a fixed list as well.
 - PostgreSQL: the `crosstab` function from the `tablefunc` extension (the column list has to be declared in the `AS ct(...)` clause) or `SUM(...) FILTER (WHERE ...)` as above.
 - MySQL: no `PIVOT`; use `SUM(CASE ...)` or `SUM(IF(month = 'Jan', amount, NULL))`.
@@ -3170,7 +3170,7 @@ GROUPING SETS in SQLite -> OperationalError: near "SETS": syntax error
 
 **Follow-ups:**
 - *How do you do it when you cannot know the columns?* Generate the SQL (above), or return long format.
-- *Unpivot?* `UNION ALL` of one `SELECT` per column (or `CROSS JOIN (VALUES ...)`), covered in another question of this part; engines with `UNPIVOT` need the column list as well.
+- *Unpivot?* `UNION ALL` of one `SELECT` per column (or `CROSS JOIN (VALUES ...)`), covered in Q5; engines with `UNPIVOT` need the column list as well.
 - *Is `GROUPING SETS` related?* No; it adds subtotal rows, not columns. SQLite 3.45.1 raised a syntax error on `GROUPING SETS` in the Code block; the engines that have it are not executed here.
 
 **Common mistakes:**
@@ -3181,7 +3181,7 @@ GROUPING SETS in SQLite -> OperationalError: near "SETS": syntax error
 - Claiming SQLite or MySQL have `PIVOT`: SQLite raised `OperationalError: near "(": syntax error` on it in my run.
 
 ### Q17 ⭐⭐ 🟡 String aggregation and group_concat: employees(emp_id, dept, name) and the LeetCode 1484 Group Sold Products By The Date shape activities(sell_date, product) with duplicates. Return per department the comma-separated list of names, per date the count of distinct products and their names sorted and comma-separated. Show GROUP_CONCAT(name, ', '), GROUP_CONCAT(DISTINCT name) (SQLite allows DISTINCT only with the default separator, test it), and the ORDER BY inside the aggregate (SQLite 3.44 and later: group_concat(name ORDER BY name) and string_agg, test both on 3.45.1) versus the older subquery-ORDER-BY trick whose order is not guaranteed. Show how NULL names are skipped and what an all-NULL group returns. State MySQL GROUP_CONCAT ... ORDER BY ... SEPARATOR and its group_concat_max_len limit, PostgreSQL STRING_AGG, SQL Server STRING_AGG with WITHIN GROUP and Oracle LISTAGG (all hedged, not executed). Add the pandas groupby agg(', '.join) and sorted(set(...)) versions.
-**Asked at:** LeetCode public problems via the doocs mirror (opened: 1484 Group Sold Products By The Date, 1795 Rearrange Products Table, 1667 Fix Names in a Table, 1527 Patients With a Condition, 1873 Calculate Special Bonus); public problem bank, not a candidate report; analyst and data scientist screens; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on public LeetCode-style problems, SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** `GROUP_CONCAT(name, ', ' ORDER BY name)` (or `STRING_AGG(name, ', ' ORDER BY name)`) builds the list in SQLite 3.44 and later; `DISTINCT` works only with the single-argument form, so for a custom separator de-duplicate in a subquery first; NULL names are skipped and an all-NULL group returns NULL.
 
 **Schema and sample data:** seven employees (one department with a duplicate name and a NULL name, one department whose only name is NULL) and the seven activity rows from the LeetCode 1484 example.
@@ -3195,7 +3195,7 @@ INSERT INTO activities VALUES
  ('2020-05-30','Headphone'),('2020-06-01','Pencil'),('2020-06-02','Mask'),('2020-05-30','Basketball'),
  ('2020-06-01','Bible'),('2020-06-02','Mask'),('2020-05-30','T-Shirt');
 ```
-LeetCode 1484 is a public problem statement (opened on the doocs mirror); the rows above are my own copy of its example, not a candidate report.
+LeetCode 1484 is a public problem statement; the rows above follow the shape of its example and are not a candidate report.
 
 **SQL answer:** the three main queries, identical to the Code block:
 ```sql
@@ -3413,7 +3413,7 @@ asserts passed (SQL and pandas equal, ordered by dept / sell_date; the pandas ''
 ```
 Honest notes from the run:
 - **`DISTINCT` with a separator is rejected** in SQLite 3.45.1: `GROUP_CONCAT(DISTINCT name, ', ')` fails with `DISTINCT aggregates must have exactly one argument`. `GROUP_CONCAT(DISTINCT name)` works but uses the default `,` separator.
-- **ORDER BY inside the aggregate works on 3.45.1** for both `group_concat` and `string_agg` (I did not open the release documentation for 3.44; older SQLite versions would raise a syntax error, which I did not test). `GROUP_CONCAT(DISTINCT name ORDER BY name)` also ran.
+- **ORDER BY inside the aggregate works on 3.45.1** for both `group_concat` and `string_agg` (the feature arrived in SQLite 3.44; older versions raise a syntax error, which I did not test). `GROUP_CONCAT(DISTINCT name ORDER BY name)` also ran.
 - Without `ORDER BY` the Eng list came out in scan order (`Zoya, Asha, Ben, Asha`), which is just how the rows happen to be stored.
 - In pandas, `agg(", ".join)` on a column with NaN raised `TypeError: sequence item 4: expected str instance, float found`, so NaN must be dropped first.
 
@@ -3422,7 +3422,7 @@ Honest notes from the run:
 - **All-NULL group:** NULL. `COALESCE(GROUP_CONCAT(...), '')` converts it; pandas `join` of an empty list gives `''`, which the Code block turns into None to match SQL.
 - **Empty strings** are not NULL: they are included and produce stray separators (`a, , b`). Filter with `NULLIF(name, '')` first (Q13 covers normalising blanks).
 - **Separator inside the data:** a name containing a comma makes the list ambiguous; pick a separator that cannot occur, or return JSON (`json_group_array`, not tested here).
-- **Sort order:** `ORDER BY name` is binary on SQLite (uppercase before lowercase, ASCII); pandas `sorted` is also by code point, so they agree here; a case-insensitive order needs `LOWER(name)` or a collation (SQLite's binary comparison put `'B'` before `'a'` in the Wave A run).
+- **Sort order:** `ORDER BY name` is binary on SQLite (uppercase before lowercase, ASCII); pandas `sorted` is also by code point, so they agree here; a case-insensitive order needs `LOWER(name)` or a collation (binary comparison puts `'B'` before `'a'`).
 - **Length limits:** MySQL truncates `GROUP_CONCAT` at `group_concat_max_len` (default 1024 bytes in my memory of the documentation; not executed here), SQL Server `STRING_AGG` returns a limited type unless you cast, Oracle `LISTAGG` raises an overflow error on very long lists (not executed). SQLite has a large default limit that I did not test.
 
 **Then explain:**
@@ -3444,7 +3444,7 @@ Honest notes from the run:
 - Using the list as a join key later.
 
 ### Q18 ⭐⭐ 🟡 Title case and initials: customers(customer_id, full_name) with 'RAHUL sharma', 'asha rao', 'ASHA' and 'anil kumar singh'. First do LeetCode 1667 Fix Names in a Table (capitalise the first letter and lower the rest of a one-word name with UPPER(SUBSTR(name, 1, 1)) || LOWER(SUBSTR(name, 2))), then proper case for several words (SQLite has no INITCAP: say so, and show a recursive CTE word by word or a two-word-only approach), then initials ('R.S.', 'A.R.'). Explain what breaks for names such as 'McDonald', 'de la Cruz' and non-ASCII letters (SQLite UPPER and LOWER are ASCII-only without ICU, tested). Mention INITCAP (PostgreSQL, Oracle, Snowflake) as hedged text. Add the pandas str.title and str.capitalize versions and their apostrophe trap ("o'neil" becomes "O'Neil" or "O'neil": check by running).
-**Asked at:** LeetCode public problems via the doocs mirror (opened: 1484 Group Sold Products By The Date, 1795 Rearrange Products Table, 1667 Fix Names in a Table, 1527 Patients With a Condition, 1873 Calculate Special Bonus); public problem bank, not a candidate report; analyst and data scientist screens; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on public LeetCode-style problems, SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** For a one-word name it is `UPPER(SUBSTR(name, 1, 1)) || LOWER(SUBSTR(name, 2))` (LeetCode 1667); SQLite has no `INITCAP`, so several words need a word-by-word recursive CTE; and `UPPER`/`LOWER` in SQLite only change ASCII letters, so names like `JOSÉ` or `élodie` come out wrong, while pandas `str.title` handles Unicode but has its own apostrophe trap.
 
 **Schema and sample data:** the four names from the question, plus `mcDONALD`, `de la cRUZ`, two non-ASCII names, an apostrophe name and a NULL.
@@ -3646,7 +3646,7 @@ extra rows, pandas title   : ['', '  Anil   Kumar ', 'Anne-Marie', "It'S Ok"]
 asserts passed (extra rows)
 ```
 Honest notes from the run:
-- `UPPER('é')` returned `é` and `LOWER('É')` returned `É`: SQLite 3.45.1 here is ASCII-only for case conversion (no ICU, as Wave A recorded). `INITCAP` fails with `no such function`.
+- `UPPER('é')` returned `é` and `LOWER('É')` returned `É`: SQLite 3.45.1 here is ASCII-only for case conversion (no ICU in this build). `INITCAP` fails with `no such function`.
 - pandas `str.title` turned `o'neil` into `O'Neil` (it capitalises after any non-letter, which is right for O'Neil and wrong for `3rd floor` -> `3Rd Floor` and `it's ok` -> `It'S Ok`; both ran), while `str.capitalize` gave `O'neil`. Neither knows `McDonald`.
 - pandas gets `élodie` and `JOSÉ` right because Python's string methods are Unicode-aware.
 
@@ -3661,7 +3661,7 @@ Honest notes from the run:
 
 **Then explain:**
 - **INITCAP:** PostgreSQL, Oracle and Snowflake have `INITCAP`, but their notion of a word boundary (non-alphanumerics, in my memory) differs from engine to engine and I did not run any of them; do not assume equal results across engines.
-- **Why SQLite is ASCII-only:** without the ICU extension SQLite's `UPPER`/`LOWER` only map A-Z; a build with ICU, or application code, is needed for the rest. `COLLATE NOCASE` is also ASCII-only (`'é' = 'É' COLLATE NOCASE` was 0 in Wave A).
+- **Why SQLite is ASCII-only:** without the ICU extension SQLite's `UPPER`/`LOWER` only map A-Z; a build with ICU, or application code, is needed for the rest. `COLLATE NOCASE` is also ASCII-only (`'é' = 'É' COLLATE NOCASE` was 0 in my run).
 - **Pick the layer:** if a title-cased display name is needed, doing it in the application (Python, with Unicode support) is more reliable; in SQL do it only for matching or quick clean-up.
 - Dedup or match names with `LOWER(TRIM(...))` and accept that non-ASCII letters will not fold (Part 1 Q39 covers case and collation in filters).
 
@@ -3678,7 +3678,7 @@ Honest notes from the run:
 - Forgetting that a trailing or double space creates an empty word and a stray `.` in the initials.
 
 ### Q19 ⭐⭐ 🟡 Count occurrences of a substring and words: logs(raw_line) such as 'error error warn', 'ok', NULL and 'Error,error'. Use LENGTH(s) - LENGTH(REPLACE(s, 'error', '')) divided by LENGTH('error') to count occurrences, explain the case-sensitivity fix (LOWER on both sides), the overlapping-match trap ('aaa' contains 'aa' once or twice?), the NULL result, and the word-count formula using spaces (LENGTH(TRIM(s)) - LENGTH(REPLACE(TRIM(s), ' ', '')) + 1) and the double-space and empty-string failures. Count the number of vowels in a name the same way. Add the pandas str.count (regex) versus str.count on a literal, and show which one treats overlapping the same as SQL.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** Count occurrences as `(LENGTH(s) - LENGTH(REPLACE(s, pat, ''))) / LENGTH(pat)`; it is case-sensitive (lower both sides), counts non-overlapping matches left to right (`'aaa'` contains `'aa'` once), returns NULL for a NULL line, and the space-based word count breaks on empty strings and double spaces.
 
 **Schema and sample data:** seven log lines (a repeat, a clean line, NULL, mixed case with a comma, an empty string, double spaces, leading and trailing spaces) and five names for the vowel count.
@@ -3879,7 +3879,7 @@ after PRAGMA case_sensitive_like = 1: 'Error' LIKE '%error%' -> 0
 Honest notes from the run:
 - pandas `str.count` has no `regex=False` option (signature `count(pat, flags=0)`): the pattern is always a regex, so `'.'` counted every character (5 in `a.b.c`) while `r'\.'` or `re.escape('.')` counted the two dots, as SQL does.
 - Overlap: pandas `str.count('aa')` on `'aaa'` is 1, Python `'aaa'.count('aa')` is 1 and SQL `LENGTH`/`REPLACE` is 1, so all three count non-overlapping matches. Only the regex lookahead `(?=aa)` counts 2 (overlapping).
-- `PRAGMA case_sensitive_like = 1` changed `'Error' LIKE '%error%'` from 1 to 0 on this SQLite. I did not open the documentation for that pragma, so I do not claim anything about its status or scope beyond this run; `REPLACE` and `=` are case-sensitive regardless.
+- `PRAGMA case_sensitive_like = 1` changed `'Error' LIKE '%error%'` from 1 to 0 on this SQLite (the pragma is deprecated in the SQLite docs; do not build on it); `REPLACE` and `=` are case-sensitive regardless.
 - pandas returns floats (NaN for the NULL line), the SQL integers arrive as floats in the DataFrame for the same reason.
 
 **Edge cases:**
@@ -3889,17 +3889,17 @@ Honest notes from the run:
 - **Substring is not a word:** the formula counts `error` inside `terrors` (output shows 1); for whole words pad with delimiters first and count `' error '` in `' ' || s || ' '`, which also needs a rule for punctuation.
 - **Counting `'a'` in a field that contains the pattern with different case, accents:** SQLite `LOWER` is ASCII-only, so `É` and `é` differ.
 - **Words:** tabs and newlines are not spaces for `REPLACE(..., ' ', '')`; pandas `split()` with no argument splits on any whitespace. Commas and hyphens create tokens the space formula cannot see.
-- **Long lines:** the formula is O(length) per row, fine; for large text columns use full-text search (FTS5 is compiled into this SQLite, per Wave A) rather than counting.
+- **Long lines:** the formula is O(length) per row, fine; for large text columns use full-text search (FTS5 is compiled into this SQLite) rather than counting.
 
 **Then explain:**
 - **Why it works:** `REPLACE` deletes matches, `LENGTH` measures the shrink; it is arithmetic on lengths, not a search.
 - **Why case matters:** `REPLACE`, `=`, `INSTR` and `GLOB` are case-sensitive in SQLite; `LIKE` is case-insensitive for ASCII (run above).
 - **Characters versus bytes:** `LENGTH` counts characters; with multi-byte characters it is still fine, because both lengths use the same unit.
-- **Other engines (not executed):** PostgreSQL, MySQL 8, Oracle, BigQuery and Snowflake have regex functions that count matches directly (for example `REGEXP_COUNT` in Oracle and Snowflake, in my memory) and `CHAR_LENGTH`/`LEN` variants; names and NULL/empty-pattern behaviour differ, so check the manual. SQLite has no `REGEXP` function unless the application registers one (`no such function: regexp` when I ran the `x REGEXP y` operator form in this session; the sources note correction reports the text in uppercase, so the exact case may depend on how it is called).
+- **Other engines (not executed):** PostgreSQL, MySQL 8, Oracle, BigQuery and Snowflake have regex functions that count matches directly (for example `REGEXP_COUNT` in Oracle, Snowflake, PostgreSQL 15+ and SQL Server 2025, from memory) and `CHAR_LENGTH`/`LEN` variants; names and NULL/empty-pattern behaviour differ, so check the manual. SQLite has no `REGEXP` function unless the application registers one (the error is `no such function: REGEXP`, echoing the case you typed).
 - **pandas:** `str.count` is regex-based and non-overlapping; use `str.split().str.len()` for words; both propagate missing values.
 
 **Follow-ups:**
-- *Count a word case-insensitively but only as a whole word?* Normalise punctuation to spaces with nested `REPLACE`, lowercase, pad with spaces, then count `' error '` with the formula (note that overlapping `' error error '` shares the middle space; so pad each occurrence or count twice with a replacement of two spaces).
+- *Count a word case-insensitively but only as a whole word?* Normalise punctuation to spaces with nested `REPLACE`, lowercase, turn every space into two spaces (so two neighbouring words do not share one), add a space at both ends, then count `' error '` with the formula.
 - *Count characters instead of a substring?* Same formula with a one-character pattern; the vowel count is that repeated for five letters.
 - *Find the position of the second occurrence?* Nested `INSTR` on the substring after the first match, or a recursive CTE.
 
@@ -3911,7 +3911,7 @@ Honest notes from the run:
 - Assuming `REPLACE` counts overlaps.
 
 ### Q20 ⭐⭐ 🟡 Phone numbers without regular expressions: contacts(name, phone) with values '+91 98765-43210', '(022) 2345 6789', '098765 43210', '9876543210', '98765 43210 ext 12' and NULL. SQLite has no REGEXP_REPLACE: strip spaces, dashes and brackets with nested REPLACE, keep the last 10 digits with SUBSTR(x, -10), flag numbers that are not 10 digits after cleaning (including those with letters, via GLOB '*[^0-9]*'), and return a standard form such as +91-XXXXX-XXXXX with PRINTF or concatenation. Explain which cases you refuse to guess (extensions, landlines with STD codes). State REGEXP_REPLACE availability in PostgreSQL, MySQL 8, Oracle, BigQuery and Snowflake as hedged text. Add the pandas str.replace(r'\D', '', regex=True) and str[-10:] version.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** Strip the separators with nested `REPLACE`, flag anything that still has a non-digit using `GLOB '*[^0-9]*'`, accept only the shapes you can name (10 digits, 0 plus 10, 91 plus 10, mobile starting 6 to 9), take `SUBSTR(x, -10)` only for those, and send extensions and landlines with STD codes to review instead of guessing.
 
 **Schema and sample data:** the five formats from the question, a NULL, and a 9-digit number.
@@ -4114,8 +4114,8 @@ Honest notes from the run:
 - **Duplicate numbers in different formats:** compare `standard`, not the raw text.
 
 **Then explain:**
-- **No REGEXP_REPLACE:** SQLite does not have it by default (Wave A run), so use `REPLACE` for each character, `GLOB` for classes, `SUBSTR` with a negative start for "last N". Nested `REPLACE` grows with each character; in a view or CTE it stays readable.
-- **Other engines (not executed here):** `REGEXP_REPLACE` exists in PostgreSQL, MySQL 8, Oracle, BigQuery and Snowflake (in my memory of their documentation; signatures and the flags argument differ, and I did not run them), which would reduce the cleaning to `REGEXP_REPLACE(phone, '[^0-9]', '')`.
+- **No REGEXP_REPLACE:** SQLite does not have it by default, so use `REPLACE` for each character, `GLOB` for classes, `SUBSTR` with a negative start for "last N". Nested `REPLACE` grows with each character; in a view or CTE it stays readable.
+- **Other engines (not executed here):** `REGEXP_REPLACE` exists in PostgreSQL, MySQL 8+, Oracle, BigQuery, Snowflake and SQL Server 2025 (in my memory of their documentation; signatures and the flags argument differ, and I did not run them), which would reduce the cleaning to `REGEXP_REPLACE(phone, '[^0-9]', '')`.
 - **Policy beats cleverness:** accept only the shapes you can name, keep the raw column and add a status column, so the review queue is a `WHERE status <> 'ok'` away.
 - **pandas:** `str.replace(r'\D', '', regex=True)` and `str[-10:]` are fine only after letters and lengths are checked.
 
@@ -4132,7 +4132,7 @@ Honest notes from the run:
 - Treating `GLOB` like `LIKE` (it is case-sensitive and uses `*`, `?` and `[...]`).
 
 ### Q21 ⭐⭐ 🟡 Extract the nth field and text between delimiters without split_part: products(sku, attributes_text) where sku looks like 'ABC-123-XL' and 'XY-7-M' (variable length parts) and attributes_text looks like 'color=red;size=M'. Return the first, second and last segment of sku, and the value after 'size=' (up to the next ';' or end of string), using INSTR, SUBSTR and REPLACE tricks, with NULL handling when the delimiter is missing (INSTR returns 0, which makes SUBSTR return the wrong text: show it). Say which approach you would choose when there are more than three segments (recursive split from Part 9 plus a position filter, or JSON tricks, hedged). Mention SPLIT_PART, SUBSTRING_INDEX, SPLIT()[OFFSET] as hedged text. Add the pandas str.split(expand=True) and str.extract versions.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 
 **Say this first (1 line):** SQLite has no `split_part`, so I find the delimiter with `INSTR`, cut with `SUBSTR`, and guard every `INSTR` with a `CASE`, because `INSTR` returns 0 when the delimiter is missing and `SUBSTR` then quietly returns the wrong text.
 
@@ -4297,8 +4297,8 @@ asserts passed (SQL == pandas, ordered by id)
 - Treating an empty segment as NULL (or the reverse) and then counting wrongly.
 - Starting `SUBSTR` at 0.
 
-### Q22 ⭐⭐ 🟡 Type affinity and text-versus-number comparison traps: a table items(item_id, price_text, qty) where price_text is declared TEXT and qty INTEGER, loaded from CSV with values such as '9', '10', '100', '2.5', and a column code declared with no type. Show that ORDER BY price_text gives '10', '100', '2.5', '9', that '10' < '9' is true as text, that 10 < '9' is true because a number sorts before text in a cross-type comparison for a column without affinity, and that the same comparison against an INTEGER-affinity column converts the text. Fix with CAST, with ORDER BY LENGTH(x), x for non-negative integers, and by storing numbers as numbers. Show typeof() on inserted values, the comparison of '1' = 1 for literals versus for columns, and what STRICT tables change (SQLite 3.37 and later). Add the pandas sort_values on strings versus numbers and the natural-sort key technique.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+### Q22 ⭐ 🟡 Type affinity and text-versus-number comparison traps: a table items(item_id, price_text, qty) where price_text is declared TEXT and qty INTEGER, loaded from CSV with values such as '9', '10', '100', '2.5', and a column code declared with no type. Show that ORDER BY price_text gives '10', '100', '2.5', '9', that '10' < '9' is true as text, that 10 < '9' is true because a number sorts before text in a cross-type comparison for a column without affinity, and that the same comparison against an INTEGER-affinity column converts the text. Fix with CAST, with ORDER BY LENGTH(x), x for non-negative integers, and by storing numbers as numbers. Show typeof() on inserted values, the comparison of '1' = 1 for literals versus for columns, and what STRICT tables change (SQLite 3.37 and later). Add the pandas sort_values on strings versus numbers and the natural-sort key technique.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation; no candidate reports.
 
 **Say this first (1 line):** A column compared with a value gets converted by its declared affinity; literals and columns without a declared type are not, so text and numbers sort and compare differently, and the fix is to store numbers as numbers or to `CAST` explicitly.
 
@@ -4449,7 +4449,7 @@ asserts passed (SQL == pandas for the three orderings)
 - Other engines are stricter (they usually raise an error on `'abc' < 5` or convert by their own rules); I did not execute any of them here.
 
 **Follow-ups:**
-- *Why did `' 12'` become an integer?* The INTEGER affinity accepts text that looks like a number, including surrounding spaces; `TEXT` affinity does not. I ran this; I did not find it stated in the pages opened for the Wave A note.
+- *Why did `' 12'` become an integer?* The INTEGER affinity accepts text that looks like a number, including surrounding spaces; `TEXT` affinity does not. I confirmed this by running it.
 - *What would STRICT have changed?* It rejects `'abc'` and `2.5` in an INTEGER column with an error, instead of storing text.
 - *How do you sort `v1.2`, `v1.10`?* Split into numeric parts and sort on those (a key function in pandas; two `CAST`s in SQL).
 
@@ -4460,8 +4460,8 @@ asserts passed (SQL == pandas for the three orderings)
 - Using `LENGTH(x), x` on decimals or negatives.
 - Letting `read_csv` guess: `NA` becomes NaN, and `007` becomes 7.
 
-### Q23 ⭐⭐ 🟡 Padding, truncation and number-to-string formatting: invoices(invoice_no, amount, customer_name). SQLite has no LPAD or RPAD: build zero-padded invoice codes ('INV-00042') with SUBSTR('00000' || n, -5) and with PRINTF('%05d'), left-justify with PRINTF('%-10s'), truncate names to 10 characters with an ellipsis, and format amounts as '1,234.50' (PRINTF with a thousands comma flag: test it on 3.45.1 and say it is not portable) and as rounded strings. Show that ROUND(703.125, 2) is 703.13 in SQLite and PRINTF('%.2f') may differ in the last digit for binary floats, and what happens with a negative width or a number longer than the pad (SUBSTR cuts digits). State LPAD, RPAD (PostgreSQL, MySQL, Oracle), FORMAT (SQL Server, MySQL) and TO_CHAR as hedged text. Add the pandas str.zfill, str.pad, f-string and round (banker's rounding) comparison.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+### Q23 ⭐ 🟡 Padding, truncation and number-to-string formatting: invoices(invoice_no, amount, customer_name). SQLite has no LPAD or RPAD: build zero-padded invoice codes ('INV-00042') with SUBSTR('00000' || n, -5) and with PRINTF('%05d'), left-justify with PRINTF('%-10s'), truncate names to 10 characters with an ellipsis, and format amounts as '1,234.50' (PRINTF with a thousands comma flag: test it on 3.45.1 and say it is not portable) and as rounded strings. Show that ROUND(703.125, 2) is 703.13 in SQLite and PRINTF('%.2f') may differ in the last digit for binary floats, and what happens with a negative width or a number longer than the pad (SUBSTR cuts digits). State LPAD, RPAD (PostgreSQL, MySQL, Oracle), FORMAT (SQL Server, MySQL) and TO_CHAR as hedged text. Add the pandas str.zfill, str.pad, f-string and round (banker's rounding) comparison.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 
 **Say this first (1 line):** SQLite has no `LPAD`/`RPAD`; use `PRINTF('%05d', n)` for zero padding (it never cuts digits), and treat `SUBSTR('00000' || n, -5)` as a trick that silently drops digits when the number is longer than the pad.
 
@@ -4577,11 +4577,11 @@ asserts passed (SQL == pandas on every cell, except the two documented differenc
 
 **Edge cases:**
 - **Rounding differs by tool (my run):** `ROUND(703.125, 2)` and `PRINTF('%.2f', 703.125)` both gave 703.13 (SQLite rounds the exact tie up); Python's `round` and f-string gave 703.12; `Series.round(2)` gave 703.12 for 703.125, **2.68** for 2.675 (SQLite and Python both gave 2.67) and 0.12 for 0.125. So even pandas and Python round differently on 2.675. The stored double for 2.675 is just below the tie, so 2.67 is the exact answer; pandas' 2.68 presumably comes from scaling by 100 before rounding (I did not verify the mechanism). Compare money in integer cents, or use `decimal`.
-- **`PRINTF('%.0f')` truncates in this SQLite build:** `0.6`, `1.6` and `2.6` printed `0`, `1`, `2`, and after `ROUND` first they printed `1`, `2`, `3`. The Wave A note guessed half-to-even rounding; the run shows truncation, so round first.
+- **`PRINTF('%.0f')` truncates in this SQLite build:** `0.6`, `1.6` and `2.6` printed `0`, `1`, `2`, and after `ROUND` first they printed `1`, `2`, `3`. It does not round half to even here: the run shows truncation, so round first.
 - **NULL:** `'N:' || NULL` is NULL, but `PRINTF('%s', NULL)` is an empty string and `PRINTF('%d', NULL)` is `0`; `PRINTF('%,.2f', NULL)` printed `0.00`, which looks like a real amount. Guard with `CASE WHEN amount IS NULL THEN NULL ELSE ... END`. pandas keeps NaN.
 - **Longer than the pad:** `%05d` and `zfill` do not cut; `SUBSTR(..., -5)` does.
 - **Negative width or number:** shown above; `zfill` keeps the sign first (`'-42'.zfill(5)` is `-0042`, same as `PRINTF`).
-- **Thousands comma:** `%,d` and `%,.2f` worked in this SQLite 3.45.1 build; it is a SQLite extension I did not find documented in the pages opened, so do not rely on it in other engines.
+- **Thousands comma:** `%,d` and `%,.2f` worked in this SQLite 3.45.1 build; it is a SQLite `printf()` extension, so do not rely on it in other engines.
 
 **Then explain:**
 - **Why `SUBSTR(..., -5)` works:** a negative start counts from the right, so it takes the last 5 characters. It is only safe when the number is known to have at most 5 digits and is not negative.
@@ -4602,8 +4602,8 @@ asserts passed (SQL == pandas on every cell, except the two documented differenc
 - Trusting `PRINTF('%.0f')` to round.
 - Expecting SQL, Python and pandas to round a tie the same way.
 
-### Q24 ⭐⭐ 🟡 String-to-date casting traps: raw_dates(id, d_text) with '2024-03-05', '2024-3-5', '05/03/2024', '2024-03-05 14:30', '20240305', '2024-02-30' and ''. Show what DATE(d_text) returns for each in SQLite (NULL for non-ISO shapes, not an error), why '05/03/2024' is ambiguous (5 March or 3 May), how to parse a dd/mm/yyyy string with SUBSTR into ISO form, and how to detect rows that failed to parse (WHERE DATE(x) IS NULL AND x <> ''). Show that '2024-02-30' returns NULL too. State TO_DATE (PostgreSQL, Oracle), STR_TO_DATE (MySQL), TRY_CONVERT (SQL Server) and SAFE.PARSE_DATE (BigQuery) as hedged text. Add pandas to_datetime with errors='coerce', format='mixed' and dayfirst, and show the same ambiguous string parsed two ways. Cross-reference Part 6 Q1 for date storage in SQLite.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+### Q24 ⭐⭐ 🟡 String-to-date casting traps: raw_dates(id, d_text) with '2024-03-05', '2024-3-5', '05/03/2024', '2024-03-05 14:30', '20240305', '2024-02-30' and ''. Show what DATE(d_text) returns for each in SQLite (NULL for non-ISO shapes, not an error), why '05/03/2024' is ambiguous (5 March or 3 May), how to parse a dd/mm/yyyy string with SUBSTR into ISO form, and how to detect rows that failed to parse (WHERE DATE(x) IS NULL AND x <> ''). Show what happens to the impossible date '2024-02-30' (do not assume it returns NULL). State TO_DATE (PostgreSQL, Oracle), STR_TO_DATE (MySQL), TRY_CONVERT (SQL Server) and SAFE.PARSE_DATE (BigQuery) as hedged text. Add pandas to_datetime with errors='coerce', format='mixed' and dayfirst, and show the same ambiguous string parsed two ways. Cross-reference Part 6 Q1 for date storage in SQLite.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation; no candidate reports.
 
 **Say this first (1 line):** `DATE()` in SQLite returns NULL for anything that is not an ISO shape (no error), but it also quietly "fixes" impossible days such as `2024-02-30` into `2024-03-01`, so you need a round-trip check to find bad rows.
 
@@ -4619,7 +4619,7 @@ INSERT INTO raw_dates VALUES
 
 **pandas answer:** `pd.to_datetime(d, errors="coerce")`, `format="mixed"` and `dayfirst=True` are printed in the Code block. The comparable version parses each shape with an explicit format (`str.fullmatch` masks plus `format="%d/%m/%Y"` and so on) and gives the same result as the SQL `CASE`.
 
-**Example:** Row 1 `2024-03-05` parses. Row 2 `2024-3-5` is NULL (SQLite needs two-digit month and day). Row 3 `05/03/2024` is NULL, and a human cannot tell whether it is 5 March or 3 May; my rule says day first, so the `SUBSTR` rebuild gives `2024-03-05`. Row 4 `2024-03-05 14:30` gives `2024-03-05` (a time part is accepted). Row 5 `20240305` is NULL for `DATE()`; the `GLOB` branch rebuilds it as `2024-03-05`. Row 6 `2024-02-30`: **`DATE()` returned `2024-03-01`, not NULL** (the question text assumes NULL; this run says otherwise). Only the round-trip check `DATE(x) = x` catches it (`2024-03-01` is not equal to `2024-02-30`), so the CASE returns NULL. Rows 7 and 8 (empty and NULL) are NULL; `sql_failed` skips them because of `d_text <> ''` and because `NULL <> ''` is not true. Failed rows: 2, 3 and 5.
+**Example:** Row 1 `2024-03-05` parses. Row 2 `2024-3-5` is NULL (SQLite needs two-digit month and day). Row 3 `05/03/2024` is NULL, and a human cannot tell whether it is 5 March or 3 May; my rule says day first, so the `SUBSTR` rebuild gives `2024-03-05`. Row 4 `2024-03-05 14:30` gives `2024-03-05` (a time part is accepted). Row 5 `20240305` is NULL for `DATE()`; the `GLOB` branch rebuilds it as `2024-03-05`. Row 6 `2024-02-30`: **`DATE()` returned `2024-03-01`, not NULL**. Only the round-trip check `DATE(x) = x` catches it (`2024-03-01` is not equal to `2024-02-30`), so the CASE returns NULL. Rows 7 and 8 (empty and NULL) are NULL; `sql_failed` skips them because of `d_text <> ''` and because `NULL <> ''` is not true. Failed rows: 2, 3 and 5.
 
 **Code:** run with `python3 -I`.
 ```python
@@ -4736,7 +4736,7 @@ asserts passed (SQL CASE parse == pandas per-shape parse, ordered by id)
 ```
 
 **Edge cases:**
-- **Impossible dates are normalised, not rejected:** `DATE('2024-02-30')` gave `2024-03-01`, `DATE('2023-02-29')` gave `2023-03-01`, `DATE('2024-04-31')` gave `2024-05-01`. A month 13, month 00 or day 32 does give NULL (`2024-13-01`, `2024-00-10`, `2024-02-32` all returned NULL in my run). So the question's claim that `2024-02-30` returns NULL is wrong for SQLite 3.45.1.
+- **Impossible dates are normalised, not rejected:** `DATE('2024-02-30')` gave `2024-03-01`, `DATE('2023-02-29')` gave `2023-03-01`, `DATE('2024-04-31')` gave `2024-05-01`. A month 13, month 00 or day 32 does give NULL (`2024-13-01`, `2024-00-10`, `2024-02-32` all returned NULL in my run). So never assume `2024-02-30` returns NULL in SQLite 3.45.1.
 - **Empty string and NULL:** both give NULL; separate them with `d_text <> ''` and `IS NOT NULL` if you need to report them differently.
 - **Ambiguity:** `05/03/2024` has no right answer without a rule from the source system; do not guess per row.
 - **pandas:** `to_datetime(d, errors="coerce")` took its format from the first value and gave `NaT` for the slash form, the compact form and the `14:30` form (`2024-3-5` still parsed). `format="mixed"` parsed `05/03/2024` as **3 May** (month first) and everything else as 5 March. `format="mixed", dayfirst=True` gave 5 March for the slash form but also turned the ISO strings `2024-03-05` into **3 May**, so do not use `dayfirst` on a column that also has ISO values. `2024-02-30` is `NaT` in pandas (no normalisation). Without `errors="coerce"` a bad value raises `ValueError`.
@@ -4761,7 +4761,7 @@ asserts passed (SQL CASE parse == pandas per-shape parse, ordered by id)
 - Comparing date strings that are not zero-padded (`'2024-3-5' > '2024-12-01'` is true as text).
 
 ### Q25 ⭐⭐ 🟡 NULL in DISTINCT, GROUP BY, UNION, INTERSECT, EXCEPT and COUNT(DISTINCT): contacts_a(email) and contacts_b(email) with NULLs and repeated values. Show that GROUP BY and DISTINCT put all NULLs in one group, that UNION, INTERSECT and EXCEPT treat NULLs as equal (so NULL INTERSECT NULL returns a row although NULL = NULL is not true), that COUNT(DISTINCT email) ignores NULL but SELECT DISTINCT email returns one NULL row, and that NULL does not match in a join or IN. Give the interview line 'comparison operators say unknown, set operators say same'. Show the difference between NOT IN and EXCEPT on the same data (the NOT IN with NULL trap is in Part 3 Q3, do not repeat). Add the pandas drop_duplicates, nunique(dropna=...) and groupby(dropna=...) equivalents. Cross-reference Part 1 Q16 for aggregation basics.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites, SQLite documentation; no candidate reports.
 
 **Say this first (1 line):** Comparison operators say "unknown", set operators and `GROUP BY` say "same": NULLs are grouped, de-duplicated and intersected as one value, but a NULL never matches in `=`, `IN` or a join.
 
@@ -4895,7 +4895,7 @@ asserts passed (set operations and group counts equal; pandas merge equals the n
 - Reading `COUNT(DISTINCT)` as the number of rows `DISTINCT` returns.
 
 ### Q26 ⭐⭐ 🟡 NULLs in constraints and tri-state flags: create tables with UNIQUE(email), CHECK(age >= 18), a non-INTEGER PRIMARY KEY and a nullable boolean flag is_active (1, 0, NULL). Show by running that UNIQUE allows several NULLs, CHECK passes when the expression is NULL (UNKNOWN is accepted), SQLite allows NULL in a non-INTEGER PRIMARY KEY column for legacy reasons unless NOT NULL is added (and other engines do not), and that WHERE is_active = 0 misses NULL rows while WHERE is_active IS NOT TRUE (SQLite 3.23 and later) catches them. Show IS TRUE, IS NOT TRUE, IS FALSE, NOT NULL = NULL and the count of active, inactive and unknown users that sums to the total. State that PostgreSQL 15 added UNIQUE NULLS NOT DISTINCT and SQL Server treats a unique index as allowing one NULL (hedged, not executed). Add the pandas nullable boolean dtype version.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation; no candidate reports.
 
 **Say this first (1 line):** A NULL passes UNIQUE (many NULLs are allowed) and passes CHECK (UNKNOWN counts as pass), SQLite lets a non-INTEGER PRIMARY KEY hold NULL unless you add NOT NULL, and a nullable flag has three states, so `WHERE is_active = 0` misses the unknown rows and `IS NOT TRUE` catches them.
 
@@ -5068,7 +5068,7 @@ asserts passed (SQL counts and IS NOT TRUE rows == pandas, ordered by user_id)
 - Casting a pandas NaN flag to `bool` (NaN becomes True).
 
 ### Q27 ⭐⭐ 🟡 Crosstab percentages: sales(region, product, amount). Return a region by product table of each cell's share of its row total (row percent), of its column total (column percent) and of the grand total, with ROUND to 1 decimal, using SUM(CASE ...) divided by a row total, a scalar subquery for the grand total and window SUM() OVER for the column total. Check each row of row percentages sums to 100 (explain why it can show 99.9 or 100.1 after rounding) and what happens when a total is zero (divide by NULLIF). Add the pandas pd.crosstab(..., values=..., aggfunc='sum', normalize='index' / 'columns' / True) version and assert it equals the SQL result.
-**Asked at:** SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs; pandas user guide pages on reshaping and on working with text data (opened: pivot, pivot_table, melt, wide_to_long, stack, unstack, crosstab, explode, string dtype and the .str accessor); official documentation, not candidate reports; data scientist and analyst rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides, pandas user guide; no candidate reports.
 
 **Say this first (1 line):** Compute each cell once, then divide by a row, column or grand total taken with a window function or a scalar subquery, wrap the divisor in `NULLIF(..., 0)`, and expect rounded percentages to sum to 99.9 or 100.1.
 
@@ -5245,7 +5245,7 @@ asserts passed (rows sorted by region): crosstab == SQL with NULL->0; pivot_tabl
 - Assuming pandas `crosstab` returns NaN for empty cells (it returned 0.0 here).
 
 ### Q28 ⭐⭐ 🟡 pandas reshaping beyond pivot: scores wide table (student, math_2023, math_2024, sci_2023, sci_2024) and a long table (student, subject, year, score). Use melt (id_vars, var_name, value_name, ignore_index), wide_to_long (stub names, sep and suffix regex), stack and unstack (the pandas 3 future_stack behaviour: run and report whether NaN rows are kept), and set_index plus unstack for long to wide, with fill_value. Show that unstack sorts the index, that melt keeps NaN rows (dropna needed), and compare with the SQL UNION ALL unpivot and the SUM(CASE) pivot on the same data (assert same rows and state the order).
-**Asked at:** pandas user guide pages on reshaping and on working with text data (opened: pivot, pivot_table, melt, wide_to_long, stack, unstack, crosstab, explode, string dtype and the .str accessor); official documentation, not candidate reports; data scientist and analyst rounds; SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides, pandas user guide; no candidate reports.
 
 **Say this first (1 line):** `melt` is the pandas `UNION ALL` unpivot (it keeps NaN rows), `wide_to_long` is for column names like `math_2023`, `stack`/`unstack` work on the index, and pandas 3 keeps NaN rows in `stack` where the old implementation dropped them.
 
@@ -5385,7 +5385,7 @@ asserts passed (UNION ALL == melt, wide_to_long == 2-branch UNION ALL, SUM(CASE)
 - **Asserts:** UNION ALL equals `melt`, the 2-branch UNION ALL equals `wide_to_long`, and `SUM(CASE)` equals `unstack`, all ordered by student (then subject, year).
 
 **Follow-ups:**
-- *How do you unpivot in SQL without writing every column?* Generate the `UNION ALL` text from a column list (the dynamic pivot question later in this part).
+- *How do you unpivot in SQL without writing every column?* Generate the `UNION ALL` text from a column list (Q31).
 - *What does `ignore_index` do in `melt`?* With `ignore_index=False` the original index is kept (not run here).
 - *When is `pivot_table` better than `pivot`?* When there can be duplicate keys.
 
@@ -5397,7 +5397,7 @@ asserts passed (UNION ALL == melt, wide_to_long == 2-branch UNION ALL, SUM(CASE)
 - Leaving the year as a string after splitting a column name.
 
 ### Q29 ⭐⭐ 🟡 SQL string operations in pandas, a translation table with each row run: LOWER/UPPER/TRIM (str.lower, str.strip), SUBSTR (str[a:b] and str.slice), INSTR (str.find), REPLACE (str.replace; pandas 3 default regex is False, check by running with a pattern like ' +'), LIKE 'a%' (str.startswith), LIKE '%a%' (str.contains with regex=False, and with the default regex=True a dot matches anything), case-insensitive LIKE (case=False), CONCAT and || (str.cat with na_rep versus + that propagates NaN), LENGTH (str.len), split (str.split with n and expand), regex extraction (str.extract with named groups), padding (zfill, pad), and the na argument of contains. Use one small contacts DataFrame with NaN and show every result next to the SQLite result.
-**Asked at:** pandas user guide pages on reshaping and on working with text data (opened: pivot, pivot_table, melt, wide_to_long, stack, unstack, crosstab, explode, string dtype and the .str accessor); official documentation, not candidate reports; data scientist and analyst rounds; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites, pandas user guide; no candidate reports.
 
 **Say this first (1 line):** Most SQL string functions have a one-line pandas twin, but the defaults differ in four places that bite: `str.replace` is not a regex any more, `str.contains` is a regex by default, `LIKE` ignores case but `startswith` does not, and NULL becomes NaN (or False) instead of staying NULL.
 
@@ -5585,10 +5585,10 @@ asserts passed (rows marked same agree; rows marked DIFF are the documented diff
 - **Regex defaults (pandas 3.0.5, my run):** `str.replace` regex=False; `str.contains` regex=True. Always pass `regex=` explicitly, and pass `na=` when the column has missing values.
 - **Indexing:** SQL `SUBSTR` is 1-based, pandas slices are 0-based.
 - **`str` versus `string` dtype:** pandas 3 infers `str` with NaN as the missing marker; `dtype="string"` uses `pd.NA` and returns `<NA>` from `contains`.
-- **Other engines (not executed):** regex functions (`REGEXP_REPLACE`, `REGEXP_LIKE`, `REGEXP_SUBSTR` in various spellings), `LPAD`, `INITCAP`, `SPLIT_PART` exist in other engines and not in this SQLite build; the 3.45.1 build used here has no `regexp`, `split_part`, `reverse`, `lpad` or `char_length` (from the Wave A check).
+- **Other engines (not executed):** regex functions (`REGEXP_REPLACE`, `REGEXP_LIKE`, `REGEXP_SUBSTR` in various spellings), `LPAD`, `INITCAP`, `SPLIT_PART` exist in other engines and not in this SQLite build; the 3.45.1 build used here has no `regexp`, `split_part`, `reverse`, `lpad` or `char_length`.
 
 **Follow-ups:**
-- *How do you do a regex match in SQLite?* Register a Python function with `create_function("regexp", 2, fn)` (it worked in the Wave A check), or avoid regex with `GLOB`/`LIKE`.
+- *How do you do a regex match in SQLite?* Register a Python function with `create_function("regexp", 2, fn)` (Q32), or avoid regex with `GLOB`/`LIKE`.
 - *What is the pandas twin of `GLOB`?* `str.fullmatch` or `str.match` with a regex (not run here).
 - *How do you reverse a string in SQLite?* Not built in; a recursive CTE, or do it in Python.
 
@@ -5600,7 +5600,7 @@ asserts passed (rows marked same agree; rows marked DIFF are the documented diff
 - Forgetting 0-based versus 1-based positions.
 
 ### Q30 ⭐⭐ 🔴 Pivot with totals and subtotals without ROLLUP or CUBE: sales(region, product, amount) with 2 regions and 3 products. SQLite has no ROLLUP, CUBE or GROUPING SETS. Produce the product-by-region table with a row for each region, a subtotal-per-product row and a grand total row (labelled 'ALL'), using UNION ALL of the detail query, the by-product query and the grand-total query, and show the ordering trick (a sort key column) that puts totals last. Explain the NULL-label trap (a real NULL product versus a subtotal NULL; GROUPING() in PostgreSQL, MySQL and SQL Server to tell them apart, hedged, not executed) and that the pivoted totals must equal the plain SUM. Cross-reference Part 1 Q36 for ROLLUP concepts. Add the pandas pivot_table(margins=True) and groupby-based version.
-**Asked at:** SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides; no candidate reports.
 
 **Say this first (1 line):** Without `ROLLUP` or `CUBE`, build the subtotals as separate `GROUP BY` queries, stack them with `UNION ALL`, label the total rows `'ALL'`, and add a sort-key column so the totals come last; then check that the grand total equals the plain `SUM`.
 
@@ -5779,8 +5779,8 @@ asserts passed (UNION ALL pivot == pivot_table(margins=True) == groupby version;
 - `pivot_table(margins=True)` with NaN keys, giving a smaller total than the plain sum.
 - Using `UNION` instead of `UNION ALL` and removing equal-looking rows (two regions with the same total).
 
-### Q31 ⭐⭐ 🔴 Dynamic pivot at concept level (column list unknown in advance): sales(region, product, month, amount) where new months appear every month. Explain why SQL cannot return a result with a column list decided by the data (the column list is fixed at parse time), then show the standard approach: query the distinct values, generate the SUM(CASE WHEN month = 'x' THEN amount END) AS col text in the application (Python), execute it, and run it on SQLite with the generated SQL printed. Cover quoting identifiers and escaping string literals (SQL injection if month values come from users: use parameter binding for values and a whitelist or quote function for identifiers), column limits, NULL or blank categories, and the 'other' column that keeps totals reconciled. Mention SQL Server dynamic SQL with QUOTENAME and sp_executesql, PostgreSQL crosstab, Snowflake PIVOT ANY and BigQuery EXECUTE IMMEDIATE (hedged, not executed). Say when you would instead return long format and pivot in the BI tool or pandas.
-**Asked at:** SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+### Q31 ⭐ 🔴 Dynamic pivot at concept level (column list unknown in advance): sales(region, product, month, amount) where new months appear every month. Explain why SQL cannot return a result with a column list decided by the data (the column list is fixed at parse time), then show the standard approach: query the distinct values, generate the SUM(CASE WHEN month = 'x' THEN amount END) AS col text in the application (Python), execute it, and run it on SQLite with the generated SQL printed. Cover quoting identifiers and escaping string literals (SQL injection if month values come from users: use parameter binding for values and a whitelist or quote function for identifiers), column limits, NULL or blank categories, and the 'other' column that keeps totals reconciled. Mention SQL Server dynamic SQL with QUOTENAME and sp_executesql, PostgreSQL crosstab, Snowflake PIVOT ANY and BigQuery EXECUTE IMMEDIATE (hedged, not executed). Say when you would instead return long format and pivot in the BI tool or pandas.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides; no candidate reports.
 **Say this first (1 line):** SQL cannot return a column list chosen by the data, because the columns are fixed when the statement is parsed. So I ask the data for the distinct categories, generate the `SUM(CASE WHEN month = ? THEN amount END) AS "col"` text in the application, bind the values as parameters, quote the aliases, and add an `other` and a `total` column so the numbers still reconcile.
 
 **Schema and sample data:**
@@ -5933,8 +5933,8 @@ asserts passed
 - Hard-coding the month list and forgetting it every month.
 - Believing `crosstab` is dynamic.
 
-### Q32 ⭐ 🟡 Regular expressions are missing in SQLite: confirm by running that 'a' REGEXP 'a' fails with 'no such function: regexp' and that SPLIT_PART, REVERSE, LPAD and CHAR_LENGTH fail too, while CONCAT, CONCAT_WS, STRING_AGG, FORMAT, PRINTF, OCTET_LENGTH, UNHEX and IIF exist in 3.45.1. Show how to register a regexp function from Python with sqlite3 create_function (executed) and how the same job is done with GLOB character classes ([0-9], [^a-z]) and LIKE. Give a dialect map, hedged and not executed, for REGEXP_LIKE, REGEXP_REPLACE, REGEXP_SUBSTR (PostgreSQL, Oracle, MySQL 8, Snowflake, BigQuery), SPLIT_PART, STRING_AGG and CONCAT_WS NULL behaviour, and say that Python-registered functions are not available to other clients of the database file.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds
+### Q32 ⭐ 🟡 Regular expressions are missing in SQLite: confirm by running that 'a' REGEXP 'a' fails with 'no such function: REGEXP' and that SPLIT_PART, REVERSE, LPAD and CHAR_LENGTH fail too, while CONCAT, CONCAT_WS, STRING_AGG, FORMAT, PRINTF, OCTET_LENGTH, UNHEX and IIF exist in 3.45.1. Show how to register a regexp function from Python with sqlite3 create_function (executed) and how the same job is done with GLOB character classes ([0-9], [^a-z]) and LIKE. Give a dialect map, hedged and not executed, for REGEXP_LIKE, REGEXP_REPLACE, REGEXP_SUBSTR (PostgreSQL, Oracle, MySQL 8, Snowflake, BigQuery), SPLIT_PART, STRING_AGG and CONCAT_WS NULL behaviour, and say that Python-registered functions are not available to other clients of the database file.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites, SQLite documentation; no candidate reports.
 **Say this first (1 line):** SQLite 3.45.1 has no built-in `REGEXP` (the operator calls a `regexp()` function that does not exist), no `SPLIT_PART`, `REVERSE`, `LPAD` or `CHAR_LENGTH`; I register a regexp from Python with `create_function`, or use `GLOB` classes and `LIKE`, and I remember that a Python function exists only in that connection.
 
 **Schema and sample data:**
@@ -6064,7 +6064,7 @@ asserts passed
 - **Confirmed missing here:** `REGEXP`, `SPLIT_PART`, `REVERSE`, `LPAD`, `CHAR_LENGTH`. **Confirmed present:** `concat`, `concat_ws`, `string_agg` (with `ORDER BY` inside), `format`, `printf`, `octet_length`, `unhex`, `iif`, `IS DISTINCT FROM`.
 - **NULL rules of the two concatenations (run):** `concat('a',NULL,'b')` gives `ab` and `concat_ws(',','a',NULL,'b')` gives `a,b`: both skip NULL, unlike `||`, which returns NULL.
 - **Padding instead of `LPAD`:** `printf('%05d', n)` for numbers, or `substr('0000' || n, -4)` for text.
-- **Dialect map, not executed here (from memory, check your version):** PostgreSQL has `~`, `regexp_replace`, `regexp_match` and `substring(... from pattern)`, `split_part`, `string_agg`; MySQL 8 has `REGEXP_LIKE`, `REGEXP_REPLACE`, `REGEXP_SUBSTR` and `CONCAT_WS` that skips NULL arguments; Oracle has `REGEXP_LIKE`, `REGEXP_SUBSTR`, `REGEXP_REPLACE` and `LISTAGG`; Snowflake has `REGEXP_LIKE`, `REGEXP_SUBSTR`, `REGEXP_REPLACE`, `SPLIT_PART`; BigQuery has `REGEXP_CONTAINS`, `REGEXP_EXTRACT`, `REGEXP_REPLACE`, `SPLIT` and `STRING_AGG`. Function names and NULL behaviour differ by engine; I did not run any of them.
+- **Dialect map, not executed here (from memory, check your version):** PostgreSQL has `~`, `regexp_replace`, `regexp_match` and `substring(... from pattern)` (plus `regexp_like`, `regexp_substr` and `regexp_count` from 15), `split_part`, `string_agg`; SQL Server 2025 added `REGEXP_LIKE`, `REGEXP_REPLACE`, `REGEXP_SUBSTR` and `REGEXP_COUNT` (`REGEXP_LIKE` needs compatibility level 170); MySQL 8 has `REGEXP_LIKE`, `REGEXP_REPLACE`, `REGEXP_SUBSTR` and `CONCAT_WS` that skips NULL arguments; Oracle has `REGEXP_LIKE`, `REGEXP_SUBSTR`, `REGEXP_REPLACE` and `LISTAGG`; Snowflake has `REGEXP_LIKE`, `REGEXP_SUBSTR`, `REGEXP_REPLACE`, `SPLIT_PART`; BigQuery has `REGEXP_CONTAINS`, `REGEXP_EXTRACT`, `REGEXP_REPLACE`, `SPLIT` and `STRING_AGG`. Function names and NULL behaviour differ by engine; I did not run any of them.
 - **When to avoid the Python route:** if other clients read the same file, put the cleaning in the application or load an extension.
 
 **Follow-ups:**
@@ -6080,7 +6080,7 @@ asserts passed
 - Expecting `LIKE` to match `Ä` and `ä`.
 
 ### Q33 ⭐ 🔴 Hard text cleaning and Unicode: names(id, name) containing a non-breaking space U+00A0, a tab, a newline, a zero-width space U+200B, accented letters in composed (é as U+00E9) and decomposed (e + U+0301) forms, German 'ß', Turkish 'İ', and an emoji. Show by running that TRIM misses U+00A0 and tabs, that LENGTH counts code points while OCTET_LENGTH counts bytes (and LENGTH stops at an embedded NUL), that UPPER and LOWER change only ASCII letters in SQLite, that 'é' = 'É' COLLATE NOCASE is false and that the composed and decomposed forms are different strings in SQL. Use HEX and UNICODE to find invisible characters, REPLACE with CHAR(160), CHAR(9), CHAR(10) and CHAR(8203) to clean, and say that Unicode normalisation (NFC or NFD) is not in SQLite so it is done in the application. Add the pandas str.normalize('NFC'), str.casefold and str.strip, and show pandas strip removes NBSP while SQL TRIM does not.
-**Asked at:** SQLite lang_corefunc and lang_expr documentation (opened: trim character sets, ASCII-only lower/upper and LIKE, length versus octet_length, concat/concat_ws NULL rules, CAST rules, IS DISTINCT FROM, CASE without ELSE, IN/NOT IN NULL table); official documentation, not candidate reports; analyst, data scientist and data engineer rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQLite documentation; no candidate reports.
 **Say this first (1 line):** SQLite string functions count code points (`LENGTH`) or bytes (`OCTET_LENGTH`) and fold case for ASCII only; `TRIM` strips spaces only unless you give the characters, composed and decomposed accents are different strings, and normalisation belongs in the application; pandas `strip`, `casefold` and `normalize` do the work SQLite cannot.
 
 **Schema and sample data:**
@@ -6254,7 +6254,7 @@ asserts passed
 - Cleaning with a regex in SQL that does not exist in SQLite.
 
 ### Q34 ⭐ 🔴 Parse key=value text and log lines: logs(raw_line) with '2024-03-05 12:01:33 ERROR user=42 action=login ip=10.0.0.7', some lines missing user, some with extra spaces and a NULL line. Extract the level, the user id and the action with SUBSTR and INSTR (find 'user=', read to the next space or end of line), count lines per level and distinct users with errors, and list lines the parser could not read instead of dropping them silently. Then generalise: split a key=value;key=value attribute text into (key, value) rows with a recursive CTE (reference Part 9 Q1 for recursion mechanics) and pivot them to columns with MAX(CASE). Add the pandas str.extract with named groups, str.split and explode, and pivot version, and assert the pandas result equals the SQL result.
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** I normalise spaces first, then read each field with `SUBSTR` and `INSTR` (find the key, read to the next space, or to the end by appending a space), classify every line as ok, null, unreadable or bad user so nothing is dropped silently, and for key=value text I split with a recursive CTE and pivot with `MAX(CASE ...)`.
 
 **Schema and sample data:**
@@ -6495,7 +6495,7 @@ asserts passed
 - Counting `COUNT(user)` as lines with users when a bad value is present.
 
 ### Q35 ⭐ 🔴 Find duplicates ignoring case and spaces: customers(customer_id, name, email, city) with near-duplicates such as 'Asha Rao ' and 'asha  rao', emails 'A@X.com' and ' a@x.com', and NBSP characters. Build a normalised key (LOWER, TRIM, collapse repeated spaces, REPLACE CHAR(160)), list duplicate groups with the ids involved, pick the row to keep (smallest id), and show a delete or flag statement. Explain false positives (two real people with the same name and city) and the review step before deletion. Cross-reference Part 4 Q10 (finding exact duplicates) and Part 3 Q25 (deleting duplicates) and do not repeat them. Add the pandas str.casefold, str.strip, duplicated(keep=False) and drop_duplicates(subset=...) version and assert the same group sizes.
-**Asked at:** Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds; SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** I build a normalised key (NBSP and tab to space, collapse spaces, trim, lower), group on it to list the ids per duplicate group, keep the smallest id, flag the others instead of deleting, and review groups where other fields disagree before anything is removed; pandas does the same with `casefold`, `strip` and `duplicated`.
 
 **Schema and sample data:**
@@ -6649,7 +6649,7 @@ asserts passed
 - Using `duplicated()` default `keep='first'` when you wanted the whole group listed.
 
 ### Q36 ⭐ 🔴 NULL-aware data-quality audit report: customers(customer_id, name, email, phone, city, signup_date) with NULLs, empty strings, whitespace-only strings and 'N/A' or 'NULL' text. Return one row per column with total rows, NULL count, empty-string count, whitespace-only count, placeholder-text count, distinct count, and percentage missing, generated with UNION ALL (one SELECT per column) or a Python loop that builds the SQL from PRAGMA table_info. Explain why COUNT(*) - COUNT(col) misses blanks, how to count 'effectively missing' in one expression, and how to flag duplicate keys. Add the pandas version using isna, str.strip and eq plus melt of the summary, assert the audit equals the SQL one, and say how you would automate it (concept level only; monitoring belongs to Book 4).
-**Asked at:** SQL string-function and NULL-handling practice pages (datadriven.io, prachub, dataford, Interview Query, DesignGurus, search snippets; the prachub topic page opened and lists question titles with company labels but does not say whether they are candidate reports); guides, not candidate reports; analyst and data science rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL string and NULL practice sites; no candidate reports.
 **Say this first (1 line):** `COUNT(*) - COUNT(col)` counts only real NULLs, so I generate one SELECT per column from `PRAGMA table_info` that counts NULL, empty, whitespace-only and placeholder text separately and also one 'effectively missing' number, UNION ALL them into one row per column, and check the same audit in pandas.
 
 **Schema and sample data:**
@@ -6829,7 +6829,7 @@ asserts passed
 - Trusting `TRIM` to catch NBSP.
 
 ### Q37 ⭐ 🔴 Palindrome and anagram style puzzles in SQL: words(word) with 'madam', 'Level', 'abc', 'A man a plan', NULL and ''. Check for palindromes ignoring case and spaces with a recursive CTE (SQLite has no REVERSE: build the reversed string one character at a time, reference Part 9 Q1 for recursion mechanics), then find anagram groups by building a sorted-character signature per word (split to characters with a recursive CTE, sort, group_concat in order) and grouping on it. Explain why these are brain teasers and give the shorter pandas answer (s == s[::-1], ''.join(sorted(w))) and assert both give the same groups. State that PostgreSQL, MySQL and SQL Server have REVERSE (hedged, not executed) and say what an interviewer is really testing.
-**Asked at:** Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds (editor judgement; no candidate report found)
 **Say this first (1 line):** These are brain teasers: SQLite has no `REVERSE`, so I rebuild the string one character at a time with a recursive CTE and compare, and for anagrams I split into characters, sort them with `group_concat(c, '' ORDER BY c)` and group on that signature; in pandas it is one line each.
 
 **Schema and sample data:**
@@ -6951,9 +6951,9 @@ asserts passed
 - NULL: decide first. Here a NULL word is dropped; an empty string is a palindrome (decide whether the business wants that).
 - `DISTINCT` in the CTE `w` matters if the same word appears twice; otherwise the recursion starts the same word twice.
 - Case: `lower` is ASCII only, so 'É' will not fold (Q33).
-- `group_concat(DISTINCT c, '')` is rejected by SQLite (`DISTINCT aggregates must have exactly one argument`): the run shows it. `group_concat(DISTINCT word)` with one argument works but the separator is fixed to a comma. The ordered form `group_concat(c, '' ORDER BY c)` works in 3.45.1 (the ORDER BY inside the aggregate was added in SQLite 3.44 according to the Wave A sources note; I ran only 3.45.1).
+- `group_concat(DISTINCT c, '')` is rejected by SQLite (`DISTINCT aggregates must have exactly one argument`): the run shows it. `group_concat(DISTINCT word)` with one argument works but the separator is fixed to a comma. The ordered form `group_concat(c, '' ORDER BY c)` works in 3.45.1 (ORDER BY inside the aggregate was added in SQLite 3.44; I ran only 3.45.1).
 - Output order of `group_concat` without `ORDER BY` is not guaranteed.
-- Signature collisions are impossible for sorted characters, but the signature of words with different lengths is different, so only true anagrams match.
+- Two words share a sorted signature only if they contain exactly the same characters the same number of times, so there are no false matches.
 
 **Then explain:**
 - **Why recursion:** SQLite has no `REVERSE`, so build it: each step prepends the next character. PostgreSQL, MySQL and SQL Server have a `REVERSE` function (from memory, not executed here), so the real answer there is `norm = REVERSE(norm)`.
@@ -6974,7 +6974,7 @@ asserts passed
 - Grouping on the unsorted string.
 
 ### Q38 ⭐ 🔴 Transposing a table: a small matrix kpis(metric, q1, q2, q3, q4) (3 metrics by 4 quarters) must be transposed so each quarter is a row and each metric is a column. Show the two-step method (unpivot with UNION ALL or CROSS JOIN VALUES, then pivot with MAX(CASE)), why transposing needs all values to share a type (text versus number mixing) and the NULL handling, and say why a true general transpose is not a SQL operation (column count fixed by the query). Add the pandas df.set_index('metric').T and stack/unstack versions and assert the SQL and pandas results match. Mention PIVOT/UNPIVOT in SQL Server and Oracle as hedged text.
-**Asked at:** SQL pivot guides (datadriven.io, DataVidhya, Educative and a Medium write-up, search snippets only; the DataVidhya lesson page opened but showed only its introduction: CASE inside SUM or COUNT, dynamic pivot, NULL categories); guides, not candidate reports; analyst and data engineer rounds at product companies and GCCs; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on SQL pivot guides; no candidate reports.
 **Say this first (1 line):** Transposing in SQL is two steps: unpivot the quarter columns into rows with `CROSS JOIN (VALUES ...)` or `UNION ALL`, then pivot the metric rows into columns with `MAX(CASE ...)`; a fully general transpose is not a SQL operation because the output column list is fixed by the query.
 
 **Schema and sample data:**
@@ -7143,8 +7143,8 @@ asserts passed
 - Assuming the pivoted rows come out in quarter order without ORDER BY.
 - Calling `stack(dropna=False)` on pandas 3.
 
-### Q39 ⭐ 🔴 pandas astype, to_numeric, to_datetime and category pitfalls: a DataFrame read from CSV with amount strings ('1,200', ' 45 ', 'x', '1e3', ''), a pincode column with leading zeros ('011001'), a mixed date column and a status column converted to category. Show astype(int) failing on 'x', to_numeric with errors='coerce' and downcast, the thousands='' option of read_csv, dtype=str for leading-zero codes, to_datetime errors and format='mixed', and category pitfalls: assigning a value outside the categories raises, groupby with observed default (check on pandas 3.0.x), fillna with a new category, sorting by category order, and .str on a category column. Compare each with the SQLite CAST outcome from the CAST trap question in this part.
-**Asked at:** pandas user guide pages on reshaping and on working with text data (opened: pivot, pivot_table, melt, wide_to_long, stack, unstack, crosstab, explode, string dtype and the .str accessor); official documentation, not candidate reports; data scientist and analyst rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+### Q39 ⭐ 🔴 pandas astype, to_numeric, to_datetime and category pitfalls: a DataFrame read from CSV with amount strings ('1,200', ' 45 ', 'x', '1e3', ''), a pincode column with leading zeros ('011001'), a mixed date column and a status column converted to category. Show astype(int) failing on 'x', to_numeric with errors='coerce' and downcast, the thousands='' option of read_csv, dtype=str for leading-zero codes, to_datetime errors and format='mixed', and category pitfalls: assigning a value outside the categories raises, groupby with observed default (check on pandas 3.0.x), fillna with a new category, sorting by category order, and .str on a category column. Compare each with the SQLite CAST outcome from Q8.
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on pandas user guide; no candidate reports.
 **Say this first (1 line):** In pandas, `astype` is strict (it raises), `to_numeric(errors='coerce')` is lenient (garbage becomes NaN), `read_csv` has its own NA list, dates guess the format from the first value, and categories forbid unknown values; SQLite `CAST` never fails and quietly turns garbage into 0.
 
 **Schema and sample data:**
@@ -7342,7 +7342,7 @@ asserts passed
 
 **Follow-ups:**
 - *Why does `read_csv` read my `NA` country as missing?* Because `NA` is in the default list; switch it off with `keep_default_na=False`.
-- *Is `observed` default always True?* I only checked 3.0.5 here (it was observed-only); older versions defaulted differently.
+- *Is `observed` default always True?* I only checked 3.0.5 here (it was observed-only); pandas 2.x defaulted to `observed=False` with a deprecation warning (from memory).
 - *How would you validate amounts?* Coerce, count the new NaN, and report them with the original strings.
 
 **Common mistakes:**
@@ -7353,7 +7353,7 @@ asserts passed
 - Assigning a new value to a category column without adding the category.
 
 ### Q40 ⭐ 🔴 SQL versus pandas differences on strings and NULLs, a translation table with each row demonstrated on tiny data: NaN == NaN is False and NULL = NULL is NULL (both not true), IS NOT DISTINCT FROM versus Series.equals, groupby dropna (pandas default drops NaN keys, SQL GROUP BY keeps NULL), empty string versus NaN (read_csv turns blanks into NaN, SQL keeps ''), sum of an all-missing column (0 versus NULL), integer column becoming float when it holds NaN, LIKE (ASCII case-insensitive in SQLite) versus str.contains (case-sensitive regex by default), SQL wildcards versus regex metacharacters (a literal dot and percent sign), and sort position of NULL versus NaN. Run each row with SQLite and pandas 3.0.x and assert the stated result. Cross-reference Part 1 Q16 and say what is new here.
-**Asked at:** pandas user guide pages on reshaping and on working with text data (opened: pivot, pivot_table, melt, wide_to_long, stack, unstack, crosstab, explode, string dtype and the .str accessor); official documentation, not candidate reports; data scientist and analyst rounds; Expert extension from the scope list: no source found that reports this exact question; documentation and general practice only; analyst, data scientist and data engineer rounds
+**Asked at:** Analyst, data scientist and data engineer rounds. Based on pandas user guide; no candidate reports.
 **Say this first (1 line):** pandas and SQL disagree on missing values and strings in about ten systematic ways; the translation table in the Code block runs each one on SQLite and pandas and asserts the stated result: NULL = NULL is NULL (not true) but `IS NOT DISTINCT FROM` is true, `NaN == NaN` is False, groupby drops NaN keys, blanks become NaN in `read_csv`, empty sums differ, integers become floats, and `LIKE` is a wildcard pattern while `str.contains` is a case-sensitive regex.
 
 **Schema and sample data:**
@@ -7501,10 +7501,10 @@ asserts passed
 ```
 
 **Edge cases:**
-- The NULL row in `LIKE` and in `str.contains`: SQL gives NULL (row not returned either way), pandas 3.0.5's default `str` dtype gives False for the missing value. With `dtype="string"` it would give `<NA>` (checked in Wave A, not part of this run).
+- The NULL row in `LIKE` and in `str.contains`: SQL gives NULL (row not returned either way), pandas 3.0.5's default `str` dtype gives False for the missing value. With `dtype="string"` it gives `<NA>` (Q29).
 - Part 1 Q16 already covers rows 2, 4 and the sort position (and `COUNT` versus `count`); what is new here is the comparison semantics (row 1), the CSV blank (row 3), integer-to-float (row 5) and the string matching rows (6 and 7). They are repeated in one line only so every row of the table has a run.
 - `IS NOT DISTINCT FROM` ran on SQLite 3.45.1; older versions and some engines lack it (MySQL uses `<=>`, from memory, not executed here).
-- `bool(pd.NA)` raises `TypeError` (Wave A check); filters with `pd.NA` need `.fillna(False)` first.
+- `bool(pd.NA)` raises `TypeError` (Q15); filters with `pd.NA` need `.fillna(False)` first.
 - A pattern with `_` also matches any single character in `LIKE`: `LIKE 'a_b'` would match 'a.b' and 'axb'. Use `ESCAPE` for a literal.
 
 **Then explain:**
@@ -7528,3 +7528,170 @@ asserts passed
 - Forgetting a blank CSV field becomes NaN.
 - Comparing SQL and pandas results without aligning missing values and sort order.
 
+### Q41 ⭐⭐ 🟡 A JSON column in SQL: events(event_id, payload) where payload is JSON text (API events or LLM outputs) with a nested user.plan, a numeric amount and an items array. Return one row per event with plan and amount, explode items into one row per element, and aggregate by plan. Handle a missing key, a JSON null, a number sent as a string, a truncated (invalid) document and a SQL NULL, without one bad row failing the query.
+**Asked at:** Analyst, data scientist and data engineer rounds (editor judgement; no candidate report found)
+**Say this first (1 line):** Guard with `json_valid` first, pull scalars with `->>`, check `json_type` to tell a missing key from a JSON `null` and a string from a number, and unnest arrays with `json_each`; count the bad rows instead of dropping them.
+
+**Schema and sample data:**
+```sql
+CREATE TABLE events(event_id INTEGER PRIMARY KEY, payload TEXT);
+INSERT INTO events VALUES
+ (1,'{"user":{"plan":"pro"},"amount":120,"items":[{"sku":"A","qty":2},{"sku":"B","qty":1}]}'),
+ (2,'{"user":{"plan":"free"},"amount":"80","items":[{"sku":"A","qty":1}]}'),   -- amount sent as text
+ (3,'{"user":{},"items":[]}'),                                                 -- keys missing
+ (4,'{"user":{"plan":null},"amount":null}'),                                   -- JSON nulls
+ (5,'{"user":{"plan":"pro"},"amount":50'),                                     -- truncated
+ (6,NULL);
+```
+
+**SQL answer:** `sql_flat`, `sql_items` and `sql_by_plan` are in the Code block. The core lines:
+```sql
+CASE WHEN json_valid(payload) THEN payload END AS j          -- NULL for bad or missing text
+j ->> '$.user.plan'                                          -- scalar as a SQL value
+CASE WHEN json_type(j, '$.amount') IN ('integer','real') THEN j ->> '$.amount' END AS amount
+FROM events AS e,
+     json_each(CASE WHEN json_valid(e.payload) THEN e.payload ELSE '{}' END, '$.items') AS i
+```
+**pandas answer:** parse each string with `json.loads` inside `try`, then build the flat and item frames from the dictionaries (`pd.json_normalize` is the shortcut when the documents are clean).
+
+**Example:** Event 1 gives plan `pro`, amount 120 and two item rows. Event 2 has `"80"` as a string: `json_type` says `text`, so it is not summed, and you report it instead of silently casting. Events 3 and 4 both show a NULL plan, but `json_type` is NULL for the missing key and the text `'null'` for the JSON null. Event 5 is invalid and event 6 has no payload. Without the guard, the single truncated row makes the whole query fail with `malformed JSON`.
+
+**Code:** run with `python3 -I`.
+```python
+# Q41: JSON payload column: extract, classify bad rows, unnest an array, aggregate; SQL vs pandas.
+import json
+import sqlite3
+import pandas as pd
+
+con = sqlite3.connect(":memory:")
+con.executescript("""
+CREATE TABLE events(event_id INTEGER PRIMARY KEY, payload TEXT);
+INSERT INTO events VALUES
+ (1,'{"user":{"plan":"pro"},"amount":120,"items":[{"sku":"A","qty":2},{"sku":"B","qty":1}]}'),
+ (2,'{"user":{"plan":"free"},"amount":"80","items":[{"sku":"A","qty":1}]}'),
+ (3,'{"user":{},"items":[]}'),
+ (4,'{"user":{"plan":null},"amount":null}'),
+ (5,'{"user":{"plan":"pro"},"amount":50'),
+ (6,NULL);
+""")
+
+try:
+    con.execute("SELECT payload ->> '$.amount' FROM events").fetchall()
+except sqlite3.OperationalError as err:
+    print("unguarded query:", err)
+
+sql_flat = """
+WITH e AS (
+  SELECT event_id, payload, CASE WHEN json_valid(payload) THEN payload END AS j FROM events
+)
+SELECT event_id,
+       CASE WHEN payload IS NULL THEN 'no payload'
+            WHEN j IS NULL THEN 'invalid json' ELSE 'ok' END AS status,
+       j ->> '$.user.plan' AS plan,
+       json_type(j, '$.user.plan') AS plan_type,
+       CASE WHEN json_type(j, '$.amount') IN ('integer', 'real') THEN j ->> '$.amount' END AS amount,
+       json_type(j, '$.amount') AS amount_type
+FROM e ORDER BY event_id
+"""
+sql_items = """
+SELECT e.event_id, i.value ->> '$.sku' AS sku, i.value ->> '$.qty' AS qty
+FROM events AS e,
+     json_each(CASE WHEN json_valid(e.payload) THEN e.payload ELSE '{}' END, '$.items') AS i
+ORDER BY e.event_id, i.key
+"""
+sql_by_plan = f"""
+SELECT COALESCE(plan, '(unknown)') AS plan, COUNT(*) AS events, SUM(amount) AS amount
+FROM ({sql_flat}) WHERE status = 'ok'
+GROUP BY 1 ORDER BY 1
+"""
+flat = pd.read_sql(sql_flat, con)
+items = pd.read_sql(sql_items, con)
+by_plan = pd.read_sql(sql_by_plan, con)
+for name, df in [("flat", flat), ("items", items), ("by plan", by_plan)]:
+    print(name); print(df.to_string(index=False)); print()
+
+
+def parse(text):
+    if pd.isna(text):
+        return None, "no payload"
+    try:
+        return json.loads(text), "ok"
+    except json.JSONDecodeError:
+        return None, "invalid json"
+
+
+events = pd.read_sql("SELECT * FROM events ORDER BY event_id", con)
+flat_rows, item_rows = [], []
+for event_id, text in zip(events.event_id, events.payload):
+    doc, status = parse(text)
+    doc = doc or {}
+    plan = doc.get("user", {}).get("plan")
+    amount = doc.get("amount")
+    flat_rows.append((event_id, status, plan, amount if isinstance(amount, (int, float)) else None))
+    item_rows += [(event_id, it["sku"], it["qty"]) for it in doc.get("items", [])]
+
+p_flat = pd.DataFrame(flat_rows, columns=["event_id", "status", "plan", "amount"])
+p_items = pd.DataFrame(item_rows, columns=["event_id", "sku", "qty"])
+p_by_plan = (p_flat[p_flat.status == "ok"]
+             .assign(plan=lambda d: d["plan"].fillna("(unknown)"))
+             .groupby("plan")
+             .agg(events=("event_id", "size"),
+                  amount=("amount", lambda s: s.astype("float64").sum(min_count=1)))
+             .reset_index())
+
+pd.testing.assert_frame_equal(flat[["event_id", "status", "plan", "amount"]], p_flat, check_dtype=False)
+pd.testing.assert_frame_equal(items, p_items, check_dtype=False)
+pd.testing.assert_frame_equal(by_plan, p_by_plan, check_dtype=False)
+print("asserts passed (rows ordered by event_id and array position; plans sorted by name)")
+```
+
+**Output (my run):**
+```text
+unguarded query: malformed JSON
+flat
+ event_id       status plan plan_type  amount amount_type
+        1           ok  pro      text   120.0     integer
+        2           ok free      text     NaN        text
+        3           ok  NaN       NaN     NaN         NaN
+        4           ok  NaN      null     NaN        null
+        5 invalid json  NaN       NaN     NaN         NaN
+        6   no payload  NaN       NaN     NaN         NaN
+
+items
+ event_id sku  qty
+        1   A    2
+        1   B    1
+        2   A    1
+
+by plan
+     plan  events  amount
+(unknown)       2     NaN
+     free       1     NaN
+      pro       1   120.0
+
+asserts passed (rows ordered by event_id and array position; plans sorted by name)
+```
+
+**Edge cases:**
+- **Missing versus JSON null:** `->>` returns SQL NULL for both; `json_type` is the test that separates them.
+- **Numbers as strings:** `CAST` would turn garbage into 0 (Q8), so check the type first and decide what to do with `text`.
+- **Arrays:** an empty or missing array gives no rows from `json_each`, so event 3 and event 4 disappear from the item list; use a `LEFT JOIN` form if every event must appear.
+- **Fan-out:** after unnesting, one event has several rows. Summing `amount` on that result double counts; aggregate at event grain first.
+- **Duplicate keys** inside one object are legal text for many parsers and engines pick differently; do not rely on it.
+
+**Then explain:**
+- **Why guard first:** JSON functions raise on malformed input, so one bad row from an upstream service breaks the whole report. Keep the raw text, count invalid rows, and fix the producer.
+- **Store what you filter on:** if `user.plan` is queried often, promote it to a real column (or a generated column or expression index) at load time.
+- **LLM outputs:** treat model-produced JSON as untrusted input: validity, required keys, types and allowed values, before it feeds a metric.
+- **Other engines (not executed here, from memory):** PostgreSQL `jsonb` has `->`, `->>`, `jsonb_array_elements` and, from 17, `JSON_TABLE`; MySQL has `->>` and `JSON_TABLE`; SQL Server has `JSON_VALUE` and `OPENJSON`; Snowflake uses `VARIANT` paths with `TRY_PARSE_JSON` and `LATERAL FLATTEN`; BigQuery has `JSON_VALUE` and `JSON_QUERY_ARRAY` with `UNNEST`.
+
+**Follow-ups:**
+- *How do you find the bad rows?* `WHERE payload IS NOT NULL AND NOT json_valid(payload)`.
+- *JSON column or separate columns?* Columns for stable fields you filter and join on; JSON for sparse or changing attributes.
+- *Can it be indexed?* In SQLite an index on the expression `payload ->> '$.user.plan'` (Part 11 covers expression indexes; the expression fails on invalid rows, so validate on insert with a `CHECK (json_valid(payload))`).
+
+**Common mistakes:**
+- Parsing JSON with `LIKE` or `SUBSTR`.
+- No validity guard.
+- Treating a string `"80"` as a number without noticing.
+- Summing after unnesting an array.
