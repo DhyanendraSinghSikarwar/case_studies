@@ -1,6 +1,6 @@
 # Book 9 — Basic ML + AI Tools for Analysts | Part 7: Forecasting Basics (Moving Average, Trend, Seasonality) 🟡
 
-**Target:** 38 questions | **Actual:** 45 questions
+**Target:** 38 questions | **Actual:** 46 questions
 **Scope:** forecasting basics for analysts: time series features, moving averages, trend lines, seasonal indices, exponential smoothing, naive baselines, error metrics, time-based validation, and short statsmodels/pandas tasks.
 
 ### Q1 ⭐⭐⭐ 🟢 What is a time series, and how does forecasting a time series differ from predicting a value for ordinary independent rows?
@@ -25,9 +25,9 @@
 - **Trend:** the slow, underlying direction. Think of it as the average level climbing or falling over years.
 - **Seasonality:** a regular, calendar-linked rise and fall with a fixed length (12 months for monthly data). Think of Diwali demand, or April attrition after appraisals.
 - **Noise (random variation):** one-off ups and downs from chance, such as a big order that landed a week early. You cannot forecast it, only estimate how large it usually is.
-**Worked example (concept question):** In an invented 3-year monthly series (units), the yearly average was 1,045, 1,110 and 1,175: that is the trend, about +5 units per month. Within each year, December ran about 23% above that year's average and February about 12% below: that is seasonality (the same series as Q13). Month to month wobble of roughly 15 units around the pattern is noise.
+**Worked example (concept question):** In an invented 3-year monthly series (units), the yearly average was 1,045, 1,110 and 1,175: that is the trend, about +5 units per month. Within each year, December ran about 23% above that year's average and February about 12% below: that is seasonality (the same series as {{Q13}}). Month to month wobble of roughly 15 units around the pattern is noise.
 **Alternative / pitfalls:** Some series also have cycles (multi-year booms and slowdowns with no fixed length); these are harder than seasonality because the length is not fixed.
-**Likely follow-ups:** 1) *Can seasonality change?* Yes, if customer behaviour or the calendar (festival dates) shifts. 2) *How do you see them?* Plot the series and a yearly overlay (Q13).
+**Likely follow-ups:** 1) *Can seasonality change?* Yes, if customer behaviour or the calendar (festival dates) shifts. 2) *How do you see them?* Plot the series and a yearly overlay ({{Q13}}).
 **Common mistakes:** Calling any bump "seasonality" after one year of data; mixing up a trend with a one-time jump.
 
 ### Q3 ⭐⭐⭐ 🟢 What is a moving average, and why do analysts use it on sales or attendance data?
@@ -38,7 +38,7 @@
 - **Window:** how many recent periods go into the average (3 months here).
 - It reduces noise: one bad day matters less when averaged with its neighbours.
 - It is simple and explainable, so it makes a fair first forecast.
-- It lags behind real change (Q10, Q17) and the first N-1 periods have no value.
+- It lags behind real change ({{Q10}}, {{Q17}}) and the first N-1 periods have no value.
 **Sample data:** Monthly attendance % (made-up).
 
 | Month | Jan | Feb | Mar | Apr | May | Jun |
@@ -69,7 +69,7 @@ Jun    93.7
 dtype: float64
 ```
 **What it means:** The raw series jumps between 90 and 96, but the smoothed line sits calmly around 93. Jan and Feb are blank because three months of history do not yet exist.
-**Likely follow-ups:** 1) *Simple vs weighted?* Weighted gives recent months more say (Q20). 2) *Is it a forecast?* Only if you shift it forward one period (Q11).
+**Likely follow-ups:** 1) *Simple vs weighted?* Weighted gives recent months more say ({{Q20}}). 2) *Is it a forecast?* Only if you shift it forward one period ({{Q11}}). *Typical chain:* 3) *Why 3 and not 6?* Test both on past data and compare the error. 4) *What goes in the first two rows?* Nothing (NaN) with a window of 3.
 **Common mistakes:** Reporting the smoothed value for today as if it were tomorrow's forecast; choosing a window without thinking about lag.
 
 ### Q4 ⭐⭐⭐ 🟢 What is a naive forecast, and why should every forecasting model be compared with one?
@@ -130,9 +130,9 @@ Naive MAE: 10.0
 **Explain simply:**
 - **Error** = actual minus forecast. **MAE (mean absolute error):** average of the errors ignoring sign. In the same units as sales.
 - **RMSE (root mean squared error):** square the errors, average, take the square root. Squaring makes one big miss count more than several small ones.
-- **MAPE (mean absolute percentage error):** average of error divided by actual, as a %. Easy to read, but breaks when actuals are near zero (Q24).
+- **MAPE (mean absolute percentage error):** average of error divided by actual, as a %. Easy to read, but breaks when actuals are near zero ({{Q24}}).
 - MAE and RMSE depend on units, so they cannot compare a 100-unit product with a 10,000-unit one; MAPE can.
-**Worked example (concept question):** Actual 100, 110, 120; forecast 105, 100, 130 (see Q9). MAE = 8.33 units, RMSE = 8.66 units, MAPE = 7.47%.
+**Worked example (concept question):** Actual 100, 110, 120; forecast 105, 100, 130 (see {{Q9}}). MAE = 8.33 units, RMSE = 8.66 units, MAPE = 7.47%.
 **What it means:** "We are typically about 8 units, or 7.5%, off."
 **Alternative / pitfalls:** Always show the naive forecast's score alongside.
 **Likely follow-ups:** 1) *Why RMSE at least MAE?* Squaring weights big errors more; RMSE is never below MAE. 2) *Which is best?* Depends on the cost of misses.
@@ -167,7 +167,7 @@ print(july_forecast)
 145.0
 ```
 **What it means:** Forecast for July is 145 units, equal to June because the series went up then dipped. Say it is an estimate, and that it will lag if sales keep climbing.
-**Likely follow-ups:** 1) *And August?* Use May, Jun and the July forecast, or wait for July's actual. 2) *Why not 6 months?* Smoother but slower to react (Q10).
+**Likely follow-ups:** 1) *And August?* Use May, Jun and the July forecast, or wait for July's actual. 2) *Why not 6 months?* Smoother but slower to react ({{Q10}}).
 **Common mistakes:** Averaging all six months (135.0); using Mar, Apr, May.
 
 ### Q8 ⭐⭐⭐ 🟡 Why can you not use a random train/test split for a forecasting problem, and how do you split instead?
@@ -203,9 +203,9 @@ Train: 2023-01-01 to 2024-06-01
 Test:  2024-07-01 to 2024-12-01
 ```
 **What it means:** Every test month is later than every training month, like real forecasting. Report error on the test months only.
-**Alternative / pitfalls:** For more reliable scores use walk-forward validation with several cut-off dates (Q26). `sklearn.model_selection.train_test_split(shuffle=False)` also keeps order (from memory, unverified).
+**Alternative / pitfalls:** For more reliable scores use walk-forward validation with several cut-off dates ({{Q26}}). `sklearn.model_selection.train_test_split(shuffle=False)` also keeps order (from memory, unverified).
 **Likely follow-ups:** 1) *How long a test period?* Match the forecast horizon. 2) *What if the data is not sorted?* Sort by date first.
-**Common mistakes:** Shuffling by default; including the test period when computing scaling or averages (Q29).
+**Common mistakes:** Shuffling by default; including the test period when computing scaling or averages ({{Q29}}).
 
 ### Q9 ⭐⭐⭐ 🟡 Actual and forecast values for three months are given. Calculate MAE, RMSE and MAPE.
 Actual: 100, 110, 120. Forecast: 105, 100, 130.
@@ -247,7 +247,7 @@ RMSE: 8.66
 MAPE %: 7.47
 ```
 **What it means:** We miss by about 8 units, or roughly 7.5%, per month. RMSE is slightly higher than MAE because two misses were bigger. Tell a manager: "about 7 to 8% off on average over three months", with the caution that three months is a tiny test.
-**Likely follow-ups:** 1) *Why is RMSE bigger?* Squaring weights large errors. 2) *Over- or under-forecast?* Mean error is -1.67 (slightly over-forecast), mostly cancelling; see bias (Q23).
+**Likely follow-ups:** 1) *Why is RMSE bigger?* Squaring weights large errors. 2) *Over- or under-forecast?* Mean error is -1.67 (slightly over-forecast), mostly cancelling; see bias ({{Q23}}). *Typical chain:* 3) *Which one would you report to the manager?* One in their units (MAE), with MAPE only if no actual is near zero. 4) *Is this error good?* Only compared with the naive forecast on the same months.
 **Common mistakes:** Forgetting the absolute value; dividing by forecast in MAPE; stating MAPE as 0.0747.
 
 ### Q10 ⭐⭐⭐ 🟡 You are asked for a 3-month versus a 12-month moving average on monthly sales. What is the trade-off in choosing the window size?
@@ -260,7 +260,7 @@ MAPE %: 7.47
 - A 12-month average on monthly data removes seasonality (each month appears once), useful for seeing the trend but not for forecasting a peak.
 - Pick with a time-based test, not by eye.
 **Worked example (concept question):** Sales rising 5 units a month (with small seasonal wiggles) reached 215 in the last month. The 3-month average was 210 (5 below) but the 12-month average was 187.5 (27.5 below).
-**Alternative / pitfalls:** If there is a trend, a plain moving average always trails it; consider trend-aware methods (Holt-Winters, Q37).
+**Alternative / pitfalls:** If there is a trend, a plain moving average always trails it; consider trend-aware methods (Holt-Winters, {{Q37}}).
 **Likely follow-ups:** 1) *Best window?* Whichever has lowest test error. 2) *What about 6?* A compromise.
 **Common mistakes:** Picking a long window for "accuracy" when it just lags; using a window that is not a multiple of the seasonal length when smoothing seasonal data.
 
@@ -296,7 +296,7 @@ print(df.round(1))
 4    140      130.0     120.0
 ```
 **What it means:** Day 3's forecast (113.3) was built from days 0 to 2 only. The next day's (day 5) forecast is 130.0, the last rolling value.
-**Alternative / pitfalls:** `rolling(3, min_periods=1)` fills the first rows with partial averages; say so if you use it. Do not use `center=True` for forecasting (Q29).
+**Alternative / pitfalls:** `rolling(3, min_periods=1)` fills the first rows with partial averages; say so if you use it. Do not use `center=True` for forecasting ({{Q29}}).
 **Likely follow-ups:** 1) *Why NaN, not zero?* Zero would be a false value. 2) *Evaluate how?* Compare the forecast column with actual on test rows.
 **Common mistakes:** Treating the rolling mean as the forecast without shifting; filling NaN with 0.
 
@@ -366,7 +366,7 @@ month
 Name: vs_year_average, dtype: float64
 ```
 **What it means:** January and February sit about 12% below the yearly average; November and December run 14% and 23% above. That repeated shape across three years is seasonality. The table was computed on this invented, seeded series.
-**Alternative / pitfalls:** `seasonal_decompose` (Q27) or an ACF plot (Q45). A trend inflates later months within a year, so ratios are slightly confounded by it.
+**Alternative / pitfalls:** `seasonal_decompose` ({{Q27}}) or an ACF plot ({{Q45}}). A trend inflates later months within a year, so ratios are slightly confounded by it.
 **Likely follow-ups:** 1) *How many years?* At least two, preferably three or more. 2) *Seasonality or promotion?* Check whether it repeats on the same calendar month.
 **Common mistakes:** Judging from one year; forgetting the data trend.
 
@@ -381,7 +381,7 @@ Name: vs_year_average, dtype: float64
 - A log transform turns multiplicative patterns into additive ones.
 **Worked example (concept question):** A December peak of +20 units is additive: it is +20 whether baseline is 100 or 200. A December peak of +20% is multiplicative: +20 at baseline 100 but +40 at baseline 200.
 **Alternative / pitfalls:** If unsure, fit both and compare errors on a test period. Multiplicative cannot handle zero or negative values.
-**Likely follow-ups:** 1) *Which does Q15 use?* Ratios, so multiplicative style. 2) *Does it matter?* Yes, wrong choice leaves a pattern in the leftovers.
+**Likely follow-ups:** 1) *Which does {{Q15}} use?* Ratios, so multiplicative style. 2) *Does it matter?* Yes, wrong choice leaves a pattern in the leftovers.
 **Common mistakes:** Defaulting to additive without looking; using multiplicative with zeros.
 
 ### Q15 ⭐⭐ 🟢 Quarterly sales over two years are given. Compute the seasonal index for Q3, using the average of all four quarter means as the base.
@@ -424,7 +424,7 @@ Q3    1.286
 Q4    0.905
 dtype: float64
 ```
-**What it means:** Q3 index is 1.286: Q3 is about 29% above the average quarter; Q1 is about 19% below. Q19 uses the same indices (rounded).
+**What it means:** Q3 index is 1.286: Q3 is about 29% above the average quarter; Q1 is about 19% below. {{Q19}} uses the same indices (rounded).
 **Alternative / pitfalls:** With a strong trend, the plain average mixes trend into the index; first remove the trend (centered moving average) for a cleaner index.
 **Likely follow-ups:** 1) *Why two years?* One year cannot show repeat. 2) *Index of 1.0?* An average quarter.
 **Common mistakes:** Dividing by one year's total; dividing by the Q3 mean itself.
@@ -481,7 +481,7 @@ print(forecast)
 120.0
 ```
 **What it means:** The forecast is 120, but the straight-line pattern implies 140. Do not use a plain moving average when there is a clear trend.
-**Alternative / pitfalls:** Use a trend line (Q18), Holt's method (trend-aware exponential smoothing, Q37) or a smaller window.
+**Alternative / pitfalls:** Use a trend line ({{Q18}}), Holt's method (trend-aware exponential smoothing, {{Q37}}) or a smaller window.
 **Likely follow-ups:** 1) *Does a shorter window help?* Yes, a 2-month average gives 125. 2) *Is it good for flat data?* Yes.
 **Common mistakes:** Forecasting 130 or 120 and calling it fine; blaming noise when this series has none.
 
@@ -520,7 +520,7 @@ slope: 2.2 intercept: 7.8
 Period 6 forecast: 21.0
 ```
 **What it means:** Sales are rising about 2.2 units per period; the next one is expected near 21, give or take. In Excel, `=FORECAST.LINEAR(6, sales_range, t_range)` gives the same (from memory, unverified).
-**Alternative / pitfalls:** A line assumes growth stays constant; forecasts far beyond the data are risky (Q33). Five points support only a short extrapolation.
+**Alternative / pitfalls:** A line assumes growth stays constant; forecasts far beyond the data are risky ({{Q33}}). Five points support only a short extrapolation.
 **Likely follow-ups:** 1) *How good is the fit?* Look at residuals and R-squared, but do not over-trust R-squared. 2) *Period 20?* Too far for this data.
 **Common mistakes:** Using month names rather than numbers as the x-axis; extrapolating far ahead.
 
@@ -550,7 +550,7 @@ print(round(110 * seasonal_index["Q1"], 1))
 ```
 **What it means:** Q3's 129 units is just a level of 100 in disguise. For next quarter (Q1) expect about 89 units, not 110.
 **Alternative / pitfalls:** Indices assume the pattern stays stable; they do not capture a changing trend. Round the answer when presenting (about 89).
-**Likely follow-ups:** 1) *Where do indices come from?* Q15. 2) *Additive version?* Subtract and add the seasonal amount instead.
+**Likely follow-ups:** 1) *Where do indices come from?* {{Q15}}. 2) *Additive version?* Subtract and add the seasonal amount instead.
 **Common mistakes:** Multiplying to deseasonalise; forgetting to re-apply the index.
 
 ### Q20 ⭐⭐ 🟡 A weighted moving average gives weights 0.5, 0.3 and 0.2 to the latest, previous and earlier months. What is the forecast, and why use weights?
@@ -576,7 +576,7 @@ print(forecast)
 118.0
 ```
 **What it means:** Forecast is 118 units. The weights are a judgement call; choose them by testing on past data.
-**Alternative / pitfalls:** Exponential smoothing (Q21) is a weighted average with automatically shrinking weights.
+**Alternative / pitfalls:** Exponential smoothing ({{Q21}}) is a weighted average with automatically shrinking weights.
 **Likely follow-ups:** 1) *What if weights do not add to 1?* The forecast is scaled wrongly. 2) *How to choose them?* Test on held-out months.
 **Common mistakes:** Giving 0.5 to the oldest value; weights that do not sum to 1.
 
@@ -606,7 +606,7 @@ print(new_forecast)
 ```
 **What it means:** Forecast moves from 100 to 110: halfway to the actual of 120. With alpha 0.2 it would be only 104.
 **Alternative / pitfalls:** Choose alpha by minimising error on past data (statsmodels does it automatically; from memory, check the API on your version).
-**Likely follow-ups:** 1) *Alpha of 1?* Equals naive forecast. 2) *Trend?* Use Holt's method (Q37).
+**Likely follow-ups:** 1) *Alpha of 1?* Equals naive forecast. 2) *Trend?* Use Holt's method ({{Q37}}).
 **Common mistakes:** Mixing up alpha (weight on the actual); thinking it forgets old data completely.
 
 ### Q22 ⭐⭐ 🟡 Two methods are tested on four months. Which has the better MAE, which has the better RMSE, and what does the difference tell you?
@@ -726,7 +726,7 @@ MAE 3.25 | MAPE (zero row dropped) 62.8 | WMAPE 12.4
 **Explain simply:**
 - Stationary means the series behaves the same way whenever you look: stable average, stable ups and downs, no long climb or fall.
 - Monthly sales with a steady climb is not stationary. The month-on-month change often is.
-- Differencing = this month minus last month. It removes a trend. The "I" in ARIMA (Q34) is that step.
+- Differencing = this month minus last month. It removes a trend. The "I" in ARIMA ({{Q34}}) is that step.
 - ADF test (Augmented Dickey-Fuller): a p-value below 0.05 suggests the series is stationary; a large p-value says it is not. It is a guide, always look at the plot too.
 **Sample data:** 36 months of sales climbing about 3 a month plus noise (seeded, invented).
 **Code (what you write in the interview):**
@@ -798,7 +798,7 @@ train on months 0 to 9 | test on months [10, 11]
 **Say this in the interview:** "It splits monthly sales into three parts that add up to the original: a slow-moving trend, a repeating 12-month seasonal pattern, and a leftover residual. I read the trend for direction, the seasonal part for which months are high or low, and the residual for noise or oddities."
 **Explain simply:**
 - Additive means sales = trend + seasonal + residual. `period=12` says the pattern repeats every 12 rows (monthly data, yearly cycle).
-- `result.trend`: smoothed level. It is empty (NaN) for the first 6 and last 6 months because it uses a centered average (Q44).
+- `result.trend`: smoothed level. It is empty (NaN) for the first 6 and last 6 months because it uses a centered average ({{Q44}}).
 - `result.seasonal`: the same 12 numbers repeated each year, summing to about 0 (for example, December is +10 units above normal).
 - `result.resid`: what is left. Big residuals flag one-off events (a promotion, a strike). Needs at least two full years of data.
 **Sample data:** 36 months of invented sales with a rising trend and a yearly pattern (seeded).
@@ -829,7 +829,7 @@ Seasonal effect, Jan to Dec: [-12.5, -9.4, -4.2, -2.7, 1.6, 3.3, 7.3, 3.9, 0.0, 
 Biggest leftover (residual): 1.7
 ```
 **What it means:** Trend rises about 2 units a month; January is about 12 below the trend and December about 11 above; residuals are small (max 1.7), so trend plus season explains the data well.
-**Alternative / pitfalls:** Use `model='multiplicative'` if the seasonal swings grow with the level (Q14). It is a description of the past, not a forecast. Classical decomposition assumes the pattern is identical every year.
+**Alternative / pitfalls:** Use `model='multiplicative'` if the seasonal swings grow with the level ({{Q14}}). It is a description of the past, not a forecast. Classical decomposition assumes the pattern is identical every year.
 **Likely follow-ups:** 1) *Why NaN at the ends?* The centered average needs 6 months on each side. 2) *Can it forecast?* Not directly; extend trend and add the seasonal part.
 **Common mistakes:** Wrong `period` (12 for monthly, 7 for daily-with-weekly pattern); using it with under two years of data; reading residuals as "error" when they may be real events.
 
@@ -852,7 +852,7 @@ Biggest leftover (residual): 1.7
 
 Baseline (non-festival months) = (400 + 380 + 410) / 3 = 396.7. Festival months average 540, an uplift of 540 / 396.7 = 1.36 times. A calendar-month average for October (487) would be wrong in any year where Diwali falls in November. Better: forecast the festival month as baseline x 1.36.
 **Alternative / pitfalls:** Do not delete the spike as an outlier; it is real and repeats. With only 2-3 past festivals the uplift is uncertain, so give a range. Promotions that you run yourself (discounts) are a decision, not a forecast; model them separately.
-**Likely follow-ups:** 1) *What about daily data?* Flag festival days and the days around them. 2) *Which tools handle holidays?* Models with holiday inputs (for example Prophet, Q43) can, but you still check dates.
+**Likely follow-ups:** 1) *What about daily data?* Flag festival days and the days around them. 2) *Which tools handle holidays?* Models with holiday inputs (for example Prophet, {{Q43}}) can, but you still check dates.
 **Common mistakes:** Removing festival months as outliers; assuming the same calendar month every year; forgetting the post-festival dip.
 
 ### Q29 ⭐⭐ 🟡 Give an example of data leakage in forecasting, such as using a centered moving average or full-sample statistics, and how you avoid it.
@@ -885,7 +885,7 @@ print("trailing:", trailing.tolist())
 centered: [nan, 51.0, 64.3, 64.7, 65.0, nan]
 trailing: [nan, nan, 51.0, 64.3, 64.7, 65.0]
 ```
-**What it means:** The centered value on day 3 (64.3) already contains the day-4 spike of 90 that nobody knew yet on day 3. The trailing value on day 3 (51.0) is honest. If the target is today's value, even the trailing average that includes today leaks (Q36); use yesterday's.
+**What it means:** The centered value on day 3 (64.3) already contains the day-4 spike of 90 that nobody knew yet on day 3. The trailing value on day 3 (51.0) is honest. If the target is today's value, even the trailing average that includes today leaks ({{Q36}}); use yesterday's.
 **Alternative / pitfalls:** Other leakage: using a column that is only known after the event (for example, final monthly headcount to forecast attrition that month), or tuning on the test period.
 **Likely follow-ups:** 1) *Is a centered average ever fine?* Yes, for plotting or decomposition of history. 2) *How do you catch leakage?* Suspiciously perfect test accuracy.
 **Common mistakes:** Splitting after scaling; centered windows in features; shuffling before splitting.
@@ -944,11 +944,11 @@ Seasonal naive wins. Its biggest miss was 0.09 points, so quote a range of about
 **What the interviewer is checking:** Whether you choose complexity only when it is justified and know the risks.
 **Say this in the interview:** "I start simple and move to machine learning when I have many related series or outside drivers, like price, promotions, weather and holidays, plus enough data to test properly. I would not for a single short series, where a seasonal naive or smoothing is hard to beat and easier to explain."
 **Explain simply:**
-- A lag feature is an earlier value used as an input column (sales 7 days ago, Q36). A machine learning model (for example a random forest) then learns from those columns and any extra drivers.
+- A lag feature is an earlier value used as an input column (sales 7 days ago, {{Q36}}). A machine learning model (for example a random forest) then learns from those columns and any extra drivers.
 - Move up when: many products or stores, useful extra features, several hundred or more rows, and the simple methods leave clear patterns in their errors.
 - Stay simple when: one short series, little data, the business wants a clear explanation, or no extra drivers exist.
-- Always compare against the naive baseline (Q4) with walk-forward validation (Q26). If the ML model does not clearly beat it, do not use it.
-**Alternative / pitfalls:** Tree models cannot extrapolate a trend beyond the range seen in training; remove the trend first (use changes or ratios). Rolling features need care to avoid leakage (Q36). Maintenance cost is higher too.
+- Always compare against the naive baseline ({{Q4}}) with walk-forward validation ({{Q26}}). If the ML model does not clearly beat it, do not use it.
+**Alternative / pitfalls:** Tree models cannot extrapolate a trend beyond the range seen in training; remove the trend first (use changes or ratios). Rolling features need care to avoid leakage ({{Q36}}). Maintenance cost is higher too.
 **Likely follow-ups:** 1) *Biggest risk of ML here?* Leakage and overfitting. 2) *Does ML always win?* No, simple methods often tie on small data.
 **Common mistakes:** Jumping to ML for 24 monthly points; random train/test split; not comparing against a baseline.
 
@@ -973,7 +973,7 @@ Seasonal naive wins. Its biggest miss was 0.09 points, so quote a range of about
 | Total gap | 200 |
 
 So 180 of the 200 units are explained by events outside the model, and only 20 are unexplained. The fix is to get promotion and stock information into the forecast process, not to rebuild the model.
-**Alternative / pitfalls:** One miss does not prove the method is bad; look at errors over many periods (bias, Q23). Do not retrofit the story to fit the data; show evidence for each cause.
+**Alternative / pitfalls:** One miss does not prove the method is bad; look at errors over many periods (bias, {{Q23}}). Do not retrofit the story to fit the data; show evidence for each cause.
 **Likely follow-ups:** 1) *How do you prevent a repeat?* Track error monthly and add known drivers. 2) *Was the forecast wrong or the plan?* Separate the two.
 **Common mistakes:** Blaming "the model" with no breakdown; defending the number; explaining with jargon.
 
@@ -997,10 +997,10 @@ So 180 of the 200 units are explained by events outside the model, and only 20 a
 **Say this in the interview:** "ARIMA is AutoRegressive Integrated Moving Average. It predicts the next value from the recent past values, from recent forecast errors, and after differencing the series to remove a trend."
 **Explain simply:**
 - AR (autoregressive, order p): the next value depends on the last p values (this month looks like the last two months).
-- I (integrated, order d): how many times we difference (this month minus last month) to remove a trend and make the data steady (Q25).
+- I (integrated, order d): how many times we difference (this month minus last month) to remove a trend and make the data steady ({{Q25}}).
 - MA (moving average, order q): the forecast is corrected by the last q forecast errors. This is not the same as the moving average used for smoothing; it averages past mistakes, not past values.
 - Written ARIMA(p, d, q). SARIMA adds a yearly seasonal part.
-**Alternative / pitfalls:** Choosing p, d, q takes care (ACF plots, Q45, or automatic search). On short series it often does no better than seasonal naive or Holt-Winters (Q37).
+**Alternative / pitfalls:** Choosing p, d, q takes care (ACF plots, {{Q45}}, or automatic search). On short series it often does no better than seasonal naive or Holt-Winters ({{Q37}}).
 **Likely follow-ups:** 1) *What is the d for trending data?* Usually 1. 2) *Does it handle seasonality?* Plain ARIMA does not; use SARIMA.
 **Common mistakes:** Treating the "MA" in ARIMA as the smoothing moving average; not differencing trending data; not comparing to a baseline.
 
@@ -1018,7 +1018,7 @@ Assume `train` is monthly data with one row per month and a date index.
 - `trend='add'`: the trend adds a fixed amount per month. `seasonal='mul'`: seasonal effects multiply the level (December is, say, 12% above normal). `seasonal_periods=12`: pattern repeats every 12 months.
 - `.fit()` picks the smoothing weights automatically; `.forecast(6)` returns the next 6 months, labelled with the dates that follow the index.
 - Going wrong, verified on statsmodels 0.15.0: with 12 rows it raises "Cannot compute initial seasonals using heuristic method with less than two full seasonal cycles"; 24 rows works. Multiplicative seasonality raises "endog must be strictly positive" if any sales value is 0 or negative.
-- Other risks: missing months (gaps) or a date index without a clear monthly frequency; a straight-line trend running on indefinitely; a festival that moves between months (Q28); no forecast range or holdout test shown.
+- Other risks: missing months (gaps) or a date index without a clear monthly frequency; a straight-line trend running on indefinitely; a festival that moves between months ({{Q28}}); no forecast range or holdout test shown.
 **Sample data:** 36 invented months with a trend and yearly pattern (seeded).
 **Code (what you write in the interview):**
 ```python
@@ -1102,7 +1102,7 @@ print("rows kept:", len(model_data), "of", len(df))
 rows kept: 5 of 12
 ```
 **What it means:** Row 7 uses 100.4 in the safe version, which is the leaky average one row earlier, so it uses only past days. Dropping missing rows keeps 5 of 12 here; with real data the loss of the first week is small.
-**Alternative / pitfalls:** Also split by time, not randomly, and compute any scaling on training rows only (Q29).
+**Alternative / pitfalls:** Also split by time, not randomly, and compute any scaling on training rows only ({{Q29}}).
 **Likely follow-ups:** 1) *Why not fill NaN with the mean?* The mean uses future values; for a few rows, drop. 2) *What if I forecast 7 days ahead?* Shift features by at least 7.
 **Common mistakes:** Rolling without shift; filling early NaNs with 0; random split afterwards.
 
@@ -1111,10 +1111,10 @@ rows kept: 5 of 12
 **What the interviewer is checking:** Whether you know that the three parts are level, trend and seasonality, each with its own weight.
 **Say this in the interview:** "Holt-Winters is exponential smoothing with three parts: one for the level, one for the trend and one for the seasonal pattern. Each has its own smoothing weight between 0 and 1: higher means react faster to new data."
 **Explain simply:**
-- Simple exponential smoothing (Q21) tracks only the level. Holt's method adds a trend. Holt-Winters adds seasonality, so it is "triple".
+- Simple exponential smoothing ({{Q21}}) tracks only the level. Holt's method adds a trend. Holt-Winters adds seasonality, so it is "triple".
 - Alpha: level (the current baseline). Beta: trend (how quickly the slope updates). Gamma: seasonality (how quickly the seasonal pattern updates).
 - Seasonality can be additive (fixed amount) or multiplicative (a percentage).
-- In statsmodels the fitted weights are the keys `smoothing_level`, `smoothing_trend`, `smoothing_seasonal` of `fit.params` (checked on 0.15.0; Q35 uses it).
+- In statsmodels the fitted weights are the keys `smoothing_level`, `smoothing_trend`, `smoothing_seasonal` of `fit.params` (checked on 0.15.0; {{Q35}} uses it).
 **Alternative / pitfalls:** Needs at least two full cycles of data. Weights close to 0 mean a very slow-changing part. If the weights land on 0 or 1 (the edges), the fit may be unreliable.
 **Likely follow-ups:** 1) *Without a trend?* Set `trend=None`. 2) *Which one for flat data with seasonality?* Level plus seasonality only.
 **Common mistakes:** Calling beta the seasonal part; applying it to data with fewer than two cycles; no baseline comparison.
@@ -1242,8 +1242,8 @@ Monday index 0.81 | forecast 81.0
 - Good fit: daily sales with weekly and yearly patterns, holiday or festival effects, an analyst who wants low effort.
 - Less suited: very short series, series with irregular events, or when you need the best accuracy on many series without checking.
 - Still check: a time-ordered holdout and comparison with seasonal naive, whether the trend changepoints look sensible, whether holiday dates are correct, whether the forecast range is realistic, and the data for gaps.
-**Alternative / pitfalls:** Easy-to-run does not mean accurate. Simple methods (Q4, Q37) are often as good. Version and install issues are common in practice (from memory).
-**Likely follow-ups:** 1) *Does it need stationarity?* No (from memory), unlike ARIMA. 2) *Where do you put festival dates?* In the holiday table (Q28).
+**Alternative / pitfalls:** Easy-to-run does not mean accurate. Simple methods ({{Q4}}, {{Q37}}) are often as good. Version and install issues are common in practice (from memory).
+**Likely follow-ups:** 1) *Does it need stationarity?* No (from memory), unlike ARIMA. 2) *Where do you put festival dates?* In the holiday table ({{Q28}}).
 **Common mistakes:** Running it on 20 points; trusting the default; no baseline comparison.
 
 ### Q44 ⭐ 🔴 Why is a trend estimated with a 2x12 centered moving average for monthly data, rather than a plain 12-month average?
@@ -1278,8 +1278,8 @@ plain 12-month average at month 12: 6.5 (centre is 6.5)
 ```
 **What it means:** For a perfectly straight rise the true level at month 7 is 7. The 2x12 gives exactly 7.0, whereas the plain average gives 6.5 and is labelled at the wrong month.
 **Alternative / pitfalls:** The first 6 and last 6 months have no value (the trend ends early). This is a description of history, not a forecast. Quarterly data would use 2x4. For odd windows (3, 7) a simple centered average is already centred.
-**Likely follow-ups:** 1) *Why lose the ends?* Needs 6 months on each side. 2) *Where is it used?* Classical decomposition (Q27).
-**Common mistakes:** Using a plain 12-month average and calling it centered; forgetting the ends; using it as a forecasting feature (leakage, Q29).
+**Likely follow-ups:** 1) *Why lose the ends?* Needs 6 months on each side. 2) *Where is it used?* Classical decomposition ({{Q27}}).
+**Common mistakes:** Using a plain 12-month average and calling it centered; forgetting the ends; using it as a forecasting feature (leakage, {{Q29}}).
 
 ### Q45 ⭐ 🔴 What do the autocorrelation function (ACF) plot and a lag spike at 12 tell you about monthly data?
 **Asked at:** commonly asked (no company-specific report found); ACF appears in prep-site time series banks (Analytics Vidhya, DevInterview; unverified).
@@ -1289,7 +1289,7 @@ plain 12-month average at month 12: 6.5 (centre is 6.5)
 - Lag k means "k months ago". The ACF plot shows the correlation (a score from -1 to 1) between the series and itself shifted by each lag.
 - Bars outside the shaded band (roughly plus or minus 2 / square root of the number of points) are unlikely to be chance.
 - A spike at 12 (and 24) means a yearly cycle. Slowly falling bars at lags 1, 2, 3 usually mean a trend.
-- Use it to decide on seasonal differencing or seasonal ARIMA terms (Q34), and to check that residuals are clean after a model.
+- Use it to decide on seasonal differencing or seasonal ARIMA terms ({{Q34}}), and to check that residuals are clean after a model.
 **Sample data:** 5 years of invented monthly sales with a yearly pattern (seeded).
 **Code (what you write in the interview):**
 ```python
@@ -1320,3 +1320,64 @@ rough noise limit: 0.26
 **Likely follow-ups:** 1) *What is PACF?* The correlation at a lag after removing the effect of shorter lags. 2) *What would a flat ACF mean?* Mostly random noise.
 **Common mistakes:** Reading every small bar as a pattern; ignoring a trend; confusing lag 12 with 12 days on daily data.
 
+### Q46 ⭐⭐ 🟡 Live task: here are 24 months of sales. In about 20 minutes, forecast the next 3 months and tell me how much you trust the numbers.
+Data: monthly units for January 2024 to December 2025 (made-up).
+**Asked at:** typical live-task or take-home style, built for practice; not a particular company's question.
+**What the interviewer is checking:** Whether you check the data, beat a simple baseline on unseen months, and say how uncertain the answer is, instead of jumping to a complex model.
+**Say this in the interview:** "I will check for missing months, plot or scan for trend and seasonality, hold out the last six months, compare two simple methods, and forecast with the better one. May I use documentation or an AI assistant in this round?"
+**Explain simply:**
+1. Check the data: every month present, no blanks, no obvious one-off spikes.
+2. December and November are high in both years, so there is a yearly pattern; 2025 is also higher than 2024, so there is growth.
+3. **Seasonal naive** means "same as the same month last year". The second method multiplies that by recent growth.
+4. Judge both on months the method did not use, with MAE (average size of the miss).
+**Code (what you write in the interview):**
+```python
+import pandas as pd
+
+# 24 months of sales (units, made-up), oldest first
+sales = pd.Series(
+    [200, 190, 210, 220, 230, 235, 240, 238, 245, 260, 300, 340,
+     222, 212, 231, 243, 252, 260, 262, 263, 270, 284, 331, 372],
+    index=pd.date_range("2024-01-01", periods=24, freq="MS"),
+)
+
+# 1. Check the data before modelling: missing months or blank values?
+all_months = pd.date_range(sales.index.min(), sales.index.max(), freq="MS")
+print("missing months:", len(all_months.difference(sales.index)), "| blanks:", sales.isna().sum())
+
+# 2. Hold out the last 6 months and compare two simple methods
+test = sales.iloc[-6:]
+same_month_last_year = sales.shift(12).iloc[-6:]
+
+# Growth: the 6 months before the test period against the same months a year earlier
+growth = sales.iloc[-12:-6].sum() / sales.iloc[-24:-18].sum()
+
+methods = {
+    "seasonal naive": same_month_last_year,
+    "seasonal naive x growth": same_month_last_year * growth,
+}
+for name, forecast in methods.items():
+    print(name, "MAE:", round((test - forecast).abs().mean(), 1))
+
+# 3. Forecast Jan to Mar 2026 with the winner, using the latest 12 months of growth
+latest_growth = sales.iloc[-12:].sum() / sales.iloc[-24:-12].sum()
+next_three = sales.iloc[-12:-9] * latest_growth
+next_three.index = pd.date_range("2026-01-01", periods=3, freq="MS")
+print("growth:", round(latest_growth, 3))
+print(next_three.round(0))
+```
+**Output:**
+```text
+missing months: 0 | blanks: 0
+seasonal naive MAE: 26.5
+seasonal naive x growth MAE: 1.9
+growth: 1.101
+2026-01-01    244.0
+2026-02-01    233.0
+2026-03-01    254.0
+Freq: MS, dtype: float64
+```
+**What it means:** Plain seasonal naive misses by about 26 units a month because it ignores growth; adding growth cuts the miss to about 2. I would report about 244, 233 and 254 units and say: the made-up data is very regular, so real misses will be larger; six test months and two years of history are little evidence.
+**Alternative / pitfalls:** With three or more years, Holt-Winters is worth testing on the same held-out months ({{Q37}}). Do not choose the method on the months you are forecasting, and do not compute growth from the test months.
+**Likely follow-ups:** 1) *Why not ARIMA or machine learning?* Too little history, and a simple method already explains the pattern. 2) *What if March has a festival this year but not last year?* Adjust by hand, state the assumption ({{Q28}}). 3) *What would change your mind?* A bigger miss on new actuals, or a known change in price, product or stores. 4) *If an AI wrote this code, what do you check?* That nothing uses future months, the dates are in order, and one forecast matches a hand calculation: 222 x 1.101 = 244.
+**Common mistakes:** Modelling before looking at the data; no baseline; giving three numbers with no error or assumption.

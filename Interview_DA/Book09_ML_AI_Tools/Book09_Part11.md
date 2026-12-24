@@ -14,10 +14,10 @@
 - **Cloud data:** one shared copy, scales up for big queries, access controlled by login and permissions, and billed by usage (so careless queries cost money).
 - For an analyst: you query through a browser or tool, you need access rights, and you must think about cost and privacy.
 **Alternative / pitfalls:** Cloud is not automatically cheaper or safer; it depends on how it is set up and governed.
-**Likely follow-ups:** 1) *Is cloud data safe?* Safe if access, encryption and sharing are configured well; the provider secures the platform, the company secures its use (see Q8). 2) *Biggest day-to-day change?* Usage-based cost.
+**Likely follow-ups:** 1) *Is cloud data safe?* Safe if access, encryption and sharing are configured well; the provider secures the platform, the company secures its use (see {{Q8}}). 2) *Biggest day-to-day change?* Usage-based cost.
 **Common mistakes:** Saying "cloud is just storage"; ignoring cost and access control; downloading cloud data to a laptop and losing governance.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q2 ⭐⭐ 🟢 What is the difference between a database, a data warehouse and a data lake, and which one would an analyst usually query for reporting?
 **Asked at:** commonly asked (no company-specific report found); the three-way comparison is a staple of question banks (unverified).
@@ -27,13 +27,13 @@
 - **Database (OLTP):** stores current transactions, like the HR system recording a leave request. Fast for many small writes.
 - **Data warehouse:** structured, cleaned, combined data organised for questions (headcount by month). Fast for big reads and aggregates.
 - **Data lake:** raw files (CSV, JSON, logs, PDFs) kept cheaply, structure applied later.
-- Many firms now blend them ("lakehouse"; see Q11).
+- Many firms now blend them ("lakehouse"; see {{Q11}}).
 **Worked example:** The HRIS database holds today's employees. The warehouse holds monthly snapshots joined with payroll and attendance, so you can chart attrition over two years. The lake holds raw exit-interview text and badge logs.
-**Alternative / pitfalls:** Querying the live database for reports slows the application (see Q6); querying a raw lake without cleaning gives inconsistent numbers.
+**Alternative / pitfalls:** Querying the live database for reports slows the application (see {{Q6}}); querying a raw lake without cleaning gives inconsistent numbers.
 **Likely follow-ups:** 1) *Which is cheapest per TB?* Lakes usually; confirm pricing in vendor docs. 2) *Where does an analyst start?* The warehouse, or a curated layer on top of the lake.
 **Common mistakes:** Treating a warehouse as "just a big database"; thinking a lake is a mess to avoid, when it is simply raw and unmodelled.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q3 ⭐⭐ 🟢 What is Snowflake, and what does "storage and compute are separate" mean for an analyst running queries?
 **Asked at:** commonly asked (no company-specific report found); Snowflake basics appear in fresher guides (unverified).
@@ -41,13 +41,13 @@
 **Say this in the interview:** "Snowflake is a cloud data warehouse. Data is stored in one place and the compute that runs queries is separate, so several teams can query the same data without slowing each other, and you pay for compute only while it runs."
 **Explain simply:**
 - **Storage:** where tables live; billed by how much you keep.
-- **Compute:** a "virtual warehouse" (a cluster of machines) that runs your query; billed while running, in credits (a unit of compute usage).
+- **Compute:** a "virtual warehouse" (a cluster of machines) that runs your query; billed while running, in credits (a unit of compute usage). Sizes start at X-Small (1 credit per hour) and each step up doubles the rate; billing is per second after a 60-second minimum.
 - **Separate means:** the finance team's heavy month-end query and your HR dashboard can use different compute on the same data; you can resize or stop compute without moving data.
-- **Analyst impact:** pick the right warehouse, do not leave one running idle (auto-suspend), and avoid wasteful queries (see Q15, Q18).
-**Likely follow-ups:** 1) *Can compute be switched off?* Yes, auto-suspend stops it when idle (from memory, unverified). 2) *Is it only Snowflake?* Other platforms also separate the two, in different ways.
+- **Analyst impact:** pick the right warehouse, do not leave one running idle (auto-suspend), and avoid wasteful queries (see {{Q15}}, {{Q18}}).
+**Likely follow-ups:** 1) *Can compute be switched off?* Yes, auto-suspend stops it after a set idle time. 2) *Is it only Snowflake?* Other platforms also separate the two, in different ways.
 **Common mistakes:** Saying Snowflake is a database for the live app; forgetting compute costs money; thinking a bigger warehouse is always better.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q4 ⭐⭐ 🟢 Name the main object-storage service and the main analytics warehouse service on AWS, Azure and Google Cloud, and say which are storage and which are warehouses.
 **Asked at:** commonly asked (no company-specific report found); service equivalence appears in cloud prep guides (unverified).
@@ -58,17 +58,17 @@
 | Provider | Object storage (files) | Analytics warehouse |
 |---|---|---|
 | AWS | S3 | Redshift |
-| Azure | Blob Storage / Data Lake Storage | Synapse (Microsoft is moving to Fabric, from memory, unverified) |
+| Azure | Blob Storage / Data Lake Storage | Synapse, and Fabric Warehouse (Synapse is still supported; new investment goes to Fabric) |
 | Google Cloud | Cloud Storage (GCS) | BigQuery |
 
 - **Object storage:** keeps files cheaply, no SQL by itself.
 - **Warehouse:** runs SQL on structured tables fast.
 - Snowflake runs on top of these clouds and is not any provider's own service.
-**Alternative / pitfalls:** BigQuery is a warehouse, not a file store; S3 is not a warehouse (though query tools can read files on it, see Q19). Product names change often.
+**Alternative / pitfalls:** BigQuery is a warehouse, not a file store; S3 is not a warehouse (though query tools can read files on it, see {{Q19}}). Product names change often.
 **Likely follow-ups:** 1) *Which would you query?* The warehouse. 2) *Where do raw exports land?* Object storage.
 **Common mistakes:** Calling S3 a database; mixing up which Azure service is current.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q5 ⭐⭐ 🟡 BigQuery on-demand pricing is based on bytes scanned. A table holds 2 TB across 10 columns of roughly equal size, and you need only 2 columns. Compare the data scanned and the cost of `SELECT *` against selecting just those 2 columns, using an illustrative rate of 5 currency units per TB scanned.
 Data: 2 TB table, 10 equal-sized columns, illustrative rate 5 per TB scanned (assumption for calculation only, not a quoted price).
@@ -98,11 +98,11 @@ SELECT * scans (TB): 2 cost: 10
 Saving: 0.8
 ```
 **What it means:** Each run drops from 10 to 2 units. Run it daily for a month and the gap compounds.
-**Alternative / pitfalls:** Real columns are never equal in size (a text column can be huge), so the saving is an estimate. `LIMIT` does not reduce bytes scanned on a normal table, and filtering rows helps only if the table is partitioned on the filter column (Q13, Q14) (from memory, unverified). The dry-run or query-validator estimate shows bytes before you run.
-**Likely follow-ups:** 1) *How else to cut cost?* Partition, cluster, preview with a dry run. 2) *Does a cached result cost?* Typically not (from memory, unverified).
+**Alternative / pitfalls:** Real columns are never equal in size (a text column can be huge), so the saving is an estimate. `LIMIT` does not reduce bytes billed on a non-clustered table (it can on a clustered one), and a row filter saves most reliably when it is on the partition column ({{Q13}}, {{Q14}}). The dry-run or query-validator estimate shows bytes before you run.
+**Likely follow-ups:** 1) *How else to cut cost?* Partition, cluster, preview with a dry run. 2) *Does a cached result cost?* Generally not, with some exceptions.
 **Common mistakes:** Believing LIMIT 10 makes SELECT * cheap; assuming rows, not columns, drive the scan.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q6 ⭐ 🟢 What is the difference between OLTP and OLAP systems, and why do analysts run reports on a warehouse instead of the live application database?
 **Asked at:** commonly asked (no company-specific report found).
@@ -115,6 +115,8 @@ Saving: 0.8
 - **Warehouse benefits:** history kept, tables joined and cleaned, one agreed definition of each metric.
 **Likely follow-ups:** 1) *Can a read replica help?* Sometimes, but it is still OLTP-shaped. 2) *How fresh is a warehouse?* Depends on the load schedule; ask.
 **Common mistakes:** Defining OLTP/OLAP by name only; not giving the slowdown and history reasons.
+
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q7 ⭐ 🟢 Explain in one minute what Microsoft Fabric and OneLake are, as you would to a Power BI user who has never heard of them.
 **Asked at:** commonly asked (no company-specific report found); a Microsoft Hyderabad review (Jan 2024) names Fabric/Azure per the sources file, unverified.
@@ -129,7 +131,7 @@ Saving: 0.8
 **Likely follow-ups:** 1) *Is it a database?* No, a platform of several services. 2) *What would you do first?* Ask which workspace and tables I should use.
 **Common mistakes:** Drowning a non-technical listener in service names; claiming exact limits.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q8 ⭐ 🟢 What is the shared responsibility model in cloud, and what does the principle of least privilege (IAM) mean for the access an analyst should request?
 **Asked at:** commonly asked (no company-specific report found); both topics appear in cloud prep guides (unverified).
@@ -143,7 +145,7 @@ Saving: 0.8
 **Likely follow-ups:** 1) *Who is at fault if a bucket is public?* Usually the customer's configuration. 2) *Need more access later?* Ask, with the reason.
 **Common mistakes:** Asking for admin "to be safe"; sharing logins; assuming the provider protects everything.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q9 ⭐ 🟢 Your manager asks why the team should move its reports from Excel files on a shared drive to a cloud warehouse. Give two benefits and two risks or costs to check.
 **Asked at:** commonly asked (no company-specific report found).
@@ -152,11 +154,13 @@ Saving: 0.8
 **Explain simply:**
 - **Benefit 1, one source of truth:** no more "final_v7.xlsx"; everyone uses the same tables and metric definitions.
 - **Benefit 2, scale and refresh:** millions of rows, scheduled refresh, history kept, access logged.
-- **Risk 1, cost:** usage-based bills can grow; need budgets and monitoring (Q18).
+- **Risk 1, cost:** usage-based bills can grow; need budgets and monitoring ({{Q18}}).
 - **Risk 2, privacy and effort:** sensitive HR data needs permissions, masking and legal review; teams need training and the Excel logic must be rebuilt and checked.
 **What I would check:** current Excel pain (time, errors), data size, who needs access, rough monthly cost, and a pilot on one report with totals reconciled to the old file.
 **Likely follow-ups:** 1) *Would Excel still exist?* Yes, as a front end for analysis. 2) *How to prove value?* Pilot and compare time and errors.
 **Common mistakes:** Only listing benefits; claiming it will be cheaper without numbers.
+
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q10 ⭐ 🟢 Before uploading an employee payroll or attrition file to a cloud storage bucket or an online AI or analytics tool, what checks would you make?
 **Asked at:** commonly asked (no company-specific report found); a judgement question for HR-data roles.
@@ -172,6 +176,8 @@ Saving: 0.8
 **Likely follow-ups:** 1) *Manager says just do it?* I explain the risk and ask for written approval via HR/IT. 2) *Is a hashed ID anonymous?* Not necessarily; it can still be linked back.
 **Common mistakes:** Uploading first and asking later; assuming a private-looking bucket is private; ignoring the free-text columns.
 
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
+
 ### Q11 ⭐ 🟡 What is the difference between a Fabric lakehouse and a Fabric warehouse, and what is the SQL analytics endpoint of a lakehouse used for?
 **Asked at:** commonly asked (no company-specific report found); lakehouse vs warehouse appears in Fabric guides (unverified).
 **What the interviewer is checking:** That you know the two Fabric stores and which one you would query.
@@ -182,10 +188,10 @@ Saving: 0.8
 - **SQL analytics endpoint:** an automatic read-only SQL door onto the lakehouse tables, so an analyst can write SELECTs or connect Power BI without Spark code (Spark is an engine engineers use to process big data in code).
 - The exact write capabilities and differences change between releases.
 **Alternative / pitfalls:** Do not promise features; check current Microsoft documentation.
-**Likely follow-ups:** 1) *Can I INSERT through the endpoint?* Treat it as read-only (from memory, unverified). 2) *Which to pick?* Follow the team's design; ask.
+**Likely follow-ups:** 1) *Can I INSERT through the endpoint?* No. The endpoint is read-only; write to the lakehouse with Spark, or use a warehouse when T-SQL must write. 2) *Which to pick?* Follow the team's design; ask.
 **Common mistakes:** Saying they are the same; saying analysts must use Spark.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q12 ⭐ 🟡 In Power BI, how do Import, DirectQuery and Direct Lake modes differ, and when would you prefer each?
 **Asked at:** commonly asked (no company-specific report found).
@@ -194,12 +200,12 @@ Saving: 0.8
 **Explain simply:**
 - **Import:** data loaded into Power BI's memory; fast, as fresh as the last refresh, size limits apply. Default choice for most reports.
 - **DirectQuery:** each click sends a query to the source; near-live, but slower and loads the source.
-- **Direct Lake:** only in Fabric; reads OneLake tables without a separate import (from memory, unverified, behaviour and fallback rules change).
+- **Direct Lake:** only in Fabric; reads OneLake tables without a separate import. It has two forms: **on OneLake** (generally available since March 2026, no fallback to DirectQuery) and **on SQL** (can fall back to DirectQuery, for example when a view is used or capacity limits are exceeded). Rules change, so check the current page.
 - **Prefer:** Import for a weekly HR dashboard; DirectQuery when data must be live and the source is fast; Direct Lake when the data already lives in a Fabric lakehouse or warehouse.
 **Likely follow-ups:** 1) *Why not DirectQuery always?* Speed and source load. 2) *How often does Import refresh?* On a schedule you set.
 **Common mistakes:** Thinking Import is live; recommending DirectQuery without checking source speed.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q13 ⭐ 🟡 What is the difference between partitioning and clustering a BigQuery table, and which would you apply to a sales table queried mostly by order date and then by region?
 **Asked at:** commonly asked (no company-specific report found); partition vs cluster appears in BigQuery guides (unverified).
@@ -213,7 +219,7 @@ Saving: 0.8
 **Likely follow-ups:** 1) *Partition by region?* Too few, uneven values and you mostly filter by date. 2) *Do analysts set this?* Often engineers; analysts suggest it from query patterns.
 **Common mistakes:** Mixing the two up; partitioning on a column nobody filters.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q14 ⭐ 🟡 Read this BigQuery query on a table partitioned by `order_date`. Does it limit the data scanned, and how would you fix it if not?
 ```sql
@@ -224,10 +230,10 @@ GROUP BY customer_id;
 ```
 **Asked at:** commonly asked (no company-specific report found); "WHERE not hitting the partition column" is a common BigQuery pitfall in prep guides (unverified).
 **What the interviewer is checking:** Whether you know a function wrapped around the partition column can stop partition pruning.
-**Say this in the interview:** "Probably not. The filter transforms `order_date` with FORMAT_DATE, so the engine may not prune partitions. I would filter the column directly with a date range."
+**Say this in the interview:** "No, I would not expect it to. The filter wraps `order_date` in FORMAT_DATE, which stops partition pruning. I would filter the column directly with a date range and confirm with a dry run."
 **Explain simply:**
 - **Partition pruning** means skipping the date chunks the query does not need. It works best when the partition column is compared directly to constants.
-- Wrapping it in a function can force a scan of all partitions (from memory, unverified; confirm with the dry-run bytes estimate).
+- Google's partitioned-table page gives a filter wrapped in FORMAT_DATE as an example that does not prune. A few built-in functions are supported, so confirm with the dry-run bytes estimate.
 - **Fix:**
 ```sql
 SELECT customer_id, SUM(amount)
@@ -245,7 +251,7 @@ Both give the same sums, so the rewrite keeps the result; only the scan can diff
 **Likely follow-ups:** 1) *How do you confirm?* Dry run or validator bytes before and after. 2) *Require a partition filter?* Some tables enforce it.
 **Common mistakes:** Assuming any WHERE on the table cuts cost; wrapping the column in functions.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q15 ⭐ 🟡 A Snowflake virtual warehouse is billed at 2 credits per hour while running. It runs 3 hours every weekday and auto-suspends otherwise. How many credits does it use in a 4-week month (20 weekdays), and what single change would you try first if the team wants to cut the bill?
 Data: 2 credits per hour (illustrative figure), 3 hours per weekday, 20 weekdays.
@@ -272,11 +278,11 @@ Credits per month: 120
 If 2 hours per day: 80
 ```
 **What it means:** 120 credits a month; each running hour removed saves 40. Multiply by the contract price per credit (look it up; it is not given here).
-**Alternative / pitfalls:** Resizing the warehouse down can cut the hourly rate but may slow queries; whether queries need that size must be tested. Billing details such as per-second charging and minimum run time are from memory, unverified.
+**Alternative / pitfalls:** Resizing the warehouse down can cut the hourly rate but may slow queries; whether queries need that size must be tested. Billing is per second with a 60-second minimum each time the warehouse starts, so very frequent stop-start cycles also have a cost. A rate of 2 credits per hour matches the Small size.
 **Likely follow-ups:** 1) *Single change?* Lower the auto-suspend time or reduce idle runtime. 2) *Other levers?* Resource monitors, fewer refreshes.
 **Common mistakes:** Forgetting the 20 days; changing size before checking idle time.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q16 ⭐ 🟡 You ran `DROP TABLE hr.attendance` by mistake on a Snowflake table. What features might let you recover it, and what do you do right away?
 **Asked at:** commonly asked (no company-specific report found).
@@ -284,14 +290,14 @@ If 2 hours per day: 80
 **Say this in the interview:** "Stop and tell the data owner immediately. Snowflake may let me restore a dropped table with UNDROP within the Time Travel window, and there may be a short Fail-safe period that only Snowflake support can use."
 **Explain simply:**
 - **Right away:** do not recreate a table with the same name (it can block the undrop); inform the owner or admin; note the time and exact name.
-- **Time Travel:** lets you see or restore data from earlier within a set retention period. `UNDROP TABLE hr.attendance;` is the command (from memory, unverified).
-- **Fail-safe:** a further limited period after Time Travel, for recovery by the provider (from memory, unverified).
-- **Retention length:** depends on edition and settings; confirm with official documentation and your admin.
-- Afterwards: check row counts against the last report and ask for lower privileges (Q8).
+- **Time Travel:** lets you see or restore data from earlier within a set retention period. `UNDROP TABLE hr.attendance;` is the command. Default retention is 1 day; Enterprise edition or higher can set up to 90 days on permanent tables.
+- **Fail-safe:** 7 more days for permanent tables, and only Snowflake can recover from it; temporary and transient tables have none.
+- **Retention in your account:** depends on edition, table type and settings; confirm with your admin.
+- Afterwards: check row counts against the last report and ask for lower privileges ({{Q8}}).
 **Likely follow-ups:** 1) *If outside the window?* Restore from a backup or reload from source. 2) *Prevent it?* Least privilege, no DROP rights for analysts.
 **Common mistakes:** Panicking and recreating the table; hiding the mistake; assuming recovery is guaranteed.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q17 ⭐ 🟡 What is the difference between ETL and ELT, and why is ELT common with cloud warehouses such as Snowflake and BigQuery?
 **Asked at:** commonly asked (no company-specific report found); ETL vs ELT is common in warehouse question banks (unverified).
@@ -302,11 +308,11 @@ If 2 hours per day: 80
 - **ELT:** Extract, Load raw data straight into the warehouse, then Transform with SQL there.
 - **Why ELT in the cloud:** the warehouse can scale to do the transformation, raw data stays available to redo logic, and analysts can help write the SQL.
 - **HR example:** load the raw HRIS and payroll exports, then build a clean `headcount_monthly` table in SQL.
-**Alternative / pitfalls:** ELT keeps raw sensitive data in the warehouse, so access control matters (Q10). ETL still suits cases where data must be masked before loading.
+**Alternative / pitfalls:** ELT keeps raw sensitive data in the warehouse, so access control matters ({{Q10}}). ETL still suits cases where data must be masked before loading.
 **Likely follow-ups:** 1) *Tools?* Many exist; name none unless you have used them. 2) *Who does it?* Usually engineers; analysts may own the SQL layer.
 **Common mistakes:** Mixing the order; saying ELT has no transformation.
 
-*Cloud and vendor facts above are from memory, unverified, confirm with official documentation.*
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q18 ⭐ 🟡 Your BigQuery or Snowflake bill doubled this month and your analyst team is the main user. What would you check, in order, before changing anything?
 **Asked at:** commonly asked (no company-specific report found); gap-fill scenario (judgement).
@@ -322,7 +328,7 @@ If 2 hours per day: 80
 **Likely follow-ups:** 1) *Everything is the analysts' fault?* Not assumed; evidence first. 2) *Prevention?* Budget alerts and usage reviews.
 **Common mistakes:** Cutting access first; blaming without looking at query history; not checking for a contract or price change.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
 
 ### Q19 ⭐ 🟡 What is schema-on-write versus schema-on-read, and which applies when CSV files sit in S3 or Azure Data Lake and you query them directly?
 **Asked at:** commonly asked (no company-specific report found); appears in warehouse vs lake pages (unverified).
@@ -337,6 +343,8 @@ If 2 hours per day: 80
 **Likely follow-ups:** 1) *Tradeoff?* Flexibility versus reliability. 2) *Which is faster to query?* Loaded warehouse tables usually; confirm.
 **Common mistakes:** Mixing up the two; trusting types in raw files.
 
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*
+
 ### Q20 ⭐ 🔴 In Snowflake, a table `raw_events` has a VARIANT column `payload` holding JSON such as `{"employee": {"id": 101, "dept": "HR"}, "event": "login"}`. Write a query that returns employee id, department and event as separate typed columns.
 **Asked at:** commonly asked (no company-specific report found); semi-structured data is a Snowflake topic in guides (unverified).
 **What the interviewer is checking:** That you can read nested JSON and cast it to proper types.
@@ -344,7 +352,7 @@ If 2 hours per day: 80
 **Explain simply:** JSON is text with nested labelled values. A VARIANT column is Snowflake's column type for holding such JSON. You walk down to a value with a path and then cast it (convert it) to a normal type such as a number or text.
 **Code (what you write in the interview):**
 ```sql
--- Snowflake syntax from memory, unverified: path with colon/dot, cast with ::
+-- Snowflake syntax (not run here): path with colon/dot, cast with ::
 SELECT
     payload:employee.id::INT        AS employee_id,
     payload:employee.dept::STRING   AS department,
@@ -357,23 +365,22 @@ FROM raw_events;
 (102, 'Finance', 'logout')
 ```
 **What it means:** Each row becomes three typed columns an analyst can filter and join. Without the cast, values stay VARIANT and can show with quotes.
-**Alternative / pitfalls:** Missing keys return NULL; arrays need `FLATTEN` (from memory, unverified). Keys are case-sensitive. Check the row count and nulls against the source. `GET_PATH(payload, 'employee.id')` is an equivalent form.
+**Alternative / pitfalls:** Missing keys return NULL; arrays need `FLATTEN`. JSON keys are case-sensitive (the column name is not). Check the row count and nulls against the source. `GET_PATH(payload, 'employee.id')` is an equivalent form.
 **Likely follow-ups:** 1) *Array of events?* Use FLATTEN. 2) *Why cast?* So types sort and join correctly.
 **Common mistakes:** Forgetting the cast; wrong key case; assuming every record has every key.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
+*Product facts checked against search snippets of vendor documentation, December 2026 (pages not opened); anything else here is from memory, unverified.*
 
 ### Q21 ⭐ 🔴 A company already uses Microsoft 365 and Power BI heavily, while another uses Google Workspace and mostly SQL notebooks. How would your cloud platform recommendation for analytics differ, and what non-technical factors would you weigh?
 **Asked at:** commonly asked (no company-specific report found); platform choice is a gap-fill judgement question.
 **What the interviewer is checking:** That you recommend from needs and people, not brand loyalty.
 **Say this in the interview:** "I would not push a platform. For the Microsoft shop I would look at Fabric and Azure first because Power BI and logins already fit; for the Google shop BigQuery with notebooks fits. Then I would weigh cost, skills and governance."
 **Explain simply:**
-- **Microsoft 365 and Power BI company:** Fabric/Azure integrates with existing Power BI, Entra (Microsoft's company login system) and Excel; Direct Lake and the SQL endpoint are options (Q11, Q12, from memory, unverified).
-- **Google Workspace and SQL notebooks company:** BigQuery pairs with Sheets and notebooks, with bytes-scanned cost to watch (Q5).
+- **Microsoft 365 and Power BI company:** Fabric/Azure integrates with existing Power BI, Entra (Microsoft's company login system) and Excel; Direct Lake and the SQL endpoint are options ({{Q11}}, {{Q12}}, from memory, unverified).
+- **Google Workspace and SQL notebooks company:** BigQuery pairs with Sheets and notebooks, with bytes-scanned cost to watch ({{Q5}}).
 - **Non-technical factors:** existing skills and training, current contracts and licences, total cost and who pays, data privacy and where data may be stored, vendor support, migration effort, how easily we can leave.
 - **Method:** pilot one real report on a shortlisted platform and compare time, cost and accuracy.
 **Likely follow-ups:** 1) *Snowflake?* A neutral option across clouds; evaluate on the same factors. 2) *Who decides?* IT, finance and data leaders; I provide analyst requirements.
 **Common mistakes:** Naming a winner without asking about skills and budget; ignoring switching cost; quoting prices from memory.
 
-*Cloud and vendor facts below are from memory, unverified, confirm with official documentation.*
-
+*Cloud and vendor facts in this answer are from memory, unverified: confirm with official documentation.*

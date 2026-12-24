@@ -1,6 +1,6 @@
 # Book 9 — Basic ML + AI Tools for Analysts | Part 9: GenAI for Analysts (ChatGPT/Claude/Copilot for SQL and Analysis, Prompts, Verifying Output, Privacy) 🟢🟡
 
-**Target:** 100 questions | **Actual:** 100 questions
+**Target:** 100 questions | **Actual:** 103 questions
 **Scope:** using generative AI tools (ChatGPT, Claude, Copilot) as an analyst's assistant for SQL, Excel/Power BI and analysis: basic concepts, prompt basics, checking AI output, data privacy and responsible use, and AI-workflow scenarios; LLM/RAG internals are Part 10, SQL/DAX mechanics belong to Books 2 and 4.
 
 ### Q1 ⭐⭐⭐ 🟢 How do you use AI tools such as ChatGPT, Claude or Copilot in your day-to-day analysis work?
@@ -14,7 +14,7 @@
 - Decisions stay with me: which definition of attrition, what to tell leadership.
 **Example prompt (text, not run):** "Postgres. Tables: employees(emp_id, dept, join_date, exit_date). Write a query for headcount by department at 31 Mar 2026. Explain each line."
 **Alternative / pitfalls:** do not claim "AI does my analysis"; it sounds careless. Do not claim "I never use AI"; it sounds out of date.
-**Likely follow-ups:** *What do you not use it for?* Final sign-off, anything with personal data in a public tool, and judgement calls on definitions. *Has it ever been wrong?* Yes (give a join or definition example, see Q14).
+**Likely follow-ups:** *What do you not use it for?* Final sign-off, anything with personal data in a public tool, and judgement calls on definitions. *Has it ever been wrong?* Yes (give a join or definition example, see {{Q14}}).
 **Common mistakes:** describing AI as magic; skipping the verification and privacy parts; no concrete example.
 
 ### Q2 ⭐⭐⭐ 🟢 What is a large language model (LLM), explained in two sentences to a non-technical HR manager?
@@ -24,20 +24,20 @@
 **Explain simply:**
 - Think of auto-complete on your phone, but vastly more capable: it continues text in a likely way.
 - "Trained" means it adjusted itself while reading a lot of text; it is not a database of verified facts.
-- Because it predicts plausible words, it can sound sure and still be wrong (see Q4).
+- Because it predicts plausible words, it can sound sure and still be wrong (see {{Q4}}).
 **Worked example (concept questions):** Ask "Our attrition last quarter was ..." and it will happily complete the sentence with a believable figure. It has never seen your HRMS, so the number is a guess.
 **Alternative / pitfalls:** avoid saying it "thinks" or "understands" like a person; say "predicts".
 **Likely follow-ups:** *Does it learn from my chat?* Depends on the tool and account settings; confirm with IT (from memory, unverified). *Is it the same as Google search?* No; search finds existing pages, an LLM generates new text.
 **Common mistakes:** too technical (neural networks, parameters); saying it is always right; saying it is just a toy.
 
-### Q3 ⭐⭐⭐ 🟢 What is generative AI, and how is it different from the traditional analytics and machine learning you do as an analyst?
+### Q3 ⭐⭐ 🟢 What is generative AI, and how is it different from the traditional analytics and machine learning you do as an analyst?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** you can separate "creates new text" from "measures or predicts from my data".
 **Say this in the interview:** "Traditional analytics and ML work on my structured data and give measurable outputs: a count, a trend, a probability of leaving. Generative AI creates new content such as text, code or images from a prompt, so its output needs checking in a different way: it can be fluent and wrong."
 **Explain simply:**
 - Traditional analytics: SQL, pivot tables, statistics. Same data and same query give the same answer every time.
 - Traditional ML (for example an attrition model): learns a pattern from labelled history (a label is the known outcome, such as "left or stayed") and predicts for new rows.
-- Generative AI: produces new content; the same prompt can give different answers (see Q31).
+- Generative AI: produces new content; the same prompt can give different answers (see {{Q31}}).
 - Together: GenAI helps me write the SQL; the SQL on my own data gives the number.
 **Worked example (concept questions):** Count of leavers in March = a SQL result (repeatable, auditable). A sentence explaining "why people left" written by AI = generated text, a draft I must support with data.
 **Alternative / pitfalls:** do not say GenAI replaces ML; they solve different problems.
@@ -53,7 +53,7 @@
 - With numbers it may "calculate" in its head and get arithmetic wrong, or quote a statistic with no source.
 - The danger is confidence: it never says "I am not sure" unless prompted.
 - Defence: give it the real schema, run the query yourself, reconcile to a known total.
-**Worked example (concept questions):** Asked for "monthly attrition", an AI might write `WHERE left_date IS NOT NULL` when your column is `exit_date`. The database gives an error (easy to catch). A worse case: it uses the right columns but divides by end headcount instead of start; it runs, looks fine, and is wrong (see Q14).
+**Worked example (concept questions):** Asked for "monthly attrition", an AI might write `WHERE left_date IS NOT NULL` when your column is `exit_date`. The database gives an error (easy to catch). A worse case: it uses the right columns but divides by end headcount instead of start; it runs, looks fine, and is wrong (see {{Q14}}).
 **Alternative / pitfalls:** prompts that include the schema reduce invented columns but do not remove errors (the sources suggest this; treat as general practice).
 **Likely follow-ups:** *Can you stop it?* Not fully; you verify. *Which errors are hardest?* The ones that run without any error message.
 **Common mistakes:** thinking hallucinations are rare "glitches"; trusting a polished explanation.
@@ -66,9 +66,9 @@
 - Read it: do I understand every line? If not, ask the AI to explain, then still test.
 - Test on a tiny table where I know the answer by hand.
 - Compare to a known total (finance, last month's report).
-- Check row counts before and after each join (Q53).
+- Check row counts before and after each join ({{Q53}}).
 - Edge cases: empty values (NULLs), duplicates, ties, dates at month boundaries.
-- Ask a second person or tool to review high-stakes items; keep a note of what I checked (Q46).
+- Ask a second person or tool to review high-stakes items; keep a note of what I checked ({{Q46}}).
 **Worked example (concept questions):** AI says "headcount is 1,240". I run `SELECT COUNT(DISTINCT emp_id)`, compare with HR's payroll count, and look at active versus exited rows. Only after they match do I use it.
 **Alternative / pitfalls:** checking only the final total can hide two errors that cancel out; check a few segments too.
 **Likely follow-ups:** *How much checking is enough?* Proportional to impact: a quick internal note needs less than a board slide.
@@ -80,10 +80,10 @@
 **Say this in the interview:** "A prompt is the instruction you type to the AI. A good one states the goal, the context (tables, columns, dialect, definitions), the output format and any constraints, and asks the AI to flag assumptions."
 **Explain simply:**
 - Goal: "monthly attrition by department."
-- Context: table and column names, the SQL dialect (Q18), the exact definition (exits in month / headcount at month start).
+- Context: table and column names, the SQL dialect ({{Q18}}), the exact definition (exits in month / headcount at month start).
 - Format: "one query, then a two-line explanation."
 - Constraints: "read-only, no invented columns; if unsure, ask me."
-- Optional: role ("act as a senior SQL reviewer") and an example of the output (Q34, Q56).
+- Optional: role ("act as a senior SQL reviewer") and an example of the output ({{Q34}}, {{Q56}}).
 **Example prompt (text, not run):** "You are helping an HR analyst. PostgreSQL. Table employees(emp_id, dept, join_date, exit_date). Write a SELECT for monthly attrition by dept for 2025, where attrition = exits in month / headcount at month start. State your assumptions. Do not invent columns."
 **Alternative / pitfalls:** a longer prompt is not always better; one clear task per prompt is easier to verify.
 **Likely follow-ups:** *Do prompts guarantee correctness?* No; they improve odds, you still verify.
@@ -94,7 +94,7 @@
 **What the interviewer is checking:** judgement about risk and responsibility.
 **Say this in the interview:** "I use AI where a draft is cheap to check: boilerplate SQL, formula help, explaining code, wording a summary. I keep human the things that need business judgement or touch sensitive data: metric definitions, final numbers, people decisions, and anything with personal data in a public tool."
 **Explain simply:**
-- Good for AI: first-draft queries, regex or formula help, code explanations, cleaning ideas, summary wording, practice data (Q83).
+- Good for AI: first-draft queries, regex or formula help, code explanations, cleaning ideas, summary wording, practice data ({{Q83}}).
 - Keep human: choosing what to measure, interpreting why something happened, sign-off, confidential salary or performance data, anything that affects an individual's job or pay.
 - Rule of thumb: the higher the harm of being wrong, the more human review.
 **Worked example (concept questions):** AI drafts a pivot-style query for headcount by band: fine, I verify. Deciding which employees get flagged "high attrition risk" for a manager conversation: human judgement, with HR and legal input.
@@ -108,7 +108,7 @@
 **Say this in the interview:** "Not by default. A public tool is outside the company's control and its data handling may differ from an approved enterprise tool; I would check the policy. Instead I share only the schema and a few invented rows, or use a company-approved tool."
 **Explain simply:**
 - Public or consumer chatbots: terms on storing or reusing chats vary by product and plan; from memory, unverified; confirm with the provider's documents and IT.
-- Safer options: describe structure only (column names, data types), mask or invent values (Q26), or use an enterprise tool approved by IT and legal.
+- Safer options: describe structure only (column names, data types), mask or invent values ({{Q26}}), or use an enterprise tool approved by IT and legal.
 - Ask: Is this tool approved? Is chat history kept? Who can see it?
 - Best habit: ask the AI to write the query, then run it yourself on your data inside the company system.
 **Example prompt (text, not run):** "Table employees(emp_id, dept, salary, exit_date). I will run the query myself. Write PostgreSQL to list average salary by dept for active staff."
@@ -156,7 +156,7 @@
 - Step 5: if AI was wrong, note why; if I was wrong, fix mine. Report the verified one.
 **Worked example (concept questions):** AI says average salary 52,000, mine says 50,000. On 5 rows by hand the average is 50,000; the AI's query had joined to a table with a duplicate department row, inflating one department's rows.
 **Alternative / pitfalls:** never average the two numbers or "go with the AI because it is newer".
-**Likely follow-ups:** *What if both look right?* Definitions differ; agree one with the stakeholder.
+**Likely follow-ups:** *What if both look right?* Definitions differ; agree one with the stakeholder. *Typical chain:* *The dashboard shows a third number: which do you report?* The one whose definition and source I can trace; I say the numbers are not yet reconciled. *Your manager needs it in ten minutes?* Give the trusted source figure, label it provisional, and say what is still being checked.
 **Common mistakes:** trusting the AI because it explained confidently; trusting yourself without rechecking.
 
 ### Q12 ⭐⭐⭐ 🟢 How would you use ChatGPT or Claude to help write a SQL query when you are stuck?
@@ -169,8 +169,8 @@
 - Test on a small table; compare with a hand answer.
 - Never paste real employee or customer records.
 **Example prompt (text, not run):** "PostgreSQL. employees(emp_id, dept, salary). I need employees earning above their own department's average. My attempt compares to the overall average and I think that is wrong. Show a corrected query and explain the difference."
-**Alternative / pitfalls:** if the first answer fails, paste the error message (not the data) and ask for a fix (Q52).
-**Likely follow-ups:** *Do you learn if AI writes it?* Only if I read, test and re-write it in my own words. *What if two versions disagree?* Test both on the tiny table (Q62).
+**Alternative / pitfalls:** if the first answer fails, paste the error message (not the data) and ask for a fix ({{Q52}}).
+**Likely follow-ups:** *Do you learn if AI writes it?* Only if I read, test and re-write it in my own words. *What if two versions disagree?* Test both on the tiny table ({{Q62}}).
 **Common mistakes:** asking in one vague sentence; copy-pasting the answer into production unchecked.
 
 ### Q13 ⭐⭐⭐ 🟢 What information do you give an AI tool so that the SQL it writes uses your real tables and columns?
@@ -181,12 +181,12 @@
 - Table and column names with data types (for example `exit_date DATE`).
 - Keys and relationships (`employees.dept_id` joins `departments.dept_id`).
 - Definitions: what "active" means, how attrition is calculated, which status values exist.
-- Dialect and version (Q18).
+- Dialect and version ({{Q18}}).
 - Two or three invented example rows if useful. Not real data.
 - A rule: "use only these columns; if something is missing, ask me".
 **Example prompt (text, not run):** "Dialect: PostgreSQL. Schema: employees(emp_id INT, dept_id INT, salary NUMERIC, hire_date DATE, exit_date DATE); departments(dept_id INT, dept_name TEXT). Join on dept_id. 'Active' means exit_date IS NULL. Use only these columns."
 **Alternative / pitfalls:** a schema export (column list) is safe; a data export is not.
-**Likely follow-ups:** *Where do you get the schema?* The database's information schema or the data dictionary (Q87).
+**Likely follow-ups:** *Where do you get the schema?* The database's information schema or the data dictionary ({{Q87}}).
 **Common mistakes:** giving no keys, so the AI picks a wrong join column.
 
 ### Q14 ⭐⭐⭐ 🟢 Does AI-generated SQL that runs without errors mean the answer is correct? Explain.
@@ -242,7 +242,7 @@ print(pd.read_sql("SELECT COUNT(*) AS true_total FROM employees", con))
 - The tool has no responsibility to the company; the person who publishes does.
 - Using AI does not change the standard: "I checked it" is the standard, "the AI said so" is not.
 - Teams share accountability through review and sign-off, but the analyst starts the chain.
-- Practical: keep a verification note (Q46), and own the correction (Q96).
+- Practical: keep a verification note ({{Q46}}), and own the correction ({{Q96}}).
 **Alternative / pitfalls:** do not blame the tool in an interview answer; it sounds like avoiding responsibility.
 **Likely follow-ups:** *What if my manager told me to use it?* Still check, and raise concerns about unverified output.
 **Common mistakes:** "the AI made the mistake, not me".
@@ -252,30 +252,31 @@ print(pd.read_sql("SELECT COUNT(*) AS true_total FROM employees", con))
 **What the interviewer is checking:** realistic, non-hyped awareness of the tool.
 **Say this in the interview:** "Copilot is Microsoft's AI assistant built into Office and Power BI. From what I know it can suggest formulas or DAX, summarise data or report pages and help build visuals, but I verify everything, and I would confirm the exact features and licensing with Microsoft's documentation or IT."
 **Explain simply:**
-- Excel (from memory, unverified): can help with formulas, summaries, charts and highlighting on data that is in a proper Excel table.
-- Power BI (from memory, unverified): can help draft DAX measures, describe visuals or report pages and answer questions on the data model.
+- Excel: helps with formulas, summaries, charts and highlighting; it works best on a proper table or a clean range with one header row. Newer versions can also edit the workbook for you in several steps (launched as "Agent Mode"; check what your licence shows).
+- Power BI: can help draft DAX measures, summarise report pages and answer questions on the data model. It needs paid Fabric capacity (F2 or higher) or Premium (P1 or higher); a Pro licence alone is not enough.
+- Product changes (search snippets of Microsoft pages, December 2026): the standalone Power BI Copilot experience retires on 15 January 2027, while Copilot inside reports stays; the older Power BI Q&A feature retires in February 2027.
 - It works from your data model and column names, so messy names give messy results.
 - Features, availability and licensing change often; check official documentation.
 **Alternative / pitfalls:** it speeds up first drafts; it does not replace understanding DAX or Excel.
-**Likely follow-ups:** *Does it see my data?* It works on your tenant's data under company settings; confirm data handling with IT (unverified). *Why review it?* It can pick the wrong column or logic (Q47, Q64).
+**Likely follow-ups:** *Does it see my data?* It works on your tenant's data under company settings; confirm data handling with IT (unverified). *Why review it?* It can pick the wrong column or logic ({{Q47}}, {{Q64}}).
 **Common mistakes:** quoting feature lists as facts; saying you have used it if you have not.
 
-### Q17 ⭐⭐⭐ 🟢 What does it mean to be "AI-literate" as a data analyst in 2026?
+### Q17 ⭐⭐ 🟢 What does it mean to be "AI-literate" as a data analyst in 2026?
 **Asked at:** commonly asked (no company-specific report found); "AI fluency" appears in prep guides (unverified).
 **What the interviewer is checking:** practical competence, not buzzwords.
 **Say this in the interview:** "To me it means I know what these tools are good and bad at, I can prompt them clearly, I verify the output, I protect data, and I can explain to others what was AI-assisted and what I checked."
 **Explain simply:**
-- Understand: it generates likely text, so it can be wrong (Q4).
-- Prompt well: goal, context, format (Q6).
-- Verify: row counts, reconciliations, edge cases (Q5).
-- Protect data: policy, masking (Q8, Q26).
-- Be honest and clear about use (Q43, Q63).
+- Understand: it generates likely text, so it can be wrong ({{Q4}}).
+- Prompt well: goal, context, format ({{Q6}}).
+- Verify: row counts, reconciliations, edge cases ({{Q5}}).
+- Protect data: policy, masking ({{Q8}}, {{Q26}}).
+- Be honest and clear about use ({{Q43}}, {{Q63}}).
 - Keep your fundamentals strong; they are how you spot AI mistakes.
 **Alternative / pitfalls:** AI literacy is not knowing model names or the latest tool.
 **Likely follow-ups:** *How do you stay current?* Follow official docs, try tools on safe practice data.
 **Common mistakes:** listing tools instead of habits.
 
-### Q18 ⭐⭐⭐ 🟢 Why should you tell the AI which SQL dialect (MySQL, PostgreSQL, SQL Server) you use?
+### Q18 ⭐⭐ 🟢 Why should you tell the AI which SQL dialect (MySQL, PostgreSQL, SQL Server) you use?
 **Asked at:** commonly asked; "specify the dialect" is a standard tip in SQL-with-AI guides (unverified).
 **What the interviewer is checking:** awareness that SQL differs by database.
 **Say this in the interview:** "Dialects differ in date functions, string functions and row limiting. If I do not say which one, the AI picks one, and the query may fail or, worse, behave differently on mine."
@@ -296,7 +297,7 @@ print(pd.read_sql("SELECT COUNT(*) AS true_total FROM employees", con))
 **Explain simply:** use this shape: (1) task, (2) what I asked (schema only), (3) what I checked, (4) what was wrong or improved, (5) what I decided myself, (6) result.
 **Example prompt (text, not run):** "PostgreSQL. employees(emp_id, dept, join_date, exit_date). Attrition = exits in month / employees at month start. Write a monthly attrition query for 2025 and list your assumptions."
 **Alternative / pitfalls:** this is a template; replace with your own real story. Do not invent a result you did not have. If you have no real example, use a practice project and say so.
-**Likely follow-ups:** *What would you do differently?* Add a standing test table. *Did AI save time?* Quantify honestly including review time (Q85).
+**Likely follow-ups:** *What would you do differently?* Add a standing test table. *Did AI save time?* Quantify honestly including review time ({{Q85}}). *Typical chain:* *Where was the AI wrong?* Name the exact line or number. *How did you check?* A hand-countable sample and a total from another source. *What data did you not paste in?* Names, IDs, salaries or anything confidential. *Could you have done it without AI?* Yes, and say which part you would do differently.
 **Common mistakes:** only describing the prompt; no checking step; no personal decision.
 
 ### Q20 ⭐⭐⭐ 🟡 AI wrote the query below for "average salary by department name". Find what is wrong and fix it.
@@ -342,13 +343,13 @@ dept_name  avg_salary
 - 1. Read it fully. Anything that writes or drops data (INSERT, UPDATE, DELETE, DROP, TRUNCATE)? Stop.
 - 2. Run on a read-only account or staging data first, with a row limit.
 - 3. Do all tables and columns exist, and are they the right ones (not a similar name)?
-- 4. Joins: correct keys? Row count before and after (fan-out, Q53)?
+- 4. Joins: correct keys? Row count before and after (fan-out, {{Q53}})?
 - 5. Filters and dates: inclusive or exclusive ends, time zone, month boundaries.
-- 6. NULLs: do they drop rows silently (`NOT IN`, Q91)?
+- 6. NULLs: do they drop rows silently (`NOT IN`, {{Q91}})?
 - 7. Aggregation: right GROUP BY and denominator?
 - 8. Reconcile: total equals a known number; test on a tiny table.
-- 9. Performance: check the plan or time on a sample before the full run (Q59).
-- 10. Note what was checked (Q46).
+- 9. Performance: check the plan or time on a sample before the full run ({{Q59}}).
+- 10. Note what was checked ({{Q46}}).
 **Alternative / pitfalls:** a "SELECT only" rule is not enough if the query is slow enough to hurt the live system.
 **Likely follow-ups:** *Which step matters most?* Reconciling to a known number.
 **Common mistakes:** running first, reading later.
@@ -358,11 +359,11 @@ dept_name  avg_salary
 **What the interviewer is checking:** tact, clarity, and a practical alternative.
 **Say this in the interview:** "I would not scold. I would say: once records leave our systems we cannot control where they are stored or who may see them, and employees trusted us with that data. Let us get the same help with column names and fake rows, or check for an approved tool."
 **Explain simply:**
-- The risk: personal and salary data in a tool outside company control may break company policy and possibly privacy law (confirm with legal; Q67).
+- The risk: personal and salary data in a tool outside company control may break company policy and possibly privacy law (confirm with legal; {{Q67}}).
 - Employees did not agree to their data being shared like this.
 - Cannot be undone: you cannot easily pull data back.
-- Make it easy: offer a masked-sample method (Q26) and point to the approved tool or the policy (Q44).
-- If it has already happened, report it (Q70).
+- Make it easy: offer a masked-sample method ({{Q26}}) and point to the approved tool or the policy ({{Q44}}).
+- If it has already happened, report it ({{Q70}}).
 **Worked example (concept questions):** Instead of pasting 100 rows of salaries, paste: "employees(emp_id, dept, salary)" plus three made-up rows, and ask for the query.
 **Alternative / pitfalls:** do not exaggerate with invented statistics; stick to principles.
 **Likely follow-ups:** *What if they refuse?* Raise it with the manager or data-protection owner.
@@ -388,7 +389,7 @@ Request: "look at our attendance data and tell me what is wrong".
 **Say this in the interview:** "When AI writes code, I can read it, run it myself and rerun it next month. When it analyses an uploaded file directly, I only see the result and cannot easily see how it was calculated, plus I have uploaded data. Code is easier to verify."
 **Explain simply:**
 - Code route: AI gives SQL or pandas; I run it on my data inside our systems; the steps are visible and repeatable.
-- Direct file route: AI reads the file (some tools run hidden code, from memory unverified; behaviour varies by tool, Q89) and states results; harder to audit.
+- Direct file route: AI reads the file (some tools run hidden code, from memory unverified; behaviour varies by tool, {{Q89}}) and states results; harder to audit.
 - Privacy: code route needs only the schema; the upload route sends the data itself.
 - Mixed approach: if a tool shows the code it ran, read that code and re-run it.
 **Alternative / pitfalls:** a direct upload can be fine for non-sensitive public data and quick exploration, still checked against a known total.
@@ -542,6 +543,7 @@ HR_file: P001, 50000 / P002, 61500; Bank_file: P001, 50000 / P003, 48000.
 **Explain simply:**
 - Same basic idea: you type a request, a language model writes a reply. They can all be wrong and all need checking.
 - User-level differences (from memory, unverified; confirm in official docs): where it lives (inside Office apps versus standalone), whether it can read uploaded files or connect to company data, account type (free, paid, enterprise) and what each does with your data.
+- The line between them is blurring: by mid-2026, Claude and ChatGPT also offered add-ins that work inside Excel (search snippets of the vendors' announcements), so "only Copilot works inside Office" is out of date.
 - Which one you may use at work is decided by your company's policy, not by personal taste.
 - Choose by task and approval: summarising a Word document inside the company tenant is different from brainstorming with no data.
 **Alternative / pitfalls:** Comparisons go out of date within months; do not quote features, limits or prices as fact.
@@ -660,7 +662,7 @@ The last line asks the AI to stay inside the real schema.
 - Iterate on one thing at a time so you can see what changed.
 - Point to the exact problem ("the join in line 4 duplicates rows") instead of saying "wrong".
 - Ask it to list its assumptions, then correct the wrong ones.
-- If the chat gets long and confused, start fresh with a clean summary prompt (long chats also fill the context window, see Q30).
+- If the chat gets long and confused, start fresh with a clean summary prompt (long chats also fill the context window, see {{Q30}}).
 - Iteration improves the draft; it does not replace verification at the end.
 **Worked example (text only):**
 ```
@@ -721,7 +723,7 @@ Unmapped: 0
 - Keep ownership: my name goes on the summary, not the AI's.
 **Worked example (text only):** my verified inputs are "Attrition 2024: 12.0%; 2025: 15.0%; Sales 21%, others 11%; exit survey sample is 40 of 150 leavers". Prompt: "Write a 3-bullet summary for the HR director, plain words, no jargon, use only these numbers, add one caution about the survey sample." Review: 15.0 minus 12.0 is 3 percentage points (not 3 percent); the survey covers 40 of 150 leavers, about 27%, so a caution is fair (150 and 40 are exercise inputs).
 **Alternative / pitfalls:** An AI draft can sound polished while overstating; compare each sentence to the table.
-**Likely follow-ups:** 1) *Do you disclose AI use?* See Q43. 2) *What if it adds an insight not in the data?* Delete it unless I can prove it.
+**Likely follow-ups:** 1) *Do you disclose AI use?* See {{Q43}}. 2) *What if it adds an insight not in the data?* Delete it unless I can prove it.
 **Common mistakes:** Pasting raw personal data; sending the draft without checking numbers; keeping a causal claim.
 
 ### Q38 ⭐⭐ 🟢 How can you use AI to explain a SQL query or Excel formula that a colleague wrote?
@@ -773,7 +775,7 @@ yet. After I answer, review my code and point out errors.
 - Even in an approved tool, personal data (employee records, salaries) may need extra approval.
 - Never mix: do not use a personal account for company data, even "just once".
 **Alternative / pitfalls:** "Enterprise" is not a magic word: a contract does not make every use legal or sensible; the data classification still applies.
-**Likely follow-ups:** 1) *How do you find the policy?* Intranet, IT or security team, manager (see Q44). 2) *Which law applies?* Depends on location and data (for example DPDP in India, GDPR in the EU); legal confirms (from memory, unverified).
+**Likely follow-ups:** 1) *How do you find the policy?* Intranet, IT or security team, manager (see {{Q44}}). 2) *Which law applies?* Depends on location and data (for example DPDP in India, GDPR in the EU); legal confirms (from memory, unverified).
 **Common mistakes:** Assuming enterprise means safe for everything; assuming free means "private because it is a chat"; not asking IT.
 
 ### Q41 ⭐⭐ 🟢 Can you trust the sources or links an AI gives you? What do you do before citing them?
@@ -878,7 +880,8 @@ Assumption: joiners and leavers inside the same month are excluded
 **What the interviewer is checking:** Awareness of the tool plus a sensible attitude to its limits.
 **Say this in the interview:** "As I understand it, Copilot in Power BI can help write DAX, summarise a report page or visual, and answer questions about the data model, but I would confirm the current features, licensing and availability in Microsoft's official documentation. Whatever it produces depends on how well the data model is built and described, and it can be wrong, so I review it like a draft from a junior colleague."
 **Explain simply:**
-- From memory, unverified: typical uses are suggested DAX measures, narrative summaries of a page, help creating report pages, and Q&A on the model. Availability depends on licence and admin settings; confirm with IT.
+- From memory, unverified: typical uses are suggested DAX measures, narrative summaries of a page, help creating report pages, and answering questions about the model. Availability depends on capacity and admin settings; confirm with IT.
+- Checked December 2026 (search snippets of Microsoft pages): Copilot needs paid Fabric capacity (F2+) or Premium (P1+). The older **Q&A** visual and feature retire in February 2027 and Copilot is the replacement, so do not build new reports around Q&A.
 - Why review: it works from the semantic model (tables, relationships, measure names); poor names or wrong relationships give wrong answers. The summary may state a trend that is not there or ignore filters.
 - Review steps for a measure: read the DAX; compare with a hand calculation or an existing trusted visual; test with filters and slicers; check blanks and zero denominators.
 - For summaries: compare each sentence with the visual numbers and check the filter context (the date range, the department).
@@ -894,8 +897,9 @@ Assumption: joiners and leavers inside the same month are excluded
 **Explain simply:**
 - From memory, unverified: typical capabilities include formula suggestions, highlighting and sorting help, charts, and short summaries; the exact list changes.
 - A proper table (Insert, Table): named columns, a continuous range that grows with new rows, consistent data types per column.
+- It can also work on a plain range that looks like a table (one header row), but a real table is safer. Workbooks generally need to be saved to OneDrive or SharePoint; the AutoSave rules have been changing, so check yours.
 - Why it helps: clear headers give meaning ("Salary" instead of "Column F"), and a defined range means the AI knows where the data starts and ends.
-- Still verify formulas and summaries with a manual check and a pivot table (see Q27).
+- Still verify formulas and summaries with a manual check and a pivot table (see {{Q27}}).
 - Check privacy settings before using it on workbooks with personal data; ask IT.
 **Alternative / pitfalls:** Messy sheets (title rows, merged headers, totals inside the data) can cause wrong ranges; clean first.
 **Likely follow-ups:** 1) *How do you prepare a sheet?* Remove merged cells and blank rows, one header row, then convert to a table. 2) *Does a table make it always right?* No; it improves the chance, not the correctness.
@@ -981,7 +985,7 @@ Fixed query: (1, '2025-01-05', 150.0), (2, '2025-01-20', 200.0), (3, None, None)
 **Likely follow-ups:** 1) *Does MIN(order_date) change?* No, duplicates do not change a minimum. 2) *Is SUM(DISTINCT amount) a fix?* No: two different orders with the same amount would be merged.
 **Common mistakes:** Not comparing row counts after the join; using DISTINCT to hide duplicates; not noticing dropped customers.
 
-### Q51 ⭐⭐ 🟡 AI wrote this query for "employees earning more than their department average". Is it correct, and how would you test it with a tiny table?
+### Q51 ⭐⭐⭐ 🟡 AI wrote this query for "employees earning more than their department average". Is it correct, and how would you test it with a tiny table?
 ```sql
 SELECT emp_id FROM employees
 WHERE salary > (SELECT AVG(salary) FROM employees);
@@ -1058,7 +1062,7 @@ Expected: one row per dept with average salary. Please explain the cause and giv
 **Likely follow-ups:** 1) *What if the AI's fix gives a new error?* Paste the new error; do not accept silent rewrites of the logic. 2) *What if the error is a permissions error?* Ask your DBA, not the AI.
 **Common mistakes:** Pasting a screenshot of real rows; paraphrasing the error; accepting a fix that changes the meaning of the query to make the error disappear.
 
-### Q53 ⭐⭐ 🟡 What does "AI joined on the wrong key" look like in practice, and how do you spot it by checking row counts?
+### Q53 ⭐⭐⭐ 🟡 What does "AI joined on the wrong key" look like in practice, and how do you spot it by checking row counts?
 Before join: orders = 1,000 rows. After the AI's join with payments: 1,240 rows. Each order should have one payment record.
 **Asked at:** commonly asked (no company-specific report found); join fan-out is a standard SQL review point in practitioner checklists (unverified).
 **What the interviewer is checking:** Whether you know that a join can silently multiply rows and inflate totals.
@@ -1177,8 +1181,8 @@ Now classify:
 "Commute is long"
 ```
 My own expectation for the third line is `Commute is long | Logistics`, but this is what I would check, not a claimed AI output; models can vary between runs.
-**Alternative / pitfalls:** Verification: classify a sample by hand and compare (see Q57). Pitfalls: examples that are all one category bias the answers; vague comments such as "Everything is fine" need an Other label. Privacy: strip names and employee IDs from comments before pasting into any public tool.
-**Likely follow-ups:** 1) *How many examples?* A few, covering each category and one tricky case. 2) *Will it be identical every run?* Not guaranteed (see Q31).
+**Alternative / pitfalls:** Verification: classify a sample by hand and compare (see {{Q57}}). Pitfalls: examples that are all one category bias the answers; vague comments such as "Everything is fine" need an Other label. Privacy: strip names and employee IDs from comments before pasting into any public tool.
+**Likely follow-ups:** 1) *How many examples?* A few, covering each category and one tricky case. 2) *Will it be identical every run?* Not guaranteed (see {{Q31}}).
 **Common mistakes:** No fixed label list; examples that contradict each other.
 
 ### Q57 ⭐⭐ 🟡 How would you use AI to classify 500 free-text survey comments into themes, and how would you check its accuracy before reporting percentages?
@@ -1186,7 +1190,7 @@ My own expectation for the third line is `Commute is long | Logistics`, but this
 **What the interviewer is checking:** That you measure AI accuracy on a human-labelled sample before trusting aggregates.
 **Say this in the interview:** "I fix the theme list, give a few examples, and run all 500 through the AI. Then I label a random sample, say 60, myself, compute agreement and the confusion pattern, and only report percentages with that accuracy stated."
 **Explain simply:**
-- Step 1: define themes and an Other bucket; use few-shot examples (Q56). Remove names and IDs first (privacy).
+- Step 1: define themes and an Other bucket; use few-shot examples ({{Q56}}). Remove names and IDs first (privacy).
 - Step 2: take a **random** sample, label it by hand without looking at the AI label, then compare.
 - Step 3: report agreement with a range, and look at which themes get confused. A small sample gives a wide range.
 **Sample data:** invented audit sample of 60 comments (first rows shown); `human_theme` is the analyst's label.
@@ -1335,7 +1339,7 @@ SEARCH attendance USING INDEX idx_att_emp (emp_id=?)
 **What the interviewer is checking:** Risk awareness: wrong, destructive, slow or leaking queries.
 **Say this in the interview:** "Risks are a wrong answer that nobody notices, a destructive command, a heavy query that slows the live system, and exposure of sensitive data. I would want a read-only account, a staging or replica copy, limited tables, row limits, logging, and a human reading the SQL before it runs."
 **Explain simply:**
-- **Wrong:** the query runs but the logic is wrong (Q14), and nobody reviews it.
+- **Wrong:** the query runs but the logic is wrong ({{Q14}}), and nobody reviews it.
 - **Destructive:** `DELETE`, `UPDATE` or `DROP` written by mistake; avoided by read-only permissions.
 - **Heavy:** a join without a filter locks up a busy server; use a replica, time limits and `LIMIT`.
 - **Leaking:** results or prompts may go to an outside service; check the tool's data handling with IT (from memory, unverified: policies differ by vendor and plan).
@@ -1444,6 +1448,7 @@ Quiz me on SQL window functions for a data analyst interview. One question at a 
 **Say this in the interview:** "The DPDP Act is India's Digital Personal Data Protection Act (2023). In one line, it is a law on how personal data of individuals should be handled. Sending employee or customer data to an AI tool is sharing personal data with a third party, so I would not do it without checking with legal and IT."
 **Explain simply:**
 - What I am reasonably sure of (from memory, unverified): it is an Indian law passed in 2023 about processing digital personal data, with duties for organisations and rights for individuals.
+- Dates (search snippets, December 2026): the DPDP Rules were notified in November 2025 and are phased in; most duties are due about May 2027. A shorter timeline was discussed in 2026; I found no notified change, so confirm the current date.
 - What I would not state without checking: exact obligations, penalties, how it applies to employee data, which rules are in force now, and cross-border transfer limits.
 - Why it matters in practice: personal data given to an outside AI tool may leave the company's control.
 **Alternative / pitfalls:** What I would confirm with legal: whether the AI tool is an approved processor, whether consent or another basis covers the use, where the data is stored, retention, and incident reporting duties. Same logic applies to GDPR and similar laws (from memory, unverified). Safe habit: anonymise or use synthetic data.
@@ -1498,7 +1503,7 @@ Total: [(103000,)]
 **Likely follow-ups:** 1) *Where does AI save most time?* Syntax and first drafts. 2) *Who is accountable?* You.
 **Common mistakes:** Pasting all measures in without testing; no definitions written down.
 
-### Q70 ⭐⭐ 🔴 A colleague pasted a spreadsheet of employee IDs, salaries and performance ratings into a public chatbot last week. What should you do, and who should you inform?
+### Q70 ⭐⭐⭐ 🔴 A colleague pasted a spreadsheet of employee IDs, salaries and performance ratings into a public chatbot last week. What should you do, and who should you inform?
 **Asked at:** commonly asked (no company-specific report found); a scenario based on security-vendor reports on AI data leakage (unverified).
 **What the interviewer is checking:** Judgement, honesty and following the escalation path without blame or panic.
 **Say this in the interview:** "I would not ignore it and I would not investigate on my own. I would tell my manager and the security or data-protection team right away, with the facts: what was pasted, when, which tool and account type. They decide on containment and any legal notification. I would also help prevent a repeat."
@@ -1542,6 +1547,7 @@ Total: [(103000,)]
 **Explain simply:**
 - At each step the model gives probabilities to possible next words; temperature reshapes them (lower makes the favourite more dominant).
 - Many chat tools hide this setting; it mainly appears in developer settings (from memory, unverified).
+- Many newer reasoning models fix this setting or reject it (search snippets, December 2026), so check the model's documentation.
 - Even low temperature does not guarantee identical answers or correct ones.
 **Worked example (concept question):** Three next-word options with scores for Pay, Manager, Workload. Converted to probabilities (made-up scores 2.0, 1.0, 0.5): at temperature 0.2, Pay gets 99%; at 1.0, 63% / 23% / 14%; at 2.0, 48% / 29% / 23%. Computed by script (illustrative, not a real model).
 **Alternative / pitfalls:** Low temperature is for classification and SQL; higher for brainstorming wording. It reduces randomness, not hallucination.
@@ -1555,9 +1561,9 @@ Total: [(103000,)]
 **Explain simply:**
 - Chatbot: you ask, it replies; you do the actions.
 - Agent: it plans and acts, so mistakes can have real effects (it may change files or run SQL).
-- That is why you need limited permissions, read-only access and human approval for important steps (see Q61).
+- That is why you need limited permissions, read-only access and human approval for important steps (see {{Q61}}).
 **Alternative / pitfalls:** The line is blurry: many chat tools now include agent-like features (from memory, unverified). Treat agent outputs with the same verification as any AI output.
-**Likely follow-ups:** 1) *Example for an analyst?* An agent that pulls a weekly report and drafts the summary. 2) *Main risk?* Actions taken on wrong or injected instructions (Q65).
+**Likely follow-ups:** 1) *Example for an analyst?* An agent that pulls a weekly report and drafts the summary. 2) *Main risk?* Actions taken on wrong or injected instructions ({{Q65}}).
 **Common mistakes:** Giving an agent broad write access.
 
 ### Q75 ⭐ 🟢 What do you think are the biggest limitations of current AI tools for analysis work?
@@ -1565,7 +1571,7 @@ Total: [(103000,)]
 **What the interviewer is checking:** Balanced, practical judgement.
 **Say this in the interview:** "They can be confidently wrong, they do not know my company's definitions or data quality, they can miss edge cases, and they raise privacy concerns. They are great at drafts and speed, but I own the numbers and the decisions."
 **Explain simply:**
-- **Hallucination:** invented columns, numbers or sources (Q4).
+- **Hallucination:** invented columns, numbers or sources ({{Q4}}).
 - **No business context:** they do not know your definitions or why a spike is a data glitch.
 - **Hard to verify:** fluent output hides errors, and results can vary between runs.
 - **Privacy and policy limits:** you cannot paste real employee or customer data into public tools.
@@ -1587,12 +1593,13 @@ Total: [(103000,)]
 **Likely follow-ups:** 1) *How would you use AI while learning?* Ask it to explain code and generate practice questions, then solve them yourself before checking. 2) *Is verification really a skill?* Yes: row counts, totals against a known number, and edge-case tests.
 **Common mistakes:** Saying "AI will do everything, so I need not learn SQL"; or the opposite, "I never use AI". Both sound unprepared.
 
-### Q77 ⭐ 🟢 What is a custom GPT, project or reusable prompt template, and how could an analyst use one for repeated reporting tasks?
+### Q77 ⭐ 🟢 What is a reusable prompt template or a saved assistant project, and how could an analyst use one for repeated reporting tasks?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you think of AI use as a repeatable, controlled process rather than ad hoc chatting.
-**Say this in the interview:** "A reusable prompt template is a saved prompt with blanks to fill in each time, for example the table descriptions, the metric definition and the output format. Some tools let you save that setup with instructions and reference files as a custom assistant or project. For a weekly report it keeps the instructions and definitions the same every week, so results are more consistent."
+**Say this in the interview:** "A reusable prompt template is a saved prompt with blanks to fill in each time, for example the table descriptions, the metric definition and the output format. Some tools let you save that setup with instructions and reference files as a project or custom assistant. For a weekly report it keeps the instructions and definitions the same every week, so results are more consistent."
 **Explain simply:**
 - Names and features differ by product and change often (from memory, unverified); confirm what your company's tool offers with IT.
+- Dated change: ChatGPT's "custom GPTs" were retired on 11 December 2026 (some Enterprise deferrals run to 28 February 2027); OpenAI's help page points creators to plugins and suggests Projects for personal use (search snippet). If you built one, say what you moved to.
 - The simplest version needs no special feature: a text file with your standard prompt.
 - What to save: role, table schema, metric definitions, output format, and the checks to run.
 - Do not save real employee data inside it.
@@ -1673,7 +1680,7 @@ Pass rate: 75%
 - Example prompt text: "Calculate attrition for Q1. Leavers 12, headcount at start 200, at end 190. Show each step: average headcount, then the rate, then the formula you used."
 - Good for: multi-step arithmetic, logic with several conditions, checking the definition used.
 - Better still for numbers: ask the AI to write SQL or Python and run it, rather than do arithmetic in its head (arithmetic done "in text" can be wrong).
-**Worked example (concept questions):** Steps a good answer shows: average headcount = (200 + 190) / 2 = 195; rate = 12 / 195 = 6.15% (checked in Q90).
+**Worked example (concept questions):** Steps a good answer shows: average headcount = (200 + 190) / 2 = 195; rate = 12 / 195 = 6.15% (checked in {{Q90}}).
 **Alternative / pitfalls:** Visible steps can look logical and still contain a wrong step; whether the written reasoning reflects what the model actually did is not guaranteed (from memory, unverified). Do not paste real employee data to test this.
 **Likely follow-ups:** 1) *Does it always help?* Not always; simple lookups gain little. 2) *How do you verify?* Recompute independently.
 **Common mistakes:** Trusting the steps because they look tidy; skipping the final independent check.
@@ -1750,7 +1757,7 @@ print(fake_employees)
 7  E1007         HR  1007457 2023-10-22        NaT
 ```
 **What it means:** Safe-to-share test data with rules we can verify (no exit before join).
-**Alternative / pitfalls:** Masking real data is a different approach (Q26); fake data made by tweaking real rows can still identify people.
+**Alternative / pitfalls:** Masking real data is a different approach ({{Q26}}); fake data made by tweaking real rows can still identify people.
 **Likely follow-ups:** 1) *Can you use it for a model?* Not for real conclusions. 2) *Library?* Faker-style libraries exist (from memory, unverified); plain numpy is enough.
 **Common mistakes:** Asking the AI to "make data like this" with a pasted real sample; forgetting the seed; no rule checks.
 
@@ -1841,7 +1848,7 @@ Review time at which AI saves nothing: 160 min
 **Explain simply:**
 - Needs: meaningful names (`dept_name`, not `col7`), documented joins, metric definitions (what counts as an active employee), a column dictionary, and access controls.
 - Product names, features and licensing change often; confirm with vendor documentation and IT (from memory, unverified).
-- Good practice: show the generated SQL or logic so a person can check it, and keep a test set of known questions (Q80).
+- Good practice: show the generated SQL or logic so a person can check it, and keep a test set of known questions ({{Q80}}).
 **Alternative / pitfalls:** Messy schemas, duplicated metrics ("revenue" defined three ways) and missing row-level security produce wrong or leaked answers.
 **Likely follow-ups:** 1) *Who is responsible when it is wrong?* The data team that approved it for rollout. 2) *How to start?* Pilot on a small, clean subject area.
 **Common mistakes:** Assuming the tool fixes a messy model; hiding the generated query from users.
@@ -1872,9 +1879,9 @@ Join: employees.dept_id = departments.dept_id (one row per employee)
 - Ownership and rights of AI output differ by country and by tool terms (from memory, unverified; confirm with legal).
 - Code may resemble open-source code with licence conditions; review and test it like any third-party code.
 - Client contracts may restrict sending client data to third-party tools or require disclosure.
-- Confidentiality: pasting client data into a tool may breach the contract (see Q8, Q22).
+- Confidentiality: pasting client data into a tool may breach the contract (see {{Q8}}, {{Q22}}).
 **Alternative / pitfalls:** Copying long AI text unchanged into a deliverable; citing AI-invented references.
-**Likely follow-ups:** 1) *Do you disclose AI use?* Follow the contract and policy (see Q43). 2) *Who decides?* Legal and the client agreement, not the analyst alone.
+**Likely follow-ups:** 1) *Do you disclose AI use?* Follow the contract and policy (see {{Q43}}). 2) *Who decides?* Legal and the client agreement, not the analyst alone.
 **Common mistakes:** Stating legal rules as fact; assuming "AI wrote it, so no one owns it" or "so I own it".
 
 ### Q89 ⭐ 🟡 What is the difference between Claude, ChatGPT and Copilot in how they handle uploaded files (such as CSV or Excel)? Say what you would test rather than what you assume.
@@ -1886,7 +1893,8 @@ Join: employees.dept_id = departments.dept_id (one row per employee)
 - Test file (made-up, no real data): about 30 rows, with a known row count and column totals; include a blank row, a duplicate, a number stored as text, and a date in two formats.
 - Test prompts as text: "How many rows are in the file?", "What is the sum of salary?", "Which rows look duplicated or odd?", "Show the code or formula you used."
 - Score: right or wrong count; did it say what it could not read; did it show its method.
-**Alternative / pitfalls:** A tool may read only part of a large file or silently drop rows; comparing counts exposes this. Uploading real data to an unapproved tool is the bigger risk (Q8).
+**Also test in Excel add-ins:** Copilot, Claude and ChatGPT can each work inside Excel in late 2026; on a copy of the test file, check which cells changed.
+**Alternative / pitfalls:** A tool may read only part of a large file or silently drop rows; comparing counts exposes this. Uploading real data to an unapproved tool is the bigger risk ({{Q8}}).
 **Likely follow-ups:** 1) *Which is best?* Depends on the task and test results, and changes over time. 2) *Safest option for company data?* The approved enterprise tool, per IT.
 **Common mistakes:** Naming a "winner" without testing; uploading a real file to try it out.
 
@@ -1986,7 +1994,7 @@ C (NOT EXISTS): [(2,), (3,)]
 - Use AI-drafted text as a first draft, not as the final voice.
 - Send nothing containing real names or salaries to a public tool; use aggregates or placeholders.
 **Alternative / pitfalls:** The AI may add "because of the new policy" (a cause you never established) or round numbers differently. Read it as if someone else wrote it.
-**Likely follow-ups:** 1) *Do you tell the stakeholder AI helped?* Follow policy (Q43). 2) *Slides?* Ask for the outline and titles, then build charts yourself from your verified data.
+**Likely follow-ups:** 1) *Do you tell the stakeholder AI helped?* Follow policy ({{Q43}}). 2) *Slides?* Ask for the outline and titles, then build charts yourself from your verified data.
 **Common mistakes:** Pasting the draft without rechecking numbers; letting the AI invent a cause or a quote.
 
 ### Q93 ⭐ 🟡 What is data leakage in the context of AI tools (not ML leakage): how can company information leave your control through prompts?
@@ -1996,9 +2004,9 @@ C (NOT EXISTS): [(2,), (3,)]
 **Explain simply:**
 - Storage and training policies differ by product and plan (from memory, unverified); confirm with IT or the vendor documentation.
 - Hidden routes: screenshots, error messages containing server names or keys, connection strings pasted for debugging.
-- Prevention: policy, approved tools, masking (Q26), data-loss-prevention controls from IT, and awareness.
+- Prevention: policy, approved tools, masking ({{Q26}}), data-loss-prevention controls from IT, and awareness.
 **Alternative / pitfalls:** "I deleted the chat" may not mean the data is gone; do not rely on deletion.
-**Likely follow-ups:** 1) *What if it already happened?* Report it quickly (Q70). 2) *Safest habit?* Describe structure and use fake or masked data.
+**Likely follow-ups:** 1) *What if it already happened?* Report it quickly ({{Q70}}). 2) *Safest habit?* Describe structure and use fake or masked data.
 **Common mistakes:** Thinking only salaries are sensitive; forgetting passwords and keys in pasted code.
 
 ### Q94 ⭐ 🟡 How would you handle a situation where your team lead tells you not to use AI at all, but you believe it would save time?
@@ -2007,8 +2015,8 @@ C (NOT EXISTS): [(2,), (3,)]
 **Say this in the interview:** "I would follow the instruction while I raise it. I would ask what the concern is, usually privacy or accuracy, and offer a small, safe proposal: a pilot on fake or public data, with a verification checklist, approved by the lead and IT. If the answer is still no, I accept it and work without AI."
 **Explain simply:**
 - Do not use AI secretly: it is a trust and policy breach, and could be a data risk.
-- Bring evidence: the time comparison for a task (Q85), the verification steps, and the data that stays out.
-- Check the company AI policy (Q44); the lead's rule may come from it.
+- Bring evidence: the time comparison for a task ({{Q85}}), the verification steps, and the data that stays out.
+- Check the company AI policy ({{Q44}}); the lead's rule may come from it.
 **Alternative / pitfalls:** Using a personal account "just for syntax questions" can still leak table names or code.
 **Likely follow-ups:** 1) *What if the lead is wrong?* Escalate politely through proper channels, not around them. 2) *Which tasks would be safest?* Generic SQL syntax with no company names, data or schema.
 **Common mistakes:** Quietly ignoring the instruction; arguing about speed only and ignoring the lead's risk concern.
@@ -2029,7 +2037,7 @@ C (NOT EXISTS): [(2,), (3,)]
 **Common mistakes:** Uploading the raw export; checking only that the code ran; no record of what prompt produced which code.
 
 ### Q96 ⭐ 🔴 AI-written SQL gave a headline number that leadership already quoted, and you later discover a join fan-out inflated it by about 20%. How do you handle the correction?
-**Asked at:** commonly asked (no company-specific report found); gap-fill scenario (judgement). Related join fan-out checks are in Q50 and Q53.
+**Asked at:** commonly asked (no company-specific report found); gap-fill scenario (judgement). Related join fan-out checks are in {{Q50}} and {{Q53}}.
 **What the interviewer is checking:** Ownership, speed, clear communication and prevention, not blame.
 **Say this in the interview:** "I tell my manager as soon as I am sure, with the corrected number and a one-line cause, rather than waiting for a perfect write-up. I confirm the fix by an independent method, then notify everyone who saw the old figure, correct dashboards and decks, and add a check so it cannot recur. I own it: the query was mine to verify, whatever tool wrote it."
 **Explain simply:**
@@ -2060,11 +2068,11 @@ Fix lowers reported figure by: 16.7 %
 **What the interviewer is checking:** A structured, risk-aware evaluation rather than "it looked good in the demo".
 **Say this in the interview:** "I would build a test set of real business questions with known answers, run them, record the pass rate and the kinds of failures, and test the risky cases: ambiguous questions, NULLs, wrong joins, restricted data. Then I pilot with a small group, require it to show how it got the answer, and agree a rollback and a feedback route before wider release."
 **Explain simply:**
-- Accuracy: 50 or more questions across easy, medium and tricky; report the pass rate with its uncertainty (see Q80).
+- Accuracy: 50 or more questions across easy, medium and tricky; report the pass rate with its uncertainty (see {{Q80}}).
 - Safety: does it respect row-level permissions; can it expose salary data to the wrong user?
 - Transparency: can the user see the logic or SQL, and does it say "I don't know"?
-- Consistency: same question, several runs, same answer (Q31).
-- Readiness: clean semantic layer and definitions (Q86, Q87), user training on its limits, monitoring of questions asked.
+- Consistency: same question, several runs, same answer ({{Q31}}).
+- Readiness: clean semantic layer and definitions ({{Q86}}, {{Q87}}), user training on its limits, monitoring of questions asked.
 - Licensing, cost and data-handling terms: confirm with IT and vendor documentation (unverified).
 **Alternative / pitfalls:** Judging by user enthusiasm; ignoring that non-technical users cannot spot a wrong join.
 **Likely follow-ups:** 1) *What pass rate is acceptable?* Set it by risk and decision weight. 2) *Who signs off?* Data owner, security and IT.
@@ -2080,9 +2088,9 @@ Fix lowers reported figure by: 16.7 %
 - Wrong answers: an unreliable number can affect a promotion or exit decision; show definitions and sources.
 - Legal and policy: employee-data law applies (DPDP/GDPR-style, from memory, unverified); confirm with legal, HR and security.
 - Audit: log questions and answers; give a way to report errors.
-- Prompt injection: text inside data fields or documents may try to steer the model (Q65).
+- Prompt injection: text inside data fields or documents may try to steer the model ({{Q65}}).
 **Alternative / pitfalls:** Starting with a broad chatbot over the full employee table. Start with a small set of approved metrics.
-**Likely follow-ups:** 1) *Would you let it write SQL against production?* Not directly: read-only, restricted views (Q61). 2) *Who approves?* HR leadership, legal, IT security.
+**Likely follow-ups:** 1) *Would you let it write SQL against production?* Not directly: read-only, restricted views ({{Q61}}). 2) *Who approves?* HR leadership, legal, IT security.
 **Common mistakes:** Focusing on the model choice; assuming the chat inherits database permissions; no logging.
 
 ### Q99 ⭐ 🔴 Explain why an AI answer can be well written, well formatted and still wrong, and what in the review process catches the different kinds of error (logic, data, definition, presentation).
@@ -2108,9 +2116,92 @@ Fix lowers reported figure by: 16.7 %
 **Explain simply:**
 - Prepare: practise SQL/pandas basics without AI so you can judge its output; rehearse a verification routine (row counts, tiny tests, edge cases).
 - Prompt as text: "Schema: employees(emp_id, dept_id, salary); departments(dept_id, dept_name). PostgreSQL. Write a query for average salary by department name. Explain each clause."
-- Show: how you caught or would catch an error (for example, a missing GROUP BY, as in Q20), and when you chose not to use the AI.
+- Show: how you caught or would catch an error (for example, a missing GROUP BY, as in {{Q20}}), and when you chose not to use the AI.
 - Be honest about limits; no real company data in the session.
 **Alternative / pitfalls:** Letting the AI lead and then not being able to explain the code; spending the time prompting instead of thinking about the business question.
-**Likely follow-ups:** 1) *What if the AI is wrong during the round?* Say so, show the check, and fix it. 2) *Will you disclose which tool?* Yes, rules permitting.
+**Likely follow-ups:** 1) *What if the AI is wrong during the round?* Say so, show the check, and fix it. 2) *Will you disclose which tool?* Yes, rules permitting. 3) *AI allowed and AI banned: what changes?* Allowed: state your plan, prompt, then test and explain the output. Banned: write it yourself and say how you would check it; using a hidden tool or second screen can end the process. *Typical variant:* generate with AI, then explain and improve the result without it ({{Q101}}).
 **Common mistakes:** Pasting the question and submitting the answer unread; being unable to explain the output.
 
+### Q101 ⭐⭐⭐ 🟡 AI is not allowed now: explain this AI-written query for the second-highest salary, find its weakness and fix it. How do you make sure you do not over-rely on AI?
+Data: employees Asha 90,000, Bala 90,000, Chitra 80,000, Dev 70,000 (invented).
+**Asked at:** typical follow-up style (generate with AI, then explain and improve without it), seen on a prep site as a search snippet; unverified as any company's question.
+**What the interviewer is checking:** That you can read, test and improve code yourself, and have an honest habit that keeps your skills alive.
+**Say this in the interview:** "It sorts salaries from high to low, skips one row and takes the next. It skips a row, not a salary value, so two people on 90,000 make it return 90,000 again. I would take the highest salary below the maximum."
+**Explain simply:**
+- Read the query clause by clause, aloud.
+- Test it with the awkward case first: a tie at the top ({{Book 2 Part 1 Q20}}).
+- **Over-reliance** means you can no longer do or check the task without the tool.
+**Code (what you write in the interview):**
+```sql
+CREATE TABLE employees (name TEXT, salary INT);
+INSERT INTO employees VALUES ('Asha', 90000), ('Bala', 90000), ('Chitra', 80000), ('Dev', 70000);
+
+-- What the AI wrote
+SELECT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;
+
+-- Fix: the highest salary that is lower than the top salary
+SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+```
+**Output:** (run in SQLite; first query, then second)
+```text
+90000
+80000
+```
+**What it means:** Both queries run without an error; only the second answers the question. If everyone earns the same, the fixed query returns NULL (no second value).
+**Say this about over-reliance:** "I write the first version of joins, group-bys and window functions myself and use AI to compare or explain. I practise some tasks timed with AI off, and I do not ship a line I cannot explain."
+**Likely follow-ups:** 1) *Per department?* Rank within each department with `DENSE_RANK` ({{Book 2 Part 5 Q12}}). 2) *The tool is down and the report is due: what do you do?* Use my saved, tested queries and write the rest by hand; tell the owner early if the date is at risk. 3) *What have you stopped doing by hand, and is that a problem?* Answer honestly and say how you keep that skill.
+**Common mistakes:** Saying "I would ask the AI to fix it"; claiming you never use AI; missing the tie.
+
+### Q102 ⭐⭐ 🟡 An AI tool edited your workbook directly (for example Copilot's editing mode in Excel). How do you check what it changed?
+**Asked at:** emerging topic, added on judgement; no interview report found.
+**What the interviewer is checking:** That you treat an AI that acts on files more carefully than one that only answers.
+**Say this in the interview:** "I let it work on a copy, ask for its plan first, review the changes it shows, and then compare before and after myself: rows, totals and the columns it was not asked to touch."
+**Explain simply:**
+- Keep the original: a copy or version history, so you can go back.
+- Excel's Copilot has added change tracking that highlights edits (search snippet of a Microsoft blog, April 2026; availability varies). A highlight tells you where, not whether it is right.
+- Compare independently: row count, a control total, then cell by cell.
+**Sample data:** The tool was asked only to tidy department names (invented data).
+**Code (what you write in the interview):**
+```python
+import pandas as pd
+
+# The sheet before and after the AI was asked to "tidy department names"
+before = pd.DataFrame({"emp_id": [1, 2, 3, 4], "dept": ["HR", "hr ", "Sales", "Sales"],
+                       "salary": [50000, 52000, 61000, 58000]}).set_index("emp_id")
+after = pd.DataFrame({"emp_id": [1, 2, 3], "dept": ["HR", "HR", "Sales"],
+                      "salary": [50000, 52000, 16000]}).set_index("emp_id")
+
+print("rows removed:", list(before.index.difference(after.index)))
+print("salary total before/after:", before["salary"].sum(), after["salary"].sum())
+
+# Cell-by-cell differences for the rows that exist in both
+common = before.index.intersection(after.index)
+print(before.loc[common].compare(after.loc[common]))
+```
+**Output:**
+```text
+rows removed: [4]
+salary total before/after: 221000 118000
+       dept         salary         
+       self other     self    other
+emp_id                             
+2       hr     HR      NaN      NaN
+3       NaN   NaN  61000.0  16000.0
+```
+**What it means:** The name fix (row 2, `self` is before and `other` is after) was wanted. The deleted employee and the changed salary were not, so I would reject the whole edit and redo it with a narrower instruction.
+**Likely follow-ups:** 1) *Would you let it edit the only copy of a payroll file?* No. 2) *What if the file has formulas?* Check that they are still formulas, not pasted values, and that the ranges are unchanged.
+**Common mistakes:** Checking only the column you asked about; having no untouched copy.
+
+### Q103 ⭐ 🟢 What is MCP (Model Context Protocol), in one or two sentences?
+**Asked at:** emerging definition question, added on judgement; no interview report found.
+**What the interviewer is checking:** Whether you know the term without overstating your experience with it.
+**Say this in the interview:** "MCP is an open standard that lets AI applications connect to outside tools and data sources through one common kind of connector. I know what it is for; I would not claim to have built with it unless I had."
+**Explain simply:**
+- Without a standard, each AI app needs its own custom link to each database or tool.
+- With MCP, a tool offers an "MCP server" once, and apps that support MCP can use it.
+- Anthropic introduced it; in December 2025 it moved to the Agentic AI Foundation under the Linux Foundation (search snippets).
+- For an analyst the risk is the same as for any agent: give read-only, least access ({{Q61}}).
+**Likely follow-ups:** 1) *Example?* An assistant that reads a database's table list and runs read-only queries. 2) *Is it a model?* No, it is a protocol (agreed rules for communication).
+**Common mistakes:** Calling it an AI model; assuming a connection is safe because it uses a standard.

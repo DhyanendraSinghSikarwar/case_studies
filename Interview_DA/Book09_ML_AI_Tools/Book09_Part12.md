@@ -49,7 +49,7 @@
 - Tool features, licences and data policies change; from memory, unverified, confirm with your company's IT policy.
 **Example prompt (text only, not run here):** "Table employees(emp_id, dept, salary, left_flag). Write SQL for attrition rate by dept. Explain each line." Then check that the rates match a manual count.
 **Alternative / pitfalls:** The trap is pasting confidential company data into a public tool.
-**Likely follow-ups:** 1) *Example where it was wrong?* See Q14. 2) *Would you trust it for numbers?* Only after checking.
+**Likely follow-ups:** 1) *Example where it was wrong?* See {{Q14}}. 2) *Would you trust it for numbers?* Only after checking. *Typical chain:* 3) *What data do you never paste in?* Names, IDs, salaries, health or performance records, and anything confidential. 4) *Can you do the same task without the tool?* Yes for core SQL and Excel, and say how you practise that. Ask whether tools are allowed before using one in a round.
 **Common mistakes:** Saying "I use ChatGPT for everything", or never mentioning verification and privacy.
 
 ### Q4 ⭐⭐⭐ 🟢 Walk me through one machine learning mini-project you built to learn, covering the question, the data, the model, how you checked it and what you would change.
@@ -137,10 +137,10 @@ pd.DataFrame({"tenure_years": tenure_years, "overtime": overtime,
 - Be positive and factual: no degree, but a structured plan, hours logged and projects published.
 - Domain knowledge matters: you know which HR questions are worth modelling and which data is messy.
 - Point to evidence (notebooks, write-ups), not certificates alone.
-- Be honest about limits (see Q22).
+- Be honest about limits (see {{Q22}}).
 **Worked example (time budget, example only):** 20 weeks at 6 hours a week is 120 hours: 30 for SQL and Excel, 25 for statistics, 35 for Python and pandas, 30 for ML basics and a project.
 **Alternative / pitfalls:** Avoid sounding apologetic or defensive about the background.
-**Likely follow-ups:** 1) *What was hardest without a degree?* Maths intuition; fixed with small examples. 2) *How do you know you are good enough?* Self-tests (Q16).
+**Likely follow-ups:** 1) *What was hardest without a degree?* Maths intuition; fixed with small examples. 2) *How do you know you are good enough?* Self-tests ({{Q16}}).
 **Common mistakes:** Hiding the HR background, or listing courses with no project.
 
 ### Q7 ⭐⭐⭐ 🟡 How do you make sure you understand a model you built, rather than just running code you copied from a tutorial or an AI tool?
@@ -151,7 +151,7 @@ pd.DataFrame({"tenure_years": tenure_years, "overtime": overtime,
 - Rewrite copied code in your own names and delete lines to see what breaks.
 - Predict, then run: guess the accuracy or the shape before you execute.
 - Check importance: **permutation importance** shuffles one column and measures how much accuracy drops (a big drop means the model relies on it).
-- Explain to a non-technical person (see Q13).
+- Explain to a non-technical person (see {{Q13}}).
 **Code (one stress test):**
 ```python
 import pandas as pd
@@ -170,7 +170,7 @@ result = permutation_importance(model, X_test, y_test, n_repeats=10, random_stat
 for name, drop in zip(features.columns, result.importances_mean):
     print(name, "accuracy drop:", round(drop, 3))
 ```
-**Output:** (seed 42, made-up data built by the generator in Q4)
+**Output:** (seed 42, made-up data built by the generator in {{Q4}})
 ```text
 tenure_years accuracy drop: 0.011
 overtime accuracy drop: 0.014
@@ -263,7 +263,7 @@ satisfaction accuracy drop: 0.037
 - Prefer one clean project to five shallow ones.
 - Name datasets only after confirming they exist and are open; an IBM-style HR attrition sample dataset is a common choice (from memory, unverified).
 **Worked example:** Question "which employees are at risk of leaving?" Decision: whom managers talk to first. Metric: recall among top 100 flagged. Limit: 1,000 rows with 21% leavers is enough for a demo, not for firm conclusions.
-**Practice datasets (all from memory, unverified: check the link, licence and column list before use):** IBM HR Analytics employee attrition sample (attrition), Telco customer churn sample (churn), Kaggle or UCI public datasets such as bike sharing or retail sales (forecasting), or the synthetic generator shown in Q4 (no licence worries).
+**Practice datasets (all from memory, unverified: check the link, licence and column list before use):** IBM HR Analytics employee attrition sample (attrition), Telco customer churn sample (churn), Kaggle or UCI public datasets such as bike sharing or retail sales (forecasting), or the synthetic generator shown in {{Q4}} (no licence worries).
 **Mini-project ideas (one question each):** 1) attrition risk with logistic regression; 2) customer churn with a decision tree; 3) weekly sales forecast against a naive baseline; 4) k-means grouping of customers by spend.
 **Alternative / pitfalls:** Avoid the most over-used toy datasets without adding your own angle, and avoid datasets with columns that reveal the answer.
 **Likely follow-ups:** 1) *Why this question?* Link to a decision. 2) *Is the data real?* Say if it is synthetic.
@@ -277,12 +277,12 @@ satisfaction accuracy drop: 0.037
 - **Overfitting:** the model memorises past employees instead of learning patterns, like a student who memorises last year's paper.
 - **Precision:** of the people flagged, how many really left. **Recall:** of those who left, how many we flagged.
 - Practise: write a one-sentence version, a 30-second version and one example; test it on a friend outside data.
-**Worked example (computed on the made-up data built in Q4, seed 42):** A fully grown decision tree scored 94.4% on the data it learned from but 67.6% on new data; a small tree (3 levels) scored 78.4% and 79.6%. Plain words: "The big tree memorised the past and does worse on new people." For precision/recall: of 1,000 employees, 50 leave; the model flags 40 and 30 truly leave. Precision 30/40 = 75%, recall 30/50 = 60%. "Three of four flags are right, and we catch six of ten leavers."
+**Worked example (computed on the made-up data built in {{Q4}}, seed 42):** A fully grown decision tree scored 94.4% on the data it learned from but 67.6% on new data; a small tree (3 levels) scored 79.6% on both. Plain words: "The big tree memorised the past and does worse on new people." For precision/recall: of 1,000 employees, 50 leave; the model flags 40 and 30 truly leave. Precision 30/40 = 75%, recall 30/50 = 60%. "Three of four flags are right, and we catch six of ten leavers."
 **Alternative / pitfalls:** Do not show formulas first; lead with the decision.
 **Likely follow-ups:** 1) *Which matters more?* Depends on cost: missed leaver versus wasted conversation. 2) *How do you spot overfitting?* Big gap between train and test.
 **Common mistakes:** Jargon, long explanations, no number, no recommendation.
 
-### Q14 ⭐⭐ 🟡 Tell me about a time a model or an AI tool gave you a wrong or misleading result. How did you notice it and what did you learn?
+### Q14 ⭐⭐⭐ 🟡 Tell me about a time a model or an AI tool gave you a wrong or misleading result. How did you notice it and what did you learn?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Honesty, checking habits and learning from errors.
 **Say this in the interview:** "[Situation], I noticed [sign, such as accuracy too good to be true or totals not matching], I traced it to [cause], and now I always [check]." Say it only if true; the example below is a teaching illustration, so use it only if you really lived something similar, otherwise use your own true story.
@@ -308,13 +308,13 @@ for columns in (base, base + ["exit_interview_done"]):
     model = DecisionTreeClassifier(max_depth=3, random_state=42).fit(X_train, y_train)
     print(len(columns), "features, test accuracy:", round(model.score(X_test, y_test), 3))
 ```
-**Output:** (seed 42, data from Q4)
+**Output:** (seed 42, data from {{Q4}})
 ```text
 3 features, test accuracy: 0.796
 4 features, test accuracy: 1.0
 ```
 **What it means:** A perfect score is a warning. Remove columns that would not be known at prediction time.
-**Likely follow-ups:** 1) *What did you change?* A check for leakage before modelling. 2) *With AI tools?* Re-run and reconcile totals.
+**Likely follow-ups:** 1) *What did you change?* A check for leakage before modelling. 2) *With AI tools?* Re-run and reconcile totals. *Typical chain:* 3) *Where exactly was the AI wrong, and how did you check?* Name the line or the number, then the check (row count, hand total, small sample). 4) *Would you have caught it with a smaller error?* Only with a routine check, so describe yours.
 **Common mistakes:** Inventing a dramatic story, blaming the tool only, no lesson.
 
 ### Q15 ⭐⭐ 🟡 What would be your 30-day plan to go from knowing SQL and Excel to being able to fit and evaluate a basic model in scikit-learn?
@@ -420,7 +420,7 @@ print(kmeans.cluster_centers_.round(2))
 - Waiting for "ready" is a trap.
 **Worked example:** For logistic regression, after about 6 hours (concept, fit, predict, metrics), start an attrition mini-project of about 12 hours. Gaps found (for example class imbalance) get 2 more hours each.
 **Alternative / pitfalls:** Do not start before knowing train/test split, or you will report misleading results.
-**Likely follow-ups:** 1) *Example?* Q4. 2) *How do you avoid tutorial hell?* Set a build date.
+**Likely follow-ups:** 1) *Example?* {{Q4}}. 2) *How do you avoid tutorial hell?* Set a build date.
 **Common mistakes:** Endless courses, or building without understanding.
 
 ### Q20 ⭐ 🟡 What did you learn about data privacy and confidentiality while practising with AI tools, and what rules do you follow for company or employee data?

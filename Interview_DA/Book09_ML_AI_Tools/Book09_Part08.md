@@ -13,10 +13,10 @@
 - **Clean and explore:** fix duplicates, missing values and inconsistent codes; check how many leavers you have (the class balance).
 - **Split first:** hold out a **test set** (rows the model never sees while learning) before any tuning. Keep the leaver share equal in both parts.
 - **Baseline, then model:** compare against "predict nobody leaves", then try logistic regression, then a tree-based model if needed.
-- **Evaluate:** precision and recall for leavers, and precision at the list size (see Q4, Q5, Q10), not accuracy alone.
+- **Evaluate:** precision and recall for leavers, and precision at the list size (see {{Q4}}, {{Q5}}, {{Q10}}), not accuracy alone.
 - **Hand over:** a list, the main drivers in plain words (as associations, not causes), known limits, a fairness check, and a plan to re-check the model every few months.
-**Alternative / pitfalls:** Jumping straight to modelling; using the final exit-interview data as a feature (leakage, see Q6); handing over a score without telling HR what action it supports.
-**Likely follow-ups:** 1) *Where would you spend most time?* Defining the target and cleaning data. 2) *How would HR use it?* To prioritise conversations, never as the only basis for a decision about a person.
+**Alternative / pitfalls:** Jumping straight to modelling; using the final exit-interview data as a feature (leakage, see {{Q6}}); handing over a score without telling HR what action it supports.
+**Likely follow-ups:** 1) *Where would you spend most time?* Defining the target and cleaning data. 2) *How would HR use it?* To prioritise conversations, never as the only basis for a decision about a person. *Typical take-home presentation challenges:* 3) *Why this metric?* It matches how HR will use the list. 4) *What if exit or attendance data arrives late?* Score on the last complete snapshot and say how old it is. 5) *What would change your mind?* Weak results on a later time period, or a column that turns out to be leakage.
 **Common mistakes:** Skipping the business question; reporting only accuracy; leaving privacy and fairness out of the hand-over.
 
 ### Q2 ⭐⭐⭐ 🟢 How would you define the target variable for an employee attrition model, and why does it matter whether you include voluntary and involuntary exits together?
@@ -28,7 +28,7 @@
 - **Voluntary** exits (resignations) are what stay-interviews and retention offers can influence.
 - **Involuntary** exits (dismissals, redundancies, end of contract) are driven by company decisions. Mixed together, the model learns "poor performer" patterns and "restructured team" patterns, and the score no longer means "likely to resign".
 - Retirements, deaths and internal transfers need a clear rule too (usually excluded or not counted as attrition).
-- Employees who joined in the last few months have not had the full window yet, so decide how to treat them (see Q25 for the same issue in churn).
+- Employees who joined in the last few months have not had the full window yet, so decide how to treat them (see {{Q25}} for the same issue in churn).
 **Worked example (concept questions):** Of 1,000 employees, 150 left in 12 months: 110 resigned and 40 were laid off in a restructuring. Predicting all 150 as one class targets a 15% rate; predicting resignations targets 11%. A retention budget is aimed at the 110, so that is the target that matches the decision.
 **Alternative / pitfalls:** Keep the involuntary exits out of the training data as leavers; do not label them "stayed", because they did not stay. Drop them or model them separately.
 **Likely follow-ups:** 1) *What window?* One that matches how far ahead HR can act, often 6 to 12 months. 2) *Where does the exit type come from?* The HRIS termination reason, which should be checked for quality.
@@ -40,10 +40,10 @@
 **Say this in the interview:** "0.72 means this employee looks more like past leavers than most people do. It is a ranking signal, not a 72% guarantee, and it does not say why the person might leave or that they will."
 **Explain simply:**
 - A **risk score** is the model's output between 0 and 1. It is a good ranking tool: higher means more similar to past leavers.
-- It is only a true "72 in 100 will leave" if the model is **calibrated** (its probabilities match real rates; see Q31). Many models are not, especially after rebalancing.
+- It is only a true "72 in 100 will leave" if the model is **calibrated** (its probabilities match real rates; see {{Q31}}). Many models are not, especially after rebalancing.
 - It does not say what to do. It does not prove anything about this person; it describes patterns in past data.
 - It can be wrong in both directions: some high scorers stay, some low scorers leave.
-- The score should start a conversation, not end a career: never use it alone for pay, promotion or dismissal decisions (see Q29).
+- The score should start a conversation, not end a career: never use it alone for pay, promotion or dismissal decisions (see {{Q29}}).
 **Worked example (concept questions):** Among 100 past employees with scores near 0.72, if 40 actually left, the honest message is "about 4 in 10", not 7 in 10. HR can check this by comparing scores with outcomes on past data.
 **Alternative / pitfalls:** Show bands (high, medium, low) rather than two decimal places; false precision invites over-reading.
 **Likely follow-ups:** 1) *What would you show next to the score?* The top contributing factors and the base rate. 2) *Should the employee see it?* A policy and consent question for HR and legal, not for the analyst alone.
@@ -79,7 +79,7 @@ Recall for leavers: 0.0
 ```
 **What it means:** The model looks 85% good and is worthless for HR. Always compare against this "predict the majority" baseline, and report recall and precision for leavers to a manager.
 **Alternative / pitfalls:** Balanced accuracy, PR-AUC and F1 are also less fooled by imbalance. In sklearn, `precision_score` warns on 0/0 and returns 0.
-**Likely follow-ups:** 1) *What is a good baseline?* The majority-class model: 85% accuracy here. 2) *Which metric then?* See Q5.
+**Likely follow-ups:** 1) *What is a good baseline?* The majority-class model: 85% accuracy here. 2) *Which metric then?* See {{Q5}}.
 **Common mistakes:** Quoting 85% as a success; forgetting that precision is undefined with no flags.
 
 ### Q5 ⭐⭐⭐ 🟡 Compute precision, recall and F1 for the leaver class and say which one matters more for an HR stay-interview programme.
@@ -112,7 +112,7 @@ Recall: 0.5
 F1: 0.545
 ```
 **What it means:** Of 50 people flagged, 30 really were at risk; the model found half of all leavers. To a manager: "We catch 1 in 2 leavers, and 6 in 10 conversations are well aimed."
-**Alternative / pitfalls:** If HR has few interview slots (Q10), precision at that list size is the metric that matters; if conversations are cheap, push recall.
+**Alternative / pitfalls:** If HR has few interview slots ({{Q10}}), precision at that list size is the metric that matters; if conversations are cheap, push recall.
 **Likely follow-ups:** 1) *How do you raise recall?* Lower the cut-off; precision usually falls. 2) *Why not just use F1?* It treats both errors equally, which may not match the costs.
 **Common mistakes:** Swapping precision and recall; calling 95% accuracy good.
 
@@ -124,7 +124,7 @@ F1: 0.545
 - At prediction time you only know what HR knows today. Any column filled in because the person is leaving is a **leak**.
 - Three examples: **exit interview score or notes** (only exist for leavers); **notice period or resignation date** (exists only once they resigned); **final settlement / full-and-final amount or last working day** (created by the exit). Others: "eligible for rehire" and "access revoked" flags.
 - A softer leak: **tenure computed up to the exit date** for leavers but up to today for stayers.
-- Leakage can also come from process: scaling or oversampling before the train-test split (Q7).
+- Leakage can also come from process: scaling or oversampling before the train-test split ({{Q7}}).
 - Symptom: near-perfect accuracy on a hard problem. Fix: build features as of the snapshot date, then ask for each column "would I know this before the person decided?".
 **Worked example (concept questions):** A column "notice_served_days" is above 0 for all 150 leavers and 0 for the 850 stayers. A model using it scores about 100% in testing and predicts nothing in advance, because it only sees the notice once the resignation is in.
 **Alternative / pitfalls:** Features that are legitimately available but near-duplicates of the target (an "exit_flag" column) are caught by checking single-feature predictive power.
@@ -143,12 +143,12 @@ print(model.score(X_test, y_test))
 **Say this in the interview:** "SMOTE creates synthetic leavers before the split, so the test set contains fake rows built from training rows. The score is inflated and the test is no longer real data. I would split first, rebalance the training set only, and score on untouched real rows with recall and precision, not accuracy."
 **Explain simply:**
 - **SMOTE** invents new minority-class rows by interpolating between existing similar ones (a method from the imbalanced-learn package).
-- Done before the split, copies and near-copies of the same employee land on both sides, so the model is tested on what it has already seen. This is **data leakage** (Q6).
+- Done before the split, copies and near-copies of the same employee land on both sides, so the model is tested on what it has already seen. This is **data leakage** ({{Q6}}).
 - The test set also no longer has the real 15% leaver share, so the score does not describe real life.
-- `model.score` is accuracy, which is the wrong metric here (Q4).
+- `model.score` is accuracy, which is the wrong metric here ({{Q4}}).
 - Fix, in order: stratified split first; rebalance `X_train, y_train` only (or inside a pipeline so cross-validation does it per fold); evaluate on the original test set with recall, precision and a confusion matrix.
 **Worked example (concept questions):** I ran a simple version of this on pure random noise (1,000 rows, 5 random columns, about 15% leavers picked by chance, so there is nothing to learn), with plain duplication of leavers instead of SMOTE and a random forest, numpy seed 42. Duplicating before the split gave a test accuracy of about 0.95, which is meaningless because copies of the same leaver sit in both train and test. Splitting first and duplicating training rows only gave an honest accuracy of 0.805 with leaver recall of 2 of 35 (0.06), which is what random noise deserves. Exact figures depend on the seed and the generator; the gap between the two is the lesson.
-**Alternative / pitfalls:** Fixed code (imbalanced-learn is not installed here, so this snippet is from memory, unverified):
+**Alternative / pitfalls:** Fixed code (needs the imbalanced-learn package; checked with version 0.14.2):
 ```python
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, stratify=y, random_state=42)
@@ -169,10 +169,10 @@ Data: coefficient for OverTime = Yes is 0.90 (other variables held constant). Us
 - **Odds** = chance of leaving divided by chance of staying. A 15% chance is odds of 0.15 / 0.85 = 0.18.
 - Odds ratio 2.46 means odds are multiplied by 2.46 for overtime versus no overtime, **holding the other columns fixed**.
 - It does not mean the probability is 2.46 times bigger: starting at 15%, odds 0.18 x 2.46 = 0.43, which is a probability of 30%, double, not 2.46 times. From a 5% start it becomes about 11.5%.
-- It does not prove cause (Q11): overtime may be a symptom of an overloaded team or a particular manager.
+- It does not prove cause ({{Q11}}): overtime may be a symptom of an overloaded team or a particular manager.
 **Worked example (concept questions):** Baseline leaver rate 15%. With the odds multiplied by 2.46 the rate becomes about 30%. Overtime employees in the model look twice as likely to leave, if everything else is equal.
 **Alternative / pitfalls:** Coefficients of unscaled numeric columns depend on units (per year, per 1,000 rupees). A coefficient near 0 is an odds ratio near 1 (no effect).
-**Likely follow-ups:** 1) *What if the coefficient is negative?* Odds ratio below 1, for example e^-0.5 = 0.61, meaning lower odds. 2) *How sure are you?* Check the confidence interval (see Q24 for statsmodels).
+**Likely follow-ups:** 1) *What if the coefficient is negative?* Odds ratio below 1, for example e^-0.5 = 0.61, meaning lower odds. 2) *How sure are you?* Check the confidence interval (see {{Q24}} for statsmodels).
 **Common mistakes:** Saying "2.46 times more likely"; ignoring "holding others constant"; reading it as a cause.
 
 ### Q9 ⭐⭐⭐ 🟡 Leavers are about 15% of your attrition dataset. List the ways you can handle this imbalance and say which you would try first.
@@ -181,13 +181,13 @@ Data: coefficient for OverTime = Yes is 0.90 (other variables held constant). Us
 **Say this in the interview:** "First I would check that 15% is really a problem: use stratified splits and judge with recall and precision. Then I would try class weights, then moving the decision threshold, and only then resampling such as SMOTE, always on training data only."
 **Explain simply:**
 - **Class imbalance** means one class is much rarer (here 15% leavers). 15% is mild; the model can still learn.
-- **Right metrics and stratified split:** keep 15% in train and test; judge with recall, precision, PR-AUC, not accuracy (Q4).
+- **Right metrics and stratified split:** keep 15% in train and test; judge with recall, precision, PR-AUC, not accuracy ({{Q4}}).
 - **Class weights:** tell the model that a missed leaver costs more (`class_weight="balanced"`). No data is changed.
-- **Change the threshold:** instead of flagging at 0.5, flag at a lower cut-off, or take the top N (Q10).
-- **Resample:** oversample leavers (copies or SMOTE) or undersample stayers, in the training set only (Q7). Undersampling throws data away.
+- **Change the threshold:** instead of flagging at 0.5, flag at a lower cut-off, or take the top N ({{Q10}}).
+- **Resample:** oversample leavers (copies or SMOTE) or undersample stayers, in the training set only ({{Q7}}). Undersampling throws data away.
 - **Collect more data** or a longer history, when feasible.
 **Worked example (concept questions):** With 1,000 employees and 150 leavers, `class_weight="balanced"` makes each leaver count about 3.3 times a stayer (1,000 / (2 x 150)) and each stayer about 0.59 times (1,000 / (2 x 850)), so errors on leavers hurt more during learning.
-**Alternative / pitfalls:** Resampling and weights shift predicted probabilities upward, so scores stop meaning real chances (Q31); fine for ranking.
+**Alternative / pitfalls:** Resampling and weights shift predicted probabilities upward, so scores stop meaning real chances ({{Q31}}); fine for ranking.
 **Likely follow-ups:** 1) *Why not undersample first?* Small HR data; you lose information. 2) *Does 15% really need SMOTE?* Often no.
 **Common mistakes:** Resampling before the split; reporting accuracy; assuming balance is always required.
 
@@ -224,7 +224,7 @@ Lift over random: 2.67
 ```
 **What it means:** 4 of every 10 conversations reach someone who really would have left, and the list catches 1 in 8 leavers. Tell the manager that 50 slots cannot cover 150 leavers, so the model prioritises rather than solves.
 **Alternative / pitfalls:** Pick the cut-off on validation data, not on the test set you report; and remember a stay-interview may itself change who leaves (so measure outcomes carefully).
-**Likely follow-ups:** 1) *What if HR gets 100 slots?* Recompute the same two numbers at 100. 2) *Would you use 0.5?* No, a probability cut-off may flag far more or far fewer than 50.
+**Likely follow-ups:** 1) *What if HR gets 100 slots?* Recompute the same two numbers at 100. 2) *Would you use 0.5?* No, a probability cut-off may flag far more or far fewer than 50. *Typical chain:* 3) *What if employees 50 and 51 have the same score?* Agree a tie rule before scoring (for example a documented secondary rule chosen with HR, without protected attributes), or tell HR the scores cannot separate them.
 **Common mistakes:** Using 0.5 by habit; calling 13% recall "bad" without noting the capacity limit.
 
 ### Q11 ⭐⭐⭐ 🟡 The model shows that employees with low satisfaction scores are more likely to leave. Can HR conclude that raising satisfaction will cut attrition? Explain.
@@ -256,7 +256,7 @@ Lift over random: 2.67
 - **Follow-up 7: "Which features mattered, and can you say they cause churn?"** Say associations only.
 **Worked example (concept questions):** If 26 of 100 customers churn, "nobody churns" gives 74% accuracy; 80% gets only 6 more right per 100. A model with 80% accuracy and 20% recall would be nearly useless for retention.
 **Alternative / pitfalls:** If you have not run these checks on your own project, say so honestly and run them before the interview.
-**Likely follow-ups:** 1) *Why not 99%?* Suspect leakage. 2) *How would you improve it?* Better features, threshold tuning, more data.
+**Likely follow-ups:** 1) *Why not 99%?* Suspect leakage. 2) *How would you improve it?* Better features, threshold tuning, more data. *Typical chain:* 3) *What is 80% worth here?* Compare it with always predicting "stays"; ask for recall and precision on churners. 4) *Walk me through one mistake you made.* Name a real one and the check that caught it.
 **Common mistakes:** Defending 80% as good; not knowing your own class balance; claiming business impact that was never measured.
 
 ### Q13 ⭐⭐ 🟢 Which features would you engineer for an attrition model beyond the raw columns in an HRIS export? Give four with a reason each.
@@ -270,9 +270,9 @@ Lift over random: 2.67
 - **Manager change count in the last 12 months:** instability around a person often matters more than a static label.
 - **Absence or leave trend (last 3 months versus the previous 3):** a change in pattern is more informative than the total.
 - Other ideas: tenure bands, commute distance, team size, overtime hours trend, rating change since last cycle.
-- Every feature must be computed only from information available at the snapshot date (Q6).
+- Every feature must be computed only from information available at the snapshot date ({{Q6}}).
 **Worked example (concept questions):** Two employees both earn 60,000. One is in a role where the median is 50,000 (ratio 1.2); the other where the median is 75,000 (ratio 0.8). The raw column shows no difference; the ratio shows one is likely feeling underpaid.
-**Alternative / pitfalls:** Fairness: features such as commute distance or age can act as proxies for protected groups (Q30).
+**Alternative / pitfalls:** Fairness: features such as commute distance or age can act as proxies for protected groups ({{Q30}}).
 **Likely follow-ups:** 1) *How do you know a feature helps?* Compare model scores with and without it on held-out data. 2) *Any caution?* Missing history for new joiners.
 **Common mistakes:** Features that look into the future; dozens of features on 300 rows; ignoring fairness.
 
@@ -282,10 +282,10 @@ Lift over random: 2.67
 **Say this in the interview:** "The method is the same: define who left and when, avoid leakage, handle imbalance, judge on recall and precision, and tie the score to an action. The differences are the action, the data volume and the ethics, since employees are people we employ and not only revenue."
 **Explain simply:**
 - **Same:** a yes/no target with a time window, imbalance, leakage risk, train-test split, the same metrics, and the need for a business action.
-- **Different, target:** customers can leave silently (no cancellation event, see Q17), whereas employees have a clear exit date and reason.
-- **Different, data size:** a company may have many thousands of customers but only a few hundred employees, which limits complex models (Q33).
+- **Different, target:** customers can leave silently (no cancellation event, see {{Q17}}), whereas employees have a clear exit date and reason.
+- **Different, data size:** a company may have many thousands of customers but only a few hundred employees, which limits complex models ({{Q33}}).
 - **Different, action and cost:** a churn offer has a measurable price and revenue; a stay-interview has a harder-to-measure payoff.
-- **Different, ethics:** employee scores touch careers, privacy and fairness more closely (Q29), and may need consent and legal review.
+- **Different, ethics:** employee scores touch careers, privacy and fairness more closely ({{Q29}}), and may need consent and legal review.
 **Worked example (concept questions):** A telecom with 100,000 customers and 25% churn trains happily on a random forest. A 300-person firm with 40 leavers a year cannot do that reliably and may need a simple model and cautious claims.
 **Alternative / pitfalls:** Customer data is often richer in behaviour (usage); HR data is mostly static records.
 **Likely follow-ups:** 1) *Which one is harder?* Attrition, because of small data and ethics. 2) *Same metrics?* Yes.
@@ -296,7 +296,7 @@ Lift over random: 2.67
 **What the interviewer is checking:** That you choose by data size and explainability, not by what sounds impressive.
 **Say this in the interview:** "I would start with logistic regression: HR datasets are small, the result is easy to explain, and it sets a baseline. If a random forest beats it clearly on held-out data, I would consider it and explain it with feature importance."
 **Explain simply:**
-- **Logistic regression** gives a weight per column and a probability. It is easy to explain to HR (Q8) and stable on small data.
+- **Logistic regression** gives a weight per column and a probability. It is easy to explain to HR ({{Q8}}) and stable on small data.
 - **Random forest** is many decision trees voting together. It can capture non-straight-line patterns and interactions, but is harder to explain.
 - Start simple: a baseline tells you whether the added complexity is worth it.
 - If both score similarly, choose the simple one.
@@ -316,7 +316,7 @@ Data: a pandas DataFrame `df` with numeric features and a 0/1 column `Attrition`
 - `stratify=y` keeps the 0/1 mix the same in both sets.
 - `random_state=42` makes the split repeatable.
 - The model **fits** (learns) on the training set only; the test set is kept for the final check.
-**Sample data:** My check used 1,000 synthetic rows (not real employees) with five numeric columns (Age, Tenure, Salary, OverTimeHours, SatisfactionScore) and about 15% leavers, made with `make_classification(n_samples=1000, n_features=5, n_informative=2, n_redundant=2, weights=[0.85], random_state=42)` from `sklearn.datasets`, with the five columns then named as above (the names are labels only; the values are random). With this call the output below reproduces on scikit-learn 1.9.1.
+**Sample data:** My check used 1,000 synthetic rows (not real employees) with five numeric columns (Age, Tenure, Salary, OverTimeHours, SatisfactionScore) and about 15% leavers, made with `make_classification(n_samples=1000, n_features=5, n_informative=2, n_redundant=2, weights=[0.85], random_state=42)` from `sklearn.datasets`, with the five columns then named as above (the names are labels only; the values are random). With this call the output below reproduces on scikit-learn 1.9.1 and 1.10.0.
 **Code (what you write in the interview):**
 ```python
 from sklearn.model_selection import train_test_split
@@ -338,12 +338,12 @@ print("Test accuracy:", round(model.score(X_test, y_test), 3))
 ```
 **Output:**
 ```
-Leaver share, train: 0.151
-Leaver share, test: 0.15
-Test accuracy: 0.975
+Leaver share, train: 0.152
+Leaver share, test: 0.155
+Test accuracy: 0.91
 ```
-**What it means:** Both sets have about 15% leavers, as in the full data. The 0.975 accuracy is on easy synthetic data; on a real attrition file, report recall and precision for leavers, not accuracy.
-**Alternative / pitfalls:** With text categories, encode them inside a pipeline (Q22). Add `class_weight="balanced"` if leavers are rare. Scale numeric columns if features have very different ranges.
+**What it means:** Both sets have about 15% leavers, as in the full data. The 0.91 accuracy sounds high, but predicting "everyone stays" would already score about 0.845 on this test set, so report recall and precision for leavers, not accuracy.
+**Alternative / pitfalls:** With text categories, encode them inside a pipeline ({{Q22}}). Add `class_weight="balanced"` if leavers are rare. Scale numeric columns if features have very different ranges.
 **Likely follow-ups:** 1) *Why stratify?* With few leavers, a random split can leave very few in the test set. 2) *Why `random_state`?* So results are repeatable.
 **Common mistakes:** Leaving the target in `X`; fitting on the full data; no `stratify`.
 
@@ -357,7 +357,7 @@ Data (days between orders for one customer): 12, 20, 15, 30, 18. Suggest an inac
 - From the gaps: average 19 days, longest 30 days. A silence well beyond the longest normal gap is unusual, so 60 days (2 x 30) is a reasonable start.
 - Five gaps from one customer is far too little. In practice, look at the gap distribution across all customers (for example the 90th or 95th percentile) and by product type, since groceries and furniture differ.
 - Check the window with business: a 60-day rule on a yearly-purchase product would label everyone churned.
-- Then build the label: as of a snapshot date, customer is "churned" if no order in the next 60 days (see Q25 for the timing issue).
+- Then build the label: as of a snapshot date, customer is "churned" if no order in the next 60 days (see {{Q25}} for the timing issue).
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -538,7 +538,7 @@ Precision: 0.12
 Columns after encoding: 10
 ```
 **What it means:** 10 columns = 3 departments + 4 roles + 3 numbers. The model catches half of the leavers in the test set but only 12% of its flags are right; with 10% leavers, class weights trade precision for recall. On this made-up data, that is expected and not a real finding.
-**Alternative / pitfalls:** `make_column_transformer` is a shorter spelling. Class weights distort predicted probabilities (see Q31), so do not read the scores as true chances.
+**Alternative / pitfalls:** `make_column_transformer` is a shorter spelling. Class weights distort predicted probabilities (see {{Q31}}), so do not read the scores as true chances.
 **Likely follow-ups:** 1) *Why not scale before the split?* The test set would influence the scaling numbers (leakage). 2) *Why a pipeline?* So cross-validation refits every step on each training fold.
 **Common mistakes:** Fitting the encoder on the full dataset; one-hot encoding an ID column; forgetting `max_iter` warnings.
 
@@ -561,7 +561,7 @@ Columns after encoding: 10
 Data (logit, 1,470 rows): OverTime[Yes] coef 1.10, p < 0.001; YearsSinceLastPromotion coef 0.05, p = 0.30; JobSatisfaction coef -0.30, p = 0.002.
 **Asked at:** commonly asked (no company-specific report found); reading regression output for attrition is common in prep-site banks (unverified).
 **What the interviewer is checking:** Whether you convert coefficients into odds ratios and separate "statistically clear" from "causal" and "big enough to matter".
-**Say this in the interview:** "Overtime has odds about 3 times higher of leaving, and that is clearly not noise. Job satisfaction is also clear: each extra point cuts the odds by about 26%. Promotion gap is not distinguishable from zero here. But all three are associations, not proof of cause."
+**Say this in the interview:** "Overtime roughly triples the odds of leaving, and that is clearly not noise. Job satisfaction is also clear: each extra point cuts the odds by about 26%. Promotion gap is not distinguishable from zero here. But all three are associations, not proof of cause."
 **Explain simply:**
 - A logit coefficient is a change in log-odds; exponentiate it to get an **odds ratio**: exp(1.10) = 3.00, exp(0.05) = 1.05, exp(-0.30) = 0.74.
 - **p-value**: how surprising this result would be if the true effect were zero. Small (below 0.05) means "unlikely to be noise".
@@ -569,7 +569,7 @@ Data (logit, 1,470 rows): OverTime[Yes] coef 1.10, p < 0.001; YearsSinceLastProm
 - Satisfaction: odds ratio 0.74 per point; approximate 95% interval 0.61 to 0.90 (reconstructed from the coefficient and p-value, so rounded).
 - Promotion gap: odds ratio 1.05 per year, interval about 0.96 to 1.16, which includes 1 (no effect). It does not prove "no effect", only that this data cannot tell.
 **What it means:** Act first on overtime (large and clear), take satisfaction seriously (clear but moderate, and a survey score may itself change after someone decides to leave), and do not build a policy on promotion gap from this model alone. Intervals are from the printed numbers only; the full table would give exact ones.
-**Alternative / pitfalls:** Association not causation (Q11); overtime may be a sign of workload in specific teams; with about 1,470 rows and few leavers, intervals are wide; check units (satisfaction is per point, promotion per year).
+**Alternative / pitfalls:** Association not causation ({{Q11}}); overtime may be a sign of workload in specific teams; with about 1,470 rows and few leavers, intervals are wide; check units (satisfaction is per point, promotion per year).
 **Likely follow-ups:** 1) *Is p = 0.30 proof it does nothing?* No, it is absence of evidence. 2) *Which is the biggest effect?* Overtime, but compare per sensible unit, not raw coefficients.
 **Common mistakes:** Reading a coefficient as a percentage point change; calling p = 0.002 "a very big effect"; ignoring the sign.
 
@@ -672,7 +672,7 @@ print(lift_table.round(2))
 - **Risk 1 (leakage):** "last contact date" or "joining kit sent" are known only later and may leak the result.
 - **Risk 2:** recruiters act on the score (extra calls), so future labels are changed by the model itself.
 - **Risk 3:** features like college or city can act as proxies for protected groups, so scoring should help the recruiter support candidates, not screen them out.
-**Worked example (concept question):** If 800 accepted offers contain 120 dropouts, the dropout rate is 15%. A model that always says "will join" is 85% accurate and finds none, so judge it by recall and precision on the dropout class, as in Q4.
+**Worked example (concept question):** If 800 accepted offers contain 120 dropouts, the dropout rate is 15%. A model that always says "will join" is 85% accurate and finds none, so judge it by recall and precision on the dropout class, as in {{Q4}}.
 **Alternative / pitfalls:** Small data (a few hundred offers a year) means a simple model and wide uncertainty; time-split the data.
 **Likely follow-ups:** 1) *What action follows a high score?* A stay-in-touch call or faster paperwork. 2) *Should the score affect offers?* No, that crosses a fairness line.
 **Common mistakes:** Including candidates who never accepted; using post-offer behaviour as a feature.
@@ -689,7 +689,7 @@ Data: Group A has 50 leavers, model catches 40. Group B has 50 leavers, model ca
 - Next check precision and false-alarm rates for each group too; equal recall alone is not the whole picture.
 **What it means:** Report to the manager: "The model works noticeably worse for group B; do not use it until we find out why." Steps: check data quality and sample size per group, look for proxy columns, test different cut-offs per group (a policy and legal choice, to be reviewed with legal, from memory unverified), retrain with better features, and keep a human review.
 **Alternative / pitfalls:** Small groups give noisy gaps, so always show intervals. Do not "fix" it by dropping the group from the report.
-**Likely follow-ups:** 1) *Is equal recall the right target?* It is one fairness measure; others (equal precision, equal flag rate) can conflict with it. 2) *Does removing gender fix it?* Not necessarily (Q30).
+**Likely follow-ups:** 1) *Is equal recall the right target?* It is one fairness measure; others (equal precision, equal flag rate) can conflict with it. 2) *Does removing gender fix it?* Not necessarily ({{Q30}}).
 **Common mistakes:** Quoting overall recall only (0.60 here hides the gap); acting on gaps from 5 leavers.
 
 ### Q29 ⭐ 🔴 Should HR use individual attrition risk scores to decide who gets promotions or training? Discuss fairness, consent and privacy, including proxy variables.
@@ -698,9 +698,9 @@ Data: Group A has 50 leavers, model catches 40. Group B has 50 leavers, model ca
 **Say this in the interview:** "I would not use individual risk scores to decide promotions or training. The score predicts who might leave, not who deserves a chance, and it can create a self-fulfilling prophecy: passed over for training, the person leaves. I would use team-level views and support actions, with consent and human review."
 **Explain simply:**
 - **Wrong target:** a risk score is not a performance or potential score. Using it for rewards punishes people for being at risk.
-- **Fairness:** historic leavers reflect past pay gaps and bias, so the model can repeat them; audit error rates by group (Q28).
-- **Proxy variables:** columns that stand in for protected traits, for example postcode for community, career-break for gender, part-time for caregiving. Removing the protected column does not remove the effect (Q30).
-- **Consent and privacy:** employees should know what data is used and why; collect the minimum, restrict access, and avoid sensitive data like health or union membership. Privacy law (India's DPDP Act, GDPR) sets rules on purpose and consent; from memory, unverified, so confirm with legal.
+- **Fairness:** historic leavers reflect past pay gaps and bias, so the model can repeat them; audit error rates by group ({{Q28}}).
+- **Proxy variables:** columns that stand in for protected traits, for example postcode for community, career-break for gender, part-time for caregiving. Removing the protected column does not remove the effect ({{Q30}}).
+- **Consent and privacy:** employees should know what data is used and why; collect the minimum, restrict access, and avoid sensitive data like health or union membership. Privacy law (India's DPDP Act, GDPR) sets rules on purpose and consent; from memory, unverified, so confirm with legal. Date check (search snippets, December 2026): India's DPDP Rules were notified in November 2025, with most duties due about May 2027.
 - **Safer use:** aggregate risk for teams, look for root causes (workload, pay, managers), and let people opt into support.
 **Alternative / pitfalls:** If scores are used at all, limit them to offering help (a stay conversation), explain them, give employees a way to challenge, and review outcomes regularly.
 **Likely follow-ups:** 1) *Is any use acceptable?* Yes, for planning support at team level. 2) *Who owns the decision?* A human manager and HR, never the score alone.

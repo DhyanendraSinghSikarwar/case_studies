@@ -11,10 +11,10 @@
 - It learns patterns in language, not a stored table of facts, so it does not "look up" your sales number.
 - Good at: summarising comments, drafting emails, explaining a formula, suggesting SQL or Python to start from, cleaning messy text.
 - Bad at: exact arithmetic on big tables, facts it was never given (your company's policies), knowing today's data, and saying "I don't know".
-- Its answer can change run to run (see Q20).
+- Its answer can change run to run (see {{Q20}}).
 **Alternative / pitfalls:** Treat output as a draft from a fast junior colleague: useful, but you check it.
 **Likely follow-ups:** 1) *Name an LLM tool.* ChatGPT, Claude, Copilot, Gemini (names only; features not verified here, check official documentation). 2) *Would you trust it with a pivot table?* No, compute it in Excel/SQL and use the LLM for wording.
-**Common mistakes:** Calling it a search engine; believing it "knows" your company data; pasting private data into a public tool (Q9).
+**Common mistakes:** Calling it a search engine; believing it "knows" your company data; pasting private data into a public tool ({{Q9}}).
 
 ### Q2 ⭐⭐ 🟢 What is RAG (retrieval-augmented generation), and why would a company use it instead of just asking an LLM?
 **Asked at:** commonly asked (no company-specific report found); a staple of RAG/GenAI prep lists (DataCamp, Analytics Vidhya style, snippet-level, unverified), mainly for engineer roles.
@@ -25,8 +25,8 @@
 - A plain LLM does not know your leave policy; RAG feeds it the policy text at question time.
 - When the policy changes, you update the document, not the model.
 - It can cite which document it used, so a person can check.
-**Alternative / pitfalls:** RAG reduces, but does not remove, wrong answers: bad retrieval or bad documents still give bad answers (Q12).
-**Likely follow-ups:** 1) *RAG or fine-tuning?* See Q5 and Q15. 2) *Does RAG stop hallucination?* No, it lowers it.
+**Alternative / pitfalls:** RAG reduces, but does not remove, wrong answers: bad retrieval or bad documents still give bad answers ({{Q12}}).
+**Likely follow-ups:** 1) *RAG or fine-tuning?* See {{Q5}} and {{Q15}}. 2) *Does RAG stop hallucination?* No, it lowers it.
 **Common mistakes:** Saying RAG "trains" the model on your data (it does not change the model).
 
 ### Q3 ⭐⭐ 🟢 What is a hallucination in an LLM, and give two practical ways to reduce or catch it when you use an LLM for analysis.
@@ -37,7 +37,7 @@
 - The model produces likely-sounding text; it has no built-in fact check, so it can invent a column name, a policy clause or a statistic.
 - Reduce: give the real text or table in the prompt (grounding), say "if the answer is not in the text, say so", ask for quotes or sources.
 - Catch: recompute totals in Excel/SQL, spot-check quotes against the original, check row counts, ask a second person to review.
-- Keep temperature low for analysis tasks (Q8).
+- Keep temperature low for analysis tasks ({{Q8}}).
 **Alternative / pitfalls:** Asking the model "are you sure?" is not verification; it may just agree or change its answer.
 **Likely follow-ups:** 1) *Example?* A summary mentioning a "Q3 attrition of 12%" that is nowhere in the data. 2) *Can it be eliminated?* No; design for checking.
 **Common mistakes:** Trusting fluent writing as evidence of accuracy.
@@ -50,7 +50,7 @@
 - Rule of thumb (rough, from memory, unverified and varies by model and language): 1 English word is about 1.3 tokens.
 - Window sizes differ by tool and version; check the official documentation for the tool you use.
 - Longer input also costs more and can make the model overlook details in the middle.
-- Fixes: split the report, summarise sections first, or use RAG to send only the relevant parts (Q2).
+- Fixes: split the report, summarise sections first, or use RAG to send only the relevant parts ({{Q2}}).
 **Sample data:** A 12,000-word report and a hypothetical 8,000-token window (exercise numbers).
 **Code (what you write in the interview):**
 ```python
@@ -64,7 +64,7 @@ print(tokens_estimate, tokens_estimate > context_window)
 15600.0 True
 ```
 **What it means:** The report is about twice the window, so it will not fit in one go; split it or retrieve only relevant sections.
-**Likely follow-ups:** 1) *Does the reply count?* Yes, usually input plus output share the window (from memory, unverified). 2) *Privacy?* A longer paste means more data exposed (Q9).
+**Likely follow-ups:** 1) *Does the reply count?* Yes, usually input plus output share the window (from memory, unverified). 2) *Privacy?* A longer paste means more data exposed ({{Q9}}).
 **Common mistakes:** Assuming the model read the whole file just because the upload succeeded.
 
 ### Q5 ⭐⭐ 🟡 An LLM-based assistant is going to answer HR policy questions from internal documents. Would you use RAG or fine-tuning, and why?
@@ -86,11 +86,11 @@ print(tokens_estimate, tokens_estimate > context_window)
 **Say this in the interview:** "An embedding turns a piece of text into a list of numbers so that texts with similar meaning get similar numbers. 'Delivery was late' and 'parcel arrived after the promised date' end up close together, even with no shared words, so we can group or find similar complaints."
 **Explain simply:**
 - Think of a map where every complaint is a dot; similar complaints sit near each other.
-- The computer measures closeness with a score such as cosine similarity (Q17): near 1 means very similar meaning, near 0 means unrelated.
+- The computer measures closeness with a score such as cosine similarity ({{Q17}}): near 1 means very similar meaning, near 0 means unrelated.
 - Uses: find similar complaints, group themes, power semantic search and RAG retrieval.
 - A separate embedding model creates these numbers; it is not the chat model.
 **Alternative / pitfalls:** Closeness is not truth; two texts can be similar yet say opposite things ("leave allowed" vs "leave not allowed").
-**Likely follow-ups:** 1) *How many numbers?* Hundreds or more per text; depends on the model. 2) *Where stored?* See Q7.
+**Likely follow-ups:** 1) *How many numbers?* Hundreds or more per text; depends on the model. 2) *Where stored?* See {{Q7}}.
 **Common mistakes:** Calling embeddings "word counts" or "keywords".
 
 ### Q7 ⭐ 🟢 What is a vector database, and is it always needed for a RAG system?
@@ -99,7 +99,7 @@ print(tokens_estimate, tokens_estimate > context_window)
 **Say this in the interview:** "A vector database stores embeddings and quickly finds the ones closest to a query. It is not always needed: for a few hundred chunks you can keep embeddings in a file or table and compare them directly; it becomes useful with many documents or frequent lookups."
 **Explain simply:**
 - It answers "which stored chunks are nearest to this question?" fast, even for millions of items.
-- For 200 HR documents (maybe a few thousand chunks, meaning small pieces of text, Q11) a simple in-memory search is usually enough.
+- For 200 HR documents (maybe a few thousand chunks, meaning small pieces of text, {{Q11}}) a simple in-memory search is usually enough.
 - Some regular databases and search tools also offer vector search (from memory, unverified; check the product's documentation).
 - Extras it may give: filtering by metadata (department, date), access control, updates.
 **Alternative / pitfalls:** Do not pick a tool before you know the data size and who needs access.
@@ -113,7 +113,7 @@ print(tokens_estimate, tokens_estimate > context_window)
 **Explain simply:**
 - Prompt: the question plus any data or examples you give.
 - System prompt: hidden or fixed rules set by whoever builds the tool (tone, what to refuse, format).
-- Temperature: scales how much the model sticks to the most likely next word. For analysis, use low.
+- Temperature: scales how much the model sticks to the most likely next word. For analysis, use low. Many newer reasoning models fix or reject this setting (search snippets, December 2026), so check the model's documentation.
 - Exact names and ranges of settings differ by tool (check official documentation).
 **Sample data:** Toy next-word scores for "Our attrition rate is ..." (invented for illustration).
 **Code (what you write in the interview):**
@@ -157,12 +157,12 @@ for temperature in [0.2, 1.0, 2.0]:
 **What the interviewer is checking:** That you can describe the pipeline in order.
 **Say this in the interview:** "Offline, we prepare documents: clean them, split into chunks, turn each into an embedding and store them. Online, when a user asks, we embed the question, retrieve the closest chunks, and give those with the question to the LLM to write the answer. The retrieval step finds the few relevant passages."
 **Explain simply:**
-- **Offline (before any question):** collect documents, clean, chunk (Q11), embed (Q6), store.
+- **Offline (before any question):** collect documents, clean, chunk ({{Q11}}), embed ({{Q6}}), store.
 - **Online (each question):** embed the question, retrieve top matches, build a prompt with those chunks, the LLM answers and cites.
 - Retrieval is the "search" half; its quality sets the ceiling for answer quality.
 - Re-run the offline stage when documents change.
 **Alternative / pitfalls:** Some systems add re-ranking (a second check of the top results); optional.
-**Likely follow-ups:** 1) *How many chunks to retrieve?* A small number (for example 3 to 5); tune by testing. 2) *Where can it fail?* Q12.
+**Likely follow-ups:** 1) *How many chunks to retrieve?* A small number (for example 3 to 5); tune by testing. 2) *Where can it fail?* {{Q12}}.
 **Common mistakes:** Mixing offline and online steps, or forgetting to refresh the index after policy edits.
 
 ### Q11 ⭐ 🟡 What is chunking in a RAG pipeline? What can go wrong if chunks are too large or too small?
@@ -173,7 +173,7 @@ for temperature in [0.2, 1.0, 2.0]:
 - Too large: vague match, irrelevant text in the prompt, higher cost.
 - Too small: loses context (a number separated from what it refers to).
 - Good practice: split at headings or paragraphs, add small overlaps, attach metadata (document name, section).
-- Test different sizes on real questions (Q13).
+- Test different sizes on real questions ({{Q13}}).
 **Sample data:** One policy text split blindly every 60 characters.
 **Code (what you write in the interview):**
 ```python
@@ -250,7 +250,7 @@ hit rate @3: 0.8
 **Say this in the interview:** "I would remove names and identifying details, split the comments into batches, ask the LLM to propose themes and tag each comment, then count the tags myself. I would read a random sample to confirm the tags and themes match what people actually wrote."
 **Explain simply:**
 - Step 1: anonymise (names, IDs, small-team details); use only an approved tool, never a public chatbot with raw comments.
-- Step 2: batch comments (they will not fit in one window, Q4); ask for a fixed theme list and one tag per comment.
+- Step 2: batch comments (they will not fit in one window, {{Q4}}); ask for a fixed theme list and one tag per comment.
 - Step 3: count comments per theme with pandas; the numbers come from your count, not the LLM's words.
 - Step 4 (faithfulness): read a random sample of about 100 comments with their tags; ask for a representative quote per theme and check the quote exists; look for themes the summary missed.
 - Example prompt (text only, not run here): "Tag each comment with one of these themes: pay, manager, workload, growth, other. Return comment_id and theme only."
@@ -292,7 +292,7 @@ print(comments[comments.str.contains("manager", case=False)].tolist())
 ['My manager never listens']
 ```
 **What it means:** Keyword search missed "Boss ignores my feedback", which means nearly the same; a semantic search would likely return both (not run here, as it needs an embedding model).
-**Likely follow-ups:** 1) *When keyword is better?* Exact IDs, codes, names. 2) *How is closeness measured?* Cosine similarity (Q17).
+**Likely follow-ups:** 1) *When keyword is better?* Exact IDs, codes, names. 2) *How is closeness measured?* Cosine similarity ({{Q17}}).
 **Common mistakes:** Assuming semantic search is always better.
 
 ### Q17 ⭐ 🟡 A cosine similarity between a query embedding and three document chunks is 0.82, 0.45 and 0.79. Which would a top-2 retrieval return, and does a high score guarantee the chunk answers the question?
@@ -315,7 +315,7 @@ print(top2)
 ```
 ['chunk A', 'chunk C']
 ```
-**What it means:** A and C are returned; B is dropped. Whether A actually answers the question needs human or test-set checking (Q13).
+**What it means:** A and C are returned; B is dropped. Whether A actually answers the question needs human or test-set checking ({{Q13}}).
 **Likely follow-ups:** 1) *What if all scores are low?* Say "I don't know" rather than guess. 2) *Fix near-misses?* Re-ranking, better chunking.
 **Common mistakes:** Treating similarity as probability of being right.
 
@@ -383,9 +383,9 @@ print(pd.read_sql("SELECT SUM(amount) AS total FROM sales", conn))
 **What the interviewer is checking:** Understanding that sampling is random, and practical steps for consistency.
 **Say this in the interview:** "The model picks words with some randomness, and the context or model version can also differ. For repeatability I use low temperature, a fixed and precise prompt, structured output, and save results instead of regenerating; even then, exact sameness is not guaranteed."
 **Explain simply:**
-- Sampling: the model draws from likely next words (Q8), so repeated runs differ. A seed is a starting number that makes a random draw repeatable.
+- Sampling: the model draws from likely next words ({{Q8}}), so repeated runs differ. A seed is a starting number that makes a random draw repeatable.
 - Other causes: a vague prompt, different retrieved chunks, the vendor updating the model.
-- Help: temperature at or near 0 where the tool allows it, a seed setting if offered (not all tools do; check documentation), a fixed output format (for example fixed theme list), a pinned model version, and storing the first approved answer.
+- Help: temperature at or near 0 where the tool allows it (some newer reasoning models do not accept the setting), a seed setting if offered (not all tools do; check documentation), a fixed output format (for example fixed theme list), a pinned model version, and storing the first approved answer.
 - For numbers: compute them in code and let the LLM only explain.
 **Sample data:** Toy word probabilities (invented), sampled with different seeds.
 **Code (what you write in the interview):**
@@ -420,13 +420,13 @@ greedy: high
 **Say this in the interview:** "I would start with an approved, managed tool, keep it to a simple RAG over cleaned, current documents, restrict access, show sources, and measure it on a test set of real HR questions before rollout, with a human escalation path."
 **Explain simply:**
 - **Scope and documents:** list the 200 files, drop outdated or duplicate versions, name an owner per document, and decide what is out of scope (individual cases, grievances, legal advice).
-- **Architecture:** clean text, chunk by section (Q11), embed, store (a simple store is enough at this size, Q7), retrieve top chunks, LLM answers only from them and cites the source, says "not found" otherwise. Prefer a managed or company-approved service the team can maintain (specific products not verified here; ask IT).
+- **Architecture:** clean text, chunk by section ({{Q11}}), embed, store (a simple store is enough at this size, {{Q7}}), retrieve top chunks, LLM answers only from them and cites the source, says "not found" otherwise. Prefer a managed or company-approved service the team can maintain (specific products not verified here; ask IT).
 - **Privacy:** index policies only, not personal records; no employee data in prompts; check where the vendor processes and stores data and whether it is used for training (from memory, unverified; confirm with IT and legal, including DPDP/GDPR duties); access control by role; logs reviewed.
-- **Security:** restrict who can edit indexed documents (Q18).
-- **Success measures:** test set of 50 to 100 real questions with HR-approved answers; hit rate (Q13); share of answers rated correct and cited by HR reviewers; "not found" handled properly; user feedback; time saved on HR queries.
+- **Security:** restrict who can edit indexed documents ({{Q18}}).
+- **Success measures:** test set of 50 to 100 real questions with HR-approved answers; hit rate ({{Q13}}); share of answers rated correct and cited by HR reviewers; "not found" handled properly; user feedback; time saved on HR queries.
 - **Rollout:** pilot with a small group, add a disclaimer and "contact HR" link, review failures weekly.
 **Alternative / pitfalls:** Over-building (custom vector stack, fine-tuning) for a team with no engineer; no owner to keep documents current.
-**Likely follow-ups:** 1) *What if it answers wrongly in production?* Log, review, fix the stage (Q12), update the test set. 2) *Pass mark?* Agree with HR leadership; no universal figure.
+**Likely follow-ups:** 1) *What if it answers wrongly in production?* Log, review, fix the stage ({{Q12}}), update the test set. 2) *Pass mark?* Agree with HR leadership; no universal figure.
 **Common mistakes:** Loading everything including personal files; no test set; launching without an owner.
 
 ### Q22 ⭐ 🔴 A manager says, 'The LLM read our data, so its answer is a fact.' How do you explain the limits, and what would you say in a project note about how AI output was verified?
@@ -434,11 +434,11 @@ greedy: high
 **What the interviewer is checking:** Professional skepticism and documented verification.
 **Say this in the interview:** "The model produces likely text from what it was given; it can misread, miscalculate or invent. So I treat its answer as a draft and verify against the data. In the project note I will state which parts were AI-assisted and how each number was independently checked."
 **Explain simply:**
-- Limits: it may skip rows (window limits, Q4), do arithmetic wrongly, mix up columns, hallucinate (Q3), and give different answers each run (Q20).
+- Limits: it may skip rows (window limits, {{Q4}}), do arithmetic wrongly, mix up columns, hallucinate ({{Q3}}), and give different answers each run ({{Q20}}).
 - Reading is not understanding: it has no guarantee it used all the data or used it correctly.
 - Better workflow: compute numbers in SQL/Excel/pandas; use the LLM for wording and ideas; compare.
 - Project note wording (example): "AI assistance: [tool name] was used to draft the summary of survey comments. No personal data was shared. All counts and percentages were recomputed in pandas from the source file (total rows reconciled: X). A random sample of 100 comments was reviewed by [name] against the AI tags; disagreements: N. Final figures are from the recomputation, not the AI output. Reviewed by [name] on [date]."
-**Alternative / pitfalls:** Do not just say "AI is unreliable"; show the manager a concrete check, like the join-duplicate example in Q19, where a query ran fine and still overstated a region by 100.
+**Alternative / pitfalls:** Do not just say "AI is unreliable"; show the manager a concrete check, like the join-duplicate example in {{Q19}}, where a query ran fine and still overstated a region by 100.
 **Likely follow-ups:** 1) *Would you use it at all?* Yes, with verification. 2) *Who is accountable?* The analyst and reviewer who sign off, not the tool.
 **Common mistakes:** Pasting AI output into a report unchecked; not recording what was verified.
 
