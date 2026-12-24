@@ -1,7 +1,7 @@
 # Book 4 — Part 9: Feature stores and streaming: Kafka, Spark
 
 **Topic:** Feature stores and streaming for ML: feature store concepts (entities, feature views, online versus offline store, registry, lineage, ownership and reuse), point-in-time correct joins, training-serving skew prevention, materialisation, backfill, TTL and freshness, batch versus stream versus on-demand feature computation, Feast with Tecton, Hopsworks, SageMaker, Vertex AI and Databricks feature stores at concept level, Kafka (topics, partitions, offsets, consumer groups, ordering, delivery semantics, idempotent producers and transactions, retention and compaction, lag, schema registry and Avro, dead-letter queues, backpressure), stream processing (tumbling, sliding and session windows, event time versus processing time, watermarks, late data, state, checkpoints, Flink, Spark Structured Streaming and Kafka Streams at concept level), Spark for ML feature pipelines (partitions, shuffles, skew, broadcast joins, caching, lazy evaluation, narrow versus wide dependencies, UDF versus built-in versus pandas UDF, small files, Parquet and Delta layout), lambda and Kappa architecture, change data capture, data contracts, real-time feature serving latency, testing feature pipelines, and end-to-end design questions (card and UPI fraud features, recommender features)
-**Target:** 35  |  **Actual:** 35 (⭐⭐⭐ 14, ⭐⭐ 14, ⭐ 7)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 35  |  **Actual:** 36 (⭐⭐⭐ 14, ⭐⭐ 17, ⭐ 5)  |  **Date:** 2026-10-26, refreshed 2026-12-24  |  **Status:** answered; 2026 refresh done
 
 Scope note: Part 1 owns Git, pre-commit and pytest for ML code; Part 2 owns Docker; Part 3 owns Kubernetes and Helm; Part 4 owns DVC, MLflow and registry basics; Part 5 owns pipelines, scheduling and orchestration (Airflow, Prefect, Kubeflow); Part 6 owns serving mechanics, latency and error metrics, shadow, canary and rollout; Part 7 owns CI workflows and promotion gates; Part 8 owns monitoring, drift detection and alerting (this part covers skew prevention and freshness design, not drift statistics); Parts 10 and 11 own AWS, Azure and GCP services in depth; Part 12 owns cost and system design in depth; Book 1 owns ML theory; Book 2 owns LLM serving and RAG; Book 3 owns SQL window functions and pandas; Book 6 owns product and business. This part owns feature stores, Kafka and stream processing semantics, and Spark as used for ML feature pipelines.
 
@@ -331,7 +331,8 @@ on-demand examples: 42.5 1 0
 - **Broker**: a server storing partitions. **Topic**: a named stream. **Partition**: one ordered log, the unit of parallelism and of ordering. **Offset**: the position of a record inside one partition (not global).
 - **Replication**: each partition has a leader and follower copies on other brokers; if the leader dies a follower takes over. Producers choose how many acknowledgements to wait for (`acks`).
 - **Producer** picks the partition (hash of the key, or round robin without a key); the same key always lands on the same partition, so order per key holds. **Consumer group**: consumers sharing the work; each partition goes to one consumer in the group. Groups are independent.
-- **Log, not a queue**: reading does not delete. Retention (time or size) deletes old segments, nothing else does. Offsets keep their numbers. A new group can start at the beginning, an old group can rewind. A queue deletes on ack.
+- **Metadata**: since Kafka 4.0 the cluster runs in KRaft mode only (a Raft quorum of controllers); ZooKeeper is gone. Saying "Kafka needs ZooKeeper" now dates you.
+- **Log, not a queue**: reading does not delete. Retention (time or size) deletes old segments, nothing else does. Offsets keep their numbers. A new group can start at the beginning, an old group can rewind. A queue deletes on ack. Kafka 4.2 also has share groups for queue-style consumption, on the same retained log (Q36).
 - **What is stored where**: record data in the partition's log files on the brokers; committed consumer offsets in the internal topic `__consumer_offsets`.
 - Failure modes: commit before processing loses records on a crash, commit after processing duplicates them; a group asking for an offset that retention already deleted gets an out-of-range error and falls back to its reset policy; no global order across partitions.
 - Not executed: no broker was available, so no real Kafka broker or client ran. The code below is a **pure-Python emulation** of the log idea (crc32 for the partitioner; real Kafka's default uses murmur2). Details follow the Kafka docs; check current docs.
@@ -418,7 +419,7 @@ new group asking offset 0 -> OffsetOutOfRange - offset 0, valid 2..5
 ```
 
 **Follow-ups:**
-- *Why partitions?* Parallelism and ordering per key; the partition count caps parallel consumers in one group (Q10 in this part covers groups).
+- *Why partitions?* Parallelism and ordering per key; the partition count caps parallel consumers in one group (Q10 covers groups; share groups in Q36 are not capped this way).
 - *What if I need global order?* One partition (no parallelism) or order downstream by event time or a sequence number.
 - *Does retention depend on consumers?* No. Slow consumers do not stop deletion; they just lose data they have not read.
 
@@ -523,8 +524,9 @@ after collect(), rows the filter has seen: 1000
 - **As-of rule**: for label time `t` and entity `e`, take the row with the greatest `event_ts <= t`. With a TTL, ignore it if `t - event_ts > ttl`. No match means null (or a dropped row, see below).
 - **Event time vs created time**: event time is when the fact became true; created (ingestion) time is when the pipeline wrote it. A row can have an old event time and a late created time. Training must reflect what was known at label time, so late rows are a subtle leak source. Feast has an optional created-timestamp column to break ties between same-event-time rows; check your version's docs.
 - Tools: `pandas.merge_asof`, DuckDB `ASOF LEFT JOIN`, Polars `join_asof`, Feast `get_historical_features`. They all implement the same idea; data must be sorted by time for pandas and Polars.
-- Failure modes: unsorted inputs, joining on the key without `by=`, using `>=` the wrong way round, timestamp timezone mismatch, and in Feast, rows with no valid value in the output.
-- Observed in Feast 0.67.0: asked for 4 rows, got 3 back. The row for user 2 at Jan 1 (their first feature is Jan 2) was dropped, not filled with null. The as-of methods in pandas, DuckDB and Polars kept it as null. Check your version and left-merge the result onto your label table to spot dropped rows.
+- Failure modes: unsorted inputs, joining on the key without `by=`, using `>=` the wrong way round, timestamp timezone mismatch, and, in some Feast versions, rows with no valid value dropped from the output.
+- This differs by Feast version. My 0.67.0 run dropped the row for user 2 at Jan 1 (their first feature is Jan 2): 4 rows asked, 3 back. Rerun on 0.69.0, the row came back with a null, as in pandas, DuckDB and Polars. Test your version and compare row counts with your label table.
+- **Spark SQL** has had native `ASOF JOIN` since 4.3 (October 2026), with a `MATCH_CONDITION` clause. In my 4.3.0 run it was off until `spark.sql.join.asofJoin.enabled=true`. Use `LEFT ASOF JOIN`: plain `ASOF JOIN` drops labels with no earlier feature row. Check the current docs before relying on a flag-gated feature.
 
 **Example:** User 1 features: Jan 1 = 3, Jan 3 = 5, Jan 6 = 9. Label at Jan 2 should see 3 (the Jan 3 and Jan 6 values are the future). Label at Jan 4 sees 5. The naive join gives 9 for both, so all 4 labels in my data are wrong or leaked. User 2 label at Jan 1 has no earlier feature: null.
 
@@ -632,7 +634,7 @@ out = fs.get_historical_features(entity_df=ent, features=["user_stats:txn_count_
 print(out.sort_values(["event_timestamp", "user_id"]).to_string(index=False))
 ```
 
-**Output (my run):** pandas 3.1.0, polars 2.1.0, duckdb 2.0.0; then Feast 0.67.0:
+**Output (my run):** pandas 3.1.0, polars 2.1.0, duckdb 2.0.0; then Feast 0.69.0:
 ```text
  user_id   label_ts  label  naive latest-value  pandas merge_asof  duckdb ASOF  polars join_asof
        1 2026-01-02      0                 9.0                3.0          3.0               3.0
@@ -643,13 +645,48 @@ three as-of methods agree: True
 rows where naive differs from as-of (leaked or wrong): 4 of 4
 --- Feast get_historical_features, same data ---
  user_id           event_timestamp  txn_count_7d
+       2 2026-01-01 00:00:00+00:00          <NA>
        1 2026-01-02 00:00:00+00:00             3
        2 2026-01-03 00:00:00+00:00             1
        1 2026-01-04 00:00:00+00:00             5
 ```
 
+**Spark 4.3 `ASOF JOIN`** (same data, separate script, Spark venv):
+```python
+import os, sys
+os.environ["PYSPARK_PYTHON"] = sys.executable
+import pyspark
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.master("local[2]").config("spark.ui.enabled", "false").getOrCreate()
+spark.sparkContext.setLogLevel("OFF")
+spark.conf.set("spark.sql.join.asofJoin.enabled", "true")
+spark.sql("""CREATE TEMP VIEW feat AS SELECT * FROM VALUES
+  (1, DATE'2026-01-01', 3), (1, DATE'2026-01-03', 5), (1, DATE'2026-01-06', 9),
+  (2, DATE'2026-01-02', 1), (2, DATE'2026-01-05', 4) t(user_id, ts, txn_count_7d)""")
+spark.sql("""CREATE TEMP VIEW lab AS SELECT * FROM VALUES
+  (1, DATE'2026-01-02'), (1, DATE'2026-01-04'), (2, DATE'2026-01-03'), (2, DATE'2026-01-01')
+  t(user_id, label_ts)""")
+print("pyspark", pyspark.__version__)
+spark.sql("""SELECT l.user_id, l.label_ts, f.txn_count_7d
+  FROM lab l LEFT ASOF JOIN feat f MATCH_CONDITION (l.label_ts >= f.ts) ON l.user_id = f.user_id
+  ORDER BY l.user_id, l.label_ts""").show()
+spark.stop()
+```
+```text
+pyspark 4.3.0
++-------+----------+------------+
+|user_id|  label_ts|txn_count_7d|
++-------+----------+------------+
+|      1|2026-01-02|           3|
+|      1|2026-01-04|           5|
+|      2|2026-01-01|        NULL|
+|      2|2026-01-03|           1|
++-------+----------+------------+
+```
+
 **Follow-ups:**
-- *Is it a left join?* In SQL terms yes: every label stays, with a null if nothing earlier exists (Feast 0.67.0 dropped it in my run).
+- *Is it a left join?* In SQL terms yes: every label stays, with a null if nothing earlier exists (Feast 0.67.0 dropped the row in my run; 0.69.0 keeps it).
 - *How do you test for leakage?* Assert `feature_ts <= label_ts` on every joined row, and compare the offline score with a time-split holdout.
 - *Why not `>` instead of `>=`?* Depends on whether a value stamped exactly at label time was available then; pick a rule, document it, and use it in serving too.
 
@@ -875,11 +912,11 @@ print("   explicit overlapping window 01-01..06 ->", online(1, 2, 3))
 - **Online staleness**: in principle a value older than the TTL is expired. Stores differ (Redis key expiry, DynamoDB TTL, store-side checks); check current docs for your version and store.
 - **When nothing is fresh enough**: options are null, a default, an error, or fall back to a model that does not need the feature. Choose per feature and make the model trained on the same rule (missingness should appear in training too).
 - **Freshness SLO**: write down for each feature "99% of served values are no older than X". Measure age = request time minus the value's event time, from logged serving values or by checking the source. Alert on breach.
-- Observed in Feast 0.67.0 (local file offline, SQLite online), TTL 2 days:
-  - Offline: a value exactly 2 days old was used (boundary inclusive); one 2 days and 1 minute old made the row **disappear** from the output (3 rows back for 4 requested). An entity that has no row at all came back with a null. So "outside TTL" is dropped, "unknown entity" is null here. Do not assume either; test your version.
+- Observed with a local file offline store and SQLite online store, TTL 2 days (Feast 0.69.0, rechecked):
+  - Offline: a value exactly 2 days old was used (boundary inclusive). One 2 days and 1 minute old came back as null, and so did an entity with no row at all. My earlier 0.67.0 run **dropped** the too-old row instead (3 rows back for 4 requested). Do not assume either; test your version.
   - Online: a 3-day-old value was **still returned** with a 2-day TTL, so I would not rely on this version and store to expire stale values at read time. I checked this on SQLite only.
 
-**Example:** Label time Jan 10, TTL 2 days. User 1 value from Jan 9: used. User 2 from Jan 8 00:00 (exactly 2 days): used. User 3 from 1 minute earlier: row dropped. User 4 (never seen): null. For the SLO, a daily feature with SLO 26 hours passes at 1 and 24 hours of age and fails at 72.
+**Example:** Label time Jan 10, TTL 2 days. User 1 value from Jan 9: used. User 2 from Jan 8 00:00 (exactly 2 days): used. User 3 from 1 minute earlier: null (0.67.0 dropped the row). User 4 (never seen): null. For the SLO, a daily feature with SLO 26 hours passes at 1 and 24 hours of age and fails at 72.
 
 **Code:**
 ```python
@@ -923,7 +960,7 @@ def write_rows(repo, df):
     df.to_parquet(pathlib.Path(repo) / "user_stats.parquet")
 
 # ----- next file -----
-# Q9: TTL offline and online in Feast 0.67 (local provider, file offline store, SQLite online store). ttl = 2 days.
+# Q9: TTL offline and online in Feast (local provider, file offline store, SQLite online store). ttl = 2 days.
 import sys, warnings, io, contextlib; warnings.filterwarnings("ignore")
 sys.path.insert(0, __import__("pathlib").Path(__file__).parent.as_posix())
 from datetime import datetime, timedelta, timezone
@@ -968,14 +1005,15 @@ rep = pd.DataFrame({"user_id": newest.index, "age_hours": (age.dt.total_seconds(
 print("\nFRESHNESS CHECK (SLO 26 h)"); print(rep.to_string(index=False))
 ```
 
-**Output (my run):** Feast 0.67.0 local. The online ages are relative to the sandbox clock, so rerunning gives the same shape but different decimals:
+**Output (my run):** Feast 0.69.0 local. The online ages are relative to the sandbox clock, so rerunning gives the same shape but different decimals:
 ```text
-OFFLINE: asked for 4 users, got 3 rows back
+OFFLINE: asked for 4 users, got 4 rows back
  user_id           event_timestamp  txn_count_7d
-       1 2026-01-10 00:00:00+00:00          10.0
-       2 2026-01-10 00:00:00+00:00          20.0
-       4 2026-01-10 00:00:00+00:00           NaN
-users with no row in the output: [3]
+       1 2026-01-10 00:00:00+00:00            10
+       2 2026-01-10 00:00:00+00:00            20
+       3 2026-01-10 00:00:00+00:00          <NA>
+       4 2026-01-10 00:00:00+00:00          <NA>
+users with no row in the output: []
 ONLINE (ttl 2 days; value ages 1 hour, 1 day, 3 days, no row)
  user_id  txn_count_7d
        1          10.0
@@ -1009,7 +1047,7 @@ FRESHNESS CHECK (SLO 26 h)
 - Assignment: the group coordinator (a broker) picks a group leader consumer. The leader runs the assignor and the result is sent back to every member. Range gives each consumer a contiguous slice per topic. Round-robin deals partitions out one by one. Sticky assignors try to keep what a consumer already owns.
 - Cap: 6 partitions and 8 consumers means 2 consumers sit idle. More consumers than partitions only buys you failover spares. To scale past the cap you add partitions (which has an ordering cost, see Q11).
 - Rebalance triggers: a consumer joins, leaves or crashes (session timeout or missed heartbeats), a consumer is too slow between polls (max poll interval), or partitions or subscriptions change.
-- Eager rebalance: every member gives up all its partitions, then the group is reassigned. A stop-the-world pause for the whole group. Cooperative (incremental) rebalance: only partitions that must move are revoked, the rest keep processing. Newer Kafka versions also have a broker-driven protocol; check current docs for what your version and client default to.
+- Eager rebalance: every member gives up all its partitions, then the group is reassigned. A stop-the-world pause for the whole group. Cooperative (incremental) rebalance: only partitions that must move are revoked, the rest keep processing. Kafka 4.0 made a new broker-driven protocol (KIP-848) generally available: the coordinator computes assignments and members move incrementally, without a group-wide stop. The server supports it by default, but a consumer has to opt in with `group.protocol=consumer`; check your client version.
 - Lag per partition = log end offset - committed offset. Read it per partition, not only the total. Small and flat is fine. Growing for a long time means you are too slow. One partition far ahead of the others means a hot key or a stuck consumer.
 - Failure mode: slow processing inside poll() triggers a rebalance, which makes things slower, which triggers another. A rebalance storm. Also a stuck partition shows up as lag on one partition while the total looks "ok".
 
@@ -1272,7 +1310,7 @@ import os, sys, time, json, shutil, tempfile
 from datetime import datetime, timedelta, timezone
 from pyspark.sql import SparkSession, functions as F
 
-W = tempfile.mkdtemp(prefix="q13_", dir="/tmp/claude-0/b9_q10_18")
+W = tempfile.mkdtemp(prefix="q13_")
 src = os.path.join(W, "src"); os.makedirs(src)
 spark = (SparkSession.builder.master("local[2]").appName("q13")
          .config("spark.ui.enabled", "false").config("spark.ui.showConsoleProgress", "false").config("spark.sql.shuffle.partitions", "2")
@@ -1394,7 +1432,7 @@ trailing 1h at each event: [('10:00:10', 1), ('10:00:30', 2), ('10:00:40', 3), (
 ```python
 import os, tempfile, shutil, time
 from pyspark.sql import SparkSession, functions as F
-W = tempfile.mkdtemp(prefix="q14_", dir="/tmp/claude-0/b9_q10_18")
+W = tempfile.mkdtemp(prefix="q14_")
 spark = (SparkSession.builder.master("local[2]").appName("q14")
          .config("spark.ui.enabled", "false").config("spark.ui.showConsoleProgress", "false")
          .config("spark.sql.shuffle.partitions", "4").config("spark.sql.adaptive.enabled", "false")
@@ -1468,28 +1506,42 @@ defaults: {'spark.sql.adaptive.skewJoin.enabled': 'true', 'spark.sql.adaptive.sk
 - Discoverability: search by tag, owner or entity before building. Feast stores tags as free-form key/values, so the PII flag and SLO are only as good as your convention. Feast does not enforce them; add a CI check.
 - Duplicates: two near-identical features (`txn_count_1h` with different windows or null rules) are a skew risk. A review step on registry changes catches them.
 - Lineage: Feast records source and entity per view, not full column-level lineage. Bigger lineage needs a catalogue tool. I did not run any.
-- Deprecate and version: never change the meaning of a feature in place, because a trained model expects the old meaning. Add a new view (`card_velocity_v2`), mark the old one `deprecated` with `replaced_by`, keep serving both until every model has moved, then delete. Feast 0.67's `FeatureView` signature has a `version` argument; I did not exercise it, so check current docs. I used a name suffix, which works in any version.
+- Deprecate and version: never change the meaning of a feature in place, because a trained model expects the old meaning. Add a new view (`card_velocity_v2`), mark the old one `deprecated` with `replaced_by`, keep serving both until every model has moved, then delete. Feast also added feature view versioning in 2026, marked alpha when I searched; I did not exercise it, so check current docs. I used a name suffix, which works in any version.
 - Failure modes: a name collision when both versions are requested together (Feast raised `FeatureNameCollisionError` when I asked for the same short name from two views; `full_feature_names=True` fixes it). Also an `apply` that silently changes a live view.
 
 **Example:** `card_velocity_v1` (window includes the current event) is used by a live model. A fix excludes the current event. Create `card_velocity_v2`, backfill it, train the new model on it, tag v1 `deprecated`, `replaced_by: card_velocity_v2`. Both are queryable meanwhile.
 
 **Code:**
 ```python
-# Feast 0.67.0 (own venv, own repo under /tmp/claude-0/b9_q10_18). Registry is a local file.
+# Q15: self-contained Feast repo in a temp directory. Run in a venv with Feast.
 import sys, os, shutil, tempfile
 from datetime import datetime, timedelta, timezone
 import pandas as pd
-W = tempfile.mkdtemp(prefix="q15_", dir="/tmp/claude-0/b9_q10_18"); os.makedirs(W + "/data")
-shutil.copy("/tmp/claude-0/b9_q10_18/feast_repo/feature_store.yaml", W); shutil.copy("/tmp/claude-0/b9_q10_18/feast_repo/defs.py", W)
-os.chdir(W); sys.path.insert(0, W)
+W = tempfile.mkdtemp(prefix="q15_"); os.makedirs(W + "/data"); os.chdir(W)
+open("feature_store.yaml", "w").write("""\
+project: q15demo
+provider: local
+registry: registry.db
+online_store: {type: sqlite, path: online.db}
+offline_store: {type: file}
+entity_key_serialization_version: 3
+""")
 t0 = datetime(2026, 3, 1, tzinfo=timezone.utc)
 pd.DataFrame({"card_id": [1, 2], "event_ts": [t0, t0], "txn_count_1h": [3, 1], "avg_amt_24h": [20.0, 5.0]}).to_parquet("data/card_stats.parquet")
-import defs, feast
-from feast import FeatureStore, FeatureView, Field
+import feast
+from feast import Entity, FeatureStore, FeatureView, Field, FileSource
 from feast.types import Float32, Int64
+from feast.value_type import ValueType
 print("feast", feast.__version__)
 fs = FeatureStore(".")
-fs.apply([defs.card, defs.card_velocity_v1])
+card = Entity(name="card_id", join_keys=["card_id"], value_type=ValueType.INT64, owner="risk-platform@example.com")
+src = FileSource(path="data/card_stats.parquet", timestamp_field="event_ts")
+v1 = FeatureView(name="card_velocity_v1", entities=[card], ttl=timedelta(days=1), source=src,
+    schema=[Field(name="txn_count_1h", dtype=Int64, description="Transactions in last 1h, event time, window (t-1h, t]"),
+            Field(name="avg_amt_24h", dtype=Float32, description="Mean amount, last 24h")],
+    owner="fraud-ml@example.com", description="Card velocity features",
+    tags={"team": "fraud", "pii": "false", "freshness_slo": "5m", "transform_version": "1", "status": "active"})
+fs.apply([card, v1])
 
 print("--- registry contents")
 for e in fs.list_entities(): print("entity      ", e.name, "| owner:", e.owner)
@@ -1503,7 +1555,7 @@ print("--- find by tag (client-side filter)")
 print([fv.name for fv in fs.list_feature_views() if fv.tags.get("team") == "fraud" and fv.tags.get("pii") == "false"])
 
 print("--- version bump: change window semantics, new name card_velocity_v2, keep v1 for old models")
-v2 = FeatureView(name="card_velocity_v2", entities=[defs.card], ttl=timedelta(days=1), source=defs.src,
+v2 = FeatureView(name="card_velocity_v2", entities=[card], ttl=timedelta(days=1), source=src,
     schema=[Field(name="txn_count_1h", dtype=Int64, description="Window [t-1h, t) excluding current event"),
             Field(name="avg_amt_24h", dtype=Float32)],
     owner="fraud-ml@example.com", description="Card velocity features, window fixed",
@@ -1513,16 +1565,16 @@ print([ (fv.name, fv.tags["transform_version"], fv.tags["status"]) for fv in fs.
 v1 = fs.get_feature_view("card_velocity_v1"); v1.tags["status"] = "deprecated"; v1.tags["replaced_by"] = "card_velocity_v2"
 fs.apply([v1])
 print("after deprecating v1:", [(fv.name, fv.tags["status"]) for fv in fs.list_feature_views()])
-print("(without full_feature_names=True Feast 0.67 raises FeatureNameCollisionError: same short name in two views)")
+print("(without full_feature_names=True Feast raises FeatureNameCollisionError: same short name in two views)")
 print("both still servable offline:", fs.get_historical_features(
     pd.DataFrame({"card_id": [1], "event_timestamp": [t0 + timedelta(hours=1)]}),
     features=["card_velocity_v1:txn_count_1h", "card_velocity_v2:txn_count_1h"], full_feature_names=True).to_df().to_dict("records"))
 shutil.rmtree(W, ignore_errors=True)
 ```
 
-**Output (my run):** Real run, Feast 0.67.0 in its own venv, local provider with a Parquet source and a file registry in a temp directory. Note that this version lists the entity column (`card_id`) in the view's schema output. The collision error mentioned above was seen in an earlier run of the same script before I added `full_feature_names=True`; its text is not in the pasted output.
+**Output (my run):** Real run, Feast 0.69.0 in its own venv, local provider with a Parquet source and a file registry in a temp directory. Note that this version lists the entity column (`card_id`) in the view's schema output. The collision error mentioned above was seen in an earlier run of the same script before I added `full_feature_names=True`; its text is not in the pasted output.
 ```text
-feast 0.67.0
+feast 0.69.0
 --- registry contents
 entity       card_id | owner: risk-platform@example.com
 feature view card_velocity_v1 | owner: fraud-ml@example.com | ttl: 1 day, 0:00:00 | entities: ['card_id']
@@ -1536,7 +1588,7 @@ feature view card_velocity_v1 | owner: fraud-ml@example.com | ttl: 1 day, 0:00:0
 --- version bump: change window semantics, new name card_velocity_v2, keep v1 for old models
 [('card_velocity_v1', '1', 'active'), ('card_velocity_v2', '2', 'active')]
 after deprecating v1: [('card_velocity_v1', 'deprecated'), ('card_velocity_v2', 'active')]
-(without full_feature_names=True Feast 0.67 raises FeatureNameCollisionError: same short name in two views)
+(without full_feature_names=True Feast raises FeatureNameCollisionError: same short name in two views)
 both still servable offline: [{'card_id': 1, 'event_timestamp': Timestamp('2026-03-01 01:00:00+0000', tz='UTC'), 'card_velocity_v1__txn_count_1h': 3, 'card_velocity_v2__txn_count_1h': 3}]
 ```
 
@@ -1557,7 +1609,7 @@ both still servable offline: [{'card_id': 1, 'event_timestamp': Timestamp('2026-
 
 **Then explain:**
 - Problem: the producer sends, the broker writes, the ack is lost, the producer retries, and the log now has the record twice.
-- Idempotence: the broker tracks the last sequence number per (producer id, partition). A sequence it has already seen is dropped (and acked). An out-of-order sequence is rejected so order holds. In recent Kafka clients this is on by default, and it relies on `acks=all`; check current docs for your client version.
+- Idempotence: the broker tracks the last sequence number per (producer id, partition). A sequence it has already seen is dropped (and acked). An out-of-order sequence is rejected so order holds. It has been the Java producer default since Kafka 3.0 and it relies on `acks=all`; check current docs for your client version.
 - Limits: the guarantee is for one producer session (producer id). If the process restarts without a transactional id, it gets a new id, and a resend of old data is not caught.
 - Transactions: a `transactional.id` survives restarts (the broker fences the old instance). The producer writes to several partitions, then commits or aborts. Consumers with `isolation.level=read_committed` see only committed records. With consume-process-produce, the input offsets are committed inside the same transaction, which gives exactly-once inside Kafka.
 - Where it stops: writing to Postgres, Redis or an online store is outside the transaction. You need an idempotent upsert, an outbox, or a version guard there (Q32).
@@ -1994,7 +2046,7 @@ from pyspark.sql import SparkSession
 
 def get_spark(name, extra=None):
     os.environ["PYSPARK_PYTHON"] = sys.executable   # workers must use the venv python (has pyarrow)
-    base = os.path.join("/tmp/claude-0/b9_q19_27/work", name)
+    base = os.path.join(tempfile.gettempdir(), "b4p09_spark", name)
     os.makedirs(base, exist_ok=True)
     b = (SparkSession.builder.master("local[2]").appName(name)
          .config("spark.ui.enabled", "false").config("spark.ui.showConsoleProgress", "false")
@@ -2009,7 +2061,7 @@ def get_spark(name, extra=None):
     return s, base
 
 # ---- file: q21_joins.py ----
-import sys; sys.path.insert(0, "/home/user/case_studies/interviews/scratch/B4P09_Q19-27/code")
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spark_common import get_spark
 from pyspark.sql import functions as F
 spark, _ = get_spark("q21")
@@ -2104,7 +2156,7 @@ row counts equal across strategies (A,B): True 20000 | C,D: True 20000
 
 **Code:**
 ```python
-import sys, time; sys.path.insert(0, "/home/user/case_studies/interviews/scratch/B4P09_Q19-27/code")
+import os, sys, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spark_common import get_spark
 from pyspark.sql import functions as F
 from pyspark.sql.functions import udf, pandas_udf
@@ -2204,13 +2256,14 @@ pandas (arrow) udf    sum=180144.149674 n=400000 match_builtin=True median_of_5=
 - **Compaction.** Plain Parquet: rewrite with `repartition("day")` (one task per day) or `coalesce`, then swap the folder. Delta: `OPTIMIZE` rewrites small files into bigger ones as a new commit. Old files stay on disk until `VACUUM`.
 - **Why time-partitioned helps point-in-time reads.** Training for label dates in a window reads only those days plus a lookback of feature days. Always filter on the partition column and keep the as-of logic in the query.
 - **Trade-off.** Too many partitions with little data in each is the same small-files problem again. Late-arriving data rewrites old partitions.
+- **Newer option:** Delta liquid clustering (`CLUSTER BY`) replaces fixed partition columns for new tables and lets you change the keys later; Iceberg offers partition evolution. Check what your engine version supports.
 
 **Example:** 12,000 rows over 6 days. Written from 24 tasks it made 144 files (6 days x 24 tasks). With `repartition("day")` it made 6 files. Same row count and feature sum. The Delta table: four small appends gave 12 data files and 4 log files; after `OPTIMIZE`, commit 4 had 12 `remove` actions and 1 `add`, and `DESCRIBE DETAIL` reports 1 live file (13 files on disk until vacuum).
 
 **Code:** (two scripts, same helper as Q21 for the first)
 ```python
 # ---- file: q23_layout.py ----
-import sys, os, glob, shutil; sys.path.insert(0, "/home/user/case_studies/interviews/scratch/B4P09_Q19-27/code")
+import sys, os, glob, shutil; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spark_common import get_spark
 from pyspark.sql import functions as F
 spark, base = get_spark("q23")
@@ -2251,11 +2304,11 @@ for l in q2._jdf.queryExecution().executedPlan().toString().split("\n"):
 spark.stop()
 
 # ---- file: q23_delta.py ----
-import sys, os, glob, json, shutil; sys.path.insert(0, "/home/user/case_studies/interviews/scratch/B4P09_Q19-27/code")
+import sys, os, glob, json, shutil, tempfile; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pyspark.sql import SparkSession, functions as F
 from delta import configure_spark_with_delta_pip
 import delta
-base = "/tmp/claude-0/b9_q19_27/work/q23d"; os.makedirs(base, exist_ok=True)
+base = tempfile.mkdtemp(prefix="q23d_")
 os.environ["PYSPARK_PYTHON"] = sys.executable
 b = (SparkSession.builder.master("local[2]").appName("q23d").config("spark.ui.enabled", "false")
      .config("spark.ui.showConsoleProgress", "false").config("spark.sql.shuffle.partitions", "4")
@@ -2328,7 +2381,7 @@ rows: 2000 (expected 2000)
 
 **Code:**
 ```python
-import sys; sys.path.insert(0, "/home/user/case_studies/interviews/scratch/B4P09_Q19-27/code")
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spark_common import get_spark
 from pyspark.sql import functions as F
 from pyspark import StorageLevel
@@ -2619,9 +2672,9 @@ matches truth: True
 **Say this first (1 line):** Make the fetch one batched round trip per request (all 40 features for the 3 entities together), keep keys and features co-located, have defaults and a timeout with a fallback, cache hot keys, and agree a per-step latency budget up front.
 
 **Then explain:**
-- **Round trips are the cost.** In my local run, 40 calls of one feature each took about 6 ms; one call with all 40 features took well under 1 ms. A remote store would make each round trip a network hop, so the gap grows. Rule: one multi-get per store, not one call per feature or per entity.
+- **Round trips are the cost.** In my local run, 40 calls of one feature each took about 5 ms; one call with all 40 features took well under 1 ms. A remote store would make each round trip a network hop, so the gap grows. Rule: one multi-get per store, not one call per feature or per entity.
 - **Co-locate.** Group features that are read together into one feature view or hash per entity, so one key returns many values. Use a few entities, not 40 keys.
-- **Batch requests.** Scoring many rows: one call for 50 rows was about 9 ms versus about 29 ms for 50 separate calls here (sandbox-only).
+- **Batch requests.** Scoring many rows: one call for 50 rows was about 8 ms versus about 20 ms for 50 separate calls here (sandbox-only).
 - **Missing and slow.** Missing entity returns `None`: fill a default and add a `*_missing` flag so the model can tell. Set a timeout per lookup (for example a fraction of the budget) and degrade: use defaults, a cached value or a simpler model. Count degraded requests.
 - **Hot keys.** One popular merchant or device gets most of the traffic and overloads one shard or key. Use a short local cache, replicate hot keys, or pre-aggregate. In the demo a 50-entry LRU gave a 74% hit rate on skewed traffic (the skew is an assumption).
 - **Budget.** Write down every step and make the sum fit with slack. Check tail latency (p99), not only the median.
@@ -2631,12 +2684,12 @@ matches truth: True
 **Code:**
 ```python
 # Feast local provider + SQLite online store, own repo dir. Timings are sandbox-only, in-process, no network.
-import os, sys, time, random, statistics, warnings, shutil
+import os, sys, time, random, statistics, warnings, shutil, tempfile
 warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from datetime import datetime, timedelta, timezone
 
-REPO = "/tmp/claude-0/b9_q19_27/feast_repo"
+REPO = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="q27_") + "/repo"
 shutil.rmtree(REPO, ignore_errors=True); os.makedirs(REPO + "/data")
 NF = {"user": 20, "merchant": 12, "device": 8}     # 40 features over 3 entities
 N_ENT = 2000
@@ -2738,10 +2791,10 @@ print(f"measured in-process lookup C (median) = {m_c:.1f} ms vs allotted 15 ms (
 print("ASSUMED remote store, 3 sequential round trips of 4 ms each:", 3 * 4, "ms vs one batched trip:", 4, "ms")
 ```
 
-**Output (my run):** (Feast 0.67.0, local provider, SQLite online store in its own temp repo, pandas 2.3.3; in-process, no network, timings sandbox-only and not a production estimate)
+**Output (my run):** (Feast 0.69.0, local provider, SQLite online store in its own temp repo, pandas 2.3.3; in-process, no network, timings sandbox-only and not a production estimate)
 ```
-feast 0.67.0 pandas 2.3.3
-Materializing 3 feature views from 2026-10-25 17:43:08+00:00 to 2026-10-26 17:43:08+00:00 into the sqlite online store.
+feast 0.69.0 pandas 2.3.3
+Materializing 3 feature views from 2026-12-23 10:47:49+00:00 to 2026-12-24 10:47:49+00:00 into the sqlite online store.
 
 user_feats:
 merchant_feats:
@@ -2749,11 +2802,11 @@ device_feats:
 features requested: 40 over 3 entities
 check: values returned = 40 of 40
 pattern                                                    median_ms  p90_ms   (sandbox only)
-A 40 calls, 1 feature each, 1 request                           6.1      7.4
-B 3 calls, one per entity, 1 request                            0.6      0.7
-C 1 call, 40 features, 1 request                                0.4      0.5
-D1 1 call, 40 features, 50 requests                             8.8     11.2
-D2 50 calls of C (50 requests)                                 29.1     29.1
+A 40 calls, 1 feature each, 1 request                           4.7      4.8
+B 3 calls, one per entity, 1 request                            0.5      0.5
+C 1 call, 40 features, 1 request                                0.4      0.4
+D1 1 call, 40 features, 50 requests                             7.8      8.1
+D2 50 calls of C (50 requests)                                 20.1     20.1
 unknown merchant -> {'merchant_id': [99999], 'device_id': [3], 'user_f0': [0.6470673084259033], 'user_f1': [0.8951604962348938], 'merchant_f0': [None]}
 with default + missing flag: 0.0 | merchant_missing = True
 hot-key demo: 3000 requests, LRU cache of 50 merchants, hit rate = 74% (traffic skew is an assumption)
@@ -2783,20 +2836,20 @@ ASSUMED remote store, 3 sequential round trips of 4 ms each: 12 ms vs one batche
 
 ### Q28 ⭐⭐ 🔴 Flink versus Spark Structured Streaming versus Kafka Streams at concept level: processing model (record at a time versus micro-batch), state and checkpoints, event-time support, latency, exactly-once mechanism, deployment and operational weight, and when you would pick each for a feature pipeline. Run a local Spark Structured Streaming query with a checkpoint location, stop it, add data, restart, and show it resumes without reprocessing. Flink and Kafka Streams were not run, so label them not executed.
 **Asked at:** Engine comparison pages (estuary.dev Spark vs Flink, conduktor.io, Onehouse 'Spark Structured Streaming vs Flink vs Kafka Streams', Confluent compare page, a DZone streaming article; search snippets only, not opened; one old Cal Poly page claiming Spark Streaming lacks exactly-once was treated as outdated); vendor blogs, partly competing claims; streaming and data platform roles | Stream-processing concept sources (Databricks 2017 blog 'Event-time aggregation and watermarking in Apache Spark Structured Streaming', Databricks watermarking deep dive, a codecentric.de Spark and Flink event-time post, an oneuptime late-data post, datadriven.io streaming system design questions; search snippets only, not opened); vendor and practitioner blogs, not interview reports; data engineer and streaming roles | Kafka exactly-once and idempotency sources (a levelup.gitconnected idempotent-producer post, a LinkedIn post on duplicate payments using idempotent producer plus idempotency key plus transactions, a Scribd outbox-pattern note, Onehouse and Confluent comparison pages stating Flink uses checkpoints and two-phase commit and Kafka uses transactions with read_committed; search snippets only, not opened; the official Apache Kafka docs were not opened); community posts and vendor pages, not interview reports; data engineer and platform roles
-**Say this first (1 line):** Flink and Kafka Streams process one record at a time, Spark Structured Streaming processes small micro-batches, and all three get fault tolerance from checkpointed state, so I pick by team skills, latency need and where the data already lives, not by a slogan.
+**Say this first (1 line):** Flink and Kafka Streams process one record at a time, Spark Structured Streaming processes small micro-batches by default, and all three get fault tolerance from checkpointed state, so I pick by team skills, latency need and where the data already lives, not by a slogan.
 
 **Then explain:**
-- Processing model. Flink: record at a time, long-running operators with keyed state. Kafka Streams: record at a time, a library inside your own JVM app, Kafka is the only input and output. Spark: micro-batches (a batch every trigger), and a continuous mode exists but check current docs for its limits.
+- Processing model. Flink: record at a time, long-running operators with keyed state. Kafka Streams: record at a time, a library inside your own JVM app, Kafka is the only input and output. Spark: micro-batches by default (a batch every trigger). Real-Time Mode processes records as they arrive: stateless Scala queries in 4.1, stateless PySpark in 4.2, stateful queries in 4.3 (October 2026). The old continuous mode stayed experimental. Check which sources, sinks and operators your version supports.
 - State and checkpoints. Flink takes periodic distributed snapshots of operator state. Kafka Streams keeps state in local stores (RocksDB) backed by a changelog topic in Kafka. Spark writes offsets and state to a checkpoint directory per batch. Delete or change the checkpoint and the job forgets where it was.
 - Event time. All three support event-time windows and watermarks. The idea is the same: a watermark is roughly "max event time seen minus allowed lateness", and state for windows older than it is dropped. Events later than the watermark are dropped or sent to a side output, depending on engine and settings.
 - Exactly-once. Flink: checkpoints plus two-phase commit sinks. Kafka Streams: Kafka transactions, read_committed on the consumer side. Spark: replayable source plus checkpointed offsets plus an idempotent or transactional sink. Each stops at the edge of its own system; an external sink (HTTP call, Redis) needs an idempotent write (see Q32).
 - Latency and weight. Record at a time can reach lower latency than micro-batch, but I would not quote numbers; measure with your own data. Spark is the heaviest to run only if you do not already have Spark. Kafka Streams has no cluster to run, but scaling is tied to topic partitions. Flink needs its own cluster or a managed service.
-- For a feature pipeline I would pick: Spark if the team already runs Spark or Databricks and a minute of delay is fine (and I can reuse the batch code for backfills); Flink if I need very fresh, stateful per-key features such as fraud velocity; Kafka Streams for small, Kafka-in Kafka-out enrichments owned by a service team.
+- For a feature pipeline I would pick: Spark if the team already runs Spark or Databricks and a short delay is fine (and I can reuse the batch code for backfills); Flink if I need very fresh, stateful per-key features such as fraud velocity; Kafka Streams for small, Kafka-in Kafka-out enrichments owned by a service team.
 - Failure modes: checkpoint dir lost or edited incompatibly (job restarts from scratch or fails on state schema change); watermark too tight (late data silently dropped); watermark too loose (state grows); using a non-idempotent sink with at-least-once replay; rebalances in Kafka Streams causing state restores.
 
 | | Spark Structured Streaming | Flink | Kafka Streams |
 |---|---|---|---|
-| Model | micro-batch | record at a time | record at a time |
+| Model | micro-batch (Real-Time Mode optional) | record at a time | record at a time |
 | Runs as | Spark app on cluster | Flink cluster or managed | library in your service |
 | State | checkpoint dir (HDFS/object store/local) | snapshots to durable storage | local store plus Kafka changelog |
 | Exactly-once mechanism | checkpoint + replayable source + idempotent sink | checkpoint + two-phase commit sink | Kafka transactions |
@@ -2853,7 +2906,7 @@ run_once("run 4: checkpoint deleted, so everything is read again from scratch")
 spark.stop()
 ```
 ```bash
-cd /tmp/claude-0/b9_q28_35 && /tmp/claude-0/b9p09/spark/bin/python -I q28_resume.py /tmp/claude-0/b9_q28_35/q28 2>/dev/null
+python -I q28_resume.py /tmp/q28 2>/dev/null    # in a venv with pyspark
 ```
 
 **Output (my run):** pyspark 4.2.0, local[2], openjdk 21, Spark UI off, 2 shuffle partitions, own warehouse and local dir. "Stop" here is the query finishing under `availableNow=True`, which is a clean stop. I did not kill -9 the process mid-batch, so crash recovery of a half-written batch is explained, not shown. Flink and Kafka Streams: not executed (no cluster or broker here).
@@ -2885,7 +2938,7 @@ cd /tmp/claude-0/b9_q28_35 && /tmp/claude-0/b9p09/spark/bin/python -I q28_resume
 
 ---
 
-### Q29 ⭐ 🟡 Data contracts for ML feature pipelines. What goes into a contract (schema, types, semantics and units, nullability, freshness, volume, owner, change policy), who owns it (producer team) and where it is enforced (at produce time, in CI, at ingestion). Write a contract as YAML, validate sample records against it with pyyaml and pydantic, show an additive change passing and a breaking change failing, and explain how this differs from Part 8 monitoring, which only notices after the fact.
+### Q29 ⭐⭐ 🟡 Data contracts for ML feature pipelines. What goes into a contract (schema, types, semantics and units, nullability, freshness, volume, owner, change policy), who owns it (producer team) and where it is enforced (at produce time, in CI, at ingestion). Write a contract as YAML, validate sample records against it with pyyaml and pydantic, show an additive change passing and a breaking change failing, and explain how this differs from Part 8 monitoring, which only notices after the fact.
 **Asked at:** CDC and data-contract sources (risingwave.com and oneuptime.com Debezium schema-evolution posts, a decodable.co CDC schema-evolution post, a Confluent Current 2024 session 'Data contracts in practice with Debezium and Apache Flink', a sessionize.com talk on data contracts for AI pipelines, a Skroutz AWS Big Data blog post; search snippets only, not opened; one talk statistic about AI project failure was unsourced and not used); vendor and conference material; data engineer and platform roles | Kafka interview question banks (golinuxcloud, dev.to hiteshchawla 'Kafka interview questions for data engineer', datavidhya, DataCamp, Simplilearn, wecreateproblems, adaface, hyring, a techinterview.org post 'Kafka interview questions that separate users from operators', a hackmd Kafka MCQ set; search snippets only, not opened); editorial question lists, not verified candidate reports; data engineer, ML platform and backend roles at IT-services firms, product companies and GCCs
 **Say this first (1 line):** A data contract is a written, versioned promise from the producer team about schema, meaning, freshness and change rules, enforced in code at the producer, in CI and at ingestion, so bad data is stopped, not just noticed later.
 
@@ -2998,7 +3051,7 @@ if __name__ == "__main__":
     sys.exit(0)
 ```
 ```bash
-cd /tmp/claude-0/b9_q28_35 && python3 -I q29_check.py q29_contract.yaml
+python3 -I q29_check.py q29_contract.yaml
 ```
 
 **Output (my run):** python3 3.13, PyYAML 6.0.1, pydantic 2.13.5. The pydantic model is built from the YAML, so there is one source of truth. Schema Registry server and Debezium: not executed; this is a plain-Python stand-in for the idea.
@@ -3036,8 +3089,8 @@ change B: rename amount_inr -> amount_paise (int) ->
 
 **Then explain:**
 - Feast (open source). Offline store is pluggable (files, warehouse); online store is pluggable (SQLite for dev, a key-value store in production). You schedule materialisation yourself (cron or an orchestrator from Part 5). Point-in-time joins and TTL are built in (I ran both below). Registry is a file or SQL database. Streaming ingestion exists through push or stream-processing features; check current docs for what is stable.
-- Tecton, Hopsworks: not executed. Vendor platforms that also run the transformations and materialisation, with streaming as a core feature. Hopsworks also has an open-source edition and its own online store; Tecton's ownership and packaging have changed over time. Check current docs and talk to the vendor for both.
-- SageMaker Feature Store, Vertex AI Feature Store, Databricks Feature Store: not executed. Cloud-native. In general: offline copy in the cloud's own storage (S3 Parquet, BigQuery, Delta), online store managed by the cloud, TTL and access control through the cloud's own tools. Vertex and Databricks product names and architecture have been renamed or rebuilt more than once, so check current docs before quoting a limit.
+- Tecton, Hopsworks: not executed. Vendor platforms that also run the transformations and materialisation, with streaming as a core feature. Hopsworks also has an open-source edition and its own online store; Databricks announced it was acquiring Tecton in August 2025, so ask about the standalone roadmap. Check current docs and talk to the vendor for both.
+- SageMaker Feature Store, Vertex AI Feature Store, Databricks Feature Store: not executed. Cloud-native. In general: offline copy in the cloud's own storage (S3 Parquet, BigQuery, Delta), online store managed by the cloud, TTL and access control through the cloud's own tools. Names move: Google renamed Vertex AI to Gemini Enterprise Agent Platform in April 2026 (so: Feature Store on that platform), and Databricks has rebuilt its feature store more than once. Check current docs before quoting a limit.
 - Build versus buy for five people. Ask: do I have real-time features with tight freshness? Do I have a platform engineer? Is my cloud already chosen? If everything is batch and one cloud, use the cloud's feature store or just a well-tested point-in-time join in a warehouse. If I need streaming and low-latency serving with no platform engineer, buy. Feast fits teams that want to own it and can afford the ops.
 - Lock-in sits in three places: the feature definitions (DSL), the online store format, and the training-set API. Keep transformations in plain SQL or Python so they can move.
 - Failure modes to ask about in any product: what happens to the online value when the TTL passes (None, as I saw), how late rows are handled, who pays for backfills, how you see which model used which feature version.
@@ -3048,9 +3101,9 @@ change B: rename amount_inr -> amount_paise (int) ->
 | Online store | your choice | managed | managed |
 | Materialisation | you schedule | platform runs it | partly managed |
 | Streaming | via push/stream features, check docs | core feature | varies, check docs |
-| Executed here | yes, Feast 0.67.0 | not executed | not executed |
+| Executed here | yes, Feast 0.69.0 | not executed | not executed |
 
-**Example:** Feast run below. User 1 has values 3, 5, 9 on days Jan 1, 2, 4 and the view has a 3 day TTL. A request for user 1 at Jan 3 gets 5 (the Jan 4 value is in the future, ignored). A request for user 1 at Jan 10 gets no row at all: the newest value is 6 days old, older than the TTL, so it was dropped (2 rows back for 3 requested). Online after materialise: user 1 has 9, user 2 has 1, unknown user 99 has None.
+**Example:** Feast run below. User 1 has values 3, 5, 9 on days Jan 1, 2, 4 and the view has a 3 day TTL. A request for user 1 at Jan 3 gets 5 (the Jan 4 value is in the future, ignored). A request for user 1 at Jan 10 gets null: the newest value is 6 days old, older than the TTL. Feast 0.69.0 returns the row with a null; my earlier 0.67.0 run dropped the row instead, so test your version. Online after materialise: user 1 has 9, user 2 has 1, unknown user 99 has None.
 
 **Code:**
 ```python
@@ -3107,15 +3160,16 @@ online = store.get_online_features(features=["user_stats:txn_count_7d"],
 print("online (latest value materialised):", online)
 ```
 ```bash
-cd /tmp/claude-0/b9_q28_35 && /tmp/claude-0/b9p09/feast/bin/python -I q30_feast_demo.py /tmp/claude-0/b9_q28_35/feast_repo
+python -I q30_feast_demo.py /tmp/q30_repo      # in a venv with feast
 ```
 
-**Output (my run):** Feast 0.67.0, pandas 2.3.3, local provider, Parquet file offline source, SQLite online store, in a private repo directory (ANSI colour codes stripped, warnings filtered). Everything else in the table is not executed; claims about them come from docs I did not open in this run and need a check of current documentation.
+**Output (my run):** Feast 0.69.0, pandas 2.3.3, local provider, Parquet file offline source, SQLite online store, in a private repo directory (ANSI colour codes stripped, warnings filtered). Everything else in the table is not executed; claims about them come from docs I did not open in this run and need a check of current documentation.
 ```text
 registry has: ['user_stats']
 historical (offline, as-of, ttl=3d):
  user_id           event_timestamp  txn_count_7d
        1 2026-01-03 00:00:00+00:00             5
+       1 2026-01-10 00:00:00+00:00          <NA>
        2 2026-01-02 00:00:00+00:00             1
 Materializing 1 feature views from 2025-12-01 00:00:00+00:00 to 2026-01-05 00:00:00+00:00 into the sqlite online store.
 
@@ -3203,7 +3257,7 @@ pd.set_option("display.width", 200)
 print(out.to_string(index=False))
 ```
 ```bash
-/tmp/claude-0/b9p09/misc/bin/python -I q31_bitemporal.py
+python3 -I q31_bitemporal.py
 ```
 
 **Output (my run):** pandas 3.1.0, Python 3.13, no randomness. "served_in_prod" comes from a separate replay of an emulated online store applying rows in arrival order, not from a hardcoded answer.
@@ -3518,7 +3572,7 @@ FAILED test_feature.py::test_replay_disordered_log_matches_batch_after_every_eve
 
 ---
 
-### Q34 ⭐ 🔴 Design question: real-time features for a card or UPI payment fraud model with a 100 ms decision budget, in an Indian bank or payments app or a global payments company. Cover event ingestion, velocity features (counts and sums per card, device, merchant over several windows), device and graph features, an online store, batch features, delayed chargeback labels, point-in-time training data, fallbacks when features are missing, and what to log. Give a one-page whiteboard answer, a feature-spec YAML validated with pyyaml, and a pure-Python simulation of velocity features; mark every real system as concept only.
+### Q34 ⭐⭐ 🔴 Design question: real-time features for a card or UPI payment fraud model with a 100 ms decision budget, in an Indian bank or payments app or a global payments company. Cover event ingestion, velocity features (counts and sums per card, device, merchant over several windows), device and graph features, an online store, batch features, delayed chargeback labels, point-in-time training data, fallbacks when features are missing, and what to log. Give a one-page whiteboard answer, a feature-spec YAML validated with pyyaml, and a pure-Python simulation of velocity features; mark every real system as concept only.
 **Asked at:** System-design write-ups (a techinterview.org 'System Design Interview: Fraud Detection System' post, a manishmazumder5 substack on real-time fraud ML, a PyData Amsterdam 2026 talk abstract on Kafka, Flink and a feature store for real-time inference, one Glassdoor ML Engineer interview entry whose snippet mentions designing a real-time anomaly detection pipeline with Kafka, PyTorch and Prometheus; search snippets only, not opened; one candidate review, unverified); anecdotal and editorial material, no company-verified question; ML engineer roles at fintech, payments and product companies | Feature-store interview write-ups (techinterview.org posts 'Why feature store interviews come down to point-in-time joins' and 'What MLOps interviewers actually probe about drift and feature stores', a prachub.com 'Design a Feature Store for Offline Training and Low-Latency Online Serving' prompt, a datavidhya 'Design a Feature Store for ML Models' breakdown, Educative and DesignGurus ML system design course pages; search snippets only, not opened; WebFetch of techinterview.org failed with getaddrinfo ENOTFOUND); editorial prep sites, not verified candidate reports; MLOps, ML platform and ML engineer roles at product companies and GCCs | Kafka interview question banks (golinuxcloud, dev.to hiteshchawla 'Kafka interview questions for data engineer', datavidhya, DataCamp, Simplilearn, wecreateproblems, adaface, hyring, a techinterview.org post 'Kafka interview questions that separate users from operators', a hackmd Kafka MCQ set; search snippets only, not opened); editorial question lists, not verified candidate reports; data engineer, ML platform and backend roles at IT-services firms, product companies and GCCs
 **Say this first (1 line):** For a 100 ms fraud decision I precompute velocity features in a stream job, read them with one fast key lookup per entity, add batch features that are refreshed daily, score a model plus rules, always have a fallback for missing features, and log everything that was served so the training set can be rebuilt as of the decision time.
 
@@ -3814,3 +3868,96 @@ logged training rows (features are the ones served, so no leakage from the click
 
 ---
 
+### Q36 ⭐⭐ 🟡 What changed in Kafka 4.x that a data or ML pipeline should care about: KRaft, the new consumer rebalance protocol and share groups ("queues for Kafka")? When would you use a share group instead of a consumer group, for example for slow model-scoring or embedding jobs? Simulate both, with a transient failure, a poison record and a crashed worker.
+
+**Asked at:** Expert extension: no interview report found for this exact question. Added because Kafka 4.0 and 4.2 changed the standard answers (release coverage and KIP pages seen as search snippets only, not opened); data engineer and ML platform roles
+
+**Say this first (1 line):** Kafka 4 dropped ZooKeeper and made rebalancing incremental and broker-driven, and 4.2 made share groups production-ready, where many workers take records from the same partition and acknowledge them one by one, at the price of ordering.
+
+**Then explain:**
+- **KRaft (4.0):** cluster metadata lives in a Raft quorum of controllers. ZooKeeper mode is removed, so old clusters must migrate on a 3.x release before upgrading.
+- **New rebalance protocol (KIP-848, GA in 4.0):** the coordinator computes assignments and members move incrementally. Consumers opt in with `group.protocol=consumer`.
+- **Share groups (KIP-932):** early access in 4.0, preview in 4.1, production-ready in 4.2. Records are handed to any member under a time-limited lock (30 seconds by default). The consumer accepts, releases (retry), rejects (never retry) or renews the lock. A delivery-count limit stops endless retries.
+- **Why it matters for ML:** a consumer group cannot have more active members than partitions. For slow, uneven, independent work (LLM calls, embeddings, OCR, scoring), a share group lets you add workers without adding partitions.
+- **What you give up:** order. A slow or retried record finishes after later ones. So keep consumer groups for per-key stateful work such as velocity features or change-data-capture apply.
+- **Delivery:** treat it as at-least-once. A lock that expires means the same record runs twice, so the handler must be idempotent.
+- **Failed records:** archived records are not moved to a dead-letter topic for you as far as I found; write rejected ones to your own topic and check the current docs.
+
+**Example:** eight jobs in one partition, job 2 takes 12 s, the rest 2 s. A consumer group with 4 consumers has 1 active and needs 26 s in sequence. A share group with 4 workers finishes the good jobs out of order; the crashed job waits for its 30 s lock to expire.
+
+**Code:** (emulation only; `python -I q36_share_group.py`)
+```python
+# Q36: PURE-PYTHON EMULATION of consumer-group vs share-group behaviour. No Kafka broker or client was run.
+import heapq
+
+LOCK_S, MAX_DELIVERIES = 30, 5                  # lock 30 s; delivery limit 5 is this demo's setting
+JOB_S = [2, 2, 12, 2, 2, 2, 2, 2]               # seconds each scoring job takes; one partition, 8 records
+
+def behaviour(offset, attempt):
+    if offset == 3 and attempt == 1: return "release"   # transient error: give it back
+    if offset == 4: return "reject"                     # poison record: never retry
+    if offset == 5 and attempt == 1: return "crash"     # worker dies holding the lock
+    if offset == 6: return "release"                    # fails every time
+    return "accept"
+
+def consumer_group(consumers, partitions=1):
+    active = min(consumers, partitions)          # one partition goes to one consumer
+    return active, sum(JOB_S) / active
+
+def share_group(workers):
+    pending, deliveries = list(range(len(JOB_S))), [0] * len(JOB_S)
+    events, idle, now = [], list(range(workers)), 0
+    done, archived, log = [], [], []
+    while pending or events:
+        while idle and pending:                  # hand any available record to any free worker
+            w, o = idle.pop(0), pending.pop(0)
+            deliveries[o] += 1
+            result = behaviour(o, deliveries[o])
+            took = LOCK_S if result == "crash" else JOB_S[o]
+            heapq.heappush(events, (now + took, o, w, result))
+        now, o, w, result = heapq.heappop(events)
+        idle.append(w)                           # (a crashed worker is replaced)
+        if result == "accept":
+            done.append(o)
+        elif result == "reject":
+            archived.append((o, "rejected"))
+        elif deliveries[o] >= MAX_DELIVERIES:
+            archived.append((o, "delivery limit"))
+        else:
+            pending.append(o); pending.sort()
+            log.append(f"t={now:>2}s offset {o} {'lock expired' if result == 'crash' else 'released'}, delivery {deliveries[o]}")
+    return done, archived, log, now
+
+active, secs = consumer_group(consumers=4)
+print(f"consumer group, 4 consumers, 1 partition: {active} active, {secs:.0f}s of work in sequence (failures not modelled)")
+done, archived, log, end = share_group(workers=4)
+print(*log, sep="\n")
+print("share group, 4 workers: completion order", done)
+print("archived:", archived, "| finished at", f"t={end}s")
+```
+
+**Output (my run):** EMULATION ONLY, no broker or Kafka client was used.
+```text
+consumer group, 4 consumers, 1 partition: 1 active, 26s of work in sequence (failures not modelled)
+t= 2s offset 3 released, delivery 1
+t= 6s offset 6 released, delivery 1
+t= 8s offset 6 released, delivery 2
+t=10s offset 6 released, delivery 3
+t=12s offset 6 released, delivery 4
+t=32s offset 5 lock expired, delivery 1
+share group, 4 workers: completion order [0, 1, 3, 7, 2, 5]
+archived: [(4, 'rejected'), (6, 'delivery limit')] | finished at t=34s
+```
+
+**Follow-ups:**
+- *Why not just add partitions?* You can, but partition count is hard to reduce, it changes key-to-partition mapping, and one slow record still blocks its partition.
+- *Is it RabbitMQ now?* Per-record acknowledgement feels like a queue, but the records stay in the log under retention, and other consumer groups read them as usual.
+- *What if a job runs longer than the lock?* Renew the lock or raise it, otherwise a second worker gets the same record.
+
+**Common mistakes:**
+- Using a share group where per-key order matters.
+- A handler that is not idempotent.
+- No plan for rejected or exhausted records.
+- Still describing ZooKeeper as part of a new Kafka cluster.
+
+---

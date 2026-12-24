@@ -2511,7 +2511,7 @@ pytest -q
 python3 -I expand.py matrix.yml
 ```
 
-**Output (my run):** (actionlint 1.7.12, pytest 9.1.1, PyYAML 6.0.3). The workflow on real GitHub runners, the real pip installs and the Windows jobs are **not executed**; the version pins in the YAML are examples and I did not check that each wheel exists for each Python.
+**Output (my run):** (actionlint 1.7.12, pytest 9.2.0, PyYAML 6.0.5; rerun 24 December 2026). The workflow on real GitHub runners, the real pip installs and the Windows jobs are **not executed**; the version pins in the YAML are examples and I did not check that each wheel exists for each Python.
 ```text
 $ actionlint matrix.yml
 exit=0
@@ -2522,25 +2522,25 @@ $ pytest -q
 
 $ python3 -I expand.py matrix.yml
 == as written: 6 jobs
-   {'os': 'ubuntu-latest', 'python': '3.10', 'sklearn': '1.3.2'}
-   {'os': 'ubuntu-latest', 'python': '3.10', 'sklearn': '1.6.1'}
-   {'os': 'ubuntu-latest', 'python': '3.12', 'sklearn': '1.3.2'}
-   {'os': 'ubuntu-latest', 'python': '3.12', 'sklearn': '1.6.1', 'run_slow': True}
-   {'os': 'windows-latest', 'python': '3.12', 'sklearn': '1.3.2'}
-   {'os': 'windows-latest', 'python': '3.12', 'sklearn': '1.6.1'}
+   {'os': 'ubuntu-latest', 'python': '3.11', 'sklearn': '1.6.1'}
+   {'os': 'ubuntu-latest', 'python': '3.11', 'sklearn': '1.9.1'}
+   {'os': 'ubuntu-latest', 'python': '3.13', 'sklearn': '1.6.1'}
+   {'os': 'ubuntu-latest', 'python': '3.13', 'sklearn': '1.9.1', 'run_slow': True}
+   {'os': 'windows-latest', 'python': '3.13', 'sklearn': '1.6.1'}
+   {'os': 'windows-latest', 'python': '3.13', 'sklearn': '1.9.1'}
 == add one axis (numpy x2): 12 jobs
-   {'os': 'ubuntu-latest', 'python': '3.10', 'sklearn': '1.3.2', 'numpy': '1.26'}
-   {'os': 'ubuntu-latest', 'python': '3.10', 'sklearn': '1.3.2', 'numpy': '2.1'}
-   {'os': 'ubuntu-latest', 'python': '3.10', 'sklearn': '1.6.1', 'numpy': '1.26'}
-   {'os': 'ubuntu-latest', 'python': '3.10', 'sklearn': '1.6.1', 'numpy': '2.1'}
-   {'os': 'ubuntu-latest', 'python': '3.12', 'sklearn': '1.3.2', 'numpy': '1.26'}
-   {'os': 'ubuntu-latest', 'python': '3.12', 'sklearn': '1.3.2', 'numpy': '2.1'}
-   {'os': 'ubuntu-latest', 'python': '3.12', 'sklearn': '1.6.1', 'numpy': '1.26', 'run_slow': True}
-   {'os': 'ubuntu-latest', 'python': '3.12', 'sklearn': '1.6.1', 'numpy': '2.1', 'run_slow': True}
-   {'os': 'windows-latest', 'python': '3.12', 'sklearn': '1.3.2', 'numpy': '1.26'}
-   {'os': 'windows-latest', 'python': '3.12', 'sklearn': '1.3.2', 'numpy': '2.1'}
-   {'os': 'windows-latest', 'python': '3.12', 'sklearn': '1.6.1', 'numpy': '1.26'}
-   {'os': 'windows-latest', 'python': '3.12', 'sklearn': '1.6.1', 'numpy': '2.1'}
+   {'os': 'ubuntu-latest', 'python': '3.11', 'sklearn': '1.6.1', 'numpy': '2.1'}
+   {'os': 'ubuntu-latest', 'python': '3.11', 'sklearn': '1.6.1', 'numpy': '2.4'}
+   {'os': 'ubuntu-latest', 'python': '3.11', 'sklearn': '1.9.1', 'numpy': '2.1'}
+   {'os': 'ubuntu-latest', 'python': '3.11', 'sklearn': '1.9.1', 'numpy': '2.4'}
+   {'os': 'ubuntu-latest', 'python': '3.13', 'sklearn': '1.6.1', 'numpy': '2.1'}
+   {'os': 'ubuntu-latest', 'python': '3.13', 'sklearn': '1.6.1', 'numpy': '2.4'}
+   {'os': 'ubuntu-latest', 'python': '3.13', 'sklearn': '1.9.1', 'numpy': '2.1', 'run_slow': True}
+   {'os': 'ubuntu-latest', 'python': '3.13', 'sklearn': '1.9.1', 'numpy': '2.4', 'run_slow': True}
+   {'os': 'windows-latest', 'python': '3.13', 'sklearn': '1.6.1', 'numpy': '2.1'}
+   {'os': 'windows-latest', 'python': '3.13', 'sklearn': '1.6.1', 'numpy': '2.4'}
+   {'os': 'windows-latest', 'python': '3.13', 'sklearn': '1.9.1', 'numpy': '2.1'}
+   {'os': 'windows-latest', 'python': '3.13', 'sklearn': '1.9.1', 'numpy': '2.4'}
 ```
 
 **Follow-ups:**
