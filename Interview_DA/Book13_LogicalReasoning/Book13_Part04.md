@@ -322,8 +322,8 @@ Worked mini-example: 7 seats. "X third from left end": X = seat 3. "X third to t
 - Floors and schedules are really the same: numbered slots in a line; "above" or "after" means a higher number.
 - Grid or table: use it when people have several features (job, floor, city), and tick yes or no in each cell.
 
-Worked mini-example: "5 people live on floors 1 to 5" is a vertical list (Q1). "7 people at a round table" is a circle with seats 0 to 6 (Q6). "5 sessions across Monday to Friday" is a Mon-Fri timeline (Q10).
-**Likely follow-ups:** 1) *How would you draw 6 people, 2 rows of 3, facing each other?* Two parallel rows with compass marks (see Q11). 2) *What if there are 3 attributes?* Use a table with one row per person and one column per attribute.
+Worked mini-example: "5 people live on floors 1 to 5" is a vertical list ({{Q1}}). "7 people at a round table" is a circle with seats 0 to 6 ({{Q6}}). "5 sessions across Monday to Friday" is a Mon-Fri timeline ({{Q10}}).
+**Likely follow-ups:** 1) *How would you draw 6 people, 2 rows of 3, facing each other?* Two parallel rows with compass marks (see {{Q11}}). 2) *What if there are 3 attributes?* Use a table with one row per person and one column per attribute.
 **Common mistakes / traps:** Reading all clues before drawing anything; or choosing a circle for a row (which loses the "ends" clues).
 
 ### Q16 ⭐⭐ 🟡 7 trainees A, B, C, D, E, F and G sit in a row facing north (so each person's right-hand side is towards the east). (1) Exactly 1 person sits between B and F. (2) G sits immediately to the right of C. (3) E sits third to the right of G. (4) A sits immediately to the right of B. Who sits immediately to the left of F?
@@ -547,7 +547,7 @@ Worked mini-example: "5 people live on floors 1 to 5" is a vertical list (Q1). "
 2. Circular arrangements of 5 distinct objects, with rotations counted as the same, is (5 - 1)! = 24.
 3. Inside the block, A-B or B-A: 2 ways.
 4. Total = 24 x 2 = 48.
-**Fast method (30 seconds):** Together: glue, then (units - 1)! x 2. Apart: total minus together (see Q28).
+**Fast method (30 seconds):** Together: glue, then (units - 1)! x 2. Apart: total minus together (see {{Q28}}).
 **Check:** Brute force over all arrangements with one person fixed: 48 seatings where A and B are neighbours.
 **Explain simply:**
 - Rotations of the same circle are the same seating, so fix one seat and arrange the rest: (n - 1)!.
@@ -641,7 +641,7 @@ Not allowed when: seats are numbered or named (labelled seats, so rotations are 
 **Explain simply:**
 - "Rotation" means everyone moves the same number of seats; neighbours do not change.
 - Fixing a person is just choosing where to start measuring.
-**Likely follow-ups:** 1) *In the Q42 style puzzle, who do you fix?* The person named most often in the clues. 2) *With 6 numbered seats and 6 people?* 6! = 720, no division.
+**Likely follow-ups:** 1) *In the {{Q42}} style puzzle, who do you fix?* The person named most often in the clues. 2) *With 6 numbered seats and 6 people?* 6! = 720, no division.
 **Common mistakes / traps:** Fixing two people, or fixing someone at a "special" seat when that seat is not actually special.
 
 ### Q33 ⭐⭐ 🟡 How many distinct seatings of n different people around a circular table are there, and what changes in the count if the table can be turned over so that mirror images count as the same?
@@ -718,7 +718,7 @@ Wording that makes wrap-around matter: "the day after Sunday", "two days before 
 4. Check that every person appears once and the count of seats is right.
 5. Re-read the question itself: "right of", "second to the left", "opposite" must match what you computed.
 **Fast method (30 seconds):** Check direction words first (left/right, above/below, before/after) because they are the most common slip, then the number words (second, third, exactly k between).
-**Check:** This is itself the check; in the review of this part every puzzle (Q1 to Q10, Q16 to Q22, Q39 to Q58, Q61 to Q70) was re-solved by brute force and each has exactly one arrangement, matching the written one.
+**Check:** This is a habit, not a calculation. Practise it on the final row of {{Q39}}: six clues, six ticks.
 **Explain simply:**
 - A "set" shares one arrangement across 4 to 5 questions, so an early error repeats.
 - Checking costs seconds; a wrong base costs the whole set.
@@ -734,7 +734,7 @@ Wording that makes wrap-around matter: "the day after Sunday", "two days before 
 1. Skim the clues for firm ones (a fixed seat, "extreme end", "immediately next to").
 2. Our rule of thumb: if you can place at least two people in about 30 seconds, invest.
 3. Five questions on one arrangement, even if each is worth one mark, are five marks for one diagram, a better rate than five separate puzzles.
-4. If after two minutes you have not found a firm placement, try one case-branch for about a minute (see Q31).
+4. If after two minutes you have not found a firm placement, try one case-branch for about a minute (see {{Q31}}).
 5. Still stuck: answer the questions that may not need the full arrangement, guess if there is no negative marking (check the test's rules), and move on.
 **Check:** Hand-checked: this is judgement, not computed; adjust the timings to your own practice results.
 **Explain simply:**
@@ -778,7 +778,7 @@ Final row: 1 Farid, 2 Esha, 3 Asha, 4 Hari, 5 Chitra, 6 Gita, 7 Bala, 8 Dev. Sec
 **Explain simply:**
 - A "block" is people who must stay together, treated as one item.
 - "Exactly 3 between" means seat numbers differ by 4.
-**Likely follow-ups:** 1) *Who is third from the right end?* Gita (seat 6). 2) *If clue 2 were dropped?* Farid and Chitra could swap, so the arrangement and the answer would not be unique; checked by reasoning.
+**Likely follow-ups:** 1) *Who is third from the right end?* Gita (seat 6). 2) *If clue 2 were dropped?* A second row fits with Farid and Chitra swapped, so the person second to the left of Bala could be either (checked by script).
 **Common mistakes / traps:** Putting Dev left of Bala (reading "between" without using clue 1), or reading "exactly 3 between" as a seat gap of 3.
 
 ### Q40 ⭐⭐ 🔴 8 candidates A, B, C, D, E, F, G and H sit in a row facing north (so each person's right-hand side is towards the east). (1) G sits third to the right of F. (2) C sits immediately to the right of H. (3) Exactly 2 persons sit between A and C. (4) B sits somewhere to the left of A. (5) C sits second to the right of E. (6) G sits immediately to the right of B. Who sits immediately to the right of F?
@@ -837,7 +837,7 @@ Final, clockwise from Gita: 0 Gita, 1 Bala, 2 Farid, 3 Esha, 4 Dev, 5 Asha, 6 Ch
 **Check:** Verified by script (Gita fixed, 7! = 5,040 seatings): exactly one arrangement; all five clues re-read against the final circle.
 **Explain simply:**
 - "Second to the right" means two seats along on that person's right-hand side.
-- Fixing one person is allowed because rotating everyone gives the same seating (see Q32).
+- Fixing one person is allowed because rotating everyone gives the same seating (see {{Q32}}).
 **Likely follow-ups:** 1) *Who sits opposite Gita?* Dev (seat 4). 2) *Who is second to Gita's left?* Farid (seat 2).
 **Common mistakes / traps:** Treating clockwise as "right"; that mirrors the whole table and gives a different, wrong answer.
 
@@ -856,7 +856,7 @@ Final, clockwise from Hari: 0 Hari, 1 Gita, 2 Dev, 3 Chitra, 4 Asha, 5 Esha, 6 F
 **Fast method (30 seconds):** Take the rigid chain (Farid, Bala, Hari) first; the negative clues then choose between the last two seats.
 **Check:** Verified by script (Hari fixed, 7! = 5,040 seatings): exactly one arrangement; all six clues re-read against it.
 **Explain simply:**
-- "Not neighbours" is a negative clue: it only crosses options out, so use it last (see Q38).
+- "Not neighbours" is a negative clue: it only crosses options out, so use it last (see {{Q38}}).
 - "Neighbours" means the seat on either side, in both directions.
 **Likely follow-ups:** 1) *Who sits opposite Bala?* Chitra (seat 3). 2) *Who is immediately right of Hari?* Bala (seat 7).
 **Common mistakes / traps:** Counting "third to the left" in the wrong direction, and dropping the "Bala = 1" case without checking it against the Chitra clue.
@@ -1195,7 +1195,7 @@ D is now in seat 7; the person immediately to its left is seat 6 = E.
 **Answer:** **Recheck the clues first; if two arrangements truly remain, test which one the question's answer is defined in, choose the option that fits, flag the item, and do not spend more time.** (This is our suggestion, not a research finding.)
 **Explain simply:**
 - A well-made puzzle has exactly one arrangement. Two arrangements usually mean a misreading (left versus right, "immediately" versus "somewhere", 'between' counting), or a clue you never used.
-- Worked example (verified by script): in Q54, reading clue 3 the wrong way round (H on D's left) leaves two arrangements and a wrong answer F. The correct reading leaves one arrangement and the answer E. The extra arrangement was the sign of the misreading.
+- Worked example (verified by script): in {{Q54}}, reading clue 3 the wrong way round (H on D's left) leaves two arrangements and a wrong answer F. The correct reading leaves one arrangement and the answer E. The extra arrangement was the sign of the misreading.
 - If the clues really allow two, check the question: if the asked person has the same answer in both, that answer is safe. If the answer is defined in one arrangement only (the question makes no sense in the other, for example "who sits between X and Y" when they are not neighbours), the puzzle is flawed; choose the answer from the arrangement that obeys all clues in their plainest reading.
 - In a timed test: mark it, take the best-supported option, and return if time remains. In an interview, say aloud what you found and ask the interviewer to confirm a clue.
 **Likely follow-ups:** *What does it tell you about your reading?* That a clue is probably misread or unused; list the clues you used and check the unused one.

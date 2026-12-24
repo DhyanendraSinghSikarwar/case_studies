@@ -14,7 +14,7 @@
 - Worked example on P > Q >= R = S: P to S goes > then >= then =, all pointing the same way and one step strict, so P > S definitely. S to P is the same fact reversed, so S < P. But "P = S" is definitely false, and "Q > S" is not definite (Q >= R = S allows Q = S).
 - Say "cannot be determined" when the path turns around (for example > then <) or when no path exists.
 **Likely follow-ups:** 1) *What if the chain were P > Q <= R?* The direction changes at Q, so P and R cannot be compared. 2) *Is Q >= S true in the example?* Yes, Q >= R = S gives Q >= S.
-**Common mistakes / traps:** Upgrading ">=" to ">" because "it looks bigger"; assuming a relation between two letters that merely share a neighbour. (Reasoning checked by brute force over small integer values in related items Q2 to Q4.)
+**Common mistakes / traps:** Upgrading ">=" to ">" because "it looks bigger"; assuming a relation between two letters that merely share a neighbour.
 
 ### Q2 ⭐⭐⭐ 🟢 Statement: R > S >= T = U < V. Conclusions: I. R > U. II. V > T. III. S > V. Which conclusion(s) definitely follow?
 **Asked at:** commonly asked (no company-specific report found).
@@ -270,13 +270,13 @@ Table (relative to C): D +2, A +1, C 0, E -1, B -3.
 2. The 12 people between them fill positions 10 to 21.
 3. So Bhaskar is at position 22 from the left.
 4. Left position + right position = total + 1 (the person is counted from both ends). So 22 + 15 = total + 1, giving total = 36.
-**Fast method (30 seconds):** Gap between two people = difference of positions minus 1. So Bhaskar = 9 + 12 + 1 = 22. Then total = left position + right position - 1.
+**Fast method (30 seconds):** Gap between two people = difference of positions minus 1. So Bhaskar = 9 + 12 + 1 = 22. Then total = left position + right position - 1. Cross-check by adding blocks: 9 (up to and including Asha) + 12 between + 15 (Bhaskar and everyone to the right) = 36.
 **Check:** In a row of 36, the 22nd from the left is 36 + 1 - 22 = 15th from the right. Positions 10 to 21 are 12 people. Verified by script.
 **Explain simply:**
 - "People between" excludes both named people, so add 1 to get the position difference.
 - Counting from the left and from the right counts the same person twice, hence the "- 1".
 **Likely follow-ups:** 1) *If only 10 people stood between them?* Bhaskar is 9 + 11 = 20th from the left, so the row has 20 + 15 - 1 = 34. 2) *How many stand to the right of Bhaskar?* 14.
-**Common mistakes / traps:** Forgetting the "+1" and getting Bhaskar at 21 (total 35), or adding 9 + 12 + 15 = 36 by luck. (It does work here: 9 counts the people up to and including Asha, 12 are between, and 15 counts Bhaskar and everyone to his right. But it is easy to misapply, so use the position method.)
+**Common mistakes / traps:** Forgetting the "+1" and getting Bhaskar at 21 (total 35); or adding the three blocks when Bhaskar is to the LEFT of Asha, where the blocks overlap.
 
 ### Q17 ⭐⭐⭐ 🟡 In a certification batch, Tara is 12th from the top in the Excel test. In the SQL test she drops 10 places and is 27th from the bottom. No ties in either test. How many people are in the batch?
 **Asked at:** commonly asked (no company-specific report found); "rank changes between two tests" is a common prep-site variant (unverified).
@@ -383,7 +383,7 @@ Table:
 | Fay | 68 | 6 | 4 |
 
 **Fast method (30 seconds):** Competition: count people strictly above, add 1. Dense: count distinct scores strictly above, add 1.
-**Check:** Verified by script; the two formulas give Di 5 and 3. In SQL these correspond to RANK() and DENSE_RANK() (named from memory; not run here).
+**Check:** Verified by script; the two formulas give Di 5 and 3. In SQL these are RANK() and DENSE_RANK(); run in SQLite on these six rows, both give Di 5 and 3.
 **Explain simply:**
 - Competition ranking leaves gaps after ties (like a race: two golds, no silver, the next person gets bronze).
 - Dense ranking never leaves gaps, so the top rank number equals the number of distinct scores.
@@ -411,9 +411,9 @@ Table:
 **Explain simply:**
 - Positive clue ("A is immediately before C") cuts many arrangements; a negative clue ("A is not first") cuts only some.
 - Worked mini-example: 4 people, "A not first" and "B not last". With no other clue there are 24 orders; inclusion-exclusion gives 24 - 6 - 6 + 2 = 14 left (checked by script). Two negatives alone barely help.
-- In Q18, "Q is not 5th" was the last clue used: it chose between two surviving queues.
+- In {{Q18}}, "Q is not 5th" was the last clue used: it chose between two surviving queues.
 - Good habit: keep a small grid of people against positions and cross out the banned cell the moment you read a negative clue; that costs nothing and prevents later mistakes.
-**Likely follow-ups:** 1) *Can a negative clue ever be the key one?* Yes, as the final tie-break (Q18; in Q19 the plain clue "D is interviewed after A" played the same last-step role). 2) *What if all clues are negative?* Count: the arrangements left after the exclusions; use a grid.
+**Likely follow-ups:** 1) *Can a negative clue ever be the key one?* Yes, as the final tie-break ({{Q18}}; in {{Q19}} the plain clue "D is interviewed after A" played the same last-step role). 2) *What if all clues are negative?* Count: the arrangements left after the exclusions; use a grid.
 **Common mistakes / traps:** Forgetting a negative clue after using it once, or trying to start the puzzle from a negative clue and guessing.
 
 ### Q24 ⭐⭐ 🟢 A is older than B. C is older than B. Can you say who is the oldest of the three? Explain why or why not.
@@ -438,7 +438,7 @@ Table:
 - Order of attempt (our suggestion): (1) direct inequality, (2) single-formula rank counts (top + bottom = total + 1), (3) coded inequality, (4) puzzles with many clues.
 - Skip rule (our suggestion): if you have no chain after about 30 to 45 seconds, mark it and move on; if negative marking applies, guess only when you can drop at least one option (check the test's own rules).
 - Sign routine: decode symbols first and write the chain in one line; a conclusion is sure only if a continuous path of same-direction signs joins the two letters; if the path needs a reversal (> then <), say "cannot be determined".
-- Worked mini-example (Q13 style): P >= Q > R <= S; P and S are not on one directional path, so neither "P > S" nor "P <= S" is sure.
+- Worked mini-example ({{Q13}} style): P >= Q > R <= S; P and S are not on one directional path, so neither "P > S" nor "P <= S" is sure.
 - Useful sanity test: try two sets of numbers; if both conclusions can hold, it is "not determined".
 **Likely follow-ups:** 1) *How many ranking questions could you do in 10 minutes?* About 13 at 45 seconds each, arithmetic only (600 / 45 = 13.3); real speed varies. 2) *What if you finish early?* Re-check signs on the items you did fastest.
 **Common mistakes / traps:** Spending 3 minutes on one hard puzzle, and reading ">=" as ">" in the conclusion.
@@ -498,7 +498,7 @@ Table:
 3. (a) F < D: F <= B and C < D, but B and D are linked only through C, and the chain goes B >= C then C < D (down, then up). B versus D is open. Not definite.
 4. (b) A > D: A is above B, but B and D are not comparable. Not definite.
 5. (d) F <= C: F is below B, C is also below B. F and C are two items under the same top; their order is unknown. Not definite.
-**Fast method (30 seconds):** Look for an option where the arrows all point the same direction between the two letters. Between E and C they do (both ">" direction reading E = D > C). For the others, spot the place where the direction flips (B >= C < D).
+**Fast method (30 seconds):** Look for an option where the arrows all point the same direction between the two letters. Between E and C they do (read from E: E = D > C). For the others, spot the place where the direction flips (B >= C < D).
 **Check:** Verified by brute-force enumeration of all integer assignments 0 to 5: (c) was true in every case; (a), (b), (d) each came out both true and false in some case.
 **Explain simply:**
 - A conclusion "definitely follows" only if it is true in every possible set of numbers that fits the statement.
@@ -571,7 +571,7 @@ Table:
 - "Immediately after" means the two are neighbours with no gap.
 - "Two places ahead" means a gap of exactly one person between them.
 - Try the possible positions of the most restricted pair first; most cases die quickly.
-**Likely follow-ups:** 1) *If B could finish last, would the answer stay unique?* No; A=3, B=5 then D,C would take 1,2 or... D C must be neighbours among 1,2,4: slots 1,2, leaving E at 4, so another order D C A E B appears (checked by hand). 2) *Who finishes second?* E.
+**Likely follow-ups:** 1) *If the clue "B does not finish last" were dropped?* Two orders fit, A E B D C and D C A E B, so third place could be B or A and the answer would no longer be unique (by script). 2) *Who finishes second?* E.
 **Common mistakes / traps:** Reading "two places ahead" as "immediately ahead", or forgetting that D must come before C, not after.
 
 ### Q32 ⭐⭐ 🟡 Out of 30 candidates ranked by score with no ties, Tej scored higher than at least 8 candidates and lower than at least 5. What is the best and the worst rank (from the top) that Tej can have?
@@ -744,7 +744,7 @@ Table:
 **Explain simply:**
 - Rank from top + rank from bottom = total + 1, because the person is counted in both.
 - People strictly between two ranks = (difference of ranks) - 1.
-**Likely follow-ups:** 1) *What if 18 scored more than Zoya and 12 scored less than her?* The counts would then need to fit the total of 50 (18 above, Zoya, 12 below makes 31, leaving 19 unplaced), so always check the totals match before answering. 2) *How many scored below Zoya?* The 18 between, Yash and the 12 below Yash: 18 + 1 + 12 = 31 (also 50 - 19 = 31).
+**Likely follow-ups:** 1) *What if the question said 18 scored more than Zoya and 12 scored less than Zoya?* Then there would be only 18 + 1 + 12 = 31 candidates, not 50. With no ties the facts contradict each other, so say so; always check that the counts add up to the total. 2) *How many scored below Zoya?* The 18 between, Yash and the 12 below Yash: 18 + 1 + 12 = 31 (also 50 - 19 = 31).
 **Common mistakes / traps:** Answering 19 (38 - 19) by forgetting to remove the two endpoints, or treating "18 scored more than Zoya" as Zoya's rank 18.
 
 ### Q40 ⭐⭐ 🟡 State the conditions under which an "either I or II follows" answer is correct in inequality questions, and show them on a short example.
@@ -833,7 +833,7 @@ Final arrangement: 1 H, 2 C, 3 F, 4 A, 5 D, 6 G, 7 B, 8 E.
 2. Block 1: A then G (G right behind A). Block 2: F, one gap, C, E (positions f, f+2, f+3).
 3. A is ahead of F; B is behind F. Positions 1 to 6 hold A, G, F, C, E, B.
 4. If A G come first (positions 1, 2), F is 3, the gap is 4, C 5, E 6, and B must fill the gap at 4. B is behind F, which is true.
-5. Other placements fail: A G cannot sit between F and C without breaking "A ahead of F"; A G after F is also forbidden; and F cannot be later than 3 since C and E need positions up to f+3 <= 6.
+5. No other placement works: A is ahead of F, so the A G pair is in front of F, which puts F at 3 or later. C and E need f+2 and f+3 to be at most 6 (D is 7th), so f is at most 3. Hence F is 3rd.
 Final queue: 1 A, 2 G, 3 F, 4 B, 5 C, 6 E, 7 D.
 **Check:** All 5040 orders tested: only one fits (verified by script).
 **Explain simply:**
@@ -855,7 +855,7 @@ Final queue: 1 A, 2 G, 3 F, 4 B, 5 C, 6 E, 7 D.
 **Explain simply:**
 - "Independent" here means the two rules involve different people, so each cuts the count in half.
 - Factorial (n!) means n x (n-1) x ... x 1.
-**Likely follow-ups:** 1) *If A before B and B before C?* 120/6 = 20 (see Q46). 2) *Add D before E too (so C before D before E, and A before B)?* The order of C, D, E is fixed (1 in 6) and A before B is 1 in 2: 120/12 = 10 (brute-forced).
+**Likely follow-ups:** 1) *If A before B and B before C?* 120/6 = 20 (see {{Q46}}). 2) *Add D before E too (so C before D before E, and A before B)?* The order of C, D, E is fixed (1 in 6) and A before B is 1 in 2: 120/12 = 10 (brute-forced).
 **Common mistakes / traps:** Counting E as restricted; adding instead of multiplying fractions.
 
 ### Q46 ⭐ 🟡 Five candidates A to E are interviewed one per slot. A must be interviewed before B and B before C; D and E are unrestricted. How many different orders are possible?

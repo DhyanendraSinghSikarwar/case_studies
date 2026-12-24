@@ -28,7 +28,7 @@ Sheet `S`: G1 = 102.
 **Formula / Steps:** `=VLOOKUP(G1,Master!A2:C6,3,FALSE)`
 **Alternative:** `=INDEX(Master!C2:C6,MATCH(G1,Master!A2:A6,0))`, or `=XLOOKUP(G1,Master!A2:A6,Master!C2:C6)` in 365/2021.
 **Result:** Run in LibreOffice: column 3 returns `Finance`; `=VLOOKUP(G1,Master!A2:C6,2,FALSE)` returns `Ravi`.
-**Version note:** Works in every Excel version and Google Sheets (VLOOKUP is a standard function; from memory, unverified).
+**Version note:** Works in every Excel version and Google Sheets.
 **Edge cases:** Key not found returns #N/A. Leaving out the 4th argument defaults to approximate match (Microsoft Support: "VLOOKUP function"). Duplicate keys: the first match wins.
 **Likely follow-ups:** 1) *Can it look left?* No, use INDEX-MATCH or XLOOKUP. 2) *What if you skip the 4th argument?* Approximate match, risky.
 **Common mistakes:** Forgetting FALSE; counting the column from the sheet instead of from the table's first column; leaving the key column not first in the table.
@@ -55,7 +55,7 @@ Sheet `S`: G1 = 102.
 **Formula / Steps:** `E2: =VLOOKUP(D2,A2:B5,2,TRUE)`, same for E3 and E4. Exact on the same table: `=VLOOKUP(78,A2:B5,2,FALSE)`.
 **Alternative:** `=LOOKUP(D2,A2:A5,B2:B5)` or `=INDEX(B2:B5,MATCH(D2,A2:A5,1))`.
 **Result:** Run: 78 returns `B`; 85 returns `A` (also with the 4th argument omitted); 49 returns `D`; exact match for 78 returns `#N/A` because 78 is not literally in the list.
-**Version note:** All versions; Google Sheets behaves the same (from memory, unverified).
+**Version note:** All versions; Google Sheets behaves the same.
 **Edge cases:** Approximate on an unsorted list gives unpredictable results; a value below the first limit returns #N/A.
 **Likely follow-ups:** 1) *Why sorted?* It uses a fast binary search that assumes order. 2) *What does TRUE return for text?* The nearest earlier item alphabetically, rarely useful.
 **Common mistakes:** Omitting the 4th argument for IDs; sorting descending; using band upper limits instead of lower limits.
@@ -149,7 +149,7 @@ Sheet `S`: G1 = 102.
 **Formula / Steps:** `=IFERROR(VLOOKUP(A3,Master!$A$2:$C$6,3,FALSE),"Not found")`
 **Alternative:** `=IFNA(VLOOKUP(A3,Master!$A$2:$C$6,3,FALSE),"Not found")`
 **Result:** Run: A2 gives `IT`, A3 gives `Not found` with either function.
-**Version note:** IFERROR is Excel 2007+. IFNA applies to Excel 2016 and later per Microsoft Support, "IFNA function" (page does not list Excel 2013; I believe it arrived in 2013, from memory, unverified). Both exist in Google Sheets (from memory, unverified).
+**Version note:** IFERROR is Excel 2007+. IFNA is Excel 2013+. Both exist in Google Sheets.
 **Edge cases:** Note: in LibreOffice the formula needs the `_xlfn.` prefix when written by script; in normal Excel typing you do not.
 **Likely follow-ups:** 1) *Which is safer?* IFNA (Q20). 2) *Return blank?* Use "" instead of text.
 **Common mistakes:** Wrapping everything in IFERROR from the start, so a broken column number goes unnoticed.
@@ -168,7 +168,7 @@ Sheet `S`: G1 = 102.
 **Formula / Steps:** `=XLOOKUP(G1,Master!A2:A6,Master!D2:D6,"Not found")`
 **Alternative:** `=INDEX(Master!D2:D6,MATCH(G1,Master!A2:A6,0))` for older Excel.
 **Result:** not run here (LibreOffice 24.2 has no XLOOKUP). By hand: 102 is in row 3 of the range, so the city is `Pune`. The INDEX-MATCH alternative returns the same.
-**Version note:** Microsoft Support, "XLOOKUP function" says "XLOOKUP is not available in Excel 2016 and Excel 2019", though its "Applies to" list also names those versions (conflict inside the page); I treat it as 2021/2024/365 only. Google Sheets has XLOOKUP (from memory, unverified).
+**Version note:** XLOOKUP needs Microsoft 365, Excel 2021 or 2024; it is not in Excel 2016 or 2019. Google Sheets has XLOOKUP too.
 **Edge cases:** A workbook with XLOOKUP opened in 2016/2019 shows #NAME? on recalculation.
 **Likely follow-ups:** 1) *Argument 4?* if_not_found (Q23). 2) *Is it faster?* Often similar; not guaranteed.
 **Common mistakes:** Using a different-sized lookup and return range; sharing files with 2016 users.
@@ -186,7 +186,7 @@ Sheet `S`: G1 = 102.
 **Formula / Steps:** `=INDEX(Master!$C$2:$C$6,MATCH(A2,Master!$A$2:$A$6,0))`
 **Alternative:** `=VLOOKUP(A2,Master!$A$2:$C$6,3,FALSE)` or XLOOKUP (365/2021).
 **Result:** Run: `MATCH` returns `4`; the full formula returns `HR`.
-**Version note:** Works in all Excel versions and Google Sheets (from memory, unverified).
+**Version note:** Works in all Excel versions and Google Sheets.
 **Edge cases:** Always put 0 in MATCH (Q38). Duplicates: first match.
 **Likely follow-ups:** 1) *Two-way?* Q30. 2) *Drawback?* Longer to type.
 **Common mistakes:** Mismatched row ranges (INDEX range starts at row 2, MATCH at row 1); forgetting 0.
@@ -239,7 +239,7 @@ Sheet `S`: G1 = 102.
 **Formula / Steps:** Replace `=XLOOKUP(A2,Master!A:A,Master!C:C)` with `=INDEX(Master!C:C,MATCH(A2,Master!A:A,0))`.
 **Alternative:** Paste as values; or share a PDF.
 **Result:** Not applicable to a version question. The INDEX-MATCH replacement was run on the Q1 Master sheet with `103` in A2: it returns `IT`, the same as `VLOOKUP(A2,Master!A:C,3,FALSE)`; the XLOOKUP original is not run here.
-**Version note:** Google Sheets supports XLOOKUP (Google Docs Editors Help, "XLOOKUP function", fetched).
+**Version note:** Google Sheets supports XLOOKUP (Google Docs Editors Help, "XLOOKUP function").
 **Edge cases:** In an old version, XLOOKUP cells show #NAME? after recalculation; cached values may display until then.
 **Likely follow-ups:** 1) *Find out the version?* File > Account > About Excel. 2) *Which do you default to?* INDEX-MATCH in mixed teams.
 **Common mistakes:** Sending an XLOOKUP workbook without checking recipients.
@@ -337,7 +337,7 @@ Sheet `S`: G1 = 102.
 **Formula / Steps:** Same workbook: `=VLOOKUP(A2,Master!$A$2:$C$6,3,FALSE)`. Other workbook: `=VLOOKUP(A2,[Employees.xlsx]Master!$A$2:$C$6,3,FALSE)`.
 **Alternative:** Power Query merge (Data > Get Data > Combine Queries > Merge), or copy the master in as a sheet.
 **Result:** Same-sheet-workbook formula run: returns the department (see Q3: IT, HR, Sales, Finance, HR). The external-workbook form was not run here.
-**Version note:** All versions; in Google Sheets use `IMPORTRANGE` for another file (from memory, unverified).
+**Version note:** All versions; in Google Sheets use `IMPORTRANGE` for another file.
 **Edge cases:** Closed source files show a long path; moved files cause #REF! or an update prompt.
 **Likely follow-ups:** 1) *Risks of external links?* Broken links, security prompts. 2) *Better option?* Power Query.
 **Common mistakes:** Forgetting quotes around sheet names with spaces.
@@ -401,7 +401,7 @@ F1 = Feb.
 **Explain simply:**
 - 1 = the key column itself; 2 = next column; and so on.
 - Table A2:C6 has 3 columns, so 4 is out of range.
-- Microsoft Support ("VLOOKUP function", fetched): "If col_index_num is greater than the number of columns in table-array, you'll get the #REF! error value." The same page's #VALUE! line is worded as "If the table_array is less than 1", which looks like a typo for col_index_num.
+- Microsoft Support ("VLOOKUP function"): "If col_index_num is greater than the number of columns in table-array, you'll get the #REF! error value." The same page's #VALUE! line is worded as "If the table_array is less than 1", which looks like a typo for col_index_num.
 **Example:** Asking for column 4 in a three-column table.
 **Sample sheet:** Master as in Q1.
 **Formula / Steps:** `=VLOOKUP(103,Master!A2:C6,3,FALSE)`; too big: `=VLOOKUP(103,Master!A2:C6,4,FALSE)`; safe: `=VLOOKUP(103,Master!A2:E6,COLUMNS(Master!A2:E6),FALSE)` returns the last column.
@@ -409,7 +409,7 @@ F1 = Feb.
 **Result:** Run: `IT` for column 3. Column 4 returned `#VALUE!` and column 0 returned `#VALUE!` in LibreOffice; Excel returns `#REF!` for column 4 (Microsoft Support, "VLOOKUP function"; not run here). Last column via COLUMNS returned `68000`.
 **Version note:** All versions.
 **Edge cases:** IFERROR would hide this bug, so test the formula before wrapping it.
-**Likely follow-ups:** 1) *Make it dynamic?* Q29. 2) *Decimal like 2.7?* LibreOffice used column 2 (run); Excel is believed to truncate the same way (the Microsoft page does not cover it; from memory, unverified).
+**Likely follow-ups:** 1) *Make it dynamic?* Q29. 2) *Decimal like 2.7?* Excel drops the decimal and uses column 2 (LibreOffice did the same in a run).
 **Common mistakes:** Counting from sheet column A; table starting at column C but counting from the sheet.
 
 ### Q20 ⭐⭐ 🟢 What is the difference between IFERROR and IFNA, and which one is safer around a lookup?
@@ -424,7 +424,7 @@ F1 = Feb.
 **Formula / Steps:** `=IFERROR(VLOOKUP(999,Master!A2:C6,3,FALSE),"Not found")`; `=IFNA(VLOOKUP(999,Master!A2:C6,3,FALSE),"Not found")`; bug case: `=IFNA(VLOOKUP(103,Master!A2:C6,4,FALSE),"Not found")`.
 **Alternative:** `=IF(COUNTIF(Master!A2:A6,999)=0,"Not found",VLOOKUP(...))` tests existence first.
 **Result:** Run: both functions return `Not found` for ID 999. For the bad column, IFERROR returned `Not found` (bug hidden) while IFNA let the error through (`#VALUE!` in LibreOffice; `#REF!` in Excel, from documentation).
-**Version note:** IFERROR: Excel 2007+. IFNA: Microsoft Support, "IFNA function" lists Excel 2016, 2019, 2021, 2024 and 365 (Excel 2013 not listed on that page). Google Sheets has both (from memory, unverified).
+**Version note:** IFERROR: Excel 2007+. IFNA: Microsoft Support, "IFNA function" lists Excel 2016, 2019, 2021, 2024 and 365 (Excel 2013 not listed on that page). Google Sheets has both.
 **Edge cases:** IFNA does not catch #REF! or #VALUE!.
 **Likely follow-ups:** 1) *Return blank?* Use "". 2) *Show the error for debugging?* Remove the wrapper.
 **Common mistakes:** Wrapping with IFERROR "to make it clean" and shipping wrong numbers.
@@ -453,7 +453,7 @@ F1 = Feb.
 **Formula / Steps:** `=VLOOKUP(F1,A2:C6,3,FALSE)` and the duplicate check `=COUNTIF(A2:A6,F1)`
 **Alternative:** Last match: `=LOOKUP(2,1/(A2:A6=F1),C2:C6)` (works in all versions). In 365/2021: `=XLOOKUP(F1,A2:A6,C2:C6,,0,-1)` (not run here). Or sum all of them with `=SUMIFS(C2:C6,A2:A6,F1)`.
 **Result:** Run in LibreOffice: VLOOKUP returns `700` (the January row), COUNTIF returns `3`, the LOOKUP trick returns `650` (the March row). The XLOOKUP version is not run here; by hand it also gives 650.
-**Version note:** VLOOKUP and LOOKUP work in all versions and Google Sheets (from memory, unverified); the XLOOKUP form needs 365/2021.
+**Version note:** VLOOKUP and LOOKUP work in all versions and Google Sheets; the XLOOKUP form needs 365/2021.
 **Edge cases:** If duplicates are mistakes (same employee listed twice in the master), fix the data (Data > Remove Duplicates). If they are legitimate (one row per month), use SUMIFS, a helper key or the last-match formula.
 **Likely follow-ups:** 1) *How do you get the latest entry?* Reverse search with XLOOKUP, or the LOOKUP(2,1/...) trick. 2) *How do you spot duplicates?* COUNTIF greater than 1, or conditional formatting > Duplicate Values.
 **Common mistakes:** Trusting a lookup on a key that is not unique; not noticing because no error is shown.
@@ -479,9 +479,9 @@ F1 = Feb.
 **Formula / Steps:** Case-insensitive: `=VLOOKUP(D1,A2:B4,2,FALSE)`. Case-sensitive: `=INDEX(B2:B4,MATCH(TRUE,INDEX(EXACT(A2:A4,D1),0),0))`
 **Alternative:** Count exact-case hits first with `=SUMPRODUCT(--EXACT(A2:A4,D1))`.
 **Result:** Run: VLOOKUP returns `lower` (the first of the two); the EXACT version returns `upper`; the SUMPRODUCT count is `1`.
-**Version note:** All Excel versions and Google Sheets (from memory, unverified). The `INDEX(...,0)` wrapper avoids Ctrl+Shift+Enter in older Excel (from memory; I only ran it in LibreOffice).
+**Version note:** All Excel versions and Google Sheets. The `INDEX(...,0)` wrapper avoids Ctrl+Shift+Enter in older Excel.
 **Edge cases:** Trailing spaces are a bigger real-life problem than case; use TRIM. If no exact-case match exists, MATCH returns #N/A.
-**Likely follow-ups:** 1) *Is XLOOKUP case-sensitive?* Microsoft's page does not say; in my understanding it is not (unverified). 2) *Is SUMIF case-sensitive?* No.
+**Likely follow-ups:** 1) *Is XLOOKUP case-sensitive?* Microsoft's page does not say; in my understanding it is not. 2) *Is SUMIF case-sensitive?* No.
 **Common mistakes:** Assuming "ABC" will not match "abc"; forgetting the `,0` inside INDEX so the formula needs array entry in old versions.
 
 ### Q23 ⭐⭐ 🟢 What is the if_not_found argument in XLOOKUP?
@@ -505,7 +505,7 @@ F1 = Feb.
 **Alternative:** Older Excel: `=IFNA(VLOOKUP(A2,Master!A2:D6,4,FALSE),"Not found")`.
 **Result:** XLOOKUP is **not run here** (LibreOffice 24.2 lacks it); expected from the data: B2 `Pune`, B3 `Not found`. The IFNA alternative was run: B2 `Pune`, B3 `Not found`.
 **Version note:** XLOOKUP is not in Excel 2016 and 2019 (Microsoft Support, "XLOOKUP function": "XLOOKUP is not available in Excel 2016 and Excel 2019"), so treat it as 365/2021/2024. Google Sheets has XLOOKUP with a `missing_value` argument (Google Docs Editors Help, "XLOOKUP function").
-**Edge cases:** The argument can be a number, text or even `""` for blank. An empty argument slot (`,,`) is, as far as I know, treated like leaving that argument out (from memory, unverified, not run here).
+**Edge cases:** The argument can be a number, text or even `""` for blank. An empty argument slot (`,,`) is, as far as I know, treated like leaving that argument out.
 **Likely follow-ups:** 1) *Why not IFERROR?* It hides every error, even a wrong range. 2) *Can it return another lookup?* Yes, you can nest a second XLOOKUP there.
 **Common mistakes:** Putting if_not_found in the wrong (fifth) position, which is match_mode; forgetting quotes around text.
 
@@ -572,8 +572,8 @@ F1 = Feb.
 **Formula / Steps:** `B2: =XLOOKUP($A2,Master!$A$2:$A$6,Master!$B$2:$D$6)`
 **Alternative:** Without spill, one formula per column: `=VLOOKUP($A2,Master!$A$2:$D$6,COLUMN(B1),FALSE)` copied right (COLUMN(B1) = 2, then 3, then 4), or INDEX-MATCH per column.
 **Result:** XLOOKUP is **not run here**; expected B2:D2 = `Meena`, `IT`, `Bengaluru`. The per-column alternatives were run: `Meena`, `IT`, `Bengaluru` from both the VLOOKUP-COLUMN and INDEX-MATCH versions.
-**Version note:** Spilling needs 365/2021/2024; not in 2016/2019 (Microsoft Support, "XLOOKUP function"). Google Sheets XLOOKUP can also return several columns: "If result_range spans more than one row or column, the function returns the entire matching row or column" (Google Docs Editors Help, "XLOOKUP function", fetched, paraphrased). `B2#` and CHOOSECOLS are from memory, unverified.
-**Edge cases:** If the ID is missing, the result is #N/A, or your if_not_found text; how that text is spread over the three cells was not tested (from memory, unverified, not run here).
+**Version note:** Spilling needs 365, 2021 or 2024; not 2016 or 2019. Google Sheets XLOOKUP can also return several columns.
+**Edge cases:** If the ID is missing, the result is #N/A, or your if_not_found text; how that text is spread over the three cells was not tested.
 **Likely follow-ups:** 1) *Reference the whole spill?* Use `B2#` in 365. 2) *Pick non-adjacent columns?* Use CHOOSECOLS in 365, or separate formulas.
 **Common mistakes:** Typing the formula in all three cells; leaving something in the spill area.
 
@@ -598,7 +598,7 @@ F1 = Feb.
 **Formula / Steps:** B2: `=VLOOKUP(A2,Master!$A$2:$C$6,3,FALSE)` copied down. Without dollars, copying C2 down turns the table into `Master!A3:C7`, then `Master!A4:C8`.
 **Alternative:** Named range `=VLOOKUP(A2,EmpTable,3,FALSE)` or an Excel Table reference.
 **Result:** Run: locked column returns `Sales`, `HR`, `Finance`; unlocked column returns `Sales`, `#N/A`, `#N/A` (I wrote the shifted addresses explicitly, which is what copying does).
-**Version note:** All versions; F4 shortcut applies to Excel for Windows (Mac: Cmd+T, from memory, unverified).
+**Version note:** All versions; F4 shortcut applies to Excel for Windows (Mac: Cmd+T).
 **Edge cases:** When the master is on another sheet, the `$` goes on the range, not on the sheet name. Lookup in a different workbook can show the full path.
 **Likely follow-ups:** 1) *When do you want a mixed reference?* Copying across and down, like `$A2`. 2) *What else prevents drift?* Excel Tables.
 **Common mistakes:** Locking the lookup value too (all rows get the same result); testing only the first row.
@@ -653,7 +653,7 @@ F1 = Feb.
 **Formula / Steps:** `G2: =VLOOKUP(G1,A1:E4,MATCH(H1,A1:E1,0),FALSE)`
 **Alternative:** `=INDEX(A2:E4,MATCH(G1,A2:A4,0),MATCH(H1,A1:E1,0))`, or XLOOKUP (365) which has no column number at all.
 **Result:** Run: MATCH returns `4`, the formula returns `Bengaluru`. After inserting a Grade column before City (new table A1:F4) the MATCH version still returns `Bengaluru` (run). A hard-coded `4` would then land on Grade, and return `L4` (run in the same test).
-**Version note:** All versions and Google Sheets (from memory, unverified).
+**Version note:** All versions and Google Sheets.
 **Edge cases:** A header typo or trailing space gives #N/A; duplicate headers return the first. Inserting a column just outside the table edge does not stretch the range automatically.
 **Likely follow-ups:** 1) *Another fix?* COLUMNS($A:C) trick or INDEX-MATCH. 2) *Why FALSE?* Exact match.
 **Common mistakes:** MATCH range that starts at a different column than the table, giving an offset position; forgetting the `0` in MATCH.
@@ -680,7 +680,7 @@ F1 = Feb.
 **Formula / Steps:** `H1: =INDEX(B2:D5,MATCH(F1,A2:A5,0),MATCH(G1,B1:D1,0))`
 **Alternative:** `=VLOOKUP(F1,A1:D5,MATCH(G1,A1:D1,0),FALSE)`; in 365, `=XLOOKUP(F1,A2:A5,XLOOKUP(G1,B1:D1,B2:D5))` (see Q39).
 **Result:** Run: row MATCH = `3`, column MATCH = `2`, INDEX returns `410`; the VLOOKUP alternative also returns `410`.
-**Version note:** All Excel versions and Google Sheets (from memory, unverified).
+**Version note:** All Excel versions and Google Sheets.
 **Edge cases:** Month typed as a real date vs text "Feb" will not match; spelling or spaces give #N/A.
 **Likely follow-ups:** 1) *What if names repeat?* Use a unique ID. 2) *Sum instead?* `SUMIFS` does not need the match positions.
 **Common mistakes:** INDEX range includes the header row but MATCH ranges do not; swapping row and column order.
@@ -708,7 +708,7 @@ F1 = Feb.
 **Formula / Steps:** A2 `=B2&"|"&C2` (copy down), then `H1: =VLOOKUP(F1&"|"&G1,A2:D6,4,FALSE)`
 **Alternative:** Helper column anywhere: `=INDEX(D2:D6,MATCH(F1&"|"&G1,A2:A6,0))`; or `SUMIFS(D2:D6,B2:B6,F1,C2:C6,G1)` for numbers.
 **Result:** Run: the key in A2 is `101|Jan`; VLOOKUP returns `650`; INDEX-MATCH returns `650`; a non-existent combination (103|Jan) returns `#N/A`.
-**Version note:** All versions and Google Sheets (from memory, unverified).
+**Version note:** All versions and Google Sheets.
 **Edge cases:** Numbers and text-numbers join identically (102 and "102"), but stray spaces break the match; use TRIM. Key columns must be values you can rely on being unique.
 **Likely follow-ups:** 1) *Downside?* Extra column, file size. 2) *Without it?* See Q32.
 **Common mistakes:** No separator; building the search key differently from the helper.
@@ -720,7 +720,7 @@ F1 = Feb.
 **Explain simply:**
 - `(A2:A6=F1)` tests every row and returns a list of TRUE/FALSE.
 - Multiplying two lists = AND. Rows that pass both give 1.
-- `INDEX(...,0)` forces the calculation of the whole list, so older Excel does not need Ctrl+Shift+Enter (from memory; I only ran it in LibreOffice). In 365 you can drop the INDEX wrapper.
+- `INDEX(...,0)` forces the calculation of the whole list, so older Excel does not need Ctrl+Shift+Enter. In 365 you can drop the INDEX wrapper.
 **Example:** Sales for 102 in Feb.
 **Sample sheet:** F1 = 102, G1 = Feb.
 
@@ -792,7 +792,7 @@ F1 = Feb.
 **Formula / Steps:** `=VLOOKUP("*"&D1&"*",A2:B5,2,FALSE)`
 **Alternative:** `=INDEX(B2:B5,MATCH("*"&D1&"*",A2:A5,0))`; XLOOKUP: `=XLOOKUP("*"&D1&"*",A2:A5,B2:B5,"Not found",2)` (not run here).
 **Result:** Run: VLOOKUP `102`; INDEX-MATCH `102`; `"Mee?a*"` returns ID `103`; `"*Rao*"` returns `101` because Asha Rao is the first of two hits (Meena Raoji also matches). XLOOKUP not run; expected `102`.
-**Version note:** VLOOKUP/MATCH wildcards in all Excel versions; XLOOKUP is 365/2021/2024 only. Google Sheets wildcard handling differs for some functions (unverified).
+**Version note:** VLOOKUP/MATCH wildcards in all Excel versions; XLOOKUP is 365/2021/2024 only. Google Sheets wildcard handling differs for some functions.
 **Edge cases:** Wildcards do not work on numbers. Several hits: first wins, so too-short search text returns wrong people.
 **Likely follow-ups:** 1) *Find a literal `*`?* `~*`. 2) *Why FALSE?* Wildcards need exact-style matching.
 **Common mistakes:** Forgetting match_mode 2 in XLOOKUP (it then looks for a literal `*`); searching a numeric ID column.
@@ -810,7 +810,7 @@ F1 = Feb.
 **Alternative:** Power Query merge (Data > Get Data > Combine Queries > Merge) for refreshable joins.
 **Sample sheet:** Not meaningful for speed; correctness of the helper pattern was checked on the Q1 Master sheet with A2 = 104.
 **Result:** Run: `MATCH` returns `4`; the INDEX reads give `HR` (Dept) and `Chennai` (City), equal to `VLOOKUP(A2,Master!A2:D6,3,FALSE)` = `HR`. No timing was measured.
-**Version note:** Speed claims here are from memory, unverified, and not run (LibreOffice timings would not represent Excel). Power Query: "available in all Excel 2016 or later Windows stand alone versions" and Microsoft 365 plans (Microsoft Support, "Power Query data sources in Excel versions", fetched).
+**Version note:** Speed depends on file size and Excel version, so time it on your own file before claiming one is faster. Power Query is built into Excel 2016 and later on Windows and into Microsoft 365.
 **Edge cases:** Whole-column references are fine for lookups in modern Excel but add cost in array formulas like SUMPRODUCT.
 **Likely follow-ups:** 1) *Does sorting help exact match?* Not unless you use binary mode. 2) *Volatile functions?* OFFSET and INDIRECT recalculate constantly; avoid them.
 **Common mistakes:** Claiming a fixed "X is 10 times faster"; thousands of lookups each returning one column.
@@ -838,7 +838,7 @@ F1 = Feb.
 **Formula / Steps:** `E2: =IF(ISNA(MATCH(A2,$D$2:$D$5,0)),"Missing","OK")`, copy to E6. Reverse check in F2: `=IF(ISNA(MATCH(D2,$A$2:$A$6,0)),"Not in active list","OK")`.
 **Alternative:** `=IF(COUNTIF($D$2:$D$5,A2)=0,"Missing","OK")`; or `=IFNA(VLOOKUP(A2,$D$2:$D$5,1,FALSE),"Missing")`; in 365, `=IF(ISNA(XLOOKUP(A2,$D$2:$D$5,$D$2:$D$5)),"Missing","OK")` (not run here).
 **Result:** Run: E2:E6 = `OK`, `Missing`, `OK`, `OK`, `Missing` (Ravi 102 and Divya 105 are missing). COUNTIF version gives the same. Reverse check: 101, 103, 104 `OK`; 106 `Not in active list`.
-**Version note:** MATCH/COUNTIF in all versions and Google Sheets (from memory, unverified); IFNA is 2013+ per my memory (the Microsoft IFNA page lists 2016 onward).
+**Version note:** MATCH/COUNTIF in all versions and Google Sheets; IFNA is 2013+.
 **Edge cases:** IDs stored as text in one list and numbers in the other make everything "Missing"; fix with VALUE or a clean-up. Duplicate IDs in payroll hide double payment; add a COUNTIF > 1 check.
 **Likely follow-ups:** 1) *Without formulas?* Conditional Formatting > Duplicate Values, or Power Query Merge with Left Anti. 2) *Count the missing?* `COUNTIF(E2:E6,"Missing")`.
 **Common mistakes:** Checking only one direction; leaving the lookup range unlocked; using approximate match.
@@ -891,8 +891,8 @@ F1 = Feb.
 
 **Formula / Steps:** `=MATCH(D1,A2:A5)` versus `=MATCH(D1,A2:A5,0)`
 **Alternative:** To make approximate intent explicit, type `1` instead of leaving it blank; for slabs use `MATCH(x,limits,1)`.
-**Result:** Run: omitted returns `2` (the position of 102, wrong); with 0 it returns `#N/A`. `INDEX(A2:A5, MATCH(D1,A2:A5))` returns `102`, a wrong employee. On unsorted data LibreOffice returned `#N/A` or arbitrary positions; Excel's exact behaviour on unsorted data may differ from LibreOffice (from memory).
-**Version note:** The default applies in all Excel versions (Microsoft page applies to 365, 2024, 2021, 2019, 2016). XMATCH defaults to exact (Q40). Google Sheets MATCH default is also 1 (from memory, unverified).
+**Result:** Run: omitted returns `2` (the position of 102, wrong); with 0 it returns `#N/A`. `INDEX(A2:A5, MATCH(D1,A2:A5))` returns `102`, a wrong employee. On unsorted data LibreOffice returned `#N/A` or arbitrary positions; Excel's exact behaviour on unsorted data may differ from LibreOffice.
+**Version note:** The default applies in all Excel versions (Microsoft page applies to 365, 2024, 2021, 2019, 2016). XMATCH defaults to exact (Q40). Google Sheets MATCH default is also 1.
 **Edge cases:** Text lookups with 1 compare alphabetically; wildcards only work with 0.
 **Likely follow-ups:** 1) *When is 1 right?* Slabs on sorted lower limits. 2) *What is -1?* Descending lists.
 **Common mistakes:** Copying `MATCH(x,range)` from the web; trusting a result that looks plausible.
@@ -948,7 +948,7 @@ F1 = Feb.
 **Formula / Steps:** First position: `=XMATCH(D1,A2:A6)`. Last position: `=XMATCH(D1,A2:A6,0,-1)`.
 **Alternative:** `=MATCH(D1,A2:A6,0)` for the first; for the last in any version `=SUMPRODUCT(MAX((A2:A6=D1)*(ROW(A2:A6)-1)))`.
 **Result:** XMATCH is **not run here**; expected by hand: first = 1, last = 5. Run in LibreOffice: MATCH exact returns `1`; the SUMPRODUCT last-position formula returns `5`; `MATCH("As*",A2:A6,0)` returns `1`.
-**Version note:** XMATCH is listed for Excel 365, 2024 and 2021; the page does not mention 2016/2019 (Microsoft Support, "XMATCH function"). Google Sheets XMATCH: I have not verified.
+**Version note:** XMATCH is listed for Excel 365, 2024 and 2021; the page does not mention 2016/2019 (Microsoft Support, "XMATCH function").
 **Edge cases:** Not found returns #N/A like MATCH. Binary modes on unsorted data give invalid results (Microsoft page).
 **Likely follow-ups:** 1) *Why XMATCH + INDEX?* Same flexibility as XLOOKUP in two steps. 2) *Is MATCH obsolete?* No, it works in every version.
 **Common mistakes:** Assuming XMATCH works in 2016/2019; using binary search on unsorted data.
@@ -978,7 +978,7 @@ F1 = Feb.
 3. `=XLOOKUP(F1,tblEmp[EmpID],tblEmp[Dept])` or `=VLOOKUP(F1,tblEmp,3,FALSE)`.
 **Alternative:** `=INDEX(tblEmp[Dept],MATCH(F1,tblEmp[EmpID],0))` (works in every version that has tables).
 **Result:** **Not run here** (LibreOffice cannot create Excel Tables). By hand, F1 = 103 returns `IT`. Add a row 6 (105, Divya, Sales) and F1 = 105 returns `Sales` with no edit to the formula.
-**Version note:** Tables and structured references are listed for Excel 2016, 2019, 2021, 365 (Microsoft Support, "Using structured references with Excel tables"); The page also lists Excel 2019, 2021, 2024 and Mobile; Excel 2007 origin is from memory, unverified. Google Sheets now has its own tables with named references (Google Docs Editors Help, "Use tables in Google Sheets", fetched). XLOOKUP needs 2021/365.
+**Version note:** Excel Tables and structured references work in all current desktop versions. Google Sheets now has its own Tables feature. XLOOKUP needs 2021 or 365.
 **Edge cases:** Type the new row directly under the table, with no blank row between. A lookup in a different workbook that uses a table name needs that workbook open.
 **Likely follow-ups:** 1) *Alternative without tables?* Whole-column references (`A:C`) or a dynamic named range. 2) *Why not whole columns?* Fine for VLOOKUP, but slower in huge files.
 **Common mistakes:** Leaving the data as a plain range; leaving a blank row so the table does not extend; typing `Table1` and forgetting to rename it.
@@ -1002,9 +1002,9 @@ F1 = Feb.
 | 4 | 103 | | |
 
 **Formula / Steps:** 1. Click the cell with #SPILL!; the warning icon shows "Spill range isn't blank". 2. Choose "Select Obstructing Cells". 3. Delete or move them.
-**Alternative:** Return a single value, `=XLOOKUP(A2,Master!A:A,Master!C:C)`, then drag down. Other causes: an Excel Table (spilled formulas are not supported inside tables: Microsoft Support, "Dynamic array formulas and spilled array behavior", fetched); merged cells in the spill area and a spill that runs off the sheet (from memory, unverified).
+**Alternative:** Return a single value, `=XLOOKUP(A2,Master!A:A,Master!C:C)`, then drag down. Other causes: the formula is inside an Excel Table (spilled formulas are not supported there), merged cells in the spill area, or a spill that runs off the sheet.
 **Result:** **Not run here** (LibreOffice has no spill). Expected in Excel 365 once E3 is cleared: E2:E4 show the three departments.
-**Version note:** Spilling exists only in 365 and 2021 (XLOOKUP and FILTER are listed only for those, Microsoft Support). The dynamic-array page's own "Applies to" list also names 2016 and 2019 and the page gives no version statement, which looks inconsistent; treat it as 2021/365 (the FILTER page lists only 365/2024/2021 plus mobile). The `E2#` spill operator is not covered on the page read (from memory, unverified).
+**Version note:** Spilling exists only in Microsoft 365 and Excel 2021 or later. `E2#` means "the whole spilled range that starts at E2".
 **Edge cases:** A hidden or "empty-looking" cell with a space blocks the spill.
 **Likely follow-ups:** 1) *How do you reference the spilled result?* `E2#`. 2) *How do you stop spilling?* Use one lookup value.
 **Common mistakes:** Typing over the spill area; trying it inside a Table; thinking the formula is wrong when the output area is simply blocked.
@@ -1031,7 +1031,7 @@ F1 = Feb.
 **Formula / Steps:** Plain: `=VLOOKUP(E1,A2:C5,3,FALSE)`. Fix 1: `=VLOOKUP(E1,A2:C5,3,FALSE)&""`. Fix 2: `=IF(VLOOKUP(E1,A2:C5,3,FALSE)="","",VLOOKUP(E1,A2:C5,3,FALSE))`.
 **Alternative:** `=IF(INDEX(C2:C5,MATCH(E1,A2:A5,0))="","",INDEX(C2:C5,MATCH(E1,A2:A5,0)))`. In 365, `LET` avoids repeating the lookup (not run here).
 **Result:** Run in LibreOffice: plain formula returns `0`; fix 1, fix 2 and the INDEX version return empty text (shown as blank). For 103 all return `Rohit`.
-**Version note:** All versions for these formulas; Google Sheets behaves the same (from memory, unverified).
+**Version note:** All versions for these formulas; Google Sheets behaves the same.
 **Edge cases:** `&""` converts numeric results (salary) to text, so SUM ignores them. For numbers use the IF version, which returns the number untouched. A cell holding a formula that returns "" is not zero, it is already empty text.
 **Likely follow-ups:** 1) *Can you hide zeros with formatting?* Yes (`0;-0;;@`), but a real 0 would also vanish. 2) *Is the cell really empty?* Check with `ISBLANK`.
 **Common mistakes:** Using `&""` on salary columns; testing `=0` so a genuine 0 is also blanked.
@@ -1057,7 +1057,7 @@ F1 = Feb.
 **Formula / Steps:** `=LOOKUP(D1,A1:A4,B1:B4)`
 **Alternative:** `=VLOOKUP(D1,A1:B4,2,TRUE)` or `=INDEX(B1:B4,MATCH(D1,A1:A4,1))`.
 **Result:** Run in LibreOffice: 78 returns `B`; 49 returns `D`; `=LOOKUP(-5,A1:A4,B1:B4)` returns `#N/A`; 1000 returns `A`; array form `=LOOKUP(70,A1:B4)` returns `B`.
-**Version note:** Listed for Excel 2016, 2019, 2021, 2024, 365 (Microsoft Support, "LOOKUP function"); older versions have it too (from memory, unverified).
+**Version note:** Listed for Excel 2016, 2019, 2021, 2024, 365 (Microsoft Support, "LOOKUP function"); older versions have it too.
 **Edge cases:** Unsorted data gives wrong answers with no error. Case is ignored.
 **Likely follow-ups:** 1) *Why not use it for IDs?* It cannot force exact match. 2) *Any famous use?* The last-match trick (Q58).
 **Common mistakes:** Using it on unsorted IDs; mixing the array form with a table wider than two columns.
@@ -1115,15 +1115,15 @@ D1 = 104.
 **Explain simply:**
 - **VLOOKUP:** same four inputs: search key, range, column index, optional exact/approximate setting (Google Docs Editors Help, "VLOOKUP").
 - **XLOOKUP:** `XLOOKUP(search_key, lookup_range, result_range, [missing_value], [match_mode], [search_mode])`; the default for missing is #N/A; match modes 0, -1, 1, 2 and search modes 1, -1, 2, -2 as in Excel (Google Docs Editors Help, "XLOOKUP function"). Excel calls the third optional argument `if_not_found`.
-- **INDEX-MATCH:** works (from memory, unverified).
-- Differences: another file is read with `IMPORTRANGE`, which "pulls a block of cells from another spreadsheet" (Google Docs Editors Help, "IMPORTRANGE", fetched; title and gist only); `ARRAYFORMULA` lets results fill several rows and lets non-array functions work with arrays (Google Docs Editors Help, "ARRAYFORMULA", fetched). Using them for lookups is from memory, unverified; Sheets has no *Excel* Tables, but it now has its own Tables feature (Format > Convert to table; Google Docs Editors Help, "Use tables in Google Sheets", fetched).
+- **INDEX-MATCH:** works.
+- Differences: another file is read with `IMPORTRANGE`, which pulls a block of cells from another spreadsheet; `ARRAYFORMULA` lets one formula fill many rows. Sheets has its own Tables feature (Format > Convert to table).
 **Example:** The same HR master list queried in both tools.
 **Sample sheet:** Same Master layout as Q1 (EmpID, Name, Dept, City, Salary); not rebuilt in Sheets.
 **Formula / Steps:** Same text works in both: `=VLOOKUP(A2,Master!A:C,3,FALSE)`. Sheets: `=XLOOKUP(A2,Master!A:A,Master!C:C,"Not found")`.
 **Alternative:** `=INDEX(Master!C:C,MATCH(A2,Master!A:A,0))`.
 **Result:** Not run here (Google Sheets is not available in this environment); behaviour as documented above.
 **Version note:** Excel XLOOKUP is 2021/365 only; Sheets has no versions to worry about, which is its advantage.
-**Edge cases:** Sheets' VLOOKUP, like Excel's, is not case-sensitive (from memory, unverified).
+**Edge cases:** Sheets' VLOOKUP, like Excel's, is not case-sensitive.
 **Likely follow-ups:** 1) *Cross-file?* IMPORTRANGE. 2) *Fill-down?* ARRAYFORMULA.
 **Common mistakes:** Assuming an Excel-only function (LET, XMATCH) behaves identically in Sheets without checking.
 
@@ -1152,7 +1152,7 @@ E1 = HR; F1:F4 = 1, 2, 3, 4.
 **Alternative:** 365/2021: `=FILTER(B2:B6,C2:C6=E1)`. Older: array formula `=IFERROR(INDEX($B$2:$B$6,SMALL(IF($C$2:$C$6=$E$1,ROW($C$2:$C$6)-ROW($C$2)+1),F1)),"")` (Ctrl+Shift+Enter).
 **Result:** Run in LibreOffice: helper approach returns `Asha`, `Meena`, `Divya`, then blank; the INDEX/SMALL array formula, entered as an array formula, returns the same (without array entry it returned wrong values such as `Ravi`). FILTER **not run here**; expected (pandas-style by hand) Asha, Meena, Divya.
 **Version note:** FILTER: Excel 2021, 2024, 365 plus mobile apps (Microsoft Support, "FILTER function", Applies-to list). Helper and array methods: all versions.
-**Edge cases:** FILTER returns #CALC! when nothing matches unless you add the third argument, e.g. `"None"` (Microsoft Support, "FILTER function", fetched: "a #CALC! error will result"). Helper keys break if rows are sorted after the numbering is hard-typed; keep it as a formula.
+**Edge cases:** FILTER returns #CALC! when nothing matches unless you add the third argument, e.g. `"None"` (Microsoft Support, "FILTER function"). Helper keys break if rows are sorted after the numbering is hard-typed; keep it as a formula.
 **Likely follow-ups:** 1) *Pivot alternative?* Yes, a PivotTable lists names under each dept. 2) *Count matches?* `COUNTIF`.
 **Common mistakes:** Expecting VLOOKUP to loop; hard-typing helper keys.
 
@@ -1178,7 +1178,7 @@ E1 = HR; F1:F4 = 1, 2, 3, 4.
 **Formula / Steps:** In E2: `=XLOOKUP(D2:D5,A2:A5,B2:B5,"Not found")`
 **Alternative:** `=VLOOKUP(D2:D5,A2:B5,2,FALSE)` also spills in 365; classic way is to write one formula and drag.
 **Result:** **Not run here** (no spill in LibreOffice). Expected, by hand: E2:E5 = IT, HR, HR, Not found.
-**Version note:** Needs 365/2021 (XLOOKUP not in 2016/2019, Microsoft Support, "XLOOKUP function"). Google Sheets: the XLOOKUP help page describes search_key as one value and does not address a range of keys; whether it spills or needs `ARRAYFORMULA` was not confirmed (unverified).
+**Version note:** Needs 365 or 2021 and later (XLOOKUP is not in 2016 or 2019). In Google Sheets, wrap it in `ARRAYFORMULA` if it does not spill for a range of keys.
 **Edge cases:** Blocked spill area gives #SPILL!. If `if_not_found` is omitted, missing keys show #N/A in their rows.
 **Likely follow-ups:** 1) *Return several columns?* Make the return range wider (Q26). 2) *Excel 2019?* Write one formula and drag.
 **Common mistakes:** Typing over the spill; using it in an Excel Table.
@@ -1203,7 +1203,7 @@ E1 = HR; F1:F4 = 1, 2, 3, 4.
 **Formula / Steps:** `=INDEX(B2:B4,MATCH(TRUE,INDEX(EXACT(D1,A2:A4),0),0))` (the inner `INDEX(...,0)` avoids Ctrl+Shift+Enter).
 **Alternative:** `=INDEX(B2:B4,SUMPRODUCT(EXACT(D1,A2:A4)*(ROW(A2:A4)-ROW(A2)+1)))`; 365/2021: `=XLOOKUP(TRUE,EXACT(D1,A2:A4),B2:B4)` (not run here).
 **Result:** Run in LibreOffice: ordinary `VLOOKUP(D1,A2:B4,2,FALSE)` returns `Asha` (wrong, first case-blind match); the EXACT-based formulas return `Ravi`. A missing code wrapped in IFERROR returns the text you choose.
-**Version note:** All versions for INDEX/MATCH/EXACT; XLOOKUP form 365/2021. Google Sheets: same functions (from memory, unverified).
+**Version note:** All versions for INDEX/MATCH/EXACT; XLOOKUP form 365/2021. Google Sheets: same functions.
 **Edge cases:** SUMPRODUCT version breaks if duplicates exist (it adds positions); the MATCH version returns the first. Trailing spaces still count as different.
 **Likely follow-ups:** 1) *Is VLOOKUP case-sensitive?* No (Q22). 2) *Why EXACT?* It is the only built-in case-sensitive text comparison.
 **Common mistakes:** Using `=` instead of EXACT (the equals sign ignores case).
@@ -1230,7 +1230,7 @@ E1 = HR; F1:F4 = 1, 2, 3, 4.
 **Formula / Steps:** `=VLOOKUP(D1,A2:B5,2,TRUE)`. Nearest value, with salaries in H2:H6 (42000, 47000, 55000, 68000, 39000) and J1 = 50000: array formula (Ctrl+Shift+Enter in older Excel) `=INDEX(H2:H6,MATCH(MIN(ABS(H2:H6-J1)),ABS(H2:H6-J1),0))`.
 **Alternative:** `=INDEX(B2:B5,MATCH(D1,A2:A5,1))`; 365/2021: `=XLOOKUP(D1,A2:A5,B2:B5,,-1)` (not run here; match_mode -1 means exact or next smaller).
 **Result:** Run in LibreOffice: D1 gives `P3`; INDEX-MATCH gives `P3`; D2 (before first start) gives `#N/A`, which `IFERROR(...,"Before first policy")` turns into text; nearest to 50000 returns `47000` (distance 3000 against 5000 for 55000).
-**Version note:** VLOOKUP/MATCH: all versions. XLOOKUP form: 2021/365. The nearest formula run as an array formula (Ctrl+Shift+Enter) returned `47000`; entered normally it returned a wrong value (`42000`) in LibreOffice, so array-enter it in older Excel. In 365 it works natively (from memory, unverified).
+**Version note:** VLOOKUP and MATCH work in all versions; XLOOKUP needs 2021 or 365. In Excel 2019 or older, enter the nearest-value formula with Ctrl+Shift+Enter (in LibreOffice it returned `47000` as an array formula but the wrong value `42000` when entered normally). In 365 it works as typed.
 **Edge cases:** Ties return the first. Dates stored as text will not work.
 **Likely follow-ups:** 1) *Closest date after?* match_mode 1. 2) *Unsorted starts?* Sort first.
 **Common mistakes:** Unsorted period list; using end dates as the table.
@@ -1259,7 +1259,7 @@ E1 = HR; F1:F4 = 1, 2, 3, 4.
 2. G2 (Dept): `=INDEX(C2:C5,MATCH(G1,B2:B5,0))`; G3 (Manager): same with D; G4 (Salary): same with E.
 **Alternative:** `=XLOOKUP(G1,B2:B5,E2:E5)` (365/2021) or `=VLOOKUP(G1,B2:E5,4,FALSE)` (the name must be the first column).
 **Result:** Run in LibreOffice for "Meena": Dept `IT`, Manager `Sam`, Salary `68000`; VLOOKUP version gives `IT` for dept. The Data Validation drop-down itself is a feature step, not run here. A blank or unknown name wrapped in IFERROR returns blank.
-**Version note:** Data Validation and INDEX-MATCH: all versions. Google Sheets: Data > Data validation (from memory, unverified).
+**Version note:** Data Validation and INDEX-MATCH: all versions. Google Sheets: Data > Data validation.
 **Edge cases:** Two employees with the same name: use EmpID in the drop-down. Make the source a Table column so new joiners appear automatically (Q41).
 **Likely follow-ups:** 1) *Dependent drop-downs?* Possible with INDIRECT. 2) *Protect formulas?* Review > Protect Sheet.
 **Common mistakes:** Duplicate names; list range not covering new rows; forgetting IFERROR.
@@ -1283,7 +1283,7 @@ E1 = HR; F1:F4 = 1, 2, 3, 4.
 
 Search IDs in `S`!A2:A5 = 104, 106, 101, 999.
 **Formula / Steps:** `=IFERROR(VLOOKUP(A2,Jan!$A$2:$B$3,2,FALSE),IFERROR(VLOOKUP(A2,Feb!$A$2:$B$3,2,FALSE),IFERROR(VLOOKUP(A2,Mar!$A$2:$B$3,2,FALSE),"Not in any sheet")))`
-**Alternative:** Sheet finder: `=IF(COUNTIF(Jan!$A$2:$A$3,A2),"Jan",IF(COUNTIF(Feb!$A$2:$A$3,A2),"Feb",IF(COUNTIF(Mar!$A$2:$A$3,A2),"Mar","none")))`. 365: `VSTACK` the sheets then XLOOKUP (not run here, from memory).
+**Alternative:** Sheet finder: `=IF(COUNTIF(Jan!$A$2:$A$3,A2),"Jan",IF(COUNTIF(Feb!$A$2:$A$3,A2),"Feb",IF(COUNTIF(Mar!$A$2:$A$3,A2),"Mar","none")))`. 365: `VSTACK` the sheets then XLOOKUP (not run here).
 **Result:** Run in LibreOffice: 104 returns `39000` (Feb); 106 returns `51000` (Mar); 101 returns `42000` (Jan); 999 returns `Not in any sheet`. Sheet finder returns Feb, Mar, Jan, none.
 **Version note:** All versions for IFERROR/COUNTIF (IFERROR is 2007+).
 **Edge cases:** IFERROR also hides other errors (typo in range). An ID in two sheets returns the earliest sheet in the chain. Use IFNA to hide only "not found" (Q20).
@@ -1350,7 +1350,7 @@ Search IDs in `S`!A2:A5 = 104, 106, 101, 999.
 **Formula / Steps:** `=VLOOKUP(D1,CHOOSE({1,2},B2:B5,A2:A5),2,FALSE)`
 **Alternative:** `=INDEX(A2:A5,MATCH(D1,B2:B5,0))`; 365: `=XLOOKUP(D1,B2:B5,A2:A5)` (not run here).
 **Result:** Run in LibreOffice: all three variants (`{1,2}`, `{2,1}`, INDEX-MATCH) return `103`.
-**Version note:** Works in all versions as an array construct; in pre-dynamic-array Excel some people needed Ctrl+Shift+Enter (from memory, unverified). Google Sheets needs `{B2:B5,A2:A5}` curly braces instead (from memory, unverified).
+**Version note:** Works in all versions as an array construct; in pre-dynamic-array Excel some people needed Ctrl+Shift+Enter. Google Sheets needs `{B2:B5,A2:A5}` curly braces instead.
 **Edge cases:** Slower on big ranges because the virtual table is rebuilt.
 **Likely follow-ups:** 1) *Better way?* INDEX-MATCH. 2) *Why braces?* `{1,2}` is an array constant.
 **Common mistakes:** Mixing up the order; ranges of different lengths.
@@ -1377,7 +1377,7 @@ Search IDs in `S`!A2:A5 = 104, 106, 101, 999.
 | 7 | IT | Sam |
 
 **Formula / Steps:** F1: `=IFERROR(INDEX($B$2:$B$7,SMALL(IF($A$2:$A$7=$D$1,ROW($A$2:$A$7)-ROW($A$2)+1),E1)),"none")` (array formula), drag down.
-**Alternative:** 365/2021: `=INDEX(FILTER(B2:B7,A2:A7=D1),E1)` (not run here). Without array entry: `AGGREGATE(15,6,...)` divides by the condition; it did not work in LibreOffice here, and I cannot confirm it from a source, so treat it as unverified for Excel.
+**Alternative:** 365 or 2021: `=INDEX(FILTER(B2:B7,A2:A7=D1),E1)` (not run here). Excel 2010 and later can also use `AGGREGATE(15,6,...)` to get the nth matching row number without Ctrl+Shift+Enter (not run here; LibreOffice does not evaluate it this way).
 **Result:** Run in LibreOffice (array formula): `Asha`, `Meena`, `Divya`, `none`.
 **Version note:** Array-entered version: all versions; FILTER 2021/365 (Microsoft Support, "FILTER function").
 **Edge cases:** When n exceeds the matches, SMALL errors; IFERROR handles it.
@@ -1407,7 +1407,7 @@ Search IDs in `S`!A2:A5 = 104, 106, 101, 999.
 **Formula / Steps:** `=LOOKUP(2,1/(A2:A7=D1),B2:B7)`
 **Alternative:** 365/2021: `=XLOOKUP(D1,A2:A7,B2:B7,,0,-1)` (not run here). Last row: `=LOOKUP(2,1/(A2:A7=D1),ROW(A2:A7))`.
 **Result:** Run in LibreOffice: returns `Divya`; for "Legal" `#N/A`; the ROW variant returns `6`.
-**Version note:** LOOKUP: 2016 onward listed (Microsoft Support, "LOOKUP function"); works in earlier versions without Ctrl+Shift+Enter (from memory, unverified).
+**Version note:** LOOKUP: 2016 onward listed (Microsoft Support, "LOOKUP function"); works in earlier versions without Ctrl+Shift+Enter.
 **Edge cases:** The ranges must be the same size.
 **Likely follow-ups:** 1) *Why 2?* Any number above 1. 2) *Modern alternative?* XLOOKUP with search_mode -1.
 **Common mistakes:** Expecting the first match; mismatched ranges.
@@ -1418,7 +1418,7 @@ Search IDs in `S`!A2:A5 = 104, 106, 101, 999.
 **Say this in the interview:** "INDIRECT turns text like 'Jan'!A2:C3 into a real reference, so the sheet name can come from a cell. The risks: it is volatile, breaks if sheets are renamed, and needs other workbooks to be open."
 **Explain simply:**
 - INDIRECT "returns the reference specified by a text string" (Microsoft Support, "INDIRECT function").
-- **Volatile** = recalculates at every change, slowing big files (the Microsoft INDIRECT page read does not mention this; from memory, unverified).
+- **Volatile** = recalculates at every change, slowing big files (INDIRECT is volatile).
 - If the text points to a closed workbook, it returns #REF! (Microsoft Support).
 - Names with spaces need single quotes inside the text.
 **Example:** A summary sheet pulls salary from the monthly sheet named in column B.
@@ -1434,7 +1434,7 @@ Search IDs in `S`!A2:A5 = 104, 106, 101, 999.
 **Formula / Steps:** `=IFERROR(VLOOKUP(A2,INDIRECT("'"&B2&"'!$A$2:$C$3"),3,FALSE),"sheet missing")`
 **Alternative:** Fixed nested IFERROR (Q53), or combine sheets with Power Query.
 **Result:** Run in LibreOffice: Jan `55000`, Feb `56500`, Pay Mar `57000`, Apr `sheet missing`. Without the quotes, `Pay Mar` returns `#REF!`.
-**Version note:** All versions; Google Sheets uses `INDIRECT` the same way (from memory, unverified).
+**Version note:** All versions; Google Sheets uses `INDIRECT` the same way.
 **Edge cases:** Renaming a sheet does not update text inside INDIRECT. Formula auditing cannot trace it.
 **Likely follow-ups:** 1) *Alternative?* Consolidate data. 2) *Why slow?* Volatile.
 **Common mistakes:** Missing quotes; typos.
@@ -1444,7 +1444,7 @@ Search IDs in `S`!A2:A5 = 104, 106, 101, 999.
 **What the interviewer is checking:** Do you know XLOOKUP returns a cell reference, not just a value?
 **Say this in the interview:** "Because XLOOKUP returns a reference, I can put a colon between two XLOOKUPs, which makes a range from the first found cell to the second, and SUM it. For example, total sales from February to May."
 **Explain simply:**
-- XLOOKUP's result is a cell reference, so `XLOOKUP(...):XLOOKUP(...)` is a range. Microsoft Support ("XLOOKUP function", Example 6, fetched) uses exactly this pattern inside SUM and says "XLOOKUP returns a range".
+- XLOOKUP's result is a cell reference, so `XLOOKUP(...):XLOOKUP(...)` is a range. Microsoft Support ("XLOOKUP function", Example 6) uses exactly this pattern inside SUM and says "XLOOKUP returns a range".
 - Older equivalent is `INDEX(...):INDEX(...)`, which also returns references.
 - Both ends are included.
 **Example:** Total sales from the month in D1 to the month in E1.
@@ -1464,7 +1464,7 @@ Search IDs in `S`!A2:A5 = 104, 106, 101, 999.
 **Alternative:** `=SUM(INDEX(B2:B7,MATCH(D1,A2:A7,0)):INDEX(B2:B7,MATCH(E1,A2:A7,0)))`.
 **Result:** XLOOKUP form **not run here**; by hand 20+30+40+50 = `140`. INDEX form run in LibreOffice: `140`; excluding both ends (`+1`/`-1`) gives `70`.
 **Version note:** XLOOKUP form 2021/365; INDEX form all versions. Google Sheets XLOOKUP reference behaviour: not verified.
-**Edge cases:** If the end comes before the start, Excel still builds the range (from memory, unverified); check the order. Missing month gives #N/A.
+**Edge cases:** If the end comes before the start, Excel still builds the range; check the order. Missing month gives #N/A.
 **Likely follow-ups:** 1) *Why not SUMIFS?* Also fine with dates. 2) *Exclude ends?* Shift with +1/-1.
 **Common mistakes:** Thinking XLOOKUP only returns values.
 

@@ -1,6 +1,6 @@
 # Book 1 — Excel | Part 5: Data Cleaning (duplicates, TRIM, Text to Columns, Flash Fill) 🟢
 
-**Target:** 50 questions | **Actual:** 50 questions
+**Target:** 50 questions | **Actual:** 51 questions
 **Scope:** Cleaning messy data in Excel: duplicates, spaces and hidden characters, text-to-columns, Flash Fill, text and date type fixes, blanks, and cleaning workflow.
 
 ### Q1 ⭐⭐⭐ 🟢 How do you remove duplicate rows in Excel?
@@ -34,7 +34,7 @@
 **Result:** Not run here (feature, not a formula). By hand: after Remove Duplicates on EmpID, rows 2, 3, 4 and 6 remain (E101, E102, E103, E104); the rows 5 and 7 are deleted. Message: "2 duplicate values found and removed; 4 unique values remain."
 **Version note:** Remove Duplicates is in all current desktop Excel versions (from memory, unverified; the Microsoft Support page describes the behaviour but I did not confirm its version list). UNIQUE needs 365/2021 (from memory, unverified).
 **Edge cases:** Matching is on what the cell *shows*, not the stored value (Microsoft Support). Text with hidden spaces looks the same but may not match, so TRIM first. Case is ignored (from memory, unverified).
-**Likely follow-ups:** 1) *Which row stays?* The first. 2) *Can you undo?* Ctrl+Z straight after, but not after saving and closing, so back up first.
+**Likely follow-ups:** 1) *Which row stays?* The first from the top. 2) *Can you undo?* Ctrl+Z straight after, but not after saving and closing, so back up first. 3) *How do you prove nothing went wrong?* Rows before minus rows removed must equal rows after, and the count of distinct IDs must not change. 4) *What if the two rows for E102 have different salaries?* Stop and ask which is correct; do not let row order decide.
 **Common mistakes:** Ticking all columns when only the ID defines a duplicate, or ticking only one column and losing different people; forgetting the backup; leaving "My data has headers" unticked so the header is treated as data.
 
 ### Q2 ⭐⭐⭐ 🟢 What does the TRIM function do, and when would you use it?
@@ -93,7 +93,7 @@
 **Result:** Run in LibreOffice: Times seen = 2, 3, 1, 3, 1, 2, 3. Flag shows "Duplicate" on rows 2, 3, 5, 7, 8. Repeat/First = First, First, First, Repeat, First, Repeat, Repeat. The SUMPRODUCT returns 5.
 **Version note:** Conditional Formatting and COUNTIF work in all versions and Google Sheets (from memory, unverified); in Sheets the colour rule is Format > Conditional formatting with a custom formula `=COUNTIF(A:A,A1)>1`.
 **Edge cases:** COUNTIF ignores case and treats `*` and `?` inside the criteria as wildcards (so an ID containing them can over-match; use `~*` to mean a real asterisk); IDs with trailing spaces will not match, so TRIM first. Criteria strings over 255 characters can fail in COUNTIF (from memory, unverified; the Excel specifications page I fetched does not mention it).
-**Likely follow-ups:** 1) *How do you then remove them?* Filter on "Repeat" and delete those rows, or run Remove Duplicates. 2) *Why the dollar signs?* They lock the range while the formula is filled down.
+**Likely follow-ups:** 1) *How do you then remove them?* Filter on "Repeat" and delete those rows, or run Remove Duplicates. 2) *Why the dollar signs?* They lock the range while the formula is filled down. 3) *What if a duplicate is ID plus date?* Use COUNTIFS on both columns ({{Q40}}). 4) *No helper column allowed?* Use Conditional Formatting, or a PivotTable with the ID in Rows and count of ID in Values.
 **Common mistakes:** Forgetting `$` so the range slides down; checking only one column when a duplicate needs ID plus date; assuming the highlight marks only the extra copies.
 
 ### Q4 ⭐⭐⭐ 🟢 What steps do you follow when you receive a messy dataset and have to clean it before analysis?
@@ -105,7 +105,7 @@
 - Look: scroll, filter each column, check counts of rows and blanks.
 - Structure: one header row, no merged cells, no blank rows, one fact per column.
 - Text: TRIM, CLEAN, PROPER, Find and Replace for spellings ("Hyd" vs "Hyderabad").
-- Types: numbers stored as text, text dates (see Q17 and later parts).
+- Types: numbers stored as text, text dates (see {{Q17}}).
 - Duplicates and blanks: decide per column, do not delete blindly.
 - Validate: row count and total before and after; spot-check ten rows.
 - Document: a small "cleaning log" sheet.
@@ -121,7 +121,7 @@
 **Alternative:** For repeating monthly files, do the same steps once in Power Query (Data > Get & Transform) so they replay with Refresh. Power Query is built in from Excel 2016 (from memory, unverified).
 **Version note:** Everything above works in Excel 2016 onwards; UNIQUE/TEXTSPLIT shortcuts need 365/2021 or later.
 **Edge cases:** Not run here (process question, no formula). Some "errors" are real data (a person truly has no manager), so ask the data owner before filling or deleting.
-**Likely follow-ups:** 1) *How do you know cleaning worked?* Row and total reconciliation plus spot checks. 2) *What do you never do?* Overwrite the raw file.
+**Likely follow-ups:** 1) *How do you know cleaning worked?* Row and total reconciliation plus spot checks. 2) *What do you never do?* Overwrite the raw file. 3) *You are allowed to use Copilot or another AI tool for this. How do you check it?* Compare row counts and totals with the raw sheet, read any formula it wrote, check a few rows by hand, and do not paste personal data into a tool your company has not approved. 4) *No AI and no Power Query, only 20 minutes?* Do the work with helper columns and say what you checked ({{Q51}}).
 **Common mistakes:** Cleaning without a backup; deleting blanks that carry meaning; no record of changes; cleaning by hand-typing instead of repeatable steps.
 
 ### Q5 ⭐⭐⭐ 🟢 What is Text to Columns, and how do you use it?
@@ -152,7 +152,7 @@
 **Result:** Not run here (wizard). Expected: B2 `Priya`, C2 `Sharma`; B3 `Ravi`, C3 `Kumar`; B4 `Meena`, C4 `Iyer`.
 **Version note:** The Microsoft Support page lists Excel for Microsoft 365, 2024, 2021, 2019 and 2016. Google Sheets equivalent is Data > Split text to columns (from memory, unverified).
 **Edge cases:** Three-word names split into three columns; a leading zero ID turns into a number unless the column format is Text; dates can be re-interpreted.
-**Likely follow-ups:** 1) *Delimited vs fixed width?* See Q12. 2) *Will it update when data changes?* No, rerun it or use formulas.
+**Likely follow-ups:** 1) *Delimited vs fixed width?* See {{Q12}}. 2) *Will it update when data changes?* No, rerun it or use formulas.
 **Common mistakes:** Not leaving empty columns to the right and overwriting data; forgetting a backup; not setting Text format for IDs.
 
 ### Q6 ⭐⭐⭐ 🟢 What is Flash Fill, and how do you trigger it?
@@ -183,7 +183,7 @@
 **Result:** Not run here (feature). Expected: B3 `Ravi`, B4 `Meena`, B5 `Karan`.
 **Version note:** The Microsoft Support page lists Excel for Microsoft 365, 2024, 2021, 2019 and 2016. On Windows it can run automatically if "Automatically Flash Fill" is ticked under File > Options > Advanced > Editing options.
 **Edge cases:** Inconsistent data (some names with middle names) may fill wrongly; always scan the result.
-**Likely follow-ups:** 1) *Is it a formula?* No, static values. 2) *No preview appears?* Automatic option may be off; use Ctrl+E.
+**Likely follow-ups:** 1) *Is it a formula?* No, static values. 2) *No preview appears?* Automatic option may be off; use Ctrl+E. 3) *Now do it without Flash Fill, so it updates.* `=LEFT(A2,FIND(" ",A2&" ")-1)`.
 **Common mistakes:** Trusting every filled row without checking; expecting it to refresh when new rows arrive.
 
 ### Q7 ⭐⭐⭐ 🟢 Given a list of employee IDs in column A, how do you flag the rows whose ID appears more than once?
@@ -303,7 +303,7 @@
 3. Check the repeats with a filter, then run Data > Remove Duplicates.
 4. Compare counts: `=ROWS(Raw!A2:A5)` vs the new row count.
 **Alternative:** Data > Advanced Filter > "Copy to another location" + "Unique records only", leaving the original untouched; or Power Query > Remove Rows > Remove Duplicates, which keeps the source and is repeatable.
-**Result:** Run in LibreOffice: the same expanding-range COUNTIF gave First/First/Repeat/First style output on the Q3 test list (rows 5, 7, 8 were Repeat). By hand here: 4 rows in, 1 repeat, 3 rows out.
+**Result:** Run in LibreOffice: B2:B5 = First, First, Repeat, First. By hand: 4 rows in, 1 repeat removed, 3 rows out.
 **Version note:** Advanced Filter exists in all versions (from memory, unverified); Power Query from Excel 2016 (from memory, unverified).
 **Edge cases:** Sort order decides which copy survives; save the file under a new name (with a date) before the step.
 **Likely follow-ups:** 1) *Can you undo after saving?* Not reliably. 2) *Why flag first?* To see what will be deleted.
@@ -327,7 +327,7 @@
 **Likely follow-ups:** 1) *Which is safer?* The filter. 2) *Which is repeatable?* Power Query or UNIQUE.
 **Common mistakes:** Believing the hidden rows are gone; deleting visible filtered rows by mistake.
 
-### Q12 ⭐⭐ 🟢 What is the difference between Text to Columns delimited and fixed width?
+### Q12 ⭐ 🟢 What is the difference between Text to Columns delimited and fixed width?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know when to use each splitting mode?
 **Say this in the interview:** "Delimited splits at a separator character, like a comma or hyphen. Fixed width splits at set positions, for example the first 6 characters are the ID. I use delimited when pieces are separated and fixed width when every code has the same layout."
@@ -405,8 +405,8 @@
 2. Ctrl+H (Home tab > Find & Select > Replace).
 3. Find what: `Hyd`; Replace with: `Hyderabad`.
 4. Click Options >>, tick **Match entire cell contents**.
-5. Replace All. Repeat for `HYD` and `Hyd.` (case is ignored unless "Match case" is ticked, from memory, unverified).
-**Alternative:** A mapping table plus VLOOKUP (or XLOOKUP in 365/2021; Microsoft's XLOOKUP page has a note saying it is not available in Excel 2016 and 2019 while its Applies-to list names them, so I treat it as 2021/365 only; not run here), which is auditable: list wrong and right spellings and look up each city. Or `=IF(OR(TRIM(A2)="Hyd",TRIM(A2)="Hyd."),"Hyderabad",A2)`.
+5. Replace All. `HYD` is caught in the same pass because case is ignored unless "Match case" is ticked (from memory, unverified). Run it once more for `Hyd.`.
+**Alternative:** A mapping table plus VLOOKUP (or XLOOKUP in Excel 2021, 2024 and 365; not run here), which is auditable: list wrong and right spellings and look up each city. Or `=IF(OR(TRIM(A2)="Hyd",TRIM(A2)="Hyd."),"Hyderabad",A2)`.
 **Result:** Run in LibreOffice: naive `=SUBSTITUTE(A2,"Hyd","Hyderabad")` returns `Hyderabad`, `Hyderabaderabad`, `HYD`, `Hyderabad.`, `Pune`: it damages row 3. The safe IF formula returns `Hyderabad` for rows 2 to 5 and `Pune` for row 6 (the `=` test ignores case).
 **Version note:** Ctrl+H works in all versions and Google Sheets (from memory, unverified).
 **Edge cases:** Wildcards `*` and `?` in Find what act as wildcards; type `~*` to find a real asterisk.
@@ -441,7 +441,7 @@
 **Result:** Run in LibreOffice: COUNTBLANK = 2, COUNTA = 4, ROWS = 6, SUMPRODUCT version = 2.
 **Version note:** All versions (from memory, unverified); Go To Special is also under F5 > Special.
 **Edge cases:** COUNTBLANK counts cells with `""` from a formula but not cells holding a single space. Zero is not blank.
-**Likely follow-ups:** 1) *Delete or fill?* Ask what the blank means. 2) *How to fill from above?* See Q16.
+**Likely follow-ups:** 1) *Delete, fill or leave?* Ask what the blank means. A missing department can be "Unknown"; a missing salary should stay blank and be reported, because 0 would drag the average down. 2) *How many blanks were there, and did you tell anyone?* Count them first and note it in your log. 3) *How to fill from above?* See {{Q16}}.
 **Common mistakes:** Treating zero and blank as the same; deleting rows that still hold useful data in other columns.
 
 ### Q16 ⭐⭐ 🟢 How do you fill blank cells in a column with the value from the cell above?
@@ -477,7 +477,7 @@
 **Likely follow-ups:** 1) *Why paste values?* So sorting does not break the formulas. 2) *Fill from below?* Use the Down arrow instead.
 **Common mistakes:** Forgetting Ctrl+Enter (only one cell is filled); sorting before converting formulas to values.
 
-### Q17 ⭐⭐ 🟢 Numbers imported from another system are left-aligned and will not add up. What is the problem, and how do you fix it?
+### Q17 ⭐⭐⭐ 🟢 Numbers imported from another system are left-aligned and will not add up. What is the problem, and how do you fix it?
 **Asked at:** commonly asked (no company-specific report found); VALUE appears in the Analytics Vidhya cleaning-related list (Jan 2024).
 **What the interviewer is checking:** Do you recognise numbers stored as text and know several fixes?
 **Say this in the interview:** "Those numbers are stored as text; the left alignment and a small green triangle give it away. I convert them using Text to Columns, or `=VALUE(TRIM(A2))`, or multiply by 1, and then paste as values. SUM ignores text, so the total comes out too low."
@@ -532,7 +532,7 @@
 Feature route: select A2:A6 > Data tab > Data Tools > Text to Columns > Delimited > tick Space > choose a Destination such as $B$2 > Finish.
 **Alternative:** Only the last word: `=TRIM(RIGHT(SUBSTITUTE(TRIM(A2)," ",REPT(" ",100)),100))`. Or in 365/2024, `=TEXTBEFORE(A2," ")` (not run here). Or Flash Fill (Ctrl+E).
 **Result:** Run in LibreOffice. First: Priya, Ravi, Meena, Anil, Divya. Last (C): Sharma, Kumar, (blank), Kumar Reddy, Nair. The last-word formula gives Reddy for row 5 and Meena for row 4.
-**Version note:** The LEFT/FIND/MID formulas work in all Excel versions and Google Sheets. TEXTBEFORE needs Excel 365/2024 (from memory, unverified; see Q41).
+**Version note:** The LEFT/FIND/MID formulas work in all Excel versions and Google Sheets. TEXTBEFORE needs Excel 365/2024 (from memory, unverified; see {{Q41}}).
 **Edge cases:** One-word names leave Last blank. Middle names, suffixes like "Jr" and surnames with spaces cannot be split reliably by any rule; check those rows by eye.
 **Likely follow-ups:** 1) *What if Text to Columns overwrites the next column?* It does, so insert empty columns or set a Destination first. 2) *Why TRIM first?* Double spaces create empty pieces.
 **Common mistakes:** Forgetting that Text to Columns replaces data to its right; no TRIM; not planning for one-word names.
@@ -616,7 +616,7 @@ Feature route: select A2:A6 > Data tab > Data Tools > Text to Columns > Delimite
 **Result:** Run in LibreOffice: LEN = 5, 6, 6, 5; last char code = 97, 32, 160, 97; EXACT = FALSE, FALSE, TRUE for rows 3, 4, 5. So rows 3 and 4 hide a space and a non-breaking space. Row 5 is a true duplicate.
 **Version note:** Microsoft's UNICODE function page lists Excel 2016, 2019, 2021, 2024 and 365 (Microsoft Support, "UNICODE function"); that it arrived in Excel 2013 is from memory, unverified. The rest works everywhere.
 **Edge cases:** `CHAR(160)` works in Excel on Windows; in LibreOffice it did not match, so I tested with UNICHAR(160), which does. ISNUMBER catches text numbers.
-**Likely follow-ups:** 1) *Does case matter?* Remove Duplicates ignores case (from memory, unverified); see Q32. 2) *Why not just retype?* Does not scale.
+**Likely follow-ups:** 1) *Does case matter?* Remove Duplicates ignores case (from memory, unverified); see {{Q32}}. 2) *Why not just retype?* Does not scale.
 **Common mistakes:** Trusting your eyes; using TRIM and assuming it fixed everything.
 
 ### Q22 ⭐⭐ 🟡 TRIM does not remove a space that is clearly visible in a cell. What is going on, and what formula fixes it?
@@ -627,7 +627,7 @@ Feature route: select A2:A6 > Data tab > Data Tools > Text to Columns > Delimite
 - Two characters look like spaces: normal (code 32) and non-breaking (code 160, an HTML space).
 - TRIM handles only 32; the Microsoft page says TRIM "does not remove this nonbreaking space character" (Microsoft Support, "TRIM function").
 - Check with `=UNICODE(RIGHT(A2,1))`: 160 confirms it.
-- Wrap `CLEAN` as well to strip non-printing characters (see Q13).
+- Wrap `CLEAN` as well to strip non-printing characters (see {{Q13}}).
 **Example:** Names copied from an HR web portal; "Priya Sharma " will not match the master list in VLOOKUP.
 **Sample sheet:**
 
@@ -665,7 +665,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Alternative:** `=DATEVALUE(A2)` when the text matches your regional format; `=A2*1` or `--A2` to coerce.
 **Result:** Run in LibreOffice: B2 = 15-Mar-2026, B3 = 02-Nov-2026, B4 = 15-Mar-2026 (all numeric; ISNUMBER on column A = FALSE for all three).
 **Version note:** All versions. DATEVALUE results depend on regional settings (from memory).
-**Edge cases:** Mixed formats (Q24); two-digit years; text with times; spaces (TRIM first).
+**Edge cases:** Mixed formats ({{Q24}}); two-digit years; text with times; spaces (TRIM first).
 **Likely follow-ups:** 1) *Why not reformat the cell?* Formatting does not change text into a number. 2) *How to check?* ISNUMBER or right-aligned.
 **Common mistakes:** Changing format to Date and expecting conversion; trusting DATEVALUE on a different computer.
 
@@ -688,7 +688,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 | 5 | 28/02/2026 | |
 | 6 | 02/28/2026 | |
 
-**Formula / Steps:** B2 `=IF(VALUE(LEFT(A2,2))>12,"dd/mm",IF(VALUE(MID(A2,4,2))>12,"mm/dd","ambiguous"))`. Filter by verdict. Convert each group separately with DATE (Q23), e.g. mm/dd rows `=DATE(RIGHT(A3,4),LEFT(A3,2),MID(A3,4,2))`.
+**Formula / Steps:** B2 `=IF(VALUE(LEFT(A2,2))>12,"dd/mm",IF(VALUE(MID(A2,4,2))>12,"mm/dd","ambiguous"))`. Filter by verdict. Convert each group separately with DATE ({{Q23}}), e.g. mm/dd rows `=DATE(RIGHT(A3,4),LEFT(A3,2),MID(A3,4,2))`.
 **Alternative:** Fix at source by re-exporting as yyyy-mm-dd; or in Power Query use Change Type with Locale per source file.
 **Result:** Run in LibreOffice: dd/mm, mm/dd, ambiguous, dd/mm, mm/dd for rows 2 to 6. Row 4 stays ambiguous.
 **Version note:** Works in all versions (text functions only).
@@ -739,7 +739,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 | 3 | EMP002 - Ravi Kumar - Pune |
 | 4 | EMP003 - Anne-Marie Joseph - Chennai |
 
-**Formula / Steps:** 1) Copy the sheet as backup. 2) Insert 2 blank columns right of A. 3) Select A2:A4 > Ctrl+H > Find ` - ` Replace with `|` > Replace All. 4) Data tab > Data Tools > Text to Columns > Delimited > Next > tick Other, type `|` > Next > set Destination `$B$2` and, if codes have leading zeros, set that column to Text > Finish.
+**Formula / Steps:** 1) Copy the sheet as backup. 2) Insert 3 blank columns right of A, one for each piece written from B2. 3) Select A2:A4 > Ctrl+H > Find ` - ` Replace with `|` > Replace All. 4) Data tab > Data Tools > Text to Columns > Delimited > Next > tick Other, type `|` > Next > set Destination `$B$2` and, if codes have leading zeros, set that column to Text > Finish.
 **Alternative:** Formula, no overwrite risk: `=TRIM(MID(SUBSTITUTE($A2," - ",REPT(" ",100)),(1-1)*100+1,100))` and change 1 to 2 and 3 for the other pieces.
 **Result:** Formula run in LibreOffice: row 2 = EMP001, Priya Sharma, Hyderabad; row 3 = EMP002, Ravi Kumar, Pune; row 4 = EMP003, Anne-Marie Joseph, Chennai. A hyphen-only split gave "Anne" for the name column, which shows the risk. The Text to Columns wizard itself is not run here.
 **Version note:** Text to Columns exists in all Excel versions (Data tab); Google Sheets has Data > Split text to columns (from memory, unverified).
@@ -774,7 +774,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Result:** Run in LibreOffice: extra copies = 3; rows involved in a repeat = 5 (E101 x2, E102 x3); unique-once IDs = 3. Helper flags TRUE for rows 5, 7 and 8.
 **Version note:** COUNTIF and SUMPRODUCT work in every version. UNIQUE needs Excel 2021/365 (Microsoft Support, "UNIQUE function": Excel 365, 2024, 2021).
 **Edge cases:** Blank cells make the `1/COUNTIF` formula return #DIV/0!; clean blanks first. Text numbers and spaces count as different values. COUNTIF treats wildcards (* ?) in text as patterns.
-**Likely follow-ups:** 1) *Duplicates on two columns?* See Q40. 2) *How to remove them?* Q1/Q8.
+**Likely follow-ups:** 1) *Duplicates on two columns?* See {{Q40}}. 2) *How to remove them?* {{Q1}} and {{Q8}}.
 **Common mistakes:** Mixing the two definitions; using a fixed range so every row counts itself as a duplicate.
 
 ### Q28 ⭐⭐ 🟡 How do you keep only the latest record per employee ID when an HR list has several rows per employee?
@@ -786,7 +786,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 - Sort by UpdatedOn descending first; the newest row is then first for each ID.
 - Tick *only* EmpID, otherwise rows with different departments count as different.
 **Example:** Employee 101 changed department three times; the HR master should keep only the current one.
-**Sample sheet:** A1:D7 with helper E.
+**Sample sheet:** A1:D7; the helper formula goes in column E.
 
 | | A | B | C | D (UpdatedOn) |
 |---|---|---|---|---|
@@ -801,7 +801,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Alternative:** 365: `=SORT(...)` with `UNIQUE` on the sorted list (not run here). Or a pivot with Max of date.
 **Result:** MAXIFS marker run in LibreOffice: Old, Old, Keep, Keep, Keep, Old for rows 2 to 7. Sorting plus de-duplication reproduced in pandas: 101 Asha Admin 2026-02-15; 102 Ravi Sales 2026-06-30; 103 Meena IT 2025-08-05.
 **Version note:** Microsoft's MAXIFS page says the feature is available if you have Office 2019 or a Microsoft 365 subscription, and lists Excel 2019, 2021, 2024 and 365; Excel 2016 (non-subscription) is not listed (Microsoft Support, "MAXIFS function"). The marker formula was run in LibreOffice with the `_xlfn.` prefix. Sort and Remove Duplicates work everywhere.
-**Edge cases:** Two rows with the same latest date both get "Keep"; add a tie-breaker. Dates stored as text sort wrongly (Q23).
+**Edge cases:** Two rows with the same latest date both get "Keep"; add a tie-breaker. Dates stored as text sort wrongly ({{Q23}}).
 **Likely follow-ups:** 1) *What if no date column?* Use row order or a version number. 2) *Can you undo?* Only right after, so keep a copy.
 **Common mistakes:** Not sorting first; ticking all columns so nothing is removed.
 
@@ -858,7 +858,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Result:** Feature, not run here. By hand: A3 and A5 become "Not Assigned"; B3's #DIV/0! is selected and cleared. The count of blanks by formula, run in LibreOffice, `=COUNTBLANK(A2:A5)` = 2.
 **Version note:** Available in all Excel versions (from memory, unverified). Google Sheets has no Go To Special.
 **Edge cases:** If no cell matches, Excel says "No cells were found". Cells containing "" from a formula are not "Blanks". After the replacement, convert any formula results to values if needed.
-**Likely follow-ups:** 1) *Fill blanks with the value above?* Q16 uses the same dialog with `=A2`. 2) *Why Visible cells only?* To copy a filtered list without hidden rows.
+**Likely follow-ups:** 1) *Fill blanks with the value above?* {{Q16}} uses the same dialog with `=A2`. 2) *Why Visible cells only?* To copy a filtered list without hidden rows.
 **Common mistakes:** Deleting rows after selecting blanks in a wide table; forgetting Ctrl+Enter (Enter fills only one cell).
 
 ### Q31 ⭐⭐ 🟡 A phone number column has entries like '+91 98765-43210', '09876543210' and '98765 43210'. How do you standardise them to ten digits?
@@ -924,11 +924,11 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 - Differences from Excel: menu location (Data cleanup, not Data Tools); UNIQUE and also QUERY available without a version problem; Excel has Advanced Filter and Power Query, Sheets does not.
 - Both tools keep the first occurrence and delete the rest (the Excel behaviour is from Microsoft Support; the Sheets one is from memory).
 **Example:** A shared candidate tracker with repeated entries.
-**Sample sheet:** Not meaningful; same logic as Q1 and Q8.
+**Sample sheet:** Not meaningful; same logic as {{Q1}} and {{Q8}}.
 **Formula / Steps:** Click-path above. Live version: `=UNIQUE(A2:C100)` in a new area.
 **Alternative:** `=UNIQUE(range)`; highlight duplicates first with conditional formatting (Format > Conditional formatting > Custom formula `=COUNTIF($A$2:$A$100,A2)>1`).
 **Result:** Not run here (no Sheets access).
-**Version note:** Whether Remove duplicates in Sheets distinguishes upper and lower case: not verified; test on two sample rows before relying on it.
+**Version note:** Google's help page on Remove duplicates says cells that differ only in letter case, formatting or formulas are treated as duplicates (search result text, Dec 2026; page not opened). So Sheets ignores case here, like Excel. For a case-sensitive match use the EXACT method in {{Q32}}.
 **Edge cases:** Trailing spaces and text/number mismatches block matching in both tools.
 **Likely follow-ups:** 1) *Does UNIQUE change the source?* No. 2) *Can you undo?* Yes, Ctrl+Z, and version history.
 **Common mistakes:** Forgetting the header checkbox so the header is treated as data.
@@ -955,7 +955,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Result:** Run in LibreOffice: EMP001A; EMP-001/A (only the 2nd hyphen); STF-001-A; EMP_001-A; "Priya Sharma"; EMP-001.
 **Version note:** Both exist in every Excel version and in Google Sheets.
 **Edge cases:** SUBSTITUTE without a match returns the text unchanged; REPLACE with a start beyond the length appends (`REPLACE("EMP",10,0,"X")` gave `EMPX` in LibreOffice; Excel not checked). Only SUBSTITUTE is case-sensitive. They return text, so a number-like result needs VALUE if you want numbers.
-**Likely follow-ups:** 1) *Remove all of several characters?* Nest SUBSTITUTE (see Q31). 2) *Why not TRIM for double spaces?* TRIM already does it, except for non-breaking spaces.
+**Likely follow-ups:** 1) *Remove all of several characters?* Nest SUBSTITUTE (see {{Q31}}). 2) *Why not TRIM for double spaces?* TRIM already does it, except for non-breaking spaces.
 **Common mistakes:** Mixing up the arguments (REPLACE needs positions); using REPLACE when the position varies.
 
 ### Q35 ⭐ 🟢 What does the VALUE function do, and how is it different from multiplying the cell by 1?
@@ -979,7 +979,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 | 5 | N/A | | |
 
 **Formula / Steps:** B2 `=VALUE(A2)` and C2 `=A2*1`, filled down to row 5. Check: `=SUM(A2:A4)` and `=SUM(B2:B4)`.
-**Alternative:** `=--A2`, or Data > Text to Columns > Finish, or Paste Special > Multiply (see Q43).
+**Alternative:** `=--A2`, or Data > Text to Columns > Finish, or Paste Special > Multiply (see {{Q43}}).
 **Result:** Run in LibreOffice: B2:B4 = 42000, 38500, 51000; C2:C4 = same; B5 and C5 = `#VALUE!`. `SUM(A2:A4)` = 0 but `SUM(B2:B4)` = 131500.
 **Version note:** VALUE is listed for Excel 2016, 2019, 2021, 2024 and 365 (Microsoft Support, "VALUE function"). Google Sheets also has VALUE (from memory, unverified).
 **Edge cases:** Unreadable text gives #VALUE! in both. A truly empty cell*1 gives 0 (run here); `VALUE("")` returned #VALUE! in LibreOffice here. Microsoft's VALUE page says text not in a recognised format returns #VALUE! but does not mention empty text directly, so Excel's result for `""` is unconfirmed. Reading "1,250" or dates depends on regional settings.
@@ -1011,6 +1011,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Result:** Run in LibreOffice: B = 123, 7, 450, 98; C = 00123, 00007, 00450, 00098 (all text; `ISNUMBER(C2)` = FALSE).
 **Version note:** VALUE, TEXT and RIGHT work in every Excel version and Google Sheets (from memory, unverified).
 **Edge cases:** Codes longer than the pattern (e.g. 1234567 with "00000") are not cut by TEXT. If the code contains letters (EMP007), VALUE gives #VALUE!; use MID/SUBSTITUTE. Lookups fail if one table has text 00123 and the other number 123.
+**Excel setting:** Recent Microsoft 365 versions have File > Options > Data > Automatic Data Conversion, where you can stop Excel removing leading zeros (Microsoft Support, "Set automatic data conversions"; search result, not run here). Older builds may not show it.
 **Likely follow-ups:** 1) *Why does my VLOOKUP fail on codes?* One side is text, the other number. 2) *Custom format vs TEXT?* Custom format changes only the look; TEXT changes the stored value to text.
 **Common mistakes:** Typing the zeros into a General cell (Excel strips them); trying to sum a TEXT result; forgetting to paste values before deleting the source.
 
@@ -1036,7 +1037,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Formula / Steps:** B2 `=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2,"#",""),"-",""),"(",""),")",""),"[",""),"]","")`. Fill down, then copy > Paste Special > Values.
 **Alternative:** Select the column > Home > Find & Select > Replace (Ctrl+H) > Find what `#` > Replace with (empty) > Replace All, repeated per character. In Power Query: Transform > Replace Values (not run here).
 **Result:** Run in LibreOffice: EMP101, HRPune, Sales, Ops 22.
-**Version note:** SUBSTITUTE works in all Excel versions and Google Sheets (from memory, unverified). Google Sheets also has REGEXREPLACE; Excel does not have a regex function (from memory, unverified).
+**Version note:** SUBSTITUTE works in all Excel versions and Google Sheets (from memory, unverified). Microsoft 365 also has REGEXREPLACE, REGEXEXTRACT and REGEXTEST (regex = a pattern language for text; Microsoft Support function pages list Microsoft 365 for Windows and Mac). Excel 2021 and earlier do not have them. Example, not run here: `=REGEXREPLACE(A2,"[#\-()\[\]]","")` removes all these characters in one go. Google Sheets has REGEXREPLACE too.
 **Edge cases:** SUBSTITUTE is case-sensitive. Removing `-` from a phone or negative number changes meaning. A space left behind (as in "Ops 22") may need TRIM.
 **Likely follow-ups:** 1) *Many characters to remove?* Keep a list and use Power Query, or a long nest. 2) *Replace only the first one?* Use the 4th argument, instance_num.
 **Common mistakes:** Using Replace All on the whole sheet and damaging other columns; forgetting to paste values; assuming SUBSTITUTE is not case-sensitive.
@@ -1060,6 +1061,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 | 3 | 1234567890123457 |
 
 **Formula / Steps (prevent):** 1. Select the column > Home > Number group > Number Format box > **Text** (before pasting). 2. Or type an apostrophe first (`'1234567890123456`). 3. For a CSV: Data > From Text/CSV > Transform Data > set the column type to Text, then Close & Load.
+**Excel setting:** Recent Microsoft 365 versions have File > Options > Data > Automatic Data Conversion, which can keep long numbers as text when you type, paste or open a CSV (Microsoft Support, "Set automatic data conversions"; search result, not run here).
 **Alternative:** Format Cells > Custom `0` only fixes display up to 15 digits; it cannot restore lost digits.
 **Result:** Not reproduced here: LibreOffice kept all 16 digits, so it does not show Excel's 15-digit behaviour. Run here only: `LEN(A2)` on the text version returns 16. Excel's truncation and the COUNTIF mismatch (COUNTIF treats long digit text as numbers, so the two IDs above can be counted as equal) are from memory, unverified.
 **Version note:** The 15-digit precision is on Microsoft's "Excel specifications and limits" page; that it applies to every version is from memory, unverified. Google Sheets handles long digit strings differently (from memory, unverified).
@@ -1090,7 +1092,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 | 6 | E102 |
 
 **Formula / Steps:** In C2 `=UNIQUE(A2:A6)`. For whole rows: `=UNIQUE(A2:C100)`.
-**Alternative:** Data > Remove Duplicates (copy the sheet first), or a COUNTIF flag column (see Q27).
+**Alternative:** Data > Remove Duplicates (copy the sheet first), or a COUNTIF flag column (see {{Q27}}).
 **Result:** Not run here (LibreOffice 24.2 has no UNIQUE). Expected, confirmed with pandas `unique()`: E101, E102, E103.
 **Version note:** UNIQUE applies to Excel for Microsoft 365, 2024 and 2021; Microsoft's page lists no Excel 2019 or earlier (Microsoft Support, "UNIQUE function"). Google Sheets has UNIQUE too (from memory, unverified).
 **Edge cases:** Blank cells appear as 0 in the result. Case differences are treated as the same. Closed linked workbooks give #REF!.
@@ -1149,7 +1151,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Formula / Steps:** B2 `=TEXTBEFORE(A2," - ")`; C2 `=TEXTBEFORE(TEXTAFTER(A2," - ")," - ")`; D2 `=TEXTAFTER(A2," - ",-1)`. Or one cell: `=TEXTSPLIT(A2," - ")`.
 **Alternative (all versions):** B2 `=LEFT(A2,FIND(" - ",A2)-1)`; C2 `=MID(A2,FIND(" - ",A2)+3,FIND(" - ",A2,FIND(" - ",A2)+3)-FIND(" - ",A2)-3)`; D2 `=MID(A2,FIND(" - ",A2,FIND(" - ",A2)+3)+3,99)`. Or Text to Columns with " - " as the "Other" delimiter (one character only; replace first if needed).
 **Result:** TEXTSPLIT family not run here. The all-versions formulas were run in LibreOffice: EMP001 / Priya Sharma / Hyderabad, EMP002 / Ravi Kumar / Pune, EMP003 / Meena Iyer / Bengaluru; the TEXTBEFORE/TEXTAFTER results are the same by hand.
-**Version note:** TEXTBEFORE's page lists Excel for Microsoft 365 and Excel 2024 only (Microsoft Support, "TEXTBEFORE function"); not 2016, 2019 or 2021. TEXTSPLIT and TEXTAFTER are the same family (TEXTSPLIT availability from an earlier Microsoft Support fetch noted elsewhere in this book; TEXTAFTER not fetched here, unverified).
+**Version note:** TEXTBEFORE, TEXTAFTER and TEXTSPLIT are in Excel for Microsoft 365 and Excel 2024, not 2016, 2019 or 2021 (Microsoft Support, "TEXTBEFORE function"; TEXTAFTER and TEXTSPLIT belong to the same release, from memory).
 **Edge cases:** Delimiter not found gives #N/A; text with the delimiter inside a name breaks the position count.
 **Likely follow-ups:** 1) *Older Excel?* LEFT/MID/FIND or Power Query. 2) *Spill blocked?* Clear the cells to the right.
 **Common mistakes:** Using it in 2019 and getting #NAME?; forgetting extra spaces.
@@ -1206,7 +1208,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 
 **Formula / Steps:** 1. Select the cells. 2. Click the yellow warning icon beside them. 3. Choose **Convert to Number**. Formula route: B2 `=VALUE(TRIM(SUBSTITUTE(A2,CHAR(160)," ")))`.
 **Alternative:** Copy a blank cell > select data > Home > Paste > Paste Special > Add (or Multiply by 1); or Data > Text to Columns > Finish.
-**Result:** Run in LibreOffice: B2:B6 = 42000, 38500, 51000, 47000, 39000; `SUM(A2:A6)` = 0, `SUM(B2:B6)` = 217500. Caveat: LibreOffice's `CHAR(160)` is not a non-breaking space, so row 5 only converted because LibreOffice's VALUE tolerates it; a re-run with `UNICHAR(160)` also gave 47000. Excel may return #VALUE! for `VALUE(A5)` without the SUBSTITUTE (from memory, unverified).
+**Result:** Run in LibreOffice: B2:B6 = 42000, 38500, 51000, 47000, 39000; `SUM(A2:A6)` = 0, `SUM(B2:B6)` = 217500. Caveat: LibreOffice's `CHAR(160)` is not a non-breaking space, so row 5 only converted because LibreOffice's VALUE tolerates it; the same formula with `UNICHAR(160)` also gave 47000. Excel may return #VALUE! for `VALUE(A5)` without the SUBSTITUTE (from memory, unverified).
 **Version note:** The warning-icon route exists in all desktop versions (from memory, unverified).
 **Edge cases:** Turn-off of error checking hides the triangles; text with currency symbols or commas depends on regional settings.
 **Likely follow-ups:** 1) *No triangle?* Cells formatted as Text hide it; check ISNUMBER. 2) *Many columns?* Power Query change type.
@@ -1236,7 +1238,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Formula / Steps:** 1. Data > Get Data > From File > From Workbook / From Text/CSV. 2. Transform Data. 3. Apply steps: Transform > Format > Trim; Home > Remove Rows > Remove Duplicates; Transform > Data Type. 4. Home > Close & Load.
 **Alternative:** Formulas (TRIM, SUBSTITUTE, VALUE) with paste-as-values for small jobs.
 **Result:** Power Query itself is not run here. The same steps reproduced in pandas (strip spaces, drop the empty row, convert salary to number, drop exact duplicates): 5 rows in, 4 after dropping the blank row, 3 after de-duplication (Priya Sharma 42000 HR; Ravi Kumar 38500 Finance; Meena Iyer 51000 IT); salary total 131,500. Note: Power Query's Trim removes only leading and trailing spaces, so `Meena  Iyer` keeps its double space (unlike Excel's TRIM function), which is from memory, unverified; check it before relying on it.
-**Version note:** Power Query is available in "all Excel 2016 or later Windows stand alone versions"; some features (fuzzy merge) are 365 only (Microsoft Support, "Power Query data sources in Excel versions"; that page is cited here from the original writing and was not re-fetched in review). Not run here.
+**Version note:** Power Query is available in "all Excel 2016 or later Windows stand alone versions"; some features (fuzzy merge) are 365 only (Microsoft Support, "Power Query data sources in Excel versions"). Not run here.
 **Edge cases:** Column names change in a new file and break steps; case matters in Replace Values; Power Query's Trim leaves inner double spaces; a text-to-number step errors on cells such as "N/A" (they show as Error in that column, to be handled with Replace Errors).
 **Likely follow-ups:** 1) *Formulas faster?* Power Query handles big data better. 2) *Does it change the raw file?* No. 3) *When do you still use formulas?* Small one-offs or values that must recalculate beside other formulas.
 **Common mistakes:** Hard-coding file paths; forgetting to refresh; doing steps in a careless order (trim before changing type is the safe habit; whether "38500 " converts without trimming is from memory, unverified).
@@ -1248,7 +1250,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Explain simply:**
 - A query is a saved list of steps, so nothing is retyped.
 - Use **From Folder** so new monthly files are picked up automatically.
-- Keep a checks sheet (row counts, blanks) next to it (see Q47).
+- Keep a checks sheet (row counts, blanks) next to it (see {{Q47}}).
 **Example:** Monthly payroll CSV with extra spaces, text numbers and blank rows becomes a clean table in seconds. Test case: January and February attendance files (3 employees each) have spaces in IDs and one missing day count.
 **Sample sheet:** Folder `Attendance` holding two files.
 
@@ -1261,7 +1263,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Formula / Steps:** 1. Put each month's file in one folder. 2. Data > Get Data > From File > From Folder. 3. Combine > Combine & Transform Data. 4. Apply Trim, Change Type, Remove Duplicates. 5. Close & Load to a table. 6. Next month: save the file in the folder, then Data > Refresh All.
 **Alternative:** Record a macro (VBA, Excel's built-in automation) via View > Macros > Record Macro; or a template with cleaning formulas.
 **Result:** Not run here (Power Query). Pandas reproduction of the combine-and-clean steps: 6 rows (3 January + 3 February), IDs trimmed to E101, E102, E103, Days converted to numbers with 1 missing value, Days total 100. After a refresh with a March file the table should show 9 rows; that count is the check.
-**Version note:** Power Query is built into Excel 2016 and later Windows versions (Microsoft Support, "Power Query data sources in Excel versions"; cited from the original writing, not re-fetched in review). From Folder and Combine & Transform are from memory, unverified for each version. Not run here.
+**Version note:** Power Query is built into Excel 2016 and later Windows versions (Microsoft Support, "Power Query data sources in Excel versions"). From Folder and Combine & Transform are from memory, unverified for each version. Not run here.
 **Edge cases:** If the vendor adds, renames or reorders columns the query errors; check the first step after a refresh. A file with a different header row, a locked or open file, or a moved folder also breaks the refresh.
 **Likely follow-ups:** 1) *What breaks it?* Column renames. 2) *Share it?* Send the workbook, not just the output. 3) *No Power Query (older Mac, Google Sheets)?* Use a template with formulas, or in Sheets a saved set of formulas and UNIQUE/QUERY (from memory, unverified).
 **Common mistakes:** Cleaning the same way by hand each month; no row-count check after refresh; testing the query only on one clean month.
@@ -1343,9 +1345,9 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 | 4 | INV-120045-Q4 |
 
 **Formula / Steps:** Between hyphens: B2 `=MID(A2,FIND("-",A2)+1,FIND("-",A2,FIND("-",A2)+1)-FIND("-",A2)-1)`. All digits (array formula, Ctrl+Shift+Enter in older versions): C2 `=TEXTJOIN("",TRUE,IF(ISNUMBER(--MID(A2,ROW($1:$30),1)),MID(A2,ROW($1:$30),1),""))`.
-**Alternative:** Excel 365: `=TEXTBEFORE(TEXTAFTER(A2,"-"),"-")` (not run); Flash Fill with an example (not run).
+**Alternative:** Excel 365: `=REGEXEXTRACT(A2,"[0-9]+")` returns the first run of digits (4581) and `=REGEXREPLACE(A2,"[^0-9]","")` keeps every digit (45813); both return text and are not run here. Or `=TEXTBEFORE(TEXTAFTER(A2,"-"),"-")` (365/2024, not run), or Flash Fill with an example.
 **Result:** Run in LibreOffice: B = 4581, 77, 120045. The all-digits formula was run as an array formula (it returns nothing in LibreOffice if entered as a normal formula): C = 45813, 771, 1200454 (as text; use `--C2` for a number). TEXTBEFORE/TEXTAFTER alternative not run here.
-**Version note:** Microsoft's TEXTJOIN page says the feature is available with Office 2019 or Microsoft 365 and lists Excel 2019, 2021, 2024 and 365 (Microsoft Support, "TEXTJOIN function"); Excel 2016 needs a long legacy formula or VBA.
+**Version note:** REGEXEXTRACT and REGEXREPLACE are Microsoft 365 functions (Microsoft Support function pages). TEXTJOIN is in Excel 2019, 2021, 2024 and 365 (Microsoft Support, "TEXTJOIN function"); Excel 2016 needs a long legacy formula or VBA.
 **Edge cases:** Strings over 30 characters need a larger ROW range; decimals and minus signs are not handled.
 **Likely follow-ups:** 1) *Keep as number?* Wrap in `--`. 2) *Only letters?* Reverse the test.
 **Common mistakes:** Not asking which number is wanted; forgetting array entry.
@@ -1377,7 +1379,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Result:** Run in LibreOffice: counts 4, 2, 4, 1, 4, 2, 4. After removal: E101 4, E102 2, E103 1 (pandas `value_counts` confirms the same).
 **Version note:** The COUNTIF route works in all versions; UNIQUE is 365/2021/2024 (Microsoft Support, "UNIQUE function"). The `D2#` spill reference and the PivotTable alternative are not run here.
 **Edge cases:** Trim and case differences create separate rows; clean first. COUNTIF ignores case, but "E101 " with a trailing space counts separately. If you tick the count column too, Remove Duplicates compares IDs and counts together; it still works here because the count is the same for each ID, but it is the wrong habit. Blank IDs would be counted as a group of their own.
-**Likely follow-ups:** 1) *Why values?* Formulas recalculate. 2) *Keep the latest?* See Q28. 3) *Easiest no-delete route?* A PivotTable with EmpID in Rows and Count of EmpID in Values, which also leaves the source untouched.
+**Likely follow-ups:** 1) *Why values?* Formulas recalculate. 2) *Keep the latest?* See {{Q28}}. 3) *Easiest no-delete route?* A PivotTable with EmpID in Rows and Count of EmpID in Values, which also leaves the source untouched.
 **Common mistakes:** Removing first, then counting; ticking the count column in Remove Duplicates; leaving the counts as formulas, so they change or break after rows are removed.
 
 ### Q50 ⭐ 🔴 A cleaning formula using TRIM, CLEAN and SUBSTITUTE is slow on 500,000 rows. How do you make the workflow faster and more reliable?
@@ -1390,7 +1392,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 - Fix 2: one combined helper column, paste as values, delete formulas.
 - Fix 3: Formulas > Calculation Options > Manual while editing.
 - Fix 4: avoid whole-column references; save as .xlsb (binary workbook) if size matters.
-- Reliability: keep raw data untouched, add row-count checks (Q47).
+- Reliability: keep raw data untouched, add row-count checks ({{Q47}}).
 **Example:** A 500,000-row attendance log with spaces and non-breaking spaces. Three helper columns (TRIM, CLEAN, SUBSTITUTE) are 1.5 million formulas; one combined column is 500,000.
 **Sample sheet:** A small correctness test only (speed is not tested):
 
@@ -1402,8 +1404,42 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Formula / Steps:** B2 `=TRIM(CLEAN(SUBSTITUTE(A2,CHAR(160)," ")))`, C2 `=LEN(B2)`; then Copy > Paste Special > Values, and set Formulas > Calculation Options > Manual while working.
 **Alternative:** Power Query: Transform > Format > Trim, then Clean, then Replace Values (nbsp to space), Close & Load (not run here); or process in chunks.
 **Result:** Run in LibreOffice on a tiny sample, using `UNICHAR(160)` because LibreOffice's `CHAR(160)` does not return a non-breaking space (in Excel for Windows, `CHAR(160)` does; from memory, unverified): "  Priya[nbsp]Sharma[line break] " became "Priya Sharma" (12 characters), and "Ravi   Kumar" became "Ravi Kumar" (10). Speed claims are not benchmarked here (from experience and memory, unverified).
-**Version note:** Power Query is in Excel 2016 and later Windows versions (Microsoft Support, "Power Query data sources in Excel versions"; cited from the original writing, not re-fetched in review). The .xlsb format and Manual calculation exist in all desktop versions (from memory, unverified).
+**Version note:** Power Query is in Excel 2016 and later Windows versions (Microsoft Support, "Power Query data sources in Excel versions"). The .xlsb format and Manual calculation exist in all desktop versions (from memory, unverified).
 **Edge cases:** Excel row limit 1,048,576 rows (Microsoft Support, "Excel specifications and limits"); Power Query loads to a table or the Data Model; in Manual mode, press F9 to recalculate or the numbers look stale; a file with more than 1,048,576 rows cannot be opened fully in a worksheet, so use Power Query or a database.
-**Likely follow-ups:** 1) *Still slow?* Use SQL or Python. 2) *Why manual calc?* Prevents recalculation after each edit. 3) *How do you prove it is reliable?* Row count and total before and after, spot-check ten rows (see Q47).
+**Likely follow-ups:** 1) *Still slow?* Use SQL or Python. 2) *Why manual calc?* Prevents recalculation after each edit. 3) *How do you prove it is reliable?* Row count and total before and after, spot-check ten rows (see {{Q47}}).
 **Common mistakes:** Whole-column formulas; leaving everything live; going manual and forgetting to recalculate before sending the file.
 
+### Q51 ⭐⭐ 🟡 Live task: here is a raw export with repeats, extra spaces, mixed city spellings and numbers stored as text. In 20 minutes, clean it and give headcount and total salary by city. Talk me through it.
+**Asked at:** typical timed Excel or MIS practical round (the format is reported by prep sites; this is practice wording, not a company's actual question).
+**What the interviewer is checking:** Do you keep the raw data, work in a sensible order, check your totals and say your assumptions aloud?
+**Say this in the interview:** "I'll keep the raw columns as they are and add helper columns: clean name, standard city, numeric salary and a First or Repeat flag. Then I count and total only the First rows, and reconcile with the raw row count."
+**Explain simply:**
+- Ask two questions first: what makes a row a duplicate (here EmpID), and may "Hyd" be read as "Hyderabad"?
+- Clean before you count. A space or a second spelling creates a second city.
+- Do not turn a missing salary into 0. Report it as missing.
+- *Reconcile* means check that the numbers add back: raw rows = unique rows + repeats.
+**Example:** 6 raw rows, one employee entered twice and one salary missing.
+**Sample sheet:**
+
+| | A (EmpID) | B (Name) | C (City) | D (Salary) |
+|---|---|---|---|---|
+| 2 | E101 | `  Asha  Rao ` | Hyderabad | 45000 (text) |
+| 3 | E102 | ravi das | Hyd | 52000 |
+| 4 | E103 | Meena Iyer | `hyderabad ` | `38000 ` (text) |
+| 5 | E102 | ravi das | Hyd | 52000 |
+| 6 | E104 | Karan Singh | Pune | 61000 |
+| 7 | E105 | Divya Nair | pune | (blank) |
+
+**Formula / Steps:** fill E2:H2 down to row 7; type Hyderabad in J2 and Pune in J3.
+```
+E2  (clean name)    =PROPER(TRIM(B2))
+F2  (standard city) =IF(TRIM(C2)="Hyd","Hyderabad",PROPER(TRIM(C2)))
+G2  (number salary) =IF(TRIM(D2)="","",VALUE(TRIM(D2)))
+H2  (repeat flag)   =IF(COUNTIF($A$2:A2,A2)>1,"Repeat","First")
+K2  (headcount)     =COUNTIFS($F$2:$F$7,J2,$H$2:$H$7,"First")
+L2  (total salary)  =SUMIFS($G$2:$G$7,$F$2:$F$7,J2,$H$2:$H$7,"First")
+```
+**Alternative:** Put E:H in a Table and build a PivotTable with a filter on the flag = First. In Power Query: Trim, Replace Values, Change Type, Remove Duplicates, Group By.
+**Result:** Run in LibreOffice: Hyderabad 3 people, 135000; Pune 2 people, 61000 (one salary missing); total 5 people, 196000. Reconciliation: 6 raw rows = 5 First + 1 Repeat.
+**Likely follow-ups:** 1) *Why did you not delete the repeat?* Flagging keeps the evidence and can be undone. 2) *The two E102 rows had different salaries, now what?* Ask which record is current; a date column would decide it. 3) *Next month the same file arrives.* Move the steps into Power Query and refresh ({{Q45}}). 4) *How would a PivotTable prove your total?* Its grand total with the First filter must also be 196000.
+**Common mistakes:** Pasting over the raw data; counting before trimming; treating the blank salary as 0; finishing without a check total.

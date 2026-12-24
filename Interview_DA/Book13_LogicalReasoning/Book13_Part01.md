@@ -1,6 +1,6 @@
 # Book 13 — Logical Reasoning & Analytical Thinking | Part 1: Why Analyst Roles Test Reasoning, Test Formats and Strategy 🟢🟡
 
-**Target:** 40 questions | **Actual:** 40 questions
+**Target:** 40 questions | **Actual:** 41 questions
 **Scope:** Why analyst hiring uses reasoning tests, the formats seen at service MNCs and analytics firms, and strategy, time management and accuracy versus speed (with a few small worked items).
 
 ### Q1 ⭐⭐⭐ 🟢 Which day-to-day analyst skills is a logical reasoning test trying to measure, and which important analyst skills does it fail to measure?
@@ -29,6 +29,7 @@
 - A prep site is a third party; it copies from candidate memory, and patterns change by year, role and campus or off-campus route.
 - Two sites giving different numbers for the same company is itself the warning sign (the sources file shows this for Cognizant, which has two reported patterns, and for Mu Sigma).
 - Plan for a range: the reported figures above imply about 1.0 to 2.3 minutes per question (computed: 20 min / 20 = 1.0; 35 min / 15 = 2.33).
+- Formats are changing. Prep sites report that Accenture's cognitive round and Capgemini's logical section have moved to short game-based tasks, but they disagree on the details (search-result snippets, December 2026, pages not opened; see {{Q22}}). We found no published TCS NQT 2027 pattern, so do not rely on one. Check your own test invite.
 **Likely follow-ups:** 1) *Where do you get the real format?* From the invitation email, the instruction screen or the official site. 2) *Why still read the prep sites?* They show topics; treat the numbers as examples only.
 **Common mistakes / traps:** Memorising "20 questions in 25 minutes" as fact and then being surprised by a different pattern.
 
@@ -69,12 +70,12 @@
 **Answer:** **Our suggested six: (1) negative marking and its size, (2) total time or per-section timers, (3) number of questions and marks per question, (4) whether you can go back, skip and review, (5) sectional cutoffs versus total cutoff, (6) allowed tools and rules (calculator, rough paper, proctoring, retake or no retake).**
 **Check:** Our suggested list; the zero-EV example was verified by script: 1/4 - (3/4)(1/3) = 0.
 **Explain simply:**
-- Negative marking decides whether to guess (see Q4, Q9, Q18).
+- Negative marking decides whether to guess (see {{Q4}}, {{Q9}}, {{Q18}}).
 - Separate timers mean unused time is lost; one timer lets you shift time between questions.
 - A sectional cutoff means you cannot ignore a weak section, even if your total is high.
 - Different marks per question change which questions to do first.
 **Worked mini-example:** With penalty 0.25 and 4 options a blind guess is +0.0625, with penalty 1/3 it is exactly 0 (script-verified). Same test, different plan.
-**Likely follow-ups:** 1) *What if the invitation is silent?* Read the instruction screen carefully, and ask the recruiter beforehand. 2) *Which fact matters most?* Our view: marking scheme plus navigation.
+**Likely follow-ups:** 1) *What if the invitation is silent?* Read the instruction screen carefully, and ask the recruiter beforehand. 2) *Which fact matters most?* Our view: marking scheme plus navigation. 3) *May you use an AI tool, Excel or a second screen?* Assume not unless the instructions say you may; if they are silent, ask the recruiter in writing (see {{Q15}}).
 **Common mistakes / traps:** Clicking "start" without reading, then guessing blindly under a harsh penalty.
 
 ### Q6 ⭐⭐⭐ 🟢 Why should a beginner build accuracy before speed in reasoning practice, and how do you sequence untimed, loosely timed and strictly timed practice?
@@ -220,6 +221,8 @@
 **Explain simply:**
 - Proctoring means the platform watches via camera, screen or tab events to detect cheating.
 - Whether a flagged event ends the test or only warns differs by platform; check the instructions.
+- Example: the help page of one coding-test platform, HackerRank, says its "proctor mode" flags tab switches and leaving full screen (search-result snippet, page not opened).
+- In June 2026 news reports said Infosys paused hiring tests for over 20,000 applicants after finding impersonation (search-result snippets, pages not opened). Our inference: expect stricter identity checks, keep your ID ready and never let anyone help you take the test.
 **Likely follow-ups:** 1) *What if the internet drops?* Reconnect, then contact the support address in the invitation at once. 2) *Can you use your phone?* Only if the rules allow it.
 **Common mistakes / traps:** Arriving at the last minute and discovering an update or permission issue.
 
@@ -250,7 +253,7 @@
 - Speaking lets the interviewer see your method and gently correct you; a visible method can earn credit even if the final number is wrong.
 - Naming assumptions shows judgement: puzzles often have hidden ones (for example "the eggs are identical").
 **Worked mini-example:** Puzzle "2 eggs, 100 floors": say "assume the eggs break at the same floor and once broken cannot be reused; I want the fewest worst-case drops", then propose the approach.
-**Likely follow-ups:** 1) *If you get stuck?* Say what you tried, try a smaller case, ask for a hint. 2) *Is silence bad?* Long silence hides your thinking.
+**Likely follow-ups:** 1) *If you get stuck?* Say what you tried, try a smaller case, ask for a hint. 2) *Is silence bad?* Long silence hides your thinking. 3) *"Explain how you solved that one in the online test."* Walk through the method again aloud (a typical check, not a reported company question), so practise explaining, not only picking options. 4) *"Now add one more condition."* See {{Q41}}.
 **Common mistakes / traps:** Jumping to an answer without restating, or going silent for minutes.
 
 ### Q18 ⭐⭐ 🟡 A test deducts 1/3 mark for each wrong answer and every question has 4 options. What is the expected value of a blind guess, and what is the minimum number of options you must eliminate before guessing becomes worthwhile?
@@ -318,7 +321,7 @@
 **Common mistakes / traps:** Spending all prep on the section you enjoy; over-investing in reasoning puzzles when SQL carries more marks.
 
 ### Q22 ⭐⭐ 🟡 Some firms use game-based or interactive logical-ability rounds instead of plain multiple-choice. What skills do these rounds test, and how can you prepare for an unfamiliar format?
-**Asked at:** reported (unverified): one Glassdoor snippet describes an interactive "Logical Ability" game round at Capgemini (Feb 2026); not opened or confirmed. Otherwise no company-specific report found.
+**Asked at:** reported (unverified; search-result snippets, pages not opened): prep sites report game-based logical or cognitive rounds at Capgemini and Accenture, with differing game counts and timings; one Glassdoor snippet (Feb 2026) describes a "Logical Ability" game round at Capgemini. Check your test invite.
 **What the interviewer is checking:** Whether you can learn rules quickly and reason under a changing interface.
 **Say this in the interview:** "These rounds still test the usual reasoning skills: reading rules, spotting patterns, planning steps. I would prepare by practising rule-learning on unfamiliar puzzles and by reading instructions fully before touching anything."
 **Answer:** **Typical skills: rule comprehension, pattern recognition, planning several moves ahead, working memory, and adapting after feedback. Prepare with varied logic games, not one format.**
@@ -328,10 +331,11 @@
 3. Form a rule, test it, revise it (this is the same loop as any puzzle).
 4. Practise: logic apps, Sudoku-style grids, sequence and grid puzzles, and timed mini-puzzles outside your usual books.
 5. Check the device, browser and mouse or touch setup before the test.
-**Check:** Not numeric; based on the reported format only, which is unverified.
+**Check:** Not numeric; based on reported formats only, which are unverified.
 **Explain simply:**
 - Working memory means holding a few facts in your head while you reason, like remembering which rules you have already ruled out.
 - A new interface changes the packaging, not the thinking underneath.
+- Some prep sites say the games score speed and accuracy together (unverified), so do not rush the first screen but do not freeze either.
 **Likely follow-ups:** 1) *What if you do not know what is scored?* Assume accuracy first, then speed, and say so if asked. 2) *Is there a practice screen?* Use it fully.
 **Common mistakes / traps:** Clicking before reading rules; assuming the first rule you guessed is right without testing it.
 
@@ -624,7 +628,7 @@
 **Say this in the interview:** "I would pick the topics most likely to appear and easiest to improve, practise them in short timed sets, and review mistakes daily. I would keep the last day for a light mock and rest."
 **Answer:** **Our suggestion (not research): cover high-frequency, rule-based topics first, practise daily with a short timed set and error log, take a full mock midweek, and rest before the test.**
 **Step-by-step reasoning:**
-1. Day 1: find the format (see Q31), take a diagnostic set of about 20 questions, and rank topics by how many marks they carry and how weak you are.
+1. Day 1: find the format (see {{Q31}}), take a diagnostic set of about 20 questions, and rank topics by how many marks they carry and how weak you are.
 2. Days 2 to 4: learn rules for the top 3 to 4 topics (for example syllogism, seating, series, blood relations) with 20 to 30 questions each.
 3. Day 5: add one more topic and do a mixed timed set.
 4. Day 6: full-length mock under test conditions; review every miss.
@@ -655,3 +659,23 @@
 - Expected number correct means the sum of the success chances of the questions you attempt.
 **Likely follow-ups:** 1) *If the 150-second question was 95%?* Then 40 + 150 gives 1.85 and beats 1.7 (hand-checked: 0.9 + 0.95 = 1.85, 190 s fits). 2) *With only 120 seconds?* 40 + 90 = 130 s no longer fits, so the best single question is the 40-second one with 0.9 (script-verified: no pair fits in 120 s).
 **Common mistakes / traps:** Picking the biggest success chance first without checking fit; attempting the long question at the cost of two short ones.
+
+### Q41 ⭐⭐ 🟡 You have just solved a puzzle aloud and the interviewer says, "Now add one more condition." How do you handle it? Example: four reports, Sales (S), Cost (C), HR (H) and Tax (T), are presented one after another. S comes before C, and H is not first. How many orders are possible? Now add: T comes immediately after S. Then add: C is last.
+**Asked at:** typical interview follow-up style (our judgement), not a reported question from any company.
+**What the interviewer is checking:** Whether you can reuse your earlier work and stay calm when the problem changes, much like a manager adding a filter to a report request.
+**Say this in the interview:** "I keep the orders I already found and test each one against the new condition, instead of starting again. Nine orders become two, and then one."
+**Answer:** **9 orders at first; 2 after "T immediately after S"; 1 after "C is last" (S, T, H, C).**
+**Step-by-step reasoning:**
+1. All orders of four reports: 4 x 3 x 2 x 1 = 24. In half of them S is before C: 12.
+2. Remove those with H first. With H first, the other three can be arranged with S before C in 3 ways. So 12 - 3 = 9.
+3. Add "T immediately after S": treat ST as one block. The block must be before C and H cannot be first, which leaves S T C H and S T H C: 2 orders.
+4. Add "C is last": only S T H C remains.
+**Fast method (30 seconds):** A new condition can only remove answers, never create them. So filter the surviving list.
+**Check:** Verified by script over all 24 orders: 9, then 2, then 1.
+**Explain simply:**
+- A "constraint" is a condition the answer must obey.
+- Say aloud which earlier facts still hold and which cases the new condition removes.
+- If nothing survives, say the new condition contradicts the earlier ones and name the two that clash.
+- If the interviewer removes or changes a condition instead, old cases are not enough: go back to the step where that condition was used.
+**Likely follow-ups:** 1) *"Now drop the rule that S is before C, keeping the other three."* Then C being last and ST together give S T H C and H S T C, but H cannot be first, so still only S T H C (script-checked). 2) *What if the new condition were "H is first"?* It clashes with the original rule, so no order exists.
+**Common mistakes / traps:** Starting from zero and losing time; forgetting one of the old conditions; forcing an answer when the conditions contradict each other.

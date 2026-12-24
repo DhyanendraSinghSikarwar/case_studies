@@ -235,7 +235,7 @@ ORDER BY e.emp_id;
 result = emp.merge(dept, on='dept_id', how='inner')[['emp_id','name','dept_name']].sort_values('emp_id')
 ```
 **Edge cases:** NULL dept_id never matches. If departments had a duplicate dept_id, employees would repeat.
-**Likely follow-ups:** 1) How many rows at most? Employees x matching departments per key. 2) Is JOIN alone the same as INNER JOIN? Yes.
+**Likely follow-ups:** 1) How many rows can it return at most? Each employee row is repeated once for every department row with the same key, so duplicate keys multiply rows. 2) Is JOIN alone the same as INNER JOIN? Yes.
 **Common mistakes:** Expecting unmatched employees to show up; forgetting ORDER BY and assuming a fixed row order.
 
 ### Q5 ⭐⭐⭐ 🟢 What does a LEFT JOIN return? Explain with two small tables (customers and orders).
@@ -290,6 +290,7 @@ ORDER BY c.customer_id, o.order_id;
 
 **pandas equivalent:**
 ```python
+# cust, orders = the customers and orders tables as DataFrames
 result = cust.merge(orders, on='customer_id', how='left')[['customer_id','name','order_id','amount']].sort_values(['customer_id','order_id'])
 ```
 **Edge cases:** Order 105 has customer_id NULL, so it matches nobody and does not appear (it sits on the right side). Filtering on right-table columns in WHERE can cancel the outer behaviour (Q15, Q48).
@@ -598,7 +599,7 @@ counts(range(1, 11), range(101, 106)), counts(range(1, 11), range(1, 6)), counts
 ```
 
 **Edge cases:** NULL keys never match, so they count as unmatched. If A is empty, both joins return 0.
-**Likely follow-ups:** 1) And FULL JOIN? Minimum 10 (A rows) and with no match at all it is 10 + 5 = 15; maximum is 50 when everything matches. 2) CROSS JOIN? Always exactly 50.
+**Likely follow-ups:** 1) And FULL JOIN? The minimum is 10 (every B row matches one A row), with no match at all it gives 10 + 5 = 15, and the maximum is 50 when everything matches. 2) CROSS JOIN? Always exactly 50.
 **Common mistakes:** Answering '5' for INNER (assuming one-to-one) or forgetting the join can multiply rows.
 
 ### Q12 ⭐⭐⭐ 🟡 Write a query to find all customers who have never placed an order.
@@ -649,6 +650,7 @@ ORDER BY c.customer_id;
 
 **pandas equivalent:**
 ```python
+# cust, orders = the customers and orders tables as DataFrames
 m = cust.merge(orders[['customer_id','order_id']], on='customer_id', how='left')
 result = m[m['order_id'].isna()][['customer_id','name']]
 ```
@@ -755,11 +757,17 @@ ORDER BY c.customer_id;
 
 **pandas equivalent:**
 ```python
+# cust, orders = the customers and orders tables as DataFrames
 s = orders.groupby('customer_id', as_index=False)['amount'].sum().rename(columns={'amount':'total_sales'})
 result = cust.merge(s, on='customer_id', how='left').fillna({'total_sales': 0}).astype({'total_sales': int})[['customer_id','name','total_sales']]
 ```
 **Edge cases:** Order 105 (NULL customer) is not counted for anyone. If amount can be NULL, SUM ignores it. Duplicate customer rows would double-count.
-**Likely follow-ups:** 1) Why not INNER JOIN? Dev and Esha would vanish. 2) Customers with the same name? Group by customer_id, not name.
+**Likely follow-ups:** (a typical chain: answer each one out loud)
+- "Why LEFT JOIN and not INNER?" INNER JOIN would drop Dev and Esha, who have no orders.
+- "Two customers have the same name. What happens?" Group by customer_id, not only name, or their totals merge.
+- "Now show only this year's sales but keep every customer." Put the date filter in ON, not WHERE ({{Q15}}).
+- "How do you check your total is right?" Compare the sum of `total_sales` with `SUM(amount)` from orders. Here it is 21000 against 23000: the gap is order 105, which has no customer.
+- "What if two customers tie for the top spot?" Use RANK or DENSE_RANK, not `LIMIT 1`.
 **Common mistakes:** Starting from orders (no zero customers), or leaving NULL instead of 0.
 
 ### Q15 ⭐⭐⭐ 🟡 In a LEFT JOIN, what is the difference between putting a filter in the WHERE clause and in the ON clause?
@@ -831,6 +839,7 @@ Output of B (ON):
 
 **pandas equivalent:**
 ```python
+# cust, orders = the customers and orders tables as DataFrames
 # A: filter after the join
 m = cust.merge(orders, on='customer_id', how='left')
 result = m[m['order_date'] >= '2026-02-01'][['name','order_id','order_date']]
@@ -893,6 +902,7 @@ JOIN order_items i ON i.order_id = o.order_id;
 
 **pandas equivalent:**
 ```python
+# orders, items = the orders and order_items tables as DataFrames
 j = orders.merge(items, on='order_id')
 result = pd.DataFrame({'joined_rows':[len(j)], 'orders_rows':[len(orders)], 'joined_sum':[j['amount'].sum()], 'true_sum':[orders['amount'].sum()]})
 ```
@@ -973,6 +983,7 @@ ORDER BY o.order_id, p.product_id;
 
 **pandas equivalent:**
 ```python
+# cust, orders, items, prod = customers, orders, order_items, products
 result = (cust.merge(orders, on='customer_id', suffixes=('_c',''))
             .merge(items, on='order_id')
             .merge(prod, on='product_id')
@@ -3548,7 +3559,7 @@ ORDER BY t.sale_date;
 **Explain simply:**
 - Keys that look equal can differ: text vs number, leading/trailing spaces, upper vs lower case, leading zeros, hidden characters.
 - Make both sides the same type and shape: `CAST(TRIM(p.emp_no) AS INTEGER)`; for text codes use `UPPER(TRIM(x))`.
-- Behaviour differs by database: PostgreSQL raises an error for integer = text; MySQL and SQL Server convert silently (sometimes wrongly, and the index may stop being used); SQLite compares loosely (not run here for the others).
+- Behaviour differs by database: PostgreSQL raises an error for integer = text; MySQL converts silently (sometimes wrongly); SQL Server converts too but raises an error on text like 'E104'; in both the index may stop being used; SQLite compares loosely (not run here for the others).
 - Anything that cannot convert (like 'E104') must be handled: strip the letter or use TRY_CAST (SQL Server), `CASE WHEN ... GLOB` or a mapping table.
 **Example:** HRMS holds employee numbers as integers; payroll exported them as text with stray spaces and a zero-padded or prefixed form. In SQLite the loose type comparison happens to forgive the spaces and zero padding, but 'E104' (Karan) is still missed; stricter databases miss or reject more.
 **Sample data:**
@@ -4096,7 +4107,7 @@ ORDER BY 1, 2;
 | only in payroll | 7 |
 | only in payroll | 8 |
 
-**Edge cases:** NULL keys cannot match; count them separately. Compare key formats first (Q52). Matching keys does not mean matching values: also compare amounts for matched keys. `UNION` here removes the duplicate 3-style repeats; use UNION ALL if you want raw rows.
+**Edge cases:** NULL keys cannot match; count them separately. Compare key formats first (Q52). Matching keys does not mean matching values: also compare amounts for matched keys. `UNION` also removes repeated rows (an unmatched id that appears twice is listed once); use UNION ALL if you want every raw row.
 **Likely follow-ups:**
 - How do I also compare values? Join on the key and filter `WHERE a.salary <> b.salary`.
 - Why check row counts and key counts separately? Duplicates make rows exceed keys.
@@ -4346,7 +4357,7 @@ result = (m.groupby('customer_id', as_index=False)
 **Say this in the interview:** "A semi join keeps rows from the left table that have a match on the right, but never returns right-side columns or duplicates. An anti join keeps the rows with no match. Most SQL databases have no SEMI JOIN keyword, so I write them with EXISTS and NOT EXISTS."
 **Explain simply:**
 - Semi join = 'employees who have at least one leave'. Anti join = 'employees who have no leave'.
-- PostgreSQL, MySQL, SQL Server and SQLite have no `SEMI JOIN` / `ANTI JOIN` keyword: use EXISTS / NOT EXISTS (or IN / NOT IN, or LEFT JOIN ... IS NULL). Spark SQL and Databricks do have `LEFT SEMI JOIN` and `LEFT ANTI JOIN`; DuckDB has `SEMI JOIN` and `ANTI JOIN` (not run here for Spark).
+- PostgreSQL, MySQL, SQL Server and SQLite have no `SEMI JOIN` / `ANTI JOIN` keyword: use EXISTS / NOT EXISTS (or IN / NOT IN, or LEFT JOIN ... IS NULL). Spark SQL and Databricks do have `LEFT SEMI JOIN` and `LEFT ANTI JOIN`; DuckDB has `SEMI JOIN` and `ANTI JOIN` (DuckDB checked here; Spark not run).
 - Unlike INNER JOIN, a semi join returns each left row at most once, even if there are many matches.
 - Prefer NOT EXISTS over NOT IN: if the subquery has even one NULL, NOT IN returns nothing.
 **Example:** Of 5 employees, 2 took leave (Asha twice, Chitra once). Semi gives 2 names, anti gives 3.
@@ -4476,7 +4487,7 @@ result = pd.DataFrame({'need': ['(a) customers with their orders - INNER JOIN',
 **Edge cases:** A LEFT JOIN with a WHERE filter on a right-table column silently turns into an INNER JOIN. Duplicates in orders repeat the customer. MySQL has no FULL OUTER JOIN.
 **Likely follow-ups:**
 - Which join for 'orders with no customer'? LEFT JOIN from orders, IS NULL on the customer key.
-- How do you emulate FULL JOIN in MySQL? LEFT JOIN UNION RIGHT JOIN.
+- How do you emulate FULL JOIN in MySQL? LEFT JOIN, then UNION ALL the right-only rows ({{Q41}}).
 **Common mistakes:** Testing `o.amount IS NULL` when amount can be NULL anyway; creating a CROSS JOIN by accident (comma join with no condition).
 
 ### Q64 ⭐ 🟢 What happens to the output if both tables have columns with the same name? How do you rename them?
@@ -4548,7 +4559,7 @@ result = emp.merge(dept, on='dept_id')[['emp_id','emp_name','dept_id','dept_name
 - Merge join: both lists already sorted by dept id, so you walk them side by side once. Good when data is already sorted or indexed.
 - You do not choose the algorithm; the optimizer (the part of the database that plans the query) does, using table sizes and statistics. SQLite only does nested loops; PostgreSQL, SQL Server, MySQL 8 and DuckDB also use hash joins; PostgreSQL and SQL Server use merge joins (not run here).
 - An index on the join column lets the inner side of a nested loop do a SEARCH (seek) instead of a SCAN (read everything).
-**Example:** 40 employees x 3 departments: without an index, for each department the engine reads all 40 employees (up to 120 comparisons). With an index on employees.dept_id it jumps straight to that department's employees. For 1 million x 10,000 rows the gap is huge.
+**Example:** 40 employees x 3 departments: without an index, the engine compares every employee with every department (up to 120 comparisons). With an index on employees.dept_id it loops over the 3 departments and jumps straight to each one's employees. For 1 million x 10,000 rows the gap is huge.
 **SQL (small runnable demo, SQLite 3.45.1, `PRAGMA automatic_index=OFF`):**
 ```sql
 EXPLAIN QUERY PLAN
@@ -4639,7 +4650,7 @@ SEARCH d USING INDEX ix_dept_id (dept_id=?)
 | 4 | Dev | 20 | 90000 |
 | 5 | Esha | 20 | 81000 |
 
-**SQL (PostgreSQL / DuckDB / MySQL 8.0.14+ syntax; not run here, SQLite has no LATERAL; result checked by hand and with the pandas version below):**
+**SQL (PostgreSQL / DuckDB / MySQL 8.0.14+ syntax; run in DuckDB, because SQLite has no LATERAL):**
 ```sql
 SELECT d.dept_name, t.emp_name, t.salary
 FROM departments d
@@ -4744,7 +4755,7 @@ result = m[['name','month','leave_days']].sort_values(['name','month'])
 - What if you have thousands of employees and 12 months? 12,000 grid rows is fine; watch out for a day-level grid.
 **Common mistakes:** Putting the month condition in WHERE (turns the LEFT JOIN into an INNER JOIN); forgetting COALESCE; building the grid from the fact table itself, which can only contain existing combinations.
 
-### Q69 ⭐ 🟡 How do you build a date spine (all dates, even with no sales) and show 0 for missing days?
+### Q69 ⭐⭐ 🟡 How do you build a date spine (all dates, even with no sales) and show 0 for missing days?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you fill gaps in time series so charts and averages are not misleading.
 **Say this in the interview:** "I generate every date in the range with a recursive CTE, a calendar table or generate_series, then LEFT JOIN the sales onto it and use COALESCE to show 0 for days with no sales."
@@ -4780,7 +4791,7 @@ GROUP BY s.d
 ORDER BY s.d;
 ```
 
-Other dialects (not run here): PostgreSQL `generate_series('2025-03-01'::date, '2025-03-07', interval '1 day')`; DuckDB `range(DATE '2025-03-01', DATE '2025-03-08', INTERVAL 1 DAY)`; SQL Server and MySQL 8 use the same recursive CTE with `DATEADD(day,1,d)` / `DATE_ADD(d, INTERVAL 1 DAY)`. Many warehouses keep a permanent `calendar` table instead.
+Other dialects (not run here, except DuckDB `range`): PostgreSQL `generate_series('2025-03-01'::date, '2025-03-07', interval '1 day')`; DuckDB `range(DATE '2025-03-01', DATE '2025-03-08', INTERVAL 1 DAY)`; SQL Server and MySQL 8 use the same recursive CTE with `DATEADD(day,1,d)` / `DATE_ADD(d, INTERVAL 1 DAY)`. Many warehouses keep a permanent `calendar` table instead.
 **Output:**
 
 | sale_date | revenue |
@@ -5047,7 +5058,7 @@ result = (m[bad].rename(columns={'name_src':'src_name','name_dw':'dw_name','sala
 - Large tables? Compare a hash/checksum per row first, then drill into the differing keys.
 **Common mistakes:** Using `<>` and missing NULL differences; INNER JOIN, which hides missing and extra rows; filtering with WHERE on one side's column that hides the other side's rows.
 
-### Q74 ⭐ 🔴 How would you detect and fix join fan-out when report revenue is higher than the finance team's figure?
+### Q74 ⭐⭐ 🔴 How would you detect and fix join fan-out when report revenue is higher than the finance team's figure?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you debug a numbers-do-not-match problem methodically, finding the grain mismatch and fixing it.
 **Say this in the interview:** "First I reconcile: compare the row count after the join with the count of distinct keys, and the report total with the source total. If rows go up, it is fan-out: the left table's amount repeats for each matching row on the right. I fix it by aggregating the many-side to one row per key before joining, or by summing at the right grain."
@@ -5132,6 +5143,8 @@ result = (m.groupby('customer_id', as_index=False)
 **Likely follow-ups:**
 - Why not DISTINCT on the final result? It can hide the symptom on rows but does not fix SUM, and can drop legitimate identical rows.
 - How do you prevent it? Know the grain of every table, test with row-count assertions after each join.
+- "An AI tool wrote this join query. What do you check before you trust the number?" Say the grain (what one row means) of each table and of the result; check each join key for duplicates; compare row counts before and after the join; match the total against the source table; check whether an INNER JOIN silently dropped rows or NULL keys.
+- "Read your query aloud." Say it in business words: "for each customer, add up order amounts, counting each order once."
 **Common mistakes:** Using SELECT DISTINCT or SUM(DISTINCT) to hide the problem; not checking the join keys for duplicates; joining two many-side tables to the same parent (the two fan-outs multiply).
 
 ### Q75 ⭐ 🔴 In a query mixing LEFT and INNER joins, how does the order of joins change the result?
@@ -5169,7 +5182,7 @@ result = (m.groupby('customer_id', as_index=False)
 | 1 | Casual |
 | 2 | Sick |
 
-**SQL (A: LEFT then INNER; B: all LEFT joins; C: inner part grouped first):**
+**SQL (A: LEFT then INNER; B: inner part grouped first):**
 ```sql
 SELECT e.name, t.type_name
 FROM employees e
@@ -5186,7 +5199,7 @@ LEFT JOIN (leaves l INNER JOIN leave_types t ON t.type_id = l.type_id)   -- inne
 ORDER BY e.emp_id;
 ```
 
-Alternative to C without nested join syntax: `FROM employees e LEFT JOIN leaves l ON ... LEFT JOIN leave_types t ON ...` (all LEFT), or move the leave_types condition into a subquery or CTE.
+Alternative to B without nested join syntax: `FROM employees e LEFT JOIN leaves l ON ... LEFT JOIN leave_types t ON ...` (all LEFT), or move the leave_types condition into a subquery or CTE.
 **Output (A): employees without leaves are lost**
 
 | name | type_name |
@@ -5194,7 +5207,7 @@ Alternative to C without nested join syntax: `FROM employees e LEFT JOIN leaves 
 | Asha | Casual |
 | Chitra | Sick |
 
-**Output (C, same as all-LEFT): all 4 employees kept**
+**Output (B): all 4 employees kept**
 
 | name | type_name |
 |---|---|
@@ -5205,7 +5218,7 @@ Alternative to C without nested join syntax: `FROM employees e LEFT JOIN leaves 
 
 **pandas equivalent:**
 ```python
-# (C) correct version: inner-join leaves with leave_types first, then LEFT JOIN employees onto it
+# (B) correct version: inner-join leaves with leave_types first, then LEFT JOIN employees onto it
 lt = leaves.merge(leave_types, on='type_id', how='inner')
 result = employees.merge(lt, on='emp_id', how='left')[['name','type_name']].sort_values('name', key=lambda s: s.map({'Asha':1,'Ben':2,'Chitra':3,'Dev':4}))
 # (A) the dropped-rows version in pandas:
@@ -5275,8 +5288,7 @@ m = m[(m['assign_id_1'] < m['assign_id_2']) &
       (m['start_date_1'] <= m['end_date_2']) & (m['start_date_2'] <= m['end_date_1'])].copy()
 m['overlap_start'] = m[['start_date_1','start_date_2']].max(axis=1)
 m['overlap_end']   = m[['end_date_1','end_date_2']].min(axis=1)
-result = (m.rename(columns={'project_1':'project_1','project_2':'project_2'})
-            [['emp_id','project_1','project_2','overlap_start','overlap_end','assign_id_1','assign_id_2']]
+result = (m[['emp_id','project_1','project_2','overlap_start','overlap_end','assign_id_1','assign_id_2']]
             .sort_values(['emp_id','assign_id_1','assign_id_2'])
             .drop(columns=['assign_id_1','assign_id_2']))
 ```

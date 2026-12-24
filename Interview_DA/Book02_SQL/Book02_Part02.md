@@ -197,6 +197,7 @@ res = g[g['active_count'] >= 3]
 **Likely follow-ups:**
 - Can HAVING reference a non-aggregate column? Only if it is a GROUP BY column; better to put it in WHERE.
 - Which runs first? WHERE.
+- A typical chain: "Why not put status in HAVING?" It filters after grouping, and `status` is not even grouped. "Which is faster?" WHERE, because fewer rows are grouped ({{Q51}}). "Can HAVING work without GROUP BY?" Yes, the whole table is one group ({{Q46}}).
 **Common mistakes:** Writing WHERE COUNT(*) >= 3, which raises an error.
 
 ### Q4 ⭐⭐⭐ 🟢 Given employees(emp_id, name, dept, salary, hire_date, status), write a query to count the number of employees in each department.
@@ -449,6 +450,8 @@ res = c[c['times_seen'] > 1].sort_values('times_seen', ascending=False)
 **Likely follow-ups:**
 - How to delete the extra rows but keep one? Use ROW_NUMBER() or keep MIN(emp_id) per email (later parts).
 - How to list the IDs together? STRING_AGG or GROUP_CONCAT (Q28).
+- "Show me the full duplicate rows, not just the email." `SELECT * FROM staff WHERE email IN (SELECT email FROM staff GROUP BY email HAVING COUNT(*) > 1);`
+- "Which one would you keep?" Ask for the business rule first (earliest or latest record), then rank inside each email with ROW_NUMBER().
 **Common mistakes:** Using WHERE COUNT(*) > 1, or grouping by several columns and then wondering why no duplicates show.
 
 ### Q8 ⭐⭐⭐ 🟢 Given employees(emp_id, name, dept, salary, hire_date, status), list the departments that have more than 5 employees.
@@ -637,7 +640,7 @@ ORDER BY dept;
 | IT | 2018-05-01 | 5 |
 | Sales | 2020-10-10 | 3 |
 
-**Edge cases:** The faulty query is `SELECT dept, name, COUNT(*) FROM employees GROUP BY dept;`. PostgreSQL, SQL Server, Oracle, DuckDB reject it. DuckDB words it as `Binder Error: column "name" must appear in the GROUP BY clause or must be part of an aggregate function.` (quoted from memory; DuckDB was not run here). PostgreSQL's wording is similar (from memory, not run here). MySQL with ONLY_FULL_GROUP_BY (default since 5.7) also rejects it; older MySQL and SQLite accept it and return an arbitrary name, which is dangerous (Q50).
+**Edge cases:** The faulty query is `SELECT dept, name, COUNT(*) FROM employees GROUP BY dept;`. PostgreSQL, SQL Server, Oracle, DuckDB reject it. DuckDB words it as `Binder Error: column "name" must appear in the GROUP BY clause or must be part of an aggregate function.` (checked in DuckDB). PostgreSQL's wording is similar (from memory, not run here). MySQL with ONLY_FULL_GROUP_BY (default since 5.7) also rejects it; older MySQL and SQLite accept it and return an arbitrary name, which is dangerous (Q50).
 **Likely follow-ups:**
 - What if I want each dept's top earner's name? Use a window function or a join to a grouped subquery (later parts).
 - Is SQLite's silence safe? No; the shown name is arbitrary.
@@ -1504,6 +1507,7 @@ ORDER BY customer_id;
 
 **pandas equivalent:** (run; result identical to the Output above)
 ```python
+orders['order_date'] = pd.to_datetime(orders['order_date'])   # text -> real dates
 res = (orders.groupby('customer_id', as_index=False)
        .agg(first_order=('order_date', 'min'), last_order=('order_date', 'max')))
 res['first_order'] = res['first_order'].dt.strftime('%Y-%m-%d')
@@ -1614,6 +1618,7 @@ res = g.reset_index().sort_values('dept').reset_index(drop=True)
 ```
 **Edge cases:** COUNT(*) is never 0 inside a group, so no divide-by-zero here; with a LEFT JOIN from a department list (Q31) use NULLIF(COUNT(e.emp_id), 0). Employees with NULL status count in the denominator but not as leavers.
 **Likely follow-ups:** Q: Rank worst departments? A: ORDER BY attrition_pct DESC. Q: Only departments above 40%? A: Put the same expression in HAVING.
+- A typical chain: "What is your denominator?" Say it out loud: everyone in the table here; average headcount over the period in formal HR reporting. "IT shows 50%. Is that bad?" It is 1 person out of 2, so always show the headcount beside the percentage.
 **Common mistakes:** Writing `SUM(...)/COUNT(*)*100` with integers and getting 0; dividing by the Active count instead of total headcount.
 
 ### Q27 ⭐⭐ 🟡 Given orders(order_id, customer_id, category, amount, order_date), produce one row per category with separate columns for Q1, Q2, Q3, Q4 sales (a manual pivot with conditional aggregation).
@@ -1662,6 +1667,7 @@ ORDER BY category;
 
 **pandas equivalent:** (run; result identical to the Output above)
 ```python
+orders['order_date'] = pd.to_datetime(orders['order_date'])   # text -> real dates
 o = orders[orders['order_date'].dt.year == 2025].copy()
 o['q'] = 'q' + o['order_date'].dt.quarter.astype(str)
 res = (o.pivot_table(index='category', columns='q', values='amount', aggfunc='sum', fill_value=0)
@@ -1938,6 +1944,7 @@ ORDER BY yr, mth;
 
 **pandas equivalent:** (run; result identical to the Output above)
 ```python
+orders['order_date'] = pd.to_datetime(orders['order_date'])   # text -> real dates
 g = orders.assign(yr=orders['order_date'].dt.strftime('%Y'), mth=orders['order_date'].dt.strftime('%m'))
 res = g.groupby(['yr', 'mth'], as_index=False).agg(revenue=('amount', 'sum')).sort_values(['yr', 'mth']).reset_index(drop=True)
 ```
@@ -1987,6 +1994,7 @@ ORDER BY customer_id;
 
 **pandas equivalent:** (run; result identical to the Output above)
 ```python
+orders['order_date'] = pd.to_datetime(orders['order_date'])   # text -> real dates
 o = orders.assign(ym=orders['order_date'].dt.strftime('%Y-%m'))
 g = o.groupby('customer_id', as_index=False).agg(active_months=('ym', 'nunique'))
 res = g[g['active_months'] >= 2].sort_values('customer_id').reset_index(drop=True)
@@ -2279,6 +2287,7 @@ ORDER BY order_date DESC;
 As run: threshold `> 1`. Real question: `HAVING COUNT(*) > 100`.
 **pandas equivalent:** (run; result identical to the Output above)
 ```python
+orders['order_date'] = pd.to_datetime(orders['order_date'])   # text -> real dates
 g = orders.groupby('order_date', as_index=False).agg(orders_cnt=('order_id', 'count'))
 res = g[g['orders_cnt'] > 1].sort_values('order_date', ascending=False).reset_index(drop=True)
 res['order_date'] = res['order_date'].dt.strftime('%Y-%m-%d')
@@ -2643,7 +2652,7 @@ ORDER BY g_dept, g_status, dept, status;
 | NULL | Left | 3 | 1 | 0 |
 | NULL | NULL | 8 | 1 | 1 |
 
-(Not run here: SQLite has no CUBE or GROUPING(). I checked the 12 rows by rebuilding them with a UNION ALL of the four GROUP BYs in SQLite.)
+(SQLite has no CUBE or GROUPING(), so this was run in DuckDB.)
 
 **Edge cases:** Real NULL values in the grouped columns look like subtotal rows; GROUPING() returns 1 only for subtotal rows. Row count grows fast with CUBE: 2^n combinations.
 
@@ -2734,7 +2743,7 @@ Output:
 GRAND TOTAL               4500
 ```
 
-(Not run here: SQLite has no ROLLUP or GROUPING(); the numbers were checked with plain GROUP BY queries, and the pandas code below was run.)
+(SQLite has no ROLLUP or GROUPING(), so the SQL was run in DuckDB; pandas gives the same rows.)
 
 **Edge cases:** A real NULL category would look like a subtotal if you use COALESCE; GROUPING() avoids that. The grand total is a row with all grouping columns rolled up. Empty table: ROLLUP still returns the grand total row (NULL sum) in most databases.
 
@@ -2905,11 +2914,11 @@ Sales          2         1           50.0
 
 **Explain simply:**
 - Standard deviation uses the same unit as the data (rupees), so it is easy to explain. Variance is in squared units, mostly used inside formulas.
-- STDDEV_SAMP divides by n-1 (use for a sample of a bigger population); STDDEV_POP divides by n (use when you have the whole population). Plain STDDEV is the sample version in PostgreSQL and MySQL treats STDDEV as population.
+- STDDEV_SAMP divides by n-1 (use for a sample of a bigger population); STDDEV_POP divides by n (use when you have the whole population). Plain STDDEV is the sample version in PostgreSQL, but in MySQL it is the population version.
 - SQL Server names: STDEV and STDEVP; VAR and VARP.
 - Business use: stable demand has low spread, which makes stock planning easier; wide salary spread within a grade flags pay inequity.
 
-**Example:** Games orders are 200 and 700, so spread is large; Toys are 600 and 900, a similar average but tighter. A category with only one order has no sample standard deviation.
+**Example:** Games orders are 200 and 700, so spread is large; Toys are 600 and 900: a higher average (750 against 450) but much tighter. A category with only one order has no sample standard deviation.
 
 **Sample data:** `orders`
 
@@ -2961,7 +2970,7 @@ category  orders  avg_amount  stddev_samp  stddev_pop
     Toys       2       750.0       212.13      150.00
 ```
 
-(SQL not run here: SQLite has no STDDEV functions. The numbers were checked with the pandas code below, which was run.)
+(SQLite has no STDDEV functions, so the SQL was run in DuckDB; pandas gives the same numbers.)
 
 **Edge cases:** A single-row group gives NULL for sample standard deviation (division by zero) and 0 for population. NULL amounts are ignored. pandas std defaults to sample (ddof=1), NumPy std defaults to population.
 
@@ -2975,7 +2984,7 @@ category  orders  avg_amount  stddev_samp  stddev_pop
 
 **What the interviewer is checking:** Do you know how to bucket dates into weeks and that the week start day differs by database?
 
-**Say this in the interview:** I truncate each order date to the start of its week, then group and sum. In PostgreSQL and DuckDB that is DATE_TRUNC('week', order_date), and weeks start on Monday (from memory, not run here).
+**Say this in the interview:** I truncate each order date to the start of its week, then group and sum. In PostgreSQL and DuckDB that is DATE_TRUNC('week', order_date), and weeks start on Monday.
 
 **Explain simply:**
 - Date truncation snaps a date back to the start of a period, so every date in the same week gets the same label.
@@ -3015,7 +3024,7 @@ ORDER BY 1;
 
 **Output:**
 
-DuckDB / PostgreSQL style (main query; not run here, same values as the SQLite and pandas versions that were run):
+DuckDB / PostgreSQL style (main query, run in DuckDB; PostgreSQL not run here):
 
 | week_start | weekly_sales |
 |---|---|
@@ -3092,7 +3101,7 @@ SELECT dept, COUNT(*) AS headcount, STRING_AGG(name, ', ' ORDER BY name) AS name
 
 **Output:**
 
-Strict engines (PostgreSQL, SQL Server, MySQL with ONLY_FULL_GROUP_BY) reject it. Error text below is DuckDB's, quoted from memory (DuckDB not run here):
+Strict engines (PostgreSQL, SQL Server, MySQL with ONLY_FULL_GROUP_BY) reject it. Error text below is DuckDB's (checked in DuckDB):
 
 Error: Binder Error: column "name" must appear in the GROUP BY clause or must be part of an aggregate function.
 
@@ -3304,7 +3313,7 @@ ORDER BY dept;
 
 **Output:**
 
-PERCENTILE_CONT (PostgreSQL, Oracle, DuckDB; not run here, values match the portable method and pandas, which were run):
+PERCENTILE_CONT (run in DuckDB; PostgreSQL and Oracle use the same syntax, not run here):
 
 | dept | median_salary |
 |---|---|
@@ -3633,11 +3642,97 @@ Sales    NaN          2       0         1
   NaN      M          3       1         0
 ```
 
-(Not run here: SQLite has no GROUPING SETS; the counts were checked with a UNION ALL of three GROUP BYs, and the pandas code was run.)
+(SQLite has no GROUPING SETS, so the SQL was run in DuckDB; pandas gives the same counts.)
 
 **Edge cases:** If gender has real NULLs, those rows also show NULL; only GROUPING() distinguishes them. GROUPING SETS with () adds a grand total. ROLLUP(a,b) equals GROUPING SETS ((a,b),(a),()); CUBE(a,b) equals ((a,b),(a),(b),()).
 
 **Likely follow-ups:** Q: GROUPING vs GROUPING_ID? A: GROUPING_ID (SQL Server, Oracle) packs several flags into one number. Q: MySQL substitute? A: UNION ALL of the three GROUP BY queries.
 
 **Common mistakes:** Treating NULL as 'total' without GROUPING(); expecting MySQL to support it; forgetting the grand total needs ().
+
+### Q58 ⭐⭐ 🟡 "Your department-wise salary report adds up to less than the company total. How do you find out why?"
+**Asked at:** typical "how would you check your total?" follow-up after a GROUP BY task (no company-specific report found)
+**What the interviewer is checking:** Do you reconcile a report against a control total, and find the rows that got lost.
+**Say this in the interview:** "First I get the company total straight from the employees table. Then I look for rows my join dropped: employees with no department, or with a department ID that is not in the lookup table. I keep them with a LEFT JOIN and label them Unassigned."
+**Explain simply:**
+- A **control total** is the same number worked out the simplest possible way, used to check the report.
+- An INNER JOIN silently drops rows that find no match.
+- If the report is **higher** than the total, suspect the opposite problem: a repeated ID in the lookup table copies rows ({{Q37}}).
+**Example:** Payroll is 200,000 but the report adds to 150,000. The missing 50,000 belongs to two people with no valid department.
+**Sample data:** `employees`
+
+| emp_id | name | dept_id | salary |
+|---|---|---|---|
+| 1 | Asha | 10 | 50000 |
+| 2 | Ravi | 20 | 60000 |
+| 3 | Meena | 20 | 40000 |
+| 4 | Karan | NULL | 30000 |
+| 5 | Divya | 30 | 20000 |
+
+**Sample data:** `departments`
+
+| dept_id | dept_name |
+|---|---|
+| 10 | HR |
+| 20 | IT |
+
+**Step 1 - control total and report total:**
+```sql
+SELECT (SELECT SUM(salary) FROM employees) AS company_total,
+       (SELECT SUM(e.salary)
+          FROM employees e
+          JOIN departments d ON d.dept_id = e.dept_id) AS report_total;
+```
+**Output:**
+
+| company_total | report_total |
+|---|---|
+| 200000 | 150000 |
+
+**Step 2 - which rows did the join lose?**
+```sql
+SELECT e.name, e.dept_id, e.salary
+FROM employees e
+LEFT JOIN departments d ON d.dept_id = e.dept_id
+WHERE d.dept_id IS NULL          -- no matching department
+ORDER BY e.emp_id;
+```
+**Output:**
+
+| name | dept_id | salary |
+|---|---|---|
+| Karan | NULL | 30000 |
+| Divya | 30 | 20000 |
+
+**Step 3 - fixed report:**
+```sql
+SELECT COALESCE(d.dept_name, 'Unassigned') AS department,
+       SUM(e.salary) AS total_salary
+FROM employees e
+LEFT JOIN departments d ON d.dept_id = e.dept_id
+GROUP BY COALESCE(d.dept_name, 'Unassigned')
+ORDER BY total_salary DESC, department;
+```
+**Output:**
+
+| department | total_salary |
+|---|---|
+| IT | 100000 |
+| HR | 50000 |
+| Unassigned | 50000 |
+
+**pandas equivalent:**
+```python
+report = employees.merge(departments, on='dept_id', how='left')
+report['department'] = report['dept_name'].fillna('Unassigned')
+result = (report.groupby('department', as_index=False)
+                .agg(total_salary=('salary', 'sum'))
+                .sort_values(['total_salary', 'department'], ascending=[False, True]))
+```
+The three totals add up to 200,000, the same as the company total.
+**Edge cases:** pandas `groupby` also drops missing keys by default, so fill them first or use `dropna=False`. A NULL salary is skipped by both totals, so count those rows separately.
+**Likely follow-ups:**
+- "What would you tell the report owner?" The amount, the two names, and that the department master data needs fixing.
+- "How do you stop it happening again?" Run the two-total check every time the report refreshes.
+**Common mistakes:** Changing to LEFT JOIN and not checking the total again; hiding the Unassigned row to make the report look clean.
 

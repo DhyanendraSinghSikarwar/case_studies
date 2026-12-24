@@ -51,6 +51,7 @@ ORDER BY emp_id;
 
 **pandas equivalent:**
 ```python
+# emp = the employees table as a DataFrame
 res = emp[['name','salary']].copy()
 res['total_payroll'] = emp['salary'].sum()
 ```
@@ -69,7 +70,7 @@ res['total_payroll'] = emp['salary'].sum()
 **Example:** HR has 170,000 total salary across 3 people. With PARTITION BY every HR employee row shows 170,000; with GROUP BY you only get one HR row.
 **Sample data:**
 
-`employees` (same 8 rows as Q1)
+`employees` (same 8 rows as {{Q1}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -106,6 +107,7 @@ GROUP BY output (3 rows only, employee detail is lost):
 
 **pandas equivalent:**
 ```python
+# emp = the employees table as a DataFrame
 res = emp[['name','dept','salary']].copy()
 res['dept_total'] = emp.groupby('dept')['salary'].transform('sum')
 ```
@@ -119,7 +121,7 @@ res['dept_total'] = emp.groupby('dept')['salary'].transform('sum')
 **Say this in the interview:** Without ORDER BY, SUM() OVER() is the grand total on every row. Add ORDER BY and each row sums from the first row up to itself, which gives a running total.
 **Explain simply:**
 - ORDER BY inside OVER sorts rows only for the window; it does not sort your final output (add a normal ORDER BY for that).
-- Once ordered, the default window becomes "from the start up to the current row" (more precisely RANGE, see Q11).
+- Once ordered, the default window becomes "from the start up to the current row" (more precisely RANGE, see {{Q11}}).
 - So the same SUM changes meaning purely because of ORDER BY.
 **Example:** Daily sales of 100, 120, 80: the running total reads 100, 220, 300.
 **Sample data:**
@@ -161,11 +163,12 @@ ORDER BY sale_date;
 
 **pandas equivalent:**
 ```python
+# ds = the daily_sales table as a DataFrame
 res = ds.sort_values('sale_date').copy()
 res['grand_total'] = res['amount'].sum()
 res['running_total'] = res['amount'].cumsum()
 ```
-**Edge cases:** If two rows have the same sort value, the default frame treats them as peers and both show the same running total (Q11). NULL amounts are skipped.
+**Edge cases:** If two rows have the same sort value, the default frame treats them as peers and both show the same running total ({{Q11}}). NULL amounts are skipped.
 **Likely follow-ups:** 1) Is it the final sort order? No. 2) How to be exact? Write the frame: ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.
 **Common mistakes:** Assuming the output is sorted by the OVER ORDER BY; expecting the grand total once ORDER BY is added.
 
@@ -181,7 +184,7 @@ res['running_total'] = res['amount'].cumsum()
 **Example:** On 3 Jan sales were 80; yesterday 120 (LAG), tomorrow 150 (LEAD).
 **Sample data:**
 
-`daily_sales` (8 rows, see Q3)
+`daily_sales` (8 rows, see {{Q3}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -206,6 +209,7 @@ ORDER BY sale_date;
 
 **pandas equivalent:**
 ```python
+# ds = the daily_sales table as a DataFrame
 res = ds.sort_values('sale_date').copy()
 res['prev_day'] = res['amount'].shift(1)
 res['next_day'] = res['amount'].shift(-1)
@@ -220,12 +224,12 @@ res['next_day'] = res['amount'].shift(-1)
 **Say this in the interview:** I use SUM(amount) OVER (ORDER BY sale_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). It adds every row from the first day up to the current day.
 **Explain simply:**
 - A **running (cumulative) total** is the sum so far; it only grows if amounts are positive.
-- Writing the frame explicitly avoids the tie problem of the default RANGE frame (Q11).
+- Writing the frame explicitly avoids the tie problem of the default RANGE frame ({{Q11}}).
 - Last row of the running total equals the grand total, a good sanity check.
 **Example:** Daily sales 100, 120, 80, 150: running total 100, 220, 300, 450.
 **Sample data:**
 
-`daily_sales` (see Q3)
+`daily_sales` (see {{Q3}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -252,11 +256,16 @@ ORDER BY sale_date;
 
 **pandas equivalent:**
 ```python
+# ds = the daily_sales table as a DataFrame
 res = ds.sort_values('sale_date').copy()
 res['running_total'] = res['amount'].cumsum()
 ```
 **Edge cases:** NULL amounts are skipped, so the total just carries on. Two rows on the same date: add a unique tie-breaker (e.g. id) to the ORDER BY. Missing dates simply do not appear.
-**Likely follow-ups:** 1) Restart per group? Add PARTITION BY (Q8). 2) Running total in MySQL 5.7? Not available; windows need MySQL 8.0.
+**Likely follow-ups:** (typical chain: then per group, then duplicates, then gaps)
+- *What if the same date appears twice?* Total the sales per date first, or add a unique column to ORDER BY ({{Q11}}).
+- *What if a date is missing?* The total simply carries on; join to a calendar table if every day must be shown.
+
+Also asked: 1) Restart per group? Add PARTITION BY ({{Q8}}). 2) Running total in MySQL 5.7? Not available; windows need MySQL 8.0.
 **Common mistakes:** Using GROUP BY with SUM and getting only one row; ordering by a non-unique column; forgetting the outer ORDER BY.
 
 ### Q6 ⭐⭐⭐ 🟢 Why does LAG() return NULL on the first row, and how do you replace it with a default value?
@@ -271,7 +280,7 @@ res['running_total'] = res['amount'].cumsum()
 **Example:** Day 1 has no previous day, so prev shows NULL, or 0 if I choose that default.
 **Sample data:**
 
-`daily_sales` (see Q3)
+`daily_sales` (see {{Q3}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -296,6 +305,7 @@ ORDER BY sale_date;
 
 **pandas equivalent:**
 ```python
+# ds = the daily_sales table as a DataFrame
 res = ds.sort_values('sale_date').copy()
 res['prev_null'] = res['amount'].shift(1)
 res['prev_default'] = res['amount'].shift(1, fill_value=0)
@@ -311,7 +321,7 @@ res['prev_default'] = res['amount'].shift(1, fill_value=0)
 **Explain simply:**
 - Plain subtraction between the row and its LAG gives the month-on-month change.
 - You cannot reuse the alias `prev_sales` in the same SELECT, so repeat the LAG or use a CTE.
-- Growth percentages are a separate topic (Q33).
+- Growth percentages are a separate topic ({{Q33}}).
 **Example:** Jan 1000, Feb 1200: Feb change = 1200 - 1000 = +200; March 900 gives -300.
 **Sample data:**
 
@@ -346,11 +356,12 @@ ORDER BY month;
 
 **pandas equivalent:**
 ```python
+# ms = the monthly_sales table as a DataFrame
 res = ms.sort_values('month').copy()
 res['prev_sales'] = res['sales'].shift(1)
 res['change'] = res['sales'] - res['prev_sales']
 ```
-**Edge cases:** First month has NULL change. A missing month makes LAG pick the month before the gap, so the difference spans two months (Q32). Month stored as 'YYYY-MM' text sorts correctly.
+**Edge cases:** First month has NULL change. A missing month makes LAG pick the month before the gap, so the difference spans two months ({{Q32}}). Month stored as 'YYYY-MM' text sorts correctly.
 **Likely follow-ups:** 1) How to show percent? 100.0 * change / NULLIF(prev,0). 2) Change per category? Add PARTITION BY.
 **Common mistakes:** Using the alias in the same SELECT; sorting months as text like 'Jan','Feb' (alphabetical, not calendar).
 
@@ -417,11 +428,11 @@ res = res.sort_values(['customer','order_date'], ascending=[False, True])
 **Explain simply:**
 - A **moving average** smooths noise by averaging the last few rows as the window slides forward.
 - The window is "n-1 PRECEDING to CURRENT ROW" because it includes today.
-- In the first rows there are fewer than 3 rows, so the average uses what exists (partial). Q14 shows how to hide those.
+- In the first rows there are fewer than 3 rows, so the average uses what exists (partial). {{Q14}} shows how to hide those.
 **Example:** Sales of 100, 120, 80: 3-day average on day 3 is (100+120+80)/3 = 100.
 **Sample data:**
 
-`daily_sales` (see Q3)
+`daily_sales` (see {{Q3}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -447,10 +458,11 @@ ORDER BY sale_date;
 
 **pandas equivalent:**
 ```python
+# ds = the daily_sales table as a DataFrame
 res = ds.sort_values('sale_date').copy()
 res['ma_3day'] = res['amount'].rolling(3, min_periods=1).mean().round(2)
 ```
-**Edge cases:** ROWS counts physical rows, so if dates are missing the window spans more than 3 calendar days (use RANGE with an interval, Q40). NULLs are ignored by AVG, shrinking the divisor.
+**Edge cases:** ROWS counts physical rows, so if dates are missing the window spans more than 3 calendar days (use RANGE with an interval, {{Q40}}). NULLs are ignored by AVG, shrinking the divisor.
 **Likely follow-ups:** 1) 7-day? ROWS BETWEEN 6 PRECEDING AND CURRENT ROW. 2) Centered average? 1 PRECEDING AND 1 FOLLOWING.
 **Common mistakes:** Writing 3 PRECEDING (gives 4 rows); no ORDER BY inside OVER; trusting partial early rows.
 
@@ -497,6 +509,7 @@ ORDER BY sale_id;
 
 **pandas equivalent:**
 ```python
+# ties = the ties_sales table as a DataFrame
 t = ties.sort_values('sale_id')
 res = t[['sale_id','sale_date','amount']].copy()
 res['rows_total'] = t['amount'].cumsum()
@@ -504,7 +517,7 @@ res['rows_total'] = t['amount'].cumsum()
 res['range_total'] = res['rows_total'].groupby(t['sale_date']).transform('max')
 ```
 **Edge cases:** With unique ORDER BY values, ROWS and RANGE give the same answer. With ROWS and ties, the order among tied rows is arbitrary unless you add a tie-breaker, so results can change between runs.
-**Likely follow-ups:** 1) Which is the default? RANGE (Q11). 2) Which is faster? ROWS is usually cheaper. 3) What is GROUPS? Counts peer groups (Q44).
+**Likely follow-ups:** 1) Which is the default? RANGE ({{Q11}}). 2) Which is faster? ROWS is usually cheaper. 3) What is GROUPS? Counts peer groups ({{Q44}}).
 **Common mistakes:** Believing they are always identical; leaving ties unordered with ROWS and getting unstable output.
 
 ### Q11 ⭐⭐⭐ 🟡 What is the default window frame when ORDER BY is present, and why can a running total show wrong numbers when two rows share the same date?
@@ -519,7 +532,7 @@ res['range_total'] = res['rows_total'].groupby(t['sale_date']).transform('max')
 **Example:** A manager posts two attendance corrections on the same day; the running total jumps for both rows at once.
 **Sample data:**
 
-`ties_sales` (see Q10)
+`ties_sales` (see {{Q10}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -542,6 +555,7 @@ ORDER BY sale_id;
 
 **pandas equivalent:**
 ```python
+# ties = the ties_sales table as a DataFrame
 t = ties.sort_values('sale_id')
 res = t[['sale_id','sale_date','amount']].copy()
 res['rows_total'] = t['amount'].cumsum()
@@ -565,7 +579,7 @@ res = res[['sale_id','sale_date','amount','default_total','tiebreak_total','rows
 **Example:** Employees paid above the company average: compute the average in the inner query, then filter in the outer query.
 **Sample data:**
 
-`employees` (see Q1; average salary is 65000)
+`employees` (see {{Q1}}; average salary is 65000)
 **SQL:**
 ```sql
 SELECT name, salary, ROUND(avg_sal, 2) AS avg_sal
@@ -595,6 +609,7 @@ The right way (wrap in a subquery or CTE, then filter):
 
 **pandas equivalent:**
 ```python
+# emp = the employees table as a DataFrame
 avg_sal = emp['salary'].mean()
 res = emp.loc[emp['salary'] > avg_sal, ['name','salary']].copy()
 res['avg_sal'] = round(avg_sal, 2)
@@ -615,7 +630,7 @@ res = res.sort_values('name')
 **Example:** Gita earns 90,000 out of 520,000 payroll, so her share is 17.3 percent.
 **Sample data:**
 
-`employees` (see Q1)
+`employees` (see {{Q1}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -639,11 +654,12 @@ ORDER BY emp_id;
 
 **pandas equivalent:**
 ```python
+# emp = the employees table as a DataFrame
 res = emp[['name','salary']].copy()
 res['pct_of_payroll'] = (100.0 * emp['salary'] / emp['salary'].sum()).round(1)
 ```
 **Edge cases:** Total of 0 or NULL leads to divide-by-zero or NULL; guard with NULLIF(SUM(...) OVER (), 0). Percentages may sum to 99.9 or 100.1 because of rounding.
-**Likely follow-ups:** 1) Share within department? Add PARTITION BY dept. 2) Running share? See Q27.
+**Likely follow-ups:** 1) Share within department? Add PARTITION BY dept. 2) Running share? See {{Q27}}.
 **Common mistakes:** Integer division giving 0; using GROUP BY and losing the row detail.
 
 ### Q14 ⭐⭐⭐ 🔴 How do you write a 7-day moving average that shows NULL until a full 7 days of data exist?
@@ -658,7 +674,7 @@ res['pct_of_payroll'] = (100.0 * emp['salary'] / emp['salary'].sum()).round(1)
 **Example:** Day 1 to 6 show NULL; day 7 shows the first full-week average.
 **Sample data:**
 
-`daily_sales` (see Q3, 8 days)
+`daily_sales` (see {{Q3}}, 8 days)
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -685,6 +701,7 @@ ORDER BY sale_date;
 
 **pandas equivalent:**
 ```python
+# ds = the daily_sales table as a DataFrame
 res = ds.sort_values('sale_date').copy()
 res['ma_7day'] = res['amount'].rolling(7).mean().round(2)   # min_periods defaults to 7 -> NaN until full
 res = res[['sale_date','amount','ma_7day']]
@@ -705,7 +722,7 @@ res = res[['sale_date','amount','ma_7day']]
 **Example:** Think of a payroll list read top to bottom: so far, from here to the end, and everything.
 **Sample data:**
 
-`daily_sales` (see Q3)
+`daily_sales` (see {{Q3}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -734,13 +751,14 @@ ORDER BY sale_date;
 
 **pandas equivalent:**
 ```python
+# ds = the daily_sales table as a DataFrame
 res = ds.sort_values('sale_date').copy()
 res['so_far'] = res['amount'].cumsum()
 res['from_here_on'] = res['amount'][::-1].cumsum()[::-1]
 res['whole'] = res['amount'].sum()
 ```
 **Edge cases:** The frame must start before it ends (an invalid order errors). Frames never cross partition boundaries.
-**Likely follow-ups:** 1) Default frame? RANGE UNBOUNDED PRECEDING to CURRENT ROW with ORDER BY (Q11). 2) Do ranking functions use frames? No.
+**Likely follow-ups:** 1) Default frame? RANGE UNBOUNDED PRECEDING to CURRENT ROW with ORDER BY ({{Q11}}). 2) Do ranking functions use frames? No.
 **Common mistakes:** Mixing up PRECEDING and FOLLOWING; leaving the frame out and getting the default.
 
 ### Q16 ⭐⭐ 🟢 What do FIRST_VALUE() and LAST_VALUE() do?
@@ -750,11 +768,11 @@ res['whole'] = res['amount'].sum()
 **Explain simply:**
 - **FIRST_VALUE(col)**: value at the start of the frame. **LAST_VALUE(col)**: value at the end.
 - Example: lowest-paid person's name in each department.
-- The default frame ends at the current row, so LAST_VALUE just returns the current row's value (see Q21).
+- The default frame ends at the current row, so LAST_VALUE just returns the current row's value (see {{Q21}}).
 **Example:** In IT (Hari 65000, Farid 80000, Gita 90000) the lowest-paid name is Hari and the highest is Gita.
 **Sample data:**
 
-`employees` (see Q1)
+`employees` (see {{Q1}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQLite (run here). The named WINDOW clause needs SQL Server 2022+ (from memory); older SQL Server: repeat the OVER text.
@@ -781,14 +799,15 @@ ORDER BY dept, salary, emp_id;
 
 **pandas equivalent:**
 ```python
+# emp = the employees table as a DataFrame
 e = emp.sort_values(['dept','salary','emp_id'])
 res = e[['dept','name','salary']].copy()
 res['lowest_paid'] = e.groupby('dept')['name'].transform('first')
 res['highest_paid'] = e.groupby('dept')['name'].transform('last')
 res = res.sort_values(['dept','salary'], kind='stable')
 ```
-**Edge cases:** Ties in the ORDER BY make the pick arbitrary unless a tie-breaker (emp_id) is added. NULL values: some engines support IGNORE NULLS (not in SQLite or MySQL). PostgreSQL has no IGNORE NULLS either (from memory).
-**Likely follow-ups:** 1) Why does LAST_VALUE misbehave? Q21. 2) Alternative for the max? MAX(salary) OVER (PARTITION BY dept).
+**Edge cases:** Ties in the ORDER BY make the pick arbitrary unless a tie-breaker (emp_id) is added. NULL values: `IGNORE NULLS` skips them where supported (Oracle, SQL Server 2022, and PostgreSQL from version 19; not SQLite or MySQL).
+**Likely follow-ups:** 1) Why does LAST_VALUE misbehave? {{Q21}}. 2) Alternative for the max? MAX(salary) OVER (PARTITION BY dept).
 **Common mistakes:** Forgetting the frame for LAST_VALUE; forgetting the tie-breaker.
 
 ### Q17 ⭐⭐ 🟢 What does NTILE(n) do? Give an example.
@@ -802,7 +821,7 @@ res = res.sort_values(['dept','salary'], kind='stable')
 **Example:** Rank 8 employees by salary into 3 pay bands: band 1 = top 3 earners.
 **Sample data:**
 
-`employees` (see Q1)
+`employees` (see {{Q1}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -826,6 +845,7 @@ ORDER BY salary DESC, emp_id;
 
 **pandas equivalent:**
 ```python
+# emp = the employees table as a DataFrame
 e = emp.sort_values(['salary','emp_id'], ascending=[False, True]).reset_index(drop=True)
 res = e[['name','salary']].copy()
 n, k = len(e), 3
@@ -833,7 +853,7 @@ sizes = [n // k + (1 if i < n % k else 0) for i in range(k)]
 res['pay_band'] = [b + 1 for b, s in enumerate(sizes) for _ in range(s)]
 ```
 **Edge cases:** Fewer rows than buckets: some buckets stay empty. Tied values can be split across buckets, so add a tie-breaker. NTILE(0) or negative is an error.
-**Likely follow-ups:** 1) Quartiles by spend? NTILE(4) (Q25). 2) How is it different from PERCENT_RANK? Q39.
+**Likely follow-ups:** 1) Quartiles by spend? NTILE(4) ({{Q25}}). 2) How is it different from PERCENT_RANK? {{Q39}}.
 **Common mistakes:** Assuming equal-width value ranges; expecting ties to stay together.
 
 ### Q18 ⭐⭐ 🟢 How do you add a count of employees per department to every employee row using COUNT(*) OVER()?
@@ -841,13 +861,13 @@ res['pay_band'] = [b + 1 for b, s in enumerate(sizes) for _ in range(s)]
 **What the interviewer is checking:** Can you attach a group count to detail rows without GROUP BY?
 **Say this in the interview:** COUNT(*) OVER (PARTITION BY dept) counts the rows in each employee's department and repeats that number on every row of the department.
 **Explain simply:**
-- Same idea as SUM OVER PARTITION BY (Q2) but counting rows.
+- Same idea as SUM OVER PARTITION BY ({{Q2}}) but counting rows.
 - The number is the same for everyone in the group; use it for headcount ratios or filters in an outer query.
 - COUNT(*) counts rows; COUNT(col) skips NULLs.
 **Example:** IT has 3 employees, so each IT row shows 3.
 **Sample data:**
 
-`employees` (see Q1)
+`employees` (see {{Q1}})
 **SQL:**
 ```sql
 -- Runs on PostgreSQL, MySQL 8+, SQL Server, SQLite 3.25+ (window functions need these versions)
@@ -871,12 +891,13 @@ ORDER BY emp_id;
 
 **pandas equivalent:**
 ```python
+# emp = the employees table as a DataFrame
 res = emp[['name','dept','salary']].copy()
 res['dept_headcount'] = emp.groupby('dept')['name'].transform('size')
 ```
 **Edge cases:** NULL dept forms its own group. COUNT(salary) would skip NULL salaries, COUNT(*) would not.
 **Likely follow-ups:** 1) Filter departments with more than 2 people? Wrap in a CTE and filter. 2) Why not GROUP BY? You would lose employee detail.
-**Common mistakes:** Using COUNT(*) with a plain column and no OVER (GROUP BY error); using COUNT(DISTINCT ...) in a window (not allowed everywhere, Q52).
+**Common mistakes:** Using COUNT(*) with a plain column and no OVER (GROUP BY error); using COUNT(DISTINCT ...) in a window (not allowed everywhere, {{Q52}}).
 
 ### Q19 ⭐⭐ 🟢 How do you use LAG() or LEAD() with an offset of 2 or more rows back or forward?
 **Asked at:** commonly asked (no company-specific report found)
@@ -1073,7 +1094,7 @@ Arjun Sales   45000         45000     70000
 Karan Sales   52000         52000     70000
 Meera Sales   70000         70000     70000
 ```
-**Edge cases:** With ties on the ORDER BY column the default RANGE frame includes all tied rows, so tied rows see the same last value. NULLs: LAST_VALUE returns NULL if the last row is NULL unless the engine supports IGNORE NULLS (PostgreSQL and SQLite do not; Oracle/SQL Server 2022 do, from memory).
+**Edge cases:** With ties on the ORDER BY column the default RANGE frame includes all tied rows, so tied rows see the same last value. NULLs: LAST_VALUE returns NULL if the last row is NULL unless the engine supports IGNORE NULLS (Oracle, SQL Server 2022 and PostgreSQL 19 do; SQLite and MySQL do not).
 **Likely follow-ups:**
 - *Simpler way to get the max?* MAX(salary) OVER (PARTITION BY dept).
 - *Why does FIRST_VALUE not have this problem?* The default frame starts at the partition start, so the first row is always visible.
@@ -1594,7 +1615,7 @@ customer  order_id order_date  amount first_order_date
 - **LEAD** is the mirror of LAG: it reads the **next** row instead of the previous.
 - PARTITION BY user_id keeps each user's logins separate.
 - NULL next_login means 'no later login yet'; for churn analysis that is the signal you want.
-- Gap in days is the next date minus the current date (dialect-specific functions as in Q22).
+- Gap in days is the next date minus the current date (dialect-specific functions as in {{Q22}}).
 **Example:** User 1 logs in on 2 Jan, 5 Jan, 9 Jan: gaps 3 and 4 days, last row NULL. HR parallel: next absence date after each absence.
 **Sample data:**
 
@@ -1721,7 +1742,7 @@ pandas output (same as the SQL result):
 **Explain simply:**
 - Window grows each row: row 3 averages rows 1-3, row 4 averages rows 1-4.
 - It equals running total divided by running count.
-- Moving average = fixed-size window, e.g. `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` (Q9).
+- Moving average = fixed-size window, e.g. `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` ({{Q9}}).
 - AVG ignores NULLs, so the denominator counts only non-NULL values.
 **Example:** Daily sales 120, 150, 90: running average is 120, 135, 120. Handy to see where an average is settling. HR parallel: average time-to-hire of all hires so far.
 **Sample data:**
@@ -1849,7 +1870,7 @@ pandas output (same as the SQL result):
 2024-02-01    121        100.0                 110.0        11.0
 2024-03-01    150        110.0                 120.0        30.0
 ```
-**Edge cases:** Missing months: fix by joining to a calendar table (a table with every month) with LEFT JOIN, so gaps become NULL rows. First 12 months have NULL last year. Zero last-year values need NULLIF (Q33).
+**Edge cases:** Missing months: fix by joining to a calendar table (a table with every month) with LEFT JOIN, so gaps become NULL rows. First 12 months have NULL last year. Zero last-year values need NULLIF ({{Q33}}).
 **Likely follow-ups:**
 - *Fill the gap rows instead?* Generate a month calendar and LEFT JOIN sales; COALESCE to 0 if appropriate.
 - *Why not LAG(1) for MoM?* LAG(1) has the same gap problem.
@@ -2153,6 +2174,7 @@ pandas output (same as the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into emp before running
 CREATE TABLE emp (emp_id INT, name TEXT, dept TEXT, salary INT);
 
 SELECT name, dept, salary,
@@ -2237,6 +2259,7 @@ Farhan    IT   80000        90000.0               90000.0
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into sales before running
 CREATE TABLE sales (day TEXT, amount INT);
 
 SELECT day, amount,
@@ -2314,6 +2337,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into emp before running
 CREATE TABLE emp (emp_id INT, name TEXT, dept TEXT, salary INT);
 
 SELECT name, salary,
@@ -2402,6 +2426,7 @@ Farhan   80000    0.8333     0.8571         3
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into sales2 before running
 CREATE TABLE sales2 (sale_date DATE, amount INT);
 
 SELECT sale_date, amount,
@@ -2424,7 +2449,7 @@ ORDER BY sale_date;
 ```
 **Output:**
 
-Query 1 (PostgreSQL/DuckDB syntax; DuckDB is not installed here, so not re-run; the numbers match Query 2 and the pandas run):
+Query 1 (PostgreSQL/DuckDB syntax; run in DuckDB 2.0.1):
 
 | sale_date | amount | sum_7_calendar_days | sum_last_7_rows |
 |---|---|---|---|
@@ -2507,6 +2532,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into txns before running
 CREATE TABLE txns (id INT, day TEXT, kind TEXT, amount INT);
 
 SELECT id, day, kind, amount,
@@ -2583,6 +2609,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into sales before running
 CREATE TABLE sales (day TEXT, amount INT);
 
 SELECT day, amount,
@@ -2661,6 +2688,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into emp before running
 CREATE TABLE emp (emp_id INT, name TEXT, dept TEXT, salary INT);
 
 SELECT name, dept, salary,
@@ -2718,7 +2746,7 @@ Farhan    IT   80000    90000               80000.0            80000.0
    Dev    IT   70000    90000               80000.0            80000.0
   Gita Sales   45000    45000                   NaN                NaN
 ```
-**Edge cases:** Departments with a single person (Sales) give NULL for the second value. Ties count as separate rows (two people on 60,000 in HR fill positions 2 and 3), so 'second-highest salary value' needs DENSE_RANK instead. NTH_VALUE counts NULLs unless IGNORE NULLS is supported (Oracle; not PostgreSQL/MySQL; from memory, not run here).
+**Edge cases:** Departments with a single person (Sales) give NULL for the second value. Ties count as separate rows (two people on 60,000 in HR fill positions 2 and 3), so 'second-highest salary value' needs DENSE_RANK instead. NTH_VALUE counts NULLs unless you add IGNORE NULLS where it is supported (for example PostgreSQL 19 or Oracle; not MySQL or SQLite).
 **Likely follow-ups:**
 - Second highest salary overall without NTH_VALUE? DENSE_RANK() = 2 in a subquery.
 - Difference to LEAD? LEAD is relative to the current row; NTH_VALUE is absolute inside the frame.
@@ -2747,6 +2775,7 @@ Farhan    IT   80000    90000               80000.0            80000.0
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into t before running
 CREATE TABLE t (id INT, day INT, amt INT);
 
 SELECT id, day, amt,
@@ -2808,7 +2837,7 @@ Output (real run, matches the SQL result):
 - COUNT(col) ignores NULLs, so a running COUNT(col) only goes up on rows that have a value.
 - That running count is a label: all rows after one real value (up to the next one) share a label.
 - MAX(col) OVER (PARTITION BY label) then returns that one real value for the whole group.
-- Some engines have LAST_VALUE(col IGNORE NULLS) (Oracle, SQL Server 2022, DuckDB; from memory, not run here). PostgreSQL, MySQL and SQLite do not, so this trick is the portable way.
+- Some engines have LAST_VALUE with IGNORE NULLS (Oracle, SQL Server 2022, DuckDB, and PostgreSQL from version 19; the exact syntax differs, not run here). MySQL, SQLite and older PostgreSQL do not, so this trick is the portable way.
 **Example:** Salary is recorded only in months where it changed. HR wants the salary in force each month.
 **Sample data:** `pay`
 
@@ -2825,6 +2854,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into pay before running
 CREATE TABLE pay (emp_id INT, month TEXT, salary INT);
 
 WITH g AS (
@@ -2908,6 +2938,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into bank before running
 CREATE TABLE bank (id INT, txn_date TEXT, kind TEXT, amount INT);
 
 WITH b AS (
@@ -3010,6 +3041,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into prices before running
 CREATE TABLE prices (day INT, price INT);
 
 WITH p AS (
@@ -3088,6 +3120,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into orders_amt before running
 CREATE TABLE orders_amt (id INT, amt INT);
 
 WITH RECURSIVE r(id, amt, run_total, hit) AS (
@@ -3184,6 +3217,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into staff before running
 CREATE TABLE staff (name TEXT, dept TEXT, salary INT);
 
 SELECT dept,
@@ -3209,7 +3243,7 @@ ORDER BY dept;
 ```
 **Output:**
 
-Query 1 (PostgreSQL/DuckDB syntax; not re-run here because SQLite lacks PERCENTILE_CONT; the numbers match Query 2 and pandas):
+Query 1 (PostgreSQL/DuckDB syntax; run in DuckDB 2.0.1):
 
 | dept | median_salary |
 |---|---|
@@ -3277,6 +3311,7 @@ Sales        50000.0
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into daily before running
 CREATE TABLE daily (day INT, orders INT);
 
 WITH RECURSIVE e(day, orders, ema) AS (
@@ -3323,7 +3358,7 @@ Output (real run, matches the SQL result):
 ```
 **Edge cases:** Days must be consecutive numbers (use ROW_NUMBER otherwise). Warm-up: the first values depend on the starting choice (pandas adjust=True gives a different start). Missing days change the meaning. NULL values break the chain, so fill them first.
 **Likely follow-ups:**
-- Is there a closed form? Yes, a weighted sum with POWER(1 - alpha, k) and a window SUM, but it is clumsy and overflows on long histories.
+- Is there a closed form? Yes, a weighted sum with POWER(1 - alpha, k) and a window SUM, but it is clumsy and can lose precision on long histories.
 - What would you do in practice? Compute it in pandas or a BI tool; keep SQL for the heavy aggregation.
 **Common mistakes:** Applying AVG with a window (that is a simple average), forgetting to seed the first row, and mixing up alpha with the number of days.
 
@@ -3352,6 +3387,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into series before running
 CREATE TABLE series (day INT, val INT);
 
 WITH n AS (
@@ -3427,6 +3463,7 @@ Output (real run, matches the SQL result):
 
 **SQL:**
 ```sql
+-- Structure only: load the rows of the sample table into orders before running
 CREATE TABLE orders (order_id INT, order_date TEXT, customer TEXT);
 
 WITH f AS (
@@ -3486,3 +3523,87 @@ Output (real run, matches the SQL result):
 - Running distinct per month (resets)? Partition the ROW_NUMBER by customer and month.
 **Common mistakes:** Using COUNT(DISTINCT) OVER (error or unsupported), forgetting the tiebreaker, and taking a plain COUNT(DISTINCT customer) per row without the window.
 
+### Q53 ⭐⭐ 🟡 Live task: "This month-over-month growth query runs, but every number is wrong. Find the bugs and fix it."
+**Asked at:** typical live-task style (not a specific company's question)
+**What the interviewer is checking:** Whether you can read someone else's window query and spot the partition, filter and division mistakes.
+**Say this in the interview:** "I see three bugs. LAG has no PARTITION BY, so one region is compared with another. The WHERE removes January before LAG can see it. And integer division cuts the decimals. I fix all three and add NULLIF."
+**Explain simply:**
+- **No PARTITION BY:** "previous row" can belong to a different region.
+- **Filter too early:** WHERE runs before window functions, so February has no January to look back to. Compute LAG first, filter afterwards.
+- **Integer division:** `50 / 250` gives 0 when both numbers are whole. Multiply by `100.0` first.
+- **Zero previous value:** `NULLIF(previous_sales, 0)` avoids divide-by-zero.
+**Example:** South fell from 400 to 300 in February, a 25 percent drop. The broken query reports 0.
+**Sample data:**
+
+`region_sales`
+
+| region | month | sales |
+|---|---|---|
+| North | 2026-01 | 200 |
+| North | 2026-02 | 250 |
+| North | 2026-03 | 300 |
+| South | 2026-01 | 400 |
+| South | 2026-02 | 300 |
+| South | 2026-03 | 360 |
+
+**SQL:** the broken query
+```sql
+SELECT region, month, sales,
+       (sales - LAG(sales) OVER (ORDER BY month)) / LAG(sales) OVER (ORDER BY month) * 100 AS growth_pct
+FROM region_sales
+WHERE month >= '2026-02'
+ORDER BY region, month;
+```
+**Output:** (one SQLite run; with two regions in the same month the "previous row" is not even guaranteed)
+
+| region | month | sales | growth_pct |
+|---|---|---|---|
+| North | 2026-02 | 250 | NULL |
+| North | 2026-03 | 300 | 0 |
+| South | 2026-02 | 300 | 0 |
+| South | 2026-03 | 360 | 0 |
+
+**SQL:** the fixed query
+```sql
+WITH with_previous AS (
+    SELECT region, month, sales,
+           LAG(sales) OVER (PARTITION BY region ORDER BY month) AS previous_sales   -- look back inside one region
+    FROM region_sales
+)
+SELECT region, month, sales, previous_sales,
+       ROUND(100.0 * (sales - previous_sales) / NULLIF(previous_sales, 0), 1) AS growth_pct
+FROM with_previous
+WHERE month >= '2026-02'                                                            -- filter after LAG
+ORDER BY region, month;
+```
+**Output:**
+
+| region | month | sales | previous_sales | growth_pct |
+|---|---|---|---|---|
+| North | 2026-02 | 250 | 200 | 25.0 |
+| North | 2026-03 | 300 | 250 | 20.0 |
+| South | 2026-02 | 300 | 400 | -25.0 |
+| South | 2026-03 | 360 | 300 | 20.0 |
+
+**pandas equivalent:**
+```python
+result = region_sales.sort_values(["region", "month"]).copy()
+result["previous_sales"] = result.groupby("region")["sales"].shift(1)                  # LAG per region
+result["growth_pct"] = ((result["sales"] / result["previous_sales"] - 1) * 100).round(1)
+result = result[result["month"] >= "2026-02"]                                          # filter after shift
+print(result.to_string(index=False))
+```
+Output of the pandas code (same rows as the fixed SQL):
+```
+region   month  sales  previous_sales  growth_pct
+ North 2026-02    250           200.0        25.0
+ North 2026-03    300           250.0        20.0
+ South 2026-02    300           400.0       -25.0
+ South 2026-03    360           300.0        20.0
+```
+
+**Edge cases:** A missing month still makes LAG pick an older month; join to a month calendar if months can be missing ({{Q32}}).
+**Likely follow-ups:**
+- *How would you check the result?* Work out one row by hand: South February is (300 - 400) / 400 = -25 percent.
+- *What if there are two rows for one region and month?* Total them first with GROUP BY, then apply LAG.
+**Common mistakes:** Fixing only the division and missing the partition; putting the LAG result in the same query's WHERE.

@@ -14,7 +14,7 @@
 - Naming columns: less data travels over the network, the database may skip reading unused columns, and the query still returns the same shape if a new column is added.
 - It is also self-documenting: the reader sees exactly what the report contains (and you do not accidentally expose sensitive columns like salary).
 **Example:** An HR dashboard needs name and department of 50,000 employees. `SELECT *` also drags salary, address and phone to the screen; two columns is lighter and safer.
-**SQL:**
+**SQL** (the `Employees` table is shown in {{Q2}}):
 ```sql
 SELECT emp_name, department FROM Employees ORDER BY emp_id LIMIT 3;
 ```
@@ -727,8 +727,12 @@ res = pd.DataFrame({'salary': vals[1:2]})
 Same result as the SQL (checked by running both).
 **Edge cases:** Empty table or one distinct salary gives no row (or NULL when wrapped). NULL salaries sort last on DESC in some databases; filter them out with `WHERE salary IS NOT NULL`.
 **Likely follow-ups:**
-- Another way? DENSE_RANK() (Part 5) or `MAX(salary) WHERE salary < (SELECT MAX(salary))`.
-- Per department? Needs window functions.
+A typical follow-up chain, in the words an interviewer would use:
+- "Two people share the top salary. What does your query return?" Still the next distinct salary, because of DISTINCT.
+- "And who earns it?" `SELECT emp_name FROM Employees WHERE salary = (the query above);` (returns every person on that salary).
+- "What if there is no second salary?" No row; wrap it in `SELECT (...)` to get NULL.
+- "Do it without LIMIT." `SELECT MAX(salary) FROM Employees WHERE salary < (SELECT MAX(salary) FROM Employees);` or DENSE_RANK() (Part 5).
+- "Now per department." Use DENSE_RANK() with PARTITION BY department (Part 5).
 **Common mistakes:** Leaving out DISTINCT (Q20) or returning an empty set instead of NULL.
 
 ### Q16 ⭐⭐⭐ 🟡 Write a query to find the 3rd highest (Nth highest) salary using ORDER BY with LIMIT/OFFSET. What goes wrong when two people share the same salary?
@@ -1243,7 +1247,7 @@ result = employees.loc[employees.city == 'Pune', ['emp_name', 'city']]
 result = employees.loc[employees.emp_name.str.match('.a'), ['emp_name']]
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** Trailing spaces: `'Pune '` is not equal to `'Pune'` in most databases (SQL Server and MySQL may ignore trailing spaces in `=`, a known quirk). NULL never matches either operator. `LIKE` with no wildcard behaves like `=` but with the case rules above.
+**Edge cases:** Trailing spaces: `'Pune '` is not equal to `'Pune'` in most databases (SQL Server ignores trailing spaces in `=`; MySQL does so only with older collations, not with the MySQL 8 default). NULL never matches either operator. `LIKE` with no wildcard behaves like `=` but with the case rules above.
 **Likely follow-ups:**
 - Can I use `=` with `%`? No, `%` is then just a literal character.
 - How to search case-insensitively everywhere? `LOWER(col) LIKE LOWER('pattern')`.
@@ -2728,11 +2732,11 @@ Result (real output): same rows as the SQL output above.
 ### Q49 ⭐ 🟢 Can you write a SELECT without a FROM clause? Show `SELECT 1 + 1` and `SELECT 'hello'`.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Basic SQL fluency and awareness of dialect differences.
-**Say this in the interview:** Yes. SELECT can evaluate an expression or a literal without any table. PostgreSQL, MySQL, SQLite and SQL Server allow it; Older Oracle versions need `FROM DUAL` (Oracle 23ai reportedly allows omitting it; from memory / not run here).
+**Say this in the interview:** Yes. SELECT can evaluate an expression or a literal without any table. PostgreSQL, MySQL, SQLite and SQL Server allow it; Oracle before release 23 needs `FROM DUAL`; Oracle 23ai and later allow you to leave it out (not run here).
 **Explain simply:**
 - Handy as a quick calculator or to test a function.
 - A literal is a fixed value such as 'hello'.
-- Oracle: `SELECT 1 + 1 FROM DUAL;`.
+- Oracle (before 23ai): `SELECT 1 + 1 FROM DUAL;`.
 **Example:** Before writing a long date query, I run a tiny SELECT with no table to check that the function does what I think.
 **SQL:**
 ```sql
@@ -2744,7 +2748,7 @@ SELECT 1 + 1 AS two, 'hello' AS greeting;
 |---|---|
 | 2 | hello |
 
-**Edge cases:** Result is always one row. Oracle requires `FROM DUAL`; DB2 uses `FROM SYSIBM.SYSDUMMY1`.
+**Edge cases:** Result is always one row. Oracle before release 23 requires `FROM DUAL`; DB2 uses `FROM SYSIBM.SYSDUMMY1`.
 **Likely follow-ups:** 
 - *How do I list numbers 1 to 5?* A recursive CTE or a numbers table.
 **Common mistakes:** Thinking FROM is always mandatory.
@@ -2929,7 +2933,7 @@ Result (real output): same rows as the SQL output above.
 **Explain simply:**
 - TRIM removes spaces at the start and end (SQL Server older versions: `LTRIM(RTRIM(x))`).
 - LOWER makes the case uniform. Databases differ: MySQL and SQL Server compare case-insensitively by default, PostgreSQL and Oracle do not.
-- MySQL ignores trailing spaces in `=`; PostgreSQL does not for text.
+- Trailing spaces: SQL Server ignores them in `=`; MySQL does so only with older collations (the MySQL 8 default does not); PostgreSQL does not ignore them for `text` columns.
 - Better long-term: clean the data when it is loaded.
 **Example:** A hiring form let people type their city. 'Pune', 'Pune ', 'pune' and ' PUNE' are all one city in reality, so headcount reports under-count Pune.
 **Sample data:**
@@ -3416,4 +3420,75 @@ Result (real output): same rows as the SQL output above.
 - *Ends with a consonant?* Use NOT IN on the last letter.
 - *Why SUBSTR over LIKE?* LIKE has no 'one of these characters' syntax except in SQL Server.
 **Common mistakes:** Writing `LIKE 'aeiou%'` (that means the literal text 'aeiou'), or forgetting upper-case names.
+
+### Q62 ⭐⭐ 🟡 Live task: "This query runs, but the list is wrong. Find the bugs and fix it." (Request: Sales and HR employees who have a manager and earn more than 600,000 a year, highest first.)
+**Asked at:** typical live-screen "debug this query" task (no company-specific report found)
+**What the interviewer is checking:** Can you read someone else's SQL (a colleague's or an AI tool's), test it against the request and explain each fix.
+**Say this in the interview:** "I check the query against the request one condition at a time. I see four problems: the OR has no brackets, `!= NULL` never matches, the alias is used in WHERE, and the sort is ascending."
+**Explain simply:**
+- AND runs before OR, so the salary and manager rules applied only to HR, and every Sales person got through.
+- `manager_id != NULL` is never true; use `IS NOT NULL`.
+- WHERE runs before SELECT, so repeat `salary * 12` there. SQLite happens to accept the alias; PostgreSQL and SQL Server do not.
+- "Highest first" needs `DESC`.
+**Example:** The broken query returns Vikram, who earns only 456,000 a year. One such row shows the filter is wrong even though no error appeared.
+**Sample data:** `Employees` (salary is monthly)
+
+| emp_name | department | salary | manager_id |
+|---|---|---|---|
+| Anita Sharma | HR | 90000 | NULL |
+| Arjun Mehta | Sales | 72000 | 1 |
+| Sneha Iyer | HR | 48000 | 1 |
+| Rahul Verma | Sales | 55000 | 2 |
+| Vikram Singh | Sales | 38000 | 2 |
+
+**Broken query (as given):**
+```sql
+SELECT emp_name, department, salary * 12 AS annual_pay
+FROM Employees
+WHERE department = 'Sales' OR department = 'HR'
+  AND annual_pay > 600000
+  AND manager_id != NULL
+ORDER BY annual_pay;
+```
+**Output:**
+
+| emp_name | department | annual_pay |
+|---|---|---|
+| Vikram Singh | Sales | 456000 |
+| Rahul Verma | Sales | 660000 |
+| Arjun Mehta | Sales | 864000 |
+
+**Fixed query:**
+```sql
+SELECT emp_name, department, salary * 12 AS annual_pay
+FROM Employees
+WHERE department IN ('Sales', 'HR')      -- one list, so no AND/OR mix-up
+  AND salary * 12 > 600000               -- repeat the expression, not the alias
+  AND manager_id IS NOT NULL             -- NULL needs IS / IS NOT
+ORDER BY annual_pay DESC;                -- highest first
+```
+**Output:**
+
+| emp_name | department | annual_pay |
+|---|---|---|
+| Arjun Mehta | Sales | 864000 |
+| Rahul Verma | Sales | 660000 |
+
+**pandas equivalent:**
+```python
+# emp = the table above loaded as a DataFrame
+wanted = (emp['department'].isin(['Sales', 'HR'])
+          & (emp['salary'] * 12 > 600000)
+          & emp['manager_id'].notna())
+result = (emp[wanted]
+          .assign(annual_pay=emp['salary'] * 12)
+          .sort_values('annual_pay', ascending=False)
+          [['emp_name', 'department', 'annual_pay']])
+```
+Same two rows as the fixed query.
+**Edge cases:** Anita earns enough but has no manager, so she is correctly left out; ask whether the top manager should be included. A NULL salary would also drop out.
+**Likely follow-ups:**
+- "How would you prove it is right?" Pick one row that should be in and one that should be out, and check both.
+- "An AI tool wrote this. What would you do before using it?" The same: read each condition against the request and test on a few rows with known answers. See {{Book 2 Part 12 Q18}}.
+**Common mistakes:** Fixing only the first bug you see; trusting a query because it runs without an error.
 

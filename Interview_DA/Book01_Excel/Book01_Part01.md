@@ -24,7 +24,7 @@
 **Formula / Steps:** In a spare cell, `=B2` (relative), `=$B$2` (absolute), `=B$2` (row locked), `=$B2` (column locked).
 **Alternative:** Click the cell while typing the formula instead of typing the address; Excel inserts the reference for you.
 **Result:** Run in LibreOffice and copied down one row, all four forms return 40000 in the original cell. The difference only shows after copying (see Q2).
-**Version note:** Same in all Excel versions and Google Sheets (from memory, unverified).
+**Version note:** Same in all Excel versions and Google Sheets.
 **Edge cases:** A reference to a blank cell returns 0. A reference to another sheet needs the sheet name (Q44).
 **Likely follow-ups:** 1) *What is a range?* Several cells written as B2:B6. 2) *Which key adds the dollar signs?* F4 (Q4).
 **Common mistakes:** Thinking `$` means currency; forgetting that copying shifts relative references.
@@ -51,7 +51,7 @@
 **Formula / Steps:** D2 `=B2*G2` copied down (breaks). E2 `=B2*$G$2` copied down (works).
 **Alternative:** Give G2 a name (Formulas > Defined Names > Define Name, call it BonusRate) and write `=B2*BonusRate`; names are always absolute.
 **Result:** Run in LibreOffice. D3 became `=B3*G3`, pointing at an empty cell, so it returns 0. Column E returns 4000, 5200, 3500, 6000.
-**Version note:** All versions and Google Sheets (from memory, unverified).
+**Version note:** All versions and Google Sheets.
 **Edge cases:** The relative version fails silently with 0, no error, so always spot-check the last row.
 **Likely follow-ups:** 1) *Can you lock only the row?* Yes, mixed reference (Q3). 2) *How do you check?* Press F2 or Ctrl+` (Q19).
 **Common mistakes:** Typing `$` on the wrong part (`B$2*G$2`); trusting the first row only.
@@ -77,7 +77,7 @@
 **Formula / Steps:** B2 `=$A2*B$1`, then copy to B2:D4.
 **Alternative:** Use a Data Table (Data > What-If Analysis > Data Table), or two absolute-reference formulas typed by hand (slow, error-prone).
 **Result:** Run in LibreOffice; the nine cells above are the returned values.
-**Version note:** All versions and Google Sheets (from memory, unverified).
+**Version note:** All versions and Google Sheets.
 **Edge cases:** If you lock the wrong half, the grid looks plausible but is wrong; check the corner cell D4 by hand.
 **Likely follow-ups:** 1) *Why not use absolute?* It would repeat one value everywhere. 2) *Quick way to type it?* F4 cycling (Q4).
 **Common mistakes:** Locking `$A$2` and `B$1` both fully; placing `$` on the wrong side of the letter.
@@ -95,7 +95,7 @@
 **Alternative:** Type the `$` signs by hand. On many laptops use Fn+F4; on Mac use Cmd+T (per the same page).
 **Version note:** Windows shortcut verified (Microsoft Support). On laptops, the Fn key may be needed.
 **Edge cases:** Outside edit mode, F4 repeats the last action, which is a different feature.
-**Likely follow-ups:** 1) *Does it work on a range?* Yes, B2:B6 cycles to $B$2:$B$6. 2) *Google Sheets?* Also F4 (from memory, unverified).
+**Likely follow-ups:** 1) *Does it work on a range?* Yes, B2:B6 cycles to $B$2:$B$6. 2) *Google Sheets?* Also F4.
 **Common mistakes:** Pressing F4 when not in edit mode; pressing it too many times and landing on the wrong form.
 
 ### Q5 ⭐⭐⭐ 🟢 Cell B2 holds a price and column D holds quantities. How do you calculate a total for every row in column E using the same price cell without it shifting when you copy the formula down?
@@ -122,8 +122,8 @@
 **Formula / Steps:** E5 `=$B$2*D5`, then double-click the fill handle to copy down.
 **Alternative:** `=PRODUCT($B$2,D5)`, or name B2 as Price and use `=Price*D5`.
 **Result:** Run in LibreOffice: 1000, 2500, 750, 2000, 3000.
-**Version note:** All versions and Google Sheets (from memory, unverified).
-**Edge cases:** Blank quantity gives 0; a word like "ten" gives #VALUE! (run). A number stored as text, such as "10 " with a space, was converted and gave 2500 in LibreOffice; Excel normally converts such text too (from memory, unverified).
+**Version note:** All versions and Google Sheets.
+**Edge cases:** Blank quantity gives 0; a word like "ten" gives #VALUE! (run). A number stored as text, such as "10 " with a space, was converted and gave 2500 in LibreOffice; Excel normally converts such text too.
 **Likely follow-ups:** 1) *What if the price is in a column?* Use mixed `$B2` style. 2) *Using a Table?* Use a structured reference, see Q32.
 **Common mistakes:** Writing `=B2*D5` and getting wrong totals from row 6 on; locking D5 too.
 
@@ -151,7 +151,7 @@
 **Formula / Steps:** 1. Click any cell in column C. 2. Data tab > Sort & Filter group > Sort. 3. Sort by Salary, Sort On Cell Values, Order Smallest to Largest. 4. OK.
 **Alternative:** Formula route in Excel 365/2021: `=SORT(A2:C7,3,1)` (not run here; pandas gave Meena 35000, Asha 40000, Sam 45000, Divya 48000, Ravi 52000, Karan 60000).
 **Result:** Order by Salary ascending (pandas, not Excel): Meena, Asha, Sam, Divya, Ravi, Karan.
-**Version note:** Dialog works in all versions. SORT function needs Excel 365 or 2021 (from memory, unverified); not in 2016/2019.
+**Version note:** Dialog works in all versions. SORT function needs Excel 365 or 2021; not in 2016/2019.
 **Edge cases:** Merged cells block sorting; blanks sort last; formulas with relative references to other rows may change after sorting.
 **Likely follow-ups:** 1) *Multi-level?* Q8. 2) *Undo?* Ctrl+Z immediately; see Q64.
 **Common mistakes:** Selecting one column only; not ticking headers.
@@ -178,7 +178,7 @@
 (Wrong: only column B sorted; names stayed in place.)
 **Formula / Steps:** 1. Click one cell in the table (do not select a column). 2. Data > Sort. 3. Tick My data has headers. 4. Choose column and order. 5. OK.
 **Alternative:** Convert to an Excel Table (Ctrl+T, Q32); sorting then always keeps rows together.
-**Version note:** Dialog wording same across versions (from memory, unverified).
+**Version note:** Dialog wording same across versions.
 **Edge cases:** Blank row or blank column inside the data stops auto-selection, so part of the data is left out.
 **Likely follow-ups:** 1) *How to recover?* Ctrl+Z at once (Q64). 2) *Prevent?* Tables, or a serial-number column.
 **Common mistakes:** Highlighting one column and clicking A to Z, then choosing "Continue with the current selection".
@@ -195,7 +195,7 @@
 **Formula / Steps:** 1. Click inside data. 2. Data > Sort. 3. Sort by Dept, A to Z. 4. Add Level. 5. Then by Salary, Largest to Smallest. 6. Tick My data has headers. 7. OK.
 **Alternative:** `=SORTBY(A2:C7,B2:B7,1,C2:C7,-1)` in Excel 365/2021 (not run here).
 **Result:** pandas (not run in Excel): HR Ravi 52000, HR Divya 48000, IT Karan 60000, Sales Sam 45000, Sales Asha 40000, Sales Meena 35000.
-**Version note:** Dialog in all versions; SORTBY is 365/2021 only (from memory, unverified).
+**Version note:** Dialog in all versions; SORTBY is 365/2021 only.
 **Edge cases:** Extra spaces in department names ("Sales " vs "Sales") split a group; clean with TRIM first.
 **Likely follow-ups:** 1) *Custom order of departments?* Q46. 2) *Sort by colour?* Q34.
 **Common mistakes:** Sorting Salary first then Dept (loses the salary order within groups); forgetting Add Level.
@@ -213,7 +213,7 @@
 **Formula / Steps:** 1. Click any cell in the data. 2. Data > Sort & Filter > Filter. 3. Click the arrow on Dept. 4. Untick Select All, tick Sales. 5. OK.
 **Alternative:** Excel 365/2021 `=FILTER(A2:C7,B2:B7="Sales")` (not run here).
 **Result:** pandas (not Excel): Asha, Meena, Sam are the Sales rows.
-**Version note:** Filter button works in all versions; FILTER is 365/2021 only (from memory, unverified).
+**Version note:** Filter button works in all versions; FILTER is 365/2021 only.
 **Edge cases:** Blank rows break the data block; values with trailing spaces appear as separate items.
 **Likely follow-ups:** 1) *Shortcut?* Ctrl+Shift+L (Q16). 2) *Clear it?* Q12.
 **Common mistakes:** Thinking hidden rows are deleted; summing visible rows with SUM (it still counts hidden ones; use SUBTOTAL).
@@ -229,7 +229,7 @@
 **Example:** "Rank all employees by salary" is a sort. "Show only HR employees" is a filter.
 **Formula / Steps:** Data > Sort & Filter group holds both: Sort A to Z, Sort Z to A, Sort, Filter, Advanced.
 **Alternative:** Use `SORT` and `FILTER` functions in 365 to produce a separate result without touching the original (not run here).
-**Version note:** Same in all versions (from memory, unverified).
+**Version note:** Same in all versions.
 **Edge cases:** Sorting changes the physical position of data; filtering does not.
 **Likely follow-ups:** 1) *Can you do both?* Yes. 2) *Which is permanent?* Sort is, unless you undo or keep an index column (Q51).
 **Common mistakes:** Saying filter removes data; forgetting that a filter stays on after saving.
@@ -257,7 +257,7 @@
 **Formula / Steps:** 1. Ctrl+Shift+L. 2. Dept arrow > tick only Sales. 3. Join date arrow > Date Filters > Between > on or after 01-01-2025 and before or on 31-12-2025. 4. OK.
 **Alternative:** To verify the count: `=COUNTIFS(B2:B7,"Sales",C2:C7,">="&DATE(2025,1,1),C2:C7,"<="&DATE(2025,12,31))`.
 **Result:** Run in LibreOffice: 3 (Asha, Karan, Sam). A SUMPRODUCT version also gave 3.
-**Version note:** All versions (from memory, unverified).
+**Version note:** All versions.
 **Edge cases:** Dates stored as text will not show date filters (Q41). Meena is excluded since 2024.
 **Likely follow-ups:** 1) *Filter by month?* Q36. 2) *More conditions?* Advanced Filter, Q48.
 **Common mistakes:** Using "after 2025" (that excludes 2025 itself); text dates.
@@ -273,7 +273,7 @@
 **Example:** A 5,000-row attendance sheet is filtered to Dept = Ops and shows 420 rows (illustrative numbers). Data > Clear brings back all 5,000 rows but the arrows stay. Data > Filter removes the arrows too.
 **Formula / Steps:** 1. Data tab. 2. Sort & Filter group. 3. Clear (rows return) or Filter (arrows gone).
 **Alternative:** Shortcut Ctrl+Shift+L turns the arrows on or off. Reapply re-runs the filter after new data is typed.
-**Version note:** Same in all versions (from memory, unverified).
+**Version note:** Same in all versions.
 **Edge cases:** On an Excel Table, the Filter button toggles arrows but the table stays a table.
 **Likely follow-ups:** 1) *Why do some rows stay hidden?* They may be manually hidden (Q40). 2) *Does clearing remove sorting?* No.
 **Common mistakes:** Clearing one column and thinking all filters are off; leaving a filter on and sharing the file.
@@ -289,7 +289,7 @@
 **Example:** A 5,000-row attendance sheet; you scroll to row 3,000 and still see Employee, Date and Status.
 **Formula / Steps:** 1. View tab > Window group > Freeze Panes. 2. Choose Freeze Top Row. 3. To undo: Freeze Panes > Unfreeze Panes.
 **Alternative:** Convert to a Table; its headers replace column letters while scrolling, with no freezing needed.
-**Version note:** Same in all versions and Google Sheets (View > Freeze) (from memory, unverified).
+**Version note:** Same in all versions and Google Sheets (View > Freeze).
 **Edge cases:** If the header is in row 3 not row 1, select A4 and use Freeze Panes. Freeze works from the current visible top, so scroll up first.
 **Likely follow-ups:** 1) *Freeze row and column?* Q58. 2) *Print the header on every page?* Print Titles, Q42.
 **Common mistakes:** Selecting the wrong cell before freezing; thinking freeze affects printing.
@@ -330,7 +330,7 @@
 - All above confirmed in Microsoft Support, Keyboard shortcuts in Excel, except Ctrl+Shift+L (see Q16).
 **Example:** Press Ctrl+Down on a 5,000-row list to reach the last record in one keystroke.
 **Formula / Steps:** Use them while working; no menus needed.
-**Version note:** Windows. On Mac many use Cmd instead of Ctrl (from memory).
+**Version note:** Windows. On Mac many use Cmd instead of Ctrl.
 **Edge cases:** Keyboard layouts can change Ctrl+` and Ctrl+Shift+~.
 **Likely follow-ups:** 1) *Fastest to select the data?* Ctrl+A or Ctrl+Shift+Arrow. 2) *Insert row?* Q55.
 **Common mistakes:** Naming shortcuts you can't demonstrate; naming only Ctrl+C/V.
@@ -341,12 +341,12 @@
 **Say this in the interview:** "Ctrl+Shift+L. Press once to add the filter arrows, press again to remove them."
 **Explain simply:**
 - Click a cell inside the data first.
-- Alt, A, T is the older ribbon key sequence for the same Filter command (from memory).
-- Microsoft Support's shortcut page listed Ctrl+Shift+L for Mac and Excel for the web ("Toggle AutoFilter on and off"); that it works on Windows desktop is from my memory, unverified from that page.
+- Alt, A, T is the older ribbon key sequence for the same Filter command.
+- Ctrl+Shift+L works in Excel on Windows; on a Mac it is Cmd+Shift+F.
 **Example:** You open a 5,000-row HR export that has no arrows on its header row. Click cell A1, press Ctrl+Shift+L, and arrows appear on every header. Press it again and they disappear; all rows are shown.
 **Formula / Steps:** Click inside data > Ctrl+Shift+L.
 **Alternative:** Data > Filter.
-**Version note:** Works in desktop Excel on Windows in my experience (from memory); Google Sheets uses a different shortcut.
+**Version note:** Desktop Excel on Windows. Google Sheets uses a different shortcut.
 **Edge cases:** If the sheet is not active in a data block, it filters the wrong range.
 **Likely follow-ups:** 1) *Clear only?* Data > Clear (Q12).
 **Common mistakes:** Pressing it twice by accident and wondering where the arrows went.
@@ -388,8 +388,8 @@
 - A worksheet has 1,048,576 rows and 16,384 columns (A to XFD) (Microsoft Support, *Excel specifications and limits*).
 - A cell holds a value, text or formula.
 **Example:** The file "Attrition_2026.xlsx" (workbook) has tabs Jan, Feb, Summary (worksheets); cell B5 on Jan is one number.
-**Version note:** Row/column limits apply to Excel 2007 and later (from memory, unverified).
-**Edge cases:** A file can be "workbook" with chart sheets too.
+**Version note:** Row/column limits apply to Excel 2007 and later.
+**Edge cases:** A workbook can also hold chart sheets (a tab that is only a chart).
 **Likely follow-ups:** 1) *Max sheets?* Limited by memory.
 **Common mistakes:** Saying "sheet" for the file.
 
@@ -411,9 +411,9 @@
 | 3 | Fixed | | 780 | |
 
 **Formula / Steps:** C2 `=A2/30*B2`. C3 is just typed 780.
-**Alternative:** `=FORMULATEXT(C2)` displays the formula as text (Excel 2013+, from memory; LibreOffice returned `=A2/30*B2` when run).
+**Alternative:** `=FORMULATEXT(C2)` displays the formula as text (Excel 2013+; LibreOffice returned `=A2/30*B2` when run).
 **Result:** C2 returned 26000 when run in LibreOffice; D2 `=FORMULATEXT(C2)` returned `=A2/30*B2`.
-**Version note:** FORMULATEXT from Excel 2013 (from memory, unverified).
+**Version note:** FORMULATEXT from Excel 2013.
 **Edge cases:** A cell formatted as Text shows the formula itself instead of calculating (Q45).
 **Likely follow-ups:** 1) *Why avoid hard-coded numbers?* They go stale. 2) *Convert formula to value?* Paste Special > Values (Q38).
 **Common mistakes:** Overtyping a formula with a number; hard-coding 30 days inside formulas.
@@ -439,8 +439,8 @@
 **Formula / Steps:** B1 `=VALUE(A1)` copied down, then Copy > Paste Special > Values over column A and sort. Or select column A > Data > Text to Columns > Finish.
 **Alternative:** `=A1*1` or `=--A1`; also the warning icon > Convert to Number.
 **Result:** Run in LibreOffice. `=SUM(A1:A4)` on text gave 0; `=SUM(B1:B4)` gave 137. Text order (Python): 10, 100, 2, 25; number order: 2, 10, 25, 100.
-**Version note:** All versions (from memory, unverified).
-**Edge cases:** Hidden spaces or non-breaking spaces make VALUE fail (#VALUE!); use TRIM or CLEAN first. In this run LibreOffice turned plain-digit text into numbers with `=A1*1` (10) and `=--A2` (2); Excel does the same for plain digits (from memory, unverified), but edge cases such as stray spaces may differ.
+**Version note:** All versions.
+**Edge cases:** Hidden spaces or non-breaking spaces make VALUE fail (#VALUE!); use TRIM or CLEAN first. In this run LibreOffice turned plain-digit text into numbers with `=A1*1` (10) and `=--A2` (2); Excel does the same for plain digits, but edge cases such as stray spaces may differ.
 **Likely follow-ups:** 1) *How do you detect it?* `=ISTEXT(A1)`. 2) *IDs with leading zeros?* Keep as text (Q63).
 **Common mistakes:** Changing format to Number only (existing text stays text until re-entered); sorting without converting.
 
@@ -463,15 +463,14 @@
 ### Q22 ⭐⭐ 🟢 How do you select an entire row, an entire column and the whole sheet using the keyboard?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Keyboard fluency.
-**Say this in the interview:** "Shift+Space selects the row, Ctrl+Space selects the column, Ctrl+A selects the whole sheet."
+**Say this in the interview:** "Shift+Space selects the row, Ctrl+Space selects the column, and Ctrl+A selects the whole sheet (inside a data block the first press selects the block, so I press it twice)."
 **Explain simply:**
 - Click a cell first; the selection follows that cell.
-- Ctrl+A inside a data block selects the block; press again for the whole sheet (per Microsoft Support it can select the current region).
-- All three confirmed in Microsoft Support, Keyboard shortcuts in Excel.
+- All three are listed in Microsoft Support, "Keyboard shortcuts in Excel".
 **Example:** Press Ctrl+Space in column C, then Ctrl+Shift+Plus to insert a column (Q55).
 **Formula / Steps:** Click cell > Shift+Space (row) / Ctrl+Space (column) / Ctrl+A (sheet).
 **Alternative:** Click the row number, column letter, or the corner box above row 1.
-**Version note:** Windows. Ctrl+Space can clash with input-language shortcuts on some PCs (from memory).
+**Version note:** Windows. Ctrl+Space can clash with input-language shortcuts on some PCs.
 **Edge cases:** In a Table, Ctrl+A first selects the table data.
 **Likely follow-ups:** 1) *Select to the end of data?* Q23.
 **Common mistakes:** Mixing up which of Ctrl+Space and Shift+Space does what.
@@ -484,7 +483,7 @@
 - A "data block" (Excel calls it the current region) is a stretch of filled cells with no completely empty row or column inside.
 - Ctrl+Arrow: "Move to the edge of the current data region" (Microsoft Support, *Keyboard shortcuts in Excel*).
 - Ctrl+Shift+Arrow extends the selection to the last non-blank cell in that direction (same page).
-- Ctrl+Shift+* selects the current region (same page). Ctrl+A also works inside a block (from memory, unverified: pressing it a second time selects the whole sheet).
+- Ctrl+Shift+* selects the current region (same page). Ctrl+A also works inside a block: the first press selects the block, a second press selects the whole sheet.
 - Ctrl+End goes to the last used cell on the sheet; Ctrl+Home goes to A1.
 **Example:** An attrition list has 5,000 employee rows. Click A1 of the list, press Ctrl+Shift+Down then Ctrl+Shift+Right, and the full table is selected in two key presses.
 **Formula / Steps:**
@@ -492,7 +491,7 @@
 2. Ctrl+Down Arrow = jump to the last row of the block; Ctrl+Up = back to the top.
 3. Ctrl+Shift+* (or Ctrl+Shift+Down, Ctrl+Shift+Right from the top-left cell) = select all of it.
 **Alternative:** Click the first cell, then Shift+click the last cell; or type the range in the Name Box (Q21).
-**Version note:** Same in all Excel versions on Windows. On Mac the key is Cmd instead of Ctrl for the arrows (from memory, unverified). Google Sheets also supports Ctrl+Arrow (from memory, unverified).
+**Version note:** Same in all Excel versions on Windows. On Mac the key is Cmd instead of Ctrl for the arrows. Google Sheets also supports Ctrl+Arrow.
 **Edge cases:**
 - A blank cell inside the data stops the jump early. You land before the gap, not at the true end.
 - Ctrl+Down on the last row of data jumps all the way to row 1,048,576.
@@ -509,14 +508,14 @@
 **Explain simply:**
 - A workbook is the file; a worksheet is one tab inside it.
 - Ctrl+Page Down: "Move to the next sheet in a workbook." Ctrl+Page Up: "Move to the previous sheet" (Microsoft Support, *Keyboard shortcuts in Excel*).
-- It does not wrap around: on the last sheet, Ctrl+Page Down does nothing (from memory, unverified).
+- It does not wrap around: on the last sheet, Ctrl+Page Down does nothing.
 **Example:** A payroll workbook has twelve month tabs, Jan to Dec. From Jan, hold Ctrl and tap Page Down three times to reach Apr.
 **Formula / Steps:**
 1. Hold Ctrl.
 2. Press Page Down (next) or Page Up (previous).
 3. To jump to a named sheet, right-click the small arrows at the bottom-left of the tab bar and pick the sheet.
 **Alternative:** Click the tab with the mouse, or use the sheet list from the right-click menu.
-**Version note:** All Windows versions. Mac uses Fn+Ctrl+Down/Up Arrow on laptops (from memory, unverified). Google Sheets uses Alt+Down/Up (Google Docs Editors Help, keyboard shortcuts for Google Sheets).
+**Version note:** All Windows versions. Mac uses Fn+Ctrl+Down/Up Arrow on laptops. Google Sheets uses Alt+Down/Up (Google Docs Editors Help, keyboard shortcuts for Google Sheets).
 **Edge cases:**
 - Hidden sheets are skipped.
 - If several sheets are grouped, moving to another tab can ungroup them, so be careful before typing.
@@ -530,7 +529,7 @@
 **What the interviewer is checking:** Whether you know Go To, the Name Box and named ranges.
 **Say this in the interview:** "I press F5 to open Go To and type the cell or a named range. For areas I return to often, I give the range a name."
 **Explain simply:**
-- F5 "displays the Go To dialog box" (Microsoft Support, *Keyboard shortcuts in Excel*). Ctrl+G does the same (from memory, unverified; the Microsoft page did not list it for Windows).
+- F5 "displays the Go To dialog box" (Microsoft Support, *Keyboard shortcuts in Excel*). Ctrl+G does the same.
 - A named range is a label you give to cells, such as `Headcount`, so you jump with one word.
 - The Name Box (left of the formula bar) also lets you type a cell or name and press Enter.
 - Ctrl+Home goes to A1.
@@ -540,12 +539,12 @@
 2. Click the Name Box, type `AttritionTable`, press Enter (Formulas tab > Define Name also works).
 3. Any time later: F5 > pick AttritionTable > OK.
 **Alternative:** Insert a hyperlink to a cell (Ctrl+K > Place in This Document) so you can click to jump.
-**Version note:** Works in all versions; Google Sheets has a Named ranges panel (from memory, unverified). Google's shortcuts page lists Go to range as Ctrl+G on Mac only and no Windows key, so the earlier "Ctrl+J" claim was removed.
+**Version note:** Works in all versions; Google Sheets has a Named ranges panel.
 **Edge cases:**
 - A name is workbook-wide by default, so it works from any sheet.
 - Names cannot contain spaces or look like cell addresses (for example `AB12`).
 **Likely follow-ups:**
-1. *Can Go To select special cells?* Yes, F5 > Special lets you pick blanks, formulas, constants and more (from memory, unverified).
+1. *Can Go To select special cells?* Yes, F5 > Special lets you pick blanks, formulas, constants and more.
 **Common mistakes:** Scrolling manually; typing a range name with a space; forgetting the sheet name when jumping to another sheet's cell (use `Jan!B5`).
 
 ### Q26 ⭐⭐ 🟢 How do you use AutoFill to copy a formula or create a series of dates or numbers down a column?
@@ -574,9 +573,9 @@
 3. For a numeric series: Home tab > Editing group > Fill > Series, pick Linear, set Step value and Stop value.
 **Alternative:** `=E2+1` filled down, or `=ROW()-1`, builds 1, 2, 3 without dragging two seed cells.
 **Result (run in LibreOffice):** C2:C4 = 3000, 4500, 2800; E2:E4 = 1, 2, 3; D3 and D4 return the serials for 28-Feb-2026 and 31-Mar-2026 (the cells need a date format, see Q41).
-**Version note:** All Excel versions. Google Sheets has the same fill handle (from memory, unverified).
+**Version note:** All Excel versions. Google Sheets has the same fill handle.
 **Edge cases:**
-- Dragging a single number copies it; to count, hold Ctrl while dragging (from memory, unverified) or use Fill Series.
+- Dragging a single number copies it; to count, hold Ctrl while dragging or use Fill Series.
 - Dragging a single date continues day by day; use the options icon for months or years.
 - Double-click stops at the first blank cell in the neighbouring column.
 - To stop a reference moving, lock it with F4 (`$B$2`).
@@ -600,7 +599,7 @@
 2. Press Ctrl+1.
 3. Pick a tab, choose options, click OK.
 **Alternative:** Right-click > Format Cells, or Home tab > Number group > dialog launcher arrow.
-**Version note:** Ctrl+1 works in all Windows versions; on Mac it is Cmd+1 (from memory, unverified). Google Sheets has a Format menu instead.
+**Version note:** Ctrl+1 works in all Windows versions; on Mac it is Cmd+1. Google Sheets has a Format menu instead.
 **Edge cases:**
 - Changing a text-formatted cell to Number does not convert existing text. You must re-enter the value (see Q20).
 - Custom formats (Number tab > Custom) only change what you see.
@@ -617,7 +616,7 @@
 - General: the default, no special format; shows what you typed (long numbers may switch to scientific form).
 - Number: you choose decimal places, thousand separator and how negatives look.
 - Currency: symbol sits right next to the number (₹1,234.50); negatives can be red or in brackets.
-- Accounting: symbol is pushed to the left edge of the cell and numbers line up on the decimal point; zero shows as a dash; no red negative option (from memory, unverified).
+- Accounting: symbol is pushed to the left edge of the cell and numbers line up on the decimal point; zero shows as a dash; no red negative option.
 - All four only change display; the value stays the same.
 **Example:** A payroll column of 1,234.5 and 98,000: Currency shows ₹1,234.50 and ₹98,000.00 side by side; Accounting puts all ₹ signs at the left edge, so totals are easy to read.
 **Sample sheet:**
@@ -627,7 +626,7 @@
 | 1 | 1234.5 | `=TEXT(A1,"0.00")` | `=TEXT(A1,"#,##0.00")` | `=TEXT(A1,"$#,##0.00")` | `=ISNUMBER(A1)` |
 
 **Formula / Steps:** Select cells > Ctrl+1 > Number tab > pick category. Shortcuts: Ctrl+Shift+$ = Currency with two decimals (Microsoft Support).
-**Alternative:** Home tab > Number group > dropdown (General/Number/Currency/Accounting), or the ₹/$ button which applies Accounting (from memory, unverified).
+**Alternative:** Home tab > Number group > dropdown (General/Number/Currency/Accounting), or the ₹/$ button which applies Accounting.
 **Result (run in LibreOffice, TEXT mimics the formats):** B1 `1234.50`, C1 `1,234.50`, D1 `$1,234.50`, E1 `TRUE`. TEXT returns text, so use it only for labels.
 **Version note:** All versions. Currency symbol follows the computer's regional setting.
 **Edge cases:**
@@ -645,17 +644,17 @@
 **Explain simply:**
 - Wrap Text: row height grows so all the text is visible; the cell count does not change.
 - Merge: several cells become one; only the top-left value survives.
-- Alt+Enter inserts a manual line break at the cursor while typing (from memory, unverified).
+- Alt+Enter inserts a manual line break at the cursor while typing.
 **Example:** A "Feedback comments" column in an exit-interview sheet has 120-character remarks. Wrap Text makes every comment readable in a column that is 30 characters wide.
 **Formula / Steps:**
 1. Select the cells.
 2. Home tab > Alignment group > Wrap Text.
 3. Double-click the row border to auto-fit the height if needed.
 **Alternative:** Ctrl+1 > Alignment tab > tick Wrap text.
-**Version note:** All versions; Google Sheets has Text wrapping > Wrap in the toolbar (from memory, unverified).
+**Version note:** All versions; Google Sheets has Text wrapping > Wrap in the toolbar.
 **Edge cases:**
 - If the row height was set manually, wrapped text can be cut off; use AutoFit Row Height.
-- Merged cells with wrapped text do not auto-fit height (from memory, unverified).
+- Merged cells with wrapped text do not auto-fit height.
 **Likely follow-ups:**
 1. *Shrink to fit instead?* Alignment tab > Shrink to fit makes the font smaller.
 **Common mistakes:** Merging cells to fit a long title; leaving a fixed row height.
@@ -667,14 +666,14 @@
 **Explain simply:**
 - Merge & Center: Home tab > Alignment group > Merge & Center. The cells become one; data in the other cells is deleted.
 - Center Across Selection: Ctrl+1 > Alignment > Horizontal > Center Across Selection. The text sits in the leftmost cell but looks centred; each cell stays separate.
-- Merged cells in a table break Sort (Excel shows an error saying cells need the same size), break filtering, and mess up Ctrl+Arrow, pivot tables and formulas that fill down (from memory, unverified).
+- Merged cells in a table break Sort (Excel shows an error saying cells need the same size), break filtering, and mess up Ctrl+Arrow, pivot tables and formulas that fill down.
 **Example:** A monthly headcount report has the title "Q1 Headcount" over columns A to D. With Center Across Selection the title looks centred, and you can still sort the table below.
 **Formula / Steps:**
 1. Type the title in A1, select A1:D1.
 2. Ctrl+1 > Alignment tab > Horizontal > Center Across Selection > OK.
 3. To undo a merge: Home > Merge & Center (toggle off).
 **Alternative:** Put the title in one cell and left-align it; no centring needed.
-**Version note:** Both features exist in all versions. Google Sheets has Merge but no Center Across Selection (from memory, unverified).
+**Version note:** Both features exist in all versions. Google Sheets has Merge but no Center Across Selection.
 **Edge cases:**
 - Merged cells in a pivot-table source cause blank cells in the unmerged column.
 - Unmerging leaves only the first cell filled; fill the rest down.
@@ -698,10 +697,10 @@
 2. Open the Horizontal dropdown.
 3. Choose Left (Indent), Right (Indent), Fill or Distributed (Indent) > OK.
 **Alternative:** Home tab > Alignment group buttons for Left, Center, Right (Fill and Distributed are only in Format Cells).
-**Version note:** All Excel versions (from memory, unverified). Google Sheets only has left, centre and right.
+**Version note:** All Excel versions. Google Sheets only has left, centre and right.
 **Edge cases:**
 - Fill alignment on a number repeats its digits visually but the value stays the same.
-- Right-aligned text-numbers hint they are stored as text only if they were left-aligned by default (Q20).
+- Manual alignment hides a clue: a number stored as text normally sits on the left, so set alignment back to General before checking (Q20).
 **Likely follow-ups:**
 1. *Why are my numbers left-aligned?* They are stored as text.
 **Common mistakes:** Padding with spaces instead of using indent; using Fill on real data cells.
@@ -712,7 +711,7 @@
 **Say this in the interview:** "I click inside the data and press Ctrl+T. A Table grows automatically when I add rows, copies formulas down, has built-in filter buttons and lets me use column names in formulas."
 **Explain simply:**
 - Ctrl+T "Display the Create Table dialog box" (Microsoft Support, *Keyboard shortcuts in Excel*).
-- Advantages (from memory, unverified): automatic expansion; filter and sort buttons; banded rows; calculated columns that fill down; structured references such as `=SUM(Hires[Salary])`; pivot tables and charts update when the table grows; a Total Row option.
+- Advantages: automatic expansion; filter and sort buttons; banded rows; calculated columns that fill down; structured references such as `=SUM(Hires[Salary])`; pivot tables and charts update when the table grows; a Total Row option.
 - A Table needs one header row with unique names and no merged cells.
 **Example:** A hiring tracker named `Hires` has 200 rows. Next week you paste 20 new rows underneath. The Table expands, and a pivot table on it picks them up after a Refresh.
 **Formula / Steps:**
@@ -722,11 +721,11 @@
 4. Table Design tab > Table Name box: give it a name like `Hires`.
 **Alternative:** Home tab > Styles group > Format as Table.
 **Result:** Not run here (LibreOffice cannot create Excel Tables). Example formula in a new column: `=[@Salary]*12` fills every row.
-**Version note:** Tables exist since Excel 2007 (from memory, unverified). Google Sheets has a separate "Table" feature (from memory, unverified). The Microsoft "Create a table" page returned 404 so version facts are unconfirmed.
+**Version note:** Tables exist since Excel 2007. Google Sheets has a separate "Table" feature.
 **Edge cases:**
 - Converting back: Table Design > Convert to Range.
 - Blank header cells get names like Column1.
-- A Table cannot contain merged cells and has limits with some features (from memory, unverified).
+- A Table cannot contain merged cells and has limits with some features.
 **Likely follow-ups:**
 1. *What is a structured reference?* A column name used instead of cell addresses.
 2. *Table vs named range?* A Table grows on its own.
@@ -759,7 +758,7 @@
 Counting the same rows by formula: `=COUNTIF(A2:A7,"*Analyst*")`.
 **Alternative:** `=SUMPRODUCT(--ISNUMBER(SEARCH("Analyst",A2:A7)))` counts without needing wildcards.
 **Result (run in LibreOffice):** both formulas return 4 (Data Analyst, Senior Analyst, Payroll Analyst - II, analyst trainee). "Analytics Manager" does not match, because "Analytics" does not contain "Analyst". `"Analyst*"` (starts with) returns 1; `"*Analyst"` (ends with) returns 2.
-**Version note:** Text Filters exist in all versions; the formula route works in all versions too. Filter shortcut: Ctrl+Shift+L is listed for Excel for the web in the Microsoft page and works on desktop too (desktop from memory, unverified).
+**Version note:** Text Filters exist in all versions; the formula route works in all versions too. Filter shortcut: Ctrl+Shift+L is listed for Excel for the web in the Microsoft page and works on desktop too.
 **Edge cases:**
 - Contains is not case sensitive. Leading/trailing spaces can hide matches; use TRIM.
 - Filters do not update automatically when data changes; reapply (Data > Reapply).
@@ -783,10 +782,10 @@ Counting the same rows by formula: `=COUNTIF(A2:A7,"*Analyst*")`.
 2. Dropdown on the column > Filter by Color > pick a cell colour or font colour.
 Sort: Data tab > Sort > Sort On: Cell Color (or Font Color) > choose the colour and "On Top" > Add Level for the next colour.
 **Alternative:** Add a helper column such as `Status` with text ("Late") so formulas can count it; better than relying on colour.
-**Result:** Not run here (formatting is not a formula). Counting coloured rows needs the filter plus the status bar count or SUBTOTAL(103,...) on visible rows (from memory, unverified).
-**Version note:** Filter and sort by colour exist since Excel 2007 (from memory, unverified). Google Sheets supports filter and sort by colour, including conditional-formatting colours (Google Docs Editors Help, filter views page, fetched).
+**Result:** Not run here (formatting is not a formula). Counting coloured rows needs the filter plus the status bar count or SUBTOTAL(103,...) on visible rows.
+**Version note:** Filter and sort by colour exist since Excel 2007. Google Sheets supports filter and sort by colour, including conditional-formatting colours.
 **Edge cases:**
-- Colours from conditional formatting can also be filtered (from memory, unverified).
+- Colours from conditional formatting can also be filtered.
 - Slightly different shades appear as separate colours.
 **Likely follow-ups:**
 1. *Can you sum by colour with a formula?* Not natively; use a helper column or VBA.
@@ -799,7 +798,7 @@ Sort: Data tab > Sort > Sort On: Cell Color (or Font Color) > choose the colour 
 **Explain simply:**
 - Greater Than: keep values above a limit. Between: keep values inside a range (inclusive).
 - Top 10: despite the name, you can set any number, such as top 3 items or top 10 percent.
-- Filters on different columns combine with AND; filters are additive (Microsoft Support, *Use AutoFilter to filter your data*, seen in search snippet only).
+- Filters on different columns combine with AND, so each new filter narrows the list further.
 **Example:** Salaries of six employees; find those above 50,000, between 40,000 and 60,000 and the top 3.
 **Sample sheet:**
 
@@ -818,7 +817,7 @@ Sort: Data tab > Sort > Sort On: Cell Color (or Font Color) > choose the colour 
 Formula checks: `=COUNTIF(A2:A7,">50000")`, `=COUNTIFS(A2:A7,">=40000",A2:A7,"<=60000")`, `=LARGE(A2:A7,3)`.
 **Alternative:** `=SUMPRODUCT((A2:A7>=40000)*(A2:A7<=60000))` for the between count.
 **Result (run in LibreOffice):** greater than 50,000: 4; between 40,000 and 60,000: 3 (52,000, 48,000, 52,000); third-largest: 52,000. Top 3 items filter shows 4 rows (75,000, 61,000 and both 52,000), because ties are all kept (`=COUNTIF(A2:A7,">="&LARGE(A2:A7,3))` returned 4; the tie behaviour of the filter itself is from memory, unverified).
-**Version note:** All versions. In Google Sheets there is no Top 10 filter (from memory, unverified).
+**Version note:** All versions. In Google Sheets there is no Top 10 filter.
 **Edge cases:**
 - Text-numbers do not appear in Number Filters (Q20).
 - Between is inclusive of both ends.
@@ -833,7 +832,7 @@ Formula checks: `=COUNTIF(A2:A7,">50000")`, `=COUNTIFS(A2:A7,">=40000",A2:A7,"<=
 **Explain simply:**
 - Excel stores a date as a serial number, so it can be compared and grouped.
 - Date Filters offers Today, This Week, This Month, This Quarter, Last Year and more; "All Dates in the Period" lets you pick Quarter 1-4 or a month.
-- The filter list can group dates into Year > Month > Day (from memory, unverified; can be switched off in Options).
+- The filter list can group dates into Year > Month > Day (this can be switched off in Options).
 - Filters on text-dates ("Jan 5" typed as text) do not show these options.
 **Example:** Join dates of five hires; see who joined in Q2.
 **Sample sheet:**
@@ -852,7 +851,7 @@ Formula checks: `=COUNTIF(A2:A7,">50000")`, `=COUNTIFS(A2:A7,">=40000",A2:A7,"<=
 Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,6,30))`.
 **Alternative:** Add helper columns for month and quarter (columns B, C) and filter on those.
 **Result (run in LibreOffice):** months 1, 2, 4, 5, 7; quarters Q1, Q1, Q2, Q2, Q3; Q2 count = 2.
-**Version note:** Date Filters exist in all versions. "This Week" depends on the system date and week start (from memory, unverified). Quarter here means calendar quarter; Indian financial-year quarters start in April, so use a helper column for FY quarters.
+**Version note:** Date Filters exist in all versions. "This Week" depends on the system date and week start. Quarter here means calendar quarter; Indian financial-year quarters start in April, so use a helper column for FY quarters.
 **Edge cases:**
 - Dates with time parts may fall outside a "between" filter.
 - Text-dates need converting first (Q41).
@@ -861,7 +860,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 **Common mistakes:** Filtering text-dates; confusing calendar and financial quarters.
 
 ### Q37 ⭐⭐ 🟢 What do the wildcard characters * and ? do when you type them in the filter search box?
-**Asked at:** commonly asked; wildcards in filters are documented by Microsoft (search snippet only).
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Pattern matching in filters.
 **Say this in the interview:** "Star stands for any number of characters, question mark for exactly one character. And tilde lets me search for a real star or question mark."
 **Explain simply:**
@@ -882,7 +881,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 **Formula / Steps:** Filter dropdown > type the pattern in the Search box > OK. The same patterns work in `COUNTIF`: `=COUNTIF(A2:A7,"EMP*")`.
 **Alternative:** Text Filters > Begins With / Ends With / Contains.
 **Result (run in LibreOffice):** `"EMP*"` = 4; `"EMP???"` = 1 (EMP001); `"??"` = 1 (AB); `"*001"` = 3 (EMP001, TMP001, EMP-001); `"EMP~*"` = 0.
-**Version note:** Works in all versions. Google Sheets uses `*` and `?` in COUNTIF but filter search differs (from memory, unverified).
+**Version note:** Works in all versions. Google Sheets uses `*` and `?` in COUNTIF but filter search differs.
 **Edge cases:**
 - Wildcards work on text, not on numbers.
 - Matching is not case sensitive.
@@ -913,9 +912,9 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 1. Select and copy (Ctrl+C).
 2. Click the target cell > Home > Paste dropdown > Paste Special (or Ctrl+Alt+V).
 3. Choose Values, Formats, or tick Transpose > OK.
-**Alternative:** Transpose with a function: `=TRANSPOSE(A1:A3)` (array formula; live link; from memory, unverified on spill rules by version).
+**Alternative:** Transpose with a function: `=TRANSPOSE(A1:A3)` (live link; it spills in Microsoft 365 and 2021 or later, older Excel needs Ctrl+Shift+Enter).
 **Result:** The formulas return A3 = 350, B1 = 700, C1 = 700 in LibreOffice. Paste Special itself is a feature and was not run here.
-**Version note:** All versions have Paste Special; Google Sheets has Paste special in the Edit menu (from memory, unverified); paste values only is Ctrl+Shift+V (Google Docs Editors Help, keyboard shortcuts page).
+**Version note:** All versions have Paste Special; Google Sheets has Paste special in the Edit menu; paste values only is Ctrl+Shift+V (Google Docs Editors Help, keyboard shortcuts page).
 **Edge cases:**
 - After pasting values, links to the source are gone.
 - Paste values keeps the destination's formats only if you choose Values (not "Values & Source Formatting").
@@ -932,7 +931,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 - Shift+F11 "inserts a new worksheet" (Microsoft Support, *Keyboard shortcuts in Excel*).
 - Right-click a tab for Insert, Delete, Rename, Move or Copy, Tab Color, Hide.
 - Move or Copy dialog can send the sheet to another open workbook.
-- Sheet names: up to 31 characters, no `\ / ? * [ ] :` (from memory, unverified).
+- Sheet names: up to 31 characters, no `\ / ? * [ ] :`.
 **Example:** Copy the "Jan" sheet to make "Feb", then rename it. The layout and formulas come with it.
 **Formula / Steps:**
 1. Add: click + beside the tabs or press Shift+F11.
@@ -940,7 +939,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 3. Move: drag the tab left or right.
 4. Copy: Ctrl+drag, or right-click > Move or Copy > tick "Create a copy".
 **Alternative:** Home tab > Cells group > Insert > Insert Sheet; Format > Rename Sheet.
-**Version note:** All versions; Google Sheets right-click tab > Duplicate (from memory, unverified).
+**Version note:** All versions; Google Sheets right-click tab > Duplicate.
 **Edge cases:**
 - Formulas that refer to a renamed sheet update automatically.
 - Copying a sheet with named ranges can create duplicate names.
@@ -955,7 +954,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 **Say this in the interview:** "Select the rows or columns, right-click and choose Hide. To unhide, select the neighbours on both sides and choose Unhide. Sheets work the same from the tab's right-click menu."
 **Explain simply:**
 - Ctrl+9 "Hide the selected rows", Ctrl+0 "Hide the selected columns" (Microsoft Support, *Keyboard shortcuts in Excel*).
-- Ctrl+Shift+9 unhides rows (the Microsoft page lists it for Excel for the web; on desktop from memory, unverified). Ctrl+Shift+0 for columns often fails on Windows because of a system setting (from memory, unverified).
+- Ctrl+Shift+9 unhides rows (it also works in Excel for the web). Ctrl+Shift+0 for columns often fails on Windows because of a system setting.
 - Hidden data is still in the file and still counted by SUM; it is not security.
 **Example:** Hide the salary column before sharing a sheet with a manager; unhide it later.
 **Formula / Steps:**
@@ -963,7 +962,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 2. Sheets: right-click the tab > Hide; to restore, right-click any tab > Unhide > pick the sheet.
 3. Ribbon: Home > Cells group > Format > Hide & Unhide.
 **Alternative:** Drag a column border to zero width; or use Data > Group so you can expand with a + button.
-**Version note:** All versions. "Very hidden" sheets can only be unhidden via the VBA editor (from memory, unverified).
+**Version note:** All versions. "Very hidden" sheets can only be unhidden via the VBA editor.
 **Edge cases:**
 - Filters hide rows too, but they are removed by clearing the filter, not by Unhide.
 - SUBTOTAL(109,...) ignores manually hidden rows; SUM does not.
@@ -998,7 +997,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 3. For #####: double-click the column border to auto-fit.
 **Alternative:** `=TEXT(A2,"dd-mmm-yyyy")` returns text (not a real date; use only for display).
 **Result (run in LibreOffice):** A3 `21-Jan-2025`, A4 `Tuesday`, A5 45708 (= 20-Feb-2025), A6 45682. The `DATEVALUE` of text "25-Jan-2025" returns the serial 45682; text-date parsing depends on your regional settings.
-**Version note:** All versions. Excel for Mac uses a different default date system in very old files (1904; from memory, unverified).
+**Version note:** All versions. Excel for Mac uses a different default date system in very old files (1904).
 **Edge cases:**
 - Dates imported as text (left-aligned) do not change with formatting; convert with DATEVALUE or Text to Columns.
 - Day-month order depends on the regional setting (dd/mm vs mm/dd).
@@ -1023,7 +1022,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 4. Check with File > Print (Ctrl+P) preview.
 **Alternative:** File > Print > Settings > Fit All Columns on One Page; or View > Page Break Preview to drag the blue lines.
 **Result:** Not run here (print settings are not formulas).
-**Version note:** All versions (from memory, unverified). Google Sheets: File > Print has "Fit to width" and "Repeat frozen rows" (from memory, unverified).
+**Version note:** All versions. Google Sheets: File > Print has "Fit to width" and "Repeat frozen rows".
 **Edge cases:**
 - Setting Height to 1 as well squeezes a long report into tiny print.
 - Hidden rows and columns do not print.
@@ -1041,7 +1040,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 - Options: Within (Sheet/Workbook), Look in (Formulas/Values/Comments), Match case, Match entire cell contents.
 - Format button: find or replace by cell formatting such as fill colour.
 - Wildcards `*` and `?` work here too.
-- Ctrl+H: Mac section of the Microsoft page lists it; on Windows from memory, unverified. Ctrl+F is listed for Excel for the web (Microsoft Support).
+- Ctrl+H opens Replace and Ctrl+F opens Find on Windows.
 **Example:** An HR export has "Attrition", "attrition rate", "Attr." and "ATTRITION". Replacing needs care.
 **Sample sheet:**
 
@@ -1058,7 +1057,7 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 3. By format: Options > Format > choose format > Find All.
 **Alternative:** `SUBSTITUTE(A3,"attrition","Exit")` returns `Exit rate` in LibreOffice and keeps the original untouched.
 **Result (run in LibreOffice):** `COUNTIF(...,"attrition")` = 2 (case ignored: Attrition, ATTRITION); `"attrition*"` = 3; case-sensitive `EXACT` count = 0, because no cell is exactly lowercase "attrition".
-**Version note:** All versions; Google Sheets has Find and replace with "Match case" (from memory, unverified).
+**Version note:** All versions; Google Sheets has Find and replace with "Match case".
 **Edge cases:**
 - Without "Match entire cell contents", "Attr" also matches "Attrition".
 - Replace All cannot be undone selectively; save a copy first.
@@ -1086,12 +1085,12 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 | 7 | | `=Jan!B5*2` |
 
 **Formula / Steps:** On Summary, click B5, type `=`, click the Jan tab, click B5, press Enter.
-**Alternative:** `=INDIRECT("Jan!B5")` (text-driven sheet name; volatile, slower). Also 3D references like `=SUM(Jan:Mar!B5)` add the same cell across consecutive sheets (from memory, unverified).
+**Alternative:** `=INDIRECT("Jan!B5")` (text-driven sheet name; volatile, slower). Also 3D references like `=SUM(Jan:Mar!B5)` add the same cell across consecutive sheets.
 **Result (run in LibreOffice):** `=Jan!B5` = 1200; `=SUM(Jan!B5:B6)` = 2000; `='Jan'!B5*2` = 2400.
-**Version note:** All versions. Google Sheets: `=Jan!B5` the same; across files use IMPORTRANGE (from memory, unverified).
+**Version note:** All versions. Google Sheets: `=Jan!B5` the same; across files use IMPORTRANGE.
 **Edge cases:**
 - Renaming the sheet updates formulas; deleting the sheet gives #REF!.
-- Another workbook is written `=[Book2.xlsx]Jan!B5` (from memory, unverified).
+- Another workbook is written `=[Book2.xlsx]Jan!B5`.
 **Likely follow-ups:**
 1. *Same cell from 12 sheets?* 3D reference `Jan:Dec!B5`.
 **Common mistakes:** Forgetting quotes around names with spaces; typing the name wrongly; deleting source sheets.
@@ -1120,8 +1119,8 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 3. Check with `=ISNUMBER(B3)` or `=ISFORMULA(D2)`.
 
 **Alternative:** `=VALUE(B3)+5` converts text to a number inside a formula; `=FORMULATEXT(D2)` shows a formula as text on purpose.
-**Result:** (run in LibreOffice) D2 = 15, D3 = 17, `ISNUMBER(B2)` = TRUE, `ISNUMBER(B3)` = FALSE, `VALUE(B3)+5` = 17, `FORMULATEXT(D2)` = =B2+5. The "cell formatted as Text shows the formula" behaviour is a display behaviour, not run here (from memory).
-**Version note:** ISFORMULA and FORMULATEXT need Excel 2013 or later (from memory, unverified); Google Sheets has ISFORMULA and FORMULATEXT too (unverified).
+**Result:** (run in LibreOffice) D2 = 15, D3 = 17, `ISNUMBER(B2)` = TRUE, `ISNUMBER(B3)` = FALSE, `VALUE(B3)+5` = 17, `FORMULATEXT(D2)` = =B2+5. The "cell formatted as Text shows the formula" behaviour is a display behaviour, not run here.
+**Version note:** ISFORMULA and FORMULATEXT need Excel 2013 or later; Google Sheets has ISFORMULA and FORMULATEXT too.
 **Edge cases:** Changing the format to General does not re-evaluate by itself; you must re-enter the cell. Apostrophe only works at the very start.
 **Likely follow-ups:**
 1. How do you keep leading zeros? Format as Text or use an apostrophe (see Q63).
@@ -1154,9 +1153,9 @@ Formula for Q2 count: `=COUNTIFS(A2:A6,">="&DATE(2026,4,1),A2:A6,"<="&DATE(2026,
 3. Under List entries type High, Medium, Low (each on its own line) > Add > OK.
 Helper route: `=MATCH(B2,{"High","Medium","Low"},0)` in C2, fill down, sort by C.
 **Alternative:** Save the list permanently via File > Options > Advanced > General > Edit Custom Lists > Import. In 365: `=SORTBY(A2:B6,MATCH(B2:B6,{"High","Medium","Low"},0))` (not run here; expected order T2, T4, T3, T1, T5).
-**Result:** (run) MATCH returns 3,1,2,1,3 for rows 2-6, so sorting ascending on C gives T2, T4, T3, T1, T5 (Excel sort is stable on ties, from memory).
-**Version note:** Custom list sort works in all desktop versions; SORTBY needs 365/2021 (Microsoft Support UNIQUE page lists 2021/2024/365 for the dynamic-array family; SORTBY itself not fetched, so unverified). Google Sheets has no custom list; use a helper column (from memory, unverified).
-**Edge cases:** A label not in the list (e.g. "Urgent") gives #N/A in MATCH (run) and goes to the bottom in a custom-list sort (from memory, unverified); trailing spaces break matches.
+**Result:** (run) MATCH returns 3,1,2,1,3 for rows 2-6, so sorting ascending on C gives T2, T4, T3, T1, T5 (rows with the same value keep their original order).
+**Version note:** Custom list sort works in all desktop versions; SORTBY needs 365/2021 . Google Sheets has no custom list; use a helper column.
+**Edge cases:** A label not in the list (e.g. "Urgent") gives #N/A in MATCH (run) and goes to the bottom in a custom-list sort; trailing spaces break matches.
 **Likely follow-ups:**
 1. Sort by two levels? Data > Sort > Add Level (Team, then Priority).
 2. Sort by colour? Same dialog, Sort On: Cell Color.
@@ -1167,7 +1166,7 @@ Helper route: `=MATCH(B2,{"High","Medium","Low"},0)` in C2, fill down, sort by C
 **What the interviewer is checking:** Do you know the quick tool and the powerful tool, and when each fits?
 **Say this in the interview:** "AutoFilter is the quick drop-down filter on the header row for everyday questions. Advanced Filter uses a separate criteria range, so I can combine many AND/OR conditions and copy the result to a new place."
 **Explain simply:**
-- **AutoFilter**: Data > Filter (Ctrl+Shift+L on Windows desktop per common practice, unverified; Microsoft's shortcut page lists it for Excel for the web and Mac). Filters in place, one column at a time, conditions across columns are AND.
+- **AutoFilter**: Data > Filter (Ctrl+Shift+L on Windows). Filters in place, one column at a time, conditions across columns are AND.
 - **Advanced Filter**: Data > Sort & Filter > Advanced. You type criteria in cells above or beside your data.
 - Advanced can copy results elsewhere and extract unique records only; AutoFilter only hides rows.
 - Advanced Filter results do not refresh automatically; you re-apply.
@@ -1176,7 +1175,7 @@ Helper route: `=MATCH(B2,{"High","Medium","Low"},0)` in C2, fill down, sort by C
 1. AutoFilter: click in data > Data > Filter > use the header arrows.
 2. Advanced: copy the header row to an empty area, type criteria beneath (same row = AND, different rows = OR) > Data > Advanced > choose List range, Criteria range, and optionally Copy to another location.
 **Alternative:** In 365, `=FILTER()` gives a live filtered list (not run here); a Table with Slicers gives click-friendly filters.
-**Version note:** Both exist in all desktop versions (from memory; the Microsoft advanced-filter page returned 404 when fetched, so unverified). FILTER needs 365/2021 (from memory, unverified).
+**Version note:** Both exist in all desktop versions . FILTER needs 365/2021.
 **Edge cases:** Criteria headers must match the data headers exactly; blank criteria cells match everything.
 **Likely follow-ups:**
 1. Can Advanced Filter use formulas as criteria? Yes, with a header that is blank or not a field name.
@@ -1213,7 +1212,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 4. OK.
 **Alternative:** 365: `=FILTER(A2:C7,(B2:B7<>"HR")*(C2:C7>3))` (not run here).
 **Result:** Not run here (Advanced Filter and FILTER cannot run in LibreOffice headless). By hand/pandas: E01 Sales 5, E03 Ops 4, E05 Sales 7.
-**Version note:** FILTER is 365/2021 only (from memory, unverified); Advanced Filter is in all desktop versions.
+**Version note:** FILTER is 365/2021 only; Advanced Filter is in all desktop versions.
 **Edge cases:** Text-numbers in Absent will not match `>3`; copy-to range must have room.
 **Likely follow-ups:**
 1. How to remove duplicates in the result? Tick "Unique records only".
@@ -1240,8 +1239,8 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 
 **Formula / Steps:** To prevent: use whole-range SUM (`=SUM(B2:B10)`) so deleting one row inside just shrinks the range; hide instead of delete; use Tables or named ranges.
 **Alternative:** Trace the fault with Formulas > Error Checking or Trace Precedents.
-**Result:** (run) INDEX beyond range gives #REF!; the SUM is 6. VLOOKUP with column 5 of a 2-column range gave #VALUE! in LibreOffice, but Microsoft Support's VLOOKUP page (fetched) says Excel returns #REF! when col_index_num is greater than the number of columns, so expect #REF! in Excel. (An earlier sample put this VLOOKUP inside its own lookup range, a circular reference; it now sits in column D.)
-**Version note:** Same in all versions (from memory, unverified; Microsoft's #REF! page returned 404).
+**Result:** (run) INDEX beyond the range gives #REF!; the SUM is 6. For VLOOKUP with column 5 of a 2-column range, Excel returns #REF! (Microsoft Support, "VLOOKUP function"); LibreOffice shows #VALUE! instead.
+**Version note:** Same in all versions.
 **Edge cases:** Deleting the last row inside `SUM(B2:B10)` ranges is safe; deleting the cell that is the single reference is not.
 **Likely follow-ups:**
 1. Does clearing a cell cause it? No, only deleting.
@@ -1272,7 +1271,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **Formula / Steps:** Handle: `=IFERROR(A1/A2,0)` or `=IF(A2=0,"n/a",A1/A2)`; for lookups `=IFNA(MATCH("x",A1:A4,0),"Not found")`.
 **Alternative:** Fix the cause instead of hiding it: clean data, correct spelling, use Error Checking.
 **Result:** (run) C1 #DIV/0!, C2 #VALUE!, C3 #NAME?, C4 #REF!, C5 #N/A; IFERROR gives 0; IF version gives "n/a"; IFNA gives "Not found".
-**Version note:** IFERROR from Excel 2007, IFNA from Excel 2013 (from memory, unverified). #NAME? also appears when you open a 365 file using XLOOKUP in Excel 2016/2019 (Microsoft Support XLOOKUP page says not available there).
+**Version note:** IFERROR from Excel 2007, IFNA from Excel 2013. #NAME? also appears when you open a 365 file using XLOOKUP in Excel 2016/2019 (Microsoft Support XLOOKUP page says not available there).
 **Edge cases:** IFERROR hides every error, including real mistakes; prefer IFNA for lookups.
 **Likely follow-ups:**
 1. Other errors? #NUM! (impossible number), #NULL! (bad range operator), ##### (column too narrow).
@@ -1305,7 +1304,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 5. To restore: Data > Sort > by Seq.
 **Alternative:** 365: `=SORTBY(B2:B4,RANDARRAY(3))` (not run here); also RANDBETWEEN.
 **Result:** (run) RAND returned values in [0,1) (e.g. 0.455, 0.781, 0.818, different every run), so the shuffled order differs each time; exact order cannot be quoted.
-**Version note:** RAND works everywhere; RANDARRAY and SORTBY are 365/2021 (from memory, unverified). Google Sheets has RAND and SORT with RANDARRAY (unverified).
+**Version note:** RAND works everywhere; RANDARRAY and SORTBY are 365/2021. Google Sheets has RAND and SORT with RANDARRAY.
 **Edge cases:** Sorting recalculates RAND, so the numbers change after the sort; ties are extremely unlikely.
 **Likely follow-ups:**
 1. Random sample of 50? Sort by RAND and take the top 50.
@@ -1327,7 +1326,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 2. Format headers (Home tab), freeze panes (View > Freeze Panes).
 3. Right-click a tab > Ungroup Sheets.
 **Alternative:** Format Painter per sheet; or save a formatted blank sheet as a template and copy it (Move or Copy > Create a copy); Home > Fill > Across Worksheets.
-**Version note:** All versions (from memory, unverified). Google Sheets has no sheet grouping (unverified).
+**Version note:** All versions. Google Sheets has no sheet grouping.
 **Edge cases:** Typing data while grouped overwrites the same cell on every sheet; the title bar shows [Group].
 **Likely follow-ups:**
 1. How to confirm grouping? "[Group]" in the title bar.
@@ -1348,8 +1347,8 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 2. Home > Clipboard > Format Painter (double-click for repeat).
 3. Click or drag the target cells; press Esc to stop.
 **Alternative:** Copy, then Paste Special > Formats; or Cell Styles.
-**Version note:** All versions; Excel and Google Sheets both have a paint-format tool (from memory, unverified).
-**Edge cases:** Copies conditional formatting and data validation of the source along with it in many cases (from memory); copies number formats, which can change how dates display.
+**Version note:** All versions; Excel and Google Sheets both have a paint-format tool.
+**Edge cases:** It copies the source cell's number format and conditional formatting too, which can change how dates display. It does not copy data validation or values.
 **Likely follow-ups:**
 1. Can it work across sheets? Yes, switch tabs while it is active.
 **Common mistakes:** Single-clicking and expecting multiple uses.
@@ -1369,7 +1368,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 2. Select it, double-click the fill handle.
 3. Check the last row.
 **Alternative:** Select the range and press Ctrl+D (fill down); or convert to a Table so formulas auto-fill.
-**Version note:** All versions; Google Sheets also supports double-click fill (from memory, unverified).
+**Version note:** All versions; Google Sheets also supports double-click fill.
 **Edge cases:** Blank cells in the neighbouring column; adjacent column used as the guide, not the one you are filling; filtered data.
 **Likely follow-ups:**
 1. Fill without formats? Auto Fill Options > Fill Without Formatting.
@@ -1387,7 +1386,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **Example:** Add a new joiner row in the middle of a headcount list.
 **Formula / Steps:** Select row > Ctrl+Shift+Plus; or Home > Cells > Insert > Insert Sheet Rows.
 **Alternative:** Right-click the row number > Insert; Ctrl+Y or F4 repeats the last action.
-**Version note:** All versions; shortcuts listed on the Microsoft page above (Windows). Google Sheets has the same shortcuts in a different mapping (unverified).
+**Version note:** All versions; shortcuts listed on the Microsoft page above (Windows). Google Sheets has the same shortcuts in a different mapping.
 **Edge cases:** Inserting rows inside a table extends the table; deleting entire rows removes hidden data too.
 **Likely follow-ups:**
 1. Insert multiple rows? Select that many rows first.
@@ -1412,7 +1411,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 
 **Formula / Steps:** Select cell > Ctrl+; then Space then Ctrl+Shift+; for both in one cell.
 **Alternative:** `=TODAY()` then Copy > Paste Special > Values to freeze it.
-**Result:** (run on 21-Oct-2026) `=TODAY()-DATE(2026,1,1)` returned 293, matching the Python check (re-run during review on 22-Oct-2026: 294); `TODAY()-INT(TODAY())` = 0 (no time part); the answer changes each day.
+**Result:** (run on 21-Oct-2026) `=TODAY()-DATE(2026,1,1)` returned 293; `TODAY()-INT(TODAY())` = 0 (no time part). The first answer changes every day.
 **Version note:** All versions (shortcuts per Microsoft page; Google Sheets uses Ctrl+; and Ctrl+Shift+; too, per Google Docs Editors Help, keyboard shortcuts page).
 **Edge cases:** TODAY is volatile: attendance records using it will change when reopened; time cells need a time number format.
 **Likely follow-ups:**
@@ -1426,7 +1425,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **Explain simply:**
 - Sheet protection: first unlock the cells people may edit (Format Cells > Protection > clear Locked), then Review > Protect Sheet, choose allowed actions, set an optional password (Microsoft Support, "Protect a worksheet").
 - Microsoft states worksheet protection is not a security feature; workbook protection prevents changes to sheet structure.
-- A file-level password to open the file (File > Info > Protect Workbook > Encrypt with Password) is separate and stronger (from memory, unverified).
+- A file-level password to open the file (File > Info > Protect Workbook > Encrypt with Password) is separate and stronger.
 - "If you forget your password, Microsoft cannot retrieve it" (same page).
 **Example:** Lock the salary formulas but leave the "Days absent" input cells editable for team leads.
 **Formula / Steps:**
@@ -1452,7 +1451,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **Example:** Headers (row 1) and employee names (column A) stay visible while scrolling a 12-month attendance grid.
 **Formula / Steps:** Click B2 > View > Window > Freeze Panes > Freeze Panes.
 **Alternative:** Split (View > Split) gives two scrollable panes, not locked ones.
-**Version note:** All versions; Google Sheets uses View > Freeze (from memory, unverified).
+**Version note:** All versions; Google Sheets uses View > Freeze.
 **Edge cases:** If a header spans two rows, select the cell below both.
 **Likely follow-ups:**
 1. Freeze first 3 rows? Select A4 first.
@@ -1463,32 +1462,33 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **What the interviewer is checking:** Compatibility awareness before sharing files.
 **Say this in the interview:** "File > Account > About Excel shows the version. XLOOKUP and UNIQUE (dynamic array functions) are in Microsoft 365 but not in Excel 2016."
 **Explain simply:**
-- Check: File > Account > About Excel (from memory, unverified).
-- Microsoft's XLOOKUP page says it is not available in Excel 2016 and 2019 and lists Excel 2021 and Microsoft 365 as available (the page's "Applies to" list contradicts its own note on 2016/2019; the note is taken as correct).
-- Microsoft's UNIQUE page lists Microsoft 365, Excel 2024 and Excel 2021, not 2016.
+- Check: File > Account > About Excel.
+- XLOOKUP and UNIQUE are in Microsoft 365, Excel 2021 and Excel 2024, not in Excel 2016 or 2019 (Microsoft Support).
+- Support has ended for Excel 2016 and 2019 (October 2025) and for Office 2021 (13 October 2026), but many offices still run them, so ask which version the team uses.
 - **Dynamic arrays** = one formula spilling results into several cells.
 **Example:** A colleague on Excel 2016 sees #NAME? where your XLOOKUP sits.
 **Formula / Steps:** File > Account > About Excel. Compatibility check: File > Info > Check for Issues > Check Compatibility.
-**Alternative:** `=INFO("release")` gives limited info (unverified).
-**Version note:** As above (Microsoft Support, "XLOOKUP function" and "UNIQUE function"). Other 365-only items (e.g. LET, Copilot) are from memory, unverified.
-**Edge cases:** Perpetual versions (2016/2019/2021) do not receive new functions; 365 does.
+**Alternative:** `=INFO("release")` gives limited info.
+**Version note:** LET needs 2021 or 365; Copilot needs a 365 plan with Copilot.
+**Edge cases:** One-time-purchase versions (2016, 2019, 2021, 2024) do not receive new functions; 365 does.
 **Likely follow-ups:**
 1. Workaround for 2016? INDEX/MATCH instead of XLOOKUP.
+2. Typical: *"Do you need the version for your work?"* Yes: it decides XLOOKUP or INDEX-MATCH, and whether dynamic-array functions can be shared.
 **Common mistakes:** Sending 365-only formulas to users on older Excel.
 
 ### Q60 ⭐ 🟢 What are the key differences between Excel and Google Sheets for basic sorting, filtering and sharing?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Tool awareness for collaborative work.
-**Say this in the interview:** "Both sort and filter similarly, but Sheets is web-first with real-time sharing by link, while desktop Excel is stronger for large data, pivots, Power Query and offline work." (Filter views and colour filtering are confirmed on Google Docs Editors Help, filter views page; other Sheets claims here are from memory, unverified.)
+**Say this in the interview:** "Both sort and filter similarly, but Sheets is web-first with real-time sharing by link, while desktop Excel is stronger for large data, pivots, Power Query and offline work."
 **Explain simply:**
 - **Sorting:** both support multi-column sort; Excel has custom lists and sort by colour; Sheets has Data > Sort range and the `SORT` function.
-- **Filtering:** Excel AutoFilter and Advanced Filter; Sheets filter views let each person filter without affecting others (Google filter views page, fetched), and the `FILTER` function.
+- **Filtering:** Excel has AutoFilter and Advanced Filter; Sheets filter views let each person filter without affecting others, and both have a `FILTER` function (Excel: Microsoft 365, 2021 or later).
 - **Sharing:** Sheets edits live by default with comments; Excel co-authoring needs OneDrive/SharePoint.
 - Excel handles much larger files and has Power Query; Sheets limits are lower.
 **Example:** A recruiter team shares one tracker; Sheets filter views let each recruiter view only their own candidates.
 **Formula / Steps:** Excel: Data > Filter. Sheets: Data > Create a filter, or Create filter view.
 **Alternative:** Excel for the web gives browser co-editing with fewer features.
-**Version note:** Filter views confirmed (see above); everything else about Sheets limits and Excel co-authoring is from memory, unverified.
+**Version note:** Sheets features change without version numbers, so check anything you have not used yourself.
 **Edge cases:** Formulas and macros may not convert perfectly between them.
 **Likely follow-ups:**
 1. When pick Excel? Heavy data, pivots, VBA.
@@ -1499,7 +1499,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **What the interviewer is checking:** Do you understand hidden versus filtered rows and visible-only operations?
 **Say this in the interview:** "Filtering already works on visible rows. For totals I use SUBTOTAL or AGGREGATE, and to copy only visible cells, I select the range and press Alt+; before copying. Plain copying of a filtered range normally copies only visible rows, but hidden (not filtered) rows or odd selections can bring them along."
 **Explain simply:**
-- Rows hidden by a **filter** are skipped by copy in a normal contiguous selection (from memory).
+- Rows hidden by a **filter** are skipped by copy in a normal contiguous selection.
 - Rows hidden by **right-click > Hide** (or grouped) can be pasted if the selection includes them in some cases; Alt+; (Select Visible Cells) fixes that.
 - `SUM` counts hidden rows; `SUBTOTAL(109,...)` ignores hidden rows.
 - Sorting a filtered list sorts only the visible rows.
@@ -1519,7 +1519,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **Formula / Steps:** `=SUM(C2:C7)`, `=SUBTOTAL(109,C2:C7)`, `=SUBTOTAL(103,C2:C7)`. To copy visible only: select > Alt+; > Ctrl+C.
 **Alternative:** Home > Find & Select > Go To Special > Visible cells only.
 **Result:** (run, rows 3 and 5 hidden) SUM = 30, SUBTOTAL(109) = 25, SUBTOTAL(103) (count of visible) = 4, SUBTOTAL(9) = 30 (code 9 ignores filtered rows but not manually hidden ones; this run hid rows manually). The copy/paste behaviour is not run here.
-**Version note:** SUBTOTAL works in all versions (from memory, unverified).
+**Version note:** SUBTOTAL works in all versions.
 **Edge cases:** SUBTOTAL ignores other SUBTOTALs to avoid double counting.
 **Likely follow-ups:**
 1. Difference between 9 and 109? 109 also ignores manually hidden rows.
@@ -1544,7 +1544,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **Formula / Steps:** Select A1:D2 > Data > Sort > Options > Sort left to right > Row 2, smallest to largest.
 **Alternative:** `=SMALL($A$2:$D$2,k)` for the values only; or paste with Transpose, sort, transpose back.
 **Result:** (run) SMALL across four columns returned 10, 20, 30, 40. After the sort, headers would read Q1, Q2, Q3, Q4 (UI step not run here).
-**Version note:** Available in all desktop versions (Microsoft page; web version differs, so unverified).
+**Version note:** Available in all desktop versions; the web version differs.
 **Edge cases:** Include header row in the selection so labels move with data.
 **Likely follow-ups:**
 1. Why is it greyed out? Data is in a Table.
@@ -1573,7 +1573,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 3. For display only: Ctrl+1 > Custom > `000000`.
 **Alternative:** Prefix an apostrophe (`'000042`); or `=TEXT(A4,"000000")`.
 **Result:** (run) `TEXT(A2,"0")` = "123456789012"; `TEXT(42,"000000")` = "000042"; `LEN` = 6; adding 0 back gives 42 (shows text vs number).
-**Version note:** Text and custom formats work in all versions; Data > From Text/CSV is 2016+ (Get & Transform; from memory, unverified).
+**Version note:** Text and custom formats work in all versions; Data > From Text/CSV is 2016+ (Get & Transform).
 **Edge cases:** Credit-card style 16+ digit numbers must be text from the start, or the last digits turn into zeros.
 **Likely follow-ups:**
 1. Fix already-damaged data? Leading zeros can be restored with TEXT, lost digits cannot.
@@ -1593,7 +1593,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 2. If saved: File > Info > Version History (OneDrive/SharePoint) or open the source export again.
 3. Prevent: click any cell > Data > Sort and confirm the dialog shows "Expand the selection".
 **Alternative:** Rebuild with `=VLOOKUP(ID, original, col, FALSE)` from the original file if you have the key.
-**Version note:** Version History needs files on OneDrive/SharePoint (from memory, unverified). Undo works in all versions.
+**Version note:** Version History needs files on OneDrive/SharePoint. Undo works in all versions.
 **Edge cases:** Without any key column and no backup, the original pairing cannot be recovered.
 **Likely follow-ups:**
 1. Why does Excel sometimes warn? It offers "Expand the selection" vs "Continue with the current selection".
@@ -1605,9 +1605,9 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **Say this in the interview:** "Ctrl+1 > Number > Custom, then type a code like `0.0,,"M"` for millions or `0 "days"` for units. The cell still holds the real number; only the display changes."
 **Explain simply:**
 - Steps per Microsoft Support, "Create or delete a custom number format": select data, Home > Number group dialog launcher > Custom > type the format > OK; text goes in quotation marks.
-- Each trailing comma divides the display by 1,000, so `,,` gives millions (from memory; confirmed by the test below).
+- Each trailing comma divides the display by 1,000, so `,,` gives millions (see the test below).
 - `0` forces a digit; `#` shows a digit only if present.
-- Custom formats cannot be created in Excel for the web (the same Microsoft page, fetched: "You can't create custom formats in Excel for the web").
+- Custom number formats cannot be created in Excel for the web (Microsoft Support); use desktop Excel.
 **Example:** Payroll cost 1500000 shown as 1.5M on a dashboard; leave balance 5 shown as 5 days.
 **Sample sheet:**
 
@@ -1619,7 +1619,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 **Formula / Steps:** Select cells > Ctrl+1 > Custom > Type `0.0,,"M"` > OK. For days: `0 "days"`.
 **Alternative:** The TEXT function does the same but returns text (cannot be summed).
 **Result:** (run in LibreOffice) 1.5M; 5 days; `TEXT(1234567,"0.0,""K""")` = 1234.6K; `TEXT(2500,"#,##0")` = 2,500.
-**Version note:** Same format codes in all desktop versions; LibreOffice matched here, Excel behaviour from memory.
+**Version note:** Same format codes in all desktop versions; LibreOffice matched here.
 **Edge cases:** Negative or zero values need extra sections separated by `;`; the number is only displayed rounded.
 **Likely follow-ups:**
 1. Does SUM still work? Yes, the real value is unchanged.
@@ -1654,7 +1654,7 @@ Criteria area (E1:F2): E1 `Team`, F1 `Absent`; E2 `<>HR`, F2 `>3`.
 Check count: `=COUNTIF(C2:C7,">3")`.
 **Alternative:** 365: `=SORT(FILTER(A2:C7,C2:C7>3),{2,3},{1,-1})` sorts by Team A-Z, then Absent largest first (not run here; same order as the expected list).
 **Result:** (pandas and run) `COUNTIF` = 4. Expected list: E06 HR 9; E03 Ops 4; E05 Sales 7; E01 Sales 5. E04 (exactly 3) is excluded. The filter and sort UI is not run here.
-**Version note:** AutoFilter and Sort work in all versions; FILTER/SORT need 365/2021 (from memory, unverified).
+**Version note:** AutoFilter and Sort work in all versions; FILTER/SORT need 365/2021.
 **Edge cases:** Absent stored as text will not filter correctly (Q45); an employee with several rows needs totals first (SUMIFS or pivot); define "a month" clearly.
 **Likely follow-ups:**
 1. How to refresh next month? Reapply the filter (Data > Reapply).

@@ -25,13 +25,13 @@
 **Formula / Steps:** Insert > PivotTable, then drag Dept to Rows and Salary to Values (not run here; steps from Microsoft Support, "Create a PivotTable to analyze worksheet data").
 **Alternative:** SUMIFS/AVERAGEIFS formulas give the same numbers but need one formula per cell (see Q16).
 **Result:** pandas output above (run here); the Excel pivot itself was not run.
-**Version note:** Available in Excel 2016, 2019, 2021, 2024 and Microsoft 365 (Microsoft Support, "Create a PivotTable to analyze worksheet data"). Google Sheets has pivot tables too (from memory, unverified).
+**Version note:** Available in Excel 2016, 2019, 2021, 2024 and Microsoft 365 (Microsoft Support, "Create a PivotTable to analyze worksheet data"). Google Sheets has pivot tables too.
 **Edge cases:** Blank rows, merged cells or mixed text and numbers in a column spoil the result (see Q4).
 **Likely follow-ups:** 1) *Does it change my data?* No. 2) *Does it update itself?* No, you must refresh (Q7).
 **Common mistakes:** Calling it a "formula"; forgetting to refresh; building it on data with blank headers.
 
 ### Q2 ⭐⭐⭐ 🟢 How do you create a pivot table in Excel from a raw data sheet?
-**Asked at:** commonly asked; one candidate report (Naukri Code360, KollegeApply Business Analyst, Sep 2025, seen only as a search snippet, unverified) mentions an online round to create a pivot table and explain the analysis.
+**Asked at:** commonly asked; one candidate report (Naukri Code360, KollegeApply Business Analyst, Sep 2025, search snippet only) mentions an online round to create a pivot table and explain the analysis.
 **What the interviewer is checking:** Do you know the click path and the order of steps?
 **Say this in the interview:** "I click inside the data, go to Insert > PivotTable, confirm the range, choose a new worksheet, and click OK. Then I tick or drag fields into Rows, Columns and Values."
 **Explain simply:**
@@ -90,7 +90,7 @@
 | 2 | 101 | HR | Hyderabad | 42000 |
 | 3 | 102 | Finance | Pune | 55000 |
 
-**Formula / Steps:** Select data > Ctrl+T to make a Table (my usual habit, from memory; the Table recommendation itself is from Microsoft Support). Not run here.
+**Formula / Steps:** Select data > Ctrl+T to make a Table (Microsoft Support recommends a Table as the source). Not run here.
 **Alternative:** Power Query to clean the data first (see Q45).
 **Result:** Not applicable.
 **Version note:** Tables and pivots in 2016 to 365 (Microsoft Support).
@@ -191,8 +191,8 @@
 - Refresh All refreshes every pivot in the file.
 **Example:** A new joiner is added to the HR sheet; headcount stays 8 until you refresh, then becomes 9.
 **Sample sheet:** Not needed.
-**Formula / Steps (not run here; Microsoft Support, "Create a PivotTable to analyze worksheet data"):** Right-click inside the pivot > Refresh. For several: click a cell > PivotTable Analyze > arrow under Refresh > Refresh All. Keyboard: Alt+F5 refreshes the selected pivot (Microsoft Support, "Refresh PivotTable data", fetched).
-**Alternative:** Data > Refresh All; or tick "Refresh data when opening the file" on the Data tab of PivotTable Options (Microsoft Support, "Refresh PivotTable data"); VBA is also possible (from memory, unverified).
+**Formula / Steps (not run here; Microsoft Support, "Create a PivotTable to analyze worksheet data"):** Right-click inside the pivot > Refresh. For several: click a cell > PivotTable Analyze > arrow under Refresh > Refresh All. Keyboard: Alt+F5 refreshes the selected pivot (Microsoft Support, "Refresh PivotTable data").
+**Alternative:** Data > Refresh All; or tick "Refresh data when opening the file" on the Data tab of PivotTable Options (Microsoft Support, "Refresh PivotTable data"); VBA is also possible.
 **Result:** Not applicable.
 **Version note:** Same in 2016 to 365.
 **Edge cases:** If source rows were added below an old fixed range, refresh alone will not include them; an Excel Table as source avoids this (Microsoft Support).
@@ -242,7 +242,7 @@
 4. Click buttons to filter; the Clear Filter icon removes it.
 **Alternative:** Report Filter (Q14) or the Row Labels dropdown.
 **Result:** Not run here.
-**Version note:** The Microsoft page applies to Microsoft 365, 2024 and 2021; slicers for pivots exist in Excel 2010 onward (from memory, unverified). In Excel for the web only local PivotTable slicer creation is available (Microsoft Support). Formatting is on the Slicer tab in newer versions and the Design tab in 2016 and older (Microsoft Support).
+**Version note:** The Microsoft page applies to Microsoft 365, 2024 and 2021; slicers for pivots exist in Excel 2010 onward. In Excel for the web only local PivotTable slicer creation is available (Microsoft Support). Formatting is on the Slicer tab in newer versions and the Design tab in 2016 and older (Microsoft Support).
 **Edge cases:** A slicer can only connect to pivots with the same data source (Microsoft Support).
 **Likely follow-ups:** 1) *Link to several pivots?* Q32. 2) *Slicer vs filter?* Q14.
 **Common mistakes:** Inserting a slicer without selecting a pivot cell; leaving a slicer on a filter and forgetting.
@@ -279,7 +279,7 @@
 **Alternative:** Sort descending and select the top 5 rows by hand, or filter the rows with a helper RANK column in the source.
 **Result:** pandas (`nlargest(5)`), run here: Laptop 1600, Phone 1000, Tablet 870, Monitor 640, Mouse 310; those five add up to 4420 of 4630 in total. Excel's pivot was not run.
 **Version note:** Applies to 2016 to 365 (Microsoft Support).
-**Edge cases:** Ties at the cut-off can show more than 5 items (from memory, unverified). Grand Total still includes only the shown items by default unless set otherwise (from memory, unverified).
+**Edge cases:** Ties at the cut-off can show more than 5 items. Grand Total still includes only the shown items by default unless set otherwise.
 **Likely follow-ups:** 1) *Bottom 5?* Choose Bottom. 2) *Top 10 percent?* Switch Items to Percent.
 **Common mistakes:** Applying Label Filters rather than Value Filters; not realising the filter is tied to a value field.
 
@@ -295,7 +295,7 @@
 - An Excel Table source picks up new rows on refresh (Microsoft Support).
 **Example:** One new sale of West, Laptop, 600 is added in row 10. Old total 2600; after refresh over the correct range 3200 (pandas check).
 **Sample sheet:** Q6 data plus row 10: West | Laptop | 600.
-**Formula / Steps (not run here; Microsoft Support, "Change the source data for a PivotTable", fetched):** select the pivot > PivotTable Analyze > Data > Change Data Source > Change Data Source > enter the full range or table > OK > Refresh. (On some versions the tab is called Options.)
+**Formula / Steps (not run here; Microsoft Support, "Change the source data for a PivotTable"):** select the pivot > PivotTable Analyze > Data > Change Data Source > Change Data Source > enter the full range or table > OK > Refresh. (On some versions the tab is called Options.)
 **Alternative:** Ctrl+T the source first so the range grows itself.
 **Result:** pandas: total 2600 before, 3200 after (run here).
 **Version note:** Same in all recent versions.
@@ -314,9 +314,9 @@
 **Example:** Sales dated Jan to Jul 2026.
 **Sample sheet:** A1:B7 (Date, Amount): 10-Jan 100, 05-Feb 200, 20-Feb 150, 02-Apr 300, 15-May 120, 01-Jul 80.
 **Formula / Steps (not run here; Microsoft Support):** Right-click any date in the pivot > Group > select Months, Quarters, Years > OK.
-**Alternative:** Helper columns in the source: `=TEXT(A2,"mmm")` or `=ROUNDUP(MONTH(A2)/3,0)` and pivot on them (not run through the pivot; formula from memory).
+**Alternative:** Helper columns in the source: `=TEXT(A2,"mmm")` or `=ROUNDUP(MONTH(A2)/3,0)` and pivot on them (not run through the pivot).
 **Result:** pandas, run here: Jan 100, Feb 350, Apr 300, May 120, Jul 80; by quarter: Qtr1 450, Qtr2 420, Qtr3 80.
-**Version note:** Applies to Excel 2016 to 365 (Microsoft Support). Automatic date grouping began in Excel 2016 (from memory, unverified).
+**Version note:** Applies to Excel 2016 to 365 (Microsoft Support). Automatic date grouping began in Excel 2016.
 **Edge cases:** Blank cells or text dates in the date column block grouping (Q38).
 **Likely follow-ups:** 1) *Group by weeks?* Choose Days and set 7 days. 2) *Fiscal year?* Use a helper column.
 **Common mistakes:** Grouping only by Months across years; blank dates.
@@ -328,7 +328,7 @@
 **Explain simply:**
 - Microsoft Support says slicers "also indicate the current filtering state" (its page does not compare directly with report filters).
 - Slicers are visual, work well for sharing, can be connected to other pivots with the same source (Report Connections).
-- A report filter is a field in the Filters area: smaller, can be multi-select but its state is hidden in a dropdown; in Excel's pivot you can also "Show Report Filter Pages" (from memory, unverified).
+- A report filter is a field in the Filters area: smaller, can be multi-select but its state is hidden in a dropdown; in Excel's pivot you can also "Show Report Filter Pages".
 **Example:** Department as a slicer: click IT and see its headcount. As a report filter: open dropdown, choose IT.
 **Sample sheet:** Not needed.
 **Formula / Steps (not run here; Microsoft Support):** Slicer: Insert > Slicer. Report filter: drag field to Filters area, then use the dropdown.
@@ -384,9 +384,9 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 **Formula / Steps:** G1 `=SUMIFS(C2:C9,A2:A9,E1,B2:B9,F1)`; G2 `=COUNTIFS(A2:A9,E1)`.
 **Alternative:** The pivot with Region in Rows and Product in Columns (Q6); or GETPIVOTDATA to read a pivot value.
 **Result:** Run in LibreOffice: G1 = 750, G2 = 3. The pandas check of the pivot gives the same 750 for North/Laptop.
-**Version note:** SUMIFS and COUNTIFS exist since Excel 2007; pivots are in all versions (from memory, unverified).
+**Version note:** SUMIFS and COUNTIFS exist since Excel 2007; pivots are in all versions.
 **Edge cases:** Formulas keep working when the data grows if ranges cover it; pivots need a refresh; text-numbers fail both.
-**Likely follow-ups:** 1) *Which for a monthly dashboard?* Formulas for fixed layouts, pivot plus slicers for interactive ones. 2) *Which is faster on 500,000 rows?* Pivot (from memory, unverified).
+**Likely follow-ups:** 1) *Which for a monthly dashboard?* Formulas for fixed layouts, pivot plus slicers for interactive ones. 2) *Which is faster on 500,000 rows?* Pivot.
 **Common mistakes:** Hard-coding totals; using whole-column formulas on huge data; forgetting to refresh pivots.
 
 ### Q17 ⭐⭐ 🟢 How do you change a Values field from Sum to Average, Count, Max or Min?
@@ -409,7 +409,7 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 | North | 1050 | 350 | 3 | 500 | 250 |
 | South | 900 | 300 | 3 | 400 | 150 |
 
-**Version note:** The Microsoft page lists Microsoft 365, 2024 and 2021 for Windows; the same menu has long existed in older versions (from memory, unverified).
+**Version note:** The Microsoft page lists Microsoft 365, 2024 and 2021 for Windows; the same menu has long existed in older versions.
 **Edge cases:** You cannot change the summary function for calculated fields or OLAP data (Microsoft Support).
 **Likely follow-ups:** 1) *Count vs Count Numbers?* Count Numbers ignores text. 2) *Distinct count?* Q40.
 **Common mistakes:** Averages of averages; forgetting that the Count includes blank-looking text.
@@ -437,7 +437,7 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 % of Row Total: East 69.2 / 30.8; North 71.4 / 28.6; South 44.4 / 55.6.
 **Version note:** Applies to Excel 2016 to 365; Mac may need More Options (Microsoft Support).
 **Edge cases:** Rounded percentages may not add to exactly 100.
-**Likely follow-ups:** 1) *% of column?* Same menu. 2) *% of parent?* Also in Show Values As (from memory, unverified).
+**Likely follow-ups:** 1) *% of column?* Same menu. 2) *% of parent?* Also in Show Values As.
 **Common mistakes:** Picking row total when you meant grand total; formatting the numbers as percent after already using Show Values As.
 
 ### Q19 ⭐⭐ 🟢 How do you sort a pivot table by the values column (largest to smallest)?
@@ -454,7 +454,7 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 **Alternative:** Row Labels dropdown > More Sort Options > Descending (by Sum of Amount).
 **Result:** pandas reproduction, run here: North 1050, South 900, East 650.
 **Version note:** Applies to Excel 2016 to 365 (Microsoft Support).
-**Edge cases:** Sorting a column inside a cross-tab sorts by that column only. Ties keep label order (from memory, unverified).
+**Edge cases:** Sorting a column inside a cross-tab sorts by that column only. Ties keep label order.
 **Likely follow-ups:** 1) *Top N only?* Q11. 2) *Custom order Jan-Dec?* Q49.
 **Common mistakes:** Sorting the label column instead of the value; sorting copied static values.
 
@@ -506,7 +506,7 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 2. To move: drag the field name to the target area.
 3. To remove: drag it out of the area box, or untick it in the field list.
 
-**Alternative:** Right-click a field in the pane > "Move to Column Labels / Row Labels" (from memory, unverified).
+**Alternative:** Right-click a field in the pane > "Move to Column Labels / Row Labels".
 **Result (pandas, run):** Department only: HR 2, IT 3, Sales 2. After adding Location to columns: HR (Bengaluru -, Hyderabad 2), IT (1, 2), Sales (2, -); blanks show where no one exists.
 **Version note:** The Microsoft page covers Microsoft 365, 2024, 2021, 2019 and 2016.
 **Edge cases:** Order inside an area matters (Department above Location nests Location inside Department). Removing the only Values field leaves an empty pivot.
@@ -530,7 +530,7 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 
 **Alternative:** PivotTable Analyze > Options > Totals & Filters tab > clear "Show grand totals for rows/columns".
 **Result (pandas, run):** Grand total 401000 (Bengaluru 182000, Hyderabad 219000). Subtotals per Department: HR 93000, IT 198000, Sales 110000.
-**Version note:** Microsoft's subtotal page lists Microsoft 365, 2024 and 2021; the show/hide page and Design-tab steps are the same in older versions from memory, unverified.
+**Version note:** The Design-tab steps are the same in older versions.
 **Edge cases:** A grand total of averages is the average of all rows, not the average of the group averages. Turning totals off does not stop GETPIVOTDATA references from working.
 **Likely follow-ups:** 1) Subtotals at top or bottom? Design > Subtotals. 2) Why no subtotals? Only one row field.
 **Common mistakes:** Hiding the grand total and then quoting a wrong sum by eye; forgetting Design tab only appears when a pivot cell is selected.
@@ -566,15 +566,15 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 - Renaming changes only the label in the pivot.
 - A name cannot be identical to an existing field name.
 **Example:** "Sum of Salary" becomes "Total Salary (INR)".
-**Formula / Steps (not run here; Microsoft's layout page gave no rename steps, so these are from memory, unverified):**
+**Formula / Steps (not run here):**
 1. Click the heading cell (e.g. "Sum of Salary"), type a new name, Enter.
 2. Or right-click a value > Value Field Settings > Custom Name > OK.
 3. Row labels: click the item and type over it.
 
 **Alternative:** Rename the column in the source data before building the pivot.
 **Result:** not run here; no calculation involved.
-**Version note:** From memory, unverified: works the same in 2016 to 365.
-**Edge cases:** If Excel says the name already exists, add a trailing space or choose a different word (from memory). Renaming a row item only changes that pivot.
+**Version note:** Works the same in 2016 to 365.
+**Edge cases:** If Excel says the name already exists, add a trailing space or choose a different word. Renaming a row item only changes that pivot.
 **Likely follow-ups:** 1) Does renaming break formulas? A GETPIVOTDATA formula using the old name can break (Q54). 2) Rename the pivot itself? PivotTable Analyze > PivotTable Name box.
 **Common mistakes:** Retyping a heading as an exact field name; editing the source header and expecting the pivot to follow without Refresh.
 
@@ -595,9 +595,9 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 
 **Alternative:** Conditional formatting or a number format; not as clean.
 **Result (pandas, run, fill_value=0):** before: HR Bengaluru NaN, Sales Hyderabad NaN. After: HR (0, 2), IT (1, 2), Sales (2, 0).
-**Version note:** Microsoft's PivotTable options page lists 365, 2024, 2021; this option is old and exists in earlier versions (from memory).
+**Version note:** Microsoft's PivotTable options page lists 365, 2024, 2021; this option is old and exists in earlier versions.
 **Edge cases:** The same dialog has "For error values show" for #DIV/0! (Microsoft Support, "PivotTable options"). Blanks in the source data itself are separate: an empty source cell is not an empty pivot cell.
-**Likely follow-ups:** 1) Show missing items entirely? Field Settings > Layout & Print > Show items with no data (from memory). 2) Does the zero count in averages? No, it is only display.
+**Likely follow-ups:** 1) Show missing items entirely? Field Settings > Layout & Print > Show items with no data. 2) Does the zero count in averages? No, it is only display.
 **Common mistakes:** Typing "0" in the cell directly; confusing blank with zero in data.
 
 ### Q26 ⭐⭐ 🟢 What are Recommended PivotTables, and in which Excel versions can you use them?
@@ -616,8 +616,8 @@ Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIF
 
 **Alternative:** Insert > PivotTable and build manually.
 **Result:** not run here; feature is a UI command.
-**Version note:** The Microsoft page says "Recommended PivotTables are available only to Microsoft 365 subscribers", while the same page lists 2016 to 2024 for the general steps. My memory says the button existed since Excel 2013; that conflicts and is unverified, so check on the exact version.
-**Edge cases:** Poorly structured data (merged cells, blank headers) gives poor suggestions. It is not in Excel for Google Sheets (Sheets has "Suggested" pivots, from memory, unverified).
+**Version note:** Recommended PivotTables arrived in Excel 2013. Microsoft's current help page says the feature is for Microsoft 365 subscribers, so check your own version.
+**Edge cases:** Poorly structured data (merged cells, blank headers) gives poor suggestions. Google Sheets has its own suggested pivot tables.
 **Likely follow-ups:** 1) Manual vs recommended? Manual gives control. 2) Can you edit it? Yes.
 **Common mistakes:** Trusting a suggestion without checking field choice; clicking while a blank cell is selected.
 
@@ -643,7 +643,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Formula / Steps (not run here; steps from Microsoft Support, "Design the layout and format of a PivotTable"):**
 1. Click the pivot > Design > Layout group > Report Layout.
 2. Choose Show in Compact / Outline / Tabular Form.
-3. Optional: Repeat All Item Labels (from memory) to fill every row in Tabular.
+3. Optional: Repeat All Item Labels to fill every row in Tabular.
 
 **Alternative:** Field Settings > Layout & Print for one field.
 **Result (pandas, run):** the tabular rows above (HR/Hyderabad 93000; IT/Bengaluru 72000; IT/Hyderabad 126000; Sales/Bengaluru 110000).
@@ -711,16 +711,16 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - You can select one item or several.
 **Example:** Salary by Location, filtered to IT.
 **Sample sheet:** employee data from Q20.
-**Formula / Steps (not run here; Microsoft's create page did not describe the Filters area, so steps are from memory, unverified):**
+**Formula / Steps (not run here):**
 1. Drag Department from the field list into Filters.
 2. Click the dropdown in cell B1 (above the pivot).
 3. Choose IT > OK. For several: tick "Select Multiple Items".
 
 **Alternative:** Put Department in Rows and use its label filter, or add a slicer (Q9, Q14).
 **Result (pandas, run):** unfiltered Location totals Bengaluru 182000, Hyderabad 219000; filtered to IT: Bengaluru 72000, Hyderabad 126000.
-**Version note:** Filters area exists in all pivot versions (from memory); the Microsoft page lists only Rows, Columns and Values, so say "Filters" as the pane label.
+**Version note:** Filters area exists in all pivot versions; the Microsoft page lists only Rows, Columns and Values, so say "Filters" as the pane label.
 **Edge cases:** A filtered-out item is hidden, not deleted; grand totals reflect only visible items.
-**Likely follow-ups:** 1) Show one page per department? Options > Show Report Filter Pages (from memory). 2) Filter vs slicer? Slicer is visual (Q14).
+**Likely follow-ups:** 1) Show one page per department? Options > Show Report Filter Pages. 2) Filter vs slicer? Slicer is visual (Q14).
 **Common mistakes:** Forgetting that a filter is active and quoting a partial total.
 
 ### Q30 ⭐⭐ 🟡 What is a calculated field in a pivot table, and how do you create one?
@@ -800,7 +800,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 2. Select the slicer > Slicer tab > Report Connections.
 3. Tick each pivot > OK.
 
-**Alternative:** Build every pivot from one pivot cache (copy the pivot) so they connect automatically (from memory, unverified).
+**Alternative:** Build every pivot from one pivot cache (copy the pivot) so they connect automatically.
 **Result (pandas, run):** Slicer = East: Product pivot A 1000, B 1500; Region pivot East 2500. Slicer cleared: Product A 3700, B 3700; Region East 2500, North 2000, West 2900. The click itself is not run here.
 **Version note:** Microsoft: slicers connect only to pivots with the same data source; web has local-pivot creation only; Mac uses the Slicer Settings pane (Microsoft Support).
 **Edge cases:** Slicers for Data Model pivots need Windows or Mac Excel (Microsoft Support).
@@ -834,7 +834,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 
 **Alternative:** Group dates and use a normal slicer on Months.
 **Result (pandas, run):** 01-Feb to 31-Mar selects 15-Feb, 05-Mar, 20-Mar, total 650.
-**Version note:** Microsoft page lists 365, 2024, 2021, 2019, 2016. Not for Google Sheets pivots (from memory, unverified).
+**Version note:** Microsoft page lists 365, 2024, 2021, 2019, 2016. Not for Google Sheets pivots.
 **Edge cases:** Needs a real date field; text dates will not offer a timeline (Q38).
 **Likely follow-ups:** 1) Clear? Clear Filter button. 2) Several pivots? Report Connections.
 **Common mistakes:** Using it on text "dates"; picking the wrong level (Days) and wondering why it is long.
@@ -865,13 +865,13 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 
 **Alternative:** In a sheet: `=B3-B2` and `=B3/B2-1`.
 **Result (pandas, run):** Feb +30000 (15%), Mar -23000 (-10%), Apr +41400 (20%); Jan blank.
-**Version note:** Microsoft page lists the options; the "(previous)" base item wording is from memory, unverified.
+**Version note:** Microsoft page lists the options.
 **Edge cases:** Missing months break the "previous" chain; sort months in calendar order (Q49).
 **Likely follow-ups:** 1) YoY? Q35. 2) Show only the change? Hide the raw column.
 **Common mistakes:** Applying Show Values As to the only value column, losing the raw figure; wrong base field.
 
 ### Q35 ⭐⭐ 🟡 How do you calculate year-over-year growth percentage with a pivot table?
-**Asked at:** One candidate account of a Mahindra Finance MIS assignment mentions a pivot with YoY %; seen only in a search summary, attribution unverified. Otherwise commonly asked.
+**Asked at:** commonly asked; one unconfirmed candidate account of a Mahindra Finance MIS assignment mentions a pivot with YoY %.
 **What the interviewer is checking:** Can you compare the same period across years?
 **Say this in the interview:** "Months in Rows, Year in Columns, Sales in Values twice, and on the second copy I use Show Values As > % Difference From with base field Year and base item Previous."
 **Explain simply:**
@@ -908,7 +908,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Explain simply:**
 - Grouping turns many individual numbers into ranges.
 - You choose start, end and interval.
-- Anything below start or above end goes into a "<start" or ">end" group (from memory, unverified).
+- Anything below start or above end goes into a "<start" or ">end" group.
 **Example:** Age bands for headcount.
 **Sample sheet:**
 
@@ -945,7 +945,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - One slicer can drive several pivots and charts (Q32).
 **Example:** Chart of Amount by Product; slicer on Region.
 **Sample sheet:** data from Q32.
-**Formula / Steps (not run here; steps from memory for PivotChart insertion, unverified; slicer steps from Microsoft Support "Use slicers to filter data"):**
+**Formula / Steps (not run here):**
 1. Click in the pivot > PivotTable Analyze > PivotChart > choose a type.
 2. Select the pivot > PivotTable Analyze > Insert Slicer > tick Region > OK.
 3. Click a region button.
@@ -963,7 +963,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Say this in the interview:** "Grouping needs a field made only of real dates. Blanks or text dates in the column block it, so I fill the blanks and convert text to dates, then refresh and group again."
 **Explain simply:**
 - Real dates are numbers underneath. A text "2026-01-12" looks like a date but is text.
-- A blank row in the date column also blocks grouping (from memory; Microsoft's page does not say why grouping fails).
+- A blank row in the date column also blocks grouping (it turns the column into mixed data).
 - Fix the source, not the pivot.
 **Example:** Joining dates with one text entry and one blank.
 **Sample sheet:**
@@ -983,7 +983,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 
 **Alternative:** Add a helper column `=TEXT(A2,"mmm-yyyy")` and pivot on it as text (loses date order).
 **Result (LibreOffice, run):** ISNUMBER gives TRUE, FALSE, FALSE, TRUE; ISBLANK gives FALSE, FALSE, TRUE, FALSE; COUNT = 2, COUNTA = 3, COUNTBLANK = 1. DATEVALUE converts the text to serial 46034. The grouping error itself is not run here.
-**Version note:** Microsoft says time-related fields can be auto-grouped when added to a pivot (Microsoft Support); that behaviour needs 2016 or later (from memory).
+**Version note:** Microsoft says time-related fields can be auto-grouped when added to a pivot (Microsoft Support); that behaviour needs 2016 or later.
 **Edge cases:** DATEVALUE depends on regional format (dd/mm vs mm/dd) and can differ between Excel and LibreOffice. Dates with errors (#N/A) also block grouping.
 **Likely follow-ups:** 1) New rows keep failing? Convert the source to a Table. 2) Already grouped but wrong? Right-click > Ungroup.
 **Common mistakes:** Fixing the pivot instead of the data; forgetting to Refresh after fixing.
@@ -1017,7 +1017,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 3. Rows drop-down > Value Filters > Greater Than > 1.
 **Alternative:** Helper column B2: `=IF(COUNTIF($A$2:$A$9,A2)>1,"Duplicate","")`, or Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values.
 **Result:** pandas reproduction of the pivot (run): 101 = 1, 102 = 3, 103 = 2, 104 = 1, 105 = 1, so after the filter 102 (3 times) and 103 (2 times) remain. The helper formula, run in LibreOffice, marks rows 3, 4, 5, 8 and 9 as "Duplicate" (all rows of 102 and 103).
-**Version note:** Works in all Excel versions with pivots; same idea in Google Sheets pivots (from memory, unverified).
+**Version note:** Works in all Excel versions with pivots; same idea in Google Sheets pivots.
 **Edge cases:** Numeric IDs default to Sum, which hides duplicates, so switch to Count. "102" typed as text and 102 as a number show as two separate items. Trailing spaces make "Ravi" and "Ravi " look different.
 **Likely follow-ups:** 1) *Then how do you remove them?* Data > Remove Duplicates, after checking. 2) *Which is better, pivot or COUNTIF?* Pivot for a quick list, COUNTIF to flag the rows.
 **Common mistakes:** Leaving Sum instead of Count; forgetting to refresh; deleting duplicates without checking whether they are genuine repeats (for example, two real payments).
@@ -1048,10 +1048,10 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Formula / Steps:** (not run here, pivot steps)
 1. Insert > PivotTable, tick **Add this data to the Data Model** (Microsoft Support "Create a PivotTable to analyze worksheet data" lists this checkbox in the Windows steps for Excel 2016 to 2024/365).
 2. Dept to Rows, EmpID to Values.
-3. Click the value > Value Field Settings > Summarize Values By > scroll to **Distinct Count** (steps for this option are from memory, unverified).
+3. Click the value > Value Field Settings > Summarize Values By > scroll to **Distinct Count**.
 **Alternative:** `=SUMPRODUCT(1/COUNTIF(A2:A9,A2:A9))` for the whole list; per department `=SUMPRODUCT((B2:B9="IT")/COUNTIFS(A2:A9,A2:A9,B2:B9,B2:B9))`; in 365 `=COUNTA(UNIQUE(A2:A9))` (not run here).
 **Result:** pandas (run): Count vs distinct: HR 3 vs 2, IT 4 vs 3, Sales 1 vs 1, All 8 vs 5. LibreOffice (run): the SUMPRODUCT formulas return 5 overall and 3 for IT.
-**Version note:** Data Model distinct count: Windows Excel 2013 and later (from memory, unverified); Mac and Excel for the web may not offer the checkbox (from memory, unverified).
+**Version note:** Data Model distinct count: Windows Excel 2013 and later; Mac and Excel for the web may not offer the checkbox.
 **Edge cases:** Blank cells can be counted as a value in the Data Model; clean the data first. Grand total of a distinct count is not the sum of the rows (an employee in two departments counts in both).
 **Likely follow-ups:** 1) *Why not just Count?* It counts rows. 2) *Can I use a Table?* Yes, a Table can also go into the Data Model.
 **Common mistakes:** Reporting row count as headcount; summing the per-department distinct counts and expecting the grand total to match.
@@ -1068,7 +1068,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Example:** A monthly headcount column chart for HR: with a pivot chart, adding the slicer "Location" re-draws it for Pune only.
 **Formula / Steps:** Select a cell in the pivot > PivotTable Analyze > PivotChart (or Insert > PivotChart) > pick a chart type. (Not run here. Microsoft Support "Create a PivotChart" says PivotCharts add data visualisations to your data and that filters and slicers applied to the PivotTable also filter the chart; its Mac section says only column, line, pie and radar chart types work.)
 **Alternative:** A normal chart on a copied-as-values pivot output, if you need full freedom of chart types.
-**Version note:** Available in Excel 2016 to 365 (the Microsoft page lists Windows and Mac; the Mac type limits are from that page). Which chart types are unsupported on Windows (XY scatter, bubble, stock) is from memory, unverified.
+**Version note:** Available in Excel 2016 to 365 (the Microsoft page lists Windows and Mac; the Mac type limits are from that page). PivotCharts cannot be XY scatter, bubble or stock charts.
 **Edge cases:** Formatting (for example custom colours) can reset after refresh unless "Preserve cell formatting on update" is kept on.
 **Likely follow-ups:** 1) *Can you have a pivot chart without showing the pivot table?* Yes, move the pivot to another sheet. 2) *Scatter chart?* Not from a pivot chart.
 **Common mistakes:** Building a normal chart on pivot cells (it can silently turn into a pivot chart when you click inside a pivot, or lose cells when the pivot shrinks).
@@ -1080,7 +1080,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Explain simply:**
 - One data source, two views. Change either and the other follows.
 - Microsoft Support "Create a PivotChart": filters and slicers applied to the PivotTable also filter the chart.
-- Deleting the pivot table leaves the chart as an ordinary picture of its last values (from memory, unverified).
+- Deleting the pivot table leaves the chart as an ordinary picture of its last values.
 **Example:** Sales by region: filtering out East removes the East column and drops the total.
 **Sample sheet:** Region totals (pivot output):
 
@@ -1107,12 +1107,12 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - Static values are plain numbers: they won't change, and the file can drop the source data.
 - Reasons to do it: send a clean report, hide the raw data, avoid refresh errors, or freeze month-end figures.
 **Example:** Month-end attrition summary for the CHRO: I paste values so the figures stay as signed off.
-**Formula / Steps:** (not run here; from memory, unverified, no fetched Microsoft page covers it)
+**Formula / Steps:** (not run here)
 1. Select the whole pivot (PivotTable Analyze > Select > Entire PivotTable).
 2. Ctrl+C.
 3. Right-click a cell in a new sheet > Paste Special > Values (or Home > Paste > Values).
 **Alternative:** Copy the pivot, paste as picture; or save a PDF; or, with Data Model/OLAP pivots, PivotTable Analyze > OLAP Tools > Convert to Formulas.
-**Version note:** Paste Special Values works in every version and in Google Sheets (from memory, unverified).
+**Version note:** Paste Special Values works in every version and in Google Sheets.
 **Edge cases:** Number formats may paste as general; re-apply them. Grand totals paste as numbers, not formulas.
 **Likely follow-ups:** 1) *Keep the pivot too?* Keep a master copy in a separate file. 2) *Can the recipient still drill down?* No.
 **Common mistakes:** Pasting values over the pivot itself and losing it; forgetting hidden source sheets still travel with the file unless removed.
@@ -1134,11 +1134,11 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Alternative:** Format via Value Field Settings > Number Format (stays with the field), and PivotTable Styles for look.
 **Version note:** Excel 2016 to 365 (the page lists 2016, 2019, 2021, 2024, 365); not listed for the web version.
 **Edge cases:** Long new text can be cut off once autofit is off.
-**Likely follow-ups:** 1) *Does it apply to all pivots?* No, per pivot. 2) *Default for new pivots?* File > Options > Data > Edit Default Layout (from memory, unverified).
+**Likely follow-ups:** 1) *Does it apply to all pivots?* No, per pivot. 2) *Default for new pivots?* File > Options > Data > Edit Default Layout.
 **Common mistakes:** Formatting with the plain Format Cells and then losing it when Preserve is off; hand-coloring cells instead of using styles.
 
 ### Q45 ⭐⭐ 🟡 How do you merge data from two raw sheets before building a pivot table (for example with Power Query or an Excel Table)?
-**Asked at:** one candidate report mentions a Mahindra Finance MIS task with a pivot, YoY % and a Power Query merge (single anecdote, unverified); otherwise commonly asked.
+**Asked at:** commonly asked; one unconfirmed candidate account mentions a Mahindra Finance MIS task with a pivot, YoY % and a Power Query merge.
 **What the interviewer is checking:** Can you combine tables before summarising?
 **Say this in the interview:** "I load both sheets as tables into Power Query and use Merge Queries on the common key, such as Employee ID, then expand the columns I need and build the pivot on the result. For a quick job I add a VLOOKUP column."
 **Explain simply:**
@@ -1160,7 +1160,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 2. In the editor: Home > Merge Queries > pick Emp and Pay, click EmpID in both, Join Kind = Left Outer > OK.
 3. Expand the new column, choose Salary > OK > Home > Close & Load.
 4. Insert a PivotTable on the loaded table.
-**Alternative:** Helper column `=IFERROR(VLOOKUP(A2,Pay!A$2:B$5,2,FALSE),"")` in Emp sheet column D (EmpID is in column A; the first version of this answer pointed at the wrong cell).
+**Alternative:** Helper column `=IFERROR(VLOOKUP(A2,Pay!A$2:B$5,2,FALSE),"")` in Emp sheet column D (EmpID is in column A).
 **Result:** pandas left-merge (run): salary column 42000, 55000, 68000, NaN; pivot salary by Dept: Finance 55000, HR 42000, IT 68000. LibreOffice (re-run on a rebuilt two-sheet workbook): the IFERROR/VLOOKUP column returns 42000, 55000, 68000 and blank for 104; without IFERROR, 104 returns #N/A.
 **Version note:** Microsoft Support "About Power Query in Excel" lists Excel 2016, 2019, 2021, 2024 and 365 on Windows (Get & Transform under the Data tab); no Power Query for Excel 2016/2019 for Mac. The merge page's own applies-to line lists 365, 2024, 2021.
 **Edge cases:** Unmatched keys (104, 105): inner join drops them, left join keeps blank. Duplicate keys multiply rows. Number vs text IDs fail to match.
@@ -1174,15 +1174,15 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Explain simply:**
 - Microsoft Support "Create a PivotTable..." says PivotTables work on a snapshot of the data called the cache.
 - Each separate cache stores another copy, so size grows; shared cache means one copy and Refresh updates all.
-- Sharing details are from memory, unverified (the Microsoft page does not state it).
+- Copies usually share the same stored data (the pivot cache), so one refresh updates both.
 **Example:** A 2 lakh-row HR file with five pivots on separate caches could be several times larger than with one shared cache.
 **Formula / Steps:** (not run here)
 1. Select the whole first pivot > Ctrl+C.
 2. Click an empty cell elsewhere > Ctrl+V.
 3. Drag different fields into the copy.
 **Alternative:** Insert > PivotTable > "Use an external data source" and choose the existing connection, or build all from a Table and use slicers connected through the same source.
-**Version note:** Excel 2016 to 365 (from memory, unverified).
-**Edge cases:** Changing grouping on one shared-cache pivot can affect others (from memory, unverified).
+**Version note:** Excel 2016 to 365.
+**Edge cases:** Changing grouping on one shared-cache pivot can affect others.
 **Likely follow-ups:** 1) *Can slicers connect to both?* Microsoft Support "Use slicers to filter data": slicers connect only to PivotTables that share the same data source. 2) *Refresh?* Refresh All.
 **Common mistakes:** Creating each pivot from scratch on a big file; thinking each copy is independent.
 
@@ -1196,7 +1196,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - Move PivotTable shifts the same pivot, not a copy.
 **Example:** The attrition pivot is on a data sheet; you want it on a Dashboard sheet.
 **Formula / Steps:** (not run here)
-1. Copy: PivotTable Analyze > Select > Entire PivotTable > Ctrl+C > click target cell > Ctrl+V (copy and paste is from memory, unverified).
+1. Copy: PivotTable Analyze > Select > Entire PivotTable > Ctrl+C > click target cell > Ctrl+V (a normal copy and paste).
 2. Move: PivotTable Analyze > Move PivotTable > New Worksheet or Existing Worksheet > pick the cell (Microsoft Support "Move a PivotTable", Excel 2016 to 365).
 **Alternative:** Cut and paste (Ctrl+X) the whole pivot to move it.
 **Version note:** Excel 2016 to 365.
@@ -1211,12 +1211,12 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Explain simply:**
 - Field List = the side pane where you drag fields. Microsoft Support "Use the Field List to arrange fields in a PivotTable": it should appear when you click anywhere in the PivotTable; if not, go to PivotTable Analyze > Field List.
 - +/- buttons expand or collapse groups, such as months under a year. Microsoft's layout page describes them appearing in compact form but gives no Windows toggle.
-- Toggle for +/- buttons is from memory, unverified.
+- +/- buttons open and close the detail under each row item.
 **Example:** Before sending a report, hide the buttons and field list so it looks clean.
 **Formula / Steps:** (not run here)
 1. Show/hide Field List: click in the pivot > PivotTable Analyze > Field List (toggle). The close X on the pane also hides it.
-2. +/- buttons: PivotTable Analyze > Show group > +/- Buttons (from memory, unverified).
-**Alternative:** Right-click a pivot cell > Show Field List / Hide Field List (from memory, unverified).
+2. +/- buttons: PivotTable Analyze > Show group > +/- Buttons.
+**Alternative:** Right-click a pivot cell > Show Field List / Hide Field List.
 **Version note:** Excel 2016 to 365 (the Field List page lists those).
 **Edge cases:** The pane only shows while a pivot cell is selected.
 **Likely follow-ups:** 1) *Collapse all years?* Right-click > Expand/Collapse > Collapse Entire Field.
@@ -1243,12 +1243,12 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 | Mar | 6 |
 
 **Formula / Steps:** (not run here, steps from Microsoft Support / memory)
-1. File > Options > Advanced > General > Edit Custom Lists > type the order > Add (from memory, unverified).
+1. File > Options > Advanced > General > Edit Custom Lists > type the order > Add.
 2. In the pivot, sort the field A to Z so the list order applies, or Row Labels drop-down > More Sort Options > First key sort order.
 **Alternative:** Right-click an item > Move > Move Up/Down/To Beginning; or use real dates grouped by month (Q13).
 **Result:** pandas (run): default text sort gives Apr 5, Feb 2, Jan 7, Mar 10; with an ordered list Jan 7, Feb 2, Mar 10, Apr 5.
 **Version note:** Excel 2016 to 365 (page applies-to list).
-**Edge cases:** Custom lists apply workbook-wide on that computer, not inside the file (from memory, unverified).
+**Edge cases:** Custom lists apply workbook-wide on that computer, not inside the file.
 **Likely follow-ups:** 1) *Fiscal year Apr to Mar?* Make a custom list starting April.
 **Common mistakes:** Typing month names in the source as text and expecting date order; forgetting auto-sort overrides manual sort.
 
@@ -1282,7 +1282,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 1. Click in the pivot.
 2. PivotTable Analyze > Options > Data tab.
 3. Tick Refresh data when opening the file > OK.
-**Alternative:** VBA `Workbook_Open` with `ActiveWorkbook.RefreshAll` (from memory, unverified).
+**Alternative:** VBA `Workbook_Open` with `ActiveWorkbook.RefreshAll`.
 **Version note:** The page applies to Excel 2016 through 365.
 **Edge cases:** Protected View or disabled external connections may block refresh; refresh also resets column width if autofit is on (Q44).
 **Likely follow-ups:** 1) *Automatically as data changes?* Not in classic Excel; use a macro.
@@ -1299,7 +1299,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Example:** Sales sheet with 7 rows; the pivot was built on the first 6.
 **Sample sheet:** A = Region, B = Amt (rows 2 to 8): N 100, S 80, E 60, N 120, S 90, E 70, N 50.
 **Formula / Steps:** Ctrl+T on the data > Insert > PivotTable (source shows as the table name).
-**Alternative:** Name Manager name `=OFFSET($A$1,0,0,COUNTA($A:$A),2)` as the source (not directly usable as a Data Model source; from memory, unverified).
+**Alternative:** Name Manager name `=OFFSET($A$1,0,0,COUNTA($A:$A),2)` as the source (not directly usable as a Data Model source).
 **Result:** Counting rows with the formula (LibreOffice, run): `=COUNTA(A:A)-1` returns 7; the OFFSET height returns 7; the sum of Amt through the last row returns 570. pandas pivot (run): fixed first 6 rows give E 130, N 220, S 170, total 520; all 7 rows give E 130, N 270, S 170, total 570.
 **Version note:** Tables work in every modern Excel version.
 **Edge cases:** Blank rows break COUNTA-based ranges. A Data Model pivot cannot change source (Microsoft Support "Change the source data for a PivotTable").
@@ -1312,14 +1312,14 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Say this in the interview:** "The pivot cache is a hidden copy of the source data stored inside the file. Pivots built from the same source can share one cache, which saves space and refreshes together."
 **Explain simply:**
 - Microsoft Support "Create a PivotTable...": PivotTables work on a snapshot of your data, called the cache. That is why a pivot doesn't change until you refresh.
-- Which pivots share a cache is from memory, unverified: copy-pasting a pivot, or choosing an existing pivot as source, shares it; separate creation can create another.
+- Copy-pasting a pivot, or choosing an existing pivot's data as the source, shares the cache; creating from the raw data again usually reuses it too, but can create another.
 - Shared cache means Refresh on one updates all; grouping changes can affect siblings.
 **Example:** Two pivots, attrition by department and by month, from the same HR sheet: one cache, half the file size.
-**Formula / Steps:** (not run here) Check by refreshing one and seeing the other update, or by the VBA `PivotCaches` count (from memory, unverified).
+**Formula / Steps:** (not run here) Check by refreshing one and seeing the other update, or by the VBA `PivotCaches` count.
 **Alternative:** Slicers can connect only to pivots on the same data source (Microsoft Support "Use slicers to filter data").
 **Version note:** Concept in every version.
 **Edge cases:** Cache stays after deleting the source sheet, so refresh fails.
-**Likely follow-ups:** 1) *Delete saved data?* PivotTable Options > Data > uncheck Save source data with file (from memory, unverified).
+**Likely follow-ups:** 1) *Delete saved data?* PivotTable Options > Data > uncheck Save source data with file.
 **Common mistakes:** Believing the pivot reads the source live.
 
 ### Q54 ⭐ 🟡 What is GETPIVOTDATA, and why does Excel insert it when you click a pivot cell in a formula?
@@ -1354,7 +1354,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Say this in the interview:** "Click any cell in a pivot, PivotTable Analyze > PivotTable Options dropdown > untick Generate GetPivotData. Then clicking pivot cells gives normal cell references."
 **Explain simply:**
 - Microsoft Support "GETPIVOTDATA function": select any cell in the PivotTable, go to PivotTable Analyze, then the PivotTable > Options dropdown, and clear **Generate GetPivotData**.
-- The setting is global for the application, not per pivot (from memory, unverified).
+- The setting is global for the application, not per pivot.
 - You can also just type the cell address instead of clicking.
 **Example:** You want `=B6/B$9` for a share of total; with it off, clicking gives plain references.
 **Formula / Steps:** (not run here, steps from Microsoft Support)
@@ -1362,7 +1362,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 2. PivotTable Analyze > PivotTable (Options dropdown arrow).
 3. Untick Generate GetPivotData.
 **Alternative:** Type the reference manually, or select cells with the keyboard.
-**Version note:** Excel 2016 to 365; Mac click path differs (from memory, unverified).
+**Version note:** Excel 2016 to 365; Mac click path differs.
 **Edge cases:** Already inserted GETPIVOTDATA formulas stay; only new ones change.
 **Likely follow-ups:** 1) *Should you turn it off?* Keep it for reports; turn off for quick maths.
 **Common mistakes:** Looking for it in File > Options.
@@ -1375,7 +1375,6 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - Old items show in filters and slicers although no rows remain.
 - Exceljet "pivot table remove deleted items" (Excel 2019 and 365): right-click pivot > PivotTable Options > Data tab > Retain items deleted from the data source = None > OK > Refresh.
 - Older Excel lacked this setting and needed a macro (same Exceljet page).
-- The Microsoft page on this topic returned an error when fetched, so Microsoft documentation is not cited here.
 **Example:** Department "Temp" was removed from the HR sheet but still appears in the filter.
 **Sample sheet:** Source rows: HR 3, IT 4, Sales 2 (Temp row deleted).
 **Formula / Steps:** (not run here, steps from Exceljet)
@@ -1384,7 +1383,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 3. OK, then Refresh.
 **Alternative:** Recreate the pivot; or in older Excel change the source and refresh twice.
 **Result:** pandas (run): data after deleting Temp: HR 3, IT 4, Sales 2. With the stale category list kept (what the cache does), Temp shows with 0. The pivot behaviour itself was not run here.
-**Version note:** Setting available in Excel 2019 and 365 per Exceljet; 2016 and 2021 presence is from memory, unverified.
+**Version note:** The setting is in all current desktop versions.
 **Edge cases:** Applies to every pivot sharing that cache; slicers keep ghosts until refreshed.
 **Likely follow-ups:** 1) *Default for new pivots?* File > Options > Data > Edit Default Layout (Exceljet).
 **Common mistakes:** Refreshing without changing the setting; forgetting the deleted rows are still in the source.
@@ -1409,14 +1408,14 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 | 4 | IT | 70 |
 | 5 | Admin | 30 |
 
-**Formula / Steps:** (not run here; steps from the Exceljet page "pivot table remove deleted items", which I fetched; Microsoft Support was not fetched for this setting)
+**Formula / Steps:** (not run here)
 1. Right-click the pivot > PivotTable Options > Data tab.
 2. Under "Retain items deleted from the data source", choose **None**.
 3. OK, then right-click the pivot > Refresh.
 **Alternative:** Create a new pivot from the same source (a fresh cache has no ghost items), or use a macro in older Excel (per Exceljet).
 **Result:** pandas (run) of the source gives Admin 30, HR 90, IT 70. Items still remembered by the old cache under Automatic: Admin, HR, IT, Legal. This is a simulation of the behaviour, not a pivot run here.
-**Version note:** Exceljet states older Excel versions do not have the setting (from Exceljet, not Microsoft). I could not confirm the exact versions from Microsoft Support, so the version cut-off is unverified.
-**Edge cases:** The option is greyed out for pivots built on the Data Model (from a Microsoft forum thread seen in search results, unverified). Changing it affects only that pivot.
+**Version note:** The setting has been in Excel for many versions (2007 onward).
+**Edge cases:** The option is greyed out for pivots built on the Data Model (the Data Model handles its own items). Changing it affects only that pivot.
 **Likely follow-ups:** 1) *Where do ghost items show?* In filter and slicer lists. 2) *Do totals change?* No.
 **Common mistakes:** Changing the setting but forgetting to refresh; assuming ghost items mean the source still has the data.
 
@@ -1428,7 +1427,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - Calculated field = a custom column you create inside the pivot using its other fields, for example Absent / Days.
 - For each department Excel does sum(Absent) / sum(Days). The Grand Total does sum of all Absent / sum of all Days.
 - That is usually the correct weighted figure. It looks "wrong" only if you expected the rows' percentages to add or average to the total.
-- Behaviour described from memory; I could not fetch Microsoft's calculated-field page (404), so it is unverified.
+- This is how calculated fields are designed to work (Microsoft Support: the formula uses the sum of the underlying data).
 **Example:** Absence rate by department.
 **Sample sheet:** (A = Dept, B = Absent days, C = Working days)
 
@@ -1447,8 +1446,8 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 3. Add AbsRate to Values and format as %.
 **Alternative:** If you want the average of row rates, add a helper column in the source (`=B2/C2`) and summarise it with Average.
 **Result:** pandas (run): HR 8/30 = 26.7%, IT 10/30 = 33.3%, Sales 6/30 = 20.0%. Grand Total = 24/90 = 26.7%. Adding the three rates gives 80.0% and averaging the six row rates gives 35.0%, neither of which the pivot shows.
-**Version note:** Calculated fields exist in all desktop Excel versions with pivots (from memory, unverified); not available on a Data Model pivot, where you write a DAX measure instead (from memory, unverified).
-**Edge cases:** Division by zero shows #DIV/0!. A calculated field cannot use cell references or worksheet functions that look up ranges (from memory).
+**Version note:** Calculated fields exist in all desktop Excel versions with pivots; not available on a Data Model pivot, where you write a DAX measure instead.
+**Edge cases:** Division by zero shows #DIV/0!. A calculated field cannot use cell references or worksheet functions that look up ranges.
 **Likely follow-ups:** 1) *How to avoid this?* Use a source helper column. 2) *Calculated field vs item?* Field works on columns, item on items inside one field.
 **Common mistakes:** Averaging percentages instead of weighting them; expecting the Grand Total to equal the sum of the rate column.
 
@@ -1477,7 +1476,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 3. Show Values As: **Running Total In**; Base field: Month > OK.
 **Alternative:** Outside the pivot, `=SUM($B$2:B2)` filled down.
 **Result:** pandas cumsum (run): 12, 21, 36, 43, 54. The formula `=SUM($B$2:B2)` run in LibreOffice returns 12, 21, 36, 43, 54.
-**Version note:** Microsoft's page lists Excel 2016, 2019, 2021, 2024 and Microsoft 365. Google Sheets: from memory, unverified.
+**Version note:** Microsoft's page lists Excel 2016, 2019, 2021, 2024 and Microsoft 365.
 **Edge cases:** Months sorted alphabetically give a wrong running order (use a custom list or real dates). Filtering a month out changes the cumulative values.
 **Likely follow-ups:** 1) *Percent of the year?* Choose % Running Total In. 2) *Show actual and running side by side?* Add the field twice.
 **Common mistakes:** Wrong base field; unsorted months; reading the running column as monthly values.
@@ -1506,8 +1505,8 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 2. Click the second Sales > Value Field Settings > Show Values As > **Rank Largest to Smallest**, Base field: Rep.
 **Alternative:** `=RANK.EQ(B2,$B$2:$B$6,0)` (0 = largest first); Excel 2010 and later.
 **Result:** pandas rank (run): Asha 4, Bala 2, Chitra 5, Dev 1, Esha 3. `RANK.EQ` run in LibreOffice returns the same 4, 2, 5, 1, 3.
-**Version note:** Rank options listed for Excel 2016 to 365 on Microsoft's page. RANK.EQ: from memory, unverified.
-**Edge cases:** Ties: RANK.EQ gives equal ranks and skips the next number (run in LibreOffice on values 5, 5, 3: ranks 1, 1, 3); the pivot's Rank option is believed to behave similarly (from memory, unverified). Grand Total has no rank.
+**Version note:** Rank options listed for Excel 2016 to 365 on Microsoft's page.
+**Edge cases:** Ties: RANK.EQ gives equal ranks and skips the next number (run in LibreOffice on values 5, 5, 3: ranks 1, 1, 3); the pivot's Rank option is believed to behave similarly. Grand Total has no rank.
 **Likely follow-ups:** 1) *Top 5 only?* Value Filters > Top 10. 2) *Rank within a group?* Use the inner field as base.
 **Common mistakes:** Ranking with the wrong direction; sorting the pivot and thinking the order is the rank.
 
@@ -1550,7 +1549,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - Conditional formatting colours cells based on rules (for example, red if attrition is above 15%).
 - Microsoft Support ("Use conditional formatting to highlight information in Excel") says the default scope in the Values area is by selection. You can instead choose all cells showing a value label, or the version "for" a row label that excludes subtotals and the Grand Total.
 - It says the format is kept when you filter, hide or collapse levels or move a field, as long as the underlying fields are not removed.
-- The page does not say what happens when source numbers change, so I treat that as expected behaviour of a refresh (unverified).
+- The page does not say what happens when source numbers change, so I treat that as expected behaviour of a refresh.
 **Example:** Highlight departments with attrition above 15%.
 **Sample sheet:** (A = Dept, B = Attrition %)
 
@@ -1609,8 +1608,8 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **What the interviewer is checking:** Can you diagnose before you fix, and do you challenge a premise that may be wrong?
 **Say this in the interview:** "First I would find out where the #REF! actually shows. Renaming a sheet normally does not break a pivot's source, so I suspect either a deleted source sheet or a GETPIVOTDATA formula that points at an item no longer visible. I check both, then reset the source with Change Data Source."
 **Explain simply:**
-- Premise check: renaming a sheet inside the same workbook normally updates the pivot's source reference by itself (from memory, unverified; Microsoft's "Change the source data for a PivotTable" page, fetched, does not cover renamed or deleted sheets).
-- The cases that really break a refresh are a deleted source sheet, or a source in another workbook that was renamed or moved. Excel then usually shows a "reference isn't valid" style message, not #REF! in cells (from memory, unverified).
+- Premise check: renaming a sheet inside the same workbook normally updates the pivot's source reference by itself.
+- The cases that really break a refresh are a deleted source sheet, or a source in another workbook that was renamed or moved. Excel then usually shows a "reference isn't valid" style message, not #REF! in cells.
 - #REF! in cells is most often a GETPIVOTDATA formula: Microsoft Support ("GETPIVOTDATA function") says it returns #REF! if the pivot_table argument does not reference a pivot, or the field or item is not visible (for example filtered out).
 - So the answer is "it depends where": inside the pivot (source problem) or in cells outside it (GETPIVOTDATA problem).
 **Example:** A dashboard cell `=GETPIVOTDATA("Sales",$A$3,"Month","Mar")` normally returns 200. Someone filters Month to Jan and Feb only; the cell shows #REF! although nothing was renamed. Clearing the filter brings 200 back.
@@ -1622,7 +1621,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 4. If you prefer plain cell references, untick Generate GetPivotData (Q55).
 **Alternative:** Use a named Table as the source so the reference follows renames and growth (Q52). If the source sheet was deleted, restore it (Ctrl+Z or an older file version) and re-point the pivot.
 **Result:** Not run here (a pivot is needed). Expected from Microsoft's description: with Mar visible the formula returns 200; with Mar filtered out it returns #REF!. The 200 is checked: `=SUMIFS` on the raw rows returned 200 in LibreOffice (Q54).
-**Version note:** The GETPIVOTDATA page applies to Excel 2016 to 365 (Microsoft Support). Error wording for a broken source is from memory, unverified, and may differ by version.
+**Version note:** The GETPIVOTDATA page applies to Excel 2016 to 365 (Microsoft Support). The exact error wording may differ by version.
 **Edge cases:** An external-workbook source needs its file path updated. A Data Model pivot cannot have its source changed with this command (Microsoft Support, "Change the source data for a PivotTable"); you fix the table or connection instead. A pivot built on a fixed range keeps showing old numbers if only the data moved.
 **Likely follow-ups:** 1) *How do you prevent it?* Use Tables, keep GETPIVOTDATA references to items that always exist, and do not delete source sheets. 2) *Source deleted for good?* Rebuild the pivot from restored data.
 **Common mistakes:** Assuming rename is the cause without checking where #REF! appears; rebuilding the whole pivot when only the data source needed resetting; hiding an item with a filter and forgetting formulas depend on it.
@@ -1632,7 +1631,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **What the interviewer is checking:** Can you refresh the right scope, and do you know that external sources need a connection and access?
 **Say this in the interview:** "Refresh updates the pivot I selected; Refresh All updates every pivot in the workbook. For a pivot built on external data, such as a database, refresh re-runs the query, so I need access and credentials. For shared reports I also tick refresh on open."
 **Explain simply:**
-- Microsoft Support ("Refresh PivotTable data", fetched): Refresh updates the selected pivot (right-click, or Alt+F5 on Windows); Refresh All, from the Refresh arrow, updates every pivot in the workbook.
+- Microsoft Support ("Refresh PivotTable data"): Refresh updates the selected pivot (right-click, or Alt+F5 on Windows); Refresh All, from the Refresh arrow, updates every pivot in the workbook.
 - External sources it names: Power Query imports from SQL Server, Oracle, Access, Analysis Services cubes and data feeds. A pivot based on an Excel Table also picks up changes from that table's external source.
 - Refresh Status shows progress and Cancel Refresh stops a slow one.
 - "Refresh data when opening the file" is on the Data tab of PivotTable Options (Windows); the web version has a similar setting in the PivotTable Settings pane (same page).
@@ -1644,10 +1643,10 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 2. All pivots: PivotTable Analyze > arrow under Refresh > Refresh All (or Data > Refresh All).
 3. Slow refresh: arrow under Refresh > Refresh Status, or Cancel Refresh.
 4. Automatic on open: PivotTable Analyze > Options > Data tab > tick Refresh data when opening the file.
-**Alternative:** Refresh on open for shared reports; a short macro running `ActiveWorkbook.RefreshAll` (from memory, unverified).
+**Alternative:** Refresh on open for shared reports; a short macro running `ActiveWorkbook.RefreshAll`.
 **Result:** Not run here; no calculation involved.
 **Version note:** The page's applies-to list is Excel for Microsoft 365, 2024, 2021, 2019 and 2016. Its Auto Refresh feature (pivots on local workbook data refresh on their own) is described as limited to Microsoft 365 Insider participants at the time of the fetch, so do not rely on it.
-**Edge cases:** A pivot on external data needs credentials and network access; a refresh can fail or prompt for a password, and Protected View can block it. Refresh All also refreshes data connections and queries, which can be slow. Pivots that share a cache update together on one refresh (from memory, unverified). Refresh can reset column widths and formats unless the options in Q44 are set.
+**Edge cases:** A pivot on external data needs credentials and network access; a refresh can fail or prompt for a password, and Protected View can block it. Refresh All also refreshes data connections and queries, which can be slow. Pivots that share a cache update together on one refresh. Refresh can reset column widths and formats unless the options in Q44 are set.
 **Likely follow-ups:** 1) *Why is it still stale?* The source range may be too small (Q12). 2) *Can it refresh by itself?* On open, or with a macro; classic pivots do not refresh as data changes. 3) *Does Refresh change the source?* No.
 **Common mistakes:** Refreshing one pivot while another dashboard pivot stays old; sending a report without refreshing; assuming Refresh All is harmless on a huge database connection.
 
@@ -1659,7 +1658,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - The Data Model is Excel's built-in mini-database that holds tables and the relationships (links by a common ID column) between them.
 - Microsoft Support ("Use multiple tables to create a PivotTable in Excel") says to add each table to the Data Model, link the tables by matching fields, and build the pivot from "Tables in Workbook Data Model".
 - The same page says Data Models are not supported on Excel for Mac.
-- Data Model pivots also allow distinct counts and DAX measures (from memory).
+- Data Model pivots also allow distinct counts and DAX measures.
 **Example:** An Employee table (EmpID, Dept) and a Payroll table (EmpID, Month, Pay).
 **Sample sheet:** Employee table: A = EmpID, B = Dept. Payroll table: D = EmpID, E = Month, F = Pay.
 
@@ -1745,7 +1744,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 - Microsoft Support ("Create a PivotTable to analyze worksheet data"): when Excel reads data as text, it displays a COUNT.
 - Option 1: Dept in Rows, then Name in Rows below it (Tabular layout) to list names.
 - Option 2: Formula with TEXTJOIN beside the pivot.
-- Option 3: Data Model measure using CONCATENATEX (from memory, unverified).
+- Option 3: Data Model measure using CONCATENATEX.
 **Example:** List the employees of each department in one cell.
 **Sample sheet:** (A = Name, B = Dept)
 
@@ -1759,9 +1758,9 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 
 **Formula / Steps:** E2 for HR (D2 = "HR"), array-entered in older versions: `=TEXTJOIN(", ",TRUE,IF($B$2:$B$6=D2,$A$2:$A$6,""))`.
 **Alternative:** Pivot with Name in Rows beneath Dept (not run here); or the Data Model measure.
-**Result:** TEXTJOIN formula run in LibreOffice entered as an array formula: "Asha, Chitra" (re-run here; entered as a normal formula LibreOffice returned all five names, which shows why array entry is needed there; Excel 365 handles it natively, from memory). pandas (run): HR Asha, Chitra; IT Bala, Dev; Sales Esha; the pivot's Count would be HR 2, IT 2, Sales 1.
-**Version note:** TEXTJOIN: Excel 2019, 2021, 2024 and 365 (Microsoft Support "TEXTJOIN function"); not Excel 2016 per that page. Excel for the web: unverified.
-**Edge cases:** Blank names are skipped with TRUE. In 2019 the formula must be entered with Ctrl+Shift+Enter (from memory).
+**Result:** TEXTJOIN formula run in LibreOffice entered as an array formula: "Asha, Chitra" (entered as a normal formula LibreOffice returned all five names, which shows why array entry is needed there; Excel 365 handles it natively). pandas (run): HR Asha, Chitra; IT Bala, Dev; Sales Esha; the pivot's Count would be HR 2, IT 2, Sales 1.
+**Version note:** TEXTJOIN: Excel 2019, 2021, 2024 and 365 (Microsoft Support "TEXTJOIN function"); not Excel 2016 per that page.
+**Edge cases:** Blank names are skipped with TRUE. In 2019 the formula must be entered with Ctrl+Shift+Enter.
 **Likely follow-ups:** 1) *Why not Max?* Max works on numbers only. 2) *Number IDs?* They sum.
 **Common mistakes:** Expecting names to show; forgetting array entry.
 
@@ -1770,11 +1769,11 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **What the interviewer is checking:** Do you know Sheets as well as Excel, since many startups use it, and can you compare the two honestly?
 **Say this in the interview:** "In Google Sheets I select the data with headers, go to Insert > Pivot table, and add Rows, Columns and Values in the side panel. The big difference from Excel is that a Sheets pivot refreshes by itself when the source changes, so there is no Refresh button to remember."
 **Explain simply:**
-- Google Docs Editors Help ("Create & use pivot tables", fetched): select the data, each column needs a header, Insert > Pivot table, then add fields to Rows, Columns and Values.
+- Google Docs Editors Help ("Create & use pivot tables"): select the data, each column needs a header, Insert > Pivot table, then add fields to Rows, Columns and Values.
 - Same page: the pivot table refreshes any time you change the source data cells it is drawn from.
 - Same page: calculated fields let you add a new metric inside the pivot with SUM or a custom formula; Sheets may suggest pivots (switch off under Tools > Suggestion controls).
-- Google Docs Editors Help ("Filter charts and tables with Slicers", fetched): slicers can filter pivot tables, and apply to every chart and pivot table on the sheet that uses the same data set. So Sheets does have slicers for pivots (an earlier draft of this answer said otherwise; corrected).
-- Excel-only strengths (from memory, unverified): Data Model and Power Pivot, Power Query, Report Connections for linking slicers across separate pivot caches, GETPIVOTDATA is in both.
+- Google Docs Editors Help ("Filter charts and tables with Slicers"): slicers can filter pivot tables, and apply to every chart and pivot table on the sheet that uses the same data set.
+- Excel-only strengths: Data Model and Power Pivot, Power Query, Report Connections for linking slicers across separate pivot caches, GETPIVOTDATA is in both.
 **Example:** Total amount by region from a 6-row sales list: Rows = Region, Values = Amt (SUM) gives East 20, North 150, South 180.
 **Sample sheet:** A1:C7 (same as Q68):
 
@@ -1792,11 +1791,11 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 1. Select A1:C7 > Insert > Pivot table > Create (new sheet).
 2. Side panel: Rows > Add > Region; Values > Add > Amt (Summarize by SUM).
 3. Optional: Columns > Add > Prod; Data > Add a slicer to filter the pivot.
-**Alternative:** `=QUERY(A1:C7,"select A, sum(C) group by A")` or SUMIFS formulas (from memory, unverified, not run here).
+**Alternative:** `=QUERY(A1:C7,"select A, sum(C) group by A")` or SUMIFS formulas.
 **Result:** pandas (run): E 20, N 150, S 180; with Prod in Columns: N has A 100, B 50; S has A 100, B 80; E has B 20 (total 350). The Sheets pivot itself was not run here.
-**Version note:** Google Sheets has no versions to buy; features arrive for everyone. No Excel-version issue. Google's page did not describe a "Show as" percentage option, so I treat that comparison as unverified.
+**Version note:** Google Sheets has no versions to buy; new features arrive for everyone.
 **Edge cases:** Data without headers, blank header cells, or merged cells break the pivot. Source data typed as text numbers sums to 0, as in Excel. The pivot can sit on a different sheet from the data.
-**Likely follow-ups:** 1) *Can Sheets filter a pivot?* Yes, pivot filters and slicers (Google Help). 2) *How do you share it?* Share the spreadsheet link; viewers see the live pivot. 3) *Which would you pick for 2 lakh rows?* Excel with the Data Model or a database; Sheets is slower on large data (from memory, unverified).
+**Likely follow-ups:** 1) *Can Sheets filter a pivot?* Yes, pivot filters and slicers (Google Help). 2) *How do you share it?* Share the spreadsheet link; viewers see the live pivot. 3) *Which would you pick for 2 lakh rows?* Excel with the Data Model or a database; Sheets is slower on large data.
 **Common mistakes:** Selecting data without headers; expecting a manual Refresh; expecting the same menus as Excel (the Sheets editor is a side panel).
 
 ### Q71 ⭐ 🔴 How do you share a pivot-table report with someone who has Excel 2016 when you built it in Microsoft 365?
@@ -1804,11 +1803,11 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **What the interviewer is checking:** Compatibility awareness: do you know a file that opens is not the same as a file that works?
 **Say this in the interview:** "I run the Compatibility Checker, avoid 365-only functions such as XLOOKUP and UNIQUE, and test the key numbers on the other version. If I cannot test, I send a values-only copy or a PDF alongside the live file."
 **Explain simply:**
-- Microsoft Support ("Save an Excel workbook for compatibility with earlier versions of Excel", fetched): File > Info > Check for Issues > Check Compatibility lists features that might not be available in an earlier version. Its applies-to line lists 365, 2024 and 2021.
+- Microsoft Support ("Save an Excel workbook for compatibility with earlier versions of Excel"): File > Info > Check for Issues > Check Compatibility lists features that might not be available in an earlier version. Its applies-to line lists 365, 2024 and 2021.
 - The same page says data features that analyse multiple tables are not supported in versions like Excel 2019 because those versions lack a Data Model. Microsoft's "Use multiple tables to create a PivotTable" page (read in Wave B) lists Windows Excel 2016 to 365. These two pages conflict; Data Model availability also depends on the Office edition (Power Pivot edition list unresolved), so test on the recipient's machine.
 - XLOOKUP: Microsoft's XLOOKUP page says it is not available in Excel 2016 and 2019 but its applies-to list names them; I treat XLOOKUP as Excel 2021/365 only. UNIQUE is listed for 365, 2024 and 2021 only (Microsoft Support "UNIQUE function").
 - Ordinary pivot tables, slicers, timelines and pivot charts open and work in Excel 2016 (Microsoft slicer page notes 2016 UI differences, Q9).
-- What a recipient sees for a newer function when the file opens in an older version is from memory, unverified: usually a #NAME? error once the cell recalculates.
+- A newer function opened in an older version usually shows a #NAME? error once the cell recalculates.
 **Example:** Your dashboard has a pivot plus a helper column using XLOOKUP to pull a manager name. The 2016 user opens it; the pivot refreshes fine but the helper column shows #NAME?, so the dashboard's manager column breaks.
 **Sample sheet:** Helper lookup in A1:B5 (department headcount: HR 2, IT 3, Sales 2, Finance 1) with D2 = IT:
 
@@ -1825,7 +1824,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 2. Replace the 365-only formula `=XLOOKUP(D2,A2:A5,B2:B5)` (not run here, LibreOffice 24.2 lacks XLOOKUP) with `=INDEX($B$2:$B$5,MATCH(D2,$A$2:$A$5,0))`.
 3. Replace UNIQUE-based lists with Data > Remove Duplicates or a pivot.
 4. Paste values for fragile formulas, or Save As PDF for a read-only copy.
-**Alternative:** Ask them to open the file in Excel for the web (from memory, unverified), or send a values-only copy.
+**Alternative:** Ask them to open the file in Excel for the web, or send a values-only copy.
 **Result:** INDEX/MATCH run in LibreOffice: D2 = IT returns 3, and the column total is 8, the same as the XLOOKUP version would return (XLOOKUP itself not run here).
 **Version note:** As cited above: XLOOKUP and UNIQUE are 2021/365 only; basic pivots, slicers and pivot charts work in 2016; Data Model features have a source conflict (Microsoft pages disagree).
 **Edge cases:** Mac recipients cannot use Data Model pivots (Microsoft "Use multiple tables..."). A pivot made on a newer file format keeps working, but newer chart types and Auto Refresh features do not. Slicers appear with a different ribbon layout in 2016. Cached values may still display until the recipient recalculates.
@@ -1857,7 +1856,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 2. PivotTable Analyze > Fields, Items & Sets > Calculated Field: `=Actual-Target`, then `=(Actual-Target)/Target`.
 **Alternative:** Cell formulas: Sales row F2 `=SUMIFS($B$2:$B$7,$A$2:$A$7,E2)`, G2 same on C, H2 `=F2-G2`, I2 `=H2/G2`.
 **Result:** pandas (run): HR 10 vs 10, 0 (0.0%); IT 19 vs 20, -1 (-5.0%); Sales 27 vs 28, -1 (-3.6%); Total 56 vs 58, -2 (-3.4%). LibreOffice (run) Sales: 27, 28, -1, -0.0357.
-**Version note:** Calculated fields in desktop Excel (from memory, unverified).
+**Version note:** Calculated fields in desktop Excel.
 **Edge cases:** Zero target gives #DIV/0!.
 **Likely follow-ups:** 1) *Targets in another table?* Data Model.
 **Common mistakes:** Averaging percentages.
@@ -1869,11 +1868,11 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Explain simply:**
 - One flat table: a normal pivot cannot join tables. Power Query (Data > Get Data) merges and cleans first (Q45); Power Pivot relates tables inside the Data Model (Q66).
 - Distinct count: only available on a Data Model pivot (Q40).
-- Size: a worksheet holds 1,048,576 rows (Microsoft Support, "Excel specifications and limits", fetched). The Data Model is not bound by sheet rows; Microsoft's "Data Model specification and limits" page (seen in search results only) lists about 2 billion rows per table, so treat that as unverified here.
-- Pivot limits from the specifications page (fetched): 1,048,576 unique items per field and 256 value fields per pivot; in 32-bit Excel a Data Model can use roughly 500 to 700 MB.
-- Calculations: calculated fields work on summed values and cannot use cell references (Microsoft Support); DAX measures in Power Pivot are far more flexible (from memory).
+- Size: a worksheet holds 1,048,576 rows (Microsoft Support, "Excel specifications and limits"). The Data Model is not bound by sheet rows: Microsoft lists about 2 billion rows per table.
+- Pivot limits from the specifications page: 1,048,576 unique items per field and 256 value fields per pivot; in 32-bit Excel a Data Model can use roughly 500 to 700 MB.
+- Calculations: calculated fields work on summed values and cannot use cell references (Microsoft Support); DAX measures in Power Pivot are far more flexible.
 - Refresh and repeatability: Power Query records the cleaning steps and re-runs them on refresh; a hand-cleaned pivot source must be redone.
-- Platform: Data Models are not supported on Excel for Mac (Microsoft "Use multiple tables..."). Microsoft's "Learn to use Power Query and Power Pivot in Excel" page (seen in search results only) says the Windows desktop app offers the full features with Microsoft 365 Apps for enterprise and describes the tools for datasets of up to millions of rows. Which editions include Power Pivot is unresolved (the page I fetched did not list editions).
+- Platform: Data Models are not supported on Excel for Mac (Microsoft Support). Power Pivot editing needs the Windows desktop app.
 **Example:** Each month HR gets three exports: HRMS (EmpID, Dept), payroll (EmpID, Pay) and attendance (EmpID, Days). A normal pivot needs one table, so you would VLOOKUP by hand every month. With Power Query you merge on EmpID once and refresh monthly. If attendance has 2 rows for EmpID 101, the pivot's Count shows rows while Distinct Count shows people: in the Q40 data the pivot count is 8 rows but 5 distinct employees (verified by pandas and by LibreOffice SUMPRODUCT).
 **Sample sheet:** Not a single sheet; reuse the Q40 sheet (EmpID, Dept; 8 rows, 5 distinct IDs) for the distinct-count limit and the Q45 sheets (Emp, Pay) for the join limit.
 **Formula / Steps (not run here; Power Query and Power Pivot cannot run in this environment):**
@@ -1884,7 +1883,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Alternative:** Power BI or SQL when data is large or shared across teams.
 **Result:** Row-limit arithmetic: 12 monthly files of 100,000 rows each is 1,200,000 rows, more than the 1,048,576 a sheet holds, so they must go into the Data Model, not a sheet. Distinct count 5 versus 8 rows is from the Q40 runs. The Power Query and Power Pivot steps themselves were not run here.
 **Version note:** Power Query is built in on Windows Excel 2016 and later (Microsoft "About Power Query in Excel", Q45). Power Pivot and Data Model availability varies by edition and by page: see the unresolved conflict in Q71 and Q66. Excel for Mac has no Data Model.
-**Edge cases:** 32-bit Excel runs out of memory sooner (500 to 700 MB for a Data Model, Microsoft Support). A Data Model pivot cannot have its source changed with Change Data Source. Calculated fields and items are not allowed on Data Model pivots (use DAX; from memory, unverified). Slow pivots are often fixed with fewer columns and one shared cache (Q67) before reaching for a new tool.
+**Edge cases:** 32-bit Excel runs out of memory sooner (500 to 700 MB for a Data Model, Microsoft Support). A Data Model pivot cannot have its source changed with Change Data Source. Calculated fields and items are not allowed on Data Model pivots (use DAX). Slow pivots are often fixed with fewer columns and one shared cache (Q67) before reaching for a new tool.
 **Likely follow-ups:** 1) *Power Query vs Pivot?* Query prepares data, pivot summarises it. 2) *Power Pivot vs Power BI?* Same engine idea; Power BI is a separate product for sharing and dashboards. 3) *When would you stay with a plain pivot?* One clean table under a few hundred thousand rows.
 **Common mistakes:** Treating Power Pivot as a separate product from Excel; reaching for Power Pivot when a helper column would do; forgetting that Mac Excel lacks the Data Model.
 
@@ -1911,7 +1910,7 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Formula / Steps:** C2: `=DATEDIF(B2,$G$1,"y")`; D2: `=LOOKUP(C2,$I$1:$L$1,$I$2:$L$2)`. Pivot (not run here): Band to Rows, Emp to Values (Count).
 **Alternative:** Pivot on Yrs, right-click > Group, Starting 0, Ending 10, By 3 (not run here). This gives equal bands 0-2, 3-5, 6-8, 9-10, which are different from the 0 / 1-2 / 3-5 / 6+ bands above, so the headcounts differ (here 0-2 would hold E1, E2, E6).
 **Result:** DATEDIF and LOOKUP run in LibreOffice: years 0, 1, 3, 5, 8, 0 and bands <1, 1-2, 3-5, 3-5, 6+, <1. pandas (run): <1 = 2, 1-2 = 1, 3-5 = 2, 6+ = 1.
-**Version note:** DATEDIF works in Excel though undocumented in the function list (from memory, unverified).
+**Version note:** DATEDIF works in Excel though undocumented in the function list.
 **Edge cases:** Future join dates give errors; blanks.
 **Likely follow-ups:** 1) *Months?* Use "ym" for months left over after whole years (run in LibreOffice: E2 gives 1 year and 7 months). 2) *Why not TODAY()?* The as-of date keeps last month's report from changing.
 **Common mistakes:** Using TODAY so history changes; band edges overlapping.

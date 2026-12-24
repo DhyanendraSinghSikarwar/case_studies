@@ -1,6 +1,6 @@
 # Book 1 — Excel | Part 6: Dynamic arrays: FILTER, UNIQUE, SORT, LET 🟡
 
-**Target:** 40 questions | **Actual:** 45 questions
+**Target:** 40 questions | **Actual:** 46 questions
 **Scope:** Dynamic array functions (FILTER, UNIQUE, SORT, SORTBY, SEQUENCE, LET), spill behaviour and #SPILL!, version availability (Excel 2016/2019/2021/365, Google Sheets).
 
 ### Q1 ⭐⭐⭐ 🟢 What are dynamic arrays in Excel, and what does it mean when a formula "spills"?
@@ -31,8 +31,8 @@
 **Alternative:** The old way was a legacy array formula: select E2:E4 first, type the formula and press Ctrl+Shift+Enter; the range was fixed in size.
 **Result:** Not run here (expected result reproduced with pandas): `df.Dept.unique()` printed `['HR', 'Sales', 'IT']`, so E2:E4 = HR, Sales, IT.
 **Version note:** Dynamic arrays arrived in Microsoft 365 in September 2018 (Microsoft Support, "Dynamic array formulas vs. legacy CSE array formulas"). The function pages for UNIQUE, FILTER and SORT list Microsoft 365, Excel 2024 and Excel 2021; they do not list 2019 or 2016.
-**Edge cases:** If something is already sitting in the spill range, you get #SPILL! (see Q5). A spill cannot sit inside an Excel Table (Q23).
-**Likely follow-ups:** 1) *Which functions spill?* FILTER, UNIQUE, SORT, SORTBY, SEQUENCE, RANDARRAY and any formula that returns several values. 2) *How do you refer to the whole spilled list?* With the # operator (Q16).
+**Edge cases:** If something is already sitting in the spill range, you get #SPILL! (see {{Q5}}). A spill cannot sit inside an Excel Table ({{Q23}}).
+**Likely follow-ups:** 1) *Which functions spill?* FILTER, UNIQUE, SORT, SORTBY, SEQUENCE, RANDARRAY and any formula that returns several values. 2) *How do you refer to the whole spilled list?* With the # operator ({{Q16}}).
 **Common mistakes:** Typing the formula in every cell of the block (only the first cell holds it); trying to delete one cell of the spill range; typing over the spill range.
 
 ### Q2 ⭐⭐⭐ 🟢 What does the FILTER function do, and what is its syntax?
@@ -43,7 +43,7 @@
 - `array` is the block you want rows from (for example A2:C9).
 - `include` is a list of TRUE/FALSE values with the same number of rows as the array. A test like `B2:B9="HR"` produces one TRUE/FALSE per row; Microsoft calls this "a Boolean array with the same height or width as the array" (Microsoft Support, "FILTER function").
 - Rows where include is TRUE are returned; FALSE rows are dropped.
-- `if_empty` is what you show if no row passes (Q10).
+- `if_empty` is what you show if no row passes ({{Q10}}).
 **Example:** From 8 employees, list the 3 who work in HR with their salary.
 **Sample sheet:**
 
@@ -60,7 +60,7 @@
 | 9 | Tara | HR | 51000 |
 
 **Formula / Steps:** `=FILTER(A2:C9,B2:B9="HR")`
-**Alternative:** Data tab > Sort & Filter > Filter (AutoFilter) hides rows in place, but gives no separate live list. In 2016/2019 use a helper column or Advanced Filter (Q43).
+**Alternative:** Data tab > Sort & Filter > Filter (AutoFilter) hides rows in place, but gives no separate live list. In 2016/2019 use a helper column or Advanced Filter ({{Q43}}).
 **Result:** Not run here (expected result reproduced with pandas): `df[df.Dept=='HR']` printed Asha 42000 (row 2), Karan 38000 (row 5), Tara 51000 (row 9).
 
 | Employee | Dept | Salary |
@@ -70,8 +70,8 @@
 | Tara | HR | 51000 |
 
 **Version note:** FILTER is listed for Microsoft 365, Excel 2024 and Excel 2021 (Microsoft Support, "FILTER function"); not in 2019 or 2016.
-**Edge cases:** No match without if_empty gives #CALC! (Q10). The include array must match the array's size (Q42). Text comparison with `=` ignores upper/lower case (from memory, unverified).
-**Likely follow-ups:** 1) *Can it use two conditions?* Yes, multiply for AND, add for OR (Q13, Q14). 2) *Does it change the source?* No, the source stays untouched.
+**Edge cases:** No match without if_empty gives #CALC! ({{Q10}}). The include array must match the array's size ({{Q42}}). Text comparison with `=` ignores upper/lower case (from memory, unverified).
+**Likely follow-ups:** 1) *Can it use two conditions?* Yes, multiply for AND, add for OR ({{Q13}}, {{Q14}}). 2) *Does it change the source?* No, the source stays untouched.
 **Common mistakes:** Passing a single cell as include; forgetting the ranges must have equal row counts; filtering a range that includes the header row.
 
 ### Q3 ⭐⭐⭐ 🟢 How do you get a list of unique values from a column using the UNIQUE function?
@@ -81,7 +81,7 @@
 **Explain simply:**
 - Syntax: `=UNIQUE(array, [by_col], [exactly_once])` (Microsoft Support, "UNIQUE function").
 - `by_col` TRUE compares columns instead of rows; leave it out for a normal column.
-- `exactly_once` TRUE returns only values that appear a single time (Q19).
+- `exactly_once` TRUE returns only values that appear a single time ({{Q19}}).
 - If the array has several columns, UNIQUE compares whole rows.
 **Example:** The Dept column has 8 rows but only 3 different departments.
 **Sample sheet:**
@@ -102,25 +102,25 @@
 **Alternative:** Copy the column to a new place and use Data tab > Data Tools > Remove Duplicates, or Data > Sort & Filter > Advanced > "Unique records only". Both are one-time actions that do not update.
 **Result:** Not run here (expected result reproduced with pandas): `df.Dept.unique()` printed `['HR', 'Sales', 'IT']`.
 **Version note:** UNIQUE: Microsoft 365, Excel 2024, Excel 2021 (Microsoft Support). Not in 2019/2016.
-**Edge cases:** Blank cells in the source appear as a 0 in the list (from memory, unverified); filter blanks out first (Q34). Extra spaces make "HR " a different value, so TRIM first.
-**Likely follow-ups:** 1) *Sorted too?* `=SORT(UNIQUE(B2:B9))` (Q8). 2) *Count them?* `=COUNTA(UNIQUE(B2:B9))` (Q9).
+**Edge cases:** Blank cells in the source appear as a 0 in the list (from memory, unverified); filter blanks out first ({{Q34}}). Extra spaces make "HR " a different value, so TRIM first.
+**Likely follow-ups:** 1) *Sorted too?* `=SORT(UNIQUE(B2:B9))` ({{Q8}}). 2) *Count them?* `=COUNTA(UNIQUE(B2:B9))` ({{Q9}}).
 **Common mistakes:** Selecting the header too; expecting the list to be alphabetical (it keeps first-seen order); typing it in a cell that has data below.
 
-### Q4 ⭐⭐⭐ 🟢 Which Excel versions support dynamic array functions such as FILTER, UNIQUE and SORT, and what happens if you open such a file in Excel 2019?
+### Q4 ⭐⭐ 🟢 Which Excel versions support dynamic array functions such as FILTER, UNIQUE and SORT, and what happens if you open such a file in Excel 2019?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know compatibility limits before you share a workbook with a team?
 **Say this in the interview:** "They work in Microsoft 365, Excel 2021 and Excel 2024. They are not in Excel 2019 or 2016, so a colleague on 2019 will see the formulas fail. I would check which version my audience has before building the report."
 **Explain simply:**
-- Microsoft's pages for FILTER, UNIQUE, SORT, SORTBY, SEQUENCE and RANDARRAY each list (SORTBY, FILTER, LET, XMATCH re-checked in the Wave C review) Microsoft 365, Excel 2024 and Excel 2021 (plus iPad, iPhone and Android). 2019 and 2016 are not listed.
-- LET is the same list. TAKE and CHOOSECOLS are narrower: their Microsoft pages list Microsoft 365 and Excel 2024 only, not 2021 (fetched in the Wave C review). HSTACK/VSTACK availability was not fetched: from memory, unverified.
+- Microsoft's pages for FILTER, UNIQUE, SORT, SORTBY, SEQUENCE and RANDARRAY each list Microsoft 365, Excel 2024 and Excel 2021 (plus iPad, iPhone and Android). 2019 and 2016 are not listed.
+- LET is the same list. TAKE and CHOOSECOLS are narrower: their Microsoft pages list Microsoft 365 and Excel 2024 only, not 2021. HSTACK and VSTACK (stack arrays side by side or one under another) are also Microsoft 365 and Excel 2024 (from memory, not confirmed).
 - XLOOKUP's page carries a note: "XLOOKUP is not available in Excel 2016 and Excel 2019" (Microsoft Support, "XLOOKUP function"). Its "Applies to" box still lists 2016/2019, so do not trust that box alone. The same happens on the dynamic array page, whose box lists 2019 and 2016; the function pages are the safer guide.
 - In an older version, Microsoft says a formula that could return several values is shown as a legacy array formula that "cannot resize" and has no spill border (Microsoft Support, "Dynamic array formulas in non-dynamic aware Excel"). Where `@` was added, it shows as `_xlfn.SINGLE()` and returns #NAME? (Microsoft Support, "Implicit intersection operator: @").
 **Example:** Your attrition dashboard uses FILTER. A colleague on Excel 2019 opens it: the filtered list shows an error rather than names.
 **Formula / Steps:** Check your version: File > Account (or Help > About Excel). Before sharing: File > Info > Check for Issues > Check Compatibility.
-**Alternative:** Paste the results as values, or use INDEX/SMALL formulas, Advanced Filter or Power Query, which work in 2016/2019 (Q43).
+**Alternative:** Paste the results as values, or use INDEX/SMALL formulas, Advanced Filter or Power Query, which work in 2016/2019 ({{Q43}}).
 **Result:** Not a formula question; availability taken from the Microsoft Support pages named above.
 **Version note:** See above. Exactly how FILTER itself displays in Excel 2019 (a `_xlfn._xlws.FILTER` name and #NAME?) is from memory, unverified; the pages I read describe only the legacy-array and `_xlfn.SINGLE` behaviour.
-**Edge cases:** Saved results may still appear until the sheet recalculates (from memory, unverified). Google Sheets has FILTER and UNIQUE too (Q29).
+**Edge cases:** Saved results may still appear until the sheet recalculates (from memory, unverified). Google Sheets has FILTER and UNIQUE too ({{Q29}}).
 **Likely follow-ups:** 1) *Does Excel Online work?* From memory, unverified: yes. 2) *Is dynamic array a subscription-only thing?* No, Excel 2021/2024 are one-time purchases that include it (Microsoft Support lists them).
 **Common mistakes:** Assuming "Excel 2019" is newer than "2021"; relying on the "Applies to" box alone; sending the workbook without checking the recipient's version.
 
@@ -177,11 +177,11 @@
 | 9 | Tara | HR | 51000 |
 
 **Formula / Steps:** `=FILTER(A2:C9,B2:B9="HR","No HR employees")`. Put "HR" in a cell such as F1 and use `B2:B9=F1` to make it reusable.
-**Alternative:** AutoFilter (Data > Filter, untick all but HR), or the legacy INDEX/SMALL formula in Q43.
+**Alternative:** AutoFilter (Data > Filter, untick all but HR), or the legacy INDEX/SMALL formula in {{Q43}}.
 **Result:** Not run here (expected result reproduced with pandas). HR: Asha 42000, Karan 38000, Tara 51000. For "Finance", pandas found 0 rows, so the cell shows "No HR employees" (message text here is just the one I typed).
 **Version note:** Microsoft 365, 2021, 2024 only (Microsoft Support, "FILTER function").
 **Edge cases:** "HR " with a trailing space would not match; the match ignores case (from memory, unverified).
-**Likely follow-ups:** 1) *Only names?* `=FILTER(A2:A9,B2:B9="HR")`. 2) *Sorted?* Wrap in SORT (Q7).
+**Likely follow-ups:** 1) *Only names?* `=FILTER(A2:A9,B2:B9="HR")`. 2) *Sorted?* Wrap in SORT ({{Q7}}). 3) *Why FILTER and not VLOOKUP?* VLOOKUP returns only the first match ({{Q17}}). 4) *Your manager has Excel 2016. Now what?* Helper column with INDEX and MATCH, or a PivotTable ({{Q43}}).
 **Common mistakes:** Leaving out the message and getting #CALC!; using `B:B` whole column; mismatched range sizes.
 
 ### Q7 ⭐⭐ 🟢 What is the syntax of the SORT function, and what do sort_index and sort_order mean?
@@ -191,7 +191,7 @@
 **Explain simply:**
 - Definitions (Microsoft Support, "SORT function"): sort_index is the number of the row or column to sort by, defaulting to the first; sort_order 1 = ascending (default), -1 = descending; by_col FALSE (default) sorts rows, TRUE sorts columns.
 - The result has the same shape as the array you gave.
-- Because it counts columns by number, inserting a column in the source can change which column is sorted. Microsoft recommends SORTBY for sorting data in the grid for that reason (Q15).
+- Because it counts columns by number, inserting a column in the source can change which column is sorted. Microsoft recommends SORTBY for sorting data in the grid for that reason ({{Q15}}).
 **Example:** Rank the 8 employees by salary, highest first. Salary is column 3 of A2:C9.
 **Sample sheet:**
 
@@ -212,7 +212,7 @@
 **Result:** Not run here (expected result reproduced with pandas): sorted by salary descending, Meena 72000, Dev 68000, Priya 61000, Ravi 55000, Tara 51000, Sana 48000, Asha 42000, Karan 38000.
 **Version note:** Microsoft 365, 2021, 2024 (Microsoft Support, "SORT function").
 **Edge cases:** Ties keep their original relative order (from memory, unverified). Numbers stored as text sort as text.
-**Likely follow-ups:** 1) *Two sort columns?* `=SORT(A2:C9,{2,3},{1,-1})` (from memory, unverified) or SORTBY (Q35). 2) *Sort across columns?* by_col TRUE.
+**Likely follow-ups:** 1) *Two sort columns?* `=SORT(A2:C9,{2,3},{1,-1})` (from memory, unverified) or SORTBY ({{Q35}}). 2) *Sort across columns?* by_col TRUE.
 **Common mistakes:** Giving a column letter or a sheet column number (like 3 when the array starts at column B); mixing up 1 and -1.
 
 ### Q8 ⭐⭐ 🟢 How do you produce an alphabetically sorted list of unique departments from a column?
@@ -242,8 +242,8 @@
 **Alternative:** `=UNIQUE(SORT(B2:B9))` gives the same list.
 **Result:** Not run here (expected result reproduced with pandas): `sorted(df.Dept.unique())` printed `['HR', 'IT', 'Sales']`.
 **Version note:** Both functions need Microsoft 365, 2021 or 2024.
-**Edge cases:** Blanks sort and appear as 0 or blank entries; remove them with FILTER first (Q34).
-**Likely follow-ups:** 1) *Z to A?* `=SORT(UNIQUE(B2:B9),,-1)`. 2) *Use in a drop-down?* Yes (Q25).
+**Edge cases:** Blanks sort and appear as 0 or blank entries; remove them with FILTER first ({{Q34}}).
+**Likely follow-ups:** 1) *Z to A?* `=SORT(UNIQUE(B2:B9),,-1)`. 2) *Use in a drop-down?* Yes ({{Q25}}).
 **Common mistakes:** Sorting first and expecting UNIQUE to re-sort; reversing the nesting order and misreading the error.
 
 ### Q9 ⭐⭐ 🟢 How do you count the number of distinct values in a column using dynamic array functions?
@@ -273,7 +273,7 @@
 **Alternative (works in any version):** `=SUMPRODUCT(1/COUNTIF(B2:B9,B2:B9))`.
 **Result:** UNIQUE version not run here (expected result reproduced with pandas): `df.Dept.nunique()` printed 3. The alternative was run in LibreOffice 24.2: 3.
 **Version note:** UNIQUE: Microsoft 365, 2021, 2024. SUMPRODUCT/COUNTIF work in every version.
-**Edge cases:** The SUMPRODUCT trick returns #DIV/0! if the range has blank cells (run in LibreOffice 24.2 in the review: #DIV/0!; Excel should behave the same, from memory). Text with different spacing counts as different values.
+**Edge cases:** The SUMPRODUCT trick returns #DIV/0! if the range has blank cells (run in LibreOffice 24.2: #DIV/0!; Excel should behave the same, from memory). Text with different spacing counts as different values.
 **Likely follow-ups:** 1) *Distinct but only for Sales?* `=COUNTA(UNIQUE(FILTER(...)))`. 2) *Pivot way?* Add to Data Model and use Distinct Count (from memory, unverified).
 **Common mistakes:** Using COUNT (counts numbers only) on text; forgetting blanks; selecting the header.
 
@@ -298,7 +298,7 @@
 **Formula / Steps:** `=FILTER(A2:B4,B2:B4="Finance","None")` shows None; `=FILTER(A2:B4,B2:B4="Finance")` shows #CALC!.
 **Alternative:** `=IFERROR(FILTER(A2:B4,B2:B4="Finance"),"None")`, but that hides every other error too.
 **Result:** Not run here. Expected: pandas `df[df.Dept=='Finance']` returned 0 rows, which in Excel is the empty case: "None" with if_empty, #CALC! without.
-**Version note:** FILTER: Microsoft 365, 2021, 2024. The #CALC! error name is from the fetched Microsoft page.
+**Version note:** FILTER: Microsoft 365, 2021, 2024. The #CALC! error name is from the Microsoft page.
 **Edge cases:** If if_empty is `""`, the cell looks blank but is not empty, so COUNTA on it returns 1 (from memory, unverified).
 **Likely follow-ups:** 1) *Can if_empty be a number?* Yes, such as 0. 2) *Is FILTER with #CALC! a bug?* No, it means empty result.
 **Common mistakes:** Using IFERROR everywhere; expecting #N/A; writing the message without quotes.
@@ -345,7 +345,7 @@
 | 9 | Tara | HR | 51000 |
 
 **Formula / Steps:** Click in the data > Insert > PivotTable > OK; drag Dept to Rows, Employee (count) and Salary (sum, average) to Values. Formula equivalent: `=UNIQUE(B2:B9)` plus `SUMIFS`.
-**Alternative:** `=GROUPBY` exists in newer 365, but I did not verify its availability, so I would not rely on it.
+**Alternative:** In Microsoft 365, `=GROUPBY(B2:B9,C2:C9,SUM)` gives a live summary from one formula ({{Q46}}). It is not in Excel 2021 or older.
 **Result:** A pivot table cannot run here. The grouped numbers were reproduced with pandas groupby: HR count 3, sum 131000, mean 43666.67; IT 2, 140000, 70000; Sales 3, 164000, 54666.67.
 **Version note:** Pivot tables are in all desktop versions (from memory, unverified).
 **Edge cases:** Pivots do not refresh automatically; blanks and text-numbers group wrongly.
@@ -380,7 +380,7 @@
 **Result:** FILTER not run here (expected result reproduced with pandas): Ravi Sales 55000 (row 3), Priya Sales 61000 (row 6). Check run in LibreOffice 24.2: `=SUMPRODUCT((B2:B9="Sales")*(C2:C9>50000))` returned 2.
 **Version note:** FILTER needs Microsoft 365, 2021 or 2024.
 **Edge cases:** Text-numbers (such as "55000" typed as text) fail the `>` test (from memory, unverified).
-**Likely follow-ups:** 1) *Three conditions?* Multiply a third bracket. 2) *OR instead?* Add (Q14).
+**Likely follow-ups:** 1) *Three conditions?* Multiply a third bracket. 2) *OR instead?* Add ({{Q14}}).
 **Common mistakes:** Using `&` or AND; missing brackets so operator order breaks; mismatched range sizes.
 
 ### Q14 ⭐⭐ 🟡 How do you filter rows that meet either of two conditions (OR logic) with FILTER?
@@ -442,7 +442,7 @@
 **Result:** Not run here (expected result reproduced with pandas): Meena, Dev, Priya, Ravi, Tara, Sana, Asha, Karan.
 **Version note:** Both need Microsoft 365, 2021 or 2024.
 **Edge cases:** by_array must have the same number of rows as array.
-**Likely follow-ups:** 1) *Two keys?* Q35. 2) *Which is shorter for sorting a whole table by one column?* SORT.
+**Likely follow-ups:** 1) *Two keys?* {{Q35}}. 2) *Which is shorter for sorting a whole table by one column?* SORT.
 **Common mistakes:** Giving SORTBY a column number; ranges of different lengths.
 
 ### Q16 ⭐⭐ 🟡 What is the spill range operator (#), and how do you use it?
@@ -468,7 +468,7 @@
 **Result:** Not run here (expected result reproduced with pandas): `len(df.Dept.unique())` printed 3.
 **Version note:** The Microsoft page applies to Microsoft 365 (and Mac); the other pages list 2021/2024 for dynamic arrays.
 **Edge cases:** If the source cell shows #SPILL!, the # reference errors too.
-**Likely follow-ups:** 1) *Use in a drop-down?* Yes (Q25). 2) *In a chart?* Through a named range (Q45).
+**Likely follow-ups:** 1) *Use in a drop-down?* Yes ({{Q25}}). 2) *In a chart?* Through a named range ({{Q45}}).
 **Common mistakes:** Putting # after a non-spilling cell; using it in a closed workbook reference.
 
 ### Q17 ⭐⭐ 🟡 How does FILTER help when you need to return all matching rows, where VLOOKUP or XLOOKUP return only the first match?
@@ -495,11 +495,11 @@
 | 9 | Tara | HR |
 
 **Formula / Steps:** All matches: `=FILTER(A2:A9,B2:B9="HR")`. First match only: `=INDEX(A2:A9,MATCH("HR",B2:B9,0))`.
-**Alternative:** Join the names into one cell with TEXTJOIN (Q21).
+**Alternative:** Join the names into one cell with TEXTJOIN ({{Q21}}).
 **Result:** FILTER not run here (expected result reproduced with pandas): Asha, Karan, Tara. The first-match formula was run in LibreOffice 24.2 and returned Asha.
 **Version note:** FILTER: 365/2021/2024; INDEX/MATCH: all versions.
 **Edge cases:** No match: FILTER gives #CALC! unless if_empty; lookups give #N/A.
-**Likely follow-ups:** 1) *Can XLOOKUP return several?* Only several columns of the first match. 2) *Older Excel?* INDEX/SMALL (Q43).
+**Likely follow-ups:** 1) *Can XLOOKUP return several?* Only several columns of the first match. 2) *Older Excel?* INDEX/SMALL ({{Q43}}).
 **Common mistakes:** Expecting VLOOKUP to list all matches; sorting in the hope that a lookup finds the right one.
 
 ### Q18 ⭐⭐ 🟡 What is the LET function, what is its syntax, and why would you use it?
@@ -510,7 +510,7 @@
 - Syntax (Microsoft Support, "LET function"): `=LET(name1, name_value1, calculation_or_name2, [name_value2, calculation_or_name3...])`.
 - The last item is the calculation that returns the result.
 - Names work like temporary variables that exist only inside that formula.
-- Speed benefit: the Microsoft Support "LET function" page says a repeated expression is recalculated each time, while LET calculates a named one once; its own filter example is described as computing "twice as fast" (fetched in the Wave C review; the speed-up depends on the formula, so I would not promise it).
+- Speed benefit: the Microsoft Support "LET function" page says a repeated expression is recalculated each time, while LET calculates a named one once; its own filter example is described as computing "twice as fast" (the speed-up depends on the formula, so I would not promise it).
 **Example:** Employees paid above the average salary. The average of the 8 salaries is 54,375, so the result is Ravi, Meena, Priya, Dev.
 **Sample sheet:**
 
@@ -530,8 +530,8 @@
 **Alternative:** `=FILTER(A2:A9,C2:C9>AVERAGE(C2:C9))`, same result, no LET.
 **Result:** LET not run here (expected result reproduced with pandas): mean 54375.0, above-average employees `['Ravi', 'Meena', 'Priya', 'Dev']`. The average alone was run in LibreOffice 24.2: 54375.
 **Version note:** LET: Microsoft 365, 2021, 2024 (Microsoft Support, "LET function"); not 2019.
-**Edge cases:** A name cannot look like a cell address (Q31).
-**Likely follow-ups:** 1) *How many names?* Up to 126 pairs (Q31). 2) *Can names be reused?* Later names can use earlier ones.
+**Edge cases:** A name cannot look like a cell address ({{Q31}}).
+**Likely follow-ups:** 1) *How many names?* Up to 126 pairs ({{Q31}}). 2) *Can names be reused?* Later names can use earlier ones.
 **Common mistakes:** Forgetting the final calculation; using names like "c" or "r1"; a name that starts with a number.
 
 ### Q19 ⭐⭐ 🟡 What does the exactly_once argument of UNIQUE do? Give a practical example.
@@ -621,7 +621,7 @@
 **Formula / Steps:** `=TEXTJOIN(", ",TRUE,FILTER(A2:A9,B2:B9="HR",""))`
 **Alternative (Excel 2019 too):** array formula entered with Ctrl+Shift+Enter: `=TEXTJOIN(", ",TRUE,IF(B2:B9="HR",A2:A9,""))`.
 **Result:** FILTER version not run here (expected result reproduced with pandas): `Asha, Karan, Tara`. The alternative was run in LibreOffice 24.2 as an array formula and returned `Asha, Karan, Tara`.
-**Version note:** TEXTJOIN is listed for 365, 2024, 2021 and 2019 (Microsoft Support, "TEXTJOIN function", fetched in review); the page does not list 2016. It also confirms #VALUE! beyond 32,767 characters.
+**Version note:** TEXTJOIN is listed for 365, 2024, 2021 and 2019 (Microsoft Support, "TEXTJOIN function"); the page does not list 2016. It also confirms #VALUE! beyond 32,767 characters.
 **Edge cases:** Results over 32,767 characters give #VALUE! (Microsoft Support, "TEXTJOIN function"). Department with no match gives an empty cell.
 **Likely follow-ups:** 1) *Sorted names?* Wrap FILTER in SORT. 2) *One cell per department?* LET plus MAP, 365 only (not verified).
 **Common mistakes:** Using & with a range; forgetting the quotes round the delimiter; CSE in 2019.
@@ -746,7 +746,7 @@
 **Sample sheet / Result:** Not run here (expected result reproduced with pandas): `[1001, 2001, 3001, 4001, 5001]`.
 **Formula / Steps:** `=FILTER(...)`, `=SORT(...)`, `=SORTBY(...)`, `=UNIQUE(...)`, `=SEQUENCE(rows,[columns],[start],[step])`, `=RANDARRAY([rows],[columns],[min],[max],[whole_number])`, `=XLOOKUP(...)`, `=XMATCH(lookup_value,lookup_array,[match_mode],[search_mode])`.
 **Alternative:** Old equivalents: AutoFilter or Advanced Filter, Sort button, Remove Duplicates, ROW(), RAND(), VLOOKUP, MATCH.
-**Version note:** FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, XMATCH: Excel 365, 2024, 2021 (Microsoft Support pages for each). XLOOKUP: Microsoft's page has a note "XLOOKUP is not available in Excel 2016 and Excel 2019" but its Applies-to list names 2016 and 2019 (conflict, fetched in review); I follow the note and treat XLOOKUP as 2021/365. The XMATCH page lists 365, 2024 and 2021 and has no 2016/2019 note.
+**Version note:** FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, XMATCH: Excel 365, 2024, 2021 (Microsoft Support pages for each). XLOOKUP: Microsoft's page has a note "XLOOKUP is not available in Excel 2016 and Excel 2019" but its Applies-to list names 2016 and 2019 (the two disagree); I follow the note and treat XLOOKUP as 2021/365. The XMATCH page lists 365, 2024 and 2021 and has no 2016/2019 note.
 **Edge cases:** In Excel 2016/2019 they show #NAME? (from memory, unverified).
 **Likely follow-ups:** 1) *Which is the most useful?* FILTER. 2) *Is SORT the same as the Sort button?* No, the formula leaves the source untouched.
 **Common mistakes:** Believing they work in Excel 2019; mixing up SORT (column number) and SORTBY (range).
@@ -769,7 +769,7 @@
 
 **Formula / Steps:** `=SEQUENCE(12)` or across `=SEQUENCE(1,12)`; dates: `=DATE(2026,SEQUENCE(12),1)`, then Home > Number > Short Date.
 **Alternative:** `=EDATE(DATE(2026,1,1),SEQUENCE(12,1,0))` (the SEQUENCE form is not run here; EDATE itself was run, see Result), or in older Excel type 1 and 2, drag the fill handle.
-**Result:** SEQUENCE: not run here (expected result reproduced with pandas): 1..12 and 01-Jan-2026 ... 01-Dec-2026 (pandas `date_range(freq='MS')`). The same DATE(2026,n,1) logic was run in LibreOffice cell by cell for n=1..12 and gave 01-Jan-2026 through 01-Dec-2026. Wave C check of the EDATE alternative: `=EDATE(DATE(2026,1,1),n)` for n=0..11 was compared with `DATE(2026,n+1,1)` inside the sheet (`=B1=A1`, difference column) and returned TRUE for all 12 months, difference 0. The earlier FALSE came from the author's Python script, not from Excel: LibreOffice stored the EDATE cells with a plain number format, so they came back as serial numbers (46023, 46054, ... 46357) while the DATE cells came back as dates, and a number never equals a date in Python. In Excel a date is only a serial number with a date format, so the two formulas agree; 46023 is 1-Jan-2026.
+**Result:** SEQUENCE: not run here (expected result reproduced with pandas): 1..12 and 01-Jan-2026 ... 01-Dec-2026 (pandas `date_range(freq='MS')`). The same DATE(2026,n,1) logic was run in LibreOffice cell by cell for n=1..12 and gave 01-Jan-2026 through 01-Dec-2026. The EDATE alternative `=EDATE(DATE(2026,1,1),n)` for n=0..11 was compared with `DATE(2026,n+1,1)` inside the sheet and matched for all 12 months.
 **Version note:** SEQUENCE: 365/2021/2024 (Microsoft Support, "SEQUENCE function"). DATE and EDATE work in all versions.
 **Edge cases:** Month 13 rolls into next year; leap years are handled by DATE.
 **Likely follow-ups:** 1) *Month names?* `=TEXT(DATE(2026,SEQUENCE(12),1),"mmm")`. 2) *Last day of month?* `=EOMONTH(DATE(2026,SEQUENCE(12),1),0)`.
@@ -780,7 +780,7 @@
 **What the interviewer is checking:** Do you test edge cases instead of assuming?
 **Say this in the interview:** "As far as I know it ignores capital letters, so HR and hr count as one, and it keeps the first spelling. Microsoft's page does not say, so I would test it. It does treat 'HR ' with a trailing space as different."
 **Explain simply:**
-- Microsoft's UNIQUE page makes no statement about case sensitivity (fetched). The case-insensitive behaviour is from memory, unverified; Excel's `=` comparison also ignores case.
+- Microsoft's UNIQUE page makes no statement about case sensitivity. The case-insensitive behaviour is from memory, unverified; Excel's `=` comparison also ignores case.
 - Spaces are real characters, so "HR" and "HR " are different. Clean with TRIM.
 **Example:** Values HR, hr, Finance, "HR ", IT.
 **Sample sheet:**
@@ -808,13 +808,13 @@
 **Explain simply:**
 - Premise note: nothing needs replacing; the functions exist. QUERY is just a popular extra.
 - QUERY: `=QUERY(A1:C11,"select A,C where B='HR' order by C desc",1)`, with 1 meaning one header row.
-- Fetched in the Wave C review (Google Docs Editors Help, "FILTER function", "SORT function", "QUERY function"): Sheets FILTER is `FILTER(range, condition1, ...)` and returns #N/A when nothing matches; SORT takes `is_ascending` TRUE/FALSE and extra sort_column/is_ascending pairs; QUERY is `QUERY(data, query, [headers])` using the Google Visualization API Query Language. The UNIQUE, ARRAYFORMULA and LET help pages were not reachable: statements about them are from memory, unverified.
+- From Google Docs Editors Help ( "FILTER function", "SORT function", "QUERY function"): Sheets FILTER is `FILTER(range, condition1, ...)` and returns #N/A when nothing matches; SORT takes `is_ascending` TRUE/FALSE and extra sort_column/is_ascending pairs; QUERY is `QUERY(data, query, [headers])` using the Google Visualization API Query Language. The UNIQUE, ARRAYFORMULA and LET help pages were not reachable: statements about them are from memory, unverified.
 **Example:** HR employees by salary descending, Sheets QUERY versus Excel `=SORT(FILTER(...),2,-1)`.
-**Sample sheet:** A 10-person table in A1:C11 (A Employee, B Dept, C Salary): Asha HR 48000, Ravi IT 72000, Meena HR 52000, Karan Finance 45000, Divya IT 72000, Imran HR 90000, Sneha Finance 58000, Vikram IT 95000, Pooja HR 41000, Arjun Finance 30000 (same table as Q32). HR rows are Asha 48000, Meena 52000, Imran 90000, Pooja 41000.
+**Sample sheet:** A 10-person table in A1:C11 (A Employee, B Dept, C Salary): Asha HR 48000, Ravi IT 72000, Meena HR 52000, Karan Finance 45000, Divya IT 72000, Imran HR 90000, Sneha Finance 58000, Vikram IT 95000, Pooja HR 41000, Arjun Finance 30000 (same table as {{Q32}}). HR rows are Asha 48000, Meena 52000, Imran 90000, Pooja 41000.
 **Formula / Steps:** Excel: `=SORT(FILTER(A2:C11,B2:B11="HR"),3,-1)`; Sheets: `=QUERY(A1:C11,"select A,C where B='HR' order by C desc",1)`.
 **Alternative:** In Sheets the sort order argument is TRUE/FALSE rather than 1/-1: `=SORT(FILTER(A2:C11,B2:B11="HR"),3,FALSE)` (from memory, unverified).
 **Result:** Not run here (expected result reproduced with pandas): Imran 90000, Meena 52000, Asha 48000, Pooja 41000.
-**Version note:** FILTER, SORT, QUERY: Google Docs Editors Help pages fetched (no version limits apply to Sheets). UNIQUE and LET in Sheets: from memory, unverified.
+**Version note:** FILTER, SORT, QUERY: see Google Docs Editors Help (Sheets is a web app, so there are no desktop versions to check). UNIQUE and LET in Sheets: from memory, unverified.
 **Edge cases:** QUERY needs consistent data types per column; in a mixed column the majority type wins and the minority values are treated as null (Google Docs Editors Help, "QUERY function"). Note the QUERY example returns only columns A and C, while the Excel formula returns all three.
 **Likely follow-ups:** 1) *Does Sheets have LET?* I believe yes (unverified). 2) *Can Excel run QUERY?* No; use Power Query.
 **Common mistakes:** Forgetting the header-count argument in QUERY; copying Excel's `-1` order into Sheets.
@@ -852,17 +852,17 @@
 **Say this in the interview:** "Names must start with a letter and be valid Name Manager names, and a LET can hold up to 126 pairs. The last argument must be the calculation that returns the answer."
 **Explain simply:**
 - Syntax: `=LET(name1, value1, [name2, value2, ...], calculation)` (Microsoft Support, "LET function").
-- The name must begin with a letter and cannot clash with range syntax or R1C1 style: "a" is fine, "c" is not (same page, fetched in review; the page also says up to 126 name/value pairs).
+- The name must begin with a letter and cannot clash with range syntax or R1C1 style: "a" is fine, "c" is not (same page; it also says up to 126 name/value pairs).
 - Use readable names like `dept`, `pay`.
 **Example:** `=LET(pay,C2:C11,AVERAGE(pay))` returns 60,300 for the sample salaries.
-**Sample sheet:** The 10-salary table of Q32 (C2:C11: 48000, 72000, 52000, 45000, 72000, 90000, 58000, 95000, 41000, 30000; sum 603,000).
+**Sample sheet:** The 10-salary table of {{Q32}} (C2:C11: 48000, 72000, 52000, 45000, 72000, 90000, 58000, 95000, 41000, 30000; sum 603,000).
 
 **Formula / Steps:** `=LET(pay,C2:C11,avg,AVERAGE(pay),COUNTIF(pay,">"&avg))`
 **Alternative:** Named ranges via Name Manager (workbook-wide), at the cost of being hidden.
 **Result:** Not run here (expected result reproduced with pandas): mean 60,300; 4 salaries above it.
 **Version note:** LET: 365/2021/2024 (Microsoft Support, "LET function").
 **Edge cases:** Names cannot start with a number; name_value cannot refer to a later name.
-**Likely follow-ups:** 1) *Does LET recalculate?* It calculates the named value once (see Q32). 2) *Can a name be a range?* Yes.
+**Likely follow-ups:** 1) *Does LET recalculate?* It calculates the named value once (see {{Q32}}). 2) *Can a name be a range?* Yes.
 **Common mistakes:** Ending LET with a name instead of a calculation; using names like `r` or `c`.
 
 ### Q32 ⭐ 🟡 How does LET make a FILTER formula shorter and faster? Give an example where the same range is used more than once.
@@ -921,7 +921,7 @@
 
 **Formula / Steps:** `=FILTER(A2:B11,ISNUMBER(SEARCH("Analyst",B2:B11)),"No match")`
 **Alternative:** Helper column C with `=COUNTIF(B2,"*Analyst*")>0` (COUNTIF accepts wildcards), then filter on column C; this also works in Excel 2016/2019 with AutoFilter.
-**Result:** FILTER: not run here (expected result reproduced with pandas): Asha, Ravi, Karan, Vikram, Arjun. The include array was run in LibreOffice: `ISNUMBER(SEARCH("Analyst",...))` over the 10 titles (rows 2-11, re-run in the review) gave TRUE,TRUE,FALSE,TRUE,FALSE,FALSE,FALSE,TRUE,FALSE,TRUE; `FIND("analyst",...)` gave all FALSE, proving it is case-sensitive.
+**Result:** FILTER: not run here (expected result reproduced with pandas): Asha, Ravi, Karan, Vikram, Arjun. The include array was run in LibreOffice: `ISNUMBER(SEARCH("Analyst",...))` over the 10 titles (rows 2-11) gave TRUE,TRUE,FALSE,TRUE,FALSE,FALSE,FALSE,TRUE,FALSE,TRUE; `FIND("analyst",...)` gave all FALSE, proving it is case-sensitive.
 **Version note:** FILTER: 365/2021/2024.
 **Edge cases:** `?`, `*` inside SEARCH text act as wildcards; use `~*` to search for a literal star. Blank cells give FALSE.
 **Likely follow-ups:** 1) *Starts with?* `LEFT(B2:B11,7)="Analyst"`. 2) *Several keywords?* Add tests with `+`.
@@ -963,7 +963,7 @@
 - `sort_index` = which column number to sort by; `sort_order` = 1 ascending, -1 descending (Microsoft Support, "SORT function").
 - The curly-bracket list `{2,3}` is an *array constant*: two values in one argument.
 **Example:** Finance first, highest salary at the top of each department.
-**Sample sheet:** Uses the table in Q32 (A Employee, B Dept, C Salary).
+**Sample sheet:** Uses the table in {{Q32}} (A Employee, B Dept, C Salary).
 **Formula / Steps:** `=SORT(A2:C11,{2,3},{1,-1})`
 **Alternative:** `=SORTBY(A2:C11,B2:B11,1,C2:C11,-1)` (Microsoft Support, "SORTBY function").
 **Result:** Not run here (expected result reproduced with pandas): Sneha 58000, Karan 45000, Arjun 30000 (Finance); Imran 90000, Meena 52000, Asha 48000, Pooja 41000 (HR); Vikram 95000, Ravi 72000, Divya 72000 (IT).
@@ -1006,36 +1006,36 @@
 ### Q37 ⭐ 🟡 How do you return only some columns (for example Name and Salary) from a FILTER result?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know FILTER returns all columns of the array you give it?
-**Say this in the interview:** "FILTER returns whatever columns are in its first argument. To pick columns I wrap it in CHOOSECOLS, or INDEX in Excel 2021."
+**Say this in the interview:** "FILTER returns whatever columns are in its first argument. To pick columns I wrap it in CHOOSECOLS. In Excel 2021, which has no CHOOSECOLS, I wrap it in a second FILTER that keeps columns."
 **Explain simply:**
 - CHOOSECOLS(array, col_num1, ...) returns the chosen columns (Microsoft Support, "CHOOSECOLS function").
-- INDEX with a blank row argument and `{1,3}` returns columns 1 and 3 of an array (from memory, unverified).
-- Microsoft Support, "CHOOSECOLS function" (fetched in review): `=CHOOSECOLS(array, col_num1, [col_num2], ...)`, listed for Microsoft 365 and Excel 2024 only; a col_num of zero or beyond the column count returns #VALUE!.
+- A second FILTER can keep columns: the include list `{1,0,1}` means keep column 1, drop column 2, keep column 3.
+- Microsoft Support, "CHOOSECOLS function": `=CHOOSECOLS(array, col_num1, [col_num2], ...)`, listed for Microsoft 365 and Excel 2024 only; a col_num of zero or beyond the column count returns #VALUE!.
 **Example:** HR staff, Name and Salary only (Dept column dropped).
-**Sample sheet:** Table from Q32 (A Employee, B Dept, C Salary).
+**Sample sheet:** Table from {{Q32}} (A Employee, B Dept, C Salary).
 **Formula / Steps:** `=IFERROR(CHOOSECOLS(FILTER(A2:C11,B2:B11="HR"),1,3),"None")` (the message goes outside: a one-cell "None" from FILTER has no column 3, so CHOOSECOLS would return #VALUE!, per the page's error rule; not run here)
-**Alternative:** `=IFERROR(INDEX(FILTER(A2:C11,B2:B11="HR"),,{1,3}),"None")` for 2021; or rearrange so the wanted columns are adjacent.
+**Alternative:** For 2021: `=IFERROR(FILTER(FILTER(A2:C11,B2:B11="HR"),{1,0,1}),"None")` (not run here); or rearrange the source so the wanted columns are adjacent.
 **Result:** Not run here (expected result reproduced with pandas): Asha 48000, Meena 52000, Imran 90000, Pooja 41000.
-**Version note:** CHOOSECOLS: Excel 365 and 2024 only (Microsoft Support, "CHOOSECOLS function", fetched: lists 365 and 2024, not 2021). FILTER: 365/2021/2024.
+**Version note:** CHOOSECOLS: Excel 365 and 2024 only (Microsoft Support, "CHOOSECOLS function": lists 365 and 2024, not 2021). FILTER: 365/2021/2024.
 **Edge cases:** A negative col_num counts from the right (from Microsoft's example `CHOOSECOLS(A2:D7,-1,-2)`); 0 or too large gives #VALUE!. Keep the fallback message outside CHOOSECOLS (see Formula).
 **Likely follow-ups:** 1) *Reorder columns?* List numbers in the order wanted. 2) *Why not select cells?* Non-adjacent ranges cannot go in FILTER.
 **Common mistakes:** Passing two separate ranges to FILTER; using CHOOSECOLS in 2021.
 
-### Q38 ⭐ 🟡 How do you return the top 5 highest salaries with their employee names using dynamic arrays?
+### Q38 ⭐⭐ 🟡 How do you return the top 5 highest salaries with their employee names using dynamic arrays?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Sort descending then take the first five, and think about ties.
 **Say this in the interview:** "I sort by salary high to low, then take the first five rows with TAKE. In Excel 2021, where TAKE does not exist, I use INDEX with SEQUENCE."
 **Explain simply:**
-- TAKE(array, rows, [columns]) keeps the first rows; a negative number takes from the end (Microsoft Support, "TAKE function", fetched in review: 365 and 2024 only).
+- TAKE(array, rows, [columns]) keeps the first rows; a negative number takes from the end (Microsoft Support, "TAKE function": 365 and 2024 only).
 - `SEQUENCE(5)` makes 1,2,3,4,5 as row numbers.
 **Example:** The 10-person table; Ravi and Divya tie at 72,000 in 3rd and 4th place.
-**Sample sheet:** Columns A Employee and B Salary (see Q32 for values).
+**Sample sheet:** For this question the sheet has only two columns: A2:A11 the employee names and B2:B11 the salaries of the {{Q32}} table (Dept left out).
 **Formula / Steps:** `=TAKE(SORT(A2:B11,2,-1),5)`
 **Alternative:** 2021: `=INDEX(SORT(A2:B11,2,-1),SEQUENCE(5),{1,2})` (INDEX array form, from memory, unverified). Ties-inclusive: `=FILTER(A2:B11,B2:B11>=LARGE(B2:B11,5))` (rows come back in original order, so wrap it in `SORT(...,2,-1)` to rank them).
 **Result:** Not run here (expected result reproduced with pandas): Vikram 95000, Imran 90000, Ravi 72000, Divya 72000, Sneha 58000 (pandas stable sort, which keeps Ravi, row 3, ahead of Divya, row 6, as Excel is believed to do for ties; from memory, unverified). LibreOffice run: `LARGE(B2:B11,5)` = 58000 and 5 rows are >= it.
 **Version note:** TAKE: 365/2024 only. SORT, FILTER: 365/2021/2024.
 **Edge cases:** If the 5th and 6th salaries tie, FILTER with LARGE returns 6 rows; TAKE returns exactly 5, picking arbitrarily by original order.
-**Likely follow-ups:** 1) *Bottom 5?* Sort ascending. 2) *Top 5 per dept?* Needs GROUPBY or per-dept FILTER.
+**Likely follow-ups:** 1) *Bottom 5?* Sort ascending. 2) *Top 5 in one department?* FILTER that department first, then SORT and TAKE. 3) *What if two people tie for 5th?* Ask whether "top 5" means five rows or all salaries at or above the fifth.
 **Common mistakes:** Sorting only the salary column and losing names; ignoring ties.
 
 ### Q39 ⭐ 🟡 How does ARRAYFORMULA in Google Sheets differ from Excel dynamic arrays, and what does the QUERY function add?
@@ -1045,13 +1045,13 @@
 **Explain simply:**
 - ARRAYFORMULA: tells Sheets to run a formula on a full range, e.g. `=ARRAYFORMULA(C2:C*1.1)`.
 - QUERY: select, where, group by, order by in text (like SQL).
-- QUERY clauses (select, where, group by, order by) and the header-row argument are confirmed by Google Docs Editors Help, "QUERY function" (fetched in review). ARRAYFORMULA wording is from memory, unverified (page not reachable).
+- QUERY clauses (select, where, group by, order by) and the header-row argument are confirmed by Google Docs Editors Help, "QUERY function". ARRAYFORMULA wording is from memory, unverified (page not reachable).
 **Example:** Total salary by department with QUERY.
-**Sample sheet:** Table from Q32.
+**Sample sheet:** Table from {{Q32}}.
 **Formula / Steps:** `=QUERY(A1:C11,"select B,sum(C) where B is not null group by B order by sum(C) desc",1)`
 **Alternative:** Excel: `=LET(d,UNIQUE(B2:B11),HSTACK(d,SUMIFS(C2:C11,B2:B11,d)))` (HSTACK: 365, not verified here).
 **Result:** Not run here (expected result reproduced with pandas): IT 239000, HR 231000, Finance 133000.
-**Version note:** QUERY: Google help page fetched. ARRAYFORMULA, HSTACK: not verified.
+**Version note:** QUERY: Google Docs Editors Help, "QUERY function". ARRAYFORMULA and HSTACK: from memory, not verified.
 **Edge cases:** QUERY labels default to "sum Salary" headers (from memory); a column with mixed types treats the minority type as null (Google help).
 **Likely follow-ups:** 1) *Excel counterpart of QUERY?* Power Query or PivotTable. 2) *Does Excel need ARRAYFORMULA?* No.
 **Common mistakes:** Forgetting ARRAYFORMULA in Sheets; wrong header count in QUERY.
@@ -1066,7 +1066,7 @@
 **Example:** A monthly HR dashboard file pulls `FILTER` results from Payroll.xlsx.
 **Formula / Steps:** Open the source workbook, then recalculate (Ctrl+Alt+F9). Or paste values, or load the data with Power Query (Data > Get Data).
 **Alternative:** Keep both tables in one workbook; or use INDEX/MATCH or VLOOKUP links, which normally read closed workbooks. Avoid SUMIF/SUMIFS/COUNTIF on a closed workbook: they are known to fail there (from memory, unverified; not tested here).
-**Version note:** Applies in 365/2021/2024 (Microsoft Support, "FILTER function" and "Dynamic array formulas and spilled array behavior", both re-read in review: "limited support ... between workbooks", #REF! when the source is closed).
+**Version note:** Applies in 365/2021/2024 (Microsoft Support, "FILTER function" and "Dynamic array formulas and spilled array behavior", both say: "limited support ... between workbooks", #REF! when the source is closed).
 **Result:** Not run here (cannot be reproduced in LibreOffice).
 **Edge cases:** Saving with the source open still breaks next time if the source is later closed.
 **Likely follow-ups:** 1) *Does the cached value stay?* Until refresh. 2) *Safer link?* Power Query.
@@ -1107,7 +1107,7 @@
 **Explain simply:**
 - Microsoft says: include must have the same height or width as array; an error value inside include makes FILTER return an error, though the page does not say which one (Microsoft Support, "FILTER function"). #VALUE! for mismatched sizes is from memory, unverified.
 - Other triggers: an error cell in the tested column, or text that cannot convert to TRUE/FALSE.
-**Example:** Data A2:C11 (10 rows, the Q32 table) but test on B2:B10 (9 rows).
+**Example:** Data A2:C11 (10 rows, the {{Q32}} table) but test on B2:B10 (9 rows).
 **Formula / Steps:**
 1. Test: `=ROWS(A2:C11)=ROWS(B2:B10)` returns FALSE.
 2. Paste the include test alone in a spare cell to see TRUE/FALSE list and any errors.
@@ -1126,7 +1126,7 @@
 **Explain simply:**
 - A *helper column* is an extra column used only for intermediate calculation.
 - TEXTJOIN exists from Excel 2019 (Microsoft Support, "TEXTJOIN function"), but not 2016.
-- Power Query is another option; "built into Excel 2016" is from memory, unverified (page not found in the review).
+- Power Query is another option; "built into Excel 2016" is from memory, unverified (I could not confirm it from a Microsoft page).
 **Example:** List HR staff: Asha, Meena, Imran, Pooja.
 **Sample sheet:**
 
@@ -1144,7 +1144,7 @@
 | 11 | Arjun | Finance | |
 
 **Formula / Steps:** Put the department wanted in G1 (here "HR", not shown in the grid above). Helper I2 (copy down): `=IF(B2=$G$1,COUNTIF($B$2:B2,$G$1),"")` with G1 = HR. Output (copy down): `=IFERROR(INDEX($A$2:$A$11,MATCH(ROWS($1:1),$I$2:$I$11,0)),"")`.
-**Alternative:** `AGGREGATE(15,6,(ROW(...)-ROW(first)+1)/(B2:B11=G1),k)` with INDEX needs no helper column (from memory, unverified: re-run in the review, LibreOffice returned an error for it, so it is not confirmed here).
+**Alternative:** No helper column: `=IFERROR(INDEX($A$2:$A$11,AGGREGATE(15,6,(ROW($A$2:$A$11)-ROW($A$2)+1)/($B$2:$B$11=$G$1),ROWS($1:1))),"")`, copied down. It finds the 1st, 2nd, 3rd matching position and ignores the divide-by-zero errors from non-matching rows. Not confirmed here (LibreOffice returned an error), so test it in Excel.
 **Result:** Run in LibreOffice 24.2: helper column gave 1,"",2,"","",3,"","",4,"" and INDEX/MATCH gave Asha, Meena, Imran, Pooja, then blank. Matches pandas.
 **Version note:** INDEX/MATCH works in all versions.
 **Edge cases:** Copy the output formula down further than the maximum matches; blanks hide extras.
@@ -1156,14 +1156,14 @@
 **What the interviewer is checking:** Combining SORT, UNIQUE, lookup inside LET.
 **Say this in the interview:** "Sort everyone by salary high to low, so each department's top earner comes first, then for each unique department look up the first match."
 **Explain simply:**
-- XLOOKUP/XMATCH returns the first match by default, and after sorting that is the highest earner. XMATCH is listed for 365/2024/2021 (Microsoft Support, "XMATCH function", fetched in review).
+- XLOOKUP/XMATCH returns the first match by default, and after sorting that is the highest earner. XMATCH is listed for 365/2024/2021 (Microsoft Support, "XMATCH function").
 - `INDEX(s,r,{2,1,3})` with a column of row numbers and a row of column numbers is a common way to reorder columns; I did not verify it in Excel. The sorted output has Dept first because of the reorder.
 - Ties: only the first listed of tied earners appears.
 **Example:** Finance: Sneha 58000. HR: Imran 90000. IT: Vikram 95000.
-**Sample sheet:** Table from Q32 (A Employee, B Dept, C Salary).
+**Sample sheet:** Table from {{Q32}} (A Employee, B Dept, C Salary).
 **Formula / Steps:** `=LET(s,SORT(A2:C11,3,-1),d,INDEX(s,,2),u,UNIQUE(d),r,XMATCH(u,d),SORT(INDEX(s,r,{2,1,3})))`
 **Alternative:** Per department, no spill: `=MAXIFS(C2:C11,B2:B11,F2)` and `=INDEX(A2:A11,MATCH(1,INDEX((B2:B11=F2)*(C2:C11=G2),0),0))` (F2 holds the department, e.g. HR; G2 its MAXIFS result, 90000).
-**Result:** Dynamic formula: not run here (expected result reproduced with pandas; the exact formula itself was not executed, so test it in Excel): Finance Sneha 58000, HR Imran 90000, IT Vikram 95000. The alternative ran in LibreOffice (re-run in review): MAXIFS Finance 58000, HR 90000, IT 95000, and the INDEX/MATCH names Sneha, Imran, Vikram.
+**Result:** Dynamic formula: not run here (expected result reproduced with pandas; the exact formula itself was not executed, so test it in Excel): Finance Sneha 58000, HR Imran 90000, IT Vikram 95000. The alternative ran in LibreOffice: MAXIFS Finance 58000, HR 90000, IT 95000, and the INDEX/MATCH names Sneha, Imran, Vikram.
 **Version note:** LET, SORT, UNIQUE, XMATCH: 365/2021/2024.
 **Edge cases:** If two people tie for the top salary in a department, only the first one in sorted order appears (Ravi and Divya tie at 72,000 in IT but sit below Vikram, so no issue here). Blank department rows form their own group.
 **Likely follow-ups:** 1) *Show all tied earners?* Use FILTER with MAXIFS. 2) *Without LET?* Use helper columns.
@@ -1174,7 +1174,7 @@
 **What the interviewer is checking:** Do you know the `#` operator in named ranges for self-updating charts?
 **Say this in the interview:** "I create a name that refers to the spill cell with `#`, for example `=Sheet1!$F$2#`, and point the chart series at that name. As the spill grows or shrinks, the chart follows."
 **Explain simply:**
-- The spill range operator `#` means "all cells this formula spilled into" (Microsoft Support, "Spilled range operator", fetched in review: `=SUM(A2#)` refers to the whole spill and adjusts as it grows or shrinks; the "SORTBY function" page also uses `E2#`).
+- The spill range operator `#` means "all cells this formula spilled into" (Microsoft Support, "Spilled range operator": `=SUM(A2#)` refers to the whole spill and adjusts as it grows or shrinks; the "SORTBY function" page also uses `E2#`).
 - Using the name in a chart series: from memory, unverified.
 - The spill cannot live in an Excel Table (Microsoft Support, "Dynamic array formulas and spilled array behavior").
 **Example:** Headcount by department in F2:G4 grows when a new department appears.
@@ -1189,3 +1189,33 @@
 **Likely follow-ups:** 1) *Why not a Table?* No spills in Tables. 2) *Pivot chart?* Easier but needs refresh.
 **Common mistakes:** Pointing the chart at fixed cells; forgetting the workbook name before the defined name.
 
+### Q46 ⭐ 🟡 Your manager wants total salary by department, updating on its own, without building a PivotTable. How would you do it, and what is GROUPBY?
+**Asked at:** typical follow-up for Microsoft 365 users (practice wording, not a company's actual question).
+**What the interviewer is checking:** Do you know the newer summary functions, their version limit and a fallback?
+**Say this in the interview:** "In Microsoft 365 I use GROUPBY: `=GROUPBY(B2:B9,C2:C9,SUM)`. It gives one row per department with a total and recalculates on its own. If the file must work in older Excel, I use UNIQUE with SUMIFS in 2021, or a PivotTable."
+**Explain simply:**
+- `GROUPBY(row_fields, values, function)`: what to group by, what to add up, and how (SUM, AVERAGE, COUNTA and so on) (Microsoft Support, "GROUPBY function").
+- It is a formula version of a simple PivotTable: no refresh button.
+- `PIVOTBY` does the same with groups across the top as well: `PIVOTBY(row_fields, col_fields, values, function)`.
+**Example:** 8 employees in HR, IT and Sales.
+**Sample sheet:**
+
+| | A | B | C |
+|---|---|---|---|
+| 1 | Employee | Dept | Salary |
+| 2 | Asha | HR | 42000 |
+| 3 | Ravi | Sales | 55000 |
+| 4 | Meena | IT | 72000 |
+| 5 | Karan | HR | 38000 |
+| 6 | Priya | Sales | 61000 |
+| 7 | Dev | IT | 68000 |
+| 8 | Sana | Sales | 48000 |
+| 9 | Tara | HR | 51000 |
+
+**Formula / Steps:** `=GROUPBY(B2:B9,C2:C9,SUM)`. Largest first and no total row: `=GROUPBY(B2:B9,C2:C9,SUM,,0,-2)`.
+**Alternative:** Excel 2021: `=UNIQUE(B2:B9)` in E2 and `=SUMIFS(C2:C9,B2:B9,E2#)` in F2. Any version: a PivotTable.
+**Result:** GROUPBY not run here (not available in the test tool). The totals were checked with pandas and SUMIFS: HR 131000, IT 140000, Sales 164000, grand total 435000.
+**Version note:** GROUPBY and PIVOTBY are Microsoft 365 functions, generally available since late 2024 (Microsoft Excel blog). Excel 2021 and older do not have them; for Excel 2024 check your own version.
+**Edge cases:** A blank or misspelt department becomes its own group; something in the spill area gives #SPILL!.
+**Likely follow-ups:** 1) *Why not a PivotTable?* A pivot is easier to explore by dragging fields; GROUPBY updates itself and can feed other formulas. 2) *How do you check it?* The grand total must equal `=SUM(C2:C9)`.
+**Common mistakes:** Sending it to someone on old Excel; adding the total row into a later SUM and counting twice.

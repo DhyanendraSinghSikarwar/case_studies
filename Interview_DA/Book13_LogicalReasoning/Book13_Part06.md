@@ -80,7 +80,7 @@ D (daughter)
 - My mother's mother is my maternal grandmother. Her sons are my mother's brothers, so each is my maternal uncle.
 - "The only son": she has one son, so the uncle is a single definite man. Any follow-on clue ("his wife", "his daughter") has one answer: aunt (mami) or cousin.
 - "A son": she may have several sons, so a later clue could refer to different people. The relation name (uncle) is the same, but the question may become unanswerable.
-- Worked contrast with numbers: in Q1, "only son of my father's mother" collapses to my father. Without "only", it could be my father or any of my father's brothers, so the answer could be sister or cousin.
+- Worked contrast with numbers: in {{Q1}}, "only son of my father's mother" collapses to my father. Without "only", it could be my father or any of my father's brothers, so the answer could be sister or cousin.
 **Likely follow-ups:** 1) *Is "only son of my mother's mother" ever me?* No: I am a son of my mother, not of my mother's mother. 2) *Does "only daughter of my father's father" always mean my father's sister?* Yes, given full siblings: she is my father's only sister, my paternal aunt (bua).
 **Common mistakes / traps:** Treating "only" as decoration; also forgetting that the person pointed to by "only son of X's mother" is X's brother, not X.
 
@@ -218,7 +218,7 @@ start (0,0)
 - Substitution: a fixed dictionary (for example, each vowel replaced by a symbol). Signal: no arithmetic pattern; the mapping is read from examples.
 - Language word-matching: invented words stand for real words; find the common code word between sentences that share one real word, then eliminate.
 - Worked mini-example: CAT to ECV: differences +2, +2, +2, so constant shift. Test the same on DOG to FQI (+2, +2, +2); then apply to the new word.
-**Likely follow-ups:** 1) *What if two rules combine (reverse then shift)?* Test reversal first with the sum-to-27 check; the leftover constant difference is the shift (as in Q8). 2) *How do you decode instead of encode?* Undo the steps in reverse order.
+**Likely follow-ups:** 1) *What if two rules combine (reverse then shift)?* Test reversal first with the sum-to-27 check; the leftover constant difference is the shift (as in {{Q8}}). 2) *How do you decode instead of encode?* Undo the steps in reverse order.
 **Common mistakes / traps:** Assuming one pair proves the rule (use at least two letters); forgetting wrap-around; mixing the order of combined rules.
 
 ### Q12 ⭐⭐⭐ 🟡 Pointing to a woman, Ajay says, "She is the mother-in-law of my wife's brother's wife." How is the woman related to Ajay? Assume all siblings mentioned are full siblings.
@@ -283,7 +283,7 @@ Anita's father ---- his only brother (= man's father)
 4. "Only daughter-in-law" says there is exactly one such woman. So the daughter-in-law is the speaker.
 5. The boy is the son of the speaker: her son.
 **Fast method (30 seconds):** Spot "my mother-in-law's only daughter-in-law": the only daughter-in-law of my husband's mother is me.
-**Check:** Reverse: the speaker's mother-in-law has one daughter-in-law (the speaker), whose son is the boy: the speaker. Hand-checked.
+**Check:** Reverse: the boy's mother is the speaker, who is the only daughter-in-law of her mother-in-law, so the clue describes her own son. Hand-checked.
 **Explain simply:**
 - "Daughter-in-law" means a son's wife.
 - "Only" collapses the clue to one person, here the speaker.
@@ -306,7 +306,7 @@ Maternal grandmother
    |
   Man
 ```
-**Fast method (30 seconds):** Same pattern as Q1, but through the mother: "only son of my mother's mother" = "my mother's only brother". Then "his wife" = mami.
+**Fast method (30 seconds):** Same pattern as {{Q1}}, but through the mother: "only son of my mother's mother" = "my mother's only brother". Then "his wife" = mami.
 **Check:** Reverse: the man is the nephew (sister's son) of the lady's husband, so she is his aunt by marriage. Hand-checked.
 **Explain simply:**
 - An aunt by marriage is the wife of your uncle; she is not a blood relative.
@@ -368,7 +368,7 @@ Maternal grandmother
 **Common mistakes / traps:** Answering "paternal grandfather" (forgetting R is a woman, so the link is through the mother); reading P and R as unrelated.
 
 ### Q19 ⭐⭐⭐ 🟡 In a coded relation, A + B means A is the mother of B, A - B means A is the brother of B, A x B means A is the sister of B and A / B means A is the father of B. How is M related to T in M x N / O - T?
-**Asked at:** commonly asked (no company-specific report found); same coded-relation family as Q18 (prep-site lists, unverified).
+**Asked at:** commonly asked (no company-specific report found); same coded-relation family as {{Q18}} (prep-site lists, unverified).
 **What the interviewer is checking:** Reading siblings through a parent link and not over-claiming gender.
 **Say this in the interview:** "M is sister of N; N is father of O; O is brother of T. So O and T are N's children, and M is their father's sister: T's paternal aunt."
 **Answer:** **M is T's paternal aunt (father's sister).**
@@ -559,7 +559,7 @@ Maternal grandmother
 **Explain simply:**
 - A right turn cancels a left turn.
 - Only the net count mod 4 matters, because four quarter turns bring you back to the start.
-**Likely follow-ups:** 1) *What if the last turn were right instead of left?* Rights 5, lefts 2: net 3, west... check: 5 - 2 = 3, so west (hand-checked). 2) *What if there were 4 rights and 4 lefts?* Net 0, so still north.
+**Likely follow-ups:** 1) *What if the last turn were right instead of left?* Rights 5, lefts 2: net 3 quarter turns clockwise, so west (hand-checked). 2) *What if there were 4 rights and 4 lefts?* Net 0, so still north.
 **Common mistakes / traps:** Treating left and right as fixed compass sides; they are always relative to the drone's current heading, which the net-count trick respects.
 
 ### Q31 ⭐⭐⭐ 🟡 How do you solve a direction-and-distance question reliably: how do you set up coordinates, how do you handle left and right turns relative to the current heading, and what is the most common error?
@@ -607,7 +607,7 @@ Maternal grandmother
 - Look for the pattern in the differences, not in the letters themselves.
 - This is a "position + 1" shift: position number plus a constant 1.
 **Likely follow-ups:** 1) *What is XYZ under the same rule?* X+2 = Z, Y+3 = B (wrap), Z+4 = D, so ZBD (checked by script). 2) *What if the rule were position + 2?* Then the first shift would be +3, which does not fit FRIEND.
-**Common mistakes / traps:** Reusing the Q32 rule (shift = position), which would turn F into G instead of H.
+**Common mistakes / traps:** Reusing the {{Q32}} rule (shift = position), which would turn F into G instead of H.
 
 ### Q34 ⭐⭐⭐ 🟡 In a certain code, SALARY is written as TZMZSX. How is BONUS written in that code?
 **Asked at:** commonly asked (no company-specific report found); alternating-shift coding is a standard variant on prep-site lists (unverified).
@@ -640,7 +640,7 @@ Maternal grandmother
 **Explain simply:**
 - To reverse a rule, apply the opposite operation at each step.
 - Z+1 wraps to A, because the alphabet is treated as a circle.
-**Likely follow-ups:** 1) *Code for PAYROLL?* QZZQPKM (checked by script). 2) *What if only the word was given with no rule?* You would compare letter pairs, as in Q34.
+**Likely follow-ups:** 1) *Code for PAYROLL?* QZZQPKM (checked by script). 2) *What if only the word was given with no rule?* You would compare letter pairs, as in {{Q34}}.
 **Common mistakes / traps:** Applying the encoding rule again instead of its opposite (the result would not be a real word, a quick warning sign).
 
 ### Q36 ⭐⭐⭐ 🟡 In a code language, "tax rule filed" is written "ka mo zi", "rule filed late" is written "zi mo bu" and "late tax audit" is written "ka bu pe". What is the code for "audit"?
@@ -675,7 +675,7 @@ Maternal grandmother
 **Check:** Brute force over all 720 assignments of 6 codes to 6 words: exactly 1 fits, and report = ro.
 **Explain simply:**
 - Overlap between sentences is what gives the information; each shared word narrows the codes.
-- Here every word is fully determined, which does not always happen (see Q36).
+- Here every word is fully determined, which does not always happen (see {{Q36}}).
 **Likely follow-ups:** 1) *Code for "call"?* ti. 2) *Code for "up"?* ni.
 **Common mistakes / traps:** Matching words and codes in written order (report is the 2nd word and ro the 2nd code only by luck here).
 
@@ -740,9 +740,9 @@ Maternal grandmother
 **Explain simply:**
 - One sentence alone gives only a set of words and a set of codes, with no order (the codes do not follow the word order). Overlaps break that deadlock.
 - Each shared word narrows its code to the single code shared between the two coded sentences.
-- Sometimes two words always appear together (like rule and filed in Q36); then they cannot be separated, which is fine if the question does not ask for them.
-**Worked mini-example (hand-checked):** "red car fast" = "ab cd ef", "fast car blue" = "ef cd gh". Common word car and fast; common codes cd and ef: ambiguous between the two, but red (only in sentence 1) = ab and blue (only in sentence 2) = gh pair by elimination. In Q37, "today" is in two sentences and su is the shared code, so today = su immediately.
-**Likely follow-ups:** 1) *Can you always decode every word?* No; two words that always appear together stay ambiguous (Q36 gives 2 valid assignments, but audit is the same in both). 2) *How do you check?* Rebuild each sentence with your codes and compare as sets.
+- Sometimes two words always appear together (like rule and filed in {{Q36}}); then they cannot be separated, which is fine if the question does not ask for them.
+**Worked mini-example (hand-checked):** "red car fast" = "ab cd ef", "fast car blue" = "ef cd gh". Common word car and fast; common codes cd and ef: ambiguous between the two, but red (only in sentence 1) = ab and blue (only in sentence 2) = gh pair by elimination. In {{Q37}}, "today" is in two sentences and su is the shared code, so today = su immediately.
+**Likely follow-ups:** 1) *Can you always decode every word?* No; two words that always appear together stay ambiguous ({{Q36}} gives 2 valid assignments, but audit is the same in both). 2) *How do you check?* Rebuild each sentence with your codes and compare as sets.
 **Common mistakes / traps:** Matching by position, and over-claiming a code that the data cannot fix.
 
 ### Q42 ⭐⭐⭐ 🟡 Meena's father's father has only one son. How is that son's wife's mother related to Meena?
@@ -825,7 +825,7 @@ Maternal grandmother
 - What to compare: (a) positions (did the same item move to a new place, and by how many places?), (b) values (is each number changed by the same add, multiply, square or digit rule?), (c) order (is it sorting by size, by alphabet, by digit sum, by number of vowels?). Check one of these at a time.
 - How many steps: one pair of steps can fit many rules. A rule that fits Step I to II AND Step II to III is rarely a coincidence. If a rule fails on any step, throw it out; do not bend the data. (Our suggestion: two confirmations minimum, three if time allows.)
 - Avoid computing every step: (1) sorting machines stop changing once everything is placed; every later step repeats the last one. (2) Rotation or reversal machines repeat after a fixed number of steps (the "period"); use Step number divided by the period, keep the remainder. (3) A "k-th step places the k-th item" pattern lets you write step k directly.
-**Worked mini-example:** Input 4 9 16 gives 7 13 21 (Q51 style). Test "add 3": 4+3=7 but 9+3=12, not 13, so rejected. Test "add the square root plus 1": 4+2+1=7, 9+3+1=13, 16+4+1=21, so it fits all three.
+**Worked mini-example:** Input 4 9 16 gives 7 13 21 ({{Q51}} style). Test "add 3": 4+3=7 but 9+3=12, not 13, so rejected. Test "add the square root plus 1": 4+2+1=7, 9+3+1=13, 16+4+1=21, so it fits all three.
 **Likely follow-ups:** 1) *A machine reverses the whole list each step; what is Step 9?* Period 2 (odd steps reversed, even steps original), so Step 9 is reversed. 2) *What if two rules fit your data?* Test the next step; if still tied, say so and give the simpler one.
 **Common mistakes / traps:** Trusting a rule that fits only the first pair; mixing two changes (position and value) into one guess; computing Step VII by hand when the list became fixed at Step IV.
 
@@ -890,7 +890,7 @@ Maternal grandmother
 **Check:** Verified by brute force over all 90 two-digit numbers: 81 give 9, the 9 repeated-digit numbers give 0.
 **Explain simply:**
 - Any multiple of 9 up to 81 (and not 0) has a digit sum of 9.
-**Likely follow-ups:** 1) *Three-digit version?* Not asked; test it by code before claiming a pattern.
+**Likely follow-ups:** 1) *Three-digit version (reverse the digits, subtract, add the digits of the result)?* For abc the difference is 99 x |a - c|, from 99 to 891, and its digit sum is 18; it is 0 when the first and last digits match (checked by script).
 **Common mistakes / traps:** Missing repeated-digit numbers; treating 10, 20, ... as special (they are not).
 
 ### Q51 ⭐⭐ 🟡 Input: 4 9 16 25 36. Output: 7 13 21 31 43. What output does the machine give for the input 64?
@@ -920,7 +920,7 @@ Maternal grandmother
 3. Then 47 is left in place 6.
 **Check:** The same rule reproduces Steps I to IV exactly; verified by script. Step VI would be unchanged.
 **Explain simply:**
-- Steps I and II are for the whole list, then the unsorted part shrinks by one each time.
+- Each step fixes one more number on the left, so the unsorted part shrinks by one each time.
 **Likely follow-ups:** 1) *How many steps until nothing changes?* Step V already gives the final order (with 6 items, the last place has only one candidate).
 **Common mistakes / traps:** Sorting the whole list instead of only the remaining part; going back to look for the next-smallest among already placed numbers.
 

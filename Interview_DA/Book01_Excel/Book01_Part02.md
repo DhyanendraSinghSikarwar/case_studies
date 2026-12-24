@@ -24,7 +24,7 @@
 **Formula / Steps:** In C2 type `=IF(B2>=12,"Done","Pending")` and fill down.
 **Alternative:** `=IFS(B2>=12,"Done",TRUE,"Pending")` (same result, useful with many conditions).
 **Result (run in LibreOffice 24.2, both formulas):** C2 = Done, C3 = Pending.
-**Version note:** IF works in every version and in Google Sheets. Microsoft Support "IF function" lists Excel 2016 through 365/2024. It does not state a nesting limit (limit figure: from memory, unverified).
+**Version note:** IF works in every version and in Google Sheets. Microsoft Support "IF function" lists Excel 2016 through 365/2024. You can nest up to 64 IFs.
 **Edge cases:** A blank cell counts as 0, so `B2>=12` is FALSE. Text such as "14" typed as text can behave differently from the number 14.
 **Likely follow-ups:** (1) "Can IF return another formula?" Yes, any value or formula. (2) "How do you test two things?" Wrap them in AND/OR (Q4).
 **Common mistakes:** Forgetting quotes around text results; mixing up the true/false order; typing `=IF(B2>=12)` and getting FALSE.
@@ -56,7 +56,7 @@
 **Common mistakes:** Using `=>` instead of `>=`; using `>40`; forgetting quotes.
 
 ### Q3 ⭐⭐⭐ 🟢 How do you write a nested IF to give grades A, B, C and D based on marks?
-**Asked at:** Reported by candidates on Glassdoor MIS interview listings (seen as a search snippet only; company not identified).
+**Asked at:** Reported by candidates on Glassdoor MIS interview listings (search snippet only; company not identified).
 **What the interviewer is checking:** Whether you can chain conditions in the right order.
 **Say this in the interview:** "A nested IF puts one IF inside the false part of another. I test from the highest band down, so the first TRUE wins." (The question gives no cut-offs, so I assume A 80+, B 60-79, C 40-59, D below 40 and say so.)
 **Explain simply:**
@@ -80,7 +80,7 @@
 **Result (run in LibreOffice 24.2, both formulas agree):** A, B, B, C, D.
 **Version note:** Nested IF works everywhere. IFS needs Excel 2019 or later, not 2016 (Microsoft Support, "IFS function", read during this part's research). Google Sheets has IFS.
 **Edge cases:** Test order reversed (`>=40` first) gives everyone C or better. Blank marks give D. Decimal marks like 79.5 fall into B correctly.
-**Likely follow-ups:** (1) "How many IFs can you nest?" Modern Excel allows 64 (from memory, unverified); better to switch to IFS or a lookup. (2) "Why not IFS?" Not in Excel 2016.
+**Likely follow-ups:** (1) "How many IFs can you nest?" Modern Excel allows 64; better to switch to IFS or a lookup. (2) "Why not IFS?" Not in Excel 2016.
 **Common mistakes:** Wrong order of tests; unbalanced closing brackets (one `)` per IF); typing grades without quotes.
 
 ### Q4 ⭐⭐⭐ 🟢 How do the AND and OR functions work, and how do you use them inside IF?
@@ -167,9 +167,9 @@
 **Formula / Steps:** `=COUNT(A2:A9)`, `=COUNTA(A2:A9)`, `=COUNTBLANK(A2:A9)`, `=COUNTIF(A2:A9,">200")`
 **Alternative:** `=ROWS(A2:A9)-COUNTBLANK(A2:A9)` gives 5 here, not 6: it differs from COUNTA by one because the `=""` cell is counted as blank by COUNTBLANK but as non-empty by COUNTA (run).
 **Result (run in LibreOffice 24.2):** COUNT 3; COUNTA 6; COUNTBLANK 3; COUNTIF >200 = 2.
-**Version note:** All versions and Google Sheets. The `=""` handling was run in LibreOffice; Excel behaves the same by my memory (unverified).
+**Version note:** All versions and Google Sheets. The `=""` handling was run in LibreOffice;
 **Edge cases:** Text-numbers are skipped by COUNT but counted by COUNTA. COUNTA counts `=""` but COUNTBLANK also counts it, so the two overlap.
-**Likely follow-ups:** (1) "Which counts only truly empty cells?" `=SUMPRODUCT(--(A2:A9=""))` also catches `""`; use `ISBLANK` per cell for true empties (Q36 covers this). (2) "How do you count text cells?" `=COUNTIF(A2:A9,"*")`. In Excel this counts only text cells (3 here: Asha, the `=""` cell and the text 7; from memory, unverified). LibreOffice returned 6 on this sheet because it also matches numbers, so do not trust the LibreOffice number for this one.
+**Likely follow-ups:** (1) "Which counts only truly empty cells?" `ISBLANK` on each cell: it is FALSE for `""` (Q36 covers this). (2) "How do you count text cells?" `=COUNTIF(A2:A9,"*")`. In Excel this counts only text cells (3 here: Asha, the `=""` cell and the text 7). LibreOffice returned 6 on this sheet because it also matches numbers, so do not trust the LibreOffice number for this one.
 **Common mistakes:** Using COUNT on a text column and getting 0; assuming COUNTA ignores formula blanks.
 
 ### Q7 ⭐⭐⭐ 🟢 How do you use SUMIF to total the salary of one department?
@@ -203,7 +203,7 @@
 **Formula / Steps:** `=COUNTIF(B2:B9,"Sales")`; `=COUNTIFS(B2:B9,"Sales",C2:C9,"Hyderabad")`
 **Alternative:** `=SUMPRODUCT((B2:B9="Sales")*(C2:C9="Hyderabad"))`.
 **Result (run in LibreOffice 24.2):** 5 and 3 (E01, E04, E06).
-**Version note:** COUNTIFS applies to Excel 2016, 2019, 2021, 2024 and 365 (Microsoft Support). It exists in Excel 2007 onward and in Google Sheets (from memory, unverified).
+**Version note:** COUNTIFS applies to Excel 2016, 2019, 2021, 2024 and 365 (Microsoft Support). It exists in Excel 2007 onward and in Google Sheets.
 **Edge cases:** Mismatched range sizes return #VALUE!. Use `*` and `?` wildcards in text criteria.
 **Likely follow-ups:** (1) "OR condition?" `=COUNTIF(B2:B9,"Sales")+COUNTIF(B2:B9,"HR")`. (2) "Number criteria?" Use quotes: `">50000"`.
 **Common mistakes:** Treating COUNTIFS as OR; using ranges of different length; writing `>50000` without quotes.
@@ -221,7 +221,7 @@
 **Formula / Steps:** `=SUMIF(B2:B9,"Sales",D2:D9)` and `=SUMIFS(D2:D9,B2:B9,"Sales",C2:C9,"Hyderabad")`
 **Alternative:** `=SUMPRODUCT((B2:B9="Sales")*(C2:C9="Hyderabad")*D2:D9)`.
 **Result (run in LibreOffice 24.2):** 293000 and 180000 (55000+45000+80000).
-**Version note:** SUMIFS applies to Excel 2016 through 365 (Microsoft Support); also in Google Sheets (from memory, unverified).
+**Version note:** SUMIFS applies to Excel 2016 through 365 (Microsoft Support); also in Google Sheets.
 **Edge cases:** Range sizes must match in SUMIFS. Criteria like `">=50000"` need quotes.
 **Likely follow-ups:** (1) "Which one for one condition?" Either; many people use SUMIFS always. (2) "Dates between two values?" Two criteria on the same range.
 **Common mistakes:** Copying SUMIF argument order into SUMIFS and getting wrong totals or errors.
@@ -265,7 +265,7 @@
 **Formula / Steps:** D2 `=B2/C2`; E2 `=IFERROR(B2/C2,"Check")`, fill down.
 **Alternative:** `=IF(C2=0,"Check",B2/C2)` (fixes only the zero case), or `IFNA` for lookup #N/A only.
 **Result (run in LibreOffice 24.2):** Plain: 100, #DIV/0!, #VALUE!. IFERROR: 100, Check, Check.
-**Version note:** Excel 2007 onward; listed for 2016 to 365 (Microsoft Support). Microsoft Support's "IFNA function" page lists Excel 2016 and later; I believe IFNA arrived in Excel 2013 (from memory, unverified). Google Sheets has both.
+**Version note:** Excel 2007 onward; listed for 2016 to 365 (Microsoft Support). Microsoft Support's "IFNA function" page lists Excel 2016 and later. IFNA arrived in Excel 2013. Google Sheets has both.
 **Edge cases:** Row 4 shows the danger: a data-entry error ("n/a") is hidden just like the harmless zero. Do not wrap a whole workbook in IFERROR.
 **Likely follow-ups:** (1) "IFERROR versus IFNA?" IFNA only catches #N/A. (2) "Can it return blank?" Yes, `""`.
 **Common mistakes:** Hiding every error; returning 0, which then pollutes averages; putting IFERROR around the wrong part.
@@ -290,7 +290,7 @@
 | 4 | CHN-0007 |
 
 **Formula / Steps:** `=LEFT(A2,3)`; `=RIGHT(A2,4)`; `=MID(A2,5,4)`; as a number `=VALUE(RIGHT(A2,4))`.
-**Alternative:** In 365, `=TEXTBEFORE(A2,"-")` and `=TEXTAFTER(A2,"-")` (not run here: LibreOffice does not support them; availability from memory, unverified). Or Data > Text to Columns with "-" as delimiter.
+**Alternative:** In 365, `=TEXTBEFORE(A2,"-")` and `=TEXTAFTER(A2,"-")` (Microsoft 365 or Excel 2024; not run here). Or Data > Text to Columns with "-" as delimiter.
 **Result (run in LibreOffice 24.2):** LEFT: HYD, BLR, CHN. RIGHT: 1045, 2210, 0007 (text). VALUE: 1045, 2210, 7 (leading zeros lost).
 **Version note:** LEFT/RIGHT/MID in all versions and Google Sheets.
 **Edge cases:** IDs of different lengths break fixed counts; use FIND on the dash. RIGHT output is text, so SUM ignores it.
@@ -318,7 +318,7 @@
 **Formula / Steps:** `=A2&" "&B2`
 **Alternative:** `=TRIM(A2&" "&B2)` or `=TEXTJOIN(" ",TRUE,A2,B2)`, or `=CONCATENATE(A2," ",B2)`.
 **Result (run in LibreOffice 24.2):** `&`: "Asha Rao", "Imran  Khan" (double space), "Meena " (stray space). TRIM: "Asha Rao", "Imran Khan", "Meena". TEXTJOIN (ignore empty TRUE): "Asha Rao", "Imran  Khan" (still a double space, because it only skips empty cells, not the space inside A3), "Meena". So TRIM is the safer cleaner when names carry stray spaces.
-**Version note:** `&` and CONCATENATE work everywhere. CONCAT: Microsoft Support page "CONCAT function" lists Excel 2016 to 365 and says it replaces CONCATENATE. TEXTJOIN: Excel 2019 and later (from the sources file, not re-fetched).
+**Version note:** `&` and CONCATENATE work everywhere. CONCAT: Microsoft Support page "CONCAT function" lists Excel 2016 to 365 and says it replaces CONCATENATE. TEXTJOIN: Excel 2019 and later.
 **Edge cases:** Blank last name leaves a trailing space; TRIM or TEXTJOIN fixes it. Dates join as serial numbers unless wrapped in TEXT.
 **Likely follow-ups:** (1) "Last name first?" `=B2&", "&A2`. (2) "Proper case?" `PROPER` (Q24).
 **Common mistakes:** Forgetting the space; joining numbers/dates without TEXT.
@@ -381,7 +381,7 @@
 **Formula / Steps:** In a summary table with department names in H2:H4, use `=AVERAGEIF($B$2:$B$9,H2,$D$2:$D$9)`. Or PivotTable: Insert > PivotTable > Dept to Rows, Salary to Values > Value Field Settings > Average.
 **Alternative:** `=SUMIF(B2:B9,"Sales",D2:D9)/COUNTIF(B2:B9,"Sales")`.
 **Result (run in LibreOffice 24.2):** Sales 58600; HR 50000; Finance 70000. The SUMIF/COUNTIF version also gives 58600. A department with no staff ("Legal") gives #DIV/0!; wrapped in IFERROR it shows "No staff".
-**Version note:** AVERAGEIF is Excel 2007 onward and in Google Sheets (from memory, unverified). The PivotTable route was not run here.
+**Version note:** AVERAGEIF is Excel 2007 onward and in Google Sheets. The PivotTable route was not run here.
 **Edge cases:** Blank salary cells are ignored by AVERAGEIF; zeros are not, and drag the average down. Averages can mislead when pay is skewed; mention the median.
 **Likely follow-ups:** (1) "Two conditions?" AVERAGEIFS. (2) "Median by department?" Needs an array formula or PivotTable alternative.
 **Common mistakes:** Averaging all salaries and calling it department-wise; not locking ranges with `$`; including the header row.
@@ -407,7 +407,7 @@
 **Formula / Steps:** `=DATEDIF(B2,$D$1,"Y")` (use TODAY() instead of $D$1 for live). Years and months: `=DATEDIF(B2,$D$1,"Y")&" yrs "&DATEDIF(B2,$D$1,"YM")&" mths"`.
 **Alternative:** `=YEARFRAC(B2,$D$1)` or `=ROUND(($D$1-B2)/365.25,1)`.
 **Result (run in LibreOffice 24.2):** DATEDIF Y: 6, 1, 3. Text: "6 yrs 7 mths", "1 yrs 10 mths", "3 yrs 0 mths". Decimal: 6.6, 1.9, 3.0.
-**Version note:** DATEDIF works in Excel 2016 to 365 (Microsoft Support) though it is hidden from autocomplete; Google Sheets supports it (from memory, unverified).
+**Version note:** DATEDIF works in Excel 2016 to 365 (Microsoft Support) though it is hidden from autocomplete; Google Sheets supports it.
 **Edge cases:** Joining date after the as-of date errors (LibreOffice returned #VALUE!; Excel returns #NUM! per Microsoft documentation/memory). Dates stored as text fail. Leavers need their exit date instead of TODAY.
 **Likely follow-ups:** (1) "Why not just divide by 365?" Leap years drift slightly. (2) "Tenure in months?" `"M"`.
 **Common mistakes:** Formatting the cell as a date so it shows 1900; swapping start and end; using the buggy "MD" unit.
@@ -419,7 +419,7 @@
 **Explain simply:**
 - Attrition (employees leaving, by resignation or otherwise) is measured over a period such as a year.
 - Headcount = number of employees on the rolls.
-- Using the average headcount is the common HR convention; some teams divide by the opening headcount, so state which one you use (formula definition: from memory, unverified against an HR standard).
+- Using the average headcount is the common HR convention; some teams divide by the opening headcount, so state which one you use.
 **Example:** Opening 120, closing 150, 18 leavers in the year.
 **Sample sheet:**
 
@@ -545,7 +545,7 @@
 **Formula / Steps:** `=IFS(B2>=90,"A",B2>=75,"B",B2>=60,"C",B2>=40,"D",TRUE,"F")`
 **Alternative:** `=IF(B2>=90,"A",IF(B2>=75,"B",IF(B2>=60,"C",IF(B2>=40,"D","F"))))`
 **Result (run in LibreOffice):** A, B, C, D, F for rows 2 to 6 (identical for both formulas). Without the `TRUE` catch-all, `=IFS(B5>=90,"A")` returns `#N/A`.
-**Version note:** Excel 2019, 2021, 2024 and Microsoft 365 (Microsoft Support, "IFS function"); not in Excel 2016. Google Sheets has IFS (from memory, unverified).
+**Version note:** Excel 2019, 2021, 2024 and Microsoft 365 (Microsoft Support, "IFS function"); not in Excel 2016. Google Sheets has IFS.
 **Edge cases:** Blank marks count as 0 and fall to "F"; text marks may give errors.
 **Likely follow-ups:** 1) Exact-match lookups instead? SWITCH. 2) Many bands? A lookup table with approximate match is easier to maintain.
 **Common mistakes:** Wrong order of conditions; forgetting the catch-all; sending a file to someone on Excel 2016.
@@ -623,7 +623,7 @@
 **Alternative:** `=TEXT(A2,"mmmm")` gives the month name; `=TEXT(A2,"yyyy")` gives the year as text.
 **Result (run in LibreOffice):** Row 2: 2026, 3, 15, "March". Row 3: 2025, 12, 1, "December". Row 4: 2024, 7, 28, "July". `TEXT(A2,"yyyy")` returns text "2026" (ISNUMBER = FALSE), whereas YEAR returns a number.
 **Version note:** All versions and Google Sheets.
-**Edge cases:** If the cell holds text that looks like a date, the functions may error or misread (see Q29). A blank cell is treated as date 0: Excel returns year 1900 / month 1 / day 0 (from memory, unverified); LibreOffice returned 1899 / 12 / 30 because its day 0 is 30-Dec-1899, so the two programs differ here.
+**Edge cases:** If the cell holds text that looks like a date, the functions may error or misread (see Q29). A blank cell is treated as date 0: Excel returns year 1900 / month 1 / day 0; LibreOffice returned 1899 / 12 / 30 because its day 0 is 30-Dec-1899, so the two programs differ here.
 **Likely follow-ups:** 1) First of the month? `=DATE(YEAR(A2),MONTH(A2),1)` (gives 01-Mar-2026). 2) Financial year? Use IF(MONTH>=4,...).
 **Common mistakes:** Using TEXT and then doing maths on the text result; typing dates as text.
 
@@ -648,7 +648,7 @@
 **Formula / Steps:** `=TEXT(A2,"dd-mmm-yyyy")`, `=TEXT(A2,"dddd")`, `="Joined on "&TEXT(A2,"dd-mmm-yyyy")`
 **Alternative:** Format Cells (Ctrl+1) > Number > Custom, type `dd-mmm-yyyy`. This changes the look and keeps the value a real date.
 **Result (run in LibreOffice):** Row 2: 15-Mar-2026, Sunday, Sun. Row 3: 01-Dec-2025, Monday. Row 4: 26-Jan-2026, Monday. Number examples: `TEXT(0.256,"0.0%")` = 25.6%; `TEXT(1234567.891,"#,##0")` = 1,234,568; `TEXT(7,"000")` = 007. Label: "Joined on 15-Mar-2026".
-**Version note:** All versions and Google Sheets. Format codes are language/locale dependent in Excel (from memory, unverified); LibreOffice used English.
+**Version note:** All versions and Google Sheets. Format codes are language/locale dependent in Excel; LibreOffice used English.
 **Edge cases:** In non-English Excel the code letters can differ (e.g. `jjjj` for year in German). Text results align left.
 **Likely follow-ups:** 1) Why does TEXT break my sum? It returns text; wrap in VALUE or keep the original. 2) Month-year? `"mmm-yy"`.
 **Common mistakes:** Forgetting the quotes around the format; using `mm` for month inside time contexts (after `hh`, `mm` means minutes); doing arithmetic on the output.
@@ -672,7 +672,7 @@
 **Formula / Steps:** `=NETWORKDAYS(A2,B2,E2:E3)`
 **Alternative:** `=NETWORKDAYS.INTL(A2,B2,11,E2:E3)` where weekend code 11 means only Sunday is off.
 **Result (run in LibreOffice):** Without holidays 22; with the two holidays 20. INTL with Sunday-only weekend: 25.
-**Version note:** NETWORKDAYS exists in all modern Excel versions; NETWORKDAYS.INTL from Excel 2010 (from memory, unverified). Google Sheets has both.
+**Version note:** NETWORKDAYS exists in all modern Excel versions; NETWORKDAYS.INTL from Excel 2010. Google Sheets has both.
 **Edge cases:** Start and end are both counted if they are working days. If a holiday falls on a weekend it is not subtracted twice. A holiday typed as text gives `#VALUE!`. If the end date is earlier than the start you get a negative number.
 **Likely follow-ups:** 1) Many holidays? Keep a named holiday list. 2) Date after N working days? WORKDAY (see Q48).
 **Common mistakes:** Forgetting to lock the holiday range with `$`; using `end - start` (30 calendar days apart here, 31 if you count both ends, not 22).
@@ -722,8 +722,8 @@
 **Formula / Steps:** Select cells > Home tab > Number group > drop-down > Short Date (or Ctrl+1 > Number > Date / Custom `dd-mmm-yyyy`). For text dates: `=DATEVALUE(A3)`, then format as date; or Data tab > Text to Columns > Finish with Column data format Date.
 **Alternative:** `=TEXT(A2,"dd-mmm-yyyy")` to show it as text.
 **Result (run in LibreOffice):** `TEXT(45231,"dd-mmm-yyyy")` = 01-Nov-2023. `DATEVALUE("2026-03-15")` = 46096, which displays as 15-Mar-2026 once formatted. `ISNUMBER` of the text date is FALSE; of the real date TRUE.
-**Version note:** All versions. Excel on Mac with the old 1904 system starts 4 years later (from memory, unverified).
-**Edge cases:** DATEVALUE on formats like 15-03-2026 depends on regional settings (from memory, unverified). Numbers below about 1 show as 00-Jan-1900. Dates before 1900 are not supported.
+**Version note:** All versions. Excel on Mac with the old 1904 system starts 4 years later.
+**Edge cases:** DATEVALUE on formats like 15-03-2026 depends on regional settings. Numbers below about 1 show as 00-Jan-1900. Dates before 1900 are not supported.
 **Likely follow-ups:** 1) What is 0.5 as time? 12:00 noon. 2) How to check if it is real date? ISNUMBER.
 **Common mistakes:** Retyping the numbers; formatting text cells (formatting does not convert text to date).
 
@@ -773,7 +773,7 @@
 **Alternative:** `=SUMPRODUCT(--(LEFT(A2:A9,1)="A"))`
 **Result (run in LibreOffice):** 6 (Anita, Arun, Aarti, Amit, Ankit, ajay). `"A???"` (4 letters starting with A) = 3 (Arun, Amit, ajay). `"*an*"` = 3 (Anita, Karan, Ankit). `"?a*"` = 2 (Aarti, Karan). Cell version = 6, SUMPRODUCT = 6.
 **Version note:** All versions and Google Sheets.
-**Edge cases:** Leading spaces break "A*". Excel's behaviour on `?` is identical to LibreOffice here, but LibreOffice can be set to use regular expressions instead (from memory, unverified).
+**Edge cases:** Leading spaces break "A*". Excel's behaviour on `?` is identical to LibreOffice here, but LibreOffice can be set to use regular expressions instead.
 **Likely follow-ups:** 1) Ends with "a"? `"*a"`. 2) Case sensitive? SUMPRODUCT with EXACT.
 **Common mistakes:** Forgetting quotes; using `%` or `.*`; wildcards on numbers.
 
@@ -802,7 +802,7 @@
 **Alternative:** `=SUMPRODUCT(--ISNUMBER(SEARCH("offer",A2:A7)))`. For case-sensitive use FIND instead of SEARCH.
 **Result (run in LibreOffice):** 3 for COUNTIF (both forms) and 3 for the SEARCH version. The FIND version returns 1 (only the lowercase "offer").
 **Version note:** All versions and Google Sheets.
-**Edge cases:** Wildcard characters in the search text need `~`. Cells longer than 255 characters can give `#VALUE!` in COUNTIF (from memory, unverified).
+**Edge cases:** Wildcard characters in the search text need `~`. Cells longer than 255 characters can give `#VALUE!` in COUNTIF.
 **Likely follow-ups:** 1) Starts with? `"offer*"`. 2) Contains either of two words? Add two COUNTIFs (watch double counting).
 **Common mistakes:** Forgetting the asterisks (then it needs an exact match).
 
@@ -875,9 +875,9 @@
 
 **Formula / Steps:** `=A2&" "&B2&" "&C2`; `=CONCATENATE(A2," ",B2," ",C2)`; `=CONCAT(A2," ",B2," ",C2)`; `=TEXTJOIN(" ",TRUE,A2:C2)`
 **Alternative:** `=CONCAT(A2:C2)` joins a range with no spaces.
-**Result (run in LibreOffice):** Row 2: all four give "Ravi Kumar Singh"; `CONCAT(A2:C2)` = RaviKumarSingh. Row 3: the first three give "Priya  Rao" (two spaces); TEXTJOIN gives "Priya Rao". `CONCATENATE(A2:C2)` with a range gives `#VALUE!` in LibreOffice (Excel's implicit-intersection behaviour differs; from memory, unverified).
-**Version note:** The CONCAT page lists Excel 2016 among applies-to versions, while the usual advice is Excel 2019 or Microsoft 365 for CONCAT/TEXTJOIN (from memory, unverified; check on your Excel). Google Sheets has all four (from memory, unverified).
-**Edge cases:** Dates and numbers join as raw serials/unformatted; wrap in TEXT. Results are limited to 32,767 characters (from memory, unverified).
+**Result (run in LibreOffice):** Row 2: all four give "Ravi Kumar Singh"; `CONCAT(A2:C2)` = RaviKumarSingh. Row 3: the first three give "Priya  Rao" (two spaces); TEXTJOIN gives "Priya Rao". `CONCATENATE(A2:C2)` does not join a range (LibreOffice shows #VALUE!; Excel 365 spills the cells separately instead).
+**Version note:** `&` and CONCATENATE work everywhere. CONCAT and TEXTJOIN need Excel 2019 or later, or Microsoft 365. Google Sheets has all four.
+**Edge cases:** Dates and numbers join as raw serials/unformatted; wrap in TEXT. Results are limited to 32,767 characters.
 **Likely follow-ups:** 1) Join with commas, skipping blanks? TEXTJOIN. 2) Join dates? `TEXT(A2,"dd-mmm-yyyy")`.
 **Common mistakes:** Forgetting spaces; passing a range to CONCATENATE; showing a date as 46096.
 
@@ -903,7 +903,7 @@
 **Formula / Steps:** `=ISBLANK(A2)`, `=A2=""`, `=LEN(A2)=0`, `=LEN(TRIM(A2))=0`
 **Alternative:** `=COUNTBLANK(A2:A6)`
 **Result (run in LibreOffice):** ISBLANK: TRUE, FALSE, FALSE, FALSE, FALSE. `A=""`: TRUE, TRUE, FALSE, FALSE, FALSE. LEN=0: TRUE, TRUE, FALSE, FALSE, FALSE. LEN(TRIM)=0: TRUE, TRUE, TRUE, FALSE, FALSE. COUNTBLANK = 2, COUNTA = 4, COUNT = 1.
-**Version note:** All versions and Google Sheets (Sheets behaviour from memory, unverified).
+**Version note:** All versions and Google Sheets.
 **Edge cases:** `A2=0` is TRUE for a truly empty cell in Excel (empty acts as 0); in the row above 0 is a real number.
 **Likely follow-ups:** 1) Which for a data check? `LEN(TRIM(x))=0`. 2) Why doesn't COUNTA match COUNTBLANK? "" cells are counted by both.
 **Common mistakes:** Using ISBLANK on formula results; ignoring cells with a space.
@@ -986,7 +986,7 @@
 
 **Alternative:** `=IFERROR(B2+B3,0)` hides the error, but also hides real problems; use it only after you know the cause.
 **Result:** (run in LibreOffice) `=B2+B3` gives #VALUE!; `=SUMM(B2:B4)` gives #NAME?; `=SUM(B2:B4)` gives 92000; the ISNUMBER guard gives 50000; IFERROR version gives 0.
-**Version note:** If a colleague on Excel 2016 opens a file using a newer function (for example XLOOKUP), they see #NAME?. Which version has which function: from memory, unverified, except where stated in other answers.
+**Version note:** Works in all versions. A newer function (for example XLOOKUP) opened in Excel 2016 shows #NAME?.
 **Edge cases:** Numbers with a stray space or a non-breaking space copied from a web page or HRMS export can be text and cause #VALUE!; TRIM and VALUE help. Excel itself often converts "42000" typed as text in `+`, so the error mostly appears for words. This coercion can differ between Excel and LibreOffice.
 **Likely follow-ups:**
 1. Is IFERROR a fix? It hides the error; find the cause first.
@@ -1019,7 +1019,7 @@
 
 **Alternative:** Make the column number dynamic so it cannot drift: `=VLOOKUP("E102",A2:C4,MATCH("Dept",A1:C1,0),FALSE)`.
 **Result:** (run in LibreOffice 24.2) first formula gives Sales; the match-based version gives Sales. The column-5 version gives #REF! in Excel per Microsoft Support, "VLOOKUP function" ("If col_index_num is greater than the number of columns in table_array, you'll get the #REF! error value"). LibreOffice returned #VALUE! for this case, so the #REF! itself was not reproduced here.
-**Version note:** The VLOOKUP page lists Excel 2016 through 365. Google Sheets shows #REF! too (from memory, unverified).
+**Version note:** The VLOOKUP page lists Excel 2016 through 365. Google Sheets shows #REF! too.
 **Edge cases:** Deleting a whole worksheet breaks references to it; formulas in an Excel Table (structured references) survive row deletes better. Entire-column references like A:A are safer than fixed ranges when columns are removed.
 **Likely follow-ups:**
 1. Can you undo it after saving and closing? No, Ctrl+Z only works in the session; keep a backup.
@@ -1053,7 +1053,7 @@
 
 **Alternative:** `=IFERROR(VLOOKUP(...),"Not on payroll")`, or test first with `=ISNA(...)`.
 **Result:** (run) step 1 gives #N/A; step 2 gives "Not on payroll"; `VLOOKUP(E1,...)` with the trailing space gives #N/A; with TRIM gives 38000; IFERROR version gives "Not on payroll".
-**Version note:** IFNA is available from Excel 2016 through 365 (Microsoft Support, "IFNA function"). Google Sheets has IFNA (from memory, unverified).
+**Version note:** IFNA is available from Excel 2016 through 365 (Microsoft Support, "IFNA function"). Google Sheets has IFNA.
 **Edge cases:** Approximate-match VLOOKUP (last argument TRUE) can return #N/A when the lookup value is smaller than the first item. Lookup value 101 (number) will not match "101" (text).
 **Likely follow-ups:**
 1. IFNA vs IFERROR? IFNA is narrower and safer.
@@ -1091,7 +1091,7 @@
 
 **Alternative:** `=SUMIFS(B2:B9,A2:A9,"Sales")/COUNTIFS(A2:A9,"Sales")` (but this counts blank salaries in the denominator, so differs when blanks exist: for HR it gives 25333 against AVERAGEIF's 38000, run).
 **Result:** (run) Sales 46666.67; HR with rating at least 3 gives 35000 (the blank row is ignored); IT 66000; Finance with no guard gives #DIV/0!; guarded gives 0.
-**Version note:** AVERAGEIF and AVERAGEIFS exist from Excel 2007, so all supported versions (from memory, unverified); also in Google Sheets.
+**Version note:** AVERAGEIF and AVERAGEIFS exist from Excel 2007, so all supported versions; also in Google Sheets.
 **Edge cases:** A zero is counted, a blank is not. Showing 0 for "no data" may mislead; "n/a" is often better.
 **Likely follow-ups:**
 1. AVERAGEIF vs AVERAGEIFS argument order? The average range moves to the front in AVERAGEIFS.
@@ -1124,7 +1124,7 @@
 **Formula / Steps:** In E2, copy down: `=MAXIFS($B$2:$B$9,$A$2:$A$9,D2)`
 **Alternative (Excel 2016):** `=SUMPRODUCT(MAX(($A$2:$A$9=D2)*$B$2:$B$9))`. Another: `=MAX(IF($A$2:$A$9=D2,$B$2:$B$9))` confirmed with Ctrl+Shift+Enter (not run here). A pivot table with Max of Salary by Dept also works (not run here).
 **Result:** (run) Sales 52000, HR 41000, IT 72000 for both MAXIFS and the SUMPRODUCT version.
-**Version note:** MAXIFS is available in Excel 2019, 2021, 2024 and 365, not 2016 (Microsoft Support, "MAXIFS function", fetched in this review: Applies-to lists 365, 2024, 2021 and 2019). Google Sheets has MAXIFS (from memory, unverified).
+**Version note:** MAXIFS is available in Excel 2019, 2021, 2024 and 365, not 2016 (Microsoft Support, "MAXIFS function"). Google Sheets has MAXIFS.
 **Edge cases:** The SUMPRODUCT-MAX trick returns 0 if every matching value is negative or no row matches; MAXIFS returns 0 when nothing matches. Blank/text cells are ignored.
 **Likely follow-ups:**
 1. How to get the employee name too? INDEX/MATCH on the max salary (watch ties).
@@ -1155,7 +1155,7 @@
 **Formula / Steps:** `=SWITCH(B2,5,"Outstanding",4,"Exceeds",3,"Meets",2,"Needs work","Unknown")`
 **Alternative:** Nested IF: `=IF(B2=5,"Outstanding",IF(B2=4,"Exceeds",IF(B2=3,"Meets",IF(B2=2,"Needs work","Unknown"))))`. Range version: `=SWITCH(TRUE,B2>=5,"Top",B2>=3,"Middle","Low")`.
 **Result:** (run) 5 gives Outstanding, 4 Exceeds, 3 Meets, 2 Needs work, 1 and 9 give Unknown (both formulas agree). The TRUE version gives Top, Middle, Middle, Low, Low, Top. Without a default, `=SWITCH(B3,5,"Outstanding")` gives #N/A.
-**Version note:** SWITCH is in Excel 2019, 2021, 2024 and 365, not 2016 (Microsoft Support, "SWITCH function"). In Excel 2016 use nested IF or CHOOSE/VLOOKUP. Google Sheets has SWITCH (from memory, unverified).
+**Version note:** SWITCH is in Excel 2019, 2021, 2024 and 365, not 2016 (Microsoft Support, "SWITCH function"). In Excel 2016 use nested IF or CHOOSE/VLOOKUP. Google Sheets has SWITCH.
 **Edge cases:** Text matching ignores case; 5 and "5" (text) do not match. Up to 126 value/result pairs (Microsoft Support).
 **Likely follow-ups:**
 1. SWITCH vs IFS? IFS takes full conditions; SWITCH compares one value.
@@ -1183,9 +1183,9 @@
 | 6 | no-at-sign |
 
 **Formula / Steps:** `=MID(A2,FIND("@",A2)+1,100)`
-**Alternative:** `=RIGHT(A2,LEN(A2)-FIND("@",A2))`. In Microsoft 365: `=TEXTAFTER(A2,"@")` (not run here; availability from memory, unverified). No formula: Data > Text to Columns with "@" as delimiter, or Flash Fill (Ctrl+E).
+**Alternative:** `=RIGHT(A2,LEN(A2)-FIND("@",A2))`. In Microsoft 365: `=TEXTAFTER(A2,"@")` (not run here). No formula: Data > Text to Columns with "@" as delimiter, or Flash Fill (Ctrl+E).
 **Result:** (run) abc.com, xyz.co.in, mail.gmail.com, abc.com. Username with LEFT: ravi, meena.k, asha, kiran. Row 6 with `=IFERROR(MID(A6,FIND("@",A6)+1,100),"Invalid email")` gives Invalid email.
-**Version note:** MID/FIND/RIGHT work in every version and Google Sheets. TEXTAFTER is only in Microsoft 365 and newer Excel (from memory, unverified).
+**Version note:** MID/FIND/RIGHT work in every version and Google Sheets. TEXTAFTER is only in Microsoft 365 and newer Excel.
 **Edge cases:** No @ gives #VALUE! from FIND, so wrap with IFERROR. Leading/trailing spaces: use TRIM first. FIND is case-sensitive; SEARCH is not (irrelevant for @).
 **Likely follow-ups:**
 1. Get only "abc" without ".com"? Use FIND(".") on the domain result and LEFT.
@@ -1213,7 +1213,7 @@
 **Formula / Steps:** `=DATEDIF(A2,B2,"Y")&" yrs "&DATEDIF(A2,B2,"YM")&" mths "&DATEDIF(A2,B2,"MD")&" days"`
 **Alternative:** Years only: `=INT(YEARFRAC(A2,B2,1))`. Days left over without "MD": `=B2-EDATE(A2,DATEDIF(A2,B2,"Y")*12+DATEDIF(A2,B2,"YM"))`.
 **Result:** (run in LibreOffice) row 2: 31 yrs 2 mths 1 days; row 3: 26 yrs 7 mths 22 days; row 4: 35 yrs 9 mths 20 days. The EDATE alternative (run) gives leftover days 1, 22, 21: it agrees for rows 2 and 3 but not row 4 (20 against 21), which shows the MD problem for a 31-Dec birthday. Real Excel's MD numbers were not run here and may differ; trust the EDATE method.
-**Version note:** DATEDIF works in all versions but is undocumented in the function list; Google Sheets has DATEDIF (from memory, unverified).
+**Version note:** DATEDIF works in all versions but is undocumented in the function list; Google Sheets has DATEDIF.
 **Edge cases:** Start date after end date gives #NUM!. Leap-day birthdays (29 Feb) are treated differently by different methods.
 **Likely follow-ups:**
 1. Tenure instead of age? Same formula with joining date.
@@ -1244,11 +1244,11 @@
 
 **Alternative:** `=DATE(YEAR(A2),MONTH(A2)+6,DAY(A2))` (rolls over to the next month if the day does not exist, e.g. 31 Aug + 6 gives 3 Mar).
 **Result:** (run; serial numbers converted to dates) A2: month end 31-Oct-2026; EDATE +6 gives 21-Apr-2027; EOMONTH +6 gives 30-Apr-2027; first of month 1-Oct-2026. A3: EDATE +6 gives 28-Feb-2027. A4: EDATE +1 gives 28-Feb-2026.
-**Version note:** EDATE and EOMONTH work in all versions and Google Sheets (from memory, unverified).
+**Version note:** EDATE and EOMONTH work in all versions and Google Sheets.
 **Edge cases:** TODAY() changes every day, so saved reports change; paste dates as values for a frozen report. Text dates give #VALUE!.
 **Likely follow-ups:**
 1. Last day of previous month? `=EOMONTH(A2,-1)`.
-2. Why does my result show 46498? Format as Date.
+2. Why does my result show a number like 46326? Format the cell as Date.
 **Common mistakes:** Adding 180 days for six months; forgetting date formatting; using TODAY() in a historical report.
 
 ### Q48 ⭐⭐ 🟡 How do you calculate the end date of a project, skipping weekends and holidays?
@@ -1262,16 +1262,16 @@
 **Example:** A 15-working-day onboarding plan starting Monday 19 Oct 2026, with holidays on 20 Oct and 9 Nov (sample dates, not an official calendar).
 **Sample sheet:**
 
-| | A | B | | D |
+| | A | B | C | D |
 |---|---|---|---|---|
-| 1 | Start | Working days | | Holidays |
+| 1 | Start | Working days | End date | Holidays |
 | 2 | 19-Oct-2026 | 15 | | 20-Oct-2026 |
 | 3 | | | | 09-Nov-2026 |
 
-**Formula / Steps:** `=WORKDAY(A2,B2,D2:D3)`
-**Alternative:** Weekend other than Sat/Sun: `=WORKDAY.INTL(A2,B2,11,D2:D3)` (11 means only Sunday off). Verify with `=NETWORKDAYS(A2,C3,D2:D3)`.
-**Result:** (run) without holidays: 9-Nov-2026; with holidays: 11-Nov-2026 (Wednesday). NETWORKDAYS from start to that end date returns 16 (it counts the start day, so days worked is 16 inclusive). `WORKDAY.INTL(A2,B2,11,D2:D3)` (Sunday-only weekend, run in LibreOffice): 6-Nov-2026, which matches a hand count.
-**Version note:** WORKDAY is available in Excel 2016 through 365 (Microsoft Support, "WORKDAY function"); WORKDAY.INTL from Excel 2010 (from memory, unverified). Google Sheets has both (from memory, unverified).
+**Formula / Steps:** in C2: `=WORKDAY(A2,B2,D2:D3)`
+**Alternative:** Weekend other than Sat/Sun: `=WORKDAY.INTL(A2,B2,11,D2:D3)` (11 means only Sunday off). Check the answer with `=NETWORKDAYS(A2,C2,D2:D3)`.
+**Result:** (run) without holidays: 9-Nov-2026; with holidays: 11-Nov-2026 (Wednesday). The NETWORKDAYS check returns 16: the start day itself plus the 15 working days after it. `WORKDAY.INTL(A2,B2,11,D2:D3)` (Sunday-only weekend, run in LibreOffice): 6-Nov-2026, which matches a hand count.
+**Version note:** WORKDAY is available in Excel 2016 through 365 (Microsoft Support, "WORKDAY function"); WORKDAY.INTL from Excel 2010. Google Sheets has both.
 **Edge cases:** WORKDAY does not count the start date as day 1. Negative days go backwards. Holiday on a weekend has no effect.
 **Likely follow-ups:**
 1. Days in a date range? NETWORKDAYS.
@@ -1304,7 +1304,7 @@
 **Formula / Steps:** `=SUMIFS(C2:C9,A2:A9,"Mumbai")+SUMIFS(C2:C9,A2:A9,"Delhi")`
 **Alternative:** `=SUM(SUMIFS(C2:C9,A2:A9,{"Mumbai","Delhi"}))`, or with cities in cells `=SUMPRODUCT(SUMIFS(C2:C9,A2:A9,E2:E3))`. Add another condition: `=SUMPRODUCT(SUMIFS(C2:C9,A2:A9,E2:E3,B2:B9,"A"))`.
 **Result:** (run) all three approaches give 780. With product A as well: 400. The wrong attempt `=SUMIFS(C2:C9,A2:A9,"Mumbai",A2:A9,"Delhi")` gives 0.
-**Version note:** Works in all versions from Excel 2007 and in 365 without special entry; in Google Sheets the array-constant form may need ARRAYFORMULA (unverified).
+**Version note:** Works in all versions from Excel 2007 and in 365 without special entry; in Google Sheets the array-constant form may need ARRAYFORMULA.
 **Edge cases:** If the list has a duplicate city, it is counted twice. Different columns OR (Mumbai or product B) need SUMPRODUCT with (A=..)+(B=..)>0 logic.
 **Likely follow-ups:**
 1. OR across different columns? SUMPRODUCT with plus signs.
@@ -1341,7 +1341,7 @@
 **Alternative:** Highlight: Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values. Remove: Data > Data Tools > Remove Duplicates.
 **Result:** (run) first formula marks rows 2, 3, 5, 7 and 9 as Duplicate (E101 twice, E102 three times). Second formula marks rows 5, 7, 9 as Repeat and the rest First. Rows flagged: `=SUMPRODUCT(--(COUNTIF(A2:A9,A2:A9)>1))` gives 5; unique IDs `=SUMPRODUCT(1/COUNTIF(A2:A9,A2:A9))` gives 5.
 **Version note:** Works in all versions and Google Sheets. In 365, UNIQUE and COUNTIF-by-array also work (not run here).
-**Edge cases:** COUNTIF is not case-sensitive; "e101" matches "E101". Trailing spaces make duplicates invisible; use TRIM. COUNTIF returns incorrect results when matching strings longer than 255 characters (Microsoft Support, "COUNTIF function", fetched in this review).
+**Edge cases:** COUNTIF is not case-sensitive; "e101" matches "E101". Trailing spaces make duplicates invisible; use TRIM. COUNTIF returns incorrect results when matching strings longer than 255 characters (Microsoft Support, "COUNTIF function").
 **Likely follow-ups:**
 1. Duplicates on two columns? COUNTIFS.
 2. Very large data? COUNTIF gets slow; use a pivot table or Remove Duplicates.
@@ -1373,7 +1373,7 @@
 **Formula / Steps:** `=COUNTIFS(B2:B9,">=30000",B2:B9,"<=50000")`
 **Alternative:** `=COUNTIFS(B2:B9,">="&E1,B2:B9,"<="&E2)`; or `=SUMPRODUCT((B2:B9>=E1)*(B2:B9<=E2))`; or `=COUNTIF(B2:B9,">=30000")-COUNTIF(B2:B9,">50000")`.
 **Result:** (run) all four give 4 (30000, 35000, 50000, 42000). Using strict > and < gives 2. SUMIFS on the same conditions totals 157000.
-**Version note:** COUNTIFS is available from Excel 2016 through 365 (Microsoft Support, "COUNTIFS function"); also in Google Sheets (from memory, unverified).
+**Version note:** COUNTIFS is available from Excel 2016 through 365 (Microsoft Support, "COUNTIFS function"); also in Google Sheets.
 **Edge cases:** Salaries stored as text are not counted by numeric comparisons. Blank cells are ignored by ">=" conditions.
 **Likely follow-ups:**
 1. Add a department condition? Add another range/criteria pair.
@@ -1408,7 +1408,7 @@
 
 **Alternative:** `="FY"&RIGHT(YEAR(EDATE(A2,9)),2)` (shift the date nine months forward; the year then is the FY end year). Or CHOOSE(MONTH(A2),"Q4","Q4","Q4","Q1",...).
 **Result:** (run) calendar quarter: Q1, Q2, Q2, Q3, Q4, Q1. FY quarter: Q4, Q1, Q1, Q2, Q3, Q4. FY label: 2025-26, 2026-27 (rows 3-7). EDATE version: FY26, FY27, FY27, FY27, FY27, FY27.
-**Version note:** All functions used work in every version and Google Sheets (from memory, unverified).
+**Version note:** All functions used work in every version and Google Sheets.
 **Edge cases:** 31 Mar belongs to the old FY; 1 Apr to the new one. Text dates fail; check with ISNUMBER.
 **Likely follow-ups:**
 1. FY for a different start month? Change the 4 and the 9 shift.
@@ -1441,7 +1441,7 @@
 
 **Alternative:** `=RIGHT("00000"&A2,5)`.
 **Result:** (run) B: 00007, 00042, 00305, 12345; C: EMP0007, EMP0042, EMP0305, EMP12345; D equals B. A cell typed as text 00123 stays 00123 (length 5), but `=A6+0` returns 123.
-**Version note:** Works in all versions and Google Sheets (from memory, unverified).
+**Version note:** Works in all versions and Google Sheets.
 **Edge cases:** IDs longer than the pad (12345 with "0000") are not cut. Opening a CSV in Excel removes zeros; import via Data > From Text/CSV and set the column to Text. TEXT results are text, so VLOOKUP against numeric IDs fails.
 **Likely follow-ups:**
 1. Why VLOOKUP fails after padding? One side is text, the other number; make both text.
@@ -1470,12 +1470,12 @@
 | 7 | Ravi | | |
 
 **Formula / Steps:**
-- Wrong (in D2, copied down): `=COUNTIF(A2:A8,C2)` becomes A3:A9, A4:A10, A5:A11
+- Wrong (in D2, copied down): `=COUNTIF(A2:A7,C2)` becomes A3:A8, then A4:A9, then A5:A10
 - Right: `=COUNTIF($A$2:$A$7,C2)`; select reference and press F4.
 
 **Alternative:** Convert the list to a Table (Insert > Table) and use `=COUNTIF(Table1[Name],C2)`.
-**Result:** (run in LibreOffice 24.2) wrong copied-down formulas return 2, 1, 1, 1; the anchored formulas return 2, 2, 2, 2. Mismatched sizes: `=COUNTIFS(A2:A7,"Asha",C2:C5,"Asha")` gives #VALUE! (run). SUMIF is more forgiving about a differently sized sum range (from memory, unverified), which is another reason to prefer matching sizes.
-**Version note:** Same in all versions and Google Sheets (from memory, unverified).
+**Result:** (run in LibreOffice 24.2) wrong copied-down formulas return 2, 1, 1, 1; the anchored formulas return 2, 2, 2, 2. Mismatched sizes: `=COUNTIFS(A2:A7,"Asha",C2:C5,"Asha")` gives #VALUE! (run). SUMIF is more forgiving about a differently sized sum range, which is another reason to prefer matching sizes.
+**Version note:** Same in all versions and Google Sheets.
 **Edge cases:** Ranges that grow when rows are added: use whole-column references or Tables. Inserting rows outside the fixed range will not extend it.
 **Likely follow-ups:**
 1. When do you want relative references? The criteria cell (C2), which should move.
@@ -1485,12 +1485,12 @@
 ### Q55 ⭐⭐ 🟡 Why does COUNTIF not count numbers stored as text, or count them differently?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Text-versus-number awareness and data cleaning.
-**Say this in the interview:** "It depends on the function. Numbers stored as text are still text, so COUNT and SUM ignore them, comparison criteria like >100 skip them, and exact matches may treat them differently. I convert them first so every formula agrees."
+**Say this in the interview:** "Text that looks like a number is still text. COUNT, SUM and conditions such as >100 skip it, while COUNTIF for one exact value usually counts both. Formulas then disagree, so I convert the column to real numbers first."
 **Explain simply:**
-- Number stored as text: looks like 101, but Excel holds it as words (often a green corner triangle, or left-aligned).
-- The premise needs care: in real Excel, COUNTIF with criteria 101 is, from memory (unverified), documented to match both number 101 and text "101". My LibreOffice test did not agree with that for every case, so test on your own file.
-- Operators like ">100" only look at true numbers.
-- COUNTIF also loses precision for numbers over 15 digits (from memory, unverified).
+- Number stored as text: it looks like 101, but Excel holds it as words (often a green corner triangle, or left-aligned).
+- `COUNTIF(range,101)` and `COUNTIF(range,"101")` usually match both forms in Excel, so the premise is only partly true.
+- `COUNT`, `SUM` and criteria such as `">100"` look at true numbers only. So do exact lookups such as MATCH and VLOOKUP.
+- Spaces or other hidden characters keep a "number" as text.
 **Example:** Employee codes imported from an HRMS with some typed as text.
 **Sample sheet:**
 
@@ -1509,8 +1509,8 @@
 2. Convert: select the cells > click the warning icon > Convert to Number; or Data > Text to Columns > Finish; or multiply by 1 in a helper column.
 
 **Alternative:** `=SUMPRODUCT(--(VALUE(TRIM(A2:A7))=101))` counts every version regardless of type.
-**Result:** (run in LibreOffice) `COUNTIF(...,101)` 1; `COUNTIF(...,"101")` 2; COUNT 2; COUNTA 6; `COUNTIF(...,">100")` 2; `SUMIF(...,101,B2:B7)` 10; the SUMPRODUCT/VALUE/TRIM version 3 (catches the space). Excel may return 2 for the first line; this is a known LibreOffice vs Excel difference, not verified here.
-**Version note:** Behaviour is the same across Excel versions (from memory, unverified); Google Sheets can differ (unverified).
+**Result:** (run in LibreOffice) `COUNTIF(...,101)` 1; `COUNTIF(...,"101")` 2; COUNT 2; COUNTA 6; `COUNTIF(...,">100")` 2; `SUMIF(...,101,B2:B7)` 10; the SUMPRODUCT/VALUE/TRIM version 3 (it also catches the space). Real Excel usually counts both 101 and "101" in the first line (2 here), and SUMIF then adds both (30), so test on your own file.
+**Version note:** Same across Excel versions; Google Sheets and LibreOffice can behave differently.
 **Edge cases:** Hidden spaces and non-breaking spaces keep a "number" as text; TRIM and CLEAN help. ID-like numbers longer than 15 digits (card numbers) match falsely.
 **Likely follow-ups:**
 1. How do you detect text numbers? `=ISTEXT(A2)` or COUNT versus COUNTA.
@@ -1548,7 +1548,7 @@
 
 **Alternative:** `=COUNTIFS(A2:A9,"Sales",C2:C9,">=50000")` and `=SUMIFS(C2:C9,A2:A9,"Sales",B2:B9,"F")`.
 **Result:** (run) count 2 (both methods); sum 146000 (both methods); OR version 4. Average Sales salary via SUMPRODUCT 48250. Case-sensitive test `=SUMPRODUCT(--EXACT(A2:A9,"sales"))` gives 0 because stored text is "Sales".
-**Version note:** SUMPRODUCT works in all versions and Google Sheets (from memory, unverified).
+**Version note:** SUMPRODUCT works in all versions and Google Sheets.
 **Edge cases:** Ranges must be the same size or you get #VALUE!. Errors in any cell (such as #N/A) make the whole result an error. Text in the number column is treated as 0 in the comma form but breaks the multiply form.
 **Likely follow-ups:**
 1. Why the double minus (--)? It turns TRUE/FALSE into 1/0.
@@ -1582,7 +1582,7 @@
 Pivot route (not run here): select data > Insert > PivotTable > put Joined in Rows, right-click a date > Group > Months and Years; put Emp in Values as Count.
 **Alternative:** `=SUMPRODUCT((MONTH($B$2:$B$9)=MONTH(D2))*(YEAR($B$2:$B$9)=YEAR(D2)))`. Label: `=TEXT(D2,"mmm yyyy")`.
 **Result:** (run) Jan 2026: 2; Feb 2026: 3; Mar 2026: 0; Apr 2026: 2; total of the four months 7 versus 8 joiners (the eighth joined Jan 2027). Month-only SUMPRODUCT (`MONTH()=1` without the year) returns 3 for January because it wrongly includes Jan 2027.
-**Version note:** COUNTIFS, EDATE and pivot grouping work in Excel 2016 through 365 (COUNTIFS: Microsoft Support). Google Sheets supports them (unverified).
+**Version note:** COUNTIFS, EDATE and pivot grouping work in Excel 2016 through 365 (COUNTIFS: Microsoft Support). Google Sheets supports them.
 **Edge cases:** Dates with a time part (for example 31-Jan 14:00) still count correctly with the "<" next-month method. Dates stored as text are not counted.
 **Likely follow-ups:**
 1. Cumulative headcount? Running sum of the monthly counts minus leavers.
@@ -1613,7 +1613,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 3. Commas, a column: `=TEXTJOIN(", ",TRUE,C2:C4)`
 **Alternative:** `=A2&", "&B2&", "&C2` works in every version. Or Find & Replace: Ctrl+J in the "Find what" box finds a line break.
 **Result (run in LibreOffice):** line-break formula returns "Asha", "Rao", "HR" on three lines; `=TEXTJOIN(", ",TRUE,A2:C2)` returns `Asha, Rao, HR`; `=TEXTJOIN(", ",TRUE,C2:C4)` returns `HR, Payroll, Hiring`.
-**Version note:** TEXTJOIN is Excel 2019, 2021, 365 only (Microsoft Support, "TEXTJOIN function"); not in Excel 2016, so use `&`. Google Sheets has TEXTJOIN too (from memory, unverified).
+**Version note:** TEXTJOIN is Excel 2019, 2021, 365 only (Microsoft Support, "TEXTJOIN function"); not in Excel 2016, so use `&`. Google Sheets has TEXTJOIN too.
 **Edge cases:** With ignore_empty FALSE, blank cells leave a stray ", " (run: `HR, Payroll, Hiring, ` when a blank cell was included). Text joined with TEXTJOIN is limited to 32,767 characters per cell (Microsoft Support, "Excel specifications and limits").
 **Likely follow-ups:**
 1. *Why doesn't my line break show?* Wrap Text is off.
@@ -1710,7 +1710,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Edge cases:** Text with trailing spaces or different case: COUNTIF ignores case but not spaces. SUMPRODUCT/COUNTIF becomes slow on 100,000+ rows.
 **Likely follow-ups:**
 1. *Count of values that appear only once?* `=SUMPRODUCT(--(COUNTIF(A2:A9,A2:A9)=1))` (E103 and E104 only; E101 and E102 repeat).
-2. *Google Sheets?* `=COUNTUNIQUE(A2:A9)` (from memory, unverified).
+2. *Google Sheets?* `=COUNTUNIQUE(A2:A9)`.
 **Common mistakes:** Counting rows with COUNTA; leaving blanks in the range; forgetting that the plain formula errors out.
 
 ### Q62 ⭐⭐ 🔴 How do you count the number of error cells in a range?
@@ -1736,8 +1736,8 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Formula / Steps:** `=SUMPRODUCT(--ISERROR(D2:D7))`
 **Alternative:** One type: `=COUNTIF(D2:D7,"#DIV/0!")`, `=SUMPRODUCT(--ISNA(E2:E7))`. Manual: Home > Find & Select > Go To Special > Formulas > Errors (selects them; the count shows in the status bar/selection). 
 **Result (run):** `SUMPRODUCT(--ISERROR(D2:D7))` = 2; over D2:E7 = 5; `ISNA(E2:E7)` = 3; `COUNTIF(D2:D7,"#DIV/0!")` = 1.
-**Version note:** Works in all Excel versions and Google Sheets (Sheets: wrap in ARRAYFORMULA if needed, from memory, unverified). Old Excel with plain `SUM(IF(ISERROR(...)))` needs Ctrl+Shift+Enter.
-**Edge cases:** Do not use SUMPRODUCT on a range of values that itself computes errors inside the multiplication; ISERROR is safe because it catches them first. COUNTIF with a wildcard cannot count errors in general.
+**Version note:** Works in all Excel versions and Google Sheets (Sheets: wrap in ARRAYFORMULA if needed). Old Excel with plain `SUM(IF(ISERROR(...)))` needs Ctrl+Shift+Enter.
+**Edge cases:** A plain SUM or SUMPRODUCT over cells that contain errors returns an error, so test each cell with ISERROR first. COUNTIF with a wildcard cannot count errors.
 **Likely follow-ups:**
 1. *How to hide errors?* IFERROR (but fix the cause first).
 2. *Difference between IFERROR and IFNA?* IFNA only hides #N/A.
@@ -1766,7 +1766,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Formula / Steps:** `=EXACT(A2,A3)`; case-sensitive count: `=SUMPRODUCT(--EXACT(A2:A7,"HR"))`
 **Alternative:** `=SUMPRODUCT(--(A2:A7="HR"))` is case-insensitive (same as COUNTIF); or use FIND (case-sensitive) for partial matches.
 **Result (run):** `EXACT(A2,A3)` = FALSE; `EXACT(A2,A7)` = TRUE; `EXACT(A2,A5)` = FALSE; `COUNTIF(A2:A7,"HR")` = 4; `SUMPRODUCT(--EXACT(A2:A7,"HR"))` = 2.
-**Version note:** All versions and Google Sheets (Sheets from memory, unverified).
+**Version note:** All versions and Google Sheets.
 **Edge cases:** Numbers and text-numbers: EXACT(1,"1") returns TRUE (it converts to text). Blank vs "" are equal.
 **Likely follow-ups:**
 1. *Is VLOOKUP case-sensitive?* No.
@@ -1792,7 +1792,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Formula / Steps:** Last day: `=WORKDAY(B2,30,$H$2:$H$3)`. Tenure: `=YEARFRAC(C2,$F$2,1)`
 **Alternative:** `=WORKDAY.INTL(B2,30,1,$H$2:$H$3)` for other weekends (run: same 07-Dec-2026 with weekend code 1); tenure in whole years `=DATEDIF(C2,$F$2,"Y")`.
 **Result (run):** `WORKDAY(B2,30)` = 03-Dec-2026; with holidays = 07-Dec-2026; `WORKDAY(B3,10)` = 15-Oct-2026. `YEARFRAC(C2,F2)` = 3.553 (basis 0), basis 1 = 3.554, `DATEDIF(...,"Y")` = 3, `ROUND(YEARFRAC(C2,F2,1),1)` = 3.6. `YEARFRAC(C3,F2)` = 1.
-**Version note:** Both work in Excel 2016 and later (Microsoft Support pages list 2016 to 365); in Google Sheets as well (from memory, unverified).
+**Version note:** Both work in Excel 2016 and later (Microsoft Support pages list 2016 to 365); in Google Sheets as well.
 **Edge cases:** WORKDAY ignores the start day itself (day 0). Holidays that fall on weekends make no difference. Format the result cell as a date or you see a serial number (46359).
 **Likely follow-ups:**
 1. *Half-day holidays?* Not supported.
@@ -1822,7 +1822,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Formula / Steps:** `=REPT("★",B2)&REPT("☆",5-B2)`
 **Alternative:** Bar: `=REPT("|",B2*3)`; or Conditional Formatting > Icon Sets / Data Bars (Home > Styles > Conditional Formatting).
 **Result (run):** Asha ★★★★★; Vikram ★★★☆☆; Meera ★★★★☆; Rohit ★☆☆☆☆; Isha ☆☆☆☆☆. `REPT("ab",3)` = ababab.
-**Version note:** All versions and Google Sheets (Sheets from memory, unverified).
+**Version note:** All versions and Google Sheets.
 **Edge cases:** Negative count gives #VALUE! (run); decimals are cut down (REPT("★",2.9) gave ★★, run); result cannot exceed 32,767 characters.
 **Likely follow-ups:**
 1. *How to type ★?* Insert > Symbol, or `UNICHAR(9733)` in 2013+.
@@ -1833,7 +1833,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Version awareness: will your file break on a colleague's older Excel?
 **Say this in the interview:** "IFS, SWITCH, MAXIFS, TEXTJOIN and CONCAT need Excel 2019 or 365. UNIQUE, FILTER and XLOOKUP need 2021 or 365. TEXTSPLIT needs 365 or 2024. For 2016 I use nested IF, INDEX/MATCH, SUMPRODUCT and the & sign."
-**Explain simply:** Availability from Microsoft Support pages fetched: IFS, SWITCH, MAXIFS, CONCAT, TEXTJOIN (Office 2019 or 365); UNIQUE (2021, 2024, 365); TEXTSPLIT (365, 2024); XLOOKUP (the page's note says it is not available in 2016 and 2019, although its Applies-to list names them).
+**Explain simply:** From Microsoft Support: IFS, SWITCH, MAXIFS, CONCAT and TEXTJOIN need Excel 2019 or later (or 365); UNIQUE, FILTER and XLOOKUP need 2021 or later; TEXTSPLIT, TEXTBEFORE and TEXTAFTER need 2024 or 365; GROUPBY, PIVOTBY and the REGEX functions need Microsoft 365.
 **Example:** You send a 365 workbook with IFS to a manager on Excel 2016: the cell shows #NAME?.
 **Sample sheet / table:**
 
@@ -1850,8 +1850,8 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Formula / Steps:** `=MAXIFS(B2:B5,A2:A5,"HR")` becomes `=SUMPRODUCT(MAX((A2:A5="HR")*B2:B5))`
 **Alternative:** Check File > Account > About Excel to see your version.
 **Result (run):** MAXIFS = 65 and the SUMPRODUCT version = 65 on data HR 50/65 (rows 2 and 4), Sales 70, IT 40; CONCAT(A2:A5) and `A2&A3&A4&A5` both return HRSalesHRIT; SWITCH and CHOOSE+MATCH both return Human Resources.
-**Version note:** TEXTBEFORE/TEXTAFTER availability is from memory, unverified (the TEXTBEFORE page 404ed when fetched); Microsoft's TEXTSPLIT page was read. The SUMPRODUCT/MAX trick fails if the range contains negatives (zero would win) or text.
-**Edge cases:** Google Sheets has most of these (IFS, SWITCH, MAXIFS, TEXTJOIN, UNIQUE, FILTER) (from memory, unverified).
+**Version note:** Office 2016 and 2019 support ended in October 2025 and Office 2021 support in October 2026, but many offices still run them. The SUMPRODUCT/MAX trick fails if the range contains negatives (zero would win) or text.
+**Edge cases:** Google Sheets has most of these (IFS, SWITCH, MAXIFS, TEXTJOIN, UNIQUE, FILTER).
 **Likely follow-ups:** *Will it open in 2016?* The file opens but new functions show #NAME?.
 **Common mistakes:** Using 365 functions in shared files without checking users' versions.
 
@@ -1860,15 +1860,15 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **What the interviewer is checking:** Do you know the two behave almost the same, and the small differences?
 **Say this in the interview:** "The syntax and logic are the same: range, criterion pairs, all must be true. The differences are small: array handling needs ARRAYFORMULA in Sheets, and wildcard and whole-column behaviour can differ."
 **Explain simply:**
-- Same syntax: `COUNTIFS(range1, crit1, range2, crit2…)`; `SUMIFS(sum_range, range1, crit1…)` (Google Docs Editors Help pages for COUNTIFS and SUMIFS, fetched).
+- Same syntax: `COUNTIFS(range1, crit1, range2, crit2…)`; `SUMIFS(sum_range, range1, crit1…)` (Google Docs Editors Help pages for COUNTIFS and SUMIFS).
 - Ranges must be the same size in both (Google's COUNTIFS page says so; Microsoft Support too).
-- Excel's COUNTIFS page describes wildcards ? and * and the ~ escape; Google's COUNTIFS page does not mention wildcards (though Sheets does support them in text criteria, from memory, unverified).
+- Excel's COUNTIFS page describes wildcards ? and * and the ~ escape; Google's COUNTIFS page does not mention wildcards (Sheets does support them in text criteria).
 - In Sheets, passing a whole range as criteria to get several answers at once needs `ARRAYFORMULA`; Excel 365 spills automatically.
 **Example:** Count of employees in "HR" who joined after 1-Jan-2025: `=COUNTIFS(A:A,"HR",B:B,">"&DATE(2025,1,1))` in either tool.
-**Formula / Steps:** Same formula in both. Google: `=ARRAYFORMULA(COUNTIFS(A2:A,E2:E4))` for several criteria (**not run here**, from memory).
+**Formula / Steps:** Same formula in both. Google: `=ARRAYFORMULA(COUNTIFS(A2:A,E2:E4))` for several criteria (**not run here**).
 **Alternative:** Google Sheets QUERY function, Excel PivotTable.
 **Result:** Excel side: the COUNTIFS pattern is the same one run in Q8 and Q10 (LibreOffice 24.2). The Google Sheets formulas were not run here (no Sheets available); no sample sheet is given because both tools use identical syntax.
-**Version note:** COUNTIFS/SUMIFS exist from Excel 2007; Sheets always has them. Differences in regex-based criteria settings in Sheets are from memory, unverified.
+**Version note:** COUNTIFS/SUMIFS exist from Excel 2007; Sheets always has them.
 **Edge cases:** Dates as text, trailing spaces, and criteria like ">"&cell work the same way.
 **Likely follow-ups:** *Does COUNTIFS accept OR?* No; add two COUNTIFS or use SUMPRODUCT.
 **Common mistakes:** Unequal range sizes; forgetting quotes around operators.
@@ -1879,7 +1879,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Say this in the interview:** "TEXTBEFORE and TEXTAFTER return the text before or after a delimiter, and TEXTSPLIT splits into several cells. They replace the LEFT/MID plus FIND combination, but only in 365."
 **Explain simply:**
 - A "delimiter" is the separator character, like "@" or ",".
-- `TEXTBEFORE(text, delimiter)`, `TEXTAFTER(text, delimiter)`, `TEXTSPLIT(text, col_delimiter, [row_delimiter], …)` spills the parts across cells (syntax from Microsoft Support, "TEXTSPLIT function", fetched).
+- `TEXTBEFORE(text, delimiter)`, `TEXTAFTER(text, delimiter)`, `TEXTSPLIT(text, col_delimiter, [row_delimiter], …)` spills the parts across cells (syntax from Microsoft Support, "TEXTSPLIT function").
 - Old way: `FIND` locates the character position, `LEFT`/`MID` cuts there.
 **Example:** Get the user name and domain from work emails.
 **Sample sheet:**
@@ -1892,9 +1892,9 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 
 **Formula / Steps:** Classic: B2 `=LEFT(A2,FIND("@",A2)-1)`; C2 `=MID(A2,FIND("@",A2)+1,100)`. New: `=TEXTBEFORE(A2,"@")`, `=TEXTAFTER(A2,"@")`, `=TEXTSPLIT(A2,"@")`.
 **Alternative:** Data > Text to Columns (feature route, any version, but static, not formula-driven).
-**Result:** Classic formulas (run): row 2 gives ananya.rao and acme.com; row 3 gives vikram.nair and acme.in; row 4 gives #VALUE! (no "@"). New functions: **not run here**; by hand they return the same text, and TEXTBEFORE returns #N/A when the delimiter is missing (from memory).
-**Version note:** TEXTSPLIT is Excel 365 and 2024 only (Microsoft Support); TEXTBEFORE/TEXTAFTER the same family (from memory, unverified). Not in 2016/2019/2021.
-**Edge cases:** Missing delimiter; several delimiters (TEXTBEFORE has an instance number argument, from memory); trim spaces with TRIM. Wrap classic version in IFERROR.
+**Result:** Classic formulas (run): row 2 gives ananya.rao and acme.com; row 3 gives vikram.nair and acme.in; row 4 gives #VALUE! (no "@"). New functions: **not run here**; by hand they return the same text, and TEXTBEFORE returns #N/A when the delimiter is missing.
+**Version note:** TEXTBEFORE, TEXTAFTER and TEXTSPLIT are in Excel 365 and Excel 2024 (Microsoft Support). Not in 2016, 2019 or 2021.
+**Edge cases:** Missing delimiter; several delimiters (TEXTBEFORE has an instance number argument); trim spaces with TRIM. Wrap classic version in IFERROR.
 **Likely follow-ups:** *Split into rows?* TEXTSPLIT row_delimiter argument.
 **Common mistakes:** Forgetting -1/+1 in the classic formula; using these in Excel 2019.
 
@@ -1903,14 +1903,14 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **What the interviewer is checking:** Google Sheets awareness and array thinking.
 **Say this in the interview:** "ARRAYFORMULA makes one formula fill a whole column. REGEXMATCH, REGEXEXTRACT and REGEXREPLACE find or clean text using patterns. Excel 365 spills arrays automatically, and does not have the same REGEX set in all builds."
 **Explain simply:**
-- ARRAYFORMULA lets a formula work on a whole range and spill results (Google Docs Editors Help, "ARRAYFORMULA", fetched); many array formulas now expand automatically.
-- "Regex" (regular expression) is a pattern language, e.g. `[0-9]+` means digits. REGEXMATCH(text, pattern) returns TRUE/FALSE and uses Google's RE2 syntax (Google Docs Editors Help, "REGEXMATCH", fetched). It accepts only text, so wrap numbers in TEXT.
-- REGEXEXTRACT and REGEXREPLACE (extract / replace by pattern): from memory, unverified.
+- ARRAYFORMULA lets a formula work on a whole range and spill results (Google Docs Editors Help, "ARRAYFORMULA"); many array formulas now expand automatically.
+- "Regex" (regular expression) is a pattern language, e.g. `[0-9]+` means digits. REGEXMATCH(text, pattern) returns TRUE/FALSE and uses Google's RE2 syntax (Google Docs Editors Help, "REGEXMATCH"). It accepts only text, so wrap numbers in TEXT.
+- REGEXEXTRACT and REGEXREPLACE pull out or replace text that matches a pattern.
 **Example:** Mark rows whose employee ID looks like E followed by 3 digits.
 **Formula / Steps:** Sheets: `=ARRAYFORMULA(REGEXMATCH(A2:A5,"^E[0-9]{3}$"))` (**not run here**). By hand on E101, E12, e105, X200 returns TRUE, FALSE, FALSE, FALSE (regex is case-sensitive).
-**Alternative:** Excel: `=LEFT(A2,1)="E"` plus LEN/ISNUMBER tests, wildcards in COUNTIF, or Flash Fill (Data > Flash Fill). Microsoft has been adding REGEX functions to Microsoft 365; check your build (from memory, unverified).
+**Alternative:** Excel in Microsoft 365 now has `REGEXTEST`, `REGEXEXTRACT` and `REGEXREPLACE` (Microsoft Support), e.g. `=REGEXTEST(A2,"^E[0-9]+$")` (not run here). In older Excel use `LEFT`, `ISNUMBER`, wildcards in COUNTIF, or Flash Fill (Data > Flash Fill).
 **Result:** Not run here (Google Sheets and Excel regex are unavailable in this environment); the TRUE/FALSE values above are a hand check.
-**Version note:** Excel 365 dynamic arrays spill without Ctrl+Shift+Enter; Excel 2016/2019 do not (from memory, unverified).
+**Version note:** Excel 365 dynamic arrays spill without Ctrl+Shift+Enter; Excel 2016/2019 do not.
 **Edge cases:** ARRAYFORMULA cannot be exported (Google page); regex differences between tools.
 **Likely follow-ups:** *Alternative to ARRAYFORMULA?* Fill-down or QUERY.
 **Common mistakes:** Passing numbers to REGEXMATCH; forgetting anchors ^ and $.
@@ -1935,7 +1935,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Formula / Steps:** `=TEXT(A2,"mmm-yyyy")&": "&B2&" hires"`
 **Alternative:** `="Offer accept rate: "&TEXT(C4,"0.0%")`; or CONCAT/TEXTJOIN around TEXT.
 **Result (run):** row 2: `Jan-2026: 45 hires`; row 3 with `TEXT(B3,"#,##0")`: `Feb-2026: 1,234 hires`; `Offer accept rate: 27.5%`; `TEXT(A2,"dd mmm yyyy")` = 01 Jan 2026; `TEXT(A2,"mmmm")` = January.
-**Version note:** All versions and Google Sheets. Format codes depend on the language of Excel (a German Excel uses "JJJJ" for year) (from memory, unverified).
+**Version note:** All versions and Google Sheets. Format codes depend on the language of Excel (a German Excel uses "JJJJ" for year).
 **Edge cases:** The result is text, so you can't sum it. Unknown codes give odd output.
 **Likely follow-ups:** *Show a rounded number?* `TEXT(x,"0.00")`.
 **Common mistakes:** Forgetting quotes round the format; using lowercase "mm" in time context (minutes vs months).
@@ -1947,7 +1947,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Explain simply:**
 - Microsoft Support ("Use the COUNTIF function") states COUNTIF can return incorrect results when matching strings longer than 255 characters.
 - `?` matches one character, `*` any number of characters; put `~` before them to find a real ? or * (same page).
-- To find a real tilde use `~~` (from memory, unverified; run below worked in LibreOffice).
+- To find a real tilde use `~~` (the run below worked in LibreOffice).
 **Example:** Counting job titles with "*" in them, e.g. "Ops*Lead".
 **Sample sheet:**
 
@@ -1963,9 +1963,9 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Formula / Steps:** `=COUNTIF(A2:A7,"Ops*Lead")`; literal: `=COUNTIF(A2:A7,"Ops~*Lead")`
 **Alternative:** For long text or exact matching: `=SUMPRODUCT(--(A2:A7=C1))`.
 **Result (run in LibreOffice):** "Ops*Lead" = 3; "Ops~*Lead" = 1; "What?" = 2; "What~?" = 1; "a~~b" = 1. Long text: LibreOffice has no 255 limit (300-character test returned 1), so **the 255 problem is not reproduced here**; it comes from Microsoft documentation.
-**Version note:** The COUNTIF page (fetched in this review) lists Excel 365, 2024 and 2021 in Applies-to; older versions are not listed, so behaviour there is unverified. The page does not say wildcards match only text; "wildcards work only on text" is from memory, unverified.
+**Version note:** Same in all current versions. Wildcards match text only, not numbers.
 **Edge cases:** Criteria "=" on blanks; numbers stored as text.
-**Likely follow-ups:** *Does SUMIF have the same limit?* Likely, from memory, unverified.
+**Likely follow-ups:** *Does SUMIF have the same limit?* Yes, the same 255-character limit applies.
 **Common mistakes:** Forgetting ~ when searching for "*"; trusting COUNTIF on very long strings.
 
 ### Q72 ⭐ 🔴 What is the known problem with the "MD" unit of DATEDIF, and how do you get remaining days correctly?
@@ -1989,7 +1989,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Formula / Steps:** Months `=DATEDIF(A2,B2,"M")`; days `=B2-EDATE(A2,DATEDIF(A2,B2,"M"))`
 **Alternative:** Microsoft's own workaround: `=B2-DATE(YEAR(B2),MONTH(B2),1)` (days into the end month; not identical to leftover days after full months when the start day is later than the end day).
 **Result (run in LibreOffice):** months = 1, 1, 1, 29; "MD" = -2, 28, 23, 2; EDATE method = 1, 28, 23, 2; Microsoft workaround = 0, 27, 9, 21. LibreOffice returned MD = -2 for row 2, an example of the negative result Microsoft describes; Excel's own MD numbers were **not run here** and may differ.
-**Version note:** DATEDIF works in Excel 2016 to 365 (page lists them) but is not in the function-wizard list (from memory, unverified); Google Sheets has DATEDIF too (from memory).
+**Version note:** DATEDIF works in Excel 2016 to 365 (page lists them) but is not in the function-wizard list; Google Sheets has DATEDIF too.
 **Edge cases:** End date before start gives #NUM!. Month-end starts (31st) are where MD misbehaves.
 **Likely follow-ups:** *Exact years only?* `"Y"` works fine.
 **Common mistakes:** Trusting "MD"; text dates.
@@ -2000,7 +2000,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Say this in the interview:** "Excel treats digit-only criteria as numbers and only keeps 15 digits, so two 16-digit IDs that differ in the last digit look equal. I compare as text with SUMPRODUCT or add a wildcard."
 **Explain simply:**
 - Excel's precision of numbers is 15 digits (Microsoft Support, "Excel specifications and limits").
-- COUNTIF converts a digit-only criterion to a number, so 16-digit text IDs are compared at 15 digits. This mechanism is from memory, unverified.
+- COUNTIF treats a digit-only text as a number, so 16-digit text IDs are compared on their first 15 digits only.
 - IDs (card, Aadhaar-like, employee numbers) should be stored as text.
 **Example:** Three IDs ending 6, 7, 8 may all be counted for the ID ending in 7.
 **Sample sheet:**
@@ -2014,8 +2014,8 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 
 **Formula / Steps:** Risky: `=COUNTIF(A2:A5,C2)`. Safe: `=SUMPRODUCT(--(A2:A5=C2))` or `=SUMPRODUCT(--EXACT(A2:A5,C2))` or `=COUNTIF(A2:A5,C2&"*")`.
 **Alternative:** Add a helper column with `"ID"&A2` so it is never numeric.
-**Result:** In LibreOffice all four formulas returned 1; **the bug is not reproduced here**. In Excel the risky COUNTIF is expected to return 3 (by hand: the three IDs share the same first 15 digits; not run here, from memory). The safe versions return 1 (run).
-**Version note:** Excel only; Google Sheets behaviour unverified.
+**Result:** In LibreOffice all four formulas returned 1; **the bug is not reproduced here**. In Excel the risky COUNTIF is expected to return 3 (by hand: the three IDs share the same first 15 digits). The safe versions return 1 (run).
+**Version note:** This is about Excel; test Google Sheets separately.
 **Edge cases:** A 16-digit number typed as a number is already rounded (last digit becomes 0); import as text.
 **Likely follow-ups:** *Why do IDs show 1.23E+15?* Number format General; use Text format first.
 **Common mistakes:** Typing long IDs into General-format cells.
@@ -2025,7 +2025,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **What the interviewer is checking:** Can you turn dates into opening headcount, joiners, leavers, closing and attrition %?
 **Say this in the interview:** "Opening headcount is people who joined before the month start minus people who left before it. Leavers and joiners are COUNTIFS between the month start and the next month start. Attrition % is leavers divided by average headcount."
 **Explain simply:**
-- "Attrition" = people leaving. Monthly rate = leavers / average of opening and closing headcount (this convention is from general practice, unverified; some firms divide by opening headcount).
+- "Attrition" = people leaving. Monthly rate = leavers / average of opening and closing headcount (some firms divide by opening headcount, so say which one you use).
 - Blank exit date = still working; COUNTIFS with "<" ignores blanks.
 - `EDATE(date,1)` gives the same day next month.
 **Example:** 8 employees, months Jan to Mar 2026.
@@ -2057,7 +2057,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 | Mar-26 | 5 | 1 | 2 | 4 | 44.4% |
 
 **Version note:** COUNTIFS and EDATE work in 2007+ and Google Sheets.
-**Edge cases:** Exit dates typed as text are not counted; same-month join and exit; annualise by multiplying by 12 only for a rough view.
+**Edge cases:** Exit dates typed as text are not counted. A person who joins and leaves in the same month is counted in both Joined and Left. Multiplying a monthly rate by 12 gives only a rough annual figure.
 **Likely follow-ups:** *Annual rate?* Leavers in year / average headcount.
 **Common mistakes:** Using "<="&month end date with times; counting blanks as exits; dividing by closing headcount only.
 

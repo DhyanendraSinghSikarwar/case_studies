@@ -96,8 +96,8 @@
 **Explain simply:**
 - Draw the statements in the most spread-out way and in the most overlapping way. Test the conclusion in both.
 - Worked example: "Some analysts are auditors; some auditors are lawyers." "Some analysts are lawyers" is true if the overlaps coincide and false if they do not, so it is only possible.
-- Most statement-conclusion questions ask which "follow", so keep only conclusions true in every diagram (a few, like Q42 and Q71 here, ask you to classify each one as certain, possible or false).
-**Check:** Verified by script: for Q1, Q2 and Q11 I counted, over every model, whether each conclusion was true always, sometimes or never.
+- Most statement-conclusion questions ask which "follow", so keep only conclusions true in every diagram (a few, like {{Q42}} and {{Q71}} here, ask you to classify each one as certain, possible or false).
+**Check:** Verified by script: for {{Q1}}, {{Q2}} and {{Q11}} I counted, over every model, whether each conclusion was true always, sometimes or never.
 **Likely follow-ups:** 1) *Is "all" stronger than "some"?* Yes; "all A are B" guarantees an overlap, so "some A are B" follows (given A is not empty). 2) *Can a conclusion be neither follows nor possible?* Yes: contradicted ones, where it is false in every diagram.
 **Common mistakes / traps:** Choosing a conclusion because it matches the diagram you drew first. Always try to break it with a second diagram.
 
@@ -167,7 +167,7 @@
 5. The total of 60 is not needed for this; it just tells us there are 60 - 45 = 15 non-analysts.
 **Check:** Verified by arithmetic script and by hand: 36 + 9 + 15 = 60, consistent.
 **Explain simply:**
-- "Only" reverses the direction (see Q5).
+- "Only" reverses the direction (see {{Q5}}).
 - When one group is inside another, the difference of the counts is the leftover.
 **Likely follow-ups:** 1) *If the rule were "All analysts are managers", what would happen?* 45 analysts would all be managers, and there would be 36 managers in total, which is impossible (45 > 36). 2) *How many employees are neither analysts nor managers?* 15.
 **Common mistakes / traps:** Answering 60 - 36 = 24 or 60 - 45 = 15, or letting the 60 mislead you.
@@ -248,7 +248,7 @@
 **Asked at:** commonly asked (no company-specific report found); "some not plus all" items are a known trap (prep-site topic, unverified).
 **What the interviewer is checking:** Not turning "some bags are not cups" into anything about plates.
 **Say this in the interview:** "The bags that are not cups may or may not be plates, since the 'all' statement only covers cups. So I, II and III each fail in some picture. No single conclusion follows."
-**Answer:** **None of I, II, III follows by itself.** (Remark: I and II are the opposite-type pair for bags and plates; at least one of "some bags are not plates" or "some bags are plates" is always true, but both can be true together, so this is not a strict either-or.)
+**Answer:** **None of I, II, III follows by itself.** (Remark: I and II are the opposite-type pair for bags and plates; at least one of "some bags are not plates" or "some bags are plates" is always true, but both can be true together, so this is not a strict either-or. Many Indian exam keys still mark such a "some" / "some not" pair on the same two groups as "either I or II", so pick that if it is offered; see {{Q17}}.)
 **Step-by-step reasoning:**
 1. Cups are inside plates. The bags that are not cups sit outside the cup circle.
 2. They may be inside the plate circle (then I could be false) or outside it (then II could be false).
@@ -316,7 +316,7 @@
 - Contrapositive: "If P then Q" is equivalent to "If not Q then not P". It is the only safe way to reverse a rule.
 - Denying the end of the chain (loaded means not reviewed) lets you deny every earlier link.
 **Likely follow-ups:** 1) *Record Y was flagged: what follows?* Y was sent to review and not loaded; whether it had a missing ID is unknown (a record could be flagged for another reason). 2) *Record Z has no missing ID: can it be loaded?* Not decided by these rules.
-**Common mistakes / traps:** Saying "loaded, so it was never flagged" is right, but also claiming "no missing ID means loaded" is wrong; and thinking II or III is "possibly true" (they are definitely false here).
+**Common mistakes / traps:** Adding the converse "no missing ID means it gets loaded" (the rules do not say that); or calling II or III "possibly true" (once X is loaded they are definitely false).
 
 ### Q19 ⭐⭐⭐ 🟡 Statement: "A claim is paid only if the policy is active." Which of these is equivalent? (a) If the policy is active, the claim is paid. (b) If the claim is paid, the policy is active. (c) If the policy is not active, the claim is paid. (d) The claim is paid if and only if the policy is active.
 **Asked at:** commonly asked (no company-specific report found); "only if" wording is a standard trap in prep-site deductive sections (unverified).
@@ -493,7 +493,7 @@
 - Negating "all" gives "some not": one counter-example kills a universal claim.
 - Data link: a filter "NOT (all rows pass)" means at least one row fails.
 **Likely follow-ups:** 1) *Negate "Some invoices are paid".* No invoice is paid. 2) *Negate "All invoices are valid".* Some invoice is not valid.
-**Common mistakes / traps:** Choosing "No A is B" as the negation of "All A are B" (the classic wrong option in Q9 style questions).
+**Common mistakes / traps:** Choosing "No A is B" as the negation of "All A are B" (the classic wrong option in {{Q9}} style questions).
 
 ### Q27 ⭐⭐ 🟢 How do you translate "A if B", "A only if B", "A if and only if B" and "A unless B" into if-then form?
 **Asked at:** commonly asked (no company-specific report found); translating if/only if/unless is a standard prep item (unverified).
@@ -517,7 +517,7 @@
 **Explain simply:**
 - Sufficient: enough by itself. Necessary: required but maybe not enough.
 - "Unless" is usually read as one-way (only the exception is guaranteed to allow it); some writers mean "if and only if", so look at context.
-**Likely follow-ups:** 1) *"Refund is not processed unless manager approves"?* Processed then approved (Q20). 2) *Is "A if B" the same as "A only if B"?* No, they are converses.
+**Likely follow-ups:** 1) *"Refund is not processed unless manager approves"?* Processed then approved ({{Q20}}). 2) *Is "A if B" the same as "A only if B"?* No, they are converses.
 **Common mistakes / traps:** Treating "only if" like "if"; treating "unless" as "if" without the "not".
 
 ### Q28 ⭐⭐ 🟢 Which of the four statement forms can be converted simply ("All", "No", "Some", "Some not"), and which cannot? Give one example where the reversed statement is wrong.
@@ -550,7 +550,7 @@
 2. Combine statements with the quick rules (below) and draw the *most spread-out* picture, where nothing overlaps unless forced.
 3. For each conclusion, ask "Is it true in every picture?" Try to break it by moving circles apart or together.
 4. Tick conclusions that survive; mark the rest.
-5. Check the either-or case for any untouched pair of conclusions about the same two groups (Q17).
+5. Check the either-or case for any untouched pair of conclusions about the same two groups ({{Q17}}).
 6. Pick the option that matches the ticked set.
 **Fast method (quick rules, each verified by script):**
 - All A are B + All B are C gives All A are C.
@@ -779,12 +779,12 @@
 3. Or they could all be non-clients. Then II fails.
 4. III: all sellers could be non-buyers (statement 2 only needs one), so no buyer need be a seller; III fails.
 5. So each conclusion is possible but none is forced.
-**Fast method (30 seconds):** The middle group (buyers) is excluded in both statements: negative plus negative gives nothing. Say "none follow" unless an either-or pair is offered. Here I and II are not contradictories (both can be true together), so no either-or applies.
+**Fast method (30 seconds):** The middle group (buyers) is excluded in both statements: negative plus negative gives nothing. Say "none follow" unless an either-or pair is offered. Here I and II are not contradictories (both can be true together), so strictly this is not either-or. Many exam keys still treat a "some" / "some not" pair on the same two groups as "either I or II", so choose that if it is offered (see {{Q17}}).
 **Check:** Verified by script over 30 valid models: I true in 26, II true in 24, III true in 20; none true in all.
 **Explain simply:**
 - A group named in both statements (the "middle" term) must connect them; here it is excluded in both, so no link.
 - "Possible" is not "follows".
-**Likely follow-ups:** 1) *Is this an either-or case?* No: I says some sellers are non-clients, II says some are clients; both can be true or only one, and neither is forced. 2) *If statement 1 were "All clients are buyers"?* Then the sellers who are not buyers cannot be clients, so "Some sellers are not clients" would follow (hand-checked).
+**Likely follow-ups:** 1) *Is this an either-or case?* In strict logic no, because I and II can both be true. Under the common exam convention yes: neither follows alone, yet at least one of them must hold because there is at least one seller. Say which rule you are using. 2) *If statement 1 were "All clients are buyers"?* Then the sellers who are not buyers cannot be clients, so "Some sellers are not clients" would follow (hand-checked).
 **Common mistakes / traps:** Picking I because "sellers are not buyers and clients are not buyers, so sellers are not clients"; that is the undistributed-middle trap.
 
 ### Q42 ⭐⭐ 🟡 Statements: Some tools are macros. No macro is a script. For each statement, say whether it is definitely true, possibly true but not certain, or definitely false: I. Some tools are not scripts. II. Some tools are scripts. III. All tools are scripts. (Treat "some" as "at least one" and assume every named group has at least one member.)
@@ -1011,7 +1011,7 @@
 **Likely follow-ups:** If 23 were paid? Impossible: only 22 can be paid.
 **Common mistakes / traps:** Answering 6 (all unpaid) or 25 - 19 without removing the non-PO invoices.
 
-### Q55 ⭐⭐ 🟡 Of 15 analysts, 9 use SQL and 8 use Excel ("most" means more than half). Every analyst uses at least one of the two tools. What is the smallest and what is the largest possible number who use both?
+### Q55 ⭐⭐ 🟡 Of 15 analysts, 9 use SQL and 8 use Excel. Every analyst uses at least one of the two tools. What is the smallest and what is the largest possible number who use both?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** inclusion-exclusion and noticing when a range collapses to one value.
 **Say this in the interview:** "Both = SQL + Excel - total when everyone uses at least one: 9 + 8 - 15 = 2. The count is forced, so smallest and largest are both 2."
@@ -1025,7 +1025,7 @@
 **Explain simply:**
 - Adding 9 and 8 counts the overlap twice; subtracting the total removes that double-count.
 - A range appears only if some analysts could use neither tool.
-**Likely follow-ups:** If analysts could use neither, what is the range of "both"? the overlap runs from at least 2 up to at most 8 (smallest 2, largest 8; verified by script).
+**Likely follow-ups:** If analysts could use neither, what is the range of "both"? The overlap runs from at least 2 up to at most 8 (smallest 2, largest 8; verified by script).
 **Common mistakes / traps:** Giving 0 to 8 without using the "at least one" condition.
 
 ### Q56 ⭐⭐ 🟡 "If a model is overfit, its training accuracy is high. Model Y is not overfit, so its training accuracy is not high." Is this valid? Name the error or the rule.
@@ -1219,7 +1219,7 @@
 - A "counter-example record" is one row that breaks the rule. One is enough to disprove "always"; but no number of confirming rows can prove it for new data you have not seen.
 - Rows where the condition is false say nothing about the rule (see vacuous truth).
 **Worked mini-example:** Rule: "every invoice above 50,000 has two approvals". Scan invoices with amount above 50,000 and count approvals; any with fewer than two is a counter-example. Invoices of 20,000 with one approval are fine. Hand-checked.
-**Check:** Applied to the Q21 and Q22 tables, filtering for condition true and result false finds the violators (Q22: E6); for an "only if" rule, filter result true and condition false (Q21: E2 and E5), both re-run by script.
+**Check:** Applied to the {{Q21}} and {{Q22}} tables, filtering for condition true and result false finds the violators ({{Q22}}: E6); for an "only if" rule, filter result true and condition false ({{Q21}}: E2 and E5), both re-run by script.
 **Likely follow-ups:** *The rule says "only if". What do you filter on?* Look at the "only" side: rows with the result present and the condition false (for example, claims paid with an inactive policy).
 **Common mistakes / traps:** Checking rows that satisfy the rule and calling it proven, or checking the converse (rows with approvals) instead of rows with the condition.
 

@@ -835,7 +835,8 @@ print(top_earners[["name", "salary"]])
 1   Ravi   32000
 ```
 **What it means:** Arjun (65000) is first, then Anil, Sara, Asha and Ravi. Meena, the lowest paid, is left out.
-**Alternative:** ```python
+**Alternative:**
+```python
 # sort high to low, then keep the first 5
 top_earners = employees.sort_values("salary", ascending=False).head(5)
 ```
@@ -965,7 +966,8 @@ print(mid_salary[["name", "salary"]])
 5  Sara   52000
 ```
 **What it means:** Four people earn between 30,000 and 60,000. Meena (28,000) and Arjun (65,000) fall outside.
-**Alternative:** ```python
+**Alternative:**
+```python
 # the long way, each condition in brackets
 mid_salary = employees[(employees["salary"] >= 30000) & (employees["salary"] <= 60000)]
 ```
@@ -1179,7 +1181,8 @@ print(employees_who_left)
 2
 ```
 **What it means:** 2 of the 6 employees have left.
-**Alternative:** ```python
+**Alternative:**
+```python
 # filter first, then count the rows that remain
 employees_who_left = len(employees[employees["left_company"] == "Yes"])
 ```
@@ -1404,7 +1407,8 @@ employee_id
 105          Arjun   65000
 ```
 **What it means:** Five rows come back (101, 102, 103, 104, 105), each showing only name and salary. ID 106 is not included because it is outside the range.
-**Alternative:** ```python
+**Alternative:**
+```python
 # works even when employee_id is a normal column
 selected = employees[employees["employee_id"].between(101, 105)][["name", "salary"]]
 ```
@@ -1498,7 +1502,8 @@ print(managers[["name", "job_title"]])
 5  Sara       HR Manager
 ```
 **What it means:** Three job titles match: Sales Manager, finance MANAGER and HR Manager.
-**Alternative:** ```python
+**Alternative:**
+```python
 # same idea by converting to lower case first
 managers = employees[employees["job_title"].str.lower().str.contains("manager")]
 ```

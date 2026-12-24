@@ -83,7 +83,7 @@ The answer is unique because every step above was forced; there was never a choi
 **Explain simply:**
 - "If Chitra, then Dev" only bites when Chitra is on the panel. A panel without Chitra never breaks it.
 - "At least one of Esha and Farah" means Esha, or Farah, or both.
-**Likely follow-ups:** 1) *How many panels are valid in all?* 5 (see Q12). 2) *Would (d) stay valid if Dev and Esha could not both serve?* No.
+**Likely follow-ups:** 1) *How many panels are valid in all?* 5 (see {{Q12}}). 2) *Would (d) stay valid if Dev and Esha could not both serve?* No.
 **Common mistakes / traps:** Reading rule 2 as "Chitra and Dev go together" (if Dev is on, Chitra need not be); marking (d) wrong because Asha seems unrelated.
 
 ### Q5 ⭐⭐⭐ 🟢 In a league, 8 teams play each other twice (home and away). How many matches are played in total?
@@ -115,7 +115,7 @@ The answer is unique because every step above was forced; there was never a choi
 - Two shortcuts: "last remaining cell" (one uncrossed cell in a row or column is the answer) and "pair elimination" (if two people can only take the same two options, nobody else can take them).
 - Merge clues about two attributes as soon as you can ("the Excel user" and "the person in Kolkata" are the same person), so you track one row, not two.
 **Worked mini-example:** Roles Analyst, Auditor for X and Y. Clue: "X is not Auditor." Cross X-Auditor, so X = Analyst, then Y = Auditor in one step.
-**Likely follow-ups:** 1) *What if no direct clue exists?* Start with the attribute pair that appears in the most clues. 2) *How do you know the answer is unique?* Every tick was forced, or you tried the alternative and met a contradiction (see Q14).
+**Likely follow-ups:** 1) *What if no direct clue exists?* Start with the attribute pair that appears in the most clues. 2) *How do you know the answer is unique?* Every tick was forced, or you tried the alternative and met a contradiction (see {{Q14}}).
 **Common mistakes / traps:** Recording only ticks and forgetting crosses; failing to link two attributes that clues say are the same person; guessing early.
 
 ### Q7 ⭐⭐⭐ 🟢 What is a reliable step-by-step method for truth-teller and liar (knight and knave) puzzles, and why does the "assume one person is a knight, then check" method work?
@@ -127,8 +127,8 @@ The answer is unique because every step above was forced; there was never a choi
 - Rule: a knight's statement is true; a knave's statement is false. So each statement ties the speaker's type to the truth of the statement.
 - Method: (1) write each statement in symbols or plain words; (2) assume A is a knight, so A's statement is true; (3) work out what that says about B and C; (4) test every other statement; (5) if all fit, record the solution; (6) if not, try A as a knave; (7) count the solutions.
 - Why it works: every person is exactly one of two types, so the two assumptions cover all cases. If "A knight" fails, "A knave" is the only way left. If both work, the puzzle has two answers; if neither, the puzzle is flawed.
-- A shortcut: a statement that can only be true (or only false) fixes the speaker at once (see Q3).
-**Worked mini-example:** A says "I am a knave." If A is a knight, the statement is true, so A is a knave: contradiction. If A is a knave, the statement is true, so a knave said something true: contradiction. No one can say it (see Q19).
+- A shortcut: a statement that can only be true (or only false) fixes the speaker at once (see {{Q3}}).
+**Worked mini-example:** A says "I am a knave." If A is a knight, the statement is true, so A is a knave: contradiction. If A is a knave, the statement is true, so a knave said something true: contradiction. No one can say it (see {{Q19}}).
 **Likely follow-ups:** 1) *With 3 people, how many cases?* 2 x 2 x 2 = 8, and you can test all 8 if you must. 2) *What if the answer depends on the starting guess?* Then there are several solutions; say so.
 **Common mistakes / traps:** Treating a knave's statement as "can be anything"; stopping at the first consistent assignment without checking the other.
 
@@ -254,7 +254,7 @@ It is unique because the chain is complete: every pair is ordered.
 **Explain simply:**
 - C(6,3) means "6 choose 3": the number of groups of 3 when order does not matter.
 - Splitting into cases that cannot overlap (Farah in versus out) ensures no double counting.
-**Likely follow-ups:** 1) *Without rule 4?* 9 panels (by script). 2) *Panels of 4 under all four rules?* 2: (Asha, Chitra, Dev, Esha) and (Bimal, Chitra, Dev, Esha) (by script).
+**Likely follow-ups:** 1) *Without rule 4?* 9 panels (by script). 2) *Panels of 4 under all four rules?* 2: (Asha, Chitra, Dev, Esha) and (Bimal, Chitra, Dev, Esha) (by script). 3) *Now add one more rule: if Bimal is chosen, Farah must be chosen.* Filter the five panels: only (Bimal, Dev, Esha) breaks it, so 4 remain (by script).
 **Common mistakes / traps:** Counting (Asha, Chitra, Esha) because "Chitra and Dev" is only one rule; forgetting Esha is forced when Farah is out.
 
 ### Q13 ⭐⭐⭐ 🟡 A hiring panel of exactly 3 people is to be chosen from Asha, Bimal, Chitra, Dev, Esha and Farah. (1) Asha and Bimal cannot both be on the panel. (2) If Chitra is on the panel, Dev must also be on it. (3) At least one of Esha and Farah must be on the panel. (4) Dev and Farah cannot both be on the panel. Which person must be on every valid panel?
@@ -266,7 +266,7 @@ It is unique because the chain is complete: every pair is ordered.
 1. Suppose Esha is not on the panel. Rule 3 then forces Farah in. Rule 4 removes Dev, and rule 2 then removes Chitra.
 2. That leaves only Asha, Bimal and Farah to fill 3 seats, so the panel would be Asha, Bimal, Farah, which breaks rule 1.
 3. So Esha must be on every valid panel.
-4. Confirm: each of the 5 valid panels (Q12) contains Esha, while no one else is in all five (Asha is missing from 3, Dev from 2, Farah from 3, Bimal from 3, Chitra from 4).
+4. Confirm: each of the 5 valid panels ({{Q12}}) contains Esha, while no one else is in all five (Asha is missing from 3, Dev from 2, Farah from 3, Bimal from 3, Chitra from 4).
 **Fast method (30 seconds):** Try removing a person and see whether any panel survives. Removing Esha kills them all, so Esha is forced.
 **Check:** Checked by script: intersection of all valid panels is exactly {Esha}.
 **Explain simply:**
@@ -317,7 +317,7 @@ It is unique because the chain is complete: every pair is ordered.
 3. Each match uses two appearances, so matches played = 60 / 2 = 30.
 4. Remaining = 45 - 30 = 15. (Same view: each player has 9 - 6 = 3 opponents left, 10 x 3 / 2 = 15.)
 **Fast method (30 seconds):** Remaining per player = 9 - 6 = 3; total = 10 x 3 / 2 = 15.
-**Check:** Verified by script that a situation where everyone has played 6 exists (every player faces the 3 players on each side in a circle of 10), leaving each with 3 opponents; 15 matches.
+**Check:** Such a table exists: seat the 10 players in a circle and let each play the 3 nearest on each side (6 matches each). Verified by script: 30 played, 15 left.
 **Explain simply:**
 - A "round robin" is a format where every pair meets once.
 - Counting each match twice (once per player) and then halving is called the handshake method.
@@ -367,7 +367,7 @@ It is unique because the chain is complete: every pair is ordered.
 1. Knight says "I am a knave": a knight must tell the truth, but the sentence is false for a knight. Impossible.
 2. Knave says "I am a knave": a knave must lie, but the sentence is true for a knave. Impossible.
 3. "Are you a knight?": a knight truthfully says yes; a knave lies about "no" and so says yes.
-**Fast method (30 seconds):** "I am a knight" or "I am a knave" tests: the knight's truth and knave's lie both produce the same word, so such a question tells you nothing about the type.
+**Fast method (30 seconds):** A knight's truth and a knave's lie give the same reply, "yes", so asking "Are you a knight?" tells you nothing about the type.
 **Check:** Verified by enumeration of both types against both statements.
 **Explain simply:**
 - A knight always tells the truth; a knave always lies (Smullyan's convention).
@@ -437,8 +437,8 @@ Slot:  1    2       3      4          5         6
 **Answer:** **Dev is off on Wednesday, from Ops.**
 **Step-by-step reasoning:**
 1. Clues 1 and 5: both the HR employee and Chitra are the day before Dev, so Chitra is HR.
-2. Clue 6: Sales is before Chitra, so Chitra is not Monday; clue 4: Finance is the day after Dev. So days run Sales ... Chitra, Dev, Finance. Chitra, Dev, Finance are three consecutive days with Sales earlier, so Chitra is Tue, Dev Wed, Finance Thu, Sales Mon.
-3. Clue 7: IT is after Dev, so IT is Thursday or Friday; Thursday is Finance, so IT is Friday.
+2. Clue 6: Sales is before Chitra, so Chitra is not Monday; clue 4: Finance is the day after Dev. So Chitra, Dev, Finance are three days in a row, with Sales somewhere earlier.
+3. Clue 7: IT is after Dev and cannot be Finance, so IT comes after Finance. Five days in order must then be Sales, Chitra, Dev, Finance, IT: Monday to Friday.
 4. Clue 2: Esha is the day before IT, so Esha is Thursday (Finance).
 5. Clue 3: Chitra before Bala, so Bala is Friday (IT), leaving Anu for Monday (Sales). Dev is Ops by elimination.
 ```
@@ -473,7 +473,7 @@ Dept: Ops   Finance  HR    Sales   IT
 ```
 **Why unique:** every step above was forced (Chitra's day was squeezed to exactly Thursday), so there is no second layout.
 **Fast method (30 seconds):** Identify who is the same person from two "the day after X" clues, then list which blocks must fit before and after.
-**Check:** All 7 clues re-read against the table hold. Brute force over all 120 x 120 day and department assignments (re-run in review): exactly one solution.
+**Check:** All 7 clues re-read against the table hold. Brute force over all 120 x 120 day and department assignments: exactly one solution.
 **Explain simply:**
 - Two clues pointing to "the day after Bala" mean they name the same person.
 - "Earlier than" clues restrict which blocks can sit before or after others.
@@ -505,7 +505,7 @@ Dept: Ops   Finance  HR    Sales   IT
 **Step-by-step reasoning:**
 1. Assume A is a knight. A's statement is true, so C is a knave. B says "A and I are the same type"; since A is a knight, B's statement is true only if B is a knight, so B is a knight (a knave B would be telling the truth, impossible).
 2. Knaves are then just C: one knave. C says "exactly two are knaves", false, as a knave must say. Consistent.
-3. Assume A is a knave. Then C is a knight, and "exactly two knaves" must be true. B must then be a knave, but then B's statement ("A and I same type") is true, which a knave cannot say; and a knight B would also be false. Contradiction.
+3. Assume A is a knave. Then C is a knight, and "exactly two knaves" must be true. B must then be a knave, but then B's statement ("A and I same type") is true, which a knave cannot say; and a knight B would leave only one knave, making C's claim false. Contradiction.
 **Fast method (30 seconds):** Try the assumption that gives a quick contradiction first; here A knave breaks on B.
 **Check:** Verified by script over all 8 assignments: exactly one consistent.
 **Explain simply:**
@@ -634,7 +634,7 @@ Digits used: 6,7,8,5,4,1,9,2,3, each once.
 **Explain simply:**
 - Each sum is a small equation; one given number turns a 3-term sum into a 2-term sum, which has few options.
 - "Each digit once" lets you cross out repeated digits.
-**Likely follow-ups:** Why is the given 7 needed? It removes the pair (7, 8) in step 2; without it that step would have two options (not re-run without the clue).
+**Likely follow-ups:** Is the given 7 needed? No: the grid is still the only solution without it (by script); it just makes step 2 quicker by removing the pair (7, 8).
 **Common mistakes / traps:** Forgetting that digits cannot repeat (accepting 5 in R1C3), or using a pair like (7, 8) that includes a digit already placed.
 
 ### Q33 ⭐⭐ 🟡 A 4 x 4 grid must be filled with the digits 1 to 4 so that every row, every column and each of the four 2 x 2 corner boxes (rows 1-2 x columns 1-2, rows 1-2 x columns 3-4, rows 3-4 x columns 1-2, rows 3-4 x columns 3-4) contains each digit exactly once. A dot means empty.
@@ -831,7 +831,7 @@ A beat B, A beat C, D beat A, B beat C, B draw D, C draw D
 1. A number is divisible by 9 if its digit sum is a multiple of 9.
 2. Digit sum = first + middle + last = 2 x middle (since middle = first + last). So 2 x middle is a multiple of 9; middle is 9 (or 0, impossible here).
 3. Middle = 9, so first + last = 9.
-4. First digit is odd and above 5 or equal to 5 (number > 500): 5, 7 or 9. Last digit = 9 - first: 4, 2, 0. Last digit must be above 3, so first = 5, last = 4.
+4. First digit is odd and at least 5 (number > 500): 5, 7 or 9. Last digit = 9 - first: 4, 2, 0. Last digit must be above 3, so first = 5, last = 4.
 5. The number is 594; first 5 is odd, last 4 > 3, digits different, 594 = 9 x 66.
 **Fast method (30 seconds):** "Middle = first + last" gives digit sum 2 x middle, so "divisible by 9" means middle = 9. Then only first + last = 9 remains.
 **Check:** Verified by script over every number from 501 to 999; only 594 qualifies.
@@ -895,7 +895,7 @@ Pooja  Finance bike
 3. "Could be true": find one valid case where the option holds. One example is enough to prove it.
 4. "Cannot be true": show that adding the option breaks a rule in every case.
 5. Note: "must" implies "could" (if the list is non-empty), and "cannot" is the opposite of "could".
-**Worked example (verified by script):** Panel of 3 from Asha, Bimal, Chitra, Dev, Esha, Farah with the rules from Q12. Valid panels: {Asha, Dev, Esha}, {Asha, Esha, Farah}, {Bimal, Dev, Esha}, {Bimal, Esha, Farah}, {Chitra, Dev, Esha}. Esha is in all five, so "Esha must be on the panel". Chitra is in one, so "Chitra could be on it". Asha with Bimal appears in none, so "Asha and Bimal both on the panel cannot be true".
+**Worked example (verified by script):** Panel of 3 from Asha, Bimal, Chitra, Dev, Esha, Farah with the rules from {{Q12}}. Valid panels: {Asha, Dev, Esha}, {Asha, Esha, Farah}, {Bimal, Dev, Esha}, {Bimal, Esha, Farah}, {Chitra, Dev, Esha}. Esha is in all five, so "Esha must be on the panel". Chitra is in one, so "Chitra could be on it". Asha with Bimal appears in none, so "Asha and Bimal both on the panel cannot be true".
 **Explain simply:**
 - Think of the valid arrangements as a list of "possible worlds"; the question word tells you how many worlds must agree.
 - Disproving "must" needs just one counterexample; proving "could" needs just one example.
@@ -913,7 +913,7 @@ Pooja  Finance bike
 3. Converse (D -> C) and inverse (not C -> not D) are NOT implied. Dev can be chosen alone.
 4. To list teams, split into two cases: Chitra in (then Dev is in too, fill the rest) and Chitra out (ignore the rule, apply the other rules).
 5. Apply the other rules inside each case.
-**Worked example (verified by script):** Panel of 3 from the six, with Q12's rules. Chitra in: Dev in; the third must be Esha (Farah is blocked by Dev): {Chitra, Dev, Esha}, 1 panel. Chitra out: 4 panels from the other five people ({Asha, Dev, Esha}, {Asha, Esha, Farah}, {Bimal, Dev, Esha}, {Bimal, Esha, Farah}). Total 5.
+**Worked example (verified by script):** Panel of 3 from the six, with {{Q12}}'s rules. Chitra in: Dev in; the third must be Esha (Farah is blocked by Dev): {Chitra, Dev, Esha}, 1 panel. Chitra out: 4 panels from the other five people ({Asha, Dev, Esha}, {Asha, Esha, Farah}, {Bimal, Dev, Esha}, {Bimal, Esha, Farah}). Total 5.
 **Explain simply:**
 - "If A then B" only promises something when A happens.
 - The contrapositive ("if not B then not A") is the same rule seen from the other side.
@@ -932,7 +932,7 @@ Pooja  Finance bike
 3. List the cases that satisfy the base rules and the new fact (the list is usually shorter).
 4. Pick the option that is true in all of these cases (must), or in at least one (could).
 5. For the next question, throw the extra fact away and go back to the base rules.
-**Worked example (verified by script):** Base rules are those in Q12. With the added fact "Farah is on the panel", the valid panels shrink to {Asha, Esha, Farah} and {Bimal, Esha, Farah}, so "Esha must be on the panel" is true for that question. Without the extra fact, a different question may allow {Chitra, Dev, Esha}, where Farah is absent. Esha is in all five base panels, so here the "if Esha" condition removes nothing; this is allowed, and it just means the condition was not restrictive.
+**Worked example (verified by script):** Base rules are those in {{Q12}}. With the added fact "Farah is on the panel", the valid panels shrink to {Asha, Esha, Farah} and {Bimal, Esha, Farah}, so "Esha must be on the panel" is true for that question. Without the extra fact, a different question may allow {Chitra, Dev, Esha}, where Farah is absent. Esha is in all five base panels, so here the "if Esha" condition removes nothing; this is allowed, and it just means the condition was not restrictive.
 **Explain simply:**
 - A "what if" question explores a smaller world; it does not rewrite the puzzle.
 - Reusing an earlier "if" by mistake is the most common way to lose marks in a set.
@@ -948,13 +948,13 @@ Pooja  Finance bike
 1. Critical path: for each task, finish time = its duration + the latest finish time among its prerequisites. The largest finish time is the project length.
 2. Orders: count the sequences (topological orders) where each task comes after its prerequisites. For small cases, build the order by choosing at each step any task whose prerequisites are done.
 3. Duration does not matter for the order count; the arrows do not matter for ordinary "choose any" counting except through the rules.
-**Worked example (verified by script):** Migration project (Q36): finish times A 3, B 5, C 7, D 8, E 10, F 11, G 10. The longest chain A-B-D-E-F is 3+2+3+2+1 = 11 days. For the payroll tasks of Q34 (P, V, L, T, C, A, D), brute force over all 5040 permutations gives 8 valid orders.
+**Worked example (verified by script):** Migration project ({{Q36}}): finish times A 3, B 5, C 7, D 8, E 10, F 11, G 10. The longest chain A-B-D-E-F is 3+2+3+2+1 = 11 days. For the payroll tasks of {{Q34}} (P, V, L, T, C, A, D), brute force over all 5040 permutations gives 8 valid orders.
 **Explain simply:**
 - Parallel work: several people work at once, so you only wait for the longest chain.
 - One at a time: a valid order is any list in which no task appears before its prerequisites.
 - A task that is on the critical path is one where delay delays the whole project.
 **Likely follow-ups:** 1) *Does adding a short side task change the project time?* Not if it fits inside slack and is not on the critical path. 2) *Can two projects have the same orders but different times?* Yes, change the durations only.
-**Common mistakes / traps:** Adding all durations (20 days in Q36 instead of 11); counting orders as if all tasks were free (7! = 5040).
+**Common mistakes / traps:** Adding all durations (20 days in {{Q36}} instead of 11); counting orders as if all tasks were free (7! = 5040).
 
 ### Q48 ⭐⭐ 🔴 Five colleagues Anu, Bala, Chitra, Dev and Esha work in five different departments (HR, Finance, IT, Ops, Sales) and each uses a different way to get to office (bus, metro, bike, car, walk). Clues: (1) The Sales employee is the metro commuter. (2) The Finance employee is the bike commuter. (3) Anu is the HR employee. (4) The IT employee is the bus commuter. (5) The Ops employee is the car commuter. (6) Dev is not the Finance employee. (7) Bala is not the bike commuter. (8) Bala is not the Ops employee. (9) Dev is not the car commuter. (10) Dev is not the IT employee. (11) Chitra is not the bike commuter. Who works in Ops, and how does that person commute?
 **Asked at:** commonly asked (no company-specific report found); matching grids are listed for TCS, Infosys, Wipro, Accenture and Cognizant in prep-site pages (unverified).
@@ -1067,7 +1067,7 @@ Unique: all 16 type combinations were enumerated and only this one is consistent
 **Answer:** **B and D are knights (A and C are knaves).**
 **Step-by-step reasoning:**
 1. If D were a knave, his statement is false, so A, B, C are all knaves. But then A (a knave) says "D and I are the same type", which is true. A knave cannot say something true. So D is a knight.
-2. Suppose A is a knight (so A and D are both knights). Then the knaves are among B and C. B says "exactly two knaves", so B knave means B and C are both knaves, making B's statement true: contradiction. So B is a knight, and then exactly two knaves is needed, but only C can be a knave: contradiction. So A is a knave.
+2. Suppose A is a knight (so A and D are both knights). Can B be a knave? If C is also a knave, there are exactly two knaves and B's claim is true: impossible. If C is a knight, C's claim "B and I are the same type" is false: impossible. So B is a knight, and then there must be exactly two knaves, but only C is left to be one: contradiction. So A is a knave.
 3. A is a knave and D is a knight, so A's statement "D and I are the same type" is false, as a knave must say.
 4. Now B. If B were a knave, C's statement "B and I are the same type" would be true if C were a knave (not allowed) and false if C were a knight (not allowed). So B is a knight.
 5. B (knight) says exactly two knaves. A is one; C must be the other. Check C: B is a knight, C is a knave, so "B and I are the same" is false, as it must be.
@@ -1101,7 +1101,7 @@ Unique: all 35 teams of 4 from 7 were enumerated; exactly one passes all 8 rules
 **Explain simply:**
 - A case split tries both answers for one person; if one branch fails, the other must hold.
 - "If X then Y" rules (1, 8) are chains: chosen people pull others in.
-**Likely follow-ups:** 1) *If rule 7 were dropped?* The answer stops being unique: six teams fit (checked by script), including some with Farid. 2) *Which rule did most of the work?* Rule 8.
+**Likely follow-ups:** 1) *If rule 7 were dropped?* The answer stops being unique: six teams fit (checked by script), including some with Farid. 2) *Is any rule redundant?* Yes: dropping rule 5 alone, or rule 6 alone, still leaves only this team (by script).
 **Common mistakes / traps:** Stopping after Esha, Bhavna, Chandra without counting to 4; forgetting rule 1 when adding Arun.
 
 ### Q54 ⭐⭐ 🔴 A 3-digit lock code uses three different digits (0 to 9; a code may start with 0). Hints from five trial codes: Guess 1 (5 7 1) - 1 digit is correct but in the wrong position. Guess 2 (4 8 3) - 2 digits are correct but in the wrong position. Guess 3 (3 7 8) - 1 digit is correct and in the right position. Guess 4 (0 1 2) - no digit is in the code. Guess 5 (9 0 4) - 1 digit is correct but in the wrong position. What is the code?
@@ -1116,8 +1116,8 @@ Unique: all 35 teams of 4 from 7 were enumerated; exactly one passes all 8 rules
 4. 4 is not in position 1 (guess 2) and not in position 3 (guess 5), so 4 is in position 2.
 5. Try 3 in position 1: code 3 4 _. Guess 1 needs exactly one of 5 or 7 (1 is out): 7 is barred by step 2, so 5, which is in the wrong place (guess had 5 first, code has it third). Code 3 4 5. Guess 5: 9 is not in the code, 0 not in code, 4 in the wrong place: correct.
 6. Try 8 in position 3: code _ 4 8. Guess 1 needs 5 or 7; 7 is barred, 5 would have to go first, but then it is in the right position in guess 1, which is not allowed. So this fails.
-**Check:** Verified by script over all 720 codes (exactly one, 345).
 **Fast method (30 seconds):** Use the "no digit is correct" guess to delete digits, then the "right position" guess to anchor.
+**Check:** Verified by script over all 720 codes (exactly one, 345).
 **Explain simply:**
 - "Wrong position" means the digit is in the code but not where guessed.
 - Counting how many digits each guess shares with the code narrows the choices quickly.
@@ -1198,11 +1198,11 @@ Unique: all 1024 result sets were enumerated; only one fits.
 **Check:** Verified by script over all 32 type assignments: none is consistent.
 **Explain simply:**
 - This is a parity argument: "parity" means odd or even. Switching between two states each step only returns to the start after an even number of steps.
-- When a puzzle has no valid arrangement, that is the answer; it does not mean you made an error (see Q70).
+- When a puzzle has no valid arrangement, that is the answer; it does not mean you made an error (see {{Q70}}).
 **Likely follow-ups:** 1) *Which odd sizes work?* None; any odd circle fails. 2) *What if one person said "The person on my left is a knight"?* Then that one link is "same type" and the other four are "opposite", and the circle of 5 can close; the script finds exactly 2 consistent type assignments.
 **Common mistakes / traps:** Answering "2 knights" or "3 knights" by guessing an alternating pattern and ignoring the seam where the circle closes.
 
-### Q59 ⭐ 🟡 Using the same seven interviews (I1 09:00-10:30, I2 09:30-11:00, I3 10:00-11:30, I4 10:30-12:00, I5 11:00-12:30, I6 11:30-13:00, I7 12:00-13:00) and only ONE room, what is the maximum number of interviews that can be held, given that an interview may start the moment the previous one ends?
+### Q59 ⭐ 🟡 Using the seven interviews of {{Q35}} (I1 09:00-10:30, I2 09:30-11:00, I3 10:00-11:30, I4 10:30-12:00, I5 11:00-12:30, I6 11:30-13:00, I7 12:00-13:00) and only ONE room, what is the maximum number of interviews that can be held, given that an interview may start the moment the previous one ends?
 **Asked at:** commonly asked (no company-specific report found); this is the classic activity-selection (interval scheduling) idea.
 **What the interviewer is checking:** The greedy rule "always pick the one that finishes earliest", and being able to justify it.
 **Say this in the interview:** "I sort by finishing time and keep taking the earliest finisher that starts after the last one ends: I1, then I4, then I7. That gives 3, and 4 is impossible because the time window is too short."
@@ -1266,7 +1266,7 @@ Unique: all 1024 result sets were enumerated; only one fits.
 - Candidates: a "permutation" is one ordering of items. For 4 people and 4 roles there are 4 x 3 x 2 x 1 = 24 permutations; for a 3-digit code with different digits there are 10 x 9 x 8 = 720.
 - Filters: each clue becomes a True/False test on a candidate. In Python, `itertools.permutations` makes the candidates and `all(...)` applies the clues. In SQL, a CROSS JOIN of small tables makes the candidates and the clues go in a WHERE clause.
 - Why it proves uniqueness: you checked every possibility, so nothing was missed, unlike a hand deduction that may have skipped a branch.
-**Worked mini-example:** Q67 (the safe code): 720 candidate codes; after filtering by the five hints, exactly 1 remains (738). Q68 (DATA + DATA = SMART): 10 x 9 x 8 x 7 x 6 x 5 = 151,200 letter-to-digit assignments for six letters; exactly one satisfies the sum (6989 + 6989 = 13978). Both were run by script.
+**Worked mini-example:** {{Q67}} (the safe code): 720 candidate codes; after filtering by the five hints, exactly 1 remains (738). {{Q68}} (DATA + DATA = SMART): 10 x 9 x 8 x 7 x 6 x 5 = 151,200 letter-to-digit assignments for six letters; exactly one satisfies the sum (6989 + 6989 = 13978). Both were run by script.
 **Likely follow-ups:** 1) *What if there are too many candidates?* Prune early: reject partial arrangements the moment a clue fails (called backtracking). 2) *Can the check be wrong?* Yes, if a clue is coded wrongly; so test the code on a known valid answer and read each filter against the sentence.
 **Common mistakes / traps:** Coding a clue loosely (for example "not next to" versus "not the same"), and treating "found one solution" as "the only solution".
 
@@ -1279,7 +1279,7 @@ Unique: all 1024 result sets were enumerated; only one fits.
 - Check 1, fit: write the final table, then go clue by clue and mark each one satisfied. Use the original wording, not your paraphrase, because misreading a clue is the commonest error.
 - Check 2, uniqueness: in your working, every time you chose between two options, go back and follow the other option until it breaks a clue. If all alternatives break, the answer is unique. If one survives, there are two solutions.
 - Counting method: if the puzzle is small, list all candidates (for example 24 orderings of 4 items) and cross out those that break a clue; one left means unique.
-**Worked mini-example:** Q67: the answer 738 fits the five hints (guess 1 has none of 4, 2, 9; guess 2 has 3 in the wrong place; guess 3 has 8 in the wrong place; guess 4 has 8 in the wrong place; guess 5 has 3 in the right place). For uniqueness, the script tried all 720 codes and only 738 survives.
+**Worked mini-example:** {{Q67}}: the answer 738 fits the five hints (guess 1 has none of 4, 2, 9; guess 2 has 3 in the wrong place; guess 3 has 8 in the wrong place; guess 4 has 8 in the wrong place; guess 5 has 3 in the right place). For uniqueness, the script tried all 720 codes and only 738 survives.
 **Likely follow-ups:** 1) *What if you find two solutions?* The puzzle is ambiguous (or you misread a clue); say so and give both. 2) *What if exam time is short?* Check the answer against the clues you used least, since errors hide there (our suggestion).
 **Common mistakes / traps:** Checking only the clues you used to build the answer; and claiming uniqueness because "the other option looked unlikely".
 
@@ -1291,8 +1291,8 @@ Unique: all 1024 result sets were enumerated; only one fits.
 **Explain simply:**
 - Knight = always true; knave = always false; normal = sometimes true, sometimes false, unpredictable.
 - Still valid: if a statement is made by a known knight, it is true; by a known knave, it is false. Contradiction hunting (assume a type, test it) still rules out types that cannot say that sentence.
-- No longer valid: "A is not a knight, so A is a knave" (A might be normal); "this person lied, so the other is a knight"; and counting arguments such as alternation in Q57 (a normal can break the chain).
-**Worked mini-example:** Q2 (A: "B is a knave"; B: "A and I are of the same type"). With only knights and knaves the one solution is A knight, B knave. Allowing normals, the script finds 4 consistent cases: (A knight, B knave), (A knave, B normal), (A normal, B knave), (A normal, B normal). The puzzle now needs extra information to pin it down.
+- No longer valid: "A is not a knight, so A is a knave" (A might be normal); "this person lied, so the other is a knight"; and counting arguments such as alternation in {{Q57}} (a normal can break the chain).
+**Worked mini-example:** {{Q2}} (A: "B is a knave"; B: "A and I are of the same type"). With only knights and knaves the one solution is A knight, B knave. Allowing normals, the script finds 4 consistent cases: (A knight, B knave), (A knave, B normal), (A normal, B knave), (A normal, B normal). The puzzle now needs extra information to pin it down.
 **Likely follow-ups:** 1) *How do puzzle-setters restore uniqueness?* They add clues like "exactly one of each type" or a statement that only one type can truthfully make. 2) *Does "normal" ever speak a sentence only a normal could?* Yes: a sentence that a knight cannot say (it would be false) and a knave cannot say (it would be true) such as "I am a knave" reveals a normal.
 **Common mistakes / traps:** Carrying over "not a knight means knave"; and forgetting that the puzzle's first line decides which types exist.
 
@@ -1354,8 +1354,8 @@ Final: 7 3 8.
 **Explain simply:**
 - "Correct but in the wrong position" means the digit is in the code, just not at that spot.
 - "Correct and in the right position" fixes a digit and its slot at the same time, so start with it.
-**Likely follow-ups:** 1) *What if Guess 5 said "wrong position" instead?* Re-solve by script, as the answer may no longer be unique. 2) *How many codes are possible before any hint?* 10 x 9 x 8 = 720.
-**Common mistakes / traps:** Treating "wrong position" as "digit not in the code", or forgetting a code can contain only the digits of the guess marked correct.
+**Likely follow-ups:** 1) *What if Guess 5 said "wrong position" instead?* Then 3 must not sit in position 2, and the only code is 378 (by script). 2) *How many codes are possible before any hint?* 10 x 9 x 8 = 720.
+**Common mistakes / traps:** Treating "wrong position" as "digit not in the code", or not carrying an eliminated digit forward into the later hints.
 
 ### Q68 ⭐ 🔴 In the addition DATA + DATA = SMART each letter stands for a different digit (0 to 9), the same letter always stands for the same digit, and no number starts with 0. What is the value of SMART?
 **Asked at:** commonly asked (no company-specific report found); cryptarithms (letter-digit puzzles) are a classic puzzle type (unverified for any named company).
@@ -1374,7 +1374,7 @@ Final: 7 3 8.
 **Explain simply:**
 - A "cryptarithm" is arithmetic where letters replace digits; the "carry" is the extra 1 passed to the next column left when a column total reaches 10 or more.
 - Doubling a number can never carry more than 1 into the next column, which is why S must be 1.
-**Likely follow-ups:** 1) *Can any letter be 0?* Not in this solution; the digit 0 is simply unused. 2) *What about SEND + MORE = MONEY?* A famous cousin with the unique answer 9567 + 1085 = 10652 (from memory, not verified here).
+**Likely follow-ups:** 1) *Can any letter be 0?* Not in this solution; the digit 0 is simply unused. 2) *What about SEND + MORE = MONEY?* A famous cousin with the unique answer 9567 + 1085 = 10652 (checked by script: it is the only solution).
 **Common mistakes / traps:** Forgetting carries between columns, or allowing two letters to share a digit (D = 7 and R = 7 is rejected for that reason).
 
 ### Q69 ⭐ 🔴 Four teams play a single round robin (each pair once; win 3 points, draw 1, loss 0). The top two teams qualify. If teams level on points are separated by a tie-break that could go against you, what is the minimum number of points that guarantees a team a top-two finish?
@@ -1402,9 +1402,9 @@ Final: 7 3 8.
 **Say this in the interview:** "If a cell ends up with no possible value, or two clues demand opposite things, I stop and re-read my deductions. If a fresh restart from the original clues reaches the same contradiction, or a brute-force search returns zero rows, the puzzle itself is inconsistent."
 **Answer:** **Signs: an empty cell, two clues needing opposite things, or a forced chain that returns to break itself. A contradiction in your working is usually your own error first; only if it survives a clean restart and a full check do you conclude the puzzle has no solution.**
 **Explain simply:**
-- Typical red flags: a person left with no possible role; two people forced into the same unique slot; a total that cannot add up (for example needing 21 points when only 18 exist, as in Q69); or an odd-sized circle needing alternation (Q58).
-- Branch contradictions are normal: in "assume X, then derive an impossibility" working, a contradiction in a trial branch just means that branch is wrong (this is how Q65 is solved). A contradiction in ALL branches is what signals a puzzle with no solution.
+- Typical red flags: a person left with no possible role; two people forced into the same unique slot; a total that cannot add up (for example needing 21 points when only 18 exist, as in {{Q69}}); or an odd-sized circle needing alternation ({{Q58}}).
+- Branch contradictions are normal: in "assume X, then derive an impossibility" working, a contradiction in a trial branch just means that branch is wrong (this is how {{Q65}} is solved). A contradiction in ALL branches is what signals a puzzle with no solution.
 - A contradiction can come from a misread clue, a wrong negation, or a wrong earlier deduction; the puzzle is flawed only after those are ruled out.
-**Worked mini-example:** Q58 (5 people, "left neighbour is a knave"). Chain: alternation is forced, the circle of 5 cannot close, and a script check of all 32 type assignments finds none. The puzzle is impossible, and the answer "not possible, because of odd parity" is correct, not a failure of working.
+**Worked mini-example:** {{Q58}} (5 people, "left neighbour is a knave"). Chain: alternation is forced, the circle of 5 cannot close, and a script check of all 32 type assignments finds none. The puzzle is impossible, and the answer "not possible, because of odd parity" is correct, not a failure of working.
 **Likely follow-ups:** 1) *What do you say in an interview if you find no solution?* Show the contradiction explicitly, state the assumption you tested, and say which clue to change to make it solvable. 2) *How would you test it by script?* Enumerate all candidates; zero survivors confirms the contradiction.
 **Common mistakes / traps:** Forcing an answer to satisfy "most" clues, or deciding the puzzle is broken before re-reading the clues; also, calling a puzzle contradictory when it merely has several solutions.

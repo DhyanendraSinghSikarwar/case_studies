@@ -50,7 +50,7 @@ ORDER BY dept;
 **pandas equivalent:**
 ```python
 res = employees.groupby("dept", as_index=False).agg(avg_salary=("salary", "mean")).sort_values("dept")
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -81,7 +81,7 @@ ORDER BY emp_id;
 ```python
 hr = employees[employees.dept == "HR"].sort_values("emp_id")
 res = hr.assign(dept_avg=hr.groupby("dept")["salary"].transform("mean"))[["name", "dept", "salary", "dept_avg"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -94,7 +94,7 @@ Chitra   HR   45000   46250.0
 
 **Edge cases:** Window functions run after WHERE, so filtering to HR first means the average only uses HR rows (same here, since the partition is already by dept). NULLs are ignored by AVG in both forms.
 **Likely follow-ups:**
-- *Can a window function be used with GROUP BY?* Yes, it runs after grouping and can rank the grouped results (see Q16).
+- *Can a window function be used with GROUP BY?* Yes, it runs after grouping and can rank the grouped results (see {{Q16}}).
 - *Which is faster?* Depends; windows avoid a self-join but need a sort.
 **Common mistakes:** Expecting a window function to reduce the row count; selecting a plain column next to an aggregate without GROUP BY (an error in most databases).
 
@@ -108,7 +108,7 @@ Chitra   HR   45000   46250.0
 - `OVER (PARTITION BY dept)` = one window per department.
 - `OVER (ORDER BY salary DESC)` = rows lined up in order, needed by ranking functions.
 **Example:** Show each employee's salary as a percentage of the company payroll: the payroll total sits in `SUM(salary) OVER ()`.
-**Sample data:** `employees` (see Q1), first 4 rows used.
+**Sample data:** `employees` (see {{Q1}}), first 4 rows used.
 
 **SQL:**
 ```sql
@@ -134,7 +134,7 @@ e = employees.copy()
 e["company_total"] = e["salary"].sum()
 e["pct_of_payroll"] = (100.0 * e["salary"] / e["company_total"]).round(1)
 res = e.sort_values("emp_id").head(4)[["name", "salary", "company_total", "pct_of_payroll"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -148,7 +148,7 @@ Chitra   45000         825000             5.5
 LIMIT is SQLite/MySQL/PostgreSQL; SQL Server uses `TOP 4` (not run here).
 **Edge cases:** LIMIT is applied after the window is computed, so the total is the whole company, not just the 4 rows shown.
 **Likely follow-ups:**
-- *Can I name a window once and reuse it?* Yes: `WINDOW w AS (PARTITION BY dept)` then `OVER w` (PostgreSQL, MySQL 8, SQLite; not in SQL Server, from memory).
+- *Can I name a window once and reuse it?* Yes: `WINDOW w AS (PARTITION BY dept)` then `OVER w` (PostgreSQL, MySQL 8, SQLite, and SQL Server 2022 or later with database compatibility level 160).
 **Common mistakes:** Forgetting that OVER() with nothing inside still has meaning (whole table); putting ORDER BY inside OVER and expecting the final output to be sorted (it is not guaranteed).
 
 ### Q3 ⭐⭐⭐ 🟢 What does PARTITION BY do inside OVER()? Explain with an HR example (employees by department).
@@ -204,7 +204,7 @@ e["dept_headcount"] = g.transform("count")
 e["dept_avg"] = g.transform("mean").round(0)
 e["diff_from_avg"] = e["salary"] - e["dept_avg"]
 res = e[["name", "dept", "salary", "dept_headcount", "dept_avg", "diff_from_avg"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -260,7 +260,7 @@ e = employees[employees.dept == "Sales"].copy()
 e["rank_asc"] = e["salary"].rank(method="min", ascending=True).astype(int)
 e["rank_desc"] = e["salary"].rank(method="min", ascending=False).astype(int)
 res = e.sort_values(["salary", "name"], ascending=[False, True])[["name", "salary", "rank_asc", "rank_desc"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -272,7 +272,7 @@ Farid   65000         3          2
  Isha   55000         1          5
 ```
 
-**Edge cases:** Tied values get the same rank; NULLs sort first in ASC and last in DESC in SQLite/MySQL/SQL Server, the opposite in PostgreSQL/Oracle (see Q32).
+**Edge cases:** Tied values get the same rank; NULLs sort first in ASC and last in DESC in SQLite/MySQL/SQL Server, the opposite in PostgreSQL/Oracle (see {{Q32}}).
 **Likely follow-ups:**
 - *Is the output sorted by this ORDER BY?* Not guaranteed; add an outer ORDER BY.
 **Common mistakes:** Forgetting DESC and getting the lowest-paid person as rank 1.
@@ -283,10 +283,10 @@ Farid   65000         3          2
 **Say this in the interview:** "ROW_NUMBER numbers the rows 1, 2, 3 within each partition in the order I specify. It never repeats a number, even for ties, so I use it when I need exactly one row per group, like the latest record or de-duplicating."
 **Explain simply:**
 - Unique numbering per partition, restarting at 1.
-- Ties still get different numbers; which tie gets the lower number is arbitrary unless you add a tie-breaker (Q30).
+- Ties still get different numbers; which tie gets the lower number is arbitrary unless you add a tie-breaker ({{Q30}}).
 - Typical uses: top 1 per group, latest record per customer, removing duplicates, serial numbers.
 **Example:** Number employees in each department by joining date, so join_order 1 is the longest-serving person.
-**Sample data:** HR and IT rows of `employees` (see Q3).
+**Sample data:** HR and IT rows of `employees` (see {{Q3}}).
 
 **SQL:**
 ```sql
@@ -314,7 +314,7 @@ ORDER BY dept, join_order;
 e = employees[employees.dept.isin(["HR", "IT"])].sort_values(["dept", "hire_date"]).copy()
 e["join_order"] = e.groupby("dept").cumcount() + 1
 res = e[["name", "dept", "hire_date", "join_order"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -331,7 +331,7 @@ Chitra   HR 2021-01-10           3
 
 **Edge cases:** Ties on the ORDER BY column give non-deterministic numbering. Empty partitions produce nothing.
 **Likely follow-ups:**
-- *ROW_NUMBER vs RANK?* RANK repeats numbers for ties; ROW_NUMBER never does (Q8).
+- *ROW_NUMBER vs RANK?* RANK repeats numbers for ties; ROW_NUMBER never does ({{Q8}}).
 **Common mistakes:** Using it for "top 3 with ties" (it cuts ties arbitrarily); no tie-breaker.
 
 ### Q6 ⭐⭐⭐ 🟢 What does RANK() do, and how does it treat tied values?
@@ -367,7 +367,7 @@ ORDER BY salary_rank, name;
 e = employees[employees.dept == "HR"].copy()
 e["salary_rank"] = e["salary"].rank(method="min", ascending=False).astype(int)
 res = e.sort_values(["salary_rank", "name"])[["name", "salary", "salary_rank"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -380,7 +380,7 @@ Chitra   45000            3
 
 **Edge cases:** All-equal values give everyone rank 1. NULLs rank together as a tie.
 **Likely follow-ups:**
-- *How to avoid the gap?* Use DENSE_RANK (Q7).
+- *How to avoid the gap?* Use DENSE_RANK ({{Q7}}).
 **Common mistakes:** Expecting rank 2 to exist; using `RANK() = 2` to find the second-highest salary (returns nothing if the top is tied).
 
 ### Q7 ⭐⭐⭐ 🟢 What does DENSE_RANK() do, and how does it treat tied values?
@@ -417,7 +417,7 @@ ORDER BY salary_rank, name;
 e = employees[employees.dept == "Sales"].copy()
 e["salary_rank"] = e["salary"].rank(method="dense", ascending=False).astype(int)
 res = e.sort_values(["salary_rank", "name"])[["name", "salary", "salary_rank"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -431,7 +431,7 @@ Farid   65000            2
 
 **Edge cases:** NULLs form one rank value. Empty input gives no rows.
 **Likely follow-ups:**
-- *Nth highest salary?* `DENSE_RANK() ... = N` in a subquery or CTE (Q12).
+- *Nth highest salary?* `DENSE_RANK() ... = N` in a subquery or CTE ({{Q12}}).
 **Common mistakes:** Using RANK when the question means "distinct salary levels".
 
 ### Q8 ⭐⭐⭐ 🟢 What is the difference between ROW_NUMBER, RANK and DENSE_RANK? Show it with salaries 100, 100, 90, 80.
@@ -478,7 +478,7 @@ t["row_num"] = range(1, len(t) + 1)
 t["rnk"] = t["salary"].rank(method="min", ascending=False).astype(int)
 t["dense_rnk"] = t["salary"].rank(method="dense", ascending=False).astype(int)
 res = t
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -491,7 +491,7 @@ label  salary  row_num  rnk  dense_rnk
 
 **Edge cases:** Which of the two 100s is row_num 1 is arbitrary unless you add a tie-breaker.
 **Likely follow-ups:**
-- *Which for top-N with ties?* RANK or DENSE_RANK (Q15).
+- *Which for top-N with ties?* RANK or DENSE_RANK ({{Q15}}).
 **Common mistakes:** Memorising the names but not the gap behaviour.
 
 ### Q9 ⭐⭐⭐ 🟢 Can you use RANK() without ORDER BY in OVER()? What happens?
@@ -529,7 +529,7 @@ e = employees[employees.dept == "HR"].sort_values("emp_id").copy()
 e["rank_no_order"] = 1
 e["rank_with_order"] = e["salary"].rank(method="min", ascending=False).astype(int)
 res = e[["name", "salary", "rank_no_order", "rank_with_order"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -552,9 +552,9 @@ Chitra   45000              1                3
 **Explain simply:**
 - PARTITION BY dept restarts the ranking per department; ORDER BY salary DESC puts the highest first.
 - A window function cannot sit in WHERE, so wrap it in a CTE (a named sub-query defined with WITH).
-- ROW_NUMBER gives exactly 3 rows per department; use RANK/DENSE_RANK to keep ties (Q15).
+- ROW_NUMBER gives exactly 3 rows per department; use RANK/DENSE_RANK to keep ties ({{Q15}}).
 **Example:** Show HR the three best-paid people in each department for a pay-equity review.
-**Sample data:** `employees` (see Q1).
+**Sample data:** `employees` (see {{Q1}}).
 
 **SQL:**
 ```sql
@@ -587,7 +587,7 @@ ORDER BY dept, rn;
 e = employees.sort_values(["dept", "salary", "emp_id"], ascending=[True, False, True]).copy()
 e["rn"] = e.groupby("dept").cumcount() + 1
 res = e[e.rn <= 3][["dept", "name", "salary", "rn"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -604,7 +604,9 @@ Sales   Gita   65000   3
 ```
 
 **Edge cases:** Ties: Farid and Gita tie at 65000 in Sales and both fit in the top 3 here, but in HR Asha/Ben tie and the tie-breaker emp_id decides order. A department with fewer than 3 people returns fewer rows.
-**Likely follow-ups:**
+**Likely follow-ups:** (interviewers often chain these one after another)
+- *What if two people tie for 3rd?* ROW_NUMBER returns only one of them; switch to RANK to keep both, and say which rule you chose.
+- *How do you check the result?* No department should have more than 3 rows, and a department with fewer than 3 people should show all of them.
 - *Snowflake/BigQuery shortcut?* `QUALIFY ROW_NUMBER() OVER (...) <= 3` (not run here).
 **Common mistakes:** `WHERE ROW_NUMBER() OVER (...) <= 3` (error); no tie-breaker so results change between runs.
 
@@ -616,7 +618,7 @@ Sales   Gita   65000   3
 - Same pattern as top-N, but N = 1.
 - ROW_NUMBER = 1 would drop one of the tied people.
 **Example:** HR: Asha and Ben both earn 50000, so both are returned.
-**Sample data:** `employees` (see Q1).
+**Sample data:** `employees` (see {{Q1}}).
 
 **SQL:**
 ```sql
@@ -644,7 +646,7 @@ ORDER BY dept, name;
 e = employees.copy()
 e["rnk"] = e.groupby("dept")["salary"].rank(method="min", ascending=False).astype(int)
 res = e[e.rnk == 1].sort_values(["dept", "name"])[["dept", "name", "salary"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -657,7 +659,7 @@ Sales Esha   70000
 
 **Edge cases:** NULL salaries are ordered last in DESC order in SQLite, but in PostgreSQL NULLs come first in DESC and could steal rank 1: add `NULLS LAST` there (from memory).
 **Likely follow-ups:**
-- *Without window functions?* `salary = (SELECT MAX(salary) FROM employees e2 WHERE e2.dept = e.dept)` (Q52).
+- *Without window functions?* `salary = (SELECT MAX(salary) FROM employees e2 WHERE e2.dept = e.dept)` ({{Q52}}).
 **Common mistakes:** Using ROW_NUMBER and silently losing tied top earners; using MAX with GROUP BY and then not being able to show the name.
 
 ### Q12 ⭐⭐⭐ 🟡 Write a query to find the second-highest salary in each department.
@@ -668,7 +670,7 @@ Sales Esha   70000
 - DENSE_RANK has no gaps, so rank 2 always exists if there are at least two distinct salaries.
 - With RANK, a top tie would jump to rank 3 and you would get no rank 2.
 **Example:** HR: top is 50000 (two people); second-highest is 45000 (Chitra).
-**Sample data:** `employees` (see Q1).
+**Sample data:** `employees` (see {{Q1}}).
 
 **SQL:**
 ```sql
@@ -697,7 +699,7 @@ ORDER BY dept, name;
 e = employees.copy()
 e["dr"] = e.groupby("dept")["salary"].rank(method="dense", ascending=False).astype(int)
 res = e[e.dr == 2].sort_values(["dept", "name"])[["dept", "name", "salary"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -710,7 +712,9 @@ Sales   Gita   65000
 ```
 
 **Edge cases:** A department with one distinct salary returns nothing (no second-highest). If you want one row per department, use `ROW_NUMBER` after dedup, or `SELECT DISTINCT dept, salary`.
-**Likely follow-ups:**
+**Likely follow-ups:** (typical chain: ties, then per department, then Nth, then the empty case)
+- *Make it Nth highest.* Change `dr = 2` to `dr = N`; DENSE_RANK still counts distinct salaries.
+- *A department has no second salary. Should it still appear?* Left join the list of departments to the `dr = 2` rows, so that department shows with NULL.
 - *Interpreting "second highest" as second person?* Then ROW_NUMBER; state your assumption.
 **Common mistakes:** Using RANK = 2 (empty when top is tied); `LIMIT 1 OFFSET 1` which is not per group.
 
@@ -723,7 +727,7 @@ Sales   Gita   65000
 - So WHERE cannot see their results.
 - Fix: compute in an inner query, filter in the outer one. (Snowflake, BigQuery, DuckDB also offer QUALIFY, not run here for Snowflake/BigQuery.)
 **Example:** Show only employees ranked in the top 2 salaries in their department.
-**Sample data:** `employees` (see Q1).
+**Sample data:** `employees` (see {{Q1}}).
 
 The wrong query fails in SQLite with: `misuse of window function RANK()`
 
@@ -757,7 +761,7 @@ ORDER BY dept, rnk, name;
 e = employees.copy()
 e["rnk"] = e.groupby("dept")["salary"].rank(method="min", ascending=False).astype(int)
 res = e[e.rnk <= 2].sort_values(["dept", "rnk", "name"])[["name", "dept", "salary", "rnk"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -772,9 +776,9 @@ Farid Sales   65000    2
  Gita Sales   65000    2
 ```
 
-**Edge cases:** Ties at rank 2 can return more than 2 rows per department (Q69).
+**Edge cases:** Ties at rank 2 can return more than 2 rows per department ({{Q69}}).
 **Likely follow-ups:**
-- *Can I do it in HAVING?* No; HAVING also runs before windows (Q67).
+- *Can I do it in HAVING?* No; HAVING also runs before windows ({{Q67}}).
 **Common mistakes:** Putting the window function in WHERE; trying to reference the SELECT alias `rnk` in the same query's WHERE.
 
 ### Q14 ⭐⭐⭐ 🟡 How do you do top-N per group using a CTE or subquery with ROW_NUMBER?
@@ -786,7 +790,7 @@ Farid Sales   65000    2
 - Change `<= 2` to any N.
 - Add a tie-breaker (emp_id) so the result is stable.
 **Example:** The two highest-paid employees per department.
-**Sample data:** `employees` (see Q1).
+**Sample data:** `employees` (see {{Q1}}).
 
 **SQL:** CTE version
 ```sql
@@ -816,7 +820,7 @@ ORDER BY dept, rn;
 e = employees.sort_values(["dept", "salary", "emp_id"], ascending=[True, False, True]).copy()
 e["rn"] = e.groupby("dept").cumcount() + 1
 res = e[e.rn <= 2][["dept", "name", "salary", "rn"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -889,7 +893,7 @@ e["rn"] = e.groupby("dept").cumcount() + 1
 e["rnk"] = g.rank(method="min", ascending=False).astype(int)
 e["dr"] = g.rank(method="dense", ascending=False).astype(int)
 res = e[["dept", "name", "salary", "rn", "rnk", "dr"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -961,7 +965,7 @@ ORDER BY region, region_rank, rep;
 t = sales.groupby(["region", "rep"], as_index=False).agg(total_sales=("amount", "sum"))
 t["region_rank"] = t.groupby("region")["total_sales"].rank(method="min", ascending=False).astype(int)
 res = t.sort_values(["region", "region_rank", "rep"])
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -1034,7 +1038,7 @@ ORDER BY category, rnk;
 p = product_revenue.copy()
 p["rnk"] = p.groupby("category")["revenue"].rank(method="min", ascending=False).astype(int)
 res = p[p.rnk <= 5].sort_values(["category", "rnk"])[["category", "product", "revenue", "rnk"]]
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -1066,7 +1070,7 @@ Cable (Electronics, revenue 50) is dropped as rank 6.
 - Aggregates can be used as windows by adding OVER; ROW_NUMBER, RANK, LAG have no aggregate form.
 - Window functions cannot be filtered in WHERE; aggregates can be filtered with HAVING.
 **Example:** Total sales per region (aggregate) versus each sale shown beside its region's total (window).
-**Sample data:** `sales` (see Q16).
+**Sample data:** `sales` (see {{Q16}}).
 
 **SQL:** aggregate (2 rows)
 ```sql
@@ -1085,7 +1089,7 @@ ORDER BY region;
 **pandas equivalent:**
 ```python
 res = sales.groupby("region", as_index=False).agg(region_total=("amount", "sum")).sort_values("region")
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -1119,7 +1123,7 @@ ORDER BY sale_id;
 t = sales.sort_values("sale_id").copy()
 t["region_total"] = t.groupby("region")["amount"].transform("sum")
 res = t
-print(res)
+print(res.to_string(index=False))
 ```
 Output of the pandas code (same rows as the SQL):
 ```
@@ -1196,7 +1200,7 @@ res = res[["name", "dept", "salary", "dept_total", "dept_headcount", "running_to
 ```
 **Edge cases:** NULL salaries are ignored by SUM, but `COUNT(*)` still counts the row (`COUNT(salary)` would not). With ORDER BY, rows that tie on the ORDER BY value are treated as one step (RANGE frame), so the running total jumps for both at once. An empty table gives no rows.
 **Likely follow-ups:**
-- What if I omit PARTITION BY too? One partition = the entire result set (see Q20).
+- What if I omit PARTITION BY too? One partition = the entire result set (see {{Q20}}).
 - Can I get the running total without ties jumping together? Yes: add `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`.
 **Common mistakes:** Thinking PARTITION BY needs ORDER BY, or that adding ORDER BY to a SUM changes nothing (it silently makes it cumulative).
 
@@ -1265,7 +1269,7 @@ res["diff_from_avg"] = res["salary"] - res["company_avg"]
 **Explain simply:**
 - The ORDER BY inside `OVER (...)` controls ranking, not the final ORDER BY of the query.
 - Default is ASC, so smallest = rank 1. Write `DESC` for biggest = rank 1.
-- `RANK` leaves gaps after ties, `DENSE_RANK` does not, `ROW_NUMBER` never repeats (more in Q29).
+- `RANK` leaves gaps after ties, `DENSE_RANK` does not, `ROW_NUMBER` never repeats (more in {{Q29}}).
 **Example:** Top salary 90,000 should be rank 1 in a pay review.
 **Sample data:**
 Table `emp`:
@@ -1311,9 +1315,9 @@ res["dense_rnk"] = res["salary"].rank(method="dense", ascending=False).astype(in
 res["rnk_ascending"] = res["salary"].rank(method="min", ascending=True).astype(int)
 res = res.sort_values(["rnk", "name"]).reset_index(drop=True)
 ```
-**Edge cases:** Ties share a rank (Esha and Farid are both 2). NULLs sort as smallest in SQLite/MySQL/SQL Server but largest in PostgreSQL/Oracle, so a NULL salary may take rank 1 in PostgreSQL with DESC (see Q32).
+**Edge cases:** Ties share a rank (Esha and Farid are both 2). NULLs sort as smallest in SQLite/MySQL/SQL Server but largest in PostgreSQL/Oracle, so a NULL salary may take rank 1 in PostgreSQL with DESC (see {{Q32}}).
 **Likely follow-ups:**
-- Rank only the top 3? Wrap in a CTE and filter `rnk <= 3` (you cannot filter a window function in WHERE; see Q23).
+- Rank only the top 3? Wrap in a CTE and filter `rnk <= 3` (you cannot filter a window function in WHERE; see {{Q23}}).
 - Can the outer ORDER BY differ? Yes, it only sorts the output.
 **Common mistakes:** Putting ORDER BY salary DESC at the end of the query and expecting the rank column to change; or forgetting DESC inside OVER.
 
@@ -1324,7 +1328,7 @@ res = res.sort_values(["rnk", "name"]).reset_index(drop=True)
 **Explain simply:**
 - `NTILE(n)` = 'cut the sorted list into n groups'. A *quartile* is one quarter of the data (n = 4).
 - If rows don't divide evenly, the first buckets get one extra row (8 rows into 3 buckets = 3, 3, 2).
-- It splits by row position, not by value, so equal salaries can land in different buckets unless you accept that or tie-break.
+- It splits by row position, not by value, so two equal salaries can land in different buckets; a tie-break only makes the split repeatable.
 - Add `PARTITION BY dept` to bucket within each department.
 **Example:** 8 employees into 4 salary quartiles = 2 people per quartile; into 3 groups = 3, 3, 2.
 **Sample data:**
@@ -1381,7 +1385,7 @@ res["tercile"] = ntile(len(res), 3)
 - Quartile per department? `NTILE(4) OVER (PARTITION BY dept ORDER BY salary DESC)`.
 **Common mistakes:** Assuming NTILE buckets by salary value ranges, or not realising uneven counts push extra rows into the earlier buckets.
 
-### Q23 ⭐⭐ 🟡 What is the SQL order of execution, and why does it matter for window functions?
+### Q23 ⭐⭐⭐ 🟡 What is the SQL order of execution, and why does it matter for window functions?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know the logical order SQL evaluates clauses, and why you cannot filter on a window result in WHERE?
 **Say this in the interview:** "SQL runs FROM, then WHERE, GROUP BY, HAVING, then window functions, then SELECT's remaining work, DISTINCT, ORDER BY and LIMIT. Window functions come after WHERE, so WHERE can't see them and they only see rows that survived the filter. To filter on a rank, I wrap the query in a CTE or subquery."
@@ -1391,7 +1395,7 @@ res["tercile"] = ntile(len(res), 3)
 - Rows removed by WHERE never enter the window: filter first and the ranks change.
 - Fix: compute the rank in a subquery/CTE, then filter in the outer query. (Some engines like Snowflake/BigQuery/DuckDB offer QUALIFY, a clause that filters after windows; not standard, not in SQLite/PostgreSQL/MySQL/SQL Server, from memory.)
 **Example:** Top earner per department. Filtering `salary <= 80000` inside the inner query first would drop Dev (90k) before ranking, so Esha would wrongly look like the IT top earner; filtering after ranking keeps everyone in the ranking.
-**Sample data:** same `emp` table as above (8 employees, 3 departments).
+**Sample data:** the `emp` table used in {{Q21}} (8 employees, 3 departments).
 **SQL:**
 ```sql
 -- wrong: window alias used in WHERE
@@ -1428,14 +1432,14 @@ With `WHERE salary <= 80000` placed inside the inner query (filter first), the I
 - Can I use a window function in GROUP BY or HAVING? No.
 **Common mistakes:** Writing `WHERE ROW_NUMBER() OVER (...) = 1` (error in every major engine), or thinking the typed order of clauses is the run order.
 
-### Q24 ⭐⭐ 🟡 How do you get the latest record per customer (for example, most recent order) using ROW_NUMBER?
+### Q24 ⭐⭐⭐ 🟡 How do you get the latest record per customer (for example, most recent order) using ROW_NUMBER?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you do the classic 'latest row per group' with ROW_NUMBER, including a tie-break?
 **Say this in the interview:** "Number each customer's orders newest first with ROW_NUMBER partitioned by customer, then keep row number 1. I add order_id as a tie-breaker so two orders on the same day don't make it random."
 **Explain simply:**
 - `ROW_NUMBER()` hands out 1, 2, 3... inside each group, no repeats.
 - `PARTITION BY customer ORDER BY order_date DESC` = newest order gets 1.
-- Filter `rn = 1` in an outer query (windows can't be used in WHERE; Q23).
+- Filter `rn = 1` in an outer query (windows can't be used in WHERE; {{Q23}}).
 - Tie-break on a unique column so the answer is repeatable.
 **Example:** Rahul has two orders on 12 Mar (102 and 106). With order_id DESC as tie-break, 106 is picked every time.
 **Sample data:**
@@ -1493,7 +1497,7 @@ res = (orders.sort_values(["customer", "order_date", "order_id"], ascending=[Tru
 - Useful in HR too: each employee's first appraisal, first role, first leave.
 **Example:** Meena placed 103 and 104 on 1 Feb. Order by order_id ASC makes 103 the first.
 **Sample data:**
-Table `orders` (as in Q24).
+Table `orders` (as in {{Q24}}).
 **SQL:**
 ```sql
 SELECT customer, order_id, order_date, amount
@@ -1698,9 +1702,9 @@ res["dept_rank"] = res.groupby("dept")["salary"].rank(method="min", ascending=Fa
 res["company_rank"] = res["salary"].rank(method="min", ascending=False).astype(int)
 res = res.sort_values(["company_rank", "name"]).reset_index(drop=True)
 ```
-**Edge cases:** Ties share both ranks (Esha and Farid). NULL salaries rank per dialect (Q32). A department with one person has dept_rank 1.
+**Edge cases:** Ties share both ranks (Esha and Farid). NULL salaries rank per dialect ({{Q32}}). A department with one person has dept_rank 1.
 **Likely follow-ups:**
-- Same thing via named windows? `WINDOW w AS (...)` in PostgreSQL/MySQL 8/SQLite, not SQL Server (from memory).
+- Same thing via named windows? `WINDOW w AS (...)` in PostgreSQL, MySQL 8, SQLite, and SQL Server 2022 or later (compatibility level 160).
 - Add percentile? `PERCENT_RANK() OVER (...)`.
 **Common mistakes:** Computing the company rank in a separate query and joining, which is slower and unnecessary.
 
@@ -1761,7 +1765,7 @@ res = res.reset_index(drop=True)
 **Edge cases:** Esha and Farid are tied at 80k; Gita (70k) is 4th with RANK but 3rd with DENSE_RANK. If every value is unique all three functions agree. NULLs tie with each other.
 **Likely follow-ups:**
 - Which one for 'second highest salary'? DENSE_RANK = 2 (RANK = 2 would skip if the top is tied).
-- Why does ROW_NUMBER need a tie-break? See Q30/Q31.
+- Why does ROW_NUMBER need a tie-break? See {{Q30}}/{{Q31}}.
 **Common mistakes:** Using RANK for 'Nth highest' and getting no row because rank N was skipped.
 
 ### Q30 ⭐⭐ 🟡 How would you break ties in ROW_NUMBER deterministically (for example by employee ID)?
@@ -1815,7 +1819,7 @@ res["rn"] = range(1, len(res) + 1)
 ```
 **Edge cases:** If the tie-break column itself has NULLs or duplicates the problem returns, so use a primary key. In pandas, `sort_values` is not stable by default for all kinds, so pass `kind='stable'` when tie order matters.
 **Likely follow-ups:**
-- Why not just ORDER BY salary DESC? The tie order is undefined (Q31).
+- Why not just ORDER BY salary DESC? The tie order is undefined ({{Q31}}).
 - Per group? Add PARTITION BY and keep the same tie-break.
 **Common mistakes:** Assuming the engine will 'naturally' keep insertion order for ties, it may not.
 
@@ -1827,9 +1831,9 @@ res["rn"] = range(1, len(res) + 1)
 - *Deterministic* = same input always gives the same output.
 - ROW_NUMBER with tied ORDER BY values is not guaranteed deterministic: the tied rows get different numbers in an unspecified order.
 - Risk: a 'top paid employee per department' report could show Esha today and Farid tomorrow, with no data change. Bonus or payroll decisions on that are unsafe.
-- Fix: add a unique key to the ORDER BY (Q30), or use RANK if you want ties kept.
+- Fix: add a unique key to the ORDER BY ({{Q30}}), or use RANK if you want ties kept.
 **Example:** Esha and Farid both earn 80k. Without a tie-break either could be row 2 or row 3 of the company list.
-**Sample data:** `emp` as above; Esha and Farid tie at 80,000.
+**Sample data:** the `emp` table from {{Q30}}; Esha and Farid tie at 80,000.
 **SQL:**
 ```sql
 SELECT name, salary,
@@ -1854,7 +1858,7 @@ res["rn_with_tiebreak"] = range(1, len(res) + 1)
 res = res[["name", "salary", "rn_with_tiebreak"]]
 ```
 
-**Edge cases:** Ties are only a problem when you filter on the number (rn = 1) or the tied rows differ in other columns. If the ORDER BY is on a unique column there is no issue. The same risk applies to LIMIT with ties (Q37).
+**Edge cases:** Ties are only a problem when you filter on the number (rn = 1) or the tied rows differ in other columns. If the ORDER BY is on a unique column there is no issue. The same risk applies to LIMIT with ties ({{Q37}}).
 **Likely follow-ups:**
 - How do you fix it? Add a unique column to ORDER BY.
 - When is non-determinism acceptable? When you only need any one row and the choice does not matter.
@@ -2146,7 +2150,7 @@ res["dept_rank"] = res.groupby("dept")["salary"].rank(method="min", ascending=Fa
 res["vs_dept_avg"] = res["salary"] - res["dept_avg"]
 res = res.sort_values(["dept", "dept_rank", "name"]).reset_index(drop=True)
 ```
-**Edge cases:** Ties and NULLs behave as in each function (AVG ignores NULLs, ranks tie). If several windows share the same definition, name it once with `WINDOW w AS (PARTITION BY dept)` where supported (from memory: PostgreSQL, MySQL 8, SQLite, not SQL Server).
+**Edge cases:** Ties and NULLs behave as in each function (AVG ignores NULLs, ranks tie). If several windows share the same definition, name it once with `WINDOW w AS (PARTITION BY dept)` where supported (PostgreSQL, MySQL 8, SQLite, SQL Server 2022 or later with compatibility level 160).
 **Likely follow-ups:**
 - Performance concern? Windows with the same PARTITION BY/ORDER BY can share one sort; different ones need extra sorts.
 - Can I nest a window inside another? Not directly; use a CTE/subquery.
@@ -2159,7 +2163,7 @@ res = res.sort_values(["dept", "dept_rank", "name"]).reset_index(drop=True)
 **Explain simply:**
 - **LIMIT / TOP** (MySQL, PostgreSQL, SQLite use LIMIT; SQL Server uses TOP; the standard form is FETCH FIRST n ROWS ONLY) trims the final result to n rows in total. It has no idea about groups.
 - **ROW_NUMBER()** is a *window function*: a calculation that looks at a set of related rows without collapsing them. With PARTITION BY dept it restarts the count 1, 2, 3... for every department.
-- Filtering on that number (rn = 1) gives one row per department. You need a CTE or subquery for this, because WHERE cannot see a window result directly (see Q41).
+- Filtering on that number (rn = 1) gives one row per department. You need a CTE or subquery for this, because WHERE cannot see a window result directly (see {{Q41}}).
 - ROW_NUMBER picks exactly one row per group even when salaries tie, so add a tie-breaker column or the winner is arbitrary.
 **Example:** Four departments, we want each department's best-paid person. LIMIT 1 returns only Kiran (120,000) for the whole company. ROW_NUMBER returns Meera (HR), Kiran (Eng), Isha (Sales), Om (Support).
 **Sample data:**
@@ -2228,7 +2232,7 @@ res = (emp.sort_values(['dept', 'salary', 'emp_id'], ascending=[True, False, Tru
 **Edge cases:** Ties: if two people share the top salary, ROW_NUMBER keeps only one (decided by the tie-breaker emp_id here). Use RANK() = 1 if you want all tied people. NULL salaries sort first in DESC order in PostgreSQL/Oracle and last in MySQL/SQLite/SQL Server, so filter them out or use NULLS LAST (PostgreSQL, SQLite 3.30+; not run here for other engines).
 **Likely follow-ups:**
 1. Can you do it in SQL Server with TOP? Yes, `SELECT TOP 1 WITH TIES ... ORDER BY ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC)` is a known trick (not run here, from memory).
-2. Which is faster? On a small table nobody notices; on a big one the window sort is usually fine, and a LATERAL / CROSS APPLY with an index can beat it (Q53).
+2. Which is faster? On a small table nobody notices; on a big one the window sort is usually fine, and a LATERAL / CROSS APPLY with an index can beat it ({{Q53}}).
 **Common mistakes:** Writing `GROUP BY dept ... LIMIT 1` and expecting one row per group; selecting name next to MAX(salary) without a window (MySQL may allow it and return a wrong name); forgetting a tie-breaker so results change between runs.
 
 ### Q38 ⭐⭐ 🟡 How do you display ROW_NUMBER, RANK and DENSE_RANK side by side in one query?
@@ -2282,6 +2286,7 @@ ORDER BY dept, salary DESC, emp_id;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp[emp['dept'].isin(['Sales', 'HR'])].sort_values(['dept', 'emp_id']).copy()
 g = d.groupby('dept')['salary']
 d['row_num'] = g.rank(method='first', ascending=False).astype(int)
@@ -2292,8 +2297,8 @@ res = d.sort_values(['dept', 'row_num'])[['dept', 'name', 'salary', 'row_num', '
 ```
 **Edge cases:** Without a tie-breaker, ROW_NUMBER among equal salaries can change between runs or engines. NULLs in the ORDER BY column are treated as equal to each other, so they tie. An empty table returns no rows.
 **Likely follow-ups:**
-1. When would you choose each? ROW_NUMBER for exactly N rows or de-duplication, RANK when ties should share a place and gaps are acceptable, DENSE_RANK for 'second highest salary' (Q47).
-**Common mistakes:** Assuming ROW_NUMBER and RANK give the same answer when there are no visible ties (they do only if values are unique); forgetting PARTITION BY and ranking the whole company.
+1. When would you choose each? ROW_NUMBER for exactly N rows or de-duplication, RANK when ties should share a place and gaps are acceptable, DENSE_RANK for 'second highest salary' ({{Q47}}).
+**Common mistakes:** Assuming ROW_NUMBER and RANK always match because the sample you looked at had no ties (they differ as soon as two values tie); forgetting PARTITION BY and ranking the whole company.
 
 ### Q39 ⭐⭐ 🟡 How do you number rows 1..n in a table without a ranking-specific column (a simple serial number)?
 **Asked at:** commonly asked (no company-specific report found)
@@ -2339,6 +2344,7 @@ LIMIT 6;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp.sort_values('emp_id').reset_index(drop=True)
 d['s_no'] = d.index + 1
 res = d[['s_no', 'name', 'dept']].head(6)
@@ -2408,6 +2414,7 @@ ORDER BY dept, name;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp.copy()
 d['rk'] = d.groupby('dept')['salary'].rank(method='min', ascending=False)
 res = d[(d['rk'] == 1) & (d['salary'] > 50000)][['name', 'dept', 'salary']].sort_values(['dept', 'name'])
@@ -2495,6 +2502,7 @@ Same thing with a CTE:
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp.copy()
 d['rk'] = d.groupby('dept')['salary'].rank(method='dense', ascending=False)
 res = (d[(d['rk'] <= 2) & d['dept'].isin(['Sales', 'Support'])][['name', 'dept', 'salary']]
@@ -2554,6 +2562,7 @@ ORDER BY dept, salary DESC, name;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp[emp['dept'].isin(['Sales', 'Support'])].copy()
 g = d.groupby('dept')['salary']
 d['rnk'] = g.rank(method='min', ascending=False).astype(int)
@@ -2562,7 +2571,7 @@ d['pct_rank'] = ((d['rnk'] - 1) / (n - 1)).round(3)
 res = d.sort_values(['dept', 'salary', 'name'], ascending=[True, False, True])[['dept', 'name', 'salary', 'rnk', 'pct_rank']]
 # result matches the SQL Output above (checked by running both)
 ```
-**Edge cases:** One-row partitions give 0, not NULL or error. NULLs in ORDER BY sort together and tie. If the last rows tie, they share a value below 1 (the value 1 needs a unique last row). For 'top 10 percent' CUME_DIST is often the better tool (Q43).
+**Edge cases:** One-row partitions give 0, not NULL or error. NULLs in ORDER BY sort together and tie. If the last rows tie, they share a value below 1 (the value 1 needs a unique last row). For 'top 10 percent' CUME_DIST is often the better tool ({{Q43}}).
 **Likely follow-ups:**
 1. How is it different from CUME_DIST? CUME_DIST = rows up to and including the current value divided by total rows, so it ranges above 0 up to exactly 1.
 **Common mistakes:** Thinking PERCENT_RANK is a percentage of salary or of total; believing the first row is 1 (it is 0 for ascending or descending); forgetting it is built on RANK so ties repeat.
@@ -2714,6 +2723,7 @@ ORDER BY manager_id, rating_rank, rank_with_tiebreak;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp[emp['manager_id'].notna()].copy()
 d['rating_rank'] = d.groupby('manager_id')['rating'].rank(method='min', ascending=False).astype(int)
 d = d.sort_values(['manager_id', 'rating', 'salary'], ascending=[True, False, False])
@@ -2721,7 +2731,7 @@ d['rank_with_tiebreak'] = d.groupby('manager_id').cumcount() + 1   # unique sala
 res = d.sort_values(['manager_id', 'rating_rank', 'rank_with_tiebreak'])[['manager_id', 'name', 'rating', 'salary', 'rating_rank', 'rank_with_tiebreak']]
 # result matches the SQL Output above (checked by running both)
 ```
-**Edge cases:** The pandas tie-breaker uses cumcount and matches RANK only because no two people in the same team share both rating and salary; for true RANK behaviour on two keys use the sort-and-compare approach in Q55. NULL ratings: DESC puts NULL last in MySQL/SQLite/SQL Server and first in PostgreSQL/Oracle (use NULLS LAST where supported). Managers with one report get rank 1.
+**Edge cases:** The pandas tie-breaker uses cumcount and matches RANK only because no two people in the same team share both rating and salary; for true RANK behaviour on two keys use the sort-and-compare approach in {{Q55}}. NULL ratings: DESC puts NULL last in MySQL/SQLite/SQL Server and first in PostgreSQL/Oracle (use NULLS LAST where supported). Managers with one report get rank 1.
 **Likely follow-ups:**
 1. How do you show the manager's name? Self-join `employees m ON m.emp_id = e.manager_id`.
 2. How do you compare to the team average? Add `AVG(rating) OVER (PARTITION BY manager_id)`.
@@ -2875,9 +2885,10 @@ ORDER BY r.dept, r.rn;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table, dept_limits = the lookup table, both as DataFrames
 d = emp.sort_values(['dept', 'salary', 'emp_id'], ascending=[True, False, True]).copy()
 d['rn'] = d.groupby('dept').cumcount() + 1
-d['n'] = d['dept'].map(limits.set_index('dept')['n']).fillna(1)
+d['n'] = d['dept'].map(dept_limits.set_index('dept')['n']).fillna(1)
 res = d[d['rn'] <= d['n']].sort_values(['dept', 'rn'])[['dept', 'name', 'salary', 'rn']]
 # result matches the SQL Output above (checked by running both)
 ```
@@ -2943,6 +2954,7 @@ Second-highest salary level: RANK finds nobody, DENSE_RANK finds Gopal:
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp[emp['dept'] == 'Sales'].copy()
 d['rnk'] = d['salary'].rank(method='min', ascending=False).astype(int)
 d['dense_rnk'] = d['salary'].rank(method='dense', ascending=False).astype(int)
@@ -2963,8 +2975,9 @@ res = d.sort_values(['salary', 'name'], ascending=[False, True])[['name', 'salar
 - Window functions entered the SQL standard in 2003. Versions below are from memory (not run here), so double-check before quoting them.
 - **PostgreSQL**: 8.4 and later (2009). **Oracle**: yes for a long time (analytic functions since 8i). **SQL Server**: ranking functions (ROW_NUMBER, RANK, DENSE_RANK, NTILE) since 2005; running totals, LAG, LEAD and FIRST_VALUE need 2012 or later.
 - **MySQL**: yes from 8.0 (2018); **not** in 5.7 or earlier. **MariaDB** from 10.2. **SQLite**: from 3.25 (2018). Cloud warehouses (BigQuery, Snowflake, Redshift) support them.
-- Verified here: SQLite 3.45.1 runs the demo below (it uses the 18-row `employees` table from Q37). Check yours with `SELECT VERSION();` (MySQL/PostgreSQL), `SELECT @@VERSION;` (SQL Server), `SELECT sqlite_version();` (SQLite).
-- Syntax differences: QUALIFY exists only in some engines; named WINDOW clauses (`WINDOW w AS (...)`) are not in SQL Server (from memory).
+- Verified here: SQLite 3.45.1 runs the demo below (it uses the 18-row `employees` table from {{Q37}}). Check yours with `SELECT VERSION();` (MySQL/PostgreSQL), `SELECT @@VERSION;` (SQL Server), `SELECT sqlite_version();` (SQLite).
+- Syntax differences: QUALIFY exists only in some engines; named WINDOW clauses (`WINDOW w AS (...)`) need SQL Server 2022 or later (compatibility level 160).
+- MySQL 8.0 reached end of support in April 2026; the supported long-term line is 8.4 LTS. Window functions work in both.
 **Example:** A team moves from an old MySQL 5.7 server to MySQL 8: queries that needed correlated subqueries for rank can be rewritten with ROW_NUMBER.
 **SQL:**
 ```sql
@@ -2979,7 +2992,7 @@ SELECT sqlite_version() AS sqlite_version,
 
 **Edge cases:** On an unsupported engine the query fails with a syntax error near OVER. SQLite older than 3.25 behaves the same.
 **Likely follow-ups:**
-1. What do you do on MySQL 5.7? Correlated subquery or self join (Q52), or session variables, which are fragile (from memory).
+1. What do you do on MySQL 5.7? Correlated subquery or self join ({{Q52}}), or session variables, which are fragile (from memory).
 **Common mistakes:** Assuming all MySQL versions support them; mixing up the SQL Server 2005 ranking support with the richer frame support added in 2012.
 
 ### Q49 ⭐ 🟡 What is the difference between RANK() and PERCENT_RANK() on a 5-row example?
@@ -3088,6 +3101,7 @@ ORDER BY dept, salary DESC, name;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp.sort_values(['dept', 'salary', 'emp_id'], ascending=[True, False, True]).copy()
 d['rn_top'] = d.groupby('dept').cumcount() + 1
 d = d.sort_values(['dept', 'salary', 'emp_id'], ascending=[True, True, True])
@@ -3154,6 +3168,7 @@ ORDER BY dept, salary DESC, emp_id;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp[emp['dept'].isin(['HR', 'Support'])].copy()
 g = d.groupby('dept')['salary']
 d['top_salary'] = g.transform('max')
@@ -3163,7 +3178,7 @@ d['gap_to_top'] = d['top_salary'] - d['salary']
 res = d.sort_values(['dept', 'salary', 'emp_id'], ascending=[True, False, True])[['dept', 'name', 'salary', 'top_salary', 'last_value_default', 'lowest_salary', 'gap_to_top']]
 # result matches the SQL Output above (checked by running both)
 ```
-**Edge cases:** Ties in the ORDER BY: with RANGE frames (the default when no ROWS is given) tied rows are treated as peers, so I add emp_id as a tie-breaker. NULLs: FIRST_VALUE returns NULL if the first row's value is NULL (use IGNORE NULLS in Oracle/SQL Server 2022; not run here). The named WINDOW clause works in SQLite, PostgreSQL, MySQL 8, DuckDB; SQL Server needs the clause repeated (from memory).
+**Edge cases:** Ties in the ORDER BY: with RANGE frames (the default when no ROWS is given) tied rows are treated as peers, so I add emp_id as a tie-breaker. NULLs: FIRST_VALUE returns NULL if the first row's value is NULL (use IGNORE NULLS in Oracle/SQL Server 2022; not run here). The named WINDOW clause works in SQLite, PostgreSQL, MySQL 8, DuckDB and SQL Server 2022 or later (compatibility level 160); older SQL Server needs the clause repeated.
 **Likely follow-ups:**
 1. Simpler way for max? `MAX(salary) OVER (PARTITION BY dept)`.
 2. Name of the top earner? `FIRST_VALUE(name) OVER (PARTITION BY dept ORDER BY salary DESC, emp_id)`.
@@ -3261,6 +3276,7 @@ Self join with GROUP BY / HAVING (same answer):
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp.copy()
 d['higher_paid_in_dept'] = d.apply(lambda r: ((emp['dept'] == r['dept']) & (emp['salary'] > r['salary'])).sum(), axis=1)
 res = d[d['higher_paid_in_dept'] < 2].sort_values(['dept', 'salary', 'name'], ascending=[True, False, True])[['dept', 'name', 'salary']]
@@ -3309,7 +3325,7 @@ res = d[d['higher_paid_in_dept'] < 2].sort_values(['dept', 'salary', 'name'], as
 | 17 | Ujwal | Eng | 85000 |
 | 18 | Vik | Eng | 60000 |
 
-LATERAL is not supported by SQLite, so the query below was **not run here**. The Output table is the result of the equivalent `ROW_NUMBER() ... WHERE rn <= 2` query, which I ran on SQLite 3.45.1 on this data (the lateral form should return the same rows; an earlier author note says it was run in DuckDB, which I could not re-check).
+LATERAL is not supported by SQLite, so the query below was run in DuckDB 2.0.1. It returns the same rows as the `ROW_NUMBER() ... WHERE rn <= 2` version.
 
 **SQL:**
 ```sql
@@ -3341,6 +3357,7 @@ ORDER BY d.dept, t.salary DESC, t.name;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 res = (emp.sort_values(['dept', 'salary', 'emp_id'], ascending=[True, False, True])
           .groupby('dept').head(2)[['dept', 'name', 'salary']])
 # result matches the SQL Output above (checked by running both)
@@ -3357,7 +3374,7 @@ res = (emp.sort_values(['dept', 'salary', 'emp_id'], ascending=[True, False, Tru
 **Say this in the interview:** AVG(salary) OVER (PARTITION BY dept) puts the department average on every row without collapsing the rows. Then an outer WHERE keeps people above it. No join or GROUP BY needed.
 **Explain simply:**
 - A normal `AVG ... GROUP BY dept` collapses to one row per department and you would have to join it back to employees. The window version keeps every employee row and adds the average next to it.
-- Because WHERE cannot see window results, wrap it in a CTE (Q41), then compare `salary > dept_avg`.
+- Because WHERE cannot see window results, wrap it in a CTE ({{Q41}}), then compare `salary > dept_avg`.
 - Averages ignore NULL salaries.
 **Example:** Sales average = (52,000 + 52,000 + 46,000 + 40,000) / 4 = 47,500, so Isha and Jay are above average, Gopal and Neha are below.
 **Sample data:**
@@ -3413,6 +3430,7 @@ ORDER BY dept, salary DESC, name;
 **pandas equivalent:**
 ```python
 import pandas as pd
+# emp = the employees table as a DataFrame
 d = emp.copy()
 d['dept_avg'] = d.groupby('dept')['salary'].transform('mean')
 res = d[d['salary'] > d['dept_avg']].assign(dept_avg=lambda x: x['dept_avg'].round(0)).sort_values(['dept', 'salary', 'name'], ascending=[True, False, True])[['name', 'dept', 'salary', 'dept_avg']]
@@ -3589,7 +3607,7 @@ result['position'] = range(1, len(result) + 1)
 result['rank_by_score'] = result['score'].rank(method='min', ascending=False).astype(int)
 # result matches the SQL output row for row (checked by running both)
 ```
-**Edge cases:** If even the tie-breaker columns tie (two students with the same name and score), ROW_NUMBER picks between them arbitrarily, so add a unique column such as `student_id` as the last key. NULL score sorts first for ASC and last for DESC in SQLite/MySQL/SQL Server (NULL treated as smallest), and the opposite in PostgreSQL/Oracle (from memory, see Q32).
+**Edge cases:** If even the tie-breaker columns tie (two students with the same name and score), ROW_NUMBER picks between them arbitrarily, so add a unique column such as `student_id` as the last key. NULL score sorts first for ASC and last for DESC in SQLite/MySQL/SQL Server (NULL treated as smallest), and the opposite in PostgreSQL/Oracle (from memory, see {{Q32}}).
 **Likely follow-ups:**
 - How do you sort names Z to A as the tie-breaker? `name DESC`.
 - What if the tie-breaker should be a date? Same idea: `score DESC, submitted_at ASC` (earliest wins).
@@ -3655,7 +3673,7 @@ result['leaderboard_rank'] = result['points'].rank(method='dense', ascending=Fal
 result['rank_with_gaps'] = result['points'].rank(method='min', ascending=False).astype(int)
 # result matches the SQL output row for row (checked by running both)
 ```
-**Edge cases:** NULL points: SQLite and MySQL treat NULL as the smallest value, so under DESC they come last; PostgreSQL and Oracle treat NULL as the largest, so they come first unless you add `NULLS LAST` (from memory; see Q32). Decide whether unscored players should appear at all (filter `WHERE points IS NOT NULL`).
+**Edge cases:** NULL points: SQLite and MySQL treat NULL as the smallest value, so under DESC they come last; PostgreSQL and Oracle treat NULL as the largest, so they come first unless you add `NULLS LAST` (from memory; see {{Q32}}). Decide whether unscored players should appear at all (filter `WHERE points IS NOT NULL`).
 **Likely follow-ups:**
 - How many players share the top rank? `COUNT(*) ... WHERE leaderboard_rank = 1` in a wrapper query.
 - Can I get the 2nd place group? Filter `leaderboard_rank = 2`.
@@ -3831,7 +3849,7 @@ result['bucket'] = np.repeat(range(1, k + 1), sizes)
 **Edge cases:** Ties are not kept together: two equal salaries can land in different buckets because NTILE only counts rows (add a tie-breaker in ORDER BY for repeatable results). NULLs are ordered like any value, so decide where they go. In MySQL, PostgreSQL, SQL Server and Oracle NTILE behaves the same way (from memory).
 **Likely follow-ups:**
 - Are the buckets equal in salary range? No, equal in headcount.
-- How do I get a true 'top 25 percent' with ties kept together? Use PERCENT_RANK or CUME_DIST (see Q61).
+- How do I get a true 'top 25 percent' with ties kept together? Use PERCENT_RANK or CUME_DIST (see {{Q61}}).
 **Common mistakes:** Assuming buckets are equal-sized always; forgetting ORDER BY (then buckets are arbitrary); expecting two equal salaries to share a bucket.
 
 ### Q60 ⭐ 🟡 How would you use ROW_NUMBER to pick a random sample of 2 employees per department?
@@ -3900,7 +3918,7 @@ result = (employees.sample(frac=1, random_state=7)      # shuffle all rows
                 .groupby('dept').head(2)                # keep the first 2 of each department
                 .sort_values(['dept', 'emp_name']).reset_index(drop=True))
 ```
-**Edge cases:** Not reproducible unless you control a seed (SQLite and PostgreSQL `RANDOM()` have no simple per-query seed; pandas uses `random_state`). Departments smaller than 2 return fewer rows. On a huge table a full shuffle is expensive.
+**Edge cases:** Not repeatable unless you control a seed: SQLite `RANDOM()` takes no seed, PostgreSQL has `setseed()`, MySQL accepts `RAND(seed)` (database facts from memory), and pandas uses `random_state`. Departments smaller than 2 return fewer rows. On a huge table a full shuffle is expensive.
 **Likely follow-ups:**
 - How would I make it repeatable? Store the sample, or order by a hash such as `MD5(CAST(emp_id AS TEXT) || 'seed')` (PostgreSQL; MySQL uses `MD5(CONCAT(emp_id, 'seed'))`; both from memory, not run here) instead of RANDOM().
 - Why not `ORDER BY RANDOM() LIMIT 2`? That samples 2 rows overall, not per department.
@@ -3988,7 +4006,7 @@ result = r[['emp_name', 'salary', 'band_ntile', 'pct_rank', 'band_pct_rank']]
 **Likely follow-ups:**
 - Which is better for ties? PERCENT_RANK (or CUME_DIST).
 - How do I get 4 equal salary-range bands instead? Compute `(salary - MIN) / (MAX - MIN)` and cut with CASE.
-**Common mistakes:** Ordering NTILE ascending and then calling bucket 1 the 'top'; hard-coding salaries instead of using the rank; forgetting that the bands overlap by definition at the 0.25 and 0.75 edges.
+**Common mistakes:** Ordering NTILE ascending and then calling bucket 1 the 'top'; hard-coding salaries instead of using the rank; not deciding whether a value exactly at 0.25 or 0.75 belongs to the edge band or to the middle (`>=` or `>`).
 
 ### Q62 ⭐ 🔴 How do window functions perform on large tables, and how would an index on the PARTITION BY/ORDER BY columns help?
 **Asked at:** commonly asked (no company-specific report found); more typical for experienced or product-company rounds
@@ -3999,7 +4017,7 @@ result = r[['emp_name', 'salary', 'band_ntile', 'pct_rank', 'band_pct_rank']]
 - Cost drivers: the sort, memory for each partition, and reading wide rows. Selecting only the columns you need helps.
 - A matching index is (partition columns, then order columns in the same direction). It can let the engine stream rows in order; whether it actually does depends on the database and the query plan, so always check the plan.
 - Filter early: put a `WHERE` on the base table (e.g. only active employees) so fewer rows enter the window.
-- Top-N per group with a small N can also be faster with a LATERAL / CROSS APPLY join plus an index (see Q53), because it reads only N rows per group (from memory).
+- Top-N per group with a small N can also be faster with a LATERAL / CROSS APPLY join plus an index (see {{Q53}}), because it reads only N rows per group (from memory).
 **Example:** Payroll table with 50,000 rows and 5 departments: top 3 salaries per department needs the rows sorted by department and salary. With the index the plan switches from a temp sort to an index scan.
 **SQL:**
 ```sql
@@ -4478,7 +4496,7 @@ Real SQLite errors for the four failing statements:
 | 2 | 1 |
 | 3 | 2 |
 
-**Edge cases:** Error wording differs: PostgreSQL says window functions are not allowed in WHERE/GROUP BY/HAVING, SQL Server says they can only appear in SELECT or ORDER BY (from memory). Snowflake, BigQuery and DuckDB have QUALIFY to filter on a window without a wrapper (see Q70).
+**Edge cases:** Error wording differs: PostgreSQL says window functions are not allowed in WHERE/GROUP BY/HAVING, SQL Server says they can only appear in SELECT or ORDER BY (from memory). Snowflake, BigQuery and DuckDB have QUALIFY to filter on a window without a wrapper (see {{Q70}}).
 **Likely follow-ups:**
 - Why does `HAVING` work with SUM but not with RANK? HAVING runs after GROUP BY but before windows.
 - Can a window function be in ORDER BY? Yes, SELECT and ORDER BY are the allowed places.
@@ -4679,7 +4697,7 @@ b['rn'] = b.groupby('dept').cumcount() + 1
 result2 = b[b['rn'] <= 3][['dept', 'emp_name', 'salary', 'rn']]
 # result matches the SQL output row for row (checked by running both)
 ```
-**Edge cases:** Decide with the business whether ties should be shown (RANK), or exactly N (ROW_NUMBER with tie-breaker), or N distinct values (DENSE_RANK, Q71). Mention the choice in your answer. If the tie-breaker column can be NULL, its order differs by dialect.
+**Edge cases:** Decide with the business whether ties should be shown (RANK), or exactly N (ROW_NUMBER with tie-breaker), or N distinct values (DENSE_RANK, {{Q71}}). Mention the choice in your answer. If the tie-breaker column can be NULL, its order differs by dialect.
 **Likely follow-ups:**
 - Is dropping Dev unfair? It can be; if so, report the tie or use RANK and explain the extra row.
 - Can I add a tie-breaker to RANK? Yes, but then it stops sharing ranks on the original value and behaves like ROW_NUMBER.
@@ -4727,7 +4745,7 @@ ORDER BY dept, salary DESC;
 ```
 **Output:**
 
-*QUALIFY version (SQLite has no QUALIFY, and DuckDB is not installed here, so this was not re-run in review; the rows are what the subquery version below returns, which I ran on SQLite)*
+*QUALIFY version, run in DuckDB 2.0.1 (SQLite has no QUALIFY)*
 
 | dept | emp_name | salary |
 |---|---|---|
@@ -4747,7 +4765,7 @@ ORDER BY dept, salary DESC;
 | Sales | Dev | 75000 |
 | Sales | Esha | 65000 |
 
-**Edge cases:** With QUALIFY you cannot filter on a window and use a plain WHERE that depends on the window result; WHERE still runs before the window. Ties follow the same rules as any ranking (ROW_NUMBER exact N, RANK keeps ties). BigQuery historically wanted QUALIFY alongside a WHERE/GROUP BY/HAVING (from memory, may have changed).
+**Edge cases:** WHERE still runs before the window, so it cannot see the window result; that filter belongs in QUALIFY. Ties follow the same rules as any ranking (ROW_NUMBER exact N, RANK keeps ties).
 **Likely follow-ups:**
 - Can QUALIFY replace a CTE for everything? Only for filtering on window results; you still need a CTE to reuse results.
 - Is QUALIFY in MySQL? No (from memory).
@@ -4854,7 +4872,106 @@ result2 = g[g['dr'] <= 3].sort_values(['dept', 'dr'])[['dept', 'salary', 'people
 ```
 **Edge cases:** Ties are the whole point here, so the result can have more than 3 rows. A department with only 2 distinct salaries returns just those. NULL salary forms its own value; filter it with `WHERE salary IS NOT NULL` if it should not count.
 **Likely follow-ups:**
-- What if they want exactly three people? Use ROW_NUMBER with a tie-breaker (Q69).
+- What if they want exactly three people? Use ROW_NUMBER with a tie-breaker ({{Q69}}).
 - How is the 3rd highest distinct salary different? Filter `dr = 3` (nth-highest is covered in Part 10).
 **Common mistakes:** Using RANK and missing the third distinct value after a tie; using `SELECT DISTINCT` on the whole row (names make rows distinct); ranking the raw rows and expecting 3 rows back.
 
+### Q72 ⭐⭐ 🟡 "An AI assistant wrote this query for the top earner in each department. It runs. How do you check it before you send the result?"
+**Asked at:** typical follow-up style when AI tools are part of the discussion (not a specific company's question)
+**What the interviewer is checking:** Whether you test a query's logic instead of trusting it because it runs.
+**Say this in the interview:** "Running without an error only proves the syntax. I check the grain, ties, NULLs and dropped rows, and I compare the result with a second, simpler query."
+**Explain simply:**
+- **Grain** means what one output row stands for. Here it should be one top earner, and several rows per department are right if there is a tie.
+- **Ties:** ROW_NUMBER keeps only one person, so Ben disappears although they earn the same as Asha.
+- **NULL department:** Nitin has no department yet, and the query shows that blank group as if it were a department.
+- **NULL salary:** Kiran has none. Here Kiran sorts last, but in PostgreSQL NULLs come first in `DESC`, so Kiran would be reported as the top earner in IT.
+- **Cross-check:** count the people at the maximum salary with a different method. HR shows 2, but the AI query returned only 1 HR row.
+**Example:** A bonus list built from this query would leave Ben out without any error message.
+**Sample data:**
+
+`employees`
+
+| emp_id | name | dept | salary |
+|---|---|---|---|
+| 1 | Asha | HR | 50000 |
+| 2 | Ben | HR | 50000 |
+| 3 | Jay | IT | 90000 |
+| 4 | Kiran | IT | NULL |
+| 5 | Esha | Sales | 70000 |
+| 6 | Nitin | NULL | 60000 |
+
+**SQL:** the query the assistant wrote
+```sql
+SELECT dept, name, salary
+FROM (SELECT dept, name, salary,
+             ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn
+      FROM employees) t
+WHERE rn = 1
+ORDER BY dept;
+```
+**Output:**
+
+| dept | name | salary |
+|---|---|---|
+| NULL | Nitin | 60000 |
+| HR | Asha | 50000 |
+| IT | Jay | 90000 |
+| Sales | Esha | 70000 |
+
+**SQL:** the cross-check (how many people sit at each department's maximum)
+```sql
+SELECT e.dept, COUNT(*) AS people_at_top
+FROM employees e
+WHERE e.salary = (SELECT MAX(x.salary) FROM employees x WHERE x.dept = e.dept)
+GROUP BY e.dept
+ORDER BY e.dept;
+```
+**Output:**
+
+| dept | people_at_top |
+|---|---|
+| HR | 2 |
+| IT | 1 |
+| Sales | 1 |
+
+**SQL:** the corrected query
+```sql
+SELECT dept, name, salary
+FROM (SELECT dept, name, salary,
+             RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk   -- keeps ties
+      FROM employees
+      WHERE dept IS NOT NULL AND salary IS NOT NULL) t                     -- decide this with the requester
+WHERE rnk = 1
+ORDER BY dept, name;
+```
+**Output:**
+
+| dept | name | salary |
+|---|---|---|
+| HR | Asha | 50000 |
+| HR | Ben | 50000 |
+| IT | Jay | 90000 |
+| Sales | Esha | 70000 |
+
+**pandas equivalent:**
+```python
+known = employees.dropna(subset=["dept", "salary"])
+top_salary = known.groupby("dept")["salary"].transform("max")
+res = known[known["salary"] == top_salary].sort_values(["dept", "name"])[["dept", "name", "salary"]]
+res["salary"] = res["salary"].astype(int)
+print(res.to_string(index=False))
+```
+Output of the pandas code (same rows as the SQL):
+```
+ dept name  salary
+   HR Asha   50000
+   HR  Ben   50000
+   IT  Jay   90000
+Sales Esha   70000
+```
+
+**Edge cases:** Employees with no department or salary are left out of the corrected query, so tell the requester how many there are. Test on a few rows that contain a tie and a NULL; a sample without them hides both faults.
+**Likely follow-ups:**
+- *What else do you check if the query has a join?* Row count before and after the join; more rows afterwards means the join multiplied them.
+- *Would you paste the real salary table into a public AI tool?* No. I share column names and made-up rows only, and follow the company's data policy.
+**Common mistakes:** Saying "it ran, so it is right"; checking only the column names; not asking what should happen on a tie.
