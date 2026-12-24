@@ -5520,7 +5520,8 @@ asserts passed: SQL delete (subquery) == SQL delete (CTE) == pandas drop_duplica
 **Asked at:** LetsDataScience SQL window-function interview guide (14 sample questions: top earner per department, nth highest salary, quartiles, top 5 percent per state), not a candidate report; analyst and data scientist screens at product companies and GCCs
 **Say this first (1 line):** On 25 customers the four rules give different answers (`CUME_DIST <= 0.10` returns 2, `NTILE(10) = 1` returns 3, `PERCENT_RANK <= 0.10` returns 4, and `RANK <= ceil(n/10)` returns 4), because CUME_DIST counts the tied peers, NTILE splits ties by position, and PERCENT_RANK uses (rank - 1) / (n - 1); for "at least the top 10 percent, ties included" I use `RANK() <= ceil(n / 10)`; in pandas `rank(pct=True, method="max")` is `CUME_DIST` (rank over n), not `PERCENT_RANK`.
 
-**Schema and sample data:** 25 customers; customer 1 has two orders (3000 + 2000 = 5000), customers 2 to 24 have one order each, customer 25 has none (total 0 through the `LEFT JOIN`). Totals in descending order: 5000, 4800, 4400, 4400, 4000, 3500, 3000, 2800, 2600, 2500, 2400, 2200, 2000, 1800, 1600, 1500, 1400, 1200, 1000, 900, 800, 600, 500, 400, 0. The tie at 4400 (customers 3 and 4) sits right at the cut-off. ```sql
+**Schema and sample data:** 25 customers; customer 1 has two orders (3000 + 2000 = 5000), customers 2 to 24 have one order each, customer 25 has none (total 0 through the `LEFT JOIN`). Totals in descending order: 5000, 4800, 4400, 4400, 4000, 3500, 3000, 2800, 2600, 2500, 2400, 2200, 2000, 1800, 1600, 1500, 1400, 1200, 1000, 900, 800, 600, 500, 400, 0. The tie at 4400 (customers 3 and 4) sits right at the cut-off.
+```sql
 CREATE TABLE customers(customer_id INTEGER PRIMARY KEY, name TEXT);
 CREATE TABLE orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER);
 INSERT INTO customers VALUES

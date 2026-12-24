@@ -5841,7 +5841,8 @@ FROM prices
 ORDER BY trade_date
 ```
 
-**pandas answer:** ```py
+**pandas answer:**
+```py
 pct = s.pct_change()
 pct_ffill = s.ffill().pct_change()
 index100 = s / s.iloc[0] * 100
@@ -6046,7 +6047,8 @@ FROM g
 ORDER BY user_id, event_ts, event_id
 ```
 
-**pandas answer:** ```py
+**pandas answer:**
+```py
 ev["event_ts"] = pd.to_datetime(ev["event_ts"])
 ev = ev.sort_values(["user_id", "event_ts", "event_id"]).reset_index(drop=True)
 ev["gap_min"] = ev.groupby("user_id")["event_ts"].diff().dt.total_seconds() / 60
@@ -6211,7 +6213,8 @@ g(n, trade_date, growth) AS (
 SELECT trade_date, growth FROM g ORDER BY n
 ```
 
-**pandas answer:** ```py
+**pandas answer:**
+```py
 growth = (1 + r["daily_return"]).cumprod()
 ```
 
@@ -6391,7 +6394,8 @@ SELECT o.order_id, (SELECT SUM(i.amount) FROM orders i
 FROM orders o ORDER BY o.order_id
 ```
 
-**pandas answer:** ```py
+**pandas answer:**
+```py
 orders = orders.sort_values(["customer_id", "order_date", "order_id"])
 orders["running_total"] = orders.groupby("customer_id")["amount"].cumsum()
 ```
@@ -6573,7 +6577,8 @@ INSERT INTO t VALUES (1,'2024-01-01',10),(2,'2024-01-02',20),(3,'2024-01-02',30)
 
 **SQL answer:** Each probe is one small query in the Code block (see `probe(...)` calls). The window ones I report are the default frame, the `ROWS` fix, `GROUPS`, `EXCLUDE`, `RANGE` on a number, and `LAG(v, 1, -1)`; there is no single main query.
 
-**pandas answer:** ```py
+**pandas answer:**
+```py
 lag_pd = df["v"].shift(1, fill_value=-1)
 default_pd = df["v"].fillna(0).cumsum().groupby(df["d"]).transform("max")
 day = pd.to_datetime(df["d"]).map(pd.Timestamp.toordinal)
@@ -7161,7 +7166,8 @@ The query that fails (`SQL_BAD`):
 SELECT COUNT(DISTINCT customer_id) OVER (ORDER BY order_date RANGE BETWEEN 6 PRECEDING AND CURRENT ROW) FROM orders
 ```
 
-**pandas answer:** ```py
+**pandas answer:**
+```py
 days = pd.date_range(o["order_date"].min(), o["order_date"].max(), freq="D")
 active = [o.loc[(o["order_date"] >= d - pd.Timedelta(days=6)) & (o["order_date"] <= d), "customer_id"].nunique()
           for d in days]
