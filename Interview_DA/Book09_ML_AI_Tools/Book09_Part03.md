@@ -66,7 +66,7 @@ print(export_text(tree, feature_names=list(features.columns)))
 - **Decision (internal) node:** a box that asks a question and has branches below it.
 - **Leaf node:** a box with no branches; it gives the answer (leave or stay).
 - **Depth:** number of levels of questions; the root alone (no question yet) is depth 0.
-**Worked example (concept question):** In the Q1 tree, "overtime <= 0.5" is the root; "tenure_years <= 3.75" is a decision node; there are 3 leaves; the longest path has 2 questions, so depth = 2 (checked in code: `get_depth()` gave 2, `get_n_leaves()` gave 3).
+**Worked example (concept question):** In the {{Q1}} tree, "overtime <= 0.5" is the root; "tenure_years <= 3.75" is a decision node; there are 3 leaves; the longest path has 2 questions, so depth = 2 (checked in code: `get_depth()` gave 2, `get_n_leaves()` gave 3).
 **Alternative / pitfalls:** Some books count the root as level 1, so state your convention. sklearn's `max_depth=2` means at most two questions in a row.
 **Likely follow-ups:** 1) *Where does a tree stop growing?* When nodes are pure, or a limit like `max_depth` is hit. 2) *What is a branch?* One answer path out of a node.
 **Common mistakes:** Calling every box a leaf; mixing up depth with number of nodes.
@@ -80,7 +80,7 @@ print(export_text(tree, feature_names=list(features.columns)))
 - Each tree is deliberately a bit different, so their individual mistakes tend to cancel out.
 - For a yes/no question the forest takes the majority vote; for a number it takes the average.
 - Trade-off: usually more accurate and stable, but you lose the single readable flowchart.
-**Sample data:** A synthetic attrition table made up for teaching (not real HR data). Every later answer that says "synthetic attrition table" uses this generator, so you can rebuild it. `make_attrition(500)` gives 500 rows, about 22% leavers; it is split 80/20 with `train_test_split(..., test_size=0.2, random_state=42)`. Both models scored 1.0 (100%) on the 400 training rows. On the 100 unseen test rows: single unlimited tree 0.76, random forest (100 trees) 0.79.
+**Sample data:** A synthetic attrition table made up for teaching (not real HR data). Every answer in this part that says "synthetic attrition table" uses this generator, so you can rebuild it. `make_attrition(500)` gives 500 rows, about 22% leavers; it is split 80/20 with `train_test_split(..., test_size=0.2, random_state=42)`. Both models scored 1.0 (100%) on the 400 training rows. On the 100 unseen test rows: single unlimited tree 0.76, random forest (100 trees) 0.79.
 ```python
 import numpy as np
 import pandas as pd
@@ -127,7 +127,7 @@ Gini = 1 minus the sum of squared class proportions.
 - **Gain** = parent impurity minus weighted child impurity; the biggest gain wins.
 - It is **greedy**: it picks the best split now, never looking ahead, so it can miss a better combination.
 - It stops at a limit (depth, minimum leaf size) or when nodes are pure.
-**Worked example (concept question):** Parent 10 employees (5 left, 5 stayed), Gini 0.50. Splitting on overtime gives weighted Gini 0.417 (gain 0.083; see Q7). A tenure split gives 0.32 (gain 0.18; see Q20), so the tree prefers tenure.
+**Worked example (concept question):** Parent 10 employees (5 left, 5 stayed), Gini 0.50. Splitting on overtime gives weighted Gini 0.417 (gain 0.083; see {{Q7}}). A tenure split gives 0.32 (gain 0.18; see {{Q20}}), so the tree prefers tenure.
 **Likely follow-ups:** 1) *Does it check every combination of questions?* No, greedy one step. 2) *Which score?* Gini by default in sklearn.
 **Common mistakes:** Saying it picks the "most important column" without a scoring rule; forgetting to weight by group size.
 
@@ -141,7 +141,7 @@ Gini = 1 minus the sum of squared class proportions.
 - `max_depth=4`: at most 4 questions in a row.
 - `min_samples_leaf=10`: every final group must contain at least 10 employees, so no rules based on 1 or 2 people.
 - Other controls: `min_samples_split`, `ccp_alpha`, or use a random forest.
-**Worked example (concept questions):** On the synthetic 500-row attrition data from Q3 (80/20 split), an unrestricted tree scored 1.00 train and 0.76 test. With `max_depth=5, min_samples_leaf=10` it scored 0.86 train and 0.80 test: the gap shrank from 0.24 to 0.06 and test accuracy rose by 4 points (on 100 test rows, so treat that gain as indicative, not proven).
+**Worked example (concept questions):** On the synthetic 500-row attrition data from {{Q3}} (80/20 split), an unrestricted tree scored 1.00 train and 0.76 test. With `max_depth=5, min_samples_leaf=10` it scored 0.86 train and 0.80 test: the gap shrank from 0.24 to 0.06 and test accuracy rose by 4 points (on 100 test rows, so treat that gain as indicative, not proven).
 **Alternative / pitfalls:** Choose settings with cross-validation (several train/test splits), not by peeking at one test set.
 **Likely follow-ups:** 1) *Can too much limiting hurt?* Yes, underfitting (too simple). 2) *Which first?* Usually `min_samples_leaf` or `max_depth`.
 **Common mistakes:** Judging only on training accuracy; setting depth so low that the tree cannot learn anything.
@@ -234,7 +234,7 @@ top_three = importance.sort_values(ascending=False).head(3)
 print(top_three)
 ```
 **What it means:** The output (not shown, as it depends on the data) is a ranked list. For a manager: "Overtime hours, tenure and engagement are the top three signals the model uses. They tell us where to look, not why people leave."
-**Alternative / pitfalls:** Impurity-based importance can favour numeric or high-cardinality columns and split credit among correlated ones; see Q26 for permutation importance.
+**Alternative / pitfalls:** Impurity-based importance can favour numeric or high-cardinality columns and split credit among correlated ones; see {{Q26}} for permutation importance.
 **Likely follow-ups:** 1) *Direction of effect?* Importance does not say if more overtime raises or lowers risk. 2) *Do they sum to 1?* Yes in sklearn.
 **Common mistakes:** Saying "overtime causes attrition"; presenting raw decimals with no explanation.
 
@@ -247,7 +247,7 @@ print(top_three)
 - **Random forest:** usually more accurate, steadier, handles many features; harder to explain beyond importance charts, slower.
 - Often I build both: the tree for communication, the forest as accuracy benchmark.
 - Whichever I choose, I compare on test data against a simple baseline.
-**Worked example (concept questions):** On the synthetic 500-row data (see Q3), the forest scored 0.79 vs 0.76 for the single tree on test rows: a modest edge, noisy at 100 rows. If that gain is tiny, the explainable tree may win.
+**Worked example (concept questions):** On the synthetic 500-row data (see {{Q3}}), the forest scored 0.79 vs 0.76 for the single tree on test rows: a modest edge, noisy at 100 rows. If that gain is tiny, the explainable tree may win.
 **Likely follow-ups:** 1) *Small dataset?* Forest is still usually safer. 2) *Regulated decisions?* Lean to explainable models.
 **Common mistakes:** "Forest is always better"; ignoring the explanation requirement.
 
@@ -307,7 +307,7 @@ Assume `X` (features, all numeric) and `y` (1 = left, 0 = stayed) already exist.
 - `train_test_split`: random split; `random_state=42` makes it repeatable.
 - `fit`: the model learns from training rows only.
 - `score`: for classifiers, accuracy on the rows you give it.
-**Sample data:** First rows of `X` (the 500-row synthetic table from Q3, made up for teaching, built with `make_attrition(500)`; `X` is its four feature columns and `y` is `left`):
+**Sample data:** First rows of `X` (the 500-row synthetic table from {{Q3}}, made up for teaching, built with `make_attrition(500)`; `X` is its four feature columns and `y` is `left`):
 
 | tenure_years | overtime_hours | salary_band | engagement_score |
 |---|---|---|---|
@@ -335,7 +335,7 @@ print("Test accuracy:", round(model.score(X_test, y_test), 3))
 ```text
 Test accuracy: 0.79
 ```
-**What it means:** About 79 of 100 unseen employees were classified correctly (output depends on the data and seed). Compare it with the baseline of always predicting the majority class (here 75% of test employees stayed, so 0.79 only modestly beats it), and for real data report precision and recall too (Q24).
+**What it means:** About 79 of 100 unseen employees were classified correctly (output depends on the data and seed). Compare it with the baseline of always predicting the majority class (here 75% of test employees stayed, so 0.79 only modestly beats it), and for real data report precision and recall too ({{Q24}}).
 **Likely follow-ups:** 1) *Why random_state?* Same split every run. 2) *Imbalanced classes?* Add `stratify=y`.
 **Common mistakes:** Scoring on training data; forgetting the split; not setting a seed.
 
@@ -360,7 +360,7 @@ Test accuracy: 0.79
 - Average probability: 2.6 / 5 = **0.52** (checked by script).
 - 0.52 is just above 0.5, so a 50% cut-off also says leave, but it is a close call.
 **What it means:** The forest is only mildly confident; for a manager, say "about a 52% estimated chance", not "will leave".
-**Alternative / pitfalls:** In sklearn, `predict_proba` averages the trees' probabilities and `predict` picks the highest averaged class (from memory of the docs, unverified here); this can differ from a strict hard vote in rare cases.
+**Alternative / pitfalls:** In sklearn, `predict_proba` averages the trees' probabilities and `predict` picks the class with the highest averaged probability (as the scikit-learn 1.10.0 documentation states); this can differ from a strict hard vote in some cases.
 **Likely follow-ups:** 1) *Regression forest?* Average the numbers. 2) *Different threshold?* You can set e.g. 0.4 to catch more leavers.
 **Common mistakes:** Treating 0.52 as certainty; averaging only the "leave" trees' numbers.
 
@@ -371,7 +371,7 @@ Test accuracy: 0.79
 **Explain simply:**
 - Agree first: you cannot read 200 trees, so scepticism is healthy.
 - Offer evidence: test accuracy, comparison with a simple baseline, precision and recall.
-- Offer explanation: feature importance, permutation importance (Q26), a simplified single tree, a few individual case walk-throughs.
+- Offer explanation: feature importance, permutation importance ({{Q26}}), a simplified single tree, a few individual case walk-throughs.
 - Offer a safety plan: use predictions to prioritise conversations, not to make final decisions about people.
 - Offer a choice: a simpler tree if trust matters more than the last few points of accuracy.
 **Likely follow-ups:** 1) *Is a single tree more trustworthy?* Easier to read, not automatically more accurate. 2) *What if they still refuse?* Pilot it alongside current practice.
@@ -431,7 +431,7 @@ Stores: 10, 12, 14, 30, 32, 34. Predict each group by its mean.
 - A node is a group of employees at one point in the tree. Impurity is how mixed that group is: all stayers is pure (score 0), a 50/50 mix is the most mixed.
 - Gini impurity = 1 minus (share of stayers squared + share of leavers squared). Its highest value for two classes is 0.5.
 - Entropy = minus the sum of (share x log base 2 of share). Its highest value for two classes is 1.
-- Entropy punishes mixed groups slightly harder and needs a logarithm, so it is a little slower. Gini is the default (`criterion='gini'`, verified on sklearn 1.9.1); you switch with `criterion='entropy'`.
+- Entropy punishes mixed groups slightly harder and needs a logarithm, so it is a little slower. Gini is the default (`criterion='gini'`, checked on scikit-learn 1.10.0); you switch with `criterion='entropy'`.
 **Worked example (concept question):** Stayer/leaver shares and their scores (computed by script):
 
 | Node mix | Gini | Entropy |
@@ -442,7 +442,7 @@ Stores: 10, 12, 14, 30, 32, 34. Predict each group by its mean.
 | 100% / 0% | 0.000 | 0.000 |
 
 Both fall as the group gets purer; only the scale differs.
-**Alternative / pitfalls:** Do not claim one is "better". Comparing them is a tuning choice, not a fix for a bad model. Information gain (Q21) is the drop in entropy after a split.
+**Alternative / pitfalls:** Do not claim one is "better". Comparing them is a tuning choice, not a fix for a bad model. Information gain ({{Q21}}) is the drop in entropy after a split.
 **Likely follow-ups:** 1) *Does it change the final tree much?* Rarely; usually the same or very similar splits. 2) *Is a lower value good?* Yes, lower means purer.
 **Common mistakes:** Saying entropy is the default; mixing up the maximum values (0.5 vs 1); thinking impurity is the same as error rate.
 
@@ -454,9 +454,9 @@ Mention class_weight='balanced' and what you would measure instead of accuracy.
 **Explain simply:**
 - Imbalance means one outcome (stay) is far more common than the other (leave). Accuracy counts all correct answers, so predicting "stay" for everyone scores 95% while catching zero leavers.
 - Recall for leavers = of the people who really left, what share did we flag. Precision = of the people we flagged, what share really left. Report both, plus the F1 score (one number blending them).
-- Fixes: `class_weight='balanced'` (each leaver counts more during training), use a stratified split so the test set keeps the same mix, and lower the decision cut-off using `predict_proba` (Q28).
+- Fixes: `class_weight='balanced'` (each leaver counts more during training), use a stratified split so the test set keeps the same mix, and lower the decision cut-off using `predict_proba` ({{Q28}}).
 - Other fixes: collect more leaver rows, or resample (oversample leavers or undersample stayers, on the training data only).
-**Sample data:** 1,000 employees (950 stayers, 50 leavers) with `overtime_hours`, `tenure_years`, `salary_band`, `left` (synthetic, built from the Q3 generator by sampling 950 stayers and 50 leavers out of `make_attrition(3000)` with `random_state=42`). A stratified 75/25 split (`train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)`) gives 750 training rows and 250 test rows with 12 leavers.
+**Sample data:** 1,000 employees (950 stayers, 50 leavers) with `overtime_hours`, `tenure_years`, `salary_band`, `left` (synthetic, built from the {{Q3}} generator by sampling 950 stayers and 50 leavers out of `make_attrition(3000)` with `random_state=42`). A stratified 75/25 split (`train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)`) gives 750 training rows and 250 test rows with 12 leavers.
 **Code (what you write in the interview):**
 ```python
 from sklearn.ensemble import RandomForestClassifier
@@ -481,7 +481,7 @@ balanced accuracy 0.8 recall 0.67 precision 0.15
 ```
 **What it means:** The plain forest is 95% accurate but finds no leavers. The balanced one finds 8 of 12 leavers (recall 0.67) at the cost of accuracy and many false alarms (it flagged 54 people and only 8 really left, precision 0.15). Tell a manager the recall and precision for leavers, not accuracy. (Only 12 leavers are in the test set, so these numbers are shaky; the exact values depend on the seed.)
 **Alternative / pitfalls:** `class_weight='balanced_subsample'` recomputes weights inside each tree's sample. Never oversample before splitting, or copies of the same person land in both train and test (leakage).
-**Likely follow-ups:** 1) *What is the accuracy baseline here?* 95%, always predicting stay. 2) *Which metric if missing a leaver is costly?* Recall; if false alarms are costly, precision.
+**Likely follow-ups:** 1) *What is the accuracy baseline here?* 95%, always predicting stay. 2) *Which metric if missing a leaver is costly?* Recall; if false alarms are costly, precision. 3) *"Recall is now 0.67 but precision 0.15. Would you ship it?"* It depends on cost: 54 check-ins reach 8 of the 12 leavers, which is fine as a light screening list and poor if each action is expensive. With only 12 leavers in the test set, confirm on more data first.
 **Common mistakes:** Celebrating 95% accuracy; resampling before the split; not using a stratified split.
 
 ### Q25 ⭐⭐ 🟡 Interpret the importance table, and say what it does not prove.
@@ -500,7 +500,7 @@ balanced accuracy 0.8 recall 0.67 precision 0.15
 - Reading: overtime_hours was used the most (42%), then tenure_years (31%), then salary_band (17%), then department (10%).
 - It does not show direction: is high or low overtime linked to leaving? Plot the relationship or look at group averages.
 - It does not prove cause: overtime may be a symptom (burnout, understaffing) and not the reason. Correlated columns also split the credit between them, so one can look weaker than it is.
-**Alternative / pitfalls:** Check with permutation importance on test data (Q26). A low value does not mean "irrelevant" if a correlated column carries the same signal. Never say "reducing overtime will cut attrition by 42%".
+**Alternative / pitfalls:** Check with permutation importance on test data ({{Q26}}). A low value does not mean "irrelevant" if a correlated column carries the same signal. Never say "reducing overtime will cut attrition by 42%".
 **Likely follow-ups:** 1) *Does 0.10 for department mean department does not matter?* Not necessarily; it matters less for this model. 2) *How would you test cause?* A controlled pilot or an experiment, not a model.
 **Common mistakes:** Reading importance as percentage effect on attrition; ignoring direction; claiming causation; ignoring that importance depends on the data and model.
 
@@ -512,7 +512,7 @@ balanced accuracy 0.8 recall 0.67 precision 0.15
 - Impurity importance (`feature_importances_`) adds up how much each column reduced impurity across all splits, measured on training data. A column that lets a tree memorize (like an ID with many unique values) gets credit even though it has no real signal.
 - It also splits credit between correlated columns, and says nothing about test performance.
 - Permutation importance: shuffle one column in the test set (breaking its link with the answer) and see how much the score falls. A big fall means the model truly relied on it; about zero means it did not matter.
-**Sample data:** The 1,000-row synthetic table `make_attrition(1000)` (Q3 generator) with columns `overtime_hours`, `tenure_years`, `salary_band`, plus a meaningless `employee_id` added on purpose (`np.random.default_rng(0).permutation(1000)`, a shuffled list of numbers 0 to 999). Split with `test_size=0.25, random_state=42`: 750 training rows, 250 test rows.
+**Sample data:** The 1,000-row synthetic table `make_attrition(1000)` ({{Q3}} generator) with columns `overtime_hours`, `tenure_years`, `salary_band`, plus a meaningless `employee_id` added on purpose (`np.random.default_rng(0).permutation(1000)`, a shuffled list of numbers 0 to 999). Split with `test_size=0.25, random_state=42`: 750 training rows, 250 test rows.
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -567,7 +567,7 @@ Hint: the chance a given row is never picked in n draws with replacement is (1 -
 
 A simulated bootstrap of 1,000 employees (`np.random.default_rng(42).integers(0, 1000, 1000)`) left out 363 of them (36.3%); a different seed gives a slightly different count.
 **Alternative / pitfalls:** For small datasets the fraction differs a little (0.349 at n=10). The 0.368 value is 1/e, from the same limit used in compound interest.
-**Likely follow-ups:** 1) *Where do the left-out rows get used?* The out-of-bag score (Q34). 2) *Does bagging reduce bias?* Mainly it reduces variance.
+**Likely follow-ups:** 1) *Where do the left-out rows get used?* The out-of-bag score ({{Q34}}). 2) *Does bagging reduce bias?* Mainly it reduces variance.
 **Common mistakes:** Saying the sample has no repeats; saying 37% of rows are removed from the dataset (only from that one sample); mixing up bagging with random subsets of columns.
 
 ### Q28 ⭐⭐ 🟡 What does predict_proba return for a random forest, and how would you use it to list the 20% of employees most at risk of leaving?
@@ -582,7 +582,7 @@ probs = rf.predict_proba(X_test)[:, 1]
 - For a forest, the probability is the average of the trees' predicted probabilities, roughly the share of trees voting "leave". It is a ranking score, not a guaranteed true chance.
 - `[:, 1]` keeps all rows and only the "left" column.
 - The top 20% = those at or above the 80th percentile of scores, then sort so the riskiest come first.
-**Sample data:** The 1,000-row synthetic table `make_attrition(1000)` (Q3 generator), features `overtime_hours`, `tenure_years`, `salary_band`; 750 training and 250 test rows (`test_size=0.25, random_state=42`). `rf` is a `RandomForestClassifier(random_state=42)` fitted on the training rows. Test rows look like this:
+**Sample data:** The 1,000-row synthetic table `make_attrition(1000)` ({{Q3}} generator), features `overtime_hours`, `tenure_years`, `salary_band`; 750 training and 250 test rows (`test_size=0.25, random_state=42`). `rf` is a `RandomForestClassifier(random_state=42)` fitted on the training rows. Test rows look like this:
 
 | overtime_hours | tenure_years | salary_band |
 |---|---|---|
@@ -671,7 +671,7 @@ Linear: [109.1 161.4]
 - A split makes two groups. Both must have 5 or more, so the parent needs 10 or more.
 - 9 employees: the best you could do is 5 and 4, so the split is not allowed and the node stays a leaf.
 - 12 employees: allowed splits are 5/7, 6/6 or 7/5 (not 4/8 or 3/9 or 2/10 or 1/11).
-**Worked example (concept question):** I checked it on sklearn 1.9.1 with a toy column that separates 9 and 12 employees into a lower and upper half. With 9 employees the tree stayed a single leaf (1 leaf). With 12 it split into two leaves of 6 and 6 (3 nodes in total).
+**Worked example (concept question):** I checked it on scikit-learn 1.10.0 with a toy column that separates 9 and 12 employees into a lower and upper half. With 9 employees the tree stayed a single leaf (1 leaf). With 12 it split into two leaves of 6 and 6 (3 nodes in total).
 **Alternative / pitfalls:** `min_samples_split` is different: it limits whether a node may split (parent size), not the child size. A node can also stay unsplit for other reasons, such as being pure already.
 **Likely follow-ups:** 1) *Why use it?* It stops tiny, memorized leaves and reduces overfitting. 2) *What value?* Often 5 to 20 for small HR datasets, tuned by cross-validation.
 **Common mistakes:** Mixing it up with `min_samples_split`; saying a 9-person node can split into 5 and 4.
@@ -750,12 +750,12 @@ print(df.to_string())
 **What the interviewer is checking:** Whether you know the splitting score changes from "purity" to "spread".
 **Say this in the interview:** "Both look for the split that makes the two groups most uniform. For a category target the score is Gini or entropy, and each leaf predicts the majority class. For a number target the score is squared error, and each leaf predicts the average."
 **Explain simply:**
-- Classification tree (target: left or stayed): tries every cut, picks the one with the lowest weighted Gini or entropy (Q20, Q21). Leaf output = most common class (or class shares).
+- Classification tree (target: left or stayed): tries every cut, picks the one with the lowest weighted Gini or entropy ({{Q20}}, {{Q21}}). Leaf output = most common class (or class shares).
 - Regression tree (target: monthly sales): tries every cut, picks the one with the lowest total squared error (sum of squared gaps from the group's average). Leaf output = the group average.
 - The inputs can be numbers or categories in both cases; only the target type changes the score.
 **Worked example (concept question):** Classification: a node with 10 stayers and 10 leavers has Gini 0.5. A split into (8 stayers, 2 leavers) and (2 stayers, 8 leavers) gives Gini 0.32 in both groups, so a weighted 0.32; purer, so it is a good split. Regression: six stores with sales 10, 12, 14, 30, 32, 34 lakh have average 22 and squared error 616. Splitting into {10, 12, 14} and {30, 32, 34} gives errors 8 and 8, total 16. The big drop (616 to 16) shows it is an excellent split (all computed by script).
 **Alternative / pitfalls:** A regression tree's predictions are a staircase of averages, not a smooth line.
-**Likely follow-ups:** 1) *What does a classification leaf return?* Majority class, and `predict_proba` gives the class shares. 2) *Can a regression tree extrapolate?* No (Q29).
+**Likely follow-ups:** 1) *What does a classification leaf return?* Majority class, and `predict_proba` gives the class shares. 2) *Can a regression tree extrapolate?* No ({{Q29}}).
 **Common mistakes:** Saying regression trees use Gini; forgetting a leaf returns an average, not a class.
 
 ### Q34 ⭐⭐ 🟡 What is out-of-bag (OOB) score in a random forest, and how do you switch it on in sklearn?
@@ -763,7 +763,7 @@ print(df.to_string())
 **What the interviewer is checking:** Whether you know the forest can test itself on rows each tree never saw.
 **Say this in the interview:** "Each tree is trained on a bootstrap sample, leaving out about 37% of rows. Those left-out rows act as a free test set for that tree. Averaging the predictions over the trees that did not see a row gives the OOB score. In sklearn you set oob_score=True and read oob_score_."
 **Explain simply:**
-- Each tree skips about 37% of rows (Q27). For each employee, only trees that did not train on that person vote on them.
+- Each tree skips about 37% of rows ({{Q27}}). For each employee, only trees that did not train on that person vote on them.
 - Compare those votes with the real answer: that is the out-of-bag accuracy, an honest estimate without a separate test set.
 - Useful when data is small; still keep a proper test set for the final report.
 - For classification, the default score is accuracy.
@@ -782,7 +782,7 @@ print('Test accuracy:', round(model.score(X_test, y_test), 3))
 OOB accuracy : 0.756
 Test accuracy: 0.768
 ```
-**What it means:** The OOB estimate (0.756) is close to the test score (0.768), so the two honest estimates agree. (The forest still scores near 100% on its own training rows, so do not quote that.) Accuracy alone is weak for rare outcomes, so also check recall (Q24).
+**What it means:** The OOB estimate (0.756) is close to the test score (0.768), so the two honest estimates agree. (The forest still scores near 100% on its own training rows, so do not quote that.) Accuracy alone is weak for rare outcomes, so also check recall ({{Q24}}).
 **Alternative / pitfalls:** OOB needs `bootstrap=True` (the default) and enough trees so every row is left out at least once. It is not a replacement for cross-validation when tuning many settings.
 **Likely follow-ups:** 1) *Does OOB need a validation set?* No. 2) *Why close to test accuracy?* Both are scored on rows the model did not train on.
 **Common mistakes:** Forgetting `oob_score=True`; reading `oob_score_` on a fitted model that had no bootstrap; treating OOB as training accuracy.
@@ -829,7 +829,7 @@ Test F1      : 0.447
 - Binary tree: each split makes 2 branches. Depth is the number of splits from the top to the bottom. Leaves at depth d = at most 2^d.
 - Depth 3: 8 leaves. Depth 10: 1,024 leaves.
 - With 500 rows and room for 1,024 leaves, the tree can carve out tiny groups (often 1 to 3 people) and "learn" random quirks, so it scores near-perfect on training but poorly on new data (overfitting).
-**Sample data:** The 500-row synthetic table from Q3 (400 train, 100 test).
+**Sample data:** The 500-row synthetic table from {{Q3}} (400 train, 100 test).
 **Code (what you write in the interview):**
 ```python
 from sklearn.tree import DecisionTreeClassifier
@@ -846,7 +846,7 @@ Test accuracy : 0.76
 Leaves: 77 for 400 training rows
 ```
 **What it means:** 77 leaves for 400 rows is about 5 people per leaf; train 98% vs test 76% shows the gap. The tree rarely uses all 1,024 slots, because a node stops when it is pure, but it still has plenty of room to memorize.
-**Alternative / pitfalls:** "Nearly always" is a rule of thumb, not a law; on very clean data it may not overfit. Control it with `max_depth`, `min_samples_leaf` or pruning (Q40), or use a forest.
+**Alternative / pitfalls:** "Nearly always" is a rule of thumb, not a law; on very clean data it may not overfit. Control it with `max_depth`, `min_samples_leaf` or pruning ({{Q40}}), or use a forest.
 **Likely follow-ups:** 1) *How would you pick the depth?* Cross-validation. 2) *Max leaves of depth 4?* 16.
 **Common mistakes:** Saying 2 x depth leaves; counting nodes instead of leaves; confusing depth with number of splits in total.
 
@@ -923,13 +923,13 @@ Always-stay baseline 0.764
 
 | ccp_alpha | Leaves | Train accuracy | Test accuracy |
 |---|---|---|---|
-| 0 | 218 | 0.993 | 0.716 |
+| 0 | 198 | 0.993 | 0.716 |
 | 0.002 | 45 | 0.883 | 0.748 |
 | 0.005 | 6 | 0.799 | 0.808 |
 | 0.01 | 3 | 0.781 | 0.800 |
 | 0.02 | 2 | 0.761 | 0.764 |
 
-**What it means:** The unpruned tree has 218 leaves and test accuracy 0.716. Pruning with 0.005 cuts it to 6 leaves and raises test accuracy to 0.808; 0.02 prunes too much (2 leaves, 0.764). A `max_depth=3` tree on the same data scores 0.808 with 8 leaves. Both help; pruning is guided by how much each branch is worth. (One split of the data, so differences of a few points are noise.)
+**What it means:** The unpruned tree has 198 leaves and test accuracy 0.716. Pruning with 0.005 cuts it to 6 leaves and raises test accuracy to 0.808; 0.02 prunes too much (2 leaves, 0.764). A `max_depth=3` tree on the same data scores 0.808 with 8 leaves. Both help; pruning is guided by how much each branch is worth. (One split of the data, so differences of a few points are noise.)
 **Alternative / pitfalls:** Too large an alpha leaves a tree too simple. You can combine the two controls. Tune on training data with cross-validation, not the test set.
 **Likely follow-ups:** 1) *Pre-pruning vs post-pruning?* Pre = stop early (max_depth, min_samples_leaf); post = grow then cut (ccp_alpha). 2) *What does alpha=0 mean?* No pruning.
 **Common mistakes:** Thinking higher alpha grows a bigger tree; picking alpha using the test set.
@@ -943,7 +943,7 @@ Always-stay baseline 0.764
 - That is high variance: the model changes a lot when the data changes a little.
 - For leaders: a tree looks like a crisp rulebook ("overtime above 28 hours leads to exit"), but the 28 could easily be 25 or 31 with a slightly different sample.
 - Use trees to show broad patterns and communicate uncertainty; use a forest or other checks for stable results.
-**Worked example (concept question):** I took 150 employees (`make_attrition(150)`, the Q3 generator) and resampled them three times with replacement (seeds 1, 2, 3), fitting a tree with `max_depth=2` on each.
+**Worked example (concept question):** I took 150 employees (`make_attrition(150)`, the {{Q3}} generator) and resampled them three times with replacement (seeds 1, 2, 3), fitting a tree with `max_depth=2` on each.
 ```python
 from sklearn.tree import DecisionTreeClassifier
 
@@ -960,7 +960,7 @@ Sample 2 | splits used: ['overtime_hours', 'tenure_years', 'tenure_years'] | fir
 Sample 3 | splits used: ['overtime_hours', 'tenure_years', 'tenure_years'] | first cut-off: 30.5
 ```
 The top feature stayed the same here and the first cut-off moved only a little (28.5 to 30.5 hours); the exact tenure cut-offs in the lower branches differ between samples. With noisier data or a deeper tree the changes are larger, so treat every number in a single tree as approximate.
-**Alternative / pitfalls:** Averaging many trees (a forest) reduces this instability (Q42). Quote cut-offs as approximate ("roughly 20 to 30 hours").
+**Alternative / pitfalls:** Averaging many trees (a forest) reduces this instability ({{Q42}}). Quote cut-offs as approximate ("roughly 20 to 30 hours").
 **Likely follow-ups:** 1) *How do you reduce it?* Bagging or a forest, or limit depth. 2) *Is the tree then wrong?* Not wrong, just not unique.
 **Common mistakes:** Presenting exact thresholds as facts; reading causes into a single tree.
 
@@ -984,7 +984,7 @@ The top feature stayed the same here and the first cut-off moved only a little (
 
 With correlation 0.8, 100 trees barely help (0.80); at 0.3 the floor is about 0.30. More trees help only until the correlation floor is reached; lowering rho is what matters.
 **Alternative / pitfalls:** Too small a `max_features` makes weak trees; tune it by cross-validation. Adding more trees never hurts accuracy much, but it also does not help beyond the floor.
-**Likely follow-ups:** 1) *Does bagging alone reduce correlation?* Only a little; rows differ, but the same strong columns win. 2) *Default max_features for classification?* sqrt of the number of columns (sklearn default, verified on 1.9.1).
+**Likely follow-ups:** 1) *Does bagging alone reduce correlation?* Only a little; rows differ, but the same strong columns win. 2) *Default max_features for classification?* sqrt of the number of columns (sklearn default, checked on 1.10.0).
 **Common mistakes:** Believing more trees always fixes overfitting; thinking random columns make each tree better (they make trees more different).
 
 ### Q43 ⭐ 🔴 Your random forest has 99% train and 80% test accuracy. HR wants to use it to decide which individual employees get retention offers. How do you validate it and what do you caution them about?
@@ -993,7 +993,7 @@ With correlation 0.8, 100 trees barely help (0.80); at 0.3 the floor is about 0.
 **Say this in the interview:** "A 99% vs 80% gap means it memorizes training data, and 80% may barely beat predicting 'stay' for everyone. I would use stratified cross-validation, look at recall and precision for leavers and at a time-based test, check fairness by group, and tell HR the scores rank groups by risk and are not certain for any one person."
 **Explain simply:**
 - Overfitting: 99% train vs 80% test means it learned noise. Reduce with `min_samples_leaf`, depth limits, fewer features, and tuning by cross-validation.
-- Validate: (1) baseline: compare with always predicting stay (about 76% here); (2) stratified cross-validation, not one lucky split; (3) recall, precision and a top-20% lift table, not accuracy; (4) a time-based test (train on earlier months, test on later) and a check for leaking columns (Q31); (5) fairness by group (Q38).
+- Validate: (1) baseline: compare with always predicting stay (about 76% here); (2) stratified cross-validation, not one lucky split; (3) recall, precision and a top-20% lift table, not accuracy; (4) a time-based test (train on earlier months, test on later) and a check for leaking columns ({{Q31}}); (5) fairness by group ({{Q38}}).
 - Caution HR: it is a risk ranking, not a verdict. A flagged person may not leave, and an unflagged person may. Use it to prioritise conversations and support, not to cut pay or opportunities, and keep a human in the loop. Check data-protection rules with IT or legal (from memory, unverified).
 - Offers have a cost: at 44% precision in the top 20% (below), 56% of offers go to people who would have stayed.
 **Sample data:** `make_attrition(1000)` with `overtime_hours`, `tenure_years`, `salary_band` as `X` and `left` as `y`; 750 train / 250 test rows (`test_size=0.25, random_state=42`); about 24% leavers.

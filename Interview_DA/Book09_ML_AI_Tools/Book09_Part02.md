@@ -12,7 +12,7 @@
 - The target is a category with two values in logistic regression, such as left (1) or stayed (0).
 - Linear regression draws a straight line through the data. Logistic regression bends that line into an S-shape so the output stays between 0 and 1.
 - Both are simple, explainable models, which is why analysts use them first.
-**Alternative / pitfalls:** Despite the shared word "regression", they are not interchangeable. Using linear regression on a yes/no target gives values below 0 or above 1 (see Q9).
+**Alternative / pitfalls:** Despite the shared word "regression", they are not interchangeable. Using linear regression on a yes/no target gives values below 0 or above 1 (see {{Q9}}).
 **Likely follow-ups:** 1) *Do both use a straight-line formula?* Yes, both start from a weighted sum of features; logistic then squeezes it through the sigmoid. 2) *Which one for attrition?* Logistic.
 **Common mistakes:** Saying logistic regression predicts a number "between 0 and 1" and stopping there, without saying it is a probability used for classification.
 
@@ -39,7 +39,7 @@
 - Step 3: a threshold (0.5 by default in sklearn's `predict()`) turns the probability into class 0 or 1.
 - The "regression" part is estimating the probability; the "classification" part is the cut-off.
 **Alternative / pitfalls:** You can keep the probability and never apply a cut-off, for example to rank employees by risk. That is often more useful than a hard yes/no.
-**Likely follow-ups:** 1) *Can you change the 0.5?* Yes (see Q20). 2) *Is it only for two classes?* Basic form is two classes; extensions exist for more.
+**Likely follow-ups:** 1) *Can you change the 0.5?* Yes (see {{Q20}}). 2) *Is it only for two classes?* Basic form is two classes; extensions exist for more.
 **Common mistakes:** Saying "it is a regression, so it predicts numbers" or forgetting the threshold step.
 
 ### Q4 ⭐⭐⭐ 🟢 What does the sigmoid (logistic) function do in logistic regression, and what range of values does it output?
@@ -116,7 +116,7 @@ print(model.coef_, model.intercept_)
 **What it means:** For 6 years of experience the model predicts about Rs 43,291 a month. Each extra year adds about Rs 3,593, starting from about Rs 21,733 at zero years.
 **Alternative / pitfalls:** Passing a plain list such as `model.predict([[6]])` also works, but a named DataFrame keeps the column names consistent with training and is safer. Do not predict far outside the 1 to 10 year range you trained on (extrapolation).
 **Likely follow-ups:** 1) *Why double brackets?* sklearn wants a 2-D table of features. 2) *Is this prediction exact?* No, it is an estimate; real salaries vary around the line.
-**Common mistakes:** `X = df["experience"]` (a 1-D column raises an error); fitting on the whole dataset and calling that the final test (see Q14).
+**Common mistakes:** `X = df["experience"]` (a 1-D column raises an error); fitting on the whole dataset and calling that the final test (see {{Q14}}).
 
 ### Q6 ⭐⭐⭐ 🟢 After fitting LinearRegression in sklearn, what do `model.coef_` and `model.intercept_` tell you, and what salary does the model predict for 4 years of experience?
 `model.coef_ = [3500]`, `model.intercept_ = 18000`; X is years of experience, y is monthly salary in rupees.
@@ -150,7 +150,7 @@ print(intercept + coefficient * years_of_experience)
 **Explain simply:**
 - Sentence 1: the pattern in plain units (the slope and the starting point).
 - Sentence 2: the limit: it is an average, based on past data, and shows association, not cause.
-- Use the numbers from Q5 as the model: slope 3,593 and intercept 21,733, rounded.
+- Use the numbers from {{Q5}} as the model: slope 3,593 and intercept 21,733, rounded.
 - Avoid words like coefficient, residual and R-squared unless asked.
 **Alternative / pitfalls:** Add one concrete example ("for 6 years, about Rs 43,300") if the manager seems unsure. Do not say "experience causes higher pay".
 **Likely follow-ups:** 1) *How accurate is it?* Report an error size in rupees on test data, not just R-squared. 2) *Can we use it to set offers?* As a reference only; check fairness and context.
@@ -163,7 +163,7 @@ print(intercept + coefficient * years_of_experience)
 **Explain simply:**
 - 0.72 is a probability: roughly, among 100 employees who look like this one, about 72 are expected to leave.
 - It is not a certainty; 28% is the chance of staying.
-- Default threshold is 0.5: 0.5 or more gives class 1, below gives class 0.
+- Default threshold is 0.5: above 0.5 gives class 1, otherwise class 0 (a tie at exactly 0.5 goes to class 0 in sklearn).
 - In odds terms: 0.72 / 0.28 is about 2.57 to 1 in favour of leaving.
 **Alternative / pitfalls:** The model is only as good as its calibration (whether "72%" really behaves like 72% in practice). Check this before quoting percentages to managers.
 **Likely follow-ups:** 1) *Was the model wrong if the person stays?* Not necessarily; a 72% chance still leaves a 28% chance of staying, so about 28 in 100 such employees stay. 2) *Would you act at 0.72?* Depends on cost of a retention conversation versus cost of attrition.
@@ -179,7 +179,7 @@ print(intercept + coefficient * years_of_experience)
 - The errors are not spread evenly, which breaks the assumptions behind the usual statistics.
 - Linear regression on 0/1 can still rank people roughly, but you cannot trust its numbers as probabilities.
 **Alternative / pitfalls:** For a quick rough look, a "linear probability model" is sometimes used by economists, but as an analyst, say logistic is the safer default.
-**Likely follow-ups:** 1) *Show it?* See Q30 in this part for an example with impossible values. 2) *What would you use?* Logistic regression.
+**Likely follow-ups:** 1) *Show it?* See {{Q30}} in this part for an example with impossible values. 2) *What would you use?* Logistic regression.
 **Common mistakes:** Saying "linear regression cannot be run on 0/1 data" (it runs, it just gives poor, out-of-range answers).
 
 ### Q10 ⭐⭐⭐ 🟢 What is the difference between `predict()` and `predict_proba()` in sklearn's LogisticRegression?
@@ -228,10 +228,10 @@ Columns: `employee_id`, `age`, `tenure_years`, `overtime_hours`, `department`, `
 **Say this in the interview:** "The target is `left_company`, because that is what we want to predict. Features are age, tenure, overtime, department and last hike. I would leave out `employee_id`, since it is just a label and carries no real pattern."
 **Explain simply:**
 - Target (label): the outcome, `left_company`, a yes/no.
-- Features: `age`, `tenure_years`, `overtime_hours`, `last_hike_pct` (numbers) and `department` (a category that needs encoding, see Q17).
+- Features: `age`, `tenure_years`, `overtime_hours`, `last_hike_pct` (numbers) and `department` (a category that needs encoding, see {{Q17}}).
 - Drop `employee_id`: it is unique per person, so a model could memorise it without learning anything useful.
 - Check each feature is known before the person leaves (no information from after the exit).
-**Alternative / pitfalls:** `age` can raise fairness questions; ask HR or legal whether it may be used. Any column created after the exit, such as an exit interview date, is leakage (see Q27).
+**Alternative / pitfalls:** `age` can raise fairness questions; ask HR or legal whether it may be used. Any column created after the exit, such as an exit interview date, is leakage (see {{Q27}}).
 **Likely follow-ups:** 1) *Is department a number?* No; convert it to 0/1 columns first. 2) *Would you include a salary column?* Yes if it exists, but check for overlap with `last_hike_pct`.
 **Common mistakes:** Using `employee_id` as a feature; including a column that only exists after the person has left.
 
@@ -242,7 +242,7 @@ Columns: `employee_id`, `age`, `tenure_years`, `overtime_hours`, `department`, `
 **Explain simply:**
 - Duplicates and obvious errors: remove or fix them.
 - Missing values: sklearn's regression models stop with an error on them, so fill (for example with the median) or drop.
-- Categories: convert with `pd.get_dummies` (Q17).
+- Categories: convert with `pd.get_dummies` ({{Q17}}).
 - IDs and leaky columns: remove.
 - Then train/test split with `random_state=42` so you can check the model on unseen rows.
 **Sample data:** six rows with one duplicate and one missing tenure value.
@@ -282,7 +282,7 @@ print(X)
 ```
 **What it means:** The duplicate row is gone, the missing tenure became 3.5 (the median of 2, 5, 8 and 1), and department is now numeric.
 **Alternative / pitfalls:** Compute the median from the training rows only; filling using the whole dataset leaks test information. Also check that the missing values are not meaningful in themselves.
-**Likely follow-ups:** 1) *Why fill rather than drop?* Dropping loses rows; but if very few are missing, dropping is fine. 2) *Do you scale?* Not required for plain regression (Q19).
+**Likely follow-ups:** 1) *Why fill rather than drop?* Dropping loses rows; but if very few are missing, dropping is fine. 2) *Do you scale?* Not required for plain regression ({{Q19}}).
 **Common mistakes:** Leaving text columns in X; leaving `employee_id` in X; doing the preparation after the split inconsistently on train and test.
 
 ### Q13 ⭐⭐⭐ 🟡 How do you interpret a logistic regression coefficient, and what is the odds ratio for a coefficient of 0.7 on the variable `works_overtime`?
@@ -311,7 +311,7 @@ print(model.score(X_test, y_test))
 **Explain simply:**
 - Same method name, different meaning, because each sklearn model picks a default metric.
 - R-squared: 1 is perfect; 0 means no better than always guessing the average; it can even go negative on test data.
-- Accuracy: from 0 to 1; can be misleading when one class is rare (Q18).
+- Accuracy: from 0 to 1; can be misleading when one class is rare ({{Q18}}).
 - Always compute it on the test set, not the training rows.
 **Sample data:** twenty employees (illustrative): overtime hours, whether they left, and salary. With a 30% test split there are only 6 test rows, so the numbers below are noisy and for demonstration only.
 **Code (what you write in the interview):**
@@ -343,7 +343,7 @@ print(LogisticRegression().fit(X_train, y_train).score(X_test, y_test))
 ```
 **What it means:** The salary model explains about 94% of the variation in the 6 test salaries; the attrition model got 3 of 6 test employees right (accuracy 0.5). With so few test rows, neither number is reliable.
 **Alternative / pitfalls:** For a manager, report an error in rupees (mean absolute error) for linear, and precision and recall for logistic, instead of the bare `score`.
-**Likely follow-ups:** 1) *Is accuracy enough for attrition?* No, see Q18. 2) *Can R-squared be negative?* Yes, on test data, when the model is worse than the average.
+**Likely follow-ups:** 1) *Is accuracy enough for attrition?* No, see {{Q18}}. 2) *Can R-squared be negative?* Yes, on test data, when the model is worse than the average.
 **Common mistakes:** Assuming `score` is always accuracy; scoring on the training data and reporting that.
 
 ### Q15 ⭐⭐⭐ 🟡 A logistic regression has intercept -2 and a coefficient of 0.5 on `overtime_hours_per_week`. What is the predicted probability of leaving for an employee with 3 overtime hours?
@@ -374,7 +374,7 @@ print(z, round(probability, 4))
 ```
 **What it means:** This employee has about a 37.8% chance of leaving; at a 0.5 cut-off they are predicted to stay.
 **Alternative / pitfalls:** A sign slip is the usual trap: z is -0.5, so the exponent is +0.5 in the denominator.
-**Likely follow-ups:** 1) *At what overtime is p = 0.5?* When z = 0: 4 hours (see Q21 for the idea). 2) *At 6 hours?* z = 1, p = 0.731.
+**Likely follow-ups:** 1) *At what overtime is p = 0.5?* When z = 0: 4 hours (see {{Q21}} for the idea). 2) *At 6 hours?* z = 1, p = 0.731.
 **Common mistakes:** Forgetting the intercept; computing e^(-0.5) wrongly or using 1/e instead of 1/(1+e).
 
 ### Q16 ⭐⭐⭐ 🟡 How do probability, odds and log-odds relate? Convert a probability of 0.8 to odds, and odds of 1.5 to a probability.
@@ -449,7 +449,7 @@ department_Sales    0.33
 dtype: float64
 ```
 **What it means:** HR is the reference group (both department columns are 0). The IT and Sales coefficients are their log-odds difference from HR; with only 12 rows these are illustrative, not findings.
-**Alternative / pitfalls:** `OneHotEncoder` inside a pipeline does the same job and is safer when new data may contain unseen departments. Sklearn's LogisticRegression applies mild regularisation by default, so coefficients are slightly shrunk.
+**Alternative / pitfalls:** `OneHotEncoder` inside a pipeline does the same job and is safer when new data may contain unseen departments. Sklearn's LogisticRegression applies mild regularisation by default ({{Q46}}), so coefficients are slightly shrunk.
 **Likely follow-ups:** 1) *Why not 1, 2, 3?* The model would treat Sales as three times HR. 2) *Many categories?* Group rare ones or use another approach.
 **Common mistakes:** Label-encoding nominal categories; forgetting to apply the same dummy columns to new data.
 
@@ -462,7 +462,7 @@ Data: 1,000 employees, 950 stayed, 50 left.
 - Class imbalance: one outcome (stayed) is far more common than the other (left).
 - Accuracy = correct predictions / all predictions, so it rewards ignoring the rare class.
 - Recall = of the people who really left, how many did we catch? Precision = of those we flagged, how many really left?
-- `class_weight='balanced'` makes mistakes on the rare class count more during fitting. Other options: lower the threshold (Q20), collect more leaver data.
+- `class_weight='balanced'` makes mistakes on the rare class count more during fitting. Other options: lower the threshold ({{Q20}}), collect more leaver data.
 **Sample data:** simulated 1,000 employees (950 stayed, 50 left) where leavers work more overtime; 30% held out as test (300 rows, 15 leavers).
 **Code (what you write in the interview):**
 ```python
@@ -507,9 +507,9 @@ balanced accuracy 0.813 recall 0.733 precision 0.175
 **Explain simply:**
 - Scaling means putting features on a similar range, for example `StandardScaler` (subtract the mean, divide by the standard deviation).
 - Ordinary least squares: scaling changes the coefficients' size but not the predictions.
-- Regularisation (a penalty that keeps coefficients small) treats big-scale features like salary differently from small ones like years, so scale first. LogisticRegression regularises by default (`C=1.0`).
+- Regularisation (a penalty that keeps coefficients small) treats big-scale features like salary differently from small ones like years, so scale first. LogisticRegression regularises by default (`alpha=1.0`, which older versions wrote as `C=1.0`, see {{Q46}}).
 - After scaling, a coefficient means "per one standard deviation", so it is no longer "per year" or "per rupee".
-**Sample data:** the six employees from Q5.
+**Sample data:** the six employees from {{Q5}}.
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -586,7 +586,7 @@ actual leavers: 68
 ```
 **What it means:** At 0.5 we flag only 25 people and catch a quarter of the 68 leavers. At 0.2 we flag 116 and catch 71%, but only 41% of those flagged really leave. Tell the manager the trade-off and let cost decide. (Output depends on the simulated data and seed 42.)
 **Alternative / pitfalls:** A precision-recall curve (`precision_recall_curve`) shows all thresholds at once. Thresholds are a business choice, not a statistical one.
-**Likely follow-ups:** 1) *Does changing the threshold change the model?* No, same probabilities, different cut-off. 2) *How to pick?* Compare cost of a missed leaver with cost of an unnecessary retention conversation.
+**Likely follow-ups:** 1) *Does changing the threshold change the model?* No, same probabilities, different cut-off. 2) *How to pick?* Compare cost of a missed leaver with cost of an unnecessary retention conversation. 3) *"HR can only call 30 people. What now?"* Rank by probability and call the top 30; capacity sets the cut-off, and you report how many of those 30 really leave.
 **Common mistakes:** Tuning the threshold on the test set; sticking to 0.5 without thinking.
 
 ### Q21 ⭐⭐⭐ 🟡 Where is the decision boundary of a logistic regression model, and at what value of x does the model predict a probability of exactly 0.5?
@@ -658,7 +658,7 @@ print(predicted_salary)
 - Explaining carefully still gives associations, not proof of cause.
 **Worked example:** An HR head asks "who will leave?" (predict): you rank employees by risk and report test recall. She then asks "why?" (explain): you report that overtime hours have an odds ratio above 1 and tenure below 1, with intervals, and note these are patterns, not proven causes.
 **Alternative / pitfalls:** Chasing a tiny accuracy gain with a complicated model can make it impossible to explain to HR; chasing "significant" coefficients on a model that fails on new data is just as bad.
-**Likely follow-ups:** 1) *Which tool for each?* Often sklearn for prediction, statsmodels for explanation (see Q57). 2) *Does a high R-squared mean you explained attrition?* No.
+**Likely follow-ups:** 1) *Which tool for each?* Often sklearn for prediction, statsmodels for explanation (see {{Q57}}). 2) *Does a high R-squared mean you explained attrition?* No.
 **Common mistakes:** Reading predictive feature importance as cause; reporting only training accuracy; not asking what the decision is.
 
 ### Q24 ⭐⭐⭐ 🟡 For the fitted line y = 10 + 2x and the data below, calculate the predicted values, the residuals and the sum of squared errors.
@@ -705,7 +705,7 @@ Predicted: [12 14 16]
 Residuals: [ 1 -1  1]
 SSE: 3
 ```
-**What it means:** The line misses each point by 1 unit and its total squared error is 3. A better line would have a smaller SSE (see Q28, where the least squares line reaches 2.67).
+**What it means:** The line misses each point by 1 unit and its total squared error is 3. A better line would have a smaller SSE (see {{Q28}}, where the least squares line reaches 2.67).
 **Likely follow-ups:** 1) *Why square?* So positives and negatives do not cancel, and large errors count more. 2) *Do residuals add to zero?* For the true least squares line they do; for this line they sum to 1, which hints it is not the best line.
 **Common mistakes:** Predicted minus actual (sign flips); forgetting to square before adding; averaging instead of summing.
 
@@ -718,7 +718,7 @@ Assume `df` has a numeric target `left_company` and a few numeric features.
 - Features (X) are the input columns; the target (y) is what we want to predict (1 = left, 0 = stayed).
 - Fit means letting the model learn its coefficients from the training rows.
 - The test set is a hidden slice used only to check the model on people it has not seen.
-- `stratify=y` keeps the same share of leavers in both slices (see Q53).
+- `stratify=y` keeps the same share of leavers in both slices (see {{Q53}}).
 - predict gives the class (0 or 1); predict_proba gives the probability of leaving.
 **Sample data:** 20 made-up employees with `tenure_years`, `overtime_hours` and `left_company` (built inside the code below).
 **Code (what you write in the interview):**
@@ -762,16 +762,16 @@ Predicted class: 1
 Probability of leaving: 0.907
 ```
 **What it means:** The model gives this new employee about a 91% chance of leaving, so it predicts class 1 (leaves). The test accuracy of 0.67 comes from only 6 test rows, so it is shaky; with real data you would use far more rows and also check precision and recall.
-**Alternative / pitfalls:** Accuracy alone can mislead when few people leave (Q18). Fitting the model on all rows before splitting leaks information.
-**Likely follow-ups:** 1) *Why a one-row DataFrame?* sklearn expects a table with the same column names as training. 2) *Why not accuracy only?* Class imbalance (Q18).
-**Common mistakes:** Fitting on the test set; passing a plain list instead of a 2D table; including columns that are only known after the person leaves (Q27).
+**Alternative / pitfalls:** Accuracy alone can mislead when few people leave ({{Q18}}). Fitting the model on all rows before splitting leaks information.
+**Likely follow-ups:** 1) *Why a one-row DataFrame?* sklearn expects a table with the same column names as training. 2) *Why not accuracy only?* Class imbalance ({{Q18}}).
+**Common mistakes:** Fitting on the test set; passing a plain list instead of a 2D table; including columns that are only known after the person leaves ({{Q27}}).
 
 ### Q26 ⭐⭐⭐ 🔴 A logistic regression coefficient says employees with a higher last salary hike are more likely to leave. What do you do before reporting this?
 **Asked at:** commonly asked (no company-specific report found); a gap-fill question in this book written to test judgement, not a sourced company report.
 **What the interviewer is checking:** That you do not report a surprising sign blindly; you look for data issues, confounding and reverse causation.
 **Say this in the interview:** "I would not report it yet. A positive hike coefficient is counter-intuitive, so I would check the data, check who gets hikes, and test whether it holds after controlling for performance, tenure and role. It may be that hikes were given to people already at risk, in which case the hike is a symptom, not a cause."
 **Explain simply:**
-- Check the data first: units (percent or rupees), missing values, outliers, and that the hike is not recorded after the person resigned (that would be leakage, see Q27).
+- Check the data first: units (percent or rupees), missing values, outliers, and that the hike is not recorded after the person resigned (that would be leakage, see {{Q27}}).
 - Think about who gets large hikes: top performers (who also get poached) or people given a counter-offer to stop them leaving. Performance is then a hidden third factor (a confounder).
 - Reverse causation: managers may give a hike because they fear the person will leave, so risk causes the hike, not the other way round.
 - Check stability: add performance rating, tenure and role to the model; look at the confidence interval; compare leaving rates by hike band.
@@ -833,17 +833,17 @@ Always-'stayed' baseline accuracy: 0.65
 **What the interviewer is checking:** That you know "best fit" means smallest total squared miss, and that you can say it without heavy maths.
 **Say this in the interview:** "It is the straight line that makes the total of the squared gaps between the actual points and the line as small as possible. sklearn's LinearRegression finds it directly with a formula (linear algebra), no guessing needed."
 **Explain simply:**
-- Draw any line through the points; each point is some distance above or below it (the residual, see Q24).
+- Draw any line through the points; each point is some distance above or below it (the residual, see {{Q24}}).
 - Square each distance and add them up: the sum of squared errors (SSE).
 - The least squares line is the one line with the smallest SSE. No other straight line does better.
 - sklearn solves this exactly using a matrix formula; you only call `fit`. (Other tools can reach the same line by repeated small improvements, called gradient descent.)
-**Sample data:** Same three points as Q24: x = 1, 2, 3 and y = 13, 13, 17.
+**Sample data:** Same three points as {{Q24}}: x = 1, 2, 3 and y = 13, 13, 17.
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 
-# Three employees: x = years of experience, y = actual value from Q24
+# Three employees: x = years of experience, y = actual value from {{Q24}}
 data = pd.DataFrame({'x': [1, 2, 3], 'y': [13, 13, 17]})
 
 # Fit the least squares line
@@ -864,8 +864,8 @@ Intercept: 10.33
 Slope: 2.0
 SSE: 2.67
 ```
-**What it means:** The best line is y = 10.33 + 2x, with a total squared error of 2.67, lower than the 3 from the rough line y = 10 + 2x in Q24.
-**Likely follow-ups:** 1) *Why not minimise absolute errors?* Squares are easier to solve exactly and are standard, but they react strongly to outliers (Q32). 2) *Is the line always the truth?* No, it is the best straight-line summary of the sample.
+**What it means:** The best line is y = 10.33 + 2x, with a total squared error of 2.67, lower than the 3 from the rough line y = 10 + 2x in {{Q24}}.
+**Likely follow-ups:** 1) *Why not minimise absolute errors?* Squares are easier to solve exactly and are standard, but they react strongly to outliers ({{Q32}}). 2) *Is the line always the truth?* No, it is the best straight-line summary of the sample.
 **Common mistakes:** Saying it minimises the number of points missed; thinking the line must pass through the points; forgetting that it needs a straight-line pattern.
 
 ### Q29 ⭐⭐ 🟢 What does the intercept mean in a logistic regression model?
@@ -938,7 +938,7 @@ print(round(attrition_score(9), 2))
 - (d) Days to fill a vacancy: a positive number, so linear regression; if it is very skewed, consider modelling the log of the days.
 - (e) Performance rating high/low: two categories, so logistic regression. (If the rating had three or more ordered levels, you would need a multi-class or ordinal model.)
 **Alternative / pitfalls:** Check what the outcome really is. A 1 to 5 rating treated as a number is a judgement call; and time-to-event questions (how long until someone leaves) need survival methods rather than either model.
-**Likely follow-ups:** 1) *What about three exit reasons?* Multi-class logistic regression (Q48). 2) *Can you code a yes/no as 0 and 1 and use linear regression?* You can, but predictions can fall outside 0 to 1 (Q30).
+**Likely follow-ups:** 1) *What about three exit reasons?* Multi-class logistic regression ({{Q48}}). 2) *Can you code a yes/no as 0 and 1 and use linear regression?* You can, but predictions can fall outside 0 to 1 ({{Q30}}).
 **Common mistakes:** Calling a model "regression" and assuming it predicts numbers; forcing counts or ordered ratings into the wrong model without saying so.
 
 ### Q32 ⭐⭐ 🟢 How does one extreme outlier change a fitted regression line? Use the data below.
@@ -1025,7 +1025,7 @@ Intercept: -73.25
 R-squared: 0.998
 ```
 **What it means:** The negative squared coefficient bends the line downward, so pay rises quickly then levels off. The fit is very close (R-squared 0.998), though on 8 made-up points that is not a real result.
-**Alternative / pitfalls:** Too many powers can overfit (Q40). Do not predict far outside the age range.
+**Alternative / pitfalls:** Too many powers can overfit ({{Q40}}). Do not predict far outside the age range.
 **Likely follow-ups:** 1) *Is logistic regression linear?* Linear in log-odds. 2) *Can you also use log of x?* Yes, same idea.
 **Common mistakes:** Thinking "linear" means the plot must be a straight line; interpreting `age` and `age_squared` coefficients separately.
 
@@ -1042,7 +1042,7 @@ LinearRegression().fit(X, y)
 - Single brackets give a Series (1D); double brackets give a DataFrame (2D).
 - With a NumPy array the fix is `X.reshape(-1, 1)`.
 - y can stay 1D.
-- Wording of the message depends on the input and the sklearn version: with a NumPy array on the installed version (1.9.1) it reads "Expected 2D array, got 1D array instead"; with a pandas Series it reads "Expected a 2-dimensional container but got pandas.Series instead".
+- Wording of the message depends on the input and the sklearn version: on scikit-learn 1.10.0 a NumPy array gives "Expected 2D array, got 1D array instead", and a pandas Series gives "Expected a 2-dimensional container but got <class 'pandas.Series'> instead".
 **Sample data:** 4 employees with `experience` (years) and `salary`.
 **Code (what you write in the interview):**
 ```python
@@ -1111,8 +1111,8 @@ age -0.63
 intercept 39.03
 ```
 **What it means:** Each extra year of experience goes with about 5.6 more salary units, other things equal. The negative age coefficient is odd; age and experience move together here, so that coefficient is not reliable (the data is tiny and made up).
-**Alternative / pitfalls:** `pd.Series(model.coef_, index=features)` gives a labelled result in one line. Use statsmodels if you need p-values and intervals (Q57).
-**Likely follow-ups:** 1) *Do coefficients depend on units?* Yes; compare after scaling (Q19, Q50). 2) *What if two features are almost the same?* Drop one or combine them.
+**Alternative / pitfalls:** `pd.Series(model.coef_, index=features)` gives a labelled result in one line. Use statsmodels if you need p-values and intervals ({{Q57}}).
+**Likely follow-ups:** 1) *Do coefficients depend on units?* Yes; compare after scaling ({{Q19}}, {{Q50}}). 2) *What if two features are almost the same?* Drop one or combine them.
 **Common mistakes:** Reading `coef_` without matching names; comparing coefficient sizes across different units.
 
 ### Q37 ⭐⭐ 🟢 How do you plot predicted versus actual values to check a regression model, and what pattern tells you the model is good?
@@ -1123,7 +1123,7 @@ intercept 39.03
 - Each dot is one employee: actual salary across, predicted salary up.
 - A perfect model puts every dot on the diagonal line (predicted = actual).
 - Good: dots close to the line, evenly above and below, across the whole range.
-- Bad: dots bending away in a curve (needs a curved term, Q40), spreading wider at high values, or clearly above or below at one end (the model is biased there).
+- Bad: dots bending away in a curve (needs a curved term, {{Q40}}), spreading wider at high values, or clearly above or below at one end (the model is biased there).
 - Use test data, since training data always looks better.
 **Sample data:** 12 made-up employees (experience in years, salary in thousands), split with `random_state=42`.
 **Code (what you write in the interview):**
@@ -1214,10 +1214,10 @@ print(round(log_odds_change, 2), round(odds_ratio, 3))
 **Say this in the interview:** "I add a column x squared, either directly in pandas or with sklearn's PolynomialFeatures, and fit the same LinearRegression. I compare test performance with the straight line so I do not overfit."
 **Explain simply:**
 - Why: if the effect bends (salary rises with age then flattens), a straight line misses it.
-- How: new column = x squared; fit linear regression on x and x squared together (see Q34 for why this is still "linear").
+- How: new column = x squared; fit linear regression on x and x squared together (see {{Q34}} for why this is still "linear").
 - `PolynomialFeatures(degree=2, include_bias=False)` builds the extra column(s) for you; `include_bias=False` avoids adding a constant column since the model already has an intercept.
 - Keep the degree low (2 or 3); high degrees chase noise.
-**Sample data:** Same 8 made-up age and salary rows as Q34.
+**Sample data:** Same 8 made-up age and salary rows as {{Q34}}.
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -1341,7 +1341,7 @@ training_hours   2.52   3.48   1.90
 shoe_size       -0.23  -0.44  -0.00
 ```
 **What it means:** Plain regression gives a strange negative age effect because age and experience overlap. Ridge shares the credit between them (7.1 and 6.1). Lasso keeps experience and training hours and sets age and shoe size to zero. (Coefficients are per one standard deviation of each feature, since the data was scaled.)
-**Alternative / pitfalls:** The penalty strength alpha should be chosen by cross-validation (from memory, unverified: `RidgeCV` and `LassoCV` exist in sklearn). When two variables are highly correlated, Lasso may arbitrarily keep one, so "zero" does not mean "useless" (Q43).
+**Alternative / pitfalls:** The penalty strength alpha should be chosen by cross-validation (from memory, unverified: `RidgeCV` and `LassoCV` exist in sklearn). When two variables are highly correlated, Lasso may arbitrarily keep one, so "zero" does not mean "useless" ({{Q43}}).
 **Likely follow-ups:** 1) *What does alpha = 0 give?* Ordinary regression. 2) *Why scale first?* The penalty depends on coefficient size, which depends on units.
 **Common mistakes:** Forgetting to scale; picking alpha by training score; saying Lasso proves a variable is irrelevant.
 
@@ -1433,7 +1433,7 @@ None recall: 0.06 precision: 0.46 flagged: 13
 balanced recall: 0.59 precision: 0.3 flagged: 188
 ```
 **What it means:** Without weights the model flags only 13 people and catches 6% of the 95 real leavers. With `balanced` it catches 59% but flags 188 people and 30% of them are right. Report recall and precision together, and ask whether HR can afford the extra calls.
-**Alternative / pitfalls:** Lowering the decision threshold gives a similar effect without distorting probabilities (see Q58 and Q59). If you need honest probabilities, avoid `balanced` or recalibrate afterwards.
+**Alternative / pitfalls:** Lowering the decision threshold gives a similar effect without distorting probabilities (see {{Q58}} and {{Q59}}). If you need honest probabilities, avoid `balanced` or recalibrate afterwards.
 **Likely follow-ups:** 1) *Does it fix a weak model?* No, it only moves the trade-off. 2) *Alternatives?* Threshold tuning, collecting more leaver data.
 **Common mistakes:** Judging by accuracy; reading probabilities from a `balanced` model as real chances; applying weights to the test set.
 
@@ -1447,18 +1447,19 @@ balanced recall: 0.59 precision: 0.3 flagged: 188
 - Logistic regression: the outcome is 0/1, so squared gaps are a poor fit. Instead it asks "how likely was the data we saw?" (maximum likelihood). Log loss is that idea turned into a penalty: confident wrong answers are punished heavily.
 - Logistic regression has no direct formula; the computer improves the coefficients step by step until they stop changing.
 **Worked example (concept):** Five points x = 1..5, y = 2, 4, 5, 4, 6. The least squares line is y = 1.8 + 0.8x with squared error 2.4; a flatter line with the same intercept 1.8 but slope 0.5 has squared error 7.35, so it is worse. For five employees where 1 means left (0, 0, 1, 0, 1), predicted probabilities 0.2, 0.3, 0.6, 0.4, 0.7 give a log loss of 0.39; saying 0.5 for everyone gives 0.69. Lower is better.
-**Alternative / pitfalls:** Least squares on a 0/1 target is the linear probability model (Q66) and can predict below 0 or above 1.
+**Alternative / pitfalls:** Least squares on a 0/1 target is the linear probability model ({{Q66}}) and can predict below 0 or above 1.
 **Likely follow-ups:** 1) *Why squares?* They penalise large misses and give a clean formula. 2) *What is gradient descent?* Taking repeated small steps downhill on the badness score.
 **Common mistakes:** Saying logistic regression minimises squared error; thinking it has a closed-form formula.
 
-### Q46 ⭐⭐ 🟡 What does the parameter C mean in sklearn's LogisticRegression, and is regularisation applied by default?
+### Q46 ⭐⭐ 🟡 What does the parameter C (now alpha) mean in sklearn's LogisticRegression, and is regularisation applied by default?
 **Asked at:** commonly asked (no company-specific report found); "logistic regression parameter tuning" is reported for Tiger Analytics in snippets (unverified); C as inverse regularisation appears in sklearn tutorials.
-**What the interviewer is checking:** That you know C works backwards (small C = stronger penalty) and that a penalty is on by default.
-**Say this in the interview:** "C is the inverse of the penalty strength. Small C means strong regularisation and smaller coefficients; large C means weak regularisation. Yes, sklearn applies an L2 (ridge-style) penalty by default with C = 1.0, which surprises people who expect plain logistic regression."
+**What the interviewer is checking:** That you know C works backwards (small C = stronger penalty), that newer versions use `alpha = 1 / C`, and that a penalty is on by default.
+**Say this in the interview:** "C is the inverse of the penalty strength: small C means strong regularisation and smaller coefficients. From scikit-learn 1.10, C is deprecated and you set `alpha`, which is 1 / C, so a big alpha is a strong penalty. Either way, yes, sklearn applies an L2 (ridge-style) penalty by default, which surprises people who expect plain logistic regression."
 **Explain simply:**
 - Regularisation (a penalty on large coefficients to reduce overfitting, meaning memorising noise) is switched on by default.
-- Default checked on the installed sklearn 1.9.1: `C=1.0`, L2 penalty (`l1_ratio=0.0`, the setting that means pure L2).
-- In 1.9.1 the old `penalty` argument is deprecated (a warning appears if you set it); use `l1_ratio` and `C` instead. This version detail is verified here only; other versions are from memory, unverified.
+- Default checked on scikit-learn 1.10.0: `alpha=1.0` (the same model as the old `C=1.0`), L2 penalty (`l1_ratio=0.0`, the setting that means pure L2).
+- `C` still works in 1.10 but warns, and the scikit-learn docs say it will be removed in 1.14. The old `penalty` argument is gone in 1.10.0 (passing it raises an error); use `l1_ratio` and `alpha`.
+- Much older code and tutorials use `C` and `penalty`, so be able to read both.
 - Because of the penalty, scale your features first, otherwise variables in big units are penalised unfairly.
 **Sample data:** Illustrative 2,000 employees (overtime, tenure) with about 19% leavers.
 **Code (what you write in the interview):**
@@ -1479,21 +1480,21 @@ left = (rng.random(2000) < 1 / (1 + np.exp(-risk))).astype(int)
 
 X_scaled = StandardScaler().fit_transform(employees)
 
-# Small C = strong penalty, large C = weak penalty; default is C=1.0
-for C in [0.001, 1, 1000]:
-    model = LogisticRegression(C=C).fit(X_scaled, left)
-    print("C =", C, "coefficients:", model.coef_.round(2))
+# Big alpha = strong penalty; alpha is 1 / C (before sklearn 1.10, write C=1/alpha)
+for alpha in [1000, 1, 0.001]:
+    model = LogisticRegression(alpha=alpha).fit(X_scaled, left)
+    print("alpha =", alpha, "coefficients:", model.coef_.round(2))
 ```
 **Output:**
 ```text
-C = 0.001 coefficients: [[ 0.18 -0.05]]
-C = 1 coefficients: [[ 0.84 -0.2 ]]
-C = 1000 coefficients: [[ 0.85 -0.2 ]]
+alpha = 1000 coefficients: [[ 0.18 -0.05]]
+alpha = 1 coefficients: [[ 0.84 -0.2 ]]
+alpha = 0.001 coefficients: [[ 0.85 -0.2 ]]
 ```
-**What it means:** A tiny C squeezes the coefficients toward zero; C = 1 and C = 1000 are almost the same here because the data is large and has few variables, so the penalty barely matters.
-**Alternative / pitfalls:** Choose C by cross-validation (`LogisticRegressionCV`). Do not compare coefficients with a statsmodels fit without noting that statsmodels has no penalty by default.
-**Likely follow-ups:** 1) *How do I switch it off?* Use a very large C (the `penalty=None` route is deprecated in 1.9.1). 2) *Lasso-style?* Use `l1_ratio=1` with a solver that supports it (from memory, unverified for solver names).
-**Common mistakes:** Thinking big C means more regularisation; not scaling; believing sklearn gives plain unpenalised results.
+**What it means:** A big alpha (tiny C) squeezes the coefficients toward zero; alpha = 1 and alpha = 0.001 are almost the same here because the data is large and has few variables, so the penalty barely matters.
+**Alternative / pitfalls:** Choose the strength by cross-validation (`LogisticRegressionCV`). Do not compare coefficients with a statsmodels fit without noting that statsmodels has no penalty by default.
+**Likely follow-ups:** 1) *How do I switch it off?* Set `alpha=0` (in older versions, a very large `C`). 2) *Lasso-style?* Set `l1_ratio=1`; the default `solver="auto"` picks a solver that supports it (checked in the 1.10.0 documentation).
+**Common mistakes:** Thinking big C (or small alpha) means more regularisation; not scaling; believing sklearn gives plain unpenalised results.
 
 ### Q47 ⭐⭐ 🟡 Calculate the odds ratio of leaving for overtime versus no-overtime employees from the table below.
 Overtime group: 100 employees, 30 left. No-overtime group: 100 employees, 10 left.
@@ -1534,7 +1535,7 @@ Risk ratio: 3.0
 ```
 **What it means:** Overtime employees have about 3.9 times the odds of leaving. In plain terms for a manager: 30% leave with overtime against 10% without, which is 3 times the risk.
 **Alternative / pitfalls:** Cross-multiplication gives the same answer: (30 x 90) / (70 x 10) = 2700 / 700 = 3.86. This is a raw comparison; it does not control for tenure or pay, and it is not proof that overtime causes leaving.
-**Likely follow-ups:** 1) *Odds ratio of 1?* No difference. 2) *Link to logistic regression?* The model's coefficient is the log of an odds ratio (Q54).
+**Likely follow-ups:** 1) *Odds ratio of 1?* No difference. 2) *Link to logistic regression?* The model's coefficient is the log of an odds ratio ({{Q54}}).
 **Common mistakes:** Dividing probabilities and calling it the odds ratio; reading the odds ratio as "times more likely".
 
 ### Q48 ⭐⭐ 🟡 How does sklearn's LogisticRegression handle a target with three classes, such as three exit reasons?
@@ -1544,7 +1545,7 @@ Risk ratio: 3.0
 **Explain simply:**
 - Two classes give one row of coefficients; three classes give three rows (one per class).
 - `predict_proba` returns one column per class, ordered as in `model.classes_` (alphabetical).
-- Checked on sklearn 1.9.1: the old `multi_class` argument is not in the signature any more. How older versions behaved is from memory, unverified.
+- Checked on scikit-learn 1.10.0: the old `multi_class` argument is not in the signature any more. How older versions behaved is from memory, unverified.
 - Business use: predicting which reason (pay, manager, career) a leaver will give, to target actions.
 **Sample data:** 300 illustrative leavers with `salary_gap` and `manager_rating`; reason is pay, manager or career.
 **Code (what you write in the interview):**
@@ -1625,8 +1626,8 @@ print(model.predict(new_employee))
 [0]
 ```
 **What it means:** The model gives this employee a 43.3% chance of leaving and 56.7% of staying; the label is 0 (stays) because 43% is below 0.5. For a manager: "roughly 4 in 10 employees like this leave", and 0.5 is only a default cut-off.
-**Alternative / pitfalls:** For a business decision use the probability and a cost-based threshold (Q58), not the 0.5 label. Passing a bare list `[[2, 10]]` works but hides column order mistakes.
-**Likely follow-ups:** 1) *Why not 0.5?* The costs of errors are unequal. 2) *Is 43% a true chance?* Only if the model is calibrated (Q59).
+**Alternative / pitfalls:** For a business decision use the probability and a cost-based threshold ({{Q58}}), not the 0.5 label. Passing a bare list `[[2, 10]]` works but hides column order mistakes.
+**Likely follow-ups:** 1) *Why not 0.5?* The costs of errors are unequal. 2) *Is 43% a true chance?* Only if the model is calibrated ({{Q59}}).
 **Common mistakes:** Reading column 0 as the leave probability; wrong column order; calling `predict` and reporting it as a probability.
 
 ### Q50 ⭐⭐ 🟡 A manager asks for the top drivers of attrition from your logistic regression. How do you rank the variables fairly?
@@ -1681,7 +1682,7 @@ overtime_hours    2.85
 dtype: float64
 ```
 **What it means:** The raw numbers make tenure look bigger than overtime (0.23 against 0.12) only because of units; on a fair scale overtime is the bigger driver. A one standard deviation rise in overtime multiplies the odds of leaving by 2.85; a one standard deviation rise in tenure multiplies them by 0.52 (lowers them).
-**Alternative / pitfalls:** Permutation importance (shuffle a variable and see how much accuracy drops) works for any model. A driver in a model is an association, not a cause. Note that the penalty (Q46) is on by default, so scaling also matters for the fit itself.
+**Alternative / pitfalls:** Permutation importance (shuffle a variable and see how much accuracy drops) works for any model. A driver in a model is an association, not a cause. Note that the penalty ({{Q46}}) is on by default, so scaling also matters for the fit itself.
 **Likely follow-ups:** 1) *Does it show causes?* No. 2) *Correlated variables?* Rankings become unstable; check correlations first.
 **Common mistakes:** Ranking raw coefficients; ignoring the sign; calling drivers causes.
 
@@ -1696,7 +1697,7 @@ salary = 40,000 + 3,000 × experience - 2,500 × department_Sales, with HR as th
 - "Holding experience the same" means we compare people at the same experience level.
 - Check: at 5 years of experience, an HR employee is predicted at 40,000 + 3,000 x 5 = 55,000 and a Sales employee at 55,000 - 2,500 = 52,500.
 **Worked example:** HR with 5 years: 55,000. Sales with 5 years: 52,500. The gap of 2,500 is the same at any experience level (the model assumes the same slope for both).
-**Alternative / pitfalls:** The sign flips if you choose a different reference department. The currency unit is not stated in the question; read it as 2,500 in the same units as salary. If experience effects differ by department, add an interaction (Q55). A gap is an association, not proof of discrimination or causes.
+**Alternative / pitfalls:** The sign flips if you choose a different reference department. The currency unit is not stated in the question; read it as 2,500 in the same units as salary. If experience effects differ by department, add an interaction ({{Q55}}). A gap is an association, not proof of discrimination or causes.
 **Likely follow-ups:** 1) *Why drop one category?* Otherwise the dummies add up to a constant and the model cannot separate them (the dummy variable trap). 2) *What if the model is logistic?* Then the coefficient is a change in log-odds; exponentiate for an odds ratio.
 **Common mistakes:** Forgetting the reference group; saying "Sales earn 2,500 less than everyone"; leaving out "holding experience constant".
 
@@ -1706,7 +1707,7 @@ salary = 40,000 + 3,000 × experience - 2,500 × department_Sales, with HR as th
 **Say this in the interview:** "Yes. On test data R² can be negative, and it means the model predicts worse than simply guessing the average of the target. It is a sign of overfitting, a wrong model, or a test set that differs from training."
 **Explain simply:**
 - R² = 1 - (model's squared error / squared error of always predicting the average). On training data with an intercept it cannot go below 0. On test data it can.
-- Negative: the model's errors are larger than the baseline's (Q62).
+- Negative: the model's errors are larger than the baseline's ({{Q62}}).
 - Typical causes: too many variables for too few rows (overfitting, memorising noise), leakage-free but unstable fit, or a shift between train and test periods.
 **Sample data:** 30 illustrative employees, 15 pure-noise features, noise target. Half used to train.
 **Code (what you write in the interview):**
@@ -1733,7 +1734,7 @@ train R2: 1.0
 test R2: -80.07
 ```
 **What it means:** The model fits the 15 training rows perfectly (15 variables, 15 rows) but is far worse than guessing the average on new rows. Tell a manager: "it looks perfect on old data and fails on new data, so do not use it".
-**Alternative / pitfalls:** The output depends on the seed; the size is extreme because the example is built to overfit. Fix by fewer variables, more rows, regularisation (Q42) or a simpler model.
+**Alternative / pitfalls:** The output depends on the seed; the size is extreme because the example is built to overfit. Fix by fewer variables, more rows, regularisation ({{Q42}}) or a simpler model.
 **Likely follow-ups:** 1) *Can training R² be negative?* Not with an intercept in ordinary least squares. 2) *What do you do?* Compare against the mean baseline and simplify.
 **Common mistakes:** Saying R² must lie between 0 and 1; judging a model on training R² only.
 
@@ -1805,7 +1806,7 @@ z: 3.5
 ```
 **What it means:** Overtime roughly doubles the odds of leaving, and the plausible range is about 1.4 to 3.0 times.
 **Alternative / pitfalls:** Statistically significant does not mean large or causal. The interval is for the coefficient; exponentiate both ends for the odds ratio. A significant p-value with a huge sample can still be a trivial effect.
-**Likely follow-ups:** 1) *What if the interval includes 0?* The effect is not clearly different from none (for odds ratios: includes 1). 2) *Does sklearn give p-values?* No (Q57).
+**Likely follow-ups:** 1) *What if the interval includes 0?* The effect is not clearly different from none (for odds ratios: includes 1). 2) *Does sklearn give p-values?* No ({{Q57}}).
 **Common mistakes:** Reading the coef as a probability change; saying p = 0.000 means "zero chance"; forgetting to exponentiate.
 
 ### Q55 ⭐⭐ 🟡 What is an interaction term, and when would you add one in a regression?
@@ -1869,7 +1870,7 @@ intercept: 10.1
 - The target is 0 or 1, but the prediction is a probability, so "squared distance" behaves oddly and stays low even for a good model.
 - **Log loss**: penalises confident wrong probabilities; lower is better.
 - **AUC**: chance that a random leaver gets a higher score than a random stayer (0.5 is guessing, 1.0 is perfect).
-- **Precision and recall** (Q44) at the threshold you will really use.
+- **Precision and recall** ({{Q44}}) at the threshold you will really use.
 - **Pseudo R² (McFadden)**: 1 minus the model's log-likelihood divided by that of a no-variable model; 0.2-0.4 is often described as good (a rule of thumb from memory, unverified).
 **Sample data:** 1,000 illustrative employees, two features, about 25% leave (built inside the code).
 **Code (what you write in the interview):**
@@ -1901,8 +1902,8 @@ Log loss: model 0.51 | always the average rate 0.56
 AUC: 0.7
 ```
 **What it means:** The model beats the "average rate for everyone" baseline (log loss 0.51 against 0.56) and ranks leavers above stayers 70% of the time (AUC 0.70). The R-squared style numbers look small (0.09 to 0.10) even though the model is useful, which is why they are a poor headline. Report AUC and the precision/recall trade-off, ideally on held-out data.
-**Alternative / pitfalls:** Accuracy is misleading when the outcome is rare. Always evaluate on held-out data (Q53).
-**Likely follow-ups:** 1) *Which one to tell a manager?* Recall and precision at the chosen threshold, in counts of people. 2) *Brier score?* Mean squared gap of probability from outcome; it also checks calibration (Q59).
+**Alternative / pitfalls:** Accuracy is misleading when the outcome is rare. Always evaluate on held-out data ({{Q53}}).
+**Likely follow-ups:** 1) *Which one to tell a manager?* Recall and precision at the chosen threshold, in counts of people. 2) *Brier score?* Mean squared gap of probability from outcome; it also checks calibration ({{Q59}}).
 **Common mistakes:** Reporting R² for a classifier; reporting only accuracy; comparing pseudo R² with ordinary R².
 
 ### Q57 ⭐⭐ 🟡 When would you use statsmodels instead of sklearn for a regression, and when sklearn?
@@ -1911,10 +1912,10 @@ AUC: 0.7
 **Say this in the interview:** "I use statsmodels when I want to explain: it gives coefficients with standard errors, p-values and confidence intervals in one summary. I use sklearn when I want to predict: it has train/test splitting, pipelines, regularisation and cross-validation built in."
 **Explain simply:**
 - **statsmodels**: statistics-style output (`summary()`), no regularisation by default, you add the constant (intercept) yourself with `sm.add_constant`.
-- **sklearn**: prediction-style workflow, regularised by default for logistic regression (Q46), no p-values.
+- **sklearn**: prediction-style workflow, regularised by default for logistic regression ({{Q46}}), no p-values.
 - The same data can give slightly different coefficients because of that default penalty.
 - Both are fine for a simple model; the choice is about what the audience needs.
-**Worked example:** HR asks "does overtime significantly raise attrition, and by how much?" Use statsmodels: an odds ratio of 2.0 with a 95% interval. HR asks "score every employee monthly and check it on held-out data?" Use sklearn with a Pipeline (Q65).
+**Worked example:** HR asks "does overtime significantly raise attrition, and by how much?" Use statsmodels: an odds ratio of 2.0 with a 95% interval. HR asks "score every employee monthly and check it on held-out data?" Use sklearn with a Pipeline ({{Q65}}).
 **Alternative / pitfalls:** Use both: explore with statsmodels, productionise with sklearn. Do not mix up their coefficient meanings without checking the penalty and scaling. Version-specific details are from memory, unverified.
 **Likely follow-ups:** 1) *How to get p-values in sklearn?* Not built in; use statsmodels or bootstrapping. 2) *Why the intercept?* statsmodels does not add one automatically.
 **Common mistakes:** Forgetting `add_constant`; comparing coefficients across the two without noting the penalty; using p-values as a prediction-quality measure.
@@ -1944,7 +1945,7 @@ Break-even probability: 0.00498
 As a percentage: 0.5
 ```
 **What it means:** On cost alone you would call almost everyone. In reality a call does not always retain the person and HR time is limited, so treat 0.5% as the mathematical floor and set a practical threshold by checking how many people each threshold flags.
-**Alternative / pitfalls:** The simple formula assumes the call always saves the leaver and that probabilities are well calibrated (Q59). A real rule would include the success rate of the retention action (for example if only 20% of calls work, the benefit is 20% of 4,00,000). Where false positives are costlier (for example firing decisions), raise the threshold.
+**Alternative / pitfalls:** The simple formula assumes the call always saves the leaver and that probabilities are well calibrated ({{Q59}}). A real rule would include the success rate of the retention action (for example if only 20% of calls work, the benefit is 20% of 4,00,000). Where false positives are costlier (for example firing decisions), raise the threshold.
 **Likely follow-ups:** 1) *Where do the costs come from?* Finance and HR estimates, as ranges. 2) *How do you choose in practice?* Plot cost against threshold.
 **Common mistakes:** Using 0.5 by default; ignoring the capacity limit; treating costs as exact.
 
@@ -1956,7 +1957,7 @@ As a percentage: 0.5
 - A model can rank people well but still say 30% when the real rate is 15%.
 - Method: sort held-out employees by predicted risk, cut into 5 or 10 equal groups, compare average prediction with the real rate. Plot predicted against actual; the ideal is a straight diagonal.
 - Brier score (average squared gap between probability and outcome, lower is better) summarises probability quality.
-- Plain logistic regression is usually reasonably calibrated; `class_weight='balanced'` (Q44) distorts it.
+- Plain logistic regression is usually reasonably calibrated; `class_weight='balanced'` ({{Q44}}) distorts it.
 **Sample data:** 5,000 illustrative employees, three features, about 20% leavers; 40% held out for testing.
 **Code (what you write in the interview):**
 ```python
@@ -2021,7 +2022,7 @@ Brier score: 0.169
 - Example: every employee with more than 10 overtime hours left, every other stayed. The model can always get a better fit by making the slope steeper, so the maximum-likelihood fit never settles.
 - Warning signs: coefficients in the tens or hundreds, enormous standard errors, a "perfect separation" or convergence warning in statsmodels, near 100% accuracy.
 - Common causes: leakage (a column that includes the outcome, such as an exit-interview flag), tiny datasets, a rare category (a department with one employee).
-- What to do: remove leaked columns; merge rare categories; add regularisation (a smaller C in sklearn, Q46); collect more data.
+- What to do: remove leaked columns; merge rare categories; add regularisation (a bigger `alpha` in sklearn, or a smaller `C` before 1.10, {{Q46}}); collect more data.
 **Sample data:** 10 illustrative employees; overtime 2 to 20 hours; leavers are exactly those above 10 hours.
 **Code (what you write in the interview):**
 ```python
@@ -2034,16 +2035,17 @@ employees = pd.DataFrame({
     "left":           [0, 0, 0, 0, 0,  1,  1,  1,  1,  1],
 })
 
-for C in [1.0, 1_000_000]:
-    model = LogisticRegression(C=C).fit(employees[["overtime_hours"]], employees["left"])
-    print("C =", C, "coef:", model.coef_.round(2), "intercept:", model.intercept_.round(2))
+# alpha=1 is the default penalty; alpha=0.000001 is almost no penalty
+for alpha in [1.0, 0.000001]:
+    model = LogisticRegression(alpha=alpha).fit(employees[["overtime_hours"]], employees["left"])
+    print("alpha =", alpha, "coef:", model.coef_.round(2), "intercept:", model.intercept_.round(2))
 ```
 **Output:**
 ```text
-C = 1.0 coef: [[0.96]] intercept: [-10.61]
-C = 1000000 coef: [[9.36]] intercept: [-102.64]
+alpha = 1.0 coef: [[0.96]] intercept: [-10.61]
+alpha = 1e-06 coef: [[9.36]] intercept: [-102.64]
 ```
-**What it means:** With almost no penalty the coefficient balloons (9.36 and growing as C grows); with the default penalty it stays modest. In a separate check on this same data, statsmodels `Logit` raised a `PerfectSeparationWarning` and a convergence warning, and gave a coefficient of about 19 with a standard error of about 10,826 (statsmodels 0.15.0, verified here). Do not report that coefficient or its odds ratio.
+**What it means:** With almost no penalty the coefficient balloons (9.36 and growing as alpha shrinks); with the default penalty it stays modest. In a separate check on this same data, statsmodels `Logit` raised a `PerfectSeparationWarning` and a convergence warning, and gave a coefficient of about 19 with a standard error of about 10,826 (statsmodels 0.15.0, verified here). Do not report that coefficient or its odds ratio.
 **Alternative / pitfalls:** The sklearn default penalty hides the problem rather than solving it, so you must still ask why the data separates. In real HR data, perfect separation usually means leakage, not insight.
 **Likely follow-ups:** 1) *Is a perfect model good news?* Almost never; suspect leakage. 2) *Which fix first?* Check for leakage, then more data or regularisation.
 **Common mistakes:** Celebrating 100% accuracy; reporting giant odds ratios; ignoring warnings.
@@ -2114,7 +2116,7 @@ Baseline prediction: 45.0
 Baseline RMSE: 11.18
 ```
 **What it means:** Always guessing 45 thousand is off by about 11 thousand on average. A regression that gets an RMSE of, say, 4 thousand is a real improvement; one at 11 is not.
-**Alternative / pitfalls:** The baseline R² is 0 by definition, which links to Q52 (negative R²). Other baselines: last month's value, or the manager's rule of thumb.
+**Alternative / pitfalls:** The baseline R² is 0 by definition, which links to {{Q52}} (negative R²). Other baselines: last month's value, or the manager's rule of thumb.
 **Likely follow-ups:** 1) *Baseline for attrition?* "Nobody leaves" gives high accuracy, so use recall and precision. 2) *What if the model barely beats the baseline?* Keep it simple or stop.
 **Common mistakes:** Reporting an RMSE without a reference point; forgetting the root; comparing on training data only.
 
@@ -2124,7 +2126,7 @@ Baseline RMSE: 11.18
 **Say this in the interview:** "Not necessarily. A 0.72 chance also means a 0.28 chance of staying, which is common. One case cannot judge the model. I would look at all employees scored around 0.72: if about 72 in 100 left, the model is calibrated and this person was among the 28 who stayed."
 **Explain simply:**
 - A probability describes a group: of 100 employees with a 72% score, we expect about 72 to leave and 28 to stay.
-- Judging the model needs many cases: compare predicted risk with the real rate (calibration, Q59) and measure AUC or log loss.
+- Judging the model needs many cases: compare predicted risk with the real rate (calibration, {{Q59}}) and measure AUC or log loss.
 - This one case gets a penalty (Brier 0.518, log loss 1.27), but a single penalty means little.
 - The stayer may also be a retention success if HR acted on the flag. Then the "miss" is a good outcome.
 **Code (what you write in the interview):**
@@ -2797,9 +2799,9 @@ dtype: float64
 **What the interviewer is checking:** Whether you know the solver is iterative and what to do when it stops early.
 **Say this in the interview:** "LogisticRegression finds its coefficients in repeated steps, and `max_iter` is the maximum number of steps, 100 by default. A ConvergenceWarning means it hit that limit before settling, so the coefficients may not be final. First I scale the features; if the warning remains, I raise `max_iter`."
 **Explain simply:**
-- The solver (default `lbfgs`) improves the numbers step by step until changes become tiny.
+- The solver (the default picks `lbfgs` for the usual L2 penalty) improves the numbers step by step until changes become tiny.
 - Features on very different scales (salary in lakhs versus hours) make the steps slow.
-- Scaling usually fixes it; a larger `max_iter` is the second fix; a stronger penalty (smaller `C`) also helps.
+- Scaling usually fixes it; a larger `max_iter` is the second fix; a stronger penalty (bigger `alpha`, or smaller `C` before 1.10) also helps.
 - Ignoring the warning risks wrong coefficients.
 **Sample data:** 500 simulated employees: annual salary (about 720,000), overtime hours, experience months, `left`.
 **Code (what you write in the interview):**
@@ -2840,7 +2842,7 @@ Scaled: iterations used: 7
 ```
 **What it means:** On raw columns it used all 100 steps and sklearn printed a ConvergenceWarning (on the error stream, not shown above). After scaling it settled in 7 steps. (This warning depends on the data and seed; many datasets converge without it.)
 **Alternative / pitfalls:** Check `n_iter_` to see steps used. Very perfectly separable data can also fail to settle.
-**Likely follow-ups:** 1) *Is raising max_iter always safe?* It treats the symptom, scaling treats the cause. 2) *Other solvers?* Yes, e.g. `liblinear`, `saga`.
+**Likely follow-ups:** 1) *Is raising max_iter always safe?* It treats the symptom, scaling treats the cause. 2) *Other solvers?* Yes, e.g. `newton-cholesky`, `saga`. (`liblinear` is deprecated from 1.10.)
 **Common mistakes:** Hiding the warning; setting `max_iter` huge without scaling.
 
 ### Q78 ⭐ 🔴 What is Poisson regression, and when would you use it for a count target such as leaves taken per employee?

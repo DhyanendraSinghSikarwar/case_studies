@@ -1,6 +1,6 @@
 # Book 9 — Basic ML + AI Tools for Analysts | Part 6: Overfitting, Train/Test Split, Feature Engineering Basics 🟡
 
-**Target:** 38 questions | **Actual:** 39 questions
+**Target:** 38 questions | **Actual:** 40 questions
 **Scope:** overfitting and underfitting, train/validation/test splits and sklearn train_test_split, cross-validation, data leakage, and basic feature engineering (encoding, scaling, missing values, outliers, derived features) for a 0-3 year analyst.
 
 ### Q1 ⭐⭐⭐ 🟢 What is overfitting? Explain it with a simple example to a non-technical manager.
@@ -12,7 +12,7 @@
 - Think of a student who memorises last year's question paper. Full marks on that paper, but a new paper exposes that nothing was understood.
 - The model has latched onto coincidences (one odd employee who left after a Tuesday birthday) and treats them as rules.
 - The sign: **training score** (on rows the model learned from) is high, **test score** (on rows it never saw) is clearly lower.
-**Worked example (concept questions):** I simulated 1,000 employees (invented data: tenure, salary, overtime, engagement; seed 3; code below) and trained a decision tree (a model that learns a chain of yes/no questions) with no limit on its size. It scored 100% on the training rows but only 66.0% on 250 unseen rows. A smaller tree (3 levels deep) scored 73.6% on training and 69.2% on unseen rows. The simpler model is the better one even though its training score is lower. Later answers (Q2 to Q4, Q14, Q15, Q18) reuse this same simulated data.
+**Worked example (concept questions):** I simulated 1,000 employees (invented data: tenure, salary, overtime, engagement; seed 3; code below) and trained a decision tree (a model that learns a chain of yes/no questions) with no limit on its size. It scored 100% on the training rows but only 66.0% on 250 unseen rows. A smaller tree (3 levels deep) scored 73.6% on training and 69.2% on unseen rows. The simpler model is the better one even though its training score is lower. Later answers ({{Q2–Q4}}, {{Q14}}, {{Q15}}, {{Q18}}) reuse this same simulated data.
 ```python
 import numpy as np
 import pandas as pd
@@ -49,8 +49,8 @@ no size limit train: 1.0 test: 0.66
 ```
 Plain words: the unlimited tree memorised the training rows (1.0) but drops to 0.66 on new ones. The data is invented, so the exact scores are illustrative; they change if the data-making code changes.
 **Alternative / pitfalls:** Always judge a model on data it has not seen. A perfect training score is a warning, not a result.
-**Likely follow-ups:** 1) *How do you spot it?* Compare training and test scores; a big gap is the signal. 2) *How do you fix it?* Simpler model, more data, fewer features, cross-validation (see Q14).
-**Common mistakes:** Celebrating a 100% training score; explaining it with formulas to a manager; confusing it with a model that is just inaccurate everywhere (that is underfitting, Q2).
+**Likely follow-ups:** 1) *How do you spot it?* Compare training and test scores; a big gap is the signal. 2) *How do you fix it?* Simpler model, more data, fewer features, cross-validation (see {{Q14}}).
+**Common mistakes:** Celebrating a 100% training score; explaining it with formulas to a manager; confusing it with a model that is just inaccurate everywhere (that is underfitting, {{Q2}}).
 
 ### Q2 ⭐⭐⭐ 🟢 What is underfitting, and how is it different from overfitting?
 **Asked at:** commonly asked (no company-specific report found); underfitting versus overfitting appears in prep-site lists (Dataford, VitalFlux style, snippets only, unverified).
@@ -61,9 +61,9 @@ Plain words: the unlimited tree memorised the training rows (1.0) but drops to 0
 - Overfit: like memorising each employee's history. Perfect on the past, useless on new people.
 - Scores tell them apart: underfit = low training and low test score; overfit = high training, low test score; good fit = both reasonably high and close.
 - Causes of underfitting: too few or uninformative features, a model too simple for the pattern, or too much restriction on the model.
-**Worked example (concept questions):** On the simulated attrition data from Q1, a model that always guesses the most common answer scored 52.3% on training and 56.4% on test (both poor, so it underfits; a 1-level tree is hardly better at 67.1% and 60.4%). The unlimited tree scored 100% and 66.0% (overfit). The 3-level tree scored 73.6% and 69.2% (a reasonable fit). Invented data, so the numbers are illustrative.
+**Worked example (concept questions):** On the simulated attrition data from {{Q1}}, a model that always guesses the most common answer scored 52.3% on training and 56.4% on test (both poor, so it underfits; a 1-level tree is hardly better at 67.1% and 60.4%). The unlimited tree scored 100% and 66.0% (overfit). The 3-level tree scored 73.6% and 69.2% (a reasonable fit). Invented data, so the numbers are illustrative.
 **Alternative / pitfalls:** Compare with a naive baseline (always guess the majority). If your model barely beats it, suspect underfitting or weak features.
-**Likely follow-ups:** 1) *How do you fix underfitting?* Add useful features, allow a more flexible model, reduce restrictions. 2) *Can a model do both?* Not at once, but moving from simple to complex trades one for the other (Q15).
+**Likely follow-ups:** 1) *How do you fix underfitting?* Add useful features, allow a more flexible model, reduce restrictions. 2) *Can a model do both?* Not at once, but moving from simple to complex trades one for the other ({{Q15}}).
 **Common mistakes:** Saying underfitting is "low accuracy on test only"; adding complexity before checking the data has any signal.
 
 ### Q3 ⭐⭐⭐ 🟢 Why do we split data into a training set and a test set instead of evaluating the model on the data it was trained on?
@@ -75,10 +75,10 @@ Plain words: the unlimited tree memorised the training rows (1.0) but drops to 0
 - **Test set**: rows hidden from the model until the end, used once to measure performance (commonly 20-30%).
 - The question the business cares about is "how will this do next quarter?", not "how well did it remember last quarter?".
 - It is like practising on past papers but being marked on a fresh paper.
-**Worked example (concept questions):** Same 1,000 simulated employees as Q1, 750 for training and 250 for testing (seed 42 for the split). The unlimited tree scored 100.0% on rows it had trained on, but 66.0% on the 250 held-out rows. Reporting 100% to a manager would have been wrong by 34 points.
-**Alternative / pitfalls:** With small data one split is noisy; use cross-validation (Q19). For data over time, hold out the latest months instead of random rows.
-**Likely follow-ups:** 1) *What split ratio?* 80/20 or 75/25 is common; no magic number. 2) *Why a third set?* To tune choices without touching the test set (Q9).
-**Common mistakes:** Reporting training accuracy; tuning the model repeatedly on the test set; splitting after doing preprocessing that learned from all rows (Q11).
+**Worked example (concept questions):** Same 1,000 simulated employees as {{Q1}}, 750 for training and 250 for testing (seed 42 for the split). The unlimited tree scored 100.0% on rows it had trained on, but 66.0% on the 250 held-out rows. Reporting 100% to a manager would have been wrong by 34 points.
+**Alternative / pitfalls:** With small data one split is noisy; use cross-validation ({{Q19}}). For data over time, hold out the latest months instead of random rows.
+**Likely follow-ups:** 1) *What split ratio?* 80/20 or 75/25 is common; no magic number. 2) *Why a third set?* To tune choices without touching the test set ({{Q9}}).
+**Common mistakes:** Reporting training accuracy; tuning the model repeatedly on the test set; splitting after doing preprocessing that learned from all rows ({{Q11}}).
 
 ### Q4 ⭐⭐⭐ 🟢 A model for predicting employee attrition has the scores below. What do they suggest, and what would you try next?
 Training accuracy = 0.97, test accuracy = 0.71.
@@ -113,7 +113,7 @@ Training accuracy = 0.97, test accuracy = 0.71.
 | 66 | 1.25 | 42 |
 
 Employee 1 is paid 20% below the department median and has waited 21 months: a plausible attrition signal that no raw column showed directly.
-**Alternative / pitfalls:** Only use information available at prediction time (see Q6). Features that proxy for gender, age or religion can raise fairness and legal concerns; discuss with HR or legal.
+**Alternative / pitfalls:** Only use information available at prediction time (see {{Q6}}). Features that proxy for gender, age or religion can raise fairness and legal concerns; discuss with HR or legal.
 **Likely follow-ups:** 1) *Other examples?* Absence days in last 6 months, number of managers in 2 years, commute distance band. 2) *How do you know a feature helps?* Compare test scores with and without it.
 **Common mistakes:** Creating features from after-the-event information; making hundreds of features with no reason; forgetting to handle the missing values the new features create.
 
@@ -126,9 +126,9 @@ Employee 1 is paid 20% below the department median and has waited 21 months: a p
 - Exit interview completed, final settlement amount, notice period start date: all exist only after someone resigns.
 - Sales example: predicting whether a deal closes using "contract sent" date, which is only filled once a deal is won.
 - The giveaway is an unrealistically high score.
-**Worked example (concept questions):** In the simulated churn data of Q10 (1,000 customers, 455 churned), the column `account_closed_date` is filled only for churners. A depth-3 tree using it (as a yes/no "has a closing date" column) scored 100% on 200 test rows; without it, the real signals gave 60% (simulated data, illustrative). The 100% would vanish on live customers, because nobody has a closing date before they close.
+**Worked example (concept questions):** In the simulated churn data of {{Q10}} (1,000 customers, 455 churned), the column `account_closed_date` is filled only for churners. A depth-3 tree using it (as a yes/no "has a closing date" column) scored 100% on 200 test rows; without it, the real signals gave 60% (simulated data, illustrative). The 100% would vanish on live customers, because nobody has a closing date before they close.
 **Alternative / pitfalls:** Ask for each feature: "Would I know this on the day I make the prediction?" Also split by time when predicting the future.
-**Likely follow-ups:** 1) *How do you detect it?* Suspiciously good scores, one feature dominating importance, features with future dates. 2) *How do you prevent it?* Split first, fit preprocessing on training only, use a Pipeline (Q11).
+**Likely follow-ups:** 1) *How do you detect it?* Suspiciously good scores, one feature dominating importance, features with future dates. 2) *How do you prevent it?* Split first, fit preprocessing on training only, use a Pipeline ({{Q11}}).
 **Common mistakes:** Confusing leakage with overfitting (leakage gives high test scores too); only checking after deployment.
 
 ### Q7 ⭐⭐⭐ 🟡 Read this code and explain what each argument does. With 1,000 rows, how many rows end up in the training and test sets?
@@ -160,8 +160,8 @@ print(len(X_train), len(X_test))
 800 200
 ```
 **What it means:** 800 rows to learn from, 200 to test on. The same call with the same data always gives the same rows.
-**Alternative / pitfalls:** `train_size=0.8` is the equivalent. Add `stratify=y` when the answer is imbalanced (Q8).
-**Likely follow-ups:** 1) *What if I drop random_state?* A different split each run (Q16). 2) *Is the split shuffled?* Yes by default.
+**Alternative / pitfalls:** `train_size=0.8` is the equivalent. Add `stratify=y` when the answer is imbalanced ({{Q8}}).
+**Likely follow-ups:** 1) *What if I drop random_state?* A different split each run ({{Q16}}). 2) *Is the split shuffled?* Yes by default.
 **Common mistakes:** Swapping the order of the four outputs; thinking 42 means something; forgetting the split must happen before preprocessing that learns from data.
 
 ### Q8 ⭐⭐⭐ 🟡 What does stratify=y do in train_test_split, and when would you use it? Using the data below, how many leavers are in the test set?
@@ -206,7 +206,7 @@ print(len(X_test), y_test.sum(), y_train.sum())
 - **Validation set**: used to compare choices (which features, how deep a tree). You may look at it many times.
 - **Test set**: the final exam. Look once.
 - Every time you adjust the model based on a score, a little of that data's information leaks into your choices. If that data is the test set, you have no clean data left to judge the result.
-**Worked example (concept questions):** 1,000 rows split 60/20/20 gives 600 training, 200 validation and 200 test rows (computed with two `train_test_split` calls, the second splitting the first remainder 75/25). With small data, cross-validation (Q19) replaces the validation set.
+**Worked example (concept questions):** 1,000 rows split 60/20/20 gives 600 training, 200 validation and 200 test rows (computed with two `train_test_split` calls, the second splitting the first remainder 75/25). With small data, cross-validation ({{Q19}}) replaces the validation set.
 **Alternative / pitfalls:** Reusing the test set after looking at the score and then "improving" the model is a quiet form of leakage.
 **Likely follow-ups:** 1) *What if a team has tested many ideas on the test set?* Get fresh data or accept the score is optimistic. 2) *Typical sizes?* 60/20/20 or 70/15/15 are common.
 **Common mistakes:** Calling validation and test the same thing; tuning on test; using validation rows to train the final model without telling anyone.
@@ -310,7 +310,7 @@ dtype: float64
 ```
 **What it means:** The first block is the training-only means; the second is the all-rows means, which the buggy code would have used. The gap is small here but the habit matters.
 **Alternative / pitfalls:** `make_pipeline(StandardScaler(), model)` with cross-validation refits the scaler inside each fold. Tree models do not need scaling, but the fix is a good habit.
-**Likely follow-ups:** 1) *Does the same apply to filling missing values?* Yes (Q13). 2) *Does it matter for trees?* Scaling is not needed for them.
+**Likely follow-ups:** 1) *Does the same apply to filling missing values?* Yes ({{Q13}}). 2) *Does it matter for trees?* Scaling is not needed for them.
 **Common mistakes:** Calling `fit_transform` on the test set; fitting any preprocessing before the split.
 
 ### Q12 ⭐⭐⭐ 🟡 How do you handle a categorical column such as department or city before fitting a model? Compare one-hot encoding with label encoding.
@@ -352,7 +352,7 @@ print(employees)
 4         HR                0
 ```
 **What it means:** One-hot treats departments as equal groups; the codes (0, 1, 2) look like a ranking that does not exist.
-**Alternative / pitfalls:** Fit the encoder on training data and reuse it on test (new categories in test need handling, for example `OneHotEncoder(handle_unknown="ignore")`, which I checked on sklearn 1.9.1: an unseen category becomes all zeros).
+**Alternative / pitfalls:** Fit the encoder on training data and reuse it on test (new categories in test need handling, for example `OneHotEncoder(handle_unknown="ignore")`, which I checked on scikit-learn 1.10.0: an unseen category becomes all zeros).
 **Likely follow-ups:** 1) *Many categories?* Group rare ones, or use target encoding with care (leakage risk). 2) *Ordered categories?* Use an ordered code.
 **Common mistakes:** Label-encoding department for logistic regression; one-hot encoding an ID column; encoding before the split.
 
@@ -402,10 +402,10 @@ print(imputer.statistics_)
 - **Simplify**: smaller or more restricted model (shallower tree, larger minimum group size).
 - **Fewer, better features**: drop columns that are noise or near-duplicates.
 - **More data**: harder for a model to memorise a bigger sample.
-- **Cross-validation**: average over several splits so one lucky split does not fool you (Q19).
+- **Cross-validation**: average over several splits so one lucky split does not fool you ({{Q19}}).
 - **Regularisation** (a penalty for complexity; for example in logistic regression) and **early stopping** exist, but mention them only briefly at analyst level.
-**Worked example (concept questions):** On the simulated attrition data (Q1): unlimited tree, train 1.000, test 0.660; `min_samples_leaf=30`, train 0.739, test 0.708; `max_depth=3`, train 0.736, test 0.692. Restricting the tree narrowed the gap from 34.0 to 3.1 points (leaf rule) or 4.4 points (depth rule) and raised the test score by 4.8 or 3.2 points (illustrative, one split).
-**Alternative / pitfalls:** Over-restricting leads to underfitting (Q2). Tune using validation data or cross-validation, not the test set.
+**Worked example (concept questions):** On the simulated attrition data ({{Q1}}): unlimited tree, train 1.000, test 0.660; `min_samples_leaf=30`, train 0.739, test 0.708; `max_depth=3`, train 0.736, test 0.692. Restricting the tree narrowed the gap from 34.0 to 3.1 points (leaf rule) or 4.4 points (depth rule) and raised the test score by 4.8 or 3.2 points (illustrative, one split).
+**Alternative / pitfalls:** Over-restricting leads to underfitting ({{Q2}}). Tune using validation data or cross-validation, not the test set.
 **Likely follow-ups:** 1) *Does more data always help?* It helps overfitting but not bad features. 2) *Which first?* Check for leakage and simplify.
 **Common mistakes:** Adding features hoping to improve; tuning on the test set; stopping at "use regularisation" with no example.
 
@@ -418,7 +418,7 @@ print(imputer.statistics_)
 - **Variance**: answers jump around if the training sample changes, like a scale that reads differently each time.
 - Underfit model: high bias, low variance. Overfit model: low bias, high variance.
 - Making the model more flexible lowers bias but raises variance; the best test score sits between.
-**Worked example (concept questions):** Tree depth on the simulated attrition data (Q1; 750 train / 250 test):
+**Worked example (concept questions):** Tree depth on the simulated attrition data ({{Q1}}; 750 train / 250 test):
 
 | Depth | Train | Test |
 |---|---|---|
@@ -427,7 +427,7 @@ print(imputer.statistics_)
 | 6 | 0.805 | 0.668 |
 | no limit | 1.000 | 0.660 |
 
-Training score never falls as depth rises; the test score peaks near depth 3 and then drifts down (depth 4 to 10 scored between 0.648 and 0.684, not a perfectly smooth fall). Depth 1 leans towards high bias; no limit towards high variance.
+Training score never falls as depth rises; the test score peaks near depth 3 and then drifts down (depth 4 to 10 scored between 0.640 and 0.684, not a perfectly smooth fall). Depth 1 leans towards high bias; no limit towards high variance.
 **Alternative / pitfalls:** The numbers are one random split; the exact peak moves with the seed, so cross-validation is safer.
 **Likely follow-ups:** 1) *Can you reduce both?* More good data and better features can. 2) *Where is the best model?* At the lowest test error.
 **Common mistakes:** Mixing up which one is "simple"; thinking you can eliminate both; no concrete example.
@@ -474,7 +474,7 @@ for seed in [42, 42, 7]:
 - **Feature** (also input, predictor, X): a column known when you make the prediction.
 - **Target** (also label, outcome, y): the answer the model learns to predict, known for past rows only.
 - Choose the target carefully: "resigned within 6 months" needs a defined time window.
-- Features must be available before the outcome; "exit interview done" is not a feature (Q6).
+- Features must be available before the outcome; "exit interview done" is not a feature ({{Q6}}).
 **Sample data:**
 
 | tenure_months | salary_k | engagement | resigned_in_6m |
@@ -498,7 +498,7 @@ The first three columns are features; `resigned_in_6m` is the target.
 - With limited rows, the more columns, the easier it is to memorise coincidences.
 - More columns also cost time, are harder to explain to a manager, and raise the chance of including a leaking or sensitive column.
 - Judge by test or cross-validation score, not by how many columns you have.
-**Worked example (concept questions):** On the simulated attrition data (1,000 rows, 4 real features), a 4-level tree scored 0.740 train and 0.684 test. After adding 40 columns of pure random numbers, train rose to 0.768 while test fell to 0.657 (average of 20 different sets of random columns; single draws ranged from about 0.62 to 0.68 on test). The model was "learning" from noise. (Illustrative: the direction is the lesson, the exact size varies.)
+**Worked example (concept questions):** On the simulated attrition data (1,000 rows, 4 real features), a 4-level tree scored 0.740 train and 0.684 test. After adding 40 columns of pure random numbers, train rose to 0.769 while test fell to 0.658 (average of 20 sets of columns drawn with numpy `default_rng(s).random` for s = 0 to 19; single sets ranged from 0.61 to 0.68 on test). The model was "learning" from noise. (Illustrative: the direction is the lesson, the exact size varies.)
 **Alternative / pitfalls:** Remove features with no relationship to the target, near-duplicates (salary in two currencies), and anything unavailable at prediction time.
 **Likely follow-ups:** 1) *How do you choose features?* Business logic, correlation checks, test-score comparison. 2) *Is a larger dataset an answer?* More rows help; more columns do not.
 **Common mistakes:** Throwing in every column; judging by training score, which always rises with more features.
@@ -510,7 +510,7 @@ The first three columns are features; `resigned_in_6m` is the target.
 **Explain simply:**
 - One split can be lucky or unlucky; with 500 rows a different split may change the score noticeably.
 - 5-fold: five rounds, each with 100 rows held out and 400 used to train. Every row is held out exactly once.
-- Report the mean and the spread across folds (Q20).
+- Report the mean and the spread across folds ({{Q20}}).
 - The cost is training the model k times, which is fine for small data.
 **Sample data:** 500 rows (`X = pd.DataFrame({"a": range(500)})`).
 **Code (what you write in the interview):**
@@ -579,7 +579,7 @@ print(scores.mean().round(3), scores.std(ddof=1).round(3), scores.min(), scores.
 - Gap (train minus test): depth 2 is 0.02, depth 5 is 0.06, depth 10 is 0.25.
 - Depth 2 is slightly **underfit** (too simple; both scores are lowish). Depth 5 is the sweet spot.
 **What it means:** Report the test score (0.82) to a manager, never the train score.
-**Alternative / pitfalls:** One test set is noisy; confirm the depth with cross-validation (Q19) and try depths 3, 4, 6, 7 too. Do not keep re-picking on the same test set (Q38).
+**Alternative / pitfalls:** One test set is noisy; confirm the depth with cross-validation ({{Q19}}) and try depths 3, 4, 6, 7 too. Do not keep re-picking on the same test set ({{Q38}}).
 **Likely follow-ups:** 1) *Other ways to stop overfitting a tree?* Set `min_samples_leaf`, prune, or use a random forest. 2) *Would you pick depth 2 for simplicity?* Only if the business values an easy-to-explain tree more than 6 points of accuracy.
 **Common mistakes:** Choosing depth 10 because train accuracy is 0.99; ignoring the gap; tuning on the test set.
 
@@ -607,7 +607,7 @@ print(z_score)
 ```
 **What it means:** This salary is 2.4 standard deviations above the training average, high but not extreme.
 **Worked example (concept questions):** Employee A (salary 50,000, age 25), B (52,000, age 55), C (60,000, age 26). Unscaled distances: A to B is about 2,000.2 and A to C is 10,000.0, so salary alone decides and B looks "closest" despite a 30-year age gap. After standardising (salary mean 50,000 and sd 5,000; age mean 40 and sd 10; illustrative numbers) the distances are A to B 3.03 and A to C 2.00, so C is now closer, which respects age too.
-**Alternative / pitfalls:** Fit the scaler on training rows only (see Q31). Min-max scaling (squeeze to 0-1) is the other option but is sensitive to outliers.
+**Alternative / pitfalls:** Fit the scaler on training rows only (see {{Q31}}). Min-max scaling (squeeze to 0-1) is the other option but is sensitive to outliers.
 **Likely follow-ups:** 1) *Do we scale the target?* Usually not. 2) *Does scaling change a tree?* No.
 **Common mistakes:** Scaling before the split; scaling one-hot columns without reason; saying all models need scaling.
 
@@ -679,7 +679,7 @@ print(list(encoded.columns))
 ```
 **What it means:** Six columns; `Finance` was dropped (first alphabetically) and is the baseline.
 **Alternative / pitfalls:** Tree models do not need `drop_first`. In a pipeline use `OneHotEncoder(handle_unknown='ignore')` so a new department in new data does not crash it.
-**Likely follow-ups:** 1) *Label encoding instead?* Wrongly implies order (HR < IT) for nominal categories. 2) *Many categories?* Group rare ones or use target encoding (Q39).
+**Likely follow-ups:** 1) *Label encoding instead?* Wrongly implies order (HR < IT) for nominal categories. 2) *Many categories?* Group rare ones or use target encoding ({{Q39}}).
 **Common mistakes:** Forgetting that age and salary stay; counting 5 dummies; encoding the target by accident.
 
 ### Q25 ⭐⭐ 🟡 How do you spot and treat outliers in a feature before modelling? Using the IQR rule, what is the upper fence below, and would a salary of 95 be flagged?
@@ -691,7 +691,7 @@ Salary in thousands: Q1 = 30, Q3 = 50.
 - **Q1 and Q3** are the 25th and 75th percentiles; **IQR** is Q3 minus Q1, the spread of the middle half of the data.
 - Fences: lower = Q1 - 1.5 x IQR, upper = Q3 + 1.5 x IQR.
 - Spot: box plot, histogram, IQR rule, z-score above 3.
-- Treat: fix data errors; **cap** (winsorise) at the fences; log-transform (Q33); or keep them and use a robust model such as a tree. Delete only if proven wrong.
+- Treat: fix data errors; **cap** (winsorise) at the fences; log-transform ({{Q33}}); or keep them and use a robust model such as a tree. Delete only if proven wrong.
 **Code (what you write in the interview):**
 ```python
 q1, q3 = 30, 50
@@ -796,7 +796,7 @@ test:  2024-07 to 2024-12
 - **Fit** means learn numbers from data (the scaler learns mean and spread, the model learns coefficients). **Transform** applies those learned numbers.
 - Manual way: fit scaler, transform train, transform test, fit model, easy to slip and fit on everything.
 - Pipeline: one `fit`, one `predict`, one object to save and ship.
-- It also lets cross-validation refit the scaler inside each fold (Q31).
+- It also lets cross-validation refit the scaler inside each fold ({{Q31}}).
 **Code (what you write in the interview):**
 ```python
 from sklearn.datasets import make_classification
@@ -830,12 +830,12 @@ cv accuracy: [0.88  0.893 0.88  0.92  0.947]
 **Say this in the interview:** "I would check for data leakage first, then overfitting, then whether the new data differs from the training data, then data quality and definition changes. I would compare the new data's columns and ranges with the training data before blaming the algorithm."
 **Explain simply:**
 - **Data leakage:** the model saw information in training that is not available at prediction time (for example an exit-interview flag when predicting who will leave).
-- **Overfitting:** it memorised the training data; the test set was reused or too small (Q36, Q38).
+- **Overfitting:** it memorised the training data; the test set was reused or too small ({{Q36}}, {{Q38}}).
 - **Distribution shift:** new employees differ (new location, new roles, post-policy change, a different year).
 - **Data pipeline issues:** different column definitions, missing values, new categories, units, preprocessing not repeated identically.
 - **Unrepresentative sample or label difference:** training only on people who stayed 2+ years; "attrition" defined differently now.
 - **Wrong metric or threshold:** accuracy looked fine on imbalanced data.
-- **Time:** random split used on time-ordered data (Q27).
+- **Time:** random split used on time-ordered data ({{Q27}}).
 **Worked example (concept questions):** An attrition model trained on 2021-22 data (mostly office staff) is used in 2025 after a large factory hiring drive. The new people have different ages, tenures and exit patterns, so the model is working outside what it learned.
 **Alternative / pitfalls:** Monitor live performance and input ranges; retrain on recent data on a schedule.
 **Likely follow-ups:** 1) *First thing you check?* Compare new feature distributions with training. 2) *How to prevent it?* Time-based test, pipelines, monitoring.
@@ -889,7 +889,7 @@ for seed in [1, 2, 3]:
 - In cross-validation, each fold takes turns as the unseen validation set. Anything *learned from data* (a mean to fill blanks, a scale factor) must be learned without that fold.
 - Fitting on everything first leaks a little information from validation into training: this is **data leakage**.
 - The Pipeline handles the sequence: for each fold, fit imputer and scaler on the training part, transform both parts, fit the model, score the validation part.
-- Honest size of the effect: for a simple imputer or scaler it is usually tiny. It is large for steps that use the target, such as feature selection or target encoding (Q39).
+- Honest size of the effect: for a simple imputer or scaler it is usually tiny. It is large for steps that use the target, such as feature selection or target encoding ({{Q39}}).
 **Sample data:** synthetic 300 rows, 10 features, 10% of values blanked (seed 42).
 **Code (what you write in the interview):**
 ```python
@@ -920,7 +920,7 @@ print('pipeline:   ', right.mean().round(4))
 manual prep: 0.9133
 pipeline:    0.9133
 ```
-**What it means:** Here both scores are identical to four decimals, so mean-and-scale leakage did not matter on this data. That is typical, but the habit matters: on pure noise (100 rows, 500 random columns, random target) I checked, with a separate script not shown here, that choosing the 10 "best" columns (`SelectKBest`) before cross-validation gave 0.70 to 0.80 accuracy across five seeds, versus 0.39 to 0.57 when the selection sat inside a Pipeline (true value is 0.50). The first numbers are fake.
+**What it means:** Here both scores are identical to four decimals, so mean-and-scale leakage did not matter on this data. That is typical, but the habit matters: on pure noise (100 rows, 500 random columns, random target) I checked, with a separate script not shown here, that choosing the 10 "best" columns (`SelectKBest`) before cross-validation gave 0.70 to 0.80 accuracy across five seeds (numpy `default_rng(s)`, s = 0 to 4), versus 0.41 to 0.57 when the selection sat inside a Pipeline (true value is 0.50). The first numbers are fake.
 **Alternative / pitfalls:** Never claim "it always inflates a lot"; say it can, and the risk is highest with target-aware steps and small data.
 **Likely follow-ups:** 1) *Does it matter for the final test set too?* Yes, fit on train, only transform test. 2) *Does Pipeline handle `GridSearchCV`?* Yes, pass the pipeline as the estimator.
 **Common mistakes:** Calling `fit_transform` on the full X before `cross_val_score`; overstating the effect of scaler leakage.
@@ -1004,7 +1004,7 @@ skew after:  1.41
 - **Interaction feature:** combines two columns (multiply or divide) so the model sees an effect neither shows alone.
 - Raw salary 40,000 means little without grade: it is fine in one grade and low in another.
 - Compa-ratio 1.0 means paid exactly at grade midpoint; below 1 is under, above 1 is over.
-- It is an idea you test, not a guaranteed win: check with cross-validation (Q19).
+- It is an idea you test, not a guaranteed win: check with cross-validation ({{Q19}}).
 **Sample data and code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -1027,7 +1027,7 @@ print(employees)
 3   60000           55000         1.09
 ```
 **What it means:** Employee 0 earns less than employee 2 in rupees but is the more under-paid relative to grade (0.80 vs 0.94).
-**Alternative / pitfalls:** Guard against zero or missing denominators. Keep raw salary and the ratio together only if you check for overlap (Q30).
+**Alternative / pitfalls:** Guard against zero or missing denominators. Keep raw salary and the ratio together only if you check for overlap ({{Q30}}).
 **Likely follow-ups:** 1) *Other ratios in HR?* Absences per month, overtime hours / total hours, promotions per year of tenure. 2) *Do trees need this?* They can approximate it, but explicit ratios still help.
 **Common mistakes:** Making many random ratios without a business reason; dividing by zero.
 
@@ -1093,7 +1093,7 @@ print('group split, employees in both parts:', len(shared))
 random split, employees in both parts: 163
 group split, employees in both parts: 0
 ```
-**What it means:** With a random split, 163 of the 200 employees appear on both sides. With a group split none do. In a separate check with invented employee-specific data (random forest, seed 42), the random split scored about 0.96 accuracy and the group split about 0.42 (chance is about 0.50), because there was nothing real to learn. (That check: each employee had fixed random features plus a random leave flag, same split settings; separate script, not shown.)
+**What it means:** With a random split, 163 of the 200 employees appear on both sides. With a group split none do. In a separate check with invented employee-specific data (random forest, seed 42), the random split scored 1.00 accuracy and the group split 0.40 (chance is about 0.50), because there was nothing real to learn. (That check: each employee had four fixed random features plus a random leave flag, same split settings; separate script, not shown.)
 **Alternative / pitfalls:** Or collapse to one row per employee (snapshot at a date) and predict leaving in the next 6 months. Also watch for rows after the exit date.
 **Likely follow-ups:** 1) *Same issue with customers and orders?* Yes, group by customer. 2) *What about time?* Combine group and time splits where relevant.
 **Common mistakes:** Using plain `KFold`; forgetting to pass `groups=`.
@@ -1147,7 +1147,7 @@ final test score (used once): 0.787
 - **High cardinality** means a column with very many distinct values (thousands of pincodes). One-hot encoding would add thousands of columns.
 - Target encoding: pincode 560001 becomes, say, 0.18 if 18% of its training employees left.
 - Leak: a pincode with 2 rows, one leaver, gets 0.5 and that number partly *is* the answer for those rows.
-- Fixes: compute each row's value from other folds only; **smoothing** (pull small groups toward the overall average); sklearn's `TargetEncoder` does cross-fitting internally (the class exists in sklearn 1.9.1, and I checked that `fit_transform` gives different values from `fit` then `transform` on the same rows, which is what cross-fitting would produce).
+- Fixes: compute each row's value from other folds only; **smoothing** (pull small groups toward the overall average); sklearn's `TargetEncoder` does cross-fitting internally (the class exists in scikit-learn 1.10.0, and I checked that `fit_transform` gives different values from `fit` then `transform` on the same rows, which is what cross-fitting would produce).
 **Sample data:** invented: 800 employees, 400 pincodes, and a target made of random noise, so the true predictive power is zero (seed 42).
 **Code (what you write in the interview):**
 ```python
@@ -1185,7 +1185,76 @@ naive train acc 0.79 test acc 0.47
 oof train acc 0.53 test acc 0.52
 ```
 **What it means:** The target is pure noise, so honest accuracy is about 0.5. The careless encoding shows 0.79 on training (fake) and 0.47 on test; the out-of-fold version gives 0.53 and 0.52, which tells the truth: pincode has no signal here.
-**Alternative / pitfalls:** Group rare pincodes or use region-level groups; also review fairness risk, since pincode is a proxy (Q35).
+**Alternative / pitfalls:** Group rare pincodes or use region-level groups; also review fairness risk, since pincode is a proxy ({{Q35}}).
 **Likely follow-ups:** 1) *Why smoothing?* Rare categories give noisy averages. 2) *Does it apply to trees?* Yes; trees can overfit it even more.
 **Common mistakes:** Computing category means on the whole dataset before splitting; using the training encoding on training rows and the same on test without cross-fitting.
 
+### Q40 ⭐⭐ 🟡 An AI assistant wrote the code below to predict which employees will leave, and it reports 98% accuracy. Review it: what is wrong, and how would you fix it?
+The table `df` has columns `tenure_years`, `overtime_hours`, `exit_interview_done` and `left` (1 = left).
+```python
+X = df.drop(columns="left")
+X = StandardScaler().fit_transform(X)
+X_train, X_test, y_train, y_test = train_test_split(X, df["left"], test_size=0.2, random_state=1)
+model = LogisticRegression().fit(X_train, y_train)
+print("accuracy:", accuracy_score(y_test, model.predict(X_test)))
+```
+**Asked at:** commonly asked (no company-specific report found); this "review the AI's code" style is typical practice wording, not a reported question from a named company.
+**What the interviewer is checking:** Whether you read generated code critically, find the problem that matters most first, and can prove the fix.
+**Say this in the interview:** "The biggest problem is leakage: an exit interview happens only after someone resigns, so that column gives away the answer. Second, accuracy on its own is misleading when few people leave. Third, the scaler is fitted on all rows before the split. I would drop the column, split first with stratify, put the scaler in a Pipeline, and report recall and precision next to a baseline."
+**Explain simply:**
+- **Leakage** (using information you would not have when predicting): for current employees `exit_interview_done` is always empty, so the model cannot work in real use ({{Q6}}).
+- **Accuracy alone:** about 80% stay, so "everyone stays" is already about 80% accurate. Ask for recall (leavers caught) and precision (flags that are right) ({{Q26}}).
+- **Scaling before the split:** the test rows influence the mean and spread. Usually a small effect, but wrong ({{Q11}}).
+- **No `stratify`:** the test set may get a different share of leavers by luck ({{Q8}}).
+- State the order: the leak changes the result completely; the other three are smaller.
+**Sample data:** 1,000 invented employees, built by the first block below (seed 42).
+```python
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(42)
+n = 1000
+df = pd.DataFrame({
+    "tenure_years": rng.uniform(0, 10, n).round(1),
+    "overtime_hours": rng.normal(10, 5, n).round(1),
+})
+chance = 1 / (1 + np.exp(-(-1.5 - 0.15 * df["tenure_years"] + 0.08 * df["overtime_hours"])))
+df["left"] = (rng.random(n) < chance).astype(int)
+# filled in only after someone has resigned (with a few wrong entries)
+df["exit_interview_done"] = np.where(df["left"] == 1, rng.random(n) < 0.95, rng.random(n) < 0.02).astype(int)
+```
+**Code (what you write in the interview):**
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.dummy import DummyClassifier
+from sklearn.metrics import accuracy_score, recall_score, precision_score
+
+X = df[["tenure_years", "overtime_hours"]]        # drop the leaking column
+X_train, X_test, y_train, y_test = train_test_split(
+    X, df["left"], test_size=0.2, stratify=df["left"], random_state=42)
+
+# baseline: always predict the most common answer
+baseline = DummyClassifier(strategy="most_frequent").fit(X_train, y_train)
+print("baseline accuracy:", accuracy_score(y_test, baseline.predict(X_test)))
+
+# the scaler now learns from the training rows only
+pipe = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced"))
+pred = pipe.fit(X_train, y_train).predict(X_test)
+print("accuracy:", accuracy_score(y_test, pred))
+print("recall:", round(recall_score(y_test, pred), 2))
+print("precision:", round(precision_score(y_test, pred), 2))
+```
+**Output:**
+```text
+baseline accuracy: 0.79
+accuracy: 0.64
+recall: 0.64
+precision: 0.32
+```
+**What it means:** The 98% was fake. The honest model catches 64% of leavers and about 1 in 3 of its flags is right. Its accuracy is below the baseline because `class_weight="balanced"` accepts more false alarms in order to catch leavers; the baseline catches none. Tell the manager it is a weak early signal that needs better features.
+**Alternative / pitfalls:** AI tools can produce code that runs without errors and is still wrong. Check what each column means and when it is filled in; the code cannot tell you that.
+**Likely follow-ups:** 1) *"Your accuracy is lower than the AI's. Why is yours better?"* Theirs cannot be reproduced on current employees; mine can. 2) *"How would you have spotted it without knowing the column?"* A near-perfect score, then check which feature carries it. 3) *"Would you paste the real table into the AI tool to fix it?"* No; describe the columns or use made-up rows, and follow company policy.
+**Common mistakes:** Only fixing the scaling and missing the leak; praising 98%; rewriting the model type instead of checking the data.

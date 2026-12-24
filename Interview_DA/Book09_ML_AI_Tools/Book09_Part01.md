@@ -11,7 +11,7 @@
 - "Learns" means the computer adjusts itself until its guesses on past cases are close to what really happened.
 - Then it applies what it found to new cases it has not seen.
 - Keep the manager's attention on the business use, not the algorithm name.
-**Likely follow-ups:** 1) *Is it the same as AI?* ML is one way of building AI (see Q8). 2) *Does it always work?* No; it needs enough clean historical data and a pattern that actually exists.
+**Likely follow-ups:** 1) *Is it the same as AI?* ML is one way of building AI (see {{Q8}}). 2) *Does it always work?* No; it needs enough clean historical data and a pattern that actually exists.
 **Common mistakes:** Starting with "algorithms, neural networks, gradient descent"; promising certainty; forgetting to give a business example.
 
 ### Q2 ⭐⭐⭐ 🟢 What is the difference between supervised and unsupervised learning?
@@ -25,7 +25,7 @@
 - Think "teacher marks the homework" (supervised) versus "sort these photos into piles however they look alike" (unsupervised).
 **Worked example (concept question):** 5,000 past employees with a column `left` (Yes/No) means supervised. 5,000 employees with only survey scores and no outcome, grouped into "engaged", "neutral", "disengaged" piles by similarity, is unsupervised.
 **Alternative / pitfalls:** There is a third family, reinforcement learning, which is rarely needed by analysts. Do not call clustering "prediction": it describes, it does not predict a known outcome.
-**Likely follow-ups:** 1) *Which needs more effort to prepare?* Supervised, because someone must collect reliable labels. 2) *Can the two be combined?* Yes (Q74).
+**Likely follow-ups:** 1) *Which needs more effort to prepare?* Supervised, because someone must collect reliable labels. 2) *Can the two be combined?* Yes ({{Q74}}).
 **Common mistakes:** Saying "supervised means a human watches the model"; mixing up clustering with classification.
 
 ### Q3 ⭐⭐⭐ 🟢 What is the difference between machine learning and traditional rule-based programming?
@@ -38,7 +38,7 @@
 - ML can weigh many columns together, but it is harder to explain and needs good historical data.
 **Worked example (concept question):** Ten past employees (overtime hours per month, then what happened): 30 left, 25 left, 22 left, 28 left, 12 stayed, 8 stayed, 15 stayed, 5 stayed, 24 stayed, 10 left. The hand-written rule "overtime above 20 hours means will leave" is right for the first eight rows and wrong for the 24-hour employee (who stayed) and the 10-hour employee (who left): 8 of 10, or 80%. A model could look at overtime, tenure and more columns together and may do better, but you must test it on rows it has not seen (Book 9 later parts). If the 80% rule is good enough, use the rule.
 **Alternative / pitfalls:** Many production systems mix both: a model gives a score and business rules decide the action.
-**Likely follow-ups:** 1) *When prefer rules?* When the logic is known, legal or must be fully transparent (for example a leave policy). 2) *Is ML always more accurate?* No; compare against the simple rule as a baseline (Q30).
+**Likely follow-ups:** 1) *When prefer rules?* When the logic is known, legal or must be fully transparent (for example a leave policy). 2) *Is ML always more accurate?* No; compare against the simple rule as a baseline ({{Q30}}).
 **Common mistakes:** Calling every IF statement "AI"; assuming ML needs no human judgement.
 
 ### Q4 ⭐⭐⭐ 🟢 What are features and a label (target) in a machine learning dataset? Name them for an employee attrition dataset.
@@ -63,7 +63,7 @@
 - Classification models often give a probability first, then a cut-off turns it into a category.
 - Naming trap: "logistic regression" is used for classification.
 **Worked example (concept question):** HR classification: will a candidate accept the offer (yes/no). HR regression: predict the expected time to hire in days for an open role (for example 38 days).
-**Likely follow-ups:** 1) *What if the answer is a rating 1 to 5?* Treat as classification if categories, regression if you want a smooth number; say your choice. 2) *Which one is clustering?* Neither; clustering has no label (Q23).
+**Likely follow-ups:** 1) *What if the answer is a rating 1 to 5?* Treat as classification if categories, regression if you want a smooth number; say your choice. 2) *Which one is clustering?* Neither; clustering has no label ({{Q23}}).
 **Common mistakes:** Deciding by the algorithm name instead of the answer type; calling a yes/no problem regression because of "logistic regression".
 
 ### Q6 ⭐⭐⭐ 🟢 Give one real business example each of supervised and unsupervised learning.
@@ -74,7 +74,7 @@
 - Supervised example needs a known outcome column; here it is repaid or defaulted.
 - Unsupervised example needs only behaviour data; groups are discovered, then humans name them ("bargain hunters", "loyal weekly buyers").
 - An HR pair: predict who will resign (supervised); group employees by survey answers (unsupervised).
-**Likely follow-ups:** 1) *How do you check the groups are useful?* By whether the business can act on them and whether they are stable (Part 4 covers this). 2) *Fraud example?* With past fraud labels it is supervised; without labels, finding unusual claims is unsupervised (Q21, Q43).
+**Likely follow-ups:** 1) *How do you check the groups are useful?* By whether the business can act on them and whether they are stable (Part 4 covers this). 2) *Fraud example?* With past fraud labels it is supervised; without labels, finding unusual claims is unsupervised ({{Q21}}, {{Q43}}).
 **Common mistakes:** Giving an example with no data behind it; picking an example where the label does not exist.
 
 ### Q7 ⭐⭐⭐ 🟢 When would a data analyst reach for machine learning instead of a dashboard, pivot table or SQL query?
@@ -98,7 +98,7 @@
 - Data science overlaps all of them but also includes cleaning, SQL, visualisation and communication.
 - Generative AI tools (chatbots) are built with deep learning (general knowledge, not verified here).
 - A simple rule-based chatbot is AI in a loose sense but not ML.
-**Likely follow-ups:** 1) *Where do analysts sit?* Mostly in data analysis, using basic ML occasionally. 2) *Is Excel regression ML?* It is statistics; the line is blurry (Q14).
+**Likely follow-ups:** 1) *Where do analysts sit?* Mostly in data analysis, using basic ML occasionally. 2) *Is Excel regression ML?* It is statistics; the line is blurry ({{Q14}}).
 **Common mistakes:** Treating the four as separate and equal; saying "deep learning is always better".
 
 ### Q9 ⭐⭐⭐ 🟢 What does it mean to "train" a model, and what is the difference between an algorithm and a model?
@@ -110,8 +110,8 @@
 - Algorithm: logistic regression, decision tree. Model: that algorithm after fitting to your attrition data, with its specific learned numbers.
 - The same algorithm on different data gives a different model.
 - Model can be saved and reused without retraining.
-**Worked example (concept question):** Algorithm: "fit a straight line through salary versus experience". Model after training: salary = 25000 + 4000 x years (the line it found, see Q35).
-**Likely follow-ups:** 1) *What are the learned numbers called?* Parameters (Part 3 style question; they differ from hyperparameters you choose beforehand). 2) *How do you know training worked?* By testing on rows it has not seen (later parts).
+**Worked example (concept question):** Algorithm: "fit a straight line through salary versus experience". Model after training: salary = 25000 + 4000 x years (the line it found, see {{Q35}}).
+**Likely follow-ups:** 1) *What are the learned numbers called?* Parameters; they differ from hyperparameters you choose beforehand (see {{Q42}}). 2) *How do you know training worked?* By testing on rows it has not seen (later parts).
 **Common mistakes:** Using algorithm and model as synonyms; thinking training means the model memorises every row.
 
 ### Q10 ⭐⭐⭐ 🟢 Label each task as classification, regression or clustering: (a) predict next month's sales amount, (b) group customers by buying behaviour with no predefined groups, (c) predict whether an employee will resign within six months, (d) predict delivery time in minutes.
@@ -136,7 +136,7 @@
 - Also wrong when there is almost no history (a new product with 30 rows), when labels are unreliable, or when a decision must be fully explainable by law or policy.
 - Also wrong when nobody will act on the prediction.
 **Worked example (concept question):** Payroll: net pay = gross minus deductions by a fixed formula; a model that "predicts" salary would sometimes be a few rupees wrong, which is unacceptable. The rule is exact.
-**Likely follow-ups:** 1) *What would you do instead?* Rule, query or dashboard. 2) *When is the answer "maybe"?* When a simple rule exists but a model could beat it; test both (Q30).
+**Likely follow-ups:** 1) *What would you do instead?* Rule, query or dashboard. 2) *When is the answer "maybe"?* When a simple rule exists but a model could beat it; test both ({{Q30}}).
 **Common mistakes:** Saying yes to every ML request; forgetting that exact logic needs rules, not estimates.
 
 ### Q12 ⭐⭐⭐ 🟢 Look at the columns of this HR table. Which one is the label, which are usable features, and which would you drop before modelling?
@@ -146,7 +146,7 @@ Columns: emp_id, age, tenure_months, monthly_salary, department, overtime_hours,
 **Say this in the interview:** "The label is `left_company`. Usable features are age, tenure_months, monthly_salary, department and overtime_hours. I drop `emp_id`, because it is just an identifier with no pattern to learn. I would also think twice about age, as it can create fairness problems."
 **Explain simply:**
 - `emp_id`: unique per person, so it carries no repeatable pattern and can even let the model memorise individuals.
-- `department` is text; it must be turned into numbers first (Q41).
+- `department` is text; it must be turned into numbers first ({{Q41}}).
 - Check that features were known before the person left. For example, if `monthly_salary` is the final salary after a pre-exit adjustment, it may leak.
 - Age and similar personal traits are legally and ethically sensitive in HR; confirm with HR policy and legal whether they may be used (rules differ by country; from memory, unverified).
 **Alternative / pitfalls:** Dropping columns is a decision, not a rule: ask what each column means and when it is recorded.
@@ -247,7 +247,7 @@ print(new_pred)
 - 2) Get and understand the data; confirm labels exist and are reliable.
 - 3) Clean it: missing values, duplicates, text columns turned into numbers.
 - 4) Split into training rows and test rows, kept separate.
-- 5) Build a simple baseline first (Q30), then try better models.
+- 5) Build a simple baseline first ({{Q30}}), then try better models.
 - 6) Evaluate with a metric that matches the business cost (later parts).
 - 7) Explain the drivers and limits, check fairness and privacy.
 - 8) Deliver it as a dashboard or score file, and monitor it as the world changes.
@@ -265,7 +265,7 @@ print(new_pred)
 - Check 4: can a rule, query or dashboard solve it more simply?
 - Check 5: can we use the data legally and fairly?
 **Worked example (concept question):** "Reduce attrition" is vague. Reframed: "Flag employees likely to resign within six months so HR can hold stay conversations." That has a label, a window and an action, so it is a workable ML problem if enough history exists.
-**Likely follow-ups:** 1) *What if you have no labels?* Describe with clustering or fix data collection first (Q44). 2) *What if the data is tiny?* Use descriptive analysis.
+**Likely follow-ups:** 1) *What if you have no labels?* Describe with clustering or fix data collection first ({{Q44}}). 2) *What if the data is tiny?* Use descriptive analysis.
 **Common mistakes:** Accepting "use AI" as a problem statement.
 
 ### Q18 ⭐⭐⭐ 🟡 Your manager says "can we use AI to predict attrition?" Which clarifying questions do you ask before touching any data?
@@ -293,7 +293,7 @@ print(new_pred)
 - Missing labels, not at random: for example, outcomes are only recorded for employees who completed an exit process, so the model learns about a biased subset.
 - Recent employees have not had time to leave, so marking them "stayed" may be wrong (the label is not final yet).
 **Worked example (concept question):** 2,000 rows; 600 have a blank `left` column because the HR system did not record contract workers. Training on the 1,400 rows teaches the model about permanent staff only; applying it to contract workers is unreliable.
-**Likely follow-ups:** 1) *What can you do?* Fix labels at source, drop or relabel carefully, or use semi-supervised methods (Q39). 2) *Is a few wrong labels fatal?* Small random noise is usually tolerable; systematic errors are not.
+**Likely follow-ups:** 1) *What can you do?* Fix labels at source, drop or relabel carefully, or use semi-supervised methods ({{Q39}}). 2) *Is a few wrong labels fatal?* Small random noise is usually tolerable; systematic errors are not.
 **Common mistakes:** Filling missing labels with "No"; ignoring how labels were created.
 
 ### Q20 ⭐⭐⭐ 🟡 A stakeholder asks "why did the model flag this employee?" How do you answer without technical jargon?
@@ -334,7 +334,7 @@ print(new_pred)
 - Random forest: supervised, many trees voting; usually more accurate, harder to explain.
 - K-means: unsupervised, groups rows around k centres.
 - Other unsupervised examples: hierarchical clustering, PCA (compresses many columns into a few).
-**Likely follow-ups:** 1) *Which would you start with?* Logistic regression or a small tree as a baseline (Q30). 2) *Which is easiest to explain?* A decision tree or logistic regression.
+**Likely follow-ups:** 1) *Which would you start with?* Logistic regression or a small tree as a baseline ({{Q30}}). 2) *Which is easiest to explain?* A decision tree or logistic regression.
 **Common mistakes:** Calling logistic regression a regression-for-numbers method; putting k-means under supervised.
 
 ### Q23 ⭐⭐ 🟢 What is clustering, in plain words, and what is one business use of it?
@@ -502,8 +502,8 @@ baseline accuracy: 0.7
 model accuracy: 0.74
 ```
 **What it means:** Doing nothing clever gets 70%; the model gets 74%, a gain of 4 points. That is a modest but real improvement on this simulated file; on your own data decide whether 4 points changes any decision. Report both numbers to a manager, not just the model's.
-**Alternative / pitfalls:** With rare outcomes, accuracy hides a lot (see Q47); also compare on a metric that matches the business goal.
-**Likely follow-ups:** 1) *What if the model barely beats the baseline?* Use the simpler option or improve the data. 2) *Is a rule a valid baseline?* Yes (see Q48).
+**Alternative / pitfalls:** With rare outcomes, accuracy hides a lot (see {{Q47}}); also compare on a metric that matches the business goal.
+**Likely follow-ups:** 1) *What if the model barely beats the baseline?* Use the simpler option or improve the data. 2) *Is a rule a valid baseline?* Yes (see {{Q48}}).
 **Common mistakes:** Quoting accuracy with no baseline; building the complex model first.
 
 ### Q31 ⭐⭐ 🟢 Name three ways machine learning is used in HR analytics.
@@ -515,7 +515,7 @@ model accuracy: 0.74
 - **Resume screening / matching:** rank applications against a role; high risk of copying past bias, so humans decide.
 - **Workforce forecasting:** predict headcount or hiring volume from past patterns and business plans.
 - Also: clustering employees by behaviour, text analysis of survey comments, predicting time to hire.
-**Alternative / pitfalls:** Mention fairness and privacy (Q54, Q55); a prediction is a prompt for a conversation, not a verdict.
+**Alternative / pitfalls:** Mention fairness and privacy ({{Q54}}, {{Q55}}); a prediction is a prompt for a conversation, not a verdict.
 **Likely follow-ups:** 1) *Which would you start with?* Attrition risk by team, on aggregate, because the data usually exists. 2) *What data?* HRIS records, exit dates, survey scores.
 **Common mistakes:** Listing buzzwords with no example; ignoring bias and privacy.
 
@@ -538,7 +538,7 @@ model accuracy: 0.74
 **Say this in the interview:** "Credit scoring, to estimate whether a borrower will repay; fraud detection on transactions; and customer churn or cross-sell models. Because lending decisions affect people, banks need models they can explain."
 **Explain simply:**
 - **Credit scoring:** predict default risk from past repayment records (supervised).
-- **Fraud detection:** flag unusual transactions; rare events, so often combined with unsupervised anomaly detection (Q43).
+- **Fraud detection:** flag unusual transactions; rare events, so often combined with unsupervised anomaly detection ({{Q43}}).
 - **Churn and cross-sell:** predict who may close an account or accept a product.
 - Also: collections prioritisation, forecasting, document processing.
 **Alternative / pitfalls:** Mention explainability and regulation in general terms; specific rules vary by country (check with compliance, from memory, unverified).
@@ -556,13 +556,13 @@ Columns: emp_id, joining_date, grade (A/B/C), monthly_salary, manager_comment, c
 |---|---|---|
 | emp_id | identifier | No: a unique label with no meaning; it only lets the model memorise people |
 | joining_date | date | Not raw; convert to tenure in months (today minus joining date) |
-| grade (A/B/C) | categorical (ordered) | Yes, after converting to numbers (Q41) |
+| grade (A/B/C) | categorical (ordered) | Yes, after converting to numbers ({{Q41}}) |
 | monthly_salary | numeric | Yes |
 | manager_comment | text | Not as it is; needs text processing, and may carry bias or leak outcomes |
 | city | categorical | Yes, with care if it has many values |
 | performance_rating (1-5) | ordered categorical (stored as number) | Yes; treat as a number if gaps are even, else as categories |
 
-**Alternative / pitfalls:** Check each feature would be known at prediction time (leakage, see Q46), and that sensitive fields are justified (Q55, Q57).
+**Alternative / pitfalls:** Check each feature would be known at prediction time (leakage, see {{Q46}}), and that sensitive fields are justified ({{Q55}}, {{Q57}}).
 **Likely follow-ups:** 1) *How to use a date?* Extract tenure, month or day of week. 2) *Is a rating numeric?* It looks numeric but 4 is not exactly "twice" 2.
 **Common mistakes:** Feeding emp_id into the model; using raw dates or text directly.
 
@@ -591,7 +591,9 @@ print(predicted_salary)
 **Common mistakes:** Saying 4,000 is the salary instead of the increase per year; trusting predictions far outside the data.
 
 ### Q36 ⭐⭐ 🟢 After loading a CSV for modelling, what does df.shape tell you and how do you read rows and columns in ML language?
+```python
 print(df.shape)  # (5000, 12)
+```
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you connect pandas structure to ML vocabulary.
 **Say this in the interview:** "(5000, 12) means 5,000 rows and 12 columns. In ML language, rows are observations or samples, here 5,000 employees, and columns are variables: usually one target and the rest features, so about 11 features if one column is the label."
@@ -619,12 +621,14 @@ print('samples:', rows, 'columns:', columns)
 samples: 4 columns: 3
 ```
 **What it means:** 4 employees (samples), 3 columns. In the question, 5,000 samples and 12 columns.
-**Alternative / pitfalls:** Always also check data types and missing values (Q37).
+**Alternative / pitfalls:** Always also check data types and missing values ({{Q37}}).
 **Likely follow-ups:** 1) *Is more data always better?* More good data helps; more rows of bad data does not. 2) *How do you count features?* Columns minus the label and IDs.
 **Common mistakes:** Writing `df.shape()` with brackets; mixing up rows and columns; counting the label as a feature.
 
 ### Q37 ⭐⭐ 🟢 Why do analysts check df.isna().sum() before building a model?
+```python
 print(df.isna().sum())
+```
 **Asked at:** commonly asked (no company-specific report found); missing data appears in fresher ML question lists (prep sites, unverified).
 **What the interviewer is checking:** That you check data quality first and know missing values need a decision.
 **Say this in the interview:** "Many models cannot handle blanks and some libraries throw an error. It also tells me how complete each column is, and whether blanks are random or a pattern. Then I decide: drop the column, drop the rows, or fill the values."
@@ -666,7 +670,7 @@ dtype: int64
 - **Months 7-12:** test it, explain drivers in plain words, pilot with one function, and measure whether the action reduced exits.
 - My HR advantage: I know what the columns really mean and which actions HR can take.
 **Alternative / pitfalls:** Avoid promising a magic model. State that small data and bias limit what is possible.
-**Likely follow-ups:** 1) *What if you have little data?* Start with descriptive analysis and simple rules (Q60). 2) *Which first project?* Attrition by tenure band, with a cost-benefit view (Q50).
+**Likely follow-ups:** 1) *What if you have little data?* Start with descriptive analysis and simple rules ({{Q60}}). 2) *Which first project?* Attrition by tenure band, with a cost-benefit view ({{Q50}}).
 **Common mistakes:** Proposing deep learning on 300 rows; ignoring privacy and fairness; no link to an action.
 
 ### Q39 ⭐⭐ 🟡 What is semi-supervised learning, and when does it make sense for a company with few labelled rows?
@@ -678,7 +682,7 @@ dtype: int64
 - Common approach: train on labelled rows, predict labels for the rest, keep the confident predictions, retrain. This is called self-training.
 - Worth it when labelled rows are few, unlabelled rows are many, and both come from the same kind of data.
 - Risk: early mistakes get repeated and reinforced.
-**Worked example:** 200 resumes with outcomes and 800 without (Q51). A semi-supervised method could use the 800 to learn what resumes look like, but you must check its labels against a fresh set of human-labelled rows.
+**Worked example:** 200 resumes with outcomes and 800 without ({{Q51}}). A semi-supervised method could use the 800 to learn what resumes look like, but you must check its labels against a fresh set of human-labelled rows.
 **Alternative / pitfalls:** Often a simpler path is better: label more rows, or use the 200 you have with a simple model.
 **Likely follow-ups:** 1) *Does it replace labelling?* No, you still need some trusted labels to check results. 2) *Is it common for analysts?* Rarely; know the idea.
 **Common mistakes:** Treating the model's own guesses as ground truth; skipping validation on human-labelled rows.
@@ -693,7 +697,7 @@ dtype: int64
 - **Association rules (market basket):** find items bought together (laptop and laptop bag), used for bundling and shelf placement.
 - Also: topic discovery in text (themes in exit-interview comments).
 **Alternative / pitfalls:** There is no "right answer" to check against, so results need business judgement.
-**Likely follow-ups:** 1) *How do you know a result is good?* Does it make business sense and lead to action? 2) *Is clustering unsupervised?* Yes (Q23).
+**Likely follow-ups:** 1) *How do you know a result is good?* Does it make business sense and lead to action? 2) *Is clustering unsupervised?* Yes ({{Q23}}).
 **Common mistakes:** Saying unsupervised learning "has no use without labels"; trusting the output with no sense-check.
 
 ### Q41 ⭐⭐ 🟡 Why do we convert categorical columns such as department into numbers before modelling?
@@ -734,7 +738,7 @@ print(encoded)
 **What the interviewer is checking:** That you know what the model learns versus what you set.
 **Say this in the interview:** "Parameters are learned by the model from the data, like the slope and intercept in a regression. Hyperparameters are settings I choose before training, like the number of clusters or the depth of a tree."
 **Explain simply:**
-- **Parameter:** found during `fit()`. In salary = 25000 + 4000 x years (Q35), 25000 and 4000 are parameters.
+- **Parameter:** found during `fit()`. In salary = 25000 + 4000 x years ({{Q35}}), 25000 and 4000 are parameters.
 - **Hyperparameter:** chosen by you, not learned: `n_clusters=3`, `max_depth=3`, number of neighbours.
 - Hyperparameters are tried and compared (tuning) on data kept aside from the final test.
 - Analogy: parameters are what a student learns; hyperparameters are how many hours per day you set for study.
@@ -748,7 +752,7 @@ print(encoded)
 **Say this in the interview:** "Anomaly detection finds records that are very different from normal ones, like an unusual expense claim. If I have past cases labelled fraud or not, I can train a supervised classifier. If I have no labels, I use unsupervised methods that learn what normal looks like and flag what does not fit."
 **Explain simply:**
 - **Anomaly** (outlier) means a rare, unusual record; it is not automatically wrong or fraud.
-- **Supervised:** enough labelled examples of both normal and bad cases. Frauds are rare, so the data is badly unbalanced (Q47).
+- **Supervised:** enough labelled examples of both normal and bad cases. Frauds are rare, so the data is badly unbalanced ({{Q47}}).
 - **Unsupervised:** no labels; flag records far from the typical pattern (for example by amount, time, frequency).
 - Flagged items go to a human to check; the output is a "look at this" list, not a verdict.
 **Worked example:** 10,000 expense claims, no fraud labels: flag the claims with the highest amounts relative to the employee's grade. Reviewers check the top 50 and the confirmed cases become labels for a supervised model later.
@@ -780,7 +784,7 @@ print(km.labels_[:5])
 **What the interviewer is checking:** That you can read a fit call and know unsupervised learning has no label column.
 **Say this in the interview:** "It creates a k-means model asking for 3 groups, fits it to X, then prints the group number given to the first five rows. There is no y because there is no correct answer to learn from; the model finds the groups itself."
 **Explain simply:**
-- `n_clusters=3`: I ask for 3 groups (a hyperparameter, Q42).
+- `n_clusters=3`: I ask for 3 groups (a hyperparameter, {{Q42}}).
 - `n_init=10`: try 10 random starting positions and keep the best.
 - `random_state=0`: fixes the randomness so the result repeats.
 - `fit(X)` takes only inputs; `labels_` holds one group number per row. The numbers 0, 1, 2 are arbitrary names; they do not mean good or bad.
@@ -850,7 +854,7 @@ accuracy: 0.85
 recall: 0.0
 ```
 **What it means:** 85% looks good but the model finds none of the people who left. Tell a manager: "accuracy 85%, but it catches 0 of 30 leavers."
-**Alternative / pitfalls:** Rebalancing, class weights, and the right metric are the usual fixes (Q59).
+**Alternative / pitfalls:** Rebalancing, class weights, and the right metric are the usual fixes ({{Q59}}).
 **Likely follow-ups:** 1) *What would you look at instead?* Recall and precision for leavers. 2) *What is the baseline here?* Always predict "stays".
 **Common mistakes:** Quoting accuracy alone; calling 85% a good model.
 
@@ -904,7 +908,7 @@ rule correct: 8 of 10
 **Common mistakes:** Judging on 10 rows as if it were proof; not comparing with the do-nothing baseline.
 
 ### Q49 ⭐⭐ 🟡 Predict with a one-nearest-neighbour idea: copy the label of the closest known employee. Who is closest to a new employee, and what is the prediction?
-```python
+```text
 Known (tenure_months, overtime_hours/week): A (6, 12) Left; B (30, 2) Stayed; C (10, 10) Left; D (48, 0) Stayed
 New employee: (9, 11)
 ```
@@ -986,10 +990,10 @@ net benefit (lakh): 6.0
 **Say this in the interview:** "Yes, but only on the 200 labelled resumes; the 800 have no answer to learn from. 200 is small, so I would keep the model simple, test on held-out rows, and be modest about reliability. The 800 can be used for exploration, clustering, or labelled by hand, or by a semi-supervised method."
 **Explain simply:**
 - Supervised learning needs a label for each training row: 200 usable rows.
-- Hired vs rejected is itself a human decision, so it may carry past bias (Q54). Also, rejected resumes may never have been interviewed.
+- Hired vs rejected is itself a human decision, so it may carry past bias ({{Q54}}). Also, rejected resumes may never have been interviewed.
 - Use of the 800: look at them descriptively, cluster them, score them only as a "second opinion", or label some manually (HR review) to grow training data.
 - Check how many are in each class (for example how many hired); too few of one makes a model weak.
-**Alternative / pitfalls:** A model that ranks candidates affects people; keep a human in the loop and check fairness. Semi-supervised learning (Q39) is possible but needs care.
+**Alternative / pitfalls:** A model that ranks candidates affects people; keep a human in the loop and check fairness. Semi-supervised learning ({{Q39}}) is possible but needs care.
 **Likely follow-ups:** 1) *Can you predict outcomes for the 800?* Yes, but treat them as unverified guesses. 2) *How would you get more labels?* Review and label a sample of the 800.
 **Common mistakes:** Training on all 1,000 as if the blanks were "rejected"; auto-rejecting using model scores.
 
@@ -1013,7 +1017,7 @@ net benefit (lakh): 6.0
 **Say this in the interview:** "In Excel I would use Forecast Sheet for a trend with seasonality and Analyze Data for quick pattern suggestions. In Power BI, the Key Influencers visual and the forecast and anomaly options on a line chart. They are fast starting points, but I still check the data and never treat the output as proof."
 **Explain simply:**
 - *Excel* (from memory, unverified; names and availability vary by version and licence): Forecast Sheet and the FORECAST.ETS functions (predict a time series, with an upper and lower range); Analyze Data (suggests charts and summaries); Flash Fill (learns a text pattern from your examples); data types (look-up of company or geography facts).
-- *Power BI* (from memory, unverified): Key Influencers (which factors go with a higher or lower outcome, such as attrition); Decomposition Tree (drill into what drives a number); forecast and anomaly detection on line charts; clustering to find groups; Smart Narratives (auto-written summaries); Q&A (ask questions in plain English).
+- *Power BI* (from memory, unverified): Key Influencers (which factors go with a higher or lower outcome, such as attrition); Decomposition Tree (drill into what drives a number); forecast and anomaly detection on line charts; clustering to find groups; Smart Narratives (auto-written summaries); Q&A (ask questions in plain English). Q&A is being retired: Microsoft's Q&A documentation, as seen in search results, says February 2027 (first announced as December 2026), and points users to Copilot, so do not build anything new on it.
 - "ML-style" means a statistical model runs behind a button. You do not choose or tune it, so you cannot see every assumption.
 - Confirm exact names, versions and licence needs in the official Microsoft documentation or with IT.
 **Alternative / pitfalls:** Key Influencers shows association, not cause: "overtime goes with attrition" does not prove overtime makes people leave. A forecast on 12 months of data is rough. Sensitive HR data inside cloud features needs IT approval first.
@@ -1296,7 +1300,7 @@ Share of leavers caught (recall), mean: 0.0 range: 0.0 to 0.0
 - *Outside check:* even though the groups were made without labels, see whether they differ on a business outcome such as attrition.
 - *Actionable and sized:* a group of 5 people, or a group that needs the same action as another, adds little.
 - Statistics like the silhouette score can help, but they do not replace the business test (Part 4 covers clustering steps).
-**Worked example:** In a simulated file of 600 employees (see Q74), three groups came out with attrition of 38%, 2% and 14%, average overtime of 35, 5 and 14 hours, sizes 200, 198 and 202. The 38% group (high overtime, low tenure) is clearly different, easy to name and actionable. If all three had shown about the same attrition and similar profiles, I would say the grouping is not useful.
+**Worked example:** In a simulated file of 600 employees (see {{Q74}}), three groups came out with attrition of 38%, 2% and 14%, average overtime of 35, 5 and 14 hours, sizes 200, 198 and 202. The 38% group (high overtime, low tenure) is clearly different, easy to name and actionable. If all three had shown about the same attrition and similar profiles, I would say the grouping is not useful.
 **Alternative / pitfalls:** Different numbers of groups can all look "fine"; pick the one that supports distinct actions. Groups depend on which columns you fed in and how they were scaled.
 **Likely follow-ups:** 1) *What if the groups are unstable?* Fewer groups, other features, or conclude there is no real structure. 2) *Is a high silhouette enough?* No, it measures separation, not value.
 **Common mistakes:** Saying "the algorithm found them, so they are valid"; no profile or name; not checking stability.
@@ -1556,7 +1560,7 @@ Gradient boosting AUC:   0.755
 - *Feature table or store:* a shared, documented table of features with one definition each, reused by many models and by scoring.
 - *Why consistency:* the model learned what the number meant at training; change the meaning and it misreads.
 - Always compute features as of a stated date, using only what was known then.
-**Worked example (hypothetical, checked by a short date calculation):** Employee 2 joined 2022-07-01. If training measured tenure as of 2025-06-30 she had about 36.0 months (days divided by 30.4375); scoring a year later gives about 48.0, which is correct only if the model was trained that way. A worse mismatch: a leaver who joined on 2023-03-15 and left 2025-03-14 has tenure about 24.0 months counted to the exit date, while current staff are counted to today. The model sees leavers as "short tenure" for a reason that exists only after the event.
+**Worked example (hypothetical, checked by a short date calculation):** Employee 2 joined 2022-07-01. If training measured tenure as of 2025-06-30 the employee had about 36.0 months (days divided by 30.4375); scoring a year later gives about 48.0, which is correct only if the model was trained that way. A worse mismatch: a leaver who joined on 2023-03-15 and left 2025-03-14 has tenure about 24.0 months counted to the exit date, while current staff are counted to today. The model sees leavers as "short tenure" for a reason that exists only after the event.
 **Alternative / pitfalls:** A small team can use one shared SQL view or a documented table instead of a full feature-store product.
 **Likely follow-ups:** 1) *What is this problem called?* Training-serving skew. 2) *Where do you document?* A data dictionary with definition and as-of date.
 **Common mistakes:** Rebuilding features differently in two scripts; no as-of date; using post-event information.
@@ -1567,7 +1571,7 @@ Gradient boosting AUC:   0.755
 **Say this in the interview:** "Hype says AI will predict anything with great accuracy. In practice ML on small, messy data can give a modest, useful ranking, if the data is clean and the question is clear. It cannot fix bad data, replace judgment, or find causes."
 **Explain simply:**
 - *Hype:* "99% accurate", "works out of the box", "replaces analysts".
-- *Reality on small, messy data:* missing values and inconsistent definitions limit everything; rare outcomes give shaky results (see Q59, Q60); the model learns the past, including its biases.
+- *Reality on small, messy data:* missing values and inconsistent definitions limit everything; rare outcomes give shaky results (see {{Q59}}, {{Q60}}); the model learns the past, including its biases.
 - *What it can reliably do:* rank cases, spot patterns for a human to review, automate repetitive checks, draft text for review.
 - *What it cannot:* guarantee accuracy, explain causes, work without clean data and ownership.
 - Ask for evidence: test on held-out data, versus a baseline.
@@ -1635,7 +1639,7 @@ group
 CV accuracy: 0.822
 Accuracy of 'nobody leaves': 0.822
 ```
-**What it means:** Group 1 (low engagement, heavy overtime, short tenure) loses 38% of people versus 2% in group 0: that profile is the business insight. Accuracy (82.2%) only matches the 82.2% baseline, so do not sell the model on accuracy; use the groups to focus conversations, and judge any risk model by recall and lift (Q59).
+**What it means:** Group 1 (low engagement, heavy overtime, short tenure) loses 38% of people versus 2% in group 0: that profile is the business insight. Accuracy (82.2%) only matches the 82.2% baseline, so do not sell the model on accuracy; use the groups to focus conversations, and judge any risk model by recall and lift ({{Q59}}).
 **Alternative / pitfalls:** Cluster only on training data if you will use the groups in a model, otherwise information leaks. Groups change when columns or scaling change.
 **Likely follow-ups:** 1) *Why not just use the clusters as the answer?* Without a label we cannot say whether they matter for attrition. 2) *Another combination?* Segment customers, then forecast per segment.
 **Common mistakes:** Treating cluster numbers as meaningful; skipping profiling; clustering on the whole data before splitting.

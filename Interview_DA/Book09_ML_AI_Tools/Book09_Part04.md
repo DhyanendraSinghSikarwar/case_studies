@@ -28,7 +28,7 @@
 - A segment is only useful if the business can act differently on it.
 **Worked example (concept questions):** An online shop has 10,000 customers. A 10% discount to everyone costs the same for a loyal buyer who would have bought anyway and a lapsed buyer who needs a nudge. Giving the discount only to customers inactive for 90+ days spends the budget where it can change behaviour.
 **Alternative / pitfalls:** Segments that cannot be reached (no contact data) or that no team acts on are decoration.
-**Likely follow-ups:** 1) *Types of segmentation?* Demographic, behavioural, value-based (RFM), needs-based. 2) *How do you know it worked?* Compare a targeted group against a similar untargeted group (see Q52 in this part).
+**Likely follow-ups:** 1) *Types of segmentation?* Demographic, behavioural, value-based (RFM), needs-based. 2) *How do you know it worked?* Compare a targeted group against a similar untargeted group (see {{Q52}} in this part).
 **Common mistakes:** Describing only the maths; creating too many segments to act on; ignoring privacy.
 
 ### Q3 ⭐⭐⭐ 🟢 Explain k-means clustering to a non-technical marketing manager in plain words.
@@ -42,8 +42,8 @@
 - It stops when no customer changes group. The result is k groups where members are close to their own group average.
 - It does not name the groups; you read each group's averages and name it.
 **Worked example (concept questions):** Customers described by "days since last purchase" and "orders per year". Flag A ends up at (10 days, 20 orders): frequent and recent. Flag B ends up at (120 days, 1 order): lapsed. Marketing now sees two different audiences.
-**Alternative / pitfalls:** It works best when groups are roughly round and similar in size, and when columns are on the same scale (see Q7).
-**Likely follow-ups:** 1) *How do you pick the number of groups?* Elbow, silhouette and business need (Q6). 2) *Is the result unique?* Not always; the starting flags matter (see Q39 in this part).
+**Alternative / pitfalls:** It works best when groups are roughly round and similar in size, and when columns are on the same scale (see {{Q7}}).
+**Likely follow-ups:** 1) *How do you pick the number of groups?* Elbow, silhouette and business need ({{Q6}}). 2) *Is the result unique?* Not always; the starting flags matter (see {{Q39}} in this part).
 **Common mistakes:** Using formulas with a marketing audience; saying k-means "finds the true segments"; forgetting that someone has to name the groups.
 
 ### Q4 ⭐⭐⭐ 🟢 What are the steps of the k-means algorithm?
@@ -56,9 +56,9 @@
 - Step 3: **update**: move each centroid to the mean of the points now in its group.
 - Step 4: repeat steps 2 and 3 until nothing changes (converged) or the iteration limit is hit.
 - Every round the total squared distance to the centroids can only stay the same or fall, so it always settles, but possibly on a "good enough" answer rather than the best one.
-**Worked example (concept questions):** Q8 below runs one full round by hand with 4 points: P2 joins c1, P3 joins c2, and the centroids move to (1.5, 1) and (4.5, 3.5).
+**Worked example (concept questions):** {{Q8}} runs one full round by hand with 4 points: P2 joins c1, P3 joins c2, and the centroids move to (1.5, 1) and (4.5, 3.5).
 **Alternative / pitfalls:** Different starts can give different final groups, so run several starts (`n_init`).
-**Likely follow-ups:** 1) *What does it minimise?* Within-cluster sum of squared distances (Q17). 2) *What if it does not converge?* It almost always does; raise `max_iter` if sklearn warns.
+**Likely follow-ups:** 1) *What does it minimise?* Within-cluster sum of squared distances ({{Q17}}). 2) *What if it does not converge?* It almost always does; raise `max_iter` if sklearn warns.
 **Common mistakes:** Forgetting the update step; saying k-means uses medians (it uses means); skipping scaling.
 
 ### Q5 ⭐⭐⭐ 🟢 What does RFM stand for, and what does each letter measure?
@@ -85,7 +85,7 @@
 - **Silhouette score:** for each point, how much closer it is to its own cluster than to the next one, from -1 to 1. Higher average is better.
 - **Stability:** rerun with different seeds or on a sample; good clusters repeat.
 - **Business need:** a team may only be able to run 4 campaigns, so 12 segments are no use.
-**Worked example (concept questions):** Synthetic data with 3 real groups (`make_blobs(n_samples=300, centers=3, random_state=42)`, then `KMeans(n_clusters=k, n_init=10, random_state=42)` for each k, scores by `silhouette_score`; rerun on scikit-learn 1.9.1), k from 2 to 6:
+**Worked example (concept questions):** Synthetic data with 3 real groups (`make_blobs(n_samples=300, centers=3, random_state=42)`, then `KMeans(n_clusters=k, n_init=10, random_state=42)` for each k, scores by `silhouette_score`; rerun on scikit-learn 1.10.0), k from 2 to 6:
 
 | k | Inertia | Silhouette |
 |---|---|---|
@@ -96,7 +96,7 @@
 | 6 | 375.0 | 0.517 |
 
 Inertia collapses at k = 3 and falls slowly afterwards; silhouette peaks at k = 3. Both agree.
-**Alternative / pitfalls:** Real customer data rarely gives a clean bend; then lean on stability and interpretability (Q55, Q56).
+**Alternative / pitfalls:** Real customer data rarely gives a clean bend; then lean on stability and interpretability ({{Q55}}, {{Q56}}).
 **Likely follow-ups:** 1) *Why not pick the k with the lowest inertia?* Inertia always falls as k grows (k = number of points gives 0). 2) *Other methods?* Gap statistic, dendrogram (from memory, rarely needed).
 **Common mistakes:** Relying on the elbow alone; picking k from inertia only; ignoring cluster size and usefulness.
 
@@ -108,7 +108,7 @@ Inertia collapses at k = 3 and falls slowly afterwards; silhouette peaks at k = 
 - **Scaling** means converting columns to comparable units. **Standardising** subtracts the column mean and divides by the column standard deviation (spread).
 - Without it, the column with the largest numbers decides almost everything.
 - After it, each column has mean 0 and standard deviation 1, so each counts about equally.
-- Scale first, cluster second, and keep the scaler to treat new data the same way (Q47).
+- Scale first, cluster second, and keep the scaler to treat new data the same way ({{Q47}}).
 **Sample data:** five customers (`recency` in days, `monetary` in INR).
 **Code (what you write in the interview):**
 ```python
@@ -142,7 +142,7 @@ column means: [0. 0.]
 column spreads: [1. 1.]
 ```
 **What it means:** Both columns now sit on the same scale. Before scaling, the raw distance between C1 and C2 was about 49,000.01, where recency (a gap of 35 days) added almost nothing; after scaling, both columns matter.
-**Alternative / pitfalls:** MinMaxScaler squeezes into 0 to 1 (Q58). Do not fit the scaler on data that includes future or test rows if you are evaluating a model; for segmentation, fit on the customers you are segmenting and reuse that scaler for new ones.
+**Alternative / pitfalls:** MinMaxScaler squeezes into 0 to 1 ({{Q58}}). Do not fit the scaler on data that includes future or test rows if you are evaluating a model; for segmentation, fit on the customers you are segmenting and reuse that scaler for new ones.
 **Likely follow-ups:** 1) *Are tree models affected?* No, trees do not use distance. 2) *Must dummy (0/1) columns be scaled?* Think about it; they are already small.
 **Common mistakes:** Forgetting to scale; scaling the customer_id; clustering raw INR next to counts.
 
@@ -259,8 +259,8 @@ print(rfm)
 2          C3        1          1       500
 ```
 **What it means:** Reference date is 2026-03-31. C3 bought yesterday (recency 1) but only once; C2 has the highest spend and frequency but is 26 days quiet.
-**Alternative / pitfalls:** First compute `last_order = orders.groupby("customer_id")["order_date"].max()` and subtract in a separate line if the lambda feels heavy. Refunds (negative amounts) should be handled first (Q33).
-**Likely follow-ups:** 1) *How do you score them?* `pd.qcut` into 5 buckets (Q12). 2) *What if order_date is text?* Convert with `pd.to_datetime` first.
+**Alternative / pitfalls:** First compute `last_order = orders.groupby("customer_id")["order_date"].max()` and subtract in a separate line if the lambda feels heavy. Refunds (negative amounts) should be handled first ({{Q33}}).
+**Likely follow-ups:** 1) *How do you score them?* `pd.qcut` into 5 buckets ({{Q12}}). 2) *What if order_date is text?* Convert with `pd.to_datetime` first.
 **Common mistakes:** Using `datetime.now()` so results change daily; forgetting `reset_index`; counting amount rows with `sum` instead of `count`.
 
 ### Q11 ⭐⭐⭐ 🟡 Write sklearn code that scales three RFM columns, fits k-means with 4 clusters, and attaches the cluster label to each customer.
@@ -313,14 +313,15 @@ print(rfm.groupby("cluster")[["recency", "frequency", "monetary"]].mean().round(
 10         C11       25         12     28000        3
 11         C12      150          1      1000        2
          recency  frequency  monetary
+cluster                              
 0           41.0        5.0   12000.0
 1            6.3       20.0   49000.0
 2          108.8        1.5    2125.0
 3           22.5       11.0   26500.0
 ```
-**What it means:** Cluster 1 is recent, frequent, high-spend (best customers); cluster 2 is long inactive with low spend; clusters 0 and 3 sit in between. The cluster numbers themselves mean nothing; they can change on another run or data (Q60). Output depends on the seed (42) and the data.
-**Alternative / pitfalls:** `kmeans.fit(...)` then `kmeans.labels_` is the same thing. Note C12 (150 days) was pulled into cluster 2, a hint that outliers shape clusters (Q37).
-**Likely follow-ups:** 1) *Why n_init?* Different starts can give different results; keep the best (Q39). 2) *How do you profile clusters?* Group by cluster and take means in original units, as above.
+**What it means:** Cluster 1 is recent, frequent, high-spend (best customers); cluster 2 is long inactive with low spend; clusters 0 and 3 sit in between. The cluster numbers themselves mean nothing; they can change on another run or data ({{Q60}}). Output depends on the seed (42) and the data.
+**Alternative / pitfalls:** `kmeans.fit(...)` then `kmeans.labels_` is the same thing. Note C12 (150 days) was pulled into cluster 2, a hint that outliers shape clusters ({{Q37}}).
+**Likely follow-ups:** 1) *Why n_init?* Different starts can give different results; keep the best ({{Q39}}). 2) *How do you profile clusters?* Group by cluster and take means in original units, as above.
 **Common mistakes:** Including `customer_id`; clustering unscaled data; reading cluster numbers as rankings.
 
 ### Q12 ⭐⭐⭐ 🟡 Given these 10 recency values (days since last purchase), assign R scores from 1 to 5 using quintiles, where 5 is the best score.
@@ -369,7 +370,7 @@ print(pd.DataFrame({"recency_days": recency_days, "R_score": r_score}))
 **Explain simply:**
 - RFM: you decide the features (R, F, M) and the rules ("R >= 4 and F >= 4 is a Champion"). Same rules every month, easy to compare over time.
 - K-means: features can be anything numeric; the groups come from distances. Labels are unstable run to run and need scaling.
-- RFM is a **feature set**; k-means is an **algorithm**. You can run k-means on RFM columns (Q11), so they are not opposites.
+- RFM is a **feature set**; k-means is an **algorithm**. You can run k-means on RFM columns ({{Q11}}), so they are not opposites.
 - Use RFM for CRM campaigns that managers must understand; use k-means to discover patterns or include extra behaviour (categories bought, discount use).
 **Worked example (concept questions):** RFM rule: "R >= 4 and F >= 4 = Champion" is stated on one line. A k-means group "recent, frequent, high spend" is described only after you look at its averages, and its boundary can shift when new data arrives.
 **Alternative / pitfalls:** Combining both: k-means on scaled RFM, then name clusters with RFM-style labels.
@@ -402,7 +403,7 @@ print(pd.DataFrame({"recency_days": recency_days, "R_score": r_score}))
 - Track each action's result; size the budget by segment value.
 **Worked example (concept questions):** 10,000 customers: 5% At Risk (500 people). A 100 INR coupon to all 500 costs 50,000 INR at most; if 60 return and spend 1,500 INR each, revenue is 90,000 INR. Illustrative numbers only; test before scaling.
 **Alternative / pitfalls:** HR twin: employees who were highly engaged but now show falling scores and rising absence are "at risk"; the action is a manager conversation, not a coupon.
-**Likely follow-ups:** 1) *Why not discount Champions?* Margin loss with no extra purchases. 2) *How to check it worked?* Compare with a holdout group (Q52).
+**Likely follow-ups:** 1) *Why not discount Champions?* Margin loss with no extra purchases. 2) *How to check it worked?* Compare with a holdout group ({{Q52}}).
 **Common mistakes:** One generic offer for all; naming segments without actions; spending the most on the least valuable group.
 
 ### Q16 ⭐⭐⭐ 🟡 How do you decide whether a set of customer segments is actually useful to the business?
@@ -414,8 +415,8 @@ print(pd.DataFrame({"recency_days": recency_days, "R_score": r_score}))
 - **Sizeable:** enough customers and revenue to justify a campaign.
 - **Actionable:** you can reach them and treat them differently.
 - **Explainable:** a manager can describe each in one sentence.
-- **Stable:** similar groups come back on a re-run or next month (Q46).
-- **Proven:** a pilot campaign or holdout test shows different behaviour (Q52).
+- **Stable:** similar groups come back on a re-run or next month ({{Q46}}).
+- **Proven:** a pilot campaign or holdout test shows different behaviour ({{Q52}}).
 **Alternative / pitfalls:** A statistically neat clustering can still be useless if the segments cannot be acted on.
 **Likely follow-ups:** 1) *What metric would you quote?* Silhouette as a technical check, plus revenue share and response rate by segment. 2) *What if business wants fewer segments?* Merge similar ones and re-check.
 **Common mistakes:** Judging only by silhouette; creating segments no one can act on; never testing with real behaviour.
@@ -458,7 +459,7 @@ print(pd.DataFrame({"recency_days": recency_days, "R_score": r_score}))
 - **555:** protect and reward.
 - **155:** at risk of leaving; high past value, so run a win-back.
 - **511:** probably a new customer; nurture toward a second and third order.
-**Alternative / pitfalls:** Different combinations can have the same total (for example 155 and 551), so do not add the digits blindly; keep the digits or use named rules (Q27).
+**Alternative / pitfalls:** Different combinations can have the same total (for example 155 and 551), so do not add the digits blindly; keep the digits or use named rules ({{Q27}}).
 **Likely follow-ups:** 1) *What about 111?* Lost or lapsed, low value. 2) *Is 555 a rank?* It is a code, not a rank.
 **Common mistakes:** Reading the digits in the wrong order; treating 155 as a bad customer; adding R, F and M as if equal in meaning.
 
@@ -511,8 +512,8 @@ k = 1 to 6, inertia: 1000, 520, 300, 260, 240, 228.
 | 5 | 240 | 20 |
 | 6 | 228 | 12 |
 
-**What it means:** Report k = 3 as a good statistical choice; k = 4 is a defensible alternative if the business wants one more group, because the loss is small. Confirm with silhouette and business meaning (Q6).
-**Alternative / pitfalls:** If the bend were not clear, use silhouette and interpretability (Q55). Inertia alone never picks the "best" k, since it keeps falling.
+**What it means:** Report k = 3 as a good statistical choice; k = 4 is a defensible alternative if the business wants one more group, because the loss is small. Confirm with silhouette and business meaning ({{Q6}}).
+**Alternative / pitfalls:** If the bend were not clear, use silhouette and interpretability ({{Q55}}). Inertia alone never picks the "best" k, since it keeps falling.
 **Likely follow-ups:** 1) *Would you choose k = 4?* Only if the business can use four segments and the extra group is meaningful. 2) *What if drops were 100, 90, 85, 80?* No elbow; use other methods.
 **Common mistakes:** Picking the largest k because inertia is lowest; picking k = 2 because the first drop is biggest; ignoring business sense.
 
@@ -541,7 +542,7 @@ k = 2, 3, 4, 5, 6 gives silhouette scores 0.41, 0.48, 0.55, 0.43, 0.36.
 - Calculation: (5 - 2) / max(2, 5) = 3 / 5 = 0.6.
 - For -0.25, a is larger than b. For example a = 4 and b = 3 gives (3 - 4) / 4 = -0.25.
 **What it means:** 0.6 is a well-placed point. -0.25 is a warning; if many points are negative, k may be too high, the clusters overlap, or the features do not separate the groups.
-**Likely follow-ups:** 1) *How do you get one score for the whole model?* Average the silhouette of all points (`silhouette_score`). 2) *What if a cluster has one point?* Its silhouette is set to 0 by convention (from memory, unverified).
+**Likely follow-ups:** 1) *How do you get one score for the whole model?* Average the silhouette of all points (`silhouette_score`). 2) *What if a cluster has one point?* Its silhouette is set to 0 by convention (scikit-learn's code does this; checked in 1.10.0).
 **Common mistakes:** Dividing by the sum instead of the larger of a and b; reading a negative value as "bad customer" rather than "awkward cluster fit".
 
 ### Q25 ⭐⭐ 🟡 Compute the inertia (within-cluster sum of squared distances) for the two clusters below.
@@ -775,7 +776,7 @@ X_scaled = StandardScaler().fit_transform(X)
 ```
 
 Your first five labels and inertia would differ with real data; the shape and the final True would not.
-**Output (on that generated data, scikit-learn 1.9.1):**
+**Output (on that generated data, scikit-learn 1.10.0):**
 ```text
 [2 0 2 0 1] (3, 4) 100.26264748907157
 True
@@ -836,7 +837,7 @@ print(df)
 7         1008      290          2      2500        0
 ```
 **What it means:** Recent, high-spend customers form cluster 1; lapsed, low-spend customers form cluster 0. The buggy code happens to give the same split here, because this sample is very clear-cut, but it would not on real data.
-**Likely follow-ups:** 1) *Why not scale?* See Q26. 2) *Add frequency?* Yes, for full RFM.
+**Likely follow-ups:** 1) *Why not scale?* See {{Q26}}. 2) *Add frequency?* Yes, for full RFM.
 **Common mistakes:** Leaving IDs, dates or categories as numeric inputs; trusting results that change on each run.
 
 ### Q32 ⭐⭐ 🟡 Why do analysts often apply a log transform to the monetary value before k-means, and what happens if they do not?
@@ -848,7 +849,7 @@ print(df)
 - The **log transform** replaces each value with its logarithm; it turns "10x bigger" into "a fixed step bigger". `np.log1p` is log(1 + x) and handles zero safely.
 - After the log, segment boundaries are in relative (percentage) terms, which often matches how marketers think.
 **Worked example:** 300 invented customers with skewed spend (mean 1,692, median 1,006, max 20,209, which is 8 standard deviations above the mean). Three clusters on raw spend:
-**Sample data:** `customers` DataFrame with one column `monetary`, generated as `rng.lognormal(7, 1, 300).round()` with `rng = np.random.default_rng(42)` (reproduced on numpy 2.5.3: mean 1,692, median 1,006, max 20,209).
+**Sample data:** `customers` DataFrame with one column `monetary`, generated as `rng.lognormal(7, 1, 300).round()` with `rng = np.random.default_rng(42)` (reproduced on numpy 2.5.5: mean 1,692, median 1,006, max 20,209).
 **Code (what you write in the interview):**
 ```python
 import numpy as np
@@ -929,7 +930,7 @@ C           2026-07-05          1         0
 **Say this in the interview:** "I use a snapshot date: the day after the last order in the data, or the agreed analysis date if the data is complete up to it. I use the same date for every customer, and I record it so the analysis can be repeated."
 **Explain simply:**
 - **Recency** = reference date minus last purchase date. Everyone must use the same reference date, or the comparison is unfair.
-- If the data stops on 30 Oct and you use today's date (19 Nov), every customer looks 20 days more "lapsed" than they are, and the scores shift.
+- If the data stops on 30 Oct and you run the code later using that day's date (say 19 Nov), every customer looks 19 days more "lapsed" than with a 31 Oct snapshot, and fixed day cut-offs would move people between groups.
 - Using each customer's own latest date, or `max()` per customer, would make recency zero for everyone.
 - Fixing the date also makes monthly reruns comparable: say "snapshot as of 31 Oct".
 **Worked example (computed by script):** Last orders: A 30 Oct, B 1 Oct, C 15 Jun (all 2026).
@@ -951,7 +952,7 @@ recency_days = (snapshot_date - last_order).dt.days
 print(snapshot_date.date())
 print(recency_days)
 
-# Careless choice: today's date (2026-11-19) when the data stops on 2026-10-30
+# Careless choice: the run date (2026-11-19) when the data stops on 2026-10-30
 careless_recency = (pd.Timestamp("2026-11-19") - last_order).dt.days
 print(careless_recency)
 ```
@@ -1044,7 +1045,7 @@ cluster
 ```
 **What it means:** Cluster 1 is a tiny group of extreme buyers, not a segment. Set them aside and the other 298 customers get three clear groups, a better use of k.
 **Alternative / pitfalls:** Wasting a cluster on 2 people means you effectively have k - 1 useful clusters.
-**Likely follow-ups:** 1) *Delete them?* Only if they are errors; real VIPs are valuable. 2) *Could a different algorithm help?* DBSCAN flags outliers explicitly (from memory, unverified details).
+**Likely follow-ups:** 1) *Delete them?* Only if they are errors; real VIPs are valuable. 2) *Could a different algorithm help?* DBSCAN labels far-away points as noise (-1) instead of forcing them into a cluster ({{Q57}}).
 **Common mistakes:** Presenting a 2-person cluster as a "segment"; deleting outliers without checking that they are errors.
 
 ### Q37 ⭐⭐ 🟡 How do outliers affect k-means, and how do you handle them?
@@ -1088,9 +1089,9 @@ Median with outlier: 1100.0
 - **Choose k yourself:** no automatic answer; elbow and silhouette only guide you.
 - **Round clusters:** it draws straight boundaries around centres, so long, curved or nested shapes are cut badly.
 - **Similar size and density:** it tends to split big clusters and merge small ones.
-- **Scale and outliers:** both distort distances (see Q26, Q37).
-- **Local best:** a random start can produce a worse answer (see Q39).
-- **Numeric only:** categories need encoding or a different method (see Q41).
+- **Scale and outliers:** both distort distances (see {{Q26}}, {{Q37}}).
+- **Local best:** a random start can produce a worse answer (see {{Q39}}).
+- **Numeric only:** categories need encoding or a different method (see {{Q41}}).
 - **Hard assignment:** every customer belongs fully to one cluster; no "70% A, 30% B".
 - **Always gives an answer:** clusters can be a mathematical accident; judge them with business sense and stability, not just a metric.
 **Alternative / pitfalls:** Alternatives: hierarchical, DBSCAN, Gaussian mixtures, k-medoids, k-modes. Each fixes one limitation and brings its own.
@@ -1104,7 +1105,7 @@ Median with outlier: 1100.0
 **Explain simply:**
 - **Initialisation** = choosing the first centres. Bad starts (two centres inside one group) can lead to a bad final answer, called a **local optimum**.
 - **k-means++** (the sklearn default, `init="k-means++"`, verified in the signature) picks starting centres that are far apart from each other.
-- **`n_init`**: how many times to restart; the run with the lowest inertia wins. In sklearn 1.9.1 the default is `"auto"` (verified in the signature and source): 1 start with the default k-means++, 10 starts with `init="random"`. That is why the code above sets `n_init=10` explicitly.
+- **`n_init`**: how many times to restart; the run with the lowest inertia wins. In scikit-learn 1.10.0 the default is `"auto"` (verified in the signature and source): 1 start with the default k-means++, 10 starts with `init="random"`. That is why analyst code often sets `n_init=10` explicitly.
 - **`random_state`**: a seed number; same seed, same answer.
 **Worked example (computed by script, invented data with 6 groups, 60 points each):**
 **Sample data:** `X_scaled`, 360 rows by 2 columns, in six blobs, built in the code below.
@@ -1369,7 +1370,7 @@ Share of variation kept: [0.46 0.28]
 - **Correlated** means two columns rise and fall together. On the made-up 300-customer table built below, frequency and monetary correlate at 0.91. With k-means, that makes "how much they buy" count about twice.
 - Fixes: keep R plus one of F or M; average F and M into one "value" column; or use PCA (a method that merges overlapping columns into new ones). Log-transform skewed spend first.
 **Worked example (concept questions):** Customers A, B, C have scores R/F/M of 5/4/4, 2/5/5 and 4/1/1. Equal weights give 4.33, 4.00, 2.00 (A ranks first). With weights 0.5/0.3/0.2, A scores 4.5, B 3.5 and C 2.5; B drops because it is weak on recency. On the 300-customer data, k-means with 3 clusters on R and F only gave nearly the same segments as with all three (agreement score 0.94, an adjusted Rand index where 1.0 means identical), which shows how little M adds once F is in.
-**Sample data (made-up 300 customers, reused in Q46, Q51, Q54, Q58, Q60, Q62 and Q65; numbers depend on this generator and seed 42, run on numpy 2.5.3 and scikit-learn 1.9.1):**
+**Sample data (made-up 300 customers, reused in {{Q46}}, {{Q51}}, {{Q54}}, {{Q58}}, {{Q60}}, {{Q62}} and {{Q65}}; numbers depend on this generator and seed 42, run on numpy 2.5.5 and scikit-learn 1.10.0):**
 ```python
 import numpy as np
 import pandas as pd
@@ -1401,10 +1402,10 @@ customers = pd.concat([one_group(89, 159, 40, 2, 20), one_group(134, 68, 25, 4, 
 - **Adjusted Rand index (ARI):** a number comparing two groupings of the same people. 1.0 means identical groups (the labels may be renamed); near 0 means no better than chance.
 - **Bootstrap:** refit on a random resample of customers (with replacement), assign everyone to the nearest resulting centre, and compare with the original grouping.
 - Also check that segment sizes, profiles and silhouette stay similar, and that the segments still appear next month.
-**Worked example (concept questions):** On the made-up 300-customer data from Q45 (3 real groups), 10 single-start runs with different seeds all matched the best run with ARI 1.0. In 20 bootstrap refits, 3 segments averaged ARI 0.95 (worst 0.91); asking for 5 segments dropped to an average of 0.90 (worst 0.53). So 3 segments are stable here and 5 are shakier, with at least one refit that disagreed badly.
+**Worked example (concept questions):** On the made-up 300-customer data from {{Q45}} (3 real groups), 10 single-start runs with different seeds all matched the best run with ARI 1.0. In 20 bootstrap refits, 3 segments averaged ARI 0.95 (worst 0.91); asking for 5 segments dropped to an average of 0.90 (worst 0.53). So 3 segments are stable here and 5 are shakier, with at least one refit that disagreed badly.
 **Alternative / pitfalls:** High stability does not prove the segments are useful; it only shows they are not random. Perfectly stable clusters can still be meaningless if the features were poor.
 **Likely follow-ups:** 1) *What if stability is low?* Reduce k, remove noisy features, or try another method. 2) *Why not just fix `random_state`?* That hides the instability; it does not remove it.
-**Common mistakes:** Running once with a fixed seed and calling it final; comparing raw label numbers between runs (they swap names, see Q60).
+**Common mistakes:** Running once with a fixed seed and calling it final; comparing raw label numbers between runs (they swap names, see {{Q60}}).
 
 ### Q47 ⭐⭐ 🟡 You have fitted a k-means model and a new batch of customers arrives. How do you assign them to segments?
 Assume `scaler` and `km` were fitted earlier on the training data.
@@ -1414,7 +1415,7 @@ Assume `scaler` and `km` were fitted earlier on the training data.
 **Explain simply:**
 - `scaler.transform` applies the training means and spreads to new rows; `fit` would learn new ones.
 - `km.predict` measures the distance to each saved centre and picks the closest.
-- Refit on a schedule (for example quarterly), not on every batch, and keep naming consistent (Q60).
+- Refit on a schedule (for example quarterly), not on every batch, and keep naming consistent ({{Q60}}).
 **Sample data:** 8 training customers (made-up, 2 segments) and 3 new ones.
 
 | recency_days | frequency | monetary |
@@ -1566,7 +1567,7 @@ customer_id  recency_days  frequency  monetary  r_score  f_score  m_score
 - **Cluster 1, "Settled and engaged" (39%):** long tenure, highest engagement. Action: recognise, use as mentors, watch for stagnation.
 - **Cluster 2, "At-risk and disengaged" (14%, 90 people):** absence 14 days, engagement 2.3, mid tenure. Action: manager conversations, workload and wellbeing review.
 - Names describe behaviour, not character; avoid labels like "problem group".
-**Alternative / pitfalls:** Averages hide spread; check medians or ranges inside cluster 2. Confirm that clusters are stable (Q46). Cluster 2's absence may have legitimate causes (illness, leave), so frame the action as support. Keep the 90-person group in aggregate; do not list names without a clear purpose and approval.
+**Alternative / pitfalls:** Averages hide spread; check medians or ranges inside cluster 2. Confirm that clusters are stable ({{Q46}}). Cluster 2's absence may have legitimate causes (illness, leave), so frame the action as support. Keep the 90-person group in aggregate; do not list names without a clear purpose and approval.
 **Likely follow-ups:** 1) *How would you test whether cluster 2 really leaves more?* Compare later attrition across clusters. 2) *What if two clusters look alike?* Merge them (reduce k).
 **Common mistakes:** Naming from cluster numbers alone; judging only on the biggest difference; forgetting the head counts.
 
@@ -1580,7 +1581,7 @@ customer_id  recency_days  frequency  monetary  r_score  f_score  m_score
 - Use a bar chart of revenue share vs customer share; avoid scatter plots of principal components.
 - Make it concrete: show a sample customer from each group.
 - Add confidence: "the groups stayed the same when we re-ran the analysis".
-**Worked example (concept questions):** From the made-up 300-customer data (generator in Q45, k = 3): "Champions" are 25% of customers (74) but 64% of revenue; "Regulars" are 48% (143) and 29% of revenue; "Lapsed" are 28% (83) but 7% of revenue. The headline: protect the quarter of customers that bring almost two thirds of revenue.
+**Worked example (concept questions):** From the made-up 300-customer data (generator in {{Q45}}, k = 3): "Champions" are 25% of customers (74) but 64% of revenue; "Regulars" are 48% (143) and 29% of revenue; "Lapsed" are 28% (83) but 7% of revenue. The headline: protect the quarter of customers that bring almost two thirds of revenue.
 **Alternative / pitfalls:** Do not hide limitations: segments are a simplification and some customers sit between groups. Avoid more than 5 segments; the team cannot act on 9.
 **Likely follow-ups:** 1) *Which chart?* Bar of size vs revenue share, plus a table. 2) *What if marketing disagrees with a name?* Rename; names are for communication, not statistics.
 **Common mistakes:** Showing silhouette scores or centroids; using "cluster 3" as a name; no recommended action.
@@ -1595,8 +1596,8 @@ customer_id  recency_days  frequency  monetary  r_score  f_score  m_score
 - Pick the metric first (conversion, revenue per customer, repeat rate, margin), and the time window.
 - Check statistical significance (a z-test for two proportions) and the cost of the campaign.
 **Worked example (concept questions):** 1,500 customers got the segment offer and 1,500 were held out. Conversion was 6.0% (90) against 4.2% (63): lift of 1.8 percentage points, about 43% relative; the two-proportion z-test gave p about 0.025, so unlikely to be chance. If a generic campaign converts about 4.0% (an exercise input), the targeted one beat it by 2 points; multiply by customers and margin per order to get money.
-**Alternative / pitfalls:** Without random assignment, targeted customers may simply be better customers. Watch for novelty effects, segments changing between runs (Q60), and small samples.
-**Likely follow-ups:** 1) *What if you cannot hold out?* Use matched or earlier-period comparison and say it is weaker. 2) *Is p below 0.05 enough?* Also report size of effect and cost.
+**Alternative / pitfalls:** Without random assignment, targeted customers may simply be better customers. Watch for novelty effects, segments changing between runs ({{Q60}}), and small samples.
+**Likely follow-ups:** 1) *What if you cannot hold out?* Use matched or earlier-period comparison and say it is weaker. 2) *Is p below 0.05 enough?* Also report size of effect and cost. 3) *"p = 0.025. Would you roll it out to everyone?"* Not on that alone: the 95% interval for the lift is about 0.2 to 3.4 points, so check that even the low end pays for the offer, and roll out to the tested segment first, because other segments were not tested.
 **Common mistakes:** Comparing treated segment to the average of everyone; reporting only revenue, not margin; no control.
 
 ### Q53 ⭐⭐ 🟡 What privacy and fairness concerns arise when you segment customers or employees, and how do you handle them?
@@ -1622,8 +1623,8 @@ customer_id  recency_days  frequency  monetary  r_score  f_score  m_score
 - Look at fields **not** used to build the clusters; if the segment also differs there, it is likely real.
 - Check size and revenue share; if it holds 3 people, it may be noise.
 - Name it by behaviour and test it with the stakeholder ("does this match what you see?").
-**Worked example (concept questions):** In the made-up 300-customer data (generator in Q45, k = 3), segment 2 has 83 customers (28%) with median recency 165 days (overall 68), 2 orders (overall 4) and median spend 36 (overall 96), and only 7% of revenue. That reads as "Lapsed": long silent, few orders, low spend. Segment 1 (74 customers; 13 days, 15 orders, spend 441; 64% of revenue) would be "Champions". Segment 0 (143 customers; 68 days, 4 orders, spend 91; 29% of revenue) looks like an average group: "Regulars".
-**Alternative / pitfalls:** Numbers like 0, 1, 2 are arbitrary and can change next run (Q60). A segment that looks "average" may mean k is too large or features are poor.
+**Worked example (concept questions):** In the made-up 300-customer data (generator in {{Q45}}, k = 3), segment 2 has 83 customers (28%) with median recency 165 days (overall 68), 2 orders (overall 4) and median spend 36 (overall 96), and only 7% of revenue. That reads as "Lapsed": long silent, few orders, low spend. Segment 1 (74 customers; 13 days, 15 orders, spend 441; 64% of revenue) would be "Champions". Segment 0 (143 customers; 68 days, 4 orders, spend 91; 29% of revenue) looks like an average group: "Regulars".
+**Alternative / pitfalls:** Numbers like 0, 1, 2 are arbitrary and can change next run ({{Q60}}). A segment that looks "average" may mean k is too large or features are poor.
 **Likely follow-ups:** 1) *What if no story emerges?* Try fewer clusters or different features. 2) *Where do you store the name?* In a mapping table tied to centre profiles.
 **Common mistakes:** Giving only the centroid in scaled units; inventing a story without checking; leaving "Segment 2" in the deck.
 
@@ -1634,7 +1635,7 @@ customer_id  recency_days  frequency  monetary  r_score  f_score  m_score
 **Explain simply:**
 - **Elbow method:** plot **inertia** (total squared distance from points to their cluster centre; lower is tighter) for k = 1, 2, 3...; pick the bend where extra clusters stop helping much.
 - **Silhouette** (-1 to 1): how well each point fits its own cluster compared with the nearest other; higher is better.
-- Also try the gap statistic, stability (Q46), and practical limits (campaign budget, team capacity).
+- Also try the gap statistic, stability ({{Q46}}), and practical limits (campaign budget, team capacity).
 **Worked example (concept questions):** On a made-up 300-point, 3-feature dataset with three overlapping groups (generator below, standardised, KMeans `n_init=10`, `random_state=42`), inertia fell 900.0, 660.0, 437.8, 346.5, 287.0, 247.1 for k=1 to 6. The percentage drops were 26.7% (k=2), 33.7% (k=3), 20.9%, 17.2%, 13.9%: the biggest gain is at k=3, but there is no sharp break afterwards, just a slow slide. Silhouette: 0.281 (k=2), 0.373 (k=3), 0.359 (k=4), 0.343 (k=5), 0.309 (k=6). Silhouette favours 3, with 4 and 5 close behind.
 **Sample data (generator):**
 ```python
@@ -1657,9 +1658,9 @@ X_scaled = StandardScaler().fit_transform(X)
 - Statistics say how separated the groups are; the business says how many it can treat differently.
 - Compare k=3 and k=5 on: silhouette, stability, smallest segment size, and distinct actions.
 - A compromise: 3 core segments, with 2 sub-segments of the largest.
-**Worked example (concept questions):** On the made-up dataset from Q55, silhouette was 0.373 at k=3 and 0.343 at k=5, a small gap. Stability over 20 bootstrap refits (adjusted Rand index against the full-data result): k=3 averaged 0.96 (worst 0.79); k=5 averaged 0.82 (worst 0.56), so some k=5 segments are shaky. Sizes at k=5: 91, 53, 58, 51, 47 (all workable). Recommendation: 3 solid segments are safest; go to 5 only if marketing confirms five different actions and the shaky pair can be merged.
+**Worked example (concept questions):** On the made-up dataset from {{Q55}}, silhouette was 0.373 at k=3 and 0.343 at k=5, a small gap. Stability over 20 bootstrap refits (adjusted Rand index against the full-data result): k=3 averaged 0.96 (worst 0.79); k=5 averaged 0.82 (worst 0.56), so some k=5 segments are shaky. Sizes at k=5: 91, 53, 58, 51, 47 (all workable). Recommendation: 3 solid segments are safest; go to 5 only if marketing confirms five different actions and the shaky pair can be merged.
 **Alternative / pitfalls:** Never hide that the data really contains 3 groups; presenting 5 as "natural" would mislead. Agree the criteria before looking at results to avoid arguing from a favourite.
-**Likely follow-ups:** 1) *What if marketing insists on 5?* Deliver 5 with a note on overlap, and test it with a campaign (Q52). 2) *What would change your mind?* Evidence that the extra segments respond differently.
+**Likely follow-ups:** 1) *What if marketing insists on 5?* Deliver 5 with a note on overlap, and test it with a campaign ({{Q52}}). 2) *What would change your mind?* Evidence that the extra segments respond differently.
 **Common mistakes:** Treating silhouette as the final word; ignoring the business constraint; claiming the clusters are "true".
 
 ### Q57 ⭐ 🟡 What is DBSCAN, and when would you prefer it to k-means?
@@ -1685,7 +1686,7 @@ X_scaled = StandardScaler().fit_transform(X)
 - **MinMaxScaler:** (value - min) / (max - min). One huge outlier makes everyone else close to 0.
 - Clustering uses distances, so any unscaled column with large numbers (spend in rupees) would dominate.
 - Heavily skewed columns benefit from a log transform before either scaler.
-**Worked example (concept questions):** On the made-up 300-customer data (generator in Q45), both scalers gave similar segment sizes (143, 74, 83 with StandardScaler vs 149, 74, 77 with MinMaxScaler; agreement 0.94, adjusted Rand index). After adding one customer who spent 20,000 (30 days, 8 orders), standard scaling isolated that customer as a cluster of 1 (sizes 80, 220, 1), while MinMax kept three normal-sized clusters (148, 76, 77); agreement between the two results fell to 0.49.
+**Worked example (concept questions):** On the made-up 300-customer data (generator in {{Q45}}), both scalers gave similar segment sizes (143, 74, 83 with StandardScaler vs 149, 74, 77 with MinMaxScaler; agreement 0.94, adjusted Rand index). After adding one customer who spent 20,000 (30 days, 8 orders), standard scaling isolated that customer as a cluster of 1 (sizes 80, 220, 1), while MinMax kept three normal-sized clusters (148, 76, 77); agreement between the two results fell to 0.49.
 **Alternative / pitfalls:** Neither is "correct"; try both and check stability. Handle outliers deliberately (cap, log, or analyse separately).
 **Likely follow-ups:** 1) *Do you scale before or after the train/test split?* Fit on train, transform both. 2) *RobustScaler?* Uses median and IQR; less sensitive to outliers (from memory, unverified).
 **Common mistakes:** Not scaling; scaling the cluster labels; fitting the scaler on all data and then splitting.
@@ -1713,7 +1714,7 @@ X_scaled = StandardScaler().fit_transform(X)
 - Best option: keep the fitted model and name the centres; only refit at planned intervals.
 - If you must refit, match each new centre to the closest old centre (the Hungarian method in `scipy.optimize.linear_sum_assignment` does this optimally), then rename.
 - Alternatively assign names by rule ("highest spend = Champions") rather than by number.
-**Worked example (concept questions):** On the made-up 300-customer data (generator in Q45), two single-start runs (`n_init=1`, seeds 1 and 4) gave customer 1 the label 0 in one run and 1 in the other, yet the groupings were identical (ARI 1.0). Matching by centre distance mapped the second run's {1 to 0, 0 to 1, 2 to 2}; after renaming, 100% of customers had the same label in both runs.
+**Worked example (concept questions):** On the made-up 300-customer data (generator in {{Q45}}), two single-start runs (`n_init=1`, seeds 1 and 4) gave customer 1 the label 0 in one run and 1 in the other, yet the groupings were identical (ARI 1.0). Matching by centre distance mapped the second run's {1 to 0, 0 to 1, 2 to 2}; after renaming, 100% of customers had the same label in both runs.
 **Alternative / pitfalls:** If behaviour truly shifts, a segment may merge or split; flag that rather than forcing a match. Track a **migration table** (how many customers moved from segment A to B) for the business.
 **Likely follow-ups:** 1) *Why does `random_state` fix it?* It fixes the start, so the same numbering repeats on the same data. 2) *What if segment count changes?* Document it and compare at the profile level.
 **Common mistakes:** Comparing label numbers across runs; hard-coding "cluster 2 = VIP".
@@ -1727,7 +1728,7 @@ X_scaled = StandardScaler().fit_transform(X)
 - It is a **category**, so one-hot encode it (cluster 2 is not "twice" cluster 1).
 - **Leakage:** fit the scaler and k-means on the training data only, then assign test rows; fitting on everything lets test information into training.
 - Never include the target in the clustering features.
-- Instability: if the labels get renumbered (Q60), the supervised model breaks; keep the saved clustering model.
+- Instability: if the labels get renumbered ({{Q60}}), the supervised model breaks; keep the saved clustering model.
 - Check the benefit by comparing model scores with and without the label on held-out data.
 **Worked example (concept questions):** Predicting attrition from tenure, absence and engagement: the cluster "high absence, low engagement" can be a feature. If the cluster was built using the attrition column too, the model is cheating, and its accuracy will look too good.
 **Alternative / pitfalls:** Tree models can usually find these patterns themselves; the benefit is bigger for simple linear models. Cluster-wise models (one model per segment) are another option, but need enough rows in each.
@@ -1743,7 +1744,7 @@ X_scaled = StandardScaler().fit_transform(X)
 - k-means implies round, similar-sized clusters; a mixture can stretch each group in different directions.
 - In sklearn: `GaussianMixture(n_components=3)`, then `predict_proba`.
 - It is slower, has more settings and can be unstable on small data; it still needs scaling and a choice of the number of groups (BIC is a common guide; from memory, unverified here).
-**Worked example (concept questions):** On the made-up 300-customer data (generator in Q45; `GaussianMixture(n_components=3, n_init=5, random_state=42)`), 81% of customers had a top probability above 0.9, but 21 had below 0.7. One customer (73 days, 4 orders, spend 91) got probabilities 0.52, 0.00 and 0.48: k-means labelled this customer firmly as one segment, but the mixture model shows they sit between two groups. The mixture and k-means groupings agreed only moderately (adjusted Rand index 0.51), because the lapsed and regular groups overlap.
+**Worked example (concept questions):** On the made-up 300-customer data (generator in {{Q45}}; `GaussianMixture(n_components=3, n_init=5, random_state=42)`), 81% of customers had a top probability above 0.9, but 21 had below 0.7. One customer (73 days, 4 orders, spend 91) got probabilities 0.52, 0.00 and 0.48: k-means labelled this customer firmly as one segment, but the mixture model shows they sit between two groups. The mixture and k-means groupings agreed only moderately (adjusted Rand index 0.51), because the lapsed and regular groups overlap.
 **Alternative / pitfalls:** For a simple segmentation in a business setting, k-means is usually enough; use the mixture when borderline customers matter, for example in targeting thresholds.
 **Likely follow-ups:** 1) *Is k-means a special case?* Loosely yes: equal round groups with hard assignment. 2) *How to pick the number of components?* Compare BIC for several values.
 **Common mistakes:** Believing probabilities prove the groups are real; skipping scaling.
@@ -1757,7 +1758,7 @@ X_scaled = StandardScaler().fit_transform(X)
 - Result: nearly the same centres at much lower cost.
 - In sklearn: `MiniBatchKMeans(n_clusters=5, batch_size=1024, random_state=42)`.
 - For the tens of thousands of customers an analyst usually segments, normal k-means is fast enough and simpler.
-**Worked example (concept questions):** On made-up data of 200,000 rows and 5 features (five blobs, `default_rng(42)`), regular k-means (defaults, `random_state=42`) reached inertia 1,000,436 and mini-batch (`batch_size=1024`) 1,000,482, only 0.005% worse, and the two groupings agreed almost fully (adjusted Rand index above 0.999). Speed did not favour mini-batch in my test (full k-means took about 0.3 seconds, mini-batch several seconds on this machine), so I will not claim a speed-up from this run: the benefit is expected only at much larger sizes or with many features (from memory, unverified), and timings depend on the machine.
+**Worked example (concept questions):** On made-up data of 200,000 rows and 5 features (`make_blobs(n_samples=200000, n_features=5, centers=5, random_state=42)`), regular k-means (`n_clusters=5`, `random_state=42`) reached inertia 999,194 and mini-batch (`batch_size=1024`) 999,366, only about 0.02% worse, and the two groupings matched (adjusted Rand index 1.0 to three decimals). Speed did not favour mini-batch in my test (full k-means took about 0.3 seconds, mini-batch several seconds on this machine), so I will not claim a speed-up from this run: the benefit is expected only at much larger sizes or with many features (from memory, unverified), and timings depend on the machine.
 **Alternative / pitfalls:** Results can differ a bit between runs; fix `random_state` and compare with full k-means on a sample before trusting it.
 **Likely follow-ups:** 1) *Does it give exactly the same answer?* No, a close approximation. 2) *Other ways to scale?* Cluster a sample, then assign all rows.
 **Common mistakes:** Using it on small data where it brings no benefit; forgetting scaling.
@@ -1788,10 +1789,10 @@ X_scaled = StandardScaler().fit_transform(X)
 4. **Prepare:** treat outliers and missing values, scale.
 5. **Model:** k-means for k = 2 to 8; compare silhouette and stability (bootstrap agreement).
 6. **Profile and name:** table in original units, size and revenue share; one action each.
-7. **Validate:** stability, business sense, and a campaign holdout test (Q52). Add a monitoring plan: re-score monthly with the saved model.
+7. **Validate:** stability, business sense, and a campaign holdout test ({{Q52}}). Add a monitoring plan: re-score monthly with the saved model.
 8. **Deliver:** short deck, segment list in the CRM, an owner and metrics.
-**Worked example (concept questions):** On the made-up 300-customer data (generator in Q45), the result is 3 segments: Champions (74 customers, 64% of revenue), Regulars (143, 29%) and Lapsed (83, 7%). Actions: loyalty rewards for Champions, cross-sell to Regulars, win-back offers with a cost cap for Lapsed.
-**Alternative / pitfalls:** Rules-based RFM scoring is easier to explain and may be enough; compare it with k-means. Customer data is personal: keep it inside approved tools, minimise it, and follow company policy (Q53).
+**Worked example (concept questions):** On the made-up 300-customer data (generator in {{Q45}}), the result is 3 segments: Champions (74 customers, 64% of revenue), Regulars (143, 29%) and Lapsed (83, 7%). Actions: loyalty rewards for Champions, cross-sell to Regulars, win-back offers with a cost cap for Lapsed.
+**Alternative / pitfalls:** Rules-based RFM scoring is easier to explain and may be enough; compare it with k-means. Customer data is personal: keep it inside approved tools, minimise it, and follow company policy ({{Q53}}).
 **Likely follow-ups:** 1) *How long would it take?* Depends on data readiness; most time goes into cleaning. 2) *How would you know it worked?* Lift against a holdout.
 **Common mistakes:** Starting with the algorithm; no action plan; no validation or monitoring.
 

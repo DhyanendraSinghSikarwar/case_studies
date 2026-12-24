@@ -22,7 +22,7 @@
 | **Actually stayed** | FP = 16 | TN = 154 |
 
 **Alternative / pitfalls:** Layouts differ between books and tools. sklearn puts "actual" in rows and "predicted" in columns, with the negative class first. Always read the labels before reading the numbers.
-**Likely follow-ups:** 1) *Which mistake is worse?* Depends on cost: a missed leaver and a wasted call cost different amounts (see Q10). 2) *Can you have it for more than two classes?* Yes, it becomes a bigger square (Q47 style).
+**Likely follow-ups:** 1) *Which mistake is worse?* Depends on cost: a missed leaver and a wasted call cost different amounts (see {{Q10}}). 2) *Can you have it for more than two classes?* Yes, it becomes a bigger square (see {{Q47}}).
 **Common mistakes:** Mixing up FP and FN; forgetting that "positive" means the class you care about, not "good news"; reading rows and columns the wrong way round.
 
 ### Q2 ⭐⭐⭐ 🟢 How is accuracy defined, and how do you calculate it from a confusion matrix?
@@ -33,8 +33,8 @@
 - Accuracy = (TP + TN) / (TP + TN + FP + FN).
 - It answers "out of everyone, how often was the model right?" in one number between 0 and 1 (or 0% to 100%).
 - It treats a false alarm and a miss as equally bad, which is often not true in business.
-**Worked example (concept questions):** Using the attrition matrix from Q1 (TP 24, TN 154, FP 16, FN 6): (24 + 154) / 200 = 178 / 200 = 0.89, so 89% of the 200 calls were right.
-**Alternative / pitfalls:** 89% sounds great, but a model that says "everyone stays" would score (154 + 16) / 200 = 85% here with zero leavers found. Always compare against that kind of baseline (Q6, Q32).
+**Worked example (concept questions):** Using the attrition matrix from {{Q1}} (TP 24, TN 154, FP 16, FN 6): (24 + 154) / 200 = 178 / 200 = 0.89, so 89% of the 200 calls were right.
+**Alternative / pitfalls:** 89% sounds great, but a model that says "everyone stays" would score (154 + 16) / 200 = 85% here with zero leavers found. Always compare against that kind of baseline ({{Q6}}, {{Q32}}).
 **Likely follow-ups:** 1) *Is accuracy enough?* No, add recall and precision. 2) *What is error rate?* 1 minus accuracy.
 **Common mistakes:** Dividing by only the positives; quoting accuracy alone on imbalanced data; mixing up accuracy with precision.
 
@@ -45,7 +45,7 @@
 **Explain simply:**
 - Precision = TP / (TP + FP). The bottom is "everyone the model flagged".
 - Think of it as the quality of the list you hand to a team.
-- It ignores the positives the model missed entirely; that is recall's job (Q4).
+- It ignores the positives the model missed entirely; that is recall's job ({{Q4}}).
 **Worked example (concept questions):** Model flags 40 employees as likely leavers; 24 really leave (TP = 24, FP = 16). Precision = 24 / 40 = 0.60. Out of every 10 retention calls, 6 reach someone who was truly at risk.
 **Alternative / pitfalls:** A model that flags just one very obvious leaver and gets it right has precision 100% yet is nearly useless. Never quote precision without recall.
 **Likely follow-ups:** 1) *Another name?* Positive predictive value. 2) *When does it matter most?* When each flag triggers an expensive action.
@@ -58,7 +58,7 @@
 **Explain simply:**
 - Recall = TP / (TP + FN). The bottom is "everyone who really was positive".
 - Also called **sensitivity** or true positive rate: the same number under different names.
-- It ignores false alarms; a model that flags everyone has recall 100% (Q57).
+- It ignores false alarms; a model that flags everyone has recall 100% ({{Q57}}).
 **Worked example (concept questions):** 30 employees really leave; the model catches 24 of them (TP = 24, FN = 6). Recall = 24 / 30 = 0.80, so 8 in 10 real leavers were flagged and 2 in 10 slipped through.
 **Alternative / pitfalls:** Recall alone rewards over-flagging. Pair it with precision.
 **Likely follow-ups:** 1) *Recall and sensitivity?* Same thing. 2) *What is the opposite error?* False negatives, the "misses".
@@ -74,8 +74,8 @@
 - Flag more people and recall goes up, but precision usually falls because more flags are wrong.
 - Flag only the surest cases and precision goes up, but you miss many leavers.
 **Worked example (concept questions):** 200 employees; 30 truly leave. The model flags 40 and 24 of them leave. Precision = 24 / 40 = 0.60 (6 in 10 flags are right). Recall = 24 / 30 = 0.80 (we reached 8 in 10 leavers).
-**Alternative / pitfalls:** Tie each metric to a rupee or time cost so the manager can choose (Q10, Q25).
-**Likely follow-ups:** 1) *Which is more important?* Depends on the cost of a miss versus a wasted call. 2) *Can both be 100%?* Only for a perfect model, which is a warning sign (Q66).
+**Alternative / pitfalls:** Tie each metric to a rupee or time cost so the manager can choose ({{Q10}}, {{Q25}}).
+**Likely follow-ups:** 1) *Which is more important?* Depends on the cost of a miss versus a wasted call. 2) *Can both be 100%?* Only for a perfect model, which is a warning sign ({{Q66}}).
 **Common mistakes:** Using formulas on a non-technical audience; swapping the two definitions; saying one is always better.
 
 ### Q6 ⭐⭐⭐ 🟢 Why can accuracy be a misleading metric, especially when one class is rare?
@@ -86,7 +86,7 @@
 - **Class imbalance** means one outcome is far more common than the other (most employees stay, most transactions are honest).
 - Accuracy counts all correct calls equally, so the common class dominates the score.
 - A model with zero useful insight can still look excellent.
-**Worked example (concept questions):** 1,000 employees, 50 leave. A model that says "stays" for everyone is right 950 times: accuracy 95%, yet it finds 0 of the 50 leavers (recall 0). See Q14.
+**Worked example (concept questions):** 1,000 employees, 50 leave. A model that says "stays" for everyone is right 950 times: accuracy 95%, yet it finds 0 of the 50 leavers (recall 0). See {{Q14}}.
 **Alternative / pitfalls:** Report the confusion matrix, recall and precision for the rare class, and the baseline accuracy next to your model's.
 **Likely follow-ups:** 1) *What would you report instead?* Recall, precision, F1, and maybe PR-AUC. 2) *What is the baseline here?* 95%, the share of the majority class.
 **Common mistakes:** Celebrating 95% without checking the majority share; averaging away the rare class.
@@ -99,8 +99,8 @@
 - FN (missed fraud) costs the fraud amount plus trust; FP costs a review hour or an annoyed customer.
 - Optimise **recall** when the miss is far costlier than the alarm (large-value fraud, safety checks).
 - Optimise **precision** when every flag consumes scarce effort or harms customers (a small review team, card blocks).
-- In practice you move the decision threshold (Q23) until cost and team capacity balance, and monitor both metrics.
-**Worked example (concept questions):** Q22 below: a model flags 150 of 10,000 transactions with 60 truly fraud: precision 0.40, recall 0.60. If the team can review only 150 cases a day, precision decides how much of that effort is wasted.
+- In practice you move the decision threshold ({{Q23}}) until cost and team capacity balance, and monitor both metrics.
+**Worked example (concept questions):** {{Q22}}: a model flags 150 of 10,000 transactions with 60 truly fraud: precision 0.40, recall 0.60. If the team can review only 150 cases a day, precision decides how much of that effort is wasted.
 **Alternative / pitfalls:** A two-step design works: a high-recall automatic screen, then humans or a second model raise precision.
 **Likely follow-ups:** 1) *Which metric if the cost is unknown?* Show both and F1 or a precision-recall curve. 2) *Who decides?* The business, with your numbers.
 **Common mistakes:** Choosing without discussing costs; quoting accuracy for fraud; treating precision and recall as independent knobs.
@@ -113,7 +113,7 @@
 - Sensitivity = recall = TP / (TP + FN): "how good are we at finding the sick?"
 - Specificity = TN / (TN + FP): "how good are we at clearing the healthy?"
 - They use different halves of the confusion matrix: sensitivity uses the actual-positive row, specificity uses the actual-negative row.
-- Specificity = 1 minus false positive rate (Q29).
+- Specificity = 1 minus false positive rate ({{Q29}}).
 **Worked example (concept questions):** Screen of 200 people: TP = 40, FN = 10, TN = 130, FP = 20. Sensitivity = 40 / 50 = 0.80. Specificity = 130 / 150 = 0.867.
 **Alternative / pitfalls:** Precision is not specificity: precision looks at the flagged column, specificity at the actual-negative row.
 **Likely follow-ups:** 1) *Can both be high?* Yes for a good model; raising one by moving the threshold usually lowers the other. 2) *Where used?* Medical tests, screening, ROC curves.
@@ -128,9 +128,9 @@
 - MSE (mean squared error) is in squared units: lakh squared means nothing to a sales head.
 - RMSE is in lakh, so "we are off by about 9 lakh a month, typically" is a sentence a manager can use.
 - Squaring makes big misses count more.
-**Worked example (concept questions):** Monthly sales forecast errors of +10, -5, +10, -10, -10 lakh (see Q18): MSE = 85 lakh squared; RMSE = square root of 85 = 9.22 lakh.
-**Alternative / pitfalls:** Say "typical error" loosely; strictly it leans toward the larger errors (Q20).
-**Likely follow-ups:** 1) *Lower is better?* Yes, 0 is perfect. 2) *Compared with what?* A baseline (Q32, Q44).
+**Worked example (concept questions):** Monthly sales forecast errors of +10, -5, +10, -10, -10 lakh (see {{Q18}}): MSE = 85 lakh squared; RMSE = square root of 85 = 9.22 lakh.
+**Alternative / pitfalls:** Say "typical error" loosely; strictly it leans toward the larger errors ({{Q20}}).
+**Likely follow-ups:** 1) *Lower is better?* Yes, 0 is perfect. 2) *Compared with what?* A baseline ({{Q32}}, {{Q44}}).
 **Common mistakes:** Quoting MSE to a business user; forgetting the unit; reading RMSE without knowing the scale of the target.
 
 ### Q10 ⭐⭐⭐ 🟢 An attrition model flags employees who may resign. Would you prioritise precision or recall, and why?
@@ -140,11 +140,11 @@
 **Explain simply:**
 - A missed leaver (FN) means replacement cost, lost knowledge, team strain.
 - A false alarm (FP) means a friendly conversation and some wasted time, though calling people "at risk" can also create anxiety, so FPs are not free.
-- If the retention budget is limited, a low-precision list wastes it: use precision@K (Q45).
+- If the retention budget is limited, a low-precision list wastes it: use precision@K ({{Q45}}).
 - Either way, report both numbers.
-**Worked example (concept questions):** Q25 gives Rs 50,000 per miss and Rs 2,000 per wasted call: a miss costs 25 wasted calls. At those costs, recall is worth chasing.
+**Worked example (concept questions):** {{Q25}} gives Rs 50,000 per miss and Rs 2,000 per wasted call: a miss costs 25 wasted calls. At those costs, recall is worth chasing.
 **Alternative / pitfalls:** Do not use flags for firing or ranking people; use them to offer support.
-**Likely follow-ups:** 1) *What if HR wants both?* Q56. 2) *How to move the balance?* Change the threshold (Q23).
+**Likely follow-ups:** 1) *What if HR wants both?* {{Q56}}. 2) *How to move the balance?* Change the threshold ({{Q23}}). 3) *"HR says they can only make 20 calls. Does your answer change?"* Yes: rank by score, take the top 20 and report precision@20 and recall@20 ({{Q45}}).
 **Common mistakes:** Saying "recall always"; ignoring budget; ignoring ethical effects of labelling people.
 
 ### Q11 ⭐⭐⭐ 🟢 What is the F1 score, and when would you report it instead of accuracy?
@@ -153,11 +153,11 @@
 **Say this in the interview:** "F1 is a single score that combines precision and recall using their harmonic mean. I report it instead of accuracy when the positive class is rare and I care about both false alarms and misses."
 **Explain simply:**
 - F1 = 2 x precision x recall / (precision + recall).
-- **Harmonic mean** is a kind of average that punishes imbalance: if one of the two is low, F1 stays low (Q17).
+- **Harmonic mean** is a kind of average that punishes imbalance: if one of the two is low, F1 stays low ({{Q17}}).
 - It ignores true negatives, so a huge pile of easy negatives cannot inflate it the way it inflates accuracy.
-**Worked example (concept questions):** Precision 0.60 and recall 0.80 (Q5): F1 = 2 x 0.6 x 0.8 / 1.4 = 0.686. Accuracy for the same model was 0.89, hiding how many flags were wrong.
+**Worked example (concept questions):** Precision 0.60 and recall 0.80 ({{Q5}}): F1 = 2 x 0.6 x 0.8 / 1.4 = 0.686. Accuracy for the same model was 0.89, hiding how many flags were wrong.
 **Alternative / pitfalls:** F1 treats precision and recall as equally important; if misses cost far more, look at recall directly or use an F-beta score (from memory, unverified: F2 weights recall more).
-**Likely follow-ups:** 1) *Is a higher F1 always better?* Only if equal weighting suits your costs. 2) *Why not the normal average?* Q17.
+**Likely follow-ups:** 1) *Is a higher F1 always better?* Only if equal weighting suits your costs. 2) *Why not the normal average?* {{Q17}}.
 **Common mistakes:** Reporting F1 with no precision and recall; using it when costs are lopsided.
 
 ### Q12 ⭐⭐⭐ 🟢 How do you decide whether to use classification metrics (accuracy, precision, recall) or regression metrics (RMSE, MAE) for a problem?
@@ -171,7 +171,7 @@
 - A number turned into a band (salary under or over 50,000) becomes classification.
 **Worked example (concept questions):** "Will this employee resign this year?" is classification (recall, precision). "How many days will this employee be absent?" is regression (MAE in days).
 **Alternative / pitfalls:** A classifier can also output a probability (a number); you still judge its final yes/no calls with classification metrics.
-**Likely follow-ups:** 1) *Is R-squared a regression metric?* Yes, but report it with an error in units (Q55). 2) *Can you use RMSE for yes/no?* Not usefully.
+**Likely follow-ups:** 1) *Is R-squared a regression metric?* Yes, but report it with an error in units ({{Q55}}). 2) *Can you use RMSE for yes/no?* Not usefully.
 **Common mistakes:** Using accuracy on a numeric target; using RMSE on category codes.
 
 ### Q13 ⭐⭐⭐ 🟢 Accuracy calculation: using the confusion matrix below, what is the accuracy of the model?
@@ -343,8 +343,8 @@ errors: [ 10  -5  10 -10 -10]
 RMSE: 9.22
 ```
 **What it means:** The forecast is typically about 9 lakh away from the real monthly sales (average sales are 110 lakh, so roughly 8%).
-**Alternative / pitfalls:** sklearn has `root_mean_squared_error` (see Q51 in this part for the version note).
-**Likely follow-ups:** 1) *How does it compare with MAE?* MAE is 9.0 (Q19); RMSE is a bit larger. 2) *Good or bad?* Compare with a baseline.
+**Alternative / pitfalls:** sklearn has `root_mean_squared_error` (see {{Q51}} in this part for the version note).
+**Likely follow-ups:** 1) *How does it compare with MAE?* MAE is 9.0 ({{Q19}}); RMSE is a bit larger. 2) *Good or bad?* Compare with a baseline.
 **Common mistakes:** Forgetting the square root; dividing by 4; forgetting units.
 
 ### Q19 ⭐⭐⭐ 🟡 MAE calculation: using the same five predictions below, what is the MAE, and how would you say it to a sales head?
@@ -373,7 +373,7 @@ MAE: 9.0
 ```
 **What it means:** Typical miss of 9 lakh. Say it with the scale: about 8% of average monthly sales of 110 lakh.
 **Alternative / pitfalls:** MAE does not say whether the model tends to over- or under-predict; look at the signed errors for that (here: two over-predictions, three under).
-**Likely follow-ups:** 1) *Why is RMSE bigger?* Squaring weights big misses more (Q20). 2) *Percentage version?* MAPE (Q53).
+**Likely follow-ups:** 1) *Why is RMSE bigger?* Squaring weights big misses more ({{Q20}}). 2) *Percentage version?* MAPE ({{Q53}}).
 **Common mistakes:** Averaging signed errors (they cancel); quoting without units.
 
 ### Q20 ⭐⭐⭐ 🟡 What is the difference between RMSE and MAE, and when would you report each?
@@ -385,7 +385,7 @@ MAE: 9.0
 - RMSE = square root of the average squared error. Always at least as large as MAE.
 - A big gap between RMSE and MAE hints at a few large errors (outliers).
 - If all errors are the same size, the two are equal.
-**Worked example (concept questions):** Errors 2, 2, 2, 2, 12: MAE = 4.0, RMSE = 5.66 (see Q43). One big miss lifts RMSE much more.
+**Worked example (concept questions):** Errors 2, 2, 2, 2, 12: MAE = 4.0, RMSE = 5.66 (see {{Q43}}). One big miss lifts RMSE much more.
 **Alternative / pitfalls:** Choose by cost: if a 12-lakh miss is far worse than six 2-lakh misses, RMSE reflects that; if costs are proportional to the miss, MAE does.
 **Likely follow-ups:** 1) *Which is more robust to outliers?* MAE. 2) *Which is easier to explain?* MAE.
 **Common mistakes:** Saying RMSE is "more accurate"; quoting only one without saying why.
@@ -466,8 +466,8 @@ recall: 0.6
 | 0.3 | 213 | 310 | 5 | 0.41 | 0.98 |
 
 Lowering to 0.3 caught 27 more leavers but added 232 extra false alarms.
-**Alternative / pitfalls:** 0.5 is only a default, not a law. If leavers are rare, the best threshold is often well below 0.5. Pick it from cost (see Q25), not habit.
-**Likely follow-ups:** 1) *What if I raise it to 0.7?* Fewer flags: precision up, recall down. 2) *How to see all thresholds at once?* ROC or precision-recall curve (Q36).
+**Alternative / pitfalls:** 0.5 is only a default, not a law. If leavers are rare, the best threshold is often well below 0.5. Pick it from cost (see {{Q25}}), not habit.
+**Likely follow-ups:** 1) *What if I raise it to 0.7?* Fewer flags: precision up, recall down. 2) *How to see all thresholds at once?* ROC or precision-recall curve ({{Q36}}). 3) *"We have budget for only 100 calls. Which threshold?"* Sort by score and take the top 100; the threshold is simply the 100th score, and you report precision among those 100 ({{Q45}}).
 **Common mistakes:** Saying precision and recall always move in exact opposite directions; reporting one threshold's numbers without saying the threshold.
 
 ### Q24 ⭐⭐⭐ 🟡 Your manager asks 'how accurate is the churn model?' How do you answer in a way that is honest and useful, rather than quoting one accuracy number?
@@ -480,7 +480,7 @@ Lowering to 0.3 caught 27 more leavers but added 232 extra false alarms.
 - Say which dataset the numbers come from (unseen test data, not training data) and how many rows.
 - Turn it into action: "if we call 250 flagged customers, about 175 will be real churners".
 - Mention the limits: one time period, small groups, threshold chosen.
-**Worked example (concept questions):** From the Q23 numbers at threshold 0.5 (treat the leavers as churners): accuracy 0.89, but baseline 0.78. Better statement: "It catches 85 of every 100 churners, and 70 of every 100 flagged customers are real churners. Guessing 'no churn' would have been 78% accurate and caught nobody."
+**Worked example (concept questions):** From the {{Q23}} numbers at threshold 0.5 (treat the leavers as churners): accuracy 0.89, but baseline 0.78. Better statement: "It catches 85 of every 100 churners, and 70 of every 100 flagged customers are real churners. Guessing 'no churn' would have been 78% accurate and caught nobody."
 **Alternative / pitfalls:** Offer a one-line summary for the manager and keep the confusion matrix in a backup slide.
 **Likely follow-ups:** 1) *Which number is most important?* Depends on the cost of missing versus wasted calls. 2) *Would you quote accuracy at all?* Yes, next to the baseline.
 **Common mistakes:** Quoting accuracy only; no baseline; quoting training results; jargon like "F1" without translating.
@@ -560,7 +560,7 @@ Recall: 0.75
 - **Different data:** one analyst may have used train data (optimistic) and the other test data; or different years, filters, or different class mix.
 - **Different threshold or metric:** accuracy at cut-off 0.5 versus 0.3, or "balanced accuracy", or cross-validated average versus one split.
 - Also possible: different features, preprocessing, or an unnoticed leak in one pipeline.
-**Worked example (concept questions):** Same logistic model, same synthetic data (1,000 rows, about 15% leave; the generator is in Q52), only the split seed changes (random_state 0 to 4, test set 250 rows, plain random split). Accuracy: 0.92, 0.92, 0.90, 0.88, 0.90. Recall on the leavers swung much more: 0.66, 0.64, 0.57, 0.43, 0.73.
+**Worked example (concept questions):** Same logistic model, same synthetic data (1,000 rows, about 15% leave; the generator is in {{Q52}}), only the split seed changes (random_state 0 to 4, test set 250 rows, plain random split). Accuracy: 0.92, 0.92, 0.90, 0.88, 0.90. Recall on the leavers swung much more: 0.66, 0.64, 0.57, 0.43, 0.73.
 **Alternative / pitfalls:** If the leavers are about 15%, guessing "nobody leaves" gives about 0.85 (0.82 to 0.85 in the test sets above), so accuracy alone says little.
 **Likely follow-ups:** 1) *How do you settle it?* Same data, same split, same metric, then cross-validate. 2) *Is one of them wrong?* Not necessarily.
 **Common mistakes:** Assuming one analyst made an error; not asking what data the number came from.
@@ -574,7 +574,7 @@ TP = 30, FN = 20, TN = 180, FP = 20
 - Real negatives here are employees who stay: TN + FP = 200.
 - The model left 180 of them alone (**TN**, true negative) and wrongly flagged 20 (**FP**).
 - Recall (sensitivity) looks at real leavers; specificity looks at real stayers.
-- Specificity = 1 minus false positive rate (Q29).
+- Specificity = 1 minus false positive rate ({{Q29}}).
 **Code (what you write in the interview):**
 ```python
 tn, fp = 180, 20
@@ -598,7 +598,7 @@ Specificity: 0.9
 - FPR = FP / (FP + TN). It is 1 minus specificity.
 - It is a rate within the negatives, so it ignores how many real positives exist.
 - Even a small FPR matters when negatives are huge: 1% of 100,000 clean transactions is 1,000 false alarms.
-**Worked example (concept questions):** From the Q28 table, 20 of 200 stayers were wrongly flagged: FPR = 20 / 200 = 0.10. If HR flags 10 of every 100 stayers, those calls are wasted effort.
+**Worked example (concept questions):** From the {{Q28}} table, 20 of 200 stayers were wrongly flagged: FPR = 20 / 200 = 0.10. If HR flags 10 of every 100 stayers, those calls are wasted effort.
 **Alternative / pitfalls:** A low FPR can still mean low precision when positives are rare (many more negatives than positives), so also report precision.
 **Likely follow-ups:** 1) *Where is it used?* The x-axis of the ROC curve. 2) *FPR vs precision?* Different denominators.
 **Common mistakes:** Dividing FP by all flagged items (that is 1 minus precision); forgetting the base rate.
@@ -612,7 +612,7 @@ Specificity: 0.9
 - MAE = average of those absolute errors.
 - Units are the target's units: rupees, units sold, days.
 **Worked example (concept questions):** Monthly pay actual (Rs thousand) 50, 60, 55, 70, 65 versus predicted 52, 57, 55, 76, 64. Absolute errors 2, 3, 0, 6, 1; MAE = 12 / 5 = 2.4, that is Rs 2,400.
-**Alternative / pitfalls:** MAE treats all errors in proportion; RMSE penalises big errors more (Q20).
+**Alternative / pitfalls:** MAE treats all errors in proportion; RMSE penalises big errors more ({{Q20}}).
 **Likely follow-ups:** 1) *How do you say it to a manager?* "Typically off by about Rs 2,400." 2) *Is smaller better?* Yes, relative to the baseline and the target's scale.
 **Common mistakes:** Forgetting absolute values; giving a unitless number.
 
@@ -624,7 +624,7 @@ Specificity: 0.9
 - **Error** (residual) = actual minus predicted.
 - Averaging raw errors can give zero even for poor predictions.
 - Squaring makes every error positive, and a miss of 10 counts four times as much as a miss of 5.
-- Squared units (rupees squared) are hard to explain, so we take the square root: RMSE (Q9).
+- Squared units (rupees squared) are hard to explain, so we take the square root: RMSE ({{Q9}}).
 **Worked example (concept questions):** Two errors, +10 and -10. Plain average = 0 (looks perfect). Squared: 100 and 100; MSE = 100; RMSE = 10, which says "off by 10".
 **Alternative / pitfalls:** Squaring also makes the metric sensitive to outliers, and it is smooth for training (maths convenience).
 **Likely follow-ups:** 1) *Why not absolute values?* That is MAE; both are valid. 2) *Units?* Squared target units.
@@ -640,7 +640,7 @@ Specificity: 0.9
 - Also protects against hype and over-engineering.
 **Worked example (concept questions):** 1,000 employees, 50 leave. The baseline "no one leaves" is 95% accurate with 0% recall. A model with 96% accuracy is only 1 point better, so judge it by recall and precision on the leavers.
 **Alternative / pitfalls:** For time series use the "same as last period" baseline, not the overall average.
-**Likely follow-ups:** 1) *Baseline for regression?* Predict the mean (Q44). 2) *How much better should the model be?* Enough to change a business decision.
+**Likely follow-ups:** 1) *Baseline for regression?* Predict the mean ({{Q44}}). 2) *How much better should the model be?* Enough to change a business decision.
 **Common mistakes:** Comparing only to another complex model; ignoring the baseline when classes are imbalanced.
 
 ### Q33 ⭐⭐ 🟢 What is the difference between a false positive and a false negative? Give one example each from a hiring-screening model.
@@ -652,7 +652,7 @@ Specificity: 0.9
 - **False positive (FP):** shortlisted but unsuitable; costs interviewer time.
 - **False negative (FN):** rejected but suitable; the company loses a good hire and the candidate is treated unfairly, and nobody ever sees this error.
 - Which is worse depends on the situation; with a large applicant pool, FNs are often costlier and hidden.
-**Worked example (concept questions):** 500 applicants, 60 suitable. Shortlisting 50 with 30 suitable gives 20 FP and 30 FN (see Q41).
+**Worked example (concept questions):** 500 applicants, 60 suitable. Shortlisting 50 with 30 suitable gives 20 FP and 30 FN (see {{Q41}}).
 **Alternative / pitfalls:** Always say which class you call "positive".
 **Likely follow-ups:** 1) *How would you reduce FN?* Lower the threshold. 2) *Fairness?* Check error rates by group.
 **Common mistakes:** Swapping the two; forgetting the hidden cost of FN.
@@ -692,8 +692,8 @@ Specificity: 0.9
 - **AUC** (area under the curve) has a simple meaning: the chance that a random leaver gets a higher score than a random stayer.
 - 0.5 = random ranking (diagonal line). 1.0 = every leaver scored above every stayer. Below 0.5 means the ranking is backwards.
 - AUC measures ranking, not whether a given threshold is good.
-**Worked example (concept questions):** Six employees, 3 leavers. Perfect scores (leavers all higher): AUC 1.0. One leaver ranked below one stayer: AUC 0.78. All scores equal: AUC 0.50. Random 0/1 labels and random scores on 2,000 rows (numpy `default_rng(1)`): AUC about 0.50 (0.498 here).
-**Alternative / pitfalls:** On rare-event problems ROC-AUC can look flattering (Q71); also check precision-recall.
+**Worked example (concept questions):** Six employees, 3 leavers. Perfect scores (leavers all higher): AUC 1.0. One stayer ranked above two of the three leavers: 7 of the 9 leaver-stayer pairs are in the right order, so AUC 0.78. All scores equal: AUC 0.50. Random 0/1 labels and random scores on 2,000 rows (numpy `default_rng(1)`): AUC about 0.50 (0.498 here).
+**Alternative / pitfalls:** On rare-event problems ROC-AUC can look flattering ({{Q71}}); also check precision-recall.
 **Likely follow-ups:** 1) *Good AUC?* Context-dependent; above 0.5 and beating a simple baseline. 2) *Does it pick the threshold?* No.
 **Common mistakes:** Calling AUC "accuracy"; thinking 0.5 means 50% accurate.
 
@@ -705,8 +705,8 @@ Specificity: 0.9
 - If 5% leave, "nobody leaves" is 95% accurate and useless.
 - Add **recall** (how many real events we catch) and **precision** (how many alarms are real), or F1 as a combined number.
 - Show the confusion matrix counts so people see the numbers.
-**Worked example (concept questions):** 1,000 employees, 50 leave. "No one leaves": accuracy 0.95, recall 0.00. The real model from Q35: accuracy 0.96, recall 0.18, precision 0.90. Accuracy barely moved; recall tells the story.
-**Alternative / pitfalls:** PR-AUC or lift can also help (Q79, Q68).
+**Worked example (concept questions):** 1,000 employees, 50 leave. "No one leaves": accuracy 0.95, recall 0.00. The real model from {{Q35}}: accuracy 0.96, recall 0.18, precision 0.90. Accuracy barely moved; recall tells the story.
+**Alternative / pitfalls:** PR-AUC or lift can also help ({{Q79}}, {{Q68}}).
 **Likely follow-ups:** 1) *Why not F1 alone?* It hides the precision-recall balance. 2) *What if the event is not rare?* Accuracy is fine as one of several.
 **Common mistakes:** Reporting accuracy alone; reporting recall alone.
 
@@ -720,8 +720,8 @@ Specificity: 0.9
 - Test performance estimates how the model will behave on future data.
 - Do not tune the model repeatedly against the test set, or it stops being a fair exam.
 **Worked example (concept questions):** Unrestricted decision tree on 500 synthetic rows (`make_classification(n_samples=500, n_features=10, n_informative=5, flip_y=0.1, random_state=42)`, 70/30 split with random_state 42, `DecisionTreeClassifier(random_state=42)`): training accuracy 1.00, test accuracy 0.75. Reporting 1.00 would mislead the manager.
-**Alternative / pitfalls:** Use cross-validation for a steadier estimate (Q54). Tuning decisions should use a separate validation set.
-**Likely follow-ups:** 1) *Typical split?* Often 70-80% train, 20-30% test. 2) *What if test is small?* Results are noisy (Q59).
+**Alternative / pitfalls:** Use cross-validation for a steadier estimate ({{Q54}}). Tuning decisions should use a separate validation set.
+**Likely follow-ups:** 1) *Typical split?* Often 70-80% train, 20-30% test. 2) *What if test is small?* Results are noisy ({{Q59}}).
 **Common mistakes:** Quoting training accuracy; peeking at the test set repeatedly.
 
 ### Q39 ⭐⭐ 🟢 What is the difference between a metric (like recall) and a loss function used when a model is trained?
@@ -812,7 +812,7 @@ for threshold in [0.5, 0.3]:
 ```
 **What it means:** With only six rows these numbers are very unstable; they show the mechanics, not a reliable model.
 **Alternative / pitfalls:** Whether a score exactly equal to the threshold counts as flagged is a choice; sklearn's `predict` uses the model's own cut-off, so state yours.
-**Likely follow-ups:** 1) *Which threshold?* Depends on cost (Q25). 2) *At 0.6?* Two flagged, both right: precision 1.0, recall 0.67.
+**Likely follow-ups:** 1) *Which threshold?* Depends on cost ({{Q25}}). 2) *At 0.6?* Two flagged, both right: precision 1.0, recall 0.67.
 **Common mistakes:** Counting the 0.40 leaver as caught at 0.5; using "greater than" and "at least" inconsistently.
 
 ### Q43 ⭐⭐ 🟡 Outliers: the errors of a sales model on five months are shown below. Compute MAE and RMSE and explain why they differ.
@@ -952,7 +952,7 @@ print(accuracy_score(y_true, y_pred))
 - `y_pred` is all zeros: the model says "nobody" every time. It is right on the 8 zeros and wrong on the 2 ones: 8 / 10 = 0.8.
 - This is the **accuracy paradox**: when one class is rare, doing nothing scores high.
 - Recall for the positive class here is 0 out of 2 = 0, and precision is undefined (no positives predicted).
-**Output:** `0.8` (run on the installed scikit-learn 1.9.1).
+**Output:** `0.8` (run on scikit-learn 1.10.0).
 **What it means:** 80% accuracy equals the share of zeros in the data. Report recall and precision for the rare class alongside the confusion matrix.
 **Alternative / pitfalls:** Compare any model with this "always the majority class" baseline.
 **Likely follow-ups:** 1) *What would you add?* Confusion matrix, recall, precision. 2) *Why is precision undefined?* There are no predicted positives, so the division is 0 / 0.
@@ -996,7 +996,7 @@ print(recall_score(y_test, y_pred))
 **Explain simply:**
 - **MAE** (mean absolute error) = average size of the miss, in the same units as the target.
 - **RMSE** (root mean squared error) = squares the misses, averages, then square-roots. It punishes big misses more.
-- Verified here on scikit-learn 1.9.1: `root_mean_squared_error` exists, and `mean_squared_error(..., squared=False)` raises `TypeError: unexpected keyword argument 'squared'`. For older versions, use `mean_squared_error(...) ** 0.5` (works everywhere); which version first added or removed what is from memory, unverified.
+- Verified here on scikit-learn 1.10.0: `root_mean_squared_error` exists, and `mean_squared_error(..., squared=False)` raises `TypeError: unexpected keyword argument 'squared'`. For older versions, use `mean_squared_error(...) ** 0.5` (works everywhere); which version first added or removed what is from memory, unverified.
 **Sample data:** Salaries (Rs): actual 30000, 45000, 52000, 38000, 60000; predicted 33000, 43000, 50000, 41000, 55000.
 **Code (what you write in the interview):**
 ```python
@@ -1026,7 +1026,7 @@ MAE: 3000.0
 - The data is split into 5 parts (**folds**). Five times, the model trains on 4 parts and is scored on the held-out part.
 - You get five numbers; the mean tells the typical performance, the spread tells how stable it is.
 - Default scoring for a classifier would be accuracy, which misleads on imbalanced data. `scoring='recall'` swaps in recall for the positive class.
-**Sample data:** Synthetic data as in Q50 (`make_classification(n_samples=1000, n_features=20, n_informative=2, n_redundant=2, weights=[0.85], flip_y=0.01, random_state=42)`, about 15% positive), `LogisticRegression()`; `model`, `X`, `y` assumed already created.
+**Sample data:** Synthetic data as in {{Q50}} (`make_classification(n_samples=1000, n_features=20, n_informative=2, n_redundant=2, weights=[0.85], flip_y=0.01, random_state=42)`, about 15% positive), `LogisticRegression()`; `model`, `X`, `y` assumed already created.
 **Code (what you write in the interview):**
 ```python
 from sklearn.model_selection import cross_val_score
@@ -1042,7 +1042,7 @@ print(scores.mean(), scores.std())
 ```
 **What it means:** Typical recall is about 0.63, with folds ranging from 0.58 to 0.70. Report "about 63%, give or take 4 points".
 **Alternative / pitfalls:** For classifiers `cv=5` uses stratified folds (same class mix in each fold), which matters for rare classes. Precision and recall should both be checked, so use `cross_validate` with several scorings if needed.
-**Likely follow-ups:** 1) *Why not just one split?* See Q54. 2) *Recall of which class?* The positive class (label 1) by default.
+**Likely follow-ups:** 1) *Why not just one split?* See {{Q54}}. 2) *Recall of which class?* The positive class (label 1) by default.
 **Common mistakes:** Quoting only one fold; forgetting that high recall can come with terrible precision.
 
 ### Q53 ⭐⭐ 🟡 MAPE calculation: compute the MAPE for the four predictions below and say when MAPE becomes unreliable.
@@ -1085,7 +1085,7 @@ print(mape)
 - A single split gives one number that depends on which rows landed in the test set, especially when the data is small or the positive class is rare.
 - Averaging k numbers smooths out that luck, and the spread (standard deviation) tells you how unstable the estimate is.
 - Cost: you train the model k times.
-**Worked example (concept questions):** Same model, same data, five different single splits (random_state 0 to 4) gave recall 0.66, 0.64, 0.57, 0.43 and 0.73 (synthetic data from Q52, plain random splits with test size 25%). A reader who saw only seed 3 would think the model was poor; one who saw seed 4 would think it was great. 5-fold cross-validation on the same data gave a mean of 0.63 with a spread of 0.04.
+**Worked example (concept questions):** Same model, same data, five different single splits (random_state 0 to 4) gave recall 0.66, 0.64, 0.57, 0.43 and 0.73 (synthetic data from {{Q52}}, plain random splits with test size 25%). A reader who saw only seed 3 would think the model was poor; one who saw seed 4 would think it was great. 5-fold cross-validation on the same data gave a mean of 0.63 with a spread of 0.04.
 **Alternative / pitfalls:** Use stratified folds for imbalanced classes, and time-ordered splits for forecasting (never shuffle the future into the past). Keep a final hold-out set for the last check; preprocessing must be fitted inside each fold to avoid leakage.
 **Likely follow-ups:** 1) *What k?* 5 or 10 are common. 2) *Is CV used to train the final model?* No; it estimates performance, then you fit on all training data.
 **Common mistakes:** Calling it "5 different models"; scaling the whole dataset before splitting; reporting only the best fold.
@@ -1210,8 +1210,8 @@ Stay          1     4
 weighted avg       0.74      0.75      0.75       100
 ```
 Reading: overall accuracy is 75%, but "Leave soon" recall is only 0.60, so 4 in 10 future leavers are missed. If leavers are the point, that row matters more than the 75%.
-**Alternative / pitfalls:** The rare class has few rows, so its numbers are shaky; see Q59. Use `zero_division=0` if a class is never predicted.
-**Likely follow-ups:** 1) *Why is weighted avg recall equal to accuracy?* Support-weighted recall is the share of all rows correct. 2) *Which average for imbalance?* Macro, plus per-class (see Q48).
+**Alternative / pitfalls:** The rare class has few rows, so its numbers are shaky; see {{Q59}}. Use `zero_division=0` if a class is never predicted.
+**Likely follow-ups:** 1) *Why is weighted avg recall equal to accuracy?* Support-weighted recall is the share of all rows correct. 2) *Which average for imbalance?* Macro, plus per-class (see {{Q48}}).
 **Common mistakes:** Quoting accuracy only; mixing up precision and recall columns.
 
 ### Q62 ⭐⭐ 🟡 Code reading: a statsmodels OLS result is used as below. What does this measure, and why is it optimistic as a report of model quality?
@@ -1226,7 +1226,7 @@ rmse = np.sqrt(np.mean(model.resid ** 2))
 **Explain simply:**
 - `model.resid` = actual minus fitted value for each training row. Squaring, averaging and square-rooting gives RMSE.
 - Because OLS chooses coefficients to make these residuals as small as possible on this very data, adding more columns can only shrink the error here, even if the columns are noise.
-- Illustration (synthetic: numpy `default_rng(42)`, 60 rows, 15 random feature columns of which only 3 matter, noise spread 20; first 42 rows to fit, last 18 held out): in-sample RMSE 14.2, but on the held-out rows RMSE 34.8, more than double.
+- Illustration (synthetic: numpy `default_rng(42)`, 60 rows, 15 random feature columns of which only 3 matter (with coefficients 10, 8 and 6), noise spread 20; first 42 rows to fit, last 18 held out): in-sample RMSE 14.2, but on the held-out rows RMSE 34.8, more than double.
 - Note: this RMSE divides by n, while statsmodels' own `model.mse_resid` divides by the degrees of freedom left, so they differ slightly.
 **What it means:** Report RMSE from a hold-out set or cross-validation, and say which one it is.
 **Alternative / pitfalls:** Adjusted R-squared and AIC penalise extra columns, but a real hold-out check is more convincing.
@@ -1240,7 +1240,7 @@ rmse = np.sqrt(np.mean(model.resid ** 2))
 **Explain simply:**
 - In-sample (training) error is almost always lower; a model can even memorise the training rows (**overfitting**: learning the noise and quirks of that data, so it does worse on new data).
 - Out-of-sample (test or cross-validated) error estimates real-world performance.
-- A big gap between the two warns of overfitting. In the Q62 illustration, 14.2 versus 34.8 (synthetic data, seed 42).
+- A big gap between the two warns of overfitting. In the {{Q62}} illustration, 14.2 versus 34.8 (synthetic data, seed 42).
 - For time series, "out-of-sample" means later periods than the training period.
 **What it means:** Report the out-of-sample RMSE in business units (rupees, days), with MAE, and state how the test data was chosen.
 **Alternative / pitfalls:** If the test set is small, use cross-validation and give a range. Never tune settings on the test set, or it stops being truly out-of-sample.
@@ -1264,7 +1264,7 @@ rmse = np.sqrt(np.mean(model.resid ** 2))
 Row A: 50, 5, 5
 Row B: 10, 30, 10
 Row C: 0, 10, 40
-**Asked at:** commonly asked (no company-specific report found); hand calculation from a multi-class matrix, as in Q47.
+**Asked at:** commonly asked (no company-specific report found); hand calculation from a multi-class matrix, as in {{Q47}}.
 **What the interviewer is checking:** That you calculate recall per row, then average.
 **Say this in the interview:** "Recall per class is the diagonal over the row total: A 50 of 60, B 30 of 50, C 40 of 50. Macro recall is the simple average, about 0.744."
 **Explain simply:**
@@ -1282,8 +1282,8 @@ Row C: 0, 10, 40
 **Say this in the interview:** "A jump that large makes me suspect data leakage first: a column that reveals the answer, such as one filled in only after someone resigns. I would check the features, how I split the data, the precision, and whether the test set is separate and large enough, before telling anyone."
 **Explain simply:**
 - **Leakage** = information in the features that would not be available at prediction time (for example, `exit_interview_done`, `notice_period_days`, `final_settlement_date`).
-- Checks: (1) list features by importance and look at the top ones; (2) ask "would I know this before the person resigns?"; (3) confirm the split happened before any scaling, balancing or feature building, and no employee appears in both train and test; (4) look at precision, since flagging everyone gives high recall too (see Q57); (5) confirm the number with cross-validation and a later time period; (6) check how many leavers the test set holds.
-- Illustration (the synthetic data of Q84, seed 42): a model using tenure and overtime had recall 0.68 and precision 0.31. Adding a leaky column `exit_interview_done` lifted recall to 0.90 and precision to 0.92, a "brilliant" model that is useless on live employees, because the column does not exist yet for people who are still working.
+- Checks: (1) list features by importance and look at the top ones; (2) ask "would I know this before the person resigns?"; (3) confirm the split happened before any scaling, balancing or feature building, and no employee appears in both train and test; (4) look at precision, since flagging everyone gives high recall too (see {{Q57}}); (5) confirm the number with cross-validation and a later time period; (6) check how many leavers the test set holds.
+- Illustration (the synthetic data of {{Q84}}, seed 42): a model using tenure and overtime had recall 0.68 and precision 0.31. Adding a leaky column `exit_interview_done` lifted recall to 0.90 and precision to 0.92, a "brilliant" model that is useless on live employees, because the column does not exist yet for people who are still working.
 **What it means:** Do not report 96% until the features and the split are checked. Report the honest, leak-free number with the date range it covers.
 **Alternative / pitfalls:** Other causes: duplicate rows across train and test, a threshold set very low, tuning on the test set, a target definition that includes people who already resigned.
 **Likely follow-ups:** 1) *How do you prevent leakage?* Build features only from data available at the prediction date. 2) *What would you report meanwhile?* "Promising, under validation."
@@ -1326,7 +1326,7 @@ Men: recall 0.80, precision 0.73, flagged 22%
 Women: recall 0.40, precision 0.80, flagged 10%
 ```
 **What it means:** The model is cautious with women: when it flags one it is usually right (80%), but it flags too few, so 60 of 100 women leavers are missed. Report the per-group table, not just 60%.
-**Alternative / pitfalls:** Report gaps with group sizes and an uncertainty range (see Q86); with small groups a 40-point gap can still be partly chance. Fixes include more data for the weaker group, group-specific thresholds (a policy decision, not only a technical one), or not using the model for that group.
+**Alternative / pitfalls:** Report gaps with group sizes and an uncertainty range (see {{Q86}}); with small groups a 40-point gap can still be partly chance. Fixes include more data for the weaker group, group-specific thresholds (a policy decision, not only a technical one), or not using the model for that group.
 **Likely follow-ups:** 1) *Would you remove gender from the model?* Not enough alone; proxies remain, and you still need gender in the evaluation to measure the gap. 2) *Who decides what to do?* HR leadership with legal advice; the analyst supplies the evidence.
 **Common mistakes:** Reporting only the overall metric; ignoring group sizes; assuming removing a column removes bias; hiding the finding.
 
@@ -1380,7 +1380,7 @@ print(deciles.round(2).to_string(index=False))
 - Accuracy counts matches only. If one class is huge, many matches happen by luck.
 - Kappa = (observed agreement minus chance agreement) divided by (1 minus chance agreement). It also scores two human raters against each other.
 - Rough reading (a common rule of thumb, not a law): below 0.2 weak, 0.4 to 0.6 moderate, above 0.8 strong.
-- It is useful for imbalanced labels and for checking AI or human labelling (Q77).
+- It is useful for imbalanced labels and for checking AI or human labelling ({{Q77}}).
 **Sample data:** 1,000 employees, 50 leavers. A lazy model says "stays" for all; a real model catches 30 of 50 leavers and wrongly flags 40 stayers.
 **Code (what you write in the interview):**
 ```python
@@ -1400,7 +1400,7 @@ lazy accuracy 0.95 kappa 0.0
 real accuracy 0.94 kappa 0.47
 ```
 **What it means:** Accuracy ranks the useless model above the useful one; kappa correctly gives the lazy model zero and the real one a moderate 0.47.
-**Alternative / pitfalls:** MCC (Q72), recall and precision say similar things. Kappa depends on class balance, so do not compare it across datasets with different balance.
+**Alternative / pitfalls:** MCC ({{Q72}}), recall and precision say similar things. Kappa depends on class balance, so do not compare it across datasets with different balance.
 **Likely follow-ups:** 1) *Can kappa be negative?* Yes, worse than chance. 2) *Weighted kappa?* For ordered labels such as 1 to 5 ratings; bigger misses cost more.
 **Common mistakes:** Treating 0.47 like 47% accuracy; using kappa without also looking at recall and precision.
 
@@ -1590,7 +1590,7 @@ print(pd.DataFrame({"quoted_risk": promised_risk.round(2), "actual_share_left": 
 ```
 **What it means:** The top band is quoted at 78% risk but only 37% really left. The ranking is fine; the percentage must not be shown to HR as it is.
 **Alternative / pitfalls:** Tell HR "high / medium / low band" with real observed rates instead of raw percentages. Bands with few people are noisy.
-**Likely follow-ups:** 1) *Which metric measures it?* Brier score or log loss (Q73). 2) *Does calibration change recall?* The ranking stays the same; only the numbers move.
+**Likely follow-ups:** 1) *Which metric measures it?* Brier score or log loss ({{Q73}}). 2) *Does calibration change recall?* A simple rescaling that keeps the order leaves the ranking (and ROC-AUC) alone, but the numbers move, so recall at a fixed cut-off such as 0.5 can change.
 **Common mistakes:** Treating a score as a probability; checking calibration on training data.
 
 ### Q75 ⭐ 🟡 What is adjusted R-squared, and why would it be preferred to R-squared when comparing models with different numbers of features?
@@ -1661,7 +1661,7 @@ guess 6.00: MAE 5.71, RMSE 12.91
 **Likely follow-ups:** 1) *Which would you show a manager?* MAE, since it is in plain units (hours). 2) *Why is RMSE never below MAE?* Squaring and rooting weights big errors more.
 **Common mistakes:** Comparing MAE of one model with RMSE of another.
 
-### Q77 ⭐ 🟡 You use ChatGPT or Claude to tag 1,000 survey comments as positive, neutral or negative. How would you evaluate how good the tagging is using a human-labelled sample of 100?
+### Q77 ⭐⭐ 🟡 You use ChatGPT or Claude to tag 1,000 survey comments as positive, neutral or negative. How would you evaluate how good the tagging is using a human-labelled sample of 100?
 **Asked at:** commonly asked (no company-specific report found); gap-fill for AI-tool questions.
 **What the interviewer is checking:** That you treat AI output as something to test against human labels, with honest uncertainty.
 **Say this in the interview:** "I would draw a random sample of 100 comments, have a person label them blind, compare with the AI's labels using a confusion matrix, accuracy, kappa and per-class recall, and quote a range because 100 is small. Only then would I trust the other 900."
@@ -1718,7 +1718,7 @@ weighted avg       0.76      0.76      0.76       100
 **Likely follow-ups:** 1) *Would you fix it?* Improve the prompt with clear definitions and examples, then re-test on a fresh sample. 2) *Is 100 enough?* Enough for a rough view, not for fine class-level claims.
 **Common mistakes:** Judging by a few examples that look right; using the same sample to tune the prompt and to evaluate it.
 
-### Q78 ⭐ 🟡 Employee data contains personal details. What do you have to consider before using a real employee confusion matrix or predictions in a public tool or an AI assistant?
+### Q78 ⭐⭐ 🟡 Employee data contains personal details. What do you have to consider before using a real employee confusion matrix or predictions in a public tool or an AI assistant?
 **Asked at:** commonly asked (no company-specific report found); gap-fill for AI-tool and HR-data questions.
 **What the interviewer is checking:** That you protect personal data by default and know the safe alternatives.
 **Say this in the interview:** "A confusion matrix of counts is usually low risk, but row-level predictions linked to named employees are personal data, and a public AI tool may store or reuse what I paste. I would use aggregated or synthetic data, follow company policy, and ask IT or legal if unsure."
@@ -1742,7 +1742,7 @@ weighted avg       0.76      0.76      0.76       100
 - **ROC-AUC** is steadier and fine for balanced data or when both groups matter.
 - A rare-event example: 10,000 employees, 100 leavers. A model catches 80% of leavers with a 5% false positive rate. That sounds good, but 5% of 9,900 stayers is 495 false alarms.
 **Worked example (concept questions):** True positives = 80, false positives = 495, so precision = 80 / 575 = 13.9%: only about 1 in 7 flagged people leaves. ROC would show a point at (0.05, 0.80), near the top-left corner.
-**Alternative / pitfalls:** PR-AUC values cannot be compared between datasets with different base rates. With only a few positives (Q86) both are noisy.
+**Alternative / pitfalls:** PR-AUC values cannot be compared between datasets with different base rates. With only a few positives ({{Q86}}) both are noisy.
 **Likely follow-ups:** 1) *Baseline PR-AUC?* The positive rate. 2) *Does ROC-AUC ever beat it?* When classes are balanced or you care equally about both classes.
 **Common mistakes:** Calling PR-AUC "better" universally; forgetting its random baseline is not 0.5.
 
@@ -1755,7 +1755,7 @@ weighted avg       0.76      0.76      0.76       100
 - **Appendix**: confusion matrix, ROC-AUC, PR-AUC, F1, MCC, kappa, calibration plot, threshold choice, per-group results (fairness) and limitations.
 - Always say what the numbers rest on: test data, dates, size, and the main risk.
 **Worked example (concept questions):** Test set of 1,000 people, 100 leavers; the model flags 150 and 60 of them really leave. Precision = 60 / 150 = 40%, recall = 60 / 100 = 60%. Slide line: "Contact 150 people to reach 60 of 100 leavers; a random 150 would reach about 15." (Random: 150 x 10% = 15.)
-**Alternative / pitfalls:** Do not show accuracy alone (Q6, Q14), and keep the slide to 3 numbers and one recommendation. Mention uncertainty and group gaps (Q67) if they matter.
+**Alternative / pitfalls:** Do not show accuracy alone ({{Q6}}, {{Q14}}), and keep the slide to 3 numbers and one recommendation. Mention uncertainty and group gaps ({{Q67}}) if they matter.
 **Likely follow-ups:** 1) *Is the threshold business or technical?* Business: it trades recall against effort. 2) *What if a manager wants one number?* Recall at a fixed contact budget.
 **Common mistakes:** Showing a confusion matrix without explanation; listing 10 metrics; no comparison with the do-nothing baseline.
 
@@ -1855,7 +1855,7 @@ random_state=5: precision 0.86, recall 0.79
 **What the interviewer is checking:** That you separate "predicts well" from "the action works".
 **Say this in the interview:** "A good prediction does not guarantee a good intervention. I would check whether the model is still accurate on current data, whether the right people were contacted, whether the offer reached them and could change their mind, and whether the campaign was measured against a fair control group."
 **Explain simply:**
-- **Model problems:** drift (staff and market changed since the training data), leakage that inflated offline recall (Q84), low precision so most contacts went to people who would have stayed anyway.
+- **Model problems:** drift (staff and market changed since the training data), leakage that inflated offline recall ({{Q84}}), low precision so most contacts went to people who would have stayed anyway.
 - **Action problems:** people flagged are leaving for reasons a conversation cannot fix (pay, relocation, retirement); the offer was too late, too weak, or never delivered by managers.
 - **Measurement problems:** no control group, too short a window, seasonality, small numbers, or comparing different populations.
 - Predicting who leaves is not the same as predicting who can be **persuaded** to stay.
@@ -1906,7 +1906,7 @@ with exit_interview_done: recall 0.90, precision 0.92
 **What it means:** Adding the leaked column lifts recall from 0.68 to 0.90 and precision from 0.31 to 0.92, but that gain is fake. Report the honest model (recall about 0.68) and explain the exclusion.
 **Alternative / pitfalls:** Time-based checks help: build features only from data before a cut-off date and predict later resignations. Other leakage: scaling or encoding on the full data before splitting.
 **Likely follow-ups:** 1) *How would you notice?* Unusually high score, one dominant feature, drop in live performance. 2) *Is every post-event column leakage?* Yes if you would not have it at scoring time.
-**Common mistakes:** Celebrating a 96% score without checking features (Q66); thinking a train/test split alone prevents leakage.
+**Common mistakes:** Celebrating a 96% score without checking features ({{Q66}}); thinking a train/test split alone prevents leakage.
 
 ### Q85 ⭐ 🔴 What is the difference between a model that predicts well and one that explains why employees leave, and how does that change the metrics you report?
 **Asked at:** commonly asked (no company-specific report found); gap-fill for prediction-versus-explanation questions.
@@ -1961,9 +1961,9 @@ With 200 leavers: 95% range 69% to 80%
 **Explain simply:**
 - **Logistic regression** gives one coefficient per feature (direction and size), so you can say "each extra overtime hour raises the odds of leaving by x".
 - **Random forest** averages many decision trees; it can catch curved, interacting patterns but is a "black box": harder to explain and audit.
-- Compare more than recall: precision, calibration (Q74), stability across folds (Q82), subgroup gaps (Q67), effort to maintain.
+- Compare more than recall: precision, calibration ({{Q74}}), stability across folds ({{Q82}}), subgroup gaps ({{Q67}}), effort to maintain.
 - A tiny gain is not worth losing explainability; HR decisions about people need reasons.
-- Check for leakage on both (Q84).
+- Check for leakage on both ({{Q84}}).
 **Alternative / pitfalls:** Tools such as feature importance or SHAP can help to explain a forest (from memory, check docs), but they explain the model, not the cause. If the forest is far better, say so and agree on how decisions will be reviewed.
 **Likely follow-ups:** 1) *What if forest recall is 5 points higher?* Check whether it holds across folds and what it costs in precision; then decide with the business. 2) *Which is faster to build?* Logistic regression is simple to train and check.
 **Common mistakes:** Choosing the more complex model by default; judging only on one metric; ignoring who has to explain results to employees.
