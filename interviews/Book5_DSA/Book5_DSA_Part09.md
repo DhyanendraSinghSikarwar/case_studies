@@ -2,7 +2,7 @@
 
 **Topic:** Python DSA for product-company interviews: graph representations (adjacency list, adjacency matrix, edge list; directed, undirected and weighted; building them from an edge list and the cost of each), BFS and DFS written iteratively (and why recursive DFS is limited by CPython's recursion limit of 1000), connected components, number of islands and grids as implicit graphs, flood fill, clone graph, shortest paths in unweighted graphs (BFS, grid variants, 8-directional moves), multi-source BFS (rotting oranges, walls and gates, shortest bridge), word ladder, state-space BFS on implicit graphs (open the lock, sliding puzzle), course schedule with Kahn's algorithm and DFS three-colour topological sort, parallel courses, eventual safe nodes, alien dictionary (topological order from constraints), cycle detection in directed and undirected graphs, bipartite check, Dijkstra with heapq and lazy deletion (no decrease-key; counting pushes and stale pops; why a negative edge breaks it), minimum-effort paths, 0-1 BFS, Bellman-Ford with negative cycles, cheapest flights within k stops, Floyd-Warshall, shortest paths in a DAG, union-find (path compression, union by size, redundant connection, accounts merge, number of provinces, stones removed, number of islands II), minimum spanning tree at basic level (Kruskal and a dense Prim), minimum height trees by leaf peeling, Eulerian path and circuit as a concept (existence test only), and graph complexity (O(V + E) with lists, O(V^2) with a matrix, O((V + E) log V) for Dijkstra with a binary heap)
 
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 15, ⭐⭐ 19, ⭐ 11)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 45  |  **Actual:** 47  |  **Date:** 2026-10-27, refreshed 2026-12-24 (Q46 and Q47 added)
 
 Scope note: this part owns the graph algorithms listed above. Part 4 owns stacks and queues (the BFS queue idioms are cross-referenced as 'Part 4 Q4', the deque-versus-list cost, and 'Part 4 Q30', the level-order queue idiom), Part 7 owns trees (tree level-order and DFS are reused by reference as 'Part 7 Q9' and the deep-skewed-tree recursion limit as 'Part 7 Q35'; trees here appear only as a special graph in minimum height trees), Part 8 owns heaps (heapq lazy deletion, tie-breaking and priority updates without decrease-key are cross-referenced as 'Part 8 Q31', 'Part 8 Q29' and 'Part 8 Q38'; this part uses heapq only inside Dijkstra and Prim), Parts 10 and 11 own dynamic programming (shortest-path-style DP variants are handed off by part number only; Bellman-Ford and Floyd-Warshall here are the graph algorithms), and Part 14 owns advanced graphs and design problems (strongly connected components, bridges and articulation points, deeper minimum spanning tree theory such as the cut property, Boruvka and second-best trees, bipartite matching and flow, and design problems; this part gives only the basic colouring check, Kruskal and a dense Prim, and mentions them at concept level); each Part N Qn reference was checked against its heading by build.py. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Conventions: nodes are numbered 0..n-1 unless a prompt says 1..n; a graph is given as an edge list (`n` plus a list of [u, v] or [u, v, w]), an adjacency list (`graph[u]` lists neighbours) or an adjacency matrix, and each prompt states which, whether it is directed, whether repeated edges and self loops can occur, and whether weights can be negative; grids are lists of lists or lists of strings with 4-directional moves unless a prompt says 8-directional. Recursion: every prompt whose natural solution is a DFS and whose size reaches the thousands (up to 10^5 nodes or a 300 x 300 grid) says an iterative solution is required, because a recursive DFS exceeds CPython's default limit of 1000 (the claim is demonstrated: a recursive DFS on a 5000-node path raises RecursionError, while the iterative versions finish 2*10^5-node paths, a 300 x 300 all-land grid and 10^5-node random graphs); no prompt relies on raising the limit, and no claim is made about the C stack. Questions whose output is not unique say what the checker accepts: course schedule II (any order that respects every prerequisite; [] exactly when a cycle exists) and alien dictionary (any string that lists every letter once and under which the words are sorted; '' exactly when no ordering of the letters works) are validated by property and the examples show one accepted answer; topological order by DFS, the BFS and DFS visiting orders, the Dijkstra push counts and the iterative DFS variants are defined step by step so their outputs are unique; minimum spanning tree questions accept only the total weight (the trees may differ, the weight does not); redundant connection asks for the last cycle edge in input order; minimum height trees returns every optimal root; the Floyd-Warshall city question fixes the tie rule (largest index). Each question is a frozen, self-contained prompt with a precise statement, constraints, input format and at least one input/output example; every example below is rendered from the same data that scratch/B5P09_wavea/check_examples.py executes (python3 -I) against reference solutions, so no example can differ from what was run. Cross-checks: each reference against an independent brute force or validator on 400 seeded random small inputs per question (18000 in all), for example edge-list-to-matrix reconstruction, label propagation for components and islands, a recursive DFS and level-by-level BFS for the traversal orders, transitive closure for cycle detection, course feasibility and safe nodes, Bellman-Ford and Floyd-Warshall for Dijkstra, DAG shortest paths and network delay, a binary search on a threshold for minimum effort, removal of each edge in turn for redundant connection and undirected cycles, all subsets of n - 1 edges for Kruskal, Kruskal against Prim for the point MST, all removal orders for stones, all edge sequences for Eulerian trails, all permutations of the alphabet for the alien dictionary, all two-island pairs for the shortest bridge (minimum Manhattan distance minus one), a per-room BFS for walls and gates, all two-colourings for bipartite checks, and a full-grid flood fill after every addition for islands II. Claims tested by running code: for every one of the 720 sliding-puzzle boards the BFS agrees with a table built backwards from the goal, exactly 360 boards are solvable and the hardest needs 21 moves; the finalise-on-first-pop Dijkstra is wrong on 2897 of the three-node graphs with weights in -3..3 (without a negative cycle) and is never wrong when all weights are non-negative, while the stale-check variant matches Bellman-Ford on 1500 random negative-edge graphs; in lazy-deletion Dijkstra pushes never exceed E + 1 and stale pops always equal pushes minus reached nodes (1500 random graphs); minimum height trees have one or two roots for all 18248 labelled trees with 2 to 7 nodes; in the cheapest-flights question an in-place update and a Dijkstra with a visited set are each wrong on some random inputs (seeded counts 22 and 35 of 3000); an ordinary BFS with marking on first enqueue is wrong on the 0-1 grid problem (803 of 2000 seeded grids); the mark-on-push iterative DFS order differs from the recursive preorder on 367 of 800 random graphs while visiting the same nodes; mark-on-dequeue BFS on the binary matrix gives the same answers; a naive link of union(i, i + 1) without union by size builds a 10^5-deep parent chain, which is why `find` must be iterative; BFS entries examined are at most E (directed) or 2E (undirected) and matrix cells are n times the reached nodes. Both branches of every boolean or sentinel answer occurred in the random tests. All solutions run at the stated sizes (10^5-node graphs, a 300 x 300 grid, 5000 words for word ladder, 1000 points for Prim) in a few seconds in this sandbox (sandbox timing, not a proof of big-O). Questions are paraphrased from well-known problems and named by common names only.
 
@@ -10,7 +10,7 @@ Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so 
 
 ---
 
-### Q1 ⭐⭐⭐ 🟢 Graph representations: build an adjacency list, an adjacency matrix and degree arrays from an edge list. `n` nodes are numbered 0..n-1 (0 <= n <= 100) and `edges` is a list of [u, v, w] with integer weight 1 <= w <= 99; there are no self loops and no repeated edges (for an undirected graph [u, v] and [v, u] are the same edge and do not both appear). If `directed` is true each edge goes u -> v only; otherwise it is undirected. Return `[adj, matrix, out_deg, in_deg]`: `adj[u]` is the list of [v, w] pairs in the order the edges were given (for an undirected edge, u gets v and v gets u, each at the position of that edge), `matrix[u][v]` is w or 0 if there is no edge (undirected edges fill both cells), and `out_deg`/`in_deg` count edges leaving/entering each node (equal for undirected graphs). Also state the memory of each representation, the cost of asking 'is there an edge u-v', and of listing the neighbours of u, for sparse and dense graphs. Example: n=4, edges=[[0, 1, 5], [0, 2, 3], [2, 3, 1]], directed=True -> [[[[1, 5], [2, 3]], [], [[3, 1]], []], [[0, 5, 3, 0], [0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 0]], [2, 0, 1, 0], [0, 1, 1, 1]]; n=3, edges=[[0, 1, 2], [1, 2, 7]], directed=False -> [[[[1, 2]], [[0, 2], [2, 7]], [[1, 7]]], [[0, 2, 0], [2, 0, 7], [0, 7, 0]], [1, 2, 1], [1, 2, 1]]; n=0, edges=[], directed=False -> [[], [], [], []]; n=2, edges=[], directed=True -> [[[], []], [[0, 0], [0, 0]], [0, 0], [0, 0]].
+### Q1 ⭐⭐ 🟢 Graph representations: build an adjacency list, an adjacency matrix and degree arrays from an edge list. `n` nodes are numbered 0..n-1 (0 <= n <= 100) and `edges` is a list of [u, v, w] with integer weight 1 <= w <= 99; there are no self loops and no repeated edges (for an undirected graph [u, v] and [v, u] are the same edge and do not both appear). If `directed` is true each edge goes u -> v only; otherwise it is undirected. Return `[adj, matrix, out_deg, in_deg]`: `adj[u]` is the list of [v, w] pairs in the order the edges were given (for an undirected edge, u gets v and v gets u, each at the position of that edge), `matrix[u][v]` is w or 0 if there is no edge (undirected edges fill both cells), and `out_deg`/`in_deg` count edges leaving/entering each node (equal for undirected graphs). Also state the memory of each representation, the cost of asking 'is there an edge u-v', and of listing the neighbours of u, for sparse and dense graphs. Example: n=4, edges=[[0, 1, 5], [0, 2, 3], [2, 3, 1]], directed=True -> [[[[1, 5], [2, 3]], [], [[3, 1]], []], [[0, 5, 3, 0], [0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 0]], [2, 0, 1, 0], [0, 1, 1, 1]]; n=3, edges=[[0, 1, 2], [1, 2, 7]], directed=False -> [[[[1, 2]], [[0, 2], [2, 7]], [[1, 7]]], [[0, 2, 0], [2, 0, 7], [0, 7, 0]], [1, 2, 1], [1, 2, 1]]; n=0, edges=[], directed=False -> [[], [], [], []]; n=2, edges=[], directed=True -> [[[], []], [[0, 0], [0, 0]], [0, 0], [0, 0]].
 **Asked at:** Graph pattern guides and lists (techinterview.org graph interview patterns and comprehensive graph guides, DesignGurus common graph-traversal questions, Techie Delight graph practice list; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Graph representation. Pick the storage first (adjacency list, adjacency matrix, edge list), then every algorithm after it is just a loop over neighbours.
@@ -309,7 +309,7 @@ isolated start, n=1 and disconnected graphs: only the start component appears
 - Path of 10^5 nodes: the iterative DFS is fine; recursion would need depth 10^5.
 
 **Follow-ups:**
-- *Why not recursion?* Depth up to V; CPython allows about 1000 frames. `sys.setrecursionlimit` risks a C-stack crash; iterate.
+- *Why not recursion?* Depth up to V; CPython allows about 1000 frames. A much higher limit is not a fix: depending on the CPython version and the call path you still get an error or a crash; iterate.
 - *Get shortest hop counts?* Store `dist` in BFS (Q7).
 - *All components?* Loop over every unseen node and start a traversal (Q3).
 
@@ -331,7 +331,7 @@ isolated start, n=1 and disconnected graphs: only the start component appears
 **Optimal:**
 - Adjacency lists (repeats and self loops are harmless: a repeat finds the neighbour already seen, a self loop finds the node itself seen).
 - For `s` in `0..n-1`: if unseen, mark it, push on a stack, pop and collect, push unseen neighbours (mark on push).
-- Sort each component (or, equivalently, post-sort) to get ascending lists. Because `s` ascends and the first node of a component found is its smallest, components come out ordered by smallest node.
+- Sort each component to get ascending lists. Because `s` ascends and the first node of a component found is its smallest, components come out ordered by smallest node.
 - Union-find alternative: start with `n` sets; each `union(u, v)` that joins two different sets lowers the count by 1. Final count = components. Group by root to list the members.
 - Invariant: when the outer loop reaches `s`, every node in an earlier component is already marked.
 
@@ -593,7 +593,7 @@ iterative handled the snake of 45150 cells
 
 **Follow-ups:**
 - *8-directional?* Use 8 offsets.
-- *Why not `sys.setrecursionlimit`?* Deep Python recursion can crash the interpreter's C stack. Iterate.
+- *Why not `sys.setrecursionlimit`?* It depends on the CPython version and on whether the recursion passes through C code (for example `lru_cache`): you can still get a RecursionError or a crash. Iterate.
 - *BFS instead?* Same answer; the queue stays shorter on open regions.
 
 **Common mistakes:**
@@ -731,7 +731,7 @@ recursive DFS on the 300x300 land block: RecursionError at limit 1000
 
 **Follow-ups:**
 - *Save memory?* Convert to lists and sink land to `'0'` instead of a `seen` grid (mutates the input; say so).
-- *Islands as land arrives?* Union-find (the dynamic version of this question).
+- *Islands as land arrives?* Union-find (Q43).
 - *Perimeter or distinct shapes?* Same traversal, different bookkeeping.
 
 **Common mistakes:**
@@ -740,7 +740,7 @@ recursive DFS on the 300x300 land block: RecursionError at limit 1000
 - Marking on dequeue, which enqueues cells repeatedly.
 - Returning the island count only and forgetting that `largest_area` is 0 when there is no land.
 
-### Q6 ⭐⭐⭐ 🟡 Iterative DFS on a very deep graph. `n` and `edges` (a list of [u, v]) describe a connected simple undirected graph on nodes 0..n-1 (1 <= n <= 2*10^5, edges are distinct, no self loops). Starting at node 0 and trying each node's neighbours in ascending order, return `[preorder, max_depth]`: the depth-first preorder visiting order of all n nodes and the greatest depth (number of edges from node 0 along the DFS tree) of any node. The graph can be a single path of 2*10^5 nodes, so the answer must be iterative (an explicit stack of (node, neighbour-iterator) pairs); a recursive version raises RecursionError at CPython's default limit of 1000 (compare Part 7 Q35 for deep trees). Do not rely on `sys.setrecursionlimit` as the answer; say what an iterative version costs in memory. Example: n=4, edges=[[0, 2], [0, 1], [1, 3], [2, 3]] -> [[0, 1, 3, 2], 3]; n=1, edges=[] -> [[0], 0]; n=5, edges=[[0, 1], [1, 2], [2, 3], [3, 4]] -> [[0, 1, 2, 3, 4], 4].
+### Q6 ⭐⭐ 🟡 Iterative DFS on a very deep graph. `n` and `edges` (a list of [u, v]) describe a connected simple undirected graph on nodes 0..n-1 (1 <= n <= 2*10^5, edges are distinct, no self loops). Starting at node 0 and trying each node's neighbours in ascending order, return `[preorder, max_depth]`: the depth-first preorder visiting order of all n nodes and the greatest depth (number of edges from node 0 along the DFS tree) of any node. The graph can be a single path of 2*10^5 nodes, so the answer must be iterative (an explicit stack of (node, neighbour-iterator) pairs); a recursive version raises RecursionError at CPython's default limit of 1000 (compare Part 7 Q35 for deep trees). Do not rely on `sys.setrecursionlimit` as the answer; say what an iterative version costs in memory. Example: n=4, edges=[[0, 2], [0, 1], [1, 3], [2, 3]] -> [[0, 1, 3, 2], 3]; n=1, edges=[] -> [[0], 0]; n=5, edges=[[0, 1], [1, 2], [2, 3], [3, 4]] -> [[0, 1, 2, 3, 4], 4].
 **Asked at:** Graph pattern guides and lists (techinterview.org graph interview patterns and comprehensive graph guides, DesignGurus common graph-traversal questions, Techie Delight graph practice list; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Iterative DFS that keeps the recursion's state explicitly: a stack of (node, neighbour iterator).
@@ -870,7 +870,7 @@ shuffled-label path of 2*10^5 nodes: preorder is the path order, depth 199999
 - Labels shuffled along a path: preorder follows the path.
 
 **Follow-ups:**
-- *Why not `sys.setrecursionlimit(10**6)`?* Python frames also use the C stack in some paths, so a large limit can segfault the process; it is a hack, not a design.
+- *Why not `sys.setrecursionlimit(10**6)`?* Older CPython versions use the C stack for every Python call, and newer ones still do for recursion that passes through C code, so a large limit can end in a crash; it is a hack, not a design.
 - *Could `threading.stack_size` help?* It is another workaround; the explicit stack is portable.
 - *Postorder?* Do the work at the pop (the `else` branch).
 
@@ -1911,7 +1911,7 @@ compression only: one find on a 1000-chain walks 999 links and flattens every no
 
 ---
 
-### Q14 ⭐⭐⭐ 🟡 Redundant connection (union-find). `edges` is a list of n undirected edges [u, v] (3 <= n <= 1000) on nodes 1..n: the graph is connected, simple (no repeats, no self loops) and is a tree plus exactly one extra edge. Return the edge that can be removed so that what is left is a tree; if several edges qualify (every edge on the single cycle does), return the one that appears last in `edges`. Explain why scanning with union-find and returning the first edge whose endpoints are already joined gives exactly that edge. Example: edges=[[1, 2], [1, 3], [2, 3]] -> [2, 3]; edges=[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]] -> [1, 4]; edges=[[1, 4], [3, 4], [1, 3], [1, 2], [4, 5]] -> [1, 3].
+### Q14 ⭐⭐ 🟡 Redundant connection (union-find). `edges` is a list of n undirected edges [u, v] (3 <= n <= 1000) on nodes 1..n: the graph is connected, simple (no repeats, no self loops) and is a tree plus exactly one extra edge. Return the edge that can be removed so that what is left is a tree; if several edges qualify (every edge on the single cycle does), return the one that appears last in `edges`. Explain why scanning with union-find and returning the first edge whose endpoints are already joined gives exactly that edge. Example: edges=[[1, 2], [1, 3], [2, 3]] -> [2, 3]; edges=[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]] -> [1, 4]; edges=[[1, 4], [3, 4], [1, 3], [1, 2], [4, 5]] -> [1, 3].
 **Asked at:** Graph pattern guides and lists (techinterview.org graph interview patterns and comprehensive graph guides, DesignGurus common graph-traversal questions, Techie Delight graph practice list; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Union-find as an online cycle detector. Add edges one by one; the first edge whose two ends are already in the same set closes a cycle.
@@ -2152,7 +2152,7 @@ assert ladder_letters('hit', 'cog', wl[:-1]) == ladder_buckets('hit', 'cog', wl[
 assert ladder_letters('a', 'c', ['a', 'b', 'c']) == ladder_buckets('a', 'c', ['a', 'b', 'c']) == 2
 print("examples ok: 5 0 2")
 
-# convention when begin == end and it is in the list: one word, length 1 (the prompt does not say; all three methods agree)
+# convention when begin == end and it is in the list: one word, length 1 (the prompt states this; all three methods agree)
 assert ladder_letters('a', 'a', ['a']) == ladder_buckets('a', 'a', ['a']) == brute('a', 'a', ['a']) == 1
 
 # exhaustive: alphabet abc, length 2 -> 9 words, every subset as word_list, every begin and end
@@ -2205,7 +2205,7 @@ edge cases ok
 - `end` not in `word_list`: 0 (even if reachable in the abstract).
 - `begin` is not required to be in the list; it is only the start.
 - No path: BFS ends with an empty queue, return 0.
-- `begin == end`: the prompt does not say. All my methods return 1 when `end` is in the list (a one-word sequence). A checker that expects something else would need that stated.
+- `begin == end` and `end` in the list: 1 (a one-word sequence), as the prompt states.
 - L = 1: every pair of different one-letter words is a neighbour.
 - Duplicates are excluded by the prompt (distinct words), but a `set` handles them anyway.
 
@@ -2223,7 +2223,7 @@ edge cases ok
 
 ---
 
-### Q16 ⭐⭐ 🟢 Counting the work of BFS on lists versus a matrix (graph complexity). `edges` are [u, v] pairs on nodes 0..n-1 (1 <= n <= 60, no self loops, no repeated edges; for an undirected graph [u, v] and [v, u] are not both given), `directed` says whether they are one-way, and `src` is the start node. Run a standard BFS that marks nodes on enqueue. Return `[reached, entries_list, cells_matrix]`: `reached` is the number of nodes dequeued; `entries_list` is the number of adjacency-list entries examined when the graph is stored as adjacency lists (the sum of out-degrees of reached nodes); `cells_matrix` is the number of matrix cells examined when the graph is an n x n matrix (n per reached node). Then state why BFS and DFS are O(V + E) with lists and O(V^2) with a matrix, why an undirected edge is examined twice, and the bound O((V + E) log V) for Dijkstra with a binary heap (why log E is at most 2 log V). Example: n=5, edges=[[0, 1], [1, 2], [2, 0], [3, 4]], directed=False, src=0 -> [3, 6, 15]; n=4, edges=[[0, 1], [1, 2], [2, 3]], directed=True, src=1 -> [3, 2, 12]; n=3, edges=[], directed=True, src=2 -> [1, 0, 3].
+### Q16 ⭐ 🟢 Counting the work of BFS on lists versus a matrix (graph complexity). `edges` are [u, v] pairs on nodes 0..n-1 (1 <= n <= 60, no self loops, no repeated edges; for an undirected graph [u, v] and [v, u] are not both given), `directed` says whether they are one-way, and `src` is the start node. Run a standard BFS that marks nodes on enqueue. Return `[reached, entries_list, cells_matrix]`: `reached` is the number of nodes dequeued; `entries_list` is the number of adjacency-list entries examined when the graph is stored as adjacency lists (the sum of out-degrees of reached nodes); `cells_matrix` is the number of matrix cells examined when the graph is an n x n matrix (n per reached node). Then state why BFS and DFS are O(V + E) with lists and O(V^2) with a matrix, why an undirected edge is examined twice, and the bound O((V + E) log V) for Dijkstra with a binary heap (why log E is at most 2 log V). Example: n=5, edges=[[0, 1], [1, 2], [2, 0], [3, 4]], directed=False, src=0 -> [3, 6, 15]; n=4, edges=[[0, 1], [1, 2], [2, 3]], directed=True, src=1 -> [3, 2, 12]; n=3, edges=[], directed=True, src=2 -> [1, 0, 3].
 **Asked at:** Graph pattern guides and lists (techinterview.org graph interview patterns and comprehensive graph guides, DesignGurus common graph-traversal questions, Techie Delight graph practice list; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Cost model of graph storage. BFS is the same algorithm either way; what changes is how much it costs to ask "who are the neighbours of u".
@@ -2501,7 +2501,7 @@ n=200: identity -> 200 | all ones -> 1 | chain -> 1
 **Follow-ups:**
 - Input as an edge list instead? Union-find or list-based BFS in O(V + E); no need to ever build a matrix.
 - Return the sizes of the provinces? Keep a counter per traversal, or use union by size.
-- Cities added over time? Union-find answers it online (see Number of Islands II in this part).
+- Cities added over time? Union-find answers it online (Q43).
 
 **Common mistakes:**
 - Treating the matrix like an edge list and running O(n^3).
@@ -2665,7 +2665,7 @@ open 100x100: answer 100 | peak queue, mark on enqueue: 199 | mark on dequeue: 7
 
 ---
 
-### Q19 ⭐⭐ 🟡 Clone a connected undirected graph. A node is `Node(val, neighbors)` where `neighbors` is a list of Node references. You are given the node with val 1 of a connected undirected graph whose nodes have vals 1..n (0 <= n <= 100; no self loops, no repeats, cycles are possible; the node count may be 0, in which case the input is None), and must return the corresponding node of a deep copy: every node is a new object, and no new node refers to an original node. The checker builds the graph from `adj` (where `adj[i]` lists the vals of the neighbours of node i + 1, in order), runs your function, then verifies that no node of the copy is an original object and returns the adjacency list of the copy in the same format, which must equal `adj`. Explain why a dictionary from original node to copy is needed (the cycle problem) and compare a BFS and a DFS version. Example: adj=[[2, 4], [1, 3], [2, 4], [1, 3]] -> [[2, 4], [1, 3], [2, 4], [1, 3]]; adj=[[]] -> [[]]; adj=[] -> []; adj=[[2], [1, 3], [2]] -> [[2], [1, 3], [2]].
+### Q19 ⭐⭐⭐ 🟡 Clone a connected undirected graph. A node is `Node(val, neighbors)` where `neighbors` is a list of Node references. You are given the node with val 1 of a connected undirected graph whose nodes have vals 1..n (0 <= n <= 100; no self loops, no repeats, cycles are possible; the node count may be 0, in which case the input is None), and must return the corresponding node of a deep copy: every node is a new object, and no new node refers to an original node. The checker builds the graph from `adj` (where `adj[i]` lists the vals of the neighbours of node i + 1, in order), runs your function, then verifies that no node of the copy is an original object and returns the adjacency list of the copy in the same format, which must equal `adj`. Explain why a dictionary from original node to copy is needed (the cycle problem) and compare a BFS and a DFS version. Example: adj=[[2, 4], [1, 3], [2, 4], [1, 3]] -> [[2, 4], [1, 3], [2, 4], [1, 3]]; adj=[[]] -> [[]]; adj=[] -> []; adj=[[2], [1, 3], [2]] -> [[2], [1, 3], [2]].
 **Asked at:** Graph pattern guides and lists (techinterview.org graph interview patterns and comprehensive graph guides, DesignGurus common graph-traversal questions, Techie Delight graph practice list; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Graph traversal (BFS or DFS) with a hash map from original node to its copy. The map is both the "visited" set and the way to wire copied neighbours.
@@ -2969,7 +2969,7 @@ exhaustive: all 20496 grids of sizes 1x1, 1x4, 2x3, 3x3 agree with one-BFS-per-r
 - Do not overwrite walls or gates; the check `== INF` takes care of it.
 
 **Follow-ups:**
-- Rotting oranges is the same pattern with levels counted per minute (a sibling question in this part).
+- Rotting oranges is the same pattern with levels counted per minute (Q11).
 - Different step costs per cell? Then it is Dijkstra from all sources (push all sources with distance 0).
 - Return which gate is nearest? Store the gate id along with the distance in the queue.
 
@@ -3310,8 +3310,8 @@ recursive DFS on a 5000-node path: RecursionError (limit 1000); iterative handle
 - A path of 200,000 nodes: False; plus an extra edge anywhere: True (checked above).
 
 **Follow-ups:**
-- Directed graph? Different problem: you need three states (unseen, on the stack, done), or Kahn's algorithm (see Part 9 cycle-in-directed-graph question).
-- Which edge closes the cycle? Union-find returns it directly (see the redundant connection question in this part).
+- Directed graph? Different problem: you need three states (unseen, on the stack, done), or Kahn's algorithm (Q10).
+- Which edge closes the cycle? Union-find returns it directly (Q14).
 - Count the independent cycles? E - V + C (edges, nodes, components), the cyclomatic number.
 
 **Common mistakes:**
@@ -3616,7 +3616,7 @@ cycle hidden behind a valid prefix is still caught by done < n
 - Using 0-based arrays for courses labelled 1..n and silently dropping course n.
 - Processing one course at a time with a single queue and losing the level boundaries.
 
-### Q25 ⭐⭐ 🟡 Dijkstra with lazy deletion: count pushes and stale pops. `n` nodes 0..n-1 (1 <= n <= 10^5), `edges` a list of directed [u, v, w] with 0 <= w <= 100 (up to 2*10^5, repeats allowed) and `src`. Run this exact algorithm: dist[src] = 0; the heap holds (distance, node) tuples and starts with (0, src); pop the smallest entry (d, u); if d > dist[u] the entry is stale, so count it and skip it; otherwise, for each edge (u, v, w) in input order, if d + w < dist[v] (strictly) set dist[v] = d + w and push (d + w, v). Return `[dist, pushes, stale_pops]` where dist has None for unreachable nodes, `pushes` counts every heappush including the first one, and `stale_pops` counts skipped entries. Python's heapq has no decrease-key, so duplicates are pushed instead (see Part 8 Q38); explain why the (distance, node) tuples never hit the unorderable-tie TypeError seen with payload objects (Part 8 Q29), why pushes is at most E + 1, and that stale_pops always equals pushes minus the number of reached nodes. Example: n=4, edges=[[0, 1, 4], [0, 2, 1], [2, 1, 2], [1, 3, 1]], src=0 -> [[0, 3, 1, 4], 5, 1]; n=3, edges=[[0, 1, 1]], src=2 -> [[null, null, 0], 1, 0]; n=3, edges=[[0, 1, 5], [0, 2, 5], [1, 2, 0], [2, 1, 0]], src=0 -> [[0, 5, 5], 3, 0].
+### Q25 ⭐ 🟡 Dijkstra with lazy deletion: count pushes and stale pops. `n` nodes 0..n-1 (1 <= n <= 10^5), `edges` a list of directed [u, v, w] with 0 <= w <= 100 (up to 2*10^5, repeats allowed) and `src`. Run this exact algorithm: dist[src] = 0; the heap holds (distance, node) tuples and starts with (0, src); pop the smallest entry (d, u); if d > dist[u] the entry is stale, so count it and skip it; otherwise, for each edge (u, v, w) in input order, if d + w < dist[v] (strictly) set dist[v] = d + w and push (d + w, v). Return `[dist, pushes, stale_pops]` where dist has None for unreachable nodes, `pushes` counts every heappush including the first one, and `stale_pops` counts skipped entries. Python's heapq has no decrease-key, so duplicates are pushed instead (see Part 8 Q38); explain why the (distance, node) tuples never hit the unorderable-tie TypeError seen with payload objects (Part 8 Q29), why pushes is at most E + 1, and that stale_pops always equals pushes minus the number of reached nodes. Example: n=4, edges=[[0, 1, 4], [0, 2, 1], [2, 1, 2], [1, 3, 1]], src=0 -> [[0, 3, 1, 4], 5, 1]; n=3, edges=[[0, 1, 1]], src=2 -> [[null, null, 0], 1, 0]; n=3, edges=[[0, 1, 5], [0, 2, 5], [1, 2, 0], [2, 1, 0]], src=0 -> [[0, 5, 5], 3, 0].
 **Asked at:** Dijkstra and lazy-deletion write-ups (a PracHub guide on Dijkstra stale heap entries and negative edges, Codeforces lazy-deletion tutorials, a python-dev heapq thread; search snippets only, not opened; docs.python.org was unreachable) | Graph pattern guides and lists (techinterview.org graph interview patterns and comprehensive graph guides, DesignGurus common graph-traversal questions, Techie Delight graph practice list; search snippets only, not opened)
 
 **Pattern:** Single-source shortest paths with non-negative weights: Dijkstra on a `heapq` min-heap, using lazy deletion because `heapq` has no decrease-key.
@@ -3633,7 +3633,7 @@ cycle hidden behind a valid prefix is still caught by done < n
 - Why `pushes <= E + 1`: every push after the first happens while relaxing an edge. A node's edges are relaxed only when its non-stale entry is popped, and each node has exactly one non-stale pop, so each edge is relaxed at most once. So at most E pushes from edges plus the initial one.
 - Why `stale == pushes - reached`: every entry pushed is popped eventually. A reached node has exactly one entry whose distance equals its final `dist` (equal distances are never pushed twice because the comparison is strict, and weights are >= 0 so the final value is never lowered after its pop). That entry is the one non-stale pop; every other entry is stale. The source's first entry counts as its non-stale one.
 
-**Complexity:** Time O((V + E) log E) which is O((V + E) log V) because E <= V^2 only changes the log by a factor of 2: at most E + 1 pushes, each push and pop O(log heap size). Space O(V + E) (adjacency lists, plus a heap of at most E + 1 entries).
+**Complexity:** Time O((V + E) log E). In a simple graph E <= V^2, so log E <= 2 log V and this is O((V + E) log V): at most E + 1 pushes, each push and pop O(log heap size). Space O(V + E) (adjacency lists, plus a heap of at most E + 1 entries).
 
 **Dry run:** `n=4, edges=[[0,1,4],[0,2,1],[2,1,2],[1,3,1]], src=0`.
 - Pop (0,0). Relax 0->1: dist[1]=4, push (4,1). Relax 0->2: dist[2]=1, push (1,2). Pushes 3.
@@ -3999,7 +3999,7 @@ exhaustive on 24120 small grids: Dijkstra(max) == binary search on answer == all
 - Why ordinary BFS fails: BFS finalises a cell when it is first enqueued and assumes every edge costs one step. With costs 0 and 1 the first route found (fewest steps) is not the cheapest route (fewest obstacles). The code counts the plain version wrong on 12914 of the 17557 exhaustively tested grids; example 1 gives 3 instead of 2.
 - Versus Dijkstra: same relaxations, but a heap push/pop costs O(log) and the deque costs O(1), because the "priority" only takes two consecutive values.
 
-**Complexity:** Time O(mn): each cell is queued a constant number of times (at most twice per improvement level) and scans 4 neighbours. Space O(mn) for `dist` and the deque. The log factor of Dijkstra disappears.
+**Complexity:** Time O(mn): each cell is queued at most twice (once at d+1, possibly again at d) and scans 4 neighbours. Space O(mn) for `dist` and the deque. The log factor of Dijkstra disappears.
 
 **Dry run:** `[[0,1,1],[1,1,0],[1,1,0]]`.
 - Start (0,0), dist 0. Right (0,1): cost 1, dist 1, append. Down (1,0): cost 1, dist 1, append. Deque: (0,1), (1,0).
@@ -4355,7 +4355,7 @@ edge asserts passed (n=1, negative and positive self loops)
 - Stop early at n-1 edges. At the end, `used == n-1` means connected: return the total, else -1. For n = 1 there is nothing to add: 0.
 - Why greedy works (cut property, informally): the cheapest edge crossing any cut between two parts of the nodes belongs to some MST. When Kruskal looks at an edge that joins two components, it is the cheapest edge leaving one of them that has not been considered, so it is safe to take. Skipped edges would close a cycle in which they are the heaviest edge seen so far, so they are safe to drop. The full proof, Borůvka and second-best trees belong to Part 14.
 - Ties: several different trees can have the same minimum weight, and which one Kruskal returns depends on the order of equal-weight edges. The code counts 3 minimum trees in the all-equal triangle. The checker only accepts the total, which is unique.
-- Prim's algorithm is the heap-based alternative: start from one node, repeatedly pop the cheapest edge leaving the current tree from a heap (lazy deletion of edges to already-visited nodes). Total cost is O(E log V). It wins on dense graphs and when the graph is given as adjacency lists; Kruskal wins when edges are already a list or easy to sort. The code runs both and they agree on every case.
+- Prim's algorithm is the heap-based alternative: start from one node, repeatedly pop the cheapest edge leaving the current tree from a heap (lazy deletion of edges to already-visited nodes). Total cost is O(E log V). It suits a graph given as adjacency lists, and its O(V^2) array form wins on dense graphs (Q37); Kruskal wins when edges are already a list or easy to sort. The code runs both and they agree on every case.
 
 **Complexity:** Sorting: O(E log E). Union-find: O(E * alpha(V)) with path compression and union by size (alpha is the inverse Ackermann function, at most 4 or so here). Total O(E log E), which equals O(E log V) since E <= V^2. Space O(V + E): parent and size arrays, plus the sorted copy of the edges.
 
@@ -4741,7 +4741,7 @@ edge asserts passed
 
 **Say this first (1 line):** "A node is appended after everything reachable from it has finished, so reversing that finish order puts every node before its successors. An edge into a node still on the current path is a cycle. The DFS must be iterative: a 10^5-node chain breaks CPython's recursion limit of 1000."
 
-**Brute force:** The textbook recursive DFS gives the same list (it is the specification in the code), but a path of 5000 nodes already raises `RecursionError`, so it fails the stated sizes. Another brute force is to try every permutation of the nodes and check all edges, O(n! * E), used mentally for n <= 8. For the cycle test the code also compares with Kahn's algorithm.
+**Brute force:** The textbook recursive DFS gives the same list (it is the specification in the code), but a path of 5000 nodes already raises `RecursionError`, so it fails the stated sizes. Another brute force is to try every permutation of the nodes and check all edges, O(n! * E), usable only for tiny n. For the cycle test the code also compares with Kahn's algorithm.
 
 **Optimal:**
 - `color`: 0 new, 1 on the current DFS path, 2 finished. `post` is the list of finished nodes.
@@ -4940,7 +4940,7 @@ self loop -> []
 - Deep chains (2 * 10^5 nodes, both directions) run without recursion.
 
 **Follow-ups:**
-- Can I raise the recursion limit instead? `sys.setrecursionlimit` lets the interpreter try deeper, but each frame still uses C stack and a very deep chain can crash the process; the explicit stack is the safe fix. Part 7 Q35 covers the same trap for skewed trees.
+- Can I raise the recursion limit instead? `sys.setrecursionlimit` lets the interpreter try deeper, but whether that works depends on the CPython version and on whether the recursion passes through C code; a very deep chain can still crash, so the explicit stack is the safe fix. Part 7 Q35 covers the same trap for skewed trees.
 - Why two colours are not enough: a visited flag cannot tell a back edge (cycle) from an edge to an already finished node (harmless cross or forward edge). Both look "visited".
 - DFS or Kahn? Kahn gives levels (used in Q24) and the cycle check is a count; DFS gives a canonical order and generalises to strongly connected components (Part 14).
 
@@ -5702,8 +5702,8 @@ edge cases ok
 - No edges: everyone has 0 neighbours, answer n - 1.
 - All ties: the largest index, not the first.
 - Repeated edges: keep the minimum weight, do not overwrite with the last one.
-- An edge longer than the threshold may still be part of no useful path, but the shortest path through other cities may be shorter than the edge itself.
-- Use infinity as a float and test `f[i][k] == INF` before adding, or the sum silently stays infinite (it is fine in Python, but in C++ it would overflow).
+- A direct edge longer than the threshold does not rule a pair out: a path through other cities can be shorter than that edge.
+- With float infinity, `inf + w` stays `inf`, so Python needs no special check. With an integer sentinel (the C++ or Java habit), check `f[i][k]` first or the sum can overflow.
 - Do not count the city itself.
 
 **Follow-ups:**
@@ -5873,7 +5873,7 @@ edge cases ok
 - Repeat n times: pick the unused point `u` with the smallest `dist` (a linear scan), add `dist[u]` to the total, mark it used. Then for each unused `v`, `dist[v] = min(dist[v], manhattan(u, v))`.
 - Why it is right: the cut property. For the tree built so far, the cheapest edge leaving it is in some minimum spanning tree, so adding it never hurts.
 - Why a heap is not used: the heap version is O((E) log V) with E = n^2/2 edges, which is worse than the O(n^2) scan. Distances are computed on the fly, so no edge list is stored.
-- When something else is better: a sparse graph (E much less than V^2). Then heap-based Prim at O(E log V) or Kruskal at O(E log E) wins. Kruskal is also nicer when edges arrive as a list or when you want to stop at k components. Kruskal details are in Part 14.
+- When something else is better: a sparse graph (E much less than V^2). Then heap-based Prim at O(E log V) or Kruskal at O(E log E) wins. Kruskal is also nicer when edges arrive as a list or when you want to stop at k components. Kruskal is Q29.
 - Unique weight, not unique tree: every minimum spanning tree has the same total weight by definition (the minimum), so the answer is well-defined. Trees can differ when edge weights tie. Three points with all pairwise distances 2 have three different minimum spanning trees, all of weight 4 (shown in the code by trying every spanning tree).
 
 **Complexity:** Time O(n^2): n rounds, each a linear scan plus a linear update. About 10^6 distance computations for n = 1000. Space O(n) for `dist` and `used`.
@@ -6373,7 +6373,7 @@ edge cases ok
 **Follow-ups:**
 - *Do it with DFS instead?* Build row-to-stones and column-to-stones maps, then DFS over stones; same count of groups, O(n) time.
 - *Why does removal order not matter for the count?* Any group can always be reduced to one stone, and groups never merge when stones are removed.
-- *What if stones can be added too?* Union-find handles additions, which is the online connectivity pattern of the number-of-islands-II question later in this part.
+- *What if stones can be added too?* Union-find handles additions, which is the online connectivity pattern of Q43 (number of islands II).
 
 **Common mistakes:**
 - Using the raw row and column numbers as node ids so that row 3 and column 3 collide.
@@ -7462,4 +7462,241 @@ edge cases ok
 - Forgetting n = 1 and n = 2.
 - Looping while the leaf list is not empty instead of while more than two nodes remain.
 - Returning an unsorted list.
+
+### Q46 ⭐⭐ 🟡 Pacific Atlantic water flow. `heights` is an m x n grid of integers (1 <= m, n <= 200, 0 <= value <= 10^5). Water flows from a cell to an up, down, left or right neighbour of equal or lower height. The Pacific touches the top and left edges and the Atlantic touches the bottom and right edges. Return every cell [r, c] from which water can reach both oceans, sorted by row then column. Example: heights=[[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]] -> [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]; heights=[[2, 1], [1, 2]] -> [[0, 0], [0, 1], [1, 0], [1, 1]]; heights=[[1]] -> [[0, 0]].
+**Asked at:** Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
+
+**Pattern:** Multi-source BFS on a grid, run backwards from the targets.
+
+**Say this first (1 line):** "Instead of asking where each cell can flow, I start at each ocean's edge and walk uphill or level, once per ocean; the answer is the intersection."
+
+**Brute force:** From every cell, search downhill and check whether it touches both oceans. Each search is O(mn), so O((mn)^2) = 1.6 * 10^9 at 200 x 200. It is the checker.
+
+**Optimal:**
+- Seed one BFS with all top and left edge cells (Pacific), and another with all bottom and right edge cells (Atlantic).
+- Reverse the flow rule: from cell `u` you may step to neighbour `v` only if `h[v] >= h[u]`. That means water at `v` can run down to `u`.
+- A cell is in the answer if both searches reached it.
+- Why it is right: a downhill path from a cell to an edge, read backwards, is an uphill-or-level path from the edge to the cell.
+- Equal heights flow both ways, so use `>=`, not `>`. The visited set stops loops on flat areas.
+
+**Complexity:** O(mn) time (each cell enters each BFS at most once) and O(mn) space.
+
+**Dry run:** `[[2,1],[1,2]]`.
+- Pacific seeds: (0,0), (0,1), (1,0). From (0,1), height 1, the cell (1,1) has height 2 >= 1, so it is added. All 4 cells.
+- Atlantic seeds: (1,0), (1,1), (0,1). From (1,0), height 1, the cell (0,0) has height 2 >= 1. All 4 cells.
+- Intersection: all 4.
+
+**Code:**
+```python
+import random
+from collections import deque
+
+random.seed(46)
+STEPS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+def pacific_atlantic(h):
+    m, n = len(h), len(h[0])
+
+    def reach(starts):                      # walk UPHILL (or level) from the ocean
+        seen = set(starts)
+        q = deque(seen)
+        while q:
+            r, c = q.popleft()
+            for dr, dc in STEPS:
+                x, y = r + dr, c + dc
+                if 0 <= x < m and 0 <= y < n and (x, y) not in seen and h[x][y] >= h[r][c]:
+                    seen.add((x, y))
+                    q.append((x, y))
+        return seen
+
+    pac = reach([(0, c) for c in range(n)] + [(r, 0) for r in range(m)])
+    atl = reach([(m - 1, c) for c in range(n)] + [(r, n - 1) for r in range(m)])
+    return [list(cell) for cell in sorted(pac & atl)]
+
+def brute(h):                               # from every cell, flow DOWNHILL and see which edges it hits
+    m, n = len(h), len(h[0])
+    out = []
+    for sr in range(m):
+        for sc in range(n):
+            seen, stack = {(sr, sc)}, [(sr, sc)]
+            while stack:
+                r, c = stack.pop()
+                for dr, dc in STEPS:
+                    x, y = r + dr, c + dc
+                    if 0 <= x < m and 0 <= y < n and (x, y) not in seen and h[x][y] <= h[r][c]:
+                        seen.add((x, y))
+                        stack.append((x, y))
+            if any(r == 0 or c == 0 for r, c in seen) and any(r == m - 1 or c == n - 1 for r, c in seen):
+                out.append([sr, sc])
+    return out
+
+ex = [[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]]
+want = [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]
+assert pacific_atlantic(ex) == want == brute(ex)
+assert pacific_atlantic([[1]]) == [[0, 0]]
+assert pacific_atlantic([[2, 1], [1, 2]]) == [[0, 0], [0, 1], [1, 0], [1, 1]]
+print("examples ok:", len(want), "cells for the 5 x 5 grid")
+
+for _ in range(1000):
+    m, n = random.randint(1, 6), random.randint(1, 6)
+    top = random.choice([1, 3, 20])
+    g = [[random.randint(0, top) for _ in range(n)] for _ in range(m)]
+    assert pacific_atlantic(g) == brute(g), g
+print("1000 seeded random grids: reverse BFS == per-cell downhill search")
+
+assert len(pacific_atlantic([[7] * 200 for _ in range(200)])) == 40000
+assert pacific_atlantic([[1, 2, 3]]) == [[0, 0], [0, 1], [0, 2]]
+print("200 x 200 flat grid: all 40000 cells; a single row touches both oceans everywhere")
+```
+
+**Output (my run):**
+```
+examples ok: 7 cells for the 5 x 5 grid
+1000 seeded random grids: reverse BFS == per-cell downhill search
+200 x 200 flat grid: all 40000 cells; a single row touches both oceans everywhere
+```
+
+**Edge cases:**
+- One cell, one row or one column: every cell touches both oceans.
+- A flat grid: every cell is in the answer.
+- A high ridge: cells on one side reach only one ocean, but the ridge cells reach both.
+
+**Follow-ups:**
+- *Surrounded regions (capture every 'O' region that does not touch the border)?* Same idea: search from the border 'O' cells, mark them safe, flip all other 'O' cells to 'X'. O(mn).
+- *8 directions?* Add the four diagonal offsets; nothing else changes.
+- *DFS instead of BFS?* Fine, but use an explicit stack: 40,000 cells can be deeper than the recursion limit.
+
+**Common mistakes:**
+- Searching from every cell and timing out.
+- Keeping the downhill comparison when walking backwards from the ocean.
+- Using one shared visited set for both oceans.
+- Using `>` and losing flat areas.
+
+
+### Q47 ⭐⭐ 🟡 Evaluate division. `equations[i] = [a, b]` with `values[i]` means a / b = values[i] (variables are strings, every value is positive, and the equations never contradict each other). Up to 10^5 equations and 10^5 queries. For each query [c, d] return c / d, or -1.0 if it cannot be derived or either variable never appears. Example: equations=[['a', 'b'], ['b', 'c']], values=[2.0, 3.0], queries=[['a', 'c'], ['b', 'a'], ['a', 'e'], ['a', 'a'], ['x', 'x']] -> [6.0, 0.5, -1.0, 1.0, -1.0].
+**Asked at:** Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
+
+**Pattern:** A weighted graph in disguise. `a / b = v` is an edge a -> b with weight v and an edge b -> a with weight 1/v; a query is the product of weights along any path.
+
+**Say this first (1 line):** "Variables are nodes, each equation is two directed edges; I give every variable a value relative to one root per component, and then each query is one division."
+
+**Brute force:** A DFS or BFS per query, multiplying ratios along the path. O(Q * (V + E)), which is 10^10 in the worst case here. It is the right first answer, and the checker.
+
+**Optimal:**
+- Build the graph with both directions.
+- For each component pick a root with potential 1.0. BFS: if `u / v = ratio`, then `pot[v] = pot[u] / ratio`, where `pot[x]` means x / root.
+- Query `c / d`: if both are known and in the same component, answer `pot[c] / pot[d]` (the root cancels). Otherwise -1.0.
+- No contradictions means every path between two nodes gives the same product, so the BFS tree is enough.
+- Iterative BFS, so a chain of 10^5 equations is fine.
+
+**Complexity:** O(V + E) preprocessing, then O(1) per query on average. O(V + E) space.
+
+**Dry run:** `a/b = 2`, `b/c = 3`, root `a`.
+- `pot[a] = 1`, `pot[b] = 1 / 2`, `pot[c] = 0.5 / 3 = 1/6`.
+- `a/c = 1 / (1/6) = 6`. `b/a = 0.5`. `e` is unknown, so -1.0. `x/x` is -1.0 because `x` never appears.
+
+**Code:**
+```python
+import random
+from collections import defaultdict, deque
+
+def calc_equation(equations, values, queries):
+    graph = defaultdict(list)
+    for (a, b), v in zip(equations, values):
+        graph[a].append((b, v))             # a / b = v
+        graph[b].append((a, 1 / v))         # b / a = 1 / v
+
+    pot, comp = {}, {}                      # pot[x] = x / (root of its component)
+    for root in graph:
+        if root in pot:
+            continue
+        pot[root], comp[root] = 1.0, root
+        q = deque([root])
+        while q:
+            u = q.popleft()
+            for v, ratio in graph[u]:       # u / v = ratio, so v / root = (u / root) / ratio
+                if v not in pot:
+                    pot[v], comp[v] = pot[u] / ratio, root
+                    q.append(v)
+
+    return [pot[c] / pot[d] if c in pot and d in pot and comp[c] == comp[d] else -1.0
+            for c, d in queries]
+
+def brute(equations, values, queries):      # fresh DFS per query, multiplying along the path
+    graph = defaultdict(list)
+    for (a, b), v in zip(equations, values):
+        graph[a].append((b, v))
+        graph[b].append((a, 1 / v))
+    out = []
+    for c, d in queries:
+        ans = -1.0
+        if c in graph and d in graph:
+            stack, seen = [(c, 1.0)], {c}
+            while stack:
+                u, acc = stack.pop()
+                if u == d:
+                    ans = acc
+                    break
+                for v, r in graph[u]:
+                    if v not in seen:
+                        seen.add(v)
+                        stack.append((v, acc * r))
+        out.append(ans)
+    return out
+
+def close(x, y):
+    return all(abs(a - b) <= 1e-9 * max(1.0, abs(b)) for a, b in zip(x, y)) and len(x) == len(y)
+
+eq = [["a", "b"], ["b", "c"]]
+val = [2.0, 3.0]
+qs = [["a", "c"], ["b", "a"], ["a", "e"], ["a", "a"], ["x", "x"]]
+got = calc_equation(eq, val, qs)
+assert close(got, [6.0, 0.5, -1.0, 1.0, -1.0]) and close(got, brute(eq, val, qs))
+print("example:", got)
+
+random.seed(47)
+for _ in range(1000):
+    k = random.randint(2, 7)
+    names = [f"v{i}" for i in range(k)]
+    truth = {x: random.choice([0.5, 1.0, 2.0, 4.0, 5.0]) for x in names}   # consistent by construction
+    pairs = [random.sample(names, 2) for _ in range(random.randint(1, 8))]
+    vals = [truth[a] / truth[b] for a, b in pairs]
+    queries = [[random.choice(names + ["zz"]), random.choice(names + ["zz"])] for _ in range(10)]
+    a1 = calc_equation(pairs, vals, queries)
+    assert close(a1, brute(pairs, vals, queries)), (pairs, vals, queries)
+    for (c, d), r in zip(queries, a1):
+        assert r == -1.0 or close([r], [truth[c] / truth[d]])
+print("1000 seeded consistent systems: one BFS per component == DFS per query == ground truth")
+
+n = 10**5
+chain = [[str(i), str(i + 1)] for i in range(n)]
+assert close(calc_equation(chain, [1.0] * n, [["0", str(n)]]), [1.0])
+print("chain of", n, "equations answered without recursion")
+assert calc_equation([], [], [["a", "a"]]) == [-1.0]
+print("edge cases ok")
+```
+
+**Output (my run):**
+```
+example: [6.0, 0.5, -1.0, 1.0, -1.0]
+1000 seeded consistent systems: one BFS per component == DFS per query == ground truth
+chain of 100000 equations answered without recursion
+edge cases ok
+```
+
+**Edge cases:**
+- `a / a` for a known variable is 1.0; for an unknown variable it is -1.0.
+- Two separate components: -1.0 across them.
+- Floats: compare with a tolerance, and expect drift on very long chains of uneven ratios.
+
+**Follow-ups:**
+- *Equations arrive as a stream, mixed with queries?* Weighted union-find: each node stores its ratio to its parent, and path compression multiplies the ratios. Near-constant per operation.
+- *Detect a contradiction?* While searching, if an already valued node gets a different value (beyond a tolerance), report it.
+- *Currency conversion with real rates?* Cycles no longer multiply to 1. Best rate or arbitrage is then a shortest-path problem on `-log(rate)` with Bellman-Ford (Q28).
+
+**Common mistakes:**
+- Adding only the `a -> b` edge.
+- Returning 1.0 for an unknown variable divided by itself.
+- Forgetting the visited set and looping between a and b.
+- Running a full search per query after being told there are many queries.
 

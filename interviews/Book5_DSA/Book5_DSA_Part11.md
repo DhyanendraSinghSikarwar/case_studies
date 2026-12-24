@@ -2,11 +2,13 @@
 
 **Topic:** Python DSA for product-company interviews: two-dimensional DP states and how to derive the transition, grid DP (unique paths with and without obstacles, minimum path sum with the path recovered under an explicit tie rule, triangle, minimum falling path, counting minimum-cost paths, paths whose sum is divisible by k with a modulus, maximal square, the dungeon game solved backwards, cherry pickup as a two-walker DP), two-sequence string DPs (longest common subsequence as a length and as the lexicographically smallest string, longest common substring, edit distance as a value and as an edit script, shortest common supersequence, minimum ASCII delete sum, interleaving string, distinct subsequences as a counting DP, longest repeating subsequence, regular expression matching, wildcard matching as a counting table), palindromic DPs (longest palindromic subsequence, counting palindromic substrings with a table, palindrome partitioning with minimum cuts), interval DP (burst balloons, matrix chain multiplication with its parenthesisation, minimum cost to cut a stick, minimum score triangulation, strange printer), a DAG DP over a matrix (longest increasing path), bitmask DP at a basic level (assigning tasks, travelling salesman with a small number of cities), space optimisation to one or two rows, reconstruction of solutions with explicit tie rules, counting versus optimising DPs, modulo arithmetic, and Python specifics (memoised recursion on an n x m state grid versus bottom-up, `functools.lru_cache` with tuple keys, cache size and recursion depth)
 
-**Target:** 35  |  **Actual:** 35 (⭐⭐⭐ 9, ⭐⭐ 15, ⭐ 11)  |  **Date:** 2026-10-29  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 35  |  **Actual:** 37  |  **Date:** 2026-10-29, refreshed 2026-12-24 (Q36 and Q37 added)
 
-Scope note: this part owns two-dimensional DP: grids, two-string tables, interval DP and basic bitmask DP. Part 3 owns the string patterns around it (expand-around-center and the longest palindromic substring are 'Part 3 Q9' and 'Part 3 Q8', the single-edit test is 'Part 3 Q34', edit distance and LCS at concept level with a memoised recursion are 'Part 3 Q35', and the two-pointer boolean wildcard matcher is 'Part 3 Q38'; here the same ideas appear as full tabulated DPs, with space optimisation and reconstruction, and the wildcard question Q17 adds a counting table instead of repeating the boolean matcher; the palindromic-substring question Q12 reuses the Part 3 Q9 problem only to build the interval table and a one-row version), Part 5 owns binary search, Part 9 owns graphs (shortest paths on a DAG as a DP are 'Part 9 Q40'; Q24, the longest increasing path in a matrix, is the matrix version solved bottom-up and does not repeat the graph material), Part 10 owns DP I (the at-most-k stock table is 'Part 10 Q29', the `[[0]*n]*m` aliasing trap is 'Part 10 Q31' and 'ones and zeroes', the two-capacity knapsack, is 'Part 10 Q39'; none of them is duplicated here, Q1 and Q6 only point to Q31 and Q29, and Q39 is named only to mark the edge of this part), Part 12 owns backtracking (enumerating the paths, cuts or orderings instead of counting or optimising them: every question here returns a count, a length, an optimum or one optimal object under a tie rule), and Part 13 owns math. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each Part N Qn reference was checked against its heading by build.py, and every within-part reference (Q17 in Q9) was checked by build.py against the final question numbers. Conventions: every question states its constraints, whether the answer is returned exactly (Python integers do not overflow) or modulo 10^9 + 7 (Q27 and Q28 only), and its return value for degenerate input (an empty string, an empty list, a 1 x 1 grid, an impossible or zero-length case as the prompt says). Every prompt asks the answer to include a table walk-through on the first example and a seeded random cross-check of the solution against a brute-force, plain-recursion or standard-library oracle on small inputs. Recursion: the prompts whose natural top-down recursion nests past 1000 say a bottom-up solution is required, because CPython's default recursion limit is 1000 and the call depth of a memoised recursion on a two-sequence or a grid table grows with the sum of the two sizes (demonstrated by running code, an observation and not a rule: a memoised LCS on two 300-letter strings runs and on two 400-letter strings runs, the same recursion raises RecursionError for two disjoint 520-, 600- and 1000-letter strings; a memoised edit distance, ASCII delete sum at 1000 x 1000, a memoised longest palindromic subsequence on 2000 letters and a memoised regular-expression match of 1000 letters against `a*` repeated 500 times all raise RecursionError; memoised grid recursion with the cache key `(i, j)` on a 600 x 600 grid is 1199 deep and raises RecursionError while 400 x 400 is 799 deep and works; a memoised longest-increasing-path DFS on a 61 x 61 winding corridor of increasing values raises RecursionError), and no prompt relies on raising the limit and no claim is made about the C stack. Questions whose answer would not be unique say exactly what is accepted: every reconstruction question fixes an explicit tie rule (minimum path moves: lexicographically smallest string with 'D' < 'R', Q14; LCS string: lexicographically smallest, Q10; edit script: lexicographically smallest over D < I < M < S, Q15; shortest common supersequence: lexicographically smallest, Q16; matrix-chain parenthesisation: smallest split index, applied recursively, Q23; task assignment: lexicographically smallest list, Q31; longest common substring: smallest i then smallest j, Q11), and each rule was verified against an oracle that enumerates every candidate and applies the same rule. Each question is a frozen, self-contained prompt with a precise statement, constraints, input format and at least one input/output example; every example below is rendered from the same data that scratch/B5P11_wavea/check_examples.py executes (python3 -I) against reference solutions, so no example can differ from what was run. Cross-checks: each reference against an independent brute force, plain recursion, `re.fullmatch` (regular expressions), a breadth-first search over printed states (strange printer) or an instrumented `lru_cache` recursion (cache size and depth) on 300 seeded random small inputs per question (fewer for the slowest oracles), for example all subsequences for the palindromic and common-subsequence questions, every path for the grid questions, every pair of paths for cherry pickup, every permutation for assignment, travelling salesman and cut-a-stick, every parenthesisation for matrix chain and every index combination for distinct subsequences. Claims tested by running code: every pair of strings of length up to 4 over {a, b} (961 pairs) agrees with the oracle for the lexicographically smallest LCS, the shortest common supersequence, the edit script (which also turns `a` into `b` and has as many non-match letters as the edit distance), the longest common substring and the ASCII delete sum; every binary-string table up to length 8 gives the longest palindromic subsequence equal to the LCS of the string with its reverse, the one-row interval version and the oracle, and the palindromic-substring count and minimum cuts agree with their oracles; every 2 x 3 grid with values 0..2 and every 3 x 3 grid with values 0..1 (1241 grids) gives the same minimum-path string and minimum-path count as the oracle, and every assignment matrix of 0 and 1 of size 3 x 3 the same assignment; every matrix chain of 4 matrices with dimensions 1..3 agrees with the enumeration; the closed forms C(m + n - 2, m - 1) for unique paths (and for the obstacle-free grid), C(n + k - 1, k - 1) for k stars in the wildcard count, C(50, 25) for distinct subsequences of a^50 equal to a^25 and C(198, 99) for the minimum-cost path count on a zero grid (which exceeds 10^9 + 7, so the modulus matters); a greedy move fails for minimum path sum on 98 of 500 random grids; the maximum-total-sum path needs more health than the optimum on 5 of 500 random dungeon grids (so a forward DP is not enough); a parent-pointer rebuild from a prefix table gives a different minimum path than the suffix tie rule on 244 of 500 and the classic back-pointer LCS walk gives a different string than the lexicographically smallest one on 39 of 500; the order among equal values does not matter for the longest increasing path (300 shuffles); the boolean wildcard result equals a regular-expression translation on 600 random inputs and equals ways > 0; the cache of an `lru_cache` function rejects a list argument with TypeError (unhashable). Both branches of every boolean or sentinel answer occurred in the random tests, and all solutions run at the stated maximum sizes (1000 x 1000 string tables, 2000-letter palindrome tables, 200 x 200 grids, 300 balloons, 200 matrices, 1500 x 1500 grid statistics, 15 tasks, 12 cities) in a fraction of a second to a few seconds in this sandbox (sandbox timing, not a proof of big-O). Questions are paraphrased from well-known problems and named by common names only.
+Scope note: this part owns two-dimensional DP: grids, two-string tables, interval DP and basic bitmask DP. Related material elsewhere: longest palindromic substring and counting palindromes by expand-around-centre (Part 3 Q8 and Part 3 Q9), the single-edit test (Part 3 Q34), edit distance and LCS at concept level (Part 3 Q35), the two-pointer wildcard matcher (Part 3 Q38), shortest paths on a DAG (Part 9 Q40), one-dimensional DP and knapsacks (Part 10), and enumeration by backtracking (Part 12).
 
-Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so no page was opened; every external source is a WebSearch snippet or result summary only (see research_notes/Book5_Part11_sources.md). Searches returned DP pattern guides (techinterview.org 2D and interval and advanced DP posts, a LeetCode Discuss 13-patterns post, codemia, a DP pattern cheat sheet) that group LCS, edit distance, regular-expression and wildcard matching, grid paths, burst balloons, matrix chain and bitmask DP, and candidate-reported Flipkart rounds (a 2020 on-campus report with a longest palindromic substring solved by a 2-D boolean table and a 2024 off-campus SDE-1 report with a 2D DP array-splitting question; self-reported, unverified); nothing was found tying edit distance, LCS or any other item to a named company, so 'Asked at' tags name source types, not verified company reports. Items such as dungeon game, distinct subsequences, minimum cost to cut a stick, strange printer, cherry pickup and minimum score triangulation come from editor knowledge of standard lists. The bounds and uniqueness claims above were checked by running code (Python 3.13), not taken from a page. Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only.
+Conventions: every question states its constraints and the return value for degenerate input. Python integers do not overflow; a modulus is used only where the prompt asks. Where many answers are optimal, the prompt fixes a tie rule. Where the natural top-down recursion nests past CPython's default limit of 1000, the answer is bottom-up and does not rely on raising the limit. Recursion pass/fail results are observations on one machine (Python 3.13), not rules.
+
+Evidence limits: no source page was opened; external sources are search snippets only (see research_notes/Book5_Part11_sources.md), and none ties a question to a named company with certainty. Star ratings are editorial judgement.
 
 ---
 
@@ -577,7 +579,7 @@ greedy was wrong on 141 of 500 random grids (this seed)
 
 ---
 
-### Q4 ⭐⭐⭐ 🟡 Triangle: minimum path from top to bottom. `triangle` has 1 <= r <= 200 rows, row i has i + 1 integers (|value| <= 10^4). From index j in a row you may move to index j or j + 1 of the next row. Return the smallest sum from the top to any cell in the last row. Solve it bottom-up in O(r) extra space by overwriting one row, and say why top-down rows need the edge handling that the bottom-up version avoids. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against a plain recursion without a memo (r <= 8) on small inputs. Example: triangle=[[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]] -> 11; triangle=[[-10]] -> -10; triangle=[[1], [2, 3]] -> 3; triangle=[[-1], [2, 3], [1, -1, -3]] -> -1.
+### Q4 ⭐⭐ 🟡 Triangle: minimum path from top to bottom. `triangle` has 1 <= r <= 200 rows, row i has i + 1 integers (|value| <= 10^4). From index j in a row you may move to index j or j + 1 of the next row. Return the smallest sum from the top to any cell in the last row. Solve it bottom-up in O(r) extra space by overwriting one row, and say why top-down rows need the edge handling that the bottom-up version avoids. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against a plain recursion without a memo (r <= 8) on small inputs. Example: triangle=[[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]] -> 11; triangle=[[-10]] -> -10; triangle=[[1], [2, 3]] -> 3; triangle=[[-1], [2, 3], [1, -1, -3]] -> -1.
 **Asked at:** 2D DP pattern guides and lists (techinterview.org two-dimensional DP interview patterns, a LeetCode Discuss '13 DP patterns' post, codemia 2D DP and DP on strings and intervals; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Triangle DP, optimising (min), solved bottom-up so the answer collapses into one cell.
@@ -914,7 +916,7 @@ min(up, left) without up-left is wrong on 98 of 512 3x3 matrices; e.g. ['000', '
 - The area, not the side, is the answer (`['0']` -> 0, `['11','11']` -> 4).
 
 **Follow-ups:**
-- Largest rectangle of ones? Different DP: heights plus a monotonic stack per row (Part 4).
+- Largest rectangle of ones? Different DP: heights plus a monotonic stack per row (Part 4 Q28).
 - Count all all-ones squares? Sum the `side` table: a corner with side k adds k squares.
 - Input as ints instead of strings? Change `== '1'` to `== 1`; do not compare `'1' == 1`.
 
@@ -1118,7 +1120,7 @@ memoised recursion, 1000 x 1000 random letters: RecursionError
 
 ---
 
-### Q7 ⭐⭐⭐ 🟡 Longest palindromic subsequence (length). `s` is a lowercase string with 1 <= len <= 2000. Return the length of the longest subsequence that reads the same forwards and backwards (not necessarily contiguous; the contiguous version is Part 3 Q8). Give the interval recurrence on `dp[i][j]` (equal ends: 2 + inside; otherwise the better of dropping either end), the order in which i and j must be filled, and then the link `LPS(s) = LCS(s, reversed s)`. Sizes are large enough that a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and raise RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). Add one line on the minimum number of insertions (or deletions) that make `s` a palindrome. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against all subsequences enumerated (len <= 12), and the LCS-with-the-reverse formulation on small inputs. Example: s='bbbab' -> 4; s='cbbd' -> 2; s='a' -> 1; s='abcd' -> 1; s='agbdba' -> 5.
+### Q7 ⭐⭐ 🟡 Longest palindromic subsequence (length). `s` is a lowercase string with 1 <= len <= 2000. Return the length of the longest subsequence that reads the same forwards and backwards (not necessarily contiguous; the contiguous version is Part 3 Q8). Give the interval recurrence on `dp[i][j]` (equal ends: 2 + inside; otherwise the better of dropping either end), the order in which i and j must be filled, and then the link `LPS(s) = LCS(s, reversed s)`. Sizes are large enough that a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and raise RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). Add one line on the minimum number of insertions (or deletions) that make `s` a palindrome. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against all subsequences enumerated (len <= 12), and the LCS-with-the-reverse formulation on small inputs. Example: s='bbbab' -> 4; s='cbbd' -> 2; s='a' -> 1; s='abcd' -> 1; s='agbdba' -> 5.
 **Asked at:** 2D DP pattern guides and lists (techinterview.org two-dimensional DP interview patterns, a LeetCode Discuss '13 DP patterns' post, codemia 2D DP and DP on strings and intervals; search snippets only, not opened) | Candidate-reported Flipkart rounds (a 2020 on-campus Naukri Code360 report with a longest palindromic substring solved by a 2-D boolean DP table, a 2024 off-campus SDE-1 LeetCode Discuss report with a 2D DP array-splitting question; search-result summaries only, pages not opened; self-reported, unverified)
 
 **Pattern:** Interval DP (state is a range [i, j]; shorter ranges first), with a bridge to the LCS table.
@@ -1564,7 +1566,7 @@ memoised recursion, 1000 x 1000 random letters: RecursionError
 
 ---
 
-### Q9 ⭐⭐⭐ 🔴 Regular expression matching. `s` is a lowercase string (0 <= len <= 1000) and `p` a pattern (0 <= len <= 1000) over lowercase letters, '.' (matches any single character) and '*' (matches zero or more copies of the character or '.' just before it). A '*' never starts the pattern and never follows another '*'. Return True only if `p` matches the WHOLE string `s`. Define `dp[i][j]` on suffixes or prefixes, give the transitions for a plain character, '.', and a starred item (zero copies versus one more copy), and state the complexity. Sizes are large enough that a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and raise RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). Wildcard matching with '?' and '*' is a different grammar (Part 3 Q38 and Q17 of this part). In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against re.fullmatch from the standard library on small inputs. Example: s='aa', p='a' -> False; s='aa', p='a*' -> True; s='ab', p='.*' -> True; s='aab', p='c*a*b' -> True; s='mississippi', p='mis*is*p*.' -> False; s='', p='a*b*' -> True.
+### Q9 ⭐⭐ 🔴 Regular expression matching. `s` is a lowercase string (0 <= len <= 1000) and `p` a pattern (0 <= len <= 1000) over lowercase letters, '.' (matches any single character) and '*' (matches zero or more copies of the character or '.' just before it). A '*' never starts the pattern and never follows another '*'. Return True only if `p` matches the WHOLE string `s`. Define `dp[i][j]` on suffixes or prefixes, give the transitions for a plain character, '.', and a starred item (zero copies versus one more copy), and state the complexity. Sizes are large enough that a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and raise RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). Wildcard matching with '?' and '*' is a different grammar (Part 3 Q38 and Q17 of this part). In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against re.fullmatch from the standard library on small inputs. Example: s='aa', p='a' -> False; s='aa', p='a*' -> True; s='ab', p='.*' -> True; s='aab', p='c*a*b' -> True; s='mississippi', p='mis*is*p*.' -> False; s='', p='a*b*' -> True.
 **Asked at:** 2D DP pattern guides and lists (techinterview.org two-dimensional DP interview patterns, a LeetCode Discuss '13 DP patterns' post, codemia 2D DP and DP on strings and intervals; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Two-sequence DP where one pattern item can consume 0, 1 or many letters (a "star" state with two exits).
@@ -1787,7 +1789,7 @@ memoised recursion on 'a' * n vs 'a*' * (n/2):
 
 ---
 
-### Q10 ⭐⭐ 🟡 Recover the longest common subsequence itself. `a` and `b` are lowercase strings with 0 <= len <= 1000. Return a longest common subsequence as a string ('' if there is none). Many LCS strings can exist, so the tie rule is fixed: return the lexicographically smallest among all longest common subsequences. Build the table on suffixes (`f[i][j]` = LCS length of a[i:] and b[j:]) and walk forward, at each step taking the smallest letter c that has a next occurrence i' >= i in `a` and j' >= j in `b` with `1 + f[i'+1][j'+1] == f[i][j]`, using the FIRST such occurrences. Explain why the usual back-pointer walk from the bottom-right cell does not give this string by itself. Sizes are large enough that a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and raise RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every common subsequence of strings of length at most 8 and taking the longest, then the smallest on small inputs. Example: a='abcde', b='ace' -> 'ace'; a='abcbdab', b='bdcaba' -> 'bcab'; a='abc', b='def' -> ''; a='zxy', b='xyz' -> 'xy'; a='', b='' -> ''.
+### Q10 ⭐ 🟡 Recover the longest common subsequence itself. `a` and `b` are lowercase strings with 0 <= len <= 1000. Return a longest common subsequence as a string ('' if there is none). Many LCS strings can exist, so the tie rule is fixed: return the lexicographically smallest among all longest common subsequences. Build the table on suffixes (`f[i][j]` = LCS length of a[i:] and b[j:]) and walk forward, at each step taking the smallest letter c that has a next occurrence i' >= i in `a` and j' >= j in `b` with `1 + f[i'+1][j'+1] == f[i][j]`, using the FIRST such occurrences. Explain why the usual back-pointer walk from the bottom-right cell does not give this string by itself. Sizes are large enough that a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and raise RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every common subsequence of strings of length at most 8 and taking the longest, then the smallest on small inputs. Example: a='abcde', b='ace' -> 'ace'; a='abcbdab', b='bdcaba' -> 'bcab'; a='abc', b='def' -> ''; a='zxy', b='xyz' -> 'xy'; a='', b='' -> ''.
 **Asked at:** 2D DP pattern guides and lists (techinterview.org two-dimensional DP interview patterns, a LeetCode Discuss '13 DP patterns' post, codemia 2D DP and DP on strings and intervals; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Two-sequence DP on suffixes, then a forward walk with an explicit tie rule. The table gives the LENGTH; the rule picks WHICH string.
@@ -1806,7 +1808,7 @@ memoised recursion on 'a' * n vs 'a*' * (n/2):
 - Space: reconstruction needs the whole table (it needs `f` at arbitrary cells), so O(mn). Two rows give only the length. Hirschberg's divide and conquer recovers one LCS in O(n) space, but the smallest-string rule is easier with the table.
 - Recursion: the top-down version `f(i, j)` nests up to `m + n` frames. As observed on Python 3.13 with the default limit 1000: two random 300-letter strings run fine; two disjoint 1000-letter strings (worst case: depth 2000) raise `RecursionError`. The prompt needs 1000 x 1000, so use the loops. Observation, not a rule: depth depends on the strings and the call path.
 
-**Complexity:** Table O(mn) time and space. The walk does at most `min(m, n)` steps, each scanning up to 26 letters with `str.index` (O(len) each), so O(min(m,n) * 26 * (m+n)) worst case, which stays below the table cost for the prompt sizes. Brute force O(2^m + 2^n).
+**Complexity:** Table O(mn) time and space. The walk does at most `min(m, n)` steps, each scanning up to 26 letters with `str.index` (O(len) each), so O(min(m,n) * 26 * (m+n)) character steps in the worst case. Each scan stops at the first hit and runs at C speed, so in practice it is far cheaper than filling the million-cell table; precomputed next-occurrence tables would remove the scans. Brute force O(2^m + 2^n).
 
 **Dry run:** `a = 'abcde'`, `b = 'ace'`. Rows are `i` (suffix of a), columns `j` (suffix of b).
 
@@ -2145,7 +2147,7 @@ edge asserts ok
 - Running j ascending in the one-row version (the diagonal gets overwritten).
 - Reporting the END indices instead of the START indices the prompt asks for.
 
-### Q12 ⭐⭐ 🟡 Count palindromic substrings with a DP table. `s` is a lowercase string with 1 <= len <= 1000. Count the substrings (by position) that are palindromes. Part 3 Q9 owns expand-around-center and Part 3 Q8 the longest palindromic substring; here use the interval table `dp[i][j] = s[i] == s[j] and (j - i < 3 or dp[i+1][j-1])`, say in which order i and j must be filled so that `dp[i+1][j-1]` is ready, then shrink it to ONE row and say which direction the inner loop must run. State the time and space of both this and expand-around-center, and when each wins. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every substring and checking it, and expand-around-center on small inputs. Example: s='abc' -> 3; s='aaa' -> 6; s='abba' -> 6; s='a' -> 1; s='abacaba' -> 12.
+### Q12 ⭐ 🟡 Count palindromic substrings with a DP table. `s` is a lowercase string with 1 <= len <= 1000. Count the substrings (by position) that are palindromes. Part 3 Q9 owns expand-around-center and Part 3 Q8 the longest palindromic substring; here use the interval table `dp[i][j] = s[i] == s[j] and (j - i < 3 or dp[i+1][j-1])`, say in which order i and j must be filled so that `dp[i+1][j-1]` is ready, then shrink it to ONE row and say which direction the inner loop must run. State the time and space of both this and expand-around-center, and when each wins. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every substring and checking it, and expand-around-center on small inputs. Example: s='abc' -> 3; s='aaa' -> 6; s='abba' -> 6; s='a' -> 1; s='abacaba' -> 12.
 **Asked at:** 2D DP pattern guides and lists (techinterview.org two-dimensional DP interview patterns, a LeetCode Discuss '13 DP patterns' post, codemia 2D DP and DP on strings and intervals; search snippets only, not opened) | Candidate-reported Flipkart rounds (a 2020 on-campus Naukri Code360 report with a longest palindromic substring solved by a 2-D boolean DP table, a 2024 off-campus SDE-1 LeetCode Discuss report with a 2D DP array-splitting question; search-result summaries only, pages not opened; self-reported, unverified)
 
 **Pattern:** Interval DP on substrings `[i, j]`: a substring is a palindrome if its ends match and the inside is a palindrome.
@@ -2730,7 +2732,7 @@ edge asserts ok
 - Forgetting the infinity border and reading out of range on the last row or column.
 - Adding `grid[i][j]` twice, or leaving out the end cell in the base case.
 
-### Q15 ⭐⭐ 🟡 Edit distance with the edit script. `a` and `b` are lowercase strings with 0 <= len <= 300 each. Return `[distance, script]` where `script` is a string over the letters D (delete the next letter of `a`), I (insert the next letter of `b`), M (match: the next letters are equal and both advance) and S (substitute: the next letters differ, both advance); D, I and S cost 1, M costs 0, and the script consumes all of `a` and all of `b`. Many optimal scripts can exist, so the tie rule is fixed: return the lexicographically smallest script among the optimal ones (alphabet order D < I < M < S). Fill the table on suffixes and walk forward trying D, I, M, S in that order. Show that applying the script to `a` gives `b`. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every valid script by plain recursion (len <= 5) and taking the smallest (cost, script) pair on small inputs. Example: a='horse', b='ros' -> [3, 'SMDMD']; a='ab', b='ba' -> [2, 'DMI']; a='', b='ab' -> [2, 'II']; a='abc', b='abc' -> [0, 'MMM']; a='kitten', b='sitting' -> [3, 'SMMMSMI'].
+### Q15 ⭐ 🟡 Edit distance with the edit script. `a` and `b` are lowercase strings with 0 <= len <= 300 each. Return `[distance, script]` where `script` is a string over the letters D (delete the next letter of `a`), I (insert the next letter of `b`), M (match: the next letters are equal and both advance) and S (substitute: the next letters differ, both advance); D, I and S cost 1, M costs 0, and the script consumes all of `a` and all of `b`. Many optimal scripts can exist, so the tie rule is fixed: return the lexicographically smallest script among the optimal ones (alphabet order D < I < M < S). Fill the table on suffixes and walk forward trying D, I, M, S in that order. Show that applying the script to `a` gives `b`. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every valid script by plain recursion (len <= 5) and taking the smallest (cost, script) pair on small inputs. Example: a='horse', b='ros' -> [3, 'SMDMD']; a='ab', b='ba' -> [2, 'DMI']; a='', b='ab' -> [2, 'II']; a='abc', b='abc' -> [0, 'MMM']; a='kitten', b='sitting' -> [3, 'SMMMSMI'].
 **Asked at:** 2D DP pattern guides and lists (techinterview.org two-dimensional DP interview patterns, a LeetCode Discuss '13 DP patterns' post, codemia 2D DP and DP on strings and intervals; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Two-string DP (edit distance) on SUFFIXES, then a forward walk that tries the operations in the tie-rule order D, I, M, S.
@@ -2934,7 +2936,7 @@ edge asserts ok
 - Trying M before D and I in the walk, so the script is optimal but not the smallest.
 - Replaying with `S` when the letters are equal (the script must use `M` there, which costs 0).
 
-### Q16 ⭐⭐ 🟡 Shortest common supersequence. `a` and `b` are lowercase strings with 0 <= len <= 500 each. Return a shortest string that has both `a` and `b` as subsequences. Several shortest strings can exist, so the tie rule is fixed: return the lexicographically smallest of the shortest. State the length as len(a) + len(b) - LCS(a, b) and why, build the table on suffixes (`f[i][j]` = SCS length of a[i:] and b[j:]) and walk forward: equal heads are emitted once, otherwise emit the smaller head letter among the moves that keep the total optimal. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every string of the right length in alphabetical order (len <= 4, alphabet a-c) on small inputs. Example: a='abac', b='cab' -> 'cabac'; a='abc', b='abc' -> 'abc'; a='', b='xy' -> 'xy'; a='ab', b='ba' -> 'aba'.
+### Q16 ⭐ 🟡 Shortest common supersequence. `a` and `b` are lowercase strings with 0 <= len <= 500 each. Return a shortest string that has both `a` and `b` as subsequences. Several shortest strings can exist, so the tie rule is fixed: return the lexicographically smallest of the shortest. State the length as len(a) + len(b) - LCS(a, b) and why, build the table on suffixes (`f[i][j]` = SCS length of a[i:] and b[j:]) and walk forward: equal heads are emitted once, otherwise emit the smaller head letter among the moves that keep the total optimal. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every string of the right length in alphabetical order (len <= 4, alphabet a-c) on small inputs. Example: a='abac', b='cab' -> 'cabac'; a='abc', b='abc' -> 'abc'; a='', b='xy' -> 'xy'; a='ab', b='ba' -> 'aba'.
 **Asked at:** 2D DP pattern guides and lists (techinterview.org two-dimensional DP interview patterns, a LeetCode Discuss '13 DP patterns' post, codemia 2D DP and DP on strings and intervals; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** LCS in disguise. The supersequence shares every common letter once and pays for the rest. The table is on suffixes so the walk can fix the smallest letter first.
@@ -3127,7 +3129,7 @@ edge asserts ok
 
 **Follow-ups:**
 - Why is the answer length m + n - LCS? Every common letter that is shared saves one; the best sharing is an LCS.
-- Count the shortest supersequences? Counting DP with care for duplicates; ask for the distinct strings or the ways.
+- Count the shortest supersequences? Ask first whether they mean distinct strings or ways of building them; then it is a counting DP, with care not to count one string twice.
 - Minimum insertions to make a string a palindrome? `n - LPS(s)` (LPS is the LCS of `s` and its reverse).
 
 **Common mistakes:**
@@ -3337,7 +3339,7 @@ edge asserts ok
 - Treating `matches` as a separate calculation instead of `ways > 0`.
 - Memoised recursion at larger sizes than the prompt (`RecursionError` when depth passes the limit).
 
-### Q18 ⭐⭐ 🟡 Minimum ASCII delete sum. `s1` and `s2` are lowercase strings with 0 <= len <= 1000. You may delete letters from either string; deleting a letter costs its ASCII code (a = 97, ..., z = 122). Return the minimum total cost to make the two strings equal. Reduce it to a maximum-weight common subsequence, give the transition, and state the identity `total ASCII - 2 * (best common weight)`. Sizes are large enough that a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and raise RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against a plain recursion without a memo (len <= 7) on small inputs. Example: s1='sea', s2='eat' -> 231; s1='delete', s2='leet' -> 403; s1='', s2='ab' -> 195; s1='abc', s2='abc' -> 0.
+### Q18 ⭐ 🟡 Minimum ASCII delete sum. `s1` and `s2` are lowercase strings with 0 <= len <= 1000. You may delete letters from either string; deleting a letter costs its ASCII code (a = 97, ..., z = 122). Return the minimum total cost to make the two strings equal. Reduce it to a maximum-weight common subsequence, give the transition, and state the identity `total ASCII - 2 * (best common weight)`. Sizes are large enough that a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and raise RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against a plain recursion without a memo (len <= 7) on small inputs. Example: s1='sea', s2='eat' -> 231; s1='delete', s2='leet' -> 403; s1='', s2='ab' -> 195; s1='abc', s2='abc' -> 0.
 **Asked at:** 2D DP pattern guides and lists (techinterview.org two-dimensional DP interview patterns, a LeetCode Discuss '13 DP patterns' post, codemia 2D DP and DP on strings and intervals; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Two-string DP; deleting letters until the strings are equal means keeping a common subsequence, and the cheapest plan keeps the heaviest one. LCS with weights.
@@ -4294,7 +4296,7 @@ Reading the output:
 - All equal values and n = 300: the table is full but still O(n^3).
 
 **Follow-ups:**
-- "Recover the burst order?" Store the best `k` per `(l, r)`, then recurse: the order is the last balloon of the whole interval being burst last, so print the order for `(l, k)` and `(k, r)` first, then `k`.
+- "Recover the burst order?" Store the best `k` per `(l, r)`, then recurse: output the order for `(l, k)`, then for `(k, r)`, then `k` itself.
 - "Why O(n^3) and not O(n^2)?" Each of O(n^2) intervals scans O(n) split points. Same shape as matrix chain (Q23).
 - "Same idea elsewhere?" Minimum cost to cut a stick and minimum score triangulation: choose the last cut or the last triangle on the edge, so the pieces are independent.
 
@@ -4305,7 +4307,7 @@ Reading the output:
 - Iterating `l` and `r` in plain nested order instead of by length (reads cells that are not filled yet).
 - Mutating the list while recursing in the brute force instead of building a new list.
 
-### Q23 ⭐⭐ 🔴 Matrix chain multiplication with the parenthesisation. `dims` has 2 <= len <= 201 positive integers (each <= 100); matrix i (0-indexed) has dims[i] rows and dims[i+1] columns, so there are n = len(dims) - 1 matrices. Multiplying an a x b matrix by a b x c matrix costs a*b*c scalar multiplications. Return `[cost, expr]`: the minimum total cost to multiply all matrices in order, and one optimal parenthesisation written as a string such as `((A0A1)A2)` (a single matrix is `A0`). Several parenthesisations can tie, so the tie rule is fixed: split an interval at the smallest k (left part A_i..A_k) that achieves the minimum, applied recursively. Define `dp[i][j]`, the split recurrence and the interval order, and state O(n^3) time and O(n^2) space. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every parenthesisation (n <= 6) and choosing by cost then by smallest root split, recursively on small inputs. Example: dims=[10, 30, 5, 60] -> [4500, '((A0A1)A2)']; dims=[40, 20, 30, 10, 30] -> [26000, '((A0(A1A2))A3)']; dims=[5, 7] -> [0, 'A0']; dims=[1, 2, 3, 4, 5] -> [38, '(((A0A1)A2)A3)'].
+### Q23 ⭐ 🔴 Matrix chain multiplication with the parenthesisation. `dims` has 2 <= len <= 201 positive integers (each <= 100); matrix i (0-indexed) has dims[i] rows and dims[i+1] columns, so there are n = len(dims) - 1 matrices. Multiplying an a x b matrix by a b x c matrix costs a*b*c scalar multiplications. Return `[cost, expr]`: the minimum total cost to multiply all matrices in order, and one optimal parenthesisation written as a string such as `((A0A1)A2)` (a single matrix is `A0`). Several parenthesisations can tie, so the tie rule is fixed: split an interval at the smallest k (left part A_i..A_k) that achieves the minimum, applied recursively. Define `dp[i][j]`, the split recurrence and the interval order, and state O(n^3) time and O(n^2) space. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against enumerating every parenthesisation (n <= 6) and choosing by cost then by smallest root split, recursively on small inputs. Example: dims=[10, 30, 5, 60] -> [4500, '((A0A1)A2)']; dims=[40, 20, 30, 10, 30] -> [26000, '((A0(A1A2))A3)']; dims=[5, 7] -> [0, 'A0']; dims=[1, 2, 3, 4, 5] -> [38, '(((A0A1)A2)A3)'].
 **Asked at:** Interval DP guides (techinterview.org DP on intervals and advanced DP patterns, a LeetCode Discuss interval-DP study guide, a DP pattern cheat sheet; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Interval DP with a split point, plus reconstruction from a split table. `dp[i][j]` is the best cost for the sub-chain `A_i..A_j`, built from shorter sub-chains.
@@ -4731,14 +4733,14 @@ Reading the output:
 
 **Follow-ups:**
 - "Return the path itself?" Keep a parent per cell (the neighbour that gave the max), walk back from the cell with the best `L`. Ties: state a rule.
-- "Why not DFS with `@cache`?" Correct but its recursion depth equals the path length; use `sys.setrecursionlimit` only as a last resort (version and call-path dependent, and a thread stack size problem), or go bottom-up.
+- "Why not DFS with `@cache`?" Correct but its recursion depth equals the path length; raising the limit with `sys.setrecursionlimit` is version and call-path dependent and can end in a crash (Part 7 Q35), so go bottom-up.
 - "What if the move were non-strict (`>=`)?" Then equal cells form cycles and it is no longer a DAG.
 
 **Common mistakes:**
 - Using `<=`/`>=`, which allows plateaus and breaks the DAG.
 - Sorting by value but processing equal values as if one must come first (unnecessary) or reading a neighbour that is not yet final (only possible if you forget the strict test).
 - Memoising on the matrix with a list key (`@cache` on a function taking the matrix, unhashable).
-- Starting with `best = 0` for an empty path count when the matrix is 1 x 1 and returning 0.
+- Returning 0 for a 1 x 1 grid: a single cell is already a path of length 1.
 - Assuming a snake matrix always breaks recursion: it depends on the DFS order; a corridor with walls is the reliable adversary.
 
 ### Q25 ⭐ 🟢 Minimum falling path sum. `matrix` is an n x n list of lists (1 <= n <= 100) of integers in -100..100. Start in any cell of the first row; from (r, c) move to (r+1, c-1), (r+1, c) or (r+1, c+1) (staying inside the matrix). Return the smallest sum over all paths that reach the last row. Give the state, the edge handling at columns 0 and n-1, and the one-row version. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against a plain recursion without a memo (n <= 5) on small inputs. Example: matrix=[[2, 1, 3], [6, 5, 4], [7, 8, 9]] -> 13; matrix=[[-19, 57], [-40, -5]] -> -59; matrix=[[5]] -> 5.
@@ -4886,7 +4888,7 @@ Reading the output:
 **Follow-ups:**
 - "Print the path?" Keep the full table (or parent column per cell) and walk back from the best last-row cell. State a tie rule.
 - "Allow k columns of jump (not just +-1)?" Then each cell needs a sliding-window minimum of the previous row (monotonic deque) to stay O(n^2).
-- "Falling path with non-zero start constraint?" Change only the base row.
+- "Must the path start in a given column?" Change only the base row: infinity everywhere except that column.
 
 **Common mistakes:**
 - Negative index wrap-around at column 0 (silent, wrong).
@@ -5758,7 +5760,7 @@ edge cases OK
 
 **Follow-ups:**
 - What about the cache size at 1500 x 1500? Up to 2.25 million tuple entries (the code's 10^4-blocked run has 2,238,582 called cells); the forward version with two rows holds none of them.
-- Does `sys.setrecursionlimit(10**6)` fix it? It may let the recursion run, but a very deep recursion risks exhausting the real C stack (a crash, not a clean exception), which I did not test here; the portable fix is the loop.
+- Does `sys.setrecursionlimit(10**6)` fix it? It may let the recursion run, but what happens depends on the CPython version: recursion through `lru_cache` segfaulted on 3.11 in the test in Part 7 Q35. The portable fix is the loop.
 - How would you add a modulus? Reduce `w` after each addition if a modulus is requested; it changes nothing about depth or entries.
 
 **Common mistakes:**
@@ -5802,7 +5804,7 @@ edge cases OK
 (entries with r = l + 1 are 0 and omitted.)
 - `dp[0][2]` (cut at 1 inside 0..3): the only cut is 1, cost 3 - 0 = 3.
 - `dp[2][4]` (3..5, cut at 4): cost 2. `dp[3][5]` (4..7, cut at 5): cost 3.
-- `dp[0][5]` (whole stick, length 7): try first cut m = 1: 0 + 12, m = 2: 3 + 6, m = 3: 7 + 3, m = 4: 10 + 0. The minimum of the sums is 9, so the cost is 7 + 9 = 16, which matches the prompt. (m = 2 means cutting at 3 first, then 1 on the left piece 0..3 for 3, and 4 then 5 on 3..7 for 6.)
+- `dp[0][5]` (whole stick, length 7): try first cut m = 1: 0 + 12, m = 2: 3 + 6, m = 3: 7 + 3, m = 4: 10 + 0. The minimum of the sums is 9, so the cost is 7 + 9 = 16, which matches the prompt. (m = 2 means cutting at 3 first, then 1 on the left piece 0..3 for 3, and then 5 before 4 on 3..7, which costs 4 + 2 = 6.)
 - Costs over all 24 orders range from 16 to 20, so order really matters.
 
 **Code:**
@@ -6173,7 +6175,7 @@ edge cases OK; limit 1000
 - n = 1: `[cost[0][0], [0]]`.
 - All entries equal: every assignment ties, so the identity list `[0, 1, ..., n-1]` is returned.
 - Zero costs: same, the smallest list wins.
-- Ties between different optimal assignments, such as `[[3,1],[1,3]]`: both `[0,1]` (cost 6) and `[1,0]` (cost 2) exist, only the second is optimal here, so the answer is `[2, [1, 0]]`; for `[[1,1],[1,1]]` both tie and `[0, 1]` wins by the rule.
+- The tie rule only applies between equal costs: `[[3,1],[1,3]]` has a unique optimum, `[2, [1, 0]]`; `[[1,1],[1,1]]` ties and `[0, 1]` wins.
 - Fill direction: iterate masks downward, or the right-hand side is not ready (for the top-down version, recursion handles the order).
 
 **Follow-ups:**
@@ -7105,4 +7107,204 @@ edge cases OK; limit 1000
 - Letting `last` equal 0 in the closing minimum for n > 1 (a path that visited everything must not end at 0 before closing).
 - Iterating masks in the wrong order: transitions go to a larger mask, so ascending order is correct.
 - Assuming symmetry: `dist[a][b] != dist[b][a]` is allowed.
+
+### Q36 ⭐ 🔴 Egg drop. You have `k` identical eggs (1 <= k <= 100) and a building with floors 1..n (0 <= n <= 10^4). There is an unknown floor f in 0..n such that an egg breaks when dropped from any floor above f and survives from f or below; a surviving egg can be reused. Return the minimum number of drops that is always enough to find f. Example: k=1, n=2 -> 2; k=2, n=6 -> 3; k=3, n=14 -> 4; k=2, n=100 -> 14; k=1, n=100 -> 100.
+**Asked at:** Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
+
+**Pattern:** Minimax DP, then turn the question around: ask how many floors `m` drops can settle.
+
+**Say this first (1 line):** "With `m` drops and `e` eggs I can settle reach(m, e) = reach(m-1, e-1) + reach(m-1, e) + 1 floors; I raise `m` until reach(m, k) >= n."
+
+**Brute force:** `f(e, n) = 1 + min over floor x of max(f(e-1, x-1), f(e, n-x))`: drop from x, and the worst outcome counts. O(k * n^2), too slow in Python for n = 10^4.
+
+**Optimal:**
+- Turn the state around. Instead of "drops needed for n floors", compute "floors settled by m drops with e eggs".
+- Drop once from a well-chosen floor. If it breaks, the floors below must be handled with m-1 drops and e-1 eggs. If it survives, the floors above get m-1 drops and e eggs. Plus the floor just tested.
+- So `reach(m, e) = reach(m-1, e-1) + 1 + reach(m-1, e)`, with 0 for no drops or no eggs.
+- One array over eggs, updated from k down to 1, one round per drop.
+
+**Complexity:** O(k * answer) time, O(k) space. The answer is at most n (one egg).
+
+**Dry run:** k = 2. After 1 drop the array [e=1, e=2] is [1, 1]; after 2 drops [2, 3]; after 3 drops [3, 6]. So 6 floors need 3 drops. For two eggs, m drops settle m(m+1)/2 floors, and 14 is the first m with at least 100.
+
+**Code:**
+```python
+import random
+from functools import lru_cache
+from math import comb
+
+def min_drops(k, n):
+    reach = [0] * (k + 1)                 # reach[e] = floors settled with `moves` drops and e eggs
+    moves = 0
+    while reach[k] < n:
+        moves += 1
+        for e in range(k, 0, -1):         # descending: reach[e-1] is still the previous move count
+            reach[e] += reach[e - 1] + 1
+    return moves
+
+def brute(k, n):                          # the direct minimax DP, O(k * n^2)
+    @lru_cache(maxsize=None)
+    def f(e, floors):
+        if floors == 0:
+            return 0
+        if e == 1:
+            return floors
+        return min(1 + max(f(e - 1, x - 1), f(e, floors - x)) for x in range(1, floors + 1))
+    return f(k, n)
+
+for (k, n), want in [((1, 2), 2), ((2, 6), 3), ((3, 14), 4), ((2, 100), 14), ((1, 100), 100), ((5, 0), 0)]:
+    assert min_drops(k, n) == want == brute(k, n), (k, n)
+print("examples ok: 2 3 4 14 100 0")
+
+reach = [0] * 3
+for m in range(1, 15):
+    for e in (2, 1):
+        reach[e] += reach[e - 1] + 1
+print("2 eggs, 14 drops settle", reach[2], "floors; 13 drops settle", 13 * 14 // 2)
+
+random.seed(36)
+for _ in range(400):
+    k, n = random.randint(1, 6), random.randint(0, 80)
+    m = min_drops(k, n)
+    assert m == brute(k, n), (k, n)
+    settled = lambda t: sum(comb(t, i) for i in range(1, k + 1))   # closed form of reach[k]
+    assert settled(m) >= n and (m == 0 or settled(m - 1) < n)
+print("400 seeded random (k, n): one-row == minimax DP == binomial-sum check")
+
+assert min_drops(100, 10_000) == 14       # enough eggs for plain binary search
+assert min_drops(2, 10_000) == 141
+assert min_drops(1, 10_000) == 10_000
+print("edge cases ok")
+```
+
+**Output (my run):**
+```
+examples ok: 2 3 4 14 100 0
+2 eggs, 14 drops settle 105 floors; 13 drops settle 91
+400 seeded random (k, n): one-row == minimax DP == binomial-sum check
+edge cases ok
+```
+
+**Edge cases:**
+- n = 0: 0 drops.
+- One egg: n drops; you must go up one floor at a time.
+- Many eggs: the answer stops improving at plain binary search, ceil(log2(n+1)).
+
+**Follow-ups:**
+- *Which floor do you drop from first?* With m drops and e eggs, from floor reach(m-1, e-1) + 1.
+- *Two eggs, 100 floors, without code?* Step 14, then 13, then 12 and so on: 14 + 13 + ... + 1 = 105 >= 100.
+- *Faster?* reach(m, k) is a sum of binomials C(m, 1) .. C(m, k), so you can binary search on m.
+
+**Common mistakes:**
+- Answering "binary search" when eggs are limited.
+- Minimising the average instead of the worst case.
+- Updating the array from e = 1 upwards, which reuses this round's value.
+- Forgetting the `+ 1` for the floor just tested.
+
+
+### Q37 ⭐ 🟡 Predict the winner (two players take from either end). `nums` has 1 <= len <= 2000 non-negative integers. Two players alternate, the first player moving first; each turn takes the leftmost or rightmost remaining number and adds it to their score. Both play to maximise (own score - opponent score). Return that final difference for the first player (>= 0 means the first player does not lose). Example: nums=[1, 5, 2] -> -2; nums=[1, 5, 233, 7] -> 222; nums=[7] -> 7; nums=[5, 5] -> 0.
+**Asked at:** Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
+
+**Pattern:** Interval DP for a two-player game: store the best score margin of the player to move.
+
+**Say this first (1 line):** "`dp(i, j)` is the margin of whoever moves on nums[i..j]; taking an end gives that number minus the opponent's margin on the rest."
+
+**Brute force:** Minimax over every sequence of left/right choices: O(2^n).
+
+**Optimal:**
+- `dp(i, i) = nums[i]`.
+- `dp(i, j) = max(nums[i] - dp(i+1, j), nums[j] - dp(i, j-1))`. The minus sign is the turn changing.
+- One row: fill i from the right end to the left, j rightwards. `dp[j]` still holds (i+1, j) and `dp[j-1]` already holds (i, j-1).
+
+**Complexity:** O(n^2) time, O(n) space.
+
+**Dry run:** `[1, 5, 2]`.
+- Single numbers: 1, 5, 2.
+- [5, 2]: max(5 - 2, 2 - 5) = 3. [1, 5]: max(1 - 5, 5 - 1) = 4.
+- [1, 5, 2]: max(1 - 3, 2 - 4) = -2. The first player loses by 2.
+
+**Code:**
+```python
+import random
+
+def score_difference(nums):
+    n = len(nums)
+    dp = list(nums)                                   # length 1: the mover takes the only number
+    for i in range(n - 2, -1, -1):
+        for j in range(i + 1, n):
+            # dp[j] is still (i+1, j); dp[j-1] is already (i, j-1)
+            dp[j] = max(nums[i] - dp[j], nums[j] - dp[j - 1])
+    return dp[-1]
+
+def brute(nums):                                      # minimax over both players' totals
+    def play(i, j):                                   # (mover's total, other's total)
+        if i > j:
+            return 0, 0
+        options = []
+        for value, rest in ((nums[i], (i + 1, j)), (nums[j], (i, j - 1))):
+            other, mover = play(*rest)                # the opponent moves next
+            options.append((value + mover, other))
+        return max(options, key=lambda t: t[0] - t[1])
+    a, b = play(0, len(nums) - 1)
+    return a - b
+
+def greedy(nums):
+    i, j, total, sign = 0, len(nums) - 1, 0, 1
+    while i <= j:
+        if nums[i] >= nums[j]:
+            total += sign * nums[i]; i += 1
+        else:
+            total += sign * nums[j]; j -= 1
+        sign = -sign
+    return total
+
+for nums, want in [([1, 5, 2], -2), ([1, 5, 233, 7], 222), ([7], 7), ([5, 5], 0)]:
+    assert score_difference(nums) == want == brute(nums), nums
+print("examples ok: -2 222 7 0")
+
+random.seed(37)
+wrong = 0
+for _ in range(1500):
+    nums = [random.randint(0, 20) for _ in range(random.randint(1, 11))]
+    want = brute(nums)
+    assert score_difference(nums) == want, nums
+    wrong += greedy(nums) != want
+print("1500 seeded random lists: one-row DP == minimax")
+print("greedy (take the bigger end) gets the margin wrong on", wrong)
+
+for _ in range(500):
+    nums = [random.randint(1, 20) for _ in range(2 * random.randint(1, 5))]
+    if sum(nums) % 2:
+        assert score_difference(nums) > 0, nums
+print("even length with odd total: first player always wins (random check ok)")
+
+assert score_difference([3] * 2000) == 0
+assert score_difference([3] * 1999) == 3
+print("edge cases ok")
+```
+
+**Output (my run):**
+```
+examples ok: -2 222 7 0
+1500 seeded random lists: one-row DP == minimax
+greedy (take the bigger end) gets the margin wrong on 387
+even length with odd total: first player always wins (random check ok)
+edge cases ok
+```
+
+**Edge cases:**
+- One number: the first player takes it.
+- All equal: 0 for even length, the value for odd length.
+- A draw (difference 0) counts as "does not lose".
+
+**Follow-ups:**
+- *Each player's score?* With total S and margin d: first = (S + d) / 2, second = (S - d) / 2.
+- *Even number of piles with an odd total?* The first player always wins: they can claim all odd positions or all even positions, whichever sums higher. So no DP is needed for who wins.
+- *Take 1, 2 or 3 from the left only?* Same idea on suffixes, three choices per state.
+
+**Common mistakes:**
+- Greedy "take the bigger end".
+- Adding the opponent's margin instead of subtracting it.
+- Keeping only one player's score and assuming the opponent minimises something else.
+- Memoised recursion at n = 2000: depth passes the default limit.
 

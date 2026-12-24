@@ -2,7 +2,7 @@
 
 **Topic:** Python DSA for product-company interviews: how to define a DP state and derive the transition, base cases, counting versus optimising DPs, memoisation versus tabulation versus space optimisation, climbing stairs and Fibonacci (call counts of plain recursion, a cache and a bottom-up loop), min cost climbing stairs, house robber (linear and circular), maximum subarray (Kadane, with indices and a tie rule, and the circular variant), maximum product subarray, best time to buy and sell stock as a state machine (one transaction, cooldown, at most k transactions), decode ways, coin change (minimum coins, number of combinations, and recovering the coins), perfect squares, word break, longest increasing subsequence (O(n^2) table, O(n log n) with bisect and the patience-sorting argument, recovering one, the non-decreasing variant with bisect_right, counting all of them, Russian doll envelopes), 0/1 knapsack (1D table and why the capacity loop runs downward, recovering the items), subset sum with a table and a big-int bitset, partition equal subset sum, target sum, last stone weight II, unbounded knapsack, combination sum IV (order matters versus not), ones and zeroes (a two-capacity knapsack at the edge of 2D DP), delete and earn, jump game as DP versus greedy, paint fence and dice-roll counting with a modulus, minimum cost for tickets, and Python specifics (recursion limit versus bottom-up, `functools.cache` and `lru_cache` with mutable arguments and `cache_clear`, the `[[0]*n]*m` aliasing trap)
 
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 13, ⭐⭐ 17, ⭐ 10)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 42  |  **Date:** 2026-10-27, refreshed 2026-12-24 (Q41 and Q42 added)
 
 Scope note: this part owns one-dimensional DP and knapsack-style tables. Part 5 owns binary search (the bisect semantics used by the patience-sorting LIS are cross-referenced as 'Part 5 Q11'), Part 7 owns trees (tree DP stays there: House Robber III is 'Part 7 Q45' and binary tree cameras 'Part 7 Q50'; the deep-recursion limit on skewed trees is 'Part 7 Q35'; nothing from them is duplicated here, and Q5 only points to Part 7 Q45), Part 8 owns greedy (jump game and jump game II are 'Part 8 Q12' and 'Part 8 Q13', the greedy-fails-for-coins counter-example is 'Part 8 Q33' and the heaviest-two stone smashing is 'Part 8 Q18'; here the same problems are the DP side of the greedy-versus-DP contrast), Part 4 owns monotonic stacks and deques (a DP over jumps of at most k with a monotonic deque is 'Part 4 Q35'), Part 9 owns graphs (shortest paths on a DAG as a DP are handed off by part number only), Part 11 owns DP II (two-dimensional grids, string DPs such as edit distance and longest common subsequence, interval DP and palindromic subsequences; this part has only the two-capacity knapsack of Q39, 'ones and zeroes', at the concept edge, and the aliasing trap of Q31, whose 2D table appears everywhere in Part 11), Part 12 owns backtracking (enumerating the combinations, orderings or paths instead of counting them: the counting questions here, Q10, Q19, Q21 and Q28, return counts only), and Part 13 owns math and prefix sums. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each Part N Qn reference was checked against its heading by build.py, and every within-part reference (Q6, Q10 and so on) was checked by build.py against the final question numbers. Conventions: every question states its constraints, whether an answer is returned exactly (Python integers do not overflow) or modulo 10^9 + 7, and its return value for degenerate input (an empty list, a zero target or amount, an impossible case returns -1 or null as the prompt says). Every prompt asks the answer to include a table walk-through on the first example and a seeded random cross-check of the optimal solution against a brute-force or plain-recursion oracle on small inputs. Recursion: every prompt whose size passes 1000 for a natural top-down recursion says a bottom-up solution is required, because a memoised recursion nests about n deep and CPython's default recursion limit is 1000 (demonstrated by running code: memoised recursions at the quoted sizes for climbing stairs, house robber, coin change, perfect squares, combination sum IV, coin change II, paint fence and the cooldown stock problem each raise RecursionError at the default limit, and a 3-step stair recursion succeeds at n = 500 and fails at n = 2000), while no prompt relies on raising the limit and no claim is made about the C stack. Questions whose answer would not be unique say exactly what is accepted: reconstruction questions fix an explicit tie rule (maximum subarray position: smallest start, then smallest end; coin change recovery: the lexicographically smallest list among minimum-size multisets; LIS recovery and knapsack item recovery: the lexicographically smallest list of indices), and the reachable set in the jump game, the `tails` array of patience sorting and the call counts of Q14 are defined step by step so their outputs are unique. Each question is a frozen, self-contained prompt with a precise statement, constraints, input format and at least one input/output example; every example below is rendered from the same data that scratch/B5P10_wavea/check_examples.py executes (python3 -I) against reference solutions, so no example can differ from what was run. Cross-checks: each reference against an independent brute force or plain recursion on 400 seeded random small inputs per question (15612 in all), for example subset enumeration for house robber, partition, knapsack, subset sum, ones and zeroes and delete and earn; all 2^n sign assignments for target sum; plain recursion without a memo for climbing stairs, coin change, perfect squares, unbounded knapsack and tickets; all subsequences for the LIS family (length, smallest last value per length, count, lexicographic recovery, non-decreasing variant); all colourings for paint fence; all outcomes for dice rolls; all multisets for coin recovery; every smash order for last stone weight II; and counted-call and dict-memo models for the cache questions. Claims tested by running code: the maximum subarray tie rule agrees with the O(n^2) enumeration on every list of length up to 6 with values in -2..2 (19530 lists); the reachable set in the jump game is a prefix of the indices on all 5460 lists of length up to 6 with values 0..3; the circular-array maximum equals the circular enumeration on every list of length up to 5 with values -3..3 and the naive formula max(Kadane, total - minimum subarray) is wrong on some of them; the upward-loop 0/1 knapsack equals the unbounded knapsack on 1000 random inputs and differs from the true 0/1 answer on some of them; the bitset and the boolean table agree for subset sum; target sum with z zeros is 2^z times the count without them; in combination sum IV the swapped loop order yields the unordered count and the ordered count is never smaller; the plain parent-pointer rebuild of coin change differs from the lexicographic tie rule on some inputs; bisect_left used for the non-decreasing LIS computes the strict length and is wrong on some inputs, the number of greedy patience piles equals the LIS length and `tails` is not itself an LIS; sorting equal widths by ascending height is wrong for Russian dolls on some inputs; the at-most-k stock table with k capped at n // 2 equals the full table; the fence count modulo 10^9 + 7 equals the exact big-integer count modulo; `[[0]*n]*m` has exactly one distinct row object while the comprehension has m; a list argument to a `functools.cache` function raises TypeError (unhashable type: 'list'); naive Fibonacci calls equal 2 fib(n + 1) - 1 and memoised calls equal 2n - 1 for n >= 1. Both branches of every boolean or sentinel answer occurred in the random tests, and all solutions run at the stated maximum sizes (10^5-element lists, 10^4 amounts, 200 items with 10^4 targets) in a fraction of a second to a few seconds in this sandbox (sandbox timing, not a proof of big-O). Questions are paraphrased from well-known problems and named by common names only.
 
@@ -182,7 +182,7 @@ bottom-up n=100000 -> 967618232
 **Common mistakes:**
 - `dp[0] = 0`, which makes everything come out as zero or shifted.
 - Forgetting the modulus, or taking it only at the end.
-- Memoised recursion for n = 10^5 and getting RecursionError; or "fixing" it with `setrecursionlimit` and risking a C-stack crash.
+- Memoised recursion for n = 10^5 and getting RecursionError; or "fixing" it with `setrecursionlimit`, whose effect depends on the CPython version and can end in a crash (Q33).
 - Off by one in the loop count, returning dp[n-1] or dp[n+1].
 
 ### Q2 ⭐⭐⭐ 🟢 Min cost climbing stairs. `cost[i]` is the price of standing on step i; `cost` has 2 <= len <= 10^5 entries with 0 <= cost[i] <= 999. You may start on step 0 or step 1 for free, pay `cost[i]` each time you leave step i, and move up 1 or 2 steps per move. The top is the position len(cost), one past the last step. Return the minimum total price to reach the top. Sizes go well past 1000, so a memoised top-down recursion can nest deeper than CPython's default recursion limit of 1000 and fail with RecursionError; a bottom-up (iterative) solution is required (do not rely on raising the limit). In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against a top-down recursion that asks 'cheapest cost to finish from step i' (a different direction from your table; n <= 15) on small inputs. Example: cost=[10, 15, 20] -> 15; cost=[1, 100, 1, 1, 1, 100, 1, 1, 100, 1] -> 6; cost=[0, 0] -> 0; cost=[5, 1] -> 1.
@@ -439,7 +439,7 @@ n = 10^5 -> 781145 (agrees with the prefix-sum minus smallest earlier prefix met
 - Initialising `best = 0` is wrong for all-negative input.
 
 **Follow-ups:**
-- Return the indices? Track the start when you restart (`E[i-1] <= 0` means restart at i) and record the best end. Tie rules must be stated.
+- Return the indices? Track the start when you restart and record the best end. Tie rules must be stated (for the smallest start, restart only when `E[i-1] < 0`; see Q22).
 - Circular array? Max of Kadane and (total - min subarray), with the all-negative special case.
 - Maximum product subarray? Track both the max and the min ending here, since a negative flips them.
 
@@ -583,7 +583,7 @@ edge asserts ok: empty, flat, strictly rising
 
 **Follow-ups:**
 - Unlimited transactions: `hold = max(hold, free - p)` (re-use cash); equals the sum of positive day-to-day gaps.
-- Cooldown or at most k transactions: add a state or a transaction index (Part 10, later questions).
+- Cooldown or at most k transactions: add a state (Q25) or a transaction index (Q29).
 - Why does min-so-far work? Because the best sell on day d pairs with the lowest earlier price; the DP shows that as `hold = -min`.
 
 **Common mistakes:**
@@ -1089,7 +1089,7 @@ memoised LIS on increasing list n=1500: RecursionError
 
 **Follow-ups:**
 - Non-decreasing variant? Use `bisect_right` so equal values extend (`bisect_left` would give the strict length; wrong here).
-- Recover one actual LIS? Also record, per element, the index of the tail it replaced's predecessor, and walk back.
+- Recover one actual LIS? When you place an element, also record the index on top of the previous pile (a predecessor pointer), then walk back from the last pile (Q34).
 - Count all LIS? Needs the O(n^2) DP with counts (or a Fenwick tree), not the tails method.
 
 **Common mistakes:**
@@ -1251,7 +1251,7 @@ memo n=5000 (outside the stated limits): RecursionError
 **Edge cases:**
 - `s = 'x'`, words `['y']` returns False; `'aaaa'` with `['a', 'aa']` returns True.
 - Word longer than the string is skipped (`L > i`).
-- A string that can be segmented only by not taking the first matching word (`'aaaab'`-style traps) shows greedy longest-match is wrong; the DP tries all.
+- Greedy longest-match is wrong: `'aaaab'` with `['aaa', 'a', 'aab']` fails if you grab `'aaa'` first, but `a + a + aab` works. The DP tries all.
 - Duplicate words are absent by the prompt, but a `set` makes them harmless anyway.
 
 **Follow-ups:**
@@ -2092,7 +2092,7 @@ edge cases ok
 **Follow-ups:**
 - Why not prefix products? Zeros and sign flips break division; the two-state DP avoids it.
 - Max sum instead? That is Kadane (Q3).
-- Circular? Not defined for products in the usual form; the sum version is Q26.
+- Circular? Rarely asked for products, and the total-minus-minimum trick does not carry over; the sum version is Q26.
 
 **Common mistakes:**
 - Overwriting `hi` before computing `lo` from the old `hi` (use a tuple of candidates).
@@ -3049,8 +3049,8 @@ edge cases ok: twenty zeros -> 2^20 = 1048576 ; twenty 50s, target 0 -> 184756
 
 **Follow-ups:**
 - Why not a dict DP? It works (target range is small); the reduction is faster and 1D.
-- Large values? Same table, still bounded by the sum limit.
-- Min number of sign flips? Different DP; keep counts of items too.
+- Large values? The table is indexed by sum, so it grows with the total; use the dict or meet-in-the-middle when the total is huge and n is small.
+- Fewest minus signs that reach the target? Same subsets, but the table stores the smallest subset size instead of the number of ways.
 
 **Common mistakes:**
 - Skipping the parity check (non-integer need).
@@ -3872,7 +3872,7 @@ edge asserts passed
 - Zero at the start with `n > 1`: `[False, 1]`.
 - A huge `nums[i]` is clipped by `min(R, n-1)`; count is not `R + 1`.
 - `[1, 0, 5]`: reaches index 1 and stops at the zero: `[False, 2]` (the 5 is unreachable, it does not help).
-- Loop condition is `i <= R and i < n`: stop when stuck (`i > R`) or off the end. Do not stop early when `R >= n-1` and then forget that `R` may exceed `n-1` (clip it).
+- Loop condition is `i <= R and i < n`: stop when stuck (`i > R`) or off the end. Stopping early once `R >= n-1` is fine, but still clip `R` to `n-1` before counting.
 
 **Follow-ups:**
 - "Minimum jumps?" BFS by levels or greedy window (Part 8 Q13).
@@ -4037,7 +4037,7 @@ edge asserts passed
 - Starting `hold` at 0 instead of -infinity (a free share).
 - Returning `hold` at the end.
 
-### Q26 ⭐⭐ 🟡 Maximum sum circular subarray. `nums` has 1 <= len <= 10^5 integers (|value| <= 10^4) arranged in a circle. A subarray is non-empty and contiguous around the circle; it may wrap from the end to the start but may use each element at most once (it can be the whole list). Return its maximum sum. Explain the two cases (a normal subarray, or a wrapping one equal to the total minus a minimum middle subarray) and the all-negative edge case where the wrapping formula would wrongly allow an empty subarray. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an O(n^2) enumeration of every circular subarray on small inputs. Example: nums=[1, -2, 3, -2] -> 3; nums=[5, -3, 5] -> 10; nums=[-3, -2, -3] -> -2; nums=[3, -1, 2, -1] -> 4; nums=[4] -> 4.
+### Q26 ⭐ 🟡 Maximum sum circular subarray. `nums` has 1 <= len <= 10^5 integers (|value| <= 10^4) arranged in a circle. A subarray is non-empty and contiguous around the circle; it may wrap from the end to the start but may use each element at most once (it can be the whole list). Return its maximum sum. Explain the two cases (a normal subarray, or a wrapping one equal to the total minus a minimum middle subarray) and the all-negative edge case where the wrapping formula would wrongly allow an empty subarray. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an O(n^2) enumeration of every circular subarray on small inputs. Example: nums=[1, -2, 3, -2] -> 3; nums=[5, -3, 5] -> 10; nums=[-3, -2, -3] -> -2; nums=[3, -1, 2, -1] -> 4; nums=[4] -> 4.
 **Asked at:** DP pattern guides and lists (techinterview.org 1D dynamic-programming interview patterns and DP recurrence guides, DesignGurus common DP questions, IGotAnOffer DP interview questions; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Kadane twice (max and min), the circular case as "total minus the minimum middle".
@@ -4162,7 +4162,7 @@ edge asserts passed
 - Letting the wrapped arc use an element twice (doubled array with window length > n).
 - Initialising `mx = 0` or `mn = 0` instead of `nums[0]`.
 
-### Q27 ⭐⭐ 🟡 Delete and earn. `nums` has 0 <= len <= 2*10^4 integers in 1..10^4. In one move pick a value x present in the list: you earn x points for EVERY copy of x, and then every copy of x - 1 and x + 1 is deleted (the other copies of x are consumed by the move). Moves repeat until nothing is left that you want. Return the maximum points (0 for an empty list). Show the reduction to house robber (Q5) over a table indexed by value and why copies of the same value always go together. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an enumeration of all sets of distinct values with no two consecutive integers on small inputs. Example: nums=[3, 4, 2] -> 6; nums=[2, 2, 3, 3, 3, 4] -> 9; nums=[] -> 0; nums=[1, 1, 1, 2, 4, 5, 5, 5, 6] -> 18.
+### Q27 ⭐ 🟡 Delete and earn. `nums` has 0 <= len <= 2*10^4 integers in 1..10^4. In one move pick a value x present in the list: you earn x points for EVERY copy of x, and then every copy of x - 1 and x + 1 is deleted (the other copies of x are consumed by the move). Moves repeat until nothing is left that you want. Return the maximum points (0 for an empty list). Show the reduction to house robber (Q5) over a table indexed by value and why copies of the same value always go together. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an enumeration of all sets of distinct values with no two consecutive integers on small inputs. Example: nums=[3, 4, 2] -> 6; nums=[2, 2, 3, 3, 3, 4] -> 9; nums=[] -> 0; nums=[1, 1, 1, 2, 4, 5, 5, 5, 6] -> 18.
 **Asked at:** DP pattern guides and lists (techinterview.org 1D dynamic-programming interview patterns and DP recurrence guides, DesignGurus common DP questions, IGotAnOffer DP interview questions; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Reduction to House Robber (Q5) on a table indexed by value.
@@ -4307,7 +4307,7 @@ edge asserts passed
 
 **Follow-ups:**
 - "Values up to 10^9?" Work over sorted distinct values and keep the two previous states, resetting when the gap is > 1.
-- "House Robber on a circle?" Run twice, excluding the first or the last (Part 7 Q45 is the tree version).
+- "House Robber on a circle?" Run twice, excluding the first or the last (Q12; the tree version is Part 7 Q45).
 - "Why not greedy (take the largest value first)?" On `[2,2,3,3,3,4]` it takes the 4 (4 points), loses the 3s, then takes the 2s (4): 8, but the best is 9 (all the 3s).
 
 **Common mistakes:**
@@ -4316,7 +4316,7 @@ edge asserts passed
 - Calling `max(nums)` on an empty list.
 - Memoised recursion over a 10^4-slot table.
 
-### Q28 ⭐⭐ 🔴 Number of longest increasing subsequences. `nums` has 0 <= len <= 2000 integers (|value| <= 10^6, repeats allowed). Return `[L, count]`: L is the length of the longest strictly increasing subsequence and `count` the number of index sets (subsequences chosen by position, so equal values at different positions count separately) that achieve it; return [0, 0] for an empty list. Keep two arrays per index (best length ending here, how many ways) and explain the update when a longer length is found and when an equal one is found. State the time (O(n^2)) and how the O(n log n) bisect method (Q7) differs: it gives the length but not the count without extra bookkeeping. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an enumeration of all subsequences (len <= 12) on small inputs. Example: nums=[1, 3, 5, 4, 7] -> [4, 2]; nums=[2, 2, 2, 2, 2] -> [1, 5]; nums=[] -> [0, 0]; nums=[1, 2, 4, 3, 5, 4, 7, 2] -> [5, 3]; nums=[5, 4, 3] -> [1, 3].
+### Q28 ⭐ 🔴 Number of longest increasing subsequences. `nums` has 0 <= len <= 2000 integers (|value| <= 10^6, repeats allowed). Return `[L, count]`: L is the length of the longest strictly increasing subsequence and `count` the number of index sets (subsequences chosen by position, so equal values at different positions count separately) that achieve it; return [0, 0] for an empty list. Keep two arrays per index (best length ending here, how many ways) and explain the update when a longer length is found and when an equal one is found. State the time (O(n^2)) and how the O(n log n) bisect method (Q7) differs: it gives the length but not the count without extra bookkeeping. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an enumeration of all subsequences (len <= 12) on small inputs. Example: nums=[1, 3, 5, 4, 7] -> [4, 2]; nums=[2, 2, 2, 2, 2] -> [1, 5]; nums=[] -> [0, 0]; nums=[1, 2, 4, 3, 5, 4, 7, 2] -> [5, 3]; nums=[5, 4, 3] -> [1, 3].
 **Asked at:** DP pattern guides and lists (techinterview.org 1D dynamic-programming interview patterns and DP recurrence guides, DesignGurus common DP questions, IGotAnOffer DP interview questions; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** O(n^2) LIS DP carrying a second array (counts), the "count the optimal solutions" DP.
@@ -4665,7 +4665,7 @@ edge asserts passed
 - Initialising `buy` to 0 (free share) instead of `-inf`.
 - Starting the `sell[j]` array at `-inf`, which wrongly forbids doing fewer than `j` trades.
 
-### Q30 ⭐⭐ 🔴 Last stone weight II (any smash order). `stones` has 1 <= len <= 30 integers in 1..100. Repeatedly choose ANY two stones x <= y and smash them: both vanish if equal, otherwise a stone of weight y - x remains. At most one stone is left at the end (or none). Return the smallest possible weight of the last stone (0 if none is left). Part 8 Q18 smashes the two heaviest and answers a different question (that order is fixed); here you choose the order. Show the reduction to splitting the stones into two groups with the smallest difference of sums, then subset sums up to total // 2. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an exhaustive search over every sequence of smashes (len <= 7) and over all sign assignments on small inputs. Example: stones=[2, 7, 4, 1, 8, 1] -> 1; stones=[31, 26, 33, 21, 40] -> 5; stones=[5] -> 5; stones=[3, 3] -> 0; stones=[1, 2, 5] -> 2.
+### Q30 ⭐ 🔴 Last stone weight II (any smash order). `stones` has 1 <= len <= 30 integers in 1..100. Repeatedly choose ANY two stones x <= y and smash them: both vanish if equal, otherwise a stone of weight y - x remains. At most one stone is left at the end (or none). Return the smallest possible weight of the last stone (0 if none is left). Part 8 Q18 smashes the two heaviest and answers a different question (that order is fixed); here you choose the order. Show the reduction to splitting the stones into two groups with the smallest difference of sums, then subset sums up to total // 2. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an exhaustive search over every sequence of smashes (len <= 7) and over all sign assignments on small inputs. Example: stones=[2, 7, 4, 1, 8, 1] -> 1; stones=[31, 26, 33, 21, 40] -> 5; stones=[5] -> 5; stones=[3, 3] -> 0; stones=[1, 2, 5] -> 2.
 **Asked at:** DP pattern guides and lists (techinterview.org 1D dynamic-programming interview patterns and DP recurrence guides, DesignGurus common DP questions, IGotAnOffer DP interview questions; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** 0/1 knapsack as subset sum ("split into two groups with the smallest difference"). Any smash order is free, so this is not the greedy of Part 8 Q18.
@@ -5134,7 +5134,7 @@ edge cases ok
 - Bottom-up: keep `(f(k-3), f(k-2), f(k-1))` in three variables and roll them n times. O(n) time, O(1) space, no recursion.
 - Top-down with `@functools.cache`: `f(n)` calls `f(n-1)` first, which calls `f(n-2)`... down to `f(0)` before anything returns. The chain is about n frames deep (one frame per level; the cache wrapper is C code and adds no Python frame, but the calls still nest).
 - Default limit: `sys.getrecursionlimit()` is 1000. The oracle run says the largest working n at module level here is 997 (the script's own frames take a few). So n in 0..500 is `'ok'` and n >= 1000 raises `RecursionError`. That matches the prompt: n = 2000 and 10^5 both raise.
-- Why not `sys.setrecursionlimit(10**6)`: the limit is a guard, not extra stack. Python frames for pure-Python calls are cheap in 3.13, but this function reaches through the C `lru_cache` wrapper, and I measured that even with the limit at 10^6 it still raises at n = 5000 in Python 3.13.17 here (n = 3000 passed). In an older CPython or a different build the same code can crash the interpreter with a segfault instead of raising. Behaviour depends on the build, so it is unsafe to rely on in an interview or in production. Bottom-up has no such failure.
+- Why not `sys.setrecursionlimit(10**6)`: the limit is a guard, not extra stack. Since 3.11, pure Python-to-Python calls do not use the C stack, but this function recurses through the C `lru_cache` wrapper, and I measured that even with the limit at 10^6 it still raises at n = 5000 in Python 3.13.17 here (n = 3000 passed). The same shape of recursion segfaulted on CPython 3.11 when tested with a much higher limit (Part 7 Q35). Behaviour depends on the build, so it is unsafe to rely on in an interview or in production. Bottom-up has no such failure.
 - Other fixes: an explicit stack (iterative DFS), or just bottom-up. For this recurrence bottom-up is simplest.
 - Cross-reference: Part 7 Q35 shows the same limit on deep trees.
 
@@ -5252,7 +5252,7 @@ bottom-up n = 10**5: 111787461
 
 **Edge cases:**
 - n = 0: one way (do nothing); n = 1: 1; n = 2: 2.
-- The modulus comes after the SUM of three terms, not on each term separately only; either is correct as long as every stored value is reduced.
+- Reduce the sum of the three terms (or reduce after each addition); either is fine as long as every stored value is reduced.
 - The first top-down call is the deepest; calling `f(500)` first and then `f(900)` works for that reason (the cache holds the lower values), but a fresh `f(2000)` still fails. Warm-up loops (`for k in range(n): f(k)`) are a hack to dodge the limit; bottom-up is the honest version.
 - `RecursionError` is raised, not a wrong answer, so it is loud. Mention it in a code review.
 
@@ -5428,7 +5428,7 @@ edge cases ok
 - Duplicates in the middle (`[2,2,3,3]` gives `[2,3]` using the first 2 and the first 3).
 
 **Follow-ups:**
-- *Count them?* Keep a parallel count table (Part 10 Q28).
+- *Count them?* Keep a parallel count table (Q28).
 - *Any one LIS is enough?* Then patience sorting with predecessor pointers is O(n log n) and valid. The tie rule is what forces the table walk in this question.
 - *Why from the right?* So `f[i]` means "starts at i" and the answer can be read forward, smallest index first.
 
@@ -5907,7 +5907,7 @@ n = 100, cap = 1000 ok: value 27115 with 42 items
 
 **Follow-ups:**
 - *Memory-lean reconstruction?* Store one bitmask per capacity (the same information as the 2D table, packed).
-- *Unbounded version?* Loop capacity upward, one 1D array (Q20 in this part).
+- *Unbounded version?* Loop capacity upward, one 1D array (Q20).
 - *Space for value only?* One array with a downward loop, as in `best_1d`.
 
 **Common mistakes:**
@@ -6180,7 +6180,7 @@ edge cases ok
 **Common mistakes:**
 - Upward loops on either axis (reuses strings).
 - Putting the item loop inside the capacity loops (the table then mixes items; the item loop must be outermost).
-- Counting ones as `s.count('1')` and zeros as `len(s) - ones` is fine; mixing the two up swaps m and n.
+- Swapping the two counts: zeros are charged against m and ones against n.
 - Forgetting that `dp` is "at most", so the answer is `dp[m][n]`, not a max over cells.
 
 ### Q40 ⭐ 🔴 Russian doll envelopes (LIS with a sort trick). `envelopes` is a list of 0 <= len <= 10^5 pairs [w, h] (1 <= w, h <= 10^9). One envelope fits inside another only if BOTH its width and its height are strictly smaller. Return the maximum number of envelopes in a nesting chain (0 for an empty list). Sort by width ascending and, for equal widths, height DESCENDING, then take the strict LIS of the heights with `bisect_left` (Part 5 Q11); explain why the descending tie-break stops two envelopes of equal width from chaining. In the answer include a table walk-through on the first example and a seeded random cross-check of your solution against an O(n^2) DP over pairs that checks both dimensions strictly on small inputs. Example: envelopes=[[5, 4], [6, 4], [6, 7], [2, 3]] -> 3; envelopes=[[1, 1], [1, 1], [1, 1]] -> 1; envelopes=[] -> 0; envelopes=[[4, 5], [4, 6], [6, 7], [2, 3], [1, 1]] -> 4.
@@ -6328,4 +6328,191 @@ edge cases ok
 - `bisect_right` for the LIS (counts equal heights as nesting).
 - Sorting by width only, leaving the order of equal widths arbitrary.
 - Applying the O(n^2) DP at n = 10^5 and timing out.
+
+### Q41 ⭐⭐ 🔴 Maximum profit in job scheduling (weighted interval scheduling). `jobs` is a list of [start, end, profit] (1 <= len <= 5*10^4, 1 <= start < end <= 10^9, 1 <= profit <= 10^4). Pick jobs that do not overlap, where one may start exactly when another ends, and return the largest total profit. Example: jobs=[[1, 3, 50], [2, 4, 10], [3, 5, 40], [3, 6, 70]] -> 120; jobs=[[1, 2, 5], [2, 3, 6], [1, 3, 10]] -> 11; jobs=[[1, 10, 100], [1, 2, 1], [3, 4, 1]] -> 100; jobs=[[5, 6, 7]] -> 7.
+**Asked at:** Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
+
+**Pattern:** Take-or-skip DP over intervals sorted by end time, with binary search for the last compatible one.
+
+**Say this first (1 line):** "I sort by end time; for each job I either skip it, or take it and add the best total among jobs that end by its start, which I find with `bisect`."
+
+**Brute force:** Try every subset and keep the compatible ones: O(2^n * n log n). Only for tiny n; it is the checker.
+
+**Optimal:**
+- Sort by end. `dp[i]` = best profit using the first i jobs.
+- For job i (start s, profit p): `k = bisect_right(ends, s, 0, i)` counts the earlier jobs with end <= s. Then `dp[i+1] = max(dp[i], dp[k] + p)`.
+- `bisect_right`, not `bisect_left`, because a job ending at s is compatible.
+- Why it is right: the best set either leaves job i out, or ends with it. In the second case every other job in the set ends at or before s.
+- Greedy is not enough. Unweighted scheduling is greedy by earliest end (Part 8 Q16); with profits that fails, and so does "highest profit first".
+
+**Complexity:** O(n log n) time (sort plus n binary searches), O(n) space. The coordinates up to 10^9 do not matter, because the table is indexed by job, not by time.
+
+**Dry run:** first example, already sorted by end: (1,3,50), (2,4,10), (3,5,40), (3,6,70).
+- Job (1,3,50): k = 0, `dp[1] = 50`.
+- Job (2,4,10): k = 0, `dp[2] = max(50, 10) = 50`.
+- Job (3,5,40): k = 1 (the job ending at 3), `dp[3] = max(50, 50 + 40) = 90`.
+- Job (3,6,70): k = 1, `dp[4] = max(90, 50 + 70) = 120`.
+
+**Code:**
+```python
+import random
+from bisect import bisect_right
+
+def job_scheduling(jobs):
+    jobs = sorted(jobs, key=lambda j: j[1])            # by end time
+    ends = [e for _, e, _ in jobs]
+    dp = [0] * (len(jobs) + 1)                          # dp[i] = best using the first i jobs
+    for i, (s, e, p) in enumerate(jobs):
+        k = bisect_right(ends, s, 0, i)                 # earlier jobs that end at or before s
+        dp[i + 1] = max(dp[i], dp[k] + p)               # skip it, or take it
+    return dp[-1]
+
+def brute(jobs):                                        # every subset
+    best = 0
+    for mask in range(1 << len(jobs)):
+        chosen = sorted(j for i, j in enumerate(jobs) if mask >> i & 1)
+        if all(a[1] <= b[0] for a, b in zip(chosen, chosen[1:])):
+            best = max(best, sum(j[2] for j in chosen))
+    return best
+
+ex = [[1, 3, 50], [2, 4, 10], [3, 5, 40], [3, 6, 70]]
+assert job_scheduling(ex) == 120 == brute(ex)
+assert job_scheduling([[1, 2, 5], [2, 3, 6], [1, 3, 10]]) == 11
+assert job_scheduling([[1, 10, 100], [1, 2, 1], [3, 4, 1]]) == 100
+assert job_scheduling([[5, 6, 7]]) == 7
+print("examples ok: 120 11 100 7")
+
+random.seed(41)
+greedy_wrong = 0
+for _ in range(1500):
+    jobs = []
+    for _ in range(random.randint(1, 9)):
+        s = random.randint(1, 12)
+        jobs.append([s, s + random.randint(1, 5), random.randint(1, 20)])
+    want = brute(jobs)
+    assert job_scheduling(jobs) == want, jobs
+    total, used = 0, []                                 # greedy: highest profit first
+    for s, e, p in sorted(jobs, key=lambda j: -j[2]):
+        if all(e <= a or s >= b for a, b in used):
+            used.append((s, e))
+            total += p
+    greedy_wrong += total != want
+print("1500 seeded random inputs: DP == all subsets")
+print("greedy by highest profit is wrong on", greedy_wrong)
+
+assert job_scheduling([[i, i + 1, 10**4] for i in range(1, 50001)]) == 5 * 10**8
+print("50000 back-to-back jobs: ok")
+```
+
+**Output (my run):**
+```
+examples ok: 120 11 100 7
+1500 seeded random inputs: DP == all subsets
+greedy by highest profit is wrong on 166
+50000 back-to-back jobs: ok
+```
+
+**Edge cases:**
+- One job: its profit.
+- Touching jobs (end equals start) are both allowed.
+- One long, rich job against many small ones: the DP compares both.
+- Equal end times: any order among them works, since `start < end` means they can never chain with each other.
+
+**Follow-ups:**
+- *Return the chosen jobs?* Keep `dp`, walk back from n: if `dp[i] != dp[i-1]`, take job i-1 and jump to its k.
+- *At most K jobs?* Add a count dimension: O(n K log n).
+- *Top-down version?* Sort by start and recurse on "skip or take, then jump". It can nest n deep, so at 5*10^4 write it bottom-up.
+
+**Common mistakes:**
+- Sorting by start and then binary searching in the ends.
+- Using `bisect_left`, which forbids touching jobs.
+- Indexing a table by time (up to 10^9).
+- Linear scan for the previous compatible job: O(n^2).
+
+
+### Q42 ⭐⭐ 🟡 Longest string chain. `words` is a list of up to 1000 distinct lowercase words (length 1 to 16). Word a is a predecessor of word b if inserting exactly one letter anywhere in a gives b. Return the length of the longest chain w1, w2, ... where each word is a predecessor of the next; the words may be used in any order from the list. Example: words=['a', 'b', 'ba', 'bca', 'bda', 'bdca'] -> 4; words=['xbc', 'pcxbcf', 'xb', 'cxbc', 'pcxbc'] -> 5; words=['abcd', 'dbqca'] -> 1.
+**Asked at:** Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
+
+**Pattern:** DP over words in order of length (a longest path in a DAG), generating predecessors instead of comparing pairs.
+
+**Say this first (1 line):** "Sort by length; the best chain ending at a word is 1 plus the best over the words I get by deleting one letter from it."
+
+**Brute force:** Test every pair of words for the predecessor relation, then take the longest path: O(N^2 * L^2). It is the checker.
+
+**Optimal:**
+- Process words shortest first, so every possible predecessor is already solved.
+- For word w, try all L deletions. `best[w] = 1 + max(best.get(shorter, 0))`.
+- The answer is the maximum over all words, not the value of the longest word.
+- Going backwards (deleting) gives at most L = 16 candidates. Going forwards (inserting) gives 26 * (L + 1).
+
+**Complexity:** Sorting O(N log N). Then N words x L deletions x O(L) to build and hash each string: O(N * L^2) = about 2.6 * 10^5 character steps. Space O(N * L).
+
+**Dry run:** `a, b, ba, bca, bda, bdca`.
+- `a` = 1, `b` = 1.
+- `ba`: delete gives `a` or `b`, both 1, so 2.
+- `bca`: deletions `ca`, `ba`, `bc`; `ba` = 2, so 3. `bda` = 3 the same way.
+- `bdca`: deletions include `bca` and `bda` (both 3), so 4.
+
+**Code:**
+```python
+import random
+from functools import lru_cache
+
+def longest_str_chain(words):
+    best = {}
+    for w in sorted(words, key=len):                    # shorter words first
+        best[w] = 1 + max((best.get(w[:i] + w[i + 1:], 0) for i in range(len(w))), default=0)
+    return max(best.values(), default=0)
+
+def brute(words):                                       # compare every pair, then longest path
+    def is_pred(a, b):
+        return len(b) == len(a) + 1 and any(b[:i] + b[i + 1:] == a for i in range(len(b)))
+
+    @lru_cache(maxsize=None)
+    def go(b):
+        return 1 + max((go(a) for a in words if is_pred(a, b)), default=0)
+
+    return max((go(w) for w in words), default=0)
+
+ex = ["a", "b", "ba", "bca", "bda", "bdca"]
+assert longest_str_chain(ex) == 4 == brute(ex)
+assert longest_str_chain(["xbc", "pcxbcf", "xb", "cxbc", "pcxbc"]) == 5
+assert longest_str_chain(["abcd", "dbqca"]) == 1
+print("examples ok: 4 5 1")
+
+random.seed(42)
+for _ in range(1500):
+    words = list({"".join(random.choice("abc") for _ in range(random.randint(1, 5)))
+                  for _ in range(random.randint(1, 25))})
+    assert longest_str_chain(words) == brute(words), words
+print("1500 seeded random word sets: DP == all-pairs longest path")
+
+assert longest_str_chain(["a" * k for k in range(1, 17)]) == 16
+assert longest_str_chain(["ab", "ba"]) == 1
+print("edge cases ok")
+```
+
+**Output (my run):**
+```
+examples ok: 4 5 1
+1500 seeded random word sets: DP == all-pairs longest path
+edge cases ok
+```
+
+**Edge cases:**
+- One word: 1.
+- Same length words can never chain.
+- `ab` and `ba` are not a chain (no insertion, only a reorder).
+- A gap in lengths breaks the chain: `ab` cannot go straight to `abcd`.
+
+**Follow-ups:**
+- *Return the chain?* Store the predecessor that gave the maximum and walk back.
+- *Order must follow the input list?* Then it is an LIS-style O(N^2) DP over positions (Q7).
+- *How is this like word ladder?* Word ladder changes a letter and wants the shortest path with BFS (Part 9 Q15). Here lengths only grow, so the graph has no cycle and DP gives the longest path.
+
+**Common mistakes:**
+- Sorting alphabetically instead of by length.
+- Using BFS or plain DFS without memo for the longest path.
+- Returning the chain length of the longest word only.
+- Requiring the input order when the prompt allows any order.
 
