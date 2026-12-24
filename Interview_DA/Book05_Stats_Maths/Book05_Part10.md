@@ -48,7 +48,7 @@ This quarter overall CSAT: 3.92
 Change: -9.7 %
 ```
 The headline fell almost 10% although no channel got worse; the drop is a mix effect, so the fix is in how we sample or serve customers, not in a service failure.
-**Likely follow-ups:** 1) *What if it is real?* Segment further (agent, product, week) and read the comments. 2) *Is 10% a lot?* Compare with past quarters and the margin of error (Q5).
+**Likely follow-ups:** 1) *What if it is real?* Segment further (agent, product, week) and read the comments. 2) *Is 10% a lot?* Compare with past quarters and the margin of error ({{Q5}}). 3) *A typical live chain, one step at a time:* "Is the data right?" (same survey, definition and response rate). "Which segment fell?" "Give me one hypothesis first" (name one, and the check that would rule it out). "What do you tell your manager today?" (what fell, what you have ruled out, and when you will know more).
 **Common mistakes:** Naming a cause before checking the data; ignoring changes in who responded.
 
 ### Q2 ⭐⭐⭐ 🟢 Your manager says the average salary of the team is 8 lakh, but most people feel they earn less. What could explain this, and what would you report instead?
@@ -134,7 +134,7 @@ One-sided p-value: 0.084
 Normal range: 9.1 % to 14.9 %
 ```
 A reading of 14% sits inside the normal 9% to 15% band, so I would call it "watch", not "alarm", and recheck next month.
-**Likely follow-ups:** 1) *What if it stays at 14% for three months?* A sustained shift is real evidence even if one month is not. 2) *Better tool?* A control chart (Q19).
+**Likely follow-ups:** 1) *What if it stays at 14% for three months?* A sustained shift is real evidence even if one month is not. 2) *Better tool?* A control chart ({{Q19}}).
 **Common mistakes:** Reacting to a single-month move; ignoring headcount size.
 
 ### Q4 ⭐⭐⭐ 🟢 The sales team claims a new campaign worked because sales rose 5% after launch. How would you check that claim?
@@ -919,7 +919,7 @@ Output: `2499` vs `1515`, then `2016` vs `1996`. In plain words: the headline ga
 - **Peeking:** looking repeatedly and stopping when p < 0.05. Each look is another chance for luck to fool you.
 - Early results are noisy because the sample is small.
 - 3 days misses the weekly cycle and may capture a **novelty effect** (people click on anything new).
-- Better: calculate the needed sample size first (Q25 style), run to completion, or use a proper sequential method.
+- Better: calculate the needed sample size first (as in {{Part 8 Q10}}), run to completion, or use a proper sequential method.
 **Worked example:** Simulation of identical versions (no real lift), 14 days: checking once at the end gives about 5% false alarms; checking every day and stopping at the first p < 0.05 gives about 22%.
 **Excel / Python:**
 ```python
@@ -1355,7 +1355,7 @@ Coin p-value = 0.021
 Biased die p = 0.0014
 ```
 A small p-value (0.021, 0.0014) is evidence of unfairness; a large one (0.326) only means "no evidence", not proof of fairness. In Excel: CHISQ.TEST(observed_range, expected_range) (2010+; not run in Excel here).
-**Likely follow-ups:** 1) *How many tosses?* Detecting a small bias needs hundreds (see Q46). 2) *Why not just look at the counts?* Random variation makes counts differ even for a fair die.
+**Likely follow-ups:** 1) *How many tosses?* Detecting a small bias needs hundreds (see {{Q46}}). 2) *Why not just look at the counts?* Random variation makes counts differ even for a fair die.
 **Common mistakes:** Too few rolls; saying "p = 0.33 so the die is fair"; deciding the face to test after seeing the data.
 
 ### Q36 ⭐⭐ 🟡 Product return rate is 8% overall. How do you tell if the rate for one region at 11% is genuinely higher?
@@ -1366,7 +1366,7 @@ A small p-value (0.021, 0.0014) is evidence of unfairness; a large one (0.326) o
 - A **proportion test** asks: if the true rate were 8%, how often would a sample show 11% or more extreme by chance?
 - Small samples swing a lot, large samples swing little. So the same 11% means different things for 100 or 400 orders.
 - Also give a **confidence interval** (a plausible range for the true rate).
-- Premise note: the question gives no region size; I assume 400 orders and say so. The 8% overall includes this region, so comparing region vs the rest is slightly stricter, but the idea is the same.
+- Premise note: the question gives no region size; I assume 400 orders and say so. The 8% overall includes this region, so the cleaner check is this region against all the other regions (a two-proportion test); that needs their counts, but the idea is the same.
 **Formula in plain words:** gap between region rate and 8%, divided by its typical random noise, which shrinks as orders grow.
 **Worked example:** 44 returns out of 400 orders (11%). p = 0.0334 and a 95% range of 8.3% to 14.4%. With 11 of 100 orders the p-value is 0.266: not convincing.
 **Excel / Python:**
@@ -1399,7 +1399,7 @@ p-value = 0.0334
 p-value with 100 orders = 0.266
 ```
 With 400 orders the 11% is probably higher than 8% (p below 0.05), but the range starts at 8.3%, so the true gap may be small. With 100 orders we cannot tell.
-**Likely follow-ups:** 1) *Is "significant" the same as "important"?* No; ask whether 3 points matters for cost. 2) *How if you check all 20 regions?* Adjust for multiple comparisons (Q20).
+**Likely follow-ups:** 1) *Is "significant" the same as "important"?* No; ask whether 3 points matters for cost. 2) *How if you check all 20 regions?* Adjust for multiple comparisons ({{Q20}}).
 **Common mistakes:** Ignoring sample size; comparing one region with the overall rate that already contains it without noting it; declaring cause (for example a bad courier) from a rate alone.
 
 ### Q37 ⭐⭐ 🟡 You are asked to present statistical findings to a leadership team with no analytics background. How do you structure the message?
@@ -1539,7 +1539,7 @@ Test returning : 20.0 % of 800 users
 Test overall: 17.0 %
 ```
 The overall difference (8% vs 17%) is entirely because the test group contains four times as many returning users. (Made-up numbers.)
-**Likely follow-ups:** 1) *How would you detect this early?* Check the user mix and group sizes before reading results (Q48). 2) *Could the opposite happen?* Yes, a lift inside segments but not overall.
+**Likely follow-ups:** 1) *How would you detect this early?* Check the user mix and group sizes before reading results ({{Q48}}). 2) *Could the opposite happen?* Yes, a lift inside segments but not overall.
 **Common mistakes:** Celebrating the headline lift; not checking group composition.
 
 ### Q41 ⭐⭐ 🔴 Two variants of a landing page show 5.0% vs 5.5% conversion with 2,000 visitors each. Is the difference significant? Show a rough calculation.
@@ -1582,7 +1582,7 @@ Gap = 0.005  Standard error = 0.0071
 z = 0.71  p = 0.478
 ```
 p = 0.478: if the pages were identical, a gap this large would show up almost half the time. In Excel: compute z with =(B-A)/SQRT(pooled*(1-pooled)*(2/2000)) and the p-value with =2*(1-NORM.S.DIST(ABS(z),TRUE)) (2010+; not run in Excel here).
-**Likely follow-ups:** 1) *Does this mean B is not better?* No, it means we cannot tell. 2) *How much data would you need?* Compute the sample size for a 0.5-point lift (method in Q56; it comes to about 31,000 per variant).
+**Likely follow-ups:** 1) *Does this mean B is not better?* No, it means we cannot tell. 2) *How much data would you need?* Compute the sample size for a 0.5-point lift (method in {{Q56}}; it comes to about 31,000 per variant).
 **Common mistakes:** Calling B the winner because 5.5 is bigger; saying "no difference" instead of "not enough evidence".
 
 ### Q42 ⭐ 🟢 Two dice are rolled. What is the probability that the sum is greater than 6?
@@ -1736,7 +1736,7 @@ About 37% of 10-minute windows would have no call. In Excel: =POISSON.DIST(0, 1,
 **Explain simply:**
 - Set the null: the coin is fair. Count heads and ask how surprising that count is (binomial test).
 - Strongly biased coins reveal themselves quickly; slightly biased ones need hundreds of tosses.
-- Decide the number of tosses before starting (do not stop when it looks good, see Q24 peeking).
+- Decide the number of tosses before starting (do not stop when it looks good, see {{Q24}} peeking).
 - Be honest: I can show evidence, not certainty; 8 heads in 10 (p = 0.109) is not enough.
 **Formula in plain words:** tosses needed = ((z for 5% error times spread under fair + z for 80% power times spread under biased) divided by the size of the bias) squared.
 **Worked example:** 60% coin needs about 194 tosses; 70% coin about 47.
@@ -1840,7 +1840,7 @@ The week looks "significant" only because of the first three days; the trend sug
 - Random assignment to equal groups should give near-equal counts; some small wobble is expected.
 - A **chi-square goodness-of-fit test** checks whether the observed split is plausible for a 50/50 plan.
 - Common causes: a bug in assignment, bots, one version loading slower so users leave before being counted, filters applied after assignment, caching.
-- If groups were created unevenly, the users in them may differ, so comparisons are unfair (see Q40).
+- If groups were created unevenly, the users in them may differ, so comparisons are unfair (see {{Q40}}).
 - Fix the cause and rerun.
 **Formula in plain words:** chi-square = sum of (observed minus expected) squared divided by expected, with expected = 9,800 each.
 **Worked example:** (10,200 - 9,800)^2 / 9,800 + (9,400 - 9,800)^2 / 9,800 = 32.65.
@@ -2080,7 +2080,7 @@ Both average 70, but Ravi's months range from 40 to 100.
 **Explain simply:**
 - Counts are unfair (big sites have more leavers); rates (leavers divided by headcount) are fairer.
 - But a rate from 25 people jumps with one resignation. Show a confidence interval or a funnel chart (limits that narrow as headcount grows).
-- Test each location against the company rate; remember that with 12 tests, about 0.6 false alarms (12 x 0.05) are expected by chance (see multiple comparisons).
+- Test each location against the company rate; remember that with 12 tests, about 0.6 false alarms (12 x 0.05) are expected by chance (multiple comparisons, {{Q20}}).
 - Use a 12-month rolling or average headcount for stability.
 **Worked example:** Company monthly attrition is 1.39%. Location L has 8.0% (2 of 25), J has 5.0% (3 of 60). Their exact-test p-values are 0.047 and 0.051; large sites A and B sit near the company rate.
 **Excel / Python:**
@@ -2532,3 +2532,46 @@ Output:
 Even with 50,000 people a month the move is not significant; with 2,000 it could be anything from -2 to +3 points. Green is not justified.
 **Likely follow-ups:** 1) *What chart?* A line chart with a shaded normal range, or a control chart. 2) *What if it is significant but tiny?* Mark it "real but small", not as a success.
 **Common mistakes:** Colouring every up-move green; showing percentages without counts; judging from one month.
+
+### Q65 ⭐⭐ 🟡 An AI assistant analysed your A/B test and says "B is significantly better, ship it". What do you check before you agree?
+**Asked at:** commonly asked in a general form ("how did you check what the AI told you?"); no company-specific report of this exact question was found.
+**What the interviewer is checking:** Do you treat AI output as a draft, redo the numbers, and check the things the tool was never told?
+**Say this in the interview:** "I treat it as a draft. I redo the numbers from the raw counts, then check what the summary cannot show: did users split as planned, is one row one user, did the test run its planned length, and did any guardrail metric get worse. In this example the p-value is right, but the split is 5,000 against 4,600 when we planned 50/50, so I would not ship until I know why."
+**Explain simply:**
+- **Redo the arithmetic:** rates, gap and p-value from the raw counts.
+- **Sample ratio mismatch (SRM):** the group sizes differ from the plan by more than chance allows. It usually means users were lost or filtered unevenly, so the two groups are no longer comparable.
+- **Unit:** one person should be counted once; repeat sessions or duplicate rows make results look more certain than they are.
+- **Plan:** was this the planned sample size, or did someone stop early? Did refunds, errors or page speed get worse?
+- **Data care:** give a public AI tool totals or made-up rows, never names, phone numbers or employee records.
+**Worked example:** Planned split 50/50. Control: 400 orders from 5,000 users (8.0%). Variant B: 423 orders from 4,600 users (9.2%). The assistant reports p = 0.037.
+**Excel / Python:**
+```python
+from scipy import stats
+
+# The counts the assistant was given (the plan was a 50/50 split)
+control_users, control_orders = 5000, 400
+variant_users, variant_orders = 4600, 423
+
+# Check 1: redo the test myself
+control_rate = control_orders / control_users
+variant_rate = variant_orders / variant_users
+pooled_rate = (control_orders + variant_orders) / (control_users + variant_users)
+standard_error = (pooled_rate * (1 - pooled_rate) * (1 / control_users + 1 / variant_users)) ** 0.5
+z_value = (variant_rate - control_rate) / standard_error
+print("Rates (%):", round(control_rate * 100, 1), round(variant_rate * 100, 1))
+print("p-value for the lift:", round(2 * stats.norm.sf(z_value), 3))
+
+# Check 2: did users really split 50/50?
+total_users = control_users + variant_users
+split_test = stats.chisquare([control_users, variant_users], [total_users / 2, total_users / 2])
+print("p-value for the split:", f"{split_test.pvalue:.6f}")
+```
+Output:
+```
+Rates (%): 8.0 9.2
+p-value for the lift: 0.037
+p-value for the split: 0.000045
+```
+The lift test looks fine on its own, but a split this uneven would almost never happen by chance. Fix the cause and rerun before deciding.
+**Likely follow-ups:** 1) *How could that happen?* For example, B's page crashes or redirects for some users, or bot filtering removes more rows from B. If the users who drop out are unlikely to buy, B's rate looks better than it is. 2) *Check the split without Python.* Expected 4,800 each, so each group is 200 away; chi-square = 200² / 4,800 × 2 = 16.7, far above 10.83 (the 0.1% cut-off with 1 degree of freedom). 3) *Where else can the assistant go wrong?* Wrong test, wrong denominator, or confusing percent with percentage points.
+**Common mistakes:** Asking the same AI "are you sure?" and calling that a check; verifying only the p-value; pasting customer data into a public tool.

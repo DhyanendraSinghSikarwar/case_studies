@@ -8,11 +8,11 @@
 **What the interviewer is checking:** Can you define it simply, and do you know an outlier is something to investigate, not automatically delete?
 **Say this in the interview:** "An outlier is a value that sits far away from the rest of the data. For example, in a team where salaries are Rs 22,000 to Rs 28,000 a month, one salary of Rs 95,000 is an outlier. It could be a typing mistake, a genuine rare case like a senior hire, or a sign that the person belongs to a different group, so I investigate before I decide what to do."
 **Explain simply:**
-- "Far away" is a judgement, so analysts use a rule (IQR or z-score, see Q5 and Q6) to make it consistent.
-- An outlier is not the same as a mistake (see Q10). It is just unusual.
+- "Far away" is a judgement, so analysts use a rule (IQR or z-score, see {{Q5}} and {{Q6}}) to make it consistent.
+- An outlier is not the same as a mistake (see {{Q10}}). It is just unusual.
 - Outliers matter because they pull the *mean* (the ordinary average) towards themselves, while the *median* (the middle value) barely moves.
 **Worked example:** 11 employees earn (in Rs thousand per month) 22, 25, 24, 27, 23, 26, 28, 25, 24, 26 and 95. The median is 25. The mean is 31.36, higher than 10 of the 11 people, because of the single 95.
-**Likely follow-ups:** 1) *Is an outlier always bad?* No, it can be your most interesting finding (Q7). 2) *Can there be outliers in more than one column at once?* Yes, see Q40.
+**Likely follow-ups:** 1) *Is an outlier always bad?* No, it can be your most interesting finding ({{Q7}}). 2) *Can there be outliers in more than one column at once?* Yes, see {{Q40}}.
 **Common mistakes:** Calling every large number an outlier without a rule; assuming an outlier must be an error.
 
 ### Q2 ⭐⭐⭐ 🟢 How do you identify outliers in a dataset?
@@ -21,11 +21,11 @@
 **Say this in the interview:** "First I look at the data: sort it, make a box plot or histogram. Then I apply a rule. My default is the IQR rule, because it does not get fooled by the outliers themselves. I also use z-scores when the data is roughly bell-shaped and large enough. Whatever gets flagged, I then check why it is unusual."
 **Explain simply:**
 - *Visual:* box plot (dots beyond the whiskers), histogram, scatter plot.
-- *IQR rule:* flag values below Q1 minus 1.5 times IQR, or above Q3 plus 1.5 times IQR (Q5). *IQR* is the width of the middle half of the data.
-- *Z-score rule:* flag values more than 3 standard deviations from the mean (Q6). A *standard deviation* is the typical distance of a value from the mean.
+- *IQR rule:* flag values below Q1 minus 1.5 times IQR, or above Q3 plus 1.5 times IQR ({{Q5}}). *IQR* is the width of the middle half of the data.
+- *Z-score rule:* flag values more than 3 standard deviations from the mean ({{Q6}}). A *standard deviation* is the typical distance of a value from the mean.
 - *Business rules:* an age of 250 or a negative salary is impossible, so flag it regardless of statistics.
 **Formula in plain words:** Upper fence = Q3 + 1.5 x (Q3 - Q1). Lower fence = Q1 - 1.5 x (Q3 - Q1). Z-score = (value - mean) / standard deviation.
-**Worked example:** Same 11 salaries as Q1 (Rs thousand): Q1 = 24, Q3 = 26.5, IQR = 2.5, fences are 20.25 and 30.25, so only 95 is flagged. Z-score of 95 is 3.01, also flagged.
+**Worked example:** Same 11 salaries as {{Q1}} (Rs thousand): Q1 = 24, Q3 = 26.5, IQR = 2.5, fences are 20.25 and 30.25, so only 95 is flagged. Z-score of 95 is 3.01, also flagged.
 **Excel / Python:**
 ```python
 import numpy as np
@@ -64,7 +64,7 @@ mean 31.36 sd 21.18
 z-scores: [-0.44 -0.3  -0.35 -0.21 -0.39 -0.25 -0.16 -0.3  -0.35 -0.25  3.01]
 ```
 Both methods point to the Rs 95,000 salary. Excel (2010+; not run in Excel here): with salaries in A2:A12, `=QUARTILE.INC(A2:A12,1)` gives 24 and `=QUARTILE.INC(A2:A12,3)` gives 26.5; `=STANDARDIZE(A12,AVERAGE($A$2:$A$12),STDEV.S($A$2:$A$12))` gives 3.01 (matches the Python by calculation).
-**Likely follow-ups:** 1) *Which do you prefer?* IQR for skewed or small data, z-score for large bell-shaped data. 2) *What after detecting?* Investigate (Q19).
+**Likely follow-ups:** 1) *Which do you prefer?* IQR for skewed or small data, z-score for large bell-shaped data. 2) *What after detecting?* Investigate ({{Q19}}).
 **Common mistakes:** Using only z-scores on skewed salary data; treating the rule's flag as proof of an error.
 
 ### Q3 ⭐⭐⭐ 🟢 How do you handle outliers in a dataset?
@@ -74,11 +74,11 @@ Both methods point to the Rs 95,000 salary. Excel (2010+; not run in Excel here)
 **Explain simply:**
 - *Fix:* correct an obvious data-entry error (Rs 2,50,000 typed as Rs 25,00,000).
 - *Remove:* only if it is invalid or does not belong to the group you study.
-- *Cap (winsorize):* replace extremes by a limit value, so they stay but lose their pull (Q17).
-- *Transform:* a log transformation shrinks big values (Q32).
+- *Cap (winsorize):* replace extremes by a limit value, so they stay but lose their pull ({{Q17}}).
+- *Transform:* a log transformation shrinks big values ({{Q32}}).
 - *Use robust statistics:* median and IQR instead of mean and standard deviation.
-- *Keep and report:* if it is real and important, keep it and show results with and without it (Q33).
-**Worked example:** Salaries from Q1: mean is 31.36. Dropping the 95 gives mean 25.0. Capping 95 at the upper fence 30.25 gives mean 25.48. The median stays 25.0 throughout.
+- *Keep and report:* if it is real and important, keep it and show results with and without it ({{Q33}}).
+**Worked example:** Salaries from {{Q1}}: mean is 31.36. Dropping the 95 gives mean 25.0. Capping 95 at the upper fence 30.25 gives mean 25.48. The median stays 25.0 throughout.
 **Excel / Python:**
 ```python
 import numpy as np
@@ -86,7 +86,7 @@ import numpy as np
 # monthly salaries in Rs thousand, the last one is the unusual 95
 monthly_salaries = np.array([22, 25, 24, 27, 23, 26, 28, 25, 24, 26, 95])
 
-# upper and lower limits from the IQR rule (see Q2)
+# upper and lower limits from the IQR rule (see {{Q2}})
 lower_fence = 20.25
 upper_fence = 30.25
 
@@ -107,7 +107,7 @@ capped mean 25.48
 mean without outlier 25.00
 ```
 Capping keeps all 11 people in the data but stops one salary dragging the average.
-**Likely follow-ups:** 1) *When do you keep it?* See Q7. 2) *What if you are unsure?* Run the analysis both ways and report both.
+**Likely follow-ups:** 1) *When do you keep it?* See {{Q7}}. 2) *What if you are unsure?* Run the analysis both ways and report both.
 **Common mistakes:** Deleting because "it looks wrong"; changing data silently without a note; treating every outlier the same way.
 
 ### Q4 ⭐⭐⭐ 🟢 Your company's average salary is Rs 14 lakh but most employees earn about Rs 6 lakh. Which average would you report to the CEO, and why?
@@ -190,7 +190,7 @@ Excel (cells: Q1 in B1, Q3 in B2, salary in B3; not run in Excel here, simple ar
 - *Standard deviation* is the typical distance of values from the mean.
 - The 3 cut-off comes from the bell curve, where only about 0.3% of values are beyond 3.
 - *Small samples:* with n values, the highest possible z-score is (n-1)/sqrt(n). For n = 10 that is 2.85, so nothing can ever pass 3.
-- *Masking:* several outliers raise the standard deviation, so each looks less extreme (see Q38).
+- *Masking:* several outliers raise the standard deviation, so each looks less extreme (see {{Q38}}).
 - *Skewed data:* a normal distribution is assumed; salary data is not.
 **Formula in plain words:** z = (value - mean) / standard deviation.
 **Worked example:** 10 salaries (Rs thousand) with one 95: z of 95 is 2.84, below 3 and not flagged, even though IQR flags it. With three high salaries 95, 98, 102 among 13 values, their z-scores are only 1.65, 1.74 and 1.86, none flagged, while the IQR rule catches all three.
@@ -217,7 +217,7 @@ z of 95: 2.84  maximum possible: 2.85
 z of the three high salaries: [1.65 1.74 1.86]
 flagged by z beyond 3: 0
 ```
-The z-score method misses all of them; use IQR or the modified z-score (Q18).
+The z-score method misses all of them; use IQR or the modified z-score ({{Q18}}).
 **Likely follow-ups:** 1) *What instead?* IQR or MAD-based z-score. 2) *Why use 3?* Bell-curve convention; 2.5 or 3.5 are also used.
 **Common mistakes:** Using it on skewed data; trusting it on tiny samples; forgetting that outliers distort the mean and standard deviation.
 
@@ -286,7 +286,7 @@ Classroom junior 93.1 senior 73.0 overall 78.0
 Online junior 86.7 senior 68.8 overall 82.6
 ```
 The ranking flips between the level-wise rows and the overall column.
-**Likely follow-ups:** 1) *Which result is right?* Depends on the cause; see Q25. 2) *How to spot it?* Always split by likely confounders (Q24).
+**Likely follow-ups:** 1) *Which result is right?* Depends on the cause; see {{Q25}}. 2) *How to spot it?* Always split by likely confounders ({{Q24}}).
 **Common mistakes:** Believing it is a calculation error; trusting overall rates without checking mix.
 
 ### Q9 ⭐⭐⭐ 🟡 Two recruiters have different offer-acceptance rates overall, but the ranking flips when you look department by department. Show with numbers how this can happen.
@@ -403,7 +403,7 @@ lower whisker ends at 22 upper whisker ends at 28
 dots beyond whiskers: [95]
 ```
 This reproduces by hand what a box plot draws. To draw it, use `matplotlib` `plt.boxplot(monthly_salaries)` (not run here, matplotlib is not installed in this environment) or Excel's Box and Whisker chart (2016+, not run here).
-**Likely follow-ups:** 1) *Do dots mean errors?* No, only unusual values. 2) *Box plot weakness?* Hides bimodal shapes (Q28).
+**Likely follow-ups:** 1) *Do dots mean errors?* No, only unusual values. 2) *Box plot weakness?* Hides bimodal shapes ({{Q28}}).
 **Common mistakes:** Thinking whiskers go to the fences, or that every dot is an error.
 
 ### Q12 ⭐⭐ 🟢 Attrition fell from 10% to 5%. A manager says "attrition was halved". What is wrong or incomplete about presenting it that way?
@@ -411,10 +411,10 @@ This reproduces by hand what a box plot draws. To draw it, use `matplotlib` `plt
 **What the interviewer is checking:** Do you notice relative vs absolute change and missing context?
 **Say this in the interview:** "Halved is arithmetically right as a relative change, 50%, but it can overstate the story. The absolute fall is 5 percentage points. I would ask: how many people is that, over what period, for which group, how was attrition defined, and was the base the same? With a small headcount, 5 fewer leavers can be just random variation."
 **Explain simply:**
-- Relative change: (5 - 10) / 10 = -50%. Absolute change: 10% to 5% is a drop of 5 percentage points (Q13).
+- Relative change: (5 - 10) / 10 = -50%. Absolute change: 10% to 5% is a drop of 5 percentage points ({{Q13}}).
 - Check headcount: 10% of 200 is 20 people, 5% is 10 people. A change of 10 people.
 - Check time period, seasonality, definition (voluntary only? including contract?), and whether the headcount changed.
-- Check whether the drop is lasting or a one-quarter blip (*regression to the mean*, Q30).
+- Check whether the drop is lasting or a one-quarter blip (*regression to the mean*, {{Q30}}).
 **Worked example:** With 200 employees, attrition of 10% means 20 leavers and 5% means 10 leavers. "Halved" is true, yet it is 10 fewer people, which for a team this size could be partly chance.
 **Excel / Python:**
 ```python
@@ -538,7 +538,7 @@ Peak to latest: 9.5 -> 6.5
 2025 average: 8.475
 ```
 The peak-to-latest view shows a 3-point fall, but the yearly averages show attrition rose slightly. Same data, opposite story.
-**Likely follow-ups:** 1) *Is it always deliberate?* No, often it is unconscious; a written analysis plan guards against it. 2) *Link to testing many cuts?* Testing 20 segments will show a "significant" one by luck alone (Texas sharpshooter, see Q34).
+**Likely follow-ups:** 1) *Is it always deliberate?* No, often it is unconscious; a written analysis plan guards against it. 2) *Link to testing many cuts?* Testing 20 segments will show a "significant" one by luck alone (Texas sharpshooter, see {{Q34}}).
 **Common mistakes:** Picking the time window after seeing the chart; reporting the best segment without saying how many were tried.
 
 ### Q16 ⭐⭐ 🟡 Why is the average of department-wise averages not the same as the company-wide average? Show with an example.
@@ -912,9 +912,9 @@ Overall, mentored is 12 points better; inside each level it is 5 to 10 points wo
 - Confounder example: job level affects who is mentored and also affects retention. Comparing within a level removes that distortion, so trust the segments.
 - Counter-case: if the programme itself moves people into a segment (for example it causes more promotions), then slicing by that segment hides part of the real effect; trust the overall.
 - This needs knowledge of how the data arose; statistics alone cannot tell you. Ideally, confirm with a randomised test.
-**Worked example:** In the mentoring data (Q24), juniors dominate the mentored group. Level is set before mentoring starts and affects retention, so it is a confounder. Segment result: mentoring did not raise retention (70% vs 80%; 40% vs 45%). Do not scale the programme based on the overall 64% vs 52%.
+**Worked example:** In the mentoring data ({{Q24}}), juniors dominate the mentored group. Level is set before mentoring starts and affects retention, so it is a confounder. Segment result: mentoring did not raise retention (70% vs 80%; 40% vs 45%). Do not scale the programme based on the overall 64% vs 52%.
 **Excel / Python:**
-The snippet in Q24 produces both views; no new calculation is needed here. In an interview, say which variable you treat as a confounder and why.
+The snippet in {{Q24}} produces both views; no new calculation is needed here. In an interview, say which variable you treat as a confounder and why.
 **Likely follow-ups:** 1) *How to be sure?* A randomised pilot. 2) *Could you adjust statistically?* Yes, with regression including the segment variable.
 **Common mistakes:** Always trusting the segments (or the total) by rule; not asking which variable comes first in time.
 
@@ -1421,7 +1421,7 @@ B is an outlier with low leverage: the slope does not move. C has high leverage 
 - The z-score uses the mean and standard deviation, and extreme values distort both.
 - With a few big outliers, the standard deviation grows, so the z-scores shrink and fall under the usual cutoff of 3.
 - Robust methods use the median (middle value), the MAD (median absolute deviation, the typical distance from the median) or quartiles, which ignore a few extreme values.
-- Also, remove or investigate points one at a time, or use robust multivariate methods (Q40).
+- Also, remove or investigate points one at a time, or use robust multivariate methods ({{Q40}}).
 - Limit: even the IQR rule can be masked when more than about a quarter of the values are extreme, because then Q3 itself is pulled up.
 **Worked example:** Monthly overtime hours of 13 employees: ten normal values (5 to 10) and three very high ones (70, 75, 80).
 **Excel / Python:**
@@ -1516,7 +1516,7 @@ Skill and interview performance are unrelated overall (0.004) but strongly negat
 **Explain simply:**
 - Univariate checks (one variable at a time) miss combinations that break the usual relationship.
 - Mahalanobis distance is a distance measure adjusted for the scale and correlation of the variables. Squared distance is compared to a chi-square cutoff (a standard statistical table for distances), for example the 99.9th percentile.
-- Other options: isolation forest, local outlier factor (machine-learning methods, mention by name only). Use robust versions if there are many outliers (masking, Q38).
+- Other options: isolation forest, local outlier factor (machine-learning methods, mention by name only). Use robust versions if there are many outliers (masking, {{Q38}}).
 - Always check flagged points for errors before removing.
 **Worked example (synthetic):** 300 people whose weight follows height, plus one person at 185 cm and 50 kg.
 **Excel / Python:**
@@ -1568,7 +1568,7 @@ On each variable alone, the person is only about 2 standard deviations away (not
 **What the interviewer is checking:** Structured thinking: can you list plausible causes (metric gaming, mix change, wrong average) and say how you would test each?
 **Say this in the interview:** "Handling time is only a proxy for good service. It can fall because agents rush calls or end them early (Goodhart's law), so customers call back; because the mix of calls changed toward easy ones (a Simpson's-type mix effect); because the average hides skew or a long tail of angry customers; or because calls are measured differently. I would check repeat-call rate, resolution rate, handling time by call type and the median, not just the average."
 **Explain simply:**
-- Goodhart's law (Q31): if agents are judged on speed, speed improves and quality can fall.
+- Goodhart's law ({{Q31}}): if agents are judged on speed, speed improves and quality can fall.
 - Hidden cost: unresolved calls come back as extra calls. The time per call falls, but total time per customer problem can rise.
 - Mix effect: more simple queries in the mix lowers the average even if each type got slower.
 - Average vs median: the mean can fall because a few very long calls disappeared, while typical customers are still unhappy; or the complaints come from a small group the average hides.

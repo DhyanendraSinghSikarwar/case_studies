@@ -13,7 +13,7 @@
 - **Stage 3 (weeks 9-12):** hypothesis tests (a formal check whether a difference is real or luck), correlation, simple regression (a line that predicts one number from another).
 - The honest message: basics take months, mastery takes years of use.
 **Worked example:** 3 months x 4.3 weeks x 9 hours is about 116 hours of practice; that is the scale to quote, not "I learned it in a weekend".
-**Likely follow-ups:** 1) *What was your most useful resource?* Name one or two you really used (Q6). 2) *What is still weak?* Name one topic honestly (Q2).
+**Likely follow-ups:** 1) *What was your most useful resource?* Name one or two you really used ({{Q6}}). 2) *What is still weak?* Name one topic honestly ({{Q2}}).
 **Common mistakes:** Listing ten courses without a single project; giving an unrealistic "two weeks" timeline.
 
 ### Q2 ⭐⭐⭐ 🟢 How would you rate yourself in statistics out of 10, and why?
@@ -33,11 +33,11 @@
 **Say this in the interview:** "I started from the questions HR already asks: why do people leave, is pay fair, did the training work. Each question mapped to a statistic, so I learned averages and spread for pay, proportions for attrition, and tests for whether training worked. HR gave me the business sense; practice gave me the method."
 **Explain simply:**
 - Learn through questions you already care about; the maths becomes a tool, not a subject.
-- Required maths is school level (percentages, averages, simple algebra); see Q8.
+- Required maths is school level (percentages, averages, simple algebra); see {{Q8}}.
 - Practise by hand in Excel first, then Python, so you see what the formula does.
 - Your HR domain knowledge (what a sensible attrition rate looks like) catches errors that pure maths people miss.
-**Worked example:** Attrition: 30 of 200 Sales staff left (15%), 12 of 200 in Support (6%). Question: is 15% vs 6% real? That one HR question introduces proportions, hypothesis tests and p-values (Q5).
-**Likely follow-ups:** 1) *How many hours a week?* About 8 to 10 (Q9). 2) *Did you ever feel stuck?* Yes; mention a hard topic and the fix (Q4).
+**Worked example:** Attrition: 30 of 200 Sales staff left (15%), 12 of 200 in Support (6%). Question: is 15% vs 6% real? That one HR question introduces proportions, hypothesis tests and p-values ({{Q5}}).
+**Likely follow-ups:** 1) *How many hours a week?* About 8 to 10 ({{Q9}}). 2) *Did you ever feel stuck?* Yes; mention a hard topic and the fix ({{Q4}}).
 **Common mistakes:** Apologising for the HR background; hiding it instead of using it.
 
 ### Q4 ⭐⭐⭐ 🟡 Which statistics topic did you find hardest, and how did you overcome it?
@@ -76,7 +76,7 @@ for round_number in range(10000):
 print("Observed gap:", round(observed_gap, 2))
 print("Share of shuffles with a gap this big:", gaps_as_big_count / 10000)
 ```
-Output: `Observed gap: 0.09` and `Share of shuffles with a gap this big: 0.0052`. Only about 0.5% of random shuffles produce a gap this large, so luck is an unlikely explanation (the exact chi-square test in Q5 gives 0.0033; the simulated value varies slightly with the random seed).
+Output: `Observed gap: 0.09` and `Share of shuffles with a gap this big: 0.0052`. Only about 0.5% of random shuffles produce a gap this large, so luck is an unlikely explanation (the chi-square test in {{Q5}} gives 0.0033; the simulated value varies slightly with the random seed).
 **Likely follow-ups:** 1) *Does a small p-value prove the cause?* No, it only says luck is unlikely; the cause needs more thinking. 2) *What does 0.05 mean?* A convention, not a law.
 **Common mistakes:** Saying "the p-value is the probability the hypothesis is true"; naming a topic you cannot then explain.
 
@@ -117,7 +117,7 @@ Output: `Chi-square: 8.62` and `p-value: 0.0033`. A p-value this small says the 
 - **Practice:** Kaggle Learn (free short courses), Excel on your own HR-style data, Python with pandas and scipy.
 - **Rule:** one resource per stage; finishing one beats sampling ten.
 - The named resources are from memory, unverified; availability and contents change, and I have not re-checked every link today.
-**Likely follow-ups:** 1) *Why free?* Fundamentals are well covered for free; paid courses add structure and certificates (Q17). 2) *Which first?* Descriptive statistics in Excel.
+**Likely follow-ups:** 1) *Why free?* Fundamentals are well covered for free; paid courses add structure and certificates ({{Q17}}). 2) *Which first?* Descriptive statistics in Excel.
 **Common mistakes:** Hoarding bookmarks; watching without doing exercises.
 
 ### Q7 ⭐⭐ 🟢 In what order did you study statistics topics, and why that order?
@@ -134,7 +134,7 @@ Output: `Chi-square: 8.62` and `p-value: 0.0033`. A p-value this small says the 
 7. **Correlation and regression.**
 8. **A/B testing and communication of results.**
 - Why: each layer answers the question the previous one raises ("how sure am I?").
-**Likely follow-ups:** 1) *Where does maths fit?* Only what each step needs (Q8). 2) *Where did you spend the most time?* Steps 4 to 6, where ideas are subtler.
+**Likely follow-ups:** 1) *Where does maths fit?* Only what each step needs ({{Q8}}). 2) *Where did you spend the most time?* Steps 4 to 6, where ideas are subtler.
 **Common mistakes:** Jumping to machine learning or tests before understanding spread and sampling.
 
 ### Q8 ⭐⭐ 🟢 How much maths do you really need to work as a data analyst?
@@ -144,7 +144,7 @@ Output: `Chi-square: 8.62` and `p-value: 0.0033`. A p-value this small says the 
 **Explain simply:**
 - **Needed daily:** percentages, percentage change, ratios, weighted averages, mean/median, rounding.
 - **Needed often:** standard deviation, probability basics, confidence intervals, correlation.
-- **Helpful later:** simple algebra for regression; calculus and matrices for machine learning (Q25).
+- **Helpful later:** simple algebra for regression; calculus and matrices for machine learning ({{Q25}}).
 - Software does the arithmetic; your job is to choose the right method and interpret.
 **Worked example:** Headcount rises from 250 to 275: percentage change is (275 - 250) / 250 = 10%. Average attrition of two teams (200 and 50 people, 10% and 20%) is a weighted average: (200 x 0.10 + 50 x 0.20) / 250 = 12%, not the simple 15%.
 **Likely follow-ups:** 1) *Do you need calculus?* Not for most analyst roles. 2) *How did you build the basics?* Practice on HR numbers.
@@ -160,7 +160,7 @@ Output: `Chi-square: 8.62` and `p-value: 0.0033`. A p-value this small says the 
 - Total: 9 hours a week.
 - Rule of thumb: at least 60% of time doing, not reading.
 - Consistency beats long, rare sessions; keep a log of mistakes.
-**Likely follow-ups:** 1) *What if you miss a week?* Resume with a short review, do not restart. 2) *How do you track progress?* A topic checklist and a score from self-tests (Q20).
+**Likely follow-ups:** 1) *What if you miss a week?* Resume with a short review, do not restart. 2) *How do you track progress?* A topic checklist and a score from self-tests ({{Q20}}).
 **Common mistakes:** Binge-watching on Sunday then nothing for six days; never testing recall.
 
 ### Q10 ⭐⭐ 🟢 Which practice datasets have you used to apply statistics?
@@ -285,7 +285,7 @@ Output: `Rate: 0.15` and `95% interval: 11.0 to 19.0 percent`. The claimed 10% t
 - **Day 6:** mixed timed mock questions, mistakes written in a notebook. **Day 7:** revise the notebook, rehearse 60-second spoken answers, sleep early.
 - Daily rhythm: 60 minutes learning, 60 minutes problems, 20 minutes speaking answers aloud.
 **Worked example:** A quick drill from Day 2: two fair dice, probability the sum is 7? There are 6 winning pairs out of 36, so 6/36 = 0.1667 (checked in Python).
-**Likely follow-ups:** 1) *What if you only had one day?* Do descriptive statistics, p-value meaning, and the confidence interval meaning, because they come up most. 2) *How do you know you are ready?* I can explain each topic to a non-technical person in under a minute (see Q20).
+**Likely follow-ups:** 1) *What if you only had one day?* Do descriptive statistics, p-value meaning, and the confidence interval meaning, because they come up most. 2) *How do you know you are ready?* I can explain each topic to a non-technical person in under a minute (see {{Q20}}).
 **Common mistakes:** Memorising formulas without being able to explain them; skipping speaking practice; learning new topics on the last night.
 
 ### Q15 ⭐⭐ 🟡 Tell me about a time you got a statistics concept wrong and how you corrected it.
@@ -365,22 +365,22 @@ To the manager: "About 17% plan to leave; the true company-wide figure is plausi
 **What the interviewer is checking:** Do you learn actively, and do you know a certificate is not the same as skill?
 **Say this in the interview:** "Courses help me get structure and a study order, but I judge them by what I can do afterwards. I pair every course with a small project so I can show the skill, not just the certificate."
 **Explain simply:**
-- Free, well-known options I am confident exist: Khan Academy "Statistics and Probability", the free OpenIntro Statistics textbook, StatQuest videos on YouTube, and Coursera or edX courses (many can be audited free; offers and content change, check the current page).
+- Well-known options: Khan Academy "Statistics and Probability", the free OpenIntro Statistics textbook, StatQuest videos on YouTube, and Coursera or edX courses. Free access varies and changes: Coursera has replaced free auditing with a free preview of the first module for most courses (from search results, December 2026), so check the current page.
 - A certificate may help a CV get past a first filter, but interviewers test understanding with questions.
-- Only claim courses you have really done. If you have done none yet, say what you are doing now (see Q21).
+- Only claim courses you have really done. If you have done none yet, say what you are doing now (see {{Q21}}).
 **Likely follow-ups:** 1) *Which one would you pick first?* A free beginner course plus practice problems. 2) *Does a certificate replace experience?* No; a project shows more.
 **Common mistakes:** Collecting certificates without practising; listing a course you only watched half of; saying a certificate makes you job-ready.
 
 ### Q18 ⭐ 🟢 Have you built a portfolio project that uses statistics?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Evidence that you applied statistics to a real question, not only studied it.
-**Say this in the interview:** "Yes (only if true): I analysed an employee attrition dataset, tested whether overtime was linked to leaving, and reported the result with a confidence range and a recommendation." If you have not yet, say: "I am building one now" and describe it as in Q19.
+**Say this in the interview:** "Yes (only if true): I analysed an employee attrition dataset, tested whether overtime was linked to leaving, and reported the result with a confidence range and a recommendation." If you have not yet, say: "I am building one now" and describe it as in {{Q19}}.
 **Explain simply:**
 - A good project has: a clear business question, clean data, descriptive statistics, one or two tests, a chart, and a plain-language conclusion.
 - Be ready to explain every number, including what you would not conclude.
 - Keep it on GitHub or a shared notebook with a short README.
-- **Mini-project ideas (each 1 to 2 weekends, public or self-made data):** 1) attrition rate by department with a confidence interval (Q16); 2) overtime versus leaving, chi-square test (Q19); 3) pay gap check: median and mean salary by group, with a t-test; 4) simulate a mock A/B test of two training formats on invented scores; 5) simple regression of salary on years of experience, with a residual plot.
-**Likely follow-ups:** 1) *What was the hardest part?* Cleaning data and choosing the right test. 2) *What would you improve?* Add a model with controls (Q25), or more data.
+- **Mini-project ideas (each 1 to 2 weekends, public or self-made data):** 1) attrition rate by department with a confidence interval ({{Q16}}); 2) overtime versus leaving, chi-square test ({{Q19}}); 3) pay gap check: median and mean salary by group, with a t-test; 4) simulate a mock A/B test of two training formats on invented scores; 5) simple regression of salary on years of experience, with a residual plot.
+**Likely follow-ups:** 1) *What was the hardest part?* Cleaning data and choosing the right test. 2) *What would you improve?* Add a model with controls ({{Q25}}), or more data.
 **Common mistakes:** Claiming a project you cannot explain; showing code without interpretation; overclaiming cause.
 
 ### Q19 ⭐ 🟡 How would you build a statistics-based portfolio project from a public HR dataset such as employee attrition?
@@ -421,8 +421,8 @@ Chi-square: 21.65
 p-value: 3.2806035450166277e-06
 ```
 Attrition is 30% with overtime versus 13.3% without, and the tiny p-value says a gap this large is very unlikely by chance. Conclusion: overtime is linked to leaving, so review workloads; it does not prove overtime causes it. (Requires scipy; `correction=False` skips a small-sample adjustment.)
-**Likely follow-ups:** 1) *Which other tests?* t-test for income by leaver status. 2) *How do you handle other factors?* Logistic regression (Q25).
-**Common mistakes:** No business question; testing everything and reporting only "significant" hits (Q24); skipping the limits.
+**Likely follow-ups:** 1) *Which other tests?* t-test for income by leaver status. 2) *How do you handle other factors?* Logistic regression ({{Q25}}).
+**Common mistakes:** No business question; testing everything and reporting only "significant" hits ({{Q24}}); skipping the limits.
 
 ### Q20 ⭐ 🟡 How would you set up a self-check test to measure your own statistics level?
 **Asked at:** commonly asked (no company-specific report found); this is a gap-fill question.
@@ -454,12 +454,12 @@ Attrition is 30% with overtime versus 13.3% without, and the tiny p-value says a
 **Explain simply:**
 - **Month 1:** descriptive statistics, probability, distributions; spreadsheet and Python practice on small HR data.
 - **Month 2:** sampling, confidence intervals, hypothesis tests, A/B tests, correlation; start a mistakes notebook.
-- **Month 3:** one end-to-end project (Q19), regression basics, mock interviews, explain results aloud.
+- **Month 3:** one end-to-end project ({{Q19}}), regression basics, mock interviews, explain results aloud.
 - **Daily (about 60 to 90 minutes):** 30 minutes learn, 30 minutes problems, 15 minutes explain aloud or write a summary.
-- **Checkpoints:** the self-check test (Q20) at the end of each month.
-- **Job-ready means:** you can explain every Level 2 topic in under a minute, you have one finished project with a write-up (Q18), and you score above 80% on the self-check.
-- **Free resources and datasets to use:** see Q6 and Q10.
-- Maths needed is modest: percentages, algebra, basic probability, reading graphs (see Q8).
+- **Checkpoints:** the self-check test ({{Q20}}) at the end of each month.
+- **Job-ready means:** you can explain every Level 2 topic in under a minute, you have one finished project with a write-up ({{Q18}}), and you score above 80% on the self-check.
+- **Free resources and datasets to use:** see {{Q6}} and {{Q10}}.
+- Maths needed is modest: percentages, algebra, basic probability, reading graphs (see {{Q8}}).
 **Likely follow-ups:** 1) *What if you fall behind?* Cut scope, never skip practice. 2) *What would you drop?* Advanced theory such as proofs.
 **Common mistakes:** An overloaded plan; only watching videos; no deadline or output.
 
@@ -485,7 +485,7 @@ Attrition is 30% with overtime versus 13.3% without, and the tiny p-value says a
 - **Weekend:** one mini-project or a mock question set.
 - **Work link:** use the new idea in a real report (for example, add a confidence range to an attrition figure).
 - **Community:** read a few trusted blogs, follow StatQuest or similar free video channels, discuss with peers.
-- Re-take the self-check test (Q20) every quarter.
+- Re-take the self-check test ({{Q20}}) every quarter.
 **Likely follow-ups:** 1) *What if you have no time in a busy week?* Do a 10-minute review rather than nothing. 2) *How do you choose what to learn?* Whatever the next work problem needs.
 **Common mistakes:** Binge studying once a month; only passive reading; never applying anything at work.
 
@@ -495,7 +495,7 @@ Attrition is 30% with overtime versus 13.3% without, and the tiny p-value says a
 **Say this in the interview:** "The big ones are confusing correlation with cause, misreading p-values, using the mean when data is skewed, testing many things and reporting only the hits, and ignoring sample size."
 **Explain simply:**
 - **Correlation is not causation:** overtime and attrition moving together does not prove one causes the other.
-- **Misread p-value:** it is not the chance the result is wrong (Q15).
+- **Misread p-value:** it is not the chance the result is wrong ({{Q15}}).
 - **Mean with skewed data:** a few very high salaries drag the mean up; report the median too.
 - **Many tests:** each extra test gives another chance of a false alarm (the multiple-testing problem). Fix: decide the questions in advance, or adjust the threshold (for example, the Bonferroni method divides 0.05 by the number of tests).
 - **Small samples and bias:** a survey of 10 volunteers does not represent 5,000 employees.

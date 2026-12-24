@@ -12,7 +12,7 @@
 - *Causation* means that if you changed A on purpose, B would change as a result.
 - Three things can create a correlation without causation: a hidden third factor (a *confounder*), the arrow pointing the other way (*reverse causation*), or pure coincidence.
 - Randomised experiments (A/B tests) are the strongest way to prove causation.
-**Worked example:** In a 300-employee dataset I simulated, training hours and engagement scores correlate at r = 0.68 (r is the correlation score from -1 to +1, Q2). But tenure drives both (long-serving people get more training and are more engaged). Once tenure is included in the model, the training effect falls from +1.73 points per hour to -0.10 (p = 0.62; a large p-value means no evidence of an effect, Q11). The correlation was real; the causation was not. (Data is simulated, with the true training effect set to zero.)
+**Worked example:** In a 300-employee dataset I simulated, training hours and engagement scores correlate at r = 0.68 (r is the correlation score from -1 to +1, {{Q2}}). But tenure drives both (long-serving people get more training and are more engaged). Once tenure is included in the model, the training effect falls from +1.73 points per hour to -0.10 (p = 0.62; a large p-value means no evidence of an effect, {{Q11}}). The correlation was real; the causation was not. (Data is simulated, with the true training effect set to zero.)
 **Likely follow-ups:**
 - *How would you prove causation?* Run a randomised trial, or use careful controls and say clearly the result is suggestive.
 - *Is correlation useless then?* No, it is great for prediction and for deciding what to investigate.
@@ -25,7 +25,7 @@
 **Explain simply:**
 - r = +1 means a perfect upward straight line; r = -1 a perfect downward line; r = 0 means no *straight-line* relationship.
 - The closer r is to -1 or +1, the tighter the dots hug a line.
-- The usual measure is *Pearson's r*, which uses the actual values (see Q23 for Spearman).
+- The usual measure is *Pearson's r*, which uses the actual values (see {{Q23}} for Spearman).
 - r has no units, so you can compare it across variables.
 **Formula in plain words:** r = (how much X and Y vary together) divided by (how much X varies alone times how much Y varies alone). In symbols: r = Σ(x - x̄)(y - ȳ) / √[Σ(x - x̄)² × Σ(y - ȳ)²].
 **Worked example:** Ten employees with 1 to 10 years of experience and monthly salaries (in thousands) of 30, 34, 33, 40, 42, 41, 48, 50, 49, 56 give r = 0.974: very strong positive.
@@ -46,7 +46,7 @@ r = correlation_matrix[0, 1]
 print("r =", round(r, 3))
 ```
 Output: `r = 0.974`. Salary rises almost in a straight line with experience. Excel: with years in A2:A11 and salaries in B2:B11, `=CORREL(A2:A11,B2:B11)` returns 0.974 (not run in Excel here; CORREL exists in all versions).
-**Likely follow-ups:** *Does r = 0.9 mean 90% related?* No, r² = 0.81 is the share of variation explained (Q22).
+**Likely follow-ups:** *Does r = 0.9 mean 90% related?* No, r² = 0.81 is the share of variation explained ({{Q22}}).
 **Common mistakes:** Reading r as a percentage; using it on curved relationships; forgetting it says nothing about cause.
 
 ### Q3 ⭐⭐⭐ 🟢 What does R-squared (R²) tell you in a regression?
@@ -57,9 +57,9 @@ Output: `r = 0.974`. Salary rises almost in a straight line with experience. Exc
 - It runs from 0 (model explains nothing, no better than the average) to 1 (explains everything).
 - *Variation* means how far each value sits from the overall average.
 - In a simple regression with one input, R² is just r squared.
-- A high R² does not prove the model is right or causal (Q25).
+- A high R² does not prove the model is right or causal ({{Q25}}).
 **Formula in plain words:** R² = 1 minus (leftover unexplained variation divided by total variation). In symbols: R² = 1 - SSE/SST.
-**Worked example:** Using the 10-employee salary data (Q2): total variation SST = 638.1; the leftover after the regression line SSE = 32.62. R² = 1 - 32.62/638.1 = 0.949.
+**Worked example:** Using the 10-employee salary data ({{Q2}}): total variation SST = 638.1; the leftover after the regression line SSE = 32.62. R² = 1 - 32.62/638.1 = 0.949.
 **Excel / Python:**
 ```python
 from scipy import stats
@@ -85,7 +85,7 @@ Output: `R-squared = 0.949`. Experience explains about 95% of salary variation i
 **Say this in the interview:** "Linear regression fits the best straight line through the data so I can describe how an outcome changes with an input and predict it. In HR I would use it to see how salary changes with experience, or to forecast headcount cost."
 **Explain simply:**
 - It finds a line: outcome = starting value + (change per unit) × input.
-- "Best" means the line that makes the total squared miss as small as possible (Q43).
+- "Best" means the line that makes the total squared miss as small as possible ({{Q43}}).
 - Use it for (1) *explaining* relationships, (2) *predicting* a number, (3) *adjusting* for other factors with multiple regression.
 - It needs a numeric outcome; for yes/no outcomes like "will leave" a different method (logistic regression) is used.
 **Worked example:** From the 10-employee data the line is salary = 27.4 + 2.709 × years (in thousands). Each extra year goes with about 2.7 thousand more per month. For 5 years it predicts 27.4 + 2.709 × 5 = 40.95.
@@ -107,8 +107,8 @@ print("intercept =", round(fit.intercept, 3))
 print("predicted salary at 5 years =", round(predicted_salary, 2))
 ```
 Output: `slope = 2.709`, `intercept = 27.4`, `predicted salary at 5 years = 40.95`. Excel: `=FORECAST.LINEAR(5,B2:B11,A2:A11)` (Excel 2016+; `FORECAST` in older versions; not run in Excel here).
-**Likely follow-ups:** *What are its assumptions?* See Q9.
-**Common mistakes:** Using it for yes/no outcomes; predicting far outside the data (Q37); reading the slope as cause.
+**Likely follow-ups:** *What are its assumptions?* See {{Q9}}.
+**Common mistakes:** Using it for yes/no outcomes; predicting far outside the data ({{Q37}}); reading the slope as cause.
 
 ### Q5 ⭐⭐⭐ 🟢 Give a real business example where correlation does not mean causation.
 **Asked at:** commonly asked; PracHub lists an Uber confounding prompt and Dataford uses marketing examples (sources file; snippet level).
@@ -117,8 +117,8 @@ Output: `slope = 2.709`, `intercept = 27.4`, `predicted salary at 5 years = 40.9
 **Explain simply:**
 - Pick an example with a clear *third factor*. Classic non-HR ones: ice-cream sales and sunburn (both caused by hot weather); more ad spend in festive months and higher sales (the season drives both).
 - Name the third factor, say how you would check it (control for it, or run an experiment). *Controlling for* a factor means comparing people with the same value of it, for example the same tenure, so it cannot create a fake link.
-- Mention the other two traps: reverse causation (Q28) and coincidence (Q19).
-**Worked example:** In my simulated 300 employees, training and engagement correlate at 0.68. Tenure correlates 0.88 with training and 0.79 with engagement. With tenure in the model, the training coefficient drops from 1.73 to -0.10 (p = 0.62). Full code is in Q8.
+- Mention the other two traps: reverse causation ({{Q28}}) and coincidence ({{Q19}}).
+**Worked example:** In my simulated 300 employees, training and engagement correlate at 0.68. Tenure correlates 0.88 with training and 0.79 with engagement. With tenure in the model, the training coefficient drops from 1.73 to -0.10 (p = 0.62). Full code is in {{Q8}}.
 **Likely follow-ups:** *How would you test it for real?* Randomly offer training to half of a similar group and compare engagement.
 **Common mistakes:** Using a silly example you cannot defend; naming the trap but not the fix.
 
@@ -145,7 +145,7 @@ print("Slope (thousands per extra year):", round(fit.slope, 3))
 print("Intercept (thousands at 0 years):", round(fit.intercept, 3))
 ```
 Output: `Slope: 2.709`, `Intercept: 27.4`. Excel: `=SLOPE(B2:B11,A2:A11)` and `=INTERCEPT(B2:B11,A2:A11)` (not run in Excel here).
-**Likely follow-ups:** *Does slope mean cause?* Not by itself (Q1).
+**Likely follow-ups:** *Does slope mean cause?* Not by itself ({{Q1}}).
 **Common mistakes:** Forgetting units; over-reading an intercept that lies outside the data.
 
 ### Q7 ⭐⭐⭐ 🟡 How do you interpret correlation coefficients of 0.8, -0.6 and 0.05?
@@ -167,7 +167,7 @@ for r in coefficients:
     print("r =", r, " shared variation =", round(r ** 2, 4))
 ```
 Output: 0.64, 0.36, 0.0025. So r = 0.8 shares 64% of variation, while 0.05 shares a quarter of one percent.
-**Likely follow-ups:** *Is 0.3 important?* Depends on sample size and context (Q45).
+**Likely follow-ups:** *Is 0.3 important?* Depends on sample size and context ({{Q45}}).
 **Common mistakes:** Calling -0.6 "weak" because it is negative; ignoring the scatter plot; treating 0.7 as a magic line.
 
 ### Q8 ⭐⭐⭐ 🟡 What is a confounding variable? Explain it with an example.
@@ -217,7 +217,7 @@ print("p-value with tenure:", round(with_tenure.pvalues["training_hours"], 2))
 ```
 Output: `0.68`, `1.73`, `-0.1`, `0.62`. Once tenure is held fixed, training adds nothing.
 **Likely follow-ups:** *Can you always control for it?* No, only for confounders you have measured; unmeasured ones remain a risk.
-**Common mistakes:** Confusing a confounder with a mediator (Q53); controlling for a variable that sits on the causal path.
+**Common mistakes:** Confusing a confounder with a mediator ({{Q53}}); controlling for a variable that sits on the causal path.
 
 ### Q9 ⭐⭐⭐ 🟡 What are the assumptions of linear regression?
 **Asked at:** Tiger Analytics (senior candidates, Glassdoor search summary, not opened); Ericsson India data scientist 2020 (Naukri Code360, low relevance); Interview Query lists it as a standard prompt.
@@ -228,8 +228,8 @@ Output: `0.68`, `1.73`, `-0.1`, `0.62`. Once tenure is held fixed, training adds
 - *Independence*: one row's error does not predict another's (matters for data over time). Check: Durbin-Watson (about 2 is fine).
 - *Constant spread (homoscedasticity)*: errors are equally wide at all levels of the input. Check: residual plot, Breusch-Pagan test.
 - *Normal errors*: matter mainly for p-values and intervals in small samples. Check: Q-Q plot or Shapiro-Wilk test.
-- *No severe multicollinearity* (multiple regression): inputs not near copies of each other (Q26).
-**Worked example:** For the 12-employee model in Q10, Breusch-Pagan p = 0.40 (spread looks constant), Shapiro-Wilk p = 0.94 (normal enough), Durbin-Watson = 2.72 (rows here are not in time order, so it is not meaningful). With only 12 rows these tests have little power, so plots matter more.
+- *No severe multicollinearity* (multiple regression): inputs not near copies of each other ({{Q26}}).
+**Worked example:** For the 12-employee model in {{Q10}}, Breusch-Pagan p = 0.40 (spread looks constant), Shapiro-Wilk p = 0.94 (normal enough), Durbin-Watson = 2.72 (rows here are not in time order, so it is not meaningful). With only 12 rows these tests have little power, so plots matter more.
 **Excel / Python:**
 ```python
 import pandas as pd
@@ -238,7 +238,7 @@ from statsmodels.stats.diagnostic import het_breuschpagan
 from statsmodels.stats.stattools import durbin_watson
 from scipy.stats import shapiro
 
-# Rebuild the Q10 regression (12 employees) so this block runs on its own
+# Rebuild the {{Q10}} regression (12 employees) so this block runs on its own
 staff = pd.DataFrame({
     "years":     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     "education": [12, 16, 12, 14, 16, 12, 14, 16, 12, 14, 16, 14],
@@ -271,7 +271,7 @@ Output: `0.4`, `0.94`, `2.72`. No test raised a red flag.
 **Explain simply:**
 - Adding inputs changes what each coefficient means: it is now the *separate* effect after accounting for the others.
 - Always state units.
-- The coefficient can change a lot when you add or drop inputs (see the confounder example in Q8).
+- The coefficient can change a lot when you add or drop inputs (see the confounder example in {{Q8}}).
 - It describes association, not cause.
 **Worked example:** 12 employees: years of experience, education years, and monthly salary (thousands) give salary = -9.54 + 2.32 × years + 2.98 × education. So, comparing people with the same education, one more year of experience goes with +2.32 thousand; comparing people with the same experience, one more education year goes with +2.98 thousand. (Made-up illustrative data.)
 **Excel / Python:**
@@ -303,7 +303,7 @@ years          2.3233      0.175     13.252      0.000       1.927       2.720
 education      2.9836      0.371      8.051      0.000       2.145       3.822
 ```
 Read the `coef` column for effects. Excel: `=LINEST(C2:C13,A2:B13,TRUE,TRUE)` gives the same, but lists coefficients in reverse order (not run in Excel here).
-**Likely follow-ups:** *Can I compare coefficients to see which input matters more?* Not directly when units differ (Q54).
+**Likely follow-ups:** *Can I compare coefficients to see which input matters more?* Not directly when units differ ({{Q54}}).
 **Common mistakes:** Omitting "holding others constant"; reading a coefficient as causal; ignoring units.
 
 ### Q11 ⭐⭐⭐ 🟡 What does the p-value of a regression coefficient tell you?
@@ -314,17 +314,34 @@ Read the `coef` column for effects. Excel: `=LINEST(C2:C13,A2:B13,TRUE,TRUE)` gi
 - Null hypothesis: the coefficient is 0 (the input has no linear effect, given the other inputs).
 - Small p: the data are hard to explain by chance alone. Large p: the data are consistent with no effect.
 - It is *not* the probability the effect is zero, and not the effect size.
-- It depends on sample size: huge samples make tiny effects significant (Q29).
-**Worked example:** In the Q10 table, years has p < 0.001, so experience is clearly linked to salary after accounting for education. The constant has p = 0.095; we do not usually care about it. In Q8, training has p = 0.62 after controlling for tenure: no evidence of an effect.
+- It depends on sample size: huge samples make tiny effects significant ({{Q29}}).
+**Worked example:** In the {{Q10}} table, years has p < 0.001, so experience is clearly linked to salary after accounting for education. The constant has p = 0.095; we do not usually care about it. In {{Q8}}, training has p = 0.62 after controlling for tenure: no evidence of an effect.
 **Excel / Python:**
 ```python
-# 'model' is the Q10 regression
+import pandas as pd
+import statsmodels.api as sm
+
+# The same twelve employees as in {{Q10}}: experience, education years, salary (thousands)
+staff = pd.DataFrame({
+    "years":     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "education": [12, 16, 12, 14, 16, 12, 14, 16, 12, 14, 16, 14],
+    "salary":    [29, 41, 36, 40, 49, 40, 49, 58, 46, 56, 67, 57]})
+
+# Fit the same multiple regression, then read the p-value of each coefficient
+model = sm.OLS(staff["salary"], sm.add_constant(staff[["years", "education"]])).fit()
 p_values = model.pvalues
 
 # Print each p-value, rounded to 4 places
 print(p_values.round(4))
 ```
-Output: `const 0.0949`, `years 0.0000`, `education 0.0000` (the last two are tiny: about 0.0000003 and 0.00002, so well below 0.001). Excel's Data Analysis ToolPak regression shows the same "P-value" column (not run here).
+Output:
+```
+const        0.0949
+years        0.0000
+education    0.0000
+dtype: float64
+```
+`const` is the intercept. The last two p-values are tiny: about 0.0000003 and 0.00002, so well below 0.001). Excel's Data Analysis ToolPak regression shows the same "P-value" column (not run here).
 **Likely follow-ups:** *Is p = 0.049 very different from 0.051?* No; 0.05 is a convention.
 **Common mistakes:** "p = 0.03 means 97% chance the effect is real"; equating significance with importance.
 
@@ -368,8 +385,8 @@ Output: `2.709`, the same as the regression slope.
 - Independent (also: predictor, feature, X): used to explain the outcome.
 - More HR examples: dependent = engagement score, independent = manager rating, workload; dependent = time to hire, independent = number of interview rounds.
 - Choice follows your question, not the data: the question decides which is Y.
-**Worked example:** In Q10, salary (thousands per month) is the dependent variable; years and education are independent. Together they explain 97.1% of salary variation (R² = 0.971).
-**Likely follow-ups:** *Can the independent variable be a category?* Yes, via dummy variables (Q39).
+**Worked example:** In {{Q10}}, salary (thousands per month) is the dependent variable; years and education are independent. Together they explain 97.1% of salary variation (R² = 0.971).
+**Likely follow-ups:** *Can the independent variable be a category?* Yes, via dummy variables ({{Q39}}).
 **Common mistakes:** Swapping them (the slope then changes); thinking "independent" means the inputs are unrelated to each other.
 
 ### Q14 ⭐⭐ 🟢 What can a scatter plot tell you about the relationship between two variables?
@@ -381,8 +398,8 @@ Output: `2.709`, the same as the regression slope.
 - *Strength*: tightly packed along a line (strong) or a loose cloud (weak).
 - *Shape*: straight, curved, or in clumps (groups hiding in the data, e.g. departments).
 - *Outliers*: far-off dots that can pull r and the slope.
-- *Spread*: whether the cloud widens, which hints at unequal variance (Q41).
-**Worked example:** The 10 experience-salary points rise tightly along a line (r = 0.974). The points (-3, 9), (-2, 4), (-1, 1), (0, 0), (1, 1), (2, 4), (3, 9) form a U-shape yet r = 0 (Q17): only the plot reveals the pattern.
+- *Spread*: whether the cloud widens, which hints at unequal variance ({{Q41}}).
+**Worked example:** The 10 experience-salary points rise tightly along a line (r = 0.974). The points (-3, 9), (-2, 4), (-1, 1), (0, 0), (1, 1), (2, 4), (3, 9) form a U-shape yet r = 0 ({{Q17}}): only the plot reveals the pattern.
 **Excel / Python:** Excel: select both columns, Insert > Scatter chart. Python: `plt.scatter(years_of_experience, monthly_salary_thousands)` with matplotlib (not run here; no numbers to verify).
 **Likely follow-ups:** *What if there are thousands of points?* Use transparency or a density plot.
 **Common mistakes:** Reporting r without plotting; ignoring clusters or outliers.
@@ -394,9 +411,9 @@ Output: `2.709`, the same as the regression slope.
 **Explain simply:**
 - *Positive* (r above 0): more X goes with more Y.
 - *Negative* (r below 0): more X goes with less Y.
-- *Zero* (r near 0): knowing X does not help guess Y in a straight line (a curved link can still exist, Q17).
+- *Zero* (r near 0): knowing X does not help guess Y in a straight line (a curved link can still exist, {{Q17}}).
 - Real data are rarely exactly 0, so "near zero" is the usual wording.
-**Worked example:** Positive: years of experience vs salary, r = 0.974 (computed, Q2). A perfectly decreasing set, such as 1 to 5 against 10, 8, 6, 4, 2, gives exactly -1. Examples for "late arrivals vs rating" and "shoe size vs salary" are illustrative, not computed from data.
+**Worked example:** Positive: years of experience vs salary, r = 0.974 (computed, {{Q2}}). A perfectly decreasing set, such as 1 to 5 against 10, 8, 6, 4, 2, gives exactly -1. Examples for "late arrivals vs rating" and "shoe size vs salary" are illustrative, not computed from data.
 **Excel / Python:**
 ```python
 import numpy as np
@@ -470,7 +487,7 @@ Output: `0.0`. A perfect relationship, yet zero correlation.
 **Explain simply:**
 - Residual = actual - predicted. Positive: the person earns more than the model expects; negative: less.
 - Residuals from a line with an intercept add up to zero.
-- The least-squares line is chosen to make the *sum of squared residuals* as small as possible (Q43).
+- The least-squares line is chosen to make the *sum of squared residuals* as small as possible ({{Q43}}).
 - Big residuals flag outliers or missing factors.
 **Formula in plain words:** residual = actual value minus predicted value.
 **Worked example:** Employee 3 (3 years) earns 33; the line predicts 27.4 + 2.709 × 3 = 35.53; residual = 33 - 35.53 = -2.53 (earns 2.53 thousand less than the model expects). Sum of squared residuals over all ten: 32.62.
@@ -495,7 +512,7 @@ print("sum of residuals:", round(residuals.sum(), 6))
 print("sum of squared residuals:", round((residuals ** 2).sum(), 2))
 ```
 Output: residuals `-0.11 1.18 -2.53 1.76 1.05 -2.65 1.64 0.93 -2.78 1.51`; sum `0.0`; squared sum `32.62`. Excel: `=B2-(INTERCEPT($B$2:$B$11,$A$2:$A$11)+SLOPE($B$2:$B$11,$A$2:$A$11)*A2)` (not run in Excel here).
-**Likely follow-ups:** *What is a residual plot?* Residuals against predicted values; you want a shapeless cloud (Q36).
+**Likely follow-ups:** *What is a residual plot?* Residuals against predicted values; you want a shapeless cloud ({{Q36}}).
 **Common mistakes:** Computing predicted minus actual (flips the sign); confusing residuals (sample) with true errors (unknown).
 
 ### Q19 ⭐⭐ 🟢 What is a spurious correlation?
@@ -542,7 +559,7 @@ A correlation of 0.996 is almost perfect, yet the link is not causal.
 - Multiple regression is more realistic but brings new issues: multicollinearity and adjusted R².
 **Formula in plain words:** Predicted outcome = starting value + (effect of input 1 × input 1) + (effect of input 2 × input 2) and so on. In symbols: y = b0 + b1x1 + b2x2 + ...
 **Worked example:** Simple: attrition risk score from engagement score only. Multiple: add tenure, manager rating and commute distance; now the engagement slope is the effect of engagement among people with the same tenure, rating and commute.
-**Excel / Python:** No new code needed; see Q4 (simple regression with real numbers) and Q10 (multiple regression with two predictors).
+**Excel / Python:** No new code needed; see {{Q4}} (simple regression with real numbers) and {{Q10}} (multiple regression with two predictors).
 **Likely follow-ups:** 1) *Is multiple always better?* No; useless predictors add noise (see adjusted R²). 2) *Can inputs be categories?* Yes, through dummy variables.
 **Common mistakes:** Reading a multiple-regression slope as if the other variables did not exist.
 
@@ -784,7 +801,7 @@ Both predictors have a VIF of 17.3, well above the usual warning level, so they 
 **Common mistakes:** Checking correlation of each predictor with the outcome rather than with each other.
 
 ### Q27 ⭐⭐ 🟡 How does multicollinearity affect regression coefficients?
-**Asked at:** commonly asked (no company-specific report found); a typical follow-up to the previous question.
+**Asked at:** commonly asked (no company-specific report found); a typical follow-up to {{Q26}}.
 **What the interviewer is checking:** Do you know it makes coefficients unstable and hard to trust, not that it ruins predictions?
 **Say this in the interview:** "The coefficients become unstable: their standard errors blow up, they can swing a lot with small changes in the data, and they can even flip sign. The model as a whole can still predict well, but I cannot trust the individual effects."
 **Explain simply:**
@@ -799,7 +816,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
-# Same data as before: salary truly depends on experience only
+# Data built as in {{Q26}}: salary truly depends on experience only
 random_generator = np.random.default_rng(3)
 years_experience = random_generator.uniform(1, 15, 100)
 age = 22 + years_experience + random_generator.normal(0, 1, 100)
@@ -911,7 +928,7 @@ The p-value is tiny, so the slope is real, but the effect and R² are so small t
 - **Cannot say:** causation (grade, education, performance and role could drive both); the size of the raise per year (that is the slope, not r); individual predictions; outside the range of the data.
 - **Cannot say** the other 28% is random; it could be role, city, skills.
 - Check a scatter plot: outliers or two different groups can produce a high r.
-**Worked example:** r = 0.85 does not tell you the rupee gain per year: two datasets with r = 0.85 can have slopes of Rs 400 or Rs 4,000 per year (Q38). You need the regression slope for that. Also, senior grades may bring both experience and pay.
+**Worked example:** r = 0.85 does not tell you the rupee gain per year: two datasets with r = 0.85 can have slopes of Rs 400 or Rs 4,000 per year ({{Q38}}). You need the regression slope for that. Also, senior grades may bring both experience and pay.
 **Likely follow-ups:** 1) *What would you do next?* Plot the data and fit a regression with grade and role. 2) *Is 0.85 significant?* With n = 200, yes, comfortably.
 **Common mistakes:** Saying "85% of salary is due to experience" (r is not a percentage; r² is the share, and shared is not caused).
 
@@ -981,7 +998,7 @@ Excel: with x in A2:A6 and y in B2:B6, `=CORREL(A2:A6,B2:B6)` returns 0.7746 (no
 **Common mistakes:** Dividing by the wrong total, or forgetting the square root.
 
 ### Q34 ⭐⭐ 🟡 For x = 1, 2, 3, 4, 5 and y = 2, 4, 5, 4, 5, calculate the regression line y = a + bx.
-**Asked at:** commonly asked (no company-specific report found); the companion to the previous hand-calculation question.
+**Asked at:** commonly asked (no company-specific report found); the companion to the hand calculation in {{Q33}}.
 **What the interviewer is checking:** Can you compute slope and intercept by hand and interpret them?
 **Say this in the interview:** "The slope is 6 ÷ 10 = 0.6. The intercept is the mean of y minus slope times mean of x: 4 - 0.6 × 3 = 2.2. So y = 2.2 + 0.6x: each extra unit of x adds 0.6 to y."
 **Explain simply:**
@@ -1263,7 +1280,7 @@ dtype: float64
 ```
 The regression simply reproduces the group averages as differences from HR. In Excel, add 0/1 columns by hand (e.g. `=IF(B2="Sales",1,0)`) and run Data Analysis > Regression, leaving one department out.
 **Likely follow-ups:** 1) *Which baseline should I choose?* The largest or most natural group; the model fit is identical, only the reading changes. 2) *Many categories?* Group rare ones together or use methods built for high-cardinality data.
-**Common mistakes:** Using 1/2/3 codes; including all k dummies with an intercept (see Q51).
+**Common mistakes:** Using 1/2/3 codes; including all k dummies with an intercept (see {{Q51}}).
 
 ### Q40 ⭐⭐ 🔴 How can you move from correlation towards causation when you only have observational data?
 **Asked at:** correlation vs causation was reported for a Tiger Analytics business analyst candidate (Interview Query, via search summary, candidate-reported); this "how do you get closer to causation" version is commonly asked (no company-specific report found).
@@ -1312,7 +1329,7 @@ Training effect, adjusted: 0.066
 ```
 Adjusting for the confounder removed almost all of the fake effect. This only works because we measured tenure; unmeasured confounders would still bias it.
 **Likely follow-ups:** 1) *What if you can run an experiment?* Randomly assign training; randomisation balances confounders automatically. 2) *Can regression prove causation?* No, it only adjusts for what you include.
-**Common mistakes:** Believing "I controlled for variables, so it is causal"; controlling for a mediator or a collider (see Q53).
+**Common mistakes:** Believing "I controlled for variables, so it is causal"; controlling for a mediator or a collider (see {{Q53}}).
 
 ### Q41 ⭐ 🟡 What is heteroscedasticity, and why does it matter?
 **Asked at:** commonly asked (no company-specific report found); linear regression assumptions are reported for Tiger Analytics candidates (Glassdoor, via search summary, not opened).
@@ -1322,8 +1339,8 @@ Adjusting for the confounder removed almost all of the fake effect. This only wo
 - **Homoscedasticity** = errors have the same spread everywhere. **Heteroscedasticity** = the spread changes (often a fan or cone shape in the residual plot).
 - Salary is a classic case: juniors cluster tightly, seniors vary a lot.
 - The slope estimate is still unbiased on average, but the usual standard errors are wrong, so confidence intervals and p-values mislead.
-- Spot it with a residual plot (Q36) or a test such as Breusch-Pagan, where a small p-value signals unequal spread.
-- Fixes: robust (HC) standard errors, a log transform (Q52), or weighted least squares.
+- Spot it with a residual plot ({{Q36}}) or a test such as Breusch-Pagan, where a small p-value signals unequal spread.
+- Fixes: robust (HC) standard errors, a log transform ({{Q52}}), or weighted least squares.
 **Worked example:** 300 simulated employees where salary scatter grows with experience. Breusch-Pagan p = 3.54e-11, so we reject constant spread. The usual standard error of the slope (0.0592) and the robust one (0.061) are close here because the pattern is mild; the test, not the standard error gap, is what flags the problem.
 **Excel / Python:**
 ```python
@@ -1560,7 +1577,7 @@ Rupees -> correlation: 0.9961 | slope: 91714.29
 Lakhs -> correlation: 0.9961 | slope: 0.92
 ```
 Same relationship, same correlation; only the slope's units changed. In Excel, `=CORREL()` and `=SLOPE()` behave the same way.
-**Likely follow-ups:** 1) *So can you compare slopes across variables?* Not directly; standardise first (see Q54). 2) *Does adding a constant change the slope?* No, only the intercept.
+**Likely follow-ups:** 1) *So can you compare slopes across variables?* Not directly; standardise first (see {{Q54}}). 2) *Does adding a constant change the slope?* No, only the intercept.
 **Common mistakes:** Thinking a "bigger" slope in rupees means a stronger relationship.
 
 ### Q47 ⭐ 🟡 What is partial correlation or controlling for a variable?
@@ -1605,7 +1622,7 @@ Partial correlation, controlling for age: 0.026
 ```
 Once age is held fixed, tenure and salary are essentially unrelated.
 **Likely follow-ups:** 1) *How is it different from multiple regression?* Same idea; regression gives slopes, partial correlation gives a unit-free score. 2) *Can it prove causation?* No.
-**Common mistakes:** Controlling for the wrong variable (a mediator, Q53); forgetting it only removes linear effects.
+**Common mistakes:** Controlling for the wrong variable (a mediator, {{Q53}}); forgetting it only removes linear effects.
 
 ### Q48 ⭐ 🟡 What is the standard error of a regression coefficient, and how does it give a confidence interval?
 **Asked at:** coefficient and p-value interpretation are reported for a Tiger Analytics business analyst candidate (via search summary); this exact question is commonly asked (no company-specific report found).
@@ -1801,7 +1818,7 @@ In the trap matrix, intercept = HR + IT + Sales in every row, so one column is r
 **What the interviewer is checking:** Do you know when a log helps (skewed data, percentage effects, fanning residuals) and how to read the coefficient?
 **Say this in the interview:** "I take the log of a skewed, always-positive variable like salary, or when I believe effects are in percentages. In a log-salary model, a coefficient of 0.06 means about 6% higher salary per extra year rather than a fixed number of lakhs."
 **Explain simply:**
-- Use a log when the variable is right-skewed (salary, revenue), when relationships are multiplicative, or when residual spread grows with the level (Q41).
+- Use a log when the variable is right-skewed (salary, revenue), when relationships are multiplicative, or when residual spread grows with the level ({{Q41}}).
 - **Log-level** (log y on x): a one-unit rise in x changes y by about (coefficient x 100)%, more exactly (e^coefficient - 1) x 100%.
 - **Log-log** (log y on log x): the coefficient is an **elasticity**, i.e. the % change in y for a 1% change in x.
 - **Level-log** (y on log x): a 1% rise in x changes y by about coefficient / 100 units.
@@ -1874,7 +1891,7 @@ Output:
 Points gained per training hour, new joiners: 0.6
 Points gained per training hour, veterans:    0.1
 ```
-The slope differs by group, which is what moderation means. For the confounder case with numbers, see Q40.
+The slope differs by group, which is what moderation means. For the confounder case with numbers, see {{Q40}}.
 **Likely follow-ups:** 1) *Can a variable be more than one type?* The role depends on your causal story, not the data alone. 2) *What is a collider?* A variable caused by both the cause and the effect; controlling for it creates a fake link.
 **Common mistakes:** Controlling for a mediator and concluding the cause has no effect; mixing up confounder with moderator.
 

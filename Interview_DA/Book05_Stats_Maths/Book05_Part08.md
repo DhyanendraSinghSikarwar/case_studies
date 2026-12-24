@@ -11,7 +11,7 @@
 - It is like testing a new interview-reminder email: half of candidates get the old email, half get the new one, at the same time.
 - Running both at the same time matters; comparing "this month vs last month" would mix in festivals, hiring seasons and other changes.
 - We still need statistics, because two random groups will never match exactly. The test tells us whether the gap is bigger than normal random wobble.
-**Worked example:** Version A converts 200 of 2,000 visitors (10%) and version B converts 240 of 2,000 (12%). B looks better; the test (see Q8) checks whether 2 points is more than luck.
+**Worked example:** Version A converts 200 of 2,000 visitors (10%) and version B converts 240 of 2,000 (12%). B looks better; the test (see {{Q8}}) checks whether 2 points is more than luck.
 **Likely follow-ups:**
 1. *Is it only for websites?* No; any change you can apply to one random group and not another, such as an HR message, works.
 2. *Why not just ask people which version they prefer?* What people say and what they do often differ; the test measures behaviour.
@@ -25,7 +25,7 @@
 - Control (also called A or baseline): no change. Treatment (also called B or variant): gets the new thing.
 - The control is what lets us say "the change caused this" rather than "this happened by itself".
 - Both groups should be the same size where possible, run over the same dates, and be measured the same way.
-**Worked example:** HR sends a new reminder SMS to 400 interview candidates (treatment) and the usual email only to another 400 (control). If no-shows are 16% vs 22.5% (see Q14), the control's 22.5% is the "normal" level we compare against.
+**Worked example:** HR sends a new reminder SMS to 400 interview candidates (treatment) and the usual email only to another 400 (control). If no-shows are 16% vs 22.5% (see {{Q14}}), the control's 22.5% is the "normal" level we compare against.
 **Likely follow-ups:**
 1. *Can the control receive nothing at all?* Yes, if "nothing" is the real current state, for example no reminder.
 2. *What if the control group also changes over time?* That is fine; both change together, which is why we compare them rather than compare to the past.
@@ -41,8 +41,8 @@
 - Randomisation does not make groups identical in every sample, just fair in the long run; the p-value accounts for that leftover chance.
 **Worked example:** Suppose 1,000 employees; the engaged 200 volunteer for the programme and 2 of them leave (1%), while 16 of the other 800 leave (2%). The programme looks great, but the engaged were already less likely to leave. A coin-flip split would put engaged people in both groups equally.
 **Likely follow-ups:**
-1. *How do you check randomisation worked?* Compare group sizes (see SRM, Q29) and key traits such as device, region or tenure.
-2. *What if you cannot randomise?* See Q43 for quasi-experiments.
+1. *How do you check randomisation worked?* Compare group sizes (see SRM, {{Q29}}) and key traits such as device, region or tenure.
+2. *What if you cannot randomise?* See {{Q43}} for quasi-experiments.
 **Common mistakes:** Assigning by "first half of the day" or by region and calling it random; letting users self-select.
 
 ### Q4 ⭐⭐⭐ 🟢 What are the null and alternative hypotheses in an A/B test? Give an example.
@@ -51,10 +51,10 @@
 **Say this in the interview:** "The null hypothesis says the change has no effect: the two conversion rates are really equal. The alternative says they differ. I start by assuming the null and ask how surprising my data would be if it were true."
 **Explain simply:**
 - Null hypothesis (H0): no real difference; any gap is random chance.
-- Alternative hypothesis (H1): there is a real difference (two-sided) or B is higher (one-sided; see Q21).
+- Alternative hypothesis (H1): there is a real difference (two-sided) or B is higher (one-sided; see {{Q21}}).
 - We never "prove" H1; we either reject H0 (the data is too surprising under H0) or fail to reject it.
 **Formula in plain words:** H0: conversion rate of B minus conversion rate of A equals zero. In symbols: H0: p_B - p_A = 0, H1: p_B - p_A ≠ 0.
-**Worked example:** Checkout test. H0: the new button and the old button have the same true conversion rate. H1: the two true rates differ. Data: 10% vs 12%; the p-value of 0.043 (Q8) says such a gap would show up about 4% of the time if H0 were true, so we reject H0 at the 5% level.
+**Worked example:** Checkout test. H0: the new button and the old button have the same true conversion rate. H1: the two true rates differ. Data: 10% vs 12%; the p-value of 0.043 ({{Q8}}) says such a gap would show up about 4% of the time if H0 were true, so we reject H0 at the 5% level.
 **Likely follow-ups:**
 1. *Why not set H1 as "B is better"?* You can (one-sided), but only if a drop would lead to the same decision as no change.
 **Common mistakes:** Saying "we accept the null" when p is high (we only failed to find evidence); writing hypotheses after seeing the data.
@@ -65,15 +65,15 @@
 **Say this in the interview:** "I follow a fixed order: goal and hypothesis, metrics, who and how to randomise, sample size and duration, launch checks, analysis, decision. I decide all of it before looking at results."
 **Explain simply:**
 1. **Hypothesis:** "A shorter one-page checkout will raise the share of visitors who complete a purchase."
-2. **Metrics:** primary metric = checkout completion rate; guardrails = refund rate, payment failures, page load time (Q6, Q17).
-3. **Unit and split:** randomise by user (logged-in id or cookie) 50/50 (Q23, Q34), only users who reach checkout.
-4. **Sample size:** from baseline rate, smallest lift worth detecting, 5% significance, 80% power (Q10). Convert to days using daily traffic, then round up to whole weeks (Q18).
-5. **Pre-launch checks:** confirm tracking works; an A/A test if the setup is new (Q31).
-6. **During the test:** monitor for bugs and the split ratio (SRM, Q29), but do not stop early on a good p-value (Q11).
-7. **Analysis:** test the primary metric, give the confidence interval (Q20), check guardrails, then decide and document.
-**Worked example:** Baseline completion 10%, aim to detect 10% to 12%: about 3,839 users per group, 7,678 total (see Q10). With 1,000 checkout visitors a day that is about 8 days, so run 14 days (two full weeks).
+2. **Metrics:** primary metric = checkout completion rate; guardrails = refund rate, payment failures, page load time ({{Q6}}, {{Q17}}).
+3. **Unit and split:** randomise by user (logged-in id or cookie) 50/50 ({{Q23}}, {{Q34}}), only users who reach checkout.
+4. **Sample size:** from baseline rate, smallest lift worth detecting, 5% significance, 80% power ({{Q10}}). Convert to days using daily traffic, then round up to whole weeks ({{Q18}}).
+5. **Pre-launch checks:** confirm tracking works; an A/A test if the setup is new ({{Q31}}).
+6. **During the test:** monitor for bugs and the split ratio (SRM, {{Q29}}), but do not stop early on a good p-value ({{Q11}}).
+7. **Analysis:** test the primary metric, give the confidence interval ({{Q20}}), check guardrails, then decide and document.
+**Worked example:** Baseline completion 10%, aim to detect 10% to 12%: about 3,839 users per group, 7,678 total (see {{Q10}}). With 1,000 checkout visitors a day that is about 8 days, so run 14 days (two full weeks).
 **Likely follow-ups:**
-1. *What if the result is flat?* See Q25.
+1. *What if the result is flat?* See {{Q25}}.
 **Common mistakes:** Skipping the sample-size step; changing the metric after seeing results; testing on all visitors instead of those who actually see checkout (dilutes the effect).
 
 ### Q6 ⭐⭐⭐ 🟡 How do you choose the primary metric and the guardrail metrics for an A/B test?
@@ -81,7 +81,7 @@
 **What the interviewer is checking:** Do you link the metric to the business goal and protect against harm?
 **Say this in the interview:** "The primary metric is the one number that decides success, tied directly to what the change is meant to improve. Guardrails are things that must not get worse, such as refunds or speed. I fix both before launch."
 **Explain simply:**
-- Good primary metric: tied to the goal, sensitive enough to move in the test period, measurable per user, hard to game. Pick one; many "primary" metrics create the multiple-comparisons problem (Q22).
+- Good primary metric: tied to the goal, sensitive enough to move in the test period, measurable per user, hard to game. Pick one; many "primary" metrics create the multiple-comparisons problem ({{Q22}}).
 - Guardrail metric: a safety check, for example cancellations, complaints, load time, unsubscribe rate.
 - Avoid vanity metrics (clicks, page views) when the real goal is revenue or retention; if the true goal is slow (annual retention), use a faster proxy that is known to predict it.
 **Worked example (HR):** Test a new job-application form. Primary: applications completed per visitor. Guardrails: share of applicants who meet the minimum criteria (quality), time to complete, and form errors. If completions rise but qualified share falls, the form simply attracted more unsuitable applicants.
@@ -179,7 +179,7 @@ print("library check:", round(z_check, 3), round(p_check, 4))
 Output: pooled rate `0.11`, standard error `0.00989`, `z-score: 2.021  p-value: 0.0432`, interval `0.06 to 3.94` points, library check `2.021 0.0432`. Significant, but the low end of the interval is almost zero.
 Excel (version 2010+; not run in Excel here): put pooled rate in B1 `=(200+240)/4000`, standard error in B2 `=SQRT(B1*(1-B1)*(1/2000+1/2000))`, z in B3 `=(240/2000-200/2000)/B2` (returns 2.02), p-value in B4 `=2*(1-NORM.S.DIST(ABS(B3),TRUE))` (returns 0.043).
 **Likely follow-ups:**
-1. *Is B "really" better?* Probably, but the evidence is modest; p = 0.043 is near the cut-off and power was only about 52% (Q15).
+1. *Is B "really" better?* Probably, but the evidence is modest; p = 0.043 is near the cut-off. Also, if the true lift really were 2 points, a test of this size would catch it only about half the time (power about 52%, see {{Q15}}).
 **Common mistakes:** Saying "B is 20% better, so yes" without a test; quoting p without the interval; forgetting the sample was small for this effect.
 
 ### Q9 ⭐⭐⭐ 🟡 An A/B test shows a 2% lift with a p-value of 0.03. Would you ship the change?
@@ -187,9 +187,9 @@ Excel (version 2010+; not run in Excel here): put pooled rate in B1 `=(200+240)/
 **What the interviewer is checking:** Do you separate statistical significance from practical importance and risk?
 **Say this in the interview:** "Not automatically. First I'd clarify whether 2% is relative or absolute, then look at the confidence interval, guardrails, the cost of shipping, and whether the test ran its planned length. Significance says the lift is probably not zero; it does not say it is worth it."
 **Explain simply:**
-- Ask: is the lift 2 percentage points, or 2% relative (10% to 10.2%)? These are very different (Q13).
+- Ask: is the lift 2 percentage points, or 2% relative (10% to 10.2%)? These are very different ({{Q13}}).
 - Look at the interval: p = 0.03 means the 95% interval just excludes zero, so the true lift may be much smaller.
-- Check guardrails, segments for obvious breakage, novelty (Q19), and that the test was not stopped early (Q11).
+- Check guardrails, segments for obvious breakage, novelty ({{Q19}}), and that the test was not stopped early ({{Q11}}).
 - Weigh benefit against cost: engineering effort, complexity, user experience.
 **Worked example:** If 2% is relative on a 10% baseline (10.0% to 10.2%) and p = 0.03, the test must have had about 213,800 visitors per group, and the 95% interval is roughly 0.02 to 0.38 points. With 1,000,000 visitors a month and Rs 500 per order, 0.2 points extra is 2,000 orders, about Rs 10,00,000 a month; worth shipping if cheap, not if it needs months of engineering. If instead 2% is 2 points, about 2,300 per group suffices and it is a bigger, rarer win.
 **Excel / Python:**
@@ -219,7 +219,8 @@ print("95% interval (points):", round(lower_limit, 3), "to", round(upper_limit, 
 ```
 Output: `z-score: 2.17`, `visitors per group: 213797`, `95% interval (points): 0.019 to 0.381`. A tiny effect can be "significant" with big traffic; decide on business value.
 **Likely follow-ups:**
-1. *And if p were 0.20?* Not significant; we cannot rule out chance, so no evidence to ship on this data alone (Q25).
+1. *And if p were 0.20?* Not significant; we cannot rule out chance, so no evidence to ship on this data alone ({{Q25}}).
+2. *A typical chain, one step at a time:* "What does p = 0.03 mean?" (if there were no real difference, a gap this big or bigger would appear about 3% of the time, {{Q7}}). "Is the lift big enough to matter?" "Did you check it early?" (peeking, {{Q11}}). "The plan was 50/50 but users split 60/40. Now what?" (a sample ratio mismatch: do not read the result until you find the cause, {{Q29}}).
 **Common mistakes:** Equating "significant" with "important"; not asking about relative vs absolute; ignoring cost.
 
 ### Q10 ⭐⭐⭐ 🟡 How do you calculate the sample size needed for an A/B test?
@@ -228,9 +229,9 @@ Output: `z-score: 2.17`, `visitors per group: 213797`, `95% interval (points): 0
 **Say this in the interview:** "I need four things: the baseline rate, the smallest lift worth detecting (MDE), the significance level (usually 5%) and the power (usually 80%). A formula or calculator then gives users per group. Smaller lifts need many more users."
 **Explain simply:**
 - Baseline rate: what control converts at today.
-- MDE (minimum detectable effect): the smallest lift that would change a decision (Q16).
-- Significance level (alpha) 0.05: tolerated false-alarm rate (Q12).
-- Power 0.80: chance of catching a real effect of that size (Q15).
+- MDE (minimum detectable effect): the smallest lift that would change a decision ({{Q16}}).
+- Significance level (alpha) 0.05: tolerated false-alarm rate ({{Q12}}).
+- Power 0.80: chance of catching a real effect of that size ({{Q15}}).
 - Halving the MDE roughly quadruples the sample, because the effect is squared in the formula.
 **Formula in plain words:** users per group = (z for alpha + z for power) squared, times (sum of the two groups' p(1-p)), divided by (difference in rates) squared. Symbols: n = (z_(α/2) + z_β)^2 × [p1(1-p1) + p2(1-p2)] / (p2 - p1)^2.
 **Worked example:** Baseline 10%, want to detect 12%: n is about 3,839 per group (7,678 total). Detecting 11% instead needs about 14,749 per group.
@@ -267,7 +268,8 @@ print("visitors per group for 10% to 11%:", math.ceil(small_gap_sample))
 Output: `z for alpha: 1.96  z for power: 0.842`, `visitors per group: 3839`, `visitors per group for 10% to 11%: 14749`. Library `statsmodels` (NormalIndPower) gives about 3,835, a tiny difference from using a different effect-size formula. In plain words: about 3,839 visitors in each version, so roughly 7,700 in total.
 Excel (2010+; not run in Excel here): `=ROUNDUP((NORM.S.INV(0.975)+NORM.S.INV(0.8))^2*(0.1*0.9+0.12*0.88)/(0.02)^2,0)` should return 3,839 (same formula as the Python code).
 **Likely follow-ups:**
-1. *How long will it take?* Divide total users by daily eligible traffic, then round up to full weeks (Q18).
+1. *How long will it take?* Divide total users by daily eligible traffic, then round up to full weeks ({{Q18}}).
+2. *No Python and no calculator: estimate it.* A common shortcut for 80% power and 5% two-sided is n per group ≈ 16 × p × (1 - p) / d², where p is the average of the two rates and d is the gap. Here 16 × 0.11 × 0.89 / 0.02² = 3,916, close to 3,839. Say it is an approximation.
 **Common mistakes:** Using total instead of per-group sample size; picking an MDE just to fit the available traffic; forgetting to use only eligible users.
 
 ### Q11 ⭐⭐⭐ 🟡 Why should you not stop an A/B test the moment the result turns significant (the peeking problem)?
@@ -277,7 +279,7 @@ Excel (2010+; not run in Excel here): `=ROUNDUP((NORM.S.INV(0.975)+NORM.S.INV(0.
 **Explain simply:**
 - Early in a test, results swing wildly; a random wobble can cross p < 0.05 and then drift back.
 - Each extra look is another chance for a false alarm, like re-rolling dice until you get a six.
-- Fixes: decide sample size and end date in advance and look only then, or use sequential methods designed for repeated looks (Q42).
+- Fixes: decide sample size and end date in advance and look only then, or use sequential methods designed for repeated looks ({{Q42}}).
 **Worked example:** I simulated 5,000 A/A tests (both versions truly 10%, 2,000 users each) and checked after every 200 users. Stopping at the first p < 0.05 gave a "winner" 18.6% of the time; checking only at the end gave 5.6% (about the promised 5%).
 **Excel / Python:**
 ```python
@@ -375,7 +377,7 @@ print("Type II rate (missed real win):", missed_wins / number_of_tests)
 ```
 Output: `Type I rate (false alarms): 0.049`, `Type II rate (missed real win): 0.4676`. In plain words: with 2,000 users per group, about 1 in 20 do-nothing changes is wrongly called a win, and nearly half of real 2-point wins are missed.
 **Likely follow-ups:**
-1. *Can you reduce both at once?* Yes, only with more data (or lower variance, Q41).
+1. *Can you reduce both at once?* Yes, only with more data (or lower variance, {{Q41}}).
 **Common mistakes:** Mixing up which is which; thinking p < 0.05 means a 5% chance the result is wrong.
 
 ### Q13 ⭐⭐ 🟢 How do you calculate absolute lift and relative lift of a conversion rate, and why do both matter?
@@ -410,7 +412,7 @@ Output: `absolute lift (points): 2.0`, `relative lift (%): 20.0`. Excel: with co
 **What the interviewer is checking:** Real experience, structured storytelling, and honest interpretation.
 **Say this in the interview:** "Use your own real project. If you have not run one, say so plainly and describe a realistic case you designed or analysed (a course, a self-made dataset, or a proposed HR test), then walk through it in the same structure. Never invent a business result you did not produce."
 **Explain simply:** Use this structure: (1) the problem and hypothesis, (2) metric and guardrail, (3) design: groups, split, duration, sample size, (4) result with numbers and interval, (5) decision and what happened after, (6) one lesson learned.
-**Worked example (illustrative template, not a real case):** "I proposed testing a new reminder SMS to reduce interview no-shows. 400 candidates got the usual email, 400 got the SMS plus email. No-shows were 22.5% (90 of 400) vs 16.0% (64 of 400): 6.5 points lower, about 29% relative reduction, z = -2.33, p = 0.020, 95% interval -11.9 to -1.1 points. Recruiter workload (guardrail) did not change. We rolled the SMS out to all candidates and tracked no-shows for two months to confirm the effect held (it can shrink, see Q37)."
+**Worked example (illustrative template, not a real case):** "I proposed testing a new reminder SMS to reduce interview no-shows. 400 candidates got the usual email, 400 got the SMS plus email. No-shows were 22.5% (90 of 400) vs 16.0% (64 of 400): 6.5 points lower, about 29% relative reduction, z = -2.33, p = 0.020, 95% interval -11.9 to -1.1 points. Recruiter workload (guardrail) did not change. We rolled the SMS out to all candidates and tracked no-shows for two months to confirm the effect held (it can shrink, see {{Q37}})."
 **Excel / Python:**
 ```python
 import math
@@ -453,10 +455,10 @@ Output: `rates: 0.225 0.16`, `gap (points): -6.5  relative change (%): -28.9`, `
 **What the interviewer is checking:** Do you understand power as the chance of detecting a real effect, and the cost trade-off?
 **Say this in the interview:** "Power is the probability that the test will come out significant when the effect is real. 80% means we accept a 1-in-5 chance of missing a true effect of the size we planned for. It is a convention balancing certainty against the extra users and time that higher power costs."
 **Explain simply:**
-- Power = 1 - Type II error rate (Q12). Four levers: sample size, effect size, baseline noise, alpha.
+- Power = 1 - Type II error rate ({{Q12}}). Four levers: sample size, effect size, baseline noise, alpha.
 - An underpowered test often ends "not significant" even when the idea works, so the result is inconclusive, not negative.
 - 80% is a convention (alongside alpha 5%, so a miss is treated as four times less bad than a false alarm), not a law; riskier or costlier decisions justify 90%.
-**Worked example:** Detecting 10% to 12% at 5% significance: 50% power needs 1,879 per group, 80% needs 3,839, 90% needs 5,139, 95% needs 6,355. The Q8 test with 2,000 per group had power of only about 52.5%.
+**Worked example:** Detecting 10% to 12% at 5% significance: 50% power needs 1,879 per group, 80% needs 3,839, 90% needs 5,139, 95% needs 6,355. The {{Q8}} test with 2,000 per group had power of only about 52.5%.
 **Excel / Python:**
 ```python
 import math
@@ -574,7 +576,7 @@ Both rates moved by 0.6 points, but the refund move is much more convincing stat
 - Minimum days = total people needed divided by people entering the test per day.
 - People behave differently by day: job applications may peak on Mondays, food orders on weekends. A test of 3 weekdays sees a biased picture.
 - Full weeks give every weekday equal weight in both groups.
-- Do not run too long either: cookies expire, seasons change, and the novelty effect (Q19) needs time to fade.
+- Do not run too long either: cookies expire, seasons change, and the novelty effect ({{Q19}}) needs time to fade.
 **Worked example:** Need 14,749 per group, so 29,498 in total. At 1,500 visitors a day that is 20 days, rounded up to 21 days (three full weeks).
 **Excel / Python:**
 ```python
@@ -787,7 +789,7 @@ E1005 treatment
 E1006 treatment
 ```
 The same ID always gives the same group; over thousands of IDs the split would be close to 50/50 (this tiny list is not).
-**Likely follow-ups:** 1) *Why include the test name?* So different tests get independent splits. 2) *When randomise by group of users?* When users affect each other (Q38).
+**Likely follow-ups:** 1) *Why include the test name?* So different tests get independent splits. 2) *When randomise by group of users?* When users affect each other ({{Q38}}).
 **Common mistakes:** Randomising per session then counting users; ignoring one person on several devices; analysing sessions as if they were independent.
 
 ### Q24 ⭐⭐ 🟡 Which statistical test would you use to compare conversion rate, and which to compare average revenue per user?
@@ -849,9 +851,9 @@ Both tests point the same way here. The data is simulated, only to show the meth
 **What the interviewer is checking:** Do you know "not significant" is not "no effect"?
 **Say this in the interview:** "I do not say the change has no effect. I say we found no evidence of a difference of the size we could detect. I look at the confidence interval and the power: if the interval rules out any meaningful lift, we stop; if it is wide, the test was too small and I recommend more data or a bigger change."
 **Explain simply:**
-- *Absence of evidence is not evidence of absence.* A small test may simply be too weak (low *power*, Q15).
+- *Absence of evidence is not evidence of absence.* A small test may simply be too weak (low *power*, {{Q15}}).
 - Look at the confidence interval. Narrow around 0: truly no important effect. Wide, spanning useful values: inconclusive.
-- Check the test ran its planned size and had no bugs (Q29).
+- Check the test ran its planned size and had no bugs ({{Q29}}).
 - Then recommend: do not ship for the lift; ship only if there is another reason (cost saving, simplicity); or retest with more traffic or a bolder variant.
 **Worked example:** A converted 100/1,000, B 112/1,000. Lift 1.2 points, p = 0.38, 95% CI from -1.5 to +3.9 points. The interval includes both a harm and a useful gain, so the test is inconclusive. Detecting a 1.2-point lift on a 10% base would need about 10,327 people per group.
 **Excel / Python:**
@@ -873,7 +875,7 @@ Lift: 0.012
 95% CI: -0.015 to 0.039
 ```
 The range is wide, so we have learned little; this is "inconclusive", not "no effect".
-**Likely follow-ups:** 1) *Would you extend the test?* Only if planned for; extending because it is not significant is a form of peeking (Q11). 2) *What next?* Retest with a proper power calculation.
+**Likely follow-ups:** 1) *Would you extend the test?* Only if planned for; extending because it is not significant is a form of peeking ({{Q11}}). 2) *What next?* Retest with a proper power calculation.
 **Common mistakes:** Declaring "no effect"; extending until it becomes significant; ignoring the interval.
 
 ### Q26 ⭐⭐ 🟡 A test shows a lift in click-through rate but no change in revenue. What could explain it?
@@ -954,7 +956,7 @@ So the test needs about 2,200 booked interviews in total, a real planning constr
 - Primary: contribution per user (orders x margin after delivery cost and the fee waived). Order count alone can rise while profit falls.
 - Supporting: orders per user, average order value (AOV), share of orders just above Rs 199, new vs repeat users.
 - Guardrails: delivery time, rider load, cancellations, complaints, discount cost.
-- What can go wrong: a loss-making win (more orders but less profit); users order smaller meals just to cross Rs 199 or merge orders; riders overloaded; some restaurants or cities behave differently; the effect fades after the offer is new (Q19).
+- What can go wrong: a loss-making win (more orders but less profit); users order smaller meals just to cross Rs 199 or merge orders; riders overloaded; some restaurants or cities behave differently; the effect fades after the offer is new ({{Q19}}).
 - Randomise by user, not by order, so one person gets one consistent rule.
 **Worked example:** Per 1,000 users, made-up numbers: orders rise 10% (400 to 440). Margin before the fee is Rs 35 an order. In control every order pays a Rs 30 fee; in treatment the fee is charged only on the 40% of orders below Rs 199. Total profit falls from Rs 26,000 to Rs 20,680, so the "winner" on orders loses money.
 **Excel / Python:**
@@ -1019,8 +1021,8 @@ A p-value this tiny means the split cannot be chance, so the experiment is broke
 - Longer: more days, but with a limit (novelty, seasonality).
 - Better metric: a metric with less noise, or earlier in the funnel (use as a signal with care).
 - *Variance reduction* (CUPED, uses past behaviour to cut noise) can cut sample need by about 30% when the past metric is predictive (here assumed 30%, made-up).
-- Looser threshold (10% significance) or a one-tailed test, only if agreed beforehand and the risk is low (Q21).
-- Else: use judgement, qualitative research, or a quasi-experiment (Q43).
+- Looser threshold (10% significance) or a one-tailed test, only if agreed beforehand and the risk is low ({{Q21}}).
+- Else: use judgement, qualitative research, or a quasi-experiment ({{Q43}}).
 **Worked example:** Baseline 10%, 400 visitors a day in total. Detecting +1 point needs 14,749 per group, 74 days. Detecting +2 points needs 3,839, 20 days; +3 points needs 1,772, 9 days. With a 30% variance cut, +1 point needs about 10,325 per group.
 **Excel / Python:**
 ```python

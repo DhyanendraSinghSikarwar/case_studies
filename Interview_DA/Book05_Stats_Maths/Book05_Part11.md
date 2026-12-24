@@ -163,7 +163,7 @@ Sales       45000.0      2  50000
 ```
 IT pays the most on average (70,000) and has the most people (3).
 **Likely follow-ups:** 1) *How is this different from a pivot table?* Same idea, written as code so it can be repeated. 2) *Group by two columns?* `groupby(["department", "city"])`.
-**Common mistakes:** Forgetting to choose a column, so pandas tries to average every column; not noticing groupby drops rows whose group is missing.
+**Common mistakes:** Forgetting to choose a column, so pandas tries to average every column and stops with an error on text columns; not noticing groupby drops rows whose group is missing.
 
 ### Q5 ⭐⭐⭐ 🟢 What is the difference between AVERAGE, AVERAGEIF and AVERAGEIFS in Excel, and how would you find the average salary of the Sales team in Hyderabad?
 **Asked at:** commonly asked (no company-specific report found); conditional functions are in generic Excel lists (Minova junior DA guide, snippet only).
@@ -287,7 +287,7 @@ A value this close to 1 means salary rises almost in a straight line with experi
 - `np.std(data)` uses ddof=0, so it divides by n.
 - `Series.std()` uses ddof=1, so it divides by n-1.
 - pandas also skips missing values by default; plain numpy functions return NaN if any value is missing.
-**Worked example:** Same six salaries as Q6.
+**Worked example:** Same six salaries as {{Q6}}.
 **Excel / Python:**
 ```python
 import numpy as np
@@ -489,7 +489,7 @@ Mean-filling invents a 90,000 salary that nobody near that group earns; median-f
 - Step 2: Insert > PivotTable > OK.
 - Step 3: Drag **Department** to Rows; drag **Salary** to Values.
 - Step 4: Salary defaults to Sum. Click it > Value Field Settings > choose Average. Drag Salary into Values twice more and set Count and Max. Rename the headings if you like.
-- Refresh (right-click > Refresh) after the data changes; a pivot does not update on its own.
+- Refresh (right-click > Refresh) after the data changes. In most Excel versions a pivot does not update on its own; Microsoft has been testing a PivotTable Auto Refresh option with Microsoft 365 Insiders (from search results, December 2026), so check your version.
 **Worked example:** Data in A1:B8 (Department, Salary): Sales 40000, Sales 50000, HR 35000, HR 45000, IT 60000, IT 70000, IT 80000. Expected pivot (checked with the pandas equivalent below; not run in Excel here):
 
 | Department | Average | Count | Max |
@@ -521,7 +521,7 @@ IT          70000.0      3  80000
 Sales       45000.0      2  50000
 ```
 Same result as the Excel pivot.
-**Likely follow-ups:** 1) *Pivot does not update?* Refresh it. 2) *Percent of total?* Show Values As > % of Column Total.
+**Likely follow-ups:** 1) *Pivot does not update?* Refresh it. 2) *Percent of total?* Show Values As > % of Column Total. 3) *Can you do it with a formula?* In Microsoft 365, `=GROUPBY(A2:A8,B2:B8,AVERAGE)` lists each department with its average (plus a total row by default) and recalculates by itself; many older versions of Excel do not have GROUPBY (not run here).
 **Common mistakes:** Blank rows or merged headers in the source; forgetting that numbers stored as text get counted, not summed.
 
 ### Q14 ⭐⭐ 🟢 How do you use value_counts() in pandas to see the percentage share of each category, such as attrition Yes/No?
@@ -613,7 +613,7 @@ The raw numbers jump (5, 9, 7), but the smoothed line rises steadily from 5 to 8
 - Use it to say "this employee is in the top 25%".
 **Worked example:** Five sales scores in B2:B6: A 50, B 60, C 60, D 70, E 80.
 - `=RANK.EQ(B3,$B$2:$B$6,0)` for 60 returns 3, same for the other 60. 70 is rank 2, 80 is rank 1, 50 is rank 5 (rank 4 is skipped).
-- `=PERCENTRANK.INC($B$2:$B$6,B4)` for 70 returns 0.75 (3 of 4 gaps below it).
+- `=PERCENTRANK.INC($B$2:$B$6,B5)` for 70 returns 0.75 (3 of the other 4 scores are below it).
 **Excel / Python:**
 ```python
 import pandas as pd
@@ -656,12 +656,12 @@ Tied 60s share rank 3, and nobody gets rank 4. Python results used as the check;
 - **IQR** (interquartile range) = Q3 minus Q1, the spread of the middle half of the data.
 - The 1.5 multiplier is a convention (Tukey's rule), not a law. An outlier is a point to investigate, not automatically delete.
 - Lock the limit cells with `$` so the formula copies down.
-**Worked example:** Ten salaries (in thousands) in A2:A11: 30, 32, 35, 38, 40, 42, 45, 48, 50, 150. Put these in D2:D5:
+**Worked example:** Ten salaries (in thousands) in A2:A11: 30, 32, 35, 38, 40, 42, 45, 48, 50, 150. Put Q1, Q3 and the IQR in D2:D4, and the two limits in E2 and E3:
 - D2 `=QUARTILE.INC($A$2:$A$11,1)` returns 35.75
 - D3 `=QUARTILE.INC($A$2:$A$11,3)` returns 47.25
 - D4 `=D3-D2` returns 11.5 (IQR)
-- Lower limit `=D2-1.5*D4` returns 18.5; upper limit `=D3+1.5*D4` returns 64.5
-- In B2 (copy down): `=IF(OR(A2<$E$2,A2>$E$3),"Outlier","OK")`, where E2 holds the lower and E3 the upper limit. Only 150 is flagged.
+- E2 (lower limit) `=D2-1.5*D4` returns 18.5; E3 (upper limit) `=D3+1.5*D4` returns 64.5
+- In B2 (copy down): `=IF(OR(A2<$E$2,A2>$E$3),"Outlier","OK")`. Only 150 is flagged.
 
 Values checked in Python; formulas not run in Excel here.
 **Excel / Python:**
@@ -734,7 +734,7 @@ Q1: 39.5 Q3: 49.0 IQR: 9.5
 Lower fence: 25.25 Upper fence: 63.25
 Outliers: [150]
 ```
-Only the 150 salary falls outside the fences. By default quantile() interpolates the same way as Excel's QUARTILE.INC, so Excel gives the same Q1 and Q3 (`=QUARTILE.INC(range,1)` and `=QUARTILE.INC(range,3)`; see Q17 for the full Excel steps, not run in Excel here).
+Only the 150 salary falls outside the fences. By default quantile() interpolates the same way as Excel's QUARTILE.INC, so Excel gives the same Q1 and Q3 (`=QUARTILE.INC(range,1)` and `=QUARTILE.INC(range,3)`; see {{Q17}} for the full Excel steps, not run in Excel here).
 **Likely follow-ups:** 1) *Why 1.5?* A convention (Tukey's rule); use 3 for "extreme" outliers. 2) *Would you delete it?* Not blindly: check if it is a data-entry error or a real senior package.
 **Common mistakes:** Deleting outliers automatically; using the mean and standard deviation on heavily skewed salary data; forgetting that quartile methods differ slightly between tools.
 
@@ -787,7 +787,7 @@ The top score is 1.79 standard deviations above the average, so it is high but n
 **What the interviewer is checking:** Do you know the add-in is off by default and can you read its output?
 **Say this in the interview:** "I enable it under File, Options, Add-ins, Manage Excel Add-ins, Go, tick Analysis ToolPak. Then Data, Data Analysis, Descriptive Statistics, select the column, tick Labels, Summary statistics and Output Range."
 **Explain simply:**
-- **ToolPak** is a free Microsoft add-in that adds a Data Analysis button to the Data tab (Windows and recent Mac Excel).
+- **ToolPak** is a free Microsoft add-in that adds a Data Analysis button to the Data tab (desktop Excel on Windows and Mac; on a Mac, turn it on under Tools > Excel Add-ins).
 - Descriptive Statistics gives mean, standard error, median, mode, standard deviation, variance, kurtosis, skewness, range, min, max, sum, count and optionally a confidence level.
 - The output is static numbers, not formulas; it does not update when data changes.
 **Worked example:** For 10 salaries (in thousands) 32, 35, 38, 40, 41, 43, 45, 47, 48, 52 in A2:A11, ToolPak shows Mean 42.1, Median 42, Standard Deviation 6.1545, Range 20, Count 10. Mode shows #N/A because no value repeats. Confidence Level (95%) gives 4.4027.
@@ -877,13 +877,13 @@ About 99% of the salary differences in this small sample line up with experience
 - **Coefficient** = slope; the constant = intercept.
 - **P-value** for the slope: a small value says the slope is unlikely to be zero by chance.
 - **Adjusted R-squared** penalises extra predictors; it matters once you have more than one X.
-**Worked example:** Same data as Q21: slope 3.903, intercept 23.733, R-squared 0.9899, adjusted 0.9886, slope p-value about 2.9e-09. Each extra year of experience is linked to about 3,900 rupees more salary.
+**Worked example:** Same data as {{Q21}}: slope 3.903, intercept 23.733, R-squared 0.9899, adjusted 0.9886, slope p-value about 2.9e-09. Each extra year of experience is linked to about 3,900 rupees more salary.
 **Excel / Python:**
 ```python
 import numpy as np
 import statsmodels.api as sm
 
-# Years of experience and salary (thousands), same 10 employees as Q21
+# Years of experience and salary (thousands), same 10 employees as {{Q21}}
 experience_years = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
 salary_thousands = np.array([28, 31, 36, 38, 45, 47, 50, 56, 57, 64])
 
@@ -919,7 +919,7 @@ The first number is the intercept, the second the slope. Printing model.summary(
 - **Type 1 paired** is for the same people measured twice (before and after training).
 **Worked example:** Engagement scores: Sales (8 people) average 51.25, Support (9 people) average 45.67. Type 3, two tails gives p = 0.0697 (not below 0.05, so no clear difference). Type 2 gives 0.0660. One-tailed type 3 gives 0.0349, which shows why picking tails after seeing data is cheating.
 **Excel / Python:**
-Excel (2010+; not run in Excel here, matched to Python). Sales scores in A2:A9, Support scores in B2:B10: `=T.TEST(A2:A9,B2:B10,2,3)` returns 0.0697; `=T.TEST(A2:A9,B2:B10,2,2)` returns 0.0660; `=T.TEST(A2:A9,B2:B10,1,3)` returns 0.0349. See Q24 for the Python run.
+Excel (2010+; not run in Excel here, matched to Python). Sales scores in A2:A9, Support scores in B2:B10: `=T.TEST(A2:A9,B2:B10,2,3)` returns 0.0697; `=T.TEST(A2:A9,B2:B10,2,2)` returns 0.0660; `=T.TEST(A2:A9,B2:B10,1,3)` returns 0.0349. See {{Q24}} for the Python run.
 **Likely follow-ups:** 1) *Groups of different size?* Fine for types 2 and 3; type 1 needs equal pairs. 2) *Significant means important?* No, check the size of the difference.
 **Common mistakes:** Using paired type on independent groups; picking one tail to get p under 0.05; saying "p = 0.07 proves no difference".
 
@@ -931,7 +931,7 @@ Excel (2010+; not run in Excel here, matched to Python). Sales scores in A2:A9, 
 - **Welch's t-test** adjusts the degrees of freedom when the groups' variances differ.
 - The default in scipy is equal_var=True, which is the classic pooled test and can mislead with unequal spread and unequal group sizes.
 - The result has a t statistic and a p-value; add alternative="greater" or "less" for one-sided tests.
-**Worked example:** Same Sales and Support scores as Q23. Spreads differ (variance 39.07 vs 28.75). Welch gives t = 1.9644, p = 0.0697; pooled gives t = 1.9833, p = 0.0660; one-sided Welch p = 0.0349. These match Excel's types 3 and 2.
+**Worked example:** Same Sales and Support scores as {{Q23}}. Spreads differ (variance 39.07 vs 28.75). Welch gives t = 1.9644, p = 0.0697; pooled gives t = 1.9833, p = 0.0660; one-sided Welch p = 0.0349. These match Excel's types 3 and 2.
 **Excel / Python:**
 ```python
 import numpy as np
