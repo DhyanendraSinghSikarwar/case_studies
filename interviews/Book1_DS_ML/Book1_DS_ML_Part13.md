@@ -1,10 +1,9 @@
 # Book 1 - Part 13: Statistics Deep Dive I (Distributions, Estimation, Inference)
 
 **Topic:** distributions, sampling, estimators, CLT/LLN, CIs, p-values, hypothesis tests, power, multiple comparisons, bootstrap, correlation
-**Target:** 50 questions
-**Actual:** 61 questions
-**Stars:** 20 x ⭐⭐⭐ (Q1-Q20), 27 x ⭐⭐ (Q21-Q47), 14 x ⭐ (Q48-Q61)
-**Date:** 2026-10-20
+**Actual:** 63 (⭐⭐⭐ 20, ⭐⭐ 29, ⭐ 14)
+**Date:** 2026-12-24
+**Versions:** code re-run on NumPy 2.5, SciPy 1.18, pandas 3.0, statsmodels 0.15.
 
 **Scope note:** probability puzzles, Bayes, Markov chains, regression diagnostics, Bayesian stats, sequential testing, CUPED and simulation are in Part 14; A/B design and causal inference are in Part 10.
 
@@ -132,7 +131,7 @@ print(round(sd, 2), round(se, 2), round(stats.sem(x), 2))  # 14.95 0.75 0.75
 - Why it matters: it lets us build CIs and run z/t tests on means even when the raw data is skewed (order values, session length). It is why A/B testing on averages works.
 - "Large enough n" depends on skew: roughly n = 30 for mild skew, thousands for heavy tails or rare events (conversion of 0.1%).
 - When it breaks down:
-  - Infinite variance (Cauchy; very heavy Pareto tails with alpha <= 2). The mean never settles.
+  - Infinite variance (Pareto tails with alpha <= 2): no normal limit with 1/sqrt(n) scaling. For 1 < alpha <= 2 the mean still exists and the sample mean converges, but slowly. With no mean at all (Cauchy, alpha <= 1) it never settles.
   - Strong dependence (time series, clustered users): effective sample size is much smaller than n.
   - Not identically distributed with a few dominating terms (one whale customer).
   - Statistics other than means (max, min) have different limits.
@@ -193,7 +192,7 @@ print(hits / 10000)    # 0.95 -> about 95% of intervals cover the truth
 
 **Common mistakes:** the "95% probability" reading, thinking 95% of the data lies in the CI (that is a prediction interval), and ignoring the sampling assumptions.
 
-### Q6 ⭐⭐⭐ 🟢 One-tailed vs two-tailed tests: when do you use each and what is the cost of choosing one-tailed?
+### Q6 ⭐⭐ 🟢 One-tailed vs two-tailed tests: when do you use each and what is the cost of choosing one-tailed?
 **Asked at:** Product cos, analytics cos
 **Say this first (1 line):** Two-tailed tests for "is there any difference", one-tailed only when a difference in the other direction would be treated exactly like no difference and you decided that before seeing data. The cost is that you cannot detect an effect in the unexpected direction.
 
@@ -264,7 +263,7 @@ print(np.cov(h/100, w)[0,1].round(3), np.corrcoef(h/100, w)[0,1].round(3))  # 0.
   - Numbers: skewness, kurtosis; tests such as Shapiro-Wilk (best small/medium n), Anderson-Darling, KS (needs known parameters).
   - Tests get oversensitive at large n, so rely on the Q-Q plot plus practical judgement.
 
-**Example:** Exam scores mean 60, SD 8. A score of 76 has z = 2: top ~2.5%.
+**Example:** Exam scores mean 60, SD 8. A score of 76 has z = 2: top ~2.3% (the 68-95 rule gives the rounded 2.5%).
 
 **Code:**
 ```python
@@ -753,7 +752,7 @@ print(counts.mean().round(3), counts.var().round(3))            # ~5 and ~5: Poi
 - *Inspection paradox?* Randomly arriving users see longer-than-average gaps.
 - *Alternative for non-constant hazard?* Weibull.
 
-**Common mistakes:** applying exponential to ageing or churn data, confusing rate and mean (lambda vs 1/lambda), and thinking memoryless means "events are independent of the clock".
+**Common mistakes:** applying exponential to ageing or churn data, confusing rate and mean (lambda vs 1/lambda), and expecting an event to be "due" after a long wait (memorylessness says it is not).
 
 ### Q24 ⭐⭐ 🟡 Paired vs independent two-sample t-test: when is each valid and what happens if you pick wrong?
 **Asked at:** Product cos, GCCs, Booking
@@ -824,7 +823,7 @@ print(f/4000, g/4000)     # pooled 0.001 vs Welch 0.049
 - F = MS_between / MS_within, with df (k - 1, N - k). Under H0 (all means equal) F ~ F-distribution.
 - Why not many t-tests? k groups give k(k-1)/2 comparisons, inflating the false positive rate (Q13).
 - Assumptions: independent observations, roughly normal residuals, equal variances across groups (Welch ANOVA or Kruskal-Wallis if violated).
-- Significant ANOVA says "at least one group differs", not which. Post-hoc: Tukey HSD (all pairwise, controls FWER), or Bonferroni/Holm-corrected t-tests; Dunnett if comparing all to one control.
+- Significant ANOVA says "at least one group differs", not which. Post-hoc: Tukey HSD (all pairwise, controls FWER), or Bonferroni/Holm-corrected t-tests; Dunnett if comparing all to one control. Tukey controls FWER by itself, so it does not strictly need a significant ANOVA first.
 - Report effect size (eta squared) too.
 
 **Example:** Three landing pages with true means 10, 10.5, 12. ANOVA F = 7.57, p = 0.0009; Tukey shows only A vs C differ (A vs B p = 0.07, B vs C p = 0.23).
@@ -845,7 +844,7 @@ print(pairwise_tukeyhsd(vals, lab))
 - *Two groups?* ANOVA F equals t squared.
 - *Unequal variances?* Welch's ANOVA or Games-Howell post-hoc.
 
-**Common mistakes:** running pairwise t-tests without correction, stopping at "significant" with no post-hoc, and doing post-hoc when ANOVA was non-significant.
+**Common mistakes:** running pairwise t-tests without correction, stopping at "significant" with no post-hoc, and fishing with uncorrected pairwise tests after a non-significant ANOVA.
 
 ### Q27 ⭐⭐ 🟡 Fisher's exact test vs chi-squared test: when do you prefer Fisher's?
 **Asked at:** Analytics cos, GCCs, health/pharma-leaning teams
@@ -854,7 +853,7 @@ print(pairwise_tukeyhsd(vals, lab))
 **Then explain:**
 - Fisher's conditions on the row and column totals and sums the probabilities of all tables as or more extreme. No approximation, valid for any n.
 - Chi-squared's p-value is off when expected counts are small; it tends to be too liberal there.
-- For large tables with large counts, chi-squared is fine. Fisher's gets computationally heavy, and scipy's `fisher_exact` handles only 2x2 tables (R handles larger ones).
+- For large tables with large counts, chi-squared is fine. Exact tests get computationally heavy on big tables. Older SciPy `fisher_exact` was 2x2 only; recent versions also accept larger tables (check your version's docs).
 - Fisher's is also valid for rare events like adverse reactions in small trials.
 - Report odds ratio and CI as well.
 
@@ -874,7 +873,7 @@ print(round(p, 4)); print(exp)                    # 0.0134 ; expected counts inc
 - *Is Fisher's conservative?* Slightly, because of the discrete distribution; mid-p versions exist.
 - *Fisher vs Yates-corrected chi-squared?* Fisher is the cleaner choice for small samples.
 
-**Common mistakes:** using chi-squared with tiny expected counts, forgetting scipy's 2x2 limit, and reporting only the p-value without the odds ratio.
+**Common mistakes:** using chi-squared with tiny expected counts, assuming your SciPy version handles larger tables without checking, and reporting only the p-value without the odds ratio.
 
 ### Q28 ⭐⭐ 🟡 How do you test for normality (Shapiro-Wilk, Q-Q plot)? Do you actually need normality for a t-test?
 **Asked at:** GCCs, analytics cos, product cos
@@ -1040,7 +1039,7 @@ Output: Pearson 0.004, Spearman -0.007, corr(|x|, y) 0.935, distance correlation
 
 **Common mistakes:** filtering features by Pearson only, saying "r = 0 means no relationship", and forgetting that correlation is a linear measure.
 
-### Q33 ⭐⭐ 🟡 Method of Moments vs MLE: how does MoM work, and when would you prefer one?
+### Q33 ⭐ 🟡 Method of Moments vs MLE: how does MoM work, and when would you prefer one?
 **Asked at:** GCCs, Microsoft IDC, research-leaning teams
 **Say this first (1 line):** Method of Moments matches sample moments (mean, variance) to theoretical ones and solves for the parameters; MLE picks the parameters that make the observed data most likely. MLE is usually more efficient, MoM is simpler and a good starting point.
 
@@ -1085,7 +1084,7 @@ Output: Gamma MoM (3.098, 1.971), MLE (3.078, 1.983); uniform MSE [1.668, 0.429]
 | t(k) | Z / √(χ²(k)/k) | mean test when σ is unknown, regression coefficients |
 | F(a, b) | (χ²(a)/a) / (χ²(b)/b) | ANOVA, comparing variances, overall regression F-test |
 
-- (n-1)s²/σ² ~ χ²(n-1), and it is independent of the sample mean. That independence is why (x̄ - μ)/(s/√n) is t(n-1).
+- For normal data, (n-1)s²/σ² ~ χ²(n-1), and it is independent of the sample mean. That independence is why (x̄ - μ)/(s/√n) is t(n-1).
 - t² with k df equals F(1, k). A two-sided t-test and a one-way ANOVA F-test with two groups are the same test.
 - As df grows, t becomes normal, and F concentrates around 1 when both dfs are large.
 
@@ -1232,7 +1231,7 @@ Output: CI [91.8, 99.4], PI [68.4, 122.8], tolerance [63.7, 127.5].
 - **BH:** sort p-values, find the largest i with p₍ᵢ₎ ≤ (i/m)·α, reject all up to it. Controls FDR at α for independent (or positively dependent) tests.
 - Use FWER when one false positive is costly (confirmatory trials, a few launch decisions). Use FDR for screening many hypotheses (genes, hundreds of A/B metrics or segments), where you accept a few false leads.
 
-**Example:** 1,000 tests, 100 truly real (z-mean 3). Uncorrected: 126 rejections, 43 false. Bonferroni/Holm: 18 rejected, 0 false. BH: 49 rejected, 46 real and 3 false (about 6% FDR).
+**Example:** 1,000 tests, 100 truly real (z-mean 3). Uncorrected: 126 rejections, 43 false. Bonferroni/Holm: 18 rejected, 0 false. BH: 49 rejected, 46 real and 3 false (6% false in this run; BH controls the average over many runs, not each run).
 
 **Code:**
 ```python
@@ -1256,7 +1255,7 @@ Output: as in the example. Holm equalled Bonferroni on this run; it gains power 
 
 **Common mistakes:** applying Bonferroni to thousands of tests and finding nothing, interpreting FDR 5% as "each discovery has 5% chance to be false" (it is an average), and correcting only the tests you happened to report.
 
-### Q39 ⭐⭐ 🟡 Your conversion rate went from 10.0% to 10.4% with 50,000 users per arm. Run the two-proportion z-test and interpret it.
+### Q39 ⭐⭐⭐ 🟡 Your conversion rate went from 10.0% to 10.4% with 50,000 users per arm. Run the two-proportion z-test and interpret it.
 **Asked at:** Swiggy, Flipkart, Amazon, PhonePe
 **Say this first (1 line):** z = 2.09, two-sided p = 0.037, so it is statistically significant at 5%. But the lift is only 0.4 percentage points (4% relative), the 95% CI is [0.02, 0.78] pp, and whether it is worth shipping is a business call.
 
@@ -1267,7 +1266,7 @@ Output: as in the example. Holm equalled Bonferroni on this run; it gains power 
 - Practical check: is 0.4 pp worth the cost, risk, novelty effect? Also check guardrail metrics, sample ratio mismatch, and whether this was the single pre-planned metric (otherwise p = 0.037 may not survive multiple-testing correction).
 - This test was powered to detect roughly 0.55 pp, not 0.4: to detect 0.4 pp with 80% power you need about 90,000 per arm. So the result is on the noisy edge and may overestimate the true lift (winner's curse).
 
-**Example:** 5,200/50,000 vs 5,000/50,000. Relative lift 4%; at 10 lakh users a year, an extra 0.4% is about 4,000 extra conversions, which you then price against the build cost.
+**Example:** 5,200/50,000 vs 5,000/50,000. Relative lift 4%; at 10 lakh users a year, an extra 0.4 percentage points is about 4,000 extra conversions, which you then price against the build cost.
 
 **Code:**
 ```python
@@ -1458,7 +1457,7 @@ Output: n = 217 (mean), 1,068 (proportion), 880 with FPC; simulated coverage 0.9
 
 **Follow-ups:**
 - *What if σ is unknown and n is small?* Use t quantiles iteratively, or a pilot-based σ plus a safety margin.
-- *How does this differ from A/B test sample size?* Here we estimate one quantity with a given precision; A/B sizing also needs power (Q50) and an effect size.
+- *How does this differ from A/B test sample size?* Here we estimate one quantity with a given precision; A/B sizing also needs power and an effect size (Q11 and Q12).
 
 **Common mistakes:** using σ from a different population, forgetting that 4x sample halves the error, and not rounding up.
 
@@ -1647,10 +1646,10 @@ Output: Wilcoxon 0.0061 vs paired t 0.0082; Kruskal 0.00083 vs ANOVA 0.00039.
 **Then explain:**
 - Steps: (1) write a function that generates one dataset under an assumed effect, with realistic noise, skew, clustering, dropout. (2) apply the exact test you will use. (3) repeat thousands of times. (4) power = fraction with p < α.
 - Run it at effect = 0 first to confirm the type I error is near 5%; then at the target effect over a grid of n and pick the smallest n reaching 80%.
-- Standard error of the simulated power with S runs is about √(p(1-p)/S): 2,000 runs gives ±1 percentage point at p = 0.5.
+- Standard error of the simulated power with S runs is about √(p(1-p)/S): 2,000 runs gives an SE of about 1.1 percentage points at p = 0.5 (roughly ±2 points at 95%).
 - Use it for non-normal metrics, clustered randomisation, sequential tests, CUPED-adjusted analyses, or multiple-testing procedures.
 
-**Example:** Revenue-like lognormal metric, Mann-Whitney test, 25% lift. Type I error 0.046 at n = 100 per arm. Power: 0.205 at n = 50, 0.330 at n = 100, 0.575 at n = 200. So you need far more than 200 per arm for 80%.
+**Example:** Revenue-like lognormal metric, Mann-Whitney test, 25% lift. Type I error 0.046 at n = 100 per arm. Power: about 0.21 at n = 50, 0.33 at n = 100, 0.58 at n = 200. So you need far more than 200 per arm for 80%.
 
 **Code:**
 ```python
@@ -1667,7 +1666,7 @@ print('type I error (effect=1):', power(100, 1.0))
 for n in [50, 100, 200]:
     print(n, 'power at 25% lift:', power(n, 1.25))
 ```
-Output: type I 0.046; power 0.205, 0.33, 0.575.
+Output: type I 0.046; power 0.2055, 0.3295, 0.575.
 
 **Follow-ups:**
 - *Why not a power formula?* Formulas need assumptions (normality, equal variance); simulation uses your real test and data shape.
@@ -1675,7 +1674,7 @@ Output: type I 0.046; power 0.205, 0.33, 0.575.
 
 **Common mistakes:** too few simulations, forgetting to check type I error at effect = 0, powering for an optimistic effect (see Q46), and computing "post-hoc power" from the observed effect.
 
-### Q51 ⭐ 🟡 An LLM gives you a statistical analysis (test choice, p-value, interpretation) for your data. How do you review it for errors?
+### Q51 ⭐⭐ 🟡 An LLM gives you a statistical analysis (test choice, p-value, interpretation) for your data. How do you review it for errors?
 **Asked at:** AI-era rounds at product cos and GCCs
 **Say this first (1 line):** I treat LLM stats output as a draft from a confident junior: I check that the test matches the study design, the assumptions hold, the numbers reproduce when I re-run the code, and the interpretation says only what a p-value can say.
 
@@ -1685,10 +1684,11 @@ Output: type I 0.046; power 0.205, 0.33, 0.575.
 - **Reproduce:** re-run it yourself with a seed; do not trust numbers the model "computed" in text. LLMs often hallucinate p-values.
 - **Multiplicity and stopping:** how many metrics or segments were tried; was the test peeked at?
 - **Interpretation:** p is not "probability the hypothesis is true", "not significant" is not "no effect", and an effect size and CI should be given.
+- **Code-running assistants:** if the tool executes code, the arithmetic is usually right. The errors that survive are the design choice, the silent data filtering and the wording of the conclusion, so read the code, not just the output.
 
 **Example (buggy LLM output):** "Same 30 users measured before and after; independent t-test gives p = 0.64, so the feature has no effect. A p-value of 0.64 means a 64% chance the null is true."
 
-Bugs: (1) before/after on the same users is paired data, and an independent test ignores the correlation, so it has too much noise; (2) the p-value is misread as the probability that H0 is true; (3) "no significant" is treated as "no effect" with no CI.
+Bugs: (1) before/after on the same users is paired data, and an independent test ignores the correlation, so it has too much noise; (2) the p-value is misread as the probability that H0 is true; (3) "not significant" is treated as "no effect" with no CI.
 
 **Code:**
 ```python
@@ -1778,7 +1778,7 @@ Output: 0.1414 (simulated) vs 0.1414 (theory); MLE 3.890, SE 0.1395 both ways.
 
 **Common mistakes:** forgetting the n factor, using the wrong sign on the second derivative, and trusting Wald intervals for small n or near-boundary parameters (Wilson/profile likelihood is better).
 
-### Q54 ⭐ 🔴 How does the delta method give a standard error for a ratio metric (e.g., revenue per session)?
+### Q54 ⭐⭐ 🔴 How does the delta method give a standard error for a ratio metric (e.g., revenue per session)?
 **Asked at:** Amazon, Booking, Spotify, senior roles
 **Say this first (1 line):** For a ratio of two user-level averages, R = ȳ/x̄, the delta method uses a first-order Taylor expansion to get Var(R) ≈ (1/x̄²)·[Var(y) + R²·Var(x) - 2R·Cov(x, y)] / n. It accounts for numerator and denominator both being random and correlated.
 
@@ -2071,7 +2071,7 @@ Output: as in the example; median -0.005.
 - Adding more units per cluster gives diminishing returns; adding clusters is what helps (variance floor is set by the number of clusters).
 - Same idea with unequal weights in surveys (Kish's deff due to weighting).
 
-**Example:** 50 clusters x 20 users, between SD 1, within SD 3, so ICC = 0.10 and deff = 2.90. The naive SE is 0.0999 but the true SD of the mean is 0.1700. Multiplying the naive SE by √2.90 gives 0.1701. To match the precision of 1,000 independent users you need 2,901 users.
+**Example:** 50 clusters x 20 users, between SD 1, within SD 3, so ICC = 0.10 and deff = 2.90. The naive SE is 0.0999 but the true SD of the mean is 0.1700. Multiplying the naive SE by √2.90 gives 0.1701. To match the precision of 1,000 independent users you need 2,900 users.
 
 **Code:**
 ```python
@@ -2087,9 +2087,9 @@ for _ in range(S):
 print('ICC %.2f  design effect %.2f' % (icc, deff))
 print('true SD of the mean %.4f | naive SE %.4f | naive SE x sqrt(deff) %.4f' % (np.std(means), np.mean(naive), np.mean(naive)*np.sqrt(deff)))
 print('effective sample size: %d users -> %.0f' % (K*m, K*m/deff))
-print('n needed for same precision as 1000 independent users: %d' % np.ceil(1000*deff))
+print('n needed for same precision as 1000 independent users: %d' % np.ceil(round(1000*deff, 6)))  # round first: float noise
 ```
-Output: ICC 0.10, deff 2.90; true SD 0.1700, naive SE 0.0999, corrected 0.1701; effective n 345; needed n 2,901.
+Output: ICC 0.10, deff 2.90; true SD 0.1700, naive SE 0.0999, corrected 0.1701; effective n 345; needed n 2,900.
 
 **Follow-ups:**
 - *How does this affect A/B tests?* If randomisation is by cluster (city, store, user) the analysis unit must be the cluster, or you must correct with deff or cluster-robust SEs.
@@ -2097,3 +2097,135 @@ Output: ICC 0.10, deff 2.90; true SD 0.1700, naive SE 0.0999, corrected 0.1701; 
 
 **Common mistakes:** randomising by user but analysing sessions as independent, treating a bigger cluster size as free sample size, and forgetting the design effect when planning sample size.
 
+### Q62 ⭐⭐ 🟡 AI-era: you run 200 eval prompts 5 times each through two LLM versions. What is your sample size, and how do you put a confidence interval on the difference in pass rate?
+**Asked at:** Likely (expert gap-check): GenAI evaluation rounds; no verified company report
+**Say this first (1 line):** The unit is the prompt, not the run: 5 runs of the same prompt are correlated, so I do not have 1,000 independent rows. I average per prompt, take the paired difference between versions, and bootstrap over prompts.
+
+**Then explain:**
+- Runs of one prompt share its difficulty. This is clustering (Q61): the design effect is 1 + (R - 1)·ICC.
+- Both versions see the same prompts, so compare them pairwise: one difference per prompt. This removes prompt difficulty from the noise.
+- CI: resample prompts with replacement (keeping all runs of a prompt together), or a t-interval on the per-prompt differences.
+- More prompts beats more runs. The variance of the mean is roughly (between-prompt variance)/P + (within-prompt variance)/(P·R). Extra runs shrink only the second part.
+- It also matters how prompts were chosen. The interval covers sampling from that prompt population, not inputs unlike them.
+- If a model grades the answers, check the judge against human labels first (Part 3 Q40). A CI does not remove judge bias.
+
+**Example:** In the simulation, A passes 72.2% and B 69.5%. The paired, prompt-level 95% CI for the gap is -0.7 to +6.1 points, so it is not proven. For one model's pass rate, treating 1,000 rows as independent gives a "95%" interval that contains the truth only 78% of the time; the per-prompt interval gets 95%.
+
+**Code:**
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+P, R, B = 200, 5, 10_000                       # 200 prompts, 5 runs per prompt per model
+
+def draw():                                    # prompt difficulty is shared by runs and by both models
+    diff = rng.normal(1.3, 2.0, P)             # easiness of each prompt (logit scale)
+    out = []
+    for lift in (0.25, 0.0):                   # model A is slightly better than B
+        p = 1 / (1 + np.exp(-(diff + lift + rng.normal(0, 0.7, P))))   # model x prompt effect
+        out.append(rng.random((P, R)) < p[:, None])
+    return out
+
+a, b = draw()
+d = a.mean(1) - b.mean(1)                      # ONE number per prompt: paired difference
+idx = rng.integers(0, P, (B, P))               # resample PROMPTS, not rows
+lo, hi = np.percentile(d[idx].mean(1), [2.5, 97.5])
+pa, pb, n = a.mean(), b.mean(), P * R
+naive = 1.96 * np.sqrt(pa * (1 - pa) / n + pb * (1 - pb) / n)
+print(f"pass rate A {pa:.3f}  B {pb:.3f}  diff {d.mean():+.3f}")
+print(f"prompt-level paired bootstrap 95% CI: [{lo:+.3f}, {hi:+.3f}]")
+print(f"naive 1000-independent-rows CI:       [{d.mean()-naive:+.3f}, {d.mean()+naive:+.3f}]")
+
+r = a.astype(float)                            # ICC of model A from a one-way ANOVA
+msb = R * r.mean(1).var(ddof=1); msw = r.var(1, ddof=1).mean()
+icc = (msb - msw) / (msb + (R - 1) * msw); deff = 1 + (R - 1) * icc
+print(f"ICC {icc:.2f}  design effect {deff:.2f}  effective n for A's pass rate {n/deff:.0f}")
+
+# coverage check for one model's pass rate: does the interval contain the true value?
+z = rng.normal(0, 1, (200_000, 2))
+truth = (1 / (1 + np.exp(-(1.3 + 2.0 * z[:, 0] + 0.25 + 0.7 * z[:, 1])))).mean()
+hit_naive = hit_cluster = 0
+S = 2000
+for _ in range(S):
+    a, _ = draw(); m = a.mean()
+    hit_naive += abs(m - truth) <= 1.96 * np.sqrt(m * (1 - m) / n)
+    hit_cluster += abs(m - truth) <= 1.96 * a.mean(1).std(ddof=1) / np.sqrt(P)
+print(f"coverage of a '95%' CI: naive {hit_naive/S:.2f}, per-prompt {hit_cluster/S:.2f}")
+```
+Output:
+```
+pass rate A 0.722  B 0.695  diff +0.027
+prompt-level paired bootstrap 95% CI: [-0.007, +0.061]
+naive 1000-independent-rows CI:       [-0.013, +0.067]
+ICC 0.40  design effect 2.61  effective n for A's pass rate 382
+coverage of a '95%' CI: naive 0.78, per-prompt 0.95
+```
+
+**Follow-ups:**
+- *Why is the naive interval for the difference not badly wrong here?* It makes two mistakes that push opposite ways: ignoring clustering narrows it, ignoring pairing widens it. Do not rely on them cancelling.
+- *Temperature is 0. Do I still need repeats?* Hosted models can still vary between calls. Run a few repeats to measure it; if answers never change, extra runs add nothing.
+- *Pass/fail on the same prompts, one run each?* McNemar's test or the paired bootstrap (Part 3 Q35, Part 14 Q42).
+
+**Common mistakes:** quoting n = prompts x runs, comparing two independent intervals instead of the paired difference, and picking the best of the 5 runs.
+
+### Q63 ⭐ 🟡 Likelihood ratio, Wald and score tests: how do they differ, and when does the Wald p-value in a logistic regression mislead you?
+**Asked at:** Likely (expert gap-check): research-leaning and statistics-heavy rounds
+**Say this first (1 line):** All three test the same restriction and agree in large samples. The likelihood ratio test compares both fitted models, Wald looks only at the full model's estimate and its SE, and the score test looks only at the slope of the likelihood under the null.
+
+**Then explain:**
+- **Likelihood ratio:** 2·(log-likelihood of full − log-likelihood of restricted), compared with chi-squared, df = number of restrictions. Needs both fits and nested models on the same rows.
+- **Wald:** (estimate / SE)² for one coefficient. This is what a regression summary table prints.
+- **Score (Lagrange multiplier):** needs only the restricted fit. For one binary feature in logistic regression it equals the Pearson chi-squared test.
+- Wald fails when an effect is very large or a group is all 0s or all 1s: the SE grows faster than the coefficient (Hauck-Donner effect). Trust the likelihood ratio, or use a penalised (Firth-type) fit.
+- These reference distributions are large-sample results and break at parameter boundaries (for example testing a variance of zero).
+
+**Example:** Adding two features to a churn model with n = 3,000: all three give chi-squared about 25.5. With 20 flagged users who all convert, the summary shows Wald p = 0.999 while the likelihood ratio p is 0.000033.
+
+**Code:**
+```python
+import numpy as np
+import statsmodels.api as sm
+from scipy import stats
+
+def three_tests(n, seed):
+    rng = np.random.default_rng(seed)
+    x1, x2, x3 = rng.normal(size=(3, n))
+    y = rng.binomial(1, 1 / (1 + np.exp(-(-2.0 + 0.8 * x1 + 0.35 * x2))))   # x3 is pure noise
+    X0 = sm.add_constant(x1[:, None]); extra = np.column_stack([x2, x3])
+    small = sm.GLM(y, X0, family=sm.families.Binomial()).fit()
+    big = sm.GLM(y, np.column_stack([X0, extra]), family=sm.families.Binomial()).fit()
+
+    lr = 2 * (big.llf - small.llf)                                   # needs both fits
+    R = np.array([[0, 0, 1, 0], [0, 0, 0, 1]])                       # H0: b2 = b3 = 0
+    wald = float(big.wald_test(R, use_f=False, scalar=True).statistic)   # needs the big fit only
+    mu = small.fittedvalues; w = mu * (1 - mu)                       # needs the small fit only
+    U = extra.T @ (y - mu)
+    A = extra.T @ (w[:, None] * X0)
+    V = extra.T @ (w[:, None] * extra) - A @ np.linalg.solve(X0.T @ (w[:, None] * X0), A.T)
+    score = float(U @ np.linalg.solve(V, U))
+    for name, s in [("likelihood ratio", lr), ("Wald", wald), ("score", score)]:
+        print(f"  n={n:5d} {name:16s} chi2 = {s:6.2f}  p = {stats.chi2.sf(s, df=2):.4g}")
+
+three_tests(3000, 1)
+
+# quasi-separation: everyone with the flag converts, so Wald breaks and LR does not
+flag = np.r_[np.zeros(20), np.ones(20)]
+y = np.r_[np.ones(10), np.zeros(10), np.ones(20)]
+full = sm.GLM(y, sm.add_constant(flag), family=sm.families.Binomial()).fit()
+null = sm.GLM(y, np.ones((40, 1)), family=sm.families.Binomial()).fit()
+print(f"flag coef {full.params[1]:.1f}, SE {full.bse[1]:.0f}, Wald p = {full.pvalues[1]:.3f}")
+print(f"LR p = {stats.chi2.sf(2 * (full.llf - null.llf), 1):.2g}")
+```
+Output:
+```
+  n= 3000 likelihood ratio chi2 =  25.59  p = 2.769e-06
+  n= 3000 Wald             chi2 =  25.27  p = 3.25e-06
+  n= 3000 score            chi2 =  25.54  p = 2.851e-06
+flag coef 23.6, SE 17768, Wald p = 0.999
+LR p = 3.3e-05
+```
+
+**Follow-ups:**
+- *Comparing non-nested models?* Use AIC/BIC or cross-validated log loss, not a likelihood ratio test.
+- *Why did the coefficient come out as 23.6?* The true maximum is at infinity; the optimiser just stopped there. The exact number depends on the library's stopping rule.
+
+**Common mistakes:** dropping a strong feature because its Wald p is large, and running a likelihood ratio test on models fitted to different rows (for example after dropping missing values differently).

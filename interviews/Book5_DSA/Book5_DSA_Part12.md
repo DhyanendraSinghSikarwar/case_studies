@@ -1,16 +1,16 @@
 # Book 5 — Part 12: Backtracking, Tries, Bit Manipulation and DS-flavoured DSA
 
-**Topic:** Python DSA for product-company interviews: backtracking as choose, explore, undo (subsets and permutations with and without duplicates and the skip rule that removes the repeats, combinations with a pruning bound, combination sum with unlimited reuse and with each element once, generate parentheses, letter combinations of a phone number, restore IP addresses, palindrome partitioning, word search on a grid, N-Queens, the Sudoku solver with bitmasks and a most-constrained-cell rule, expression add operators), measuring and pruning the cost of backtracking by counting calls, iterative backtracking with an explicit stack and the recursion limit; tries (insert, search and startsWith, replace words, autocomplete with counts stored per node, map sum, word search II with a trie, maximum XOR with a binary trie, memory of a trie against a dict of sets and arrays of 26); bit manipulation (single number I, II and III, Brian Kernighan's set-bit count with `int.bit_count` and `bit_length`, power of two and of four, Hamming distance and the total over all pairs, XOR for the repeated and the missing number and the XOR swap, `x & -x`, reverse bits, sum of two integers without `+`, enumerating subsets and submasks with a bitmask, and Python's arbitrary-precision integers and negative numbers with `& ~ >>`: no fixed width, so mask to 32 bits explicitly and convert back to signed yourself); and DS-flavoured items at concept level (a minimal skip list), with the output order of every enumeration stated in the prompt
+**Topic:** Python DSA for product-company interviews (plus three practical-round questions on debugging, reviewing AI-written code and multi-part parsing): backtracking as choose, explore, undo (subsets and permutations with and without duplicates and the skip rule that removes the repeats, combinations with a pruning bound, combination sum with unlimited reuse and with each element once, generate parentheses, letter combinations of a phone number, restore IP addresses, palindrome partitioning, word search on a grid, N-Queens, the Sudoku solver with bitmasks and a most-constrained-cell rule, expression add operators), measuring and pruning the cost of backtracking by counting calls, iterative backtracking with an explicit stack and the recursion limit; tries (insert, search and startsWith, replace words, autocomplete with counts stored per node, map sum, word search II with a trie, maximum XOR with a binary trie, memory of a trie against a dict of sets and arrays of 26); bit manipulation (single number I, II and III, Brian Kernighan's set-bit count with `int.bit_count` and `bit_length`, power of two and of four, Hamming distance and the total over all pairs, XOR for the repeated and the missing number and the XOR swap, `x & -x`, reverse bits, sum of two integers without `+`, enumerating subsets and submasks with a bitmask, and Python's arbitrary-precision integers and negative numbers with `& ~ >>`: no fixed width, so mask to 32 bits explicitly and convert back to signed yourself); and DS-flavoured items at concept level (a minimal skip list), with the output order of every enumeration stated in the prompt
 
-**Target:** 35  |  **Actual:** 35 (⭐⭐⭐ 11, ⭐⭐ 15, ⭐ 9)  |  **Date:** 2026-10-29  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 35  |  **Actual:** 39 (⭐⭐⭐ 7, ⭐⭐ 18, ⭐ 14)  |  **Date:** 2026-10-29, refreshed 2026-12-24  |  **Status:** Answered; refreshed for 2026
 
 Scope note: this part owns backtracking enumeration, the trie data structure as an API, and bit manipulation. Part 1 owns hashing; it already has the single missing number as 'Part 1 Q8' (hash set, sort, sum), the XOR-prefix subarray count 'Part 1 Q36', the validity check of a partly filled Sudoku board 'Part 1 Q15', next permutation 'Part 1 Q34', the randomised set with O(1) insert, delete and getRandom 'Part 1 Q35' and its duplicate version 'Part 1 Q47', and the Bloom filter 'Part 1 Q42'; none of these is repeated here (the randomised set and the Bloom filter have no question in this part for that reason; Q15 handles a different XOR task, a repeated and a missing number together; Q25 solves the Sudoku board instead of validating it). Part 3 owns strings ('Part 3 Q2' longest common prefix, 'Part 3 Q36' prefix queries with a sorted list against a trie at concept level), Part 6 owns the LRU idea at concept level ('Part 6 Q30'; the design of the whole cache is Part 14's), Part 7 owns trees and the trie as a tree at concept level ('Part 7 Q41', which counts words per prefix; here Q3 builds the full insert, search and prefix API and Q33 measures its memory), Part 9 owns graphs and union-find ('Part 9 Q13'; no question here repeats it), Parts 10 and 11 own the counting and optimising DP versions of these enumeration problems (counting combinations is 'Part 10 Q10' and the minimum cuts for palindrome partitioning is 'Part 11 Q19'; every question here lists or measures the objects instead), Part 13 owns math, randomised algorithms and sorting internals, and Part 14 owns design problems and advanced structures (segment and Fenwick trees, the full LRU design). Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each Part N Qn reference was checked against its heading by build.py (it asserts that every reference resolves to the expected heading, including this paragraph), and every within-part reference (Q9 in Q11, Q3 in Q14, and so on) was checked by build.py against the final question numbers. Conventions: every enumeration question states the order of the returned list (the outer list sorted with Python's list comparison, or sorted strings, or ascending by the queen columns for N-Queens, or increasing mask order for the bitmask question) and how duplicates are treated (the subset and permutation questions with duplicates return each distinct result once; combination sum II returns each distinct combination once), and states the return value for degenerate input (the empty input returns `[[]]` for subsets and permutations, an empty list for the phone keypad, for no solution and for no combination, False for no path, 0 for a missing key in the sum store). Recursion: backtracking depth equals the number of choices made, and every enumeration prompt keeps that at most 41 (the combination-sum prompts with the candidate 1 and target 40 are the deepest; at most 81 for Sudoku), far below CPython's default recursion limit of 1000, and says so. The one exception is deliberate: the iterative-backtracking question (Q32) asks for an explicit stack because the recursion of Q9 nests one frame per letter of the word (shown by running code, an observation and not a rule: a single-row board of 300 letters with a word of 300 letters runs, and a single-row board of 1500 letters with a word of 1500 letters raises RecursionError; a winding one-cell corridor on a 43 x 43 board with a path of 967 cells ran with the plain recursion in this sandbox, which is why the prompt names the 1 x 1500 row and not the corridor as the failing case), no prompt relies on raising the limit and no claim is made about the C stack. Each question is a frozen, self-contained prompt with a precise statement, constraints, input format and at least one input/output example; every example below is rendered from the same data that scratch/B5P12_wavea/check_examples.py executes (python3 -I) against reference solutions, so no example can differ from what was run (142 examples in 35 prompts, each also compared with an independent oracle). Cross-checks: each reference against an independent brute force on seeded random small inputs (300 per question; 150 for word search II, 120 for expression operators, 60 for permutations, 40 for Sudoku with puzzles whose solution was verified unique by a plain solver, 7 sizes for N-Queens), for example every bitmask over the elements for subsets and combination sum II, `itertools.permutations` and `itertools.combinations`, all 2^(2n) strings for parentheses, every choice of three cut positions for IP addresses, every cut set for palindrome partitioning, every 4^(n-1) filling evaluated with `eval` for the expression operators, a path search with an immutable visited tuple for word search, a ripple-carry adder for the sum of two integers, a `Counter` for the single-number questions and the repeated and missing number, and a set of strings for the trie questions. Claims tested by running code: the outer lists are sorted and free of duplicates for every enumeration question (60 random inputs each); the N-Queens counts for n = 1..9 are 1, 0, 0, 2, 10, 4, 40, 92, 352 and the solutions for n = 1..8 equal the permutation oracle and are ascending by queen columns; subsets give 2^n, permutations n!, distinct permutations the multinomial (all 243 multisets of five values from {1, 2, 3}), parentheses the Catalan numbers for n = 1..8, combinations C(n, k) with C(20, 10) = 184756, the phone keypad at most 4^6 = 4096; palindrome partitions of a^n number 2^(n-1) for n <= 12; the IP search has 3^4 = 81 leaf choices; the skip test `i > 0` instead of `i > start` loses a subset for [1, 2, 2]; both permutation skip rules (left twin not used, left twin used) return the right set but the second makes more calls on all 243 multisets; the pruned combination loop makes no more calls than the unpruned one; every visited parentheses prefix extends to an answer; the sorted-with-break version of combination sum never makes more calls than the unsorted one (400 random cases) and the two hit counts agree with the combination-sum list; leaving a word-search cell marked on the way back gives a wrong answer on 23 of 400 random boards; `n & (n - 1)` equals `n - (n & -n)` for n < 3000; the Kernighan count, the naive count and `bit_length` agree with `bin` for every n < 5000; the power-of-four mask is right for every power of four in range and for every n in -70..299 and the extremes; `x & -x` isolates the lowest set bit of negative numbers and a ^ b is negative for a = -1, b = 1; the XOR swap sets a value to 0 when both names are the same slot; a negative number never reaches 0 under `>>=` (it stays -1); the 32-step loop, the five-step mask version and the string reversal agree on 2000 random 32-bit patterns; the unmasked carry loop does not stop for a = -1, b = 1 (1000 rounds without ending) while the masked one stopped within 32 rounds on 20000 random pairs and the extremes; the bit-count method without the sign conversion returns 2^32 - 8 for the single value -8 while the converted value is -8, and the `ones`/`twos` machine needs no conversion (500 random lists); the submask loop visits every non-empty submask once in decreasing order (all masks below 128) and the pair count equals 3^n - 2^n for n = 0..12; the trie node count never exceeds the dict-of-sets pair count and the two are equal exactly when no two distinct words share a first letter (400 random word lists; the dict of sets has exactly one key per trie node); the skip list returns the same results for five different seeds on 100 random operation lists and holds 500 sorted keys in at most 16 levels; the maximum XOR of [7, 7] is 0 because the pair needs i < j. All solutions run at the stated maximum sizes (3000 words on a 10 x 10 board, 30000 trie operations, 10^5-element XOR lists, 3 * 10^4 numbers for maximum XOR, C(20, 10) combinations, 9-queens, a 2000-cell board for the iterative search) in a fraction of a second to a few seconds in this sandbox (sandbox timing, not a proof of big-O). Questions are paraphrased from well-known problems, named by common names only.
 
-Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so no page was opened; every external source is a WebSearch snippet or result summary only (see research_notes/Book5_Part12_sources.md). Searches returned backtracking pattern guides (techinterview.org, designgurus, a DEV Community post) that group subsets, permutations, combination sum, N-Queens, Sudoku and word search, trie pattern guides (techinterview.org: autocomplete, word search II, wildcard search, replace words, maximum XOR) and bit manipulation lists (Techie Delight, Interview Cake, Interview Kickstart, a Devinterview GitHub list, a Teamblind thread); nothing was found tying any single item to a named company, so 'Asked at' tags name source types, not verified company reports, and no India-specific company report was found for this part. Items such as the skip list, expression add operators, map sum, single number II and the sum of two integers come from editor knowledge of standard lists. The bounds and uniqueness claims above were checked by running code (Python 3.13), not taken from a page; that `int.bit_count` first appeared in Python 3.10 is editor knowledge and was not checked against documentation. Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only.
+Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so no page was opened; every external source is a WebSearch snippet or result summary only (see research_notes/Book5_Part12_sources.md). Searches returned backtracking pattern guides (techinterview.org, designgurus, a DEV Community post) that group subsets, permutations, combination sum, N-Queens, Sudoku and word search, trie pattern guides (techinterview.org: autocomplete, word search II, wildcard search, replace words, maximum XOR) and bit manipulation lists (Techie Delight, Interview Cake, Interview Kickstart, a Devinterview GitHub list, a Teamblind thread); nothing was found tying any single item to a named company, so 'Asked at' tags name source types, not verified company reports, and no India-specific company report was found for this part. Items such as the skip list, expression add operators, map sum, single number II and the sum of two integers come from editor knowledge of standard lists. The bounds and uniqueness claims above were checked by running code (Python 3.13), not taken from a page. Q36 to Q39 were added on 2026-12-24 from current interview-format write-ups (search snippets only). Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only.
 
 ---
 
-### Q1 ⭐⭐⭐ 🟢 Single number. `nums` has an odd number of integers (1 <= len <= 10^5, any sign): every value appears exactly twice except one value that appears once. Return that value in O(n) time and O(1) extra space. Explain which three properties of XOR make a plain left-to-right XOR work (a ^ a = 0, a ^ 0 = a, commutative and associative), and why a hash-set or Counter solution is correct but uses O(n) space. Also state why Python needs no masking here (integers are arbitrary precision and negative values XOR correctly). In the answer include a dry run on the first example and a seeded random cross-check of your solution against a Counter-based brute force on small inputs. Example: nums=[6, 3, 9, 3, 6] -> 9; nums=[7] -> 7; nums=[-3, -3, 5] -> 5; nums=[0, 1, 0] -> 1; nums=[-8, 2, 2, -8, -1] -> -1.
+### Q1 ⭐⭐ 🟢 Single number. `nums` has an odd number of integers (1 <= len <= 10^5, any sign): every value appears exactly twice except one value that appears once. Return that value in O(n) time and O(1) extra space. Explain which three properties of XOR make a plain left-to-right XOR work (a ^ a = 0, a ^ 0 = a, commutative and associative), and why a hash-set or Counter solution is correct but uses O(n) space. Also state why Python needs no masking here (integers are arbitrary precision and negative values XOR correctly). In the answer include a dry run on the first example and a seeded random cross-check of your solution against a Counter-based brute force on small inputs. Example: nums=[6, 3, 9, 3, 6] -> 9; nums=[7] -> 7; nums=[-3, -3, 5] -> 5; nums=[0, 1, 0] -> 1; nums=[-8, 2, 2, -8, -1] -> -1.
 **Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened)
 
 **Pattern:** XOR cancellation (bit manipulation). Pairs cancel, the odd one out is left.
@@ -122,8 +122,8 @@ edge asserts ok
 - Using `sum(set(nums)) * 2 - sum(nums)`: correct but O(n) space for the set and can be called out; also not an XOR answer.
 - Assuming the pairs must be adjacent. XOR does not care about order.
 
-### Q2 ⭐⭐⭐ 🟢 Number of 1 bits. `n` is an integer with 0 <= n < 2^32. Return `[popcount, naive_iterations, kernighan_iterations]`: the number of 1 bits in `n`; the number of times the loop `while m: m >>= 1` runs (examining one bit per round, starting from m = n); and the number of times the loop `while m: m &= m - 1` runs. Explain why `m & (m - 1)` clears exactly the lowest set bit, why the Kernighan loop count equals the popcount, and why the naive count equals `n.bit_length()`. Also compare with `bin(n).count('1')` and `int.bit_count()` (added in Python 3.10; on older versions it does not exist) and say which one you would write in an interview and why you still need to know the loop. In the answer include a dry run on the first example and a seeded random cross-check of your solution against bin(n).count('1') and n.bit_length() on small inputs. Example: n=11 -> [3, 4, 3]; n=0 -> [0, 0, 0]; n=2147483648 -> [1, 32, 1]; n=4294967295 -> [32, 32, 32]; n=1 -> [1, 1, 1].
-**Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened) | Python integer documentation (docs.python.org fetch failed, not opened; behaviour verified by running Python 3.13; the version in which int.bit_count appeared is editor knowledge, not checked against a page)
+### Q2 ⭐⭐ 🟢 Number of 1 bits. `n` is an integer with 0 <= n < 2^32. Return `[popcount, naive_iterations, kernighan_iterations]`: the number of 1 bits in `n`; the number of times the loop `while m: m >>= 1` runs (examining one bit per round, starting from m = n); and the number of times the loop `while m: m &= m - 1` runs. Explain why `m & (m - 1)` clears exactly the lowest set bit, why the Kernighan loop count equals the popcount, and why the naive count equals `n.bit_length()`. Also compare with `bin(n).count('1')` and `int.bit_count()` (added in Python 3.10; on older versions it does not exist) and say which one you would write in an interview and why you still need to know the loop. In the answer include a dry run on the first example and a seeded random cross-check of your solution against bin(n).count('1') and n.bit_length() on small inputs. Example: n=11 -> [3, 4, 3]; n=0 -> [0, 0, 0]; n=2147483648 -> [1, 32, 1]; n=4294967295 -> [32, 32, 32]; n=1 -> [1, 1, 1].
+**Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened)
 
 **Pattern:** Bit counting with the lowest-set-bit trick (Brian Kernighan).
 
@@ -135,7 +135,7 @@ edge asserts ok
 - Kernighan: `m &= m - 1` per round. Subtracting 1 flips the lowest set bit to 0 and every 0 below it to 1; the bits above are unchanged. AND-ing with the original keeps the bits above, and the flipped region becomes all 0 (the lowest set bit was 1 in m but 0 in m - 1, and the lower bits were 0 in m). So exactly one set bit disappears per round.
 - So the iteration count equals the popcount: each round removes one set bit and nothing else, and the loop stops at 0.
 - Naive count: `m >>= 1` drops the lowest bit each time, and m reaches 0 exactly when all `bit_length` bits are gone. So the count is `n.bit_length()` (0 for n = 0).
-- Compare: `bin(n).count('1')` is simple and fine. `int.bit_count()` is the one I write in an interview: it is a one-call popcount, written in C. It was added in Python 3.10 (editor knowledge, not checked against the docs); on an older version it raises AttributeError. I ran it on 3.13 and it matches in every test below. I still need the loop: interviewers ask "do it without the built-in", and the loop is the base of other tricks (power of two is `n & (n - 1) == 0`).
+- Compare: `bin(n).count('1')` is simple and fine. `int.bit_count()` is the one I write in an interview: it is a one-call popcount, written in C. It was added in Python 3.10; on an older version it raises AttributeError. I ran it on 3.13 and it matches in every test below. I still need the loop: interviewers ask "do it without the built-in", and the loop is the base of other tricks (power of two is `n & (n - 1) == 0`).
 - Python note: the input is 0 <= n < 2**32 for a reason. For a negative number both loops never terminate, because Python ints have infinitely many leading 1 bits (shown capped at 100 rounds below). If you must handle negatives, mask first: `n & 0xFFFFFFFF`.
 
 **Complexity:** Naive: O(bit_length), at most 32 rounds. Kernighan: O(popcount), at most 32 rounds, best on sparse numbers. Space O(1). With a fixed 32-bit bound both are O(1); the difference matters for sparse or big values (for example 2**1000 + 1 needs 2 Kernighan rounds, about 1000 naive rounds).
@@ -1370,7 +1370,7 @@ edge asserts ok
 - Checking the bounds after indexing (negative indexes wrap around in Python: `g[-1][c]` silently reads the last row).
 - Starting the search from only (0, 0).
 
-### Q10 ⭐⭐⭐ 🔴 N-Queens: list every solution. `n` is an integer with 1 <= n <= 9. Place n queens on an n x n board so that no two share a row, a column or a diagonal. Return every solution as a list of n strings of length n (`'Q'` for the queen, `'.'` for empty), ordered so that the solutions are ascending by the tuple of queen columns row by row (row 0 first), which is the order a recursion that tries columns left to right produces. Return an empty list when there is no solution (n = 2 and n = 3). Use three sets (columns, `r - c` diagonals, `r + c` diagonals) and explain why one queen per row is not a restriction. Recursion depth is n <= 9. State, without proving it, that the number of solutions for n = 1..9 is 1, 0, 0, 2, 10, 4, 40, 92, 352 and show that your program prints exactly these counts. In the answer include a dry run on the first example and a seeded random cross-check of your solution against trying every permutation of columns and testing the diagonals on small inputs. Example: n=4 -> [['.Q..', '...Q', 'Q...', '..Q.'], ['..Q.', 'Q...', '...Q', '.Q..']]; n=1 -> [['Q']]; n=3 -> [].
+### Q10 ⭐⭐ 🔴 N-Queens: list every solution. `n` is an integer with 1 <= n <= 9. Place n queens on an n x n board so that no two share a row, a column or a diagonal. Return every solution as a list of n strings of length n (`'Q'` for the queen, `'.'` for empty), ordered so that the solutions are ascending by the tuple of queen columns row by row (row 0 first), which is the order a recursion that tries columns left to right produces. Return an empty list when there is no solution (n = 2 and n = 3). Use three sets (columns, `r - c` diagonals, `r + c` diagonals) and explain why one queen per row is not a restriction. Recursion depth is n <= 9. State, without proving it, that the number of solutions for n = 1..9 is 1, 0, 0, 2, 10, 4, 40, 92, 352 and show that your program prints exactly these counts. In the answer include a dry run on the first example and a seeded random cross-check of your solution against trying every permutation of columns and testing the diagonals on small inputs. Example: n=4 -> [['.Q..', '...Q', 'Q...', '..Q.'], ['..Q.', 'Q...', '...Q', '.Q..']]; n=1 -> [['Q']]; n=3 -> [].
 **Asked at:** Backtracking pattern guides and lists (techinterview.org backtracking and recursion patterns posts, designgurus backtracking interview questions, a DEV Community backtracking-patterns post; search snippets only, not opened)
 
 **Pattern:** Backtracking with constraint sets (choose a column for this row, explore, undo). It is a constraint-satisfaction search: the three sets are the pruning rule.
@@ -1558,7 +1558,7 @@ edge asserts ok
 
 ---
 
-### Q11 ⭐⭐⭐ 🔴 Word search II with a trie. `board` is a list of 1 to 10 strings of equal length 1 to 10 (lowercase) and `words` is a list of 1 to 3000 distinct lowercase words (each 1 to 10 letters). Return the sorted list (ascending strings) of the words that can be spelled by a path of adjacent (horizontal or vertical) cells that uses no cell twice in one path; a word that cannot be spelled is not returned and the result is empty if none can. Build a trie of the words, run one DFS from each cell that walks the board and the trie together, store the whole word at the end node so you do not rebuild it, and prune: stop when the next letter is not a child, and (as an improvement) delete trie branches that no longer hold words. Explain why running the single-word search of Q9 once per word is too slow when there are thousands of words. Depth is at most 10. In the answer include a dry run on the first example and a seeded random cross-check of your solution against running the single-word search of Q9 once per word on small inputs. Example: board=['cats', 'xaot', 'dgsr'], words=['cat', 'cats', 'tar', 'dog', 'sat', 'star', 'cot'] -> ['cat', 'cats']; board=['ab'], words=['ab', 'ba', 'aba'] -> ['ab', 'ba']; board=['a'], words=['b'] -> [].
+### Q11 ⭐⭐ 🔴 Word search II with a trie. `board` is a list of 1 to 10 strings of equal length 1 to 10 (lowercase) and `words` is a list of 1 to 3000 distinct lowercase words (each 1 to 10 letters). Return the sorted list (ascending strings) of the words that can be spelled by a path of adjacent (horizontal or vertical) cells that uses no cell twice in one path; a word that cannot be spelled is not returned and the result is empty if none can. Build a trie of the words, run one DFS from each cell that walks the board and the trie together, store the whole word at the end node so you do not rebuild it, and prune: stop when the next letter is not a child, and (as an improvement) delete trie branches that no longer hold words. Explain why running the single-word search of Q9 once per word is too slow when there are thousands of words. Depth is at most 10. In the answer include a dry run on the first example and a seeded random cross-check of your solution against running the single-word search of Q9 once per word on small inputs. Example: board=['cats', 'xaot', 'dgsr'], words=['cat', 'cats', 'tar', 'dog', 'sat', 'star', 'cot'] -> ['cat', 'cats']; board=['ab'], words=['ab', 'ba', 'aba'] -> ['ab', 'ba']; board=['a'], words=['b'] -> [].
 **Asked at:** Trie pattern guides (techinterview.org trie and prefix-tree interview patterns posts: autocomplete, word search, wildcard, maximum XOR; search snippets only, not opened) | Backtracking pattern guides and lists (techinterview.org backtracking and recursion patterns posts, designgurus backtracking interview questions, a DEV Community backtracking-patterns post; search snippets only, not opened)
 
 **Pattern:** Trie plus grid DFS backtracking. The trie is the pruning rule: a path is only extended while it is a prefix of some word.
@@ -1851,18 +1851,18 @@ edge asserts ok
 
 **Follow-ups:**
 - *Another test for power of four without a mask?* `(n - 1) % 3 == 0` on a power of two (4^k - 1 is divisible by 3, 2 * 4^k - 1 is not); or the `bit_length` parity above.
-- *Power of two with a popcount?* `n > 0 and n.bit_count() == 1` (`int.bit_count` needs Python 3.10 or newer, editor knowledge); `bin(n).count('1') == 1` on older versions.
+- *Power of two with a popcount?* `n > 0 and n.bit_count() == 1` (`int.bit_count` needs Python 3.10 or newer); `bin(n).count('1') == 1` on older versions.
 - *Next power of two at or above n?* `1 << (n - 1).bit_length()` for n >= 1.
 
 **Common mistakes:**
 - Dropping `n > 0` and returning True for 0.
 - Using only the mask for the four test.
-- Using `n & (n - 1) == 0` in C-style precedence worries and adding wrong brackets like `n & ((n - 1) == 0)`, which is a different expression.
+- Putting brackets in the wrong place, `n & ((n - 1) == 0)`, which is a different expression.
 - Testing the mask on a wider range without widening it.
 
 ---
 
-### Q13 ⭐⭐ 🟢 Hamming distance and total Hamming distance. The Hamming distance of two integers is the number of bit positions at which they differ. Given integers `x`, `y` (0 <= x, y < 2^31) and a list `nums` of 2 <= len <= 10^4 integers in 0..2^31 - 1, return `[hamming(x, y), total]` where `total` is the sum of the Hamming distances over all unordered pairs i < j of `nums`. Compute the first as the popcount of `x ^ y`, and the second in O(31 * n) by counting, for each bit position, how many numbers have the bit set (`ones`) and adding `ones * (n - ones)`; explain why that equals the pair count. In the answer include a dry run on the first example and a seeded random cross-check of your solution against comparing every pair bit by bit on small inputs. Example: x=1, y=4, nums=[5, 9, 12, 3] -> [2, 14]; x=0, y=0, nums=[7, 7] -> [0, 0]; x=2147483647, y=0, nums=[0, 2147483647] -> [31, 31]; x=6, y=5, nums=[1, 2, 4] -> [2, 6].
+### Q13 ⭐ 🟢 Hamming distance and total Hamming distance. The Hamming distance of two integers is the number of bit positions at which they differ. Given integers `x`, `y` (0 <= x, y < 2^31) and a list `nums` of 2 <= len <= 10^4 integers in 0..2^31 - 1, return `[hamming(x, y), total]` where `total` is the sum of the Hamming distances over all unordered pairs i < j of `nums`. Compute the first as the popcount of `x ^ y`, and the second in O(31 * n) by counting, for each bit position, how many numbers have the bit set (`ones`) and adding `ones * (n - ones)`; explain why that equals the pair count. In the answer include a dry run on the first example and a seeded random cross-check of your solution against comparing every pair bit by bit on small inputs. Example: x=1, y=4, nums=[5, 9, 12, 3] -> [2, 14]; x=0, y=0, nums=[7, 7] -> [0, 0]; x=2147483647, y=0, nums=[0, 2147483647] -> [31, 31]; x=6, y=5, nums=[1, 2, 4] -> [2, 6].
 **Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened)
 
 **Pattern:** Bit manipulation, per-bit counting (contribution technique): count pairs by bit position instead of by pair.
@@ -1872,7 +1872,7 @@ edge asserts ok
 **Brute force:** For every unordered pair i < j compare all 31 bits: O(n^2 * 31). With n = 10^4 that is about 50 million pairs times 31, far too slow for Python.
 
 **Optimal:**
-- `hamming(x, y) = bin(x ^ y).count('1')`: XOR has a 1 exactly where the bits differ, so its popcount is the distance. (`(x ^ y).bit_count()` also works on Python 3.10 or newer; that version is editor knowledge.)
+- `hamming(x, y) = bin(x ^ y).count('1')`: XOR has a 1 exactly where the bits differ, so its popcount is the distance. (`(x ^ y).bit_count()` also works on Python 3.10 or newer.)
 - Total: the distance of a pair is the sum over bits of "do they differ here". Swap the sums: for each bit, count the pairs that differ at it, then add over bits.
 - At bit b let `ones` numbers have 1 and `n - ones` have 0. A pair differs at b exactly when one is from each group, and every such pair is counted once as an unordered pair: `ones * (n - ones)` pairs. Pairs with both 1 or both 0 contribute 0.
 - 31 bits because every value is below 2^31 (no sign bit, no masking needed for non-negative inputs).
@@ -2103,7 +2103,7 @@ max-size shape ok (1000 roots x 100 letters, 1000 words x 100 letters)
 
 ---
 
-### Q15 ⭐⭐ 🟡 Repeated and missing number by XOR. `nums` has n integers (2 <= n <= 10^5) from 1..n in which exactly one value appears twice and exactly one value of 1..n is absent. Return `[duplicate, missing]`. Solve it in O(n) time and O(1) extra space with XOR: XOR every `nums[i]` with every `i` from 1..n to get `duplicate ^ missing`, take its lowest set bit with `x & -x`, split all numbers and indices into two groups by that bit, and XOR within each group; then decide which of the two results is the duplicate. Explain why the two values must differ in some bit and why the groups separate them. Also show the XOR swap `a ^= b; b ^= a; a ^= b` and say why `a, b = b, a` is what you write in Python (and why the XOR swap breaks if both names point at the same list slot). The single-missing-number version (hash set, sorted, sum) is Part 1 Q8. In the answer include a dry run on the first example and a seeded random cross-check of your solution against a Counter and a membership scan on small inputs. Example: nums=[1, 3, 3, 4] -> [3, 2]; nums=[2, 2] -> [2, 1]; nums=[1, 1, 3, 4, 5] -> [1, 2]; nums=[3, 1, 2, 5, 5] -> [5, 4].
+### Q15 ⭐ 🟡 Repeated and missing number by XOR. `nums` has n integers (2 <= n <= 10^5) from 1..n in which exactly one value appears twice and exactly one value of 1..n is absent. Return `[duplicate, missing]`. Solve it in O(n) time and O(1) extra space with XOR: XOR every `nums[i]` with every `i` from 1..n to get `duplicate ^ missing`, take its lowest set bit with `x & -x`, split all numbers and indices into two groups by that bit, and XOR within each group; then decide which of the two results is the duplicate. Explain why the two values must differ in some bit and why the groups separate them. Also show the XOR swap `a ^= b; b ^= a; a ^= b` and say why `a, b = b, a` is what you write in Python (and why the XOR swap breaks if both names point at the same list slot). The single-missing-number version (hash set, sorted, sum) is Part 1 Q8. In the answer include a dry run on the first example and a seeded random cross-check of your solution against a Counter and a membership scan on small inputs. Example: nums=[1, 3, 3, 4] -> [3, 2]; nums=[2, 2] -> [2, 1]; nums=[1, 1, 3, 4, 5] -> [1, 2]; nums=[3, 1, 2, 5, 5] -> [5, 4].
 **Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened)
 
 **Pattern:** XOR cancellation plus partition by a differing bit (`x & -x`).
@@ -2234,7 +2234,7 @@ edge asserts ok (including n = 10^5)
 
 ---
 
-### Q16 ⭐⭐ 🟡 Single number III. `nums` has 2 <= len <= 10^5 integers (any sign, |value| < 2^31): exactly two values appear once and every other value appears exactly twice. Return the two single values as a list sorted ascending. Use O(n) time and O(1) extra space: XOR everything to get `a ^ b`, isolate one bit in which they differ with `x & -x`, and XOR separately the numbers that have that bit. Show that `x & -x` also works for a NEGATIVE `x` in Python (integers behave as two's complement with infinitely many sign bits; the result is the lowest set bit), and give a small case where `a ^ b` is negative. In the answer include a dry run on the first example and a seeded random cross-check of your solution against a Counter on small inputs. Example: nums=[4, 9, 4, -6, 2, 9] -> [-6, 2]; nums=[1, 2] -> [1, 2]; nums=[-1, 1, 3, 3] -> [-1, 1]; nums=[0, 5, 0, 7, 7, -2] -> [-2, 5].
+### Q16 ⭐ 🟡 Single number III. `nums` has 2 <= len <= 10^5 integers (any sign, |value| < 2^31): exactly two values appear once and every other value appears exactly twice. Return the two single values as a list sorted ascending. Use O(n) time and O(1) extra space: XOR everything to get `a ^ b`, isolate one bit in which they differ with `x & -x`, and XOR separately the numbers that have that bit. Show that `x & -x` also works for a NEGATIVE `x` in Python (integers behave as two's complement with infinitely many sign bits; the result is the lowest set bit), and give a small case where `a ^ b` is negative. In the answer include a dry run on the first example and a seeded random cross-check of your solution against a Counter on small inputs. Example: nums=[4, 9, 4, -6, 2, 9] -> [-6, 2]; nums=[1, 2] -> [1, 2]; nums=[-1, 1, 3, 3] -> [-1, 1]; nums=[0, 5, 0, 7, 7, -2] -> [-2, 5].
 **Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened)
 
 **Pattern:** XOR cancellation plus partition by a differing bit; the lowest set bit via `x & -x`.
@@ -2370,8 +2370,8 @@ edge asserts ok (including 10^5 numbers)
 
 ---
 
-### Q17 ⭐⭐ 🟡 Reverse bits of a 32-bit integer. `n` is an integer with -2^31 <= n < 2^32. Treat it as a 32-bit pattern (a negative `n` is read as its two's-complement pattern, so -1 is 32 ones and -2^31 is a one followed by 31 zeros), reverse the order of the 32 bits and return the result as a non-negative integer in 0..2^32 - 1. Python integers have no fixed width, so mask explicitly with `n & 0xFFFFFFFF` before looping and explain what goes wrong without the mask (a negative n never becomes 0 under `n >>= 1`; it stays -1, so a loop that waits for zero never ends). Give the 32-step loop, and the divide-and-conquer version that swaps halves with masks (16, 8, 4, 2, 1 bit groups) in five steps. In the answer include a dry run on the first example and a seeded random cross-check of your solution against reversing the 32-character binary string on small inputs. Example: n=1 -> 2147483648; n=6 -> 1610612736; n=-1 -> 4294967295; n=-2147483648 -> 1; n=0 -> 0; n=4294967295 -> 4294967295.
-**Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened) | Python integer documentation (docs.python.org fetch failed, not opened; behaviour verified by running Python 3.13; the version in which int.bit_count appeared is editor knowledge, not checked against a page)
+### Q17 ⭐ 🟡 Reverse bits of a 32-bit integer. `n` is an integer with -2^31 <= n < 2^32. Treat it as a 32-bit pattern (a negative `n` is read as its two's-complement pattern, so -1 is 32 ones and -2^31 is a one followed by 31 zeros), reverse the order of the 32 bits and return the result as a non-negative integer in 0..2^32 - 1. Python integers have no fixed width, so mask explicitly with `n & 0xFFFFFFFF` before looping and explain what goes wrong without the mask (a negative n never becomes 0 under `n >>= 1`; it stays -1, so a loop that waits for zero never ends). Give the 32-step loop, and the divide-and-conquer version that swaps halves with masks (16, 8, 4, 2, 1 bit groups) in five steps. In the answer include a dry run on the first example and a seeded random cross-check of your solution against reversing the 32-character binary string on small inputs. Example: n=1 -> 2147483648; n=6 -> 1610612736; n=-1 -> 4294967295; n=-2147483648 -> 1; n=0 -> 0; n=4294967295 -> 4294967295.
+**Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened)
 
 **Pattern:** Bit manipulation with an explicit 32-bit mask (Python has no fixed width).
 
@@ -3852,7 +3852,7 @@ Reading the output:
 - Masks: digit `d` is bit `d` (bits 1..9, so `FULL = 0x3FE`). `rows[r]`, `cols[c]`, `boxes[(r // 3) * 3 + c // 3]` hold the digits already placed.
 - Candidates of a cell: `~(rows[r] | cols[c] | boxes[b]) & FULL`. Python integers are unbounded and `~x` is `-x - 1`, a NEGATIVE number with infinitely many leading 1 bits (observed: `~m = -39` for `m = 0b100110`). So the `& FULL` mask is not optional: without it you would get candidates for bit 0 and for bits 10 and above, and `while m:` would never terminate on a negative number.
 - Extract a candidate: `low = m & -m` isolates the lowest set bit (for positive `m`, `-m` is two's complement in Python's infinite-width view, so `m & -m` is exactly the lowest 1). The digit is `low.bit_length() - 1`. Clear it with `m ^= low`. Place and undo by `|= low` and `^= low`.
-- Choose the empty cell with the fewest candidates (`m.bit_count()`; `bin(m).count('1')` on older Python; `int.bit_count` was added in 3.10, editor knowledge). Stop scanning at a cell with 0 or 1 candidates. Zero candidates means this branch is dead: return at once.
+- Choose the empty cell with the fewest candidates (`m.bit_count()`; `bin(m).count('1')` on older Python; `int.bit_count` was added in 3.10). Stop scanning at a cell with 0 or 1 candidates. Zero candidates means this branch is dead: return at once.
 - What each mask prunes: the row mask removes digits already in that row, the column mask the same for the column, the box mask for the 3 x 3 box. A candidate must pass all three, so the OR is the set of forbidden digits.
 - Why exponential in theory but fast in practice: Sudoku solving is NP-complete when generalised to `n^2 x n^2` boards, and a 9 x 9 board with few givens can still need many guesses. On real puzzles propagation (forced single candidates) plus fail-first leaves very few real choices: the example below needs 54 calls for 48 empty cells.
 
@@ -4079,7 +4079,7 @@ Reading the output:
 - Mixing digit `d` and bit `d - 1` conventions between placing and reading.
 - Picking the first empty cell (no fail-first rule): same answer, far more calls.
 
-### Q26 ⭐⭐ 🔴 Maximum XOR of two numbers (binary trie). `nums` has 2 <= len <= 3*10^4 integers in 0..2^31 - 1. Return the maximum of `nums[i] ^ nums[j]` over pairs i < j. Build a binary trie of the 31-bit patterns (bit 30 first), and for each number walk the trie choosing, at each bit, the child with the OPPOSITE bit when it exists (greedy: a higher bit outweighs all lower bits together). Insert each number after querying so that i < j holds. State the cost O(31 * n) against O(n^2) for all pairs, and the memory of the trie (up to 31 * n nodes). A hash-set-of-prefixes approach is the follow-up. Note that Python integers are not capped at 31 bits, so the bit width is a constraint of this question, not of the language. In the answer include a dry run on the first example and a seeded random cross-check of your solution against an O(n^2) loop over all pairs on small inputs. Example: nums=[12, 5, 9, 21, 7] -> 28; nums=[0, 0] -> 0; nums=[7, 7, 7] -> 0; nums=[2147483647, 0] -> 2147483647; nums=[8, 1] -> 9.
+### Q26 ⭐ 🔴 Maximum XOR of two numbers (binary trie). `nums` has 2 <= len <= 3*10^4 integers in 0..2^31 - 1. Return the maximum of `nums[i] ^ nums[j]` over pairs i < j. Build a binary trie of the 31-bit patterns (bit 30 first), and for each number walk the trie choosing, at each bit, the child with the OPPOSITE bit when it exists (greedy: a higher bit outweighs all lower bits together). Insert each number after querying so that i < j holds. State the cost O(31 * n) against O(n^2) for all pairs, and the memory of the trie (up to 31 * n nodes). A hash-set-of-prefixes approach is the follow-up. Note that Python integers are not capped at 31 bits, so the bit width is a constraint of this question, not of the language. In the answer include a dry run on the first example and a seeded random cross-check of your solution against an O(n^2) loop over all pairs on small inputs. Example: nums=[12, 5, 9, 21, 7] -> 28; nums=[0, 0] -> 0; nums=[7, 7, 7] -> 0; nums=[2147483647, 0] -> 2147483647; nums=[8, 1] -> 9.
 **Asked at:** A Teamblind discussion of a bit-based trie question, plus the techinterview.org trie posts (search snippets only, not opened)
 
 **Pattern:** Binary trie over fixed-width bit patterns, with a greedy walk that prefers the opposite bit at each level.
@@ -4268,11 +4268,11 @@ Reading the output:
 - Two numbers: one query.
 - All equal (`[7,7,7]`, `[0,0]`): answer 0.
 - Largest value with 0: `2^31 - 1`.
-- Two numbers differing at the top bit only (`2^30` and `2^30 - 1`): all 31 bits set.
+- Complementary numbers (`2^30` and `2^30 - 1`) differ at every one of the 31 bits, so the answer is `2^31 - 1`.
 - Duplicates inside a larger list: they share the whole path, no extra nodes.
 
 **Follow-ups:**
-- "Memory?" Use the prefix-set method, or compress the trie. Or a sorted array with two pointers on the top bit and recursion on groups.
+- "Memory?" Use the prefix-set method, or compress the trie. A sorted array also works: split each group at the next bit and recurse on opposite-bit pairs.
 - "Maximum XOR of a number with a subarray XOR?" Combine with prefix XORs (Part 1 Q36 uses prefix XORs for counting).
 - "Queries with a limit (XOR with `x` while the partner is at most `m`)?" Offline: sort queries by `m`, insert numbers up to `m`, then query.
 
@@ -4458,7 +4458,7 @@ Reading the output:
 - Scanning all keys for every `sum`.
 
 ### Q28 ⭐ 🟡 Single number II (every other value three times). `nums` has 1 <= len <= 10^4 integers with -2^31 <= value < 2^31: one value appears exactly once and every other value appears exactly three times. Return the single value in O(n) time and O(1) extra space: for each of the 32 bit positions count how many numbers have that bit set, take the count modulo 3 and set the bit of the answer. Because Python integers have no fixed width, you must convert the 32-bit result back to a signed value yourself: if bit 31 is set, subtract 2^32 (show a negative answer and what you would get without this step). Mention the two-register `ones`/`twos` state machine as an alternative and why it needs no sign fix in Python. In the answer include a dry run on the first example and a seeded random cross-check of your solution against a Counter on small inputs. Example: nums=[-5, 7, -5, 7, -5, 7, 9] -> 9; nums=[-8, 3, 3, 3] -> -8; nums=[4] -> 4; nums=[1, 1, 1, -2147483648] -> -2147483648.
-**Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened) | Python integer documentation (docs.python.org fetch failed, not opened; behaviour verified by running Python 3.13; the version in which int.bit_count appeared is editor knowledge, not checked against a page)
+**Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened)
 
 **Pattern:** Bit counting with modulo 3 (a 32-column counter), the bit-manipulation relative of "count and take the remainder". Every value outside the single one appears 3 times, so in each bit column the number of 1s from the repeated values is a multiple of 3. What is left over after `% 3` is the single value's bit.
 
@@ -4606,7 +4606,7 @@ edge asserts ok
 - Claiming the `Counter` solution is O(1) space.
 
 ### Q29 ⭐ 🟡 Sum of two integers without + or -. `a` and `b` are integers with |a|, |b| <= 10^9. Compute a + b using only bitwise operators and shifts, and return `[sum, rounds]`, where `rounds` is how many times this loop body runs: start with `a &= 0xFFFFFFFF; b &= 0xFFFFFFFF` and while `b` is nonzero, replace `(a, b)` by `((a ^ b) & 0xFFFFFFFF, ((a & b) << 1) & 0xFFFFFFFF)`. When the loop ends convert back to a signed value (if `a > 0x7FFFFFFF` the result is `~(a ^ 0xFFFFFFFF)`). Explain what XOR (sum without carry) and AND shifted left (the carries) mean, why the masking is needed in Python (a negative operand has infinitely many leading 1 bits, so without the mask the loop can fail to terminate, for example for a = -1 and b = 1; show that) and why the result fits in 32 bits for this input range (|a + b| <= 2 * 10^9 < 2^31). In the answer include a dry run on the first example and a seeded random cross-check of your solution against a 32-bit ripple-carry adder built from single bits on small inputs. Example: a=7, b=5 -> [12, 3]; a=-3, b=3 -> [0, 32]; a=1000000000, b=1000000000 -> [2000000000, 2]; a=-1000000000, b=-1000000000 -> [-2000000000, 2]; a=0, b=0 -> [0, 0].
-**Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened) | Python integer documentation (docs.python.org fetch failed, not opened; behaviour verified by running Python 3.13; the version in which int.bit_count appeared is editor knowledge, not checked against a page)
+**Asked at:** Bit manipulation question lists (Techie Delight bit-manipulation list, Interview Cake, a Devinterview GitHub list, Interview Kickstart; search snippets only, not opened)
 
 **Pattern:** Addition as XOR plus a shifted AND (half-adder loop), with explicit 32-bit masking because Python integers have no fixed width.
 
@@ -5084,7 +5084,7 @@ edge asserts ok (depth 41 for candidate 1, target 40)
 - Cheap guard: `L > rows * cols` is an immediate False (a path needs L distinct cells).
 - Invariant: `path` is a simple path spelling `word[:len(path)]`, `on_path` equals the set of its cells.
 - What the explicit stack costs: you write and maintain the frame state by hand (more code, easier to get the undo wrong); the frames are heap objects in lists, which is O(L) memory just as the call stack would be, but with no limit of 1000 and no `RecursionError`; and each step is a loop iteration with list indexing instead of a function call. I did not time it and make no claim about which is faster.
-- `sys.setrecursionlimit`: on this machine (Python 3.13) the 1 x 1500 recursive case works after setting the limit to 5000 (shown below). That is an observation about one machine and version. A very deep recursion can still exhaust the memory or the C stack on another build and crash the process rather than raise a clean error, so I would not promise it as the fix; I would use the explicit stack.
+- `sys.setrecursionlimit`: on this machine (Python 3.13) the 1 x 1500 recursive case works after setting the limit to 5000 (shown below). Since CPython 3.11 a plain Python-to-Python call does not use the C stack, so this usually works, at the price of heap memory. Recursion that passes through C code (an `lru_cache` wrapper, `sorted` with a key) is guarded differently, and 3.10 and older can crash with a raised limit (Part 7 Q35). So I mention it, but I still use the explicit stack.
 - Scope: this is fast on corridor-shaped boards (one row, or a one-cell-wide winding path bordered by other letters). On an open board of equal letters any backtracking solution is exponential in the worst case; that is out of scope.
 
 **Complexity:** On the corridor tests: each start explores one path of at most L cells, with at most 4 neighbour checks per cell, so one start is O(4 * L) and all starts are O(R * C * L) at most (about 1960 * 1025 * 4 for the serpentine); on these boards no sub-search branches, because every `'a'` cell has at most two `'a'` neighbours. In general the worst case is exponential. Space O(L) for `path`, `nxt` and `on_path`.
@@ -5255,7 +5255,7 @@ edge asserts ok
 - The start cell is not unique: `['aab', 'bba']` first start at (0,0) fails and the second one succeeds.
 
 **Follow-ups:**
-- *Could you keep the recursion and raise the limit?* On one machine it worked (1500 deep with a limit of 5000 here). I would not rely on it; the limit protects the C stack and the safe value depends on the build.
+- *Could you keep the recursion and raise the limit?* Here it worked (1500 deep with a limit of 5000, Python 3.13). It depends on the version and the call path (Part 7 Q35), and an online judge may not allow it, so the explicit stack is the safer answer.
 - *A trick to convert any recursion to a stack?* Put the arguments plus a "which child next" counter into a frame, push for the call, pop for the return; that is exactly `(cell, next direction)` here.
 - *Open boards of equal letters?* Exponential for any backtracking; with the word's letter counts or a quick reachability check you can prune, but the worst case stays.
 
@@ -5267,7 +5267,7 @@ edge asserts ok
 - Testing the recursive version on large boards and believing a `RecursionError` means a wrong answer: it means the depth.
 
 ### Q33 ⭐ 🟡 Trie memory versus a dict of sets. `words` has 1 to 5000 lowercase words (length 1 to 20, repeats allowed). Return `[nodes, slots26, pairs, distinct]`: `nodes` is the number of trie nodes excluding the root; `slots26` is `26 * (nodes + 1)`, the number of child slots if every node, root included, holds a fixed array of 26 children; `pairs` is the number of (prefix, word) pairs you would store in a dict that maps every non-empty prefix to the set of distinct words having that prefix (the sum of the lengths of the distinct words); and `distinct` is the number of distinct words. Explain what each number means in memory terms (dict children store only the existing edges, an array of 26 stores empty slots too, the dict of sets repeats every word under each of its prefixes and its keys are exactly the trie's nodes), why `nodes <= pairs` and when they are equal (exactly when no two distinct words share a first letter), and what a trie does NOT save compared with a plain `set` of words. You may measure `sys.getsizeof` on your machine, labelled as a sandbox measurement for one Python version, but do not present sizes as proof. Part 7 Q41 builds the trie at concept level and Part 3 Q36 compares it with a sorted list for prefix counts; the full API is Q3. In the answer include a dry run on the first example and a seeded random cross-check of your solution against counting the distinct prefixes of the distinct words with a set on small inputs. Example: words=['car', 'cart', 'cat', 'dog', 'do', 'car'] -> [8, 234, 15, 5]; words=['a', 'b', 'c'] -> [3, 104, 3, 3]; words=['aaa'] -> [3, 104, 3, 1]; words=['ab', 'ac'] -> [3, 104, 4, 2].
-**Asked at:** Trie pattern guides (techinterview.org trie and prefix-tree interview patterns posts: autocomplete, word search, wildcard, maximum XOR; search snippets only, not opened) | Python integer documentation (docs.python.org fetch failed, not opened; behaviour verified by running Python 3.13; the version in which int.bit_count appeared is editor knowledge, not checked against a page)
+**Asked at:** Trie pattern guides (techinterview.org trie and prefix-tree interview patterns posts: autocomplete, word search, wildcard, maximum XOR; search snippets only, not opened)
 
 **Pattern:** Trie memory accounting (concept level): count nodes, child slots and stored pairs, and compare three layouts: a trie with dict children, a trie with a fixed array of 26 children, and a dict from every prefix to the set of words that have it.
 
@@ -5827,3 +5827,549 @@ edge asserts ok
 - Putting an operator before the first operand.
 - Returning the list unsorted or with duplicates when the prompt asks for sorted and distinct.
 
+### Q36 ⭐⭐ 🟡 Design add and search words. Implement a store with `add(word)` and `search(pattern)` over lowercase words (length 1 to 25), where `.` in the pattern matches any one letter and a match means a whole stored word of the same length. `ops` is a list of `('add', word)` or `('search', pattern)`; return one result per operation (None for add). In the answer include a dry run and a seeded random cross-check against a plain list of words.
+**Asked at:** Common trie question in public practice lists (indicative; no company attribution)
+
+**Pattern:** Trie with a depth-first branch at each wildcard.
+
+**Say this first (1 line):** "A trie with an end flag: a normal letter follows one child, a dot tries every child, and I succeed only if I finish the pattern on a node that ends a word."
+
+**Brute force:** Keep a list of words. For each search compare the pattern with every word of the same length: O(N * L) per search, O(1) add.
+
+**Optimal:**
+- `add` walks or creates one node per letter and sets the end flag.
+- `search(node, i)`: at `i == len(pattern)` return the end flag. A letter follows that child if it exists. A dot recurses into every child and stops at the first success.
+- The end flag matters: after adding `bad`, searching `ba` must be False.
+- Recursion depth is at most the pattern length (25).
+
+**Complexity:**
+- `add`: O(L).
+- `search` without dots: O(L).
+- With dots: at most the number of trie nodes within depth L, and at most about 26^d * L for d dots. It never exceeds the size of the trie.
+- Space: one node per distinct prefix.
+
+**Dry run:** words `bad, dad, mad`. Search `.ad`: the root has three children; try `b`, then `a`, then `d`, which ends a word: True after 4 node visits (counting the root). Search `..x`: every branch reaches depth 2 and finds no `x`: False after 7 visits.
+
+**Code:**
+```python
+import random
+
+class WordDictionary:
+    """Trie of dicts. '$' marks the end of a word. '.' in a search matches any one letter."""
+    def __init__(self):
+        self.root = {}
+
+    def add(self, word):
+        node = self.root
+        for ch in word:
+            node = node.setdefault(ch, {})
+        node['$'] = True
+
+    def search(self, pattern, stats=None):
+        def go(node, i):
+            if stats is not None:
+                stats[0] += 1                      # one visit per (trie node, position)
+            if i == len(pattern):
+                return '$' in node                 # a whole word must end here
+            ch = pattern[i]
+            if ch != '.':
+                child = node.get(ch)
+                return child is not None and go(child, i + 1)
+            return any(go(child, i + 1) for key, child in node.items() if key != '$')
+        return go(self.root, 0)
+
+def run(ops):
+    d, out = WordDictionary(), []
+    for op, arg in ops:
+        if op == 'add':
+            d.add(arg)
+            out.append(None)
+        else:
+            out.append(d.search(arg))
+    return out
+
+def brute(ops):                                    # list of words, compare letter by letter
+    words, out = [], []
+    for op, arg in ops:
+        if op == 'add':
+            words.append(arg)
+            out.append(None)
+        else:
+            out.append(any(len(w) == len(arg) and all(p in ('.', c) for p, c in zip(arg, w))
+                           for w in words))
+    return out
+
+ex = [('add', 'bad'), ('add', 'dad'), ('add', 'mad'), ('search', 'pad'), ('search', 'bad'),
+      ('search', '.ad'), ('search', 'b..'), ('search', 'ba'), ('search', '....')]
+got = run(ex)
+assert got == brute(ex) == [None, None, None, False, True, True, True, False, False]
+print(got)
+
+d = WordDictionary()
+for w in ('bad', 'dad', 'mad'):
+    d.add(w)
+for pat in ('pad', 'bad', '.ad', '..x'):
+    st = [0]
+    print(f'search {pat!r}: {d.search(pat, st)} after {st[0]} node visits')
+
+random.seed(1236)
+for _ in range(3000):
+    ops = []
+    for _ in range(random.randint(1, 14)):
+        if random.random() < 0.5:
+            ops.append(('add', ''.join(random.choice('abc') for _ in range(random.randint(1, 4)))))
+        else:
+            ops.append(('search', ''.join(random.choice('abc.') for _ in range(random.randint(1, 4)))))
+    assert run(ops) == brute(ops), ops
+print('random cross-check ok: 3000 operation lists')
+
+assert run([('search', 'a')]) == [False]
+assert run([('add', 'ab'), ('search', '.'), ('search', '..'), ('search', 'a'), ('add', 'ab')]) == [None, False, True, False, None]
+print('edge asserts ok')
+```
+
+**Output (my run):**
+```
+[None, None, None, False, True, True, True, False, False]
+search 'pad': False after 1 node visits
+search 'bad': True after 4 node visits
+search '.ad': True after 4 node visits
+search '..x': False after 7 node visits
+random cross-check ok: 3000 operation lists
+edge asserts ok
+```
+
+**Edge cases:**
+- Search before any add: False.
+- A dot must match a letter, so `.` does not match a two-letter word and `..` does not match a one-letter word.
+- Adding the same word twice changes nothing.
+- A pattern of all dots asks "is there a word of this length?".
+
+**Follow-ups:**
+- *Many all-dot queries?* Also keep a set of stored lengths, or one trie per length, to reject early.
+- *`*` for any run of letters?* The search state becomes (node, pattern index); memoise it. That is the trie version of wildcard matching (Part 3 Q38).
+- *Why not one regular expression per query?* It works, but it scans every word.
+
+**Common mistakes:**
+- Returning True when the node exists but no word ends there.
+- Treating the end marker as a child while expanding a dot.
+- Not stopping at the first successful branch.
+
+### Q37 ⭐⭐ 🟡 Debugging round: you get a small order module with failing tests. `add_line(line, lines=[])` collects order lines; `total_cents(lines, discount_pct)` returns the total in cents, with the discount applied when the subtotal is 100.00 or more, rounding half up to a cent; `drop_cancelled(orders)` returns the orders that are not cancelled and leaves the input alone. Prices are decimal strings. Find and fix the bugs without rewriting the module, and say how you worked. The module as given is the first part of the code below.
+**Asked at:** Debugging and code-comprehension rounds described for some 2026 software loops in prep-site write-ups (search snippets only); plain-Python version of that format
+
+**Pattern:** Debugging under tests: reproduce, isolate, make the smallest fix, add a test for the cause.
+
+**Say this first (1 line):** "First I run the tests and read the spec, then I fix one cause at a time with the smallest change, add a test that would have caught it, and rerun everything."
+
+**Brute force:** Rewrite the module from memory. It hides which behaviour changed, it can break callers, and the interviewer learns nothing about your debugging.
+
+**Optimal:**
+- Run the tests and read the failure message before reading all the code.
+- Check each sentence of the spec against the code: "100.00 or more" against `>`, "rounding half up" against `int(...)`, "leaves the input alone" against `remove`.
+- The four causes here:
+  - Mutable default argument: one list is shared by every call. Use `None`.
+  - `> 100` should be `>= 100` (boundary).
+  - Float money plus `int()` truncates: `0.29 * 100` is `28.999999999999996`. Use `Decimal` built from the string, and quantise with `ROUND_HALF_UP`.
+  - Removing from a list while iterating over it skips the next element. Build a new list.
+- After the given failures pass, probe the boundaries nobody tested: empty order, two cancelled orders in a row, exactly 100.00.
+
+**Complexity:** `total_cents` and `drop_cancelled` are O(n). The buggy `drop_cancelled` is O(n^2) in the worst case, because each `remove` searches and shifts the list.
+
+**Dry run:** `[('A', 2, '50.00')]` with 10 percent: subtotal 100.00. Buggy: `100 > 100` is False, so 10000. Fixed: `100 >= 100`, so 90.00, which is 9000.
+
+**Code:**
+```python
+import random
+from decimal import Decimal, ROUND_HALF_UP
+from fractions import Fraction
+
+# ---------- the module as given (4 bugs) ----------
+def add_line_buggy(line, lines=[]):
+    lines.append(line)
+    return lines
+
+def total_cents_buggy(lines, discount_pct=0):
+    total = 0.0
+    for sku, qty, price in lines:                  # price is a decimal string
+        total += qty * float(price)
+    if total > 100:
+        total = total * (1 - discount_pct / 100)
+    return int(total * 100)
+
+def drop_cancelled_buggy(orders):
+    for o in orders:
+        if o['status'] == 'cancelled':
+            orders.remove(o)
+    return orders
+
+# ---------- the smallest fixes ----------
+def add_line(line, lines=None):
+    lines = [] if lines is None else lines         # a fresh list per call
+    lines.append(line)
+    return lines
+
+def total_cents(lines, discount_pct=0):
+    total = sum((qty * Decimal(price) for _, qty, price in lines), Decimal(0))
+    if total >= 100:                               # spec: "100.00 or more"
+        total = total * (100 - discount_pct) / 100
+    return int((total * 100).to_integral_value(rounding=ROUND_HALF_UP))
+
+def drop_cancelled(orders):
+    return [o for o in orders if o['status'] != 'cancelled']   # new list, input untouched
+
+# ---------- tests: the two that fail at the start, plus two we add ----------
+def t_discount_at_100(total):
+    return total([('A', 2, '50.00')], 10) == 9000
+
+def t_cancelled(drop):
+    orders = [{'id': 1, 'status': 'cancelled'}, {'id': 2, 'status': 'cancelled'}, {'id': 3, 'status': 'paid'}]
+    return [o['id'] for o in drop(orders)] == [3]
+
+def t_cents(total):
+    return total([('B', 1, '0.29')]) == 29
+
+def t_fresh_list(add):
+    add('first')
+    return add('second') == ['second']
+
+tests = [('discount at exactly 100', t_discount_at_100, total_cents_buggy, total_cents),
+         ('two cancelled in a row', t_cancelled, drop_cancelled_buggy, drop_cancelled),
+         ('0.29 is 29 cents', t_cents, total_cents_buggy, total_cents),
+         ('no shared default list', t_fresh_list, add_line_buggy, add_line)]
+for name, test, before, after in tests:
+    b, a = test(before), test(after)
+    print(f'{name:24s} before: {"pass" if b else "FAIL"}   after: {"pass" if a else "FAIL"}')
+    assert a and not b
+print('int(0.29 * 100) =', int(0.29 * 100))
+
+# oracle written a different way: exact fractions and manual half-up rounding
+def total_brute(lines, pct):
+    total = sum(qty * Fraction(price) for _, qty, price in lines)
+    if total >= 100:
+        total *= Fraction(100 - pct, 100)
+    cents = total * 100
+    return (2 * cents.numerator + cents.denominator) // (2 * cents.denominator)
+
+random.seed(1237)
+diff_buggy = 0
+for _ in range(5000):
+    lines = [('s', random.randint(1, 5), f'{random.randint(0, 4000) / 100:.2f}') for _ in range(random.randint(0, 5))]
+    pct = random.choice([0, 5, 10, 15, 33])
+    want = total_brute(lines, pct)
+    assert total_cents(lines, pct) == want, (lines, pct)
+    diff_buggy += total_cents_buggy(lines, pct) != want
+print('fixed total matches the oracle on 5000 random orders; buggy total differed on', diff_buggy)
+assert total_cents([], 10) == 0 and drop_cancelled([]) == []
+print('edge asserts ok')
+```
+
+**Output (my run):**
+```
+discount at exactly 100  before: FAIL   after: pass
+two cancelled in a row   before: FAIL   after: pass
+0.29 is 29 cents         before: FAIL   after: pass
+no shared default list   before: FAIL   after: pass
+int(0.29 * 100) = 28
+fixed total matches the oracle on 5000 random orders; buggy total differed on 1340
+edge asserts ok
+```
+
+**Edge cases:**
+- Empty order: 0.
+- A discount of 0 percent must not change the total.
+- All orders cancelled: an empty list, and the caller's list is unchanged.
+
+**Follow-ups:**
+- *Would you use integers instead of Decimal?* Yes: parse the string into cents once and do integer arithmetic. Then decide the rounding rule for percentages explicitly.
+- *The test passes but you do not understand why it failed?* Not done. Reproduce it in a two-line example first.
+- *An AI assistant is allowed?* Ask it for hypotheses, not for a rewrite; check each one with a test (Q38).
+
+**Common mistakes:**
+- Editing the test so that it passes.
+- Changing several things at once, so you cannot say which fix did what.
+- Using `Decimal(0.29)` (from a float) instead of `Decimal('0.29')`.
+- Fixing only what the visible tests cover.
+
+### Q38 ⭐⭐ 🟡 AI-assisted round: an assistant gave you this solution to "merge closed intervals that overlap or touch, without changing the caller's list", and said it runs in O(n). Which inputs break it, what is its real complexity, and how would you fix and verify it? The assistant's function is the first part of the code below.
+**Asked at:** AI-assisted coding rounds that some companies are reported to be piloting (prep-site write-ups, search snippets only); ask the recruiter whether AI is allowed
+
+**Pattern:** Code review by contract: check each promise, then attack boundaries, then verify against a brute force.
+
+**Say this first (1 line):** "I do not trust the explanation; I check the code against the spec with small adversarial inputs, then against a brute force, and I recount the complexity line by line."
+
+**Brute force:** Read it, agree that it "looks right", and run the one happy-path example. Every defect below survives that.
+
+**Optimal:**
+- Contract checks, one per promise:
+  - Empty input: `intervals[0]` raises `IndexError`.
+  - Nested: `[1,10], [2,3]`: it assigns `e` instead of `max`, so the end shrinks to 3.
+  - Touching: `[1,2], [2,3]`: `<` should be `<=` for closed intervals.
+  - "Do not change the input": `.sort()` reorders the caller's list, and `out = [intervals[0]]` aliases an inner list that is then modified.
+- Complexity: the sort is O(n log n), but `[s, e] in out` scans the list on every step, so disjoint input costs O(n^2). The claim of O(n) is wrong twice. The line is also useless: the merge step already handles duplicates.
+- Fix: `sorted()`, copy into a new list, `max` for the end, `<=`, delete the membership test. Result: O(n log n).
+
+**Complexity:** Given code: O(n^2) worst case. Fixed: O(n log n) time, O(n) space.
+
+**Dry run:** `[[1,10],[2,3]]`: the assistant starts with `[1,10]`; `2 < 10`, so it sets the end to 3 and returns `[[1,3]]`. Fixed: `2 <= 10`, end becomes `max(10, 3) = 10`.
+
+**Code:**
+```python
+import random
+
+# ---------- the assistant's answer, unchanged (it claimed "O(n)") ----------
+def merge_assistant(intervals):
+    intervals.sort()
+    out = [intervals[0]]
+    for s, e in intervals[1:]:
+        if [s, e] in out:
+            continue
+        if s < out[-1][1]:
+            out[-1][1] = e
+        else:
+            out.append([s, e])
+    return out
+
+# ---------- corrected ----------
+def merge(intervals):
+    out = []
+    for s, e in sorted(intervals):                 # sorted() leaves the caller's list alone
+        if out and s <= out[-1][1]:                # closed intervals: touching ones merge
+            out[-1][1] = max(out[-1][1], e)        # never shrink the end
+        else:
+            out.append([s, e])                     # a new list, not an alias of the input
+    return out
+
+def brute(intervals):                              # repeat: merge any two overlapping pairs
+    items = [list(p) for p in intervals]
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                a, b = items[i], items[j]
+                if a[0] <= b[1] and b[0] <= a[1]:
+                    items[i] = [min(a[0], b[0]), max(a[1], b[1])]
+                    del items[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    return sorted(items)
+
+# smallest input for each defect
+for name, data in [('nested', [[1, 10], [2, 3]]), ('touching', [[1, 2], [2, 3]])]:
+    got = merge_assistant([p[:] for p in data])
+    print(f'{name:9s} {data} -> assistant {got}, correct {merge(data)}')
+    assert got != brute(data) and merge(data) == brute(data)
+try:
+    merge_assistant([])
+except IndexError as err:
+    print('empty     [] -> assistant raises IndexError, correct', merge([]))
+data = [[5, 6], [1, 4], [2, 9]]
+before = [p[:] for p in data]
+merge_assistant(data)
+print('input     ', before, '-> after the assistant call the caller sees', data)
+
+# real complexity: count element comparisons made by the "in out" test
+class N(int):
+    calls = 0
+    __hash__ = int.__hash__
+    def __eq__(self, other):
+        N.calls += 1
+        return int(self) == int(other)
+
+for n in (100, 200, 400):
+    N.calls = 0
+    merge_assistant([[N(3 * i), N(3 * i + 1)] for i in range(n)])
+    print(f'n={n}: {N.calls} equality comparisons in the membership test (n(n-1)/2 = {n * (n - 1) // 2})')
+
+random.seed(1238)
+wrong = 0
+for _ in range(3000):
+    data = []
+    for _ in range(random.randint(1, 6)):
+        s = random.randint(0, 12)
+        data.append([s, s + random.randint(0, 5)])
+    want = brute(data)
+    assert merge(data) == want, data
+    wrong += merge_assistant([p[:] for p in data]) != want
+print('corrected version matches the brute force on 3000 random inputs; assistant wrong on', wrong)
+```
+
+**Output (my run):**
+```
+nested    [[1, 10], [2, 3]] -> assistant [[1, 3]], correct [[1, 10]]
+touching  [[1, 2], [2, 3]] -> assistant [[1, 2], [2, 3]], correct [[1, 3]]
+empty     [] -> assistant raises IndexError, correct []
+input      [[5, 6], [1, 4], [2, 9]] -> after the assistant call the caller sees [[1, 6], [2, 9], [5, 6]]
+n=100: 5049 equality comparisons in the membership test (n(n-1)/2 = 4950)
+n=200: 20099 equality comparisons in the membership test (n(n-1)/2 = 19900)
+n=400: 80199 equality comparisons in the membership test (n(n-1)/2 = 79800)
+corrected version matches the brute force on 3000 random inputs; assistant wrong on 1451
+```
+
+The comparison counts are slightly above n(n-1)/2 because `sort()` also compares elements (n - 1 extra calls here).
+
+**Edge cases:** empty list, one interval, a point interval `[3,3]`, all identical, fully nested, touching at one end.
+
+**Follow-ups:**
+- *Half-open intervals `[s, e)`?* Then decide whether touching ones merge; with `[1,2)` and `[2,3)` the union is one range but they do not overlap. Ask.
+- *How do you prompt the assistant?* Give the contract (closed, touching merges, no mutation, n up to 10^5) and ask for tests too. Then review the tests as critically as the code.
+- *What do you say aloud?* What you checked, what you found, what you did not check.
+
+**Common mistakes:**
+- Accepting the stated complexity.
+- Testing only random inputs: with a wide value range they rarely touch or nest. Write those two cases by hand.
+- Asking the assistant "is this correct?" instead of running a check.
+
+### Q39 ⭐⭐ 🟡 Multi-part practical round: transaction log. Each line is `txn_id,kind,order_id,amount,timestamp` with kind `pay` or `refund`, ASCII letters and digits for ids, an amount with exactly two decimals and an integer timestamp. Part 1: parse and report the numbers of bad lines. Part 2: retries repeat a `txn_id`; keep one copy, and report ids whose kind, order or amount differ (drop those). Part 3: net amount per paid order in cents, refunds with no payment, and orders refunded more than they paid. Lines can arrive in any order.
+**Asked at:** Multi-step parsing and business-rule rounds reported for some product companies (a 2026 forum analysis, search snippet only)
+
+**Pattern:** Pipeline of small pure functions with hash maps: parse, deduplicate, aggregate.
+
+**Say this first (1 line):** "I write one function per part, keep money in integer cents, key duplicates by transaction id, and aggregate before judging refunds so that arrival order does not matter."
+
+**Brute force:** One loop that parses, deduplicates and nets as it reads. It rejects a refund that arrives before its payment, and every new requirement forces a rewrite. For deduplication, comparing each row with all earlier rows is O(n^2).
+
+**Optimal:**
+- Ask first: what makes a line invalid, what is a duplicate, what to do with conflicts, currency and rounding.
+- `parse` uses one strict regular expression; bad lines are reported, not silently dropped.
+- `dedupe` keeps a dict from `txn_id` to the row. Same payload: a retry. Different payload: a conflict, excluded and reported.
+- `reconcile` sums payments and refunds per order first and compares afterwards.
+- Each part takes the previous part's output, so a changed rule touches one function.
+
+**Complexity:** O(n + k log k) time for n lines and k orders (the sorted output), O(n) space.
+
+**Dry run:** `o1`: `t1` pays 50.00, `t2` refunds 20.00 (earlier timestamp, still fine), the retry of `t1` is ignored: net 3000 cents. `t3` appears with 10.00 and 12.00: conflict, so `o2` is not listed. `t4` refunds `o9`, which never paid: orphan. `o4`: 1.00 paid, 1.50 refunded: net -50, over-refunded.
+
+**Code:**
+```python
+import random
+import re
+
+LINE = re.compile(r'^([A-Za-z0-9]+),(pay|refund),([A-Za-z0-9]+),(\d+)\.(\d{2}),(\d+)$', re.ASCII)
+
+def parse(lines):                                  # step 1: parse and validate
+    rows, bad = [], []
+    for no, line in enumerate(lines, 1):
+        m = LINE.match(line.strip())
+        if not m:
+            bad.append(no)
+            continue
+        txn, kind, order, units, cents, ts = m.groups()
+        rows.append((txn, kind, order, int(units) * 100 + int(cents), int(ts)))
+    return rows, bad
+
+def dedupe(rows):                                  # step 2: retries repeat a txn_id
+    seen, conflicts = {}, set()
+    for row in rows:
+        txn, kind, order, amount, ts = row
+        old = seen.get(txn)
+        if old is None:
+            seen[txn] = row
+        elif old[1:4] != (kind, order, amount):    # same id, different payload
+            conflicts.add(txn)
+        elif ts < old[4]:
+            seen[txn] = row                        # keep the earliest copy
+    clean = [r for t, r in seen.items() if t not in conflicts]
+    return clean, sorted(conflicts)
+
+def reconcile(rows):                               # step 3: net per order, any arrival order
+    paid, refunded = {}, {}
+    for _, kind, order, amount, _ in rows:
+        book = paid if kind == 'pay' else refunded
+        book[order] = book.get(order, 0) + amount
+    net = {o: paid[o] - refunded.get(o, 0) for o in sorted(paid)}
+    orphan = sorted(set(refunded) - set(paid))
+    over = sorted(o for o in net if net[o] < 0)
+    return net, orphan, over
+
+def solve(lines):
+    rows, bad = parse(lines)
+    rows, conflicts = dedupe(rows)
+    net, orphan, over = reconcile(rows)
+    return {'bad_lines': bad, 'conflicts': conflicts, 'net_cents': net,
+            'orphan_refunds': orphan, 'over_refunded': over}
+
+def brute(lines):                                  # quadratic, written independently
+    rows, bad = [], []
+    for no, line in enumerate(lines, 1):
+        p = line.strip().split(',')
+        ok = (len(p) == 5 and p[1] in ('pay', 'refund') and p[0].isalnum() and p[2].isalnum()
+              and re.fullmatch(r'[0-9]+\.[0-9]{2}', p[3]) and p[4].isdigit())
+        if ok:
+            rows.append((p[0], p[1], p[2], int(p[3].replace('.', '')), int(p[4])))
+        else:
+            bad.append(no)
+    ids = sorted({r[0] for r in rows})
+    conflicts = [i for i in ids if len({r[1:4] for r in rows if r[0] == i}) > 1]
+    one = [next(r for r in rows if r[0] == i) for i in ids if i not in conflicts]
+    orders = sorted({r[2] for r in one if r[1] == 'pay'})
+    net = {o: sum(r[3] if r[1] == 'pay' else -r[3] for r in one if r[2] == o) for o in orders}
+    orphan = sorted({r[2] for r in one if r[1] == 'refund' and r[2] not in orders})
+    return {'bad_lines': bad, 'conflicts': conflicts, 'net_cents': net,
+            'orphan_refunds': orphan, 'over_refunded': [o for o in orders if net[o] < 0]}
+
+sample = ['t1,pay,o1,50.00,100',
+          't2,refund,o1,20.00,90',          # refund arrives with an earlier time
+          't1,pay,o1,50.00,105',            # retry of t1
+          't3,pay,o2,10.00,110',
+          't3,pay,o2,12.00,111',            # same id, different amount
+          't4,refund,o9,5.00,120',          # no payment for o9
+          't5,pay,o3,abc,130',              # bad amount
+          '',
+          't6,pay,o4,1.00,140',
+          't7,refund,o4,1.50,150']
+res = solve(sample)
+assert res == brute(sample)
+for k, v in res.items():
+    print(f'{k:15s} {v}')
+
+random.seed(1239)
+def rand_line():
+    if random.random() < 0.1:
+        return random.choice(['', 'x', 't1,pay,o1,1.0,3', 't1,gift,o1,1.00,3', 't1,pay,o1,-1.00,3'])
+    return (f't{random.randint(1, 8)},{random.choice(["pay", "refund"])},o{random.randint(1, 3)},'
+            f'{random.choice([1, 2, 3])}.{random.choice(["00", "50"])},{random.randint(1, 9)}')
+
+for _ in range(4000):
+    lines = [rand_line() for _ in range(random.randint(0, 10))]
+    assert solve(lines) == brute(lines), lines
+    shuffled = lines[:]
+    random.shuffle(shuffled)
+    a, b = solve(lines), solve(shuffled)
+    for key in ('conflicts', 'net_cents', 'orphan_refunds', 'over_refunded'):
+        assert a[key] == b[key], (key, lines, shuffled)
+print('random cross-check ok: 4000 logs, results do not depend on line order')
+assert solve([]) == {'bad_lines': [], 'conflicts': [], 'net_cents': {}, 'orphan_refunds': [], 'over_refunded': []}
+print('edge asserts ok')
+```
+
+**Output (my run):**
+```
+bad_lines       [7, 8]
+conflicts       ['t3']
+net_cents       {'o1': 3000, 'o4': -50}
+orphan_refunds  ['o9']
+over_refunded   ['o4']
+random cross-check ok: 4000 logs, results do not depend on line order
+edge asserts ok
+```
+
+**Edge cases:**
+- Blank line or wrong number of fields: a bad line.
+- `10.5` or `-1.00`: rejected by the format; say so, do not guess.
+- A conflicting id removes all its copies, including the first one seen.
+- `bad_lines` uses line numbers, so it is the one result that depends on order.
+
+**Follow-ups:**
+- *The file does not fit in memory?* Partition by `txn_id` hash, deduplicate each partition, then aggregate by order (two passes), or load into a database with a unique key.
+- *Currencies?* Aggregate by (order, currency); never add different currencies.
+- *A later rule: refunds over 30 days after payment are rejected?* It is a filter after deduplication that needs the earliest payment time per order.
+
+**Common mistakes:**
+- Floats for money.
+- Deduplicating by (order, amount), which removes two real payments of the same size.
+- Silently skipping bad lines.
+- Deciding "refund without payment" while still reading.

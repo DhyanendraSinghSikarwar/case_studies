@@ -1,11 +1,9 @@
-# Book 1 — Part 11: ML System Design (Question List)
+# Book 1 — Part 11: ML System Design
 
 **Topic:** ML system design (framework, fraud, feed, ETA, pricing, churn, recsys, search, CTR, credit, forecasting, notifications, trade-offs)
-**Target:** 40 questions  |  **Actual:** 52  |  **Date:** 2026-10-20
+**Target:** 40 questions  |  **Actual:** 54  |  **Date:** 2026-12-24
 
 _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2; recsys/ranking algorithms -> Part 7._
-
-> Dedupe pass: removed 1 cross-part duplicate(s); renumbered Q1–Q52.
 
 ---
 
@@ -23,11 +21,12 @@ _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2;
 7. **Monitoring:** data drift, prediction drift, delayed-label performance, retraining trigger.
 8. **Trade-offs:** accuracy vs latency vs cost vs explainability; say what I would build in v1 vs v2.
 
-**Example:** "Design fraud detection": goal is to cut fraud loss without blocking good users. Labels are chargebacks that arrive 30-60 days late. Features are velocity counts. Model is GBDT. Metric is recall at a fixed false-positive rate. Serving is under 100 ms. Monitor drift because fraudsters adapt.
+**Example:** "Design fraud detection": goal is to cut fraud loss without blocking good users. Labels are disputes and chargebacks that arrive weeks to months late. Features are velocity counts. Model is GBDT. Metric is recall at a fixed false-positive rate. Serving is under 100 ms. Monitor drift because fraudsters adapt.
 
 **Follow-ups:**
 - *What if you only have 5 minutes?* Requirements, metric, baseline, and one serving or monitoring risk.
 - *Where do most systems fail?* Labels and data, not the model.
+- *What if the prompt is an LLM product?* Same ladder, but "model" becomes buy, prompt, RAG or fine-tune, and evaluation needs a labelled test set, guardrails and cost per task (Q53).
 
 **Common mistakes:** jumping to "use a transformer", never asking about the metric, skipping label delay, forgetting monitoring, giving a monologue instead of checking in with the interviewer.
 
@@ -82,9 +81,9 @@ _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2;
 
 **Then explain (framework):**
 - **Requirements:** block fraud without declining good users; latency under 100 ms on the payment path; thousands of TPS at peak. A missed fraud costs the amount; a false decline costs revenue and trust.
-- **Data and labels:** transactions, device, IP, merchant, user history. Labels: chargebacks and customer complaints (30-60 days late) plus analyst decisions. Fraud is about 0.1% or less, so it is highly imbalanced.
+- **Data and labels:** transactions, device, IP, merchant, user history. Labels: chargebacks, disputes and customer complaints (weeks to months late) plus analyst decisions. Fraud is often around 0.1% or less, so it is highly imbalanced.
 - **Features:** velocity (count and amount per user, device, merchant over 1 min / 1 h / 24 h), new-device flag, geo distance and impossible travel, payee age, graph features (shared devices, mule accounts), deviation from the user's own baseline.
-- **Model:** hard rules for known patterns; GBDT (XGBoost/LightGBM) for the score; optional graph or sequence model for rings. Score maps to actions: allow, step-up auth (OTP), block, review.
+- **Model:** hard rules for known patterns; GBDT (XGBoost/LightGBM) for the score; optional graph or sequence model for rings. Score maps to actions: allow, step-up (for example OTP on cards, or an extra warning or confirmation on UPI), block, review.
 - **Evaluation:** time-based split, PR-AUC, recall at a fixed review rate, rupee-weighted loss, cost-based threshold. Not accuracy.
 - **Serving:** online feature store (Redis plus streaming aggregates), model service, rules fallback on timeout, log every decision with its features for replay.
 - **Monitoring:** drift, alert rate, approval rate, delayed-label recall, champion/challenger.
@@ -95,6 +94,7 @@ _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2;
 **Follow-ups:**
 - *Label delay?* Use fast proxies, train on matured cohorts, keep a labelled random holdout.
 - *Selection bias?* Blocked transactions never reveal their label; keep a small random-allow sample.
+- *What if the customer authorised the payment themselves (a scam)?* This is authorised push payment fraud: device and login signals look normal. Use payee-side signals (new payee, account age, sudden inflows from many strangers, mule-network links), show a specific warning and allow a short hold. RBI's April 2026 discussion paper on digital payment safeguards floats ideas such as delayed credit and extra checks; it is a proposal, so check what has been adopted.
 
 **Common mistakes:** accuracy as the metric, random split instead of time split, no latency budget, ignoring feedback bias and adversaries.
 
@@ -158,7 +158,7 @@ _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2;
 - **Monitoring:** error by city, prep-time drift, systematic bias.
 - **Trade-offs:** asymmetric cost, so under-promise slightly; too much padding hurts conversion.
 
-**Example:** Predicted P50 = 28 min and P90 = 38 min; show "30-40 min" so about 90% of orders arrive inside the window.
+**Example:** Predicted P50 = 28 min and P90 = 38 min; show "30-40 min". If the quantiles are calibrated, at least 90% of orders arrive by the upper end (some arrive before 30, which customers rarely mind).
 
 **Follow-ups:**
 - *Why not MAE only?* Late is worse than early; use quantile loss and on-time rate.
@@ -180,7 +180,7 @@ _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2;
 - **Monitoring:** score drift, label rate, campaign ROI, treated vs control retention.
 - **Trade-offs:** risk vs persuadability; discounts can train users to wait for coupons.
 
-**Example (illustrative numbers):** 1M users, 10% churn; the top decile churns at 35% (3.5x lift). A Rs 50 coupon to 100k users costs Rs 50 lakh. If it saves 5% of them at Rs 600 margin each, that is Rs 30 lakh, so blanket targeting loses money; uplift targeting of "persuadables" is needed.
+**Example (illustrative numbers):** 1M users, 10% churn; the top decile churns at 35% (3.5x lift). A Rs 50 coupon to 100k users costs Rs 50 lakh. If it saves 5% of them at Rs 600 margin each, that is Rs 30 lakh, so couponing the whole top decile loses money; uplift targeting of "persuadables" is needed.
 
 **Follow-ups:**
 - *Churn probability vs uplift?* Sure-things and lost-causes waste the coupon; uplift picks users the offer changes.
@@ -202,7 +202,7 @@ _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2;
 - **Monitoring:** bias by category, value added over baseline, stock-out rate.
 - **Trade-offs:** over-stock vs lost sales; perishables favour lower quantiles.
 
-**Example (illustrative numbers):** Milk at a dark store: P50 = 120 units, P90 = 150. With a short shelf life, order near P65; for non-perishables, order near P90.
+**Example (illustrative numbers):** A dark store has P50 = 120 units and P90 = 150 for one item. The quantile to order is cost of a lost sale / (cost of a lost sale + cost of a spare unit). If spare units are cheap to hold, that is near P90; if they spoil and get thrown away, it can fall to P50 or below (worked example in Q52).
 
 **Follow-ups:**
 - *New product?* Use similar products' attributes or launch-curve priors.
@@ -239,7 +239,7 @@ _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2;
 
 **Then explain (framework):**
 - **Requirements:** about 10-30 ms per request over hundreds of ads; billions of impressions; metrics: log-loss, calibration, revenue (eCPM), advertiser ROI.
-- **Data and labels:** impression logs with a click label (clicks are about 1-2%, so imbalanced); conversions arrive later (delayed feedback).
+- **Data and labels:** impression logs with a click label (click rates are usually low single digits or less, so imbalanced); conversions arrive later (delayed feedback).
 - **Features:** mostly sparse categoricals (user, ad, advertiser, placement, query/context) as embeddings or hashed features, crosses, smoothed historical CTR, position.
 - **Model:** logistic regression with hashed crosses as baseline; GBDT; deep models (Wide and Deep, DeepFM, DCN) for interactions.
 - **Evaluation:** offline AUC and log-loss, plus calibration (predicted vs actual CTR by bucket) since miscalibration mis-prices auctions; online A/B on revenue and guardrails.
@@ -247,11 +247,11 @@ _Cross-references: MLOps tooling depth -> Book 4; GenAI system design -> Book 2;
 - **Monitoring:** CTR drift by segment, calibration, budget pacing.
 - **Trade-offs:** model complexity vs latency; exploring new ads.
 
-**Example:** An ad with bid Rs 10 and P(click) 2% has eCPM = 1000 x 0.02 x 10 = Rs 200, beating a Rs 20 bid at 0.5% (eCPM Rs 100). If predictions are 2x too high, advertisers overpay.
+**Example:** An ad with bid Rs 10 and P(click) 2% has eCPM = 1000 x 0.02 x 10 = Rs 200, beating a Rs 20 bid at 0.5% (eCPM Rs 100). A miscalibrated model mis-orders the auction; with conversion-optimised (CPA) bidding, predicting 2x too high makes the system bid about twice too much, so the advertiser pays about double per conversion.
 
 **Follow-ups:**
 - *Position bias?* Include position as a training feature and fix it at serving, or use inverse propensity weights.
-- *Negative downsampling?* Re-calibrate afterwards: p = q / (q + (1 - q)/w), where w is the fraction of negatives kept.
+- *Negative downsampling?* Re-calibrate afterwards: p = q / (q + (1 - q)/w), where q is the model's probability on the down-sampled data and w is the fraction of negatives kept.
 
 **Common mistakes:** AUC only with no calibration check, leakage through future-aggregated CTR, ignoring delayed conversions.
 
@@ -437,12 +437,18 @@ n = 1000
 df = pd.DataFrame({"user": rng.integers(0, 50, n),
                    "ts": pd.Timestamp("2026-01-01") + pd.to_timedelta(np.sort(rng.integers(0, 90*24*3600, n)), unit="s"),
                    "y": rng.integers(0, 2, n)})
-df = df.sort_values("ts").reset_index(drop=True)
-df["past_pos"] = df.groupby("user")["y"].cumsum() - df["y"]   # strictly before this row
-cut = pd.Timestamp("2026-03-01"); gap = pd.Timedelta("7D")      # gap = label window
-train = df[df.ts < cut - gap]; test = df[df.ts >= cut]
-print(len(train), len(test), train.ts.max() < test.ts.min())    # 572 354 True
+gap = pd.Timedelta("7D")                                        # label window: y is known 7 days later
+lab = df.assign(known_at=df.ts + gap)
+lab["known_pos"] = lab.groupby("user")["y"].cumsum()            # positives, by the time each label matures
+df = pd.merge_asof(df, lab[["user", "known_at", "known_pos"]], left_on="ts", right_on="known_at", by="user")
+df["known_pos"] = df["known_pos"].fillna(0)                     # only labels matured before this row
+cut = pd.Timestamp("2026-03-01")
+train = df[df.ts < cut - gap]; test = df[df.ts >= cut]          # gap = label window
+print(len(train), len(test), train.ts.max() + gap <= test.ts.min())    # 572 354 True
+naive = df.groupby("user")["y"].cumsum() - df["y"]              # all earlier rows: labels not yet known
+print(int((naive > df["known_pos"]).sum()), "rows where the naive feature sees the future")   # 526
 ```
+A "count of past positives" that uses every earlier row still leaks, because the labels of recent rows were not known yet.
 
 **Follow-ups:**
 - *Detecting leakage?* A too-good metric, one dominant feature, or a collapse in production.
@@ -511,11 +517,12 @@ print("GB/day logs:", round(1e9 * 100 / 1e9), "TB/yr:", round(1e9 * 100 * 365 / 
 - **Monitoring:** extreme multipliers, fairness across areas, forecast bias.
 - **Trade-offs:** short-term revenue vs trust; price discrimination and legal risk.
 
-**Example (illustrative numbers):** Rain hits a zone: demand forecast 3x normal, supply 1.2x. Assume constant elasticity of -1.5, so demand scales as price^-1.5. Solve 3 x m^-1.5 = 1.2: m = 2.5^(2/3), about 1.84x. That is under the 2x cap, so the optimiser picks about 1.8x. The elasticity itself must come from price experiments.
+**Example (illustrative numbers):** Rain hits a zone: demand forecast 3x normal, supply 1.2x. Assume constant elasticity of -1.5, so demand scales as price^-1.5. Demand meets supply when 3 x m^-1.5 = 1.2, so m = 2.5^(2/3), about 1.84x. Below that, a higher price loses no trips (supply is the limit); above it, revenue m x demand falls because elasticity is beyond -1. So about 1.84x, under a 2x cap. The elasticity itself must come from price experiments, and extra supply drawn in by the surge would lower the price needed.
 
 **Follow-ups:**
 - *Why switchback experiments?* Randomising by zone-time blocks avoids users in the same market interfering with each other.
-- *Is per-user pricing OK?* Risky for fairness and regulation; prefer market-level pricing.
+- *Is per-user pricing OK?* Risky for fairness and regulation; prefer market-level pricing. Some places now require disclosure: New York's Algorithmic Pricing Disclosure Act (in effect since November 2025) covers prices set by an algorithm using personal data.
+- *What about caps in India?* The centre's 2025 Motor Vehicle Aggregator Guidelines allow cab surge up to 2x the base fare, but states adopt their own rules, so the cap is a per-state config value, not a constant.
 
 **Common mistakes:** estimating elasticity from observational data (price and demand rise together), user-level A/B with interference, no caps or smoothing.
 
@@ -546,7 +553,7 @@ print("GB/day logs:", round(1e9 * 100 / 1e9), "TB/yr:", round(1e9 * 100 * 365 / 
 **Say this first (1 line):** A layered pipeline: cheap rules and hash matching, then ML classifiers (text, image, behaviour), then human review for the uncertain middle, with appeals and a feedback loop.
 
 **Then explain (framework):**
-- **Requirements:** remove harmful content fast while limiting wrongful takedowns; categories (spam, hate, scams, nudity) have different costs; latency from real-time (pre-publish) to minutes.
+- **Requirements:** remove harmful content fast while limiting wrongful takedowns; categories (spam, hate, scams, nudity) have different costs; latency from real-time (pre-publish) to minutes. Legal clocks matter: India's 2026 amendment to the IT Rules (in force February 2026) cut key takedown windows to hours (3 hours for government or court directions, check the text for other cases) and requires labelling of synthetically generated content; the EU has its own duties under the Digital Services Act.
 - **Data and labels:** user reports, moderator decisions, appeals outcomes. Labels are noisy and policy-dependent, so write clear guidelines and measure inter-annotator agreement.
 - **Layers:** (1) blocklists, regex, hash matching of known bad media, rate limits; (2) classifiers: text (fine-tuned transformer), image/video models, plus behaviour signals (new account, burst posting, link patterns, network graph); (3) human review.
 - **Decisions:** high-confidence = auto-action; mid-confidence = review queue ordered by severity and reach; low = allow and sample.
@@ -577,7 +584,7 @@ print("GB/day logs:", round(1e9 * 100 / 1e9), "TB/yr:", round(1e9 * 100 * 365 / 
 - **Monitoring:** alert volume, ack rate, feedback labels "real/false" retrain thresholds.
 - **Trade-offs:** sensitivity vs noise.
 
-**Example:** UPI success rate is normally 97% at 2 pm with a small spread; today it is 91% for HDFC-issued transactions only. A global alert would miss it (overall 96%), but the dimensional drill-down catches it in 5 minutes.
+**Example:** UPI success rate is normally 97% at 2 pm with a small spread; today it is 91% for one large issuing bank only. A global alert might miss it (overall 96%), but the dimensional drill-down catches it in minutes.
 
 **Follow-ups:**
 - *Unlabelled data?* Use unsupervised methods and collect analyst feedback.
@@ -673,7 +680,7 @@ print("GB/day logs:", round(1e9 * 100 / 1e9), "TB/yr:", round(1e9 * 100 * 365 / 
 **Common mistakes:** leakage from sales-stage fields, ignoring capacity, no holdout, scoring that never changes agent behaviour.
 
 ### Q29 ⭐⭐ 🟡 Design a Spotify-style personalised playlist / 'because you watched' recommender.
-**Asked at:** Spotify, Netflix-type, Hotstar
+**Asked at:** Spotify, Netflix-type, JioHotstar
 **Say this first (1 line):** Build a two-stage recommender: generate a few hundred candidates per user with embeddings and collaborative signals, then rank them with a model that optimises long-term satisfaction, with a layer for diversity, freshness and business rules.
 
 **Then explain (framework):**
@@ -745,7 +752,7 @@ print("GB/day logs:", round(1e9 * 100 / 1e9), "TB/yr:", round(1e9 * 100 * 365 / 
 **Then explain (framework):**
 - **What features:** velocity (count, amount sum, distinct merchants/devices/IPs per card or user in 1 min, 1 hr, 24 hr), ratios versus the user's own history, time since last transaction.
 - **Online path:** event stream (Kafka) -> stream processor (Flink or Spark Structured Streaming) -> online store (Redis or similar) keyed by entity. At scoring time the model service does a key lookup, adding a few milliseconds.
-- **Offline path:** the same feature definitions, computed point-in-time correct from event logs for training; a feature store (Feast, Tecton, or in-house) enforces one definition for both.
+- **Offline path:** the same feature definitions, computed point-in-time correct from event logs for training; a feature store (Feast, a platform store such as Databricks, which took on Tecton in 2025, or in-house) enforces one definition for both.
 - **Trick for freshness:** the transaction being scored is not yet in the stream aggregate, so combine stored aggregate with the current event in the scoring code.
 - **Skew risks:** processing-time vs event-time, late events, different window boundaries, timezone bugs. Log the exact feature values served and train on the logged values when possible.
 - **Cost trade-off:** many windows x many entities = a lot of state; use approximate sketches (HyperLogLog for distinct counts) and TTLs.
@@ -757,7 +764,7 @@ print("GB/day logs:", round(1e9 * 100 / 1e9), "TB/yr:", round(1e9 * 100 * 365 / 
 - *Why not compute from the database at request time?* Too slow and loads the transactional DB.
 - *How do you avoid leakage offline?* Point-in-time joins using event time, only data before the transaction.
 
-**Common mistakes:** different window logic offline vs online, including the current transaction in training aggregates, ignoring late events, no freshness monitoring.
+**Common mistakes:** different window logic offline vs online, counting the current transaction in one path but not the other, ignoring late events, no freshness monitoring.
 
 ### Q33 ⭐⭐ 🟡 How do you handle concept drift and adversaries adapting in a fraud system?
 **Asked at:** Fintech, Klarna, PhonePe, GCCs
@@ -766,7 +773,7 @@ print("GB/day logs:", round(1e9 * 100 / 1e9), "TB/yr:", round(1e9 * 100 * 365 / 
 **Then explain (framework):**
 - **Concept drift vs adversarial drift:** normal drift (seasonality, new merchants) is gradual; adversarial drift is targeted, abrupt, and reacts to your decisions.
 - **Detect it:** monitor fraud rate, score distribution, alert rate, feature PSI, and performance on matured labels by segment; investigate sudden changes in the approval rate of one merchant or BIN.
-- **Label delay:** chargebacks arrive 30-90 days late, so use fast proxies (analyst decisions, customer disputes) and delay-aware training (Q48).
+- **Label delay:** chargebacks can arrive weeks to months late, so use fast proxies (analyst decisions, customer disputes) and delay-aware training (Q48).
 - **Respond:** frequent retraining with recent data weighted more, champion-challenger, and a rule layer that can be changed in hours for emerging attacks.
 - **Make evasion costly:** use features that are costly to fake (device and network graph links, behavioural biometrics), avoid exposing decision reasons to attackers, and rate-limit probing.
 - **Complement supervised models:** unsupervised anomaly detection, graph features (shared devices, accounts), and human review for novel patterns.
@@ -818,7 +825,7 @@ print("GB/day logs:", round(1e9 * 100 / 1e9), "TB/yr:", round(1e9 * 100 * 365 / 
 - **Evaluate:** compare against the full model on the same data, check slices and tail, and A/B for real impact.
 - **For LLM-based components:** shorter prompts, smaller model for easy cases, response caching, batching.
 
-**Example (illustrative):** A fraud model costs 40 ms. A small GBDT scores everything in 3 ms; only the 15% of transactions in the uncertain band go to the heavy graph model. Average latency drops to about 8 ms and the heavy model's compute cost falls by 85%, with recall unchanged on the validation set.
+**Example (illustrative):** A fraud model costs 40 ms. A small GBDT scores everything in 3 ms; only the 15% of transactions in the uncertain band go to the 40 ms model. Average latency drops to 3 + 0.15 x 40 = 9 ms and the heavy model's compute falls by 85%, with recall unchanged on the validation set. p99 does not improve, because the slow path still takes 43 ms.
 
 **Follow-ups:**
 - *Distillation vs quantisation?* Distillation changes the model (needs training); quantisation changes number precision (usually post-training).
@@ -874,7 +881,7 @@ print("pulls per arm:", (a + b - 2).astype(int), "total CTR:", round(clicks / 50
 - **Tooling:** show explanations (top features), related entities and history so analysts decide faster.
 - **Metrics:** precision of the review queue, analyst throughput, time to decision, false positive rate on good users, label agreement.
 
-**Example (illustrative):** 100,000 transactions a day, 300 reviewed at capacity. The model sends scores 0.6-0.9 for review and 20 random low-score cases for audit; the audit shows 0.5% fraud in the "safe" group, a gap the model would never have found otherwise.
+**Example (illustrative):** 100,000 transactions a day, 300 reviewed at capacity. The model sends scores 0.6-0.9 for review plus 20 random low-score cases a day for audit. After three months (about 1,800 audited cases) the audit shows roughly 0.5% fraud in the "safe" group, a gap the model would never have found otherwise.
 
 **Follow-ups:**
 - *Analysts disagree?* Use consensus or adjudication, and model label noise (soft labels).
@@ -889,9 +896,9 @@ print("pulls per arm:", (a + b - 2).astype(int), "total CTR:", round(clicks / 50
 **Then explain:**
 - **Explainability:** a scorecard-style logistic regression or a GBDT with monotonic constraints plus SHAP for per-decision reason codes; global explanations for model governance.
 - **Regulations (summary, check current text):**
-  - *India (RBI):* expects model risk management, board-approved policies, and fair-practice and transparency in digital lending (RBI digital-lending directions cover disclosures, consent and data handling); the DPDP Act adds consent and purpose rules for personal data.
-  - *GDPR (Europe):* rules on automated decisions, with the right to meaningful information about the logic and to human review of solely automated decisions.
-  - *EU AI Act:* creditworthiness scoring of individuals is listed as a high-risk use case; high-risk systems need risk management, data governance, documentation, logging, human oversight, accuracy and robustness. Application dates are phased and have been under revision, so check current timelines.
+  - *India (RBI):* RBI issued final Guidance on Regulatory Principles for Model Risk Management on 3 December 2026 (it followed a June 2026 draft). It covers third-party and AI models: model inventory, risk tiering, independent validation, board-approved policy and human oversight. The RBI (Digital Lending) Directions, 2025 cover disclosures (Key Fact Statement), consent and data handling. The DPDP Act and Rules add consent and purpose rules, with core duties due by May 2027.
+  - *GDPR (Europe):* Article 22 rules on solely automated decisions: meaningful information about the logic and a right to human intervention. In the SCHUFA ruling (December 2023) the EU Court of Justice held that a credit score a lender relies on heavily can itself count as such a decision.
+  - *EU AI Act:* creditworthiness scoring of individuals is listed as a high-risk use case; high-risk systems need risk management, data governance, documentation, logging, human oversight, accuracy and robustness. The 2026 Digital Omnibus moved the date for these Annex III obligations from 2 August 2026 to 2 December 2027. Fraud detection is carved out of the Annex III credit-scoring entry, but GDPR still applies.
 - **Controls:** model cards and documentation, independent validation, reason codes for adverse decisions, audit logs of inputs and versions, human override, periodic fairness and performance review, and a change-management process.
 - **Data controls:** purpose limitation, data minimisation, no prohibited attributes, and a check for proxies.
 - **Trade-offs:** an interpretable model may lose a little accuracy; a complex model needs more governance. In regulated credit, a simpler model that you can defend often wins.
@@ -904,7 +911,7 @@ print("pulls per arm:", (a + b - 2).astype(int), "total CTR:", round(clicks / 50
 
 **Common mistakes:** claiming SHAP equals causal explanation, using proxy features for protected attributes, no audit trail, treating compliance as a final-stage task.
 
-### Q39 ⭐⭐ 🟡 AI-era: when would you use an LLM inside a classic ML system (classification, feature extraction, explanations) versus a trained classifier or embedding model?
+### Q39 ⭐⭐⭐ 🟡 AI-era: when would you use an LLM inside a classic ML system (classification, feature extraction, explanations) versus a trained classifier or embedding model?
 **Asked at:** Product cos 2025-26, Amazon, Microsoft; GenAI depth in Book 2
 **Say this first (1 line):** Use a trained classifier or embedding model when you have labels, high volume and tight latency or cost limits; use an LLM when the task needs language understanding with little labelled data, flexible output, or generated text, and often use the LLM to bootstrap the cheaper model.
 
@@ -931,7 +938,7 @@ print("pulls per arm:", (a + b - 2).astype(int), "total CTR:", round(clicks / 50
 
 **Common mistakes:** using an LLM for everything, skipping a human-labelled test set, ignoring latency and cost at scale, trusting LLM labels without validation.
 
-### Q40 ⭐⭐ 🟡 AI-era: how do embeddings, two-tower models and vector search change retrieval in search and recommendation systems?
+### Q40 ⭐⭐⭐ 🟡 AI-era: how do embeddings, two-tower models and vector search change retrieval in search and recommendation systems?
 **Asked at:** Flipkart, Amazon, Spotify, Booking; algorithm depth in Part 7
 **Say this first (1 line):** Embeddings turn users and items into vectors so retrieval becomes nearest-neighbour search: a two-tower model learns the vectors, an ANN index finds candidates in milliseconds, and a heavier ranker refines the shortlist.
 
@@ -996,7 +1003,7 @@ print("optimal total km:", round(cost[r, c].sum(), 2), "| greedy total km:", rou
 - **Requirements:** decisions are replenishment and allocation; horizon matters (daily for fresh, weekly for ambient); need quantiles (not only a mean) for safety stock.
 - **Data issues:** stock-outs make sales understate demand ("censored demand"), so mark those days, impute demand or exclude them; promotions and price are known future features; many SKUs are intermittent (many zero days).
 - **Model:** one global GBDT or neural model across all 100k+ series with features: lags, rolling means, calendar and festival flags, price, promo type, store attributes, category embeddings, plus hierarchy IDs. Predict quantiles (quantile loss) or use a distribution for intermittent items (Poisson / negative binomial or Croston-style baselines).
-- **Hierarchy and reconciliation:** forecasts at SKU-store, store, region should add up; use bottom-up, top-down or MinT reconciliation. Sparse SKU-store series borrow strength from category and store-level patterns.
+- **Hierarchy and reconciliation:** forecasts at SKU-store, store, region should add up; use bottom-up, top-down or MinT reconciliation. Sparse SKU-store series borrow strength from category and store-level patterns. A time-series foundation model is worth a backtest as a challenger, especially for new or short series (Part 6 Q49).
 - **Evaluation:** rolling-origin backtest; WAPE or MASE, pinball loss for quantiles, bias, and service-level and waste metrics; baseline against seasonal naive.
 - **Serving and monitoring:** daily batch; monitor bias by category, promo-lift error, new-SKU cold start.
 - **Trade-offs:** one global model scales but may miss local quirks; fine-tune or add store-level features for big stores.
@@ -1054,7 +1061,7 @@ print(recon.round(2), recon.sum(1))                   # sums now equal top_store
 - **Serving:** cache hot prefixes at the edge; update index daily and refresh trending terms hourly.
 - **Trade-offs:** personalisation versus cache hit rate; popularity bias drowns new products.
 
-**Example (illustrative):** For prefix "iph", suggestions are "iphone 15", "iphone 15 case", "iphone charger", ranked by recent popularity and purchase rate; user history for Apple items moves "iphone 15 case" up.
+**Example (illustrative):** For prefix "iph", suggestions are "iphone", "iphone case", "iphone charger", ranked by recent popularity and purchase rate; a user who just bought an iPhone sees "iphone case" moved up.
 
 **Follow-ups:**
 - *Why not a generative model?* Possible, but latency, safety and cost are harder; most systems use retrieval and ranking, sometimes with a learned query model.
@@ -1088,13 +1095,14 @@ print(recon.round(2), recon.sum(1))                   # sums now equal top_store
 **Say this first (1 line):** Collect only what you need, get clear consent, minimise and anonymise or pseudonymise data, limit retention, give users control, and design the system so personalisation still works with less data.
 
 **Then explain:**
-- **Principles:** purpose limitation (use data only for the stated purpose), data minimisation, storage limitation, consent and withdrawal, security, accountability (GDPR Art. 5; DPDP Act has similar notions of consent, purpose and erasure).
+- **Principles:** purpose limitation (use data only for the stated purpose), data minimisation, storage limitation, consent and withdrawal, security, accountability (GDPR Art. 5; India's DPDP Act has similar notions of consent, purpose and erasure; the DPDP Rules were notified in November 2025 and most duties apply from May 2027).
 - **Design choices:** use coarse features (age band, city) over raw identifiers; pseudonymous IDs; separate PII from behavioural data with access control; retention windows and TTLs on logs and features.
 - **Rights:** access, deletion and opt-out must be supported: a "forget this user" pipeline that deletes from raw data, feature stores and training sets (and a plan for retraining if their data affected the model).
 - **Privacy-preserving ML:** on-device models, federated learning, differential privacy (noise in training or aggregates), aggregated or cohort-level signals, and contextual (non-personal) recommendations as a fallback.
 - **Governance:** DPIA (data protection impact assessment) for high-risk processing, audit logs, vendor controls, and cross-border transfer rules.
 - **Trade-offs:** less data may reduce accuracy; measure the personalisation lift against what each feature costs in privacy risk and drop features with low value.
 - **Sensitive data:** do not infer sensitive attributes (health, religion) from behaviour.
+- **Children:** under the DPDP Act anyone under 18 is a child: verifiable parental consent, and no tracking, behavioural monitoring or targeted advertising (limited exemptions). Build an age-aware, non-personalised path.
 
 **Example (illustrative):** A recommender uses 40 features. An ablation shows 12 raw-location and contact-derived features add under 0.3% lift; drop them and use city-level location, cutting risk at little cost.
 
@@ -1177,7 +1185,7 @@ print("delay-corrected:", round((seen / np.clip(F, 0.05, 1)).mean(), 4))
 - **Requirements and limits:** needs logged propensities and overlap (the new policy only takes actions the log could have taken); variance explodes with small propensities, so clip weights.
 - **Alternatives:** interleaving for fast online comparison; A/B tests remain the final authority.
 
-**Example (illustrative):** Simulated logs where the logging policy shows action 2 with probability 0.6. The true value of the new policy is 0.0312; IPS estimates 0.0306 and SNIPS 0.0306, while the logged-policy click rate (0.0363) would wrongly make the new policy look worse.
+**Example (illustrative):** Simulated logs where the logging policy shows action 2 with probability 0.6. The new policy picks action 0 or action 2 depending on the user. Its true value is 0.0488. IPS estimates 0.0495 and SNIPS 0.0498. The shortcut "average clicks on rows where the log happened to match" gives 0.0416, because it over-counts the frequently logged action.
 
 **Code:**
 ```python
@@ -1190,13 +1198,16 @@ true_p = np.stack([0.02 + 0.05 * x, 0.06 - 0.04 * x, np.full(n, 0.04),
 log_prob = np.array([0.1, 0.1, 0.6, 0.1, 0.1])         # logging policy favours action 2
 a_log = rng.choice(K, size=n, p=log_prob)
 click = rng.random(n) < true_p[np.arange(n), a_log]
-a_new = np.where(x > 0.5, 1, 0)                         # candidate policy
-w = (a_new == a_log) / log_prob[a_log]                  # importance weights
+a_new = np.where(x > 0.5, 0, 2)                         # candidate policy
+match = a_new == a_log
+w = match / log_prob[a_log]                             # importance weights
 print("true", round(true_p[np.arange(n), a_new].mean(), 4),
       "| IPS", round((w * click).mean(), 4),
-      "| SNIPS", round((w * click).sum() / w.sum(), 4),
+      "| SNIPS", round((w * click).sum() / w.sum(), 4))
+print("matched rows, unweighted", round(click[match].mean(), 4),
       "| logged CTR", round(click.mean(), 4))
-# true 0.0312 | IPS 0.0306 | SNIPS 0.0306 | logged CTR 0.0363
+# true 0.0488 | IPS 0.0495 | SNIPS 0.0498
+# matched rows, unweighted 0.0416 | logged CTR 0.0363
 ```
 
 **Follow-ups:**
@@ -1277,3 +1288,101 @@ print(round(crit, 3), round(norm.ppf(crit, mu, sigma), 1))   # 0.3 33.7
 - *Multiple items sharing space?* Allocate by marginal profit per unit of space until capacity is used (or solve an LP).
 
 **Common mistakes:** point forecasts only, ignoring stock-out censoring, symmetric cost assumption, no capacity constraints, no simulation before rollout.
+
+### Q53 ⭐⭐⭐ 🟡 AI-era: design an LLM support assistant over a company knowledge base as an ML system design (retrieval, evaluation, cost and fallback).
+**Asked at:** Product cos, e-commerce, fintech, SaaS, GCCs; ML design rounds 2025-26
+**Say this first (1 line):** It is still an ML system: define which tickets it should resolve, retrieve approved content, generate a grounded answer, hand off when unsure, and judge it on correct resolutions per rupee, not on how many tickets it answers.
+
+**Then explain:**
+1. **Requirements:** which intents are in scope, what is information only and what changes an account, latency (first token in a second or two), languages, the cost of a wrong answer, and a path to a human.
+2. **Data:** help articles and policies (owners, versions, effective dates), past tickets with their real resolution, and permissions. Stale or conflicting documents are the usual failure.
+3. **Pipeline:** intent and risk classifier, then retrieval (BM25 plus embeddings, then a re-ranker), then an LLM answer that cites the passages, then checks (grounding, policy, personal data), then answer or hand off.
+4. **Evaluation in layers:** retrieval (recall@k on labelled questions); answer (correct, grounded, right refusal) on a human-labelled set, with an LLM judge only after checking it against humans; online (resolution without a repeat contact, escalation, complaints, CSAT) in an A/B test.
+5. **Cost and latency:** tokens per ticket, caching, a small model for easy intents and a larger one for hard ones.
+6. **Fallback:** no good passage or a risky intent means hand off with a summary; model or search outage means search results or the normal queue.
+7. **Monitoring:** unanswered questions, hand-off rate, document freshness, judge scores by intent and language, injection attempts. Re-run the test set on every prompt, model or index change.
+
+**Example (illustrative numbers):** Answering every ticket gives the highest resolution rate and the highest bill, because wrong answers come back.
+
+**Code:**
+```python
+# illustrative numbers, not vendor prices
+tickets, human, bot, wrong = 100_000, 60.0, 4.0, 250.0   # per month; Rs per human ticket, bot attempt, wrong answer
+
+def month(attempt, p_solve, p_wrong):
+    n = tickets * attempt                          # tickets the bot answers instead of handing off
+    solved, bad = n * p_solve, n * p_wrong
+    to_human = tickets - solved                    # hand-offs, give-ups and wrong answers all reach a person
+    cost = n * bot + to_human * human + bad * wrong
+    return solved / tickets, cost / 1e5            # resolution rate, cost in Rs lakh
+
+print("all human: 0% resolved by bot, Rs", tickets * human / 1e5, "lakh")
+for name, args in {"cautious": (0.35, 0.80, 0.02), "balanced": (0.60, 0.72, 0.05),
+                   "answer everything": (1.00, 0.55, 0.18)}.items():
+    res, cost = month(*args)
+    print(f"{name:18s} resolved {res:.0%}  cost Rs {cost:.1f} lakh")
+# all human: 0% resolved by bot, Rs 60.0 lakh
+# cautious           resolved 28%  cost Rs 46.4 lakh
+# balanced           resolved 43%  cost Rs 44.0 lakh
+# answer everything  resolved 55%  cost Rs 76.0 lakh
+```
+Depth on access control, regulated bots and agent-assist: Book 2 Part 12 Q5, Book 2 Part 12 Q10 and Book 2 Part 12 Q28.
+
+**Follow-ups:**
+- *Why not fine-tune on past tickets?* Facts change and past replies can be wrong. Use retrieval for facts; fine-tune later for tone or format if tests show a gap.
+- *Where is the training data for the classifiers?* Historical tickets labelled by the final resolution, plus a reviewed sample of bot conversations.
+- *Any legal point?* In the EU, users must be told they are dealing with an AI system (AI Act Article 50, from August 2026). Privacy rules apply to logs.
+
+**Common mistakes:** starting from the model name, no hand-off path, measuring deflection (tickets not reaching a person) as if it were resolution, no test set before launch, indexing documents the user is not allowed to see.
+
+### Q54 ⭐⭐ 🟡 AI-era: a GBM scores fraud and an LLM agent gathers evidence for the case. How do you design it, and where must the LLM not decide?
+**Asked at:** Fintech, banks and their GCCs, payments, marketplaces
+**Say this first (1 line):** The GBM and rules make the real-time decision; the LLM works afterwards on the review queue, collecting and summarising evidence with read-only access, and a person owns every adverse or irreversible action.
+
+**Then explain:**
+
+| Step | Who does it | Why |
+|---|---|---|
+| Score and allow/step-up/block in milliseconds | Model plus rules | Fast, testable, calibrated |
+| Pull history, linked accounts, device and payee data | Agent with read-only tools | Saves analyst time |
+| Write the case summary with a record ID on every claim | LLM | Easy to check |
+| Verify claims against records | Code | The model cannot vouch for itself |
+| Close, freeze, report to authorities, contact the customer | Analyst (or a fixed, approved rule) | Accountability and appeal |
+
+- **The LLM must not:** change the score or thresholds, take money or account actions, file a suspicious-transaction report, or give the only reason shown to the customer.
+- **Security:** payment remarks, merchant names and chat text are attacker-controlled. Treat them as data, never as instructions; least-privilege tools; full audit log.
+- **Evaluation:** missed-evidence rate, claim accuracy, agreement with senior analysts, time per case. Seed some wrong summaries to see whether analysts rubber-stamp them.
+- **Labels:** do not train the GBM on the LLM's opinion. Use confirmed outcomes and independent analyst decisions, and remember that a summary can sway the analyst.
+
+**Example (illustrative):** A Rs 48,000 payment to a two-day-old payee is held. The agent's summary also says "3 complaints against this payee", but the record shows 0, so the check flags it before the analyst reads it.
+
+**Code:**
+```python
+# the agent returns claims; code (not the model) checks each one against the records it was given
+evidence = {"TXN-1": {"amount": 48000, "new_device": True},
+            "PAYEE-7": {"account_age_days": 2, "complaints": 0}}
+claims = [("TXN-1", "amount", 48000), ("PAYEE-7", "account_age_days", 2),
+          ("PAYEE-7", "complaints", 3), ("CASE-9", "prior_fraud", True)]
+
+def check(claim):
+    rec, field, value = claim
+    if rec not in evidence:
+        return "unknown record"
+    return "ok" if evidence[rec].get(field) == value else "does not match record"
+
+for c in claims:
+    print(c, "->", check(c))
+print("summary shown to analyst as verified:", all(check(c) == "ok" for c in claims))
+# ('TXN-1', 'amount', 48000) -> ok
+# ('PAYEE-7', 'account_age_days', 2) -> ok
+# ('PAYEE-7', 'complaints', 3) -> does not match record
+# ('CASE-9', 'prior_fraud', True) -> unknown record
+# summary shown to analyst as verified: False
+```
+
+**Follow-ups:**
+- *Can the LLM auto-close obvious false positives?* Only with a narrow, tested policy, sampled audits and a way to reverse; start with suggestions.
+- *What if the LLM is down?* Analysts work the queue from the normal screens; scoring is unaffected.
+- *Regulator angle in India?* RBI's model risk guidance (December 2026) expects AI models to sit in the model inventory with validation and human oversight.
+
+**Common mistakes:** putting the LLM in the payment path, giving it write access, trusting free-text fields, no check on its claims, feeding its verdicts back as labels.

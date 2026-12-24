@@ -2,9 +2,9 @@
 
 **Topic:** Scenario-based "what do you do when..." questions for Data Scientist and ML Engineer loops on a model that gets worse after launch: accuracy, precision, recall or AUC falling, silent data, concept, label and prior drift, label delay and monitoring without labels, training-serving skew, feature-pipeline bugs and null or unit changes, upstream schema changes, feedback loops, seasonality, a model good offline but bad online, threshold and calibration decay, segment-level degradation, retrain versus rollback versus patch, shadow, canary and A/B validation of a fix, adversarial and fraud adaptation, recommender and ranking degradation, forecasting drift, and AI-era twists (LLM and RAG quality degradation, LLM-as-judge drift, agent tool changes).
 
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 16, ⭐⭐ 23, ⭐ 11)  |  **Date:** 2026-10-30  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 50  |  **Actual:** 51 (⭐⭐⭐ 16, ⭐⭐ 27, ⭐ 8)  |  **Date:** 2026-10-30  |  **Status:** Complete (answers merged, checked, reviewed)
 
-**Scope note:** this part owns the judgement angle (what do you do, in what order, with what evidence). It does not repeat the concept coverage in Book 1 (for example Part 1 on a model good offline but poor in production, Part 11 on training-serving skew, monitoring and retraining, Part 5 on drift and feedback loops in fraud, Part 6 on forecast monitoring) or the tooling in Book 4 Part 8 (drift tests, monitoring layers, late labels); Wave B answers should cross-reference those only by checked headings. Book 6 Part 1 owns product-metric drops (a business dashboard number fell); here the object is the model. Book 2 owns LLM internals, and here only the production-quality angle appears. All numbers in the prompts are invented illustrative numbers, not data from any company. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part owns the judgement angle (what do you do, in what order, with what evidence). It does not repeat the concept coverage in Book 1 (for example Part 1 on a model good offline but poor in production, Part 11 on training-serving skew, monitoring and retraining, Part 5 on drift and feedback loops in fraud, Part 6 on forecast monitoring) or the tooling in Book 4 Part 8 (drift tests, monitoring layers, late labels). Book 6 Part 1 owns product-metric drops (a business dashboard number fell); here the object is the model. Book 2 owns LLM internals, and here only the production-quality angle appears. All numbers in the prompts are invented illustrative numbers, not data from any company. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch snippet or result summary only (see research_notes/Book6_Part02_sources.md). Searches returned production-degradation question banks (Dataford, Prepfully, TryExponent), MLOps and system-design guides on drift, skew and monitoring without labels, practitioner posts on fraud, calibration, schema changes, RAG degradation and shadow or canary rollout, and recommender feedback-loop papers. Forecasting-drift and adversarial-fraud searches found practitioner pages, not interview pages. No result tied a scenario to a named employer, so 'Asked at' lines name guide families only ('commonly reported in public guides'); scenarios marked editor-designed have no located public page. Star counts and difficulty tags are editorial. No salary figures appear anywhere in this part.
 
@@ -126,7 +126,7 @@ pooled AUC drop from mix alone: 0.077
 **Approach:**
 1. Compute the base churn rate now versus launch. Precision at top-k is lift times base rate, so report both.
 2. Compute lift (precision at top 5% divided by base rate). If lift is stable, the ranking is not worse; the base rate moved.
-3. Check treatment. Split flagged customers into contacted and not contacted (or use a held-out group). If untreated flagged customers still have about 40% precision, the model ranks fine and the campaign changed outcomes.
+3. Check treatment. Split flagged customers into contacted and not contacted. This comparison is only fair if who got contacted was random (a held-out group); if the team picked, the two groups differ. If untreated flagged customers still have about 40% precision, the model ranks fine and the campaign changed outcomes.
 4. Check the outcome definition and recording: churn window, late-recorded cancellations, status codes, a billing change.
 5. Check population mix: scored-customer segments, tenure, plan; recompute precision within segments (same idea as Q1).
 6. Add a noise check: interval on 31% with the flagged count.
@@ -150,7 +150,7 @@ pooled AUC drop from mix alone: 0.077
 - Strong: proposes a holdout or untreated comparison. Weak: relies on the same contaminated precision.
 - Strong: gives a noise estimate. Weak: reacts to a point change.
 
-**Example:** (illustrative numbers) 100,000 customers, 5,000 flagged. At launch the base rate was 10% and top-5% precision 40%, a lift of 4.0x. Now precision is 31%, with a 95% interval of about 29.7% to 32.3% (standard error 0.65 points), so the fall is real. Three readings give the same 31%: (A) the base rate fell to 7.75% with lift still 4.0x; (B) the base rate is 10% and lift fell to 3.1x; (C) the team saved 22.5% of would-be churners among the flagged. In my simulation, 60% of flagged customers were contacted: precision was 25.8% in the contacted group and 42.9% in the untouched group, so the ranking is fine and the campaign worked.
+**Example:** (illustrative numbers) 100,000 customers, 5,000 flagged. At launch the base rate was 10% and top-5% precision 40%, a lift of 4.0x. Now precision is 31%, with a 95% interval of about 29.7% to 32.3% (standard error 0.65 points), so the fall is real. Three readings give the same 31%: (A) the base rate fell to 7.75% with lift still 4.0x; (B) the base rate is 10% and lift fell to 3.1x; (C) the team saved 22.5% of would-be churners among the flagged. In my simulation, a random 60% of flagged customers were contacted: precision was 25.8% in the contacted group and 42.9% in the untouched group (noisy draws around true values of 25% and 40%), so the ranking is fine and the campaign worked.
 - Weak: "Precision fell 9 points, the model is broken."
 - Strong: "Precision is lift times base rate. I will check the base rate, the lift, and the untreated flagged group before I call it a model problem."
 
@@ -253,7 +253,7 @@ expected blended precision 31.0%
 - Strong: knows AUC is not a top-k or revenue metric. Weak: treats AUC as business value.
 - Strong: puts numbers on power. Weak: says "need more data".
 
-**Example:** (illustrative numbers) Baseline conversion is 4%, 50,000 users per arm. A realistic gain is 2% relative (4.00% to 4.08%). Power to detect that is only about 9%; the test could only reliably see a lift of about 8.7% relative; 80% power at +2% needs about 942,000 users per arm. In my simulation a feature known only after the click (like dwell time) lifts AUC from 0.695 to 0.925, so a 0.91-style number is easy to get from leakage while the online model, without that feature, is far weaker. A split of 50,000 versus 50,900 gives a chi-square of 8.03, above the 3.84 cut-off, which would flag a sample ratio problem.
+**Example:** (illustrative numbers) Baseline conversion is 4%, 50,000 users per arm. A realistic gain is 2% relative (4.00% to 4.08%). Power to detect that is only about 9%; the test could only reliably see a lift of about 8.7% relative; 80% power at +2% needs about 942,000 users per arm. In my simulation a feature known only after the click (like dwell time) lifts AUC from 0.695 to 0.925, so a 0.91-style number is easy to get from leakage while the online model, without that feature, is far weaker. A split of 50,000 versus 50,900 gives a chi-square of 8.03 (p about 0.005). That is above the 5% cut-off of 3.84 but below the stricter p < 0.001 (10.83) that many teams use for this check (Book 1 Part 10 Q6), so I would investigate the assignment, not yet void the test.
 - Weak: "AUC is 0.91, so the A/B test must be wrong or the model overfit."
 - Strong: "First: was it powered, was the split clean, and were all offline features available online? Only then the model."
 
@@ -670,7 +670,7 @@ expected mean shift from the unit alone: about 13.0 min; observed 12.9 min
 - Strong: states a decision rule and a rollback trigger. Weak: no decision.
 - Strong: treats retrain as the slow option. Weak: starts with retrain.
 
-**Example:** (illustrative numbers) Last week v1 converted 9.00% at an 80% organic and 20% campaign mix. This week v2 gives 8.63% (down 4.1%) with a 70/30 mix. If v1 had been serving this week's mix it would have given 8.50% (down 5.6%), so the mix explains more than the whole fall and v2's own effect is +1.6%. To see a 3% relative drop at an 8.6% rate you need about 184,552 sessions per arm. At 400,000 sessions a day, a 5% holdback on v1 takes 9.2 days, while a 50/50 split takes 0.9 days. So the 24-hour evidence is a 50/50 switchback, not a thin holdback.
+**Example:** (illustrative numbers) Last week v1 converted 9.00% at an 80% organic and 20% campaign mix. This week v2 gives 8.63% (down 4.1%) with a 70/30 mix. If v1 had been serving this week's mix it would have given 8.50% (down 5.6%), so the mix explains more than the whole fall and v2's own effect is +1.6%. To see a 3% relative drop at an 8.6% rate you need about 184,552 sessions per arm. At 400,000 sessions a day, a 5% holdback on v1 takes 9.2 days, while a 50/50 split takes 0.9 days. So the 24-hour evidence is a 50/50 split, not a thin holdback.
 - Weak: "Metric is down 4%, roll back."
 - Strong: "Most of the 4% is the new audience. I would run a 24-hour 50/50 against v1 on the same traffic, and roll back only if v2 loses inside segments."
 
@@ -867,7 +867,7 @@ aggregate alert fires: False
 - Strong: frames the threshold as a cost decision with numbers. Weak: retrains or ignores.
 - Strong: asks if the fraud-rate fall is real. Weak: accepts it.
 
-**Example:** (illustrative; numbers from the prompt) At a 1.6% fraud rate: 16,000 frauds, 11,200 caught, 5,510 false positives, precision 67.0% (the implied FPR is 0.5606%, matching "about 0.56%"). At 0.8%: 8,000 frauds, 5,600 caught, 5,555 false positives, precision 50.2%. To get 67% back at 0.8%, under an assumed equal-variance binormal score model calibrated to the 70% recall at 0.56% FPR, the FPR would have to fall to about 0.235% and recall would drop to about 59.3%: roughly 859 more frauds missed per million transactions. With an invented cost of Rs 4,000 per missed fraud and Rs 60 per review, expected cost rises from about Rs 9.93 million to Rs 13.17 million per million transactions, so keeping the threshold is cheaper under those costs.
+**Example:** (illustrative; numbers from the prompt) At a 1.6% fraud rate: 16,000 frauds, 11,200 caught, 5,510 false positives, precision 67.0% (the implied FPR is 0.5606%, matching "about 0.56%"). At 0.8%: 8,000 frauds, 5,600 caught, 5,555 false positives, precision 50.2%. To get 67% back at 0.8%, under an assumed equal-variance binormal score model calibrated to the 70% recall at 0.56% FPR, the FPR would have to fall to about 0.235% and recall would drop to about 59.3%: roughly 859 more frauds missed per million transactions. With an invented cost of Rs 4,000 per missed fraud and Rs 60 per false alarm reviewed, expected cost rises from about Rs 9.93 million to Rs 13.17 million per million transactions, so keeping the threshold is cheaper under those costs.
 - Weak: "Precision fell 17 points, retrain now."
 - Strong: "Same recall, same false-positive rate, half the fraud, so precision falls to 50% by arithmetic. I would verify the fraud-rate drop, keep the threshold unless the review team cannot cope, and report precision at a fixed reference prevalence."
 
@@ -912,7 +912,7 @@ tp_lost = (0.70 - r_new) * N * pi
 print(f"frauds missed extra per million transactions: {tp_lost:,.0f}")
 assert 800 < tp_lost < 1000
 
-# Cost view (invented): a missed fraud costs Rs 4,000, a review costs Rs 60
+# Cost view (invented): a missed fraud costs Rs 4,000, reviewing a false alarm costs Rs 60
 for name, f in (("current threshold", fpr), ("stricter threshold", fpr_need)):
     rec = recall_at(f)
     cost = (1 - rec) * N * pi * 4000 + f * N * (1 - pi) * 60
@@ -937,7 +937,7 @@ stricter threshold: expected cost Rs 13,174,157
 
 **Common mistakes:** Quoting precision without the base rate. Retraining on a prevalence change. Comparing precision across weeks with different fraud rates. Moving the threshold without costing the lost recall.
 
-### Q10 ⭐⭐⭐ 🟡 A loan-default model gets its true labels about 12 months after disbursal, and it has been live for six months. The business wants an early-warning system rather than waiting a year. Explain which signals you would build now, how you would use early repayment behaviour as a proxy, and how you would state your confidence honestly to risk leadership.
+### Q10 ⭐⭐ 🟡 A loan-default model gets its true labels about 12 months after disbursal, and it has been live for six months. The business wants an early-warning system rather than waiting a year. Explain which signals you would build now, how you would use early repayment behaviour as a proxy, and how you would state your confidence honestly to risk leadership.
 **Asked at:** Drift and monitoring-without-labels guides (techinterview.org MLOps guides, a DataDome write-up on monitoring models without labels, KodeKloud and NannyML-style material); commonly reported in public guides for MLOps and ML-system-design loops; search snippets only, not opened
 **Say this first (1 line):** I would not wait for 12-month labels: I would compare each vintage with older vintages at the same loan age, use early delinquency as a proxy mapped to eventual default, and tell risk leadership a range with the assumptions that could break it.
 
@@ -1156,8 +1156,8 @@ same-event comparison, old model: last year 19.2% vs this year 20.1% -> no drift
 
 **Follow-ups:**
 - What if last year's sale error was only 14%? Then this year is worse than the same event a year ago and I look at discount depth, new categories and competitor activity before blaming the model.
-- How would you model the sale? An event calendar with discount depth and ad spend as regressors, or a multiplicative uplift on a baseline forecast; see Book 1 Part 6, Q13 ("How do you model holidays, promotions and other external regressors").
-- Which metric next to MAPE? WAPE and bias; Book 1 Part 6, Q11 ("Which forecast metric would you choose (MAE, RMSE, MAPE, sMAPE, MASE, WAPE) and why?") covers the trade-offs.
+- How would you model the sale? An event calendar with discount depth and ad spend as regressors, or a multiplicative uplift on a baseline forecast; see Book 1 Part 6 Q13 ("How do you model holidays, promotions and other external regressors").
+- Which metric next to MAPE? WAPE and bias; Book 1 Part 6 Q11 ("Which forecast metric would you choose (MAE, RMSE, MAPE, sMAPE, MASE, WAPE) and why?") covers the trade-offs.
 
 **Common mistakes:** Comparing a sale week with an ordinary week. Looking at MAPE only and missing the sign. Retraining on the event weeks with no event feature. Removing the sale weeks from monitoring altogether, so real drift in them is never seen.
 
@@ -1169,7 +1169,7 @@ same-event comparison, old model: last year 19.2% vs this year 20.1% -> no drift
 - Are the labels in "AUC unchanged" matured, and how many are there? Why: a small or immature sample could hide a real fall.
 - What are the age and city features' importance in the model? Why: a big shift in an unimportant feature changes little.
 - Did anything change upstream (a new acquisition channel, a new city launch, a binning change)? Why: a pipeline change makes PSI jump without any real population change.
-- How was PSI computed (bins from the training data, number of bins, treatment of empty bins)? Why: bad bins create false alarms; see Book 4 Part 8, Q3 ("Population Stability Index from scratch").
+- How was PSI computed (bins from the training data, number of bins, treatment of empty bins)? Why: bad bins create false alarms; see Book 4 Part 8 Q3 ("Population Stability Index from scratch").
 - Does the business care about performance in the new mix (new cities, older users) specifically? Why: overall AUC can be unchanged while one slice is worse.
 
 **Approach:**
@@ -1285,7 +1285,7 @@ concept drift contrast: PSI age=0.000, AUC=0.697
 ```
 
 **Follow-ups:**
-- Which shift would hurt AUC most? Concept drift, because the learned relationship is wrong; covariate shift only hurts if the model extrapolates or the shifted region is where it is weak. Book 4 Part 8, Q9 ("Detecting concept drift") covers detection.
+- Which shift would hurt AUC most? Concept drift, because the learned relationship is wrong; covariate shift only hurts if the model extrapolates or the shifted region is where it is weak. Book 4 Part 8 Q9 ("Detecting concept drift") covers detection.
 - Why not use a statistical test instead of PSI? With large n a test flags tiny, harmless shifts; an effect-size measure such as PSI plus a performance check is more useful.
 - Could the alert be a data bug? Yes, check the pipeline first; Q20 in this part shows a silent default value that looks like drift.
 
@@ -1582,8 +1582,8 @@ n=  2000: observed 0.14 +/- 0.0152 (95%), excludes 0.10: True
 ```
 
 **Follow-ups:**
-- Platt or isotonic? Platt has two parameters and is stable with little data; isotonic is flexible but needs thousands of matured labels and can create ties. Book 1 Part 3, Q14 ("What is model calibration and why can a model with great AUC still be badly calibrated?") has the background.
-- How do you derive the cost threshold? Book 1 Part 3, Q41 ("Derive the Bayes-optimal threshold for a given cost matrix and explain why it needs calibrated probabilities.").
+- Platt or isotonic? Platt has two parameters and is stable with little data; isotonic is flexible but needs thousands of matured labels and can create ties. Book 1 Part 3 Q14 ("What is model calibration and why can a model with great AUC still be badly calibrated?") has the background.
+- How do you derive the cost threshold? Book 1 Part 3 Q41 ("Derive the Bayes-optimal threshold for a given cost matrix and explain why it needs calibrated probabilities.").
 - What if only the base rate moved? Adjust the intercept by the log-odds change (prior-shift correction); Q41 in this part uses a related label-shift estimate.
 
 **Common mistakes:** Retraining to fix a pure level shift. Fitting and scoring the recalibration on the same rows. Keeping 0.5 out of habit. Calibrating on immature labels. Forgetting that capacity-based thresholds ignore calibration.
@@ -1618,7 +1618,7 @@ n=  2000: observed 0.14 +/- 0.0152 (95%), excludes 0.10: True
 **Risks:**
 - Offline sets are historical and can hide drift and selection effects.
 - A canary that is too small gives false reassurance about small effects.
-- Peeking at the A/B early inflates false positives (see Book 1 Part 10, Q7).
+- Peeking at the A/B early inflates false positives (see Book 1 Part 10 Q7).
 - Interference between buckets and novelty effects (Q47 in this part).
 - Rollback that needs a deploy is too slow; make it a flag.
 
@@ -1703,12 +1703,12 @@ label delay 45 days: use proxy guardrails (approval rate, score shift, latency) 
 
 **Follow-ups:**
 - How long is the A/B test with a 45-day label delay? The outcome read comes after the label window; I would run on a proxy that matures early, and confirm on the real outcome later, with the champion kept as a holdout.
-- What if the A/B is too long to be practical? Variance reduction (CUPED), a larger effect target, or accept a non-inferiority test for a refresh. Book 4 Part 6, Q13 ("Safe rollout of a new model: shadow, canary, A/B test and blue-green.") covers the mechanics.
-- Sample size inputs? Book 1 Part 10, Q5 ("How do you decide how long to run an experiment and how many users you need?") covers them.
+- What if the A/B is too long to be practical? Variance reduction (CUPED), a larger effect target, or accept a non-inferiority test for a refresh. Book 4 Part 6 Q13 covers the rollout mechanics.
+- Sample size inputs? Book 1 Part 10 Q5 ("How do you decide how long to run an experiment and how many users you need?") covers them.
 
 **Common mistakes:** Treating the canary as proof of improvement. Skipping shadow and finding feature or latency bugs in production. Using offline accuracy as the decision metric. Rollback criteria written after seeing the data. Forgetting that label delay delays the real readout.
 
-### Q16 ⭐⭐⭐ 🔴 You discover a feature has been computed incorrectly for three weeks, so about 600,000 predictions made in that time may be wrong, and the logged feature values were also used to build this month's training data. Explain how you would contain the damage, decide which past decisions to re-score or revisit, and make sure the bug does not leak into the next retrain.
+### Q16 ⭐⭐ 🔴 You discover a feature has been computed incorrectly for three weeks, so about 600,000 predictions made in that time may be wrong, and the logged feature values were also used to build this month's training data. Explain how you would contain the damage, decide which past decisions to re-score or revisit, and make sure the bug does not leak into the next retrain.
 **Asked at:** Upstream schema and silent feature-pipeline failure write-ups (Towards AI schema-migration post, RisingWave feature-pipeline observability, ActiveWizards Kafka schema-evolution post, dataexpert.io schema-drift post); practitioner posts rather than interview banks, so scenario is editor-designed; search snippets only, not opened
 **Say this first (1 line):** First stop the bleeding by fixing or bypassing the feature, then size the damage by re-scoring with the corrected feature to find which decisions would change, and repair the training data from raw sources before the next retrain.
 
@@ -1842,7 +1842,7 @@ old model on clean holdout                 AUC 0.8206
 ```
 
 **Follow-ups:**
-- How do you prevent recurrence? Compare the live feature with an independent recomputation on a sample, and test units and ranges; Book 4 Part 6, Q35 ("Training-serving skew and preprocessing in the serving path.") covers skew checks.
+- How do you prevent recurrence? Compare the live feature with an independent recomputation on a sample, and test units and ranges; Book 4 Part 6 Q35 ("Training-serving skew and preprocessing in the serving path.") covers skew checks.
 - What if raw data is gone? Drop the affected rows and shorten the training window, or model the bug as a known transformation if it is invertible; say what the loss of data costs.
 - Who do you tell? The model owner, the business owner of the decisions, risk and compliance for regulated decisions, and the downstream consumers.
 
@@ -1964,8 +1964,8 @@ slow decline 0.05 pt/week from week 9: weekly drop alert fires in 4.9% of those 
 ```
 
 **Follow-ups:**
-- Which test? A two-proportion z-test for accuracy with paired data being better if the same cases are scored twice; Book 1 Part 10, Q20 ("Which statistical test do you use for conversion-rate metrics vs continuous metrics like revenue per user?") covers the setup.
-- How do you avoid alert fatigue? Require a sustained breach (N of M windows) and tier the alerts; Book 4 Part 8, Q11 ("Alerting design for ML monitoring.") covers alert design.
+- Which test? A two-proportion z-test for accuracy; if the same cases are scored twice, use a paired test instead. Book 1 Part 10 Q20 ("Which statistical test do you use for conversion-rate metrics vs continuous metrics like revenue per user?") covers the setup.
+- How do you avoid alert fatigue? Require a sustained breach (N of M windows) and tier the alerts; Book 4 Part 8 Q11 ("Alerting design for ML monitoring.") covers alert design.
 - Is a larger sample the fix? It narrows binomial noise, but mix and seasonality noise remain.
 
 **Common mistakes:** Calling it noise without computing anything. Using week-over-week p-values as an alarm. Ignoring mix changes. Alerting on a single point. Using accuracy alone on an imbalanced problem.
@@ -2073,7 +2073,7 @@ weekly human-triage queue: 1386 tickets, of which 946 are new-line (68% precisio
 **Follow-ups:**
 - Why not just add classes? You need labelled examples first, and the triage queue is how you get them.
 - How do you keep the reject rule honest over time? Track the share flagged and the precision of the queue weekly, and recalibrate the threshold as the new categories get added.
-- Which general theory? Book 4 Part 8, Q1 ("Why do ML models degrade after deployment?") lists the failure types.
+- Which general theory? Book 4 Part 8 Q1 ("Why do ML models degrade after deployment?") lists the failure types.
 
 **Common mistakes:** Trusting softmax confidence alone. Computing accuracy only on categories the model knows. Waiting for complaints. Forcing every ticket to a known queue. Forgetting that new labels must come from somewhere.
 
@@ -2201,7 +2201,7 @@ schedule every 30 days: mean age 14.5 days -> average decay loss 0.435 points
 
 **Follow-ups:**
 - What would make nightly the right answer? A fast-moving domain (fraud tactics, prices), cheap and well-gated automation, and mature labels each day. Q25 in this part covers adversarial change.
-- What triggers would you use? Matured-label performance, calibration, and drift signals that agree; Book 4 Part 8, Q12 ("Retraining triggers and policy") compares the options.
+- What triggers would you use? Matured-label performance, calibration, and drift signals that agree; Book 4 Part 8 Q12 ("Retraining triggers and policy") compares the options.
 - What if the gate is noisy? Use a larger holdout, repeated seeds, and require a margin before deploy.
 
 **Common mistakes:** Assuming decay without measuring. Ignoring the retrain's failure modes. Retraining on immature labels. No rollback plan. Confusing a fresh model with a better model.
@@ -2344,7 +2344,7 @@ day 8 AUC overall 0.807; rows via new path 0.792; rows via old path 0.849
 
 **Follow-ups:**
 - Why did AUC fall only a little? Only a minority of rows were affected and the other features still worked; a small share of badly scored rows still drags the overall metric.
-- Where do you run the checks? At ingestion (contract and schema), in the feature pipeline (range, null, zero share) and in the monitor (distribution), so a bad batch is stopped early; Book 4 Part 8, Q14 ("Scenario: your drift dashboard fires an alert for feature X.") covers the alert-triage order.
+- Where do you run the checks? At ingestion (contract and schema), in the feature pipeline (range, null, zero share) and in the monitor (distribution), so a bad batch is stopped early; Book 4 Part 8 Q14 ("Scenario: your drift dashboard fires an alert for feature X.") covers the alert-triage order.
 - Contract tooling? At concept level a schema registry or data-contract test in the producer's CI; Q12 in this part shows why PSI alone is not enough.
 
 **Common mistakes:** Filling missing numerics with 0. Trusting a passing schema check. Alerting only on AUC. Fixing the model before the data. No named owner for the upstream schema.
@@ -2459,7 +2459,7 @@ asserts passed
 **Follow-ups:**
 - How big should the random slice be? Size it for the smallest tail-versus-head CTR gap you care about, using the two-proportion sample-size formula on impressions; typically 1 to 2% of traffic is enough because impressions are plentiful.
 - Can you fix it without exploration? Partly: IPS-weighted training and diversity constraints help, but they cannot learn about items with zero exposure, so some exploration is still needed.
-- How does this relate to Book 6 Part 1, Q39 ("A recommendation model refresh raised click-through rate by 5%, but catalogue diversity fell ...")? That question is about weighing a short-term CTR lift against long-term harm and setting up a holdout for the decision; this one is about why a deployed ranker slides over weeks and how to prove the loop. The long-term holdout idea carries over.
+- How does this relate to Book 6 Part 1 Q39 ("A recommendation model refresh raised click-through rate by 5%, but catalogue diversity fell ...")? That question is about weighing a short-term CTR lift against long-term harm and setting up a holdout for the decision; this one is about why a deployed ranker slides over weeks and how to prove the loop. The long-term holdout idea carries over.
 
 **Common mistakes:**
 - Taking logged-click NDCG as proof of a better ranker.
@@ -2468,7 +2468,7 @@ asserts passed
 - Running exploration without a budget, or forgetting to log exposure propensities so they cannot be used later.
 - Treating the 6% as points when it is relative, or the reverse.
 
-### Q22 ⭐⭐ 🟡 A RAG support chatbot's thumbs-up rate fell from 78% to 69% in a week with no release from your team, and the LLM provider had pushed a silent model update. Explain how you would confirm the cause, what regression evidence you need from a fixed test set, and how to guard against provider-side change in future.
+### Q22 ⭐⭐⭐ 🟡 A RAG support chatbot's thumbs-up rate fell from 78% to 69% in a week with no release from your team, and the LLM provider had pushed a silent model update. Explain how you would confirm the cause, what regression evidence you need from a fixed test set, and how to guard against provider-side change in future.
 **Asked at:** AI-era RAG and LLM quality-regression guides (Braintrust RAG-observability article, Dataiku RAG-observability post, an Apptension RAG quality guide, practitioner posts on silent AI degradation); reported as a current theme in practitioner guides, not tied to a named employer; search snippets only, not opened
 **Say this first (1 line):** A thumbs-up drop with no release on my side points to something I do not control, so I replay a fixed, versioned question set through the old and new provider behaviour, show the paired drop, and then lock the provider version and add a daily canary.
 
@@ -2498,7 +2498,7 @@ asserts passed
 - Thumbs are self-selected and noisy; a changed UI or user mix can move them without any model change.
 - The fixed set can be stale; it may not represent today's questions.
 - You cannot rerun the "before" model if the provider has retired it. Archive outputs on a schedule so a baseline exists.
-- LLM-judge scores on the regression set can drift too (see Book 6 Part 2, Q45).
+- LLM-judge scores on the regression set can drift too (see Q45).
 - A canary with too few questions misses small drops.
 
 **What the interviewer scores:**
@@ -2601,7 +2601,7 @@ unpaired canary of 300: minimum detectable drop about 8.2 points
 - Strong: verifies with a slice and a controlled re-embed. Weak: just reverts.
 - Strong: version metadata plus blue-green index as the prevention. Weak: "tell the team to be careful".
 
-**Example:** (illustrative toy, 2,000 documents, 400 queries, 15% of documents embedded by a new model, whose cosines sit higher because it has a large shared direction). The baseline with everything in the old model finds the target in the top 5 for 100% of queries (the toy is easy on purpose). In the mixed index: querying with the old model gives 0.91 overall but 0.00 for new-embedded targets; querying with the new model gives 0.10 overall and 0.00 for old-embedded targets; querying both and merging by raw cosine gives 0.33, because new-model cosines are larger (mean top-1 cosine 0.93 versus 0.78) and crowd out the old documents. Re-embedding everything with the new model returns 1.00. The prompt's 82% to 71% is a milder version of the same effect, probably because other signals (keyword search, a reranker) rescue part of the loss; I would not claim which. Weak: "retrieval got worse, add more documents." Strong: "Slice by embedding version, show old and new targets behave differently, rebuild one index."
+**Example:** (illustrative toy, 2,000 documents, 400 queries, about 14% of documents embedded by a new model, whose cosines sit higher because it has a large shared direction). The baseline with everything in the old model finds the target in the top 5 for 100% of queries (the toy is easy on purpose). In the mixed index: querying with the old model gives 0.91 overall but 0.00 for new-embedded targets; querying with the new model gives 0.10 overall and 0.00 for old-embedded targets; querying both and merging by raw cosine gives 0.33, because new-model cosines are larger (mean top-1 cosine 0.93 versus 0.78) and crowd out the old documents. Re-embedding everything with the new model returns 1.00. The prompt's 82% to 71% is a milder version of the same effect, probably because other signals (keyword search, a reranker) rescue part of the loss; I would not claim which. Weak: "retrieval got worse, add more documents." Strong: "Slice by embedding version, show old and new targets behave differently, rebuild one index."
 
 **Code:**
 ```python
@@ -2783,7 +2783,7 @@ asserts passed
 
 ### Q25 ⭐⭐ 🟡 A payments fraud model's catch rate on confirmed fraud fell from 85% to 70% over three months while its false-positive rate stayed flat, and analysts say fraudsters changed tactics. Explain how you would confirm adversarial adaptation, why naive retraining on recent flagged cases is risky, and which layered responses you would use.
 **Asked at:** No interview question page located for this exact scenario; practitioner fraud and retraining guides (a Firstsource fraud-model post, a datainterview.com 'when to retrain' course page) describe the retrain-versus-rollback and adaptive-fraud themes, so editor-designed; search snippets only, not opened
-**Say this first (1 line):** A falling catch rate with a flat false-positive rate means fraud changed, not the model, so I show it with confirmed-fraud cohorts split by tactic, refuse to retrain only on flagged cases because they hide the new tactic, and respond in layers with random audits, rules, features and a retrain on proper labels.
+**Say this first (1 line):** A falling catch rate with a flat false-positive rate points to fraud changing more than the model breaking, so I test that with confirmed-fraud cohorts split by tactic, refuse to retrain only on flagged cases because they hide the new tactic, and respond in layers with random audits, rules, features and a retrain on proper labels.
 
 **Clarifying questions:**
 - How is "confirmed fraud" labelled, and how late? Chargebacks lag, so recent months are under-counted and the 70% may still move.
@@ -2820,7 +2820,7 @@ asserts passed
 - Strong: layered response with time scales (rules now, model later) and the audit slice. Weak: one fix.
 - Strong: mentions label maturity. Weak: treats the 70% as final.
 
-**Example:** (illustrative) Take 1,000 confirmed fraud cases. If the old tactic is caught 85% of the time and the new one 10%, a 70% overall catch rate needs the new tactic to be 20% of fraud: 800 old cases (680 caught) and 200 new (20 caught), 700 of 1,000. A z-test with 1,000 cases in each period gives z = 8.0 for 85% versus 70%, so the drop is not noise. Among flagged fraud, the new tactic is only 20 of 700 = 2.9%, against 20% of real fraud, and 180 new-tactic fraud cases look like normal traffic. A flagged-only retrain would learn almost nothing about the new tactic. A random audit of 2,000 transactions at a 0.5% fraud base rate finds about 10 fraud cases (12 in my seeded run), enough to start measuring the blind spot. Weak: "Retrain on the recent fraud we caught." Strong: "Split by tactic first; recent flagged cases are the cases the model already knew."
+**Example:** (illustrative) Take 1,000 confirmed fraud cases. If the old tactic is caught 85% of the time and the new one 10%, a 70% overall catch rate needs the new tactic to be 20% of fraud: 800 old cases (680 caught) and 200 new (20 caught), 700 of 1,000. A z-test with 1,000 cases in each period gives z = 8.0 for 85% versus 70%, so the drop is not noise. Among flagged fraud, the new tactic is only 20 of 700 = 2.9%, against 20% of real fraud, and 180 new-tactic fraud cases look like normal traffic. A flagged-only retrain would learn almost nothing about the new tactic. A random audit of 2,000 transactions at a 0.5% fraud base rate finds only about 10 fraud cases (12 in my seeded run). That shows fraud is getting through but is far too few to measure recall by tactic; Q40 shows the sample needs to be in the tens of thousands. Weak: "Retrain on the recent fraud we caught." Strong: "Split by tactic first; recent flagged cases are the cases the model already knew."
 
 **Code:**
 ```python
@@ -2877,6 +2877,7 @@ random audit finds 12 fraud cases in 2,000 reviewed (expected about 10)
 
 **Follow-ups:**
 - Why is the FPR staying flat informative? It suggests the good-traffic score distribution did not move, so the model is not broadly miscalibrated; the missed cases are a new fraud subpopulation.
+- Could generative AI be part of the change? Possibly, for example more fluent scam messages or synthetic identities. Treat it as one more hypothesis to test with the tactic split and analyst tags, not as an explanation by itself.
 - How would you know an adversary is probing? Many small-amount attempts or new accounts testing the threshold, followed by a change in pattern after each rule or model update.
 - What if fraud is also reaching you through a channel with no labels? The random audit slice and downstream signals (disputes, customer reports) are the only way to size it.
 
@@ -2900,7 +2901,7 @@ random audit finds 12 fraud cases in 2,000 reviewed (expected about 10)
 
 **Approach:**
 1. Slice the evaluation: bucket queries by frequency (head, torso, tail), by intent, by length, by language or script, and by whether the query has results at all. Report NDCG and volume per bucket.
-2. Do the weighting arithmetic: overall change = sum of (share x change). A tail drop of 8% with 20% share is a 1.6% drag on the overall, and can be hidden by a head gain.
+2. Do the weighting arithmetic: overall change = sum of (share x change). A tail drop of 8% with 20% share is a 1.6% drag only if head and tail had the same NDCG; with tail NDCG 0.50 against head 0.70 it is about 1.2% of the overall, and a small head gain can hide it.
 3. Add uncertainty: with fewer tail queries per week, bootstrap confidence intervals per slice; alert on a slice only when the interval excludes zero change.
 4. Diagnose: compare candidate recall (is the right item even retrieved?) versus ranking order (is it retrieved but ranked low?). Tail failures are often retrieval or vocabulary mismatch.
 5. Remedies: hybrid lexical plus semantic retrieval, query rewriting and spell correction, data augmentation or synthetic queries for tail, a tail-weighted loss, a separate tail model or fallback, and click-data smoothing so popularity features do not bury rare items.
@@ -3428,7 +3429,7 @@ asserts passed
 - Strong: slices before fixing, and says a single factor is only right if the error is uniform.
 - Strong: proposes a cheap post-hoc recalibration on a matured window plus a validation and canary, and a retrain as the later step.
 - Weak: "retrain the model" as the first and only answer, or "AUC is fine so there is no problem".
-- Cross-reference: Book 1 Part 3 has "What is model calibration and why can a model with great AUC still be badly calibrated?" and Book 1 Part 7 has "Does a ranker's predicted probability need to be calibrated? When does it matter (ads, blending scores, thresholds) and how do you fix it?".
+- Cross-reference: Book 1 Part 3 Q14 covers why a model with good AUC can be badly calibrated, and Book 1 Part 7 Q33 covers when a ranker's probability must be calibrated.
 
 **Example:** (illustrative numbers) 1,000 impressions with predicted CTR 2.0% each give 20 expected clicks; you observe 17.9, so the ratio is 20 / 17.9 = 1.12. You value a click at Rs 10 and bid pCTR x Rs 10, so you bid Rs 0.20 where the true value is about Rs 0.18. Weak answer: "AUC is the same, so the model is fine." Strong answer: "AUC checks order, not level. The bid is 12% high, so I would slice the ratio, fit an intercept on matured clicks, canary it, and keep the retrain for later."
 
@@ -3521,7 +3522,7 @@ first-price profit after fix (Rs): 93,405
 overall ratio 1.122; segment ratios [1.   1.45]
 after one global factor, segment ratios: [0.891 1.293]
 ```
-The text above matches this run: the 12% drift moves AUC by nothing (0.7197 both), the second-price loss is small (about 0.5%, the extra wins are near break-even), the first-price loss is large (profit down about 15%, spend up about 18%), and one fitted intercept brings the holdout ratio to 1.007.
+In this run the 12% drift moves AUC by nothing (0.7197 both), the second-price loss is small (about 0.5%, the extra wins are near break-even), the first-price loss is large (profit down about 15%, spend up about 18%), and one fitted intercept brings the holdout ratio to 1.007.
 
 **Follow-ups:**
 - Why not just retrain? It can take days, needs fresh labels, and the same drift can come back; a calibration layer is a fast, reversible patch, and you still retrain to fix the root cause.
@@ -3567,7 +3568,7 @@ The text above matches this run: the 12% drift moves AUC by nothing (0.7197 both
 - Strong: separates statistics from causality: the launch is not an experiment, so segment and find the mechanism.
 - Strong: links the decision to costs and offers a cheap next step (more labels in the suspect segment).
 - Weak: "400 is too small" with no calculation, or "p < 0.05 so it dropped" with no cause.
-- Cross-reference: Book 6 Part 1 has "A daily metric is down 2% and an alert fired. The metric usually moves 1.5% day to day, with a weekend dip..." as the same noise-versus-signal question for a product metric (Q37 in Part 1).
+- Cross-reference: Book 6 Part 1 Q37 is the same noise-versus-signal question for a product metric.
 
 **Example:** (illustrative numbers) Before the launch: 400 old-type tickets, 364 right (91%). After: 300 old-type tickets, 276 right (92%), and 100 tickets of a new type the launch created, 68 right (68%). Total 344 of 400 = 86%. The old types did not get worse (they went up one point). The new type is 25% of the sample at 68%, which costs 0.25 x (0.68 - 0.91) = 5.75 points, and the old types add back 0.75 x 0.01 = 0.75 points; net -5 points. Weak answer: "The model degraded 5 points, retrain it." Strong answer: "The drop is borderline by itself, but split by type it is all one new ticket category. I would add labelled examples and a rule for that category and keep watching the old types."
 
@@ -3672,7 +3673,7 @@ new type -0.0575  old types +0.0075  total -0.0500
 
 **Risks:**
 - Confounding: users with the new phone may differ (documents, lighting, app version), not only the camera.
-- An audit with too few labels (300 per group gives a gap interval about plus or minus 5 points wide on each side, see Code).
+- An audit with too few labels (300 per group gives a gap interval of about plus or minus 5 points, see Code).
 - Augmentation that does not look like the real pipeline can raise training metrics and change nothing in production.
 - Raising the threshold quietly overloads the manual queue.
 - Over-fitting to one phone and missing the next.
@@ -3682,7 +3683,7 @@ new type -0.0575  old types +0.0075  total -0.0500
 - Strong: gives the size as share x gap and says it will grow with adoption.
 - Strong: ranks the fixes by speed and durability and states the cost of each.
 - Weak: "retrain with more data" with no diagnosis, or no plan for the next device.
-- Cross-reference: Book 4 Part 8 has "Monitoring models on unstructured data (images, text, embeddings) at the Part 8 level" for the monitoring side.
+- Cross-reference: Book 4 Part 8 Q35 covers monitoring on unstructured data.
 
 **Example:** (illustrative numbers) 5,000 uploads a week. Old phones read correctly 95% of the time; the new phone 80%. At a 30% share, overall accuracy = 0.70 x 0.95 + 0.30 x 0.80 = 90.5%, versus about 95% with no new phone, a 4.5-point loss. At a 2% share the loss is only 0.3 points, which is why nobody noticed. Weak answer: "Accuracy is down, retrain on recent data." Strong answer: "Overall dropped because the new phone share grew; old phones are flat. It is a 15-point gap on 30% of traffic. Today I raise the threshold for that device, this week I add augmentation, and I collect labelled images from the phone for the real fix."
 
@@ -3734,7 +3735,7 @@ for th in (0.50, 0.70, 0.85):
     print(f"  {th:.2f}  {share:.1%}  {acc:.1%}")
 s50, a50 = at(0.50, conf_new_ok, conf_new_bad); s85, a85 = at(0.85, conf_new_ok, conf_new_bad)
 assert a85 > a50 and s85 < s50             # a higher threshold buys accuracy with more manual review
-print(f"going 0.50 -> 0.85 sends {s50 - s85:.1%} more of new-phone uploads to manual review")
+print(f"going 0.50 -> 0.85 moves another {(s50 - s85)*100:.1f} points of new-phone uploads to manual review")
 
 # 4. Monitoring: alert when a new device model passes 5% of traffic or its audited accuracy is low
 first_alert = int(np.argmax(share_new > 0.05))
@@ -3754,10 +3755,10 @@ new-phone uploads: threshold -> share auto-processed, accuracy of auto-processed
   0.50  85.1%  88.1%
   0.70  60.2%  94.3%
   0.85  29.7%  98.1%
-going 0.50 -> 0.85 sends 55.5% more of new-phone uploads to manual review
+going 0.50 -> 0.85 moves another 55.5 points of new-phone uploads to manual review
 week the new phone crosses 5% share: 2  (share 7.1%)
 ```
-The run shows overall accuracy sliding from about 94.7% to 90.2% while old phones stay near 95%, an audit gap near 13.7 points (interval 9 to 19), and a threshold move from 0.50 to 0.85 sending about 55% more new-phone uploads to manual review in this simulation.
+The run shows overall accuracy sliding from about 94.7% to 90.2% while old phones stay near 95%, an audit gap near 13.7 points (interval 9 to 19), and a threshold move from 0.50 to 0.85 pushing the manual-review share of new-phone uploads from about 15% to about 70% in this simulation.
 
 **Follow-ups:**
 - The device tag is not logged. What now? Use proxies (image resolution, EXIF if kept, user-agent, app version), cluster images on simple statistics, and add the tag to the logs from today.
@@ -3804,7 +3805,7 @@ The run shows overall accuracy sliding from about 94.7% to 90.2% while old phone
 - Strong: uses paired comparison on fixed inputs and breaks the result down by category.
 - Strong: dates the change from the data when versions are missing, and treats the date as a lead.
 - Weak: "ask the developer to revert" with no measurement, or "we need more data".
-- Cross-reference: Book 4 Part 8 has "LLM and GenAI monitoring, only at the boundary with Book 2" for the monitoring side.
+- Cross-reference: Book 4 Part 8 Q42 covers LLM and GenAI monitoring.
 
 **Example:** (illustrative numbers) Frozen set: 150 inputs, 30 each in five categories. The edit lifts the complaint-type category by 0.4 and lowers the others by 0.46, 0.91, 0.51 and 0.60 points in this simulation. Average change: -0.41, interval about -0.51 to -0.32. The gate (no category below -0.3) fails, so the edit would not ship as written. Weak answer: "Ratings dropped, revert the prompt." Strong answer: "Date the drop, replay old versus new on a fixed set, show it helps one category and hurts four, then ship a category-specific fix through the gate."
 
@@ -3885,7 +3886,7 @@ In this run the break day is recovered exactly (33), the paired change is about 
 
 **Common mistakes:** No version logged with the output. Comparing different inputs instead of paired replay. Looking at the average only and missing the category that rose. Treating a prompt as a config tweak. Gating on a set that does not contain the complaint types.
 
-### Q35 ⭐⭐ 🔴 A model scored an AUC of 0.95 offline, but live AUC is 0.71. A review finds one feature was only populated after the outcome happened, so it leaked at training time but is empty at serving time. Explain how you would confirm leakage, quantify the damage, rebuild the evaluation to be point-in-time correct, and handle the live system while you fix it.
+### Q35 ⭐⭐⭐ 🔴 A model scored an AUC of 0.95 offline, but live AUC is 0.71. A review finds one feature was only populated after the outcome happened, so it leaked at training time but is empty at serving time. Explain how you would confirm leakage, quantify the damage, rebuild the evaluation to be point-in-time correct, and handle the live system while you fix it.
 **Asked at:** Training-serving skew and offline-versus-online question pages (DesignGurus 'Grokking the AI System Design Interview', techinterview.org MLOps drift and feature-store guide, a Prachub ML-serving concept page); commonly reported in public guides; search snippets only, not opened
 **Say this first (1 line):** An offline AUC of 0.95 that becomes 0.71 live, with one feature that only exists after the outcome, is classic target leakage; I would prove it with timestamps and an ablation, report the honest number (about the clean-model AUC), rebuild the evaluation with point-in-time joins, and switch the live system to a clean model or a rule fallback now.
 
@@ -3922,7 +3923,7 @@ In this run the break day is recovered exactly (33), the paired change is about 
 - Strong: separates "what we reported" from "what is true" and states the exposure window.
 - Strong: gives an interim plan for the live system (rollback or fallback, thresholds) before the long fix.
 - Weak: "retrain the model" without recognising the feature cannot exist at serving time.
-- Cross-reference: Book 4 Part 9 has "Point-in-time correct joins" for the feature-store mechanics, and Book 4 Part 1 has "Write tests that catch data leakage" for the test.
+- Cross-reference: Book 4 Part 9 Q6 covers point-in-time correct joins, and Book 4 Part 1 Q22 covers tests that catch data leakage.
 
 **Example:** (illustrative numbers) Offline: AUC 0.96 with the leaky feature. Without it: 0.705, the same as live (0.705 in the run). A tiny as-of join case: user 1 has feature values 100 (day 10), 200 (day 20) and 300 (day 30); the prediction is at day 22. "Latest value ever" gives 300 (a future value); as-of gives 200. Weak answer: "Retrain and hope live improves." Strong answer: "The feature is written after the outcome, so the true AUC is about 0.70. I roll back to the previous model, rebuild training with an as-of join and a time split, add a timestamp check to CI, and recalibrate thresholds."
 
@@ -4057,7 +4058,7 @@ The run shows the pattern in the prompt in a simulation: offline 0.961 and live-
 - Strong: names a concrete test (domain classifier plus reweighted evaluation) and what each outcome means.
 - Strong: picks the fix by data availability (few labels: offset or recalibration; many: fine-tune or separate model).
 - Weak: "just retrain on the new region's data" with no diagnosis and no thought about how many labels exist.
-- Cross-reference: Book 4 Part 8 has "Label (prior) shift versus covariate shift in practice" and "Detecting concept drift" for the monitoring side.
+- Cross-reference: Book 4 Part 8 Q20 covers label shift versus covariate shift, and Book 4 Part 8 Q9 covers detecting concept drift.
 
 **Example:** (illustrative numbers) Metro base rate 20%, new region 12.4%, same TPR and FPR: precision falls from 62% to 48% with no change in model quality. Now suppose the base rates match. You label 300 flagged cases in the new region and find 49% precision; the metro cases reweighted to look like the new region's features score 62%. The 13-point gap is a different relationship, so a regional offset or fine-tune is needed. Weak answer: "Precision fell, retrain on the new region." Strong answer: "First check the base rate, then reweight and compare; if reweighted metro still beats actual by more than the noise, the relationship differs and I add a region offset or fine-tune depending on label counts."
 
@@ -4195,7 +4196,7 @@ In this simulation covariate shift alone moves precision by about 5 points and l
 - Strong: a validation design that mirrors production (time split, clean future holdout, champion versus challenger).
 - Strong: builds a repeatable process (event calendar, label-rate alerts), not a one-off patch.
 - Weak: "use more data" with no check of label quality, or "retrain again next week".
-- Cross-reference: Book 4 Part 7 has "Continuous training triggers and their guardrails" and Book 4 Part 8 has "Retraining pitfalls and feedback loops".
+- Cross-reference: Book 4 Part 7 Q13 covers continuous training triggers and guardrails, and Book 4 Part 8 Q33 covers retraining pitfalls.
 
 **Example:** (illustrative numbers) 30 weeks of data (210 days), 400 rows a day, a training window of the last 4 weeks (28 days, 11,200 rows). Five outage days in the window have a positive rate of 79%, against 31% on normal days. Those 5 days are 5/28 = 17.9% of the window (the run prints the same). The naive retrain predicts 14% too many positives on the clean test weeks (ratio 1.143) while the old model is at 0.974. Weak answer: "The new model is worse, so keep the old one forever." Strong answer: "The four-week window is dominated by an outage and a promo. I would train on 28 weeks, drop or relabel the outage days, add a promo flag, and promote only if it beats the champion on a clean later holdout."
 
@@ -4328,7 +4329,7 @@ In this run the ranking (AUC) is the same for every model (about 0.797); the dam
 - Strong: gives an unbiased estimate and its cost (sample size computed), and improves it with stratification and weights.
 - Strong: adds a standing process and uses the sample to improve the model.
 - Weak: "label more data" with no sampling design, or trusting the 90% figure.
-- Cross-reference: Book 4 Part 8 has "Canary labels and label budgets" and "Retraining pitfalls and feedback loops"; Book 1 Part 7 has "Selection bias and counterfactual evaluation" (inverse propensity scoring).
+- Cross-reference: Book 4 Part 8 Q25 covers label budgets, Book 4 Part 8 Q33 covers feedback loops, and Book 1 Part 7 Q32 covers inverse propensity scoring.
 
 **Example:** (illustrative numbers) 1,000,000 items, 2% harmful = 20,000 harmful. The model catches 56.5% of them (11,300), and misses 8,700. Reviewers see all 11,300 flagged harmful items plus a slice of borderline items that contain only about 1,350 harmful ones, so reported recall is about 11,300 / (11,300 + 1,350) = 89%. A random sample of 20,000 items finds about 400 harmful, of which 56% were flagged: recall about 56% with a standard deviation of 2.5 points. Weak answer: "Recall is 90%, so users are wrong." Strong answer: "The 90% is computed on items the model already likes. I would take a random blind sample, weight it properly, and find the real recall is about 56%."
 
@@ -4445,7 +4446,7 @@ The run reproduces the prompt's pattern in a simulation: reported recall 0.894 a
 - Strong: knows a holdback or shadow run is the cleanest isolation and states the sample-size limit.
 - Strong: runs the incident (owner, freeze, timeline, decision rule, postmortem).
 - Weak: rolls back everything, or picks the most likely cause by gut.
-- Cross-reference: Book 6 Part 1 has "A 12% drop in orders is concentrated in one metro city and started on a Tuesday" (Q15 in Part 1) for the metric-drop side, and Book 4 Part 8 has "Scenario: your drift dashboard fires an alert for feature X. What do you do, in order?".
+- Cross-reference: Book 6 Part 1 Q15 covers the metric-drop side, and Book 4 Part 8 Q14 covers what to do when a drift alert fires.
 
 **Example:** (illustrative numbers) Conversion fell from 4.00% to 3.80%. Before: 50% iOS at 4.40% and 50% Android at 3.60%. After: 35% existing iOS at 4.40%, 35% existing Android at 3.50%, 30% new campaign users at 3.45%. Existing users average 3.95% versus 4.00% before: a -0.05 point rate effect. New users convert 0.50 points below the existing average on 30% of traffic: -0.15 points mix effect. Total -0.20 points (75% mix, 25% rate). The whole rate effect is Android: 20% of Android rows have a null feature and convert at 3.0%; Android rows with the feature are flat at about 3.6%. A 10% holdback on the old model shows no difference (-0.02 points, interval -0.15 to +0.11). Weak answer: "The model release did it, roll it back." Strong answer: "Three quarters is campaign mix, a quarter is the schema bug on Android, the model is clean; I fix the null feature, keep the model, and set a campaign-specific baseline."
 
@@ -4552,7 +4553,7 @@ holdback test: new model minus old model -0.023 pp, 95% CI [-0.150, +0.105] pp
 - Strong: sizes both slices with formulas and separates the cost-free audit from the costly release.
 - Strong: speaks about money, risk approval and a cap, and about using the data for retraining with weights.
 - Weak: "just label more data" or "retrain on more fraud", or a design with no cost estimate.
-- Cross-reference: Book 4 Part 8 has "Retraining pitfalls and feedback loops" and "Design question: the monitoring system for a card-fraud model with chargeback labels that arrive 30 to 90 days late"; Book 4 Part 8 also has "Canary labels and label budgets".
+- Cross-reference: Book 4 Part 8 Q33 (feedback loops), Book 4 Part 8 Q43 (card-fraud monitoring with late chargebacks) and Book 4 Part 8 Q25 (label budgets).
 
 **Example:** (illustrative numbers) 1,000,000 transactions a week, 0.5% fraud (about 5,000). In week 12 the model flags 3,713, of which about 2,620 are fraud (precision 70.6%) and 2,510 fraud transactions go unflagged (recall 51%). Missed-fraud rate among unflagged = 2,510 / 996,287 = 0.25%. A random audit of about 38,000 unflagged transactions finds around 96 fraud and pins the rate to within about plus or minus 20%. Weak answer: "Precision went up, so the model is improving." Strong answer: "Flagged-only labels flatter the model. I would audit a random 38,000 unflagged transactions and release a few hundred capped flagged ones, measure real recall and precision, and show that this costs about a fifth of one week of what we are missing."
 
@@ -4641,7 +4642,7 @@ exploration cost is 19.1% of one week of missed fraud
 **Say this first (1 line):** If only the share of positives changed, the flag rate is a known mix of the true-positive and false-positive rates, so I solve 0.29 = pi x 0.80 + (1 - pi) x 0.10 and get pi = 0.19 / 0.70 = 27.1%, then I correct the threshold for that new prior.
 
 **Clarifying questions:**
-- Are the 80% TPR and 10% FPR measured on a validation set whose positive share is the 20% training prior? Why: TPR and FPR do not depend on the prior, but only if they were measured per class.
+- Were the 80% TPR and 10% FPR measured on a labelled set from the same kind of population? Why: both are per-class rates, so the class mix of that set does not matter, but a different population would.
 - Is the 29% a share of cases at the same threshold as validation? Why: a different cut gives a different TPR and FPR pair.
 - What changed in the world (new channel, new region, a campaign)? Why: label shift assumes only the class mix moved. If the features of each class also moved, the formula is wrong.
 - How many production cases is the 29% based on? Why: it sets the width of the interval around the estimate.
@@ -4989,7 +4990,7 @@ mean(easy - hard) before -0.00, after 1.49
 
 **Follow-ups:**
 - Is all gaming bad? No. If changing the feature really reduces risk (paying bills on time), gaming it helps. The problem is features that can be changed without changing risk.
-- Related question in this part: Q38 (selection bias in monitoring labels) matters here too, since rejected applicants have no outcomes.
+- Is there a second bias? Yes. Rejected applicants have no outcomes, so the outcome-side check only sees approved people (Q13).
 
 **Common mistakes:** Retraining directly on gamed data. Treating a better score as better performance. Assuming secrecy fixes it. Dropping every visible feature. Forgetting that outcomes arrive late.
 
@@ -5104,7 +5105,7 @@ gate at 1%: rotation 1.2 -> drop 0.066 -> BLOCK
 
 **Common mistakes:** Replacing vectors in place. Testing only the platform's own benchmark. No version tag on stored vectors. Rolling back consumer code that did not change. Assuming a same-shape upgrade is compatible.
 
-### Q45 ⭐ 🔴 A team monitors an LLM app with an LLM-as-judge that scored 4.2 last month and 4.5 this month, but a human spot-check of 100 outputs shows no improvement. Explain how the judge itself can drift or be biased, how you would calibrate it against human labels, and what governance you would put around automated quality scores.
+### Q45 ⭐⭐ 🔴 A team monitors an LLM app with an LLM-as-judge that scored 4.2 last month and 4.5 this month, but a human spot-check of 100 outputs shows no improvement. Explain how the judge itself can drift or be biased, how you would calibrate it against human labels, and what governance you would put around automated quality scores.
 **Asked at:** AI-era RAG and LLM quality-regression guides (Braintrust RAG-observability article, Dataiku RAG-observability post, an Apptension RAG quality guide, practitioner posts on silent AI degradation); reported as a current theme in practitioner guides, not tied to a named employer; search snippets only, not opened
 **Say this first (1 line):** An LLM judge is a measuring instrument that can drift and can have biases (it likes long answers, its own style, a particular position), so a score going up is not quality going up until I have checked the judge against human labels and a frozen anchor set.
 
@@ -5204,12 +5205,13 @@ judge >=4.5 share 0.44; of those humans also >=4.5: 0.42
 ```
 
 **Follow-ups:**
+- How do you validate a judge before you first rely on it? Agreement with humans, bias checks and variance; Book 1 Part 10 Q56 covers it.
 - How many human labels do you need? Enough to estimate agreement within a few points; a few hundred, stratified by segment, and more when the decision is risky.
 - Could you use two judges? Yes, from different families, and flag disagreement for human review; it reduces self-preference but does not remove shared biases.
 
 **Common mistakes:** Believing the judge because the number moved. Comparing scores across judge or prompt changes. Calibrating once and never again. Ignoring length and position bias. Treating a 100-item human check as conclusive.
 
-### Q46 ⭐ 🔴 A tool-using LLM agent's task success rate fell from 82% to 74% after a third-party tool API changed its response format, and the failure was not visible in latency or error-rate dashboards. Explain how you would trace the failing step, what regression suite and contract tests would have caught it, and how to pick between prompt fixes, parsing fixes and fallback paths.
+### Q46 ⭐⭐ 🔴 A tool-using LLM agent's task success rate fell from 82% to 74% after a third-party tool API changed its response format, and the failure was not visible in latency or error-rate dashboards. Explain how you would trace the failing step, what regression suite and contract tests would have caught it, and how to pick between prompt fixes, parsing fixes and fallback paths.
 **Asked at:** AI-era RAG and LLM quality-regression guides (Braintrust RAG-observability article, Dataiku RAG-observability post, an Apptension RAG quality guide, practitioner posts on silent AI degradation); reported as a current theme in practitioner guides, not tied to a named employer; search snippets only, not opened
 **Say this first (1 line):** Latency and error dashboards only see that a call returned; they do not see that the tool's answer was read wrongly, so I trace failed runs step by step to the tool call, confirm with a contract test on the tool response, and fix the parsing layer first, not the prompt.
 
@@ -5320,6 +5322,7 @@ unknown format -> None -> fallback path; known formats parse
 
 **Follow-ups:**
 - What if the vendor changes a field's meaning but not its format? A schema test will not catch it; use value-level checks (ranges, known examples) and the regression suite of expected answers.
+- What if the tools come through an MCP (Model Context Protocol) server? Same idea: pin the server version where you can, compare its tool list and schemas on every change, and keep contract tests on the responses.
 - Where do you put the contract test? At the boundary in production (validate and alert) and in CI nightly against recorded plus live responses.
 
 **Common mistakes:** Watching only latency and errors. Parsers with silent defaults. Fixing in the prompt first. Testing against mocks only. Looking at the overall rate instead of the per-tool path.
@@ -5422,7 +5425,7 @@ true company-wide lift from the pool: 0%, yet the test reads 6.2%: interference
 ```
 
 **Follow-ups:**
-- How long should the holdout run? Until the lift curve is flat for a few weeks, typically more than one full cycle of the user behaviour. Related ideas on novelty in onboarding are in Book 6 Part 1, Q33, and on short-term versus long-term lift in Book 6 Part 1, Q39.
+- How long should the holdout run? Until the lift curve is flat for a few weeks, typically more than one full cycle of the user behaviour. Related ideas on novelty in onboarding are in Book 6 Part 1 Q33, and on short-term versus long-term lift in Book 6 Part 1 Q39.
 - What if the holdout shows a small positive lift? Ship if the cost is low; the number to quote is the holdout's, not week one's.
 
 **Common mistakes:** Shipping on week one. Reading the treated arm alone when supply is shared. Holdouts too small. Blaming seasonality without a check. Not saying what to do.
@@ -5522,7 +5525,7 @@ cost scales with share: 25% of the 2% holdout cost
 ```
 
 **Follow-ups:**
-- When is a holdout not worth it? When the model's value is small or decay is slow and visible in cheap proxies. Related ideas appear in Book 6 Part 1, Q39 (long-term holdouts for a recommender).
+- When is a holdout not worth it? When the model's value is small or decay is slow and visible in cheap proxies. Related ideas appear in Book 6 Part 1 Q39 (long-term holdouts for a recommender).
 - How do you keep the holdout honest? Fix assignment by hashed user ID, log exposure, and check balance (sample-ratio check) each week.
 
 **Common mistakes:** Treating the cost as 2% of everything. Under-sizing the holdout so it cannot see the effect. Letting holdout users leak into treatment. Choosing a share without a detectable-effect target.
@@ -5555,7 +5558,7 @@ cost scales with share: 25% of the 2% holdout cost
 **Risks:**
 - Pooling old and new data at equal weight pulls the model back to the old rules (naive pooling at weight 0.02 was clearly worse than new-only in my run).
 - Six weeks may not cover a full cycle (month-end, festival), so seasonal patterns are missing.
-- Overfitting a complex model to few events.
+- Overfitting a complex model to few events. The simulation has 86 events and 30 features, under 3 events per feature, so it is well below the rough guide above; with real data I would cut features or regularise harder.
 - Labels in new regime may still be immature (see Q28 in this part).
 
 **What the interviewer scores:**
@@ -5565,7 +5568,7 @@ cost scales with share: 25% of the 2% holdout cost
 - Weak: "retrain on everything" or "wait for more data".
 - Weak: no interim plan.
 
-**Example:** (illustrative simulation with 30 features, four of which change meaning) The old model scores AUC 0.832 on future new-regime data, a model trained on 500 new-regime rows (86 events) scores 0.910, naive pooling with a low old weight scores 0.856, and shrinking toward the old coefficients scores 0.911. So the old model is clearly stale and naive pooling is worse than new-only, but shrinking gives no clear gain in my run (30 samples: 0.906 versus 0.903, sd 0.008 and 0.006). The promotion margin is therefore twice the sd, about 0.012. Weak answer: "Wait six months for data." Strong answer: "Interim guardrails, a simple new model, shrink toward the old where stable, a pre-agreed promotion test."
+**Example:** (illustrative simulation with 30 features, four of which change meaning) The old model scores AUC 0.832 on future new-regime data, a model trained on 500 new-regime rows (86 events) scores 0.910, naive pooling with a low old weight scores 0.856, and shrinking toward the old coefficients scores 0.911. So the old model is clearly stale and naive pooling is worse than new-only, but shrinking gives no clear gain in my run (over 30 samples: new-only 0.906 with sd 0.008, shrink-to-old 0.903 with sd 0.006). The promotion margin is therefore twice the sd, about 0.012. Weak answer: "Wait six months for data." Strong answer: "Interim guardrails, a simple new model, shrink toward the old where stable, a pre-agreed promotion test."
 
 **Code:**
 ```python
@@ -5646,7 +5649,7 @@ promotion rule used: new model must beat the interim model by more than twice th
 
 **Common mistakes:** Pooling old and new at equal weight. Throwing away all old data. A complex model on a few events. Promoting on a small gain. No interim plan or human oversight.
 
-### Q50 ⭐ 🔴 A degraded model went unnoticed for three weeks and leadership wants a written account and a plan. Explain how you would structure a blameless postmortem for an ML failure, which detection and ownership gaps you would look for, how you would size the business impact, and what you would commit to as concrete monitoring and process changes.
+### Q50 ⭐⭐ 🔴 A degraded model went unnoticed for three weeks and leadership wants a written account and a plan. Explain how you would structure a blameless postmortem for an ML failure, which detection and ownership gaps you would look for, how you would size the business impact, and what you would commit to as concrete monitoring and process changes.
 **Asked at:** Production-degradation question banks (Dataford pages such as 'if a model's performance drops in production, what is your step-by-step diagnostic process', a Prepfully 'diagnose and fix a model deployed to production that underperformed' answer page, a TryExponent production-ML course page); commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** A blameless postmortem asks why the system allowed a three-week failure to go unseen, not who caused it; I write a timeline, find the detection and ownership gaps, size the loss as a range, and commit to a few monitoring and process changes with owners and dates.
 
@@ -5747,3 +5750,95 @@ loss avoided with a null-rate monitor: about Rs 150 lakh
 
 **Common mistakes:** Hunting for a culprit. One exact loss figure. A long list of vague actions. No owner. Skipping the timeline. Forgetting the labelled-metric delay when judging what monitors could have caught.
 
+### Q51 ⭐⭐ 🟡 To halve serving latency, a team replaced a float32 classifier with an int8-quantised version. Accuracy on the whole test set fell by only half a point, but complaints from users writing in one language, about 8% of traffic, rose sharply. Explain how you would confirm that quantisation is the cause, size the damage, fix it without giving up all the speed, and gate the next model conversion.
+**Asked at:** No interview question page located for this exact scenario; editor-designed around model-conversion parity checks (no search run for it)
+**Say this first (1 line):** A converted model is a new model, so I score the float and int8 versions on exactly the same rows, segment by segment; if decisions change mostly in one group, I roll that group back to float, find the layer that lost precision, and release only when every important segment passes.
+**Clarifying questions:**
+- Did anything else ship with the quantised model (tokeniser, preprocessing, runtime, hardware)? Why: any of these can change outputs, and I need to isolate the conversion.
+- Is it post-training or quantisation-aware, per-tensor or per-channel, weights only or activations too? Why: it decides where precision can be lost and what the cheap fix is.
+- Do I have labelled rows for that language, and how many? Why: a half-point overall change can hide a large loss in a small group.
+- What latency budget does the product need? Why: it tells me how much I can give back (some layers in float) and still meet it.
+**Approach:**
+1. Contain: if the float model can still serve, route the affected language to it while I investigate. It is a config change if both versions are deployed.
+2. Confirm: replay the same inputs through both models. Count changed decisions and accuracy by language. Same inputs and same preprocessing means any difference comes from the conversion.
+3. Locate: compare intermediate outputs layer by layer on affected rows. Look for weights or activations with one large value that stretches the int8 range, so that small values round to zero.
+4. Fix, cheapest first: per-channel weight scales, better calibration data that includes the affected language, keeping the sensitive layer in float, then quantisation-aware training. Re-measure latency after each.
+5. Gate: parity on a frozen set sliced by language and other key segments, with a limit on accuracy drop and on changed decisions, before any conversion, runtime or hardware change goes live.
+**Metrics:**
+- Accuracy per segment for float and int8, on the same rows.
+- Changed-decision rate = rows where the two versions decide differently / all rows, overall and per segment.
+- Largest absolute output difference, and p95 latency of each version.
+- Guardrail: complaint rate per language after release.
+**Risks:**
+- Judging on overall accuracy. A small group barely moves it.
+- Calibrating activation ranges on a sample with almost no rows from the small group.
+- Changed decisions can cancel: some rows improve and some get worse, so report both accuracy and the changed-decision rate.
+- Testing on a different runtime or chip from production.
+**What the interviewer scores:**
+- Strong: treats the quantised artefact as a new model and compares on identical rows.
+- Strong: slices by segment and names a mechanism (one large range crushing small values).
+- Strong: gives fixes that keep most of the speed, and a release gate.
+- Weak: "int8 loses a bit of accuracy, that is expected", or only retrains.
+**Example:** (illustrative simulation) Group B is 8% of traffic and depends on small weights; group A depends on large ones. With one scale for the whole weight matrix, two of B's four weights round to zero. Overall accuracy moves from 90.3% to 89.8%, which looks harmless. Group B falls from 89.9% to 83.5%, and 13.2% of its decisions change, against 1.2% overall. One scale per output unit (per-channel) restores B to 89.9%. The simulation quantises weights only; real int8 serving often quantises activations too, which needs its own check. Weak answer: "Half a point is within tolerance." Strong answer: "Half a point overall is six points for this language. I send that traffic back to float, switch to per-channel scales, re-test by language and add that slice to the gate."
+**Code:**
+```python
+# Q51: per-tensor int8 weight quantisation hurts one segment (illustrative simulation)
+import numpy as np
+rng = np.random.default_rng(51)
+n = 200_000
+is_b = rng.random(n) < 0.08                       # group B: 8% of traffic
+
+X = np.zeros((n, 8))
+X[~is_b, :4] = rng.normal(0, 1, ((~is_b).sum(), 4))     # group A features, scale about 1
+X[is_b, 4:] = rng.normal(0, 100, (is_b.sum(), 4))       # group B features are raw counts
+
+# two output units, one per group; the logit is their sum
+W = np.array([[3.0, -2.0, 1.5, 4.0, 0, 0, 0, 0],
+              [0, 0, 0, 0, 0.040, -0.012, 0.028, -0.014]])
+y = rng.random(n) < 1 / (1 + np.exp(-(X @ W.sum(axis=0))))
+
+def quantise(W, per_channel):
+    peak = np.abs(W).max(axis=1, keepdims=True) if per_channel else np.abs(W).max()
+    scale = peak / 127                                   # symmetric int8
+    return np.round(W / scale) * scale
+
+def predict(W):
+    return X @ W.sum(axis=0) > 0
+
+base = predict(W)
+def report(name, Wq):
+    p = predict(Wq)
+    acc = lambda m: (p[m] == y[m]).mean()
+    flips = lambda m: (p[m] != base[m]).mean()
+    print(f"{name:16s} acc all {acc(slice(None)):.3f}  A {acc(~is_b):.3f}  B {acc(is_b):.3f}"
+          f"  | changed decisions: all {flips(slice(None)):.1%}  B {flips(is_b):.1%}")
+    return acc(slice(None)), acc(~is_b), acc(is_b)
+
+f = report("float32", W)
+t = report("int8 per-tensor", quantise(W, False))
+c = report("int8 per-channel", quantise(W, True))
+levels = np.round(W[1, 4:] / (np.abs(W).max() / 127)).astype(int)
+print("group B weights as int8 levels, per-tensor:", levels.tolist())
+assert f[0] - t[0] < 0.015 and f[2] - t[2] > 0.05      # small overall, large in B
+assert abs(c[2] - f[2]) < 0.005 and abs(t[1] - f[1]) < 0.005
+
+# release gate on the worst segment, not on the average
+for name, r in (("per-tensor", t), ("per-channel", c)):
+    drop_all, drop_b = (f[0] - r[0]) * 100, (f[2] - r[2]) * 100
+    verdict = "pass" if drop_all <= 1 and drop_b <= 1 else "BLOCK"
+    print(f"gate (max 1 point drop, overall and per group) {name}: all {drop_all:.1f}, B {drop_b:.1f} -> {verdict}")
+```
+**Output (my run):**
+```text
+float32          acc all 0.903  A 0.903  B 0.899  | changed decisions: all 0.0%  B 0.0%
+int8 per-tensor  acc all 0.898  A 0.903  B 0.835  | changed decisions: all 1.2%  B 13.2%
+int8 per-channel acc all 0.903  A 0.903  B 0.899  | changed decisions: all 0.1%  B 0.1%
+group B weights as int8 levels, per-tensor: [1, 0, 1, 0]
+gate (max 1 point drop, overall and per group) per-tensor: all 0.5, B 6.4 -> BLOCK
+gate (max 1 point drop, overall and per group) per-channel: all 0.0, B 0.0 -> pass
+```
+**Follow-ups:**
+- How is this different from training-serving skew? Skew is the same model getting different features (Q6). Here the features are the same and the model changed. Book 4 Part 6 Q10 covers parity checks for ONNX export, and Book 4 Part 6 Q29 covers int8 quantisation.
+- Per-channel did not fix it. What next? Keep the worst layers in float, or train with quantisation simulated (quantisation-aware training). Check your toolkit's docs for which layers and options it supports.
+- What else needs the same gate? Pruning, distillation, a new runtime or GPU type, and a smaller model behind a router.
+**Common mistakes:** Shipping on the average. Comparing the two versions on different samples. Ignoring the rows that changed. Blaming the users' language instead of the conversion. No float fallback kept after release.

@@ -2,9 +2,9 @@
 
 **Topic:** Scenario-based product-metrics questions for Data Scientist, Product Analyst and ML Engineer loops at Indian product companies, GCCs and global tech: DAU, WAU and MAU drops, conversion, retention and revenue drops, one metric up while another is down, Simpson's paradox and mix shift, metric definition and instrumentation changes, seasonality and holidays, new versus existing users, platform, version and geography breakdowns, notification, ranking and pricing changes, success metrics for a new feature, north-star and guardrail metrics, funnel and cohort diagnosis, decomposition trees, SQL-flavoured follow-ups at concept level, and AI-era twists (metrics for a GenAI feature).
 
-**Target:** 55  |  **Actual:** 55 (⭐⭐⭐ 18, ⭐⭐ 25, ⭐ 12)  |  **Date:** 2026-10-30  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 55  |  **Actual:** 56 (⭐⭐⭐ 15, ⭐⭐ 32, ⭐ 9)  |  **Date:** 2026-10-30  |  **Status:** Complete (answers merged, checked, reviewed)
 
-**Scope note:** this part owns diagnosing and defining metrics in product settings. It does not repeat the experiment theory in Book 1 Part 10 (choosing primary and guardrail metrics for a test, the Simpson's paradox definition inside an A/B test, reading a test where the primary metric and a guardrail disagree); the questions here are the same ideas met as live business situations (a dashboard drop, a rollup, a launch review), so Wave B answers should cross-reference those Book 1 questions only by checked headings. Book 6 Part 4 owns ambiguous experiment situations; Book 3 owns the full SQL; Book 2 owns GenAI internals (here only the metrics of a GenAI feature). All numbers in the prompts are invented illustrative numbers, not data from any company. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part owns diagnosing and defining metrics in product settings. It does not repeat the experiment theory in Book 1 Part 10 (choosing primary and guardrail metrics for a test, the Simpson's paradox definition inside an A/B test, reading a test where the primary metric and a guardrail disagree); the questions here are the same ideas met as live business situations (a dashboard drop, a rollup, a launch review). Book 6 Part 4 owns ambiguous experiment situations; Book 3 owns the full SQL; Book 2 owns GenAI internals (here only the metrics of a GenAI feature). All numbers in the prompts are invented illustrative numbers, not data from any company. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch snippet or result summary only (see research_notes/Book6_Part01_sources.md). Searches returned metric-drop and root-cause question banks (Interview Query, Prachub, Codemia), product-sense and north-star pages (Dataford, datainterview.com), Simpson's-paradox prompts, metric trade-off guides, a checkout-conversion case page, Indian analyst interview guides (Interview Query, AmbitionBox, Dataford) and GenAI-chatbot metric posts. No result tied a single scenario to a named employer, so 'Asked at' lines name guide families only ('commonly reported in public guides'); scenarios marked as editor-designed have no located public page. Star counts and difficulty tags are editorial. No salary figures appear anywhere in this part.
 
@@ -22,7 +22,7 @@
 - What changed outside the product (marketing spend, a holiday, a competitor, an OS update)? Why: "no release notes" does not mean no change.
 
 **Approach:**
-1. Restate the numbers. 1.00M to 0.98M to 0.90M is -8.2% week over week and -10.0% over two weeks. The "10% week over week" is really 10% over two weeks; the latest week is -8.2%. I would say out loud which one I am diagnosing.
+1. Restate the numbers. 1.00M to 0.98M to 0.90M is -8.2% week over week and -10.0% over two weeks. The headline 10% is a two-week change; the latest week is -8.2%. I would say out loud which one I am diagnosing.
 2. Hour one, validate the data: pipeline freshness, event volume by hour, duplicate or missing partitions, a second source (backend logins, server logs). If the sources disagree, stop and fix the measurement first.
 3. Judge noise: compare to the usual week-over-week wobble. An 8% move against a 1% wobble is not noise.
 4. Cut by time (which day did it step), platform, app version, country, new versus existing, acquisition channel. Rank segments by share of the absolute drop, not by percent change.
@@ -47,7 +47,7 @@
 - Strong: separates internal causes (release, tracking) from external ones (season, competitor) and names the evidence for each.
 - Weak: jumps to "marketing must have cut spend" with no check.
 - Weak: lists causes with no order and no way to decide between them.
-- Cross-reference: Book 1 Part 10 has "A metric (conversion, orders) dropped after a launch. How would you investigate whether it is real, caused by the launch, or a data issue?"; this question is the dashboard-first version with no launch to blame.
+- Cross-reference: Book 1 Part 10 Q16 (a metric dropped after a launch); this question is the dashboard-first version with no launch to blame.
 
 **Example:** (illustrative numbers) DAU 1.00M, 0.98M, 0.90M. History says weekly wobble is about 0.8%, so -8.2% is about 10 sigma, not noise. By platform (million DAU, last week to this week): Android 0.44 to 0.37, iOS 0.40 to 0.40, Web 0.14 to 0.13. Android is 87.5% of the drop. Next query: Android by app version and by day. Weak answer: "Probably seasonality, let us wait a week." Strong answer: "The data is real, 88% of it is Android, I am checking Android versions and the start day, and a tracking break is my second hypothesis."
 
@@ -136,9 +136,9 @@ Web       0.14  0.13  -0.01          12.5%
 - Strong: picks one number for the launch review and says why.
 - Weak: a list of ten metrics with no priority.
 - Weak: taps, clicks or "feature users" as the north star.
-- Cross-reference: Book 1 Part 10 has "How do you choose the primary metric, guardrail metrics and secondary metrics for an experiment? Give an example."; this answer applies the same rule to a launch.
+- Cross-reference: Book 1 Part 10 Q3 (choosing primary, guardrail and secondary metrics); this answer applies the same rule to a launch.
 
-**Example:** (illustrative numbers) 500,000 eligible users. 120,000 saw the entry point (24%), 30,000 started (25% of those who saw), 21,000 settled (70% of started). In week 4, 12,000 users settled a split, so the north star is 2.4%. Of 6,000 week-1 settlers, 2,100 settled again (35%). Payment success is 98.20% in the holdout and 98.15% in treatment, a -0.05pp gap with z = -1.87 (not significant at the 5% level, but I would keep watching). Complaints rose from 40 to 42 per 100,000 (+5%). Weak answer: "30,000 splits were created, great." Strong answer: "2.4% of users settle a split weekly and 35% repeat, guardrails hold."
+**Example:** (illustrative numbers) 500,000 eligible users. 120,000 saw the entry point (24%), 30,000 started (25% of those who saw), 21,000 settled (70% of started). In week 4, 12,000 users settled a split, so the north star is 2.4%. Of 6,000 week-1 settlers, 2,100 settled again (35%). Payment success is 98.20% in the holdout and 98.15% in treatment (500,000 attempts each), a -0.05pp gap with z = -1.87 (not significant at the 5% level, but I would keep watching). Complaints rose from 40 to 42 per 100,000 (+5%). Weak answer: "30,000 splits were created, great." Strong answer: "2.4% of users settle a split weekly and 35% repeat, guardrails hold."
 
 **Code:**
 ```python
@@ -162,7 +162,7 @@ w1, w1_repeat = 6_000, 2_100
 print(f"4-week repeat among week-1 settlers: {w1_repeat/w1:.0%}")
 assert w1_repeat / w1 == 0.35
 
-# guardrail: core UPI payment success, treatment vs holdout (same size)
+# guardrail: core UPI payment success, treatment vs holdout (500,000 attempts each, treated as independent)
 n = 500_000
 p_c, p_t = 0.9820, 0.9815
 pool = (p_c + p_t) / 2
@@ -505,7 +505,7 @@ weeks 2-3 settle back to pre-sale level (108, 103 vs 101): hangover, not decline
 - Strong: asks about the version cut and the step cut before theories.
 - Weak: blames "users" or seasonality when the drop is only on one version and platform.
 - Weak: says "check the logs" with no decision rule.
-- Cross-reference: Book 1 Part 10 has "A metric (conversion, orders) dropped after a launch. How would you investigate whether it is real, caused by the launch, or a data issue?"
+- Cross-reference: Book 1 Part 10 Q16 (a metric dropped after a launch).
 
 **Example:** (illustrative numbers, per 100,000 v8.4 cart sessions) Product-bug world: event orders 2,600 and backend orders 2,600, conversion 2.6% in both. Measurement-bug world: event orders 2,600 but backend orders 3,100, so event conversion is 2.6% and true conversion is 3.1%. If Android is 60% of cart sessions and iOS stays at 3.1%, Android at 2.6% gives a blended 2.80%. Weak answer: "Roll back 8.4." Strong answer: "First compare backend orders for 8.4; rolling back a tracking bug fixes nothing."
 
@@ -595,7 +595,7 @@ Rule: event and backend both fall = product problem; only event falls = tracking
 - Strong: judges by the product's value metric and retention, not by DAU or time alone.
 - Weak: "DAU is the goal, so it is good" or "time fell, so it is bad".
 - Weak: no cuts offered.
-- Cross-reference: Book 1 Part 10 has "The test shows the primary metric up but revenue (or a guardrail) down or flat. How do you interpret and decide?"
+- Cross-reference: Book 1 Part 10 Q13 (primary metric up, guardrail down).
 
 **Example:** (illustrative numbers) Before: 1,000,000 DAU at 30 minutes is 30.0M minutes. After: existing users 1,000,000 at 27 minutes (27.0M) plus 50,000 new users at 12 minutes (0.6M) is 27.6M minutes. DAU is +5.0%, total time is -8.0%, and average per DAU is 26.29 minutes (-12.4%). Existing users lost 3.0M minutes and new users added 0.6M. The whole loss is in the existing base. Weak answer: "DAU is the goal, ship it." Strong answer: "Existing users spend 10% less, I need to know if they got what they wanted faster or stopped enjoying it."
 
@@ -677,7 +677,7 @@ The whole loss sits in existing users; the new users add a little.
 - Strong: suggests a modified variant, not just a yes or no.
 - Weak: "DAU is up, ship it" or "uninstalls are up, kill it" with no numbers.
 - Weak: ignores that opt-outs reduce every future campaign.
-- Cross-reference: Book 1 Part 10 has "The test shows the primary metric up but revenue (or a guardrail) down or flat. How do you interpret and decide?"
+- Cross-reference: Book 1 Part 10 Q13 (primary metric up, guardrail down).
 
 **Example:** (illustrative numbers) 200,000 users per arm. Uninstalls 1.2% versus 1.5%: 600 extra uninstalls per arm, 95% interval 0.23 to 0.37pp, z = 8.2. Treat the 2% DAU lift as constant and the monthly uninstall gap as repeating: the DAU index (treatment / control) is 1.0169 at month 1, 1.0107 at month 3, 1.0016 at month 6 and 0.9985 at month 7. The lift is gone by month 7. Weak answer: "Ship, DAU is the goal." Strong answer: "The guardrail breach is real and the lift decays against it; I want a capped variant."
 
@@ -776,7 +776,7 @@ Assumes the lift stays 2% and the uninstall rate repeats monthly: both are thing
 - Strong: asks about definition and cohort age.
 - Weak: "retention is down, let us improve onboarding."
 - Weak: no segmentation plan.
-- Cross-reference: Book 1 Part 10 has "What is Simpson's paradox? Give an A/B-test example where the variant wins overall but loses in every segment."; this is the same trap met in a cohort chart.
+- Cross-reference: Book 1 Part 10 Q10 (Simpson's paradox); this is the same trap met in a cohort chart.
 
 **Example:** (illustrative numbers) Organic users retain 30% and paid users 10% at Day 7. The old mix is 50% organic: 0.5 x 30 + 0.5 x 10 = 20%. Recent cohorts have organic shares of 40%, 35% and 20%, which gives 18%, 17% and 14%, exactly the numbers in the question, with no change in either channel. Standardised to the old mix, the last cohort is 20.0%: mix explains all of it. In a regression world where organic fell to 26% and paid to 8.5% on the same 20% organic mix, blended retention is 12.0%, standardised retention is 17.2%, and the total fall of 8.0 points splits into 2.75 within-channel and 5.25 mix. Weak answer: "Fix onboarding." Strong answer: "Standardise to the old mix first; it separates what changed in who came from what changed in the product."
 
@@ -951,7 +951,7 @@ mix is 51% of the AOV fall
 - Strong: says which number to use for decisions (segment rates and total orders).
 - Weak: only names "Simpson's paradox" with no numbers.
 - Weak: tells the exec the headline is wrong instead of incomplete.
-- Cross-reference: Book 1 Part 10 has "What is Simpson's paradox? Give an A/B-test example where the variant wins overall but loses in every segment."; here it is a dashboard rollup.
+- Cross-reference: Book 1 Part 10 Q10 (Simpson's paradox); here it is a dashboard rollup.
 
 **Example:** (illustrative numbers) Before: 5,000 mobile sessions at 2.0% plus 5,000 desktop at 6.0%: 100 + 300 = 400 orders, 4.0%. After: 6,000 mobile at 2.2% plus 4,000 desktop at 6.2%: 132 + 248 = 380 orders, 3.8%. Both segment rates rose by 0.2pp and the overall fell by 0.2pp. Within effect is +0.20pp, mix effect is -0.40pp. Weak answer: "The data must be wrong." Strong answer: "The mix moved 10 points to mobile; the product improved everywhere, and I would show the exec the table."
 
@@ -1040,7 +1040,7 @@ mobile share that gives 3.8%: 60%
 - Strong: says what would make them wrong (offsetting branches, mix). Weak: stops at the first plausible cause.
 - Strong: ends with an action and an owner. Weak: ends with "I would investigate more".
 
-**Example:** (illustrative numbers) Last month: 1,000,000 users x 5.0% conversion x 1.6 orders per buyer x Rs 500 AOV = Rs 40.0 million. This month: 980,000 users x 4.6% x 1.6 x Rs 510 = Rs 36.79 million, so -8.04%. Log split: conversion -Rs 3.20 million (about 100% of the fall), users -Rs 0.78 million (24%), AOV +Rs 0.76 million (offset of -24%), orders per buyer 0. Also 30 days versus 31 days: revenue per day is -5.0%, so 3.2 points of the 8 are the calendar. Drill into conversion: android falls 5.0% to 4.5% on 80% of traffic, which accounts for the whole 0.4 point blended fall (5.0% to 4.6%), ios and web are flat. Next question: what changed on android? Weak answer: "Maybe seasonality or a competitor." Strong answer: "Calendar is 3 of the 8 points, conversion on android is the rest, AOV rise hides it, I check the android release and checkout errors next."
+**Example:** (illustrative numbers) Last month: 1,000,000 users x 5.0% conversion x 1.6 orders per buyer x Rs 500 AOV = Rs 40.0 million. This month: 980,000 users x 4.6% x 1.6 x Rs 510 = Rs 36.79 million, so -8.04%. Log split: conversion -Rs 3.20 million (about 100% of the fall), users -Rs 0.78 million (24%), AOV +Rs 0.76 million (offset of -24%), orders per buyer 0. Also 30 days versus 31 days: revenue per day is -5.0%, so 3.2 points of the 8 are the calendar. Drill into conversion: android falls 5.0% to 4.5% on 80% of traffic, which accounts for the whole 0.4 point blended fall (5.0% to 4.6%), ios and web are flat. Next question: what changed on android? Weak answer: "Maybe seasonality or a competitor." Strong answer: "Revenue per day is down 5%, so about 3 of the 8 points are just the shorter month. Inside what is left, android conversion is the big mover and a higher AOV partly hides it. I rebuild the tree on per-day users before sizing each branch, then check the android release and checkout errors."
 
 **Code:**
 ```python
@@ -1093,7 +1093,7 @@ web      share-weighted drop +0.00 pts of conversion
 **Follow-ups:**
 - Two branches both fell. What now? Rank by contribution and treat them as separate hypotheses. If they are linked (a bug lowers conversion and so orders per buyer) fix the upstream one first.
 - Where does the tree stop being useful? When the next level cannot be queried (no data) or the cause is a decision, not a number. Then I switch to timeline matching and an experiment or holdout.
-- Is there a cross-reference? The same ideas in A/B form are in Book 1 Part 10, Q16 ("A metric (conversion, orders) dropped after a launch. How would you investigate whether it is real, caused by the launch, or a data issue?").
+- Is there a cross-reference? The same ideas in A/B form are in Book 1 Part 10 Q16 ("A metric (conversion, orders) dropped after a launch. How would you investigate whether it is real, caused by the launch, or a data issue?").
 
 **Common mistakes:**
 - Comparing a 31-day month with a 30-day month without adjusting.
@@ -1190,7 +1190,7 @@ overstatement           : +4.0%
 - Fixing the dashboard filter and not the event.
 - Forgetting that conversion built on the bad event is also wrong, not only the order count.
 
-### Q14 ⭐⭐⭐ 🔴 The company redefined 'active user' in the middle of the quarter, from any app open to any open followed by a meaningful action, and the new dashboard shows MAU down 14% overnight. Explain how you would report the quarter honestly, rebuild a comparable series, and what you would say to an exec who wants to know if the business shrank.
+### Q14 ⭐⭐ 🔴 The company redefined 'active user' in the middle of the quarter, from any app open to any open followed by a meaningful action, and the new dashboard shows MAU down 14% overnight. Explain how you would report the quarter honestly, rebuild a comparable series, and what you would say to an exec who wants to know if the business shrank.
 **Asked at:** No public page located for this exact scenario; editor-designed from standard metric-diagnosis patterns (measurement validity, definitions, segmentation) that the metric-drop guides describe in general terms; search snippets only, not opened
 **Say this first (1 line):** The 14% is a definition change, not a business change until I prove otherwise, so I backfill both definitions on raw events for the whole quarter, report one series like for like, and show the step as a bridge.
 
@@ -1269,7 +1269,7 @@ bridge (M): old Apr 10.0 -> definition step -1.42 -> real change 0.02 = new Jun 
 **Follow-ups:**
 - What if the new definition is better but history cannot be rebuilt? Report a sampled rebuild with a stated error, and show both series for a quarter of overlap.
 - What if the exec insists on the old number for the board deck? Show both with the bridge. Do not report an unlabelled stitched series.
-- How is this different from a tracking bug? A bug is an error in the same definition. A definition change is a deliberate new ruler. Both need a restatement, but the bug is also corrected, not versioned. See also Book 6 Part 1 Q38, which is about a changed denominator.
+- How is this different from a tracking bug? A bug is an error in the same definition. A definition change is a deliberate new ruler. Both need a restatement, but the bug is also corrected, not versioned. See also Q38, which is about a changed denominator.
 
 **Common mistakes:**
 - Reporting -14% as business decline.
@@ -1277,7 +1277,7 @@ bridge (M): old Apr 10.0 -> definition step -1.42 -> real change 0.02 = new Jun 
 - Comparing new-definition months to old-definition history.
 - Forgetting to restate retention and ARPU, which use the same denominator.
 
-### Q15 ⭐⭐⭐ 🔴 A 12% drop in orders is concentrated in one metro city and started on a Tuesday. The city had heavy rain, a competitor discount, and a local delivery-partner strike in the same week. Describe how you would separate the explanations and quantify each, and what data you would need beyond your own logs.
+### Q15 ⭐⭐ 🔴 A 12% drop in orders is concentrated in one metro city and started on a Tuesday. The city had heavy rain, a competitor discount, and a local delivery-partner strike in the same week. Describe how you would separate the explanations and quantify each, and what data you would need beyond your own logs.
 **Asked at:** Metric-drop and root-cause question banks (an Interview Query metrics-drop guide, Prachub root-cause pages, Codemia 'Diagnose a drop in DAU' practice problems); commonly reported in public guides for data scientist and product analyst loops at global tech and Indian product companies; search snippets only, not opened
 **Say this first (1 line):** Three causes hit the same week, so I split by where they act (demand side or supply side), use other cities as a counterfactual, estimate rain from history, and use outside data for the competitor; what I cannot separate I report as a range.
 
@@ -1289,7 +1289,7 @@ bridge (M): old Apr 10.0 -> definition step -1.42 -> real change 0.02 = new Jun 
 - Did the competitor discount cover the whole city and which categories? It tells me which orders should move.
 
 **Approach:**
-1. Establish the counterfactual: what this city would have done without the week. Use the city's own history and a control group of similar cities (difference in differences, or a synthetic control; see Book 1 Part 10, Q28 and Q49 for the method).
+1. Establish the counterfactual: what this city would have done without the week. Use the city's own history and a control group of similar cities (difference in differences, or a synthetic control; see Book 1 Part 10 Q28 and Book 1 Part 10 Q49 for the method).
 2. Split the funnel to separate demand from supply: app opens, searches, orders placed, orders fulfilled, cancellations by reason ("no partner available").
 3. Strike: look for supply signals. Partner online hours, assignment time, "no partner found" cancellations, ETAs shown. If placed orders held and fulfilment fell, it is supply.
 4. Rain: estimate the rain effect from history (past rainy days in this and other cities, with mm of rain as a regressor), then apply it to this week's rain.
@@ -1370,7 +1370,7 @@ rain orders -137; competitor (demand remainder) -344
 **Follow-ups:**
 - How would you check the competitor effect cleanly? Compare zones or categories where the discount applied against those where it did not (difference in differences), and look at users who opened a competitor-priced category.
 - What if the strike ends and orders do not recover? Then some of it was lasting: lost users or habit change. Track returning-user rate and cohort recovery for weeks.
-- Could a geo experiment work? Not for a past event; for a future response use matched markets (Book 1 Part 10, Q44).
+- Could a geo experiment work? Not for a past event; for a future response use matched markets (Book 1 Part 10 Q44).
 
 **Common mistakes:**
 - Treating the three causes as additive percentages without a counterfactual.
@@ -1387,15 +1387,15 @@ rain orders -137; competitor (demand remainder) -344
 - Are the orders-per-user and cancellation differences statistically significant, and over how many days? A -1.5% on a small sample can be noise.
 - Which categories and price points gained impressions? That shows what the ranker now prefers.
 - Are cancellations driven by the customer, restaurant or stock? Stock-outs point at a ranker that ignores availability.
-- Was the test long enough to pass the novelty window? Novelty inflates CTR early (Book 1 Part 10, Q8).
+- Was the test long enough to pass the novelty window? Novelty inflates CTR early (Book 1 Part 10 Q8).
 
 **Approach:**
-1. Check validity first: sample ratio, logging, same exposure rules (Book 1 Part 10, Q6).
+1. Check validity first: sample ratio, logging, same exposure rules (Book 1 Part 10 Q6).
 2. Show the whole funnel per user: impressions, clicks, add-to-cart, orders placed, orders cancelled, orders completed.
 3. Find the mechanism by cuts: items that gained position (price, ETA, stock, category, discount), new versus returning users, query types.
 4. Likely mechanisms: clickbait (attractive thumbnails, deep discounts, curiosity), more clicks on items that are out of stock or slow, position bias (higher slot gets more clicks regardless of fit), wider but worse matching (more browsing, fewer decisions), diversity loss.
 5. Decide on the metric closest to value: completed orders per user (or revenue per user net of refunds), with cancellations as a guardrail. CTR becomes a diagnostic.
-6. Long-run check: keep a long-term holdout (Book 1 Part 10, Q24), run 4 to 8 weeks, watch repeat orders, retention, and novelty decay (new versus returning, week by week).
+6. Long-run check: keep a long-term holdout (Book 1 Part 10 Q24), run 4 to 8 weeks, watch repeat orders, retention, and novelty decay (new versus returning, week by week).
 7. If the orders loss is real, fix the objective: train the ranker on orders or add availability and ETA to the score, then retest.
 
 **Metrics:**
@@ -1463,7 +1463,7 @@ clicks per user 5.00 -> 5.35; completed orders per 100 clicks 15.2 -> 13.8
 **Follow-ups:**
 - What if orders per user were flat and only cancellations rose? Still a loss: users get a worse experience and support cost rises. Look at revenue net of cancellations.
 - Why not trust CTR when it rose significantly? Significance says the change is real, not that it is valuable. It can be real and harmful.
-- How do you know the harm is not just novelty? Plot the effect by experiment week and by new versus returning users; novelty decays, harm that stays or grows is real. See also Book 1 Part 10, Q13 for the general rule when a primary metric and a guardrail disagree.
+- How do you know the harm is not just novelty? Plot the effect by experiment week and by new versus returning users; novelty decays, harm that stays or grows is real. See also Book 1 Part 10 Q13 for the general rule when a primary metric and a guardrail disagree.
 
 **Common mistakes:**
 - Deciding on the proxy that the model was trained to optimise.
@@ -1571,7 +1571,7 @@ incremental orders per 100 exposed sessions 0.20
 - Measuring quality only by LLM-judge without human calibration.
 - Ignoring cost per success and latency.
 
-### Q18 ⭐⭐⭐ 🔴 Average revenue per user (ARPU) fell from Rs 112 to Rs 104 company-wide, but ARPU rose in every one of the three countries you operate in. Show with a small numeric table how a mix shift produces this, how you would split the change into a within-country effect and a mix effect, and what you would report.
+### Q18 ⭐⭐ 🔴 Average revenue per user (ARPU) fell from Rs 112 to Rs 104 company-wide, but ARPU rose in every one of the three countries you operate in. Show with a small numeric table how a mix shift produces this, how you would split the change into a within-country effect and a mix effect, and what you would report.
 **Asked at:** Statistics-trap and Simpson's-paradox question banks (Codemia and Prachub Simpson's paradox prompts, an Educative data-science course page, a KDnuggets traps article); commonly reported in public guides for global tech loops; search snippets only, not opened
 **Say this first (1 line):** This is mix shift (Simpson's paradox in a rollup): ARPU rose inside every country but users moved toward the lower-ARPU country, so the blend fell; I split the change into a within-country effect and a mix effect and report both.
 
@@ -1610,7 +1610,7 @@ incremental orders per 100 exposed sessions 0.20
 - Strong: reports constant-mix ARPU and total revenue. Weak: reports only the blended fall.
 - Strong: connects to action (planned growth versus a leak). Weak: "ARPU is down, fix it".
 
-**Example:** (illustrative numbers) Last period: user shares A 30%, B 30%, C 40%; ARPU Rs 200, 100, 55; company ARPU = 60 + 30 + 22 = Rs 112. This period: shares A 20%, B 30%, C 50%; ARPU Rs 210, 105, 61; company ARPU = 42 + 31.5 + 30.5 = Rs 104. Every country is up (+5.0%, +5.0%, +10.9%). Convention 1: within +6.9, mix -14.9, total -8.0. Convention 2: within +6.5, mix -14.5, total -8.0. Constant-mix ARPU is Rs 118.9 against Rs 112 last period. Weak answer: "ARPU fell 7%, something is broken." Strong answer: "Each market improved; the blend fell because the share of the Rs 55 market rose from 40% to 50%. At constant mix ARPU is up 6.1%."
+**Example:** (illustrative numbers) Last period: user shares A 30%, B 30%, C 40%; ARPU Rs 200, 100, 55; company ARPU = 60 + 30 + 22 = Rs 112. This period: shares A 20%, B 30%, C 50%; ARPU Rs 210, 105, 61; company ARPU = 42 + 31.5 + 30.5 = Rs 104. Every country is up (+5.0%, +5.0%, +10.9%). Convention 1: within +6.9, mix -14.9, total -8.0. Convention 2: within +6.5, mix -14.5, total -8.0. Constant-mix ARPU is Rs 118.9 against Rs 112 last period. Weak answer: "ARPU fell 7%, something is broken." Strong answer: "Each market improved; the blend fell because the share of the Rs 55 market rose from 40% to 50%. At constant mix ARPU is up 6.2%."
 
 **Code:**
 ```python
@@ -1658,7 +1658,7 @@ ARPU at old mix with new country ARPUs: 118.9 (vs 112.0 last period)
 ```
 
 **Follow-ups:**
-- Which number do you tell the board? Both: constant-mix ARPU for performance and blended ARPU for what the company earns per user, with total revenue. See also Book 1 Part 10, Q10 (Simpson's paradox in an A/B test) for the same arithmetic inside an experiment.
+- Which number do you tell the board? Both: constant-mix ARPU for performance and blended ARPU for what the company earns per user, with total revenue. See also Book 1 Part 10 Q10 (Simpson's paradox in an A/B test) for the same arithmetic inside an experiment.
 - Is the mix shift bad? Not by itself. If the low-ARPU market is the growth engine and its ARPU is rising, it may be good. It is bad if it is the result of losing high-ARPU users.
 - What about more than three countries? Same formulas, summed over segments. Keep the segments few and stable.
 
@@ -1757,7 +1757,7 @@ accounts with any login/event: 4
 
 **Follow-ups:**
 - Why a threshold of two users for accounts? One user can be a champion without adoption; two means a team uses it. The threshold is a choice; test it against renewal.
-- Should the definition change when the product changes? Yes, but version it and backfill; see Book 6 Part 1 Q14.
+- Should the definition change when the product changes? Yes, but version it and backfill; see Q14.
 - Seat-based billing active user? That is a different definition (billing), do not reuse it for engagement.
 
 **Common mistakes:**
@@ -1794,7 +1794,7 @@ accounts with any login/event: 4
 
 **Risks:**
 - Quoting competitor numbers from guides: different definitions, markets and audiences.
-- Averaging cohorts that differ in channel mix (see Book 6 Part 1 Q26).
+- Averaging cohorts that differ in channel mix (see Q26).
 - Calling a slow decline a plateau when the cohort is too young.
 - Survivorship: flat only because the base is already the loyal core.
 
@@ -1852,7 +1852,7 @@ no-core curve day 30/60/90: ['11.2%', '2.5%', '0.6%']
 
 **Follow-ups:**
 - What does a curve that never flattens imply? No durable habit: every cohort drains to zero, so growth needs constant acquisition and unit economics usually fail.
-- How do you raise the plateau? Only product value does it; onboarding changes raise early points but often not the plateau (Book 6 Part 1 Q33 covers an early lift that fades).
+- How do you raise the plateau? Only product value does it; onboarding changes raise early points but often not the plateau (Q33 covers an early lift that fades).
 - Are retention curves safe for a new app with 30 days of data? Only up to day 30; do not extrapolate the plateau without older cohorts.
 
 **Common mistakes:**
@@ -2114,8 +2114,8 @@ margin_per_retained_90d = 1500    # Rs contribution per retained user over 90 da
 d90_active = genuine * d90_active_rate
 incremental_active = d90_active * incrementality
 cost_per_incr_active = reward_cost / incremental_active
-net_contribution = incremental_active * margin_per_retained_90d
-ratio = net_contribution / reward_cost
+contribution = incremental_active * margin_per_retained_90d
+ratio = contribution / reward_cost
 
 print("genuine referred users:", genuine)
 print("reward cost (Rs):", reward_cost)
@@ -2123,14 +2123,14 @@ print("abuse share of qualified:", abusive / qualified_pairs)
 print("D90-active genuine:", d90_active)
 print("incremental D90-active:", incremental_active)
 print("cost per incremental D90-active (Rs):", round(cost_per_incr_active, 1))
-print("net contribution (Rs):", net_contribution)
+print("contribution (Rs):", contribution)
 print("contribution per Rs of reward:", round(ratio, 3))
 
 assert genuine == 1000 and reward_cost == 250000
 assert abusive / qualified_pairs == 0.2
 assert round(d90_active) == 350 and round(incremental_active) == 210
 assert round(cost_per_incr_active, 1) == 1190.5
-assert net_contribution == 315000 and round(ratio, 2) == 1.26
+assert contribution == 315000 and round(ratio, 2) == 1.26
 # naive view that finance would reject: cost per qualified user ignores abuse, retention, incrementality
 print("naive cost per qualified pair (Rs):", reward_cost / qualified_pairs)
 assert reward_cost / qualified_pairs == 200
@@ -2144,7 +2144,7 @@ abuse share of qualified: 0.2
 D90-active genuine: 350.0
 incremental D90-active: 210.0
 cost per incremental D90-active (Rs): 1190.5
-net contribution (Rs): 315000.0
+contribution (Rs): 315000.0
 contribution per Rs of reward: 1.26
 naive cost per qualified pair (Rs): 200.0
 ```
@@ -2319,7 +2319,7 @@ a plain week-over-week view calls it a drop of 6.0 pts
 
 **Follow-ups:**
 - What if there are only two prior years? Say the estimate is rough, use the range, and lean on segment checks.
-- How do you automate it? A baseline model with weekday and holiday terms and an alert on the residual. Q44 of this part covers building an alert baseline.
+- How do you automate it? A baseline model with weekday and holiday terms and an alert on the residual. Q44 covers building an alert baseline.
 
 **Common mistakes:** Comparing to the previous week. Using calendar weeks for moving festivals. Using raw counts instead of ratios. Raising an alert with no recovery check.
 
@@ -2351,7 +2351,7 @@ a plain week-over-week view calls it a drop of 6.0 pts
 - Guardrail: signup volume, so we do not trade volume for a nicer-looking rate.
 
 **Risks:**
-- Simpson's paradox: every channel improves but the total falls (the same pattern as Q11 of this part).
+- Simpson's paradox: every channel improves but the total falls (the same pattern as Q11).
 - The mix standardisation hides that paid users are weaker. Say that it is a like-for-like view, not a statement that the new mix is fine.
 - Small channels give noisy rates.
 - A channel's quality can drift as spend scales (the marginal paid user is worse than the average).
@@ -2538,9 +2538,9 @@ client DAU change: -0.05  backend DAU change: -0.0024
 - Strong: names a halo check and segment cuts. Weak: looks at one average.
 - Strong: asks what revenue means. Weak: assumes.
 
-**Example:** (illustrative numbers) 100,000 weekly orders: 60,000 small (basket Rs 150, commission 20% = Rs 30, fee Rs 20) and 40,000 large (basket Rs 375, commission Rs 75, no fee). Revenue is Rs 60,00,000. After the change small orders drop 10% to 54,000, so total orders fall 6% to 94,000 and revenue becomes Rs 62,40,000, up 4%. With a rider cost of Rs 60 per small order, small-order contribution moves from -Rs 6,00,000 to Rs 0. The Rs 2,40,000 gain would be wiped out if large orders fell by 3,200, that is 8% of them.
+**Example:** (illustrative numbers) 100,000 weekly orders: 60,000 small (basket Rs 150, commission 20% = Rs 30, fee Rs 20) and 40,000 large (basket Rs 375, commission Rs 75, no fee). Revenue is Rs 60,00,000. After the change small orders drop 10% to 54,000, so total orders fall 6% to 94,000 and revenue becomes Rs 62,40,000, up 4%. With a rider cost of Rs 60 per small order, small-order contribution moves from -Rs 6,00,000 to Rs 0. Two break-evens matter. Revenue is flat again if large orders fall by 3,200 (8% of them). Contribution is more forgiving: if a large order also costs Rs 60 to deliver, it earns only Rs 15, total contribution goes from zero to Rs 6 lakh, and it takes a loss of all 40,000 large orders to wipe that out. I use the 8% revenue line as a cautious early warning.
 - Weak: "Orders fell 6%, so it is bad."
-- Strong: "Revenue is up 4% and small-order contribution went from negative to zero. I would ship if the large-order loss stays below 8% and repeat rate holds, and I would watch new users separately."
+- Strong: "Revenue is up 4% and small-order contribution went from negative to zero. I would ship if repeat rate holds, treat an 8% fall in large orders (revenue back to flat) as the warning line, and watch new users separately."
 
 **Code:**
 ```python
@@ -2574,6 +2574,12 @@ large_order_rev = large_aov * commission
 breakeven_orders = gain / large_order_rev
 print("revenue gain:", gain, " breakeven lost large orders:", breakeven_orders, " as share of large:", breakeven_orders / large0)
 assert gain == 240_000 and breakeven_orders == 3200 and breakeven_orders / large0 == 0.08
+
+# contribution break-even, if a large order also costs Rs 60 to deliver
+large_contrib = large_order_rev - rider
+total0, total1 = c0 + large0 * large_contrib, c1 + large1 * large_contrib
+print("total contribution before/after (Rs):", total0, total1, " large orders to lose before the gain is gone:", (total1 - total0) / large_contrib)
+assert large_contrib == 15 and total0 == 0 and total1 == 600_000
 ```
 
 **Output (my run):**
@@ -2582,6 +2588,7 @@ orders before/after: 100000 94000  change: -0.06
 revenue before/after: 6000000.0 6240000.0  change: 0.04
 small-order contribution before/after (Rs): -600000.0 0.0
 revenue gain: 240000.0  breakeven lost large orders: 3200.0  as share of large: 0.08
+total contribution before/after (Rs): 0.0 600000.0  large orders to lose before the gain is gone: 40000.0
 ```
 
 **Follow-ups:**
@@ -2627,9 +2634,9 @@ revenue gain: 240000.0  breakeven lost large orders: 3200.0  as share of large: 
 - Strong: gives a revenue model with scenarios and a break-even. Weak: a single guess.
 - Strong: raises lifetime value versus 12-month revenue. Weak: stops at the short term.
 
-**Example:** (illustrative numbers) 100,000 subscribers, price Rs 199 to Rs 249, churn 3.0% to 4.5%. A control region stayed on Rs 199 and moved 3.0% to 3.4%, so the price effect is 1.5 - 0.4 = 1.1 points. Over 12 months the old plan earns Rs 20.31 crore (a closed cohort). The new price with 4.5% persistent churn earns Rs 23.49 crore (+15.7%), with churn fading back to 3% after 3 months Rs 24.47 crore (+20.5%). The break-even constant churn at the new price is about 7.4% a month. The lifetime value per subscriber is Rs 199 / 0.03 = Rs 6,633 before and Rs 249 / 0.045 = Rs 5,533 after, 16.6% lower.
+**Example:** (illustrative numbers) 100,000 subscribers, price Rs 199 to Rs 249, churn 3.0% to 4.5%. A control region stayed on Rs 199 and moved 3.0% to 3.4%, so the price effect is 1.5 - 0.4 = 1.1 points. Over 12 months the old plan earns Rs 20.31 crore (a closed cohort). The new price with 4.5% persistent churn earns Rs 23.49 crore (+15.7%), with churn fading back to 3% after 3 months Rs 24.47 crore (+20.5%). The break-even constant churn at the new price is about 7.4% a month. The lifetime value per subscriber is Rs 199 / 0.03 = Rs 6,633 before and Rs 249 / 0.045 = Rs 5,533 after, 16.6% lower. That mixes in the seasonal 0.4 points; with the price effect alone (churn 4.1%) it is Rs 6,073, about 8% lower.
 - Weak: "Churn rose 50%, the price increase failed."
-- Strong: "About 1.1 of the 1.5 points are price. Revenue over a year is up even if the churn persists, but lifetime value is down about 17%, so I would check if segments with high usage tolerate the price and the low-usage segment does not."
+- Strong: "About 1.1 of the 1.5 points are price. Revenue over a year is up even if the churn persists, but lifetime value is down (about 17% on raw churn, about 8% on the price effect alone), so I would check if segments with high usage tolerate the price and the low-usage segment does not."
 
 **Code:**
 ```python
@@ -2865,7 +2872,7 @@ MAE change: -0.15
 
 **Follow-ups:**
 - Could you keep accuracy and recover orders? Yes: speed up delivery, show a range, offer a cheaper slower option.
-- Which metric decides the launch? The one tied to the goal over a long window, here delivered orders per user plus a satisfaction guardrail. See Q16 of this part for the same pattern with a ranking change.
+- Which metric decides the launch? The one tied to the goal over a long window, here delivered orders per user plus a satisfaction guardrail. See Q16 for the same pattern with a ranking change.
 
 **Common mistakes:** Treating model accuracy as the business goal. Reading placed orders only. Short test window. Not checking the shown-ETA shift.
 
@@ -3081,7 +3088,7 @@ users per arm to detect +1 pt at day 30: 17166
 **Approach:**
 1. Put both effects in one unit: revenue per starting user over a horizon, not per active user per week.
 2. Check the 2% session fall is real: a confidence interval on the relative change, with users as the unit.
-3. Pick a horizon: read week 1 for safety, but decide on the cumulative curve at 8 to 12 weeks at least, plus a long-term holdout (Book 1 Part 10, Q24, "What is a holdout / long-term holdout group and why would a company keep one?").
+3. Pick a horizon: read week 1 for safety, but decide on the cumulative curve at 8 to 12 weeks at least, plus a long-term holdout (Book 1 Part 10 Q24, "What is a holdout / long-term holdout group and why would a company keep one?").
 4. Look for a decay: does the gap in sessions widen week by week (users leaving) or stay flat (users adjusting)?
 5. Cut by segment: new users and light users usually churn faster on heavier ad load.
 6. Propose the guardrail in advance: a threshold on the confidence interval, not on the point estimate.
@@ -3170,7 +3177,7 @@ The 2% session fall is real in the simulation (CI about -2.1% to -1.7%, so it fa
 **Follow-ups:**
 - What if the retention gap shrinks over time? Then the crossover moves out or never happens; that is why I read the weekly curve, not one number.
 - How do you pick the guardrail threshold? From what the business would pay: the revenue gain divided by the value of a retained user gives the break-even loss; set the guardrail tighter than that.
-- Book 1 Part 10, Q13 ("The test shows the primary metric up but revenue (or a guardrail) down or flat. How do you interpret and decide?") covers the test-side reading of the same shape.
+- Book 1 Part 10 Q13 ("The test shows the primary metric up but revenue (or a guardrail) down or flat. How do you interpret and decide?") covers the test-side reading of the same shape.
 
 **Common mistakes:** Dividing revenue by active users. Calling a 2% session drop "small" without a CI or a per-week compounding view. Picking the guardrail after seeing the result. Treating the rating drop as noise because it is not statistically tested.
 
@@ -3273,7 +3280,7 @@ The cap bites only for heavy and transaction users, and the transaction segment 
 **Follow-ups:**
 - What would make you reject it? Sessions CI lower bound below -2%, a key segment down by more than 3%, or a rise in time-sensitive message failures.
 - Why not use open rate as the goal? The cap raises it by construction.
-- Related: Book 1 Part 10, Q3 ("How do you choose the primary metric, guardrail metrics and secondary metrics for an experiment? Give an example.").
+- Related: Book 1 Part 10 Q3 ("How do you choose the primary metric, guardrail metrics and secondary metrics for an experiment? Give an example.").
 
 **Common mistakes:** Using open rate as success. Capping transactional alerts. Reading only the average. Running one week and missing opt-out effects.
 
@@ -3473,12 +3480,12 @@ z for a -2% day with 1.5% sd and a 6-week baseline: -1.23, one-sided p = 0.109
 with only 6 baseline points the z=-3 tail is a t(5) tail: P(t<-3) = 0.015 (normal says 0.0013)
 ```
 
-The naive rules fire most weekends (Saturday and Sunday 69% to 100%), while the same-weekday z rule fires 1.4% overall. That is slightly above the normal-tail 0.13% because six baseline points give a heavier tail (P(t<-3) = 0.015).
+The naive rules fire most weekends (Saturday and Sunday 69% to 100%), while the same-weekday z rule fires 1.4% overall. That is about ten times the 0.13% a normal tail promises, and it matches the t(5) tail of about 1.5% that six baseline points give.
 
 **Follow-ups:**
 - How do you cut false alerts further? A longer baseline (8 to 12 weeks), a robust sd (MAD), and a two-day persistence rule.
 - What if the metric has a trend? Fit a trend or use ratios to a rolling level.
-- For statistical-test follow-ups, see Book 1 Part 10, Q27 ("Ratio metrics (CTR, revenue per session) and per-session vs per-user analysis: what goes wrong with the variance and how do you fix it (delta method)?").
+- For statistical-test follow-ups, see Book 1 Part 10 Q27 ("Ratio metrics (CTR, revenue per session) and per-session vs per-user analysis: what goes wrong with the variance and how do you fix it (delta method)?").
 
 **Common mistakes:** A fixed percentage threshold. Using the 7-day average as a baseline with a weekly cycle. Using the normal tail with few baseline points. Alerting without checking the pipeline first.
 
@@ -3516,7 +3523,7 @@ The naive rules fire most weekends (Saturday and Sunday 69% to 100%), while the 
 - Strong: identifies the denominator as the cause from "orders are flat". Weak: credits the page-speed fix.
 - Strong: restates the earlier period with the same filter. Weak: compares unrestated numbers.
 - Strong: proposes a denominator-free companion metric. Weak: a different ratio with the same fragility.
-- Related reading: Book 1 Part 10, Q10 ("What is Simpson's paradox? Give an A/B-test example where the variant wins overall but loses in every segment.").
+- Related reading: Book 1 Part 10 Q10 ("What is Simpson's paradox? Give an A/B-test example where the variant wins overall but loses in every segment.").
 
 **Example:** Illustrative. Before: 1,000,000 sessions of which 166,667 are bots, 30,000 orders: 3.0%. After: the filter removes the same bots, 833,333 sessions, 30,000 orders: 3.6%. Restating the before period with the filter gives 30,000 / 833,333 = 3.6%. Like-for-like change: zero. Weak answer: "Conversion rose 20%, great." Strong answer: "Orders did not move, so the improvement is the denominator; like for like it is flat."
 
@@ -3603,7 +3610,7 @@ Restating the before period with the filter gives 3.60%, exactly the after numbe
 - Strong: a common unit and a break-even number. Weak: "retention matters more".
 - Strong: a holdout with a sample size. Weak: "run it longer".
 - Strong: proposes a diversity term or a blended ranker. Weak: ship or revert only.
-- Related: Book 1 Part 10, Q40 ("How do you run experiments for a feature with a long-term outcome (retention, LTV) when you cannot wait months? (surrogate metrics, holdouts)") and Q38 on testing ranking algorithms.
+- Related: Book 1 Part 10 Q40 ("How do you run experiments for a feature with a long-term outcome (retention, LTV) when you cannot wait months? (surrogate metrics, holdouts)") and Book 1 Part 10 Q38 on testing ranking algorithms.
 
 **Example:** Illustrative. Clicks per user go from 20 to 21 over 8 weeks at 0.02 per click: gain 0.02 per exposed user. Retention 40.0% to 39.5% with a retained user worth 6.0 over six months: loss 0.005 x 6 = 0.03. Net -0.01 per user, about -10,000 for 1,000,000 users. Break-even value per retained user is 0.02 / 0.005 = 4.0. Weak answer: "CTR is up 5%, ship." Strong answer: "At any retained-user value above 4 this loses money; I will hold out and measure retention."
 
@@ -3673,7 +3680,7 @@ The break-even is 4.00 against an assumed 6.0, so the model loses money under th
 
 **Approach:**
 1. Define the counterfactual: what parent orders would be if the tab had not launched.
-2. Pick a design: staggered city rollout or matched control cities (difference-in-differences); at user level, a holdout that does not see the tab (see Book 1 Part 10, Q44, "How would you design and read a geo / city-level experiment when user-level randomization is not possible? (synthetic control, matched markets)").
+2. Pick a design: staggered city rollout or matched control cities (difference-in-differences); at user level, a holdout that does not see the tab (see Book 1 Part 10 Q44, "How would you design and read a geo / city-level experiment when user-level randomization is not possible? (synthetic control, matched markets)").
 3. Estimate cannibalisation = change in parent orders in launch cities minus change in control cities.
 4. Incremental orders = quick-commerce orders + that (negative) parent effect.
 5. Check the other directions: total orders per user, order frequency, new users who came only for the tab.
@@ -3768,7 +3775,7 @@ The hand-check gives 60,000 incremental. In the seeded city simulation the true 
 
 **Approach:**
 1. Primary: query success rate, with the unit of analysis the user (users are the independent unit; queries are clustered within them).
-2. Query-level ratio metric: success queries / queries, analysed with the delta method over users (Book 1 Part 10, Q27, "Ratio metrics (CTR, revenue per session) and per-session vs per-user analysis: what goes wrong with the variance and how do you fix it (delta method)?").
+2. Query-level ratio metric: success queries / queries, analysed with the delta method over users (Book 1 Part 10 Q27, "Ratio metrics (CTR, revenue per session) and per-session vs per-user analysis: what goes wrong with the variance and how do you fix it (delta method)?").
 3. Guardrails: p95 latency, zero-result rate, cost per query.
 4. Diagnostics: click-through rate, reformulation rate, position of first click, abandonment.
 5. Validate the success definition with a human or labelled sample before trusting it.
@@ -3982,7 +3989,7 @@ The rule has precision 0.899 and recall 0.596. It flags most of the ring but als
 **Approach:**
 1. Shortlist candidates from the product logic: active days in week 1, a core action count, return on day 2 to 7.
 2. User-level check: in historical cohorts, how well does the candidate predict 90-day retention (AUC, lift by decile)?
-3. Experiment-level check, the one that matters: across past launches, regress the 90-day effect on the early effect, and look at R squared and the prediction interval (Book 1 Part 10, Q40, "How do you run experiments for a feature with a long-term outcome (retention, LTV) when you cannot wait months? (surrogate metrics, holdouts)").
+3. Experiment-level check, the one that matters: across past launches, regress the 90-day effect on the early effect, and look at R squared and the prediction interval (Book 1 Part 10 Q40, "How do you run experiments for a feature with a long-term outcome (retention, LTV) when you cannot wait months? (surrogate metrics, holdouts)").
 4. Apply it: measure the early effect in the randomised test, predict the 90-day effect and its interval.
 5. State the confidence: the interval, the number of past launches behind it, and the caveat that this feature may be different.
 6. Keep a long-term holdout so the actual 90-day result arrives after the launch.
@@ -3995,7 +4002,7 @@ The rule has precision 0.899 and recall 0.596. It flags most of the ring but als
 - Guardrails: early-period engagement shifts that do not carry over (novelty), complaint rate.
 
 **Risks:**
-- Correlation at the user level does not mean the feature's effect on the indicator transfers to retention (Book 1 Part 10, Q11, "Explain correlation vs causation. How would you establish causality for the claim 'users who use feature X retain better'?").
+- Correlation at the user level does not mean the feature's effect on the indicator transfers to retention (Book 1 Part 10 Q11, "Explain correlation vs causation. How would you establish causality for the claim 'users who use feature X retain better'?").
 - A small number of past launches gives a wide interval.
 - Novelty effects can lift week-1 activity without any habit forming.
 - Optimising the indicator can make it stop predicting (Goodhart effect).
@@ -4187,11 +4194,11 @@ Without the festival flag, upward residual alerts appear on 1.37% of test days; 
 **Follow-ups:**
 - How do you handle a festival you have never seen? Treat it as a manual override with a wider band, and learn from it afterwards.
 - Why a robust sd? Past incidents would otherwise inflate it and blunt the alert.
-- Related: Book 6 Part 1 elsewhere covers the noise-versus-signal reasoning for a single alert (see Q37 in this part).
+- Related: Q37 covers the noise-versus-signal reasoning for a single alert.
 
 **Common mistakes:** Same-date-last-year baselines. Fitting through old outages. A threshold chosen without replay. Treating the festival lift as an anomaly every year.
 
-### Q45 ⭐ 🟢 At concept level, describe how you would compute day-7 retention from a raw events table with user_id, event_time and event_name. Explain the grain, how you define the cohort day, the join back to events, deduplication, and what could silently inflate or deflate the number.
+### Q45 ⭐⭐ 🟢 At concept level, describe how you would compute day-7 retention from a raw events table with user_id, event_time and event_name. Explain the grain, how you define the cohort day, the join back to events, deduplication, and what could silently inflate or deflate the number.
 **Asked at:** No public page located for this exact scenario; editor-designed from standard metric-diagnosis patterns (measurement validity, definitions, segmentation) that the metric-drop guides describe in general terms; search snippets only, not opened
 **Say this first (1 line):** Day-7 retention is the share of a signup cohort that is active on exactly day 7, so I fix the grain at one row per user per day, define day 0 once in one timezone, left-join back to activity, and divide by the full mature cohort.
 
@@ -4331,7 +4338,7 @@ user F retained at D7 in UTC: 1 | in IST: 0
 - Which timezone is a "day"? It moves users between days, and between the last day and today.
 - What is a "platform" for a user on two devices: first, last, or counted in both? Platform rows will not add up to the total if users appear twice.
 - What counts as active: any event or only a meaningful one? Background events inflate DAU.
-- Is the latest day complete? Late events and the batch schedule decide whether the last point is real (see Q47 in this part).
+- Is the latest day complete? Late events and the batch schedule decide whether the last point is real (see Q47).
 
 **Approach:**
 1. Grain: `daily_active(platform, day, user_id)` with `SELECT DISTINCT`, day computed in the agreed timezone. Then `COUNT(*)` per platform per day.
@@ -4662,12 +4669,12 @@ extra click sessions per 100k needed to meet the guardrail: 1600
 
 **Follow-ups:**
 - Which is the north star? A user success metric for the product, with publisher value as a hard constraint. A one-sided north star breaks the ecosystem.
-- How would you test it? Randomise users, run long enough for novelty to fade, and keep a long-term holdout (Book 1 Part 10, Q24, heading: "What is a holdout / long-term holdout group and why would a company keep one?"). For AI-feature specifics see Book 1 Part 10, Q17 ("AI-era: How would you A/B test an LLM-powered feature...").
+- How would you test it? Randomise users, run long enough for novelty to fade, and keep a long-term holdout (Book 1 Part 10 Q24, heading: "What is a holdout / long-term holdout group and why would a company keep one?"). For AI-feature specifics see Book 1 Part 10 Q17 ("AI-era: How would you A/B test an LLM-powered feature...").
 - What if time on site rose but successful sessions did not? Then the rise is friction, not value.
 
 **Common mistakes:** Treating CTR as the only success metric. Reading time on site as always good. Surveying only people who clicked. No publisher metric. Picking a guardrail number with no reason or no action when it breaches.
 
-### Q49 ⭐ 🟡 A GenAI assistant raised weekly task completions by 12%, but inference cost per active user doubled to Rs 6 a month. Explain how you would frame a unit-economics metric, what cost guardrail you would set, and how you would find the segment where the feature does and does not pay for itself.
+### Q49 ⭐⭐ 🟡 A GenAI assistant raised weekly task completions by 12%, but inference cost per active user doubled to Rs 6 a month. Explain how you would frame a unit-economics metric, what cost guardrail you would set, and how you would find the segment where the feature does and does not pay for itself.
 **Asked at:** GenAI and AI-feature metric guides (a Substack AI product-manager interview post on measuring a chatbot, a Prachub generative-AI north-star page, a Dataford GenAI-chatbot metrics page, Galileo and dscout blog posts); AI-era twist reported in public guides, not tied to a named employer; search snippets only, not opened
 **Say this first (1 line):** I judge the assistant on net value per active user: the value of the extra tasks completed minus the inference cost, and I find the segments where cost per extra completion is above the value of a completion.
 
@@ -4805,8 +4812,8 @@ net per original active user if light is not served: Rs 0.42
 - Guardrails: base size, share of new users in the base, active count.
 
 **Risks:**
-- Mix shift: the rate rises while every segment is unchanged (Simpson-style; see Book 1 Part 10, Q10, heading: "What is Simpson's paradox? Give an A/B-test example where the variant wins overall but loses in every segment.").
-- Survivorship: only survivors are measured (Book 1 Part 10, Q42, heading: "Explain selection bias and survivorship bias with experiment or observational examples.").
+- Mix shift: the rate rises while every segment is unchanged (Simpson-style; see Book 1 Part 10 Q10, heading: "What is Simpson's paradox? Give an A/B-test example where the variant wins overall but loses in every segment.").
+- Survivorship: only survivors are measured (Book 1 Part 10 Q42, heading: "Explain selection bias and survivorship bias with experiment or observational examples.").
 - Resurrected users hide a weak acquisition engine. Activity count looks fine, but it is old users coming back.
 - A definition leak (resurrected in the numerator) can push a ratio near or above plausible limits.
 
@@ -4897,7 +4904,7 @@ leaky 'retention' with resurrected users in the numerator: 0.727
 3. Look at structure, not only averages: size distribution of components, share of users in the largest connected component, and the share of groups below the healthy threshold.
 4. Track dependency: probability that a member stays active as a function of how many group members are active. This shows a tipping point, below which groups decay.
 5. Success metric: healthy-group retention (a group stays healthy over 4 weeks), with messages per active user as secondary, never the headline.
-6. Experiments: a per-user test leaks because friends see each other. Randomise by group or cluster of connected users, and measure spillover (see Book 1 Part 10, Q12, heading: "Explain network effects / interference (SUTVA violation). How do you run experiments on a social product or a two-sided marketplace?").
+6. Experiments: a per-user test leaks because friends see each other. Randomise by group or cluster of connected users, and measure spillover (see Book 1 Part 10 Q12, heading: "Explain network effects / interference (SUTVA violation). How do you run experiments on a social product or a two-sided marketplace?").
 
 **Metrics:**
 - Healthy-group share = groups with >= 3 active members in the week / groups with any activity.
@@ -5012,7 +5019,7 @@ reply-within-1h rate by group: [0.8, 0.9, 0.7, 0.2, 0.1] mean 0.54
 
 **Risks:**
 - Holdouts cost some value in the short term. Keep them small and rotate.
-- Long-run effects need long tests. Use a long-term holdout (Book 1 Part 10, Q24, heading: "What is a holdout / long-term holdout group and why would a company keep one?").
+- Long-run effects need long tests. Use a long-term holdout (Book 1 Part 10 Q24, heading: "What is a holdout / long-term holdout group and why would a company keep one?").
 - Goodhart: any metric tied to a bonus gets optimised. Rotating or paired metrics help.
 - Value per click is an assumption. Show a range.
 
@@ -5202,29 +5209,29 @@ realised average price change: 0.0566
 
 **Common mistakes:** Adding percentages instead of compounding. Using blended average price and mix together (double counting). Not saying the order. A table whose parts do not add up. Telling leadership "price drove growth" when price is under 20% of it.
 
-### Q54 ⭐ 🔴 An AI support agent reports a 70% deflection rate (conversations not handed to a human), but complaints about the same issues are rising. Explain why deflection can overstate success, how you would measure true resolution with sampling and human labelling, and which guardrails you would add.
+### Q54 ⭐⭐ 🔴 An AI support agent reports a 70% deflection rate (conversations not handed to a human), but complaints about the same issues are rising. Explain why deflection can overstate success, how you would measure true resolution with sampling and human labelling, and which guardrails you would add.
 **Asked at:** GenAI and AI-feature metric guides (a Substack AI product-manager interview post on measuring a chatbot, a Prachub generative-AI north-star page, a Dataford GenAI-chatbot metrics page, Galileo and dscout blog posts); AI-era twist reported in public guides, not tied to a named employer; search snippets only, not opened
-**Say this first (1 line):** Deflation only counts conversations that did not reach a human, so a customer who gave up counts as a success. I would measure true resolution with human labels on a stratified sample, and put guardrails on recontact, complaints and how easily people can reach a human.
+**Say this first (1 line):** Deflection only counts conversations that did not reach a human, so a customer who gave up counts as a success. I would measure true resolution with human labels on a stratified sample, and put guardrails on recontact, complaints and how easily people can reach a human.
 
 **Clarifying questions:**
-- What exactly counts as deflated: no human handoff in the session, or no human contact within 7 days? Short windows overstate it.
-- Can the user reach a human easily, or is the button hidden? A hard-to-find handoff raises deflation by itself.
+- What exactly counts as deflected: no human handoff in the session, or no human contact within 7 days? Short windows overstate it.
+- Can the user reach a human easily, or is the button hidden? A hard-to-find handoff raises deflection by itself.
 - Which issues are the complaints about, and do they match the topics the agent handles? It points me to the strata to sample.
 - Is there a satisfaction question and who answers it? Unhappy people rarely answer.
 - How are conversations sampled, and is there a way for people to label them (support leads, QA team)? Labelling capacity sets the sample size.
-- Was the deflation target set as a goal for the team? Targets bend the number.
+- Was the deflection target set as a goal for the team? Targets bend the number.
 
 **Approach:**
-1. Say why deflation overstates success: it counts abandonment, wrong answers that the user did not notice, the user giving up and going to another channel, and hidden handoffs as wins. It measures cost avoided, not problems solved.
+1. Say why deflection overstates success: it counts abandonment, wrong answers that the user did not notice, the user giving up and going to another channel, and hidden handoffs as wins. It measures cost avoided, not problems solved.
 2. Define the real metric: AI resolution rate = conversations where the issue was actually solved by the agent / all conversations that started with the agent.
 3. Measure it by sampling. Stratify by topic and by outcome type (handoff or not, complaint risk), sample a few hundred conversations per stratum, and have trained humans label with a fixed rubric: resolved, partly resolved, wrong answer, abandoned. Double-label a subset to measure agreement.
 4. Reweight by stratum size to estimate the overall rate, with a confidence interval.
 5. Add behavioural signals that do not need labels: recontact on the same issue within 7 days, repeat complaints, channel switching, thumbs, and time to a human when asked.
-6. Guardrails: complaint rate per 1,000 conversations, recontact rate, wrong-answer rate from sampled labels, share of users who asked for a human and did not get one, and CSAT on deflated conversations.
-7. Report deflation next to resolution, never alone.
+6. Guardrails: complaint rate per 1,000 conversations, recontact rate, wrong-answer rate from sampled labels, share of users who asked for a human and did not get one, and CSAT on deflected conversations.
+7. Report deflection next to resolution, never alone.
 
 **Metrics:**
-- Deflation rate = conversations not handed to a human / conversations started with the agent.
+- Deflection rate = conversations not handed to a human / conversations started with the agent.
 - True resolution rate = labelled resolved conversations (reweighted) / conversations started with the agent.
 - Recontact rate (7 days) = issue-matched returns within 7 days / conversations in the group.
 - Wrong-answer rate = sampled conversations labelled wrong / sampled conversations.
@@ -5233,72 +5240,72 @@ realised average price change: 0.0566
 **Risks:**
 - Labelling is slow and costly. Keep the sample small but stratified, and use the labels also to calibrate cheaper signals.
 - Label noise. Measure labeller agreement and refresh the rubric.
-- An LLM used as a judge can be biased and needs validating against human labels first (see Book 1 Part 10, Q56 heading: "AI-era: How do you validate an LLM-as-judge metric before using it as an experiment outcome (bias, agreement with humans, variance)?").
-- Making handoff easy lowers deflation and raises the real quality. Expect the headline number to fall.
+- An LLM used as a judge can be biased and needs validating against human labels first (see Book 1 Part 10 Q56, heading: "AI-era: How do you validate an LLM-as-judge metric before using it as an experiment outcome (bias, agreement with humans, variance)?").
+- Making handoff easy lowers deflection and raises the real quality. Expect the headline number to fall.
 
 **What the interviewer scores:**
-- Strong: explains how deflation can be inflated and gives a measurable replacement with a sampling design and an interval.
+- Strong: explains how deflection can be inflated and gives a measurable replacement with a sampling design and an interval.
 - Strong: guardrails with names and actions, and an honest statement that the headline will drop.
 - Weak: "ask users for ratings".
 - Weak: more automated metrics with no human labels.
 
-**Example:** Illustrative numbers. 100,000 conversations, 70,000 deflated. Two topics among the deflated: billing 28,000 conversations (45% truly resolved) and FAQ 42,000 (70% truly resolved), so 60% of deflated are resolved, and 42% of all conversations are resolved by the agent. A labelled sample of 200 per topic estimates 61.3% resolved among deflated (+/- 4.6 points), so about 43% of all conversations (+/- 3.2 points) in my run.
+**Example:** Illustrative numbers. 100,000 conversations, 70,000 deflected. Two topics among the deflected: billing 28,000 conversations (45% truly resolved) and FAQ 42,000 (70% truly resolved), so 60% of deflected are resolved, and 42% of all conversations are resolved by the agent. A labelled sample of 200 per topic estimates 61.3% resolved among deflected (+/- 4.6 points), so about 43% of all conversations (+/- 3.2 points) in my run.
 - Reported 70%, estimated true resolution 43%.
-- Recontact within 7 days: 28% for deflated conversations versus 10% for human-handled (assumed figures), a 2.8x gap that supports the complaints.
-- Weak answer: "70% deflation, great." Strong answer: "70% is the share that avoided a human. About 43% were actually solved. Billing is the weak topic, I would fix that and keep a visible path to a human."
+- Recontact within 7 days: 28% for deflected conversations versus 10% for human-handled (assumed figures), a 2.8x gap that supports the complaints.
+- Weak answer: "70% deflection, great." Strong answer: "70% is the share that avoided a human. About 43% were actually solved. Billing is the weak topic, I would fix that and keep a visible path to a human."
 
 **Code:**
 ```python
-# Q54: deflation 70% vs true resolution, estimated by stratified human labelling (illustrative, seeded)
+# Q54: deflection 70% vs true resolution, estimated by stratified human labelling (illustrative, seeded)
 import numpy as np
 rng = np.random.default_rng(54)
 
 N = 100_000
-deflated = 70_000                                  # 70% not handed to a human
-assert deflated / N == 0.70
-# truth (unknown to the analyst): by topic, share of deflated conversations really resolved
+deflected = 70_000                                  # 70% not handed to a human
+assert deflected / N == 0.70
+# truth (unknown to the analyst): by topic, share of deflected conversations really resolved
 topics = {"billing": dict(n=28_000, p_resolved=0.45), "faq": dict(n=42_000, p_resolved=0.70)}
-assert sum(t["n"] for t in topics.values()) == deflated
+assert sum(t["n"] for t in topics.values()) == deflected
 true_resolved = sum(t["n"] * t["p_resolved"] for t in topics.values())
-print("true resolved among deflated:", true_resolved / deflated, "| true resolution rate over all conversations:", true_resolved / N)
-assert true_resolved / deflated == 0.60 and true_resolved / N == 0.42
+print("true resolved among deflected:", true_resolved / deflected, "| true resolution rate over all conversations:", true_resolved / N)
+assert true_resolved / deflected == 0.60 and true_resolved / N == 0.42
 
 # human labelling: 200 per topic, stratified, then reweight by topic size
 est = 0.0; var = 0.0
 for name, t in topics.items():
     k = rng.binomial(200, t["p_resolved"])
     p = k / 200
-    w = t["n"] / deflated
+    w = t["n"] / deflected
     est += w * p
     var += w * w * p * (1 - p) / 200
 half = 1.96 * np.sqrt(var)
-print(f"labelled estimate among deflated: {est:.3f} +/- {half:.3f}  -> resolution rate over all: {est*0.70:.3f} +/- {half*0.70:.3f}")
+print(f"labelled estimate among deflected: {est:.3f} +/- {half:.3f}  -> resolution rate over all: {est*0.70:.3f} +/- {half*0.70:.3f}")
 assert abs(est - 0.60) < 3 * np.sqrt(var)
 assert half < 0.05
 
 # reported vs real
-print(f"reported deflation {deflated/N:.0%} vs estimated true resolution about {est*0.70:.0%}")
+print(f"reported deflection {deflected/N:.0%} vs estimated true resolution about {est*0.70:.0%}")
 
 # a second signal: recontact within 7 days on the same issue
-recontact_deflated, recontact_human = 0.28, 0.10
-print("recontact within 7 days: deflated", recontact_deflated, "vs human-handled", recontact_human)
-assert round(recontact_deflated / recontact_human, 1) == 2.8
+recontact_deflected, recontact_human = 0.28, 0.10
+print("recontact within 7 days: deflected", recontact_deflected, "vs human-handled", recontact_human)
+assert round(recontact_deflected / recontact_human, 1) == 2.8
 ```
 
 **Output (my run):**
 ```text
-true resolved among deflated: 0.6 | true resolution rate over all conversations: 0.42
-labelled estimate among deflated: 0.613 +/- 0.046  -> resolution rate over all: 0.429 +/- 0.032
-reported deflation 70% vs estimated true resolution about 43%
-recontact within 7 days: deflated 0.28 vs human-handled 0.1
+true resolved among deflected: 0.6 | true resolution rate over all conversations: 0.42
+labelled estimate among deflected: 0.613 +/- 0.046  -> resolution rate over all: 0.429 +/- 0.032
+reported deflection 70% vs estimated true resolution about 43%
+recontact within 7 days: deflected 0.28 vs human-handled 0.1
 ```
 
 **Follow-ups:**
 - How many to label? Enough for a half-width you can act on. 200 per stratum gave about 4.6 points here. Use more for topics with more weight or risk.
 - Why stratify? Topics differ a lot. A simple random sample would under-sample the weak small topics.
-- What if leadership likes the deflation target? Keep it as a cost metric and make resolution rate and recontact the quality gate for the same team.
+- What if leadership likes the deflection target? Keep it as a cost metric and make resolution rate and recontact the quality gate for the same team.
 
-**Common mistakes:** Treating "no handoff" as "solved". Asking only happy users for ratings. Labelling without a rubric. One average for all topics. Making handoff hard to raise deflation. Reporting only the number that improved.
+**Common mistakes:** Treating "no handoff" as "solved". Asking only happy users for ratings. Labelling without a rubric. One average for all topics. Making handoff hard to raise deflection. Reporting only the number that improved.
 
 ### Q55 ⭐ 🔴 A platform-wide policy change (for example a new OS permission prompt) permanently resets a core metric's baseline in one week, so trend comparisons break. Explain how you would document the break, estimate what the metric would have been without it, and keep exec reporting honest for the next year.
 **Asked at:** No public page located for this exact scenario; editor-designed from standard metric-diagnosis patterns (measurement validity, definitions, segmentation) that the metric-drop guides describe in general terms; search snippets only, not opened
@@ -5392,9 +5399,99 @@ year-over-year at week 60: raw -0.9% | bridged +19.6% | underlying growth +16.9%
 ```
 
 **Follow-ups:**
-- Which method is best? A parallel run beats a control group, which beats a pure time-series projection. Use two and compare. Book 1 Part 10, Q28 covers difference-in-differences (heading: "Explain difference-in-differences. What is the parallel-trends assumption and how do you test it?").
+- Which method is best? A parallel run beats a control group, which beats a pure time-series projection. Use two and compare. Book 1 Part 10 Q28 covers difference-in-differences (heading: "Explain difference-in-differences. What is the parallel-trends assumption and how do you test it?").
 - What if no control exists? Use interrupted time series, widen the range, and say the assumption (no other change at the same time).
 - How do you stop people comparing raw numbers across the break? A permanent annotation, a bridged series by default, and a retired raw series after 12 months.
 
 **Common mistakes:** Comparing post-break to pre-break without a trend. One method, no range. Applying one factor to all segments. Forgetting to re-base targets. Dropping the annotation after a quarter. Treating a real behaviour change as a measurement fix.
 
+### Q56 ⭐⭐ 🟡 Sessions are up 24% and conversion has fallen from 2.9% to 2.4%, and the logs show many more requests from AI agents and other automated clients. How would you separate human, agent and bot traffic, and what would you report?
+**Asked at:** Editor-designed 2026 variation of metric-drop and bot-filtering cases; no public page reporting this exact question was located
+**Say this first (1 line):** I would split traffic into humans, agents acting for a real user, and junk automation, report each on its own line, and judge product health on the human funnel while still counting agent orders as revenue.
+
+**Clarifying questions:**
+- Which conversion is falling: all sessions, or sessions after the current bot filter? Why: it tells me whether the filter has simply stopped catching the new traffic.
+- Can agents place orders, and are those orders paid and kept? Why: an agent buying for a person is a customer, not noise.
+- What do we use to identify automation today (user-agent list, IP ranges, behaviour rules, client signals)? Why: some agentic browsers look like an ordinary browser in the user-agent string, so a list alone misses them.
+- Did a release, a tag change or a partner integration land in the same weeks? Why: I still have to rule out an ordinary instrumentation change.
+- Who uses the metric: product, marketing, finance or infrastructure? Why: they need different cuts.
+
+**Approach:**
+1. Confirm with a second source: server logs against client events. Some automation runs no JavaScript and appears only in server logs; some runs a full browser and appears in both.
+2. Classify in three buckets, with written rules: declared agents and crawlers (they identify themselves), suspected automation (behaviour: impossible speed, no pointer or touch events, data-centre addresses, very high request counts), and humans (the rest).
+3. Recompute the funnel per bucket, and restate the earlier period with the same rules so the two are comparable.
+4. Treat detection as uncertain: show how the human conversion moves if 5% or 10% of "human" sessions are hidden agents.
+5. Report human funnel metrics for product decisions, agent sessions and agent orders as a new channel, and total orders and revenue for finance.
+6. Decide what to do about agents: a fast, structured path for useful ones, rate limits for abusive ones. Do not block blindly; it can turn away real buyers.
+
+**Metrics:**
+- Non-human share = (declared agent + suspected automation sessions) / all sessions.
+- Human conversion = orders from human sessions / human sessions.
+- Agent-order share = orders placed through agents / all orders.
+- Server-to-client ratio = sessions seen in server logs / sessions seen by the client tag.
+- Guardrails: orders and revenue, share of "human" sessions later reclassified, complaints from real users blocked.
+
+**Risks:**
+- A rule that is too strict removes real users (shared networks, accessibility tools, power users).
+- Changing the filter silently breaks the trend. Version the definition and annotate the date.
+- Experiments get contaminated: agent sessions dilute effects and can fall unevenly across arms. Apply one filter to both arms, decided before looking.
+- Referral attribution can lose AI-assistant visits, so "direct" traffic may rise for the wrong reason.
+
+**What the interviewer scores:**
+- Strong: three buckets, not "bot or not", with agent orders kept as revenue.
+- Strong: restates the baseline and states how uncertain the detection is.
+- Weak: "filter the bots and the problem is gone."
+- Weak: treats 2.4% as a product failure and starts redesigning checkout.
+
+**Example:** (illustrative numbers, thousands per week) Before: 1,000 human sessions with 30.0 orders, 10 declared-agent sessions with 0.10 orders, 40 suspected-automation sessions. After: 960 human with 29.3 orders, 90 agent with 1.35 orders, 250 automation. All-traffic conversion goes 2.87% to 2.36%, while human conversion goes 3.00% to 3.05%. The non-human share of sessions rose from 4.8% to 26.2%. Human orders are down 2.3%, though, so there is still a small real dip to explain. Weak answer: "Conversion fell by half a point, fix checkout." Strong answer: "The fall is denominator mix from automation. Human conversion is flat, human sessions are down 4%, and I want to know whether agents are replacing some human visits."
+
+**Code:**
+```python
+# Q56: split site traffic into humans, declared agents, suspected automation (illustrative)
+# sessions and orders per week, in thousands
+before = {"human": (1000, 30.0), "declared agent": (10, 0.10), "suspected automation": (40, 0.0)}
+after  = {"human": (960, 29.3),  "declared agent": (90, 1.35), "suspected automation": (250, 0.0)}
+
+def conv(rows, keys):
+    s = sum(rows[k][0] for k in keys)
+    o = sum(rows[k][1] for k in keys)
+    return s, o, o / s
+
+everything = list(before)
+for label, keys in [("all traffic", everything), ("human only", ["human"])]:
+    s0, o0, c0 = conv(before, keys)
+    s1, o1, c1 = conv(after, keys)
+    print(f"{label:11}  sessions {s1/s0-1:+.1%}  orders {o1/o0-1:+.1%}  conversion {c0:.2%} -> {c1:.2%}")
+
+share0 = 1 - before["human"][0] / conv(before, everything)[0]
+share1 = 1 - after["human"][0] / conv(after, everything)[0]
+print(f"non-human share of sessions: {share0:.1%} -> {share1:.1%}")
+
+# sensitivity: detection is imperfect. Some "human" sessions are really undeclared agents that never buy.
+for hidden in (0.00, 0.05, 0.10):
+    s0, o0, c0 = conv(before, ["human"])
+    s1, o1, c1 = conv(after, ["human"])
+    c1_adj = o1 / (s1 * (1 - hidden))
+    print(f"if {hidden:.0%} of 'human' sessions are hidden agents: human conversion {c1_adj:.2%}")
+
+assert round(conv(before, everything)[2], 4) == 0.0287
+assert round(conv(after, everything)[2], 4) == 0.0236
+assert round(conv(after, ["human"])[2], 4) == 0.0305
+```
+
+**Output (my run):**
+```text
+all traffic  sessions +23.8%  orders +1.8%  conversion 2.87% -> 2.36%
+human only   sessions -4.0%  orders -2.3%  conversion 3.00% -> 3.05%
+non-human share of sessions: 4.8% -> 26.2%
+if 0% of 'human' sessions are hidden agents: human conversion 3.05%
+if 5% of 'human' sessions are hidden agents: human conversion 3.21%
+if 10% of 'human' sessions are hidden agents: human conversion 3.39%
+```
+
+**Follow-ups:**
+- Are agent orders cannibalising human ones? Compare the same accounts' order rates before and after they start using an agent, and prefer a holdout where you can; a fall in human orders alone does not prove it.
+- Can agents identify themselves reliably? Some send a declared user agent, and signed-request standards such as the IETF Web Bot Auth work are being developed (check the current status). Treat anything undeclared as unverified.
+- How is this different from Q38? There a bot filter changed the denominator once; here the traffic itself keeps changing, so the classification needs monitoring.
+
+**Common mistakes:** One "bot" bucket. Filtering after the fact only in the latest period. Trusting the user-agent string. Blocking agents that bring paying customers. Letting automated sessions into A/B tests.

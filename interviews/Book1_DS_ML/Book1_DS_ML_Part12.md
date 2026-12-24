@@ -2,8 +2,9 @@
 
 **Topic:** pandas wrangling, NumPy vectorization, sklearn Pipelines/CV, leakage bugs, from-scratch metrics, debugging and reviewing LLM-generated ML code (SQL -> Book 3, DSA -> Book 5)
 **Target:** 45
-**Actual:** 51 (⭐⭐⭐ 18, ⭐⭐ 23, ⭐ 10)
-**Date:** 2026-10-20
+**Actual:** 53 (⭐⭐⭐ 20, ⭐⭐ 26, ⭐ 7)
+**Date:** 2026-12-24
+**Versions:** code re-run on pandas 3.0, NumPy 2.5, scikit-learn 1.10, imbalanced-learn 0.14, Polars 2.x, DuckDB 2.x.
 
 ### Q1 ⭐⭐⭐ 🟢 Given a transactions DataFrame (user_id, ts, amount, category), use groupby with named aggregation to get per-user total, mean, count and last-transaction date, then return the top 3 categories by spend for each user.
 **Asked at:** Product cos, fintech, GCC; pandas live rounds (Pinterest, Bloomberg, Voleon reports)
@@ -35,7 +36,7 @@ summary = tx.groupby("user_id").agg(
 top3 = (tx.groupby(["user_id", "category"], as_index=False)["amount"].sum()
           .sort_values(["user_id", "amount"], ascending=[True, False])
           .groupby("user_id").head(3))
-print(summary.round(1))
+print(summary.assign(mean=summary["mean"].round(1)))
 print(top3)
 ```
 Output (run): user 1 -> total 1301.0, mean 216.8, 6 transactions, last 2025-02-21; top3 for user 1 = books 627, food 351, games 218.
@@ -104,9 +105,10 @@ Output (run): age 19 missing (9.5%), city 34 (17.0%); city missing rate by segme
 | `.iloc[rows, cols]` | integer positions | exclusive |
 | `df[mask]` | boolean filtering | n/a |
 
-- Chained indexing is two calls: `df[mask]` (may return a copy) and then `["b"] = 1` on that. Whether the original changes depends on internals, which is why pandas warns with `SettingWithCopyWarning`.
+- Chained indexing is two calls: `df[mask]` and then `["b"] = 1` on whatever that returned.
 - `df.loc[mask, "b"] = 1` is one call to `__setitem__`, so it is unambiguous.
-- Copy-on-write (opt-in in pandas 2.x with `pd.options.mode.copy_on_write = True`, default in pandas 3): any result of an indexing operation behaves as a copy, so a chained assignment can never change the parent. It does not raise an error; it just silently does nothing to the original (newer pandas emits a `ChainedAssignmentError` warning). The warning-based ambiguity is gone, and many defensive `.copy()` calls become unnecessary.
+- pandas 3.0 (January 2026) makes copy-on-write the only mode: any result of indexing behaves as a copy, so a chained assignment never changes the parent. pandas raises a `ChainedAssignmentError` warning (a warning despite the name, so the code keeps running). Many defensive `.copy()` calls become unnecessary.
+- In pandas 2.x (without copy-on-write) whether the original changed depended on internals, which is what `SettingWithCopyWarning` was about. pandas 3 no longer has that warning. Say which version you mean.
 
 **Example:** With index `[10, 11, 12, 13]`, `df.loc[10:12]` returns 3 rows, `df.iloc[0:2]` returns 2 rows.
 
@@ -125,13 +127,13 @@ with warnings.catch_warnings(record=True) as w:
 df.loc[df.a > 0, "b"] = 1                         # FIX
 print(df)
 ```
-Output (run, pandas 2.3): `2 2 (3, 2) (2, 2)`, `changed original: False SettingWithCopyWarning`, and rows 11 and 12 get `b = 1`.
+Output (run, pandas 3.0): `2 2 (3, 2) (2, 2)`, `changed original: False ChainedAssignmentError` (pandas 2.3 printed `SettingWithCopyWarning`), and rows 11 and 12 get `b = 1`.
 
 **Follow-ups:**
 - *Why does `.loc[10:12]` include 12?* Labels have no natural "next" label, so label slices include the end.
-- *Is `.loc[mask]["b"] = 1` safe if I called `.copy()` first?* Yes, but then you are modifying a new frame, not the original.
+- *I really want to edit a subset.* `sub = df.loc[mask].copy(); sub["b"] = 1` changes the new frame only.
 
-**Common mistakes:** Assuming the warning always means the original is unchanged (sometimes it is changed, sometimes not; that is the problem), silencing the warning with `pd.options.mode.chained_assignment = None`, and mixing `.iloc` and labels after a sort or filter.
+**Common mistakes:** Expecting pandas 2 behaviour in pandas 3 (or the reverse), silencing the warning instead of writing one `.loc` assignment, and mixing `.iloc` and labels after a sort or filter.
 
 ### Q4 ⭐⭐⭐ 🟡 Merge a 1M-row orders table with a customers table and the row count unexpectedly grows. Write code to find the cause (duplicate keys), prevent it (validate=, indicator=) and fix it.
 **Asked at:** Product cos, e-commerce (Flipkart/Amazon style), GCC
@@ -180,7 +182,7 @@ Output (run): `6 7`; `MergeError Merge keys are not unique in right dataset; not
 - Verify equality of old and new output (`np.allclose`, `assert (a == b).all()`) before you trust the rewrite.
 - Memory trade-off: vectorized code creates temporaries; for huge data use chunking or `numexpr`/`eval`.
 
-**Example (run):** On 20k rows my (slow, busy) laptop took 12.6 s with `apply(axis=1)` and 6 ms vectorized, about 2000x; the exact ratio depends on the machine. Extrapolation, not measured: apply cost grows roughly linearly with rows, so 5M rows would be tens of minutes for the slow version and a second or two for the vectorized one.
+**Example (run):** On 20k rows one run took 3.4 s with `apply(axis=1)` and 7 ms vectorized, several hundred times faster; an earlier run on a slower machine took 12.6 s and 6 ms. The ratio depends on the machine. Extrapolation, not measured: apply cost grows roughly linearly with rows, so 5M rows would be many minutes for the slow version and a second or two for the vectorized one.
 
 **Code:**
 ```python
@@ -206,7 +208,7 @@ def fast(d):                                       # vectorized version
 
 t0 = time.perf_counter(); a = df.apply(slow_row, axis=1); t1 = time.perf_counter()
 b = fast(df); t2 = time.perf_counter()
-print(f"apply(axis=1): {t1 - t0:.2f}s   vectorized: {t2 - t1:.4f}s")      # 12.56s vs 0.0064s here
+print(f"apply(axis=1): {t1 - t0:.2f}s   vectorized: {t2 - t1:.4f}s")      # about 3.4s vs 0.007s in one run
 assert (a.tier == b.tier).all() and np.allclose(a.net.astype(float), b.net)  # outputs identical
 ```
 The assert is the "verify equality" step: the tiers match exactly and `net` matches with `np.allclose`.
@@ -648,7 +650,7 @@ print("dedupe+group    ", score(X3s, d3.churn, tr, te), "baseline acc", round(1 
 - Impossible values (negative or >100 age): set to NaN and report the count.
 - Checks: row counts before/after, key uniqueness, NaN counts, `describe()`.
 
-**Example (run):** 7 raw rows -> 6 after removing 1 exact duplicate; 1 bad date (`not a date`), 2 impossible ages (-5 and 230), all 4 category spellings of "home and kitchen" collapsed to `home_kitchen`; `N/A` price becomes NaN.
+**Example (run):** 7 raw rows -> 6 after removing 1 exact duplicate; 1 bad date (`not a date`), 2 impossible ages (-5 and 230), all 3 spellings of "home and kitchen" collapsed to `home_kitchen`; `N/A` price becomes NaN.
 
 **Code:**
 ```python
@@ -754,7 +756,7 @@ print(qc.lo_[0].round(2), qc.hi_[0].round(2),      # -3.07 3.26
 - Memory: process queries in chunks (for example 250 rows at a time) so the distance block stays small.
 - k-NN: `np.argpartition(D, k, axis=1)[:, :k]` is O(m) per row; sort only those k if you need order.
 
-**Example (run):** 10,000 x 50 training points, 1,000 queries: 0.55 s on my laptop for the distance matrix, 80 MB, predictions agree 100% with sklearn brute-force k-NN. With a +1e8 offset on the data, the expansion form's relative error was about 3 (completely wrong; about 3e-16 when centred), because large numbers cancel. So centre your data.
+**Example (run):** 10,000 x 50 training points, 1,000 queries: a fraction of a second for the distance matrix (machine-specific), 80 MB, predictions agree 100% with sklearn brute-force k-NN. With a +1e8 offset on the data, the expansion form's relative error was above 1 (completely wrong; about 3e-16 when centred), because large numbers cancel. So centre your data.
 
 **Code:**
 ```python
@@ -782,11 +784,11 @@ sk = KNeighborsClassifier(5, algorithm="brute").fit(Xtr, ytr).predict(Xq)
 print((pred == sk).mean())                         # 1.0
 
 import time
-t = time.perf_counter(); D = sqdist(Xq, Xtr); print(round(time.perf_counter() - t, 2), "s,", D.nbytes // 10**6, "MB")  # ~0.55 s, 80 MB
+t = time.perf_counter(); D = sqdist(Xq, Xtr); print(round(time.perf_counter() - t, 2), "s,", D.nbytes // 10**6, "MB")  # a few tenths of a second, 80 MB
 exact = ((Xq[:5, None, :] - Xtr[None, :200, :]) ** 2).sum(-1)        # direct (slow, exact) distances for a small block
 rel = lambda A, B: np.abs(sqdist(A, B) - exact).max() / exact.max()
 print("rel err centred:", rel(Xq[:5], Xtr[:200]))                    # ~3e-16
-print("rel err +1e8   :", rel(Xq[:5] + 1e8, Xtr[:200] + 1e8))        # ~3 (wrong): cancellation
+print("rel err +1e8   :", rel(Xq[:5] + 1e8, Xtr[:200] + 1e8))        # above 1 (wrong): cancellation
 ```
 (The outer loop is over chunks of queries, not per-sample Python loops.)
 
@@ -876,12 +878,12 @@ long = active.reset_index().melt(id_vars="cohort", var_name="age_m", value_name=
 | Method | Ties | All-NaN timestamp group | Note |
 |---|---|---|---|
 | `sort_values(ts).drop_duplicates(id, keep="last")` | keeps the last in sort order | keeps the row | simple, O(n log n) |
-| `groupby(id).ts.idxmax()` then `.loc` | first occurrence | group dropped/NaN | needs unique index |
+| `groupby(id).ts.idxmax()` then `.loc` | first occurrence | pandas 3 raises `ValueError`, so drop NaT first (the group disappears) | needs unique index |
 | `sort_values(ts).groupby(id).tail(1)` | last in sort order | keeps | same as the first |
 - Make ties deterministic: sort by `[ts, tiebreaker]` (e.g. an update sequence number), not just `ts`.
 - Use a stable sort (`kind="stable"`) when you rely on the original row order for ties.
 
-**Example (run):** id 2 has two rows at the same timestamp (values `c` and `d`) plus an older `e`. Sort+drop_duplicates keeps `d`; `idxmax` keeps `c`. id 3 has a missing timestamp: the sort approach keeps it, `idxmax` loses it.
+**Example (run):** id 2 has two rows at the same timestamp (values `c` and `d`) plus an older `e`. Sort+drop_duplicates keeps `d`; `idxmax` keeps `c`. id 3 has a missing timestamp: the sort approach keeps it, while `idxmax` raises on it in pandas 3, so you drop NaT first and id 3 disappears.
 
 **Code:**
 ```python
@@ -890,7 +892,7 @@ df = pd.DataFrame({"id": [1, 1, 2, 2, 2, 3],
                    "upd": pd.to_datetime(["2025-01-01", "2025-01-05", "2025-01-02", "2025-01-02", "2025-01-01", None]),
                    "v": list("abcdef")})
 r1 = df.sort_values("upd", kind="stable").drop_duplicates("id", keep="last")
-r2 = df.loc[df.groupby("id")["upd"].idxmax().dropna()]
+r2 = df.loc[df.dropna(subset=["upd"]).groupby("id")["upd"].idxmax()]   # pandas 3: all-NaT group raises
 r3 = df.sort_values("upd", kind="stable").groupby("id").tail(1)
 print(r1.sort_values("id")[["id", "v"]].values.tolist())   # [[1,'b'], [2,'d'], [3,'f']]
 print(r2.sort_values("id")[["id", "v"]].values.tolist())   # [[1,'b'], [2,'c']]
@@ -986,13 +988,14 @@ print(e.groupby("session_id").ts.agg(["min", "max", "count"]))
 **Example (run, scaled down):** a synthetic 2M-row, 6-column, 96.5 MB CSV (generated in the code below).
 | Approach | Result |
 |---|---|
-| default `read_csv` | **400 MB** in RAM (string columns are huge) |
+| default `read_csv` (pandas 3, Arrow-backed strings) | **154 MB** in RAM |
+| the same strings forced to `object` (the pandas 2 default) | about 400 MB |
 | dtypes + category + `usecols` (4 columns) | **20 MB** |
-| Parquet file (4 columns) | 14.5 MB on disk; reading 2 columns 0.86 s |
+| Parquet file (4 columns) | 14.5 MB on disk; you can read just the columns you need |
 | Chunked sum over 500k-row chunks (float32) | 200,037,500 vs 200,037,515.84 for the full float64 load |
 | DuckDB group-by straight on CSV / Polars lazy | 2.0 s / 1.1 s on my slow laptop (timings are machine-specific, not a benchmark) |
 
-In this run default pandas used about 4x the CSV size in RAM. Extrapolation, not measured: a 5 GB CSV with the same shape could therefore want roughly 20 GB in RAM with default dtypes, which is why you plan before loading.
+In this run default pandas 3 used about 1.6x the CSV size in RAM (about 4x with `object` strings). Extrapolation, not measured: a 5 GB CSV with the same shape could want 8 to 20 GB before any processing copies, which is why you plan before loading.
 
 **Code:**
 ```python
@@ -1007,7 +1010,7 @@ pd.DataFrame({"user_id": rng.integers(0, 500_000, n),
               "qty": rng.integers(1, 6, n)}).to_csv("big.csv", index=False)
 
 mb = lambda d: round(d.memory_usage(deep=True).sum() / 1e6)
-a = pd.read_csv("big.csv"); print(mb(a))                                   # 400
+a = pd.read_csv("big.csv"); print(mb(a))                                   # 154 on pandas 3 (about 400 with object strings)
 dt = {"user_id": "int32", "country": "category", "amount": "float32", "qty": "int8"}
 b = pd.read_csv("big.csv", dtype=dt, usecols=list(dt)); print(mb(b))      # 20
 tot = sum(ch.amount.sum() for ch in pd.read_csv("big.csv", usecols=["amount"],
@@ -1290,7 +1293,7 @@ rf = RandomForestClassifier(n_estimators=100, random_state=0)
 print("RF resample BEFORE cv:", round(ap(rf, Xo, yo), 3))
 print("RF resample in pipe  :", round(ap(Pipeline([("s", RandomOverSampler(random_state=0)), ("m", rf)])), 3))
 ```
-Values come from my run with sklearn 1.8 and imblearn 0.14; they can shift slightly with versions.
+Values come from my run with sklearn 1.10 and imblearn 0.14; they can shift slightly with versions.
 
 **Follow-ups:**
 - *Why imblearn's Pipeline?* Sklearn's Pipeline cannot call `fit_resample`; the imblearn one applies samplers only during `fit`, never at predict time.
@@ -1566,17 +1569,22 @@ for name, m in [("logreg", LogisticRegression(max_iter=1000)),
 
 **Then explain (the buggy snippet, which I ran):**
 ```python
+import pandas as pd
+
+df = pd.DataFrame({"id": [1, 2, 3, 4], "price": ["10", "20", "x", "40"],
+                   "qty": [1, 2, 3, 4], "region": ["N", "S", "N", "S"]})
 d = df.copy()
 d["price"] = pd.to_numeric(d["price"], errors="coerce")
 d.fillna(0, inplace=True)                                  # 1
 d[d.qty > 1]["flag"] = 1                                   # 2
 d["total"] = d.apply(lambda r: r["price"] * r["qty"], axis=1)   # 3
 d["region"].replace({"N": "North"}, inplace=True)          # 4
+print(d)                                                   # no 'flag', price 0.0 for "x", region still "N"
 ```
 - Bug 1 (correctness): `errors="coerce"` turned the bad price `"x"` into NaN, then `fillna(0)` turned it into a price of 0. The model now sees a free item, and the missing-ness is lost. Keep NaN, add an `is_missing` flag, and impute later using train statistics only.
 - Bug 2 (correctness): `d[mask]["flag"] = 1` assigns into a temporary copy. In my run the `flag` column was never created. Use `d["flag"] = (d.qty > 1).astype("int8")` or `d.loc[mask, "flag"] = 1`.
 - Bug 3 (performance): `apply(axis=1)` runs a Python function per row, around 10 to 100 times slower than `d.price * d.qty` (see Q5).
-- Bug 4: `inplace=True` on `d["region"]` works on a temporary object. In pandas 2.3 it still happened to change the frame (with a FutureWarning), but under copy-on-write (default in pandas 3) it does nothing. Assign back: `d["region"] = d["region"].replace(...)`.
+- Bug 4: `inplace=True` on `d["region"]` works on a temporary object. In pandas 3 it does nothing to `d` and warns (`ChainedAssignmentError`); pandas 2.x could still change the frame, with a `FutureWarning`. Assign back: `d["region"] = d["region"].replace(...)`.
 - Dtype coercion: `to_numeric(errors="coerce")` hides bad data. Count how many values failed and raise or log if it is more than a threshold.
 - `inplace=True` rarely saves memory and breaks method chaining; avoid it.
 
@@ -1668,7 +1676,7 @@ The loop-based Welford is slow in pure Python; in practice use `np.var` on array
 - Native categorical in `HistGradientBoosting`: **limited to 255 levels** per feature (I tested: 10k levels raises a ValueError). The fix is to keep the top 254 levels from train and bucket the rest as "other".
 - Premise note: my synthetic data has a 10k-level universe but a skewed draw, so only 2,589 levels actually appear in 20k rows; the ranking of methods is what matters, not the exact scores.
 
-**Example (run):** 5-fold CV AUC, `HistGradientBoostingClassifier` as the model: frequency 0.800, hashing(64) 0.796, ordinal 0.793, target encoder 0.814, native with top-254 + other 0.812. Differences are small; target encoding and native-with-grouping are best here, and the cost of getting it wrong is leakage, not AUC.
+**Example (run):** 5-fold CV AUC, `HistGradientBoostingClassifier` as the model: frequency 0.801, hashing(64) 0.796, ordinal 0.793, target encoder 0.814, native with top-254 + other 0.812. Differences are small; target encoding and native-with-grouping are best here, and the cost of getting it wrong is leakage, not AUC.
 
 **Code:**
 ```python
@@ -1708,7 +1716,8 @@ hasher = FunctionTransformer(lambda X: FeatureHasher(64, input_type="string")
          .transform(X.iloc[:, [0]].astype(str).values.tolist()).toarray())
 print("hashing (64)   ", auc(with_pre(hasher)))
 print("ordinal+unknown", auc(with_pre(OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1))))
-print("target (sklearn)", auc(with_pre(TargetEncoder(random_state=0))))
+te = TargetEncoder(cv=StratifiedKFold(5, shuffle=True, random_state=0))   # sklearn 1.9+; older: TargetEncoder(random_state=0)
+print("target (sklearn)", auc(with_pre(te)))
 
 try:                                                   # native categorical: max 255 levels
     d2 = df.assign(cat=df.cat.astype("category"))
@@ -1861,7 +1870,7 @@ m = make_pipeline(StandardScaler(), LogisticRegression()).fit(num.to_numpy(), y)
 sw = num[["income", "age"]].to_numpy()
 print("array acc original / reordered:", (m.predict(num.to_numpy()) == y).mean(), (m.predict(sw) == y).mean())
 ```
-Note on the premise: in sklearn 1.8 a DataFrame with reordered columns did not change my predictions for a `ColumnTransformer`; the damaging case is arrays. If a notebook really changes with reordering, look for `.values`, positional indices, or an old sklearn.
+Note on the premise: in sklearn 1.10 a DataFrame with reordered columns did not change my predictions for a `ColumnTransformer`; the damaging case is arrays. If a notebook really changes with reordering, look for `.values`, positional indices, or an old sklearn.
 
 **Follow-ups:**
 - *Why not `remainder="passthrough"` always?* It can pass IDs or target-derived columns into the model; list columns on purpose.
@@ -2212,7 +2221,7 @@ except ValueError: print("StandardScaler on sparse -> ValueError (use with_mean=
 
 **Common mistakes:** Calling `.toarray()` to "make it work", centring sparse data, converting the full matrix to a DataFrame for inspection, using an estimator that silently densifies, and not checking memory at realistic data size.
 
-### Q46 ⭐ 🟡 Explain views vs copies, strides and broadcasting rules in NumPy, then fix a bug where modifying a slice silently changes the original array.
+### Q46 ⭐⭐ 🟡 Explain views vs copies, strides and broadcasting rules in NumPy, then fix a bug where modifying a slice silently changes the original array.
 **Asked at:** Product cos, MLE rounds
 **Say this first (1 line):** A basic slice (`a[:, :2]`) is a view that shares memory with the original, so writing to it changes the original; fancy indexing and boolean masks make copies; when I need an independent array I call `.copy()` explicitly.
 
@@ -2277,7 +2286,7 @@ print("(3,2)+(3,1) ->", (np.ones((3, 2)) + np.ones((3, 1))).shape)
 - NaN values: `bincount` with NaN weights gives NaN; mask them first and count only non-NaN.
 - pandas does hashing in optimised C and handles many dtypes and NaN keys, so it is rarely slower in practice; the exercise shows what groupby does underneath.
 
-**Example (run, this machine):** 2M rows, 50k groups. NumPy unique + bincount took about 2 to 2.5x as long as pandas `groupby(...).agg(["sum","mean","count"])` (for example 0.84 s vs 0.33 s in one busy re-run; absolute times vary a lot by machine), and `bincount` alone on pre-encoded keys was about 0.05 s there. Results agree. So the honest finding: my from-scratch version is slower than pandas because of the sort, and the real win comes from avoiding the sort.
+**Example (run, this machine):** 2M rows, 50k groups. NumPy unique + bincount took about 1.3 to 2.5x as long as pandas `groupby(...).agg(["sum","mean","count"])` across runs (for example 0.16 s vs 0.12 s in the latest; absolute times vary a lot by machine), and `bincount` alone on pre-encoded keys was about 0.01 s there. Results agree. So the honest finding: my from-scratch version is slower than pandas because of the sort, and the real win comes from avoiding the sort.
 
 **Code:**
 ```python
@@ -2325,7 +2334,7 @@ print(f"bincount only {t_bc:.4f}s")        # keys already small ints: no sort ne
 - What pandas 2/3 changed: Arrow-backed dtypes (`dtype_backend="pyarrow"`) give nullable types, less memory for strings and faster I/O. Copy-on-write (opt-in in 2.x, default in pandas 3) means any derived object behaves like a copy, which ends chained-assignment bugs and removes defensive copies. These narrow the gap but pandas is still eager and mostly single-threaded.
 - Trade-offs: smaller ecosystem and API changes in Polars; SQL strings are harder to test in DuckDB; converting to pandas or NumPy at the model boundary costs a copy.
 
-**Example (run, this machine, pandas 2.3.3):** 3M rows, filter, monthly spend per user, keep users with at least 2 rows, top 5. pandas 4.69 s, Polars lazy 0.46 s, DuckDB 0.81 s in the latest run (an earlier run gave 2.65 / 0.53 / 0.28 s, so DuckDB vs Polars order is noise; the gap to pandas is the stable part); all three returned the same top totals (1151.74, 1099.73, 1037.99). Timings are machine-specific and include reading the Parquet file.
+**Example (run, this machine, pandas 3.0, Polars 2.x, DuckDB 2.x):** 3M rows, filter, monthly spend per user, keep users with at least 2 rows, top 5. pandas 1.21 s, Polars lazy 0.43 s, DuckDB 0.29 s in the latest run (runs on older versions and other machines gave different gaps and swapped Polars and DuckDB; the stable part is that pandas is slowest); all three returned the same top totals (1151.74, 1099.73, 1037.99). Timings are machine-specific and include reading the Parquet file.
 
 **Code:**
 ```python
@@ -2370,11 +2379,11 @@ print(pl.scan_parquet(path).filter(pl.col("amt") > 20).select("user", "amt").exp
 **Follow-ups:**
 - *Do you switch the whole stack?* No: do heavy joins and aggregations in Polars or DuckDB, then convert the result (`.to_pandas()`, `.to_numpy()`) for sklearn.
 - *Eager vs lazy in Polars?* Eager is fine for exploration; lazy for pipelines and big files.
-- *Data larger than RAM?* DuckDB spills to disk; Polars can stream (`collect(engine="streaming")` in recent versions); otherwise partition the Parquet files.
+- *Data larger than RAM?* DuckDB spills to disk; Polars 2.x runs lazy queries on its streaming engine by default, so row order after `group_by` or `join` is not guaranteed: sort explicitly. Otherwise partition the Parquet files.
 
 **Common mistakes:** Rewriting everything for a 100 MB file, benchmarking with different logic (different filters or sort ties), forgetting that Polars has no index so row alignment must be explicit, and converting back and forth to pandas inside loops.
 
-### Q49 ⭐ 🔴 You may use an AI assistant in this round. Walk through how you would prompt it to write a feature pipeline, then verify it: what tests, invariants, leakage checks and baselines do you run before trusting the output?
+### Q49 ⭐⭐⭐ 🔴 You may use an AI assistant in this round. Walk through how you would prompt it to write a feature pipeline, then verify it: what tests, invariants, leakage checks and baselines do you run before trusting the output?
 **Asked at:** AI-allowed interviews (an increasingly common format; not tied to a specific survey); AI-native startups
 **Say this first (1 line):** I treat the AI as a fast junior who writes the first draft: I give it a precise spec, then I do not trust the output until it passes my own tests for correctness, leakage and a simple baseline, and I say out loud that I am responsible for every line.
 
@@ -2387,7 +2396,7 @@ print(pl.scan_parquet(path).filter(pl.col("amt") > 20).select("user", "amt").exp
 - **Hand-check:** compute 2 or 3 rows by hand and compare. Then run on a tiny and a large sample for speed.
 - **Be transparent:** tell the interviewer which parts the AI drafted and which checks I added; reviewing is the skill being tested.
 
-**Example (run):** for an AI-written feature function (previous amount and rolling mean per user), my checks gave: invariants pass; features of earlier rows unchanged after editing future rows (True); baseline AUC 0.500; model AUC 0.483; shuffled-label canary 0.490. Here the target is random, so all three sitting near 0.5 is the correct result, and a high score would have signalled a leak.
+**Example (run):** for an AI-written feature function (previous amount and rolling mean per user), my checks gave: invariants pass; features of earlier rows unchanged after editing future rows (True); baseline AUC 0.500; model AUC 0.475; shuffled-label canary 0.493. Here the target is random, so all three sitting near 0.5 is the correct result, and a high score would have signalled a leak.
 
 **Code:**
 ```python
@@ -2429,22 +2438,34 @@ print("shuffled-label canary:", auc(HistGradientBoostingClassifier(random_state=
 - *What if the AI's code passes everything but is slow?* Profile, then ask it to vectorise with a test that the output is unchanged.
 - *Would you let it write the tests?* Yes for boilerplate, but I write the known-answer cases and invariants myself, because tests written by the same model share its misunderstanding.
 - *Privacy?* No real customer data or secrets in prompts; use synthetic or masked samples.
+- *In your take-home, what did you delegate to AI and what did you check yourself?* Answer with specifics: "It drafted the loading, plots and pipeline boilerplate. I set the target, the split and the metric, read every line that touches time or `fit`, and checked these numbers by hand. One thing it got wrong was ..." Have a real example ready, and follow the company's stated AI rules.
 
 **Common mistakes:** Accepting code because it runs, not stating the prediction time in the prompt, trusting a high CV score, letting the AI write both the code and its tests, and not being able to explain every line in the interview.
 
-### Q50 ⭐ 🔴 Review a complete 150-line LLM-generated ML script end to end (train/test handling, CV, metric choice, threshold, seeds, logging, hidden global state) and produce a prioritised list of review comments with fixes.
+### Q50 ⭐⭐ 🔴 Review a complete 150-line LLM-generated ML script end to end (train/test handling, CV, metric choice, threshold, seeds, logging, hidden global state) and produce a prioritised list of review comments with fixes.
 **Asked at:** AI-allowed code-review rounds, senior DS/MLE
 **Say this first (1 line):** I review in priority order: first anything that makes the reported number untrustworthy (leakage and a wrong split), then metric and threshold choices, then reproducibility and engineering hygiene; each comment gets a severity, the reason, and a concrete fix.
 
-**Then explain (condensed from the 150-line script, run):**
+**Then explain (the core of such a script, condensed and run):**
 ```python
+from sklearn.datasets import make_classification
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from imblearn.over_sampling import RandomOverSampler
+import pandas as pd
+
+X0, y0 = make_classification(6000, 15, n_informative=4, weights=[.97], flip_y=.03, random_state=1)
+df = pd.DataFrame(X0).assign(y=y0)
+
 Xs = StandardScaler().fit_transform(df.drop(columns="y"))              # A
 Xr, yr = RandomOverSampler().fit_resample(Xs, df.y)                    # B
 Xtr, Xte, ytr, yte = train_test_split(Xr, yr, test_size=.2)            # C
 rf = RandomForestClassifier(300).fit(Xtr, ytr)                         # D
 print(accuracy_score(yte, rf.predict(Xte)))                            # E
 best = max([0.3, 0.4, 0.5, 0.6],
-           key=lambda t: accuracy_score(yte, rf.predict_proba(Xte)[:, 1] > t))   # G
+           key=lambda t: accuracy_score(yte, rf.predict_proba(Xte)[:, 1] > t))   # F
 ```
 
 | Priority | Comment | Fix |
@@ -2452,7 +2473,7 @@ best = max([0.3, 0.4, 0.5, 0.6],
 | P0 | **B + C: oversampling before the split.** Copies of the same minority row land in train and test. My run printed accuracy 1.000. | Split first; resample only inside the training fold (imblearn `Pipeline`). |
 | P0 | **A: scaler fitted on all rows** (including test). | `StandardScaler` inside the pipeline, fitted on train only. |
 | P0 | **C: random split on time-ordered data** lets the model see the future. | Time-based holdout or `TimeSeriesSplit`; group split if entities repeat. |
-| P0 | **G: threshold chosen on the test set.** The test score is now tuned. | Choose the threshold on a validation slice (out-of-time), freeze it, then score the test once. |
+| P0 | **F: threshold chosen on the test set.** The test score is now tuned. | Choose the threshold on a validation slice (out-of-time), freeze it, then score the test once. |
 | P1 | **E: accuracy on ~3% positives**: predicting all negatives gives 97%. | PR-AUC, recall at a precision target, or a cost metric; always show the prevalence baseline. |
 | P1 | **No baseline**, no confidence interval, one split. | Add a dummy and a logistic regression; report CV mean and spread or a bootstrap CI. |
 | P2 | **D and B: no `random_state`, no seed anywhere.** Results change every run. | Seed splits, resampler and model; log the seed (see Q31). |
@@ -2503,6 +2524,7 @@ print("PR-AUC:", round(average_precision_score(yte, ps), 3), "| prevalence:", ro
 **Say this first (1 line):** I select columns by dtype with `make_column_selector` (resolved once at fit and remembered by name), keep names through the pipeline with `set_output(transform="pandas")`, and write tests that feed the fitted pipeline frames with extra, missing, reordered, null and unseen values so I know which schema changes pass silently and which fail loudly.
 
 **Then explain:**
+- pandas 3 stores text as the `str` dtype, not `object`, so selectors written as `dtype_include=object` need updating (today they still match, with a deprecation warning).
 - `make_column_selector(dtype_include="number")` picks columns when `fit` runs. At predict time the transformer uses the stored names, so an extra column in new data is ignored and column order does not matter.
 - Side effect: when I retrain on a new schema, a newly added numeric column is automatically included as a feature. To avoid surprise features, assert the fitted feature list against an expected list in a test (or select by explicit name lists for sensitive models).
 - `set_output(transform="pandas")` makes every step return a DataFrame with names, so I can inspect `pre.transform(X).columns`. Caveat: pandas output does not support sparse data, so set `OneHotEncoder(sparse_output=False)` (I hit this exact ValueError).
@@ -2529,7 +2551,7 @@ y = (train.income > train.income.median()).astype(int)
 pre = ColumnTransformer(
     [("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), selector(dtype_include="number")),
      ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False),
-      selector(dtype_include=["object", "category"]))],
+      selector(dtype_include=["object", "category", "string"]))],   # "string" covers the pandas 3 str dtype
     remainder="drop", verbose_feature_names_out=False).set_output(transform="pandas")
 pipe = make_pipeline(pre, LogisticRegression(max_iter=500)).fit(train, y)
 assert pre.get_feature_names_out().tolist() == ["age", "income", "city_A", "city_B", "plan_x", "plan_y"]
@@ -2555,3 +2577,116 @@ In a real repo, turn each line into a pytest test (see Q44) and run them in CI a
 - *Does `set_output` cost anything?* A little speed and memory (DataFrames instead of arrays), and no sparse output.
 
 **Common mistakes:** Assuming a selector re-evaluates at predict time, relying on automatic inclusion of new columns when retraining, using positional indices, forgetting `sparse_output=False` with pandas output, and having no test that fails when the schema changes.
+
+### Q52 ⭐⭐⭐ 🟡 Here is your own take-home. Now, live: change the split to time-based and the metric to cost-weighted. Which of your conclusions survive?
+**Asked at:** Take-home follow-up rounds; product cos, fintech, GCCs
+**Say this first (1 line):** I make both changes in one place, re-run every candidate including the trivial baselines, and tell you which conclusions hold and which were artefacts of the random split or the old metric.
+
+**Then explain:**
+- **Keep the change small:** one split function and one scoring function. If that takes an hour, the notebook was built wrongly, and I say so.
+- **Threshold follows cost:** with calibrated probabilities, flag when `p > C_FP / (C_FP + C_FN)`. If calibration is doubtful, pick the threshold on a validation slice, never on the test period.
+- **Re-check the features:** anything that only increases with time (IDs, running counts, dates) may have helped on a random split and be useless or harmful later.
+- **Report in three lines:** still true, no longer true, not yet tested (one test period only, no interval).
+
+**Example (illustrative, run):** on a random split the forest wins (cost per row 24.5 vs 30.1 for logistic regression). On the last 25% of time the order flips (35.2 vs 29.6): the forest had used `campaign_id` to learn each campaign's fraud level, which says nothing about new campaigns. "A model beats flagging everyone" survives; "use the forest" does not.
+
+**Code:**
+```python
+import numpy as np, pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(0)
+n = 12_000
+t = np.arange(n) / n                                     # rows are in time order
+amount, risk = rng.normal(size=(2, n))
+campaign = (t * 40).astype(int)                          # ID that only ever increases
+burst = rng.normal(0, 1.5, 40)[campaign]                 # each campaign had its own fraud level
+y = (rng.random(n) < 1 / (1 + np.exp(-(-3.3 + 1.0 * amount + 0.8 * risk + burst)))).astype(int)
+X = pd.DataFrame({"amount": amount, "risk": risk, "campaign_id": campaign})
+
+models = {"logreg": LogisticRegression(),
+          "forest": RandomForestClassifier(300, min_samples_leaf=5, random_state=0, n_jobs=-1)}
+C_FN, C_FP = 500, 50                                     # cost of a missed fraud / a false alarm
+thr = C_FP / (C_FP + C_FN)                               # cost-minimising cut-off for calibrated p
+
+def report(name, tr, te):
+    for m_name, m in models.items():
+        p = m.fit(X.iloc[tr], y[tr]).predict_proba(X.iloc[te])[:, 1]
+        flag = p > thr
+        cost = (C_FN * ((y[te] == 1) & ~flag).sum() + C_FP * ((y[te] == 0) & flag).sum()) / len(te)
+        print(f"{name:7s} {m_name:7s} AUC {roc_auc_score(y[te], p):.3f}  cost/row {cost:5.1f}")
+    print(f"{name:7s} flag-nobody cost/row {C_FN * y[te].mean():5.1f}, flag-all {C_FP * (1 - y[te]).mean():5.1f}")
+
+idx = np.arange(n)
+report("random", *train_test_split(idx, test_size=0.25, random_state=0))
+report("time", idx[:9000], idx[9000:])
+# random  logreg  AUC 0.754  cost/row  30.1
+# random  forest  AUC 0.826  cost/row  24.5
+# random  flag-nobody cost/row  52.0, flag-all  44.8
+# time    logreg  AUC 0.772  cost/row  29.6
+# time    forest  AUC 0.746  cost/row  35.2
+# time    flag-nobody cost/row  55.3, flag-all  44.5
+```
+
+**Follow-ups:**
+- *Would you drop `campaign_id`?* For a model that must score new campaigns, yes, and re-run both models without it before deciding.
+- *One time split is noisy.* Use several rolling-origin folds and report the spread.
+- *Your earlier answer was wrong?* Say so plainly, show what changed and why.
+
+**Common mistakes:** Defending the old number, changing the metric but keeping the 0.5 threshold, choosing the threshold on the test period, and skipping the trivial baselines.
+
+### Q53 ⭐⭐ 🟡 You get an unfamiliar ML repo with a failing test and a metric that looks too good. Walk through your first 30 minutes.
+**Asked at:** AI-allowed coding rounds, MLE/DS practical rounds, take-home reviews
+**Say this first (1 line):** I reproduce before I change anything: read how it runs, run the tests and the training once, pin down the failing test, then attack the good metric as a suspected leak.
+
+**Then explain:**
+
+| Time | Action |
+|---|---|
+| 0-5 min | README, entry point, config, data schema, `git log`; ask what the model decides and when it predicts |
+| 5-10 | Set up the environment from the lock file; run the tests; read the failure fully |
+| 10-15 | Smallest reproduction of the failing test; is the test wrong or the code? Do not weaken the assert to make it pass |
+| 15-25 | Metric triage: split logic, where `fit` is called, duplicates across split, single-feature power, shuffled labels |
+| 25-30 | Report: what I reproduced, what I fixed, what is suspect, what I would do next |
+
+- With an AI agent: let it map the repo and propose causes, but check each claim by running it, and keep changes in small reviewable diffs.
+- The failing test and the good metric may share a cause (a changed join or filter), so check the recent commits.
+
+**Example (run):** the triage below finds a column with single-feature AUC 1.000 (it is filled in only after churn) and 25% of test rows copied from train.
+
+**Code:**
+```python
+import numpy as np, pandas as pd
+from sklearn.metrics import roc_auc_score
+
+rng = np.random.default_rng(0)
+n = 3000
+df = pd.DataFrame({"tenure": rng.integers(1, 60, n), "spend": rng.gamma(2, 50, n).round(2)})
+df["churn"] = (rng.random(n) < 0.2).astype(int)
+df["days_to_close"] = np.where(df.churn == 1, rng.integers(1, 30, n), 0)   # only known after churn
+train, test = df.iloc[:2400], pd.concat([df.iloc[2400:], df.iloc[:200]])    # 200 rows leaked into test
+
+def triage(train, test, target):
+    feats = [c for c in train.columns if c != target]
+    for c in feats:                                      # can one column alone predict the label?
+        a = roc_auc_score(test[target], test[c])
+        print(f"{c:14s} single-feature AUC {max(a, 1 - a):.3f}")
+    both = test[feats].merge(train[feats].drop_duplicates(), how="inner")
+    print(f"test rows also in train: {len(both) / len(test):.0%}")
+
+triage(train, test, "churn")
+# tenure         single-feature AUC 0.546
+# spend          single-feature AUC 0.512
+# days_to_close  single-feature AUC 1.000
+# test rows also in train: 25%
+```
+
+**Follow-ups:**
+- *No leak found, still too good?* Compare with a simple baseline, check the label definition against the prediction time, and score a later out-of-time sample.
+- *Cannot reproduce the metric?* That is the first finding: record versions, seeds and data snapshot.
+- *Where is the deeper debugging?* See Q14 (broken notebook) and Q50 (script review).
+
+**Common mistakes:** Refactoring before reproducing, editing the test until it passes, trusting the README over the code, and reporting a fix without saying what is still unverified.

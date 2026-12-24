@@ -1,15 +1,13 @@
-ambiguous Book2_GenAI_Part02: Q16 | Scope note: Part 1 already covers input embeddings, unembedding and the vocabulary's effec
-ambiguous Book2_GenAI_Part02: Q40 | Scope note: Part 1 already covers input embeddings, unembedding and the vocabulary's effec
+ambiguous Book2_GenAI_Part07: Q26 | Scope note: Part 6 already covers RAG basics, including hybrid search basics (Part 6 Q29),
+ambiguous Book2_GenAI_Part07: Q37 | Scope note: Part 6 already covers RAG basics, including hybrid search basics (Part 6 Q29),
+ambiguous Book2_GenAI_Part07: Q43 | Scope note: Part 6 already covers RAG basics, including hybrid search basics (Part 6 Q29),
+ambiguous Book2_GenAI_Part07:Q5: Q37 | - **Why it is more accurate:** joint encoding lets every query token attend to every docum
 skipped-data Book2_GenAI_Part07:Q11: Q2 | **Example:** Toy corpus of 6 invented companies x 2 quarters, 36 chunks. Context-free BM25
+ambiguous Book2_GenAI_Part07:Q19: Q43 | - **Versus a cross-encoder:** a cross-encoder scores pairs in one fast forward pass, is de
 dangling Book2_GenAI_Part10:Q44: B2P11 Q47
 dangling Book2_GenAI_Part10:Q44: B2P11 Q49
 dangling Book3_SQL_Part04:Q5: B3P3 Q46
 dangling Book5_DSA_Part10: B5P11 Q39
 skipped-data Book6_Scenarios_Part10:Q7: Q7 | # Q7 forecasting batch: illustrative numbers from the prompt
-ambiguous Book7_Companies_Part03:C9: S2 | - Days 13-14: Values stories (two STAR stories per value is one guide's advice) and mocks.
-dangling Book8_Regions_Part01:R5: B9P1 S17
-dangling Book8_Regions_Part01:R5: B9P1 S18
-dangling Book8_Regions_Part01:R6: B9P1 S1
-dangling Book8_Regions_Part01:R6: B9P1 S2
 dangling Book8_Regions_Part03:R5: B8P3 Q2
 dangling Book8_Regions_Part03:R5: B8P3 Q2
