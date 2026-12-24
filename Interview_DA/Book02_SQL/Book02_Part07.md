@@ -38,7 +38,7 @@ SELECT emp_id, first_name, salary FROM employees WHERE salary IS NULL;
 
 SELECT NULL = NULL AS null_eq_null, NULL IS NULL AS null_is_null;
 
--- Same in MySQL / PostgreSQL / SQL Server. (MySQL also has the NULL-safe operator <=>, see Q43.)
+-- Same in MySQL / PostgreSQL / SQL Server. (MySQL also has the NULL-safe operator <=>, see {{Q43}}.)
 ```
 **Output:**
 
@@ -68,9 +68,9 @@ res = employees.loc[employees['salary'].isna(), ['emp_id', 'first_name', 'salary
 Result matches the SQL output.
 **Edge cases:** `NULL = NULL` is also not true. Empty string `''` is NOT NULL (Oracle is the exception: it treats `''` as NULL). In pandas, missing is `NaN`, so use `.isna()` (`== np.nan` is always False, the same trap).
 **Likely follow-ups:**
-1. *How do I treat NULL as a value in a comparison?* Use `IS NOT DISTINCT FROM` (PostgreSQL) or `<=>` (MySQL), see Q43.
+1. *How do I treat NULL as a value in a comparison?* Use `IS NOT DISTINCT FROM` (PostgreSQL) or `<=>` (MySQL), see {{Q43}}.
 2. *Does `NOT IN` work with NULLs?* No, if the list contains a NULL it returns nothing. Use `NOT EXISTS`.
-**Common mistakes:** Writing `= NULL` or `!= NULL`; assuming NULL means 0; forgetting that `<> 'X'` also drops NULL rows (Q13).
+**Common mistakes:** Writing `= NULL` or `!= NULL`; assuming NULL means 0; forgetting that `<> 'X'` also drops NULL rows ({{Q13}}).
 
 ### Q2 ⭐⭐⭐ 🟢 What does COALESCE do? Replace missing salaries with 0 in a report.
 **Asked at:** commonly asked (no company-specific report found)
@@ -138,7 +138,7 @@ res['salary_report'] = res['salary'].fillna(0)
 Result matches the SQL output.
 **Edge cases:** Averages change when NULL becomes 0 (second query: about 60,167 vs 45,125), so decide deliberately. COALESCE can take several arguments, e.g. `COALESCE(bonus, allowance, 0)`.
 **Likely follow-ups:**
-1. *COALESCE vs ISNULL/IFNULL?* See Q17: COALESCE is standard and takes many arguments.
+1. *COALESCE vs ISNULL/IFNULL?* See {{Q17}}: COALESCE is standard and takes many arguments.
 2. *Can I show text for a missing number?* Cast first: `COALESCE(CAST(salary AS VARCHAR(20)), 'Not set')` because all arguments should be compatible types.
 **Common mistakes:** Mixing types (number and text) in one COALESCE; replacing NULL with 0 inside AVG without thinking.
 
@@ -206,10 +206,10 @@ Result matches the SQL output.
 **Edge cases:** NULL salary (see above). Boundaries: use `<` consistently so 40,000 lands in exactly one band. All THEN results should be the same data type.
 **Likely follow-ups:**
 1. *Can I use BETWEEN?* Yes, but for decimals `<` and `>=` are safer than BETWEEN's inclusive ends.
-2. *Can I count people per band?* Wrap the CASE in a subquery and GROUP BY, see Q37.
+2. *Can I count people per band?* Wrap the CASE in a subquery and GROUP BY, see {{Q37}}.
 **Common mistakes:** Forgetting the NULL case; overlapping ranges; putting a broad condition first so later ones never run.
 
-### Q4 ⭐⭐⭐ 🟢 Explain the syntax of CASE WHEN. What are the simple and searched forms?
+### Q4 ⭐⭐ 🟢 Explain the syntax of CASE WHEN. What are the simple and searched forms?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** That you know both CASE forms and can pick the right one.
 **Say this in the interview:** CASE has two forms. Simple CASE compares one column to fixed values; searched CASE evaluates any true/false condition. Searched is more flexible.
@@ -251,7 +251,7 @@ SELECT first_name, dept,
 FROM employees
 ORDER BY emp_id;
 
--- Identical in all major dialects. SQL Server/MySQL/PostgreSQL additionally allow CASE inside ORDER BY, GROUP BY, UPDATE (Q35, Q36).
+-- Identical in all major dialects. SQL Server/MySQL/PostgreSQL additionally allow CASE inside ORDER BY, GROUP BY, UPDATE ({{Q35}}, {{Q36}}).
 ```
 **Output:**
 
@@ -339,7 +339,7 @@ Result matches the SQL output.
 2. *How do I treat NULL as 0 in AVG?* `AVG(COALESCE(salary,0))`.
 **Common mistakes:** Using COUNT(col) when you mean rows; assuming AVG divides by all rows.
 
-### Q6 ⭐⭐⭐ 🟢 How do you find the difference in days between two dates (e.g., joining date and today) in MySQL, PostgreSQL and SQL Server?
+### Q6 ⭐⭐ 🟢 How do you find the difference in days between two dates (e.g., joining date and today) in MySQL, PostgreSQL and SQL Server?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you know date-difference syntax differs by dialect.
 **Say this in the interview:** MySQL: `DATEDIFF(CURDATE(), joining_date)`. PostgreSQL: subtract the dates, `CURRENT_DATE - joining_date`. SQL Server: `DATEDIFF(day, joining_date, GETDATE())`. Watch argument order.
@@ -399,16 +399,16 @@ res['days_in_company'] = (today - pd.to_datetime(res['joining_date'])).dt.days
 Result matches the SQL output.
 **Edge cases:** NULL joining date gives NULL. Time parts make DATEDIFF fractional/rounded differently by dialect. SQL Server counts boundaries crossed (midnights), not elapsed 24-hour periods.
 **Likely follow-ups:**
-1. *How to get months or years?* Change the unit: `DATEDIFF(month, ...)` (SQL Server), `TIMESTAMPDIFF(MONTH, a, b)` (MySQL), `AGE()` (PostgreSQL). See Q12.
+1. *How to get months or years?* Change the unit: `DATEDIFF(month, ...)` (SQL Server), `TIMESTAMPDIFF(MONTH, a, b)` (MySQL), `AGE()` (PostgreSQL). See {{Q12}}.
 2. *Order of arguments?* Most common bug: MySQL end-first, SQL Server start-first.
 **Common mistakes:** Swapping argument order and getting negative days; using `GETDATE()` in MySQL; storing dates as text.
 
-### Q7 ⭐⭐⭐ 🟢 How do you get the current date and current timestamp in each dialect (NOW, CURRENT_DATE, GETDATE)?
+### Q7 ⭐⭐ 🟢 How do you get the current date and current timestamp in each dialect (NOW, CURRENT_DATE, GETDATE)?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Dialect awareness for the most basic date functions.
-**Say this in the interview:** MySQL: `CURDATE()`, `NOW()`. PostgreSQL: `CURRENT_DATE`, `NOW()`. SQL Server: `GETDATE()` or `SYSDATETIME()`, plus `CAST(GETDATE() AS DATE)` for date only. `CURRENT_TIMESTAMP` is standard and works in all.
+**Say this in the interview:** MySQL: `CURDATE()`, `NOW()`. PostgreSQL: `CURRENT_DATE`, `NOW()`. SQL Server: `GETDATE()` or `SYSDATETIME()`, plus `CAST(GETDATE() AS DATE)` for date only (SQL Server 2025 also adds `CURRENT_DATE`). `CURRENT_TIMESTAMP` is standard and works in all.
 **Explain simply:**
-- `CURRENT_DATE` and `CURRENT_TIMESTAMP` are ANSI standard (MySQL, PostgreSQL, SQLite; SQL Server only has CURRENT_TIMESTAMP).
+- `CURRENT_DATE` and `CURRENT_TIMESTAMP` are ANSI standard (MySQL, PostgreSQL, SQLite; SQL Server has had CURRENT_TIMESTAMP for years and got CURRENT_DATE only in SQL Server 2025).
 - `NOW()` works in MySQL and PostgreSQL, not in SQL Server.
 - `GETDATE()` is SQL Server only; `SYSDATE` is Oracle.
 - 'Current' time is the database server's clock and time zone, not your laptop's.
@@ -434,9 +434,9 @@ SELECT CURRENT_DATE AS today, CURRENT_TIMESTAMP AS now_utc, date('now') AS sqlit
 res = pd.DataFrame({'today': [pd.Timestamp.now().normalize()], 'now': [pd.Timestamp.now()]})
 # values differ every run, like the SQL output
 ```
-**Edge cases:** Output above is the value on the day this was run, so yours will differ. SQLite and some servers report UTC, not local time (Q59). In PostgreSQL `NOW()` is fixed for the whole transaction.
+**Edge cases:** Output above is the value on the day this was run, so yours will differ. SQLite and some servers report UTC, not local time ({{Q59}}). In PostgreSQL `NOW()` is fixed for the whole transaction.
 **Likely follow-ups:**
-1. *Date vs timestamp?* Date has no time part; timestamp has both (Q53).
+1. *Date vs timestamp?* Date has no time part; timestamp has both ({{Q53}}).
 2. *Why is `NOW()` the same for all rows in a statement?* It is evaluated once per statement (per transaction in PostgreSQL).
 **Common mistakes:** Hard-coding today's date; mixing up GETDATE (SQL Server) with NOW (MySQL/PostgreSQL).
 
@@ -528,20 +528,21 @@ res = res.assign(order_date=res['order_date'].dt.strftime('%Y-%m-%d'))
 ```
 Result matches the SQL output.
 **Edge cases:** 'Last 30 days' is ambiguous (30 days back, or 30 days including today?). State your choice. Future-dated rows are excluded by the upper bound. Order 3 (2025-05-28) falls outside all but the year filter.
-**Likely follow-ups:**
-1. *Why not `MONTH(order_date)=6`?* It breaks index use and ignores year, see Q56.
+**Likely follow-ups:** (typical chain: your filter, then timestamps, then speed)
+- *The column has times too. Does your filter still catch the last day?* Only with `>= start AND < next day`; `<= '2025-06-30'` misses times after midnight on that day.
+1. *Why not `MONTH(order_date)=6`?* It breaks index use and ignores year, see {{Q56}}.
 2. *Last full month?* From first day of last month up to (but not including) first day of this month.
 **Common mistakes:** Using BETWEEN with timestamps; filtering MONTH() without YEAR(); off-by-one in the 30 days.
 
-### Q9 ⭐⭐⭐ 🟢 How do you concatenate first name and last name into a full name? Does it differ across dialects?
+### Q9 ⭐⭐ 🟢 How do you concatenate first name and last name into a full name? Does it differ across dialects?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** String concatenation and dialect differences.
-**Say this in the interview:** Standard SQL and PostgreSQL use `||`; MySQL uses `CONCAT()`; SQL Server uses `+` or `CONCAT()`. CONCAT_WS is handy for adding a separator.
+**Say this in the interview:** Standard SQL and PostgreSQL use `||`; MySQL uses `CONCAT()`; SQL Server uses `+` or `CONCAT()` (SQL Server 2025 also accepts `||`). CONCAT_WS is handy for adding a separator.
 **Explain simply:**
 - **Concatenation** = joining text pieces into one.
 - `first || ' ' || last` works in PostgreSQL, SQLite, Oracle. In MySQL `||` means OR by default.
 - `CONCAT(first, ' ', last)` works in MySQL, PostgreSQL, SQL Server 2012+.
-- SQL Server also supports `first + ' ' + last`.
+- SQL Server also supports `first + ' ' + last`, and from SQL Server 2025 the standard `||`.
 **Example:** Asha + Rao becomes 'Asha Rao' for a name badge or a report column.
 **Sample data:**
 
@@ -589,7 +590,7 @@ res = employees[['emp_id']].copy()
 res['full_name'] = employees['first_name'] + ' ' + employees['last_name']
 ```
 Result matches the SQL output.
-**Edge cases:** NULL handling differs: `||`, `+` and MySQL's CONCAT return NULL if any part is NULL, while PostgreSQL's and SQL Server's CONCAT treat NULL as empty (from memory; see Q29).
+**Edge cases:** NULL handling differs: `||`, `+` and MySQL's CONCAT return NULL if any part is NULL, while PostgreSQL's and SQL Server's CONCAT treat NULL as empty (from memory; see {{Q29}}).
 **Likely follow-ups:**
 1. *How to avoid a double space when last name is blank?* `TRIM(CONCAT(...))` or CONCAT_WS.
 2. *Can I concat numbers?* Cast to text first in strict dialects.
@@ -653,9 +654,10 @@ res = (employees.groupby('dept')
 ```
 Result matches the SQL output.
 **Edge cases:** Genders other than M/F or NULL are in total but in neither column. ELSE 0 vs no ELSE with SUM: an empty group would give NULL without ELSE 0.
-**Likely follow-ups:**
+**Likely follow-ups:** (typical chain)
+- *How do you check the numbers are right?* Male plus female (plus any other or NULL values) must equal COUNT(*) for every department.
 1. *Why not two queries with WHERE?* One pass over the table, and you get both side by side.
-2. *Percent female?* `100.0 * SUM(CASE WHEN gender='F' THEN 1 ELSE 0 END) / COUNT(*)`, see Q41.
+2. *Percent female?* `100.0 * SUM(CASE WHEN gender='F' THEN 1 ELSE 0 END) / COUNT(*)`, see {{Q41}}.
 **Common mistakes:** Using `COUNT(CASE ... ELSE 0 END)`, which counts the zeros too and gives the total.
 
 ### Q11 ⭐⭐⭐ 🟡 How do you get the month and year from a date column and group sales by month?
@@ -714,7 +716,7 @@ res = (sales.assign(yr=sales['order_date'].dt.strftime('%Y'), mth=sales['order_d
        .rename(columns={'amount': 'total_sales'}))
 ```
 Result matches the SQL output.
-**Edge cases:** Months with no sales do not appear (see Q42/Q60 for a calendar table). NULL dates form their own group. Do not forget the year.
+**Edge cases:** Months with no sales do not appear (see {{Q42}}/{{Q60}} for a calendar table). NULL dates form their own group. Do not forget the year.
 **Likely follow-ups:**
 1. *How to show month names?* `TO_CHAR(d,'Mon')`, `DATE_FORMAT(d,'%b')`, `FORMAT(d,'MMM')`.
 2. *Why is SQLite's strftime returning text?* SQLite has no real date type; dates are text.
@@ -856,8 +858,9 @@ res = emp_status.loc[emp_status['status'].notna() & (emp_status['status'] != 'Ac
 ```
 Result matches the SQL output.
 **Edge cases:** Pandas differs from SQL here: NaN != 'Active' is True. `NOT IN (subquery)` with a NULL in the list returns no rows at all (use NOT EXISTS). Aggregates and DISTINCT/GROUP BY do treat NULLs as one group.
-**Likely follow-ups:**
-1. *How do I make NULLs match in a join?* `ON a.k = b.k OR (a.k IS NULL AND b.k IS NULL)`, or NULL-safe operators (Q43).
+**Likely follow-ups:** (typical chain)
+- *Someone's query, or an AI-written one, says `status <> 'Active'`. How would you check it?* Count Active, not-Active and NULL separately; the three must add up to the total rows.
+1. *How do I make NULLs match in a join?* `ON a.k = b.k OR (a.k IS NULL AND b.k IS NULL)`, or NULL-safe operators ({{Q43}}).
 2. *NULL in NOT IN?* Returns nothing; use NOT EXISTS.
 **Common mistakes:** Assuming `<>` includes NULLs; assuming NULL = NULL in joins.
 
@@ -1219,7 +1222,7 @@ res['cleaned'] = '[' + candidates['city'].str.strip().str.lower() + ']'
 Result matches the SQL output.
 **Edge cases:** TRIM removes only normal spaces by default; tabs, non-breaking spaces (char 160) and line breaks need REPLACE or a character list. NULL stays NULL.
 **Likely follow-ups:**
-1. *Case-insensitive search?* Q32.
+1. *Case-insensitive search?* {{Q32}}.
 2. *Why not fix at insert time?* Yes, validate and clean on load; queries should not carry this burden.
 **Common mistakes:** Cleaning only one side of the comparison; forgetting hidden characters.
 
@@ -1342,7 +1345,7 @@ print(res)
 ```
 **Edge cases:** NULL input gives NULL output. If the text is shorter than 3 characters you just get what exists (no error). Spaces count as characters.
 **Likely follow-ups:**
-- How do I get the part before a space? Combine SUBSTRING with INSTR/CHARINDEX/POSITION (see Q31).
+- How do I get the part before a space? Combine SUBSTRING with INSTR/CHARINDEX/POSITION (see {{Q31}}).
 - Is SUBSTRING 0-based? No, 1-based; starting at 0 behaves differently across databases, so avoid it (from memory).
 **Common mistakes:** Starting at position 0 (Python habit), or using LEFT in SQLite/Oracle where it does not exist.
 
@@ -1404,7 +1407,7 @@ print(res)
 **Edge cases:** NULL phone stays NULL (emp 5). REPLACE is case-sensitive in most dialects (SQL Server follows the column collation, so it may be case-insensitive). If the find text is empty, most databases return the text unchanged.
 **Likely follow-ups:**
 - REPLACE vs TRANSLATE? TRANSLATE (PostgreSQL, Oracle, SQL Server 2017+) swaps single characters one-for-one in a single call; REPLACE swaps whole substrings.
-- How do I remove all non-digits? PostgreSQL: `REGEXP_REPLACE(phone,'[^0-9]','','g')`; MySQL 8: `REGEXP_REPLACE(phone,'[^0-9]','')` (from memory, not run here).
+- How do I remove all non-digits? PostgreSQL: `REGEXP_REPLACE(phone,'[^0-9]','','g')`; MySQL 8+ and SQL Server 2025: `REGEXP_REPLACE(phone,'[^0-9]','')` (not run here).
 **Common mistakes:** Expecting REPLACE to change the table. It only changes the query output; you need UPDATE to change stored data. Also forgetting that NULL stays NULL.
 
 ### Q23 ⭐⭐ 🟢 How do you use LIKE with % and _ wildcards to search text patterns?
@@ -1463,13 +1466,13 @@ res = pd.DataFrame({'name': emp['name'],
   'starts_with_A': emp['name'].str.startswith('A').astype(int),
   'contains_an': emp['name'].str.contains('an', case=False, regex=False).astype(int),
   'second_letter_r': emp['name'].str.match('^.r', case=False).astype(int),
-  'gmail': emp['email'].str.endswith('@gmail.com').map({True: 1, False: 0})})
+  'gmail': emp['email'].str.endswith('@gmail.com').astype(float).where(emp['email'].notna())})   # NULL stays NaN
 print(res)
 ```
 **Edge cases:** In SQLite and MySQL LIKE ignores case by default (for ASCII); in PostgreSQL it is case-sensitive (use ILIKE). A NULL email gives NULL (not 0), so a WHERE filter drops the row (emp 8 above shows NULL). Trailing spaces can break exact patterns.
 **Likely follow-ups:**
 - LIKE vs equals? `=` needs the full exact value; LIKE allows wildcards.
-- LIKE vs regex? Regex (REGEXP, ~ in PostgreSQL, RLIKE in MySQL) is more powerful but dialect-specific.
+- LIKE vs regex? Regex (REGEXP, ~ in PostgreSQL, RLIKE in MySQL, REGEXP_LIKE in SQL Server 2025) is more powerful but dialect-specific.
 **Common mistakes:** Writing `LIKE 'A'` and expecting a prefix match (without %). Forgetting `_` is a wildcard when searching for a literal underscore. Putting % at the start on huge tables and wondering why it is slow.
 
 ### Q24 ⭐⭐ 🟢 Which employees have names starting with 'A' or ending with 'n'? Show LIKE patterns.
@@ -1479,7 +1482,7 @@ print(res)
 **Explain simply:**
 - Each LIKE is a separate condition, so they are joined with OR (either is enough). AND would need both.
 - Here `name` is the full name, so 'ends with n' looks at the surname (Khan, Menon).
-- To check the first name only, split the name first (Q31).
+- To check the first name only, split the name first ({{Q31}}).
 - SQL Server and MySQL ignore case by default; PostgreSQL needs ILIKE for case-insensitive matching.
 **Example:** Hiring wants a quick list of employees whose names begin with A or end with n for a name-badge printing batch.
 **Sample data:**
@@ -2031,7 +2034,7 @@ res = pd.DataFrame({'name': emp['name'][mask],
     'lower_like': 1}).reset_index(drop=True)
 print(res)
 ```
-**Edge cases:** NULL names never match. Non-English characters (accents, Turkish i) may not lowercase the way you expect. SQL Server can force case-sensitive with `COLLATE Latin1_General_CS_AS`; MySQL with `LIKE BINARY` (from memory).
+**Edge cases:** NULL names never match. Non-English characters (accents, Turkish i) may not lowercase the way you expect. SQL Server can force case-sensitive with `COLLATE Latin1_General_CS_AS`; MySQL with a binary collation such as `COLLATE utf8mb4_bin` (from memory).
 **Likely follow-ups:**
 - ILIKE syntax? `WHERE name ILIKE '%khan%'` in PostgreSQL (not run here).
 - Case-insensitive but index-friendly? PostgreSQL expression index on `LOWER(name)`, or the citext type (from memory).
@@ -2045,7 +2048,7 @@ print(res)
 - *Truncate* here means rounding a date down: 2021-03-15 becomes 2021-03-01 for month.
 - It is the standard trick to count hires per month: GROUP BY the truncated date.
 - `DATE_TRUNC('week', d)` returns the Monday of that week in PostgreSQL/DuckDB (from memory for PostgreSQL). SQL Server's DATETRUNC week depends on DATEFIRST.
-- The `DATE_TRUNC` query below is PostgreSQL syntax and was not run here (no PostgreSQL or DuckDB in this environment). The SQLite version was run, and its output is the table shown.
+- The `DATE_TRUNC` query below is PostgreSQL syntax and was run in DuckDB 2.0.1 (PostgreSQL itself was not available) and gives the same dates as the SQLite version shown below.
 **Example:** Hire 2021-03-15 (a Monday) -> month_start 2021-03-01, week_start 2021-03-15. Hire 2022-11-10 (Thursday) -> week starts Monday 2022-11-07.
 **Sample data:**
 
@@ -2059,7 +2062,7 @@ print(res)
 
 **SQL:**
 ```sql
--- PostgreSQL syntax, not run here. table: emp(emp_id, name, hire_date), hire_date is DATE
+-- PostgreSQL / DuckDB syntax (run in DuckDB 2.0.1). table: emp(emp_id, name, hire_date), hire_date is DATE
 SELECT emp_id, hire_date,
        CAST(date_trunc('month', hire_date) AS DATE) AS month_start,
        CAST(date_trunc('week',  hire_date) AS DATE) AS week_start_monday
@@ -2225,7 +2228,7 @@ rank = reqs['priority'].map({'High': 1, 'Medium': 2, 'Low': 3}).fillna(4)
 res = reqs.assign(rank=rank).sort_values(['rank', 'req_id'])[['req_id', 'role', 'priority']]
 print(res)
 ```
-**Edge cases:** NULL priority: without ELSE, CASE returns NULL, and where NULL sorts depends on the dialect (Q39). Spelling variants ('high ', 'HIGH') fall to ELSE; clean with LOWER/TRIM. You can also sort a CASE result in the SELECT list by its alias in most dialects.
+**Edge cases:** NULL priority: without ELSE, CASE returns NULL, and where NULL sorts depends on the dialect ({{Q39}}). Spelling variants ('high ', 'HIGH') fall to ELSE; clean with LOWER/TRIM. You can also sort a CASE result in the SELECT list by its alias in most dialects.
 **Likely follow-ups:**
 - Descending custom order? Just reverse the numbers.
 - Why not store a priority number? Better design: a lookup table with a sort_order column.
@@ -2569,7 +2572,7 @@ print(res)
 - Per department? Add `GROUP BY dept`.
 **Common mistakes:** Using `= NULL` instead of IS NULL, using COUNT(*) when you meant COUNT(column), and integer division when computing percentages.
 
-### Q41 ⭐⭐ 🟡 How do you calculate the percentage of rows meeting a condition (e.g., attrition rate) using CASE WHEN?
+### Q41 ⭐⭐⭐ 🟡 How do you calculate the percentage of rows meeting a condition (e.g., attrition rate) using CASE WHEN?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you turn a condition into 1/0 and divide to get a rate, without integer-division or NULL traps?
 **Say this in the interview:** I flag each row with CASE WHEN, add up the flags, and divide by the row count, multiplying by 100.0 so the division is not whole-number only.
@@ -2619,7 +2622,7 @@ res = emp.assign(l=(emp.status == 'Left').astype(int)).groupby('dept').agg(headc
 res['attrition_pct'] = (100 * res.leavers / res.headcount).round(1)
 # result matches the SQL output (checked)
 ```
-**Edge cases:** A NULL status makes the CASE fall to ELSE 0, so it counts as 'not left' - decide if that is right. An empty department never appears with GROUP BY (no rows). Divide-by-zero can occur only if the denominator can be 0 (see NULLIF, Q15).
+**Edge cases:** A NULL status makes the CASE fall to ELSE 0, so it counts as 'not left' - decide if that is right. An empty department never appears with GROUP BY (no rows). Divide-by-zero can occur only if the denominator can be 0 (see NULLIF, {{Q15}}).
 **Likely follow-ups:**
 - How do I show it as a % string? `CONCAT(ROUND(...,1),'%')` in MySQL/Postgres; SQL Server uses `CAST(... AS varchar)+'%'`.
 - How to get the company total next to each department? Add a second query with no GROUP BY, or use a window function `SUM(...) OVER ()`.
@@ -2630,7 +2633,7 @@ res['attrition_pct'] = (100 * res.leavers / res.headcount).round(1)
 **What the interviewer is checking:** Do you know a missing date is found by building a full calendar and anti-joining, and how to get month boundaries?
 **Say this in the interview:** SQL only returns rows that exist, so to find gaps I generate every date in the range and LEFT JOIN my data; the rows with no match are the missing dates.
 **Explain simply:**
-- A recursive CTE (a query that calls itself, adding one day each round) makes the calendar. PostgreSQL has `generate_series`; see Q60.
+- A recursive CTE (a query that calls itself, adding one day each round) makes the calendar. PostgreSQL has `generate_series`; see {{Q60}}.
 - LEFT JOIN + `WHERE right.col IS NULL` is called an anti-join: it keeps only unmatched calendar days.
 - First day of month: `DATE_TRUNC('month', d)` (Postgres), `DATE_FORMAT(d,'%Y-%m-01')` (MySQL), `DATEFROMPARTS(YEAR(d),MONTH(d),1)` (SQL Server). Last day: `EOMONTH(d)` (SQL Server), `LAST_DAY(d)` (MySQL), `DATE_TRUNC('month',d)+INTERVAL '1 month - 1 day'` (Postgres). Not run here / from memory; SQLite version below was run.
 **Example:** Asha has attendance rows on 3, 4, 6 and 7 March 2025, so 5 March is the missing day.
@@ -2682,7 +2685,7 @@ res = pd.DataFrame({'missing_date': full.difference(att.work_date)})
 d = pd.Timestamp('2025-02-14'); first = d.replace(day=1); last = d + pd.offsets.MonthEnd(0)
 # result matches the SQL output (checked)
 ```
-**Edge cases:** Weekends and holidays show as missing unless you filter them (Q44). Duplicate attendance rows do not matter for the anti-join. If the table is empty, MIN is NULL and the calendar is empty. Leap-year February is handled automatically by the date functions.
+**Edge cases:** Weekends and holidays show as missing unless you filter them ({{Q44}}). Duplicate attendance rows do not matter for the anti-join. If the table is empty, MIN is NULL and the calendar is empty. Leap-year February is handled automatically by the date functions.
 **Likely follow-ups:**
 - How to find missing IDs rather than dates? Same pattern with a number series.
 - Why not just compare consecutive rows? LAG can find gaps too, but only reports the gap start/end, not every date.
@@ -2898,7 +2901,7 @@ res['emp_code'] = 'EMP' + res.padded
 res['padded_alt'] = res.padded
 # result matches the SQL output (checked)
 ```
-**Edge cases:** NULL id gives NULL (SQLite printf gives 00000 for NULL; check your engine). Numbers wider than the pad length may be cut. Padded text sorts correctly as text.
+**Edge cases:** A NULL id usually gives NULL, but SQLite `printf` returns 00000 for it, so check your engine. Numbers wider than the pad length may be cut. Padded text sorts correctly as text.
 **Likely follow-ups:**
 - Why not store the code as a number? Leading zeros would be lost.
 - How do I remove leading zeros? CAST to integer.
@@ -2949,7 +2952,7 @@ LIMIT 1
 **pandas equivalent:**
 ```python
 # sd = the `sales` sample table above, loaded as a DataFrame
-sd['day'] = sd.d.dt.day_name().str[:3]
+sd['day'] = pd.to_datetime(sd['sale_date']).dt.day_name().str[:3]
 res = sd.groupby('day', as_index=False).amount.sum().sort_values('amount', ascending=False).head(1)
 print(res)   # Fri, 620
 ```
@@ -3033,7 +3036,7 @@ res = s2.groupby(['fiscal_year', 'fiscal_quarter'], as_index=False).amount.sum()
 **Explain simply:**
 - MySQL: `INSTR(str, sub)` or `LOCATE(sub, str)`. PostgreSQL: `POSITION(sub IN str)` / `STRPOS(str, sub)`. SQL Server: `CHARINDEX(sub, str)` (note sub comes first). SQLite: `INSTR(str, sub)`. Only the SQLite form was run.
 - Position 1 means the first character, so e.g. 'asha@acme.com' has '@' at position 5.
-- Combine with SUBSTRING to cut text before/after the character (Q30, Q31).
+- Combine with SUBSTRING to cut text before/after the character ({{Q30}}, {{Q31}}).
 - pandas `find` is 0-based and returns -1 for not found, so add 1.
 **Example:** In asha@acme.com the @ is the 5th character.
 **Sample data:**
@@ -3123,10 +3126,10 @@ res = pd.DataFrame({'email': e.email, 'dot_count': e.email.str.count(r'\.')})
 ### Q51 ⭐ 🟡 How do you use REGEXP / regular expressions to validate emails or phone numbers?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know regex support differs sharply by dialect, and can you write a simple pattern?
-**Say this in the interview:** A regular expression is a pattern language for text. MySQL uses REGEXP, PostgreSQL uses the ~ operator, SQL Server has no regex (use LIKE or PATINDEX), and I would keep the pattern simple and document its limits.
+**Say this in the interview:** A regular expression is a pattern language for text. MySQL uses REGEXP, PostgreSQL uses the ~ operator, SQL Server has `REGEXP_LIKE` only from SQL Server 2025 (older versions use LIKE or PATINDEX), and I would keep the pattern simple and document its limits.
 **Explain simply:**
 - Pattern parts: `^` start, `$` end, `[0-9]{5}` exactly five digits, `+` one or more, `\.` a real dot.
-- MySQL: `email REGEXP 'pattern'`. PostgreSQL: `email ~ 'pattern'` (`~*` ignores case). Oracle: `REGEXP_LIKE`. DuckDB: `regexp_matches`. SQL Server: no native regex until recent previews (from memory), so use LIKE/PATINDEX. SQLite has no built-in REGEXP, so the SQL below was not run here; the 1/0 flags in the Output were checked with Python's `re` module using the same patterns.
+- MySQL: `email REGEXP 'pattern'`. PostgreSQL: `email ~ 'pattern'` (`~*` ignores case). Oracle: `REGEXP_LIKE`. DuckDB: `regexp_matches`. SQL Server: native `REGEXP_LIKE` arrived in SQL Server 2025 and needs database compatibility level 170; older versions use LIKE/PATINDEX. SQLite has no built-in REGEXP, so the SQL below was run in DuckDB 2.0.1 (true/false shown as 1/0).
 - Regex validates shape only: it cannot tell if the mailbox exists.
 - Use it to flag dirty data in a staging table before loading it.
 **Example:** Flag HR records where the phone is not 5 digits, a dash, then 5 digits.
@@ -3144,7 +3147,7 @@ res = pd.DataFrame({'email': e.email, 'dot_count': e.email.str.count(r'\.')})
 
 **SQL:**
 ```sql
--- DuckDB syntax, not run here (in MySQL: email REGEXP '...'; in PostgreSQL: email ~ '...')
+-- DuckDB syntax (run in DuckDB 2.0.1) (in MySQL: email REGEXP '...'; in PostgreSQL: email ~ '...')
 SELECT name, email, phone,
        regexp_matches(email, '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$') AS email_ok,
        regexp_matches(phone, '^[0-9]{5}-[0-9]{5}$')                              AS phone_ok
@@ -3243,20 +3246,20 @@ CREATE TABLE login_log (
 );
 -- MySQL: login_at DATETIME or TIMESTAMP;  SQL Server: login_at DATETIME2 or DATETIMEOFFSET
 ```
-**Edge cases:** Comparing a DATETIME to a DATE treats the date as midnight, so rows later that day are missed (Q54). SQLite has no true date types; it stores text/numbers. Inserting an out-of-range date errors or gives zero-date in lenient MySQL modes.
+**Edge cases:** Comparing a DATETIME to a DATE treats the date as midnight, so rows later that day are missed ({{Q54}}). SQLite has no true date types; it stores text/numbers. Inserting an out-of-range date errors or gives zero-date in lenient MySQL modes.
 **Likely follow-ups:**
 - Which should I use for audit logs? A zone-aware type in UTC.
 - Does DATETIME2 differ from DATETIME in SQL Server? More range and precision.
 **Common mistakes:** Believing TIMESTAMP is the same everywhere, and using DATETIME for events across time zones.
 
-### Q54 ⭐ 🟡 How do you compare timestamps while ignoring the time part (e.g., filter a full day)?
+### Q54 ⭐⭐ 🟡 How do you compare timestamps while ignoring the time part (e.g., filter a full day)?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know the half-open range pattern and why BETWEEN fails with timestamps?
 **Say this in the interview:** I filter with start <= ts and ts < next day, so the whole day is covered and the next midnight is excluded. That also lets an index on the column be used.
 **Explain simply:**
 - '2025-03-10' is read as 2025-03-10 00:00:00, so `BETWEEN '2025-03-10' AND '2025-03-10'` matches only midnight.
 - `BETWEEN ... AND '2025-03-10 23:59:59'` misses 23:59:59.5 on fractional-second columns and is fragile.
-- Casting the column (`CAST(ts AS DATE) = '2025-03-10'`, or `DATE(ts)`) works but wraps the column in a function, which hurts index use (Q56).
+- Casting the column (`CAST(ts AS DATE) = '2025-03-10'`, or `DATE(ts)`) works but wraps the column in a function, which hurts index use ({{Q56}}).
 - Same shape in MySQL, PostgreSQL, SQL Server; only the next-day arithmetic differs (`+ INTERVAL 1 DAY`, `+ INTERVAL '1 day'`, `DATEADD(day,1,...)`).
 **Example:** Count how many people logged in on 10 March 2025: 3 rows (00:00, 09:15, 23:59:59).
 **Sample data:**
@@ -3298,10 +3301,11 @@ WHERE login_ts >= '2025-03-10'
 **pandas equivalent:**
 ```python
 # lg = the `logins` sample table above, loaded as a DataFrame
-res = lg[(lg.t >= '2025-03-10') & (lg.t < '2025-03-11')][['user_id', 'login_ts']]
+lg['login_ts'] = pd.to_datetime(lg['login_ts'])
+res = lg[(lg['login_ts'] >= '2025-03-10') & (lg['login_ts'] < '2025-03-11')][['user_id', 'login_ts']]
 # result matches the SQL output (checked)
 ```
-**Edge cases:** NULL timestamps never match. Time zones can shift which day a row belongs to (Q59). A pure DATE column can use plain equality.
+**Edge cases:** NULL timestamps never match. Time zones can shift which day a row belongs to ({{Q59}}). A pure DATE column can use plain equality.
 **Likely follow-ups:**
 - Why is exclusive end better? No rounding gaps, works for any precision.
 - How for a whole month? `>= '2025-03-01' AND < '2025-04-01'`.
@@ -3377,7 +3381,7 @@ emp['band'] = emp.apply(band, axis=1)
 - Alternative? Lookup table with JOIN.
 **Common mistakes:** Forgetting an END, putting broader conditions first, and mixing data types in branches.
 
-### Q56 ⭐ 🟡 Why is wrapping a date column in a function (YEAR(col)=2025) bad for speed, and what is the better filter?
+### Q56 ⭐⭐ 🟡 Why is wrapping a date column in a function (YEAR(col)=2025) bad for speed, and what is the better filter?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you understand sargability: a condition the index can use?
 **Say this in the interview:** If I wrap the column in a function, the database must compute it for every row and cannot use the index on the column. I compare the raw column to a date range instead.
@@ -3410,10 +3414,10 @@ Query plans from SQLite (499 rows):
 | date range | SEARCH orders USING INDEX idx_orders_date (order_date>? AND order_date<?) |
 
 **pandas equivalent:** not applicable. pandas has no indexes or query plans; filter with `df[(df.order_date >= '2025-01-01') & (df.order_date < '2026-01-01')]` for the same rows.
-**Edge cases:** Small tables may be scanned anyway. A function-based/computed index can make the first form fast. Statistics and data distribution affect the plan. Implicit conversions also break index use (Q58).
+**Edge cases:** Small tables may be scanned anyway. A function-based/computed index can make the first form fast. Statistics and data distribution affect the plan. Implicit conversions also break index use ({{Q58}}).
 **Likely follow-ups:**
 - How to check? Look at the execution plan (EXPLAIN / SHOW PLAN).
-- Is `BETWEEN` fine? Yes for dates, but beware time parts (Q54).
+- Is `BETWEEN` fine? Yes for dates, but beware time parts ({{Q54}}).
 **Common mistakes:** Wrapping the indexed column in YEAR/MONTH/DATE/CAST, and testing only on a tiny table.
 
 ### Q57 ⭐ 🟡 How do you detect and clean inconsistent text values (e.g., 'Hyd', 'hyderabad ') in a city column?
@@ -3542,13 +3546,13 @@ Result matches the SQL output (run here; pandas refuses `codes.code > 5` with a 
 **Say this in the interview:** I store timestamps in UTC and convert to the viewer's zone only when reporting. PostgreSQL uses AT TIME ZONE, MySQL uses CONVERT_TZ, SQL Server uses AT TIME ZONE on datetimeoffset.
 **Explain simply:**
 - A time zone is an offset from UTC: India is +05:30 all year; New York changes with daylight saving. Always use named zones like 'Asia/Kolkata', not fixed offsets.
-- PostgreSQL: `ts AT TIME ZONE 'Asia/Kolkata'` converts a timestamptz to local clock time (not run here; the pandas check below was run).
+- PostgreSQL: `ts AT TIME ZONE 'Asia/Kolkata'` converts a timestamptz to local clock time (the query below was run in DuckDB, which accepts the same syntax).
 - MySQL: `CONVERT_TZ(ts,'UTC','Asia/Kolkata')` - needs the time-zone tables loaded, else returns NULL. SQL Server 2016+: `ts AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time'`. Not run here / from memory.
 - Day boundaries change with zone: 9 pm UTC on 10 March is already 11 March in India, so convert before grouping by day.
 **Example:** A login at 09:00 UTC shows as 14:30 for a Hyderabad employee and 05:00 for New York in March 2025.
 **SQL:**
 ```sql
--- PostgreSQL syntax, not run here
+-- PostgreSQL syntax (run in DuckDB 2.0.1, which gave the values below)
 SELECT TIMESTAMPTZ '2025-03-10 09:00:00+00' AT TIME ZONE 'Asia/Kolkata'     AS ist_local,
        TIMESTAMPTZ '2025-03-10 09:00:00+00' AT TIME ZONE 'America/New_York' AS new_york_local
 ```

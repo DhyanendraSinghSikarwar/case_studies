@@ -265,7 +265,7 @@ res['running_total'] = res['amount'].cumsum()
 - *What if the same date appears twice?* Total the sales per date first, or add a unique column to ORDER BY ({{Q11}}).
 - *What if a date is missing?* The total simply carries on; join to a calendar table if every day must be shown.
 
-Also asked: 1) Restart per group? Add PARTITION BY ({{Q8}}). 2) Running total in MySQL 5.7? Not available; windows need MySQL 8.0.
+Also asked: 1) Restart per group? Add PARTITION BY ({{Q8}}). 2) Running total in MySQL 5.7? Not available; windows need MySQL 8 or later (8.4 LTS is the supported line today).
 **Common mistakes:** Using GROUP BY with SUM and getting only one row; ordering by a non-unique column; forgetting the outer ORDER BY.
 
 ### Q6 ⭐⭐⭐ 🟢 Why does LAG() return NULL on the first row, and how do you replace it with a default value?

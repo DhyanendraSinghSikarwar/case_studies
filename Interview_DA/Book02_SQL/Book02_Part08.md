@@ -128,8 +128,8 @@ m["revenue"] = m["qty"] * m["unit_price"]
 result = (m.groupby("category", as_index=False)["revenue"].sum()
             .sort_values("revenue", ascending=False).reset_index(drop=True))
 ```
-**Edge cases:** Products with no sales do not appear (inner join); use a LEFT JOIN from products if you want them with 0. NULL qty or price makes that line's revenue NULL and SUM ignores it. Ties in revenue: add a second ORDER BY column for stable output. Cancelled orders should be excluded via a join to orders (see Q5).
-**Likely follow-ups:** How do you include categories with no sales? LEFT JOIN from products and wrap in COALESCE(SUM(...),0). How do you show share of total? Divide by SUM(SUM(...)) OVER () (see Q8).
+**Edge cases:** Products with no sales do not appear (inner join); use a LEFT JOIN from products if you want them with 0. NULL qty or price makes that line's revenue NULL and SUM ignores it. Ties in revenue: add a second ORDER BY column for stable output. Cancelled orders should be excluded via a join to orders (see {{Q5}}).
+**Likely follow-ups:** (typical chain: grain, duplicates, check) *What is one row of your joined table?* One order line. *Did the join multiply rows?* Not if `product_id` is unique in `products`. *How do you check the total?* The category revenues must add up to `SUM(qty * unit_price)` on `order_items` alone. How do you include categories with no sales? LEFT JOIN from products and wrap in COALESCE(SUM(...),0). How do you show share of total? Divide by SUM(SUM(...)) OVER () (see {{Q8}}).
 **Common mistakes:** SUM(unit_price) instead of SUM(qty*unit_price); joining orders and double counting; forgetting the category lives in products, not order_items.
 
 ### Q3 ⭐⭐⭐ 🟢 Sales: Find the top 5 customers by total amount spent, showing customer name and total spend.
@@ -203,7 +203,7 @@ result = (m.groupby(["customer_id", "name"], as_index=False)["amount"].sum()
             .head(5)[["name", "total_spend"]].reset_index(drop=True))
 ```
 **Edge cases:** Tie for 5th place: LIMIT 5 cuts one of the tied customers arbitrarily; use DENSE_RANK() <= 5 in a CTE (common table expression, a named temporary result) to keep all ties. Cancelled orders should be filtered first. Customers with no orders are excluded; that is right for a top list.
-**Likely follow-ups:** How to keep ties? RANK() OVER (ORDER BY SUM(amount) DESC) in a CTE, then filter rank <= 5. How to do top 5 per city? Use ROW_NUMBER() PARTITION BY city (see Q20).
+**Likely follow-ups:** How to keep ties? RANK() OVER (ORDER BY SUM(amount) DESC) in a CTE, then filter rank <= 5. How to do top 5 per city? Use ROW_NUMBER() PARTITION BY city (see {{Q20}}).
 **Common mistakes:** Grouping by name only; forgetting a tie-breaker so results change between runs; using LIMIT inside SQL Server.
 
 ### Q4 ⭐⭐⭐ 🟢 HR: List employees earning more than ₹80,000 with their department name and salary, highest salary first.
@@ -385,7 +385,7 @@ result = (w.groupby("order_date").agg(orders=("order_id", "count"), total_sales=
             .reset_index().rename(columns={"order_date": "order_day"}))
 result["order_day"] = result["order_day"].dt.strftime("%Y-%m-%d")
 ```
-**Edge cases:** Missing days: build a 7-row calendar with a recursive CTE and LEFT JOIN orders to show 0 (same idea as Q7). A timestamp like '2026-10-21 18:30' fails `<= '2026-10-21'` if you forget date(); that silently drops today's orders. Cancelled orders may need excluding.
+**Edge cases:** Missing days: build a 7-row calendar with a recursive CTE and LEFT JOIN orders to show 0 (same idea as {{Q7}}). A timestamp like '2026-10-21 18:30' fails `<= '2026-10-21'` if you forget date(); that silently drops today's orders. Cancelled orders may need excluding.
 **Likely follow-ups:** How to show zero days? Calendar table + LEFT JOIN + COALESCE. What if 'last 7 days' must exclude today? Use BETWEEN today-7 and today-1.
 **Common mistakes:** Using order_date > today - 7 (gives 6 days); comparing timestamps to a bare date; hardcoding a date in production code.
 
@@ -589,7 +589,7 @@ result = t.groupby("account_id", as_index=False).agg(balance=("signed", "sum"))
 - **Attrition rate** = people who left / average number of people employed, as a percent. Using average headcount (not year-end) avoids overstating the rate in a shrinking team or understating it in a growing one.
 - **Opening headcount**: joined before 1 Jan 2025 and had not left before 1 Jan 2025. **Closing headcount**: joined by 31 Dec 2025 and had not left by then. A person with a NULL left_date is still employed.
 - Convention used: left_date is the last working day, so someone leaving on 31 Dec 2025 is counted as a leaver and not in closing headcount (they have left once the year ends).
-- Two-point averaging is the simple method; a 12-month average of month-end headcounts is more accurate (see Q18). Say which one you used.
+- Two-point averaging is the simple method; a 12-month average of month-end headcounts is more accurate (see {{Q18}}). Say which one you used.
 - `NULLIF(x, 0)` turns a zero denominator into NULL so the division returns NULL instead of an error.
 **Example:** Sales (small team): opening 4, closing 2, leavers 3. Average headcount = (4+2)/2 = 3, attrition = 3/3 = 100%. IT: opening 5, closing 4, leavers 2, average 4.5, attrition 2/4.5 = 44.4%. A tiny team makes the rate swing wildly; say so.
 **Sample data:**
@@ -662,8 +662,8 @@ g["avg_headcount"] = (g["opening"] + g["closing"]) / 2
 g["attrition_pct"] = (100.0 * g["leavers"] / g["avg_headcount"]).round(1)
 result = g.sort_values("dept_name")[["dept_name", "opening", "closing", "leavers", "avg_headcount", "attrition_pct"]].reset_index(drop=True)
 ```
-**Edge cases:** A person who joins and leaves inside 2025 is a leaver but is in neither opening nor closing, so the rate can look high for small teams; mention this. People who left in 2024 must not be in opening (handled by `left_date >= 2025-01-01`). Zero average headcount gives NULL, not an error. Voluntary vs involuntary split is Q37.
-**Likely follow-ups:** Why average headcount? Leavers over year-end headcount ignores how big the team was during the year. Why not the opening headcount only? It ignores growth during the year. Monthly attrition? Do the same per month (Q18).
+**Edge cases:** A person who joins and leaves inside 2025 is a leaver but is in neither opening nor closing, so the rate can look high for small teams; mention this. People who left in 2024 must not be in opening (handled by `left_date >= 2025-01-01`). Zero average headcount gives NULL, not an error. Voluntary vs involuntary split is {{Q37}}.
+**Likely follow-ups:** Why average headcount? Leavers over year-end headcount ignores how big the team was during the year. Why not the opening headcount only? It ignores growth during the year. Monthly attrition? Do the same per month ({{Q18}}).
 **Common mistakes:** Dividing by closing headcount only; counting people with NULL left_date as leavers; dividing integers so the rate becomes 0; forgetting people who left on exactly the boundary date.
 
 ### Q11 ⭐⭐⭐ 🟡 HR: Calculate each current employee's tenure in years from join_date, the average tenure per department, and list employees with more than 5 years of service.
@@ -1078,7 +1078,7 @@ result = g[(g["headcount"] > 5) & (employees.groupby("dept_name")["salary"].mean
 ```
 **Edge cases:** AVG ignores NULL salaries but COUNT(*) counts those rows too; use COUNT(salary) if only paid rows matter. Exactly 5 employees fails 'more than 5'. Departments with no employees never appear. Use active employees only if the question means current staff.
 **Likely follow-ups:** How to also show department name from a departments table? JOIN first, then GROUP BY. Can I use the alias avg_salary in HAVING? Not in standard SQL; MySQL allows it, PostgreSQL and SQL Server do not.
-**Common mistakes:** Using WHERE COUNT(*) > 5 (error); using >= 5; putting AVG on the unrounded vs rounded value; forgetting that HAVING needs GROUP BY logic.
+**Common mistakes:** Using WHERE COUNT(*) > 5 (error); using >= 5; comparing a rounded average instead of the real one; filtering groups without a GROUP BY.
 
 ### Q16 ⭐⭐⭐ 🟡 E-commerce: Find products that have never been sold (present in `products` but not in `order_items`).
 **Asked at:** commonly asked (no company-specific report found); the 'customers with no orders' anti-join pattern is listed in Analytics Vidhya's SQL guide, and this is the same idea for products.
@@ -1770,7 +1770,7 @@ res = res.sort_values('dept_name').reset_index(drop=True)
 ```
 **Edge cases:** Finance (no employees) returns NULL for all three numbers. HR's NULL salary (Chitra) is ignored, so HR's min is 50,000 and not 0; decide whether a missing salary is a data error to fix. One-person department = spread 0. Grouping by `dept_id` instead of `dept_name` is safer if two departments share a name.
 **Likely follow-ups:**
-- Who earns the max in each department? Needs the subquery or `RANK()` approach (Part 8 Q20 style / Part 5).
+- Who earns the max in each department? Needs the subquery or `RANK()` approach ({{Part 8 Q20}} style / Part 5).
 - How would you show the average too? Add `AVG(e.salary)`; AVG also ignores NULLs, so state that the average excludes blanks.
 - Spread vs standard deviation? Spread uses only two people; standard deviation uses everyone (`STDDEV` in PostgreSQL/MySQL, `STDEV` in SQL Server; not run here).
 **Common mistakes:** Using an inner JOIN and losing empty departments; selecting `name` next to `MAX(salary)` without grouping (invalid or arbitrary in many databases); treating NULL as 0 and getting a wrong minimum.
@@ -1842,7 +1842,7 @@ res = res.sort_values(['orders', 'status'], ascending=[False, True]).reset_index
 **Edge cases:** NULL status (order 12) is its own group. Spelling variants ('Cancelled', 'CANCELLED', 'canceled') make separate groups: clean with `LOWER(TRIM(status))`. Statuses with zero orders do not appear at all; to show them, LEFT JOIN from a list of statuses. Ties in the count are broken by name so the output is stable.
 **Likely follow-ups:**
 - Why not just `COUNT(status)`? It skips NULLs, so the unknown order would not be counted; `COUNT(*)` counts rows.
-- How do you show statuses as columns? Conditional aggregation: `COUNT(CASE WHEN status='delivered' THEN 1 END)` per column (see Q21).
+- How do you show statuses as columns? Conditional aggregation: `COUNT(CASE WHEN status='delivered' THEN 1 END)` per column (see {{Q21}}).
 - Window functions need MySQL 8+ / SQL Server 2012+ / any recent PostgreSQL (from memory, not run here).
 **Common mistakes:** Forgetting `GROUP BY`; counting a column that has NULLs; computing percentage with integer division (`100 * 2 / 12` gives 16 in many databases, so use `100.0`); not cleaning status text first.
 
@@ -1922,7 +1922,7 @@ res = pd.DataFrame({'cancellation_pct': [round(100 * (known.status == 'cancelled
 ```
 **Edge cases:** Empty table: `NULLIF` returns NULL instead of a divide-by-zero error. NULL status: decide whether it belongs in the denominator (shown both ways). Duplicated order rows (e.g. one row per item) inflate counts: count `DISTINCT order_id`. Cancellation can mean different things (before dispatch vs after): ask.
 **Likely follow-ups:**
-- Cancellation rate per city or per month? Add `GROUP BY`; see Q29.
+- Cancellation rate per city or per month? Add `GROUP BY`; see {{Q29}}.
 - Is 16.67% good or bad? Compare with a benchmark or the previous period before judging; one number alone does not say.
 - `AVG(CASE ...)` trick: why does it work? The CASE gives 1 for cancelled and 0 otherwise, so the average of 1s and 0s is the share of 1s.
 **Common mistakes:** Integer division returning 0; dividing by only delivered orders by accident; counting cancelled order lines instead of orders; forgetting that `COUNT(column)` skips NULLs.
@@ -2001,7 +2001,7 @@ res = (m[(m.no_manager == 1) | m.dept_name.isna()]
 **Likely follow-ups:**
 - How do you replace NULL for display? `COALESCE(manager_id, 0)` or `COALESCE(dept_name, 'Unassigned')`; `IFNULL` (MySQL/SQLite), `ISNULL` (SQL Server).
 - How would you stop this happening? A NOT NULL constraint on `dept_id` and a foreign key to `departments`.
-- Employees with no manager vs managers with no reports? Different queries; the second is a self-join (Part 8 Q35 style).
+- Employees with no manager vs managers with no reports? Different queries; the second is a self-join ({{Part 8 Q35}} style).
 **Common mistakes:** Writing `manager_id = NULL`; checking only `dept_id IS NULL` and missing orphan ids; using an inner JOIN, which silently drops exactly the rows you are hunting.
 
 ### Q27 ⭐⭐ 🟢 Banking: Using `customers` (dob), count customers by age band: under 25, 25-40, 41-60, above 60.
@@ -2092,7 +2092,7 @@ res = (c.groupby('age_band').agg(customers=('age_band', 'size'), s=('sort_age', 
 **Likely follow-ups:**
 - Why not `DATEDIFF(year, ...)`? In SQL Server it counts calendar-year boundaries crossed, so someone born 2001-12-31 is 'one year old' on 2002-01-01.
 - How do you keep the bands in one place? A `age_bands(min_age, max_age, label)` table joined on `age BETWEEN min_age AND max_age`.
-- Share of customers per band? Divide by `SUM(COUNT(*)) OVER ()` like Q24.
+- Share of customers per band? Divide by `SUM(COUNT(*)) OVER ()` like {{Q24}}.
 **Common mistakes:** Subtracting only the years; forgetting NULL dob; writing overlapping or gapped bands (`BETWEEN 25 AND 40` then `BETWEEN 41 AND 60` is fine for whole-number ages but breaks for decimals like 40.5); ordering bands alphabetically ('25-40' before 'Under 25').
 
 ### Q28 ⭐⭐ 🟢 Retail: `inventory` has product_id, stock_qty and reorder_level. List products that need re-ordering.
@@ -2429,7 +2429,7 @@ res = (employees[~employees.emp_id.isin(l.emp_id.dropna())]
 **Likely follow-ups:**
 - Same with a LEFT JOIN? `LEFT JOIN leaves l ON ... AND <overlap conditions> WHERE l.emp_id IS NULL`; keep the date conditions in the ON clause, not in WHERE.
 - Which is faster, NOT EXISTS or LEFT JOIN? Usually the same plan; check with the database's execution-plan tool (EXPLAIN).
-- How would you list people with the most leave days? See Q32.
+- How would you list people with the most leave days? See {{Q32}}.
 **Common mistakes:** `NOT IN` on a column that can contain NULL; checking only `start_date` inside the year; putting the date filter in `WHERE` after a LEFT JOIN, which turns it into an inner join and loses the very rows you want.
 
 ### Q32 ⭐⭐ 🟡 HR: Calculate average leave days per employee per department and list employees who took more than 20 days.
@@ -2440,7 +2440,7 @@ res = (employees[~employees.emp_id.isin(l.emp_id.dropna())]
 - **Inclusive days**: a leave from the 10th to the 12th is 3 days, not 2, so the formula is `end - start + 1`.
 - Two levels of aggregation: first **per employee** (sum of their leaves), then **per department** (average of those totals). Doing the average directly on leave rows would give 'average per leave request', which is a different number.
 - LEFT JOIN + `COALESCE(..., 0)` keeps people with no leave rows in the average. Dropping them inflates the average. State which one HR wants.
-- I assume all rows in `leaves` belong to the year being analysed; add a year filter otherwise (see Q31).
+- I assume all rows in `leaves` belong to the year being analysed; add a year filter otherwise (see {{Q31}}).
 **Example:** Asha took 10 + 12 = 22 days; Bala 5 days: HR average = 13.5. Sales: Chitra 26, Dev 3, Esha 0 -> 9.7.
 **Sample data:**
 
@@ -3498,7 +3498,7 @@ result = g.sort_values(['return_rate_pct','category'], ascending=[False, True])
 
 **Explain simply:**
 - Standard repeat-purchase rate = customers with 2+ orders / customers with at least 1 order.
-- Customers who registered but never ordered (5 here) only appear in the 'all registered' version.
+- Customers who registered but never ordered (customer 5 here) only appear in the 'all registered' version.
 - The question is ambiguous on the denominator, so state your choice in the interview.
 
 **Example:** Like HR asking what share of past interns got a second contract: among those hired once or more, how many were hired again.
@@ -3620,7 +3620,7 @@ result = g.sort_values('day_type', ascending=False)
 ```
 (Each pandas result was run and matches the SQL output above.)
 
-**Edge cases:** Weekend definition differs by country (Fri-Sat in some). Days with no sales are not counted in the per-day average. NULL dates drop out of both groups' labels as 'Weekday', so filter them first.
+**Edge cases:** Weekend definition differs by country (Fri-Sat in some). Days with no sales are not counted in the per-day average. A NULL date falls into the ELSE branch and is counted as 'Weekday', so filter it out first.
 
 **Likely follow-ups:** 1) Which weekday is best? Group by day name. 2) Is Pandas the same? Yes, dt.dayofweek gives 0=Monday so >=5 is weekend.
 
@@ -4443,7 +4443,7 @@ Result (actual run):
 - How do you also catch employees missing from the employee table? Use a LEFT JOIN from payroll and filter `e.emp_id IS NULL` (ghost payments).
 **Common mistakes:** Using `>=` (flags the legitimate last pay), forgetting that NULL left dates are active staff, or comparing a text date in `DD/MM/YYYY` format.
 
-### Q59 ⭐ 🟡 E-commerce: Reconcile data: find orders where the order total does not equal the sum of its item lines.
+### Q59 ⭐⭐ 🟡 E-commerce: Reconcile data: find orders where the order total does not equal the sum of its item lines.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you aggregate the child table first and then join, and whether you remember orders with no item lines at all.
 **Say this in the interview:** I total qty times unit price per order in a subquery, LEFT JOIN that to orders, and list the orders where the header total and the line total differ. The LEFT JOIN with COALESCE catches orders that have no lines.
@@ -4815,7 +4815,7 @@ grade  men  women  avg_men  avg_women  gap_pct
 **Edge cases:** Grades with only one gender return NULL for the other column and the gap. Small groups (1-2 people) make averages unreliable; always show headcounts. Rounding inside the gap formula would distort it, so round only at the end. This is an unadjusted gap; a real audit would also control for tenure, role and location. Salaries stored as text must be cast to numbers.
 **Likely follow-ups:**
 - Show it as a long table instead? `GROUP BY grade, gender` gives one row per combination.
-- Use the median instead of the average? Averages are pulled up by a few high earners; the median is more robust (see Q73).
+- Use the median instead of the average? Averages are pulled up by a few high earners; the median is more robust (see {{Q73}}).
 **Common mistakes:** Comparing overall averages across grades, forgetting COUNT, and ignoring that AVG skips NULL salaries.
 
 ### Q64 ⭐ 🟡 Retail: List products priced above the average price of their category.
@@ -5104,7 +5104,7 @@ Result (actual run):
 **Edge cases:** Account 202 withdrew exactly 40,000, which is not 'exceeded' (strict `>`). Account 203 took 25,000 on two different days, so not flagged. Account 204's branch withdrawal is excluded because the limit applies to ATMs only. Time zones: if timestamps are stored in UTC, the 'day' boundary may differ from the customer's day. Reversed or failed transactions should be excluded if the table has a status column.
 **Likely follow-ups:**
 - Show the excess amount? Add `SUM(amount) - 40000 AS excess`.
-- Rolling 24 hours instead of calendar day? Use a window or self-join over timestamps (see Q69).
+- Rolling 24 hours instead of calendar day? Use a window or self-join over timestamps (see {{Q69}}).
 **Common mistakes:** Grouping by account only, using `>=` when the rule says 'exceeded', and filtering the total in WHERE instead of HAVING.
 
 ### Q68 ⭐ 🟡 E-commerce: For each customer, find the category of their very first order.
@@ -5240,7 +5240,7 @@ GROUP BY account_id, amount
 HAVING MAX(txns_in_10min) >= 3
 ORDER BY account_id;
 ```
-PostgreSQL alternative (not run here / from memory): `COUNT(*) OVER (PARTITION BY account_id, amount ORDER BY txn_ts RANGE BETWEEN CURRENT ROW AND INTERVAL '10 minutes' FOLLOWING)`. MySQL and SQL Server lack interval RANGE frames, so use a self-join: join the table to itself on same account and amount where `b.txn_ts BETWEEN a.txn_ts AND a.txn_ts + 10 minutes`, group by `a.txn_id`, `HAVING COUNT(*) >= 3`.
+PostgreSQL alternative (not run here / from memory): `COUNT(*) OVER (PARTITION BY account_id, amount ORDER BY txn_ts RANGE BETWEEN CURRENT ROW AND INTERVAL '10 minutes' FOLLOWING)`. MySQL 8+ also supports interval RANGE frames (`INTERVAL 10 MINUTE FOLLOWING`); SQL Server does not, so use a self-join there: join the table to itself on same account and amount where `b.txn_ts BETWEEN a.txn_ts AND a.txn_ts + 10 minutes`, group by `a.txn_id`, `HAVING COUNT(*) >= 3`.
 
 **Output:**
 
@@ -5269,7 +5269,7 @@ Result (actual run):
 - Same amount versus similar amounts? Replace the amount partition with a range test, e.g. amount within 1%.
 **Common mistakes:** Partitioning by account only (counts different amounts), using ROWS instead of RANGE (counts rows, not time), and comparing text timestamps without converting them.
 
-### Q70 ⭐ 🔴 Sales: Find the smallest set of products that together make up 80% of revenue (Pareto analysis).
+### Q70 ⭐⭐ 🔴 Sales: Find the smallest set of products that together make up 80% of revenue (Pareto analysis).
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Running totals with window functions, and the subtle boundary of 'smallest set that reaches 80%'.
 **Say this in the interview:** I total revenue per product, rank products from best to worst, take a running total, and keep every product whose running total before it was still under 80% of the grand total. That includes the product that crosses the line.
@@ -5551,7 +5551,7 @@ Karan Divya    B   2025-07-03 2025-07-03
 
 **SQL:**
 ```sql
--- SQLite (integer division in (n+1)/2). MySQL: use DIV instead of /
+-- SQLite (integer division in (n+1)/2). MySQL: use DIV instead of /. DuckDB: use //
 WITH ranked AS (
   SELECT dept, salary,
          ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary) AS rn,
@@ -5568,7 +5568,7 @@ FROM employees e
 JOIN med m ON m.dept = e.dept AND e.salary = m.median_salary
 ORDER BY e.dept, e.name;
 ```
-Shorter in engines with a median function (`MEDIAN` exists in DuckDB, Snowflake and Oracle; not run here, from memory; PostgreSQL's `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)` and Oracle `MEDIAN` are not run here):
+Shorter in engines with a `MEDIAN` function (the query below was run in DuckDB 2.0.1 and returns the same rows; Snowflake and Oracle also have `MEDIAN`, from memory). PostgreSQL has no `MEDIAN`: use `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)` (not run here):
 ```sql
 SELECT e.dept, e.name, e.salary, m.med AS median_salary
 FROM employees e
@@ -5700,3 +5700,105 @@ Result (actual run):
 - Why not PERCENT_RANK? It gives a 0-1 position per customer; NTILE gives equal-size buckets, which is easier to report.
 **Common mistakes:** Applying NTILE to order rows instead of customers, sorting ascending (decile 1 becomes the lowest spenders), and not stating how ties and uneven bucket sizes were handled.
 
+### Q75 ⭐⭐ 🟡 Case: "Revenue fell 20% from September to October 2026. Use SQL to find out why."
+**Asked at:** typical case style (not a specific company's question)
+**What the interviewer is checking:** Whether you check the data first, break the change into parts, and end with a plain statement for the manager.
+**Say this in the interview:** "First I confirm the drop is real: both months complete and no missing days at the end. Then I split the change by one dimension, here city, and see whether it is fewer orders or smaller orders. Then I say what I found and what I would check next."
+**Explain simply:**
+- **Check the data:** a half-loaded month looks like a fall in sales.
+- **Break it down:** compare each city's September and October side by side using CASE inside SUM.
+- **Share of the change:** a city's change divided by the total change. It can pass 100% when other cities grew.
+- **Orders or order size:** revenue = number of orders × average order value, so see which one moved.
+**Example:** Total revenue went from 5,000 to 4,000, a change of -1,000. Mumbai alone changed by -1,200 while Delhi and Pune each added 100.
+**Sample data:**
+
+`orders`
+
+| order_id | order_date | city | amount |
+|---|---|---|---|
+| 1 | 2026-09-03 | Delhi | 600 |
+| 2 | 2026-09-06 | Mumbai | 700 |
+| 3 | 2026-09-09 | Pune | 600 |
+| 4 | 2026-09-12 | Mumbai | 700 |
+| 5 | 2026-09-18 | Delhi | 600 |
+| 6 | 2026-09-21 | Mumbai | 600 |
+| 7 | 2026-09-26 | Pune | 600 |
+| 8 | 2026-09-30 | Mumbai | 600 |
+| 9 | 2026-10-04 | Delhi | 650 |
+| 10 | 2026-10-08 | Mumbai | 700 |
+| 11 | 2026-10-11 | Pune | 700 |
+| 12 | 2026-10-19 | Delhi | 650 |
+| 13 | 2026-10-25 | Mumbai | 700 |
+| 14 | 2026-10-31 | Pune | 600 |
+
+**SQL:** step 1, is the data complete?
+```sql
+SELECT strftime('%Y-%m', order_date) AS month,
+       MIN(order_date) AS first_day,
+       MAX(order_date) AS last_day,
+       COUNT(*)        AS orders,
+       SUM(amount)     AS revenue
+FROM orders
+GROUP BY strftime('%Y-%m', order_date)
+ORDER BY month;
+```
+**Output:**
+
+| month | first_day | last_day | orders | revenue |
+|---|---|---|---|---|
+| 2026-09 | 2026-09-03 | 2026-09-30 | 8 | 5000 |
+| 2026-10 | 2026-10-04 | 2026-10-31 | 6 | 4000 |
+
+**SQL:** step 2, where did the change come from?
+```sql
+WITH by_city AS (
+    SELECT city,
+           SUM(CASE WHEN order_date <  '2026-10-01' THEN 1 ELSE 0 END)      AS sep_orders,
+           SUM(CASE WHEN order_date >= '2026-10-01' THEN 1 ELSE 0 END)      AS oct_orders,
+           SUM(CASE WHEN order_date <  '2026-10-01' THEN amount ELSE 0 END) AS sep_revenue,
+           SUM(CASE WHEN order_date >= '2026-10-01' THEN amount ELSE 0 END) AS oct_revenue
+    FROM orders
+    WHERE order_date >= '2026-09-01' AND order_date < '2026-11-01'
+    GROUP BY city
+)
+SELECT city, sep_orders, oct_orders, sep_revenue, oct_revenue,
+       oct_revenue - sep_revenue AS change,
+       ROUND(100.0 * (oct_revenue - sep_revenue)
+             / NULLIF(SUM(oct_revenue - sep_revenue) OVER (), 0), 1) AS pct_of_total_change
+FROM by_city
+ORDER BY change;
+```
+**Output:**
+
+| city | sep_orders | oct_orders | sep_revenue | oct_revenue | change | pct_of_total_change |
+|---|---|---|---|---|---|---|
+| Mumbai | 4 | 2 | 2600 | 1400 | -1200 | 120.0 |
+| Delhi | 2 | 2 | 1200 | 1300 | 100 | -10.0 |
+| Pune | 2 | 2 | 1200 | 1300 | 100 | -10.0 |
+
+**pandas equivalent:**
+```python
+# orders = the orders table as a DataFrame
+o = orders.copy()
+o["month"] = o["order_date"].astype(str).str[:7]
+by_city = o.pivot_table(index="city", columns="month", values="amount", aggfunc=["count", "sum"], fill_value=0)
+result = pd.DataFrame({"sep_orders": by_city[("count", "2026-09")], "oct_orders": by_city[("count", "2026-10")],
+                       "sep_revenue": by_city[("sum", "2026-09")], "oct_revenue": by_city[("sum", "2026-10")]})
+result["change"] = result["oct_revenue"] - result["sep_revenue"]
+result["pct_of_total_change"] = (100 * result["change"] / result["change"].sum()).round(1)
+result = result.sort_values("change").reset_index()
+print(result.to_string(index=False))
+```
+```text
+  city  sep_orders  oct_orders  sep_revenue  oct_revenue  change  pct_of_total_change
+Mumbai           4           2         2600         1400   -1200                120.0
+ Delhi           2           2         1200         1300     100                -10.0
+  Pune           2           2         1200         1300     100                -10.0
+```
+**What to tell the manager:** "The fall is in Mumbai. Orders there went from 4 to 2; the average order did not shrink (650 to 700). I do not know the reason yet. Next I would check Mumbai by week, product and channel, and ask about stock or app problems."
+**Edge cases:** A city with no orders in one month still shows, with 0, because of the CASE. A brand-new city shows a September value of 0. If the total change is 0, NULLIF returns NULL instead of dividing by zero. Months of different length or a festival month may need a per-day comparison.
+**Likely follow-ups:**
+- *Is the data right?* Compare the row counts and totals with the source system or a finance report.
+- *Which dimension next?* One at a time (city, then product, then channel), starting from the biggest change.
+- *How would you check an AI-written version of this query?* The city rows must add up to the two monthly totals from step 1.
+**Common mistakes:** Jumping to a reason before checking the data; comparing a part month with a full month; showing percentages with no counts behind them.
