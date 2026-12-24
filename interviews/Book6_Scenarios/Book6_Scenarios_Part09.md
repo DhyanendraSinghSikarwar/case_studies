@@ -2,9 +2,9 @@
 
 **Topic:** Domain-specific scenarios that only make sense inside one industry, for Data Scientist and ML Engineer loops. Fintech: credit scoring and thin-file applicants, reject inference, cutoff and profit trade-offs, payments fraud and step-up friction, KYC and AML alert triage, collections prioritisation, chargeback label noise, explainability for lenders, PD calibration and model-risk governance in general terms. E-commerce: search position bias, zero-result queries, cold-start sellers, censored demand and pricing cannibalisation, delivery promise, cart abandonment, fake reviews, size recommendation and returns, catalogue quality, seller trust and recommendation diversity. Healthcare: prevalence shift and positive predictive value, alarm fatigue and thresholds, clinician override and trust, label agreement, scanner and site bias, multi-hospital validation, consent and re-identification, LLM documentation audits, treatment-contaminated labels and change control. Ads: CTR calibration and bids, budget pacing, invalid traffic, signal loss and noisy reporting, frequency capping, cold-start campaigns, lookalike incrementality, delayed conversions, first-price bidding, geo lift versus last-click and creative selection.
 
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 16, ⭐⭐ 23, ⭐ 11; Fintech 13, E-commerce 13, Healthcare 12, Ads 12)  |  **Date:** 2026-10-31  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 50  |  **Actual:** 52 (⭐⭐⭐ 14, ⭐⭐ 25, ⭐ 13; Fintech 15, E-commerce 13, Healthcare 12, Ads 12)  |  **Date:** 2026-12-24  |  **Status:** Complete (2026 review done)
 
-**Scope note:** this part is the domain angle: each scenario combines metrics, modelling, risk and (where relevant) compliance in the setting of one industry, with numbers that can be reproduced in code (base rates, positive predictive value, cost matrices, calibration, incrementality). General metric drops, degradation, imbalance, experiments, business cases, stakeholder trade-offs, GenAI and MLOps incidents belong to Book 6 Parts 1 to 8; Wave B answers should cross-reference those only by checked headings. All numbers in the prompts are invented illustrative numbers, not data from any company, and money is in one unnamed currency unit. Every percentage names its base and says relative or absolute where it matters, rates are labelled as measured samples or projections, and every arithmetic claim is checked in scratch/B6P09_wavea/qs.py. Anything touching law, regulation or clinical rules is framed as a question for compliance, the privacy officer or the regulatory team, and no legal or regulatory claim is made as fact. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part is the domain angle: each scenario combines metrics, modelling, risk and (where relevant) compliance in the setting of one industry, with numbers that can be reproduced in code (base rates, positive predictive value, cost matrices, calibration, incrementality). General metric drops, degradation, imbalance, experiments, business cases, stakeholder trade-offs, GenAI and MLOps incidents belong to Book 6 Parts 1 to 8; Wave B answers should cross-reference those only by checked headings. All numbers in the prompts are invented illustrative numbers, not data from any company, and money is in one unnamed currency unit. Every percentage names its base and says relative or absolute where it matters, rates are labelled as measured samples or projections, and every arithmetic claim is checked by the code blocks. Anything touching law, regulation or clinical rules is framed as a question for compliance, the privacy officer or the regulatory team, and no legal or regulatory claim is made as fact. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch snippet or result summary only (see research_notes/Book6_Part09_sources.md). Searches returned fintech and credit-scoring prep guides and reject-inference pages, UPI-fraud papers, e-commerce company question lists, fake-review items, clinical-AI validation coverage and ad-tech question pages. None tied a scenario to a verified employer round, so 'Asked at' lines name guide families only ('commonly reported in public guides'); scenarios marked editor-designed have no located public page for the exact framing. Search coverage was thin for KYC and AML, collections, delivery promise, demand forecasting, size recommendation, device bias, invalid traffic and signal loss. Star counts and difficulty tags are editorial. No salary figures appear anywhere in this part.
 
@@ -201,7 +201,7 @@ propensity at pos5 relative to pos1 0.33; position-1-equivalent CTR 0.122
 
 ### Q3 ⭐⭐⭐ 🟢 Healthcare: A screening model has 90% sensitivity and 95% specificity and was validated in a referral hospital where 20% of patients have the condition. It is now deployed in a community clinic where the prevalence is 1% (an assumed planning figure, not measured). For 10,000 patients in each setting, compute the true positives, false positives and positive predictive value, and say how you would explain the difference to clinic staff.
 **Asked at:** Clinical-AI external-validation coverage (Fierce Healthcare, MedCity News and JAMA Internal Medicine pages on the external validation of a widely deployed sepsis model, which reported low sensitivity, a modest positive predictive value, alerts on a large share of patients and a billing-code outcome definition; a newsletter piece on local validation and tracking override patterns); published news and research, not an interview bank; commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
-**Say this first (1 line):** Sensitivity and specificity travel between hospitals, positive predictive value does not: at 20% prevalence the model finds 1,800 true cases with 400 false alarms (PPV 81.8%), at an assumed 1% it finds 90 with 495 false alarms (PPV 15.4%), so about 5 in 6 positives in the clinic are false.
+**Say this first (1 line):** Even if sensitivity and specificity carry over (which must be checked), positive predictive value does not: at 20% prevalence the model finds 1,800 true cases with 400 false alarms (PPV 81.8%), at an assumed 1% it finds 90 with 495 false alarms (PPV 15.4%), so about 5 in 6 positives in the clinic are false.
 
 **Clarifying questions:**
 - Where does the 1% come from? It is an assumed planning figure, so I would measure it before quoting a PPV to anyone.
@@ -400,6 +400,7 @@ mean prediction after recalibration 0.0239; ECE before 0.0060, after 0.0005; AUC
 2. Say what the gap is not: it is observational. Late orders differ (distance, carrier, items), so only part of the 600 is caused by lateness.
 3. Cost of the 4-day promise: late orders fall to 1,500 (3%), so 4,500 fewer late orders. Best case gain = 4,500 x 10 points = 450 repeat purchases; if half of the gap is causal, 225.
 4. Price the other side: a longer promise may lower checkout conversion. Break-even relative drop = 450 / 50,000 = 0.9% (0.45% if half causal), counting a repeat purchase as worth one order for illustration.
+   Note the mechanism: a longer promise does not make any parcel arrive sooner. It can only win repeat purchases if the damage comes from the broken promise (disappointment), not from the waiting itself.
 5. Run an experiment: randomise customers at checkout between a 3-day and a 4-day promise (and, better, a third arm with a per-order promise from a predicted delivery-time quantile).
 6. Read conversion, orders, on-time rate against the shown promise, 30-day repeat per customer, cancellations, support contacts and margin. Wait 30 days for the repeat outcome.
 7. Decide with a pre-agreed margin: ship the 4-day or the per-order promise only if the conversion drop stays inside the break-even and margin is not lower.
@@ -597,7 +598,7 @@ defaulters caught in the riskiest 20% of applicants: AUC 0.82 -> 61%, AUC 0.66 -
 **Risks:**
 - Exploration impressions can include poor listings, hurting buyer experience on those searches.
 - The new-listing rate (2.0%) may be wrong; a 1.5% rate raises cost by half.
-- Needing about 1,911 impressions to tell a 2.0% listing from the 3.0% benchmark (illustrative variance): at that depth the budget covers only about 262 listings a day, so flat exploration is slow; adaptive allocation matters.
+- It takes about 1,911 impressions to tell a 2.0% listing from the 3.0% benchmark (illustrative variance). At that depth the budget covers only about 262 listings a day, so flat exploration is slow; adaptive allocation matters.
 - Sellers may game the exploration slot with fresh listings.
 
 **What the interviewer scores:**
@@ -889,7 +890,7 @@ takeaway: the 1,050 bound needs the later CPA to stay at 20 AND the later hours 
 1. Called group: 3,000 x 40% = 1,200 paid. Holdout: 300 x 35% = 105 paid.
 2. Uplift = 40% - 35% = 5 points. Incremental payments among the called = 3,000 x 0.05 = 150. The other 1,050 would have paid anyway.
 3. Value = 150 x 8,000 = 1,200,000. Cost = 3,000 x 150 = 450,000. Net = 750,000, or 250 per call.
-4. Break-even uplift = 150 / 8,000 = 1.875 points. The observed 5 points clears it, but only just once noise is shown.
+4. Break-even uplift = 150 / 8,000 = 1.875 points. The observed 5 points is well above it, but the interval (next step) reaches below it.
 5. Noise: standard error = sqrt(0.4 x 0.6 / 3,000 + 0.35 x 0.65 / 300) = 2.90 points, so 95% interval about -0.7 to +10.7 points: incremental payments from about -20 to 320, net from about -612,000 to 2,112,000. A holdout of 300 cannot confirm the gain.
 6. Why model the effect: the model ranks by probability of payment, so it sends calls to accounts that pay anyway (35% do). Money is made on accounts where the call changes the outcome: the persuadables. Rank by predicted uplift = P(pay | call) - P(pay | no call).
 7. How: keep a randomised holdout of 10% to 30% of the call-eligible pool permanently, train two models or an uplift model on randomised data, evaluate with an uplift or Qini curve on a random test slice, and refresh.
@@ -989,7 +990,7 @@ call the top 3,000 ranked by estimated uplift: 572 incremental payments, net 4,1
 
 **Common mistakes:** Crediting all payments to the call. Ranking by P(pay) and calling it optimal. A tiny holdout and no interval. Training uplift on non-random call history. Ignoring the call cost per account.
 
-### Q11 ⭐⭐⭐ 🟡 Healthcare: In a pilot, 1,000 high-risk alerts were raised and clinicians overrode 700 of them. Of the 700 overridden alerts, 35 were followed by a deterioration event, and of the 300 acted-on alerts, 90 were followed by one (counts from a measured pilot). Compute the share of all alerts followed by an event and the share of alert-followed events that were in acted-on alerts, and explain why you should not conclude that clinicians are simply right or wrong, and what you would do about trust.
+### Q11 ⭐⭐ 🟡 Healthcare: In a pilot, 1,000 high-risk alerts were raised and clinicians overrode 700 of them. Of the 700 overridden alerts, 35 were followed by a deterioration event, and of the 300 acted-on alerts, 90 were followed by one (counts from a measured pilot). Compute the share of all alerts followed by an event and the share of alert-followed events that were in acted-on alerts, and explain why you should not conclude that clinicians are simply right or wrong, and what you would do about trust.
 **Asked at:** Clinical-ML deployment material (a physician-oriented dataset-shift article, an arXiv paper on what clinicians want from explainable ML, a JMIR paper on alarm fatigue and a circEWS slide deck on calibration and prevalence); research and secondary sources rather than interview banks; commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** 12.5% of alerts were followed by an event and 72% of alert-followed events sat in acted-on alerts, but override versus event is confounded by selection and by treatment, so I would not call clinicians right or wrong; I would compare within risk strata, read the overridden cases with clinicians, and fix the alert itself.
 
@@ -1002,10 +1003,10 @@ call the top 3,000 ranked by estimated uplift: 572 incremental payments, net 4,1
 
 **Approach:**
 1. Do the arithmetic. 90 + 35 = 125 events in 1,000 alerts, so 12.5% of alerts were followed by an event. 90 / 125 = 72% of alert-followed events were in acted-on alerts. Event rate was 30% in acted alerts and 5% in overridden ones.
-2. Say what these do not show. Clinicians choose which alerts to act on, so acted alerts are the sicker-looking ones (selection). Acting also tries to prevent the event, so the 30% is already after treatment (contamination). Both push in opposite directions. The 5% in overridden alerts may be clinicians correctly spotting false alarms, or luck.
+2. Say what these do not show. Clinicians choose which alerts to act on, so acted alerts are the sicker-looking ones (selection). Acting also tries to prevent the event, so the 30% is already after treatment (contamination). The two effects push the comparison in opposite directions. The 5% in overridden alerts may be clinicians correctly spotting false alarms, or luck.
 3. Compare like with like. Group alerts by model risk band, vital signs and ward. Within a band, compare event rate for acted versus overridden. If overridden alerts in the same band have the same event rate as acted ones, the override looks like noise. If they are clearly lower, clinicians add information the model lacks.
 4. Review a sample. Have clinicians read 35 overridden alerts followed by an event (the possible misses) and a random 35 of the 665 that were not (the correct overrides). Tag the reasons: already on treatment, known patient condition, wrong patient context, alert too late.
-5. Fix trust on three fronts. Show a short reason with each alert. Cut volume (see the alert-burden maths; ask the clinical safety owner for a workable alert budget). Close the loop: give each ward a monthly view of alerts, overrides and outcomes, and let them challenge it.
+5. Fix trust on three fronts. Show a short reason with each alert. Cut volume (see Q8 for the alert-capacity maths; ask the clinical safety owner for a workable alert budget). Close the loop: give each ward a monthly view of alerts, overrides and outcomes, and let them challenge it.
 6. Governance. Any threshold change goes through the clinical safety group and the ward leads. Keep override reasons as a structured field, not free text only.
 
 **Metrics:**
@@ -1095,7 +1096,7 @@ sim: acted-group event rate had nobody acted (untreated risk): 0.353
 - Ignoring that treated patients are the ones the model flagged most strongly.
 - Pushing a threshold change without the clinicians who carry the alerts.
 
-### Q12 ⭐⭐⭐ 🟡 Ads: A publisher sends 2,000,000 clicks in a day and 200,000 of them (10% of clicks) are later classified as invalid, with the advertiser credited back for them after 3 days. The conversion rate per click is 2.0% for valid clicks and 0% for invalid clicks, so the measured blended rate is 1.8% (rates from a measured sample). Explain how training the click and conversion models on the raw clicks distorts bids, how you would handle the 3-day delay in labels, and what you would tell the publisher account team.
+### Q12 ⭐⭐ 🟡 Ads: A publisher sends 2,000,000 clicks in a day and 200,000 of them (10% of clicks) are later classified as invalid, with the advertiser credited back for them after 3 days. The conversion rate per click is 2.0% for valid clicks and 0% for invalid clicks, so the measured blended rate is 1.8% (rates from a measured sample). Explain how training the click and conversion models on the raw clicks distorts bids, how you would handle the 3-day delay in labels, and what you would tell the publisher account team.
 **Asked at:** Ad-serving system-design material (techinterview.org ad serving and real-time bidding pages, a Dataford question on budget pacing and frequency capping, machinelearningatscale.com on frequency capping; feedback-controller pacing, per-user counters and credits for invalid clicks appear in the snippets); prep-site material; commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Raw clicks mix real users with invalid traffic, so a model trained on them learns a blended conversion rate of 1.8% instead of the 2.0% on valid clicks, and it learns a publisher's invalid share as if it were user behaviour; I would train on valid-only labels that have matured past the 3-day delay and tell the account team which numbers are provisional.
 
@@ -1357,7 +1358,7 @@ experiment: n=500, exposure upper bound 500000 observed default 0.018 +/- 0.012
 
 **Risks:**
 - Flat hourly demand is wrong for most products; an evening peak makes the estimate too low, a morning peak too high.
-- Shoppers may leave the site on an out-of-stock page, so demand after the stock-out is lower than the early-hours rate would suggest, or they buy a substitute.
+- Demand after the stock-out is never observed. Some shoppers buy a substitute or come back later, so the lost-sales estimate can overstate the revenue actually lost.
 - Planning stock from the 443 average repeats the stock-out and trains the next forecast on even more censored data.
 - A price change with a stock-out in the same week cannot be separated with 7 days of data.
 
@@ -1435,7 +1436,7 @@ censored-normal fit on 7 days: mean 550.0 sd 10.0
 - Ignoring that a price change and a stock-out occurred together.
 - Trusting a variance estimated from two uncensored days.
 
-### Q15 ⭐⭐⭐ 🔴 Healthcare: Two radiologists independently labelled the same 1,000 scans: both marked 150 as abnormal, both marked 750 as normal, reader A alone marked 60 as abnormal and reader B alone marked 40. The raw agreement is 90%, but the team plans to train on reader A's labels as ground truth and to quote accuracy against them. Compute Cohen's kappa, explain what it implies for the model's ceiling and evaluation, and describe how you would build a better reference standard.
+### Q15 ⭐⭐ 🔴 Healthcare: Two radiologists independently labelled the same 1,000 scans: both marked 150 as abnormal, both marked 750 as normal, reader A alone marked 60 as abnormal and reader B alone marked 40. The raw agreement is 90%, but the team plans to train on reader A's labels as ground truth and to quote accuracy against them. Compute Cohen's kappa, explain what it implies for the model's ceiling and evaluation, and describe how you would build a better reference standard.
 **Asked at:** Clinical-ML deployment material (a physician-oriented dataset-shift article, an arXiv paper on what clinicians want from explainable ML, a JMIR paper on alarm fatigue and a circEWS slide deck on calibration and prevalence); research and secondary sources rather than interview banks; commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Kappa is about 0.69, not 90%: raw agreement looks high because 79% to 81% of scans are normal, so the readers agree by chance a lot; reader A is a noisy reference, so I would build an adjudicated or outcome-based reference standard and report accuracy against that.
 
@@ -1544,7 +1545,7 @@ sim: perfect model accuracy vs A: 0.947 reader A vs B agreement: 0.902
 - Forgetting prevalence when interpreting kappa or accuracy.
 - Reporting no uncertainty on 1,000 scans, 210 of them abnormal.
 
-### Q16 ⭐⭐⭐ 🔴 Ads: After a platform privacy change, 60% of users allow tracking and reported attributed conversions fell from 10,000 to 7,000 a day (30% lower, relative to 10,000), while first-party total orders stayed flat at 25,000 a day. Scaling the 7,000 by 1 divided by 0.6 gives about 11,667, which is 16.7% above the earlier 10,000. Explain why the naive scale-up is probably wrong, how you would estimate true conversions and recalibrate the bidding model, and which checks you would run.
+### Q16 ⭐⭐ 🔴 Ads: After a platform privacy change, 60% of users allow tracking and reported attributed conversions fell from 10,000 to 7,000 a day (30% lower, relative to 10,000), while first-party total orders stayed flat at 25,000 a day. Scaling the 7,000 by 1 divided by 0.6 gives about 11,667, which is 16.7% above the earlier 10,000. Explain why the naive scale-up is probably wrong, how you would estimate true conversions and recalibrate the bidding model, and which checks you would run.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to privacy changes, consent and signal loss in ads measurement; related topics appear in public guides; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** The scale-up to 11,667 implies conversions grew 16.7% while first-party orders were flat, so it is probably wrong: users who allow tracking are not a random 60%, and the old 10,000 was never the truth either; I would estimate true conversions with a calibrated first-party anchor and a holdout test, then recalibrate the bid model to that.
 
@@ -1594,7 +1595,7 @@ before, after, consent, orders = 10_000, 7_000, 0.60, 25_000
 drop = 1 - after / before
 naive = after / consent
 assert abs(drop - 0.30) < 1e-12 and round(naive) == 11_667
-print("drop", drop, "naive scale-up", round(naive), "vs before", round(naive / before - 1, 3))
+print("drop", round(drop, 2), "naive scale-up", round(naive), "vs before", round(naive / before - 1, 3))
 assert round(naive / before - 1, 3) == 0.167
 
 # What the numbers say: first-party orders are flat, so true conversions did not rise 16.7%.
@@ -1607,8 +1608,8 @@ print("observed retention / consent share =", round(implied_factor, 3))
 assert round(implied_factor, 3) == 1.167       # consenters appear to convert 16.7% more often (or modelled credit fills the gap)
 
 # Calibration scalar for the bid model: attributed conversions per order dropped 40% -> 28%.
-# If the bid model predicts P(conversion) learned on old labels, its predictions are now ~30% too high
-# relative to the new reported labels, but NOT too high relative to true conversions.
+# If the bid model predicts P(conversion) learned on old labels, its predictions are now about 43% too high
+# (10,000 / 7,000) relative to the new reported labels, but NOT too high relative to true conversions.
 true_per_day = orders * cov_before            # assumption: old attribution was ~complete (test with a holdout!)
 print("if old reporting was complete, true attributed-eligible conversions/day ~", true_per_day)
 assert true_per_day == 10_000
@@ -1633,7 +1634,7 @@ assert abs(est / true_total - 1) < 0.05
 
 **Output (my run):**
 ```
-drop 0.30000000000000004 naive scale-up 11667 vs before 0.167
+drop 0.3 naive scale-up 11667 vs before 0.167
 attributed share of orders before/after: 0.4 0.28
 observed retention / consent share = 1.167
 if old reporting was complete, true attributed-eligible conversions/day ~ 10000.0
@@ -1864,7 +1865,7 @@ fake per 100 reviews checked: flagged 36.0 random 12.0
 - Taking down flagged reviews with no review or appeal.
 - Using flagged-only data to estimate the fake share.
 
-### Q19 ⭐⭐ 🟢 Healthcare: A model was trained on 120,000 patient records and 15,000 patients (12.5% of the records) later withdrew consent for research use. Retraining from scratch takes 3 days of compute plus a clinical re-validation, and the product team asks whether the deployed model can keep running. What do you tell them, what questions do you take to the privacy and compliance teams, and how would you design the pipeline so withdrawals are cheap to honour next time?
+### Q19 ⭐ 🟢 Healthcare: A model was trained on 120,000 patient records and 15,000 patients (12.5% of the records) later withdrew consent for research use. Retraining from scratch takes 3 days of compute plus a clinical re-validation, and the product team asks whether the deployed model can keep running. What do you tell them, what questions do you take to the privacy and compliance teams, and how would you design the pipeline so withdrawals are cheap to honour next time?
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to consent withdrawal and data lineage in health-data privacy material; related topics appear in public guides; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** Whether the deployed model may keep running is not my call or the product team's: I would tell them it is a question for the privacy and compliance teams, bring them the facts they need (which records, which models, what retraining costs), prepare the retrain without the 15,000 patients now, and build a consent ledger so the next withdrawal is a filter, not a project.
 
@@ -2084,7 +2085,7 @@ sim with ZERO ad effect: conversion rate by impressions seen 0/1/4: 0.0028 0.003
 - Ignoring the 0.05-point margin of the second impression.
 - Treating a cap as a purely statistical choice, not a spend and reach decision.
 
-### Q21 ⭐⭐ 🟢 Fintech: A bank has 120 models in its inventory and 18 of them are in the high-risk tier. The independent validation team can complete 24 full validations a year and each high-risk model needs one every year. Compute how many validations remain for the other 102 models and how many years one pass over them would take, and say how you would tier models, trigger early reviews and use lighter-weight monitoring, leaving rules to compliance.
+### Q21 ⭐ 🟢 Fintech: A bank has 120 models in its inventory and 18 of them are in the high-risk tier. The independent validation team can complete 24 full validations a year and each high-risk model needs one every year. Compute how many validations remain for the other 102 models and how many years one pass over them would take, and say how you would tier models, trigger early reviews and use lighter-weight monitoring, leaving rules to compliance.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to model risk governance in general terms (tiering, validation capacity); related topics appear in public guides; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** 18 of the 24 yearly validations go to the high-risk tier, so 6 are left for the other 102 models, and one full pass over them would take 102 / 6 = 17 years, which is why I tier by risk and use lighter monitoring instead of validating everything fully.
 
@@ -2168,6 +2169,7 @@ with medium every 4y and low at 0.05: 27.9 (still above 24)
 - What if all 18 high-risk models need a deeper validation than 1 slot each? Then fewer than 6 are spare, and I must cut scope or add capacity; I would not squeeze the high tier.
 - How do you prevent models escaping the inventory? Procurement and deployment gates that require an inventory entry before go-live; ask the governance team how it is enforced today.
 - Who validates the monitoring itself? A short periodic check by the validation team that alerts fire on known drifted data.
+- Does a regulator require yearly validation? Do not assume it. For US banks, revised interagency model risk guidance (SR 26-2, April 2026) replaced SR 11-7, and summaries describe it as more risk-based, with no fixed annual cadence (search summaries; read the current text). The yearly rule in this question is the bank's own policy.
 
 **Common mistakes:** Treating all models the same. Forgetting that 24 - 18 leaves only 6. Stating regulatory cadences as facts. Ignoring that light reviews also cost time. No early-review triggers.
 
@@ -2371,11 +2373,11 @@ alerts to sample for 95% chance of seeing one case at 0.15%: 1,996
 - How many buyers actually redeem the code? The prompt assumes all 600 use it, which is the worst case for cost; redemption below 100% changes the answer (the net is -28,000 at 100% and -4,000 at 50%, and only turns positive below about 42% redemption).
 - Are the 800 order value and 25% margin the same for incremental buyers as for baseline buyers? Discount-driven buyers may buy smaller baskets.
 - Does the reminder alone (without a code) already lift purchase? The test mixes reminder and discount, so I cannot separate them.
-- Is there a long-run effect: do buyers learn to abandon and wait for a code? One 30-day window may miss it.
+- Is there a long-run effect: do buyers learn to abandon and wait for a code? A single short test window may miss it.
 - Is 25% margin before discount including shipping and payment fees? It sets the break-even.
 
 **Approach:**
-1. Incremental orders: 6.0% - 5.0% = 1.0 points x 10,000 = 100. Check the lift is not noise: z is about 3.1 on 10,000 per arm, so it is unlikely to be chance (I report the z and the setup, not a claim beyond it).
+1. Incremental orders: 6.0% - 5.0% = 1.0 points x 10,000 = 100. Check the lift is not noise: z is about 3.1 on 10,000 per arm, so it is unlikely to be chance. That says nothing yet about profit.
 2. Margin on incremental orders: 100 x 800 x 25% = 20,000.
 3. Discount given if all 600 purchasers use the code: 600 x 80 = 48,000. Net: -28,000 per 10,000.
 4. Name the mechanism: 500 of the 600 buyers would have bought anyway, so most of the discount subsidises people who needed no incentive.
@@ -2470,9 +2472,9 @@ break-even redemption (same 100 extra orders): 41.7%
 **Follow-ups:**
 - What if the discount is a fixed 80 off a minimum basket of 1,000? It filters to bigger baskets, but it still goes to baseline buyers; test it.
 - How do you pick the targeting group? Fit an uplift model on the randomised arms, check the lift by decile on a holdout, send to the deciles with positive net.
-- Is a 10-point discount ever worth it? Yes if the incremental orders carry enough margin or lifetime value; that is an assumption to test, not to presume.
+- Is a 10% discount ever worth it? Yes if the incremental orders carry enough margin or lifetime value; that is an assumption to test, not to presume.
 
-**Common mistakes:** Treating all 600 buyers as incremental. Ignoring that baseline buyers redeem the code. Counting the discount only on the 100 incremental orders and forgetting that the 500 baseline buyers redeem it too. Reading significance as profitability.
+**Common mistakes:** Treating all 600 buyers as incremental. Ignoring that baseline buyers redeem the code. Reading significance as profitability.
 
 ### Q25 ⭐⭐ 🟡 Healthcare: A chest X-ray model is tested on 10,000 images, 8,000 from scanner A and 2,000 from scanner B, with 10% of images abnormal in both groups. At the deployed threshold its sensitivity is 88% on scanner A and 71% on scanner B (measured). Compute the overall sensitivity and the abnormal scans missed in each group, and say how you would investigate the gap and what you would do before the hospital adds a third scanner model.
 **Asked at:** Clinical-ML deployment material (a physician-oriented dataset-shift article, an arXiv paper on what clinicians want from explainable ML, a JMIR paper on alarm fatigue and a circEWS slide deck on calibration and prevalence); research and secondary sources rather than interview banks; commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
@@ -2590,7 +2592,7 @@ abnormal cases needed 246 -> about 2,459 images at 10% abnormal
 2. Show the uncertainty: the posterior 90% interval is about 0.28% to 1.30%. Even with the prior, we do not know the rate within a factor of four.
 3. Say why the raw 0.4% should not drive the bid: with 2 clicks, one more or one fewer click moves it by 50%. Bid on the expected value, which uses the posterior, and do not let a lucky or unlucky start lock the campaign in or out.
 4. Calibration point: bid is roughly predicted click rate x value per click. If the predicted rate is too low the campaign starves; too high and we overspend. A check by probability bin is the later test.
-5. Exploration plan: give the new campaign a small guaranteed exposure (for example 3,000 impressions), use Thompson-style sampling from the posterior to allocate beyond that, and update in batches of 500.
+5. Exploration plan: give the new campaign a small share of traffic, allocated by Thompson-style sampling from the posterior, update in batches of 500, and stop at the cap (3,000 impressions, step 7) at the latest.
 6. Stopping rule written before launch: stop exploring and either scale or drop when the posterior probability that the click rate is below 1.0% exceeds 90% (drop) or falls under 5% (scale), or when the cap is reached.
 7. Cap: a hard spend limit (illustratively 60 at 20 per thousand impressions, i.e. 3,000 impressions). Review at the cap, do not auto-extend.
 8. Handle the prior's weight as a parameter: show the shrunk rate for weights of 100, 200 and 400 impressions and see whether the decision changes.
@@ -2617,7 +2619,7 @@ abnormal cases needed 246 -> about 2,459 images at 10% abnormal
 
 **Example:** 2 clicks in 500 impressions. The posterior mean is 0.714% and the 90% interval is about 0.28% to 1.30%; the chance the true rate is under the 1.5% category average is about 98% (illustrative prior). With a cap of 60 at 20 per thousand impressions, 3,000 impressions are affordable.
 - Weak: "It is only 0.4%, so we should not bid on it."
-- Strong: "Raw is 0.4% on two clicks. Blending with the category prior gives 0.71% with a wide range, so I bid on 0.71%, give it a small capped exploration budget, and decide at the stop rule: below 1% with 90% confidence we drop it, otherwise we scale."
+- Strong: "Raw is 0.4% on two clicks. Blending with the category prior gives 0.71% with a wide range, so I bid on 0.71%, give it a small capped exploration budget, and apply the stop rule: if the chance it is below 1% passes 90% we drop it, if that chance falls under 5% we scale, and otherwise we review at the cap."
 
 **Code:**
 ```python
@@ -2638,9 +2640,9 @@ a1, b1 = a0 + clicks, b0 + imps - clicks
 lo, hi = stats.beta.ppf([0.05, 0.95], a1, b1)
 print(f"posterior 90% interval {lo:.2%} to {hi:.2%}")
 assert 0.0027 < lo < 0.0030 and 0.0129 < hi < 0.0132
-# raw-only (flat prior) interval is wider
+# raw data only (Jeffreys prior): the interval sits lower; the category prior pulls it up
 rlo, rhi = stats.beta.ppf([0.05, 0.95], clicks + .5, imps - clicks + .5)
-assert rlo < lo and rhi < hi   # raw-only data sit lower and are not narrower
+assert rlo < lo and rhi < hi
 print(f"raw-only (Jeffreys) 90% interval {rlo:.2%} to {rhi:.2%}")
 p_below = stats.beta.cdf(0.015, a1, b1)
 print(f"P(true CTR < category average 1.5%) = {p_below:.3f}")
@@ -2699,8 +2701,8 @@ stopped after 2500 new impressions, posterior mean 0.750%, P(CTR<1.0%)=0.94, spe
 3. Fraud through: 600 - 480 = 120 past step-up, plus 200 in the pass band = 320.
 4. Genuine customers hit: block band 2,000 - 1,200 = 800 blocked. Step-up band 18,000 - 600 = 17,400 genuine, of whom 10% abandon = 1,740 lost.
 5. Band quality: block band is 60% fraud; step-up band is 3.33%; pass band is 0.02%. Step-up costs 1,740 lost customers to stop 480 frauds, about 3.6 per fraud stopped.
-6. Set edges from costs: block when the fraud probability times the loss exceeds the cost of a wrong block; step-up when 80% of the loss avoided exceeds the friction plus abandonment cost. With invented costs (2,500 per fraud, 150 per false block, about 55 per step-up genuine customer) the break-evens are about 5.7% for block and 2.7% for step-up. Both are illustrative.
-7. Because the block band is at 60%, the block edge could move down toward the step-up band, as long as the calibration holds; check by sliding the edge and reading the bands' observed fraud rates on held-out days.
+6. Set edges by picking, for each score level, the action with the highest expected value: pass, step up or block. With invented costs (2,500 per fraud, 150 per false block, 40 of expected abandonment cost per genuine customer stepped up, plus 15 of friction per step-up) blocking beats passing above about 5.7% fraud probability and step-up beats passing above about 2.7%. But the edge between the two actions is where block beats step-up: about 15.6% here. Between 2.7% and 15.6%, step up.
+7. The block band averages 60%, but the edge is set by the marginal transaction, not the average. Move the block edge down only while the calibrated probability at the edge stays above 15.6%; check this by score bin on held-out days.
 8. Validate: calibrated probabilities (reliability by bin), stable by merchant type and hour, a small random holdout (a share of transactions passed with silent scoring) so labels are not only from what the policy allowed.
 9. Ask the fraud policy and compliance owners what limits there are on blocking and customer communication; I do not state them.
 
@@ -2724,7 +2726,7 @@ stopped after 2500 new impressions, posterior mean 0.750%, P(CTR<1.0%)=0.94, spe
 - Strong: flags that blocked-band labels are censored. Weak: trusts "measured" counts without question.
 - Strong: includes a holdout to keep learning. Weak: retrains only on outcomes the policy allowed.
 
-**Example:** 2,000 fraud, 1,680 stopped, 320 through. Block band: 800 genuine blocked (60% precision). Step-up band: 17,400 genuine, 1,740 lost, 480 fraud stopped. With the invented costs the break-even fraud probability is about 5.7% for block and 2.7% for step-up.
+**Example:** 2,000 fraud, 1,680 stopped, 320 through. Block band: 800 genuine blocked (60% precision). Step-up band: 17,400 genuine, 1,740 lost, 480 fraud stopped. With the invented costs, step up from about 2.7% fraud probability and block from about 15.6%.
 - Weak: "We stop 84% of fraud, so the model is good."
 - Strong: "84% stopped, 320 through, but 2,540 genuine customers were hurt, 800 blocked and 1,740 lost at step-up. I would pick the edges from the cost of a missed fraud versus a lost customer, check calibration by band and keep a small silent holdout so my labels are not biased."
 
@@ -2771,6 +2773,11 @@ p_step = (step_fp + step_cost) / (0.8 * loss_per_fraud + step_fp)
 print(f"break-even p: block above {p_block:.1%}, step-up above {p_step:.2%}")
 assert abs(p_block - 0.0566) < 1e-3 and abs(p_step - 0.0269) < 1e-3
 assert block_gain(0.6) > 0 and step_gain(600/18_000) > 0
+# the block / step-up edge: where blocking earns more than stepping up (not merely more than passing)
+p_edge = (block_fp - step_fp - step_cost) / ((1 - 0.8) * loss_per_fraud + block_fp - step_fp)
+print(f"block beats step-up above p = {p_edge:.1%}")
+assert abs(block_gain(p_edge) - step_gain(p_edge)) < 1e-9 and abs(p_edge - 0.156) < 1e-3
+assert step_gain(0.10) > block_gain(0.10) > 0
 ```
 
 **Output (my run):**
@@ -2783,12 +2790,14 @@ pass  flagged  980000 fraud   200 fraud rate 0.02%
 block band (p=60%): gain per txn 1,440
 step band (p=3.33%): gain per txn 13.0
 break-even p: block above 5.7%, step-up above 2.70%
+block beats step-up above p = 15.6%
 ```
 
 **Follow-ups:**
 - Why not step up everything? 980,000 genuine customers would face friction to catch 200 frauds; the cost dominates.
 - What if step-up capacity is 10,000 a day? Shrink the band to the top 10,000 by score and recompute the table; lower fraud stopped.
 - How would you set the pass edge? Where the marginal fraud probability equals the break-even for step-up, checked per segment.
+- Why is the block edge not 5.7%? At 5.7% blocking only ties with doing nothing. Step-up is worth more there, so block has to beat step-up, not just pass.
 
 **Common mistakes:** Counting all 18,000 as genuine. Omitting the 200 frauds in the pass band. Judging a band by recall only. Forgetting censored labels. Reporting counts without amounts.
 
@@ -2994,7 +3003,7 @@ slope 0.6 pivoting at the mean: a predicted 20% risk is recalibrated to about 9.
 
 **Common mistakes:** Dividing 100 by the rate and stopping. Treating AUC as the only metric. Deploying without local calibration. Using a billing code as truth without checking. No pre-agreed stop rules.
 
-### Q30 ⭐⭐ 🟡 Ads: A lookalike audience built from 10,000 past converters was shown ads, reaching 500,000 users of whom 0.80% converted (4,000), while a group of 500,000 similar users, held out at random from the same lookalike audience before serving, saw none and 0.70% of them converted (3,500). The platform report attributes all 4,000 conversions to the campaign, which spent 40,000. Compute the reported and the incremental cost per conversion, and explain what the gap means and how you would improve the audience and the test.
+### Q30 ⭐⭐⭐ 🟡 Ads: A lookalike audience built from 10,000 past converters was shown ads, reaching 500,000 users of whom 0.80% converted (4,000), while a group of 500,000 similar users, held out at random from the same lookalike audience before serving, saw none and 0.70% of them converted (3,500). The platform report attributes all 4,000 conversions to the campaign, which spent 40,000. Compute the reported and the incremental cost per conversion, and explain what the gap means and how you would improve the audience and the test.
 **Asked at:** Ads measurement material (an eMarketer 2026 FAQ separating incrementality, multi-touch attribution and marketing mix modelling, Google ads-measurement data scientist postings asking for causal inference and attribution work, a Dataford incremental-lift question, a Remerge incrementality write-up); job postings and prep material rather than a confirmed interview round; commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** The platform reports 40,000 / 4,000 = 10 per conversion, but only 4,000 - 3,500 = 500 conversions are incremental, so the incremental cost is 40,000 / 500 = 80, eight times higher, because 87.5% of the reported conversions would have happened anyway.
 
@@ -3381,7 +3390,7 @@ week-1 expected loss stopped: by probability 245534 | by probability x exposure 
 - Optimising count rather than harm.
 - Forgetting the cost of wrongly acting on honest sellers.
 
-### Q33 ⭐⭐ 🟡 Healthcare: An LLM drafts discharge summaries and two clinicians audited 200 of them, finding 14 with an omitted medication (7%) and 6 with an invented detail (3%), measured on that sample. Clinicians must sign every summary and say drafting saves 4 of the usual 10 minutes. Explain how you would define and measure harm, what audited error rate you would want to see before wider rollout, and what you would ask the clinical safety and compliance teams.
+### Q33 ⭐⭐⭐ 🟡 Healthcare: An LLM drafts discharge summaries and two clinicians audited 200 of them, finding 14 with an omitted medication (7%) and 6 with an invented detail (3%), measured on that sample. Clinicians must sign every summary and say drafting saves 4 of the usual 10 minutes. Explain how you would define and measure harm, what audited error rate you would want to see before wider rollout, and what you would ask the clinical safety and compliance teams.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to LLM clinical documentation audit in 2025-2026 health-AI material; related topics appear in public guides; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** I would define harm by clinical severity and by whether the error reached the patient record after the clinician signed, measure it with a blinded severity-graded audit compared with human-written summaries, and let clinical safety set the pass rate before wider rollout; 7% and 3% on 200 are samples with wide ranges.
 
@@ -3521,7 +3530,7 @@ claimed saving 0.4 = 4 of 10 minutes; if careful checking costs 3 extra minutes 
 2. Is it noise? If defaults were independent, the standard deviation of the count at 3% is about 24, so 900 is about 12 standard deviations above 600. But defaults are not independent. With a small pairwise default correlation of 0.001 the gap is only about 2.7 design-effect units, so a common economic shock is plausible. Do not call it noise and do not call it proof of a broken model.
 3. Check calibration by score band and by segment, not only the average. Plot predicted versus observed default rate by decile and by product and vintage.
 4. List causes and test each: macro shock, mix shift towards riskier applicants, drift in a key feature, changed default or label definition, data pipeline change, selection effect from approvals (reject inference), seasoning (young loans default later), underwriting policy changes.
-5. Decide. If the ratio is similar across bands (a level shift) and AUC holds, recalibrate: fit a new intercept (and maybe a slope) on recent matured outcomes; in a simulation with an AUC of about 0.80 recalibration leaves AUC unchanged. If some segments are far off, or a key feature drifted, rebuild or add segment-specific calibration.
+5. Decide. If the gap looks like one shift on the log-odds scale and AUC holds, recalibrate (note that such a shift does not give equal ratios: in my run observed over predicted is 2.4 in the safest decile and 1.35 in the riskiest): fit a new intercept (and maybe a slope) on recent matured outcomes; in a simulation with an AUC of about 0.80 recalibration leaves AUC unchanged. If some segments are far off, or a key feature drifted, rebuild or add segment-specific calibration.
 6. Governance: this is a model-risk event. Write up the issue, the evidence and the proposed fix; the model validation function reviews, the owner approves, and the change is logged with before and after metrics. Ask the risk, finance and governance teams about provisioning impact, thresholds for when a recalibration needs formal approval, and documentation; I do not state the rules.
 7. Interim: use a conservative overlay or tighter cut-off if the business agrees, and monitor monthly.
 8. Monitoring afterwards: predicted versus observed by band monthly, population stability on key features, and a trigger (for example a ratio outside an agreed band for two quarters).
@@ -3535,7 +3544,7 @@ claimed saving 0.4 = 4 of 10 minutes; if careful checking costs 3 extra minutes 
 
 **Risks:**
 - Recalibrating on one bad year bakes the shock in; use a long-run anchor or overlay.
-- A single intercept shift will not fix band-specific errors (in my simulation the ratio was 2.4 in the safest decile and 1.35 in the riskiest under a pure logit shift).
+- A single intercept shift will not fix errors that are not a common log-odds shift (one segment or one band far off the rest).
 - LGD is assumed; the 4,500,000 is not a realised loss.
 - Immature loans can understate defaults; confirm outcomes are matured.
 
@@ -3638,7 +3647,7 @@ after intercept recalibration: mean PD 0.0445 | AUC 0.804 | expected loss 445000
 - *How would you tell macro from model failure?* Compare with peer portfolios or lenders, check the same-vintage behaviour across segments, and see whether the miss is uniform across bands.
 - *Is a 1.5x miss bad if provisioning already covers it?* Ask finance and risk; it still needs documenting and monitoring.
 - *Would you also recalibrate LGD?* Check realised recoveries separately; do not hide a PD miss inside an LGD change.
-- See also Book 6 Part 2, Q14 (a classifier with stable AUC 0.82 whose probabilities have drifted) for the generic recalibration-versus-retrain argument.
+- See also Part 2 Q14 (a classifier with stable AUC 0.82 whose probabilities have drifted) for the generic recalibration-versus-retrain argument.
 
 **Common mistakes:**
 - Calling the observed-default loss "the realised loss" when LGD is assumed.
@@ -3767,7 +3776,7 @@ true category unit lift if every item were cut by 10% 0.032 | control items vs t
 **Follow-ups:**
 - *What if the substitute drop is only 3%?* Substitutes lose 3,600,000 and the category is +400,000; the break-even is 3.3%, so the decision is close and needs a proper interval.
 - *Is a switchback test enough?* It handles shared customers over time but needs washout between periods because of pull-forward.
-- See also Book 6 Part 1, Q40 (a new tab grows while the parent tab loses orders) for the same cannibalisation logic in orders.
+- See also Part 1 Q40 (a new tab grows while the parent tab loses orders) for the same cannibalisation logic in orders.
 
 **Common mistakes:**
 - Reading item lift as category lift.
@@ -3906,7 +3915,7 @@ coefficients original [-1.579  0.453  0.014] naive retrain [-1.819  0.387 -0.009
 **Follow-ups:**
 - *How would you measure the benefit of the alerts?* Compare the composite outcome in matched or staged groups; ask clinical safety about a holdout.
 - *Could the fall in transfers be a worse miss instead?* Yes: patients may deteriorate and die on the ward without transfer. Track deaths and the composite outcome, not only transfers.
-- See also Book 6 Part 3, Q23 (a rare-disease screen where PPV depends on prevalence) for the base-rate arithmetic.
+- See also Part 3 Q23 (a rare-disease screen where PPV depends on prevalence) for the base-rate arithmetic.
 
 **Common mistakes:**
 - Reading PPV on a treated outcome as model quality.
@@ -3932,7 +3941,7 @@ coefficients original [-1.579  0.453  0.014] naive retrain [-1.819  0.387 -0.009
 4. Fix A, wait: train only on clicks aged 6 days or more. Unbiased (4.93% in the run) but uses one-seventh of the clicks here and the model is a week stale.
 5. Fix B, correct by maturity: divide each age bucket's conversions by the share observed at that age (the curve), estimated from older cohorts. In the run the corrected rate was 5.03%.
 6. Fix C, delayed-feedback model: model P(conversion eventually) and the delay distribution separately; the observed label at age a is conversion times "delay <= a". With the curve known, the maximum-likelihood rate in my run was 4.99%. Chapelle's delayed-feedback model is the usual reference (editor knowledge; not run here).
-7. Practical production rules: keep the age of the click as a training feature only if it is removed at serving time; use fresh data with corrected weights; monitor calibration on matured cohorts only (see Book 6 Part 2, Q28, on label maturation and calibration on the last seven days).
+7. Practical production rules: if click age is a training feature, set it to the mature value (6 days) at serving time; use fresh data with corrected weights; monitor calibration on matured cohorts only (see Part 2 Q28, on label maturation and calibration on the last seven days).
 8. Report both numbers: the raw rate on young cohorts will always look low and should not trigger an alert.
 
 **Metrics:**
@@ -4027,9 +4036,9 @@ maximum-likelihood p with known F(age): 0.0499
 - Treating all unconverted clicks as true negatives.
 - Averaging maturity with unequal click volume per age.
 - Alerting on young-cohort calibration.
-- Using the age as a feature at serving time.
+- Feeding the real click age (zero for a new click) into the model at serving time.
 
-### Q38 ⭐⭐ 🔴 Ads: After an exchange moves from second-price to first-price auctions, an impression is worth 10 to you. From logged auctions your estimated win probability is 20% at a bid of 4, 45% at 6, 60% at 7, 75% at 8, 88% at 9 and 95% at 10 (estimates). Under first price you pay your bid when you win, so compute the expected surplus (value minus bid, times win probability) at each bid, name the best bid and explain how you would break the tie, estimate the win curve and spot when it breaks.
+### Q38 ⭐ 🔴 Ads: After an exchange moves from second-price to first-price auctions, an impression is worth 10 to you. From logged auctions your estimated win probability is 20% at a bid of 4, 45% at 6, 60% at 7, 75% at 8, 88% at 9 and 95% at 10 (estimates). Under first price you pay your bid when you win, so compute the expected surplus (value minus bid, times win probability) at each bid, name the best bid and explain how you would break the tie, estimate the win curve and spot when it breaks.
 **Asked at:** Ad-serving system-design material (techinterview.org ad serving and real-time bidding pages, a Dataford question on budget pacing and frequency capping, machinelearningatscale.com on frequency capping; feedback-controller pacing, per-user counters and credits for invalid clicks appear in the snippets); prep-site material; commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Expected surplus at bids 4, 6, 7, 8, 9, 10 is 1.20, 1.80, 1.80, 1.50, 0.88 and 0.00, so bids 6 and 7 tie at 1.80 per auction; I would break the tie by what the campaign is short of (budget favours 6, volume favours 7), and I would keep re-estimating the win curve because it moves.
 
@@ -4173,7 +4182,7 @@ best shifted bids: [7] with surplus 1.35
 5. Assumptions to state: uniform effect across regions; no spillover; stable effect over time; the 40 control regions kept normal spend; no other channel changed; the effect measured at the current spend level.
 6. What a 10-region test can tell you: the average incremental effect of switching video off at the current spend, with a range. What it cannot: the shape of diminishing returns (it is an on/off test), effects by region type, long-run brand effects, interaction with other channels, or the return per unit of spend.
 7. Use it: calibrate the attribution model or the marketing-mix model with the test result (a lift test as a prior); rerun with more regions, more spend levels (a dose test) or a longer window.
-8. Report: incremental sales, range, cost, and incremental return, and say that last click and lift measure different things (see Book 6 Part 5, Q11 on reported versus incremental return on ad spend).
+8. Report: incremental sales, range, cost, and incremental return, and say that last click and lift measure different things (see Part 5 Q11 on reported versus incremental return on ad spend).
 
 **Metrics:**
 - Lift = 1 - (sales in paused regions / counterfactual sales) = 4% (paused regions sell 96% of the kept level).
@@ -4511,7 +4520,7 @@ The synthetic part uses invented data to show the direction (banding lowers uniq
 **Say this first (1 line):** Manual review costs 15,000 x 60 = 900,000 a month, 10% of the bad identities (20 of 200) skip review, and the bad rate is about 0.057% in auto-approve versus 1.2% in review, so I would price the band edge by the cost of each extra bad identity caught and let the business and compliance set the appetite.
 
 **Clarifying questions:**
-- How was the 200 estimated (retrospective investigation, later chargebacks, a sample)? It is an estimate and bad identities that were never discovered are missing, so 10% skipping review is a floor-ish guess.
+- How was the 200 estimated (retrospective investigation, later chargebacks, a sample)? It is an estimate, and bad identities that were never discovered are missing from it, so the true number that skipped review may well be higher.
 - Does manual review catch every bad identity it sees? If not, the real leakage is bigger than 10%.
 - What does one missed bad identity cost (loss, downstream fraud, investigation)? Without it I cannot find the edge.
 - Is there a capacity limit on reviewers? A fixed team forces the edge, regardless of cost per case.
@@ -4602,7 +4611,7 @@ The widening slice (5,000 applications, 8 bad) is an invented assumption to show
 
 **Common mistakes:** Treating the retrospective 200 as exact. Assuming review catches everything. Setting the edge to hit a review budget without checking the cost of a miss. Deciding risk appetite yourself.
 
-### Q43 ⭐ 🟡 E-commerce: A new recommender raised homepage click-through from 4.00% to 4.24% (a 6% relative rise, 0.24 points absolute, measured in an A/B test), while GMV per user fell from 500.0 to 497.5 (0.5% relative) and the share of impressions on long-tail items fell from 30% to 18% (absolute points). Explain the possible mechanism, which further metrics you would inspect, and how you would decide whether to ship.
+### Q43 ⭐⭐ 🟡 E-commerce: A new recommender raised homepage click-through from 4.00% to 4.24% (a 6% relative rise, 0.24 points absolute, measured in an A/B test), while GMV per user fell from 500.0 to 497.5 (0.5% relative) and the share of impressions on long-tail items fell from 30% to 18% (absolute points). Explain the possible mechanism, which further metrics you would inspect, and how you would decide whether to ship.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to recommendation diversity and long-tail exposure in e-commerce material; related topics appear in public guides; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** CTR rose 0.24 points (6% relative) while GMV per user fell 0.5% and long-tail exposure fell 12 points (30% to 18%, a 40% relative drop), so the recommender probably learned to show popular, clicky items; I would not ship on CTR, and I first need the confidence interval on GMV before calling the 0.5% a real loss.
 
@@ -4615,7 +4624,7 @@ The widening slice (5,000 applications, 8 bad) is an invented assumption to show
 
 **Approach:**
 1. Treat CTR as a proxy, not the goal. Check the primary metric (GMV or orders per user) with a confidence interval.
-2. Mechanism: the model optimised clicks, so it shifted impressions to popular, attractive-looking items (head items click more). Clicks rose, but fewer clicks led to basket value, and tail discovery fell.
+2. Mechanism: the model optimised clicks, so it shifted impressions to popular, attractive-looking items (head items click more). Clicks rose, but a smaller share of them turned into basket value, and tail discovery fell.
 3. Decompose: click-to-add-to-cart rate, add-to-cart-to-purchase, average order value, items per order, return rate, margin, and new-item and new-seller exposure.
 4. Segment: new versus returning users, categories, heavy users. A CTR gain that is confined to one segment can hide a loss in another.
 5. Decide with a pre-agreed rule: ship only if GMV per user is not worse than a stated margin and the long-tail guardrail holds. Otherwise iterate (add a conversion or diversity term to the objective) and retest.
@@ -4814,7 +4823,7 @@ This is a synthetic simulation (invented severity, ordering and outcome model), 
 - Is there a minimum exposure rule (brand or contract)? It limits how far we can concentrate.
 
 **Approach:**
-1. Compare the differences, not the single rates. The 0.35-point standard error is B's own; the B minus A standard error (about 0.47 points, as the prompt states) is sqrt(0.025 x 0.975 / 2000 + 0.02 x 0.98 / 2000) = 0.47 points, so the 0.5-point lead is z about 1.07, inside noise. B minus C is z about 0.41.
+1. Compare the differences, not the single rates. The 0.35-point standard error is B's own. The B minus A standard error is sqrt(0.025 x 0.975 / 2000 + 0.02 x 0.98 / 2000) = 0.47 points, so the 0.5-point lead is z about 1.07, inside noise. B minus C is z about 0.41.
 2. Treat it as a bandit problem: keep a Beta posterior per creative (1 + clicks, 1 + non-clicks) and allocate impressions in proportion to the probability each one is best (Thompson-style).
 3. Keep a floor of exploration (for example at least 5% per arm) so a good creative with bad early luck can recover and fatigue is noticed.
 4. Why not simply pick B? A 61% chance of being best means a 39% chance it is not; the cost of exploring a day is small compared to locking in the wrong creative.
@@ -5027,6 +5036,7 @@ This is a binormal simulation with invented parameters; the exact diluted lift d
 
 **Risks:**
 - The 35% is a floor under a strong assumption; the true figure is not identified without a sample of the no-chargeback flags.
+- Not every other chargeback is stolen-card fraud: some are service or processing disputes. Filter by reason code first, or the 350 is itself too high and 35% is no floor.
 - Selective labels: the model only learns from transactions it let through or that were disputed.
 - Friendly-fraud customers are real customers; harsh treatment may lose good business.
 - Chargeback reason codes and the audit process change over time, so the 30% will drift.
@@ -5193,7 +5203,7 @@ The 25 and 40 per-customer figures are invented to show the break-even calculati
 
 **Clarifying questions:**
 - What does a missed positive cost clinically, and who sets the acceptable sensitivity loss? The margin is a clinical decision, not a statistical one.
-- The discordant pairs are given: the old model caught 20 positives the new one missed, the new caught 12 the old one missed. Is the test set also used for threshold tuning? The paired standard error uses these counts.
+- Can a clinician review the 20 cases only the old model caught? The kind of patient now missed matters more than the net count.
 - Was the threshold chosen on this locked test set? If the set was reused for tuning, the 0.80 and 0.82 are optimistic.
 - Is the comparison at the same alert rate or the same threshold? Sensitivity depends on it; a better-calibrated model may sit at a different operating point.
 - Does the retrained model change anything else (inputs, intended use)? It decides how the change is classified.
@@ -5231,7 +5241,7 @@ The 25 and 40 per-customer figures are invented to show the break-even calculati
 
 **Code:**
 ```python
-# Q49: paired sensitivity comparison (prompt numbers + INVENTED discordant counts)
+# Q49: paired sensitivity comparison (prompt numbers; extra discordance scenarios are invented)
 import math
 n = 400
 old_tp, new_tp = round(0.82 * n), round(0.80 * n)
@@ -5281,8 +5291,9 @@ positives needed (true diff 0, discordance 8%, margin 3 pts): 550
 The 20 and 12 are the prompt's discordant counts; the other discordance scenarios in the code, the 8% rate and the 3- and 5-point margins are invented for illustration; the clinical team sets the real margin.
 
 **Follow-ups:**
-- Why not just use the unpaired SE? It ignores that both models score the same patients, so it is too wide here or too narrow elsewhere depending on discordance; use McNemar-type paired methods.
+- Why not just use the unpaired SE? It ignores that both models score the same patients. Here it is about twice too wide (0.028 against 0.014); use McNemar-type paired methods.
 - What if the margin is 5 points? In two of my four scenarios the bound clears -5 points; the margin must come from the clinical side before the data are seen.
+- Can the model be updated without a new regulatory submission? In the US, FDA guidance on Predetermined Change Control Plans for AI-enabled device software (final, December 2024; a version dated August 2025 is also listed) covers planned changes described and authorised in advance. Whether your retrain falls inside such a plan is for the regulatory team (search summaries; check the current text).
 
 **Common mistakes:** Comparing two numbers with a single-model SE. Picking the margin after the result. Accepting a calibration gain as a substitute for sensitivity. Reusing the locked test set. Stating regulatory conclusions as facts.
 
@@ -5395,3 +5406,191 @@ The Poisson variation, the 20-campaign pool, the group prior (mean 56, sd 20) an
 
 **Common mistakes:** Judging noise against the daily count when the decision uses a weekly total (or the other way round). Forgetting that the true count itself varies. Treating negative reported counts as valid. Acting on one campaign's week.
 
+### Q51 ⭐⭐ 🟡 Fintech: A payments app's stolen-account fraud is flat, but losses from customers tricked into sending money themselves (authorised push payment scams) are rising, and the device and login checks look normal for these transfers. Of 50,000 transfers a day to a new payee, 100 are scams averaging 3,000. A new score flags 1,000 of them, containing 40 scams. A warning screen stops an assumed 50% of scam transfers and makes 2% of genuine customers give up (cost 100 each), while a phone call stops an assumed 80% and costs 100 per call. The riskiest 100 flagged transfers hold 20 scams and the next 100 hold 8. Compute the value of the warning tier and of calling each group of 100, and say what you would change in the model and how you would test it.
+**Asked at:** Editor-designed scenario, not sourced from a reported interview; scam fraud (authorised push payment) is a payments-fraud theme in regulator and industry material (search snippets only, not opened)
+**Say this first (1 line):** This is a different fraud: the real customer on the real device is sending the money, so I would score the payee and the behaviour, answer with friction in tiers (warning for the 1,000, a call for the top 100 only), and measure completed scam losses, not clicks on the warning.
+
+**Clarifying questions:**
+- How do we learn a transfer was a scam? Usually from the victim's report, which is late and under-reported, so today's labels are incomplete.
+- Can we see the receiving account (our customer or another firm)? Payee-side signals are often the strongest.
+- What can we do at payment time: warn, delay, hold, call, block? Each needs a different score level.
+- Who bears the loss, and do reimbursement rules apply? That changes the cost of a miss. Ask compliance.
+- What share of customers ignore warnings today? A warning everyone taps through is worth nothing.
+
+**Approach:**
+1. Say why the old model misses it: device, location and password signals are normal. The signal is in the payee and the context.
+2. Features: new payee, amount unusual for this customer, payee account age, many unrelated senders to one payee, money leaving the payee account quickly (a mule pattern), payment made during a long phone call if the app is allowed to know that.
+3. Warning tier: saves 40 x 50% x 3,000 = 60,000 a day, costs 960 x 2% x 100 = 1,920, net 58,080.
+4. Call tier: calling adds 30 points of stopping over a warning. Top 100: 20 x 0.3 x 3,000 = 18,000 minus 10,000 of calls = +8,000. Next 100: 8 x 0.3 x 3,000 = 7,200 minus 10,000 = -2,800. So call only above a scam probability of about 11%.
+5. Make the friction specific: ask what the payment is for and show a warning that matches the answer. A generic pop-up is ignored.
+6. Test warning designs against each other in an A/B test. Do not withhold protection from a control group without sign-off.
+7. Watch the receiving side too: flag and review mule accounts, because one mule account can collect from many victims.
+
+**Metrics:**
+- Scam loss rate = reported scam value completed / value sent to new payees, on matured reports.
+- Precision and recall of the flag, by count and by value.
+- Genuine abandonment = genuine flagged transfers not completed / genuine flagged transfers.
+- Guardrails: complaints, call queue time, payment delay, false holds on vulnerable customers.
+
+**Risks:**
+- An abandoned transfer has no label: you never learn whether it was a scam. So compare reported losses between arms, not "warnings that worked".
+- Scammers coach victims to lie to the app and ignore warnings.
+- Under-reporting makes precision look lower than it is.
+- Blocking legitimate urgent payments does real harm.
+- The 50% and 80% stop rates are assumptions; measure them.
+
+**What the interviewer scores:**
+- Strong: says authentication signals cannot catch a genuine customer, and moves to payee and behaviour features.
+- Strong: does the marginal calculation, calling the top 100 but not the next.
+- Strong: names the missing-label problem and tests on reported losses.
+- Weak: "retrain the fraud model with more data" or "block all new payees".
+
+**Example:** (illustrative) 300,000 a day is at risk. The warning tier nets about 58,000, calling the top 100 adds 8,000, and calling the next 100 would lose 2,800.
+- Weak: "Flag more and block them."
+- Strong: "The customer is genuine, so I score the payee and the pattern. I warn on 1,000 transfers, call on the riskiest 100, and stop calling where the scam probability drops under 11%. Then I compare completed, reported scam losses between warning designs."
+
+**Code:**
+```python
+# Q51: scam warning vs call, per day (all inputs invented)
+import math
+
+new_payee, scams, avg_loss = 50_000, 100, 3_000
+flagged, flagged_scams = 1_000, 40
+print(f"at risk per day {scams * avg_loss:,}; precision {flagged_scams / flagged:.0%}, recall {flagged_scams / scams:.0%}")
+
+warn_stop, genuine_drop, drop_cost = 0.50, 0.02, 100
+saved = flagged_scams * warn_stop * avg_loss
+friction = (flagged - flagged_scams) * genuine_drop * drop_cost
+print(f"warning tier: scam money stopped {saved:,.0f}, friction {friction:,.0f}, net {saved - friction:,.0f}")
+assert saved == 60_000 and round(friction) == 1_920
+
+# upgrade the riskiest 100 (then the next 100) from a warning to a phone call
+call_stop, call_cost = 0.80, 100
+def call_gain(scams_in_100):
+    return scams_in_100 * (call_stop - warn_stop) * avg_loss - 100 * call_cost
+for label, k in (("top 100", 20), ("next 100", 8)):
+    print(f"{label}: {k} scams, extra net from calling {call_gain(k):,.0f}")
+breakeven = call_cost / ((call_stop - warn_stop) * avg_loss)
+print(f"call only if the scam probability is above {breakeven:.1%}")
+assert round(call_gain(20)) == 8_000 and round(call_gain(8)) == -2_800
+
+# A/B test of a better warning: completed, reported scams per flagged transfer, 2.0% -> 1.6%
+p1, p2 = 0.020, 0.016
+n = math.ceil((1.96 + 0.8416) ** 2 * (p1 * (1 - p1) + p2 * (1 - p2)) / (p1 - p2) ** 2)
+days = math.ceil(n / (flagged / 2))
+print(f"flagged transfers per arm {n:,}; about {days} days, plus the wait for victim reports")
+assert 17_000 < n < 18_000 and days == 35
+```
+
+**Output (my run):**
+```text
+at risk per day 300,000; precision 4%, recall 40%
+warning tier: scam money stopped 60,000, friction 1,920, net 58,080
+top 100: 20 scams, extra net from calling 8,000
+next 100: 8 scams, extra net from calling -2,800
+call only if the scam probability is above 11.1%
+flagged transfers per arm 17,339; about 35 days, plus the wait for victim reports
+```
+
+**Follow-ups:**
+- How long should the test run? About 17,300 flagged transfers per arm to see reported scams fall from 2.0% to 1.6% of flagged, which is 35 days here, plus the wait for reports.
+- What rules apply? They differ by country and are changing. For example, the UK introduced mandatory reimbursement for many of these scams on 7 October 2024, with the cost shared between the sending and receiving firms (search summaries; check the current text). Ask compliance for your market.
+- Would an LLM help? It can classify the customer's stated payment reason or summarise a case for an analyst. It should not be the only control, and the victim may be coached on what to type.
+
+**Common mistakes:**
+- Treating it like stolen-card fraud.
+- Counting abandoned payments as scams prevented.
+- Calling every flagged customer without a marginal value check.
+- Ignoring the receiving (mule) account.
+
+### Q52 ⭐⭐ 🟡 Fintech: A lender gets 10,000 small-loan applications a month, each taking an underwriter 20 minutes, and wants an LLM to read bank statements and salary slips and decide. In a pilot of 500 applications, the LLM's monthly income was wrong by more than 10% on 20 (4%, a measured sample), and reconciliation checks would have caught 16 of those 20 while sending an assumed 15% of all applications to a person. What would you automate, what stays deterministic or human, and what is left in errors and hours?
+**Asked at:** Editor-designed scenario, not sourced from a reported interview; adjacent to LLM document-processing and lending-decision design prompts
+**Say this first (1 line):** I would let the LLM extract fields only, check them with code, and keep the decision in the validated scorecard and policy rules; on these numbers about 80 wrong incomes a month (0.8%, range roughly 30 to 200) still get through, and underwriter time falls from about 3,300 to 500 hours.
+
+**Clarifying questions:**
+- What does a wrong income do: flip the decision, change the limit, or nothing? Count decision flips, not just extraction errors.
+- How often do the underwriters themselves get income wrong? That is the baseline.
+- Which statement formats and languages arrive? Accuracy differs by bank template and scan quality.
+- What must a declined applicant be told? Reasons should come from the decision model, not from generated text. Ask compliance.
+- May this data go to this model or vendor? Ask privacy and security.
+
+**Approach:**
+1. Split the job. Extraction (LLM or document AI), verification (code), risk estimate (scorecard), decision (policy rules plus a person for exceptions).
+2. Ask for a fixed schema with the source line for every number, so a reviewer can check it quickly.
+3. Deterministic checks: opening balance + credits - debits = closing balance; salary slip matches a salary credit; months are complete; totals add up.
+4. Route failures, low-confidence reads and high-value or borderline loans to a person.
+5. Treat documents as untrusted input. A PDF can carry hidden instructions, so the extractor gets no tools and no power to approve, and its output is validated.
+6. Keep fraud detection separate. Reading a forged statement correctly does not make it genuine.
+7. Run in shadow next to underwriters first, then release by segment, and re-audit a random sample of straight-through cases every month.
+
+**Metrics:**
+- Field error rate = audited fields wrong / audited fields; here income off by more than 10% on 20 of 500 applications.
+- Decision flip rate = audited cases where the correct input changes the decision.
+- Straight-through rate = applications with no human step / all applications (85% assumed).
+- Guardrails: error and flag rates by bank, language and applicant group; early delinquency of straight-through loans; complaints.
+
+**Risks:**
+- Only 4 uncaught errors in the pilot: the 0.8% is very uncertain.
+- Checks that reconcile totals do not catch a consistent misread (a whole column in the wrong unit can still add up).
+- Model or vendor updates change behaviour; pin versions and re-run a fixed test set.
+- Underwriters who only see exceptions lose practice and start approving by habit.
+
+**What the interviewer scores:**
+- Strong: separates extraction from decision and keeps the decision auditable.
+- Strong: counts the errors that pass the checks, with an interval.
+- Strong: raises untrusted documents, forgery and segment-level accuracy.
+- Weak: "the LLM is 96% accurate, automate it" or "ask the LLM to explain the decline".
+
+**Example:** (illustrative) 8,500 applications go straight through; about 80 carry a wrong income (0.94% of them). Manual time drops from 3,333 to 500 hours a month.
+- Weak: "Let the model read the file and say yes or no."
+- Strong: "The model reads, code checks, the scorecard decides. I expect about 80 bad incomes a month to slip through, maybe 200, so I would measure how many change a decision before raising the straight-through share."
+
+**Code:**
+```python
+# Q52: LLM extraction with deterministic checks (all inputs invented; pilot counts are a sample)
+import math
+
+apps, minutes = 10_000, 20
+audited, wrong, caught = 500, 20, 16
+flag_rate = 0.15                       # share the reconciliation checks send to a person (projection)
+
+def wilson(k, n, z=1.96):
+    p = k / n; d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+lo, hi = wilson(wrong, audited)
+print(f"income off by >10%: {wrong / audited:.1%} of audited (95% {lo:.1%} to {hi:.1%})")
+passed = (wrong - caught) / audited
+lo2, hi2 = wilson(wrong - caught, audited)
+print(f"wrong AND not caught: {passed:.1%} of all applications (95% {lo2:.2%} to {hi2:.2%})")
+print(f"per month about {passed * apps:.0f} (range {lo2 * apps:.0f} to {hi2 * apps:.0f})")
+straight = apps * (1 - flag_rate)
+print(f"straight-through {straight:,.0f}; share of them wrong {passed * apps / straight:.2%}")
+manual = apps * minutes / 60
+after = apps * flag_rate * minutes / 60
+print(f"underwriter hours: {manual:,.0f} -> {after:,.0f} (saves {manual - after:,.0f})")
+assert round(passed * apps) == 80 and round(straight) == 8_500
+assert round(manual) == 3_333 and round(after) == 500
+```
+
+**Output (my run):**
+```text
+income off by >10%: 4.0% of audited (95% 2.6% to 6.1%)
+wrong AND not caught: 0.8% of all applications (95% 0.31% to 2.04%)
+per month about 80 (range 31 to 204)
+straight-through 8,500; share of them wrong 0.94%
+underwriter hours: 3,333 -> 500 (saves 2,833)
+```
+
+**Follow-ups:**
+- Does the EU AI Act matter? Creditworthiness assessment of individuals is a listed high-risk use. After the 2026 Digital Omnibus those obligations apply from 2 December 2027 (search summaries; check the official text). See Part 5 Q4 for the threshold side.
+- How big an audit to trust the uncaught rate? To see a 0.8% rate within about 0.4 points at 95% you need roughly 1,900 audited cases (1.96^2 x 0.008 x 0.992 / 0.004^2).
+- Could the LLM write the decline letter? It can draft from approved reason codes, with the wording fixed and reviewed; it must not invent reasons.
+
+**Common mistakes:**
+- Letting generated text be the decision or the reason.
+- Quoting extraction accuracy when the question is decision errors.
+- Assuming the checks catch everything.
+- Forgetting that the document itself may be hostile or forged.

@@ -2,9 +2,9 @@
 
 **Topic:** Open-ended "design an ML or GenAI solution for X" prompts for Data Scientist, ML Engineer and GenAI Engineer loops, where the candidate frames the problem and walks from goal and users through metrics and guardrails, data and labels, baseline, model, offline and online evaluation, launch, monitoring and retraining, risks, cost, latency, team and timeline. Themes: feed ranking, search ranking and retrieval, fraud detection (real-time, delayed labels, graph features), churn and retention, demand forecasting and stocking, dynamic pricing, content moderation, customer-support RAG, ETA prediction, personalisation and cold start, anomaly detection and predictive maintenance, credit scoring, notification targeting, ad ranking, resume and job matching, document processing, voice and vision use cases, Indian-market constraints (multilingual and Hinglish text, UPI-style payments, low bandwidth, cash-on-delivery, tier-2 and tier-3 cities), healthcare triage assist, agentic workflows, LLM cost design, a data-quality platform, an MLOps platform, an experimentation platform and team planning.
 
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 14, ⭐⭐ 17, ⭐ 9)  |  **Date:** 2026-10-31  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 40  |  **Actual:** 41 (⭐⭐⭐ 14, ⭐⭐ 16, ⭐ 11)  |  **Date:** 2026-12-24  |  **Status:** Complete (2026 review done)
 
-**Scope note:** this part is the end-to-end design angle: each prompt gives a business context and at least one quantitative constraint (requests per second and a latency budget, a labelling or cost budget, a launch deadline, a review capacity), so a strong answer includes a sizing or trade-off calculation that can be reproduced in code. Detailed metric, degradation, imbalance, experiment, business-case, stakeholder, GenAI, MLOps-incident and domain scenarios belong to Book 6 Parts 1 to 9; Wave B answers should cross-reference those only by checked headings. All numbers in the prompts are invented illustrative numbers, not data from any company; money is in rupees or one unnamed currency unit, and prices are illustrative, not vendor prices. Every percentage names its base, rates are labelled as measured samples or projections, assumptions the answer needs (peak factors, utilisation, headroom, unit conventions) are stated in the prompt, and every arithmetic claim is checked in scratch/B6P10_wavea/qs.py. Anything touching law, regulation or clinical rules is framed as a question for compliance, and no legal or regulatory claim is made as fact. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part is the end-to-end design angle: each prompt gives a business context and at least one quantitative constraint (requests per second and a latency budget, a labelling or cost budget, a launch deadline, a review capacity), so a strong answer includes a sizing or trade-off calculation that can be reproduced in code. Detailed metric, degradation, imbalance, experiment, business-case, stakeholder, GenAI, MLOps-incident and domain scenarios belong to Book 6 Parts 1 to 9; Wave B answers should cross-reference those only by checked headings. All numbers in the prompts are invented illustrative numbers, not data from any company; money is in rupees or one unnamed currency unit, and prices are illustrative, not vendor prices. Every percentage names its base, rates are labelled as measured samples or projections, assumptions the answer needs (peak factors, utilisation, headroom, unit conventions) are stated in the prompt, and every arithmetic claim is checked by the code blocks. Anything touching law, regulation or clinical rules is framed as a question for compliance, and no legal or regulatory claim is made as fact. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch snippet or result summary only (see research_notes/Book6_Part10_sources.md). Searches returned ML system-design prep guides and question banks (Educative, DesignGurus, PracHub, Codemia, Dataford, techinterview.org), a few company-tagged prompts, and Indian-market vendor and blog pages. None tied a prompt to a verified employer round, so 'Asked at' lines name guide families only ('commonly reported in public guides'); prompts marked editor-designed have no located public page for the exact framing. Search coverage was thin for notification targeting, resume matching, document extraction, healthcare triage, vernacular search and low-bandwidth design. Star counts and difficulty tags are editorial. No salary figures appear anywhere in this part.
 
@@ -104,7 +104,7 @@ break-even precision to block: 1.96%
 
 **Follow-ups:**
 - What if the peak doubles? 600 x 1.4 / 120 = 7 instances; autoscale on queue depth and keep the rules fallback.
-- How do you evaluate with delayed labels? See Book 6 Part 2 Q4 (card-fraud model, delayed chargeback labels); use matured windows and an early proxy such as confirmed disputes, labelled as a proxy.
+- How do you evaluate with delayed labels? See Part 2 Q4 (card-fraud model, delayed chargeback labels); use matured windows and an early proxy such as confirmed disputes, labelled as a proxy.
 - Latency theory for the tail: Book 4 Part 6 Q6 (latency, throughput and percentiles for a model API).
 
 **Common mistakes:** Sizing on the average 58 rps instead of the peak. Dividing by 0.6 when the rule is 1.4 times the peak, without saying so. Optimising accuracy on a 0.05% base rate. No fallback when the model is down. Training on unmatured labels.
@@ -290,7 +290,7 @@ random 20,000 would hold 800 churners; break-even save rate 312% (impossible)
 ```
 
 **Follow-ups:**
-- Risk model or uplift model? Start with risk because you have labels today; move to uplift when a randomised test supplies treatment-effect labels (see Book 6 Part 4 Q55, uplift model with a biased comparison, and Book 6 Part 5 Q14, randomised retention test).
+- Risk model or uplift model? Start with risk because you have labels today; move to uplift when a randomised test supplies treatment-effect labels (see Part 4 Q55, uplift model with a biased comparison, and Part 5 Q14, randomised retention test).
 - What if the budget could buy more contacts than there are churners? Then do not spend it; contact only where expected net value is positive.
 
 **Common mistakes:** Calling every non-churner among the contacted "saved". Ignoring that the 150 rupees is paid on all contacts. Using a one-month value when the offer shifts lifetime value without saying so. Evaluating lift on the training period. No control group.
@@ -315,7 +315,7 @@ random 20,000 would hold 800 churners; break-even save rate 312% (impossible)
 5. Model and trade-offs: dense plus keyword retrieval, rerank the top 20 to 5, a mid-size model writing the answer with citations, a small router sending simple questions to a cheaper model. Cost per chat = 1.20 + 0.36 = 1.56; headroom 0.44 is roughly 1,467 extra input tokens, so a second model call or a long history can break the ceiling.
 6. Evaluation: retrieval recall at 5 against the labelled set, answer groundedness by human or model graders (calibrated against humans), then shadow mode where agents see the draft and correct it.
 7. Launch and experiment plan: internal agents first, then 5% of chats with a human fallback, then 25%, with a random control for resolution and satisfaction; kill switch on a groundedness drop.
-8. Monitoring, risks and cost: log retrieved articles, abstain rate, cost per chat daily, drift when articles change; re-index on publish. Cut cost with caching of frequent questions, shorter context and tiered routing.
+8. Monitoring, risks and cost: log retrieved articles, abstain rate, cost per chat daily, drift when articles change; re-index on publish. Cut cost with caching of frequent questions, provider prompt caching of the fixed instructions (terms vary; check current pricing), shorter context and tiered routing.
 
 Pacing for a 45-minute round (indicative): clarify 5, metrics 5, data 5, baseline 4, model and cost 10, evaluation 6, launch 4, monitoring and risks 6.
 
@@ -387,7 +387,7 @@ average 0.69 chats/s
 ```
 
 **Follow-ups:**
-- How do you cut latency? Stream the answer, run guard and retrieval in parallel where possible, cache frequent questions; see Book 6 Part 7 Q29 (a RAG request with sequential stages) and Part 7 Q4 (time to first token).
+- How do you cut latency? Stream the answer, run guard and retrieval in parallel where possible, cache frequent questions; see Part 7 Q29 (a RAG request with sequential stages) and Part 7 Q4 (time to first token).
 - How do you know it is grounded? Citations plus a sampled human grade, and an automatic check that cited text supports the claim, calibrated against the human grades.
 
 **Common mistakes:** Ignoring that conversation history multiplies input tokens. Treating "first answer" as the full reply. No labelled retrieval set. Sending everything to the largest model. Launching without a human fallback.
@@ -515,7 +515,7 @@ Pacing for a 45-minute round (indicative): clarify 5, metrics 5, data 5, baselin
 - Only the 20% peak arrivals are counted, as instructed. If background orders continued at 320,000 / 79,200 s = 4.04 per second, in flight would be about 31,800 and total load about 1,076 rps (illustrative).
 - Little's law assumes steady state; the peak lasts 120 minutes against a 35-minute dwell, which is long enough.
 - A promise that is too optimistic raises conversion but also lateness and refunds.
-- Polling dominates: 98.6% of requests are refreshes of orders whose ETA did not change.
+- Polling dominates: 98.6% of requests are refreshes, and many will return an unchanged ETA.
 - Sparse data for new restaurants and new zones.
 
 **What the interviewer scores:**
@@ -667,7 +667,7 @@ if intermittent cost 2x, blended rate 7.14/s -> workers 16
 
 **Common mistakes:** One metric for all series. MAPE with zero sales. Ignoring stock-out censoring. Zero headroom on the batch window. A random train and test split on time series.
 
-### Q8 ⭐⭐⭐ 🟡 Notification targeting: An app with 3,000,000 users caps pushes at 3 per user per week, and a budget of 120,000 rupees at 0.02 rupees per push allows 6,000,000 pushes a week, so the budget binds before the cap (the cap would allow 9,000,000). A randomised 5% holdout test (a sample) suggests the 30% of users with the highest predicted uplift gain 1.5 percentage points of opens per push (incremental open probability per push versus no push) and the other 70% gain 0.3 points, and you assume the gain per push stays constant. Design the targeting system, and compute the extra opens a week from spreading 6,000,000 pushes evenly across users versus sending 3 pushes to every high-uplift user first and spending the rest on the others.
+### Q8 ⭐⭐ 🟡 Notification targeting: An app with 3,000,000 users caps pushes at 3 per user per week, and a budget of 120,000 rupees at 0.02 rupees per push allows 6,000,000 pushes a week, so the budget binds before the cap (the cap would allow 9,000,000). A randomised 5% holdout test (a sample) suggests the 30% of users with the highest predicted uplift gain 1.5 percentage points of opens per push (incremental open probability per push versus no push) and the other 70% gain 0.3 points, and you assume the gain per push stays constant. Design the targeting system, and compute the extra opens a week from spreading 6,000,000 pushes evenly across users versus sending 3 pushes to every high-uplift user first and spending the rest on the others.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to push-notification ranking and uplift targeting in recommender and growth design material; search snippets only, not opened
 **Say this first (1 line):** With a binding budget of 6,000,000 pushes, sending 3 pushes to every high-uplift user first and the rest to others gives 50,400 extra opens a week against 39,600 for an even spread, 10,800 more (27.3%), provided the measured gains hold and do not fade with each extra push.
 
@@ -676,7 +676,7 @@ if intermittent cost 2x, blended rate 7.14/s -> workers 16
 - Is an open the goal, or is it a proxy for sessions, orders or retention? Opens can be gamed by urgent wording and do not guarantee value.
 - Does the gain per push really stay constant for the second and third push in a week? The prompt says assume so; real fatigue usually lowers it.
 - What is the cost of a push that annoys (uninstalls, muted notifications)? It needs a guardrail.
-- Were the 5% holdout users randomised and is the uplift estimate on the same users used to pick the top 30%? If so it is optimistic.
+- How long after a push is an open counted, and can one push spill into the next? It decides how per-push gain is measured.
 - Which messages and hours are allowed per user? Ask the business and ask compliance and legal about consent and contact rules rather than assuming.
 
 **Approach:**
@@ -765,7 +765,7 @@ if high gain is 1.0 point: targeted 36,900 vs even 30,600, gain 6,300
 
 **Follow-ups:**
 - What if gain falls on later pushes? Allocate by marginal gain per push and stop when the marginal gain of a high user falls below the others' first-push gain.
-- How do you avoid the biased comparison in a targeted test? Compare against randomised controls within each segment; see Book 6 Part 4 Q55 (an uplift model compared to the untreated rest) and Book 6 Part 1 Q35 (push cap of three per day, metrics).
+- How do you avoid the biased comparison in a targeted test? Compare against randomised controls within each segment; see Part 4 Q55 (an uplift model compared to the untreated rest) and Part 1 Q35 (push cap of three per day, metrics).
 
 **Common mistakes:** Targeting by predicted open rate rather than uplift. Forgetting the budget binds before the cap. Reporting total opens, not extra opens versus control. Choosing segments and measuring them on the same holdout. Ignoring opt-outs.
 
@@ -786,9 +786,9 @@ if high gain is 1.0 point: targeted 36,900 vs even 30,600, gain 6,300
 2. Metrics and guardrails: recall of violations (the 90% goal), precision of the review queue, time to action. Guardrails: wrongful-removal rate (appeals upheld), reviewer agreement, latency of upload.
 3. Data and labels: random audit labels (unbiased, used to estimate the base rate and recall), reviewer decisions from the queue (biased to what the model flagged), user reports. A fresh random sample each week is the only unbiased recall measure.
 4. Baseline first: hash matching of known bad content plus keyword and rule lists, then user reports as a queue; record what share of violations this catches.
-5. Model and trade-offs: a cheap multimodal classifier scores every upload; very high scores are actioned automatically, a middle band goes to the human queue, low scores pass. Sizing: violations 8,000; must flag 7,200; queue 12,000; minimum precision 60%. Interval check: 200 of 50,000 gives 0.345% to 0.455%, that is 6,893 to 9,107 violations a day, so the minimum precision ranges from 51.7% to 68.3%.
-6. Evaluation: precision-recall curve on the audit sample, pick the threshold where recall is at or above 90% with queue at or below 12,000; per-category recall; compare reviewers with a gold set. Beware that recall computed only on reviewed items is biased (Book 6 reference below).
-7. Launch and experiment plan: shadow classifier, then queue ordering by score, then automation for the top band after human audit; stagger by category; keep a random 0.5% slice always reviewed to track recall.
+5. Model and trade-offs: a cheap multimodal classifier scores every upload; very high scores are actioned automatically, a middle band goes to the human queue, low scores pass. Sizing: violations 8,000; must flag 7,200; queue 12,000; minimum precision 60% if every catch goes through a reviewer (violations removed automatically lower what the queue must carry). Interval check: 200 of 50,000 gives 0.345% to 0.455%, that is 6,893 to 9,107 violations a day, so the minimum precision ranges from 51.7% to 68.3%.
+6. Evaluation: precision-recall curve on the audit sample, pick the threshold where recall is at or above 90% with queue at or below 12,000; per-category recall; compare reviewers with a gold set. Beware that recall computed only on reviewed items is biased (see Part 2 Q38 below).
+7. Launch and experiment plan: shadow classifier, then queue ordering by score, then automation for the top band after human audit; stagger by category; always review a small random slice to track recall, for example 500 uploads a day. That uses review slots, so the queue floor becomes 7,200 / 11,500 = 62.6%, and 500 uploads hold only about 2 violations, so recall is read over several weeks. (A 0.5% slice would be 10,000 items and swallow the capacity.)
 8. Monitoring, risks and cost: weekly random audit, queue backlog, appeal-overturn rate, adversarial drift (creators evade). Retrain on newly labelled items; the cost is reviewer time; precision gains cut it directly.
 
 Pacing for a 45-minute round (indicative): clarify 5, metrics 6, data and labels 7, baseline 3, model and sizing 9, evaluation 6, launch 4, monitoring and risks 5.
@@ -840,6 +840,11 @@ for p in (0.5, 0.6):
     print(f"precision {p:.0%}: {tp:,.0f} true found, recall {tp/viol:.1%}")
 max_p = viol / review_cap
 print(f"a 12,000 queue that caught every violation would have precision {max_p:.1%}")
+# random audit slice for recall: it takes review slots
+slice_n = 500
+floor_with_slice = must_flag / (review_cap - slice_n)
+print(f"with {slice_n} random audits a day: queue floor {floor_with_slice:.1%}, violations in slice {slice_n*rate:.0f}; a 0.5% slice would be {uploads*0.005:,.0f} items")
+assert round(floor_with_slice, 3) == 0.626 and slice_n * rate == 2 and uploads * 0.005 == 10_000
 assert viol == 8_000 and must_flag == 7_200 and min_prec == 0.60
 assert k == 200 and round(lo_r, 5) == 0.00345 and round(hi_r, 5) == 0.00455
 assert round(uploads * lo_r * 0.9 / review_cap, 3) == 0.517 and round(uploads * hi_r * 0.9 / review_cap, 3) == 0.683
@@ -857,11 +862,13 @@ high: 9,107 violations, flag 8,196, min precision 68.3%
 precision 50%: 6,000 true found, recall 75.0%
 precision 60%: 7,200 true found, recall 90.0%
 a 12,000 queue that caught every violation would have precision 66.7%
+with 500 random audits a day: queue floor 62.6%, violations in slice 2; a 0.5% slice would be 10,000 items
 ```
 
 **Follow-ups:**
 - What if reviewers are fewer? Either lower the recall goal for low-severity categories or automate more of the top band; show the trade-off curve.
-- How do you measure recall honestly? A random slice of all uploads, human-labelled; see Book 6 Part 2 Q38 (moderation labels only for items a reviewer sees) and Book 2 Part 12 Q24 (design a content moderation pipeline).
+- How do you measure recall honestly? A random slice of all uploads, human-labelled; see Part 2 Q38 (moderation labels only for items a reviewer sees) and Book 2 Part 12 Q24 (design a content moderation pipeline).
+- Is there a removal deadline? Ask legal. In India, a 2026 amendment to the IT Rules (in force 20 February 2026) cut the time to act on lawful takedown orders to three hours and added duties for AI-generated content, according to news and law-firm summaries (not checked against the gazette).
 
 **Common mistakes:** Treating the audit-sample rate as exact. Reporting recall on reviewed items only. Using accuracy at a 0.4% base rate. No appeal path. Forgetting that the queue limit couples precision and recall.
 
@@ -872,7 +879,7 @@ a 12,000 queue that caught every violation would have precision 66.7%
 **Clarifying questions:**
 - What exactly is the label: 90 days past due within a fixed 4-month window, or ever? A fixed window means loans from 4 months ago are not fully comparable with older ones.
 - All 3,000 monthly loans are thin-file and approved loans, so labels exist only for approved applicants; how were declined applicants handled? It drives selection bias.
-- How were past applicants approved and which were rejected? Labels exist only for approved loans (selection bias).
+- Are loans closed early or restructured inside the 4-month window, and how are they labelled? It changes the default count.
 - Which features may be used (device, phone data, alternative data) and which are barred? Ask compliance and legal; do not assume.
 - What is the decision: approve or decline, a limit, a price? It sets the cost matrix.
 - What explanation must accompany a decline? Ask compliance what must be provided and what validation is needed before use.
@@ -952,7 +959,7 @@ first outcomes on new loans arrive 4 months (~17 weeks) after launch, beyond the
 
 **Follow-ups:**
 - How would you handle unlabelled recent loans? Do not count them as good; use them for monitoring and add early-delinquency proxies only with a clear label.
-- How do you handle approval selection? See Book 6 Part 2 Q13 (loan-approval model trained on past decisions), Book 4 Part 8 Q33 (retraining pitfalls and feedback loops) and Book 6 Part 9 Q6 (thin-file lender scenario).
+- How do you handle approval selection? See Part 2 Q13 (loan-approval model trained on past decisions), Book 4 Part 8 Q33 (retraining pitfalls and feedback loops) and Part 9 Q6 (thin-file lender scenario).
 
 **Common mistakes:** Treating unlabelled recent loans as non-defaults. Using all 36,000. A random split on time-ordered loans. Claiming regulatory requirements from memory. Reporting AUC without calibration.
 
@@ -972,7 +979,7 @@ first outcomes on new loans arrive 4 months (~17 weeks) after launch, beyond the
 2. Metrics and guardrails. Online: revenue per thousand requests, advertiser return, click rate. Model: log loss and calibration ratio (predicted clicks / observed clicks), because the auction multiplies the prediction by a bid. Guardrails: p99 latency, timeout rate, advertiser spend pacing, user complaints and ad load.
 3. Data and labels. Log every impression with features and the auction context. Clicks are plentiful; conversions arrive late. Down-sample non-clicks to cut cost and correct the probabilities afterwards (see the code).
 4. Baseline first. Start with a logistic regression on hashed features and a simple prefilter (a cheap score from historic click rate of the ad and the context). It ships in weeks and gives the benchmark.
-5. Model and trade-offs. Gradient-boosted trees or a small neural net for the click model; keep the prefilter far cheaper than the model. Cost per request: 300 scored = 300 servers, 40 scored = 40 servers (plus the prefilter, which I must size too). The price of the prefilter is lost recall, so measure it. Calibrate with Platt or isotonic scaling on recent traffic.
+5. Model and trade-offs. Gradient-boosted trees or a small neural net for the click model; keep the prefilter far cheaper than the model. Fleet at full load: scoring 300 ads needs 300 servers, scoring 40 needs 40 (plus the prefilter, which I must size too). The price of the prefilter is lost recall, so measure it. Calibrate with Platt or isotonic scaling on recent traffic.
 6. Evaluation. Offline: log loss, calibration by bucket, prefilter recall of the full model's top few ads. Then shadow scoring, then a small randomised traffic test against the baseline with advertiser-side checks.
 7. Launch and experiment plan. 1% to 5% to 25% of traffic, gated on latency and spend pacing; keep a random exploration slice so future models see ads they would not pick.
 8. Monitoring, retraining and risks. Daily calibration ratio by bucket, feature freshness, timeout rate; retrain on a schedule agreed with how fast the ad market moves; fall back to the baseline if the model times out.
@@ -1081,7 +1088,7 @@ share of true top-5 ads kept by a 0.7-correlation prefilter (illustrative): 0.78
 - What are the loss per missed fraud and the cost per false decline? They fix the threshold and the value of waiting for labels.
 
 **Approach:**
-1. Clarify and frame. State the problem: labels lag by months, the world changes weekly. Goal is a monthly retrained model, launched in 12 weeks (84 days, which is less than the 90 days needed for mostly matured labels).
+1. Clarify and frame. State the problem: labels lag by months, the world changes weekly. Goal is a monthly retrained model, launched in 12 weeks. It can train on older history, but 12 weeks is 84 days, so decisions made during the rollout will not have mostly matured labels (90 days) before it ends.
 2. Metrics and guardrails. Model: precision-recall at the review capacity, recall at a fixed false-decline rate, calibration. Business: fraud loss per 10,000 transactions, false-decline rate. Guardrails: review queue size, approval rate, latency.
 3. Data and labels. Build a maturity table by label age. Use matured rows (about 90 days old) for the main training and evaluation; use younger rows only with a maturity correction or with fast proxy labels (disputes, confirmed review outcomes). Keep a small random "no-block" or low-friction audit slice to learn about blocked traffic, if the risk owner agrees.
 4. Baseline first. Rules plus a simple model on matured data; this is what ships in week 12. Compare any complex model against it.
@@ -1145,7 +1152,7 @@ tx_90 = target_frauds / apparent[90]               # transactions in a 90-day-ol
 tx_30 = target_frauds / apparent[30]
 print("transactions needed for 400 observed frauds: 90-day-old window", round(tx_90), "| 30-day-old window", round(tx_30))
 assert round(tx_90) == 222_222 and round(tx_30) == 333_333
-# The 12-week launch fits: 12 weeks = 84 days < 90 days, so the first model cannot use fully matured labels from its own traffic
+# 12 weeks = 84 days < 90: decisions made during the rollout cannot reach 90-day maturity before it ends
 assert 12 * 7 == 84 < 90
 ```
 
@@ -1281,7 +1288,7 @@ clean runs needed to bound wrong-refund rate below 1% at 95%: 299
 - Skipping shadow mode and launching autonomous.
 - Forgetting idempotency when a refund call is retried.
 
-### Q14 ⭐⭐⭐ 🔴 Multilingual voice assistant: A bank's voice bot takes 100,000 calls a day, 60% of them inside an 8-hour window (assume evenly spread), and a call lasts 3 minutes on average. One streaming speech-and-language server holds 25 concurrent calls, and the budget per spoken reply is 1.5 seconds. Design the assistant for Hindi, Tamil and mixed-language callers, and use Little's law to compute mean concurrent calls in the window and the servers needed at full load.
+### Q14 ⭐⭐ 🔴 Multilingual voice assistant: A bank's voice bot takes 100,000 calls a day, 60% of them inside an 8-hour window (assume evenly spread), and a call lasts 3 minutes on average. One streaming speech-and-language server holds 25 concurrent calls, and the budget per spoken reply is 1.5 seconds. Design the assistant for Hindi, Tamil and mixed-language callers, and use Little's law to compute mean concurrent calls in the window and the servers needed at full load.
 **Asked at:** Indian-market material (a Let's Data Science / NPCI item on AI for UPI fraud and multilingual voice, an Elastic and Sarvam multilingual voice-agent blog, a SquadStack voice-bot page on noise and accents, Razorpay, Delhivery and Shiprocket pages on cash-on-delivery return-to-origin risk scoring, a Blinkit candidate report of a delivery-time debugging case); vendor and blog material, no confirmed interview round for these exact designs; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** Little's law gives 60,000 calls over 8 hours = 2.08 calls a second x 180 seconds = 375 mean concurrent calls, which is 15 servers at full load, but I would plan about 18 to 22 because arrivals are random and the evenly-spread assumption hides a real peak.
 
@@ -1315,7 +1322,7 @@ Indicative pacing for a 45-minute round (minutes per step 1 to 8): 4, 4, 6, 4, 1
 - Little's law gives an average. Random fluctuation and uneven arrivals (a busy hour, salary day, an outage that triggers calls) push real concurrency above 375.
 - Minority-language and mixed-language callers get worse recognition, so an overall average hides unfair service; always report per language.
 - Voice cloning and fraud: a voice is a weak identity proof; ask compliance and security what verification is required.
-- Recording and storing calls: consent, retention and privacy rules are for compliance and legal to confirm.
+- Recording and storing calls: consent, retention and privacy rules are for compliance and legal to confirm. In India, the DPDP Rules were notified in November 2025 with core duties phased in by about May 2027 (search summaries; check the current text).
 - A bot that traps callers in loops; always offer a human.
 
 **What the interviewer scores:**
@@ -1429,7 +1436,7 @@ Indicative pacing for a 45-minute round (minutes per step 1 to 8): 4, 5, 6, 4, 1
 - Guardrails: p95 latency under 300 ms, index age, complaint rate.
 
 **Risks:**
-- Learning past bias: if past hires favoured one group, labels teach the model to repeat it. Ask compliance and legal what testing and documentation are required.
+- Learning past bias: if past hires favoured one group, labels teach the model to repeat it. Ask compliance and legal what testing and documentation are required. In the EU, AI used in recruitment and candidate selection is listed as high-risk; after the 2026 Digital Omnibus those duties apply from 2 December 2027 (search summaries; check the official text).
 - Proxy features (name, college, postcode, gaps) leaking sensitive attributes.
 - Exposure bias: candidates never shown never get labels.
 - Over-compressed vectors dropping rare skills; test recall per segment.
@@ -1443,7 +1450,7 @@ Indicative pacing for a 45-minute round (minutes per step 1 to 8): 4, 5, 6, 4, 1
 
 **Example:** Illustrative numbers from the question. Weak versus strong:
 - Weak: "I would use a big language model to score every resume against every job."
-- Strong: "The vectors are 6.144 GB in float32 and 1.536 GB in 1-byte form, so they fit in memory. Brute force is about 1.5 billion multiply-adds a query, so I would use an approximate index with hard filters to get a few thousand candidates, then re-rank 200. I would measure recall against recruiter-confirmed matches, compare with a keyword baseline, check selection rates by group with compliance, and keep a human making every decision."
+- Strong: "The vectors are 6.144 GB in float32 and 1.536 GB in 1-byte form, so they fit in memory. Brute force is about 1.5 billion multiply-adds a query, so I would use an approximate index with hard filters to get a few thousand candidates, then re-rank them down to 200. I would measure recall against recruiter-confirmed matches, compare with a keyword baseline, check selection rates by group with compliance, and keep a human making every decision."
 
 **Code:**
 ```python
@@ -1525,7 +1532,7 @@ bytes ratio in the test: 4.0
 2. Metrics and guardrails. Field-level accuracy, invoice-level exact match, straight-through rate, review time per invoice, cost per invoice. Guardrail: wrong amount posted automatically (the costly error), and turnaround time.
 3. Data and labels. Sample invoices across vendors, languages and quality; have people key the fields once (a gold set), and keep reviewer corrections as ongoing labels. Plan the labelling budget per layout family so rare vendors are covered.
 4. Baseline first. Existing OCR plus regular expressions and vendor templates for the top vendors; measure field accuracy on the gold set.
-5. Model and trade-offs. OCR (0.8 s a page on one core), then a layout-aware extractor for fields, then validation (totals add up, tax maths, date format, vendor match, duplicate check). Capacity: 88,000 core-seconds, 9 cores at 50% utilisation (see the code), plus the reviewer load. Trade-off: a higher confidence threshold cuts errors but lowers the straight-through rate and raises reviewer count.
+5. Model and trade-offs. OCR (0.8 s a page on one core), then a layout-aware extractor for fields, then validation (totals add up, tax maths, date format, vendor match, duplicate check). Capacity: 88,000 core-seconds, 9 cores at 50% utilisation (see the code), plus the reviewer load. A multimodal model that reads the page image directly is a current alternative to OCR plus a layout model; compare both on the gold set for field accuracy, made-up values and cost per page. Trade-off: a higher confidence threshold cuts errors but lowers the straight-through rate and raises reviewer count.
 6. Evaluation. Offline field accuracy and invoice-level exact match by vendor and language; calibration of confidence scores. Online: shadow mode where people key as usual and the system is compared, then partial automation on low-value invoices.
 7. Launch and experiment plan. Start with the top vendors and lower-value invoices, expand by layout family; ramp straight-through share as audits stay clean.
 8. Monitoring, retraining and risks. Weekly audit of a random sample of auto-posted invoices (598 clean audits bound the error rate below 0.5% at 95%, see the code), drift alerts on confidence scores and new layouts, retrain on reviewer corrections.
@@ -1592,7 +1599,7 @@ assert math.ceil(invoices * 0.25 * 90 / 3600 / 7) == 45 and math.ceil(invoices *
 
 # Sample size to check the straight-through error rate: 0 errors in n audited gives 95% upper bound about 3/n
 n_audit = math.ceil(math.log(0.05) / math.log(1 - 0.005))
-print("clean audited invoices to bound field-level error under 0.5% at 95%:", n_audit)
+print("clean audited invoices to bound the invoice-level error rate under 0.5% at 95%:", n_audit)
 assert n_audit == 598
 ```
 
@@ -1605,7 +1612,7 @@ straight-through 75% -> reviewers 45
 straight-through 80% -> reviewers 36
 straight-through 85% -> reviewers 27
 straight-through 90% -> reviewers 18
-clean audited invoices to bound field-level error under 0.5% at 95%: 598
+clean audited invoices to bound the invoice-level error rate under 0.5% at 95%: 598
 ```
 
 **Follow-ups:**
@@ -1625,7 +1632,7 @@ clean audited invoices to bound field-level error under 0.5% at 95%: 598
 
 **Clarifying questions:**
 - What is the objective: revenue, trips completed, driver supply balance? A price that clears the market is not always the profit-maximising one.
-- Who may see and complain about prices, and are there fare limits we must respect? Ask compliance and legal; I do not assume the rules.
+- Who may see and complain about prices, and are there fare limits we must respect? In India, the Motor Vehicle Aggregator Guidelines 2025 allow surge up to 2 times the base fare and a floor of half of it, with states applying their own rules (search summaries). Confirm what applies with compliance and legal.
 - Is demand data per zone available in near real time, and how noisy is it? Noisy inputs make prices jump.
 - Do drivers see the same multiplier? Supply response matters for balance.
 - Can we run randomised tests by zone or by time? It decides how we measure effect.
@@ -1688,6 +1695,8 @@ assert math.ceil(math.log(3) / math.log(1.2)) == 7
 down = 207.36 * 0.8 ** 3
 print("207.36 after three -20% steps:", round(down, 2))
 assert abs(down - 106.16832) < 1e-6
+print("a fourth -20% step:", round(down * 0.8, 2), "| +20% then -20% keeps", round(1.2 * 0.8, 2))
+assert abs(down * 0.8 - 84.934656) < 1e-6 and abs(1.2 * 0.8 - 0.96) < 1e-12
 
 # Guardrail check on a noisy raw price proposal: smoothing plus clip to +-20% and absolute cap
 import numpy as np
@@ -1712,13 +1721,14 @@ fare after 5 consecutive +20% steps: 248.832 | multiple of base: 2.488
 steps to reach at least 2x base: 4 (= 4 minutes at a 60 s interval); price after: 207.36
 steps to reach at least 3x base: 7 (= 7 minutes at a 60 s interval); price after: 358.32
 207.36 after three -20% steps: 106.17
+a fourth -20% step: 84.93 | +20% then -20% keeps 0.96
 max one-step change: 1.2 | max price: 200.0 | minutes at cap: 13
 ```
 
 **Follow-ups:**
 - How do you choose the absolute cap? From the business's tolerance, observed price response and complaint data, and legal or policy limits (ask compliance); I would start low and raise it only with evidence.
 - Why not a user-level A/B test? Riders in a zone share the same supply, so treatment spills over; time-slice or zone randomisation handles it better.
-- What about a downward step? Dropping 20% three times from 207.36 only gets to 106.17, so recovery is slow too; consider asymmetric limits.
+- What about a downward step? The steps are not mirror images: +20% then -20% ends at 96% of the start. From 207.36, three -20% steps give 106.17 and a fourth gives 84.93, below base, so the loop needs a floor as well as a cap.
 
 **Common mistakes:**
 - Treating 20% per step as a 20% limit overall.
@@ -1836,7 +1846,7 @@ if 20 metrics fail together as one alert, budget per group-event: 15 alerts -> p
 - Counting alerts per metric instead of per page.
 - Tuning thresholds on only the incidents, with no replay for false alerts.
 
-### Q19 ⭐⭐ 🟡 Low-bandwidth personalisation: A marketplace app in tier-2 and tier-3 cities sees many sessions on connections that deliver about 400 kilobits per second, and the home screen must load in 3 seconds. Take 1 kilobyte as 1,000 bytes and ignore latency overheads. Design a personalised home feed under this constraint, and compute the upper bound on the payload in kilobytes and how you would shrink it.
+### Q19 ⭐ 🟡 Low-bandwidth personalisation: A marketplace app in tier-2 and tier-3 cities sees many sessions on connections that deliver about 400 kilobits per second, and the home screen must load in 3 seconds. Take 1 kilobyte as 1,000 bytes and ignore latency overheads. Design a personalised home feed under this constraint, and compute the upper bound on the payload in kilobytes and how you would shrink it.
 **Asked at:** Indian-market material (a Let's Data Science / NPCI item on AI for UPI fraud and multilingual voice, an Elastic and Sarvam multilingual voice-agent blog, a SquadStack voice-bot page on noise and accents, Razorpay, Delhivery and Shiprocket pages on cash-on-delivery return-to-origin risk scoring, a Blinkit candidate report of a delivery-time debugging case); vendor and blog material, no confirmed interview round for these exact designs; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** 400 kilobits a second for 3 seconds is 1,200 kilobits = 150 kilobytes, but that is a ceiling with zero overhead, so I would budget about 50 to 75 kB for the first screen, send ranked ids and small text first, and fetch images lazily.
 
@@ -1866,7 +1876,7 @@ Indicative pacing for a 45-minute round (minutes per step 1 to 8): 4, 4, 5, 5, 1
 - Guardrails: fast-link conversion, error rate, stale price or stock complaints.
 
 **Risks:**
-- The 150 kB is an upper bound; handshakes, retries and slower phases shrink it (1 second of overhead leaves 100 kB; half the rate leaves 75 kB).
+- The 150 kB is an upper bound; handshakes, retries and slower phases shrink it (1 second of overhead leaves 100 kB; half the rate leaves 75 kB; both together leave 50 kB).
 - Averages hide slow tails; many users are slower than the 400 kbps figure.
 - Heavy personalisation features can bloat payloads silently.
 - Stale cached data (prices, stock) shown as current.
@@ -1899,7 +1909,11 @@ assert kbps * (3 - 1.0) / 8 == 100
 # If the typical session gets only half the nominal rate (assumed), the ceiling halves
 assert kB / 2 == 75
 
-# Illustrative payload budget for a home screen (kB), compared with the ceiling at 1 s overhead and half rate
+# both together: half rate and 1 s overhead
+assert (kbps / 2) * (seconds - 1.0) / 8 == 50
+print("half rate and 1 s overhead -> payload ceiling", round((kbps / 2) * (seconds - 1.0) / 8), "kB")
+
+# Illustrative payload budget for a home screen (kB), compared with the 75 kB half-rate ceiling
 budget = {"layout + app shell (cached after first load)": 0, "feed ids and scores for 20 items": 1.0,
           "20 item cards, text only, compressed": 14.0, "20 thumbnails at 3 kB each": 60.0}
 uncached = sum(budget.values())
@@ -1926,6 +1940,7 @@ kilobits in 3 s: 1200 | ceiling payload (kB): 150.0
 with 0.0 s of fixed overhead -> payload ceiling 150 kB
 with 0.5 s of fixed overhead -> payload ceiling 125 kB
 with 1.0 s of fixed overhead -> payload ceiling 100 kB
+half rate and 1 s overhead -> payload ceiling 50 kB
 illustrative uncached payload kB: 75.0 | fits 75 kB ceiling: True
 uncompressed-size images kB: 600 | at 10 kB each: 200 | only 6 above-the-fold images at 10 kB: 60
 75 kB at 400 kbps takes 1.50 s
@@ -1944,12 +1959,12 @@ each extra 10 kB costs seconds at 400 kbps: 0.2
 - Measuring only on office wifi.
 - Reporting averages instead of slow-link percentiles.
 
-### Q20 ⭐⭐ 🟡 Cash-on-delivery risk: A shop platform ships 100,000 cash-on-delivery orders a day, and 25% come back as return-to-origin (a measured 90-day average), costing 90 rupees each in shipping. A model flags the 20% of orders with the highest risk, and the flagged group contains 50% of all return-to-origin orders (a back-test projection). A verification call costs 6 rupees and, in a pilot of 2,000 orders, rescued 40% of the would-be returns among 500 flagged orders in the pilot (a sample), and assume each rescued order saves the full 90 rupees. Design the programme, and compute the daily net saving of calling every flagged order and the precision of the flag.
+### Q20 ⭐⭐ 🟡 Cash-on-delivery risk: A shop platform ships 100,000 cash-on-delivery orders a day, and 25% come back as return-to-origin (a measured 90-day average), costing 90 rupees each in shipping. A model flags the 20% of orders with the highest risk, and the flagged group contains 50% of all return-to-origin orders (a back-test projection). A verification call costs 6 rupees; in a pilot, calls rescued 200 of 500 would-be returns among flagged orders (40%, a sample), and assume each rescued order saves the full 90 rupees. Design the programme, and compute the daily net saving of calling every flagged order and the precision of the flag.
 **Asked at:** Indian-market material (a Let's Data Science / NPCI item on AI for UPI fraud and multilingual voice, an Elastic and Sarvam multilingual voice-agent blog, a SquadStack voice-bot page on noise and accents, Razorpay, Delhivery and Shiprocket pages on cash-on-delivery return-to-origin risk scoring, a Blinkit candidate report of a delivery-time debugging case); vendor and blog material, no confirmed interview round for these exact designs; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** Flagging 20,000 orders that hold 12,500 of the 25,000 returns gives a precision of 62.5%, and calling them nets 450,000 - 120,000 = 330,000 rupees a day, but the 40% rescue rate comes from a small pilot and the benefit is the shipping saving only, so I would size the gain with an interval and expand calls only where the risk exceeds 16.7%.
 
 **Clarifying questions:**
-- Does the pilot's 40% (200 of 500 flagged would-be returns) hold for the whole flagged 20%, including its lower-risk end? A small sample from the top of the list may not generalise.
+- How were the 500 "would-be returns" counted? Only an uncalled control group can tell, and the 40% should hold for the whole flagged 20%, including its lower-risk end.
 - What does "rescued" mean: the customer confirmed and the parcel was delivered and paid? Define it so a confirmation that later fails is not counted.
 - Is 90 rupees the whole cost of a return, or only forward and return shipping? Packaging, handling and lost inventory time could raise it.
 - Are there other actions besides a call (messages, prepaid discount, address check)? Cheaper actions change the break-even.
@@ -2157,7 +2172,7 @@ if urgency is 3%: hits needed=855, precision floor=28.5%
 
 **Follow-ups:**
 - What if the model only reaches 80% recall at the 3,000 cap? Say so, then offer options: a bigger cap with more reviewers, a two-stage queue (fast nurse check on the second tier), or a lower target agreed with clinical leads.
-- How do you measure recall if unflagged cases are never reviewed? A small random audit slice of unflagged cases reviewed by a clinician each day, with an interval.
+- How do you measure recall if unflagged cases are never reviewed? A small random audit slice of unflagged cases reviewed by a clinician each day, with an interval; budget that clinician time on top of the queue or inside the cap.
 - Would you use an LLM here? Possibly to extract fields from free text, with the ranker doing the scoring, and with the same audit slice; free text from an LLM is not a decision.
 
 **Common mistakes:** Quoting accuracy instead of recall at a fixed review capacity. Treating 19% as the required precision at any queue size. Forgetting the 2% is a sample. No unflagged audit slice. Letting the tool close cases. Stating legal rules as facts.
@@ -2271,7 +2286,7 @@ layer-0 experiment 0 across layer-1 buckets: [827, 844, 822, 859, 840, 802, 806,
 **Follow-ups:**
 - How do you run more than 12 experiments in a layer? Shrink each arm's share, run longer, or use more layers; every option trades speed for power or interaction risk.
 - What if two experiments touch the same screen in different layers? Put them in the same layer so they are mutually exclusive, or analyse the interaction explicitly.
-- How do you know the platform is trustworthy? A/A tests, sample-ratio checks, and replaying a past experiment. The detailed metric reading is covered in Book 6 Part 1 (see its question on a ranking change that lifts click-through while orders fall).
+- How do you know the platform is trustworthy? A/A tests, sample-ratio checks, and replaying a past experiment. The detailed metric reading is covered in Part 1 Q16 (a ranking change that lifts click-through while orders fall).
 
 **Common mistakes:** Confusing daily users with distinct users over the run. Ignoring eligibility. Using one hash salt for all layers. Logging exposure at assignment time. Building sequential testing before the basics work. Giving no capacity check before launch.
 
@@ -2373,7 +2388,7 @@ sample sees none of 1 bad row: 0.50; none of 40: 9.1e-13
 **Follow-ups:**
 - How do you set thresholds without hand tuning 9,000 checks? Start with rolling-window bounds from recent history per table, review the noisiest 5% by hand, and tier by criticality.
 - What would you do if cost grows past the cap? Re-tier, widen sampling on non-critical tables only, reduce frequency for slow-changing tables, and show the trade-off to the data owners.
-- How does this connect to model monitoring? Data checks protect inputs; model monitoring (Book 6 Part 2, see its question on a feature null rate jumping after an upstream deploy) sees the effect on predictions.
+- How does this connect to model monitoring? Data checks protect inputs; model monitoring sees the effect on predictions (Part 2 Q5, a feature null rate jumping after an upstream deploy).
 
 **Common mistakes:** Assuming a row sample halves the scan cost. Sampling uniqueness or key checks. Ignoring metadata checks. No owner per table. Pasting one threshold for every table. Forgetting the cost grows with table size.
 
@@ -2486,7 +2501,7 @@ one 30-minute outage uses 69.4% of the monthly budget
 **Follow-ups:**
 - What would you cut if the team loses one engineer? Drop the batch retraining templates to a later quarter and keep serving, rollback and monitoring; the 10 real-time models carry the availability risk.
 - How do you set an SLO for a model, not only a service? Add a quality proxy (prediction distribution, a delayed-label metric) next to availability, and agree what a breach triggers.
-- How do you measure that the platform helps? Compare deploy lead time and incident counts for onboarded versus not-yet-onboarded models. Detail on monitoring is in Book 6 Part 2 (e.g. the question on a feature null rate jumping after an upstream deploy).
+- How do you measure that the platform helps? Compare deploy lead time and incident counts for onboarded versus not-yet-onboarded models. Detail on monitoring is in Part 2 Q5 (a feature null rate jumping after an upstream deploy).
 
 **Common mistakes:** Using 104 as fully available. Forgetting the error budget is per service. Building a feature store first. Putting the platform in the request path. No pilot team. Skipping rollback.
 
@@ -2585,9 +2600,9 @@ GPU scoring time per photo = 0.025 s versus 4.0 s upload: upload is 160x longer
 ```
 
 **Follow-ups:**
-- What if photos arrive in a storm at 50 times the rate? 50 x 0.97 is about 49 per second, so 2 GPUs; queue the rest and tell customers the expected wait.
+- What if photos arrive in a storm at 50 times the rate? 50 x 0.97 is about 49 per second, so 2 GPUs (80 a second) cover it; queue on anything beyond that and tell customers the expected wait.
 - Do you score on the phone instead of the server? A small quality-check model on the phone, yes; the damage model stays on the server so it can be updated and audited.
-- How would you catch fraud? Duplicate and near-duplicate photo search, metadata consistency, and routing to a specialist, never an automatic denial.
+- How would you catch fraud? Duplicate and near-duplicate photo search, metadata consistency, and routing to a specialist, never an automatic denial. Edited or AI-generated damage photos are also a risk: capture inside the app where possible, check provenance data, and do not rely on a detector alone.
 
 **Common mistakes:** Sizing the GPU and ignoring upload time. Sending raw photos over slow links. Testing accuracy only on uncompressed photos. Treating late adjuster labels as instant. Auto-denying on a model score.
 
@@ -2691,7 +2706,7 @@ daily clicks lost at 1,200,000 impressions: 1,800
 
 **Common mistakes:** Judging exploration by first-session clicks only. Treating sample rates as exact. Not logging propensities. Using random items rather than decent ones. Using the same exploration share forever.
 
-### Q27 ⭐⭐ 🟡 Vernacular search evaluation: A shopping app serves 3,000,000 queries a day in 8 languages and has a labelling budget of 120,000 rupees at 4 rupees per human relevance judgement. You want each language measured to within plus or minus 2.5 percentage points at 95% confidence for a proportion near 50%, using n = (1.96 times 0.5 over 0.025) squared, rounded up. Design the evaluation and labelling plan, and compute the judgements bought, the judgements per language for that precision, the total for 8 languages and what remains.
+### Q27 ⭐ 🟡 Vernacular search evaluation: A shopping app serves 3,000,000 queries a day in 8 languages and has a labelling budget of 120,000 rupees at 4 rupees per human relevance judgement. You want each language measured to within plus or minus 2.5 percentage points at 95% confidence for a proportion near 50%, using n = (1.96 times 0.5 over 0.025) squared, rounded up. Design the evaluation and labelling plan, and compute the judgements bought, the judgements per language for that precision, the total for 8 languages and what remains.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to multilingual search relevance evaluation (no page found in these searches); search snippets only, not opened
 **Say this first (1 line):** The budget buys 120,000 / 4 = 30,000 judgements, precision of plus or minus 2.5 points needs 1,537 per language (1,536.64 rounded up), 8 languages cost 12,296, leaving 17,704, which I would spend on a harder question than one headline number per language.
 
@@ -2779,13 +2794,13 @@ unpaired comparison of two systems at same precision: 3074 per language per syst
 ```
 
 **Follow-ups:**
-- Can an LLM judge replace humans? It can cut cost, but validate it against a human-labelled slice per language and do not let it grade its own system alone. See Book 6 Part 3 (the question on using one LLM for labels and as the judge).
+- Can an LLM judge replace humans? It can cut cost, but validate it against a human-labelled slice per language and do not let it grade its own system alone. See Part 3 Q43 (using one LLM for labels and as the judge).
 - How do you compare two rankers? Judge both on the same queries and analyse the paired difference; unpaired samples need about double the n at the same precision.
 - What if a language has few queries? The sample is capped by what exists; report a wider interval honestly.
 
 **Common mistakes:** Confusing rupees with judgements. Using p = 0.5 and ignoring that it is the worst case. Forgetting the margin applies to one proportion. Not rounding up. No judge-quality checks. Ignoring correlation within queries.
 
-### Q28 ⭐⭐ 🔴 LLM analytics assistant: An internal assistant for 800 employees answers 5,000 questions a day, each using an average of 2.4 LLM calls of 6,000 tokens each, at an illustrative blended 0.25 rupees per 1,000 tokens against a monthly budget of 60,000 rupees (30 days). Design the assistant with its data-access limits and evaluation, and compute the monthly cost as designed, the factor by which cost must fall and two levers that could deliver it.
+### Q28 ⭐⭐⭐ 🔴 LLM analytics assistant: An internal assistant for 800 employees answers 5,000 questions a day, each using an average of 2.4 LLM calls of 6,000 tokens each, at an illustrative blended 0.25 rupees per 1,000 tokens against a monthly budget of 60,000 rupees (30 days). Design the assistant with its data-access limits and evaluation, and compute the monthly cost as designed, the factor by which cost must fall and two levers that could deliver it.
 **Asked at:** Agentic and GenAI design material (Dataford agentic AI engineer guides listing multi-step customer-service workflows, techinterview.org and aiforanything.io pages on AI agent infrastructure and system design, and a post-LLM-era ML engineer interview guide saying 'design an LLM-based system for X' is now the most common prompt); prep-site material; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** As described the assistant uses 5,000 x 2.4 x 6,000 = 72 million tokens a day, 18,000 rupees a day, 540,000 a month, which is 9 times the 60,000 budget, so I design for a 9x cost cut first (route most calls to a small model and shrink the context) and treat quality and data access as the other two fixed constraints.
 
@@ -2802,7 +2817,7 @@ unpaired comparison of two systems at same precision: 3074 per language per syst
 2. Metrics and guardrails (5 min). Primary: share of questions answered correctly (checked against a reference or a reviewer). Cost per question against 0.40 rupees allowed (60,000 / 30 / 5,000). Guardrails: wrong-answer rate, refusal rate, access violations (target zero), latency.
 3. Data and labels (5 min). Collect 200 to 300 real questions with correct answers from analysts, split by type and difficulty. This is the test set and the source of routing labels.
 4. Baseline first (6 min). Retrieval over a small governed set of tables and metric definitions, one strong model, one call per question. Measure accuracy and cost per question before adding agents.
-5. Model and trade-offs (8 min). Generate queries against a semantic layer or approved views, run them under the asking user's permissions, and have the model explain the result. Cost levers: route about 80% of calls to a small model (a 3.57x cut if it is priced at a tenth, an assumption), cut tokens per call from 6,000 to 2,000 by sending only the relevant schema (3x), cache repeated questions. Together the first two give 10.7x, about 50,400 a month. Trade-off: cheaper paths lose accuracy on hard questions, so route by difficulty and escalate on low confidence.
+5. Model and trade-offs (8 min). Generate queries against a semantic layer or approved views, run them under the asking user's permissions, and have the model explain the result. Cost levers: route about 80% of calls to a small model (a 3.57x cut if it is priced at a tenth, an assumption), cut tokens per call from 6,000 to 2,000 by sending only the relevant schema (3x), cache repeated questions, and use provider prompt caching for the fixed instructions and schema (discounts vary; check current pricing). Together the first two give 10.7x, about 50,400 a month. Trade-off: cheaper paths lose accuracy on hard questions, so route by difficulty and escalate on low confidence.
 6. Evaluate offline, then online (7 min). Offline: accuracy on the test set per route, and cost per question. Online: pilot with one team, thumbs and analyst spot checks, compare with a human analyst on a sample.
 7. Launch, monitoring and retraining (5 min). Daily spend alert at 50% and 100% of the budget pace, per-user quota, logs of every query and the data touched, weekly review of failures, refresh the test set monthly.
 8. Risks and cost (5 min). Wrong but confident numbers, data leakage across teams, prompt injection through table contents, costs creeping with usage. Build versus buy: buying a vendor tool shifts cost and data-access questions, which I would raise with security.
@@ -2890,7 +2905,7 @@ if 6,000 tokens were per question: 225,000 per month, 3.75x over
 **Clarifying questions:**
 - What do spoofs cost (a fraudulent loan disbursed) compared with a genuine customer turned away? That sets the threshold and how much human review we can afford.
 - Is the 0.1% the share of attempts or of customers, and how was it found (confirmed investigations only)? Undetected spoofs mean it is likely an underestimate.
-- How big was the test set behind 95%, and which attack types did it contain (printed photo, screen replay, mask, deepfake)? A small set gives a wide interval and says nothing about new types.
+- How big was the test set behind 95%, and which attack types did it contain (printed photo, screen replay, mask, deepfake, or video injected through a virtual camera or tampered app)? A small set gives a wide interval and says nothing about new types.
 - What is the false-reject rate on genuine users today, and for which phones, lighting and skin tones? Failure for honest users is the main cost of strictness.
 - What other signals exist (device, location, behaviour, document checks, a second factor)? Layers reduce dependence on one model.
 - Which checks and data retention does the lender need from compliance and legal? I ask; I do not assume rules.
@@ -2900,7 +2915,7 @@ if 6,000 tokens were per question: 225,000 per month, 3.75x over
 2. Metrics and guardrails (5 min). Primary: spoofs reaching approval per day (confirmed later), and attack catch rate by attack type. Guardrails: genuine users falsely rejected, share sent to human review, completion time, subgroup false-reject rates.
 3. Data and labels (6 min). Confirmed spoofs from investigations, red-team attacks built in-house for each new type, genuine sessions across phones and lighting. Keep the test set split by attack type so "new attack" is tested honestly.
 4. Baseline first (5 min). The current liveness check plus document checks and device signals, a simple score threshold, and a human fallback. Measure its false-reject and catch rates by type.
-5. Model and trade-offs (9 min). Layered flow: capture quality check, active liveness challenge, passive liveness model, face match to the ID, device and behaviour risk score. Three routes: pass, step-up (retry or another factor), human review. Trade-off: a stricter threshold catches more spoofs and rejects more genuine users; use two thresholds so the middle band goes to step-up, not to rejection.
+5. Model and trade-offs (9 min). Layered flow: capture quality check, app and camera integrity checks (a liveness model alone may not see injected video), active liveness challenge, passive liveness model, face match to the ID, device and behaviour risk score. Three routes: pass, step-up (retry or another factor), human review. Trade-off: a stricter threshold catches more spoofs and rejects more genuine users; use two thresholds so the middle band goes to step-up, not to rejection.
 6. Evaluate offline, then online (8 min). Offline: catch rate per attack type on a held-out attack type set (leave-one-attack-out), false-reject rate by subgroup, with intervals. Online: shadow mode first, then a small share of traffic, with confirmed spoofs tracked to the loan outcome.
 7. Monitoring, retraining, risks and cost (7 min). Weekly red-team of new attack types, alert on score distribution drift, track review queue age, retrain when a new attack is confirmed. Risks: deepfakes, bias across skin tones and phones, adversaries probing the thresholds, privacy of biometric data (ask compliance and legal about consent, storage and retention).
 
@@ -2924,7 +2939,7 @@ if 6,000 tokens were per question: 225,000 per month, 3.75x over
 - Strong: measures false rejects on honest users and by subgroup. Weak: only the catch rate.
 - Strong: defers legal and biometric rules to compliance. Weak: invents them.
 
-**Example:** Illustrative numbers. If the catch rate on a new attack type is 50%, 20 spoofs a day pass; with a 1% false-reject rate about 400 genuine users go to fallback, so about 8.7% of a 438-case review queue are real spoofs.
+**Example:** Illustrative numbers. If the catch rate on a new attack type is 50%, 20 spoofs a day pass; with a 1% false-reject rate about 400 genuine users go to fallback. The review queue then holds 20 caught spoofs among about 420 cases (4.8%), against 38 among 438 (8.7%) at 95%.
 - Weak: "Liveness catches 95%, so only 2 spoofs get through."
 - Strong: "40 attempts a day, 38 caught, 2 pass, but only against known attack types, so I treat 2 as a best case. I would add a step-up route, a human review band, a weekly red-team for new attacks and shadow mode before launch, and measure false rejects by phone and lighting. Biometric rules are a question for compliance and legal."
 
@@ -2968,6 +2983,10 @@ print(f"daily human-review queue ~ {queue:.1f} cases")
 prec = caught / queue
 assert abs(prec - 0.0868) < 1e-3
 print(f"share of that queue that are real spoofs ~ {prec:.1%}")
+caught_new = spoofs * 0.5
+prec_new = caught_new / (fallback + caught_new)
+print(f"at 50% catch: {caught_new:.0f} spoofs in a queue of {fallback + caught_new:.0f} ({prec_new:.1%}), {spoofs - caught_new:.0f} pass")
+assert abs(prec_new - 0.0477) < 1e-3
 ```
 
 **Output (my run):**
@@ -2981,6 +3000,7 @@ spoofs/day=40, caught=38, pass liveness=2 (best case: known attacks only)
 genuine users sent to fallback at 1%: 399.6 a day
 daily human-review queue ~ 437.6 cases
 share of that queue that are real spoofs ~ 8.7%
+at 50% catch: 20 spoofs in a queue of 420 (4.8%), 20 pass
 ```
 
 **Follow-ups:**
@@ -3091,13 +3111,13 @@ rotation: one hospital per day gets 149; each hospital audited every 12 days
 ```
 
 **Follow-ups:**
-- What do you do on the first unsupported note found? Review it, classify severity, check for a pattern (hospital, prompt, note type); one hit at a 2% rate is expected about twice per 100, so escalate on severity or a repeated pattern, not on a single mild case.
+- What do you do on the first unsupported note found? Review it, classify severity, check for a pattern (hospital, prompt, note type). At a 2% rate about 3 of the 149 are expected to be unsupported (149 x 0.02), so one mild hit is normal; escalate on severity, a repeated pattern or a count well above 3.
 - How do you estimate the actual rate, not just trip on 2%? A larger weekly pooled sample with an interval: 1,000 notes at a 2% rate gives about plus or minus 0.9 points.
-- Could an LLM do the audit? As a first-pass filter that picks notes for human review, yes, but humans must label the random sample, because an LLM judge shares blind spots with the summariser (see Book 6 Part 3, the question on one LLM labelling and judging).
+- Could an LLM do the audit? As a first-pass filter that picks notes for human review, yes, but humans must label the random sample, because an LLM judge shares blind spots with the summariser (see Part 3 Q43 on one LLM labelling and judging).
 
 **Common mistakes:** Calling the audit a 95% confidence that the rate is below 2% without the zero-found condition. Forgetting 149 is a minimum for a single pooled rate. Ignoring per-hospital differences. Assuming notes are independent. Treating audit rate as true rate when auditors miss errors. Stating legal rules as facts.
 
-### Q31 ⭐⭐ 🔴 Two-tower retrieval: A catalogue has 20,000,000 items embedded in 128 dimensions of 4-byte floats, queries arrive at 3,000 per second at peak, and each node has 8 GB (decimal) of which 60% is usable for the index. One replica of the full index serves 1,200 queries per second. Design the candidate retrieval system, and compute the index size, nodes per replica, replicas for the peak and total nodes, ignoring index overhead.
+### Q31 ⭐⭐⭐ 🔴 Two-tower retrieval: A catalogue has 20,000,000 items embedded in 128 dimensions of 4-byte floats, queries arrive at 3,000 per second at peak, and each node has 8 GB (decimal) of which 60% is usable for the index. One replica of the full index serves 1,200 queries per second. Design the candidate retrieval system, and compute the index size, nodes per replica, replicas for the peak and total nodes, ignoring index overhead.
 **Asked at:** General ML system-design prep material (Educative's 6-step ML design framework and fraud-detection mock interview, DesignGurus, techinterview.org, PracHub's 2026 ML system design bank and a DEV Community guide describe open prompts such as feed or recommendation, search ranking and ad prediction, and one guide quotes a search prompt with 1,000 queries per second and 200 ms); commercial prep sites, so example numbers are treated as examples only; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** I would split it into a two-tower model, an offline item index and a replicated ANN service, and size it first: 20 million items x 128 x 4 bytes is 10.24 GB, 3 nodes per replica, 3 replicas for 3,000 queries per second, 9 nodes in total.
 
@@ -3804,7 +3824,7 @@ n 2000 lower bound at 98% observed 0.9729 above break-even: True
 
 **Clarifying questions:**
 - Is the 12 an average, and do accounts overlap? The prompt says no overlap, so 156 within two hops (12 + 144); if you count only exactly-two-hop accounts it is 144 and 720,000 lookups a second.
-- Are the 12 counterparties an average, and what are the maximum degrees (hubs)? Hubs make fan-out explode.
+- What are the maximum degrees (hubs such as large merchants)? Hubs make fan-out explode.
 - What is the score latency budget and how fresh must graph features be? It decides batch versus streaming for graph features.
 - How many confirmed mule accounts exist and how late are they labelled? It sets how supervised the model can be.
 - What action follows a high score (hold, step-up check, review)? It sets the cost of a false positive. Ask compliance and legal about data use and reporting duties; I state no rule.
@@ -3814,7 +3834,7 @@ n 2000 lower bound at 98% observed 0.9729 above break-even: True
 2. Metrics and guardrails: precision at a review budget, share of mule money caught before cash-out, false-hold rate on genuine users.
 3. Data and labels: confirmed mule accounts are few and late; use investigation outcomes plus network seeds near known mules.
 4. Baseline first: rules on account age, fan-in and fan-out in 24 hours, pass-through ratio.
-5. Features and trade-offs: do not walk the graph at scoring time. Sizing: 12 + 12 x 12 = 156 per payment (no overlap, sender excluded), 5,000 x 156 = 780,000 profile lookups a second (720,000 for exactly two hops), plus 5,000 x 13 = 65,000 adjacency reads to find them. Precompute per account on a schedule: counts, pass-through, neighbour risk averages, or a graph embedding; then score with 1 vector per party, 10,000 reads a second, 78 times fewer. Cap fan-out for hubs (for example 50 per hop).
+5. Features and trade-offs: do not walk the graph at scoring time. Sizing: 12 + 12 x 12 = 156 per payment (no overlap, sender excluded), 5,000 x 156 = 780,000 profile lookups a second (720,000 for exactly two hops), plus 5,000 x 13 = 65,000 adjacency reads to find them. Precompute per account on a schedule: counts, pass-through, neighbour risk averages, or a graph embedding; then score with 1 vector per party, 10,000 reads a second, 78 times fewer. Cap fan-out for hubs (for example 50 per hop); even then the worst case is 2,500 per payment, another reason to precompute.
 6. Evaluation: time-split offline, with graph features computed as of the payment date (no leakage from later links); measure lift over the rule baseline at a review budget.
 7. Rollout: shadow scoring, then review-only, then step-up checks for a small share; review a sample of passes for missed cases.
 8. Monitoring and risks: feature staleness, the share of accounts with a stale vector, drift when attackers change structure, a human review feedback loop.
@@ -3888,6 +3908,7 @@ capped fan-out two hops 2500 per payment at 5,000/s: 12500000
 **Follow-ups:**
 - *How often to refresh the precomputed features?* As often as mule rings change money (minutes to hours); measure the benefit of fresher against cost.
 - *What if a mule account is brand new?* No history: use account-age and onboarding signals, and a graph feature after its first links.
+- *Is there a shared tool?* In India, the RBI Innovation Hub offers MuleHunter.ai to banks for mule-account detection (search summaries; check current coverage). I would still measure it against my own baseline.
 
 **Common mistakes:** Not saying which two-hop definition. Walking the graph live. Leakage from future edges. Ignoring hubs.
 
@@ -3988,3 +4009,128 @@ A needs at least 2 people; B needs at least 2
 
 **Common mistakes:** Ranking only by benefit. Planning at 100% capacity. Treating projections as certain. Forgetting that a 20-week project cannot be done by one person in 12 weeks.
 
+### Q41 ⭐⭐ 🟡 Offers and cashback: A delivery app has a fixed cashback budget of 5,000,000 rupees a month. A redeemed offer pays 40 rupees on an order that earns 120 rupees of margin before cashback, and each user can redeem once a month. A randomised pilot (a sample) gives the monthly probability of an order without and with the offer for four segments: lapsed 300,000 users, 5% to 12%; occasional 500,000, 20% to 32%; regular 800,000, 40% to 46%; loyal 400,000, 70% to 72%. Design the offers system, decide who gets the offer, compute the incremental profit and orders, and cover abuse and measurement.
+**Asked at:** Editor-designed numbers; a cashback design question appears in one blog-post interview report for a food-delivery company, attribution uncertain (search snippet only, not opened)
+**Say this first (1 line):** Cashback is paid on orders that would have happened anyway, so I target incremental margin net of all cashback: all 300,000 lapsed users plus 278,125 occasional ones, for about 54,000 extra orders and 1,525,000 rupees of profit, while giving it to loyal users would lose money.
+
+**Clarifying questions:**
+- What is the objective: profit this month, orders, or retention of new habits? It can justify a segment that loses money now, but only with evidence.
+- Were the pilot segments defined before the randomisation, and how large was each arm? Segments picked afterwards look better than they are.
+- Does the 120-rupee margin include delivery cost, and can couriers absorb the extra orders at peak?
+- What counts as abuse (multiple accounts, self-referral, restaurant collusion), and what can we check at payment time?
+- Must the whole budget be spent? Unspent budget is better than a loss-making offer.
+
+**Approach:** (about 7 steps; pacing for a 45-minute round: 5 / 5 / 6 / 8 / 8 / 7 / 6)
+1. Clarify and frame. It is a budget allocation problem on treatment effects, not a "who will order" model.
+2. Metrics and guardrails: incremental profit and orders against a holdout; guardrails are abuse share, courier delay, later full-price order rate.
+3. Data: randomised offer and no-offer logs. Keep randomising a small slice, or the model has nothing clean to learn from.
+4. Model: an uplift model (two-model or a meta-learner) on recency, frequency, basket and price sensitivity; baseline is a simple recency rule.
+5. Allocation: for each user, profit = uplift x 120 - P(order with offer) x 40. Keep positive ones and fill the budget in order of profit per rupee of cashback. Here the positive segments need 7,840,000 rupees, so the budget binds.
+6. Abuse: cap per device, payment instrument and address; release cashback after delivery; flag clusters of new accounts; review rather than auto-block.
+7. Measurement and monitoring: hold out 10% inside each targeted segment, re-estimate uplift monthly, and watch 4 to 8 weeks for orders merely pulled forward.
+
+**Metrics:**
+- Uplift = order rate with offer - order rate in the control, same segment and period.
+- Incremental profit = treated users x (uplift x margin - order rate with offer x cashback).
+- Break-even uplift = cashback x base rate / (margin - cashback).
+- Abuse share = cashback paid on confirmed abusive claims / cashback paid.
+
+**Risks:**
+- The occasional segment has a 12-point uplift against a 10-point break-even: a small drift turns it loss-making.
+- Users learn to wait for offers.
+- A monthly window hides pulled-forward orders.
+- Fairness and terms of the offer: ask compliance and legal.
+
+**What the interviewer scores:**
+- Strong: charges cashback on all redeemed orders, not only the extra ones.
+- Strong: ranks on uplift and profit per rupee, and is willing to leave budget unspent.
+- Strong: names abuse controls and a standing holdout.
+- Weak: "give the offer to the users most likely to order".
+
+**Example:** (illustrative) Targeting by the rule above earns 1,525,000 rupees; the same budget spread at random loses about 2,590,000, and given to loyal users loses about 4,580,000.
+- Weak: "Offer cashback to our best customers and measure redemptions."
+- Strong: "Redemptions are a cost, not a result. I offer where uplift x 120 beats the cashback paid on everyone who orders, which is the lapsed and part of the occasional users, and I check the second group against a holdout because it is close to break-even."
+
+**Code:**
+```python
+# Q41: cashback budget allocation (all numbers invented; uplift rates stand for a randomised pilot)
+import math
+
+margin, cashback, budget = 120, 40, 5_000_000
+# segment: (users, P(order) without offer, P(order) with offer)
+seg = {"lapsed": (300_000, 0.05, 0.12), "occasional": (500_000, 0.20, 0.32),
+       "regular": (800_000, 0.40, 0.46), "loyal": (400_000, 0.70, 0.72)}
+
+def per_user(p0, p1):
+    cost = p1 * cashback                      # cashback is paid on EVERY redeemed order
+    profit = (p1 - p0) * margin - cost        # incremental margin minus all cashback
+    return cost, profit, p1 - p0
+
+for name, (n, p0, p1) in seg.items():
+    cost, profit, lift = per_user(p0, p1)
+    print(f"{name:10s} uplift {lift:.2f}  cost/user {cost:5.1f}  profit/user {profit:6.1f}  "
+          f"break-even uplift {cashback * p0 / (margin - cashback):.3f}")
+
+def allocate(order, spend=budget, only_positive=True):
+    left, profit, orders, used = spend, 0.0, 0.0, {}
+    for name in order:
+        n, p0, p1 = seg[name]
+        cost, gain, lift = per_user(p0, p1)
+        if only_positive and gain <= 0:
+            continue
+        k = min(n, left / cost)
+        left -= k * cost
+        used[name], profit, orders = round(k), profit + k * gain, orders + k * lift
+    return used, profit, orders, spend - left
+
+rank = sorted(seg, key=lambda s: per_user(*seg[s][1:])[1] / per_user(*seg[s][1:])[0], reverse=True)
+used, profit, orders, spent = allocate(rank)
+print(f"targeted: {used} spent {spent:,.0f} profit {profit:,.0f} extra orders {orders:,.0f}")
+_, p_loyal, o_loyal, _ = allocate(["loyal"], only_positive=False)
+print(f"to the likeliest buyers: profit {p_loyal:,.0f} extra orders {o_loyal:,.0f}")
+
+total = sum(n for n, _, _ in seg.values())
+avg = [sum(n * per_user(p0, p1)[i] for n, p0, p1 in seg.values()) / total for i in range(3)]
+reached = budget / avg[0]
+print(f"spread at random: users {reached:,.0f} profit {reached * avg[1]:,.0f} extra orders {reached * avg[2]:,.0f}")
+
+# if 4% of the budget is taken by abusive claims that bring no margin
+_, p_genuine, _, _ = allocate(rank, spend=budget * 0.96)
+print(f"with 4% abuse: profit {p_genuine - 0.04 * budget:,.0f}")
+
+# 10% holdout inside the occasional segment: is the uplift above its 0.10 break-even?
+nt, p0, p1 = used["occasional"], 0.20, 0.32
+nc = round(nt / 9)
+half = 1.96 * math.sqrt(p1 * (1 - p1) / nt + p0 * (1 - p0) / nc)
+print(f"occasional: treated {nt:,}, control {nc:,}, uplift 0.12 +/- {half:.4f}")
+
+assert rank[:2] == ["lapsed", "occasional"]
+assert used == {"lapsed": 300_000, "occasional": 278_125}
+assert round(profit) == 1_525_000 and round(orders) == 54_375 and round(spent) == budget
+assert round(reached * avg[1]) == -2_588_028 and round(p_loyal) == -4_583_333
+assert round(p_genuine - 0.04 * budget) == 1_300_000 and 0.12 - half > 0.10
+```
+
+**Output (my run):**
+```text
+lapsed     uplift 0.07  cost/user   4.8  profit/user    3.6  break-even uplift 0.025
+occasional uplift 0.12  cost/user  12.8  profit/user    1.6  break-even uplift 0.100
+regular    uplift 0.06  cost/user  18.4  profit/user  -11.2  break-even uplift 0.200
+loyal      uplift 0.02  cost/user  28.8  profit/user  -26.4  break-even uplift 0.350
+targeted: {'lapsed': 300000, 'occasional': 278125} spent 5,000,000 profit 1,525,000 extra orders 54,375
+to the likeliest buyers: profit -4,583,333 extra orders 3,472
+spread at random: users 293,427 profit -2,588,028 extra orders 20,100
+with 4% abuse: profit 1,300,000
+occasional: treated 278,125, control 30,903, uplift 0.12 +/- 0.0048
+```
+
+**Follow-ups:**
+- What if the budget doubles? Positive segments only need 7,840,000 rupees, so spend that and stop; test smaller cashback amounts for the other segments.
+- How would you choose the cashback amount? Randomise several amounts in the pilot, fit uplift per amount, and allocate user-amount pairs under the budget.
+- How does this differ from a retention offer? The same uplift logic applies; see Q3 and Part 5 Q14.
+
+**Common mistakes:**
+- Counting redemptions or redeemed orders as incremental.
+- Targeting by propensity to order.
+- Judging the campaign without a holdout.
+- Ignoring multi-account abuse.
