@@ -1,13 +1,13 @@
 # Book 1 — Part 04: Decision Trees, Random Forest, Boosting (XGBoost / LightGBM / CatBoost), Tuning, SHAP
 
 **Topic:** Trees, bagging, boosting, tree-model hyperparameter tuning, feature importance and SHAP
-**Target:** 45 questions | **Actual:** 53 (⭐⭐⭐ 15, ⭐⭐ 27, ⭐ 11)
-**Date:** 2026-10-20 | **Status:** Answers written and reviewed (Wave C)
+**Target:** 45 questions | **Actual:** 54
+**Date:** 2026-12-24 | **Status:** Reviewed; stars re-rated to current interview frequency
 **Note:** Source vs gap-check marking per question is in research_notes/Book1_Part04_sources.md.
 
 ---
 
-> Dedupe pass: removed 1 cross-part duplicate(s); renumbered Q1–Q53.
+> Code checked with scikit-learn 1.10, XGBoost 3.5, LightGBM 4.7, CatBoost 1.2 and SHAP 0.54. Exact scores can move a little with library versions and hardware.
 
 ---
 
@@ -113,9 +113,9 @@ for kw in [dict(), dict(min_samples_leaf=5), dict(max_depth=4), dict(max_feature
 
 **Follow-ups:**
 - *Can you overfit by adding trees?* No, variance only falls. You can overfit by deep trees on very noisy data, though.
-- *Why √p for classification and p/3 for regression?* Rule-of-thumb defaults from Breiman that balance tree strength against correlation.
+- *Why √p for classification and p/3 for regression?* Rule-of-thumb defaults from Breiman that balance tree strength against correlation. Note that scikit-learn's regressor uses all features by default (`max_features=1.0`), so set it yourself.
 
-**Common mistakes:** Tuning `n_estimators` as if it were a regularizer. Using `max_features=1.0` (that is plain bagging; trees become highly correlated). Not setting `min_samples_leaf` on noisy data.
+**Common mistakes:** Tuning `n_estimators` as if it were a regularizer. Leaving `max_features=1.0` without thinking (that is plain bagging, and it is the sklearn default for regression). Not setting `min_samples_leaf` on noisy data.
 
 ### Q4 ⭐⭐⭐ 🟢 Why does a Random Forest overfit less than a single decision tree? Explain bootstrap sampling and feature subsampling.
 **Asked at:** Product cos, GCCs, analytics/consulting firms
@@ -170,7 +170,7 @@ print(len(np.unique(np.random.default_rng(0).integers(0, 10000, 10000)))/10000) 
 - Pick **XGBoost** (or LightGBM) when accuracy matters, data is clean enough, and I can run proper validation with early stopping.
 - In practice: start with RF as a baseline, then beat it with a tuned boosted model.
 
-**Example:** Fraud scoring with 200 features and 1M rows. RF gets AUC 0.90 in minutes. Tuned XGBoost gets 0.92 and supports `scale_pos_weight`, custom loss and monotonic constraints, so it ships.
+**Example (illustrative numbers):** Fraud scoring with 200 features and 1M rows. RF gets AUC 0.90 in minutes. Tuned XGBoost gets 0.92 and supports `scale_pos_weight`, custom loss and monotonic constraints, so it ships.
 
 **Follow-ups:**
 - *Why is XGBoost more accurate?* It optimises the loss directly, uses second-order information, and shrinks each tree's contribution.
@@ -258,7 +258,7 @@ for m in range(100):
 - **Speed:** column-block structure, parallel split finding across features, histogram/approximate split finding, cache-aware access, out-of-core and distributed/GPU support. Tree building is sequential, but the split search inside a tree is parallel.
 - **Extras:** built-in row/column subsampling, early stopping, `min_child_weight` (minimum hessian sum), custom objectives, monotonic constraints.
 
-**Example:** On a 5M-row click dataset, sklearn's older GradientBoosting takes hours and ignores NaNs; XGBoost `tree_method="hist"` trains in minutes, handles missing values, and the λ/γ penalties give a smoother, less overfit model.
+**Example:** On a 5M-row click dataset, sklearn's classic `GradientBoostingClassifier` is very slow and rejects NaNs (sklearn's `HistGradientBoostingClassifier` fixes both); XGBoost `tree_method="hist"` trains in minutes, handles missing values, and the λ/γ penalties give a smoother, less overfit model.
 
 **Follow-ups:**
 - *What does `min_child_weight` do?* A leaf must have at least that much total hessian. For log loss this is roughly "enough effective samples".
@@ -281,7 +281,7 @@ for m in range(100):
 - Use random search or Optuna (Q26) instead of grid. Tune on CV with a fixed seed; keep a final untouched test set.
 - Sanity check: look at train vs validation curves. A big gap means more regularisation.
 
-**Example:** On the synthetic set in the code, with lr 0.3 early stopping picked 19 trees (test AUC 0.950); with lr 0.05 it picked 178 trees (test AUC 0.955), both with depth 4 and no `min_child_weight` (Q19 has that run). The exact code below adds `min_child_weight=3` and `reg_lambda=1`, and stops at 67 trees with validation AUC 0.938. The point: the tree count is found by early stopping, and a smaller step is smoother and slightly better.
+**Example:** On the synthetic set in the code, with lr 0.3 early stopping picked 54 trees (test AUC 0.950); with lr 0.05 it picked 108 trees (test AUC 0.953), both with depth 4 and no `min_child_weight` (Q19 has that run). The exact code below adds `min_child_weight=3` and `reg_lambda=1`, and stops at about 92 trees with validation AUC 0.938. The point: the tree count is found by early stopping, and a smaller step is smoother and slightly better.
 
 **Code:**
 ```python
@@ -295,7 +295,7 @@ m = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=4, min_ch
                       subsample=0.8, colsample_bytree=0.8, reg_lambda=1.0,
                       early_stopping_rounds=50, eval_metric="auc", random_state=0)
 m.fit(Xtr, ytr, eval_set=[(Xva, yva)], verbose=False)   # validation set, NOT the test set
-print(m.best_iteration, m.best_score)                    # 67 trees, validation AUC 0.938
+print(m.best_iteration, m.best_score)                    # 92 trees, validation AUC 0.938 (XGBoost 3.5)
 ```
 
 **Follow-ups:**
@@ -313,8 +313,8 @@ print(m.best_iteration, m.best_score)                    # 67 trees, validation 
 | | XGBoost | LightGBM | CatBoost |
 |---|---|---|---|
 | Growth | Level-wise (depth-wise) by default; leaf-wise available (`grow_policy=lossguide`) | **Leaf-wise** (best-first) | **Symmetric (oblivious)** trees: same split per level |
-| Speed on big data | Good with `hist` / GPU | Usually fastest on CPU (histograms, GOSS, EFB) | Fast on GPU; CPU slower than LightGBM |
-| Categoricals | Needs encoding (experimental native support exists) | Native (optimal grouping, `categorical_feature`) | **Best**: ordered target statistics, no leakage |
+| Speed on big data | Good with `hist` / GPU | Usually fastest on CPU (histograms, EFB; GOSS is optional) | Fast on GPU; CPU slower than LightGBM |
+| Categoricals | Native for pandas `category` columns (on by default since 3.3) | Native (optimal grouping, `categorical_feature`) | **Best**: ordered target statistics, no leakage |
 | Overfitting | Level-wise is safer | Leaf-wise can overfit small data; tune `num_leaves`, `min_data_in_leaf` | Ordered boosting reduces prediction shift; strong defaults |
 | Tuning needed | Medium | Medium | Little |
 | Inference | Fast | Fast | Very fast (symmetric trees) |
@@ -344,7 +344,7 @@ print(m.best_iteration, m.best_score)                    # 67 trees, validation 
 - **Early stopping:** monitor a metric on a validation set; stop if no improvement for N rounds and keep the best iteration. It is effectively tuning the number of trees automatically.
 - **Careful:** early stopping uses the validation set to choose, so validation score becomes slightly optimistic. Report the final score on a separate test set.
 
-**Example:** XGBoost, lr 0.05, depth 4, `early_stopping_rounds=50`: stopped at 178 of a possible 2000 trees, validation AUC 0.939, test AUC 0.955. Without it the model keeps adding trees that only fit noise.
+**Example:** XGBoost, lr 0.05, depth 4, `early_stopping_rounds=50`: stopped at 108 of a possible 2000 trees, validation AUC 0.938, test AUC 0.953. Without it the model keeps adding trees that only fit noise.
 
 **Code:**
 ```python
@@ -357,7 +357,7 @@ Xva, Xte, yva, yte = train_test_split(Xtmp, ytmp, test_size=0.5, random_state=0)
 m = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=4, subsample=0.8,
                       colsample_bytree=0.8, early_stopping_rounds=50, eval_metric="auc", random_state=0)
 m.fit(Xtr, ytr, eval_set=[(Xva, yva)], verbose=False)
-print(m.best_iteration)          # 178 in my run; predictions use the best iteration
+print(m.best_iteration)          # 108 with XGBoost 3.5; predictions use the best iteration
 ```
 
 **Follow-ups:**
@@ -417,7 +417,7 @@ print(pi.importances_mean.round(3))
 - **vs built-in importance:** built-in is global only, computed on training splits, biased (Q22), and says nothing about direction or per-row effects. SHAP is consistent, signed, and per row.
 - For classification, tree SHAP values are in log-odds space, not probabilities.
 
-**Example:** Loan model: base log-odds −1.2. Income +0.9, previous default −2.0, short tenure −0.4 → final log-odds −2.7, a decline. For the customer you can say "mainly the previous default".
+**Example:** Loan approval model: base log-odds of approval −1.2. Income +0.9, previous default −2.0, short tenure −0.4 → final log-odds −2.7, a decline. For the customer you can say "mainly the previous default".
 
 **Code:**
 ```python
@@ -448,12 +448,12 @@ global_imp = np.abs(sv.values).mean(0)            # mean |SHAP| = global importa
 
 **Then explain:**
 - **Missing values:** XGBoost, LightGBM and recent sklearn trees/forests handle NaN natively by learning at each split which branch missing rows should take (default direction). CatBoost also handles them. Older sklearn trees needed imputation. Adding a "was missing" flag helps when missingness itself is informative.
-- **Categoricals:** sklearn trees need encoding (ordinal or one-hot). LightGBM and CatBoost handle them natively. XGBoost has native support (`enable_categorical=True`). High cardinality needs target/ordered encoding (Q29).
+- **Categoricals:** sklearn's classic trees and forests need encoding (ordinal or one-hot), while its `HistGradientBoosting` models read pandas `category` columns. LightGBM and CatBoost handle them natively. So does XGBoost (on by default since 3.3; older versions need `enable_categorical=True`). High cardinality needs target/ordered encoding (Q29).
 - **Outliers in features:** unaffected, since a split only asks "is x ≤ t". **Outliers in the target** (regression with squared loss) do hurt, because leaf means move. Use a robust loss (Huber, MAE/quantile).
 - **Unscaled features:** no problem. Monotonic transforms (log, standardise) do not change the tree structure.
 - **Caveats:** trees cannot extrapolate (Q27), and heavy leakage through ID-like columns still hurts.
 
-**Example:** I ran XGBoost with 20% of all feature values randomly set to NaN, in both train and test, with no imputation. Test AUC was still 0.933 (0.946 with complete data on the same split), so a fifth of the data missing cost about 0.01 AUC.
+**Example:** I ran XGBoost with 20% of all feature values randomly set to NaN, in both train and test, with no imputation. Test AUC was still 0.932 (0.946 with complete data on the same split), so a fifth of the data missing cost about 0.014 AUC.
 
 **Code:**
 ```python
@@ -467,7 +467,7 @@ Xva, Xte, yva, yte = train_test_split(Xtmp, ytmp, test_size=0.5, random_state=0)
 Xm = Xtr.copy(); Xm[np.random.default_rng(1).random(Xm.shape) < 0.2] = np.nan
 Xtm = Xte.copy(); Xtm[np.random.default_rng(2).random(Xtm.shape) < 0.2] = np.nan
 m = xgb.XGBClassifier(n_estimators=100, max_depth=4, random_state=0).fit(Xm, ytr)
-print(roc_auc_score(yte, m.predict_proba(Xtm)[:, 1]))   # 0.933
+print(roc_auc_score(yte, m.predict_proba(Xtm)[:, 1]))   # about 0.932
 ```
 
 **Follow-ups:**
@@ -477,7 +477,7 @@ print(roc_auc_score(yte, m.predict_proba(Xtm)[:, 1]))   # 0.933
 
 **Common mistakes:** Standardising features "because the model needs it". Saying trees are immune to target outliers. Using label encoding for nominal variables with sklearn trees without noticing it imposes an order.
 
-### Q15 ⭐⭐⭐ 🟡 Single decision tree vs ensemble (Random Forest / XGBoost): what are the trade-offs?
+### Q15 ⭐⭐ 🟡 Single decision tree vs ensemble (Random Forest / XGBoost): what are the trade-offs?
 **Asked at:** Product cos, GCCs, analytics/consulting firms (practice-prompt style)
 **Say this first (1 line):** A single tree is easy to explain but unstable and overfits; an ensemble trades interpretability and speed for much better accuracy and stability, so I pick based on whether the problem needs explainable rules or maximum predictive power.
 
@@ -615,7 +615,7 @@ print(round(rf.oob_score_, 4), round(rf.score(Xte, yte), 4))   # 0.9144 0.92
 - **Practical recipe:** pick η = 0.05 to 0.1 while exploring, use early stopping to find the tree count, then at the end lower η and retrain.
 - Diminishing returns below ~0.01.
 
-**Example:** Same data and model, early stopping on validation AUC. η = 0.3 stopped at 19 trees (test AUC 0.950). η = 0.05 stopped at 178 trees (test AUC 0.955), roughly 9x more trees for a small gain.
+**Example:** Same data and model, early stopping on validation AUC. η = 0.3 stopped at 54 trees (test AUC 0.950). η = 0.05 stopped at 108 trees (test AUC 0.953), twice as many trees for a small gain. Exact counts move between library versions.
 
 **Code:**
 ```python
@@ -631,7 +631,7 @@ for lr in (0.3, 0.05):
                           colsample_bytree=0.8, early_stopping_rounds=50, eval_metric="auc", random_state=0)
     m.fit(Xtr, ytr, eval_set=[(Xva, yva)], verbose=False)
     print(lr, m.best_iteration, round(roc_auc_score(yte, m.predict_proba(Xte)[:, 1]), 4))
-# 0.3 -> 19 trees, 0.9499 ; 0.05 -> 178 trees, 0.9549
+# 0.3 -> 54 trees, 0.9497 ; 0.05 -> 108 trees, 0.9533 (XGBoost 3.5)
 ```
 
 **Follow-ups:**
@@ -672,7 +672,7 @@ for n, m in [("Ada", AdaBoostClassifier(n_estimators=200, random_state=0)),
 
 **Common mistakes:** Saying GBM reweights samples. Saying AdaBoost uses deep trees. Forgetting AdaBoost's noise sensitivity.
 
-### Q21 ⭐⭐ 🟡 Extra Trees vs Random Forest: what is different and when is Extra Trees better?
+### Q21 ⭐ 🟡 Extra Trees vs Random Forest: what is different and when is Extra Trees better?
 **Asked at:** Product cos, GCCs, analytics/consulting firms (Amazon forecasting DS, Sept 2025 report)
 **Say this first (1 line):** Extra Trees picks split thresholds at random instead of searching for the best one (and by default uses the whole sample instead of a bootstrap), which makes trees more random and decorrelated, adds a little bias, cuts variance, and trains much faster.
 
@@ -778,7 +778,7 @@ print(permutation_importance(rf, Xb, yb, n_repeats=10, random_state=0).importanc
 
 **Common mistakes:** Concluding "feature A is useless" because its permutation importance is low while a twin exists. Dropping a feature based on importance without checking correlations.
 
-### Q24 ⭐⭐ 🟡 How do you handle imbalanced data in XGBoost / Random Forest (scale_pos_weight, class_weight, sampling, metric)?
+### Q24 ⭐⭐⭐ 🟡 How do you handle imbalanced data in XGBoost / Random Forest (scale_pos_weight, class_weight, sampling, metric)?
 **Asked at:** Product cos, GCCs, analytics/consulting firms, fintech/fraud
 **Say this first (1 line):** First choose the right metric (PR-AUC, recall at a precision, cost-based), then use class weights (`scale_pos_weight` / `class_weight`) or sampling if the ranking needs help, and finally pick the decision threshold from the business cost, not 0.5.
 
@@ -789,7 +789,7 @@ print(permutation_importance(rf, Xb, yb, n_repeats=10, random_state=0).importanc
 - **Threshold tuning:** choose it on validation data from the precision-recall curve and the cost of FP vs FN.
 - **Calibration warning:** weighting/resampling distorts predicted probabilities. If you need real probabilities (pricing, expected loss), recalibrate (isotonic/Platt) or don't reweight.
 
-**Example:** 2.5% positives. Plain XGBoost PR-AUC 0.559; with `scale_pos_weight=49` PR-AUC 0.559 (ranking unchanged), but mean predicted probability rose from 0.018 to 0.061 vs a true rate of 0.025, so the probabilities are inflated. For a ranking use case weights are optional; for probability use, they hurt calibration.
+**Example:** 2.5% positives. Plain XGBoost PR-AUC 0.567; with `scale_pos_weight` of about 38 (negatives / positives) PR-AUC 0.531, and the mean predicted probability rose from 0.019 to 0.062 against a true rate of 0.025. Here the weight did not help ranking and it inflated the probabilities. Try it, but keep it only if validation says so.
 
 **Code:**
 ```python
@@ -855,7 +855,7 @@ print(round(roc_auc_score(yte, m.predict_proba(Xte)[:, 1]), 4))     # 0.9509 (th
 - **Overfitting the search:** with many trials the best CV score is optimistic. Hold out a final test set or use nested CV.
 - Fix the seed and record the search space.
 
-**Example:** on the shared synthetic set (training part only, 3-fold CV AUC), a 10-trial random search reached about 0.939 (depth 5, lr 0.069, subsample 0.61; that run is not in the code below) and the 15-trial Optuna study below reached 0.9376. Both land close together because this problem is easy and trial counts are tiny, so do not read a ranking of methods from it; the real gain from Optuna comes with larger budgets and pruning.
+**Example:** on the shared synthetic set (training part only, 3-fold CV AUC), the 15-trial Optuna study below reaches about 0.939. With so few trials on an easy problem, do not read a ranking of search methods from one run; the gain from Optuna comes with larger budgets and pruning.
 
 **Code:**
 ```python
@@ -875,7 +875,7 @@ def objective(trial):
     return cross_val_score(xgb.XGBClassifier(n_estimators=150, random_state=0, **p), Xtr, ytr, cv=cv, scoring="roc_auc").mean()
 study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=0))
 study.optimize(objective, n_trials=15)
-print(study.best_value, study.best_params)    # best CV AUC 0.9376 in my run (depth 5, lr 0.04, ...)
+print(study.best_value, study.best_params)    # best CV AUC about 0.939; the best parameters vary with library versions
 ```
 
 **Follow-ups:**
@@ -947,7 +947,7 @@ print("base + sum(SHAP) =", round(float(exp.base_values[row] + exp.values[row].s
       "| model margin =", round(float(model.predict(X.iloc[[row]], output_margin=True)[0]), 4))
 # shap.plots.beeswarm(exp); shap.plots.scatter(exp[:, "f0"], color=exp); shap.plots.waterfall(exp[row])
 ```
-Output from my run: top feature f1 (mean |SHAP| 1.142), then f5 0.926, f3 0.849; `base + sum(SHAP) = -2.0548`, equal to the model margin `-2.0548` (additivity check passes).
+Output from my run: top feature f1 (mean |SHAP| 1.083), then f5 0.993, f4 0.873; `base + sum(SHAP) = -1.8835`, equal to the model margin `-1.8835` (additivity check passes). Exact values vary by library version.
 
 **Follow-ups:**
 - *Does SHAP show causation?* No. It explains what the model does, not what happens if you change the feature.
@@ -964,7 +964,7 @@ Output from my run: top feature f1 (mean |SHAP| 1.142), then f5 0.926, f3 0.849;
 - **Why one-hot hurts trees:** a city with 2,000 levels becomes 2,000 columns. Each one is 1 for a tiny slice of rows, so a split on it gives almost no gain; the tree needs many splits to carve out a group. Memory and training time go up, and the signal gets spread thin (so importance is diluted across the dummies).
 - **Why plain label encoding is risky:** arbitrary integer codes impose a fake order; the tree can only split "code <= 700", which groups unrelated cities.
 - **Target encoding:** replace the category by a smoothed mean of the target, `(sum + m*prior)/(count + m)`. Must be computed **out-of-fold**, otherwise a row sees its own label (leakage; CatBoost fixes this with ordered statistics, see Q40).
-- **Native categorical:** LightGBM sorts categories by gradient statistics and finds the best grouped split. CatBoost does ordered target stats. XGBoost has `enable_categorical=True` (hist). All need enough rows per level and regularisation (`cat_smooth`, `min_data_per_group`).
+- **Native categorical:** LightGBM sorts categories by gradient statistics and finds the best grouped split. CatBoost does ordered target stats. XGBoost does the same kind of partitioning for `category` columns (hist). All need enough rows per level and regularisation (`cat_smooth`, `min_data_per_group`).
 - **Others:** frequency encoding, hashing, grouping rare levels into "other", or learned embeddings.
 
 **Example:** 20,000 rows, 2,000 cities, about 7 rows per city; the city effect is real. With LightGBM defaults: integer code AUC 0.529, native categorical 0.502, out-of-fold smoothed target encoding 0.72 (one synthetic run).
@@ -1065,7 +1065,7 @@ Output: root split `(0, 0.195)`, test accuracy 1.0, same as sklearn depth-3 (1.0
 
 **Common mistakes:** Not weighting child impurities by size. Using the raw value instead of the midpoint, or splitting between equal values. Forgetting the "no valid split" case, which leads to infinite recursion.
 
-### Q31 ⭐⭐ 🟡 Code: implement a Random Forest from scratch (bootstrap + feature subsampling + voting).
+### Q31 ⭐ 🟡 Code: implement a Random Forest from scratch (bootstrap + feature subsampling + voting).
 **Asked at:** Product cos, GCCs, analytics/consulting firms (live coding)
 **Say this first (1 line):** A forest is a loop: draw a bootstrap sample, grow a deep tree that looks at a random subset of features at every split, and at the end average the trees' votes; the OOB rows give a free validation score.
 
@@ -1118,7 +1118,7 @@ Output: mine 0.906 (OOB 0.918), sklearn 0.908, single tree 0.866. The code assum
 
 ### Q32 ⭐⭐ 🟡 AI-era: an LLM generated this XGBoost training pipeline. Review it and find the bugs (leakage, early stopping on test set, encoding, metrics).
 **Asked at:** Product cos, GCCs, analytics/consulting firms, AI-assisted code-review rounds
-**Say this first (1 line):** I would reject this pipeline: it leaks a post-outcome column, early-stops on the test set, encodes the city with arbitrary integer codes, scales for no reason, and reports accuracy on a 14% positive problem; fixed, the honest AUC is about 0.70, not 1.0.
+**Say this first (1 line):** I would reject this pipeline: it leaks a post-outcome column, early-stops on the test set, encodes the city with arbitrary integer codes, scales for no reason, and reports accuracy on a 14% positive problem; fixed, the honest AUC is about 0.69, not 1.0.
 
 **Then explain (bugs in the LLM's code):**
 
@@ -1131,7 +1131,7 @@ Output: mine 0.906 (OOB 0.918), sklearn 0.908, single tree 0.866. The code assum
 | 5 | Accuracy as the metric | A model that says "no churn" gets 86% | ROC-AUC, PR-AUC, recall at a threshold; compare with the base rate |
 | 6 | No `stratify`, no time-aware split | Positive rate can drift between splits; if data is a time series, random split leaks the future | Stratified split or time-based split |
 
-**Example:** the synthetic churn table in the code below has 6,000 customers (age, income, city, number of calls) with about 14% churners, plus the leaky `days_since_cancel` column. The buggy pipeline scores a perfect 1.0, which is the red flag. The fixed pipeline scores a modest AUC of about 0.70, and that is the honest number.
+**Example:** the synthetic churn table in the code below has 6,000 customers (age, income, city, number of calls) with about 14% churners, plus the leaky `days_since_cancel` column. The buggy pipeline scores a perfect 1.0, which is the red flag. The fixed pipeline scores a modest AUC of about 0.69, and that is the honest number.
 
 **Code (one runnable script: synthetic data, the buggy version, then the fixed version):**
 ```python
@@ -1159,14 +1159,14 @@ X = df.drop(columns=["churn", "days_since_cancel"]).copy()                # drop
 X["city"] = X.city.astype("category")
 Xtmp, Xte, ytmp, yte = train_test_split(X, df.churn, test_size=0.2, stratify=df.churn, random_state=0)
 Xtr, Xva, ytr, yva = train_test_split(Xtmp, ytmp, test_size=0.25, stratify=ytmp, random_state=0)
-m = xgb.XGBClassifier(n_estimators=500, learning_rate=0.05, eval_metric="aucpr", early_stopping_rounds=30,
+m = xgb.XGBClassifier(n_estimators=500, learning_rate=0.05, eval_metric="logloss", early_stopping_rounds=30,
                       enable_categorical=True, tree_method="hist", random_state=0)
 m.fit(Xtr, ytr, eval_set=[(Xva, yva)], verbose=False)                     # early stop on validation only
 p = m.predict_proba(Xte)[:, 1]
 print("FIXED  AUC", round(roc_auc_score(yte, p), 3), "| PR-AUC", round(average_precision_score(yte, p), 3),
       "| baseline PR-AUC", round(yte.mean(), 3), "| best_iteration", m.best_iteration)
 ```
-Output: buggy accuracy 1.0 and AUC 1.0 (too good to be true); fixed AUC 0.701, PR-AUC 0.281 against a 0.139 base rate, best iteration 56.
+Output: buggy accuracy 1.0 and AUC 1.0 (too good to be true); fixed AUC 0.688, PR-AUC 0.27 against a 0.139 base rate, best iteration 14.
 
 **Follow-ups:**
 - *How would you spot the leak without knowing the column?* A feature with extreme importance or SHAP, a near-perfect score, missing values that match the label exactly.
@@ -1189,7 +1189,11 @@ Output: buggy accuracy 1.0 and AUC 1.0 (too good to be true); fixed AUC 0.701, P
   - Millions of rows plus high-cardinality IDs where **embeddings** help (recommenders, ads).
   - **Multimodal** input (text/image + tabular) trained end to end.
   - Need for **multi-task learning**, transfer learning, online/streaming updates, or differentiable components.
-- **Tabular foundation models (for example TabPFN):** a transformer pre-trained on many synthetic datasets that predicts in one forward pass without training. Strong on **small** data (up to roughly thousands of rows), no tuning. Limits: row/feature scale, inference cost, less mature tooling.
+- **Tabular foundation models (TabPFN, TabICL and others):** a transformer pre-trained on many, mostly synthetic, datasets. It reads your labelled rows as context and predicts new rows with no training or tuning. Strong on **small and medium** data. Releases during 2025-26 claim much larger row limits than the early versions, so check the current model card before quoting one.
+- **What can block production:**
+  - **Licence:** TabPFN's code is Apache 2.0, but the weights from version 2.5 onward are non-commercial unless you buy a licence (the older v2 weights allow commercial use with attribution). Check the licence of the exact weights.
+  - **Latency and hardware:** prediction works over the training rows, so cost grows with them; plan for a GPU and measure it.
+  - **Data and tooling:** a hosted API means data leaves your environment; explanation and monitoring tooling is less mature than for GBDTs.
 - **Practical answer:** start with a GBM baseline, then try an NN or a blend only if it adds measurable lift; blends of GBM + NN often win Kaggle-style.
 
 **Example:** 5,000-row churn dataset with 30 mixed features: LightGBM with defaults in minutes. 200M-row ad-click data with user/item IDs: an embedding NN (or GBM + NN) because ID embeddings carry the signal.
@@ -1197,7 +1201,7 @@ Output: buggy accuracy 1.0 and AUC 1.0 (too good to be true); fixed AUC 0.701, P
 **Follow-ups:**
 - *Is it true GBDTs always win?* No; the claim is for medium data. At large scale or with rich structure the gap closes or reverses.
 - *How to compare fairly?* Same CV, same tuning budget, several seeds.
-- *Would you deploy a tabular foundation model?* For small-data problems as a baseline or ensemble member, after checking latency, licence and data-size limits.
+- *Would you deploy a tabular foundation model?* For small-data problems as a baseline or ensemble member, after checking the weight licence, latency on my hardware, row and feature limits, and whether the data may leave our environment.
 
 **Common mistakes:** Claiming "deep learning is always better" or "trees always win". Comparing a tuned GBM with an untuned NN (or the reverse). Ignoring serving cost and maintainability.
 
@@ -1299,7 +1303,7 @@ print("xgb", auc(xg), "| rf", auc(rf), "| logreg", auc(lr))
 st = StackingClassifier([("xgb", xg), ("rf", rf), ("lr", lr)], final_estimator=LogisticRegression(), cv=5)   # OOF preds feed the meta-model
 print("stack", auc(st))
 ```
-Output: xgb 0.9214, rf 0.9375, logreg 0.7938, stack 0.9407.
+Output: xgb 0.9211, rf 0.9375, logreg 0.7938, stack 0.9406.
 
 **Follow-ups:**
 - *Why not train the meta-model on training predictions?* Base models have seen those labels, so their predictions are too good and the meta-model over-trusts them.
@@ -1320,7 +1324,7 @@ Output: xgb 0.9214, rf 0.9375, logreg 0.7938, stack 0.9407.
 - **Round curve:** evaluate train and validation loss after each tree. Validation loss minimum is the right number of trees (early stopping, Q11). Use log loss, because AUC can look flat while probabilities get worse.
 - **Mind the split:** use the same CV as in tuning (time/group aware when needed).
 
-**Example (synthetic 4,000 rows, XGBoost depth 4):** train AUC 1.000 vs val 0.902 at 266 rows (gap 0.098); at 2,666 rows train 0.994 vs val 0.932 (gap 0.062), so the gap closes slowly and more data would still help. Depth curve: val AUC 0.919 (depth 1), 0.930 (2), 0.932 (4), 0.933 (8), while train goes 0.932 to 1.000, so depth beyond 2 to 4 buys nothing. Round curve (depth 6, lr 0.1): validation log loss is lowest at round 65 (0.302) and worsens to 0.368 by round 400, even though AUC barely moves.
+**Example (synthetic 4,000 rows, XGBoost depth 4):** train AUC 1.000 vs val 0.903 at 266 rows (gap 0.097); at 2,666 rows train 0.994 vs val 0.932 (gap 0.062), so the gap closes slowly and more data would still help. Depth curve: val AUC 0.919 (depth 1), 0.930 (2), 0.932 (4), 0.935 (8), while train goes 0.932 to 1.000, so depth beyond 2 to 4 buys nothing. Round curve (depth 6, lr 0.1): validation log loss is lowest at round 81 (0.311) and worsens to 0.384 by round 400, even though AUC barely moves.
 
 **Code:**
 ```python
@@ -1488,7 +1492,7 @@ print("CatBoost   train AUC", round(roc_auc_score(y[tr], cb.predict_proba(df.ilo
   - Remedies: group correlated features (sum their SHAP), drop redundant ones, report importance by feature group, and check stability across seeds.
 - Cannot be "fixed" by choosing a method; it is a property of the question.
 
-**Example:** `x2 = x1 + small noise`; the truth is `y = 3*x1` only. XGBoost with `colsample_bynode=0.5`, three seeds, mean |SHAP| for [x1, x2]: path-dependent [1.53, 0.91], [1.10, 1.34], [1.95, 0.51]; interventional [1.95, 0.51], [1.70, 0.75], [2.24, 0.22]. The same data and same truth give different credit to x2 for each seed. Off-manifold check: the model predicts 5.28 for the impossible row (x1=2, x2=-2) against 6.17 for (2, 2), so interventional SHAP has to evaluate the model in places with no data.
+**Example:** `x2 = x1 + small noise`; the truth is `y = 3*x1` only. XGBoost with `colsample_bynode=0.5`, three seeds, mean |SHAP| for [x1, x2]: path-dependent [1.84, 0.63], [0.93, 1.57], [1.87, 0.57]; interventional [2.21, 0.25], [1.41, 1.06], [2.28, 0.18]. The same data and same truth give different credit to x2 for each seed. Off-manifold check: the model happily returns 6.28 for the impossible row (x1=2, x2=-2), against 6.05 for (2, 2). Nothing in training says what that value should be, yet interventional SHAP relies on such rows.
 
 **Code:**
 ```python
@@ -1562,7 +1566,7 @@ Output: ρ=0.0 simulated 0.010, theory 0.010; ρ=0.3: 0.305 vs 0.307; ρ=0.8: 0.
 - **Imbalance and metrics:** use `mlogloss`, macro-F1, per-class recall; class weights if a class is rare.
 - **Early stopping** works on `mlogloss`.
 
-**Example:** 3 classes, 20 rounds, depth 3: the fitted XGBoost model contains 60 trees. For one test row the raw scores pass through softmax to give `[0.7238, 0.1028, 0.1734]`, exactly equal to `predict_proba`. Accuracy on the held-out set was 0.816.
+**Example:** 3 classes, 20 rounds, depth 3: the fitted XGBoost model contains 60 trees. For one test row the raw scores pass through softmax to give `[0.753, 0.1068, 0.1401]`, equal to `predict_proba`. Accuracy on the held-out set was 0.805.
 
 **Code:**
 ```python
@@ -1600,7 +1604,7 @@ print("accuracy", round(m.score(Xte, yte), 3))
   - XGBoost feature interaction tools (`xgbfir`) count co-occurrence along paths.
 - **Controlling interactions:** XGBoost `interaction_constraints` limits which features may appear together (also helps explainability).
 
-**Example:** `y = x0*x1 + x2 + noise` (x0*x1 is a pure interaction). Depth-1 boosting: test R2 0.435 (it only learns x2). Depth-2: test R2 0.816. SHAP interaction mean |value| for the (x0, x1) pair is 0.31 against 0.02 or less for all other pairs.
+**Example:** `y = x0*x1 + x2 + noise` (x0*x1 is a pure interaction). Depth-1 boosting: test R2 0.434 (it only learns x2). Depth-2: test R2 0.802. SHAP interaction mean |value| for the (x0, x1) pair is 0.31 against 0.02 or less for all other pairs.
 
 **Code:**
 ```python
@@ -1615,7 +1619,7 @@ inter = shap.TreeExplainer(m).shap_interaction_values(X[:500])
 off = np.abs(inter).mean(0); np.fill_diagonal(off, 0)
 print("mean |SHAP interaction| (off-diagonal):"); print(off.round(3))
 ```
-Output: R2 0.435 (depth 1), 0.816 (depth 2); pair (0,1) 0.31, all other off-diagonal values at most 0.02.
+Output: R2 0.434 (depth 1), 0.802 (depth 2); pair (0,1) 0.31, all other off-diagonal values at most 0.02.
 
 **Follow-ups:**
 - *Does leaf-wise growth change this?* Interaction order is limited by the depth of the path, so cap `max_depth` in LightGBM too.
@@ -1635,7 +1639,7 @@ Output: R2 0.435 (depth 1), 0.816 (depth 2); pair (0,1) 0.31, all other off-diag
   - Cost: slower training (needs recomputing predictions with dropped trees), early stopping is less clean, more hyperparameters; predictions need all trees.
 - **When to use:** subsampling is nearly always worth trying (0.6 to 0.9). DART is worth a trial when the model overfits despite tuning, or when you suspect over-specialised early trees; do not expect it to always win.
 
-**Example:** 4,000 rows, 25 features, XGBoost depth 5, lr 0.2, 200 trees, test AUC: plain 0.9214, subsample 0.7 + colsample 0.6: 0.9235, DART on top: 0.9246. Differences are small and from one split; the interview point is to know the mechanism and to validate on your data.
+**Example:** 4,000 rows, 25 features, XGBoost depth 5, lr 0.2, 200 trees, test AUC: plain 0.9209, subsample 0.7 + colsample 0.6: 0.9201, DART on top: 0.9186. The differences are tiny, from one split, and neither trick helped here; the interview point is to know the mechanism and to validate on your data.
 
 **Code:**
 ```python
@@ -1675,7 +1679,7 @@ for name, kw in [("plain", {}), ("subsample+colsample", dict(subsample=0.7, cols
   - Persist the model file; for decisions, reproducibility of the artifact matters more than of retraining.
 - **Evaluate with several seeds:** report mean and std, to see if a +0.002 AUC gain is real or noise.
 
-**Example (my run, 2,000 rows):** Random Forest seed 0 twice gives identical probabilities `[0.94 1. 0.]`; seed 1 gives `[0.96 0.98 0.]`. XGBoost with subsampling, seed 0 twice: identical `[0.9993 0.9984 0.0085]`; seed 1: `[0.9961 0.9991 0.001]`. LightGBM with `deterministic=True`: identical twice.
+**Example (my run, 2,000 rows):** Random Forest seed 0 twice gives identical probabilities `[0.94 1. 0.]`; seed 1 gives `[0.96 0.98 0.]`. XGBoost with subsampling, seed 0 twice: identical `[0.999 0.9994 0.0024]`; seed 1: `[0.9985 0.9992 0.0144]`. LightGBM with `deterministic=True`: identical twice.
 
 **Code:**
 ```python
@@ -1741,12 +1745,12 @@ print("LGBM deterministic:", l(), l())
 
 **Follow-ups:**
 - *Why weight the quantile sketch by hessian?* The objective is a weighted squared error where h_i is the weight, so equal-weight quantiles would be miscalibrated for classification.
-- *What happens if missing never occurred in training for a feature?* In that case missing values are sent to the default (left) direction at prediction time.
+- *What happens if missing never occurred in training for a feature?* The split still has a default direction, but nothing learned it from data (in a check with XGBoost 3.5 it was the right child). Do not rely on it: if production can send missing values that training never saw, test that case.
 - *Do exact and hist give the same model?* Not exactly; hist thresholds are bin edges, so tiny differences appear.
 
 **Common mistakes:** Imputing missing values blindly and losing the "missingness is informative" signal. Using `exact` on millions of rows. Believing the default direction is chosen randomly (it is chosen by gain).
 
-### Q49 ⭐ 🔴 What are monotonic constraints in GBMs and when would you use them (e.g. credit scoring, pricing)?
+### Q49 ⭐⭐ 🔴 What are monotonic constraints in GBMs and when would you use them (e.g. credit scoring, pricing)?
 **Asked at:** Product cos, GCCs, analytics/consulting firms, fintech/regulated
 **Say this first (1 line):** A monotonic constraint forces the model's output to only go up (or only go down) as a chosen feature increases, so it matches business logic, stops noise-driven wiggles, and is often required for credit scoring and pricing.
 
@@ -1760,7 +1764,7 @@ print("LGBM deterministic:", l(), l())
 - **Costs / caveats:** if the true relationship is not monotone you lose accuracy; constraints apply per feature, ceteris paribus (other features fixed), not to feature combinations; they do not fix biased data; pair with SHAP dependence plots to verify.
 - Related: `interaction_constraints` restrict which features may interact.
 
-**Example:** `y = 2*log(1+x0) + 0.3*x1 + big noise`; x0's true effect is increasing. Over 400 grid points the free model's prediction decreases at 98 steps (zig-zag), the constrained one at 0. Test R2: free 0.289, monotone 0.317 (so the constraint helped slightly here).
+**Example:** `y = 2*log(1+x0) + 0.3*x1 + big noise`; x0's true effect is increasing. Over 400 grid points the free model's prediction decreases at 97 steps (zig-zag), the constrained one at 0. Test R2: free 0.298, monotone 0.326 (so the constraint helped slightly here).
 
 **Code:**
 ```python
@@ -1791,14 +1795,14 @@ print("test R2 | free:", round(free.score(Xt, yt), 3), "| monotone:", round(mono
 **Say this first (1 line):** A custom objective is just a function that takes the current raw predictions and labels and returns the first derivative (gradient) and second derivative (hessian) of your loss with respect to the raw score; the booster does everything else.
 
 **Then explain:**
-- **Interface:** XGBoost `xgb.train(..., obj=fn)` where `fn(preds, dtrain) -> (grad, hess)`; or sklearn API `XGBClassifier(objective=fn)` with `fn(y_true, y_pred)`. LightGBM: `objective=fn(y_true, y_pred) -> (grad, hess)`.
+- **Interface:** XGBoost `xgb.train(..., obj=fn)` where `fn(preds, dtrain) -> (grad, hess)`; or sklearn API `XGBClassifier(objective=fn)` with `fn(y_true, y_pred)`. LightGBM: the sklearn API takes `objective=fn(y_true, y_pred) -> (grad, hess)`; with `lgb.train`, put the callable in `params["objective"]` and it receives `(preds, train_set)`.
 - **Raw scores:** `preds` are log-odds (margin), not probabilities, with a custom binary objective; apply the sigmoid yourself for probabilities. Set `base_score` sensibly (0 for log-odds) or the starting point is off.
 - **Gradient/hessian examples:** squared error `g = pred - y, h = 1`; logistic `g = p - y, h = p(1-p)`.
 - **Hessian rules:** must be positive (clip at a small epsilon); if the loss is not convex (focal loss can have negative curvature) clip or use a constant hessian.
 - **When useful:** class imbalance with focal loss, asymmetric costs (under-predicting demand costs more than over-predicting), ranking or business-specific losses.
 - **Check it:** compare analytic derivatives with numerical ones, test on a standard loss first (reproduces the built-in), and monitor a proper custom metric (`custom_metric`/`feval`), since the built-in eval metric is not tied to your loss.
 
-**Example (focal loss):** `FL = -alpha_t (1 - p_t)^gamma log(p_t)` down-weights easy examples. On a 95/5 imbalanced set, my custom focal objective gives test AUC 0.8693 against 0.8722 for built-in logistic loss: no gain here, which is typical; focal loss is worth trying, not a guarantee. The point is that the plumbing works.
+**Example (focal loss):** `FL = -alpha_t (1 - p_t)^gamma log(p_t)` down-weights easy examples. On a 95/5 imbalanced set, my custom focal objective gives test AUC 0.883 against 0.870 for built-in logistic loss. That is one split, so treat the gain as unproven; focal loss is worth trying, not a guarantee. The point is that the plumbing works.
 
 **Code:** (numeric derivatives of the loss keep the code short; replace them with analytic ones for speed)
 ```python
@@ -1892,7 +1896,7 @@ pr = m.predict(Xte); print("split-conformal coverage:", round(((yte >= pr-qh) & 
 - **Reliability:** version model + feature code + data schema together; validate predictions of the converted model against the original on a test set (tolerance 1e-6); shadow deployment; monitor feature drift, prediction drift, latency, and error rate.
 - **Trade-offs:** accuracy vs latency (fewer trees), simplicity vs speed (compiled runtimes add build and debugging steps), cost vs throughput (GPU).
 
-**Example (machine-specific timings on my laptop, LightGBM, 500 trees, 63 leaves, 50 features, 20,000 training rows):** model file about 3.4 MB; one-row `predict` about 2.6 ms; 10,000 rows in one batch call about 152 ms, i.e. roughly 15 microseconds per row, so batching is about 170 times cheaper per row than single-row calls. The single-row figure is mostly call overhead, which is why compiled runtimes help online serving.
+**Example (machine-specific timings on one test machine, LightGBM, 500 trees, 63 leaves, 50 features, 20,000 training rows):** model file about 3.4 MB; one-row `predict` about 2.6 ms; 10,000 rows in one batch call about 152 ms, i.e. roughly 15 microseconds per row, so batching is about 170 times cheaper per row than single-row calls. The single-row figure is mostly call overhead, which is why compiled runtimes help online serving.
 
 **Code:**
 ```python
@@ -1933,7 +1937,7 @@ Output on my machine: 3,414 KB; 2.57 ms; 152 ms. These numbers depend on hardwar
   - Feature dimension = total leaves, so keep trees small and few.
 - **When useful:** very large sparse CTR/ranking problems, models that need cheap frequent updates, or when linear serving/explanation of rules is wanted.
 
-**Example:** 8,000 rows, 20 features, test AUC: GBDT alone 0.9670; GBDT leaves + LR 0.9694; LR on raw features 0.9608. A small gain on a dataset where the GBDT is already strong. Treat the lift as an empirical question.
+**Example:** 8,000 rows, 20 features, test AUC: GBDT alone (trained on the whole training set) 0.966; GBDT leaves + LR 0.969; LR on raw features 0.961. A small gain on a dataset where the GBDT is already strong. Treat the lift as an empirical question.
 
 **Code:**
 ```python
@@ -1948,14 +1952,15 @@ X, y = make_classification(8000, 20, n_informative=8, flip_y=0.05, random_state=
 Xtr, Xte, ytr, yte = train_test_split(X, y, random_state=0)
 Xa, Xb, ya, yb = train_test_split(Xtr, ytr, test_size=0.5, random_state=0)       # trees on A, LR on B (reduces overfit)
 gb = GradientBoostingClassifier(n_estimators=50, max_depth=3, random_state=0).fit(Xa, ya)
+full = GradientBoostingClassifier(n_estimators=50, max_depth=3, random_state=0).fit(Xtr, ytr)   # fair baseline: all training rows
 leaf = lambda X_: gb.apply(X_)[:, :, 0]                                          # (n_samples, n_trees) leaf index per tree
 oh = OneHotEncoder(handle_unknown="ignore").fit(leaf(Xa))
 lr = LogisticRegression(max_iter=2000, C=0.5).fit(oh.transform(leaf(Xb)), yb)
-print("GBDT alone       AUC", round(roc_auc_score(yte, gb.predict_proba(Xte)[:, 1]), 4))
+print("GBDT alone       AUC", round(roc_auc_score(yte, full.predict_proba(Xte)[:, 1]), 4))
 print("GBDT leaves + LR AUC", round(roc_auc_score(yte, lr.predict_proba(oh.transform(leaf(Xte)))[:, 1]), 4))
 print("LR on raw        AUC", round(roc_auc_score(yte, LogisticRegression(max_iter=2000).fit(Xtr, ytr).predict_proba(Xte)[:, 1]), 4))
 ```
-Note the GBDT-alone line uses the half-data model (trained on A only), so the comparison is fair on data used for the trees.
+The GBDT-alone baseline is trained on all training rows, so both approaches get the same data (the hybrid splits it between the trees and the LR).
 
 **Follow-ups:**
 - *XGBoost/LightGBM version?* `pred_leaf=True` (XGBoost) or `pred_leaf=True` in LightGBM `predict` returns leaf indices.
@@ -1964,4 +1969,69 @@ Note the GBDT-alone line uses the half-data model (trained on A only), so the co
 
 **Common mistakes:** Training trees and LR on the same rows without regularisation. Using too many deep trees (huge, sparse, overfit encoding). Not refreshing the trees when the data drifts while only retraining the LR.
 
+### Q54 ⭐ 🟡 You retrain a boosted model every week. AUC is unchanged, but many individual decisions flip. How do you measure and reduce that?
+**Asked at:** Fraud, credit risk, lead scoring and ranking teams
+**Say this first (1 line):** AUC only says the ranking is as good, not the same, so I measure how many individual decisions change between old and new model, separate seed noise from real data change, and reduce it with smoother models, seed averaging or continued training, while still allowing changes the new data justifies.
 
+**Then explain:**
+- **Measure churn, not just AUC:** share of the action list (top 10%) that is replaced, share of decisions that flip at the threshold, mean score difference. Add it to the release checklist next to AUC and calibration.
+- **Find the source:** retrain twice on the **same data** with different seeds. If that already churns most of the amount, the noise is in the training, not in the new week.
+- **Reduce it:**
+  - Shallower trees, lower learning rate, more regularisation: less sensitive to small data changes.
+  - Average several seeds or bootstrap models (costs serving time).
+  - Continue the previous model with a few extra trees (`xgb_model` in XGBoost, `init_model` in LightGBM). Most stable, but it cannot unlearn old patterns, so schedule full retrains.
+  - Fix the pipeline: stable feature definitions, consistent category handling, same threshold-setting rule.
+- **Do not freeze it:** if the world changed, decisions should change. Release through a shadow run and review the flipped cases.
+
+**Example (synthetic, about 10% positives, run):** retraining on the same data with a new seed replaced 4.0% of the top-10% list; moving the training window by 1,000 rows replaced 4.6%, so most of the churn was seed noise. Shallower and slower: 2.2%. Five-seed average: 3.2%. Continuing the old model: 1.6%.
+
+**Code:**
+```python
+import numpy as np, xgboost as xgb
+from sklearn.datasets import make_classification
+from sklearn.metrics import roc_auc_score
+
+X, y = make_classification(14000, 20, n_informative=8, weights=[0.9], flip_y=0.02, random_state=0)
+Xpool, ypool, Xte, yte = X[:9000], y[:9000], X[9000:], y[9000:]
+week1, week2 = slice(0, 8000), slice(1000, 9000)          # rolling window: 1,000 rows leave, 1,000 arrive
+
+def fit(rows, seed, **kw):
+    p = dict(n_estimators=200, max_depth=6, learning_rate=0.1, subsample=0.8,
+             colsample_bytree=0.8, random_state=seed, n_jobs=1)
+    p.update(kw)
+    return xgb.XGBClassifier(**p).fit(Xpool[rows], ypool[rows])
+
+def report(name, old, new):
+    cut = np.quantile(old, 0.9)                            # act on the top 10% of scores
+    a, b = old >= cut, new >= np.quantile(new, 0.9)
+    print(f"{name:22s} AUC {roc_auc_score(yte, new):.4f}  mean|diff| {np.abs(new - old).mean():.3f}"
+          f"  top-10% list replaced {1 - (a & b).sum() / a.sum():.1%}")
+
+def score(models):
+    return np.mean([m.predict_proba(Xte)[:, 1] for m in models], axis=0)
+
+report("same data, new seed", score([fit(week1, 0)]), score([fit(week1, 1)]))
+report("full retrain", score([fit(week1, 0)]), score([fit(week2, 1)]))
+report("shallower, slower", score([fit(week1, 0, max_depth=3, learning_rate=0.03, n_estimators=600)]),
+       score([fit(week2, 1, max_depth=3, learning_rate=0.03, n_estimators=600)]))
+report("average of 5 seeds", score([fit(week1, s) for s in range(5)]), score([fit(week2, s) for s in range(5, 10)]))
+old = fit(week1, 0)
+new = xgb.XGBClassifier(n_estimators=20, max_depth=6, learning_rate=0.05, random_state=1, n_jobs=1).fit(
+    Xpool[8000:9000], ypool[8000:9000], xgb_model=old.get_booster())      # 20 extra trees on the new rows only
+report("continue the old model", score([old]), score([new]))
+```
+Output (XGBoost 3.5, one thread):
+```text
+same data, new seed    AUC 0.9529  mean|diff| 0.009  top-10% list replaced 4.0%
+full retrain           AUC 0.9509  mean|diff| 0.011  top-10% list replaced 4.6%
+shallower, slower      AUC 0.9482  mean|diff| 0.011  top-10% list replaced 2.2%
+average of 5 seeds     AUC 0.9526  mean|diff| 0.007  top-10% list replaced 3.2%
+continue the old model AUC 0.9514  mean|diff| 0.007  top-10% list replaced 1.6%
+```
+
+**Follow-ups:**
+- *Why does a seed change anything?* Row and column sampling pick different splits, and near-equal splits lead to different trees (see Q46).
+- *Is stability worth some accuracy?* If a flipped decision has a cost (a customer approved last week and declined today), yes; agree the limit with the business.
+- *How is this different from drift monitoring?* Drift compares data over time; this compares two models on the same data.
+
+**Common mistakes:** Releasing on AUC alone. Blaming data drift without a same-data baseline. Continuing training forever without a full refit. Comparing raw scores when only the decision matters.

@@ -1,9 +1,9 @@
 # Book 1 — Part 03: Classification Metrics, Class Imbalance, Calibration, Thresholding
 
 **Topic:** precision/recall/F1/ROC-AUC/PR-AUC/log-loss, imbalance (SMOTE, class weights, resampling), calibration, thresholding, cost-sensitive learning
-**Target:** 45 questions | **Actual:** 48 questions (⭐⭐⭐ 17, ⭐⭐ 21, ⭐ 10) | **Date:** 2026-10-20
+**Target:** 45 questions | **Actual:** 49 questions | **Date:** 2026-12-24
 
-> Dedupe pass: removed 1 cross-part duplicate(s); renumbered Q1–Q48.
+> Stars re-rated 2026-12-24 to current interview frequency. Code checked with scikit-learn 1.10, imbalanced-learn and NumPy 2.5 (scikit-learn 1.10 deprecates `C` in favour of `alpha = 1/C`; `C` still works with a warning).
 
 ---
 
@@ -84,7 +84,7 @@ print(p, r, s, 2*p*r/(p+r))  # 0.667 0.8 0.956 0.727
 
 **Common mistakes:** Saying "always maximise recall" with no cost for false alarms; ignoring that precision depends on base rate.
 
-### Q4 ⭐⭐⭐ 🟢 What is stratified splitting / stratified k-fold and why is it essential for imbalanced data?
+### Q4 ⭐⭐ 🟢 What is stratified splitting / stratified k-fold and why is it essential for imbalanced data?
 **Asked at:** Freshers to mid-level, services, GCCs
 **Say this first (1 line):** Stratified splitting keeps the class ratio the same in every train/validation/test fold, so rare positives are spread evenly instead of by luck.
 
@@ -166,7 +166,7 @@ print(roc_auc_score(y, s), average_precision_score(y, s))  # ~0.92, ~0.26
 
 **Common mistakes:** Saying "ROC-AUC is wrong for imbalance" (it is not wrong, just less sensitive to FP); forgetting PR baseline = prevalence.
 
-### Q7 ⭐⭐⭐ 🟡 How is F1 different from ROC-AUC? Can you have high AUC and low F1?
+### Q7 ⭐⭐ 🟡 How is F1 different from ROC-AUC? Can you have high AUC and low F1?
 **Asked at:** Snowflake-type product cos, services
 **Say this first (1 line):** AUC measures ranking quality across all thresholds; F1 measures one chosen threshold, so yes, you can have high AUC and low F1 if the threshold is badly placed or the positive class is rare.
 
@@ -237,7 +237,7 @@ for m in (m0, m1, m2):
 
 **Common mistakes:** Resampling the test set; jumping to SMOTE as the default; judging with accuracy; not recalibrating afterwards.
 
-### Q9 ⭐⭐⭐ 🟡 How does SMOTE work and what are its limitations (high dimensions, categorical data, noise, overlapping classes)?
+### Q9 ⭐⭐ 🟡 How does SMOTE work and what are its limitations (high dimensions, categorical data, noise, overlapping classes)?
 **Asked at:** Services, GCCs, product cos
 **Say this first (1 line):** SMOTE creates synthetic minority points by interpolating between a minority sample and one of its nearest minority neighbours; it works on dense numeric data and fails on high-dimensional, categorical or noisy overlapping data.
 
@@ -330,7 +330,7 @@ print(cross_val_score(pipe, X, y, cv=cv, scoring="average_precision").mean())   
 ```python
 from xgboost import XGBClassifier
 neg, pos = 9700, 300                     # counts in the training data
-model = XGBClassifier(scale_pos_weight=neg/pos, eval_metric="aucpr")   # not executed here; xgboost API usage only
+model = XGBClassifier(scale_pos_weight=neg/pos, eval_metric="aucpr")   # builds the model only; call .fit(X_train, y_train) next
 ```
 
 **Follow-ups:**
@@ -351,6 +351,7 @@ model = XGBClassifier(scale_pos_weight=neg/pos, eval_metric="aucpr")   # not exe
   - Business constraint: highest recall subject to precision >= X, or flag the top-k within review capacity.
   - Youden's J (TPR - FPR) for balanced-cost screening.
 - Choose on validation data (or via CV out-of-fold predictions), then report on a separate test set. Re-check when base rate drifts.
+- scikit-learn has this built in: `TunedThresholdClassifierCV` picks the threshold by internal CV for a metric you give it.
 
 **Example (synthetic, 3% positives, balanced logistic regression, run):** On the validation set, best-F1 threshold = 0.89, F1 = 0.379 vs F1 = 0.202 at 0.5. On a separate test set the same threshold gives F1 0.390 vs 0.210 at 0.5: the gain holds. (Here the test number came out slightly higher than validation; with few positives the gap can go either way, so do not read much into it.)
 
@@ -468,14 +469,24 @@ print(brier_score_loss(y, p), brier_score_loss(y, p_bad))    # 0.074 vs 0.260
 6. Model: try gradient boosting; tune for PR-AUC; recalibrate if using probabilities.
 7. Validate with stratified/out-of-time CV and report precision too, since recall alone can be gamed.
 
-**Example (hand-built illustration):** 1,000 rows, 10 positives, model catches 1 (recall 10%), accuracy 99.1%. Lowering the threshold lifts recall to 60% at 25% precision, with accuracy 97.8%: accuracy fell, usefulness rose.
+**Example (synthetic, 1% positives, 10,000 test rows, run):** At threshold 0.5: accuracy 0.991, precision 0.79, recall 0.15 (predicting "all negative" already scores 0.990). With a threshold chosen on validation for 60% recall (about 0.057): accuracy 0.969, precision 0.18, recall 0.56. Accuracy fell and usefulness rose.
 
 **Code:**
 ```python
-# not executed: skeleton; assumes y_val and scores from your own validation set
-from sklearn.metrics import classification_report, precision_recall_curve
-print(classification_report(y_val, (scores >= 0.5).astype(int)))
-p, r, t = precision_recall_curve(y_val, scores)   # pick t with required recall
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, precision_score, recall_score, precision_recall_curve
+rng = np.random.default_rng(0); n = 40000
+y = (rng.random(n) < 0.01).astype(int); X = rng.normal(size=(n, 6)); X[:, :3] += 1.2 * y[:, None]
+m = LogisticRegression(max_iter=1000).fit(X[:20000], y[:20000])
+yv, sv = y[20000:30000], m.predict_proba(X[20000:30000])[:, 1]      # validation: choose threshold
+yt, st = y[30000:], m.predict_proba(X[30000:])[:, 1]                # test: report
+p, r, t = precision_recall_curve(yv, sv)
+th = t[r[:-1] >= 0.6].max()                                         # highest threshold with recall >= 0.6
+for c in [0.5, th]:
+    pred = st >= c
+    print(f"t={c:.3f} acc={accuracy_score(yt, pred):.3f} precision={precision_score(yt, pred):.2f} recall={recall_score(yt, pred):.2f}")
+# t=0.500 acc=0.991 precision=0.79 recall=0.15 | t=0.057 acc=0.969 precision=0.18 recall=0.56
 ```
 
 **Follow-ups:**
@@ -592,6 +603,7 @@ print(round(ap(y, s), 6), prf(y, (s > 1).astype(int)))
 | Effect on AUC | Unchanged | Can create ties, small change |
 
 - **Why held-out:** the model has already fit the training data, so its training scores are over-confident; calibrating on them learns the wrong mapping. Use a separate calibration set or cross-fitting (`CalibratedClassifierCV`).
+- **Current scikit-learn:** `CalibratedClassifierCV` also offers `method="temperature"` (added in 1.8), and `cv="prefit"` is gone: wrap an already-fitted model in `FrozenEstimator`.
 - Calibrating keeps the model; it only remaps outputs.
 
 **Example (synthetic, 11% positives, naive Bayes with a correlated feature pair, run):** raw Brier 0.0694, ECE 0.024; Platt Brier 0.0670, ECE 0.007; isotonic Brier 0.0672, ECE 0.005. AUC is 0.886 raw and with Platt (unchanged), 0.8856 with isotonic.
@@ -1042,16 +1054,20 @@ for s in (p, p**0.3):
 - **Evaluation:** report metrics on mature cohorts; for fresher feedback use early proxies (reviewer decisions, disputes, 30-day rate with later-adjusted estimates).
 - **Production:** the deployed model is always trained on stale labels, so monitor drift and retrain on a schedule.
 
-**Example (illustrative):** Maturity 90 days. To test in March, train on data up to the end of November, drop December, and tune on January. If you included December rows labelled today, the fraud rate there looks 30% lower than the truth.
+**Example (illustrative):** Maturity 90 days. To test on March the way production would see it, the model may use only labels that were mature on 1 March, so events up to early December. Train to the end of September, tune on October and November, treat December to February as the gap, and score March only once its labels have matured (late June). If instead you count December rows using labels from a few weeks later, the fraud rate there is understated.
 
 **Code:**
 ```python
-# not executed: skeleton; assumes a DataFrame df with event_ts and label_available_at columns
-import pandas as pd
-cut = pd.Timestamp("2026-06-30"); gap = pd.Timedelta(days=90)
-train = df[df.event_ts < cut - gap]
-valid = df[(df.event_ts >= cut) & (df.event_ts < cut + pd.Timedelta(days=30))]
-# label_available_at <= snapshot date for every row in train/valid
+import numpy as np, pandas as pd
+rng = np.random.default_rng(0)
+df = pd.DataFrame({"event_ts": pd.Timestamp("2025-07-01") + pd.to_timedelta(rng.integers(0, 365, 5000), unit="D")})
+df["label_available_at"] = df.event_ts + pd.Timedelta(days=90)
+test_start = pd.Timestamp("2026-03-01")
+known = df[df.label_available_at <= test_start]                      # what production would have had
+train = known[known.event_ts < "2025-10-01"]
+valid = known[known.event_ts >= "2025-10-01"]
+test = df[(df.event_ts >= test_start) & (df.event_ts < "2026-04-01")]
+print(len(train), len(valid), len(test), valid.event_ts.max().date())   # 1250 851 397 2025-12-01
 ```
 
 **Follow-ups:**
@@ -1071,7 +1087,7 @@ valid = df[(df.event_ts >= cut) & (df.event_ts < cut + pd.Timedelta(days=30))]
 - Do not use unpaired tests; do not use plain t-tests on fold scores (they are correlated).
 - Statistical significance is not business significance; also state the effect size.
 
-**Example (synthetic data with an interaction that a linear model misses, 3,000 test rows, 16% positives, run):** Logistic AUC 0.693, gradient boosting 0.861. Paired bootstrap difference 0.167, 95% CI [0.140, 0.190]. McNemar at 0.5: b = 49 (only logistic right), c = 153 (only boosting right), chi2 = 52.5, p ~ 4e-13. Both say boosting is better. (DeLong is the analytic version of the AUC test and would agree; I have not quoted its number here.)
+**Example (synthetic data with an interaction that a linear model misses, 3,000 test rows, 16% positives, run):** Logistic AUC 0.693, gradient boosting 0.861. Paired bootstrap difference 0.167, 95% CI [0.140, 0.190]. McNemar at 0.5: b = 48 (only logistic right), c = 153 (only boosting right), chi2 = 53.8, p ~ 2e-13 (boosting counts move by a row or so between library versions). Both say boosting is better. (DeLong is the analytic version of the AUC test and would agree; I have not quoted its number here.)
 
 **Code:**
 ```python
@@ -1092,7 +1108,7 @@ for _ in range(1000):
         d.append(roc_auc_score(y[i], pb[i]) - roc_auc_score(y[i], pa[i]))
 print(np.percentile(d, [2.5, 97.5]))                 # about [0.140, 0.190]
 ca, cb = (pa > .5) == y, (pb > .5) == y
-b, c = int((ca & ~cb).sum()), int((~ca & cb).sum())  # 49, 153
+b, c = int((ca & ~cb).sum()), int((~ca & cb).sum())  # about 48, 153
 print(b, c, chi2.sf((abs(b-c)-1)**2/(b+c), 1))        # statsmodels.stats.contingency_tables.mcnemar also works
 ```
 
@@ -1136,7 +1152,7 @@ print(log_loss(yte, P))                                               # 0.539
 
 **Common mistakes:** Passing hard labels to roc_auc_score; reporting weighted average only; assuming binary calibration plots extend directly; averaging scores that are not probabilities.
 
-### Q37 ⭐⭐ 🟡 What is focal loss and when does it help with class imbalance compared to class weights?
+### Q37 ⭐ 🟡 What is focal loss and when does it help with class imbalance compared to class weights?
 **Asked at:** CV/NLP-heavy product cos, deep learning teams
 **Say this first (1 line):** Focal loss multiplies cross-entropy by `(1 - p_t)^γ` so easy, well-classified examples contribute almost nothing and the gradient is dominated by hard examples; it helps when a flood of easy negatives drowns the signal, as in object detection, and it is not the same as class weights.
 
@@ -1245,7 +1261,7 @@ print(value, value / (tp + fp + fn + tn))        # 160000 16.0
 
 **Common mistakes:** Treating FP and FN as equal; leaving out capacity; presenting rupee value without stating assumptions; assuming the offer always works.
 
-### Q40 ⭐ 🟡 You use an LLM as a classifier or judge to label data. How do you evaluate it (metrics, imbalance, agreement with humans, calibration)?
+### Q40 ⭐⭐ 🟡 You use an LLM as a classifier or judge to label data. How do you evaluate it (metrics, imbalance, agreement with humans, calibration)?
 **Asked at:** GenAI-era loops, product cos (AI-era follow-up)
 **Say this first (1 line):** I treat the LLM like any classifier: build a human-labelled golden set that keeps the real class mix, measure precision, recall and per-class metrics with confidence intervals, check agreement with humans using Cohen's kappa against the human-human ceiling, and test calibration and bias.
 
@@ -1254,7 +1270,7 @@ print(value, value / (tp + fp + fn + tn))        # 160000 16.0
 - **Metrics:** per-class precision/recall/F1, confusion matrix, PR-AUC if you have scores. With imbalance, never report accuracy only. Bootstrap CIs.
 - **Agreement:** Cohen's kappa (LLM vs human) compared with human-human kappa. LLM agreement below human-human agreement means the task or rubric is ambiguous.
 - **Calibration:** verbalised confidence and logprobs are often overconfident; check a reliability curve and recalibrate on the golden set.
-- **Judge biases:** position bias (prefers first answer), verbosity bias, self-preference; test by swapping order and varying length, and use temperature 0 with multiple runs for stability.
+- **Judge biases:** position bias (prefers first answer), verbosity bias, self-preference; test by swapping order and varying length. Set temperature low where the API allows it (several reasoning models do not expose it), and run each item a few times to measure instability.
 - Re-run on prompt or model version change; use human spot checks in production.
 
 **Example (hand-built):** 200 items, human labels vs LLM labels: 85% agreement but kappa only 0.70. Here both the humans and the LLM label half the items positive, so chance agreement is 50% and kappa = (0.85 - 0.50) / (1 - 0.50) = 0.70. If humans agree with each other at kappa 0.78 (an assumed figure), the LLM is fairly close to the human ceiling.
@@ -1408,13 +1424,13 @@ print(T, log_loss(yte, sig(z_test)), log_loss(yte, p_test), roc_auc_score(yte, p
 
 **Common mistakes:** Fitting T on training data; expecting it to improve accuracy; assuming verbalised confidence is calibrated; forgetting to refit after fine-tuning or drift.
 
-### Q45 ⭐ 🔴 Code review: an LLM wrote a churn pipeline that applies SMOTE before train_test_split, reports accuracy, and tunes the threshold on the test set. List all the bugs and fix them.
+### Q45 ⭐⭐ 🔴 Code review: an LLM wrote a churn pipeline that applies SMOTE before train_test_split, reports accuracy, and tunes the threshold on the test set. List all the bugs and fix them.
 **Asked at:** AI-code-review rounds, product cos (AI-era question)
 **Say this first (1 line):** Four bugs: SMOTE before the split leaks synthetic copies of test points into training, accuracy is meaningless at this imbalance, the threshold is tuned on the test set, and the evaluation set is resampled so it no longer reflects reality.
 
 **Buggy snippet:**
-```python
-# not executed as-is: a code-review fragment (imports/data are those of the fixed code below); the run is reported in the Example
+```text
+# review fragment, not standalone (imports and data are those of the fixed code below)
 X_res, y_res = SMOTE().fit_resample(X, y)                  # bug 1
 Xtr, Xte, ytr, yte = train_test_split(X_res, y_res)        # test is now synthetic/balanced
 clf = LogisticRegression().fit(Xtr, ytr)
@@ -1449,7 +1465,7 @@ pipe.fit(Xd, yd); pt = pipe.predict_proba(Xtest)[:, 1]      # test used once
 print(t, f1_score(ytest, pt > t), average_precision_score(ytest, pt))   # 0.76 0.407 0.349
 ```
 
-**Example (run, synthetic data with 9.4% positives in the full set and in the stratified test split):** Buggy pipeline: accuracy 0.77, recall 0.89 and F1 0.79 on a resampled, balanced test set (the buggy snippet's imports and data as in the fixed code). Fixed pipeline on a real-prevalence test set: threshold 0.76, F1 0.407, precision 0.370, recall 0.452, AP 0.349. Always-negative accuracy on the real test set is 0.906, so the buggy accuracy of 0.77 is not even comparable, and the buggy F1 of 0.79 is nearly double the honest 0.41.
+**Example (run, synthetic data with 9.4% positives in the full set and in the stratified test split):** Buggy pipeline: accuracy about 0.77, recall 0.84 to 0.89 and F1 about 0.79 (it has no seed, so it moves from run to run) on a resampled, balanced test set (the buggy snippet's imports and data as in the fixed code). Fixed pipeline on a real-prevalence test set: threshold 0.76, F1 0.407, precision 0.370, recall 0.452, AP 0.349. Always-negative accuracy on the real test set is 0.906, so the buggy accuracy of 0.77 is not even comparable, and the buggy F1 of 0.79 is nearly double the honest 0.41.
 
 **Follow-ups:**
 - *Is the fixed F1 "worse"?* It is honest. The buggy number measured a different, easier problem.
@@ -1533,6 +1549,7 @@ score = -iso.score_samples(X_new)      # higher = more anomalous: about 0.40 for
 - **Impossibility:** with different prevalences and an imperfect classifier, equal TPR/FPR forces unequal PPV. If prevalence is equal or the classifier is perfect, both can hold.
 - **Per-group thresholds:** can equalise TPR or FPR but may be illegal (disparate treatment) in some jurisdictions and in lending; legal review needed. Alternatives: better features and data, in-processing constraints, post-processing, or one calibrated score with a single threshold plus monitoring.
 - Document choices, report per-group metrics with CIs, and handle small groups carefully.
+- Regulation: the EU AI Act lists credit scoring as high-risk. A 2026 amendment moved those obligations to 2 December 2027; check the current text before quoting dates.
 
 **Example (simulated, run):** Group A prevalence 29%, group B 10%. Same score distribution given class and threshold 0.5. TPR: 0.764 vs 0.792, FPR: 0.225 vs 0.226 (equalized odds holds approximately). PPV: 0.580 vs 0.284. Calibration by group fails, because the same score means different risk in B.
 
@@ -1553,3 +1570,62 @@ for g in groups:
 - *Sensitive attribute unavailable?* Proxies; audit using it at evaluation time where permitted.
 
 **Common mistakes:** Claiming a model is "fair" using one metric; per-group thresholds without legal review; ignoring base rate differences; small subgroups with noisy estimates.
+
+### Q49 ⭐⭐ 🟡 You can label only 500 production cases. How do you estimate the precision and recall of a deployed classifier?
+**Asked at:** Trust and safety, fraud, content moderation, LLM-classifier teams
+**Say this first (1 line):** I label a stratified sample, not a uniform one: a slice of the flagged cases for precision, and unflagged cases split by score band (more labels on near-misses) for recall, then weight each band back to its real size and report confidence intervals.
+
+**Then explain:**
+- **Precision is easy:** sample from what was flagged and count how many are right.
+- **Recall is hard:** the missed positives hide in the huge unflagged pile. With 1% prevalence, a uniform 500 labels contain about 5 positives, which says almost nothing.
+- **Stratify by score:** put most unflagged labels just below the threshold, where misses are likely.
+- **Weight back:** estimated positives in a band = positive rate in its sample x rows in the band. Recall = positives found in the flagged band / estimated positives in all bands.
+- **Zero positives in a band is not zero:** by the rule of three, 0 out of 100 only says the rate is below about 3% (95% confidence). On a band of 176,000 rows that could hide thousands of positives. The bootstrap cannot see this, so say it out loud.
+- **Keep the sample honest:** random within each band, labelled blind to the model score, refreshed regularly. It also becomes your drift monitor.
+
+**Example (simulated, 200,000 items, 1% positive, run):** true precision 0.400 and recall 0.760. Stratified (200 flagged + 300 unflagged): precision 0.430 [0.36, 0.50], recall 0.720 [0.56, 0.94]. A uniform sample of 500 gives a recall estimate that ranges from 0.33 to 1.00 in 95% of repeats.
+
+**Code:**
+```python
+import numpy as np
+
+rng = np.random.default_rng(0)
+N = 200_000
+y = (rng.random(N) < 0.01).astype(int)                         # truth: hidden in real life
+score = 1 / (1 + np.exp(-(rng.normal(size=N) + 3.0 * y - 4)))  # model score
+flag = score >= 0.15
+true_p, true_r = y[flag].mean(), y[flag].sum() / y.sum()
+
+# strata: flagged, then unflagged split by score (near-misses get more labels)
+q90, q99 = np.quantile(score[~flag], [0.90, 0.99])
+strata = [flag, ~flag & (score >= q99), ~flag & (score >= q90) & (score < q99), ~flag & (score < q90)]
+budget = [200, 100, 100, 100]                                   # 500 human labels
+
+def estimate(samples):
+    pos = [s.sum() / len(s) * m.sum() for s, m in zip(samples, strata)]   # positives per stratum
+    return samples[0].mean(), pos[0] / sum(pos)                           # precision, recall
+
+labels = [y[rng.choice(np.flatnonzero(m), k, replace=False)] for m, k in zip(strata, budget)]
+boot = np.array([estimate([rng.choice(s, len(s)) for s in labels]) for _ in range(2000)])
+lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+p_hat, r_hat = estimate(labels)
+print(f"truth      precision {true_p:.3f}  recall {true_r:.3f}")
+print(f"stratified precision {p_hat:.3f} [{lo[0]:.2f}, {hi[0]:.2f}]  recall {r_hat:.3f} [{lo[1]:.2f}, {hi[1]:.2f}]")
+print("positives found per stratum:", [int(s.sum()) for s in labels])
+
+# the naive alternative: 500 labels drawn uniformly, repeated 1000 times
+rec = []
+for _ in range(1000):
+    i = rng.choice(N, 500, replace=False)
+    if y[i].sum(): rec.append(y[i][flag[i]].sum() / y[i].sum())
+print("uniform sample recall, 95% range:", np.percentile(rec, [2.5, 97.5]).round(2), " flagged share", round(flag.mean(), 4))
+# truth 0.400 / 0.760 | stratified 0.430 [0.36, 0.50], 0.720 [0.56, 0.94] | per stratum [86, 6, 3, 0]
+# uniform [0.33 1.]  flagged share 0.0193
+```
+
+**Follow-ups:**
+- *How do you split the budget?* More where uncertainty times size is largest (Neyman allocation); revisit after the first round.
+- *Can an LLM label instead?* Only after checking it against humans on a sample, then correct for its errors (see Q40).
+- *Labels arrive late?* Use matured cohorts only (see Q34).
+
+**Common mistakes:** Estimating recall from flagged cases only; pooling a stratified sample without weights; reporting point estimates with no interval; treating "no positives found" as proof there are none.

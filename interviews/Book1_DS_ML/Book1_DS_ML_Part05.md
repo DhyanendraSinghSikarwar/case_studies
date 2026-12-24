@@ -2,11 +2,11 @@
 
 **Topic:** k-means, hierarchical, DBSCAN, GMM; PCA/t-SNE/UMAP; anomaly/outlier detection (Isolation Forest, LOF, autoencoders)
 
-**Target:** 40 | **Actual:** 46 (⭐⭐⭐ 12, ⭐⭐ 23, ⭐ 11) | **Date:** 2026-10-20
+**Target:** 40 | **Actual:** 47 | **Date:** 2026-12-24
 
 Web sources for this niche were thin; most questions are expert gap-check additions (see research_notes/Book1_Part05_sources.md).
 
-> Dedupe pass: removed 1 cross-part duplicate(s); renumbered Q1–Q46.
+> Stars re-rated 2026-12-24 to current interview frequency. Code checked with scikit-learn 1.10, NumPy 2.5, SHAP 0.54, umap-learn 0.6 and faiss-cpu 1.16.
 
 ---
 
@@ -363,7 +363,7 @@ Output: `ARI vs true group  raw: 0.0  scaled: 0.56`.
 
 **Common mistakes:** Fitting the scaler on all data before the split. Label-encoding categories (implies fake order). Using one-hot at full weight so a 12-level categorical swamps numerics. Scaling away a meaningful unit like pixel intensities.
 
-### Q11 ⭐⭐⭐ 🟡 How do you decide how many principal components to keep? (explained variance, scree, cross-validation)
+### Q11 ⭐⭐ 🟡 How do you decide how many principal components to keep? (explained variance, scree, cross-validation)
 **Asked at:** Product cos, GCCs, Europe
 **Say this first (1 line):** I keep enough components to explain a target share of variance (often 90-95%), cross-check with a scree plot, and when there is a downstream task I pick the number by cross-validated performance of that task.
 
@@ -608,7 +608,7 @@ Output: `blobs sil 0.472`, `moons: kmeans sil 0.489  DBSCAN (correct shape) sil 
 **Then explain:**
 - **Why init matters:** k-means only finds a local minimum. Two centres starting inside one true cluster and none in another gives a poor, stuck solution.
 - **k-means++ steps:** (1) choose one centre uniformly at random; (2) for every point compute D(x)², the squared distance to the nearest chosen centre; (3) sample the next centre with probability proportional to D(x)²; (4) repeat until k centres, then run Lloyd's.
-- **n_init:** run the whole thing several times with different seeds and keep the lowest inertia. from sklearn 1.4 the default is `"auto"`, which means 1 run with k-means++ (10 with random init); older versions defaulted to 10. Set it explicitly.
+- **n_init:** run the whole thing several times with different seeds and keep the lowest inertia. From sklearn 1.4 the default is `"auto"`, which means 1 run with k-means++ (10 with random init); older versions defaulted to 10. Set it explicitly.
 - **Cost:** init is O(n·k·d), small compared with the iterations.
 - **Extras:** k-means|| for distributed data; sampling-based or mini-batch variants for huge data.
 
@@ -715,7 +715,7 @@ Output: `AUC 1.0 | threshold 0.067 | anomalies caught 1.0 | false alarms 0.015`.
 
 **Common mistakes:** Not scaling inputs. Choosing the threshold on data that includes anomalies. Making the bottleneck too wide. Skipping simple baselines. Never retraining as normal behaviour drifts.
 
-### Q20 ⭐⭐ 🟡 What is the relationship between PCA and k-means?
+### Q20 ⭐ 🟡 What is the relationship between PCA and k-means?
 **Asked at:** Data Scientist/MLE loops (Interview Query tag, March 2025)
 **Say this first (1 line):** Both are about variance: PCA finds the directions of greatest variance, k-means minimises within-cluster variance, and the two are mathematically linked (Ding and He, 2004, showed that the continuous relaxation of the k-means cluster indicators is solved by the top k−1 principal components, so PCA gives a relaxed, approximate k-means solution); in practice we run PCA first to denoise and speed up k-means.
 
@@ -866,13 +866,14 @@ for name, A in (("raw 100-D", X), ("PCA to 10-D", Z)):
 ```
 Output: `raw 100-D | clusters: 5 | noise %: 0.0 | ARI: 1.0`, `PCA to 10-D | clusters: 5 | noise %: 0.0 | ARI: 1.0`.
 
-**UMAP version (not executed: `umap-learn` is not installed here):**
+**UMAP version** (needs `pip install umap-learn`; run after the block above, on the same `X` and `y`):
 ```python
 import umap
 from sklearn.cluster import HDBSCAN
 Z = umap.UMAP(n_neighbors=30, min_dist=0.0, n_components=10,
               metric="cosine", random_state=42).fit_transform(X)
-labels = HDBSCAN(min_cluster_size=50).fit_predict(Z)
+labels = HDBSCAN(min_cluster_size=50, copy=True).fit_predict(Z)
+print(len(set(labels) - {-1}), round(adjusted_rand_score(y, labels), 3))   # 5 1.0
 ```
 
 **Follow-ups:**
@@ -1003,7 +1004,7 @@ Output: `all features: 0.982`, `PCA(2): 0.509`, `PCA(11): 0.982`.
 
 **Common mistakes:** Choosing k by explained variance alone. Fitting PCA on the full data before the train/test split. Applying PCA before tree models "to reduce dimensions". Forgetting that regulated models need explainable features.
 
-### Q27 ⭐⭐ 🟡 How do you cluster high-dimensional data such as text or user embeddings? (reduce then cluster, cosine distance, HDBSCAN, BERTopic)
+### Q27 ⭐⭐⭐ 🟡 How do you cluster high-dimensional data such as text or user embeddings? (reduce then cluster, cosine distance, HDBSCAN, BERTopic)
 **Asked at:** Product cos, Spotify/Zalando, GenAI-adjacent teams
 **Say this first (1 line):** Normalise the vectors so distance means cosine similarity, reduce dimensions (PCA, then optionally UMAP) to fight the curse of dimensionality, cluster with k-means or HDBSCAN, and then check the clusters by reading samples, because high-dimensional clusters are easy to fake.
 **Then explain:**
@@ -1036,7 +1037,7 @@ print("kmeans ARI:", round(adjusted_rand_score(y[core], km[core]), 3), " hdbscan
 print("hdbscan clusters:", len(set(hd) - {-1}), " junk labelled noise %:", round(100 * (hd[~core] == -1).mean(), 1))
 ```
 Output: `kmeans ARI: 1.0  hdbscan ARI: 1.0`, `hdbscan clusters: 7  junk labelled noise %: 0.7`.
-(UMAP version, not executed because `umap-learn` is not installed: `umap.UMAP(n_components=10, metric="cosine", min_dist=0.0)` then HDBSCAN, as in Q23.)
+(With UMAP instead of PCA, `umap.UMAP(n_components=10, metric="cosine", min_dist=0.0, random_state=42)` on the raw `X`, the same HDBSCAN call found 6 clusters, ARI 1.0 on the real points, and gave no junk a noise label: every junk vector was absorbed into a real cluster.)
 
 **Follow-ups:**
 - *How to choose k for embeddings?* Silhouette is weak here; use stability, topic coherence, and what the business can act on. Or let HDBSCAN decide, then merge small clusters.
@@ -1167,7 +1168,7 @@ Output: `k 2 0.98`, `k 3 0.972`, `k 6 0.728`, `k 10 0.647`, `PSI example: 0.239`
 
 **Common mistakes:** Re-fitting k-means every run so labels change meaning. Judging stability with one seed. Monitoring only accuracy-style metrics (there are none here) instead of segment shares and feature drift. Naming segments once and never checking they still match behaviour.
 
-### Q31 ⭐⭐ 🟡 External clustering metrics when ground truth exists: ARI, NMI, purity, V-measure. When are they appropriate?
+### Q31 ⭐ 🟡 External clustering metrics when ground truth exists: ARI, NMI, purity, V-measure. When are they appropriate?
 **Asked at:** Product cos, GCCs
 **Say this first (1 line):** These compare cluster labels with known classes and ignore label names; ARI is the safest default because it is corrected for chance, NMI and V-measure measure shared information, and purity is simple but breaks if you use many clusters, so I report ARI plus one more and never use purity alone.
 **Then explain:**
@@ -1249,7 +1250,7 @@ Output: `naive z flags: 0 | weekday baseline flags: [90, 125]`.
 **Then explain:**
 - **SVD:** any matrix X = U Σ Vᵀ. Columns of V are right singular vectors; singular values in Σ give strength.
 - **Link to PCA:** if X is centred, XᵀX/(n−1) is the covariance matrix, so V holds the principal directions and the PC variances are σ²/(n−1). PCA scores are UΣ.
-- **Why Truncated SVD:** centring subtracts the column mean from every entry, which turns a sparse matrix dense (memory blow-up, e.g. 1M × 100k). Skipping the centring lets you use sparse algorithms (randomized SVD, ARPACK) and only compute the top k.
+- **Why Truncated SVD:** explicitly centring subtracts the column mean from every entry, which turns a sparse matrix dense (memory blow-up, e.g. 1M × 100k). Skipping the centring lets you use sparse algorithms (randomized SVD, ARPACK) and only compute the top k.
 - **Cost of not centring:** the first component often just points to the mean direction, and "explained variance" is not the same as in PCA. For TF-IDF that is acceptable (LSA); drop or ignore the first component if it mostly encodes the average.
 - **LSA (latent semantic analysis):** TF-IDF matrix, then Truncated SVD to 100-300 dims, giving dense document vectors where similar-topic documents are close (cosine). Also used for collaborative filtering (a simple matrix-factorisation baseline) and as PCA before clustering sparse data.
 - **Rule:** dense, small, or you need true variance explained: PCA. Sparse, big: TruncatedSVD.
@@ -1276,13 +1277,13 @@ print("components == Vt up to sign:", np.allclose(np.abs(pca.components_), np.ab
 Output: `TruncatedSVD ratio: [0.003 0.075 0.074 0.006]`, `PCA ratio: [0.076 0.074 0.006 0.006]`, then `True`, `True`.
 
 **Follow-ups:**
-- *Does sklearn PCA accept sparse input?* Not in the standard solver (it must centre); use TruncatedSVD, or implicit centring tricks.
+- *Does sklearn PCA accept sparse input?* Yes in current versions (since 1.4 with `svd_solver="arpack"`, and newer solvers too): it centres implicitly without making the matrix dense. TruncatedSVD is still the usual choice for LSA.
 - *LSA vs embeddings?* LSA is linear, cheap and interpretable; neural embeddings capture richer semantics and word order.
 - *How is it computed at scale?* Randomized SVD: project onto a random low-rank subspace, then SVD the small matrix.
 
 **Common mistakes:** Calling PCA on a huge sparse matrix after `.toarray()`. Believing the two give identical components without centring. Reading the explained variance of TruncatedSVD as true variance. Not normalising TF-IDF rows before LSA similarity.
 
-### Q34 ⭐⭐ 🔴 Derive PCA: show that principal components are eigenvectors of the covariance matrix, and relate it to SVD.
+### Q34 ⭐ 🔴 Derive PCA: show that principal components are eigenvectors of the covariance matrix, and relate it to SVD.
 **Asked at:** Microsoft IDC, Amazon, research-leaning MLE
 **Say this first (1 line):** The first principal component is the unit vector w that maximises the variance of the projected data, wᵀΣw; a Lagrange multiplier turns this into Σw = λw, so w is an eigenvector of the covariance matrix Σ, and the best choice is the one with the largest eigenvalue; the SVD of the centred data gives the same directions directly.
 **Then explain (derivation):**
@@ -1372,7 +1373,7 @@ Output: all six lines print `True`.
 - **Pick OCSVM** for small, clean, mostly-normal training data where a smooth boundary is expected (novelty detection), and when you can tune gamma/nu with some labelled checks. nu is roughly an upper bound on the share of training points treated as outliers.
 - All need a threshold chosen from review capacity (Q28) and none gives probabilities.
 
-**Example:** Two normal blobs of different density plus 2% uniform anomalies. AUC at n=2,000: IF 0.896, OCSVM 0.810, LOF 0.841; at n=8,000: IF 0.929, OCSVM 0.842, LOF 0.867. In the final run, OCSVM fit+score time grew from 0.15 s to 0.97 s for 4x the data (superlinear); timings are noisy on one laptop (an earlier run gave 0.06 s and 0.46 s), so only the trend matters.
+**Example:** Two normal blobs of different density plus 2% uniform anomalies. AUC at n=2,000: IF 0.896, OCSVM 0.810, LOF 0.841; at n=8,000: IF 0.929, OCSVM 0.842, LOF 0.867. OCSVM fit+score time grew much faster than the data (roughly 6 to 10 times for 4 times the rows in repeat runs), so it scales superlinearly; timings are machine dependent and only the trend matters.
 
 **Code:**
 ```python
@@ -1409,7 +1410,7 @@ Output: `2000 IF AUC 0.896 | OCSVM AUC 0.810 | LOF AUC 0.841` and `8000 IF AUC 0
 **Asked at:** AI-era rounds: Microsoft IDC, product cos, Europe scale-ups
 **Say this first (1 line):** It runs without errors, so it looks right, but it clusters a t-SNE picture, picks k=8 without evidence, fits the scaler and PCA on all data with no holdout, leaves sources of randomness unfixed in places, and never checks that the clusters are real; I would rebuild it as one pipeline and validate stability on held-out data.
 **Buggy snippet (LLM output; excerpt, imports omitted):**
-```python
+```text
 X = StandardScaler().fit_transform(X)                  # fit on ALL data
 Z = PCA(0.95).fit_transform(X)                         # fit on ALL data
 emb = TSNE(2).fit_transform(Z)                         # no random_state
@@ -1472,12 +1473,12 @@ Output: `silhouette in t-SNE space 0.334 | in scaled feature space 0.003`, `shar
 
 **Common mistakes:** Trusting code because it runs and prints a nice silhouette. Believing the t-SNE picture is evidence. Forgetting that production needs `transform` for new data. Reviewing only syntax, not the evaluation logic.
 
-### Q38 ⭐ 🟡 GenAI follow-up: how would you use an LLM to name or interpret clusters, and how do you validate that the labels are correct?
+### Q38 ⭐⭐ 🟡 GenAI follow-up: how would you use an LLM to name or interpret clusters, and how do you validate that the labels are correct?
 **Asked at:** GenAI-adjacent product teams, Europe scale-ups
 **Say this first (1 line):** I give the LLM evidence per cluster (top terms or feature profile plus a few representative and a few random examples, and the neighbouring clusters), ask for a short name and a one-line definition, and then validate the names with held-out examples, a human spot check and a "can the label be used to re-assign items" test, because an LLM will write a confident name for any cluster, even a mixed one.
 **Then explain:**
 - **Inputs for the prompt:** top c-TF-IDF terms (text) or standardised feature means vs overall (behavioural segments); 5-10 examples closest to the centroid; 3-5 random members (so it sees the spread, not just the typical items); sizes; names of nearby clusters to force it to be distinct.
-- **Output format:** JSON with `name` (3-5 words), `definition`, `include_if`, `exclude_if`, `confidence`, and `mixed_themes: true/false`. Temperature 0.
+- **Output format:** JSON with `name` (3-5 words), `definition`, `include_if`, `exclude_if`, `confidence`, and `mixed_themes: true/false`. Use a low temperature where the model allows it, and re-run to see how much names move.
 - **Validation:**
   - **Label-to-item test:** give a different LLM call only the names and definitions plus held-out items, ask it to assign each item to a label; compare with the true cluster (accuracy/ARI). Low agreement means vague or overlapping labels.
   - **Human review:** domain experts rate 20-30 items per cluster; check inter-rater agreement.
@@ -1685,14 +1686,14 @@ Output: `best by BIC: ('full', 3) 10195.9`; the failure message for `reg_covar=0
 **Asked at:** Fintech, regulated GCCs (JPMC), Klarna
 **Say this first (1 line):** I attribute the anomaly score to features: TreeSHAP for Isolation Forest, per-feature residuals for PCA/autoencoders, or a simple "set this feature to normal and see how much the score drops" check, and then turn the top two or three features into a plain-language reason with the typical range for comparison.
 **Then explain:**
-- **SHAP on Isolation Forest:** `shap.TreeExplainer(iso)` works on sklearn's IsolationForest; the values explain the score (decision function): negative values push the point towards "anomaly". Sum of values + baseline = the model output, so it is additive and faithful to the model.
+- **SHAP on Isolation Forest:** `shap.TreeExplainer(iso)` works on sklearn's IsolationForest, but what it explains is the **average path length** (tree depth), not `score_samples` or `decision_function`. Negative values shorten the path, so they push towards "anomaly"; baseline + sum of values = this point's path length.
 - **Reconstruction-based (PCA/autoencoder):** the squared error per feature, (x_j − x̂_j)², shows which features the model could not reproduce. Standardise features first so units do not dominate. Caveat: in a correlated block, error can spread to features that are fine (smearing).
 - **Model-agnostic fallback:** replace one feature by its median (or a typical value) and measure the score drop; or compare the feature with the population percentile. Cheap, easy to explain, ignores interactions.
 - **Distance/density methods (LOF, kNN):** show the nearest normal neighbours and the feature differences.
 - **Presenting it:** "amount is 6x the usual and distance from home is 400 km against a median of about 3 km" beats a SHAP plot for an analyst or a regulator. Provide reason codes, and keep the logs for audit.
 - **Limits:** attribution explains the model, not the cause; correlated features share credit; unscaled or leaky features give misleading reasons; explanations can themselves leak detection logic to an adversary, so expose them to analysts, not to end users.
 
-**Example:** Synthetic transactions (6 features). The flagged one has an amount 6x the mean and a 400 km distance, everything else normal. Score 0.668 vs a typical 0.44. Median-replacement score drop: dist_km 0.111, amount 0.108, others about 0. TreeSHAP: amount −3.22, dist_km −3.34 (strongly towards anomaly), the other four features small and slightly positive (0.05 to 0.22). Both methods give the same two reasons.
+**Example:** Synthetic transactions (6 features). The flagged one has an amount 6x the mean and a 400 km distance, everything else normal. Score 0.668 vs a typical 0.44. Median-replacement score drop: dist_km 0.111, amount 0.108, others about 0. TreeSHAP (in path-length units): amount −3.22, dist_km −3.34, taking the path from a baseline of about 11.9 down to about 6; the other four features are small and slightly positive (0.05 to 0.22). Both methods give the same two reasons.
 
 **Code:**
 ```python
@@ -1794,7 +1795,7 @@ Output: `normal digit 1 | Deep SVDD AUC 0.924`; `normal digit 0 | Deep SVDD AUC 
 - **Cheaper alternatives for density:** HDBSCAN on a sample or on UMAP-reduced data, or k-means with many centroids (micro-clusters) and then merge.
 - **Operational:** daily or weekly batch, a frozen model, written assignments to a table, and drift monitoring (Q30).
 
-**Example:** 300,000 points, 20 dims, 20 clusters (a scaled-down test). Full k-means: 5.9 s, objective 23,981,616. Mini-batch (batch 4,096): 0.1 s, 23,985,323 (+0.02%). Fit on a 20,000-point sample then assign all: well under a second, 24,004,136 (+0.1%). DBSCAN on the same data is the slow one: in an earlier run, n = 5,000 / 10,000 / 20,000 took 0.04 / 0.13 / 0.36 s (about 3x per doubling, close to quadratic), but repeat runs on a busy machine gave erratic timings, so treat that as indicative only. The argument rests on the O(n²) worst case, not on these numbers. Timings are machine dependent; the objective values are reproducible.
+**Example:** 300,000 points, 20 dims, 20 clusters (a scaled-down test). Full k-means: 5.9 s, objective 23,981,616. Mini-batch (batch 4,096): 0.1 s, about 23,989,900 (+0.04%). Fit on a 20,000-point sample then assign all: well under a second, 24,004,136 (+0.1%). DBSCAN on the same data is the slow one: in an earlier run, n = 5,000 / 10,000 / 20,000 took 0.04 / 0.13 / 0.36 s (about 3x per doubling, close to quadratic), but repeat runs on a busy machine gave erratic timings, so treat that as indicative only. The argument rests on the O(n²) worst case, not on these numbers. Timings are machine dependent; the objective values are reproducible.
 
 **Code:**
 ```python
@@ -1813,9 +1814,12 @@ sm, t3 = timed(lambda: KMeans(20, n_init=1, random_state=0).fit(S))         # fi
 print(f"full {t1:.1f}s J={J(km.cluster_centers_):.0f} | minibatch {t2:.1f}s J={J(mb.cluster_centers_):.0f} | sample {t3:.1f}s J={J(sm.cluster_centers_):.0f}")
 for n in (5000, 10000, 20000):
     print("DBSCAN n", n, f"{timed(lambda: DBSCAN(eps=3, min_samples=10).fit(X[:n]))[1]:.2f}s")
-# not executed: faiss not installed. index = faiss.IndexFlatL2(d); index.add(centroids); D, I = index.search(users, 1)
+import faiss                                                                 # pip install faiss-cpu
+index = faiss.IndexFlatL2(20); index.add(sm.cluster_centers_.astype("float32"))
+D, I = index.search(np.ascontiguousarray(X, dtype="float32"), 1)              # nearest centroid for every row
+print("faiss assignment objective", round(float(D.sum())))                     # matches the sample-fit J
 ```
-Output (J values reproduced; seconds vary by machine and load): `full 5.9s J=23981616 | minibatch 0.1s J=23985323 | sample 0.0s J=24004136`; DBSCAN `0.04s / 0.13s / 0.36s` on the earlier quiet run.
+Output (J values reproduced; seconds vary by machine and load): `full 5.9s J=23981616 | minibatch 0.1s J=23989853 | sample 0.0s J=24004136`; DBSCAN `0.04s / 0.13s / 0.36s` on the earlier quiet run.
 
 **Follow-ups:**
 - *How do you choose k at this scale?* Use a sample for the elbow/silhouette sweep (silhouette on a subsample, since it is O(n²)), plus stability and business needs.
@@ -1862,3 +1866,89 @@ Output: static 1.0 / 4.8 / 25.6 / 66.1 %; refit-on-last-week 1.2 / 1.4 / 1.4 / 0
 - *When retrain?* On scheduled cadence and on triggers: PSI above threshold, alert rate out of band, or a metric drop on fresh labels; always shadow-test first.
 
 **Common mistakes:** Retraining on flagged-only labels and calling it ground truth. Fully automatic refits with no guard against poisoning. One model, one threshold, never rotated. Treating an alert-rate spike as fraud without checking for drift. No exploration budget, so the blind spots stay invisible.
+
+### Q47 ⭐⭐ 🟡 How would you group near-duplicate records (customers, products, support tickets)? Why does "connected components" go wrong?
+**Asked at:** Marketplaces, fintech KYC, CRM and data-platform teams (entity resolution rounds)
+**Say this first (1 line):** I generate candidate pairs cheaply, score each pair for similarity, then group with a method that requires members to be similar to the group (average or complete linkage), because connected components lets one weak link chain unrelated records into a giant cluster.
+
+**Then explain:**
+- **Normalise:** lower-case, strip punctuation, standardise abbreviations, parse fields (phone, email, address).
+- **Block:** never compare all pairs at scale (1M records is about 5 x 10^11 pairs). Compare only within blocks (same pincode, same phone suffix) or take nearest neighbours from an ANN index.
+- **Score pairs:** character n-gram TF-IDF cosine or embeddings for text; exact and fuzzy matches per field; with labels, train a pair classifier.
+- **Group:**
+  - **Connected components:** if A~B and B~C then A, B, C are one entity. One false link merges two big groups (chaining).
+  - **Average / complete linkage:** a record joins only if it is similar to the group on average, or to every member.
+- **Threshold by cost:** a wrong merge (two customers' accounts) is usually worse than a missed merge, so favour precision and send the grey zone to human review.
+- **Evaluate** on a labelled sample with **pairwise precision and recall**, and watch the largest cluster size as an alarm.
+- **Keep it stable:** persistent entity IDs, an audit trail and a way to unmerge.
+
+**Example (synthetic, 739 noisy records of 300 customers, run):** at similarity 0.5, connected components puts 670 records in one group (precision 0.00); average linkage gives precision 0.51, complete linkage 0.70. At 0.7, complete linkage reaches precision 0.93 with recall 0.35.
+
+**Code:**
+```python
+import numpy as np
+from scipy.sparse.csgraph import connected_components
+from sklearn.cluster import AgglomerativeClustering
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+rng = np.random.default_rng(0)
+first = "amar bina chetan divya esha farid gita harsh irfan jaya kiran lata manoj nisha omar priya".split()
+last = "sharma verma iyer khan das nair patel reddy singh bose".split()
+street = "mg road|station road|park street|lake view|hill colony|market lane".split("|")
+
+def typo(s):                                     # swap two neighbouring characters
+    i = rng.integers(len(s) - 1)
+    return s[:i] + s[i + 1] + s[i] + s[i + 2:]
+
+records, truth = [], []
+for person in range(300):                        # 300 real customers, 1 to 4 records each
+    f, l, st, no = rng.choice(first), rng.choice(last), rng.choice(street), rng.integers(1, 200)
+    base = f"{f} {l} {no} {st}"
+    for _ in range(rng.integers(1, 5)):
+        v = base
+        if rng.random() < 0.5: v = typo(v)
+        if rng.random() < 0.3: v = v.replace(" road", " rd").replace(" street", " st")
+        if rng.random() < 0.3: v = f"{f[0]} {v.split(' ', 1)[1]}"       # initial instead of first name
+        records.append(v); truth.append(person)
+truth = np.array(truth)
+
+X = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4)).fit_transform(records)
+sim = (X @ X.T).toarray()                        # cosine; fine for ~750 rows, use blocking / ANN at scale
+same = truth[:, None] == truth[None]
+upper = np.triu(np.ones_like(same), 1).astype(bool)
+
+def report(name, lab):
+    pred = lab[:, None] == lab[None]
+    tp = (pred & same & upper).sum()
+    p, r = tp / (pred & upper).sum(), tp / (same & upper).sum()
+    print(f"{name:22s} precision {p:.2f}  recall {r:.2f}  groups {lab.max() + 1:3d}  largest {np.bincount(lab).max()}")
+
+print("records", len(records), "true customers", len(set(truth)))
+for t in (0.5, 0.6, 0.7):
+    report(f"components  sim>={t}", connected_components(sim >= t, directed=False)[1])
+    dist = np.clip(1 - sim, 0, None)
+    for link in ("average", "complete"):
+        lab = AgglomerativeClustering(n_clusters=None, metric="precomputed", linkage=link,
+                                      distance_threshold=1 - t).fit_predict(dist)
+        report(f"{link:11s} sim>={t}", lab)
+```
+Output:
+```text
+records 739 true customers 300
+components  sim>=0.5   precision 0.00  recall 0.95  groups  44  largest 670
+average     sim>=0.5   precision 0.51  recall 0.79  groups 270  largest 11
+complete    sim>=0.5   precision 0.70  recall 0.68  groups 326  largest 7
+components  sim>=0.6   precision 0.14  recall 0.75  groups 278  largest 49
+average     sim>=0.6   precision 0.79  recall 0.60  groups 408  largest 7
+complete    sim>=0.6   precision 0.86  recall 0.49  groups 445  largest 5
+components  sim>=0.7   precision 0.70  recall 0.52  groups 460  largest 9
+average     sim>=0.7   precision 0.90  recall 0.38  groups 516  largest 5
+complete    sim>=0.7   precision 0.93  recall 0.35  groups 528  largest 4
+```
+
+**Follow-ups:**
+- *Recall is low. What next?* Use more fields, a trained pair classifier, and review the grey zone; text similarity alone confuses different people with the same name.
+- *Would you use an LLM?* For the ambiguous pairs only, after measuring it against human labels; it is too costly for all pairs.
+- *How is this different from clustering users into segments?* Here each group must be one real entity, so clusters are many and tiny, and the number is unknown.
+
+**Common mistakes:** Comparing all pairs. Using connected components with a loose threshold. Reporting accuracy over all pairs (almost all are non-matches). Merging automatically with no way to undo.
