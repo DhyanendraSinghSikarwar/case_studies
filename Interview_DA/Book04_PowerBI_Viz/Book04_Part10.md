@@ -11,12 +11,12 @@
 - **BI (business intelligence)** means turning raw data into charts and tables that help decisions.
 - You drag-and-drop fields; Tableau writes the query for you.
 - Typical outputs: a headcount dashboard, an attrition trend, a sales-by-region map.
-- It competes directly with Power BI; both do the same job with different strengths (Q3).
+- It competes directly with Power BI; both do the same job with different strengths ({{Q3}}).
 **Example:** An HR team loads an employee file of 5,000 rows and builds a one-page dashboard: headcount by department, monthly attrition line, and a filter for location.
 **Sample data / DAX:** not applicable (concept question).
 **Version / licensing note:** from memory, unverified (help.tableau.com could not be fetched in this session).
-**Edge cases:** Tableau is for analysing and presenting data; it is not a database and not a data-cleaning tool (that is Tableau Prep, Q28 in this part).
-**Likely follow-ups:** 1) *Name its products?* Desktop, Public, Cloud, Server, Prep (Q6). 2) *How is it different from Excel?* It handles bigger data and gives interactive dashboards, but has no cell-by-cell formulas.
+**Edge cases:** Tableau is for analysing and presenting data; it is not a database and not a data-cleaning tool (that is Tableau Prep, {{Q28}}).
+**Likely follow-ups:** 1) *Name its products?* Desktop, Public, Cloud, Server, Prep ({{Q6}}). 2) *How is it different from Excel?* It handles bigger data and gives interactive dashboards, but has no cell-by-cell formulas.
 **Common mistakes:** Calling it a "database" or a "programming language".
 
 ### Q2 ⭐⭐⭐ 🟢 What is the difference between a dimension and a measure in Tableau?
@@ -27,9 +27,9 @@
 - **Dimension:** descriptive, usually text or dates. Tableau lists them in the upper part of the Data pane.
 - **Measure:** numeric and aggregated (SUM, AVG, COUNT). Listed in the lower part of the Data pane.
 - Tableau guesses the role from the data type; you can override it, for example treat Employee ID as a dimension, not a measure.
-- Dimension/measure is a different idea from blue/green (Q4).
+- Dimension/measure is a different idea from blue/green ({{Q4}}).
 **Example:** Rows = Department (dimension), values = AVG(Salary) (measure). Result: one bar per department showing average pay.
-**Version / licensing note:** from memory, unverified. The sources file lists the Tableau Help "Dimensions and Measures, Blue and Green" page only as a search snippet, so I did not rely on it.
+**Version / licensing note:** from memory, unverified.
 **Edge cases:** A numeric ID such as EmpID is stored as a number but should be a dimension; summing it is meaningless. A count of employees can be made by `COUNTD(EmpID)`.
 **Likely follow-ups:** 1) *Can a dimension become a measure?* Yes, via Count or Count Distinct. 2) *What are "Measure Names/Values"?* Tableau's built-in fields for putting several measures in one view.
 **Common mistakes:** Summing a numeric ID; thinking "number = measure" always.
@@ -43,11 +43,11 @@
 - **Calculation language:** Power BI uses DAX (measures) plus Power Query (cleaning); Tableau uses calculated fields, LOD expressions and table calculations.
 - **Data prep:** Power BI has Power Query built in; Tableau has a separate product, Tableau Prep.
 - **Platform:** Power BI Desktop runs on Windows only (from memory, unverified); Tableau Desktop installs on Windows and macOS (from memory, unverified).
-- **Cost:** per-user licences differ; check current price pages (Q38).
+- **Cost:** per-user licences differ; check current price pages ({{Q38}}).
 **Example:** A 300-person company with Microsoft 365 and Excel-trained HR staff: Power BI, because licences, sign-in and sharing through Teams are already there.
 **Version / licensing note:** from memory, unverified (Tableau Help and Microsoft Learn were unreachable). No prices quoted; they change.
 **Edge cases:** If half the company already has Tableau skills and licences, switching tools costs more than it saves.
-**Likely follow-ups:** 1) *Which is easier to learn?* See Q14. 2) *Can they coexist?* Yes, but reconciling numbers needs care (Q42).
+**Likely follow-ups:** 1) *Which is easier to learn?* See {{Q14}}. 2) *Can they coexist?* Yes, but reconciling numbers needs care ({{Q42}}).
 **Common mistakes:** Declaring a "winner" without asking about the company's stack; repeating marketing claims.
 
 ### Q4 ⭐⭐ 🟢 Why are some Tableau pills blue and some green (discrete vs continuous)?
@@ -86,16 +86,16 @@
 **What the interviewer is checking:** Can you place each tool in the build, publish, share chain?
 **Say this in the interview:** "Desktop is where analysts build. Public is a free version that publishes to the open web, so only for non-sensitive data. Cloud is Tableau's hosted service for sharing; Server is the same idea hosted by the company itself. Prep is a separate tool for cleaning and reshaping data before analysis."
 **Explain simply:**
-- **Desktop:** author workbooks; paid.
-- **Public:** free; everything you publish is visible to anyone on the internet (Q26 covers why that matters). The sources file records that Public Edition is non-commercial, per an earlier Tableau Help fetch summary; not re-verified by me.
+- **Desktop:** author workbooks; the full edition is paid. There is also a free **Tableau Desktop Free Edition** (works with local files and databases, cannot publish to Cloud or Server) and **Tableau Desktop Public Edition** (publishes to Tableau Public and can also save locally).
+- **Public:** free; everything you publish is visible to anyone on the internet ({{Q26}} covers why that matters). Earlier research noted that Public Edition is for non-commercial use (not re-verified).
 - **Cloud:** SaaS (software run by the vendor) for sharing, scheduling refresh and permissions.
 - **Server:** self-hosted on the company's own machines, so the IT team maintains it.
 - **Prep:** visual data cleaning with flows.
 **Example:** An analyst builds in Desktop, publishes to Cloud, and HR leaders view it in a browser. Messy attendance files go through Prep first.
-**Version / licensing note:** from memory, unverified (product names and bundles change; Tableau Help not reachable).
+**Version / licensing note:** Edition names and limits match Tableau's download and help pages as shown in web search results (Dec 2026); they change often, so check before quoting. The rest from memory, unverified.
 **Edge cases:** Some products have been renamed over time (Cloud was formerly called Online), so say "Tableau Cloud (formerly Online)".
-**Likely follow-ups:** 1) *Cloud vs Server?* Hosted vs self-hosted (Q39). 2) *Is there a Reader?* Older free viewer; not needed now.
-**Common mistakes:** Treating Public as a trial of Desktop for company data.
+**Likely follow-ups:** 1) *Cloud vs Server?* Hosted vs self-hosted ({{Q39}}). 2) *Is there a Reader?* Older free viewer; not needed now.
+**Common mistakes:** Treating Public as a trial of Desktop for company data; confusing the free editions with a paid Creator licence.
 
 ### Q7 ⭐⭐ 🟢 What is the difference between a live connection and an extract in Tableau?
 **Asked at:** commonly asked (no company-specific report found); Interview Kickstart includes extract topics.
@@ -104,7 +104,7 @@
 **Explain simply:**
 - **Live:** real-time, slower if the database is slow; load lands on the source system.
 - **Extract (.hyper file):** a snapshot; fast; data is only as fresh as the last refresh.
-- Extracts can be filtered or aggregated before saving (Q33).
+- Extracts can be filtered or aggregated before saving ({{Q33}}).
 - Power BI parallel: DirectQuery vs Import.
 **Example:** A daily attendance dashboard on a slow HR database: use an extract refreshed at 6 a.m. For a real-time hiring board that must show today's applications: live.
 **Version / licensing note:** from memory, unverified. Scheduling extract refresh on Cloud/Server needs published workbooks (licence details not verified).
@@ -143,9 +143,15 @@
 **Result:** Reproduced with pandas: HR 50.0%, IT 33.3%, Sales 33.3%.
 **Pandas check:**
 ```python
+import pandas as pd
+emp = pd.DataFrame({"EmpID":["E1","E2","E3","E4","E5","E6","E7","E8"],
+    "Dept":["Sales","Sales","Sales","HR","HR","IT","IT","IT"],
+    "Salary":[50000,70000,60000,40000,44000,90000,110000,100000],
+    "Status":["Active","Left","Active","Active","Left","Active","Active","Left"]})
 emp["Left"]=(emp.Status=="Left").astype(int)
 g=emp.groupby("Dept").agg(Total=("EmpID","count"),Left=("Left","sum"))
 g["Attr%"]=(g.Left/g.Total*100).round(1)
+print(g)
 ```
 Printed output:
 ```
@@ -156,7 +162,7 @@ Sales      3     1   33.3
 ```
 **Version / licensing note:** from memory, unverified.
 **Edge cases:** NULL in `[Status]` goes to ELSE (0), which undercounts if the real value is unknown. Division by zero in aggregate formulas when a department has no employees.
-**Likely follow-ups:** 1) *Row-level vs aggregate?* Aggregates cannot mix with row-level unless wrapped in ATTR (returns the value only when there is just one) or an LOD. 2) *Table calc?* Q20.
+**Likely follow-ups:** 1) *Row-level vs aggregate?* Aggregates cannot mix with row-level unless wrapped in ATTR (returns the value only when there is just one) or an LOD. 2) *Table calc?* {{Q20}}.
 **Common mistakes:** Mixing aggregated and non-aggregated arguments (the "cannot mix aggregate and non-aggregate" error).
 
 ### Q9 ⭐⭐ 🟢 What is the difference between a filter and a parameter in Tableau?
@@ -184,7 +190,7 @@ Sales      3     1   33.3
 - Sets can be compared (In vs Out) and combined; groups cannot.
 - Power BI parallel: grouping (Data groups) vs a calculated column or measure with a condition.
 **Example:** Group departments Finance + Admin into "Support". Set "High earners" = employees with Salary above 100,000 gives In/Out.
-**Version / licensing note:** from memory, unverified. The sources file cites Tableau's order of operations as treating sets as an early step; I could not re-verify it.
+**Version / licensing note:** Sets are computed early, in the same stage as Top N and FIXED LODs and before ordinary dimension filters (Tableau order of operations, per web search results, Dec 2026); the rest from memory, unverified.
 **Edge cases:** Group members not listed are put in "Other" if you enable it.
 **Likely follow-ups:** 1) *Dynamic set?* Re-evaluates as data changes. 2) *Combined set?* Union, intersection, difference of two sets.
 **Common mistakes:** Using a group when a rule-based set is needed (breaks when new members arrive).
@@ -194,10 +200,10 @@ Sales      3     1   33.3
 **What the interviewer is checking:** Do you know join combines rows before aggregation, blend combines results after aggregation?
 **Say this in the interview:** "A join merges two tables at the row level inside one data source, using a key. A blend keeps two separate data sources, aggregates each, and then links the results on a linking field. Blending is useful when data lives in different sources that cannot be joined."
 **Explain simply:**
-- **Join:** row-level, inner/left/right/full, one combined table; risk: row duplication (Q43).
+- **Join:** row-level, inner/left/right/full, one combined table; risk: row duplication ({{Q43}}).
 - **Blend:** the primary source drives the view; the secondary data is pulled in per matching value of the link field; looks like a left join of aggregates.
 - A blend aggregates the secondary source, so it avoids fan-out but gives less flexibility.
-- Newer Tableau favours relationships (Q32) over both for many cases.
+- Newer Tableau favours relationships ({{Q32}}) over both for many cases.
 **Example:** Headcount in an HR database, hiring targets in an Excel sheet by department. Blend on Department to show actual vs target without a join.
 **Version / licensing note:** from memory, unverified.
 **Edge cases:** A blend link field must exist in the view (or be marked), and the secondary source cannot be used for row-level calculations in the primary.
@@ -225,24 +231,24 @@ Sales      3     1   33.3
 **Say this in the interview:** "A sorted horizontal bar chart: one bar per department, length equals attrition percentage, sorted high to low, with a line for the company average. Bars are the clearest way to compare categories."
 **Explain simply:**
 - **Attrition %** = employees who left / total employees in the group.
-- Use the calculated field from Q8 so the percentage is correct per department.
+- Use the calculated field from {{Q8}} so the percentage is correct per department.
 - Avoid pie charts: the slices are hard to compare.
-- Add a reference line (Q31) at the company rate (3 of 8 = 37.5%); the plain average of the three bars is 38.9% (see step 6).
-**Example:** Using the Q8 table: HR 50.0%, IT 33.3%, Sales 33.3%; company average 37.5%. HR stands out.
-**Sample data:** Same `Employees` table as Q8.
+- Add a reference line ({{Q31}}) at the company rate (3 of 8 = 37.5%); the plain average of the three bars is 38.9% (see step 6).
+**Example:** Using the {{Q8}} table: HR 50.0%, IT 33.3%, Sales 33.3%; company average 37.5%. HR stands out.
+**Sample data:** Same `Employees` table as {{Q8}}.
 **DAX / Steps:** Tableau click-path (not run here).
 1. Connect to the data.
-2. Create `Left Flag` (Q8) and `Attrition %` = `AVG([Left Flag])`.
+2. Create `Left Flag` ({{Q8}}) and `Attrition %` = `AVG([Left Flag])`.
 3. Drag Department to Rows and Attrition % to Columns.
 4. Sort descending (toolbar sort icon).
 5. Format Attrition % as a percentage; add labels (Marks > Label).
 6. Analytics pane > drag Reference Line > Per Pane > Average. Note: this averages the bars, so it draws 38.9% (mean of 50.0, 33.3, 33.3), not the true company rate of 37.5%. For 37.5% use a table-wide field `{ AVG([Left Flag]) }` (no dimension, one value for the whole table) and put the reference line on that.
 **Alternative:** A bar chart of `Left` and `Active` counts stacked, but the percentage is easier to compare when team sizes differ.
-**Result:** Reproduced with pandas (Q8): HR 50.0, IT 33.3, Sales 33.3 percent; company rate 37.5%; mean of the three department percentages 38.9%.
-**Pandas check:** same code and output as Q8.
+**Result:** Reproduced with pandas ({{Q8}}): HR 50.0, IT 33.3, Sales 33.3 percent; company rate 37.5%; mean of the three department percentages 38.9%.
+**Pandas check:** same code and output as {{Q8}}.
 **Version / licensing note:** from memory, unverified.
 **Edge cases:** Tiny departments produce wild percentages (1 of 2 = 50%); show headcount in a tooltip. Average of department percentages is not the company rate unless sizes are equal.
-**Likely follow-ups:** 1) *Trend over time?* Q25. 2) *Why bars not pie?* Easier length comparison.
+**Likely follow-ups:** 1) *Trend over time?* {{Q25}}. 2) *Why bars not pie?* Easier length comparison.
 **Common mistakes:** Showing counts only; averaging percentages across departments.
 
 ### Q14 ⭐⭐ 🟢 Which is easier to learn for an HR professional moving into analytics, Power BI or Tableau, and why?
@@ -252,12 +258,12 @@ Sales      3     1   33.3
 **Explain simply:**
 - Power BI: free Desktop, huge free learning content, Excel-like formulas; DAX has a learning curve.
 - Tableau: very intuitive for charts; calculation model (LOD, table calcs, order of operations) is the steep part.
-- In the market data from this project, Tableau appeared in 33% of pooled job posts (n=186) and 12.5% of the 0-2-year sample (5 of 40), mostly as "good to have" next to Power BI (research/market_skills_2026.md via the sources file).
+- In the market data from this project, Tableau appeared in 33% of pooled job posts (n=186) and 12.5% of the 0-2-year sample (5 of 40), mostly as "good to have" next to Power BI (research/market_skills_2026.md).
 - So: learn Power BI first, Tableau basics second.
 **Example:** An HR analyst with strong pivot-table skills can build a Power BI headcount report in a week; the same person finds Tableau's pills and blue/green logic new.
 **Version / licensing note:** from memory, unverified.
 **Edge cases:** If your target employer uses Tableau, reverse the order.
-**Likely follow-ups:** 1) *Which pays more?* Not supported by any source here. 2) *Can you do both?* Yes, the concepts transfer (Q22, Q23).
+**Likely follow-ups:** 1) *Which pays more?* Not supported by any source here. 2) *Can you do both?* Yes, the concepts transfer ({{Q22}}, {{Q23}}).
 **Common mistakes:** Claiming one tool is "dead"; answering without referring to job requirements.
 
 ### Q15 ⭐⭐ 🟡 What is a dual-axis chart in Tableau, and how do you create one?
@@ -289,9 +295,12 @@ Sales      3     1   33.3
 **Result:** Reproduced with pandas: closing headcount 196, 205, 200, 203; attrition 3.03%, 2.00%, 4.94%, 2.48%.
 **Pandas check:**
 ```python
+import pandas as pd
+m = pd.DataFrame({"Month":["Jan","Feb","Mar","Apr"], "Open":[200,196,205,200], "Joiners":[2,13,5,8], "Leavers":[6,4,10,5]})
 m["Close"]=m.Open+m.Joiners-m.Leavers
 m["Avg"]=(m.Open+m.Close)/2
 m["Attr%"]=(m.Leavers/m.Avg*100).round(2)
+print(m.to_string(index=False))
 ```
 Printed: Attr% = 3.03, 2.00, 4.94, 2.48; Close = 196, 205, 200, 203.
 **Version / licensing note:** from memory, unverified.
@@ -302,18 +311,19 @@ Printed: Attr% = 3.03, 2.00, 4.94, 2.48; Close = 196, 205, 200, 203.
 ### Q16 ⭐⭐ 🟡 What are the types of filters in Tableau and in what order do they run (order of operations)?
 **Asked at:** frequently asked; research/interview_processes.md notes filters among the Wells Fargo Tableau topics, and Hyring/Interview Kickstart list filter order.
 **What the interviewer is checking:** Do you understand why some filters seem to be ignored?
-**Say this in the interview:** "Order matters: extract filters, data source filters, context filters, then FIXED LOD expressions, then dimension filters (with Top N and conditional filters at the same stage), then INCLUDE/EXCLUDE LODs, measure filters, and finally table calculations. Each step works on what the earlier ones leave."
+**Say this in the interview:** "Order matters: extract filters, data source filters, context filters, then sets, Top N, conditional filters and FIXED LODs, then ordinary dimension filters, then INCLUDE/EXCLUDE LODs, measure filters, and finally table calculations. Each step works on what the earlier ones leave."
 **Explain simply:**
-- **Extract filter:** applied when creating an extract (Q33).
+- **Extract filter:** applied when creating an extract ({{Q33}}).
 - **Data source filter:** applied to the whole data source before any sheet.
-- **Context filter:** a dimension filter promoted to run first (Q17).
+- **Context filter:** a dimension filter promoted to run first ({{Q17}}).
+- **Top N and conditional filters** (with sets and FIXED LODs): run after context filters but before ordinary dimension filters.
 - **Dimension filter:** on a dimension field, e.g. Region.
 - **Measure filter:** on an aggregated number, e.g. SUM(Revenue) > 1,000.
 - **Table-calc filter:** on a table calculation; runs last, after the data is computed, so it only hides marks.
-**Example:** Region filter = South removes 4 of 8 employee rows before the average is computed (normal AVG). A FIXED LOD average ignores that filter (Q34).
-**Version / licensing note:** from memory, unverified. The sources file says the Tableau Help "Order of Operations" page was fetched earlier with the flowchart image missing; I could not fetch it, and the exact placement of sets and Top N should be checked on that page.
-**Edge cases:** Quick filters and Top N need the right stage; see Q35.
-**Likely follow-ups:** 1) *Why is my FIXED LOD not filtered?* Q34. 2) *Why does Top 10 break?* Q35.
+**Example:** Region filter = South removes 4 of 8 employee rows before the average is computed (normal AVG). A FIXED LOD average ignores that filter ({{Q34}}).
+**Version / licensing note:** The order matches Tableau's "Order of Operations" help page and Data School posts as shown in web search results (Dec 2026); the flowchart itself was not viewed.
+**Edge cases:** Quick filters and Top N need the right stage; see {{Q35}}.
+**Likely follow-ups:** 1) *Why is my FIXED LOD not filtered?* {{Q34}}. 2) *Why does Top 10 break?* {{Q35}}.
 **Common mistakes:** Reciting the order without being able to explain a symptom; confusing context filters with data source filters.
 
 ### Q17 ⭐⭐ 🟡 What is a context filter in Tableau, and when would you use one?
@@ -323,7 +333,7 @@ Printed: Attr% = 3.03, 2.00, 4.94, 2.48; Close = 196, 205, 200, 203.
 **Explain simply:**
 - Create: right-click the filter pill > Add to Context (the pill turns grey).
 - Later filters work on the already-filtered data, like a pre-filter.
-- Also promotes a dimension filter ahead of FIXED LODs (Q34).
+- Also promotes a dimension filter ahead of FIXED LODs ({{Q34}}).
 - Downside: context filters can be slower because Tableau builds a temporary table.
 **Example:** Show the top 3 sales reps in the South region only. Without context: Top 3 overall is [A, B, C]; the South filter then leaves only B. With South as context: [B, D, F].
 **Sample data:** Table `Reps`
@@ -346,9 +356,12 @@ Printed: Attr% = 3.03, 2.00, 4.94, 2.48; Close = 196, 205, 200, 203.
 **Result:** Reproduced with pandas: top 3 overall A, B, C; then South leaves B; context first gives B, D, F.
 **Pandas check:**
 ```python
-# r = the Reps table above, with the Revenue column named Rev
-top=r.nlargest(3,"Rev"); top[top.Region=="South"].Rep.tolist()   # ['B']
-r[r.Region=="South"].nlargest(3,"Rev").Rep.tolist()               # ['B','D','F']
+import pandas as pd
+r = pd.DataFrame({"Rep":list("ABCDEF"), "Region":["North","South"]*3, "Rev":[90,80,70,60,50,40]})
+top = r.nlargest(3,"Rev")
+print(top.Rep.tolist())                                              # top 3 overall
+print(top[top.Region=="South"].Rep.tolist())                         # region filter applied after
+print(r[r.Region=="South"].nlargest(3,"Rev").Rep.tolist())           # region filter in context
 ```
 Printed: `['A','B','C']`, `['B']`, `['B','D','F']`.
 **Version / licensing note:** from memory, unverified (including the temporary-table remark above).
@@ -365,9 +378,9 @@ Printed: `['A','B','C']`, `['B']`, `['B','D','F']`.
 - `{FIXED [Dept] : AVG([Salary])}` gives the department average whatever else is in the view.
 - `{INCLUDE [Region] : AVG([Salary])}` computes at Dept + Region, then the view aggregates it up.
 - `{EXCLUDE [Region] : AVG([Salary])}` ignores Region even if it is in the view.
-- Power BI parallel: CALCULATE with ALLEXCEPT / REMOVEFILTERS, or AVERAGEX over VALUES (Q22).
-**Example:** Use the Q19 employee table with Region added. View at Dept level, plain AVG salary: HR 42,000, IT 100,000, Sales 60,000. With INCLUDE [Region] then AVG: HR 42,000, IT 102,500, Sales 57,500 (average of region averages).
-**Sample data:** Table `Employees` with Region (see Q19).
+- Power BI parallel: CALCULATE with ALLEXCEPT / REMOVEFILTERS, or AVERAGEX over VALUES ({{Q22}}).
+**Example:** Use the {{Q19}} employee table with Region added. View at Dept level, plain AVG salary: HR 42,000, IT 100,000, Sales 60,000. With INCLUDE [Region] then AVG: HR 42,000, IT 102,500, Sales 57,500 (average of region averages).
+**Sample data:** Table `Employees` with Region (see {{Q19}}).
 **DAX / Steps:** Tableau calculated fields (not run here).
 ```
 { FIXED [Dept] : AVG([Salary]) }
@@ -378,13 +391,19 @@ Printed: `['A','B','C']`, `['B']`, `['B','D','F']`.
 **Result:** Reproduced with pandas: plain AVG per Dept {HR 42000, IT 100000, Sales 60000}; INCLUDE Region then AVG {HR 42000, IT 102500, Sales 57500}. EXCLUDE [Region] with a Dept+Region view returns the Dept average.
 **Pandas check:**
 ```python
+import pandas as pd
+emp = pd.DataFrame({"EmpID":["E1","E2","E3","E4","E5","E6","E7","E8"],
+    "Dept":["Sales","Sales","Sales","HR","HR","IT","IT","IT"],
+    "Salary":[50000,70000,60000,40000,44000,90000,110000,100000],
+    "Status":["Active","Left","Active","Active","Left","Active","Active","Left"],
+    "Region":["South","North","North","South","North","South","North","South"]})
 reg=emp.groupby(["Dept","Region"]).Salary.mean()
-reg.groupby("Dept").mean()     # INCLUDE Region, then AVG
-emp.groupby("Dept").Salary.mean()
+print(reg.groupby("Dept").mean())            # INCLUDE Region, then AVG
+print(emp.groupby("Dept").Salary.mean())     # plain AVG per Dept
 ```
 Printed: `HR 42000.0, IT 102500.0, Sales 57500.0` and `HR 42000.0, IT 100000.0, Sales 60000.0`.
 **Version / licensing note:** from memory, unverified.
-**Edge cases:** FIXED is affected by context filters and data source filters, not by normal dimension filters (Q34).
+**Edge cases:** FIXED is affected by context filters and data source filters, not by normal dimension filters ({{Q34}}).
 **Likely follow-ups:** 1) *Why use FIXED?* Stable benchmark. 2) *Table-level FIXED?* `{ AVG([Salary]) }` with no dimension = one value for the whole table.
 **Common mistakes:** Expecting INCLUDE/EXCLUDE to ignore filters the way FIXED does.
 
@@ -395,10 +414,10 @@ Printed: `HR 42000.0, IT 102500.0, Sales 57500.0` and `HR 42000.0, IT 100000.0, 
 **Explain simply:**
 - The view can show Dept and Region; the FIXED field still returns the department average.
 - Useful for comparing each employee or group with their department benchmark.
-- Normal dimension filters do not change it (Q34).
-- Power BI equivalent: `CALCULATE(AVERAGE(Employees[Salary]), ALLEXCEPT(Employees, Employees[Dept]))` (Q22).
+- Normal dimension filters do not change it ({{Q34}}).
+- Power BI equivalent: `CALCULATE(AVERAGE(Employees[Salary]), ALLEXCEPT(Employees, Employees[Dept]))` ({{Q22}}).
 **Example:** Sales: 50,000, 70,000, 60,000 average 60,000. In a Dept+Region view, Sales-South shows 50,000 normally but the FIXED field shows 60,000.
-**Sample data:** Table `Employees` (see Q8 for the 8 rows); Region added: E1 South, E2 North, E3 North, E4 South, E5 North, E6 South, E7 North, E8 South.
+**Sample data:** Table `Employees` (see {{Q8}} for the 8 rows); Region added: E1 South, E2 North, E3 North, E4 South, E5 North, E6 South, E7 North, E8 South.
 **DAX / Steps:** Tableau (not run here).
 1. Analysis > Create Calculated Field: `Dept Avg Salary` = `{ FIXED [Dept] : AVG([Salary]) }`.
 2. Put Dept and Region on Rows; add AVG(Salary) and `Dept Avg Salary` to the view.
@@ -416,13 +435,20 @@ Printed: `HR 42000.0, IT 102500.0, Sales 57500.0` and `HR 42000.0, IT 100000.0, 
 
 **Pandas check:**
 ```python
+import pandas as pd
+emp = pd.DataFrame({"EmpID":["E1","E2","E3","E4","E5","E6","E7","E8"],
+    "Dept":["Sales","Sales","Sales","HR","HR","IT","IT","IT"],
+    "Salary":[50000,70000,60000,40000,44000,90000,110000,100000],
+    "Status":["Active","Left","Active","Active","Left","Active","Active","Left"],
+    "Region":["South","North","North","South","North","South","North","South"]})
 v=emp.groupby(["Dept","Region"],as_index=False).Salary.mean()
 v["FIXED"]=v.Dept.map(emp.groupby("Dept").Salary.mean())
+print(v.to_string(index=False))
 ```
 Printed output matches the table above.
 **Version / licensing note:** from memory, unverified.
 **Edge cases:** A NULL salary is ignored by AVG. A department with different regions weighting gives a different answer from averaging region averages (INCLUDE).
-**Likely follow-ups:** 1) *If I filter Region = South?* FIXED still shows the all-region average (Q34). 2) *Excel analogue?* AVERAGEIFS.
+**Likely follow-ups:** 1) *If I filter Region = South?* FIXED still shows the all-region average ({{Q34}}). 2) *Excel analogue?* AVERAGEIFS.
 **Common mistakes:** Using plain AVG(Salary) and wondering why it changes with the view.
 
 ### Q20 ⭐⭐ 🟡 What is the difference between a calculated field and a table calculation in Tableau?
@@ -451,13 +477,16 @@ Printed output matches the table above.
 **Result:** Reproduced with pandas: running totals 5, 13, 17, 23; percent difference NaN, 60.0, -50.0, 50.0.
 **Pandas check:**
 ```python
+import pandas as pd
+h = pd.DataFrame({"Month":["Jan","Feb","Mar","Apr"], "Dept":["Sales"]*4, "Hires":[5,8,4,6]})
 t=h[h.Dept=="Sales"].copy()
 t["Running"]=t.Hires.cumsum(); t["PctDiffPrev"]=(t.Hires.pct_change()*100).round(1)
+print(t.to_string(index=False))
 ```
 Printed: PctDiffPrev NaN, 60.0, -50.0, 50.0.
 **Version / licensing note:** from memory, unverified.
 **Edge cases:** First period has no previous value (null). Table calcs cannot be used in data source filters.
-**Likely follow-ups:** 1) *What changes the result?* Layout and partition (Q36). 2) *Can an LOD replace it?* Not for running totals.
+**Likely follow-ups:** 1) *What changes the result?* Layout and partition ({{Q36}}). 2) *Can an LOD replace it?* Not for running totals.
 **Common mistakes:** Treating a table calc as a stored column that never changes.
 
 ### Q21 ⭐⭐ 🟡 A Tableau dashboard is slow. What do you check, and how do you use the Performance Recorder?
@@ -467,12 +496,12 @@ Printed: PctDiffPrev NaN, 60.0, -50.0, 50.0.
 **Explain simply:**
 - **Performance Recorder:** a Tableau tool that records timing of each action and shows it in a summary workbook.
 - Steps (from memory, unverified): Help > Settings and Performance > Start Performance Recording; interact with the dashboard; Help > Settings and Performance > Stop Performance Recording; a performance workbook opens, with a timeline and the slowest events (query execution, layout, rendering).
-- Common fixes: switch live to extract (Q7), hide unused fields, reduce quick filters or use "Apply" buttons, avoid heavy calculated fields on millions of rows, limit marks, fixed dashboard size, fewer dashboard sheets, aggregate data.
+- Common fixes: switch live to extract ({{Q7}}), hide unused fields, reduce quick filters or use "Apply" buttons, avoid heavy calculated fields on millions of rows, limit marks, fixed dashboard size, fewer dashboard sheets, aggregate data.
 - Power BI parallel: Performance Analyzer.
 **Example:** A 12-sheet HR dashboard takes 20 seconds. Recorder shows one sheet's query takes 14 seconds on a live connection; moving to an extract with only needed columns cuts it sharply.
 **Version / licensing note:** from memory, unverified (menu names may differ by version; Tableau Help could not be fetched).
 **Edge cases:** Slow could be the network or the database, not Tableau; test with a different connection.
-**Likely follow-ups:** 1) *Extract vs live?* Q7. 2) *What is a "mark"?* A single dot/bar/cell drawn in the view; thousands slow rendering.
+**Likely follow-ups:** 1) *Extract vs live?* {{Q7}}. 2) *What is a "mark"?* A single dot/bar/cell drawn in the view; thousands slow rendering.
 **Common mistakes:** Adding filters "to make it faster" without testing; guessing instead of recording.
 
 ### Q22 ⭐⭐ 🟡 What is the Power BI equivalent of a Tableau LOD expression, and how do they compare?
@@ -485,8 +514,8 @@ Printed: PctDiffPrev NaN, 60.0, -50.0, 50.0.
 - EXCLUDE: `CALCULATE(..., REMOVEFILTERS(Employees[Region]))`.
 - INCLUDE: iterate with `AVERAGEX(VALUES(Employees[Region]), CALCULATE(AVERAGE(Employees[Salary])))`.
 - Difference: a DAX measure will usually respect a slicer on Region, while a Tableau FIXED ignores a normal dimension filter. In DAX, `ALLEXCEPT` explicitly removes it, so the two can be made to match.
-**Example:** Q19 data: Dept average salary regardless of Region: HR 42,000, IT 100,000, Sales 60,000.
-**Sample data:** Table `Employees`: same 8 rows as Q8 plus Region (Q19).
+**Example:** {{Q19}} data: Dept average salary regardless of Region: HR 42,000, IT 100,000, Sales 60,000.
+**Sample data:** Table `Employees`: same 8 rows as {{Q8}} plus Region ({{Q19}}).
 **DAX / Steps:** DAX not run here; Microsoft Learn pages were unreachable, so syntax is from memory and unverified.
 ```dax
 Dept Avg Salary (FIXED) =
@@ -505,8 +534,14 @@ AVERAGEX(
 **Result:** Reproduced with pandas (the intended output of the logic, not a DAX engine): FIXED Dept avg HR 42000, IT 100000, Sales 60000. When the visual is filtered to Dept = IT and Region = South, `INCLUDE`-style average of the filtered region values is 95,000, while the FIXED measure returns 100,000 (all-region average).
 **Pandas check:**
 ```python
-emp.groupby("Dept").Salary.mean()                    # ALLEXCEPT Dept
-emp[emp.Region=="South"].groupby("Dept").Salary.mean()  # visual filtered to South
+import pandas as pd
+emp = pd.DataFrame({"EmpID":["E1","E2","E3","E4","E5","E6","E7","E8"],
+    "Dept":["Sales","Sales","Sales","HR","HR","IT","IT","IT"],
+    "Salary":[50000,70000,60000,40000,44000,90000,110000,100000],
+    "Status":["Active","Left","Active","Active","Left","Active","Active","Left"],
+    "Region":["South","North","North","South","North","South","North","South"]})
+print(emp.groupby("Dept").Salary.mean())                        # ALLEXCEPT Dept
+print(emp[emp.Region=="South"].groupby("Dept").Salary.mean())   # visual filtered to South
 ```
 Printed: all-region `HR 42000, IT 100000, Sales 60000`; South-only `HR 40000, IT 95000, Sales 50000`.
 **Version / licensing note:** from memory, unverified: the DAX functions named here are long-standing, except REMOVEFILTERS, which is newer than ALL/ALLEXCEPT (from memory); calculation groups and visual calculations were not checked.
@@ -532,7 +567,7 @@ Tableau: right-click the Data pane > Create Calculated Field > `SUM([Leavers]) /
 **Sample data / Result:** January: 6 leavers, opening 200, closing 196. Reproduced with pandas: 6 / ((200+196)/2) = 3.03%. (DAX and Tableau not run here; this assumes the headcount column holds the monthly average, 198.)
 **Pandas check:**
 ```python
-round(6/((200+196)/2)*100,2)   # 3.03
+print(round(6/((200+196)/2)*100,2))   # 3.03
 ```
 **Alternative:** For one-off fixes, do it upstream in SQL; only calculations that must react to slicers belong in DAX or Tableau.
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session).
@@ -541,7 +576,7 @@ round(6/((200+196)/2)*100,2)   # 3.03
 **Common mistakes:** Doing aggregate math in Power Query and wondering why slicers do not change it; treating a Tableau calculated field like a DAX measure that is independent of the sheet.
 
 ### Q24 ⭐⭐ 🟡 How do you handle null values in Tableau?
-**Asked at:** commonly asked (no company-specific report found; null handling appears in at least one prep-site list per the sources file)
+**Asked at:** commonly asked (no company-specific report found; null handling appears in at least one prep-site list)
 **What the interviewer is checking:** Do you know nulls are not zeros and can change averages?
 **Say this in the interview:** "A null means 'unknown', not 'zero'. I first ask why it is empty, then choose: leave it out, replace it with `ZN()` or `IFNULL()`, filter it, or fix it at source. I always state the choice because it changes the average."
 **Explain simply:**
@@ -570,8 +605,9 @@ Avg Salary Zero = AVERAGEX ( Employees, COALESCE ( Employees[Salary], 0 ) )
 **Result:** reproduced with pandas: ignoring nulls 65.0; nulls as zero 43.33; 2 nulls.
 **Pandas check:**
 ```python
-e.Salary.mean(), e.Salary.fillna(0).mean(), e.Salary.isna().sum()
-# values: 65.0, 43.333..., 2  (pandas 3 / NumPy 2 print them wrapped, e.g. np.float64(65.0))
+import pandas as pd
+e = pd.DataFrame({"Emp":["E1","E2","E3","E4","E5","E6"], "Salary":[50,60,None,70,None,80]})
+print(e.Salary.mean(), round(e.Salary.fillna(0).mean(), 2), e.Salary.isna().sum())   # 65.0 43.33 2
 ```
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session).
 **Edge cases:** Null is not equal to anything (`[x] = NULL` is not a test, use `ISNULL`); null dates break date axes; nulls in a dimension appear as a "Null" mark.
@@ -608,8 +644,10 @@ Tableau: Connect to data > Sheet 1 > Columns: right-click Month > Month (continu
 **Result:** reproduced with pandas: Jan 2.02%, Feb 1.03%, Mar 2.60%, Apr 1.58% (DAX not run here).
 **Pandas check:**
 ```python
+import pandas as pd
+m = pd.DataFrame({"Month":["Jan","Feb","Mar","Apr"], "Start":[200,196,194,190], "Leavers":[4,2,5,3], "Joiners":[0,0,1,2]})
 m["End"]=m.Start-m.Leavers+m.Joiners
-(m.Leavers/((m.Start+m.End)/2)*100).round(2).tolist()
+print((m.Leavers/((m.Start+m.End)/2)*100).round(2).tolist())
 # [2.02, 1.03, 2.6, 1.58]
 ```
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session). Publishing to share needs a paid licence in both tools (from memory).
@@ -622,14 +660,14 @@ m["End"]=m.Start-m.Leavers+m.Joiners
 **What the interviewer is checking:** Do you protect employee data?
 **Say this in the interview:** "Tableau Public is the free version where everything you publish is visible to anyone on the internet. So I use it only for open data and never for company or employee data."
 **Explain simply:**
-- **Tableau Public** = a free tool and website for sharing visuals publicly; it is meant for portfolios and open data.
+- **Tableau Public** = a free website for sharing visuals publicly; it is meant for portfolios and open data. The free desktop tools for building (Public Edition, Free Edition) can also save files on your own computer.
 - Workbooks you save go to a public profile; anyone can view and, in general, download the underlying data (from memory; the author can switch downloads off, but treat data as exposed).
 - Company data may be confidential, and employee data (salary, attendance) is personal data: publishing it can breach policy and law.
 - Safe use: public datasets (government, Kaggle) or fully made-up HR data for a portfolio.
 **Example:** A candidate publishes "Our attrition by manager" with real names. Anyone can open it. The right fix is synthetic data such as 500 invented employees.
 **DAX / Steps:** **Not run here:** Tableau and Power BI were not available; steps are written from memory. Tableau Public: File > Save to Tableau Public. For work data use Tableau Cloud or Server instead (Server > Publish Workbook).
 **Alternative:** Power BI "Publish to web" is the same risk: public link, no sign-in.
-**Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session). The sources file records that the Desktop comparison page describes Public as non-commercial with publish limits, but I could not re-read it.
+**Version / licensing note:** Local saving in Public Edition matches Tableau's blog as shown in a web search result (Dec 2026). Earlier research noted Public is non-commercial with publishing limits (not re-read). The rest from memory, unverified.
 **Edge cases:** Aggregated, anonymised data may be fine, but get written approval; hidden sheets and extracts can still be downloadable.
 **Likely follow-ups:** "Can you hide the data?" Treat anything published as public. "Alternative for portfolio?" Synthetic data.
 **Common mistakes:** Thinking a long unlisted link is private; blurring names but leaving them in the data.
@@ -645,7 +683,7 @@ m["End"]=m.Start-m.Leavers+m.Joiners
 **Example:** A Mac-owning learner practises Tableau Public on Mac and does Power BI via a company-provided Windows laptop or cloud PC.
 **DAX / Steps:** **Not run here:** Tableau and Power BI were not available; steps are written from memory. Check requirements on each vendor's system-requirements page before installing.
 **Alternative:** Boot Camp is not available on Apple-silicon Macs; use virtualisation software.
-**Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session). The sources file notes Tableau OS support was not stated on the fetched Tableau page and Microsoft's system-requirements page was not retrieved, so please verify.
+**Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session). Earlier research notes Tableau OS support was not stated on the Tableau page it saw, and Microsoft's system-requirements page was not retrieved, so please verify.
 **Edge cases:** Some Tableau connectors differ by OS; macOS versions drop out of support.
 **Likely follow-ups:** "Can you build reports in the browser?" Yes, limited editing in the Service.
 **Common mistakes:** Saying neither works on Mac; assuming Power BI Desktop runs through the Mac App Store.
@@ -725,8 +763,9 @@ m["End"]=m.Start-m.Leavers+m.Joiners
 **Result:** reproduced with pandas: mean 11.6; quartiles 8.0 and 15.0; min 6, max 18.
 **Pandas check:**
 ```python
-d.Attr.mean(), d.Attr.quantile([.25,.75]).tolist()
-# (11.6, [8.0, 15.0])
+import pandas as pd
+d = pd.DataFrame({"Dept":["Sales","Support","IT","Finance","HR"], "Attr":[18,15,11,8,6]})
+print(d.Attr.mean(), d.Attr.quantile([.25,.75]).tolist())   # 11.6 [8.0, 15.0]
 ```
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session). Percentile method may differ slightly from Tableau's.
 **Edge cases:** Scope (whole table vs each pane) changes the value; a band on a dual axis may use the wrong axis.
@@ -734,7 +773,7 @@ d.Attr.mean(), d.Attr.quantile([.25,.75]).tolist()
 **Common mistakes:** Putting a line on the wrong scope; reading the average of averages.
 
 ### Q32 ⭐ 🟡 What is the difference between Tableau relationships and joins?
-**Asked at:** commonly asked (no company-specific report found; relationships vs joins appears in a 2026 prep-site list per the sources file)
+**Asked at:** commonly asked (no company-specific report found; relationships vs joins appears in a 2026 prep-site list)
 **What the interviewer is checking:** Do you know modern Tableau data modelling and why it avoids duplicated numbers?
 **Say this in the interview:** "A join merges two tables into one wide table up front, fixed at that level. A relationship keeps tables separate and Tableau joins them only for the fields in the view, at the right level of detail, which avoids duplicated numbers."
 **Explain simply:**
@@ -749,7 +788,10 @@ d.Attr.mean(), d.Attr.quantile([.25,.75]).tolist()
 **Result:** Reproduced with pandas: the join has 5 rows and average salary 64 (E2 counted three times); the true employee average is 60, which a relationship keeps.
 **Pandas check:**
 ```python
-j=emp.merge(lv,on="EmpID"); len(j), j.Salary.mean(), emp.Salary.mean()   # 5 64.0 60.0
+import pandas as pd
+emp = pd.DataFrame({"EmpID":["E1","E2","E3"], "Salary":[50,70,60]})
+lv = pd.DataFrame({"EmpID":["E1","E2","E2","E2","E3"]})
+j=emp.merge(lv,on="EmpID"); print(len(j), j.Salary.mean(), emp.Salary.mean())   # 5 64.0 60.0
 ```
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session).
 **Edge cases:** Relationships need matching data types; unmatched rows may drop out of the view; cardinality settings can be wrong.
@@ -805,8 +847,11 @@ Right-click the Loc pill on Filters > Add to Context.
 **Result:** reproduced with pandas: FIXED IT 70, HR 50 regardless of filter; with Loc = Hyd in context IT 90, HR 50.
 **Pandas check:**
 ```python
-s.groupby("Dept").Salary.mean().to_dict()      # {'HR': 50.0, 'IT': 70.0}
-s[s.Loc=="Hyd"].groupby("Dept").Salary.mean()  # IT 90.0, HR 50.0
+import pandas as pd
+s = pd.DataFrame({"Emp":range(1,9), "Dept":["IT"]*4+["HR"]*4,
+    "Loc":["Hyd","Hyd","Blr","Blr","Hyd","Blr","Blr","Hyd"], "Salary":[80,100,60,40,50,30,70,50]})
+print(s.groupby("Dept").Salary.mean().to_dict())                  # {'HR': 50.0, 'IT': 70.0}
+print(s[s.Loc=="Hyd"].groupby("Dept").Salary.mean().to_dict())    # {'HR': 50.0, 'IT': 90.0}
 ```
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session).
 **Edge cases:** Context filters make a temporary extract-like step and can slow big views; a FIXED with no dimension is a grand total.
@@ -816,10 +861,10 @@ s[s.Loc=="Hyd"].groupby("Dept").Salary.mean()  # IT 90.0, HR 50.0
 ### Q35 ⭐ 🟡 Your Tableau Top 10 filter shows fewer than 10 items after you add a region filter. Why, and how do you fix it?
 **Asked at:** Wells Fargo (Hyderabad) reviews mention Tableau filters in general; a Top N plus region scenario appears in a prep-site snippet (PracHub), unverified
 **What the interviewer is checking:** Can you reason about the order of filters?
-**Say this in the interview:** "Top N and Region are both normal dimension filters, so they run at the same time. Tableau finds the top 10 over all regions, then the region filter removes some. I add the region filter to context so it runs first."
+**Say this in the interview:** "Top N runs before ordinary dimension filters. Tableau finds the top 10 over all regions, then the region filter removes some of them. I add the region filter to context so it runs before Top N."
 **Explain simply:**
 - **Top N filter** = keep the N biggest members by a measure.
-- Region filter and Top N are both dimension filters; neither sees the other's result.
+- Top N is applied at an earlier stage than a normal dimension filter such as Region, so it never sees the region choice.
 - Add Region to Context so Top N is computed only inside the chosen region.
 - Alternative: a set or a ranking table calculation filtered after Region.
 **Example:** Top 3 products overall are A, B, C. Pick East: only A and C show (B is West). Should be A, C, F.
@@ -841,12 +886,17 @@ s[s.Loc=="Hyd"].groupby("Dept").Salary.mean()  # IT 90.0, HR 50.0
 **Result:** reproduced with pandas: top 3 overall A, B, C; after East filter A, C; with context first A, C, F.
 **Pandas check:**
 ```python
-p.nlargest(3,"Sales").Product.tolist()          # ['A','B','C']
-p[p.Region=="East"].nlargest(3,"Sales").Product.tolist()  # ['A','C','F']
+import pandas as pd
+p = pd.DataFrame({"Product":list("ABCDEFGH"), "Region":["East","West","East","West","West","East","West","East"],
+    "Sales":[90,80,70,60,50,40,30,20]})
+top = p.nlargest(3,"Sales")
+print(top.Product.tolist())                                                  # ['A','B','C']
+print(top[top.Region=="East"].Product.tolist())                              # ['A','C']
+print(p[p.Region=="East"].nlargest(3,"Sales").Product.tolist())              # ['A','C','F']
 ```
-**Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session).
+**Version / licensing note:** The order (context, then Top N, then dimension filters) matches Tableau's order of operations as shown in web search results (Dec 2026); click-path from memory, unverified.
 **Edge cases:** Ties at rank N; a parameter-driven N.
-**Likely follow-ups:** "Why not a table calc?" It also works but changes with partitioning.
+**Likely follow-ups:** "Why not a table calc?" It also works but changes with partitioning. "What if two products tie for 10th place?" Decide the rule; a Top N filter or RANK may return them differently, so state how ties are handled.
 **Common mistakes:** Applying the region filter after Top N and blaming the data.
 
 ### Q36 ⭐ 🟡 Your Tableau running total or rank changes when you add a field to the view. Why?
@@ -875,9 +925,11 @@ p[p.Region=="East"].nlargest(3,"Sales").Product.tolist()  # ['A','C','F']
 **Result:** reproduced with pandas: running total across all 10, 30, 45, 70, 90, 120; per region East 10, 25, 45 and West 20, 45, 75.
 **Pandas check:**
 ```python
+import pandas as pd
+r = pd.DataFrame({"Month":["Jan","Jan","Feb","Feb","Mar","Mar"], "Region":["East","West"]*3, "Sales":[10,20,15,25,20,30]})
 r["RT_across_all"]=r.Sales.cumsum()
 r["RT_by_region"]=r.groupby("Region").Sales.cumsum()
-# last row: 120 and 75
+print(r.to_string(index=False))   # last row: 120 and 75
 ```
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session).
 **Edge cases:** Ties in RANK; filters on the dimension being computed over change the result.
@@ -885,7 +937,7 @@ r["RT_by_region"]=r.groupby("Region").Sales.cumsum()
 **Common mistakes:** Leaving the default Compute Using after restructuring the view.
 
 ### Q37 ⭐ 🟡 How do you implement row-level security in Tableau compared with Power BI RLS?
-**Asked at:** commonly asked; Row-level security appears in a 2026 prep-site list (Hyring) and Power BI RLS in service-MNC reports, per the sources file
+**Asked at:** commonly asked; Row-level security appears in a 2026 prep-site list (Hyring) and Power BI RLS in service-MNC reports
 **What the interviewer is checking:** Do you know how to restrict who sees which rows?
 **Say this in the interview:** "Row-level security means each user only sees their rows, like an HR business partner seeing only their department. In Tableau I use a user filter or a calculated field with USERNAME(), or a data policy; in Power BI I define roles with DAX filters and assign users in the Service."
 **Explain simply:**
@@ -903,7 +955,9 @@ Tableau: Server > Create User Filter (menu name from memory; or a calculated fie
 **Sample data / Result:** Employees E1..E6 with ManagerEmail a, a, b, b, b, c. Reproduced with pandas (the logic only, no RLS engine): the user b@co.com sees 3 rows, E3, E4, E5.
 **Pandas check:**
 ```python
-u[u.Mgr=="b@co.com"].Emp.tolist()   # ['E3', 'E4', 'E5']
+import pandas as pd
+u = pd.DataFrame({"Emp":["E1","E2","E3","E4","E5"], "Mgr":["a@co.com","a@co.com","b@co.com","b@co.com","b@co.com"]})
+print(u[u.Mgr=="b@co.com"].Emp.tolist())   # ['E3', 'E4', 'E5']
 ```
 **Alternative:** Database-level security.
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session). Sharing needs paid licences in both (from memory).
@@ -1010,9 +1064,13 @@ Distinct Headcount = DISTINCTCOUNT ( Headcount[Emp] )
 **Result:** reproduced with pandas: 8 rows; 7 distinct IDs; permanent distinct 6; no exit date 5 (E1, E2, E3, E5, E6); also counting E7, who left on 31 March, 6. So the same data gives four different numbers: 8, 7, 6 and 5.
 **Pandas check:**
 ```python
-len(h), h.Emp.nunique(), h[h.Type=="Perm"].Emp.nunique()   # 8 7 6
-h[h.Exit.isna()].Emp.nunique()                              # 5
-h[h.Exit.isna()|(h.Exit>="2026-03-31")].Emp.nunique()         # 6  (Exit read with pd.to_datetime)
+import pandas as pd
+h = pd.DataFrame({"Emp":["E1","E2","E3","E3","E4","E5","E6","E7"],
+    "Type":["Perm"]*6+["Contract","Perm"],
+    "Exit":pd.to_datetime([None,None,None,None,"2026-03-10",None,None,"2026-03-31"])})
+print(len(h), h.Emp.nunique(), h[h.Type=="Perm"].Emp.nunique())   # 8 7 6
+print(h[h.Exit.isna()].Emp.nunique())                              # 5
+print(h[h.Exit.isna()|(h.Exit>="2026-03-31")].Emp.nunique())         # 6
 ```
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session).
 **Edge cases:** DAX DISTINCTCOUNT counts a blank as one value while `nunique` and Tableau COUNTD skip nulls (from memory, unverified), so blank IDs can split the two tools; blanks in the exit date; time zones on dates; duplicate employees.
@@ -1054,9 +1112,12 @@ Table `Targets`
 **Result:** reproduced with pandas: sales 800, 6 rows; join on Month gives 1,600 and 12 rows; join on Month and Region gives 800 and 6 rows. Jan 800 vs real 400.
 **Pandas check:**
 ```python
-sa.Rev.sum(), sa.merge(t,on="Month").Rev.sum()              # 800 1600
-sa.merge(t,on=["Month","Region"]).Rev.sum()                 # 800
-sa.merge(t,on="Month").groupby("Sale").Rev.max().sum()      # 800 (the FIXED [Sale] MAX idea)
+import pandas as pd
+sa = pd.DataFrame({"Sale":range(1,7), "Month":["Jan"]*3+["Feb"]*3, "Region":["N","S","N","S","N","S"], "Rev":[100,200,100,150,150,100]})
+t = pd.DataFrame({"Month":["Jan","Jan","Feb","Feb"], "Region":["N","S","N","S"], "Target":[250,250,300,300]})
+print(sa.Rev.sum(), sa.merge(t,on="Month").Rev.sum())              # 800 1600
+print(sa.merge(t,on=["Month","Region"]).Rev.sum())                 # 800
+print(sa.merge(t,on="Month").groupby("Sale").Rev.max().sum())      # 800 (the FIXED [Sale] MAX idea)
 ```
 **Version / licensing note:** from memory, unverified (help.tableau.com and learn.microsoft.com were unreachable in this session).
 **Edge cases:** Missing target rows in an inner join drop sales; left join keeps them.

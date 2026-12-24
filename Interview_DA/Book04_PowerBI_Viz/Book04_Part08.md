@@ -1,6 +1,6 @@
 # Book 4 — Power BI & Visualization | Part 8: Dashboard design principles and storytelling with data 🟢🟡
 
-**Target:** 45 questions | **Actual:** 47 questions
+**Target:** 45 questions | **Actual:** 48 questions
 **Scope:** dashboard design principles (layout, colour, chart choice, accessibility, KPIs) and data storytelling for stakeholders; Power BI build/fix tasks live in Part 9.
 
 ### Q1 ⭐⭐⭐ 🟢 What are the key principles of good dashboard design?
@@ -27,7 +27,7 @@
 **Explain simply:**
 - **Bar/column:** compare things (attrition by department). Easy for the eye to judge lengths.
 - **Line:** shows a trend over time (monthly headcount).
-- **Pie/donut:** only for a handful of slices adding to 100% (see Q10).
+- **Pie/donut:** only for a handful of slices adding to 100% (see {{Q10}}).
 - **Card:** a single KPI (key performance indicator, a headline number tied to a goal).
 - **Table:** when people need exact numbers or many columns.
 **Example:** "Attrition by department" is six comparisons, so a sorted horizontal bar. "Monthly attrition for 12 months" is a line. "Total headcount today: 500" is a card.
@@ -79,7 +79,7 @@
 - **4. Sketch:** a wireframe (a rough layout drawing) so changes are cheap.
 - **5. Build, then test** with two or three real users; iterate.
 - **6. Launch and measure** use (who opens it); schedule a review.
-**Example:** HR head asks for "an attrition dashboard". I learn she wants to find hot-spot departments monthly on her laptop. Sketch: four cards, trend line, department bar, reason breakdown. Two feedback rounds, then publish.
+**Example:** HR head asks for "an attrition dashboard". I learn they want to find hot-spot departments monthly on their laptop. Sketch: four cards, trend line, department bar, reason breakdown. Two feedback rounds, then publish.
 **Alternative:** A shorter spoken version: "ask, define, sketch, build, test, launch, review".
 **Version / licensing note:** Sharing in the Power BI Service typically needs Pro or capacity licences; from memory, unverified.
 **Edge cases:** If source data is not available, say so early and offer a smaller first version.
@@ -98,7 +98,7 @@
 - Offer detail on demand through drill-through or a second page.
 **Example:** CHRO page: headcount 500, attrition 1.8% (target 1.5%, red), open roles 24, offer acceptance 80%; below, a department bar with the two departments over threshold in red.
 **Alternative:** Pair the dashboard with a three-line email summary of what changed this month.
-**Version / licensing note:** Mobile layouts exist in Desktop/Service (see Q28); from memory, unverified.
+**Version / licensing note:** Mobile layouts exist in Desktop/Service (see {{Q28}}); from memory, unverified.
 **Edge cases:** Executives may only view on mobile; test there. Numbers must tie to finance/HR official figures or trust is lost.
 **Likely follow-ups:** 1) *What if they ask for more?* Add a detail page, not more tiles on the front. 2) *How do you know it works?* Watch them use it.
 **Common mistakes:** Jargon; too many charts; no targets so nobody knows if a number is good.
@@ -149,7 +149,7 @@
 **Alternative:** Run a 15-minute walkthrough session and collect feedback live.
 **Version / licensing note:** Usage metrics and subscriptions are Service features whose availability depends on licence; from memory, unverified.
 **Edge cases:** Low usage may be fine if the report is only needed quarterly.
-**Likely follow-ups:** 1) *If it is slow?* Reduce visuals, simplify the model. 2) *If they don't trust it?* Reconcile numbers (Q8).
+**Likely follow-ups:** 1) *If it is slow?* Reduce visuals, simplify the model. 2) *If they don't trust it?* Reconcile numbers ({{Q8}}).
 **Common mistakes:** Assuming users are lazy; redesigning colours without asking; no launch or training.
 
 ### Q10 ⭐⭐ 🟢 Why are pie charts often discouraged, and when are they acceptable?
@@ -177,7 +177,7 @@
 - Colour has meaning: red for bad, blue for neutral series; keep it consistent on every page.
 - Use sequential shades (light to dark) for amounts, and two-colour scales for above/below a midpoint.
 - Check contrast so text is readable; about 4.5:1 for text is a common guideline (third-party source, unverified).
-- Roughly 8% of men have red-green colour blindness (commonly cited figure, unverified), so add labels or icons (see Q24).
+- Roughly 8% of men have red-green colour blindness (commonly cited figure, unverified), so add labels or icons (see {{Q24}}).
 **Example:** Attrition bar chart: all bars grey, the two departments above 15% in dark red.
 **Alternative:** Put the key values in bold labels instead of colour.
 **Version / licensing note:** Report themes in Desktop (View > Themes) set colours centrally; from memory, unverified.
@@ -224,7 +224,7 @@
 **Explain simply:**
 - A **KPI card** shows one key number, big and clear.
 - Context: vs target, vs previous period (up or down), time period, and colour status.
-- A small trend line (sparkline, see Q33) shows direction.
+- A small trend line (sparkline, see {{Q33}}) shows direction.
 **Example:** October attrition is 1.8%, target 1.5%, last month 1.4%, so the card shows "1.8%, 0.3 points above target, up 0.4 points vs September" in red.
 **Sample data:** table `Monthly` (reproduced in pandas)
 
@@ -244,6 +244,7 @@ Steps (not run here): Visualizations pane > Card (or the newer "Card" visual) > 
 **Result:** Reproduced with pandas, not a DAX engine: Sep 1.4%, Oct 1.8%; vs target +0.3 points; month on month +0.4 points.
 **Pandas check:**
 ```python
+import pandas as pd
 m=pd.DataFrame({"Month":["Sep","Oct"],"Leavers":[7,9],"AvgHeadcount":[500,500]})
 m["AttritionPct"]=(m.Leavers/m.AvgHeadcount*100).round(1)
 print(m)   # Sep 1.4, Oct 1.8
@@ -277,7 +278,7 @@ Printed (pandas 3.0.5): Sep 1.4, Oct 1.8; then 0.3 and 0.4.
 **Explain simply:**
 - 3D adds a third visual dimension where the data has only two.
 - Hard to read exact values; gridlines mislead.
-- Decorative backgrounds, shadows and icons compete with the data (Tufte's data-ink idea, see Q35).
+- Decorative backgrounds, shadows and icons compete with the data (Tufte's data-ink idea, see {{Q35}}).
 - Microsoft's design tips, as recalled, also advise against 3D (from memory, unverified).
 **Example:** A 3D pie showing 30% and 28% slices makes the nearer one look bigger, which can mislead the HR head about which team is larger.
 **Alternative:** A flat sorted bar chart.
@@ -310,7 +311,7 @@ Printed (pandas 3.0.5): Sep 1.4, Oct 1.8; then 0.3 and 0.4.
 - Every element costs attention (cognitive load: mental effort to read).
 - Remove: heavy gridlines, chart borders, 3D, background images, duplicate axis titles.
 - Replace the legend with direct labels; light grey for secondary text.
-- Group related items using white space (Gestalt, Q36).
+- Group related items using white space (Gestalt, {{Q36}}).
 **Example:** A bar chart with 12 gridlines, a legend and a border becomes one with no gridlines, bars labelled with values, and one highlighted bar.
 **Alternative:** The "squint test": blur your eyes; the key thing should still stand out.
 **Version / licensing note:** Formatting pane options in Desktop (Visual > gridlines, borders, data labels); from memory, unverified.
@@ -331,7 +332,7 @@ Printed (pandas 3.0.5): Sep 1.4, Oct 1.8; then 0.3 and 0.4.
 **Alternative:** If you have no work project, use a personal or course project and say so honestly (an HR dataset from Kaggle, for example).
 **Version / licensing note:** Not applicable.
 **Edge cases:** If asked for impact you cannot prove, say what you observed and what you cannot attribute to the dashboard.
-**Likely follow-ups:** 1) *What would you improve?* Mention one real limitation. 2) *How did you get data?* Name the system and refresh frequency.
+**Likely follow-ups (often probed after a take-home or portfolio walk-through):** 1) *Why this metric and not another?* Tie it to the decision. 2) *What if the data arrives late or is wrong?* Show the last-refresh date and say who you tell. 3) *What would change your recommendation?* Name the evidence that would. 4) *What would you improve?* Mention one real limitation. 5) *How did you get data?* Name the system and refresh frequency.
 **Common mistakes:** Describing visuals only; no decision or result; inventing numbers.
 
 ### Q20 ⭐⭐ 🟡 What is the difference between operational, analytical and strategic dashboards?
@@ -365,7 +366,7 @@ Printed (pandas 3.0.5): Sep 1.4, Oct 1.8; then 0.3 and 0.4.
 - **Variance** = actual minus target; **variance %** = variance divided by target.
 - **Card/KPI visual:** one headline.
 - **Bar with target line/marker:** compare departments (a bullet chart is a bar plus a marker for target).
-- **Gauge:** a dial; it works for one number but wastes space (Q42).
+- **Gauge:** a dial; it works for one number but wastes space ({{Q42}}).
 **Example:** Hires vs target by department this quarter.
 **Sample data:** table `Hiring`
 
@@ -384,11 +385,12 @@ Total Target = SUM ( Hiring[Target] )
 Variance = [Total Actual] - [Total Target]
 Variance % = DIVIDE ( [Variance], [Total Target] )
 ```
-Steps (not run here): Measures are named `Total Actual` and `Total Target` because a measure cannot share a name with a column in the same table. Build clustered bar with Total Actual > Format > add Target as a "Target"/reference value via the Bar chart's error bar or use a column+line combination; or use Visualizations > Bullet chart (custom visual from AppSource).
-**Alternative:** Table or matrix with Variance % and conditional-format icons (Q23).
+Steps (not run here): Measures are named `Total Actual` and `Total Target` because a measure cannot share a name with a column in the same table. For a quick view, make a clustered bar chart with Department on the axis and both measures as values. For a target marker, use a Line and clustered column chart (Total Actual as columns, Total Target as the line, with the line hidden and only markers shown), or add a bullet chart custom visual from AppSource.
+**Alternative:** Table or matrix with Variance % and conditional-format icons ({{Q23}}).
 **Result:** Reproduced with pandas (not a DAX engine): Engineering -8 (-16.0%), Sales +5 (+9.1%), HR -2 (-20.0%), Operations 0 (0.0%), Finance +1 (+20.0%). Total row: actual 146, target 150, variance -4 (-2.7%).
 **Pandas check:**
 ```python
+import pandas as pd
 d=pd.DataFrame({"Department":["Engineering","Sales","HR","Operations","Finance"],"Actual":[42,60,8,30,6],"Target":[50,55,10,30,5]})
 d["Variance"]=d.Actual-d.Target; d["VarPct"]=(d.Variance/d.Target*100).round(1)
 a,t=d.Actual.sum(),d.Target.sum(); print(d); print(a,t,a-t,round((a-t)/t*100,1))
@@ -429,6 +431,7 @@ Steps (not run here): Visualizations > Funnel > Group = Stage, Values = Candidat
 **Result:** Reproduced with pandas (not a DAX engine; the DAX is not run here): % of previous stage: Screened 40.0, Interviewed 31.2, Offered 30.0, Joined 80.0; % of applied: 100, 40.0, 12.5, 3.8, 3.0.
 **Pandas check:**
 ```python
+import pandas as pd
 f=pd.DataFrame({"Stage":["Applied","Screened","Interviewed","Offered","Joined"],"Candidates":[1200,480,150,45,36]})
 f["PctOfPrev"]=(f.Candidates/f.Candidates.shift()*100).round(1)
 f["PctOfApplied"]=(f.Candidates/f.Candidates.iloc[0]*100).round(1)
@@ -447,7 +450,7 @@ Printed (pandas 3.0.5): PctOfPrev NaN, 40.0, 31.2, 30.0, 80.0; PctOfApplied 100.
 **Explain simply:**
 - **Conditional formatting** changes colour based on the data.
 - Options: rules (if value >= 15% then red), gradient, or field value from a measure that returns a colour.
-- Add an icon or text so it is not colour only (Q24).
+- Add an icon or text so it is not colour only ({{Q24}}).
 **Example:** Departments with attrition of 15% or more.
 **Sample data:** table `Attrition`
 
@@ -470,6 +473,7 @@ Steps (not run here): select the bar chart > Format visual > Bars > Colors > fx 
 **Result:** Reproduced with pandas: Sales 20.0% red, Support 20.0% red, Engineering 7.5%, HR 10.0%, Finance 7.5%, Operations 12.3% (all normal).
 **Pandas check:**
 ```python
+import pandas as pd
 a=pd.DataFrame({"Department":["Sales","Support","Engineering","HR","Finance","Operations"],"Leavers":[30,24,18,2,3,16],"AvgHeadcount":[150,120,240,20,40,130]})
 a["AttritionPct"]=(a.Leavers/a.AvgHeadcount*100).round(1)
 a["Flag"]=a.AttritionPct.apply(lambda x:"Red" if x>=15 else "Normal")
@@ -523,6 +527,7 @@ Printed (pandas 3.0.5): 20.0, 20.0, 7.5, 10.0, 7.5, 12.3 with Flag Red, Red, the
 **Result:** reproduced with pandas: the true rise is 8.3%, the truncated chart shows an 11x difference.
 **Pandas check:**
 ```python
+import pandas as pd
 d=pd.DataFrame({"Month":["Jan","Feb","Mar","Apr"],"Attrition_pct":[12.0,12.5,12.8,13.0]})
 d["from0"]=(d.Attrition_pct/d.Attrition_pct.iloc[0]).round(2)
 d["from11.9"]=((d.Attrition_pct-11.9)/(d.Attrition_pct.iloc[0]-11.9)).round(1)
@@ -583,7 +588,7 @@ Printed (pandas 3.0.5): from0 1.00, 1.04, 1.07, 1.08; from11.9 1.0, 6.0, 9.0, 11
 **Example:** For a store manager checking daily attendance on a phone: attendance % card, late-arrival card, absent-by-team bar, then a single slicer for date.
 **DAX / Steps (not run here):** Desktop > View tab > Mobile layout (Mobile group) > drag visuals from the Page visuals pane onto the phone canvas > resize/arrange > Save. Visuals you do not place stay out of the phone view.
 **Alternative:** Build one simple page design that works on both (mostly cards and vertical stacks) when no custom mobile layout is feasible.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com unreachable). Mobile layout is authored in Desktop; viewing in the mobile app needs access to the content, usually a Pro or equivalent licence to view shared reports; not verified.
+**Version / licensing note:** View > Mobile layout matches Microsoft's mobile layout page as shown in a web search result (Dec 2026). Desktop can also auto-create a first layout that you then adjust. The rest is from memory, unverified. Mobile layout is authored in Desktop; viewing in the mobile app needs access to the content, usually a Pro or equivalent licence to view shared reports; not verified.
 **Edge cases:** Some visuals (custom visuals) may not render well in mobile; test dark mode and orientation.
 **Likely follow-ups:** "Is mobile layout automatic?" No, it is designed per page. "What about the desktop version?" It stays unchanged.
 **Common mistakes:** Cramming every visual into the phone canvas; forgetting to test on a real phone.
@@ -602,7 +607,7 @@ Printed (pandas 3.0.5): from0 1.00, 1.04, 1.07, 1.08; from11.9 1.0, 6.0, 9.0, 11
 **DAX / Steps (not run here):** Service > workspace > report > ... > View usage metrics (if available) to see views per page; add a "Feedback" button via Insert > Buttons > Blank, then set its Action type to Web URL, linking to a form (menu names from memory, unverified).
 **Alternative:** A short pulse survey (3 questions) after each release; or a monthly 30-minute review with key users.
 **Version / licensing note:** from memory, unverified (learn.microsoft.com unreachable). Usage metrics depend on workspace type and licence; check before promising them.
-**Edge cases:** Loud users may not represent everyone; conflicting requests (see Q46).
+**Edge cases:** Loud users may not represent everyone; conflicting requests (see {{Q46}}).
 **Likely follow-ups:** "How do you measure success?" Views, repeat users, fewer ad-hoc requests, decisions made. "How often do you change it?" In small, scheduled releases.
 **Common mistakes:** Changing the dashboard after every comment; not telling users what changed; asking "do you like it?" instead of watching a task.
 
@@ -634,7 +639,7 @@ Printed (pandas 3.0.5): from0 1.00, 1.04, 1.07, 1.08; from11.9 1.0, 6.0, 9.0, 11
 - **Last:** the ask: decision, owner, deadline. Put long detail in an appendix.
 - Time-box: executives get 5 minutes, analysts get the method.
 **Example:** "Attrition in Sales is 22% vs 14% company-wide, costing about Rs 1.2 crore a year in replacement (illustrative). I recommend a retention review for Sales in Q1." Then three charts; then assumptions; then "I need approval for a pilot by 15 Dec."
-**Alternative:** Situation-Complication-Resolution storyline (see Q37) for a longer story.
+**Alternative:** Situation-Complication-Resolution storyline (see {{Q37}}) for a longer story.
 **Version / licensing note:** Not applicable (general practice; no Microsoft facts used).
 **Edge cases:** Hostile audience: pre-wire key people before the meeting; bad news: still lead with it.
 **Likely follow-ups:** "How long?" Shorter than you think. "How do you handle questions?" Appendix backup slides.
@@ -701,7 +706,7 @@ Printed (pandas 3.0.5): from0 1.00, 1.04, 1.07, 1.08; from11.9 1.0, 6.0, 9.0, 11
 - It is a guide, not a law; some context ink helps readers.
 **Example:** A bar chart with a shaded background, thick gridlines, 3D bars and a legend for one series becomes: flat bars, direct labels, no gridlines. Same data, quicker read.
 **DAX / Steps (not run here):** Format visual > Gridlines Off; Visual > Border off; Data labels On; Legend Off (single series).
-**Alternative:** "Decluttering" from Storytelling with Data (see Q18).
+**Alternative:** "Decluttering" from Storytelling with Data (see {{Q18}}).
 **Version / licensing note:** Concept (Tufte, The Visual Display of Quantitative Information); not verified from a fetched source in this session.
 **Edge cases:** Over-pruning removes axes needed for accuracy; dense tables may need light rules.
 **Likely follow-ups:** "Is minimal always better?" No, clarity is the goal. "Related idea?" Chartjunk.
@@ -716,7 +721,7 @@ Printed (pandas 3.0.5): from0 1.00, 1.04, 1.07, 1.08; from11.9 1.0, 6.0, 9.0, 11
 - **Similarity:** same colour/shape means same meaning (all headcount visuals in blue).
 - **Enclosure:** a light background panel groups related items; use sparingly.
 - Also: alignment and continuity (eyes follow lines) help.
-- The Microsoft dashboard design tips page referenced Gestalt (per the research sources file); I could not re-fetch it.
+- Microsoft's dashboard design tips page referred to Gestalt ideas (noted in earlier research; not re-read).
 **Example:** Left block: three hiring KPIs close together on a pale grey panel; right block: attrition visuals. No dividers, no borders.
 **DAX / Steps (not run here):** Insert > Shapes > Rectangle (light fill, send to back) behind related visuals; View > Gridlines and Snap to grid to align.
 **Alternative:** Use spacing alone instead of boxes.
@@ -736,7 +741,7 @@ Printed (pandas 3.0.5): from0 1.00, 1.04, 1.07, 1.08; from11.9 1.0, 6.0, 9.0, 11
 - Add tension where possible: what happens if nothing changes.
 - Keep supporting detail in an appendix.
 **Example (illustrative numbers):** Context: "Offer declines affect our Q4 hiring target of 120." Insight: "Declines rose from 12% to 21%, mostly where offers are 10% below market." Recommendation: "Review offer bands for 3 roles; pilot for 1 month."
-**Alternative:** Situation-Complication-Resolution, or the "answer first" pyramid (Q31).
+**Alternative:** Situation-Complication-Resolution, or the "answer first" pyramid ({{Q31}}).
 **Version / licensing note:** Not applicable.
 **Edge cases:** If the data is inconclusive, say so and recommend what to measure.
 **Likely follow-ups:** "How is this different from a dashboard?" A story picks one message; a dashboard supports exploration.
@@ -773,6 +778,7 @@ Dept Rank = RANKX ( ALL ( Exits[Dept] ), [Total Exits] )
 **Result:** reproduced with pandas: Top 3 = 90 exits (75%), Other = 30 (25%), total 120.
 **Pandas check:**
 ```python
+import pandas as pd
 d=pd.DataFrame({"Dept":["Sales","Support","Ops","IT","Finance","HR","Legal","Admin"],"Exits":[42,30,18,10,8,6,4,2]})  # the 5 small departments are illustrative splits of 30
 s=d.sort_values("Exits",ascending=False)
 top=s.head(3); other=s.iloc[3:].Exits.sum()
@@ -810,6 +816,7 @@ Printed (pandas 3.0.5): Sales 42, Support 30, Ops 18; Other 30; total 120.
 **Result:** reproduced with pandas: running totals 500, 540, 565, 535, 530; net change +30, +6.0%.
 **Pandas check:**
 ```python
+import pandas as pd
 d=pd.DataFrame({"Driver":["Last month","New hires","Increments","Attrition savings","Overtime","This month"],"Amount":[500,40,25,-30,-5,530]})
 d["Running"]=[500,540,565,535,530,530]
 net=d.Amount[1:5].sum(); print(net, net/500*100)   # 30 6.0
@@ -838,7 +845,7 @@ Printed (pandas 3.0.5): 30 and 6.0.
 | Ops | 88 | 94 | 79 |
 | Sales | 92 | 95 | 84 |
 
-**DAX / Steps (not run here):** Visualizations > Matrix > Rows: Department; Columns: Weekday (sorted by weekday number); Values: [Present %]. Format visual > Cell elements > Background colour > fx > Format style: Gradient > Minimum (light) to Maximum (dark) of one colour, or choose Rules. (Red-to-green is a poor choice for colour-blind readers, see Q24.)
+**DAX / Steps (not run here):** Visualizations > Matrix > Rows: Department; Columns: Weekday (sorted by weekday number); Values: [Present %]. Format visual > Cell elements > Background colour > fx > Format style: Gradient > Minimum (light) to Maximum (dark) of one colour, or choose Rules. (Red-to-green is a poor choice for colour-blind readers, see {{Q24}}.)
 The sample table shows already-computed percentages; the measure below assumes the source has `Present` and `Scheduled` count columns.
 ```dax
 Present % = DIVIDE ( SUM ( Attendance[Present] ), SUM ( Attendance[Scheduled] ) )
@@ -847,6 +854,7 @@ Present % = DIVIDE ( SUM ( Attendance[Present] ), SUM ( Attendance[Scheduled] ) 
 **Result:** reproduced with pandas (pivot of the table above): lowest cell Ops/Fri = 79; the DAX is not run here.
 **Pandas check:**
 ```python
+import pandas as pd
 d=pd.DataFrame({"Dept":["IT"]*3+["Ops"]*3+["Sales"]*3,"Day":["Mon","Tue","Fri"]*3,"Present_pct":[96,97,90,88,94,79,92,95,84]})
 m=d.pivot(index="Dept",columns="Day",values="Present_pct")[["Mon","Tue","Fri"]]
 print(m.stack().idxmin())   # ('Ops', 'Fri')
@@ -862,31 +870,34 @@ Printed (pandas 3.0.5): ('Ops', 'Fri').
 **What the interviewer is checking:** Do you know distribution visuals and what Power BI offers natively?
 **Say this in the interview:** "A histogram to see the shape: how many people fall in each salary band. A box plot to compare spread and outliers across groups. Power BI has no built-in histogram, so I create bins and use a column chart, or use a custom visual for the box plot."
 **Explain simply:**
-- **Histogram** = columns showing counts in ranges (bins), e.g. 0-20k, 21-40k.
+- **Histogram** = columns showing counts in ranges (bins), e.g. 0 to under 20k, 20 to under 40k.
 - **Box plot** = box from the 25th to 75th percentile, a line at the median, whiskers for the range, dots for outliers.
 - Averages hide skew; the distribution shows it.
 - **Bins** = equal-size ranges you create (Power BI: right-click a numeric field > New group > Bin).
 **Example:** 15 employees' monthly pay (Rs k): most below 30; one at 60 is an outlier. Mean 22.7 vs median 20.
 **Sample data:** table `Salary` (Rs thousand): 3, 5, 8, 12, 14, 16, 18, 20, 22, 24, 28, 30, 35, 45, 60. Bins:
 
-| Band | Count |
+| Bin (Rs k) | Count |
 |---|---|
-| 0-20 | 8 |
-| 21-40 | 5 |
-| 41-60 | 2 |
-| 61-80 | 0 |
+| 0 to under 20 | 7 |
+| 20 to under 40 | 6 |
+| 40 to under 60 | 1 |
+| 60 to under 80 | 1 |
+
+Power BI names each bin by its lower edge (0, 20, 40, 60), and a value of exactly 20 goes into the 20 bin (from memory, not executed).
 
 **DAX / Steps (not run here):** Fields pane > right-click Salary > New group > Group type: Bin > Bin size 20 > OK. Then Column chart: X axis: Salary (bins); Y axis: Count of EmployeeID. For a box plot, add a custom visual from AppSource (Insert > More visuals > From AppSource); availability may depend on your organisation's rules.
 **Alternative:** A violin or density visual (custom), or a simple table of percentiles.
-**Result:** reproduced with pandas: bin counts 8/5/2/0; quartiles 13/20/29; upper fence 53; outlier 60.
+**Result:** reproduced with pandas: bin counts 7/6/1/1; quartiles 13/20/29; upper fence 53; outlier 60.
 **Pandas check:**
 ```python
+import pandas as pd
 s=pd.Series([3,5,8,12,14,16,18,20,22,24,28,30,35,45,60])
-print(pd.cut(s,[0,20,40,60,80]).value_counts().sort_index())   # 8, 5, 2, 0
+print(pd.cut(s,[0,20,40,60,80],right=False).value_counts().sort_index())   # 7, 6, 1, 1 (lower edge included, like Power BI bins)
 q=s.quantile([.25,.5,.75]); fence=q[.75]+1.5*(q[.75]-q[.25])
 print(q.tolist(), fence, s.mean(), s.median())   # [13.0, 20.0, 29.0] 53.0 22.67 20.0
 ```
-Printed (pandas 3.0.5): bins 8/5/2/0; quartiles 13.0, 20.0, 29.0; fence 53.0; mean 22.67; median 20.0.
+Printed (pandas 3.0.5): bins 7/6/1/1; quartiles 13.0, 20.0, 29.0; fence 53.0; mean 22.67; median 20.0.
 **Version / licensing note:** Native histogram absence and AppSource custom visuals: from memory, unverified (learn.microsoft.com unreachable).
 **Edge cases:** Bin size changes the shape; blank salaries; very skewed data.
 **Likely follow-ups:** "What is an outlier?" Common rule: beyond 1.5 x IQR (the spread between 25th and 75th percentile) from the box; a convention, not a law. "Mean or median?" Median for skewed pay.
@@ -900,7 +911,7 @@ Printed (pandas 3.0.5): bins 8/5/2/0; quartiles 13.0, 20.0, 29.0; fence 53.0; me
 - A gauge shows a single value against a min and max, like a speedometer.
 - Criticisms: wasted space, angles are hard to compare, little context (trend, history).
 - Better: card with target and variance, **bullet chart** (a bar with a target marker and bands), or a bar with a reference line.
-- The Microsoft design tips page (per the research sources file) discusses bar vs pie vs gauge choice; I could not re-fetch it, so this is unverified.
+- Microsoft's design tips page discusses bar vs pie vs gauge choice (noted in earlier research; unverified).
 **Example:** Hiring: 84 of 100 target. Card shows "84 / 100 (-16%)" with sparkline; a gauge shows only a needle at 84%.
 **DAX / Steps (not run here):** Visualizations > Card (or KPI visual with target) or Bar chart with a reference line (Analytics pane > Constant line; menu names from memory, unverified).
 **Alternative:** Gauge acceptable for one simple executive KPI with clear thresholds.
@@ -957,8 +968,8 @@ Printed (pandas 3.0.5): bins 8/5/2/0; quartiles 13.0, 20.0, 29.0; fence 53.0; me
 - Offer a scorecard-style table if they truly want everything visible, with conditional formatting.
 - Agree to review after 4 weeks using usage data.
 **Example:** 15 HR metrics become: headcount, attrition %, time-to-hire, offer acceptance %, absenteeism % (top row). Cost per hire, tenure, training hours and others move to a "Details" page.
-**DAX / Steps (not run here):** Insert > Buttons > Navigator > Page navigator; set up Drill through to detail pages (see Q27). Use a Table with conditional formatting for the compact all-metrics view.
-**Alternative:** Role-specific pages (finance view, HR view), a tip from a consultancy blog in the sources file, snippet only.
+**DAX / Steps (not run here):** Insert > Buttons > Navigator > Page navigator; set up Drill through to detail pages (see {{Q27}}). Use a Table with conditional formatting for the compact all-metrics view.
+**Alternative:** Role-specific pages (finance view, HR view), a tip from a consultancy blog, search snippet only.
 **Version / licensing note:** from memory, unverified (learn.microsoft.com unreachable).
 **Edge cases:** A leader may insist; deliver both and let usage data decide.
 **Likely follow-ups:** "What if they refuse?" Build as asked, plus the simpler view, and review usage. "How do you decide the top 5?" Link to goals.
@@ -983,7 +994,7 @@ Printed (pandas 3.0.5): bins 8/5/2/0; quartiles 13.0, 20.0, 29.0; fence 53.0; me
 **Common mistakes:** Quietly building both and confusing users; taking sides.
 
 ### Q47 ⭐ 🔴 How would you present a finding that contradicts a senior leader's long-held belief?
-**Asked at:** commonly asked (no company-specific report found; a "surprising finding vs CEO belief" question is mentioned in generic prep sites in the sources file, snippet only)
+**Asked at:** commonly asked (no company-specific report found; a "surprising finding vs CEO belief" question is mentioned in generic interview-prep sites, search snippet only)
 **What the interviewer is checking:** Courage, tact and rigour.
 **Say this in the interview:** "I first recheck the data and method, then share privately before any big meeting, start with what we agree on, show the evidence simply, and frame it as new information with a suggested next step, not as 'you were wrong'."
 **Explain simply:**
@@ -1000,3 +1011,20 @@ Printed (pandas 3.0.5): bins 8/5/2/0; quartiles 13.0, 20.0, 29.0; fence 53.0; me
 **Edge cases:** Data may have quality limits; say them. Culture: some leaders prefer hearing it privately.
 **Likely follow-ups:** "What if they dismiss it?" Keep the evidence documented, propose a test, escalate carefully. "What if you are wrong?" Acknowledge and update.
 **Common mistakes:** Surprising the leader in public; hiding behind complex stats; softening the message until it disappears.
+
+### Q48 ⭐⭐ 🟡 You get a dataset as a take-home: build a dashboard and present it in 10 minutes. How do you approach it?
+**Asked at:** commonly described as a take-home case or dashboard followed by a presentation (2026 interview guides, web search results only); no company-specific report found.
+**What the interviewer is checking:** Can you scope a vague task, make sensible choices, and defend them when questioned?
+**Say this in the interview:** "First I write down the question the dashboard must answer and who would use it. Then I check the data, pick three or four KPIs tied to that decision, build one clear page, and present it as finding, evidence, recommendation, including what I could not check."
+**Explain simply:**
+- **Scope first (15 minutes):** audience, decision, and the one question. If the brief is vague, state your assumption on the first slide.
+- **Check the data:** row counts, blanks, duplicates, date range, odd values. Note what you fixed and what you left.
+- **Build small:** headline cards, one trend, one breakdown, one detail table. A finished small page beats five half-done pages.
+- **Present (10 minutes):** 1 minute context, 2 findings with numbers, 1 recommendation, 1 limitation, then questions.
+- **AI tools:** ask whether they are allowed. If you use one, check its numbers yourself and say what you checked; never paste confidential data.
+**Example (illustrative):** Brief: "Here is attrition data, tell us what matters." You state: "Audience: HR head; decision: where to act first." Finding: "Support lost 20% of average headcount against a company figure of 12%." Recommendation: "Start stay interviews in Support; review in three months." Limitation: "No exit reasons for a third of leavers."
+**Alternative:** If no tool is specified, a two-slide summary with simple charts can be enough; ask what format they want.
+**Version / licensing note:** Tool-independent advice; from memory, unverified.
+**Edge cases:** A very small sample: report counts with percentages and say it is too small to conclude. Data that contradicts the brief's assumption: show it politely with evidence.
+**Likely follow-ups:** 1) *Why this metric and not another?* Tie it to the decision. 2) *What if next month's data arrives late?* Show the data's as-of date and who is told. 3) *What would change your recommendation?* Name the evidence that would. 4) *What would you do with one more week?* One or two concrete items.
+**Common mistakes:** Presenting every chart you made; no recommendation; hiding data problems; not being able to explain a measure you submitted.
