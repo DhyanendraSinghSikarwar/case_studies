@@ -310,6 +310,25 @@ Daily split: 40% coding (DSA/SQL), 35% ML/GenAI theory + design, 25% scenarios/b
 
 ---
 
+### 2026-12-24 refresh
+| Book | Items now (3★ / 2★ / 1★) |
+|---|---|
+| 1 | 746 (230 / 364 / 152) |
+| 2 | 574 (171 / 277 / 126) |
+| 3 | 516 (148 / 232 / 136) |
+| 4 | 511 (166 / 233 / 112) |
+| 5 | 620 (153 / 269 / 198) |
+| 6 | 522 (152 / 266 / 104) |
+| 7 | 40 company profiles |
+| 8 | 13 region profiles |
+| 9 | 236 (74 / 112 / 50 rated; 12 playbooks unrated) |
+
+- All parts reviewed and fixed; per-part notes in `review_notes/review2026/`.
+- Order inside each part: stars, then latest and most asked first. Question numbers changed: old → new map in `scratch/review2026/renumber_map.tsv`; older review and research notes use old numbers.
+- New dated facts rest on search snippets only.
+
+---
+
 ## 11. Execution Workflow (how each book is produced)
 
 ### 11.1 Two-phase process per part
@@ -401,7 +420,7 @@ Output: `research_notes/BookX_PartY_sources.md` (question → sources → freque
 | 1 | Merge duplicates and near-duplicates into one canonical question |
 | 2 | Assign stars by frequency: ⭐⭐⭐ (≥ many sources / most loops), ⭐⭐ (regular), ⭐ (niche/senior) |
 | 3 | Add difficulty 🟢🟡🔴 where relevant (SQL, DSA, stats) |
-| 4 | Sort: ⭐⭐⭐ → ⭐⭐ → ⭐; within same star, easy → hard |
+| 4 | Sort: ⭐⭐⭐ → ⭐⭐ → ⭐; within same star, latest and most asked → least asked |
 | 5 | Check count vs target in Section 5; add important missing questions (cap ~600/book) |
 | 6 | Write file `BookX_<Name>_PartY.md` with numbered questions and empty answer slots |
 

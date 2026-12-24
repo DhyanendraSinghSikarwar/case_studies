@@ -2,7 +2,7 @@
 
 **Topic:** How hiring for data science, ML engineer, applied scientist, research scientist and GenAI roles tends to run in the United States and Canada, how the process differs from the Indian process, and how to use Books 1-7 to prepare, built from live search research with an evidence tag on every claim.
 
-**Target:** 2 region profiles  |  **Actual:** 2 (United States, Canada)  |  **Date:** 2026-10-31  |  **Status:** Complete (profiles merged, checked, reviewed)
+**Target:** 2 region profiles  |  **Actual:** 2 (United States, Canada)  |  **Date:** 2026-10-31, reviewed 2026-12-24  |  **Status:** Complete (profiles merged, checked, reviewed)
 
 **Scope note:** same profile layout as Part 1. The United States profile is split by employer segment (big tech, finance, healthcare, consulting, research labs, start-ups, government) and every claim carries a segment tag, because no segment describes the whole market. The Canada profile names the hub where a source does (Toronto, Montreal, and so on). Pay is out of scope. Work authorisation sections only name the official authority to consult and what to verify there: nothing in this book states a visa, work-permit, immigration, tax or employment-law rule, threshold, fee or timeline. Items that touch law (Quebec language rules for job ads, Ontario's "Canadian experience" posting change, AI-disclosure rules) are reported only as things candidates may see in coverage, tagged unverified, with no legal claim. Comparisons with India are about process, never about people.
 
@@ -31,6 +31,7 @@ Patterns across both profiles, each supported where tagged: a recruiter or manag
 - Segments seen in results: big tech (Google, Meta, Uber, Amazon) [S1][S3][S4][S8]; finance (Capital One) [S10]; healthcare and pharma (GSK, Pfizer, CVS Health) [S11][S12][S13]; consulting (McKinsey QuantumBlack) [S14][S15]; start-ups, as general commentary with no named US firm confirmed [S32]; federal agencies via USAJOBS announcements [S18]. Defence employers: not found [U].
 - Role type matters by segment. Product-focused data scientist loops (SQL, stats, product sense) are reported mainly at consumer big tech [S1][S3][S4]. Applied scientist and research scientist loops add science or research rounds [S8][S16][S17].
 - Market direction (directional only; vendor and blog sources): one summary of Indeed Hiring Lab figures says ML and AI engineer listings sit well above their 2020 level while overall tech listings sit well below, and other pieces say the generic data scientist title is shrinking in favour of specialists who ship production systems [S34][S35]. Treat these as commentary, not measurement.
+- 2026 brought large tech job cuts alongside AI hiring, per a trade summary of layoff counts, so check that a requisition is live [S37].
 - Hubs and hiring season: not found in sources [U]. Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -41,7 +42,7 @@ Patterns across both profiles, each supported where tagged: a recruiter or manag
 5. (research lab) Research scientist loops at DeepMind and Meta FAIR are described as including a research talk or job talk plus research-focused interviews, with coding and behavioural rounds (a guide and a few reviews; anecdotal) [S16][S17].
 6. (finance) Capital One analyst and senior analyst reports describe a recruiter screen, an online assessment of messy-data work, then a final day of several interviews with case, data-challenge and behavioural parts [S10]. This is a data analyst loop at one firm, not proof for all banks. Model-risk and quant-style data science loops: no interview guide found [U].
 7. (healthcare) GSK reviews and a Pfizer guide describe a recruiter conversation, a behavioural or technical interview, a take-home case on a healthcare-style dataset and a presentation to a panel [S11][S12]. One CVS Health review describes a long virtual onsite mixing behavioural questions, A/B testing and industry cases (anecdotal) [S13].
-8. (consulting) QuantumBlack reports describe an online coding and stats assessment, technical experience interviews, a pair-programming interview and a data-science case of 45 to 60 minutes; sources disagree on round counts [S14][S15].
+8. (consulting) QuantumBlack reports describe an online coding and stats assessment, technical experience interviews, a pair-programming interview and a data-science case of 45 to 60 minutes; sources disagree on round counts [S14][S15]. In 2026 McKinsey piloted a final-round exercise in which some candidates work a case with its AI assistant and are watched on how they use it; which candidates and which tool sources report differently [S38].
 9. (government) Federal roles are applied for through USAJOBS announcements; each posting sets its own rules, and some use a resume builder and an online questionnaire [S18]. Interview stages for federal data roles: not found [U].
 10. Timelines: a "three to six weeks" figure appears in one ML guide [S6]; one Meta report cites about two months (anecdotal) [S17]. No reliable market-wide timeline found [U].
 
@@ -57,7 +58,7 @@ Patterns across both profiles, each supported where tagged: a recruiter or manag
 | Take-home | Reported in healthcare, consulting and start-up-style processes; views on its value are mixed | Analysis, code quality, communication | [S11][S12][S24][S25][S32] anecdotal |
 | Presentation of a case or past work | Reported in healthcare and research-lab processes | Communication to mixed audiences | [S11][S12][S16][S17] anecdotal |
 | Behavioural / leadership-style | Reported in most big-tech loops; Amazon applies it throughout | Past examples, depth under follow-up | [S2][S5][S8][S9] |
-| Pair programming with AI tools | New; a pilot at one big-tech firm and commentary on start-ups | Prompting, review, debugging, explanation | [S29][S31][S32] mixed quality |
+| Pair programming with AI tools | Spreading: reported at Meta, a Google pilot and some start-ups (see Book 7 Part 1) | Prompting, review, debugging, explanation | [S29][S31][S32] mixed quality |
 
 Candidate reports are anecdotal; a single report is not the norm for the segment.
 
@@ -71,7 +72,7 @@ Candidate reports are anecdotal; a single report is not the norm for the segment
 - Photo, date of birth, marital status: guides advise leaving them off, and a university engineering career page says the same [S19][S20]. One source gives anti-discrimination rules as the reason; this book makes no legal claim [U].
 - Layout: plain single column with standard headings (summary, skills, experience, projects, education), no text boxes or images, because applicant-tracking systems read plain text better; file-type advice conflicts (some say PDF, some .docx unless the posting says otherwise), so follow the posting [S19][S20][S21].
 - Cover letter and references: no usable guidance appeared in the results [U].
-- Federal applications differ: some announcements steer you to the USAJOBS resume builder and an online questionnaire and say outside resumes are not accepted; read each announcement [S18].
+- Federal applications differ: since September 2025 resumes are limited to two pages, and USAJOBS will not let you build or upload a longer one [S39][S40]. Some announcements also use the resume builder and an online questionnaire; read each announcement [S18].
 - Referrals as a channel: an SHRM-hosted item is titled as saying referrals remain a top source of hires [S22]. A search summary reported an Ashby analysis putting referrals at roughly 18 per cent of hires and called the widely repeated 30 to 50 per cent figure weakly sourced; the page carrying the Ashby figure was not identified, and a referral-statistics page [S23] came from the same result list, so attribution is approximate [S23][U]. Referral share by employer size and sector: not established [U].
 
 **Language and location notes:**
@@ -122,7 +123,9 @@ Candidate reports are anecdotal; a single report is not the norm for the segment
 - Quoting a referral-share figure from a blog without its origin [S23].
 
 **Recent changes and AI-era notes:**
-- Policies are mixed and changing, and sources disagree: a 2026 tracker says Amazon candidates acknowledge not using unauthorised tools; Anthropic was reported in 2025 to ban AI in live interviews, with its current position needing a check; Meta and Google are reported both as restricting AI and as piloting AI-assisted coding rounds (blogs and secondary reporting; check with the recruiter) [S27][S28][S29][S30].
+- Policies are mixed and changing, and sources disagree: a 2026 tracker says Amazon candidates acknowledge not using unauthorised tools; Anthropic's candidate guidance (dated July 2025) allows AI to refine application materials but not in live interviews or take-homes unless it says so [S41]; Meta and Google are reported both as restricting AI and as piloting AI-assisted coding rounds (blogs and secondary reporting; check with the recruiter) [S27][S28][S29][S30].
+- Google is reported to require at least one in-person round, and Cisco and McKinsey are reported to have added in-person interviews for some roles [S30][S42].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 - Take-home debate: some posts argue AI has weakened take-homes and favour live rounds, others describe candidates choosing between formats (blogs, one podcast, anonymous forum threads) [S24][S25][S26][S36].
 - A data-engineering survey claims most companies ban AI on take-homes while most candidates use it; it is specific to data engineering and not used as evidence for ML roles [S33][U].
 - Market commentary on ML roles rising and entry-level pressure is vendor and blog material, not official statistics [S34][S35].
@@ -164,6 +167,12 @@ Candidate reports are anecdotal; a single report is not the norm for the segment
 - S34: https://www.interviewquery.com/p/jan-data-science-job-market-report . Supports: January 2026 market report citing Indeed Hiring Lab-based figures for data scientist listings (via a pooled summary); vendor, approximate. Seen 2026-10-31. Snippet only.
 - S35: https://aiweekly.co/node/2390 . Supports: newsletter piece on ML roles rising while tech cuts continue; vendor, directional. Seen 2026-10-31. Snippet only.
 - S36: https://www.teamblind.com/post/airbnb-is-making-me-do-a-homework-assignment-for-their-data-science-interview-tt-wahocbwa . Supports: anonymous forum thread about a take-home for a data science interview; anecdotal. Seen 2026-10-31. Snippet only.
+- S37: https://www.fullstack.com/blog/tech-hiring-trends-2026-what-employers-need-to-know . Supports: 2026 job-cut and AI-hiring summary; vendor. Seen 2026-12-24. Snippet only.
+- S38: https://www.irishtimes.com/business/2026/01/14/mckinsey-challenges-graduates-to-use-ai-chatbot-in-recruitment-overhaul . Supports: McKinsey AI-assistant interview pilot. Seen 2026-12-24. Snippet only.
+- S39: https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/agency-guidance-on-the-two-page-limit-on-resume-length . Supports: official two-page federal resume limit. Seen 2026-12-24. Snippet only.
+- S40: https://help.usajobs.gov/faq/application/documents/resume/page-limit . Supports: USAJOBS enforces the page limit. Seen 2026-12-24. Snippet only.
+- S41: https://www.anthropic.com/candidate-ai-guidance . Supports: official candidate AI guidance. Seen 2026-12-24. Snippet only.
+- S42: https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041 . Supports: in-person rounds added by some employers. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium for big-tech loop shape and CV conventions; low for round counts and timelines (anonymous reports, mixed years) [S1][S2][S6].
@@ -180,7 +189,7 @@ Candidate reports are anecdotal; a single report is not the norm for the segment
 - Hubs, by a 2026 CBRE tech-talent ranking summarised in press: Toronto third in North America, Waterloo Region tenth, Vancouver ninth, Montreal eleventh, Ottawa fourteenth, Calgary fifteenth [S28]. The same coverage says most Canadian AI jobs sit in Toronto, Montreal and Vancouver [S28]. Treat the ranking as one commercial report.
 - Another guide names Toronto, Vancouver, Montreal, Ottawa, Calgary and Waterloo as hubs and Amazon among large Vancouver offices [S32]. An industry report says Ontario holds about half of Canada's tech workforce [S29].
 - Employer types in the reports, Toronto: banks (RBC, TD) [S1][S8], e-commerce and platforms (Shopify, Instacart, Loblaw Digital) [S2][S7][S9], fintech and payments (Stripe, Affirm) [S6][S12], software firms (Kinaxis, Exadel) [S4][S10], big tech (Meta) [S5]. Montreal: an insurer (Intact) and a games and software firm (Unity, one review) [S13][S11].
-- Market direction: one 2026 industry report describes modest growth and steady AI-skill demand [S29]. A single October 2026 vendor snapshot found very few entry-level titles among open Data and AI roles in Canada, and another source says AI and ML roles are usually mid-to-senior; weak, one-day evidence [S30]. No source here shows a broad slowdown [U].
+- Market direction: one 2026 industry report describes modest growth and steady AI-skill demand [S29]. A single October 2026 vendor snapshot found very few entry-level titles among open Data and AI roles in Canada, and another source says AI and ML roles are usually mid-to-senior; weak, one-day evidence [S30]. A 2026 press report describes a hard, selective tech job market after layoffs, with AI roles doing better than other tech roles [S36].
 - Hiring season: not found in sources [U]. Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -267,9 +276,10 @@ Anecdotal throughout; a single review is not the norm, and one source notes some
 - Relying on blogs or recruiters for work-authorisation points rather than the official pages [S35].
 
 **Recent changes and AI-era notes:**
-- Employer side: a law-firm note says Ontario now requires postings to disclose AI used to screen or select applicants (employers of a certain size); I make no legal claim, and the official Ontario text should be checked [S24][U]. Another proposal in Nova Scotia was described as not yet in force, via the same summary; unverified [U].
+- Employer side: law-firm notes say that since 1 January 2026 publicly advertised Ontario postings from larger employers must disclose AI used to screen, assess or select applicants; this is not legal advice, so check the official Ontario text [S24][S37]. Another proposal in Nova Scotia was described as not yet in force, via the same summary; unverified [U].
 - Candidate side: a recruiter article cites a 2026 survey in which 44% of Canadian job seekers use AI to prepare for interviews; recruiter survey, attribution approximate [S25]. News coverage discusses employers and candidates using AI in hiring [S26]. A vendor-style article claims hidden real-time AI in video interviews; not independent research [S27].
-- No Canadian data scientist or ML source on AI rules during live coding or take-homes appeared; ask each recruiter [U].
+- No Canadian data scientist or ML source on AI rules during live coding or take-homes appeared. Shopify (Toronto) is reported to allow candidates' own AI tools in pair-programming rounds, on third-party evidence only [S38].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 - Older evidence: several reports date 2019-2022 [S1][S5].
 
 **Sources:**
@@ -308,6 +318,9 @@ Anecdotal throughout; a single review is not the norm, and one source notes some
 - S33: https://www.aboutamazon.com/md/news/workplace/amazon-interview-best-tips . Supports: Amazon recruiting blog: behavioural questions scored against Leadership Principles, STAR advice (not Canada-specific; see Book 7 Part 1 Amazon). Seen 2026-10-31. Snippet only.
 - S34: https://www.glassdoor.ca/Interview/Amazon-Interview-E6036-RVW74248457.htm . Supports: an applied scientist report in a summary: ML fundamentals, applied research problems, STAR behavioural; mostly US reports, not Canada-specific (anecdotal). Seen 2026-10-31. Snippet only.
 - S35: https://www.canada.ca/work-in-canada . Supports: official Government of Canada "Work in Canada" landing page, including a check for employers listed as non-compliant (via summary; named, not summarised further). Seen 2026-10-31. Snippet only.
+- S36: https://thelogic.co/news/canada-tech-jobs-hiring-layoffs/ . Supports: 2026 Canadian tech job market. Seen 2026-12-24. Snippet only.
+- S37: https://www.littler.com/news-analysis/asap/canada-new-ontario-job-posting-requirements-force-january-1-2026 . Supports: Ontario posting requirements in force 1 January 2026 (law firm). Seen 2026-12-24. Snippet only.
+- S38: https://newsletter.pragmaticengineer.com/p/how-ai-is-changing-software-engineering . Supports: Shopify does not ban AI tools in its interview process (newsletter, secondary). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium for resume conventions (many pages agree) and for the broad shapes of live coding versus take-home [S14][S9][S5].

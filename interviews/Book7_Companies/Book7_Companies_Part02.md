@@ -2,13 +2,13 @@
 
 **Topic:** How the data science, ML engineer, applied scientist and GenAI interview loops at ten Indian product companies and unicorns are reported to work, built from live search research, with an evidence tag on every claim.
 
-**Target:** 10 companies  |  **Actual:** 10 (Flipkart, Swiggy, Zomato, PhonePe, Razorpay, CRED, Meesho, Ola, Paytm, Myntra)  |  **Date:** 2026-10-31  |  **Status:** Complete (profiles merged, checked, reviewed)
+**Target:** 10 companies  |  **Actual:** 10 (Flipkart, Swiggy, Zomato, PhonePe, Razorpay, CRED, Meesho, Ola, Paytm, Myntra)  |  **Date:** 2026-10-31, reviewed 2026-12-24  |  **Status:** Complete (profiles merged, checked, reviewed)
 
 **Scope note:** same profile layout as Part 1: rounds as reported, question types, illustrative sample questions mapped to Books 1-6 by part topic, what the loop scores, level notes (names and expectations only), a 2-week preparation plan, common mistakes, recent and AI-era changes, sources and what to verify. Pay is out of scope in this book, and so are visa and legal topics. Entity notes: Zomato Limited was renamed Eternal Limited in March 2025 (Eternal is the listed parent of Zomato, Blinkit, District and Hyperpure) per the profile's sources; Paytm's listed parent is One 97 Communications Limited; the Ola profile keeps Ola (ride-hailing), Ola Electric and Krutrim apart and each source line says which entity it refers to.
 
 **How to read the evidence tags:** `[S1]`, `[S2]`... point to the numbered sources at the end of the same profile; `[G]` is a general pattern, not a statement about that company; `[U]` is unverified or weakly sourced and should be checked; `[illustrative]` marks a sample question written by the editor to match the question types the sources describe. "Anecdotal" means a single candidate report or forum thread, which is never the process itself.
 
-**Evidence limits:** WebFetch does not work in this environment, so no page was opened; every source is a WebSearch result snippet or summary. All ten profiles are rated Thin: no company's own interview-process page for data science or ML roles surfaced in any result, the data science evidence is a handful of anecdotes (often 2020-2023), aggregator guides disagree on round counts, and applied scientist and GenAI loops are almost undocumented. Several profiles use only 4 to 6 searches per company because later searches kept returning the same pages. Where a profile says "not found" for durations, levels or AI-tool policy, that means the searches did not return it, not that it does not exist. Several sources are search summaries of more than one page, so some source lines say a detail cannot be tied to one URL. Confirm everything with the recruiter and the company's own careers page. See `scratch/B7P02_C*/sources.md` and `review_notes/Book7_Part02_review.md`.
+**Evidence limits:** WebFetch does not work in this environment, so no page was opened; every source is a WebSearch result snippet or summary. All ten profiles are rated Thin: apart from an older Flipkart data scientist prep guide, no company's own interview-process page for data science or ML roles surfaced in any result, the data science evidence is a handful of anecdotes (often 2020-2023), aggregator guides disagree on round counts, and applied scientist and GenAI loops are almost undocumented. Several profiles use only 4 to 6 searches per company because later searches kept returning the same pages. Where a profile says "not found" for durations, levels or AI-tool policy, that means the searches did not return it, not that it does not exist. Several sources are search summaries of more than one page, so some source lines say a detail cannot be tied to one URL. Confirm everything with the recruiter and the company's own careers page. See `scratch/B7P02_C*/sources.md` and `review_notes/Book7_Part02_review.md`.
 
 ---
 
@@ -16,7 +16,7 @@
 
 | Company | Data science loop as reported | ML / GenAI evidence | AI-tool or AI-era signal reported |
 |---|---|---|---|
-| Flipkart (C1) | One first-hand report: screen, math-modelling depth, ML system design, modelling-style coding; a generic guide gives a different four-round shape | Almost nothing for ML engineer, applied scientist or GenAI | No policy found [U]; one 2026 AI Engineer thread title only |
+| Flipkart (C1) | An older official DS guide (math-modelling and 2-hour hands-on rounds) and one first-hand report agree in outline; a generic guide gives a different four-round shape | Almost nothing for ML engineer, applied scientist or GenAI | Older official guide allowed web searches in the hands-on round; no current policy found |
 | Swiggy (C2) | Reports disagree on 2, 3 or 4 rounds; SQL, Python, DSA, ML fundamentals, then data science and HR rounds | No applied scientist or GenAI report; ML engineer guide is generic | No policy found [U]; GenAI work is context, not interview content |
 | Zomato (C3, listed parent Eternal) | A 2022 first-hand report: managerial round, technical plus case study; other reports vary | One 2025 report with LLM basics and evaluation questions, role unclear | Company AI strategy only; no candidate policy found |
 | PhonePe (C4) | One article says three rounds (names not visible); role-agnostic guides describe four stages with hiring-manager and product/business rounds | No ML engineer, applied scientist or GenAI report | No policy found; OpenAI partnership is a product item |
@@ -33,7 +33,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 
 ### C1 Flipkart (Indian product company)
 
-**Evidence level:** Thin. There is one detailed first-hand loop (a Data Scientist 2 post on LeetCode) and one generic third-party guide, plus scattered Glassdoor reports that are mostly for software roles. No official Flipkart process page appeared in any result, and no 2025-2026 first-hand report for ML engineer, applied scientist or GenAI roles could be read [S1][S2][S3].
+**Evidence level:** Thin. There is an official Flipkart data scientist prep guide (PDF, apparently several years old) [S14][S15], one detailed first-hand loop (a Data Scientist 2 post on LeetCode), one generic third-party guide and scattered Glassdoor reports that are mostly for software roles. No 2025-2026 first-hand report for ML engineer, applied scientist or GenAI roles could be read [S1][S2][S3].
 
 **Roles seen in sources:** Data Scientist, including a Data Scientist 2 loop [S1][S2]; Machine Learning Engineer, as a generic guide only [S3]; AI Engineer, as a March 2026 candidate thread whose content was not visible in the snippet [S4]; Research Scientist guide exists but was not read [S5]. Job listings mention Senior and Staff AI Engineer and LLM work in NLP and multi-modal settings [S6][S7].
 
@@ -44,6 +44,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 4. Coding round, about 2 hours, built around a modelling problem rather than a plain algorithms puzzle (anecdotal, one report) [S2]. A generic guide instead lists ML breadth, ML system design, ML coding and a hiring manager round, about 4 rounds, with a take-home sometimes used [S1].
 5. Duration: 2-4 weeks in one guide, 3 weeks in one Glassdoor review, about a month in another candidate account [S1][S8]. Rough.
 6. Round counts differ by source (4 to 6 reported for various roles) and by level and campus versus lateral hiring [S9].
+7. Flipkart's own data scientist prep guide describes a 60-minute math-modelling discussion (mathematics of an area you choose, preferably from your presentation, and the problem may be changed mid-round) and a 120-minute hands-on round: you get a dataset and problem statement, explain your observations, defend your model and submit code [S14]. A third-party reading of the guide also lists a 60-minute whiteboard "depth in data science" round on a vague business problem, and dates the guide to 2020 [S15].
 
 **Round by round:**
 
@@ -56,6 +57,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 | ML breadth (generic guide) | Interview | Algorithms and the underlying maths | [S1] |
 | Hiring manager | Interview | Projects, behaviour, fit | [S1][S8] |
 | Case round (some roles) | Case discussion | Business problem structuring | [S9], applies mainly to analytics and DS-type roles per that source |
+| Hands-on modelling (older official guide) | 120 min, own laptop, dataset supplied, code submitted | Understanding the data, modelling choice, defending it | [S14] |
 
 **Question types:**
 - ML system design framed as a product problem, for example detecting mislabeled or mismapped products from sellers [S1].
@@ -81,7 +83,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - Ability to turn an abstract business problem into an end-to-end pipeline [S2] (anecdotal).
 - Hands-on modelling and coding in a long working session [S2] (anecdotal).
 - Fit and ownership judged by a hiring manager [S1][S8].
-- No official Flipkart rubric was found; do not assume one [U].
+- The older official guide says you are assessed on understanding the data, choosing a sound model and defending it, and on mathematical understanding in the math round [S14]. No current scoring rubric was found [U].
 
 **Level notes:**
 - The detailed report was for a Data Scientist 2 position described by the candidate as grade 9 [S2]. Other level names were not found in snippets.
@@ -106,7 +108,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - Treating one candidate's loop as the standard [G].
 
 **Recent changes and AI-era notes:**
-- No official Flipkart policy on AI tools in interviews appeared in results; ask your recruiter [U].
+- No current Flipkart policy on AI assistants in interviews appeared; ask your recruiter [U]. The older official DS guide allows web searches in the hands-on round, asks you not to reuse complete solutions (online or from your own code) and to stay with standard ML libraries [S14]; a third-party page reports a 2025 case where the internet was limited to documentation [S15].
 - Recent: an AI Engineer interview thread dated March 2026 exists, content not visible [S4]. A FACE Prep article says prompt, retrieval and safety questions appear mainly for GenAI-flagged roles; this is a general guide, not Flipkart-confirmed [S11].
 - Company direction: Flipkart describes a GenAI-powered assistant [S12], and a talk by a Flipkart principal data scientist describes using several smaller open-source models for its use cases [S13]. Useful background, not interview content.
 - Older: Glassdoor and similar reports from 2021-2023 are mostly software roles [S8][S10].
@@ -125,14 +127,16 @@ Patterns across several of these profiles, each supported in the profiles they a
 - S11: https://faceprep.in/article/flipkart-ai-roles-for-freshers-2026-the-tech-flipkart-com-pathway/ . Supports: prompt/retrieval/safety questions mainly for GenAI-flagged roles; Flipkart listed among AI/ML hirers. Third-party. Seen 2026-10-31. Snippet only.
 - S12: https://stories.flipkart.com/gen-ai-indian-ecommerce-mayur-datar . Supports: Flipkart Q&A on GenAI in e-commerce including a GenAI chat assistant. Company page. Seen 2026-10-31. Snippet only.
 - S13: https://seedtoscale.com/accelaisummit/gen-ai-at-flipkart . Supports: talk by a Flipkart principal data scientist on GenAI; the smaller open-source models point is from the search summary. Seen 2026-10-31. Snippet only.
+- S14: https://www.flipkartcareers.com/assets/flipkart_pdf/Data_Scientist.pdf . Supports: official data scientist prep guide: math-modelling round, 120-minute hands-on round, web-search rule. Date not shown in the snippet. Seen 2026-12-24. Snippet only.
+- S15: https://gitranks.com/learn/lessons/the-data-scientist-loop-at-flipkart . Supports: third-party reading of the guide (three technical interviews, depth round, dated 2020, 2025 report of a documentation-only rule). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
-- Low confidence overall. The only detailed loop is one Data Scientist 2 anecdote; round counts, durations and the 2-hour coding format may not apply to your role or team [S2].
+- Low confidence overall. The only detailed recent loop is one Data Scientist 2 anecdote; it matches the older official guide in outline, but round counts, durations and the 2-hour format may not apply to your role or team [S2][S14].
 - ML engineer, applied scientist and GenAI loops: essentially no first-hand detail found [S3][S4].
 - Verify with your recruiter or the Flipkart careers page: rounds for your role and level, whether a take-home or case round applies, and any AI-tool rule [S1][S9].
 - No claim here that any question will be asked.
 
-### C2 Swiggy (Indian unicorn)
+### C2 Swiggy (Indian food and quick-commerce company)
 
 **Evidence level:** Thin. Several candidate reports and third-party guides exist for data science, but they disagree on the number of rounds (2, 3 or 4), no official Swiggy process page appeared, and ML engineer, applied scientist and GenAI loops have almost no first-hand detail [S1][S2][S3][S4].
 
@@ -207,6 +211,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - No official Swiggy AI-tool policy for interviews appeared; ask your recruiter [U].
 - Recent: a December 2025 Associate Data Scientist report lists SQL, Python, ML and Swiggy-based case studies (anecdotal) [S5]. An August 2025 report lists DSA and SQL, then ML and DL (anecdotal) [S8].
 - Company context: Swiggy's Hermes started as a GenAI text-to-SQL assistant in Slack, and Swiggy has described GenAI work on search, customer service and partner tools, via ZenML summaries [S10][S11]. Background, not interview content; no GenAI-specific interview report found.
+- 2026: a candidate write-up reports a data scientist loop of three rounds starting with SQL (May 2026, anecdotal), and an internship report (September 2026) mixes SQL, Python, ML fundamentals and business questions [S12][S13].
 - Older: the three-round-plus-hiring-manager Glassdoor description has no clear date [S4].
 
 **Sources:**
@@ -221,6 +226,8 @@ Patterns across several of these profiles, each supported in the profiles they a
 - S9: https://leetcode.com/discuss/post/6740564/swiggy-data-scientist-1-interview-by-kus-uba1/ . Supports: same Data Scientist 1 post (SQL subqueries; another Bangalore report of two easy coding questions and ranking/HAVING SQL comes from the search summary); anecdotal. Seen 2026-10-31. Snippet only.
 - S10: https://www.zenml.io/llmops-database/evolution-of-hermes-v3-building-a-conversational-ai-data-analyst . Supports: Hermes text-to-SQL assistant background. Summary of a Swiggy write-up. Seen 2026-10-31. Snippet only.
 - S11: https://www.zenml.io/llmops-database/neural-search-and-conversational-ai-for-food-delivery-and-restaurant-discovery . Supports: Swiggy GenAI work on search, support and partner tools (Aug 2023 post summary). Seen 2026-10-31. Snippet only.
+- S12: https://prachub.com/interview-experiences/swiggy-data-scientist-interview-with-sql-machine-learning-and-a-case-study-39583 . Supports: 2026 data scientist report, SQL first, three rounds (anecdotal). Seen 2026-12-24. Snippet only.
+- S13: https://prachub.com/interview-experiences/swiggy-data-science-internship-interview-with-sql-and-applied-machine-learning-30027 . Supports: 2026 data science internship report (anecdotal). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low confidence overall: round counts conflict (2, 3, 4) and most detail is anonymous [S1][S3][S4].
@@ -228,7 +235,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - Verify with your recruiter or careers.swiggy.com: rounds for your role and level, whether DSA is included, and any AI-tool rule.
 - No claim here that any question will be asked.
 
-### C3 Zomato (Indian unicorn; listed parent Eternal Limited)
+### C3 Zomato (brand of the listed parent Eternal Limited)
 
 **Evidence level:** Thin. No official Zomato or Eternal interview page appeared. The data-science-specific reports are a few anecdotes, mostly older (a Dec 2022 data scientist offer post, a 2023 case-study mention), and most 2025-2026 candidate posts are for SDE or analyst roles, not data science or ML. An Analytics India Magazine piece on the data science hiring process appeared, but its step list was cut off in the snippet [S3][S1][S2].
 
@@ -277,7 +284,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - Practical judgment about when and how to apply algorithms, in the Analytics India Magazine framing (snippet only) [S3].
 - Clear assumptions and structured reasoning in guesstimates and root-cause cases [S11].
 - SQL, Python and statistics fundamentals [S2][S15].
-- Fit with a fast-moving team and ownership; the CEO has publicly framed AI use as a hiring theme for business and product leaders (undated, not specific to data science roles) [S14].
+- Fit with a fast-moving team and ownership; Deepinder Goyal, Group CEO at the time, publicly framed AI use as a hiring theme for business and product leaders (undated, not specific to data science roles) [S14].
 - A single anecdote does not show a formal rubric; no official scoring description found [U].
 
 **Level notes:**
@@ -305,6 +312,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - Older (2022-2023): the data scientist offer report and the report of generative AI hiring intent at Zomato and Blinkit [S1][S12].
 - 2025: the April 2025 Glassdoor report includes LLM basics and LLM evaluation questions (anecdotal, one report) [S4]. Zomato Limited became Eternal Limited in March 2025 [S8].
 - 2026: Eternal announced an AI collaboration with OpenAI (Feb 2026) and an expanded one reported in May 2026; this is company AI strategy, not an interview-process change [S13].
+- Leadership: Goyal stepped down as Eternal's Group CEO in 2026 and Blinkit chief Albinder Dhindsa succeeded him (announced January 2026, reported effective 1 February); do not quote the older CEO framing as current [S16].
 - No source describes an AI-tool policy for candidates in Zomato or Eternal interviews [U].
 
 **Sources:**
@@ -323,6 +331,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - S13: https://www.restaurantindia.in/news/restaurant-india-news-eternal-expands-openai-partnership-to-boost-ai-across-zomato-and-blinkit.n15295 . Supports: Eternal expanded OpenAI collaboration (reported May 2026), earlier Feb 2026 agreement; not an interview change. Seen 2026-10-31. Snippet only.
 - S14: https://www.wionews.com/india-news/ai-as-their-second-brain-zomatos-deepinder-goyal-sets-bold-new-hiring-criteria-8716903 . Supports: CEO invited business and product leaders who use AI daily; undated in snippet. Seen 2026-10-31. Snippet only.
 - S15: https://www.naukri.com/code360/library/data-scientist-at-zomato . Supports: data scientist skills (R, SQL, Python, maths, probability, statistics), levels junior to principal (generic guide, updated Aug 2025). Seen 2026-10-31. Snippet only.
+- S16: https://techcrunch.com/2026/01/21/eternal-ceo-deepinder-goyal-hands-over-reins-to-blinkit-chief-as-quick-commerce-takes-off/ . Supports: Eternal CEO change, January 2026. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low confidence overall. Round names, count and durations for data science and ML roles at Zomato / Eternal are not established by any official source; most evidence is anecdotal and several years old [S1][S2].
@@ -575,6 +584,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - Quoting a single round count as fact [S2][S3].
 
 **Recent changes and AI-era notes:**
+- Leadership change (June 2026): founder Kunal Shah left day-to-day CRED to head WhatsApp, Miten Sampat was named interim CEO, and Meta invested for a minority stake [S7]. Check who leads the team you would join; no change to the interview process was reported.
 - CRED's Lever postings say it may use AI tools to support parts of hiring, such as reviewing applications, and that final decisions are made by humans [S4].
 - No source described a dedicated GenAI interview track or a candidate AI-tool policy [S4].
 - Older: the December 2024 article and 2020-2022 candidate reports [S1][S6].
@@ -586,6 +596,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - S4: https://jobs.lever.co/cred . Supports: AI-in-hiring disclosure with human decisions; data scientist and analyst postings (summary of several Lever pages). Seen 2026-10-31. Snippet only.
 - S5: https://builtinhyderabad.in/job/prefr-cred-ai-ml-engineer/9644887 . Supports: an AI/ML engineer listing associated with CRED; details not seen. Seen 2026-10-31. Snippet only.
 - S6: https://www.glassdoor.ie/Interview/CRED-Interview-E3050300-RVW44639058.htm . Supports: CRED Glassdoor reviews (mostly SDE; Senior DS 5-round review, about 2 weeks; page-to-claim match from search summary; anecdotal). Seen 2026-10-31. Snippet only.
+- S7: https://inc42.com/buzz/kunal-shah-leaves-cred-for-top-role-at-whatsapp/ . Supports: June 2026 leadership change and Meta investment. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low confidence in round counts; sources give 3, 4-6 and 5 [S2][S3].
@@ -593,7 +604,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - Verify on CRED's careers page the rounds for your role and whether a coding test comes first [S3][S4].
 - No claim here that any question will be asked.
 
-### C7 Meesho (Indian e-commerce unicorn)
+### C7 Meesho (Indian e-commerce company; listed December 2025)
 
 **Evidence level:** Thin. No official Meesho interview page appeared; the data science material is aggregator guides, a few job listings and anecdotal reviews that disagree on the number of rounds (2 to 4), and nothing specific to applied scientist or GenAI interview loops was found [S1][S2][S4][S9].
 
@@ -663,7 +674,9 @@ Patterns across several of these profiles, each supported in the profiles they a
 **Recent changes and AI-era notes:**
 - An AI-based screening round appears in one intern track and a write-up of a data science candidate, a recent practice for some programmes; scope beyond those is not confirmed [S9][S3].
 - 2025 campus hiring ran fully virtual with elimination rounds [S10].
-- LLM-related postings exist at principal level [S11]. No reliable source on Meesho's policy on AI tools during interviews was found.
+- Meesho listed on Indian stock exchanges in December 2025 [S13]; older write-ups that call it a private unicorn predate this.
+- 2026 candidate reports describe a first technical round of about 90 minutes (coding, maths and statistics, ML basics) and a 60-minute ML depth round (anecdotal) [S14].
+- LLM-related postings exist at principal level [S11]. No reliable source on Meesho's policy on AI tools during interviews was found; ask your recruiter.
 - Older: Glassdoor and Naukri reports are mostly software engineering and span several years [S6].
 
 **Sources:**
@@ -679,6 +692,8 @@ Patterns across several of these profiles, each supported in the profiles they a
 - S10: https://www.hackerearth.com/challenges/hackathon/meesho-open-campus-recruitment-2025/custom-tab/hiring-process/ . Supports: 2025 open campus test, 165 minutes, virtual, elimination rounds. Seen 2026-10-31. Snippet only.
 - S11: https://career.io/job/principal-data-scientist-bengaluru-meesho-54d412d96557a42f3dd82b20047d78f7 . Supports: Principal Data Scientist posting, distributed computing, large-scale model training, LLM Ops, inference optimisation. Seen 2026-10-31. Snippet only.
 - S12: https://www.teamblind.com/post/interview-for-data-scientist-2-meesho-vljumdtk . Supports: existence of a Data Scientist 2 interview thread; no answers or details seen. Seen 2026-10-31. Snippet only.
+- S13: https://www.business-standard.com/amp/markets/news/meesho-lists-at-46-premium-analysts-upbeat-on-long-term-view-here-s-why-125121000349_1.html . Supports: December 2025 listing. Seen 2026-12-24. Snippet only.
+- S14: https://prachub.com/interview-experiences/two-data-science-rounds-on-coding-statistics-and-ml-depth-36673 . Supports: two data science rounds on coding, statistics and ML depth (anecdotal). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low confidence in round count and order; the only stable pattern is screening, one or two technical rounds mixing coding, SQL, statistics and ML, then a manager round [S1][S2][S4].
@@ -860,6 +875,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 **Recent changes and AI-era notes:**
 - Paytm job posts say AI tools may support parts of hiring, such as reviewing applications or analysing resumes, and that final hiring decisions are made by humans [S7].
 - Paytm has announced a drive to add about 4,000 people through March 2027, aimed at AI, product and technology, per press reports [S9].
+- April 2026: the Reserve Bank of India cancelled the licence of Paytm Payments Bank, an associate entity; One 97 said it operates independently and the action had no financial impact on the listed company [S14]. Check which legal entity your offer would come from.
 - No rule on candidates using AI tools in interviews was found; ask your recruiter [U].
 - One third-party guide labelled 2026 says the process differs by route and role [S8].
 
@@ -877,6 +893,7 @@ Patterns across several of these profiles, each supported in the profiles they a
 - S11. https://jobrise.io/hi/blog/paytm-engineering-interview-noida/ : generic Noida prep blog, heavy DSA for freshers; snippet-only. Seen 2026-10-31.
 - S12. https://www.resumonk.com/remote-jobs/data-science-senior-data-scientist-paytm-31244 : syndicated posting for foundation models for risk, 4+ years, date unclear; snippet-only. Seen 2026-10-31.
 - S13. https://jobs.lever.co/paytm/b2adc37e-e6b3-4855-9c36-65acffcea663 : Senior Product Manager (AI) posting, LLM products; snippet-only. Seen 2026-10-31.
+- S14. https://www.business-standard.com/finance/news/rbi-cancels-paytm-payments-bank-licence-cites-governance-lapses-126042401368_1.html : April 2026 cancellation of the Paytm Payments Bank licence; snippet-only. Seen 2026-12-24.
 
 **Confidence and what to verify:** Low. Verify with your recruiter: round count and format for your team, whether coding or DSA is part of a DS loop, whether there is a take-home, the location (Noida or elsewhere), and the policy on AI tools in interviews. No India DS/ML-specific candidate reports were found [U].
 ### C10 Myntra (Indian fashion e-commerce; Flipkart group)
