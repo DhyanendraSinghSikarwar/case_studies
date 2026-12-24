@@ -15,11 +15,11 @@
 **Example:** The HR head wants a monthly attrition report. Today you paste the HRIS export into Excel, rebuild pivots and email a file. With Power BI you build the report once, publish it, set a daily refresh, and the HR head opens a link and filters by department or location.
 **DAX / Steps:** Not a measure question. Typical path (not run here): Desktop > Home > Get data > pick source > Load > build visuals > Home > Publish > share from the Service.
 **Alternative:** Say it by audience: for a manager it is "a live dashboard", for an analyst it is "a data model plus visuals".
-**Version / licensing note:** Verified on Microsoft Learn: "What is Power BI?" (Desktop is described as a Windows app; more than 100 sources; Service features). Licence details are in Q19 and Q3.
+**Version / licensing note:** Verified on Microsoft Learn: "What is Power BI?" (Desktop is described as a Windows app; more than 100 sources; Service features). Licence details are in {{Q19}} and {{Q3}}.
 **Edge cases:** Power BI is not a database and not a replacement for an HRIS; it reads from them.
 **Likely follow-ups:**
-1. *Is it only for big companies?* No. Desktop is free to build with; sharing needs licences (Q19).
-2. *How is it different from Excel?* See Q12.
+1. *Is it only for big companies?* No. Desktop is free to build with; sharing needs licences ({{Q19}}).
+2. *How is it different from Excel?* See {{Q12}}.
 **Common mistakes:** Answering only "it makes dashboards"; forgetting data preparation and modelling; confusing "Power BI" with only the Desktop app.
 
 ### Q2 ⭐⭐⭐ 🟢 What are the main components of Power BI?
@@ -47,7 +47,7 @@
 **What the interviewer is checking:** Do you understand "build" versus "share and consume"?
 **Say this in the interview:** "Desktop is the free Windows application where I connect to data, transform it, build the model with relationships and DAX, and design the report. The Service is the cloud site where I publish it, share it, schedule refresh, build dashboards and manage security."
 **Explain simply:**
-- Desktop (per Microsoft): full data modelling and design tools; Power Query Editor (data cleaning, Q8); DAX (Power BI's formula language) and relationships; performance analyzer; external tools; composite models (mixing Import and DirectQuery, Q15).
+- Desktop (per Microsoft): full data modelling and design tools; Power Query Editor (data cleaning, {{Q8}}); DAX (Power BI's formula language) and relationships; performance analyzer; external tools; composite models (mixing Import and DirectQuery, {{Q15}}).
 - Service (per Microsoft): workspaces, apps, dataflows, scheduled refresh, email subscriptions, alerts, row-level security (RLS, which limits which rows each person sees), sensitivity labels.
 - **Dashboards are a Service feature**; Microsoft states they are not available in Desktop.
 - Both can connect to data and make visuals, and the Service can also edit reports in the browser (lighter editing than Desktop).
@@ -55,10 +55,10 @@
 **Sample data:** Not meaningful for this question.
 **DAX / Steps:** Desktop to Service (not run here): Desktop > Home > Publish > sign in > choose workspace > open in the Service.
 **Alternative:** One-line memory aid: "Desktop = create, Service = collaborate."
-**Version / licensing note:** Verified on Microsoft Learn: "What is Power BI?" and "Download Power BI Desktop" (Windows 10 / Windows Server 2016 or later) and "Intro to dashboards for Power BI designers". Desktop is free to download; sharing needs Pro/PPU or capacity (see Q19). A Mac Desktop is not described on the pages I fetched; "no native Mac version" is from vendor blogs, unverified.
+**Version / licensing note:** Verified on Microsoft Learn: "What is Power BI?" and "Download Power BI Desktop" (Windows 10 / Windows Server 2016 or later) and "Intro to dashboards for Power BI designers". Desktop is free to download; sharing needs Pro/PPU or capacity (see {{Q19}}). A Mac Desktop is not described on the pages I fetched; "no native Mac version" is from vendor blogs, unverified.
 **Edge cases:** Editing a published report in the Service does not change your local .pbix file, so keep one master copy to avoid two diverging versions.
 **Likely follow-ups:**
-1. *Can I build in the Service only?* Partly, see Q24 in this book.
+1. *Can I build in the Service only?* Partly, see {{Q24}}.
 2. *Where is DAX written?* Mainly Desktop; the Service has limited web modelling.
 **Common mistakes:** Saying the Service is "the paid version of Desktop"; believing dashboards exist in Desktop.
 
@@ -68,18 +68,18 @@
 **Say this in the interview:** "The classic five are visuals, semantic models (earlier called datasets), reports, dashboards and tiles. A visual is one chart, a report is pages of visuals on one semantic model, a dashboard is a one-page collection of pinned tiles."
 **Explain simply:**
 - **Visual (visualization):** one chart, table, card or map.
-- **Semantic model:** the data plus relationships and calculations that reports read (Q18).
+- **Semantic model:** the data plus relationships and calculations that reports read ({{Q18}}).
 - **Report:** one or more pages of visuals based on a single semantic model.
 - **Dashboard:** a single page of tiles pinned from reports (Service only).
 - **Tile:** one pinned item on a dashboard.
-- Microsoft's concepts page also lists app, workspace, capacity (reserved computing power for a workspace) and dataflow (reusable data cleaning, Q45) as Service-side terms.
+- Microsoft's concepts page also lists app, workspace, capacity (reserved computing power for a workspace) and dataflow (reusable data cleaning, {{Q45}}) as Service-side terms.
 **Example:** Visual = "Attrition % by department" bar chart. Report = 4-page "HR Analytics" file. Dashboard = one screen with 6 tiles the CHRO checks daily.
 **DAX / Steps:** Not a measure question.
 **Alternative:** Some sources say the building blocks are data, model, visuals, report, dashboard; keep the Microsoft terms and explain.
 **Version / licensing note:** Verified on Microsoft Learn: "Power BI service basics: key concepts and terms" (definitions of semantic model, report, dashboard, app, workspace) and "Intro to dashboards for Power BI designers" (tiles).
 **Edge cases:** "Dataset" is the old word for semantic model; interviewers may still use it.
 **Likely follow-ups:**
-1. *Report vs dashboard?* See Q5.
+1. *Report vs dashboard?* See {{Q5}}.
 2. *What is an app?* A bundle of dashboards and reports shared with a wider audience.
 **Common mistakes:** Calling a report page a dashboard; listing Power Query or DAX as building blocks.
 
@@ -117,7 +117,7 @@
 7. **Administer/monitor.**
 - Microsoft's own seven steps (get started; connect and prepare; model and combine; build; explore; share; administer and secure) match this.
 **Example:** HR MIS: take the monthly HRIS export, clean department names, relate Employees to Departments and a Date table, create Headcount and Attrition % measures, publish, refresh daily at 6 am.
-**DAX / Steps:** Not a single measure; see Q16 for hands-on steps.
+**DAX / Steps:** Not a single measure; see {{Q16}} for hands-on steps.
 **Alternative:** Short version for a fresher: "Get data, transform, model, visualise, publish, refresh."
 **Version / licensing note:** Verified on Microsoft Learn: "What is Power BI?" (seven-step list). Scheduled refresh limits are in other books.
 **Edge cases:** On-premises sources need a gateway (a small bridge program that lets the cloud reach data inside your network) for refresh in the Service (from memory, unverified).
@@ -132,7 +132,7 @@
 **Say this in the interview:** "Power BI Desktop connects to more than 100 sources: files like Excel, CSV, JSON and Parquet; databases such as SQL Server, PostgreSQL, MySQL, Oracle and Snowflake; Azure and Fabric sources; online services like Salesforce and Dynamics 365; and the web. I mostly use Excel, CSV and SQL Server."
 **Explain simply:**
 - Get Data dialog categories (legacy view): All, File, Database, Microsoft Fabric, Power Platform, Azure, Online Services, Other.
-- Import copies the data in; some sources also support DirectQuery (Q15).
+- Import copies the data in; some sources also support DirectQuery ({{Q15}}).
 - The full, current connector list is on Microsoft's "Connectors in Power Query" page; I have not fetched that list, so do not recite exact counts beyond "100+".
 - Beta or Preview connectors have limited support and should not be used in production.
 - A folder connector can combine many files, useful for monthly HR exports.
@@ -140,7 +140,7 @@
 **DAX / Steps:** (not run here) Desktop > Home > Get data > choose category > Connect > Navigator > Load or Transform Data.
 **Alternative:** Mention Web (URL) and Blank query for advanced users.
 **Version / licensing note:** Verified on Microsoft Learn: "Data sources in Power BI Desktop" and "What is Power BI?". A new Power Query Get Data experience is in preview per the first page; the legacy dialog is described above.
-**Edge cases:** Sources ask for credentials (login details, Q36); privacy levels (settings that stop data from one source leaking into another) and gateways (a bridge program for on-premises data) may also be needed.
+**Edge cases:** Sources ask for credentials (login details, {{Q36}}); privacy levels (settings that stop data from one source leaking into another) and gateways (a bridge program for on-premises data) may also be needed.
 **Likely follow-ups:**
 1. *Excel or SQL, which is better?* SQL for scale and refresh; Excel for quick starts.
 2. *Can you connect to a PDF?* From memory, yes via the PDF connector; unverified here.
@@ -172,23 +172,24 @@
 ### Q9 ⭐⭐⭐ 🟢 What are the different views in Power BI Desktop, and what is each one used for?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Familiarity with the Desktop interface.
-**Say this in the interview:** "Report view is the canvas for building visuals. Table view shows loaded data row by row and is where I check columns and add measures. Model view shows tables and relationships. There is also DAX query view for writing and testing DAX queries, and Power Query Editor opens separately for cleaning."
+**Say this in the interview:** "Report view is the canvas for building visuals. Table view shows loaded data row by row and is where I check columns and add measures. Model view shows tables and relationships. Newer builds also have DAX query view for writing and testing DAX queries and TMDL view for editing the model as text. Power Query Editor opens separately for cleaning."
 **Explain simply:**
 - **Report view:** design pages, drag fields, format visuals.
 - **Table view:** see data after it is loaded into the model; the formula bar lets you write DAX for measures and calculated columns.
 - **Model view:** drag lines between tables to manage relationships.
 - **DAX query view:** an editor where you write queries (EVALUATE) and can test measures; icon on the left side.
+- **TMDL view:** shows the model as editable text (TMDL, a script language for model objects); generally available in Desktop since September 2025. Beginners rarely need it.
 - **Power Query Editor:** separate window (Home > Transform data).
-- Microsoft's query overview page says there are three views (Report, Table, Model); a newer page documents DAX query view too. A TMDL view is also mentioned on that DAX page; I have not read its documentation.
+- Some older pages still say there are three views (Report, Table, Model). Newer Desktop builds also have DAX query view and TMDL view.
 **Example:** You notice a wrong total in Report view, switch to Table view to see raw rows, then Model view to find a missing relationship.
 **DAX / Steps:** Click the icons on the left edge of Desktop (not run here).
 **Alternative:** Mention that the icon for Table view is hidden when all sources are DirectQuery (per Microsoft).
-**Version / licensing note:** Verified: Microsoft Learn "Query Overview in Power BI Desktop", "Table view in Power BI Desktop", "DAX Query View". Views vary by Desktop release.
+**Version / licensing note:** Verified: Microsoft Learn "Query Overview in Power BI Desktop", "Table view in Power BI Desktop", "DAX Query View". TMDL view date is from Microsoft's release notes as shown in search results. Views vary by Desktop release.
 **Edge cases:** Table view differs from Power Query: it shows data after loading.
 **Likely follow-ups:**
 1. *Where do you create relationships?* Model view.
 2. *Where do you fix data types before loading?* Power Query.
-**Common mistakes:** Saying Power Query Editor is a view in the left bar; saying only three views exist without mentioning DAX query view.
+**Common mistakes:** Saying Power Query Editor is a view in the left bar; saying only three views exist and missing the newer DAX query view.
 
 ### Q10 ⭐⭐⭐ 🟢 What is a .pbix file and what does it contain?
 **Asked at:** commonly asked (no company-specific report found)
@@ -199,11 +200,11 @@
 - Contents (queries, model, report, data cache) are from memory, unverified on a single page; the PBIP page does mention a local data cache for the semantic model.
 - Because it can contain the data, a .pbix may hold salaries and other sensitive HR data: do not email it casually.
 - Alternative save format: **Power BI Project (.pbip)** stores report and model as folders of text files, useful for Git version control; you can convert .pbix to .pbip and back via Save As.
-- A **.pbit** template (same project without the data) is covered in Q41.
+- A **.pbit** template (same project without the data) is covered in {{Q41}}.
 **Example:** An HR analyst saves "Attrition_Dashboard.pbix" (30 MB). It includes the cleaned data, so sharing it externally would leak employee details; instead publish to the Service with access control.
 **DAX / Steps:** File > Save as > choose .pbix or Power BI project (not run here).
 **Alternative:** Publishing from Desktop sends the model and report to the Service as a semantic model plus report.
-**Version / licensing note:** Verified: Microsoft Learn "Query Overview in Power BI Desktop", "Power BI Desktop projects (PBIP)". Contents list: from memory, unverified. The .pbit point is in Q41.
+**Version / licensing note:** Verified: Microsoft Learn "Query Overview in Power BI Desktop", "Power BI Desktop projects (PBIP)". Contents list: from memory, unverified. The .pbit point is in {{Q41}}.
 **Edge cases:** A newer .pbix cannot be opened by older Desktop versions ("Download Power BI Desktop" page).
 **Likely follow-ups:**
 1. *File too big?* Reduce columns/rows or use better modelling.
@@ -322,6 +323,7 @@ Output (run with pandas 3.0.5): `5015`, `5`, then HR 2, IT 2, Sales 1.
 **Say this in the interview:** "Import copies the data into Power BI's in-memory model, so visuals are fast and every feature works, but data is only as fresh as the last refresh. DirectQuery leaves data in the source and sends a query for each visual, so it is current but slower and has limits. I default to Import unless data is huge or must be near real time."
 **Explain simply:**
 - **Import:** data cached in the model; refresh to update; Microsoft says to use Import by default.
+- **Direct Lake (Fabric):** a third option that reads lake files into memory without a full data copy; see {{Q55}}.
 - **DirectQuery:** no data imported; each visual queries the source; speed depends on the source; one-million-row intermediate result limit per query (Premium can raise it).
 - **Live connection:** connects to an existing semantic model or Analysis Services (Microsoft's server engine that hosts models); no Power Query.
 - Newer options: hybrid tables (mix of both), Direct Lake (Fabric), composite models, aggregations.
@@ -334,6 +336,8 @@ Output (run with pandas 3.0.5): `5015`, `5`, then HR 2, IT 2, Sales 1.
 **Likely follow-ups:**
 1. *Which is faster?* Import.
 2. *Which needs a gateway?* Both for on-premises sources.
+3. *Where does Direct Lake fit?* Data already in Fabric OneLake: near Import speed without a full copy at refresh ({{Q55}}).
+4. *Your manager wants "real time". What do you ask first?* How fresh the data must really be; a few scheduled refreshes a day is often enough, and then Import stays.
 **Common mistakes:** Choosing DirectQuery "to be real time" without checking the source speed; forgetting that Import data goes stale until refreshed.
 
 ### Q16 ⭐⭐⭐ 🟡 Walk me through building your first report from an Excel file in Power BI Desktop.
@@ -379,7 +383,7 @@ print(emp.groupby("Department").agg(Headcount=("EmployeeID","count"),TotalSalary
 print(len(emp), emp.Salary.sum())
 ```
 Output (run with pandas 3.0.5): HR 2, 101000; IT 3, 249000; Sales 1, 60000; then `6 410000`.
-**Version / licensing note:** Verified: Microsoft Learn "Get started with Power BI Desktop"; DAX COUNTROWS and SUM function pages. Publishing to a workspace needs a Service account/licence (from the licence page, see Q19).
+**Version / licensing note:** Verified: Microsoft Learn "Get started with Power BI Desktop"; DAX COUNTROWS and SUM function pages. Publishing to a workspace needs a Service account/licence (from the licence page, see {{Q19}}).
 **Edge cases:** Excel file moved later gives a connection error; blank rows; headers not promoted.
 **Likely follow-ups:**
 1. *How do you refresh?* Home > Refresh.
@@ -398,7 +402,7 @@ Output (run with pandas 3.0.5): HR 2, 101000; IT 3, 249000; Sales 1, 60000; then
 **Example:** An HR head at an airport checks yesterday's attendance tile and sets an alert if absenteeism goes above 6%.
 **DAX / Steps:** (not run here; menu path from memory, unverified) Desktop > View tab > Mobile layout > arrange visuals > publish.
 **Alternative:** Use the browser version of the Service on a phone.
-**Version / licensing note:** Verified: Microsoft Learn "What Are the Power BI Mobile Apps?" (dated 2025-10 and updated 2026-02) and "Intro to dashboards for Power BI designers". Which licence a mobile viewer needs: not on the pages I read; see Q3/Q19 for sharing rules.
+**Version / licensing note:** Verified: Microsoft Learn "What Are the Power BI Mobile Apps?" (dated 2025-10 and updated 2026-02) and "Intro to dashboards for Power BI designers". Which licence a mobile viewer needs: not on the pages I read; see {{Q3}}/{{Q19}} for sharing rules.
 **Edge cases:** A report without a mobile layout is shown the desktop layout.
 **Likely follow-ups:**
 1. *Can you edit on mobile?* Mainly view and interact.
@@ -453,7 +457,7 @@ Output (run with pandas 3.0.5): HR 2, 101000; IT 3, 249000; Sales 1, 60000; then
 **Say this in the interview:** "A tile is one box on a dashboard. It is a snapshot of a visual, usually pinned from a report, such as a card showing attrition percent. Dashboards and tiles exist only in the Power BI Service, not in Desktop. I pin a visual from a published report to create one."
 **Explain simply:**
 - **Dashboard:** one screen that gathers the most important numbers from one or more reports. It is the "notice board" and the report is the "full file".
-- **Tile:** one box on that dashboard. It can come from a report visual, Q&A, Excel, a paginated report, or be a standalone text box, image, video, web or streaming tile (Microsoft Learn: Introduction to Dashboard Tiles for Power BI Designers).
+- **Tile:** one box on that dashboard. It can come from a report visual, Q&A (being retired), Excel, a paginated report, or be a standalone text box, image, video, web or streaming tile (Microsoft Learn: Introduction to Dashboard Tiles for Power BI Designers).
 - Clicking a tile opens the report it came from, so a manager sees the headline and then drills in.
 - If you later change the visual in the report (line to bar), the tile keeps its old type. The data refreshes; the chart type does not.
 - A visual in a report is not a tile until you pin it.
@@ -483,7 +487,7 @@ DIVIDE (
 )
 ```
 Steps (not run here): 1) Desktop: build the card visual, then Home > Publish to a workspace. 2) Service: open the report, hover the visual, select the pin icon (Pin visual), choose an existing or new dashboard, then Pin. 3) For a text box or image tile: open the dashboard > Edit > Add a tile (from memory, unverified; Learn names the "Add tile" control).
-**Alternative:** Pin a whole report page as a live tile (from memory, unverified), or create the tile from Q&A by typing a question in the dashboard question box.
+**Alternative:** Pin a whole report page as a live tile (from memory, unverified), or create the tile from Q&A by typing a question in the dashboard question box. Do not build new work on Q&A: Microsoft is retiring it (its current page says February 2027) and points to Copilot, which needs paid capacity ({{Part 11 Q10}}).
 **Result:** Reproduced with pandas: 2 of 8 employees have Status "Left", so the card shows 0.25, formatted as 25.0%. DIVIDE, COUNTROWS and CALCULATE syntax checked on Microsoft Learn; the numbers are not from a DAX engine.
 **Pandas check:**
 ```python
@@ -498,7 +502,7 @@ Output (run with pandas 3.0.5): `Attrition % = 25.0`
 **Likely follow-ups:** 1) *Report vs dashboard?* Report: many pages, one semantic model, built in Desktop. Dashboard: one page of tiles, can mix several reports. 2) *Can a tile come from two reports?* Yes, the dashboard can hold tiles from several.
 **Common mistakes:** Looking for "Add tile" in Desktop; thinking a tile and a visual are the same object; expecting the tile to follow later chart-type changes.
 
-### Q21 ⭐⭐ 🟢 What are Power Query, Power Pivot and Power View, and how do they relate to Power BI today?
+### Q21 ⭐ 🟢 What are Power Query, Power Pivot and Power View, and how do they relate to Power BI today?
 **Asked at:** commonly asked (no company-specific report found); the three names appear in component lists on Indian prep sites (AnalytixLabs, Jaro Education).
 **What the interviewer is checking:** Can you separate the three Excel-era add-ins and say where each idea lives in Power BI now?
 **Say this in the interview:** "Power Query is the data cleaning tool, Power Pivot is the data modelling engine with DAX, and Power View was the Excel tool for interactive charts. Power BI Desktop has all three ideas built in: the Power Query Editor, the model with DAX, and the report canvas."
@@ -550,7 +554,7 @@ Power Query M equivalent for the SQL step: `Sql.Database("ServerName", "HRDB")` 
 **Alternative:** Paste data with Enter data, or use Get data > Text/CSV for CSV files. A CSV opened with the Excel connector gives errors; use Text/CSV (Learn: Power Query Excel connector).
 **Version / licensing note:** Verified on Microsoft Learn (Get started with Power BI Desktop; Power Query SQL Server connector; Power Query Excel connector). Legacy .xls or .xlsb files need the Access Database Engine (ACE) provider. A new Power Query Get Data experience is in preview, per Learn (Data sources in Power BI Desktop), so screens may differ. Desktop is Windows-only per Learn.
 **Edge cases:** Excel formatted as plain ranges (not tables) shows "suggested tables". An unencrypted SQL connection shows a warning dialog. Using Entra ID sign-in works only if the SQL server supports it.
-**Likely follow-ups:** 1) *Import or DirectQuery?* Import by default (Q15). 2) *Can I connect to many Excel files?* Use the Folder connector, per Learn.
+**Likely follow-ups:** 1) *Import or DirectQuery?* Import by default ({{Q15}}). 2) *Can I connect to many Excel files?* Use the Folder connector, per Learn.
 **Common mistakes:** Loading the whole sheet with title rows; choosing DirectQuery without needing it; storing source files on a personal laptop path and then scheduling refresh.
 
 ### Q24 ⭐⭐ 🟢 Can you create a report directly in the Power BI Service without Power BI Desktop?
@@ -567,7 +571,7 @@ Power Query M equivalent for the SQL step: `Sql.Database("ServerName", "HRDB")` 
 **Alternative:** Edit an existing published report: open it > Edit. Or Create > Paste or manually enter data (from memory, unverified).
 **Version / licensing note:** Verified: path and capabilities on the two Learn pages named above. A Free licence user can create content for personal use but cannot share or publish to others' workspaces (Learn: Power BI service features by license type). Which advanced features (full Power Query, all modelling) are missing in the browser: from memory, unverified.
 **Edge cases:** Data uploaded from a local Excel file is a snapshot, not refreshed unless the file sits on OneDrive or SharePoint (Learn: Data refresh in Power BI describes OneDrive refresh).
-**Likely follow-ups:** 1) *Can I download the .pbix?* From memory, unverified; depends on how it was created. 2) *Share with colleagues?* Needs Pro or capacity (Q30).
+**Likely follow-ups:** 1) *Can I download the .pbix?* From memory, unverified; depends on how it was created. 2) *Share with colleagues?* Needs Pro or capacity ({{Q30}}).
 **Common mistakes:** Assuming service and Desktop are identical; uploading a local file and expecting it to update.
 
 ### Q25 ⭐⭐ 🟢 How do you export the data behind a visual to Excel or CSV?
@@ -580,7 +584,7 @@ Power Query M equivalent for the SQL step: `Sql.Database("ServerName", "HRDB")` 
 - Service file options per Learn: .xlsx with live connection (up to 500,000 rows), .xlsx (up to 150,000 rows) or .csv (up to 30,000 rows). Desktop exports .csv only.
 - Filters and slicers are respected; the export honours row-level security.
 **Example:** The visual shows headcount by department (3 rows). Summarized export gives those 3 rows; underlying gives all 8 employee rows.
-**Sample data:** Employees table as in Q20 (8 rows).
+**Sample data:** Employees table as in {{Q20}} (8 rows).
 **DAX / Steps:** (not run here) Select the visual > More options (...) > Export data > pick Summarized or Underlying > pick file format > Export (Microsoft Learn: Export Data From a Power BI Visualization). Designer setting: File > Options and settings > Options > Current file > Report settings > Export data.
 Measure behind the visual:
 ```dax
@@ -629,7 +633,7 @@ Output (run with pandas 3.0.5): HR 2, IT 3, Sales 3, then `Underlying rows: 8`.
 - Refresh in Desktop does schema sync then data refresh together.
 - Service refresh is separate and needs the source reachable, through a gateway for local files (Learn: Data refresh in Power BI; On-premises data gateways in Power BI).
 **Example:** `Headcount.xlsx` had 8 employees; HR adds Zoya in the Excel file. The report still shows 8 until Refresh, then shows 9.
-**Sample data:** Employees (Q20 table, 8 rows) plus a new row: 109, Zoya, HR, Active, 38000.
+**Sample data:** Employees ({{Q20}} table, 8 rows) plus a new row: 109, Zoya, HR, Active, 38000.
 **DAX / Steps:** (not run here) Save and close the Excel file first, then Desktop > Home > Refresh. No DAX needed; the measure `Headcount = COUNTROWS ( Employees )` updates automatically.
 **Alternative:** Put the file in OneDrive or SharePoint so the Service syncs it about hourly (Learn: OneDrive refresh); or use a folder connector.
 **Result:** Reproduced with pandas: before refresh 8, after refresh 9. Not a Power BI result.
@@ -647,7 +651,7 @@ Output (run with pandas 3.0.5): `8 -> 9` (the report keeps showing the snapshot 
 **Likely follow-ups:** 1) *Why does the Service not update?* Needs schedule and gateway or cloud file. 2) *Refresh only visuals?* A Refresh visuals command exists on a ribbon (tab name from memory, unverified); it does not re-import data.
 **Common mistakes:** Forgetting to save the Excel file; thinking opening the .pbix refreshes it.
 
-### Q28 ⭐⭐ 🟢 How do you type a small list, such as departments and cost centres, straight into Power BI Desktop without an Excel file?
+### Q28 ⭐ 🟢 How do you type a small list, such as departments and cost centres, straight into Power BI Desktop without an Excel file?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know Enter data and when a hand-typed lookup is appropriate?
 **Say this in the interview:** "Home, Enter data. A small grid opens, I type or paste the list, name the table, and click Load. It becomes a normal table in the model. Changes need to be made in Desktop and the report republished, so I use it only for small, stable lists."
@@ -704,7 +708,7 @@ Output: the same 4 rows, index 0 to 3.
 - **Hierarchy:** select the arrow to see the fields inside it.
 - Icon glyphs are in images on Learn; the page text only describes them. Exact shapes change between versions, so click the field and read the ribbon (Measure tools vs Column tools).
 **Example:** `SalaryBand` is a calculated column (each employee labelled High or Standard); `Total Salary` is a measure that changes by department.
-**Sample data:** Employees (Q20 table).
+**Sample data:** Employees ({{Q20}} table).
 **DAX / Steps:** (not run here)
 ```dax
 SalaryBand = IF ( Employees[Salary] >= 50000, "High", "Standard" )   -- calculated column
@@ -728,7 +732,7 @@ print(emp[emp.SalaryBand=="High"].Salary.sum())
 ```
 Output (run with pandas 3.0.5): `397000`; HR 95000, IT 165000, Sales 137000; `229000`.
 **Version / licensing note:** IF, SUM and CALCULATE syntax verified on Microsoft Learn. Field list wording verified on Learn. Icon shapes (calculator for a measure, sigma for a summable column, a column-with-fx style icon for a calculated column) are from memory, unverified; click the field and read the ribbon.
-**Edge cases:** A numeric column with a sigma sum can be turned off (Q14). Hidden fields do not show. A measure inside a table shows the table's icon context but the calculator on the field.
+**Edge cases:** Automatic summing of a numeric column (the sigma) can be turned off ({{Q14}}). Hidden fields do not show. A measure can sit inside any table in the Data pane; its calculator icon, not its location, tells you it is a measure.
 **Likely follow-ups:** 1) *Column or measure for a ratio?* Measure; ratios do not add up per row. 2) *Cost?* Calculated columns use model memory.
 **Common mistakes:** Using a calculated column for percentages; treating a measure like a column in a slicer.
 
@@ -740,30 +744,30 @@ Output (run with pandas 3.0.5): `397000`; HR 95000, IT 165000, Sales 137000; `22
 - **Free per-user licence:** can build for yourself, but cannot use sharing or collaboration or publish to others' workspaces.
 - **Pro:** needed to share and view others' content in shared capacity. **PPU:** viewers also need PPU in a PPU workspace.
 - **Premium or Fabric F64+ capacity:** Pro or PPU users can share to free users when the workspace is on that capacity (Microsoft Learn: Power BI service features by license type).
-- Options in order: (1) ask admin to assign Pro; (2) move content to a capacity workspace; (3) send an export, such as PDF, or an Excel from export-data (Q25) if policy allows.
+- Options in order: (1) ask admin to assign Pro; (2) move content to a capacity workspace; (3) send an export, such as PDF, or an Excel from export-data ({{Q25}}) if policy allows.
 **Example:** The CHRO has a Free licence. Moving the "HR Dashboard" workspace to a Fabric F64 capacity lets her view it without buying anything per user.
 **DAX / Steps:** (not run here) Service > workspace Settings > License info > pick capacity (from memory, unverified); then Share. Ask admin to assign Pro in the Microsoft 365 admin centre (from memory).
 **Alternative:** Publish an app from a capacity workspace; or scheduled email subscription needs Pro (Learn table lists "subscribe to dashboards" under Pro).
 **Version / licensing note:** Verified on Learn page above (updated 2026-08-24). Prices not quoted; they change and vary by region. In the table the free licence is labelled "Fabric (free)".
 **Edge cases:** Viewer in another tenant (guest) may need extra setup (from memory). RLS still applies.
-**Likely follow-ups:** 1) *Does Desktop need a licence?* No, free (Q19). 2) *Can free users edit?* Not others' content.
+**Likely follow-ups:** 1) *Does Desktop need a licence?* No, free ({{Q19}}). 2) *Can free users edit?* Not others' content.
 **Common mistakes:** Assuming "Share" always works; sharing the .pbix by email, which exposes the whole model and data.
 
-### Q31 ⭐⭐ 🟡 Can you run Power BI Desktop on a Mac, and what do you do if your work laptop is a Mac?
+### Q31 ⭐ 🟡 Can you run Power BI Desktop on a Mac, and what do you do if your work laptop is a Mac?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know Desktop is Windows-only and know the realistic workarounds?
 **Say this in the interview:** "No, Power BI Desktop is a Windows application. On a Mac I can use the Power BI Service in the browser for viewing and light editing, or run Windows in a virtual machine or a cloud desktop for the full Desktop."
 **Explain simply:**
 - Microsoft's pages call Desktop a "Windows app" and list Windows 10 or Windows Server 2016 or later as minimum (Microsoft Learn: What is Power BI?; Download Power BI Desktop). They do not list macOS.
-- **Browser:** app.powerbi.com on Mac works for viewing, creating and editing basic reports (Q24).
+- **Browser:** app.powerbi.com on Mac works for viewing, creating and editing basic reports ({{Q24}}).
 - **Virtual desktop:** Learn says Desktop is fully supported on Azure Virtual Desktop and Windows 365; running it as a published app such as Citrix is not supported.
 - Other options (Parallels, Boot Camp, remote Windows PC): from memory, unverified as Microsoft-supported.
 **Example:** An HR analyst on a MacBook gets a Windows 365 Cloud PC from IT and builds .pbix files there.
 **DAX / Steps:** (not run here) Browser: app.powerbi.com > New > Semantic model. VM: install Windows 365 or Azure Virtual Desktop, then install Desktop from the Microsoft Store.
 **Alternative:** Ask IT for a Windows laptop; or use a shared Windows jump box.
 **Version / licensing note:** Windows-only and system requirements verified on the two Learn pages. A statement "no Mac support" is inferred from those pages plus community posts; not stated in so many words. Apple-silicon VM support: from memory, unverified.
-**Edge cases:** Service editing does not equal Desktop features (Q32). Display scaling above 100 percent can hide dialogs on Windows, per Learn.
-**Likely follow-ups:** 1) *Mobile app on iPad?* Viewing only (Q17). 2) *Is Excel on Mac enough?* Has Power Query but not the full Power BI model.
+**Edge cases:** Service editing does not equal Desktop features ({{Q32}}). Display scaling above 100 percent can hide dialogs on Windows, per Learn.
+**Likely follow-ups:** 1) *Mobile app on iPad?* Viewing only ({{Q17}}). 2) *Is Excel on Mac enough?* Has Power Query but not the full Power BI model.
 **Common mistakes:** Searching for a Mac installer; installing unofficial wrappers.
 
 ### Q32 ⭐⭐ 🟡 What can you do in the Power BI Service that you cannot do in Desktop, and the other way round?
@@ -771,16 +775,16 @@ Output (run with pandas 3.0.5): `397000`; HR 95000, IT 165000, Sales 137000; `22
 **What the interviewer is checking:** Do you know the roles of the two tools?
 **Say this in the interview:** "Desktop is for building: data cleaning, modelling, DAX and report design. The Service is for sharing and running: workspaces, apps, dashboards, scheduled refresh, subscriptions, alerts and security administration."
 **Explain simply:**
-- **Service only:** workspaces, apps, dashboards and tiles, scheduled refresh, email subscriptions, alerts, Q&A, embedding, usage metrics, sensitivity labels and audit logs (Microsoft Learn: What is Power BI?).
+- **Service only:** workspaces, apps, dashboards and tiles, scheduled refresh, email subscriptions, alerts, Q&A (retiring; Microsoft's current page says February 2027), embedding, usage metrics, sensitivity labels and audit logs (Microsoft Learn: What is Power BI?).
 - **Desktop only:** the full Get data connector range (the Service connects to many sources too, so treat this as approximate), Power Query Editor, DAX models, calculated columns, relationships, performance analyzer, external tools, composite models (same page).
 - Overlap: both connect to data and build visuals; the Service can also edit some models in the browser (Learn: DirectQuery in Power BI).
 - Typical flow: build in Desktop > Publish > share from the Service.
 **Example:** Analyst builds the attrition report in Desktop; the HR manager gets it in an app with daily refresh at 7 am.
 **DAX / Steps:** (not run here) Desktop > Home > Publish > choose workspace. Service > Workspace > Semantic model > Schedule refresh.
-**Alternative:** Build entirely in the Service for simple Excel-based reports (Q24).
+**Alternative:** Build entirely in the Service for simple Excel-based reports ({{Q24}}).
 **Version / licensing note:** Verified on the Learn overview (updated 2026-04-28). Which advanced modelling features have reached the web editor changes often; treat "Desktop only" as current at time of writing.
 **Edge cases:** Row-level security roles are defined in the model; assigning people happens in the Service (from memory, unverified).
-**Likely follow-ups:** 1) *Where do dashboards come from?* Service only (Q20). 2) *Where to schedule refresh?* Service.
+**Likely follow-ups:** 1) *Where do dashboards come from?* Service only ({{Q20}}). 2) *Where to schedule refresh?* Service.
 **Common mistakes:** Saying "Service is only for viewing"; trying to create dashboards in Desktop.
 
 ### Q33 ⭐⭐ 🟡 What is a live connection in Power BI, and how does it differ from DirectQuery?
@@ -809,7 +813,7 @@ Output (run with pandas 3.0.5): `397000`; HR 95000, IT 165000, Sales 137000; `22
 - **OneLake:** the single logical data lake for all workloads.
 - Power BI is a workload inside Fabric and its licensing is integrated; no migration needed (Microsoft Learn: What is Power BI?).
 - **Direct Lake:** query OneLake data without import or traditional refresh.
-- Capacity (F SKUs) now powers Copilot and sharing to free users at F64 or higher (Learn: Power BI service basics).
+- Paid capacity matters for two things: Copilot needs a paid Fabric F2+ or Premium P1+ capacity, and free-licence users can view shared content only on F64 or larger (check current terms).
 **Example:** HR data lands in a Fabric lakehouse; Power BI reads it in Direct Lake mode, so the dashboard updates without a nightly refresh.
 **DAX / Steps:** (not run here) Service > New workspace > assign Fabric capacity > create lakehouse; in Desktop > Get data > OneLake catalog.
 **Alternative:** Continue using Power BI alone with Import mode; Fabric is optional.
@@ -824,7 +828,7 @@ Output (run with pandas 3.0.5): `397000`; HR 95000, IT 165000, Sales 137000; `22
 **Say this in the interview:** "Report Server is an on-premises server where you host Power BI reports, paginated reports and Excel files inside your own network. The Service is Microsoft's cloud. Report Server needs a separate Desktop build and does not get all cloud-only features, so organisations choose it for data-residency or security reasons."
 **Explain simply:**
 - On-premises web portal for Power BI (.pbix), paginated (.rdl) and mobile reports and KPIs (Microsoft Learn: What Is Power BI Report Server?).
-- Features are a superset of SQL Server Reporting Services (SSRS).
+- Features are a superset of SQL Server Reporting Services (SSRS). From SQL Server 2025, Microsoft has no new SSRS version: on-premises reporting moves to Power BI Report Server (SSRS 2022 is the last one).
 - Authors use the Report Server-optimized Power BI Desktop, a separate install (Learn: Download Power BI Desktop).
 - Licensing: core-based; available through Fabric F64+ reserved instances and SQL Server licensing; a Pro licence is needed to publish Power BI reports there but not to view.
 - Cloud-only items such as dashboards, apps, Copilot and Fabric workloads: from memory, unverified for this page; see the Learn comparison page.
@@ -833,7 +837,7 @@ Output (run with pandas 3.0.5): `397000`; HR 95000, IT 165000, Sales 137000; `22
 **Alternative:** Power BI Service with a gateway to on-premises sources.
 **Version / licensing note:** Verified on the Learn page named above (updated 2025-11-18). Learn says Report Server is included with Premium P SKUs, not EM SKUs or F SKUs below F64 reserved instance.
 **Edge cases:** Release cadence differs from the monthly cloud Desktop; Report Server reports may need older Desktop.
-**Likely follow-ups:** 1) *Cloud vs on-prem refresh?* Report Server schedules on its own. 2) *Same as SSRS?* No: includes pbix.
+**Likely follow-ups:** 1) *Cloud vs on-prem refresh?* Report Server schedules on its own. 2) *Same as SSRS?* No: it also hosts .pbix reports, and it is where on-premises SSRS work goes from SQL Server 2025.
 **Common mistakes:** Using the standard Desktop to publish to Report Server; calling it "Service installed locally".
 
 ### Q36 ⭐⭐ 🟡 What credential types does Power BI ask for when you connect to a source (Windows, Database, Organizational account, Anonymous), and where do you change them?
@@ -900,7 +904,7 @@ in
 2. Sign in if asked, pick the workspace, select Select.
 3. Open the link shown on success.
 **Alternative:** Upload the .pbix in the Service (workspace > New/Upload > Upload a file); Microsoft says publishing has the same effect as using Get Data to upload a Desktop file.
-**Version / licensing note:** Behaviour above is from Microsoft Learn: Publish from Power BI Desktop (ms.date 2025-12-01). Which workspaces you may publish to depends on licence; see Q53. Publishing into workspace folders is described there as a preview feature.
+**Version / licensing note:** Behaviour above is from Microsoft Learn: Publish from Power BI Desktop (ms.date 2025-12-01). Which workspaces you may publish to depends on licence; see {{Q53}}. Publishing into workspace folders is described there as a preview feature.
 **Edge cases:** Storage-mode conversion on republish is not supported (an Import report cannot be overwritten by a DirectQuery or live-connection one). Two models in the workspace with the same name as the file can make publishing fail. Rarely, a flaky network produces duplicate reports; delete the extras. A sensitivity label on the file is inherited by the published model and report.
 **Likely follow-ups:**
 1. *Can I edit the report in the Service?* Yes, but changes do not flow back to the .pbix.
@@ -913,7 +917,7 @@ in
 **Say this in the interview:** "Not safely. A .pbix is one file, so the last person to save wins. Teams split the work: one shared semantic model owned by one person, separate report files built on it, or they save as a Power BI project and use Git."
 **Explain simply:**
 - A .pbix cannot be merged like a text file, so two people editing copies means one set of changes is lost. (Stated from general knowledge; I did not find a Microsoft page that says this in one sentence, so treat as from memory, unverified.)
-- **Option 1, split model and reports:** one analyst owns the semantic model; others create thin reports connected to it (see Q54).
+- **Option 1, split model and reports:** one analyst owns the semantic model; others create thin reports connected to it (see {{Q54}}).
 - **Option 2, Power BI Project (.pbip):** saves the report and model as plain text files in folders, "source control ready" for Git (Microsoft Learn: Power BI Desktop projects (PBIP)). Git lets people work on branches and compare changes (Microsoft Learn: Git integration with Power BI Desktop projects).
 - **Option 3, process:** keep the .pbix on OneDrive/SharePoint with a rule: one editor at a time; use the Service for light edits.
 **Example:** Two analysts both edit "Headcount.pbix". Priya adds an attrition page, Karan fixes a measure. Both save to the shared folder; Karan saves last and Priya's page vanishes. With a .pbip in Git, each commits on a branch and the changes are reviewed and combined.
@@ -969,13 +973,13 @@ in
 **What the interviewer is checking:** Practical awareness that Desktop ships monthly and that older versions cannot open newer files.
 **Say this in the interview:** "Desktop gets a new release every month. Older versions are not serviced and cannot open files saved in newer versions, so everyone on a team should stay on a recent build."
 **Explain simply:**
-- Microsoft Learn's What's new page is titled "August 2026 Power BI Update" and links to a "monthly updates archive", so releases are monthly.
-- Per that page: previous releases are not serviced; previous versions cannot open files created or saved in newer releases; saving a newer-release report in an older version can lose information about new features; only English versions are archived.
+- Microsoft publishes a Power BI feature summary every month (the latest seen at the time of writing: December 2026) and keeps an archive.
+- Per the August 2026 What's new page: previous releases are not serviced; previous versions cannot open files created or saved in newer releases; saving a newer-release report in an older version can lose information about new features; only English versions are archived.
 - Same page: from October, Desktop versions from March 2026 or earlier cannot save and share files to OneDrive/SharePoint, so update to keep that working.
 **Example:** Your teammate on the June build gets an error opening your file saved in the August build. Fix: update Desktop, not re-send the file.
 **DAX / Steps (not run here):** Download the latest Desktop from Microsoft (Store or Download Center). Check build via Help > About.
 **Alternative:** Pin the whole team to one version through IT's deployment tool (the Learn note says you can download an earlier version if your organisation needs one).
-**Version / licensing note:** From Microsoft Learn: See What's New in the August 2026 Power BI Update. Desktop is a Windows app per Microsoft Learn: What is Power BI?
+**Version / licensing note:** From Microsoft Learn: See What's New in the August 2026 Power BI Update; later monthly summaries exist (seen in search results, not read). Desktop is a Windows app per Microsoft Learn: What is Power BI?
 **Edge cases:** The Report Server edition of Desktop is a separate, slower release track (from memory, unverified).
 **Likely follow-ups:**
 1. *Is Desktop on Mac?* Learn describes it as a Windows app; Mac users use the browser Service.
@@ -994,10 +998,10 @@ in
 **Example:** In an HR team: an analyst builds the attrition report (creator), 40 HR business partners read it (consumers), the IT admin decides who may publish and turns features on or off.
 **DAX / Steps (not run here):** none; this is a roles question.
 **Alternative:** Mention developers as a fourth group who embed or extend Power BI (listed on the same overview page).
-**Version / licensing note:** Roles from the two Learn pages above. Licensing differences are in Q53.
+**Version / licensing note:** Roles from the two Learn pages above. Licensing differences are in {{Q53}}.
 **Edge cases:** One person is often both creator and consumer; consumers with Build permission can create reports on shared models.
 **Likely follow-ups:**
-1. *Which licence does a creator need to share?* Pro or PPU (Q53).
+1. *Which licence does a creator need to share?* Pro or PPU ({{Q53}}).
 2. *Who sees admin settings?* Only people with the Fabric/Power BI admin role.
 **Common mistakes:** Treating "viewer" and "admin" as licence types (they are roles).
 
@@ -1031,7 +1035,7 @@ in
 - Learn labels Dataflow Gen1 as legacy: no new feature investment; Dataflow Gen2 (Fabric) is recommended for Premium/Fabric customers, while Pro/PPU customers can continue with Gen1.
 **Example:** HR master data (joiners, leavers, grades) is cleaned once in a dataflow; attrition, headcount and hiring-funnel reports all load from it.
 **DAX / Steps (not run here):** Service > workspace > New > Dataflow (or Dataflow Gen2) > add source > transform in Power Query Online > Save and refresh. In Desktop: Home > Get data > Dataflows.
-**Alternative:** A shared semantic model (Q54) when the reuse need is measures and relationships, not just clean tables.
+**Alternative:** A shared semantic model ({{Q54}}) when the reuse need is measures and relationships, not just clean tables.
 **Version / licensing note:** From the Learn page above (ms.date 2025-10-01). Exact licence needs for Gen2 not verified here.
 **Edge cases:** A change to a dataflow affects every model using it. Not all dataflow features are available in some US Government DoD environments per the page.
 **Likely follow-ups:**
@@ -1089,7 +1093,7 @@ in
 **Example:** 1 million HR rows with a Department column of 3 distinct values: store a 3-entry dictionary plus small codes instead of a million repeated text strings.
 **Sample data:** Table `Employees[Dept]`, 8 rows: Sales, Sales, Support, Sales, Tech, Support, Sales, Tech.
 **DAX / Steps (not run here):** None. To see column sizes use an external tool such as DAX Studio (VertiPaq Analyzer view, from memory, unverified).
-**Alternative:** DirectQuery keeps data at the source (slower queries, no copy); see Q55 for Direct Lake.
+**Alternative:** DirectQuery keeps data at the source (slower queries, no copy); see {{Q55}} for Direct Lake.
 **Result:** reproduced with pandas (dictionary encoding means storing each distinct value once in a lookup and keeping only small codes per row): dictionary {0: Sales, 1: Support, 2: Tech}; stored codes [0, 0, 1, 0, 2, 1, 0, 2]. This is only a teaching sketch of dictionary encoding, not VertiPaq's real algorithm.
 **Pandas check:**
 ```python
@@ -1103,7 +1107,7 @@ print('stored codes:', codes.tolist())
 dictionary: {0: 'Sales', 1: 'Support', 2: 'Tech'}
 stored codes: [0, 0, 1, 0, 2, 1, 0, 2]
 ```
-**Version / licensing note:** Import size limits: see Q52. The Learn pages above carry dates 2024-12-30 (data reduction) and 2026-09-02 (Direct Lake).
+**Version / licensing note:** Import size limits: see {{Q52}}. The Learn pages above carry dates 2024-12-30 (data reduction) and 2026-09-02 (Direct Lake).
 **Edge cases:** High-cardinality columns (many unique values, such as IDs and timestamps) bloat the model. Calculated columns compress less well than Power Query columns, per the data-reduction page.
 **Likely follow-ups:**
 1. *Is data in memory only?* It is persisted to disk and loaded into memory for queries.
@@ -1118,7 +1122,7 @@ stored codes: [0, 0, 1, 0, 2, 1, 0, 2]
 - Desktop = create; Service = share; Mobile app = view (Microsoft Learn: What is Power BI?).
 - Mobile apps exist for iOS and Android (iPhone, iPad, Android phone/tablet); the Windows app was retired on 31 Dec 2023 (Learn: What Are the Power BI Mobile Apps?).
 - Reports can have a special mobile layout view; data alerts can notify when a number crosses a limit.
-- Distribute with a workspace app so managers install one thing (Learn: Publish a workspace app). Viewer licences: Q53.
+- Distribute with a workspace app so managers install one thing (Learn: Publish a workspace app). Viewer licences: {{Q53}}.
 **Example:** Attrition for September 2026 is 6.0% overall (Sales 6.1%, Support 8.5%, Tech 4.9%). A manager opens the app on the phone and sees one card plus a department bar.
 **Sample data:** Table `HR_Monthly` (one row per department per month).
 
@@ -1154,7 +1158,7 @@ Tech 4.9%
 Total 6.0%
 ```
 **Version / licensing note:** App and mobile facts from the Learn pages cited; the mobile-layout menu path is from memory, unverified. Note the total is not the average of the three percentages.
-**Edge cases:** Managers who should see only their team need row-level security (Q50). Phone access outside the company network may be restricted by IT (Intune can manage the app, per the mobile page).
+**Edge cases:** Managers who should see only their team need row-level security ({{Q50}}). Phone access outside the company network may be restricted by IT (Intune can manage the app, per the mobile page).
 **Likely follow-ups:**
 1. *Do they need Desktop?* No.
 2. *Can they edit on the phone?* They view and interact.
@@ -1239,10 +1243,10 @@ no RLS 6 381000
 - Microsoft Learn: Large semantic models in Power BI Premium: default size limit is 1 GB; for Pro workspaces assigned to Reserved Capacity for Pro workspaces it is also 1 GB.
 - Learn: Data reduction techniques: shared capacity can host models up to 1 GB; Premium can host larger depending on SKU.
 - With Fabric capacities, enabling Large semantic model storage format raises the limit to the capacity size (or an admin-set maximum). Desktop upload size remains limited to 10 GB.
-- The 1 GB is the compressed model, not the source file (see Q48).
-**Example:** Illustration only (compression depends on the data, Q48): a 6 GB CSV of attendance swipes might compress to roughly 0.6 GB, fine for Pro. But 40 GB would not fit; reduce it or use Premium/Fabric.
+- The 1 GB is the compressed model, not the source file (see {{Q48}}).
+**Example:** Illustration only (compression depends on the data, {{Q48}}): a 6 GB CSV of attendance swipes might compress to roughly 0.6 GB, fine for Pro. But 40 GB would not fit; reduce it or use Premium/Fabric.
 **DAX / Steps (not run here):** Service > semantic model > Settings > Large semantic model storage format > On > Apply (needs eligible capacity).
-**Alternative:** Reduce the model (remove columns, summarise, DirectQuery), or use Direct Lake (Q55).
+**Alternative:** Reduce the model (remove columns, summarise, DirectQuery), or use Direct Lake ({{Q55}}).
 **Version / licensing note:** From the two Learn pages above (ms.date 2025-06-17 and 2024-12-30). Per-user storage quotas were not verified. Premium P SKUs are being retired in favour of Fabric F SKUs per Learn.
 **Edge cases:** Premium models near half the capacity size can fail refresh for lack of memory.
 **Likely follow-ups:**
@@ -1259,7 +1263,7 @@ no RLS 6 381000
 - **Option 2:** Pro or PPU licences for all viewers if the workspace is on shared capacity (Learn: Publish a workspace app).
 - **Option 3:** Publish a **workspace app** to the audience (up to 25 audiences, 10,000 users/groups per app per that page); creators need Pro or PPU.
 - **Option 4:** Email subscriptions or exported PDF/Excel for a few people (check data sensitivity).
-- **Option 5:** Embed for your customers / secure embed (see Q51), where viewers may not need licences in the app-owns-data pattern.
+- **Option 5:** Embed for your customers / secure embed (see {{Q51}}), where viewers may not need licences in the app-owns-data pattern.
 - Do not use "Publish to web" for HR data; Learn notes it does not work for shared-semantic-model reports, and it is public (public nature from memory, unverified).
 **Example:** 200 employees, 15 already Pro. On shared capacity: 185 more licences. On an F64 workspace with an app: no per-viewer licence, but a capacity cost you must weigh. Compare using current Microsoft prices; I do not quote them as they change.
 **DAX / Steps (not run here):** Service > workspace > Create app > Setup, Content, Audience (Entire organization or groups) > Publish app > Copy link. Workspace must be assigned to the capacity first (workspace settings).
@@ -1278,10 +1282,10 @@ no RLS 6 381000
 **Explain simply:**
 - Microsoft Learn: Introduction to Semantic Models Across Workspaces: standardised models as "one source of truth"; Build permission controls who can build new content on a model; creators can promote or certify a model so others find it.
 - Analysts open Desktop > Get data > Power BI semantic models (OneLake catalog) and create a report; no data is copied.
-- Publishing the model and each report in separate .pbix files avoids file clashes (Q39).
+- Publishing the model and each report in separate .pbix files avoids file clashes ({{Q39}}).
 - Free users can author on shared models only if the model sits on Premium/F64+ capacity and they can store reports only in My workspace; copying reports and certifying require Pro or PPU.
 **Example:** The model owner defines `Attrition %` once. Five analysts (Recruiting, Payroll, L&D, Sales HR, Tech HR) build reports; every one shows 6.0% for September 2026.
-**Sample data:** Same `HR_Monthly` table as Q49. Measures on the model: `Leavers = SUM(HR_Monthly[Leavers])` and `Attrition %`.
+**Sample data:** Same `HR_Monthly` table as {{Q49}}. Measures on the model: `Leavers = SUM(HR_Monthly[Leavers])` and `Attrition %`.
 **DAX / Steps (not run here):**
 ```dax
 Leavers = SUM ( HR_Monthly[Leavers] )
@@ -1296,16 +1300,16 @@ DIVIDE (
 2. Service: model > Manage permissions > grant Build to an analyst group; Settings > Endorsement > Promote/Certify.
 3. Analyst, Desktop: Home > Get data > Power BI semantic models (or OneLake catalog) > select the model > Connect > build visuals > publish to their workspace.
 **Alternative:** Analysts "copy a report" in the Service and modify it, since the data model is already built (Learn page). Or one workspace with Contributor access for all five, simpler but riskier.
-**Result:** reproduced with pandas: every report using the shared measure returns Total 6.0% and Sales 6.1% (same output as Q49), because the logic exists in one place.
-**Pandas check:** same snippet as Q49; run once, the result is shared by all reports.
+**Result:** reproduced with pandas: every report using the shared measure returns Total 6.0% and Sales 6.1% (same output as {{Q49}}), because the logic exists in one place.
+**Pandas check:** same snippet as {{Q49}}; run once, the result is shared by all reports.
 **Version / licensing note:** From the Learn page above (ms.date 2025-06-04). App publishers must make sure audiences also have access to models outside the workspace. Publish to web does not work for reports on shared semantic models. Exact menu names change; from memory, unverified.
-**Edge cases:** Changing or renaming a measure in the model can break every dependent report (Desktop warns on republish, Q38). RLS defined in the model applies to all reports. Only people with at least Read on the model can see it.
+**Edge cases:** Changing or renaming a measure in the model can break every dependent report (Desktop warns on republish, {{Q38}}). RLS defined in the model applies to all reports. Only people with at least Read on the model can see it.
 **Likely follow-ups:**
 1. *Can analysts add their own measures?* Yes, report-level measures on a live connection, but they are not shared (from memory, unverified).
 2. *Who owns changes?* A named model owner with a change process.
 **Common mistakes:** Letting each analyst import the data separately (five versions of attrition); forgetting Build permission; no certification so no one trusts the model.
 
-### Q55 ⭐ 🔴 What is Direct Lake mode, and when does it make sense compared with Import?
+### Q55 ⭐⭐ 🔴 What is Direct Lake mode, and when does it make sense compared with Import?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Fabric-era awareness: understanding storage modes and trade-offs, without overselling.
 **Say this in the interview:** "Direct Lake is a storage mode in Microsoft Fabric where the model reads Delta tables from OneLake straight into memory, giving Import-like speed without copying all the data on every refresh. It suits large, lake-based data with IT-managed preparation; Import is still better for self-service analysts."
@@ -1318,7 +1322,7 @@ DIVIDE (
 **Example:** A company logs 500 million daily attendance swipes in a Fabric lakehouse; refreshing a full Import copy takes hours. With Direct Lake the model re-points to the latest files quickly. A 12,000-row headcount table in Excel: Import is simpler.
 **DAX / Steps (not run here):** In a Fabric workspace: lakehouse > New semantic model (select Delta tables) > then edit the model in the web or via Desktop live edit (menu names from memory, unverified).
 **Alternative:** Import with scheduled/incremental refresh, or DirectQuery for live source data; composite model combining Direct Lake with Import tables (supported for Direct Lake on OneLake).
-**Version / licensing note:** From Learn: Direct Lake overview (ms.date 2026-09-02): needs Fabric capacity; guardrails by SKU (for example F2 to F8: 300 million rows per table, 10 GB model size; F64: unlimited model size on disk). Calculated columns on Direct Lake on OneLake are in preview (August 2026 What's new). Direct Lake cannot refresh via a gateway and is not available in personal workspaces (Learn limitations list).
+**Version / licensing note:** From Learn: Direct Lake overview (ms.date 2026-09-02): needs Fabric capacity; guardrails by SKU (for example F2 to F8: 300 million rows per table, 10 GB model size; F64: unlimited model size on disk). Direct Lake on OneLake became generally available in March 2026 (Microsoft announcement, seen in search results). Calculated columns on Direct Lake on OneLake were in preview in the August 2026 update; check the current status. Direct Lake cannot refresh via a gateway and is not available in personal workspaces (Learn limitations list).
 **Edge cases:** Exceeding guardrails makes Direct Lake on OneLake refresh fail until tables are optimised; on SQL endpoints it falls back to DirectQuery and gets slower. Delta table tuning matters.
 **Likely follow-ups:**
 1. *Is it replacing Import?* No; the page says Import and DirectQuery stay relevant.

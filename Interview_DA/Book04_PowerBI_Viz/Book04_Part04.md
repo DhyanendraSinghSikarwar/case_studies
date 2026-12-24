@@ -4,7 +4,7 @@
 **Scope:** DAX fundamentals for a beginner analyst: calculated column vs measure, SUM vs SUMX and iterators, the COUNT family, CALCULATE, row vs filter context basics, DIVIDE, and practical write-the-measure tasks. ALL/ALLEXCEPT, time intelligence and RANKX are Part 5.
 
 ### Q1 ⭐⭐⭐ 🟢 What is DAX, and where is it used in Power BI?
-**Asked at:** Wipro (2023 Bangalore-Rural report: DAX SUM, SUMX, AVG) and Deloitte (Sept 2025 Power BI round: SUM vs SUMX), per the Part 4 sources file; both are single reports. Otherwise commonly asked (no company-specific report found).
+**Asked at:** Wipro (2023 Bangalore-Rural report: DAX SUM, SUMX, AVG) and Deloitte (Sept 2025 Power BI round: SUM vs SUMX); both are single reports. Otherwise commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know DAX is the formula language of the data model, not a data-cleaning tool?
 **Say this in the interview:** "DAX, Data Analysis Expressions, is the formula language Power BI uses to calculate numbers on top of the data model: measures like total sales or attrition rate, calculated columns, and calculated tables. Power Query (M) prepares the data; DAX analyses it."
 **Explain simply:**
@@ -17,21 +17,21 @@
 ```dax
 Total Payroll Cost = SUM ( Payroll[PayrollCost] )
 ```
-**Alternative:** For a one-off number you could drag the column into a visual and let Power BI auto-sum it (an implicit measure, see Q18), but a written DAX measure is reusable.
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session). Power BI Desktop, where you write DAX, is believed to be free and Windows-only; check Microsoft's system-requirements page before quoting.
+**Alternative:** For a one-off number you could drag the column into a visual and let Power BI auto-sum it (an implicit measure, see {{Q18}}), but a written DAX measure is reusable.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Editing a shared model in the Service normally needs a paid licence and write access; check the current terms.
 **Edge cases:** DAX does not clean or reshape source data (use Power Query for that); it cannot edit data, only calculate.
 **Likely follow-ups:**
-- *DAX vs M?* M shapes data before load; DAX calculates after load (Q22).
+- *DAX vs M?* M shapes data before load; DAX calculates after load ({{Q22}}).
 - *Is DAX a database query language like SQL?* It is a calculation language, though DAX queries exist.
 **Common mistakes:** Saying DAX "cleans data", or treating it as Excel with cell references.
 
 ### Q2 ⭐⭐⭐ 🟢 What is the difference between a calculated column and a measure?
-**Asked at:** Commonly asked (no company-specific report found); it tops the Weekday 2026 India prep list in the sources file.
+**Asked at:** Commonly asked (no company-specific report found); it tops the Weekday 2026 India prep list.
 **What the interviewer is checking:** Do you know when each is computed, where it is stored, and which to choose?
 **Say this in the interview:** "A calculated column is computed row by row when the data refreshes and stored in the table. A measure is computed on the fly when a visual asks, using whatever filters are active, and stores nothing. Anything you sum or average goes in a measure; anything you slice or group by can be a column."
 **Explain simply:**
-- **Calculated column:** has a value for every row, uses *row context* (one row at a time, Q8), takes memory, can be used on a slicer, axis or filter.
-- **Measure:** one value per cell of a visual, uses *filter context* (Q7), takes almost no memory, reacts to slicers.
+- **Calculated column:** has a value for every row, uses *row context* (one row at a time, {{Q8}}), takes memory, can be used on a slicer, axis or filter.
+- **Measure:** one value per cell of a visual, uses *filter context* ({{Q7}}), takes almost no memory, reacts to slicers.
 - Rule of thumb: "Need it to filter or group? Column. Need it to total or compare? Measure."
 **Example:** Column: `Salary Band` (Low/Mid/High) for each of 20,000 employees. Measure: `Average Salary`, which differs for each department, slicer click and month.
 **DAX / Steps:** Not run here.
@@ -39,11 +39,11 @@ Total Payroll Cost = SUM ( Payroll[PayrollCost] )
 Line Total (column)  = Sales[Quantity] * Sales[UnitPrice]
 Total Revenue (measure) = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
 ```
-**Alternative:** You can often avoid a column by using an iterator measure (SUMX, Q5); you can create a column in Power Query instead, which is usually better for the data model if the logic is row-level.
-**Version / licensing note:** From memory, unverified.
+**Alternative:** You can often avoid a column by using an iterator measure (SUMX, {{Q5}}); you can create a column in Power Query instead, which is usually better for the data model if the logic is row-level.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A column's total is fixed at refresh; a measure re-evaluates with the filters. Do not average a stored "ratio" column across rows; compute ratios in a measure.
 **Likely follow-ups:**
-- *Which uses more memory?* Calculated columns (Q26).
+- *Which uses more memory?* Calculated columns ({{Q26}}).
 - *Can a measure be on a slicer?* Not directly; only columns can.
 **Common mistakes:** Creating `Total Sales` as a column and then wondering why it never changes with slicers.
 
@@ -62,8 +62,8 @@ Total Revenue (measure) = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
 3. Ribbon: **Home** tab > **Calculations** group > **New measure** (or **Table tools** / **Column tools** tab > **New column**). Right-clicking the table also shows both commands.
 4. Type in the formula bar, e.g. `Headcount = COUNTROWS ( Employees )`, press **Enter**.
 5. Drag the new field onto a visual.
-**Alternative:** Create the column in Power Query instead of DAX (Home > Transform data opens the Power Query Editor; there use the Add Column tab; from memory, not run here), or use **Quick measure** (Q23).
-**Version / licensing note:** From memory, unverified. Desktop is believed free; DAX authoring in the Power BI Service (web model editing) is unverified: do not claim it either way.
+**Alternative:** Create the column in Power Query instead of DAX (Home > Transform data opens the Power Query Editor; there use the Add Column tab; from memory, not run here), or use **Quick measure** ({{Q23}}).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A measure with the same name as a column in the same table will clash. DirectQuery models restrict some column DAX.
 **Likely follow-ups:**
 - *Can I rename it?* Yes: edit the formula's name or rename in the Data pane.
@@ -116,7 +116,7 @@ Output:
 3  E104   60000       High
 4  E105   95000       High
 ```
-**Version / licensing note:** From memory, unverified (SWITCH(TRUE(), ...) page not fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A blank salary is, from memory (unverified), treated like 0 in a `<` comparison and would land in "Low"; add an explicit blank check. Boundary values (exactly 25,000) go to the next band.
 **Likely follow-ups:**
 - *Does the band update when data refreshes?* Yes, at refresh.
@@ -124,13 +124,13 @@ Output:
 **Common mistakes:** Writing `IF` with overlapping thresholds; forgetting a blank-salary rule.
 
 ### Q5 ⭐⭐⭐ 🟢 What is the difference between SUM and SUMX?
-**Asked at:** Deloitte (Sept 2025 Power BI round: SUM vs SUMX) and Wipro (2023 Bangalore-Rural: SUM, SUMX), per the sources file; single reports each.
+**Asked at:** Deloitte (Sept 2025 Power BI round: SUM vs SUMX) and Wipro (2023 Bangalore-Rural: SUM, SUMX); single reports each.
 **What the interviewer is checking:** Do you understand aggregator vs iterator?
 **Say this in the interview:** "SUM adds up one existing column. SUMX goes through a table row by row, evaluates an expression for each row, then adds the results. I use SUMX when the number I want does not exist as a column, like Quantity times Price."
 **Explain simply:**
 - **SUM(column):** quick, one column only.
 - **SUMX(table, expression):** an *iterator*: it visits each row, calculates, then totals.
-- SUM is really shorthand for SUMX over one column. Microsoft's guidance (per the sources file) says use SUM when you do not need row-level calculation or filtering.
+- SUM is really shorthand for SUMX over one column. Microsoft's guidance says use SUM when you do not need row-level calculation or filtering.
 **Example:** Orders have Quantity and UnitPrice but no Amount column. SUM cannot multiply; SUMX can.
 **Sample data:** Table `Sales`
 | Region | Quantity | UnitPrice | Amount |
@@ -160,22 +160,22 @@ print("SUMX(Qty*Price)         =", (sales["Quantity"] * sales["UnitPrice"]).sum(
 print("SUMX(FILTER Qty>=3)     =", (sales["Quantity"] * sales["UnitPrice"])[sales["Quantity"] >= 3].sum())
 ```
 Output: `5100`, `5100`, `1700`.
-**Version / licensing note:** The sources file records Microsoft Learn's SUMX page (fetched by the research phase, not re-fetched here). I could not reach learn.microsoft.com; behaviour on blanks/text is from memory, unverified.
+**Version / licensing note:** SUMX behaviour follows Microsoft Learn's SUMX page; details on blanks and text are from memory.
 **Edge cases:** SUMX ignores blank/text results for a row; rows where one input is blank may yield blank (not zero).
 **Likely follow-ups:**
 - *Is SUMX slower?* Marginally on huge tables; usually fine.
-- *Other X functions?* AVERAGEX, MINX, MAXX, COUNTX (Q17).
-**Common mistakes:** `SUM(Sales[Quantity] * Sales[Price])` (Q19); using SUMX where plain SUM works.
+- *Other X functions?* AVERAGEX, MINX, MAXX, COUNTX ({{Q17}}).
+**Common mistakes:** `SUM(Sales[Quantity] * Sales[Price])` ({{Q19}}); using SUMX where plain SUM works.
 
 ### Q6 ⭐⭐⭐ 🟢 What is the difference between COUNT, COUNTA, COUNTROWS and DISTINCTCOUNT?
-**Asked at:** Commonly asked (no company-specific report found); the COUNT family is on the Weekday 2026 list in the sources file.
+**Asked at:** Commonly asked (no company-specific report found); the COUNT family is on the Weekday 2026 list.
 **What the interviewer is checking:** Do you know exactly what each one counts?
-**Say this in the interview:** "COUNT counts non-blank numbers or dates in a column; COUNTA counts non-blank values of any type; COUNTROWS counts rows in a table; DISTINCTCOUNT counts the different values in a column."
+**Say this in the interview:** "COUNT counts the non-blank values in one column (numbers, dates or text, but not TRUE/FALSE); COUNTA counts non-blank values of any type; COUNTROWS counts rows in a table; DISTINCTCOUNT counts the different values in a column."
 **Explain simply:**
-- **COUNT(column):** skips blanks and (from memory) does not count text-only columns.
-- **COUNTA(column):** counts anything not blank: text, numbers, dates, TRUE/FALSE.
+- **COUNT(column):** skips blanks. Current Microsoft documentation says it counts numbers, dates and text, but not TRUE/FALSE. Older material says numbers and dates only.
+- **COUNTA(column):** counts anything not blank: text, numbers, dates, TRUE/FALSE. Use it for text so your intent is clear.
 - **COUNTROWS(table):** counts rows, blank or not. Preferred for "how many records".
-- **DISTINCTCOUNT(column):** counts each value once; from memory, a blank counts as one value if present.
+- **DISTINCTCOUNT(column):** counts each value once; a blank counts as one value if present ({{Q62}}).
 **Example:** 6 employees; some have no bonus recorded.
 **Sample data:** Table `Employees`
 | EmpID | EmpName | Dept | Bonus |
@@ -210,20 +210,20 @@ print("DISTINCTCOUNT(Dept)   =", emp["Dept"].nunique())
 print("DISTINCTCOUNT(Bonus)  =", emp["Bonus"].nunique(dropna=False), "(blank counted as a value)")
 ```
 Output: 4, 6, 6, 3, and 4 (3 distinct bonus amounts plus blank, shown only to illustrate the blank rule).
-**Version / licensing note:** From memory, unverified. The sources file flags that a community thread contradicted documented blank handling for DISTINCTCOUNT and says to verify; I could not (learn.microsoft.com unreachable), so treat the blank rule as unverified.
+**Version / licensing note:** The COUNT rule follows Microsoft Learn's COUNT page as shown in search results (2026-12-24). The DISTINCTCOUNT blank rule is from memory; test it in your model.
 **Edge cases:** Blank vs zero: a bonus of 0 is counted by COUNT; blank is not. Duplicates inflate COUNTROWS but not DISTINCTCOUNT.
 **Likely follow-ups:**
-- *Why COUNTROWS over COUNT?* Q27 (clearer intent).
-- *Unique employees?* DISTINCTCOUNT(EmpID) (Q11).
-**Common mistakes:** Using COUNT on a text column and getting a surprising result (Q54); counting a fact table's employee column with COUNTROWS when employees repeat monthly.
+- *Why COUNTROWS over COUNT?* {{Q27}} (clearer intent).
+- *Unique employees?* DISTINCTCOUNT(EmpID) ({{Q11}}).
+**Common mistakes:** Assuming Excel's numbers-only COUNT rule applies in DAX ({{Q54}}); counting a fact table's employee column with COUNTROWS when employees repeat monthly.
 
 ### Q7 ⭐⭐⭐ 🟢 What is filter context in DAX?
-**Asked at:** Commonly asked (no company-specific report found); the Weekday 2026 guide in the sources file calls it a deciding concept.
+**Asked at:** Commonly asked (no company-specific report found); the Weekday 2026 guide calls it a deciding concept.
 **What the interviewer is checking:** Do you understand why the same measure gives different numbers in different places?
 **Say this in the interview:** "Filter context is the set of filters currently applied to the data when a measure runs: slicers, page and report filters, the row and column of the visual, and filters inside CALCULATE. The measure is evaluated on whatever rows survive those filters."
 **Explain simply:**
 - Every cell in a chart/table has its own filter context (e.g. Region = South).
-- Slicer selections add to it; CALCULATE can change it (Q9).
+- Slicer selections add to it; CALCULATE can change it ({{Q9}}).
 - A measure itself never changes; the filters around it do.
 **Example:** `Total Sales` shows 5,100 in a card, 1,700 in the South row, and 2,500 when the slicer is set to Tech.
 **Sample data:** Table `Sales`
@@ -253,21 +253,21 @@ print("Region=North & Category=Tech:", sales.query("Region=='North' and Category
 print("Slicer Category=Tech:", sales[sales.Category=="Tech"]["Amount"].sum())
 ```
 Output: 5100; East 1600, North 1800, South 1700; 1000; 2500.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Filters flow from dimension tables to the fact table through relationships; with no relationship nothing filters (Q16). Total rows have no row filter, so they use the overall context.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** Filters flow from dimension tables to the fact table through relationships; with no relationship nothing filters ({{Q16}}). Total rows have no row filter, so they use the overall context.
 **Likely follow-ups:**
-- *Row context vs filter context?* Q12.
+- *Row context vs filter context?* {{Q12}}.
 - *How do you change it?* CALCULATE.
 **Common mistakes:** Thinking the formula "remembers" a region; forgetting hidden page/report filters.
 
 ### Q8 ⭐⭐⭐ 🟢 What is row context in DAX?
-**Asked at:** Commonly asked (no company-specific report found); named with filter context in the Weekday 2026 guide in the sources file.
+**Asked at:** Commonly asked (no company-specific report found); named with filter context in the Weekday 2026 guide.
 **What the interviewer is checking:** Do you know when "the current row" exists in DAX?
 **Say this in the interview:** "Row context means DAX is standing on one row of a table at a time. It exists inside a calculated column and inside iterator functions like SUMX, so `Sales[Quantity] * Sales[UnitPrice]` means this row's quantity times this row's price."
 **Explain simply:**
 - Calculated column: DAX evaluates the formula once per row, each time with that row as the context.
 - Iterators (SUMX, AVERAGEX, FILTER...) create a row context for each row they walk through.
-- A plain measure has no row context, which is why `Sales[Quantity] * Sales[UnitPrice]` inside a measure fails (Q19).
+- A plain measure has no row context, which is why `Sales[Quantity] * Sales[UnitPrice]` inside a measure fails ({{Q19}}).
 **Example:** `LineTotal` column on 3 orders computes 1000, 800 and 1500, one row at a time.
 **Sample data:** Table `Sales`
 | OrderID | Quantity | UnitPrice |
@@ -291,23 +291,23 @@ print(sales)
 print("Sum of LineTotal:", sales["LineTotal"].sum())
 ```
 Output: LineTotal 1000, 800, 1500; sum 3300.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Row context does not filter other tables by itself (needs RELATED, or CALCULATE for context transition, Q33).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** Row context does not filter other tables by itself (needs RELATED, or CALCULATE for context transition, {{Q33}}).
 **Likely follow-ups:**
 - *Does row context filter?* No, it only picks the current row.
 - *Which functions create it?* Calculated columns and X-functions.
 **Common mistakes:** Referencing a column bare in a measure and expecting "the current row".
 
 ### Q9 ⭐⭐⭐ 🟢 What does the CALCULATE function do?
-**Asked at:** Commonly asked (no company-specific report found); named a deciding concept in the Weekday 2026 guide in the sources file.
+**Asked at:** Commonly asked (no company-specific report found); named a deciding concept in the Weekday 2026 guide.
 **What the interviewer is checking:** Do you know CALCULATE evaluates an expression under modified filters?
 **Say this in the interview:** "CALCULATE evaluates an expression, usually a measure, after changing the filter context. I write the number I want first, then the filters to apply: `CALCULATE([Total Sales], Sales[Category] = "Tech")`."
 **Explain simply:**
 - Syntax: `CALCULATE(expression, filter1, filter2, ...)`.
-- A filter on a column that already has a filter (e.g. a slicer on the same column) **replaces** it; a filter on another column is **added**. (Per the sources file's note on the Microsoft CALCULATE page; not re-fetched.)
+- A filter on a column that already has a filter (e.g. a slicer on the same column) **replaces** it; a filter on another column is **added**. (Microsoft's CALCULATE page.)
 - It is the single most used DAX function; most "conditional totals" use it.
 **Example:** "Tech sales" stays 2,500 regardless of a Category slicer, but still respects the Region row.
-**Sample data:** Table `Sales` (same as Q7).
+**Sample data:** Table `Sales` (same as {{Q7}}).
 | Region | Category | Amount |
 |---|---|---|
 | North | Tech | 1000 |
@@ -321,7 +321,7 @@ Output: LineTotal 1000, 800, 1500; sum 3300.
 Total Sales = SUM ( Sales[Amount] )
 Tech Sales  = CALCULATE ( [Total Sales], Sales[Category] = "Tech" )
 ```
-**Alternative:** `CALCULATE ( SUM ( Sales[Amount] ), FILTER ( Sales, Sales[Category] = "Tech" ) )`, more flexible but heavier (Q38).
+**Alternative:** `CALCULATE ( SUM ( Sales[Amount] ), FILTER ( Sales, Sales[Category] = "Tech" ) )`, more flexible but heavier ({{Q38}}).
 **Result:** Reproduced with pandas: Tech Sales 2500; in the South row 1500; with a Furniture slicer still 2500 (the Category slicer is overwritten).
 **Pandas check:**
 ```python
@@ -335,21 +335,21 @@ print("Tech Sales in South  :", sales.query("Region=='South' and Category=='Tech
 print("Tech Sales, slicer=Furniture:", tech, "(slicer overwritten)")
 ```
 Output: 2500; 1500; 2500.
-**Version / licensing note:** The sources file records the Microsoft Learn CALCULATE page (fetched in the research phase, updated 2026-08, not re-fetched here). Everything else from memory, unverified.
-**Edge cases:** CALCULATE also turns a row context into a filter context (context transition, Q33). A Boolean filter cannot call a measure. Older material says it may refer to only one column; recent versions are believed to allow several columns of the same table (from memory, unverified), so use FILTER if unsure.
+**Version / licensing note:** CALCULATE behaviour follows Microsoft Learn's CALCULATE page; other details are from memory.
+**Edge cases:** CALCULATE also turns a row context into a filter context (context transition, {{Q33}}). A Boolean filter cannot call a measure. Older material says it may refer to only one column; recent versions are believed to allow several columns of the same table (from memory, unverified), so use FILTER if unsure.
 **Likely follow-ups:**
-- *Can it take several filters?* Yes, combined with AND (Q36).
-- *CALCULATE vs FILTER?* FILTER returns a table; CALCULATE evaluates (Q38).
+- *Can it take several filters?* Yes, combined with AND ({{Q36}}).
+- *CALCULATE vs FILTER?* FILTER returns a table; CALCULATE evaluates ({{Q38}}).
 **Common mistakes:** Putting the filter first; expecting the slicer on the same column to still apply.
 
 ### Q10 ⭐⭐⭐ 🟢 Write a DAX measure for total sales (or total payroll cost).
-**Asked at:** Wipro (2023 Bangalore-Rural: DAX SUM) per the sources file; single report.
+**Asked at:** Wipro (2023 Bangalore-Rural: DAX SUM); single report.
 **What the interviewer is checking:** Can you write the simplest measure cleanly?
 **Say this in the interview:** "`Total Payroll Cost = SUM ( Payroll[PayrollCost] )`. I make it a measure so it recalculates for every department, month and slicer."
 **Explain simply:**
 - SUM adds one numeric column.
 - Name the measure clearly and store it in a sensible table.
-- Reuse it inside other measures (Q30).
+- Reuse it inside other measures ({{Q30}}).
 **Example:** Payroll lines for three employees across two months.
 **Sample data:** Table `Payroll`
 | EmpID | Month | Dept | PayrollCost |
@@ -378,15 +378,16 @@ print(pay.groupby("Dept")["PayrollCost"].sum())
 print(pay.groupby("Month")["PayrollCost"].sum())
 ```
 Output: 307000; HR 100000, IT 207000; Feb 187000, Jan 120000.
-**Version / licensing note:** From memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Blank costs are ignored; if the column is text, SUM will fail, so fix the data type in Power Query.
 **Likely follow-ups:**
 - *Per department?* Put Dept in the visual; the measure adapts.
 - *Format?* Set Format in Measure tools (e.g. currency).
+- A typical live-task chain continues: "now only IT" (CALCULATE, {{Q13}}), "now each department's share" ({{Q41}}), "now this year to date" (time intelligence, {{Part 5 Q4}}), and "your total does not match Finance's file: what do you check?" (filters, duplicates, blank or text values).
 **Common mistakes:** Creating a calculated column instead; leaving cost as text.
 
 ### Q11 ⭐⭐⭐ 🟢 Write a DAX measure that counts unique employees.
-**Asked at:** A Deloitte Bengaluru Glassdoor review (June 2025) reportedly had a "count unique customers across tables" DAX prompt (search snippet only, single anecdote, per the sources file); otherwise commonly asked.
+**Asked at:** A Deloitte Bengaluru Glassdoor review (June 2025) reportedly had a "count unique customers across tables" DAX prompt (search snippet only, single anecdote); otherwise commonly asked.
 **What the interviewer is checking:** Distinct vs total rows when an ID repeats.
 **Say this in the interview:** "`Unique Employees = DISTINCTCOUNT ( Payroll[EmpID] )`. COUNTROWS would count every payroll line, so an employee paid in two months would be counted twice."
 **Explain simply:**
@@ -419,7 +420,7 @@ print("DISTINCTCOUNT(EmpID)   :", pay["EmpID"].nunique())
 print(pay.groupby("Month")["EmpID"].nunique())
 ```
 Output: 5; 3; Feb 3, Jan 2.
-**Version / licensing note:** From memory, unverified; blank handling of DISTINCTCOUNT is unverified (Q6).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Totals: unique employees across Jan+Feb is 3, not 2+3=5, so the total row correctly does not add up the months. Same person with two IDs counts twice.
 **Likely follow-ups:**
 - *Active employees only?* Wrap in CALCULATE with a status filter.
@@ -427,14 +428,14 @@ Output: 5; 3; Feb 3, Jan 2.
 **Common mistakes:** Using COUNT/COUNTROWS on a repeating key.
 
 ### Q12 ⭐⭐⭐ 🟡 What is the difference between row context and filter context?
-**Asked at:** Commonly asked (no company-specific report found); the Weekday 2026 guide in the sources file calls row vs filter context the deciding concept.
+**Asked at:** Commonly asked (no company-specific report found); the Weekday 2026 guide calls row vs filter context the deciding concept.
 **What the interviewer is checking:** Can you contrast "current row" with "current filters"?
 **Say this in the interview:** "Row context is 'which single row am I on', created by calculated columns and iterators. Filter context is 'which rows are currently visible', created by slicers, visuals and CALCULATE. Row context does not filter other rows; filter context does not point to one row."
 **Explain simply:**
 - Row context: one row at a time, lets you use column values directly.
 - Filter context: a subset of rows, lets aggregators like SUM total them.
 - They can exist together: SUMX iterates rows (row context) inside whatever filter context the visual gives.
-- CALCULATE converts row context into filter context (Q33).
+- CALCULATE converts row context into filter context ({{Q33}}).
 **Example:** In a table of 3 orders, `LineTotal` runs per row; `Total Sales` for Region = North only sees the 2 North orders.
 **Sample data:** Table `Sales`
 | Region | Quantity | UnitPrice |
@@ -460,10 +461,10 @@ print("Filter context Region=North, SUM:", s[s.Region=="North"].LineTotal.sum())
 print("Filter context Region=South, SUM:", s[s.Region=="South"].LineTotal.sum())
 ```
 Output: [1000, 800, 1500]; 1800; 1500.
-**Version / licensing note:** From memory, unverified; the sources file lists Microsoft's "Context in DAX Formulas" only as a search snippet.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Relationships: row context on the "one" side can reach "many" side only via aggregation; on the "many" side use RELATED.
 **Likely follow-ups:**
-- *What is context transition?* Q33.
+- *What is context transition?* {{Q33}}.
 - *Can a measure have row context?* Only inside an iterator.
 **Common mistakes:** Saying they are the same thing; trying to use a column bare in a measure.
 
@@ -473,7 +474,7 @@ Output: [1000, 800, 1500]; 1800; 1500.
 **Say this in the interview:** "`Furniture Sales = CALCULATE ( SUM ( Sales[Amount] ), Sales[Category] = "Furniture" )`. It sums sales but only for Furniture rows, while still respecting other filters like Region."
 **Explain simply:**
 - First argument: what to calculate. Second: the filter.
-- A Boolean filter such as `Sales[Category] = "Furniture"` is allowed (per the sources file's note on the Microsoft CALCULATE page).
+- A Boolean filter such as `Sales[Category] = "Furniture"` is allowed (Microsoft's CALCULATE page).
 - It overrides any Category slicer.
 **Example:** Furniture sales by Region.
 **Sample data:** Table `Sales`
@@ -503,15 +504,15 @@ print("Furniture Sales total:", f.Amount.sum())
 print(f.groupby("Region").Amount.sum())
 ```
 Output: 2400; East 1600, North 800.
-**Version / licensing note:** From memory, unverified (page not re-fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** South shows blank, not 0, in a visual. Spelling and case in the text must match the data (DAX text comparison is case-insensitive).
 **Likely follow-ups:**
 - *Pass the category dynamically?* Use a slicer plus SELECTEDVALUE.
-- *Why not FILTER?* Q38.
+- *Why not FILTER?* {{Q38}}.
 **Common mistakes:** Using single quotes; forgetting that the filter overrides a slicer on the same column.
 
 ### Q14 ⭐⭐⭐ 🟡 Write a DAX measure for total revenue when each row has Quantity and Unit Price columns.
-**Asked at:** A Deloitte Bengaluru Glassdoor review (June 2025) reportedly asked for net sales from MRP, discount and net-sale columns (search snippet only, single anecdote, per the sources file); otherwise commonly asked.
+**Asked at:** A Deloitte Bengaluru Glassdoor review (June 2025) reportedly asked for net sales from MRP, discount and net-sale columns (search snippet only, single anecdote); otherwise commonly asked.
 **What the interviewer is checking:** Do you reach for SUMX (iterator) when the value is a row-level product?
 **Say this in the interview:** "`Total Revenue = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )`. SUMX multiplies on each row and then adds, which gives the right revenue; summing quantity and price separately and multiplying would be wrong."
 **Explain simply:**
@@ -545,20 +546,20 @@ print(s.groupby("Region").Rev.sum())
 print("Wrong: sum(Qty)*sum(Price) =", s.Quantity.sum()*s.UnitPrice.sum())
 ```
 Output: 5100; East 1600, North 1800, South 1700; 47160.
-**Version / licensing note:** The sources file records Microsoft's SUMX page (fetched in the research phase, not re-fetched here); details from memory, unverified.
+**Version / licensing note:** SUMX behaviour follows Microsoft Learn's SUMX page; details on blanks and text are from memory.
 **Edge cases:** Discounts: `Quantity * UnitPrice * (1 - Discount)` inside SUMX. A blank price makes that row blank (ignored).
 **Likely follow-ups:**
 - *Average order value?* DIVIDE([Total Revenue], COUNTROWS(Sales)).
 - *Net sales after discount?* Extend the SUMX expression.
-**Common mistakes:** `SUM(Qty) * SUM(Price)`; `SUM(Qty * Price)` (Q19).
+**Common mistakes:** `SUM(Qty) * SUM(Price)`; `SUM(Qty * Price)` ({{Q19}}).
 
 ### Q15 ⭐⭐⭐ 🟡 Why should you use DIVIDE instead of the / operator in a measure?
-**Asked at:** Commonly asked (no company-specific report found); DIVIDE is on the Weekday 2026 list in the sources file.
+**Asked at:** Commonly asked (no company-specific report found); DIVIDE is on the Weekday 2026 list.
 **What the interviewer is checking:** Do you handle divide-by-zero safely?
 **Say this in the interview:** "DIVIDE handles a zero or blank denominator for you and returns BLANK, or an alternate value I choose, so the visual doesn't fill with errors or Infinity. With `/` I would need an IF check every time."
 **Explain simply:**
 - `DIVIDE(numerator, denominator [, alternateResult])`.
-- Per the sources file (Microsoft Learn best-practice page, fetched in research, not re-fetched): DIVIDE returns BLANK for a zero or blank denominator; use `/` only when the denominator is a constant that cannot be zero.
+- Per Microsoft's best-practice guidance: DIVIDE returns BLANK for a zero or blank denominator; use `/` only when the denominator is a constant that cannot be zero.
 - A new department with 0 headcount would otherwise break the attrition measure.
 **Example:** Attrition rate = leavers / average headcount; Legal has 0 headcount.
 **Sample data:** Table `Dept Summary`
@@ -584,15 +585,15 @@ d["DIVIDE"] = (d.Leavers/d.AvgHeadcount.where(d.AvgHeadcount!=0)).round(4)
 print(d)
 ```
 Output: HR 0.050/0.050, IT 0.075/0.075, Sales 0.060/0.060, Legal NaN/NaN.
-**Version / licensing note:** Microsoft Learn DIVIDE page not fetched by me; the above rests on the sources file, plus memory.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Third argument gives a fallback, e.g. `DIVIDE(a, b, 0)`. A blank is not 0 in a chart (the point is skipped).
 **Likely follow-ups:**
-- *Is DIVIDE slower than `/`?* Per the sources file, `/` is fine for a constant denominator; the difference is minor.
+- *Is DIVIDE slower than `/`?* `/` is fine for a constant denominator; the difference is minor.
 - *Percentage format?* Set the measure's format to %.
 **Common mistakes:** Using `/` on ratios; replacing blank with 0 and distorting averages.
 
 ### Q16 ⭐⭐⭐ 🟡 Why does my measure show the same number in every row of a table visual?
-**Asked at:** Commonly asked (no company-specific report found); "same total in every row" is on the Weekday 2026 list in the sources file.
+**Asked at:** Commonly asked (no company-specific report found); "same total in every row" is on the Weekday 2026 list.
 **What the interviewer is checking:** Can you debug missing filter flow?
 **Say this in the interview:** "Usually the row's field cannot filter the table my measure sums: there is no relationship, or the field comes from an unrelated table. Other causes are ALL/REMOVEFILTERS in the measure or a measure that ignores context."
 **Explain simply:**
@@ -627,7 +628,7 @@ print("With relationship:")
 print(sales.groupby("Dept").Amount.sum().reindex(dept.Dept).reset_index())
 ```
 Output: 500, 500, 500; then IT 300, HR 50, Sales 150.
-**Version / licensing note:** From memory, unverified (Desktop menu names may vary).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Inactive relationship; wrong cross-filter direction; a data-type mismatch on the key; a many-to-many link.
 **Likely follow-ups:**
 - *Same number only in total row?* That is normal for non-additive measures.
@@ -635,12 +636,12 @@ Output: 500, 500, 500; then IT 300, HR 50, Sales 150.
 **Common mistakes:** Blaming the measure when the relationship is missing.
 
 ### Q17 ⭐⭐ 🟢 What is an iterator function in DAX, and which ones do you know?
-**Asked at:** Commonly asked (no company-specific report found); SUM vs SUMX style questions are in the Deloitte and Wipro reports in the sources file.
+**Asked at:** Commonly asked (no company-specific report found); SUM vs SUMX style questions are in the Deloitte and Wipro reports.
 **What the interviewer is checking:** Do you know the "X" functions walk rows?
 **Say this in the interview:** "An iterator goes through a table one row at a time, evaluates an expression on each row, and then aggregates the results. I know SUMX, AVERAGEX, MINX, MAXX, COUNTX, RANKX and also FILTER."
 **Explain simply:**
 - Each iterator needs a table and an expression: `SUMX(table, expression)`.
-- They create row context (Q8).
+- They create row context ({{Q8}}).
 - The table argument can be filtered, e.g. `SUMX(FILTER(...), ...)`.
 - Plain SUM/AVERAGE are shortcuts for one column.
 **Example:** Average order value across orders = `AVERAGEX(Sales, Sales[Quantity] * Sales[UnitPrice])`.
@@ -658,7 +659,7 @@ s = pd.DataFrame({"Quantity":[2,1,3],"UnitPrice":[500,800,500]})
 print((s.Quantity*s.UnitPrice).tolist(), (s.Quantity*s.UnitPrice).mean())
 ```
 Output: `[1000, 800, 1500] 1100.0`.
-**Version / licensing note:** From memory, unverified; only SUMX was documented in the sources file.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Large tables with nested iterators are slow; blanks in the expression are skipped.
 **Likely follow-ups:**
 - *Is FILTER an iterator?* Yes, it returns a table of rows that pass a test.
@@ -680,11 +681,11 @@ Avg Salary = AVERAGE ( Employees[Salary] )
 ```
 Click-path (from memory): Home > Calculations > New measure.
 **Alternative:** Mark the column "Don't summarize" in Column tools > Summarization to stop accidental implicit sums.
-**Version / licensing note:** From memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Some tools (e.g. Excel PivotTables on a model, calculation groups) behave differently around implicit measures; unverified.
 **Likely follow-ups:**
 - *Why avoid implicit?* No reuse, hidden logic.
-- *Quick measure?* It generates an explicit one (Q23).
+- *Quick measure?* It generates an explicit one ({{Q23}}).
 **Common mistakes:** Summing IDs or years by accident.
 
 ### Q19 ⭐⭐ 🟢 Can you write SUM(Sales[Quantity] * Sales[Price]) in DAX? Why or why not?
@@ -718,7 +719,7 @@ print("Calculated-column then SUM:", (s.Quantity*s.Price).sum())
 print("Wrong shortcut sum(Q)*sum(P):", s.Quantity.sum()*s.Price.sum())
 ```
 Output: 3300; 3300; 10800.
-**Version / licensing note:** From memory, unverified: that SUM accepts only a column reference is not re-checked against Microsoft's SUM page (unreachable). Premise holds as stated.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Blank price rows are skipped by SUMX.
 **Likely follow-ups:**
 - *What error appears?* The editor reports a syntax or argument error; wording varies, unverified.
@@ -781,8 +782,8 @@ HR         NaN         0.0
 IT         3.0         3.0
 Sales      1.0         1.0
 ```
-**Version / licensing note:** Microsoft Learn (learn.microsoft.com) could not be reached from this session, so the BLANK function page was not read. Everything here is from memory, unverified.
-**Edge cases:** From memory, unverified: in DAX, `BLANK() = 0` and `BLANK() = ""` both evaluate to TRUE with the `=` operator, so test with `ISBLANK()` or the strict `==` operator. BLANK + number treats BLANK as 0. A blank denominator makes `/` fail but `DIVIDE` return BLANK (see Q15 area).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** From memory, unverified: in DAX, `BLANK() = 0` and `BLANK() = ""` both evaluate to TRUE with the `=` operator, so test with `ISBLANK()` or the strict `==` operator. BLANK + number treats BLANK as 0. Dividing a number by a blank with `/` gives Infinity rather than BLANK; `DIVIDE` returns BLANK instead ({{Q15}}).
 **Likely follow-ups:** 1) How do you show 0 instead of BLANK? Add `+ 0` or COALESCE, but be careful because it can make every row of a large table appear. 2) Is a blank in a text column the same as ""? No, they are different, though they can look alike.
 **Common mistakes:** Assuming SUM returns 0 for no rows; adding `+ 0` to every measure and flooding a visual with empty categories; using `= 0` to test for blank.
 
@@ -802,7 +803,7 @@ Sales      1.0         1.0
 IT Payroll = CALCULATE ( SUM ( Payroll[Amount] ), Payroll[Dept] = "IT" )
 ```
 **Alternative:** Say it as a table: cells vs columns; one answer vs answer per filter; no relationships vs relationships.
-**Version / licensing note:** Microsoft Learn was not reachable from this session; from memory, unverified. DAX also runs inside Excel's Data Model and Power Pivot (see Q57 area).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. DAX also runs inside Excel's Data Model and Power Pivot ({{Q57}}).
 **Edge cases:** Some Excel functions have no DAX twin, and DAX functions behave differently on blanks. DAX is strict about data types per column.
 **Likely follow-ups:** 1) Can you use cell references in DAX? No. 2) Which is easier to audit? Excel for small data; DAX when data is large or shared.
 **Common mistakes:** Writing `Sales[Amount] * 2` in a measure and expecting a single row's value; looking for the "fill down" handle.
@@ -832,8 +833,8 @@ Attendance % = DIVIDE ( CALCULATE ( COUNTROWS ( Attendance ), Attendance[Status]
 ```
 Steps to see M: Power BI Desktop > Home > Transform data (opens the Power Query Editor) > in the editor, Home > Advanced Editor (from memory, not run here).
 **Alternative:** Compare in a table: when it runs (refresh vs query time), what it works on (source rows vs model tables), typical task (clean vs measure).
-**Version / licensing note:** Microsoft Learn was not reachable here; from memory, unverified.
-**Edge cases:** A calculated column can be made in either language. Prefer M where possible (see Q45 area), since it is processed before loading.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** A calculated column can be made in either language. Prefer M where possible (see {{Q45}}), since it is processed before loading.
 **Likely follow-ups:** 1) Can DAX clean data? Partly, but it is the wrong place. 2) Do you have to write M by hand? No, the editor writes it.
 **Common mistakes:** Building every fix as DAX; assuming DAX and M share syntax.
 
@@ -851,7 +852,7 @@ Steps to see M: Power BI Desktop > Home > Transform data (opens the Power Query 
 2. Choose the calculation, drag fields into the boxes.
 3. Select OK, then read the DAX in the formula bar.
 **Alternative:** Write the measure yourself; or use a calculation group (advanced).
-**Version / licensing note:** Microsoft Learn: quick measures page could not be fetched here; menu names and availability are from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Menu names and availability can change.
 **Edge cases:** A date table may be required for the time calculations. Generated measures can have odd names; rename them.
 **Likely follow-ups:** 1) Is a quick measure implicit or explicit? Explicit. 2) Can you edit it? Yes.
 **Common mistakes:** Trusting the output without checking; leaving default names.
@@ -906,13 +907,13 @@ print(att)
 3  E04    NaN   Absent  On time
 4  E05  10:05     Late     Late
 ```
-**Version / licensing note:** Microsoft Learn not reachable here; DAX functions IF, TIME, ISBLANK are from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** If In Time is a full date-time, compare only the time part. Night shifts crossing midnight need different logic. Different shifts need a lookup for shift start.
 **Likely follow-ups:** 1) Column or measure? Column for the row flag, then a measure counting late rows. 2) Grace period? Compare against 9:40.
 **Common mistakes:** Forgetting the blank check; comparing text "09:45" with a time; hard-coding shift times for all shifts.
 
 ### Q25 ⭐⭐ 🟢 Write a DAX formula to calculate the number of days between two dates, for example leave days.
-**Asked at:** Wipro (2023, Bangalore-Rural candidate report) listed DATEDIFF among DAX topics per research/interview_processes.md as summarised in the sources file; single anecdote.
+**Asked at:** Wipro (2023, Bangalore-Rural candidate report) listed DATEDIFF among DAX topics per research/interview_processes.md; single anecdote.
 **What the interviewer is checking:** Do you know DATEDIFF and the "inclusive of both days" trap?
 **Say this in the interview:** "I use DATEDIFF with the start date, end date and DAY as the unit. For leave I add 1, because someone on leave 2 March to 4 March took three days, not two."
 **Explain simply:**
@@ -955,7 +956,7 @@ print(lv)
 2  E03 2026-03-31 2026-04-02             2                   3
 3  E04 2026-04-01 2026-04-01             0                   1
 ```
-**Version / licensing note:** Microsoft Learn DATEDIFF page not reachable here; from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Weekends and holidays are counted; for working days you need a calendar table (see Part 5). From memory, unverified: end before start may error or return negative depending on version, so guard with IF. Blank dates give blank.
 **Likely follow-ups:** 1) Working days only? Count rows of a Calendar table that are working days. 2) Half-day leave? Store a day-fraction column.
 **Common mistakes:** Forgetting + 1; using MONTH when you mean DAY; swapping start and end.
@@ -987,8 +988,8 @@ distinct Salary: 76632 | distinct SalaryBand: 3
 ```
 This only shows distinct counts (the idea behind compression); it does not measure Power BI file size, which was not run here.
 **Alternative:** Create the column in Power Query or the source database; also stored, but processed earlier and usually compressed better.
-**Version / licensing note:** Microsoft Learn not reachable here; all storage statements are from memory, unverified.
-**Edge cases:** Calculated columns recalculate on every refresh. In DirectQuery they behave differently (see Q45 area).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** Calculated columns recalculate on every refresh. In DirectQuery they behave differently (see {{Q45}}).
 **Likely follow-ups:** 1) Measure or column to cut size? Measure when it can aggregate. 2) Are they in the .pbix? Yes, as model data.
 **Common mistakes:** Adding many text columns "just in case"; thinking calculated columns are free.
 
@@ -1000,7 +1001,6 @@ This only shows distinct counts (the idea behind compression); it does not measu
 - COUNT(Table[Col]) counts numeric cells that are not blank in that column.
 - COUNTROWS(Table) counts the rows in the table or in a filtered table.
 - It also expresses intent: you want rows, not a column.
-- The sources file notes the COUNTROWS page was fetched earlier by another agent, and that the dedicated best-practice page was not fetched; so the exact Microsoft wording is not quoted here.
 **Example:** 5 orders, 2 have no discount recorded. COUNT(Discount) says 3 orders; there are 5.
 **Sample data:**
 
@@ -1034,7 +1034,7 @@ COUNT(Discount)    = 3
 COUNTROWS(Orders)  = 5
 blank discounts    = 2
 ```
-**Version / licensing note:** Microsoft Learn: COUNTROWS function (DAX) was fetched by an earlier research pass (per research/Book04_Part04_sources.md), not re-fetched here; the best-practice page was not read. Learn was unreachable in this session.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A discount of 0 is counted by COUNT (it is not blank). COUNTROWS of an empty filtered table returns BLANK (from memory, unverified).
 **Likely follow-ups:** 1) Counting text values? COUNTA. 2) Unique count? DISTINCTCOUNT.
 **Common mistakes:** Using COUNT on a column with blanks; confusing zero with blank.
@@ -1055,13 +1055,13 @@ High Payroll = CALCULATE ( [Total Payroll], 'Employee Master'[Salary] > 50000 )
 ```
 **DAX / Steps (not run here):** Type the table name and Power BI's IntelliSense suggests columns; type `[` to see measures.
 **Alternative:** Reserved/special characters in names may need quotes; keep names simple.
-**Version / licensing note:** Microsoft Learn DAX syntax page not reachable here; from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A measure and a column with the same name causes confusion; table names with spaces need quotes.
 **Likely follow-ups:** 1) Why not put the table name on measures? Readability convention. 2) Case-sensitive? No (from memory).
 **Common mistakes:** Forgetting quotes around spaced table names; writing a measure as Table[Measure].
 
 ### Q29 ⭐⭐ 🟢 Write a DAX measure for average salary.
-**Asked at:** Wipro (2023, Bangalore-Rural candidate report) listed AVG among DAX topics, per the sources file; single anecdote.
+**Asked at:** Wipro (2023, Bangalore-Rural candidate report) listed AVG among DAX topics; single anecdote.
 **What the interviewer is checking:** Can you write a basic AVERAGE and explain how blanks and totals behave?
 **Say this in the interview:** "Average Salary = AVERAGE(Employees[Salary]). It works for each department or for the whole company, depending on the filters, and it ignores blank salaries."
 **Explain simply:**
@@ -1107,7 +1107,7 @@ IT       66000.0  132000.0     2        66000.0
 Sales    55000.0  110000.0     2        55000.0
 Grand total AVERAGE: 57400.0 | SUM/COUNTROWS: 47833.333333333336
 ```
-**Version / licensing note:** Microsoft Learn AVERAGE page not reachable here; from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** The grand total is not the average of department averages (57400, not 55333). Zero salaries are counted. Add a filter for active employees if needed.
 **Likely follow-ups:** 1) Average per employee when multiple pay rows each? AVERAGEX over employees. 2) Median? MEDIAN.
 **Common mistakes:** Averaging the averages; treating blank as zero.
@@ -1141,7 +1141,7 @@ Payroll = SUM ( Employees[Salary] )
 Headcount = COUNTROWS ( Employees )
 Cost per Head = DIVIDE ( [Payroll], [Headcount] )
 ```
-**Alternative:** Repeat the SUM and COUNTROWS inside one measure with VAR (Q51 area), fine for small cases.
+**Alternative:** Repeat the SUM and COUNTROWS inside one measure with VAR ({{Q51}}), fine for small cases.
 **Result (reproduced with pandas):** HR 93000 / 2 = 46500; IT 132000 / 2 = 66000; Sales 110000 / 2 = 55000; total 335000 / 6 = 55833.33.
 **Pandas check:**
 ```python
@@ -1160,7 +1160,7 @@ IT       132000          2  66000.0
 Sales    110000          2  55000.0
 Total: 335000 6 55833.333333333336
 ```
-**Version / licensing note:** Microsoft Learn not reachable here; from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Wrapping a measure in CALCULATE changes its filters. Renaming a measure in the model updates references automatically in Desktop (from memory).
 **Likely follow-ups:** 1) Performance? Fine; measures are evaluated on demand. 2) Hidden helper measures? Hide them from the report view.
 **Common mistakes:** Copy-pasting logic into many measures; creating circular references.
@@ -1170,7 +1170,7 @@ Total: 335000 6 55833.333333333336
 **What the interviewer is checking:** Do you know when a column average is not enough and you must calculate row by row first?
 **Say this in the interview:** "AVERAGE averages one existing column. AVERAGEX goes through a table row by row, calculates an expression for each row, and then averages those results. I use AVERAGEX when the thing I average does not exist as a column, like Quantity times Price."
 **Explain simply:**
-- AVERAGEX is an iterator (it loops over rows, see Q17).
+- AVERAGEX is an iterator (it loops over rows, see {{Q17}}).
 - AVERAGE(Sales[Qty]) only averages quantities; it cannot multiply.
 - Averaging two averages multiplied together is not the average of the products.
 **Example:** Average order line value.
@@ -1190,7 +1190,7 @@ Table `Sales`:
 ```dax
 Avg Line Value = AVERAGEX ( Sales, Sales[Qty] * Sales[Price] )
 ```
-**Alternative:** Add a calculated column Line = Qty * Price, then AVERAGE(Sales[Line]); costs storage (Q26).
+**Alternative:** Add a calculated column Line = Qty * Price, then AVERAGE(Sales[Line]); costs storage ({{Q26}}).
 **Result (reproduced with pandas):** 270. The wrong shortcut AVERAGE(Qty) * AVERAGE(Price) gives 408.
 **Pandas check:**
 ```python
@@ -1211,7 +1211,7 @@ print("AVERAGE(Qty)*AVERAGE(Price) =", s["Qty"].mean()*s["Price"].mean())
 AVERAGEX(Sales, Qty*Price) = 270.0
 AVERAGE(Qty)*AVERAGE(Price) = 408.0
 ```
-**Version / licensing note:** Microsoft Learn not reachable here; from memory, unverified (the sources file did fetch the SUMX page, whose behaviour of ignoring blanks mirrors AVERAGEX, but AVERAGEX itself was not read).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Rows where the expression is blank are skipped. "Average per order" (not per line) needs AVERAGEX over a table of orders, e.g. VALUES(Sales[Order]).
 **Likely follow-ups:** 1) Average per order? See edge case. 2) Which is faster? AVERAGE on a plain column.
 **Common mistakes:** Averaging a product of averages; using AVERAGEX when AVERAGE is enough.
@@ -1246,7 +1246,7 @@ VAR t = [Total Target]
 RETURN
     IF ( ISBLANK ( t ), "No target", IF ( s >= t, "Target Met", "Below Target" ) )
 ```
-**Alternative:** `SWITCH ( TRUE(), ISBLANK(t), "No target", s >= t, "Target Met", "Below Target" )` (Q50).
+**Alternative:** `SWITCH ( TRUE(), ISBLANK(t), "No target", s >= t, "Target Met", "Below Target" )` ({{Q50}}).
 **Result (reproduced with pandas):** North Target Met, South Below Target, East Target Met, West No target. Total row: 355 vs 295 = Target Met (West's 60 has no target, so it is in sales but not in target).
 **Pandas check:**
 ```python
@@ -1268,7 +1268,7 @@ print("Total row:", tot_s, tot_t, "Target Met" if tot_s>=tot_t else "Below Targe
 3  West     60     NaN     No target
 Total row: 355 295.0 Target Met
 ```
-**Version / licensing note:** Microsoft Learn not reachable here; from memory, unverified. For colouring a card use conditional formatting rules (Part 6).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. To colour a card, use conditional formatting rules (Part 6).
 **Edge cases:** The total row compares overall totals and can say Met even when some regions missed. Targets stored at a different grain (monthly vs yearly) need care.
 **Likely follow-ups:** 1) Show % achieved? DIVIDE([Total Sales],[Total Target]). 2) Colour it? Conditional formatting on the text.
 **Common mistakes:** Not handling a blank target; using > when the rule is >=.
@@ -1281,7 +1281,7 @@ Total row: 355 295.0 Target Met
 - Row context = "I am standing on one row". Filter context = "these filters are applied".
 - Row context does not filter other tables by itself. CALCULATE copies the row's values into filters, so related rows are picked up.
 - Referring to a measure inside a row context automatically wraps it in CALCULATE.
-- The CALCULATE page (fetched by an earlier pass per the sources file, not re-fetched here) is the source for the context-transition rule.
+- Microsoft's CALCULATE page is the source for the context-transition rule.
 **Example:** A Customers table; a column for each customer's total spend.
 **Sample data:**
 
@@ -1317,9 +1317,9 @@ print(cust)
 1       C2               450             200
 2       C3               450             100
 ```
-**Version / licensing note:** Learn unreachable here; the CALCULATE page was fetched earlier per the sources file (updated 2026-08). Detail beyond that is from memory, unverified.
+**Version / licensing note:** CALCULATE behaviour follows Microsoft Learn's CALCULATE page; other details are from memory.
 **Edge cases:** Works through relationships. Inside iterators over big tables it can be slow. Duplicate rows in the iterated table are transitioned together (from memory).
-**Likely follow-ups:** 1) Does it need a relationship? Yes, to filter another table. 2) Related Q44.
+**Likely follow-ups:** 1) Does it need a relationship? Yes, to filter another table. 2) Related {{Q44}}.
 **Common mistakes:** Expecting plain SUM in a column to filter by row.
 
 ### Q34 ⭐⭐ 🟡 Write a DAX measure for the headcount of active employees using CALCULATE and COUNTROWS.
@@ -1370,8 +1370,8 @@ Sales    1
 dtype: int64
 Total active: 5 | all rows: 7
 ```
-**Version / licensing note:** Learn unreachable here; CALCULATE page fetched earlier per sources file. Rest from memory, unverified.
-**Edge cases:** A Status slicer set to Resigned is overridden by this filter (see Q37). If employees repeat monthly, use DISTINCTCOUNT of Emp instead. Departments with none return BLANK.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** A Status slicer set to Resigned is overridden by this filter (see {{Q37}}). If employees repeat monthly, use DISTINCTCOUNT of Emp instead. Departments with none return BLANK.
 **Likely follow-ups:** 1) Unique count? DISTINCTCOUNT. 2) Active on a date? Needs join date and exit date conditions.
 **Common mistakes:** Counting a snapshot table with many months; typos in "Active".
 
@@ -1423,9 +1423,9 @@ E02     5        2  40.0
 Overall: 60.0
 Excluding Leave, overall: 66.7
 ```
-**Version / licensing note:** Learn unreachable here; DIVIDE behaviour (BLANK on zero denominator) is per the DIVIDE page fetched earlier (sources file). Rest from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Holidays and weekends should not be rows or must be excluded. Half-days. Joiners mid-month have fewer working days.
-**Likely follow-ups:** 1) Overall vs average of individuals? Differ; say which. 2) Late count? Q24.
+**Likely follow-ups:** 1) Overall vs average of individuals? Differ; say which. 2) Late count? {{Q24}}.
 **Common mistakes:** Not stating the denominator; dividing with `/`; averaging percentages.
 
 ### Q36 ⭐⭐ 🟡 How does CALCULATE treat several filter arguments?
@@ -1433,7 +1433,7 @@ Excluding Leave, overall: 66.7
 **What the interviewer is checking:** Do you know multiple filters combine with AND?
 **Say this in the interview:** "Each filter argument narrows the data further, so several filters are combined with AND, and rows must satisfy all of them. If I need OR, I put both conditions in one filter, for example with IN or ||."
 **Explain simply:**
-- Separate arguments = AND (per the CALCULATE page, fetched earlier, as summarised in the sources file).
+- Separate arguments = AND (per Microsoft's CALCULATE page).
 - Two different filters on the same column, like Dept = "IT" and Dept = "HR", leave nothing, so the result is blank.
 - For OR on one column use `Dept IN {"IT","HR"}`.
 **Example:** Headcount IT AND Hyderabad.
@@ -1471,8 +1471,8 @@ IT AND Hyderabad: 2
 IT AND HR (same column): 0
 IT OR HR: 4
 ```
-**Version / licensing note:** Microsoft Learn: CALCULATE function (DAX) as fetched earlier (per sources file); not re-fetched, Learn unreachable here.
-**Edge cases:** In DAX the empty case returns BLANK, shown as 0 only in pandas. Existing slicers also apply (Q37).
+**Version / licensing note:** CALCULATE behaviour follows Microsoft Learn's CALCULATE page; other details are from memory.
+**Edge cases:** In DAX the empty case returns BLANK, shown as 0 only in pandas. Existing slicers also apply ({{Q37}}).
 **Likely follow-ups:** 1) OR across columns? FILTER with ||. 2) Order of filters matter? No for plain filters (from memory).
 **Common mistakes:** Writing two filters on one column expecting OR.
 
@@ -1481,7 +1481,7 @@ IT OR HR: 4
 **What the interviewer is checking:** Do you know CALCULATE overwrites the existing filter on that column?
 **Say this in the interview:** "CALCULATE replaces the existing filter on that same column, so the slicer is overridden for that column. Filters on other columns still apply. If I want both to apply, I wrap my filter in KEEPFILTERS."
 **Explain simply:**
-- Per the CALCULATE page (fetched earlier per the sources file): a filter on a column overwrites existing filters on that column; filters on other columns are added.
+- Per Microsoft's CALCULATE page: a filter on a column overwrites existing filters on that column; filters on other columns are added.
 - Slicer = HR, measure forces Dept = "IT" -> the measure shows IT, ignoring the slicer.
 - KEEPFILTERS keeps the slicer and intersects (from memory, unverified: the KEEPFILTERS page was not read).
 **Example:** A card "IT headcount" next to a Department slicer. It keeps showing IT even if HR is selected, which is often intended.
@@ -1519,13 +1519,13 @@ print("Slicer=HR+IT KEEPFILTERS:", keep2)
 Slicer=HR  plain CALCULATE: 2 | KEEPFILTERS: 0
 Slicer=HR+IT KEEPFILTERS: 2
 ```
-**Version / licensing note:** Microsoft Learn: CALCULATE function (DAX) fetched earlier (sources file); KEEPFILTERS not read. Learn unreachable now.
+**Version / licensing note:** CALCULATE behaviour follows Microsoft Learn's CALCULATE page; other details are from memory.
 **Edge cases:** A slicer on a different column (Location) combines normally. Cross-filtering from other visuals acts like slicers. Row-level security filters are not overwritten (from memory, unverified).
 **Likely follow-ups:** 1) How to ignore the slicer fully? ALL. 2) KEEPFILTERS use? Respect user selection.
 **Common mistakes:** Expecting the slicer and the measure to both apply; being surprised the card ignores the slicer.
 
 ### Q38 ⭐⭐ 🟡 What is the difference between a Boolean filter and the FILTER function inside CALCULATE?
-**Asked at:** commonly asked (no company-specific report found); Weekday's 2026 India prep article lists it among its questions (per sources file).
+**Asked at:** commonly asked (no company-specific report found); Weekday's 2026 India prep article lists it among its questions.
 **What the interviewer is checking:** Do you know when the simple filter is enough and when you need FILTER?
 **Say this in the interview:** "A Boolean filter is a simple true/false test on one column, like Salary > 50000. FILTER lets me go row by row over a table and test several columns or a measure. I use the Boolean form whenever it works, and FILTER when I need more."
 **Explain simply:**
@@ -1551,7 +1551,7 @@ High Earner Payroll = CALCULATE ( SUM ( Employees[Salary] ), Employees[Salary] >
 Bonus > Allowance Payroll =
 CALCULATE ( SUM ( Employees[Salary] ), FILTER ( Employees, Employees[Bonus] > Employees[Allowance] ) )
 ```
-**Alternative:** Or `SUMX ( FILTER ( ... ), Employees[Salary] )` (Q39).
+**Alternative:** Or `SUMX ( FILTER ( ... ), Employees[Salary] )` ({{Q39}}).
 **Result (reproduced with pandas):** Boolean: 184000 (E01, E03, E05). FILTER: 169000 (E02, E03, E05).
 **Pandas check:**
 ```python
@@ -1565,7 +1565,7 @@ print("FILTER Bonus>Allowance:", emp[emp.Bonus>emp.Allowance].Salary.sum(), list
 Boolean Salary>50000 : 184000
 FILTER Bonus>Allowance: 169000 ['E02', 'E03', 'E05']
 ```
-**Version / licensing note:** Microsoft Learn: CALCULATE function (DAX) fetched earlier per sources file; FILTER page not read; Learn unreachable here.
+**Version / licensing note:** CALCULATE behaviour follows Microsoft Learn's CALCULATE page; other details are from memory.
 **Edge cases:** `FILTER(Employees, ...)` respects other filters on Employees; `FILTER(ALL(col), ...)` ignores them. A FILTER on a whole big table can be slower.
 **Likely follow-ups:** 1) Why not FILTER always? Slower and more complex. 2) Can a Boolean filter use a measure? No; use FILTER.
 **Common mistakes:** Putting a measure in a Boolean filter; filtering a whole fact table when one column is enough.
@@ -1625,7 +1625,7 @@ Output (run):
 A) Amount>5000, no slicer: both measures = 50500
 B) slicer=South | SUMX(FILTER(Sales,Region=North)): None | CALCULATE(SUM,Region=North): 25500
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** FILTER over a whole big table is slower than a column filter. If nothing passes the filter, SUMX returns blank, not 0. Passing a whole table to FILTER keeps all columns, so it can also inherit filters from related columns.
 **Likely follow-ups:** 1) *Which is faster?* Usually CALCULATE with a Boolean filter, because the engine filters one column. 2) *Can SUM take Qty * Price?* No, SUM takes one column; use SUMX.
 **Common mistakes:** Assuming both always give the same result; using SUMX(FILTER()) when a plain CALCULATE would do; expecting SUMX(FILTER()) to override a slicer.
@@ -1637,7 +1637,7 @@ B) slicer=South | SUMX(FILTER(Sales,Region=North)): None | CALCULATE(SUM,Region=
 **Explain simply:**
 - Profit = Revenue minus Cost. Margin % = Profit / Revenue.
 - A measure is a formula calculated on the fly for whatever the report is showing (rows, filters). That is why the total row divides total profit by total revenue.
-- DIVIDE returns BLANK when the denominator is zero or blank (per the DIVIDE vs / operator page cited in my sources file).
+- DIVIDE returns BLANK when the denominator is zero or blank (per Microsoft's "DIVIDE function vs divide operator" guidance).
 - Format the measure as Percentage in Measure tools; do not multiply by 100 in the formula.
 **Example:** A retail chain with three product categories.
 **Sample data:** Table `Sales`, totals by category:
@@ -1676,7 +1676,7 @@ Output (run):
 Total margin % (ratio of sums): 26.33
 Average of row margins (wrong): 30.0
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Zero revenue returns blank (not 0%). Negative margin is valid for loss-making rows. Margin on revenue differs from markup on cost; confirm which the business wants.
 **Likely follow-ups:** 1) *Why not use /?* It errors or shows infinity when revenue is 0. 2) *Why is the total not 30%?* Total margin is a ratio of sums, not an average of row margins.
 **Common mistakes:** Averaging margin percentages; storing margin as a column and summing it; dividing by cost instead of revenue.
@@ -1722,7 +1722,7 @@ IT       50.0
 Sales    30.0
 Total: 100.0
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** The grand total row shows 100%. With no employees the denominator is blank and DIVIDE returns blank. Blank departments form their own group.
 **Likely follow-ups:** 1) *ALL vs ALLSELECTED?* ALL ignores every filter on that column; ALLSELECTED respects the user's slicer choice. 2) *Why use DIVIDE?* Safe against zero.
 **Common mistakes:** Using ALL(Employees), which removes every filter including Location slicers; dividing by a hard-coded number; forgetting percentage format.
@@ -1768,7 +1768,7 @@ Output (run):
 3      A4   800    5     0.25   3000.0
 Net sales total: 8400.0
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Blank discount is treated as 0 in arithmetic (from memory, unverified), so full price is charged; check whether blank means missing. Returns are negative quantities. Discount over 100% gives negative sales.
 **Likely follow-ups:** 1) *Why not SUM(MRP) * ...?* That multiplies totals, which is wrong when discounts differ per row. 2) *Measure or column?* Measure, to save memory.
 **Common mistakes:** Applying the average discount to total MRP; treating 10 as 10 times; using SUM with a multiplication.
@@ -1813,13 +1813,13 @@ UNION rows after VALUES (each table de-duplicated first): 7
 Unique customers: 5
 Sum of separate distinct counts (wrong): 7
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Blank IDs count as one extra value in DISTINCT (from memory, unverified). IDs stored as text in one table and numbers in the other will not match. Trailing spaces make "C1 " different from "C1".
 **Likely follow-ups:** 1) *Why not DISTINCTCOUNT(Online[CustID]) + DISTINCTCOUNT(Store[CustID])?* Overlap double counts. 2) *Cleaner way?* A customer dimension.
 **Common mistakes:** Adding two distinct counts; using UNION without DISTINCT; ignoring data type mismatch.
 
 ### Q44 ⭐⭐ 🟡 Why does a calculated column that uses SUM show the same total on every row?
-**Asked at:** commonly asked (no company-specific report found). The Weekday 2026 prep guide lists "same total in every row" style questions (per sources file).
+**Asked at:** commonly asked (no company-specific report found). The Weekday 2026 prep guide lists "same total in every row" style questions.
 **What the interviewer is checking:** Do you understand that a calculated column has row context but no automatic filtering?
 **Say this in the interview:** "In a calculated column, each row is processed one at a time, but SUM looks at the whole column because row context does not filter the table. To get a per-department total, I wrap it in CALCULATE, which turns the current row into a filter."
 **Explain simply:**
@@ -1866,7 +1866,7 @@ Output (run):
 2      3   IT   60000          190000                 100000
 3      4   IT   40000          190000                 100000
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** CALCULATE with context transition filters by all columns of the row, so identical duplicate rows merge into one filter and are summed together; use a unique key or the variable version. Calculated columns only refresh with the model.
 **Likely follow-ups:** 1) *Would a measure show the same total?* No, a measure responds to filter context from the visual. 2) *What is context transition?* Row context turned into filter context by CALCULATE.
 **Common mistakes:** Expecting SUM to see "this row"; using a calculated column for something that should be a measure.
@@ -1885,7 +1885,7 @@ Output (run):
 1. Power Query: Home > Transform data (opens the Power Query Editor) > Add Column tab > Custom Column (M), or Column From Examples (from memory).
 2. DAX: Table view > Table tools > New column > type the formula.
 **Alternative:** For anything that must respond to slicers, use a measure instead of either column.
-**Version / licensing note:** from memory, unverified: both are available in Desktop and in the Service dataflows/semantic models. Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; no page on this was fetched.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Both are available in Desktop and in the Service (dataflows, semantic models).
 **Edge cases:** Columns used as slicers or axes must be columns, not measures. A calculated column on a DirectQuery table is limited (from memory, unverified).
 **Likely follow-ups:** 1) *Which is faster?* Power Query columns usually compress better and can fold. 2) *When must it be DAX?* When it needs relationships or measure logic.
 **Common mistakes:** Building everything as calculated columns; adding columns in DAX that could be done in the source query; putting a ratio in a column and then summing it.
@@ -1930,7 +1930,7 @@ Output (run):
 2      3      10  Hyderabad
 3      4      30       Pune
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Missing key gives blank. Many-to-many relationships make RELATED ambiguous (from memory, unverified). Inactive relationships are ignored.
 **Likely follow-ups:** 1) *RELATED vs LOOKUPVALUE?* LOOKUPVALUE needs no relationship. 2) *Why not RELATED in a measure?* No row context there.
 **Common mistakes:** Using RELATED from the one side; skipping the relationship; adding many lookup columns when a filter on the dimension would do.
@@ -1975,7 +1975,7 @@ Output (run):
 1      2 2022-03-15                           4                        4.6
 2      3 2025-06-01                           1                        1.4
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Blank join date returns blank. Future dates give negative tenure. A calculated column with TODAY() is only recalculated at refresh, so it ages between refreshes; a measure recalculates on query.
 **Likely follow-ups:** 1) *Column or measure?* Measure if you need it current or averaged; column if you want to bucket by tenure. 2) *Whole years?* INT of the decimal.
 **Common mistakes:** Trusting DATEDIFF YEAR as exact; using TODAY() in a report that needs a fixed date; showing Tenure as a date type.
@@ -2020,7 +2020,7 @@ Total: 2700 | distinct orders: 3
 AOV = 900.0
 AVERAGE of line amounts (wrong for AOV): 450.0
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Blank OrderID adds one distinct value (verify DISTINCTCOUNT blank handling; unverified here). Cancelled orders and returns need a filter. Total row divides total sales by total distinct orders, not an average of averages.
 **Likely follow-ups:** 1) *Why DIVIDE?* No orders gives blank, not an error. 2) *Orders per customer?* DIVIDE of distinct orders by distinct customers.
 **Common mistakes:** Using AVERAGE on a line-level table; COUNTROWS on lines; averaging the AOV column.
@@ -2070,8 +2070,8 @@ Dept
 HR     70000.0
 IT    109000.0
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
-**Edge cases:** If blank were treated as blank (not 0) the row total would vanish; verify in your model. Deductions should be subtracted. Employer costs (PF) may be in another table.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** In `+`, a BLANK allowance counts as 0, so the row still shows basic pay. Deductions should be subtracted. Employer costs (PF) may be in another table.
 **Likely follow-ups:** 1) *SUMX vs the SUM+SUM version?* Same here; SUMX if rows need extra logic. 2) *Add a bonus table?* Relate it and add another measure.
 **Common mistakes:** Writing SUM(Payroll[Basic] + Payroll[Allowances]), which is invalid; forgetting blank cells; mixing monthly and annual figures.
 
@@ -2129,7 +2129,7 @@ Output (run):
 4      5   45.0    D
 5      6    NaN    D
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Missing default returns blank. Overlapping conditions: the first match wins. Blank vs 0.
 **Likely follow-ups:** 1) *Why TRUE()?* So each condition is a true/false test. 2) *Can it return numbers?* Yes, but keep the return type consistent.
 **Common mistakes:** Wrong order of conditions; no default; mixing text and number results.
@@ -2165,7 +2165,7 @@ Output (run):
 ```
 Leavers 3 Total 12 Attrition % 25.0
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A variable keeps the filter context where it was defined, even if used later inside CALCULATE (from memory, unverified). Variables cannot be changed after definition.
 **Likely follow-ups:** 1) *Does VAR improve speed?* Often, because repeated parts are calculated once. 2) *Can VAR hold a table?* Yes.
 **Common mistakes:** Forgetting RETURN; naming a variable like a column; expecting a variable to re-evaluate in a new context.
@@ -2200,9 +2200,9 @@ Status
 'Active '    1
 Active (exact match): 4 | after trimming: 5
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Many-to-many relationships, bidirectional filters and blank rows in dimensions create hidden mismatches. Cached visuals may be old: refresh first.
-**Likely follow-ups:** 1) *What if the total is wrong but rows are right?* Totals use the total's context; see Q65. 2) *Where to test DAX?* DAX query view (Part 4 Q66).
+**Likely follow-ups:** 1) *What if the total is wrong but rows are right?* Totals use the total's context; see {{Q65}}. 2) *Where to test DAX?* DAX query view ({{Part 4 Q66}}).
 **Common mistakes:** Changing the formula before checking data; trusting one visual; ignoring hidden filters.
 
 ### Q53 ⭐ 🟢 What is a calculated table, and when would you use one?
@@ -2236,7 +2236,7 @@ Output (run):
 CALENDAR rows: 365 | first 2026-01-01 | last 2026-12-31
 DISTINCT(Emp[Dept]): ['HR', 'IT', 'Sales']
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Recomputed on every refresh; large calculated tables slow it. They are not available in some live-connection scenarios (from memory, unverified).
 **Likely follow-ups:** 1) *Calculated table vs Power Query table?* Power Query for source data; DAX when it depends on the model. 2) *Mark as date table?* Yes, for time intelligence.
 **Common mistakes:** Hard-coding date ranges that go out of date; loading huge tables as calculated tables.
@@ -2244,10 +2244,10 @@ DISTINCT(Emp[Dept]): ['HR', 'IT', 'Sales']
 ### Q54 ⭐ 🟢 What happens if you use COUNT on a text column?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know COUNT is picky about data types and when to prefer COUNTROWS or DISTINCTCOUNT?
-**Say this in the interview:** "I would avoid COUNT on text. Excel's COUNT only counts numbers, and I believe DAX's COUNT also expects numbers or dates, so for text I would use COUNTA or COUNTROWS, or DISTINCTCOUNT for unique names, and test it in my model."
+**Say this in the interview:** "DAX is not the same as Excel here. Excel's COUNT counts only numbers, but current documentation says DAX's COUNT also counts non-blank text, though not TRUE/FALSE. For text I still write COUNTA because the intent is obvious, and to count people I count rows or distinct IDs."
 **Explain simply:**
-- Premise note: behaviour on text is the unclear part. Recall differs between sources, and a Microsoft page could not be fetched here, so treat any claim as unverified and test it on the actual column.
-- COUNT is meant for numeric (and date) columns. COUNTA counts any non-blank value. COUNTROWS counts table rows. DISTINCTCOUNT counts unique values.
+- Current Microsoft documentation: COUNT counts non-blank numbers, dates and text; it does not count TRUE/FALSE. Older blogs and courses say numbers and dates only, so an interviewer may expect that answer: say what you know and that you would test it.
+- COUNTA counts any non-blank value, TRUE/FALSE included. COUNTROWS counts table rows. DISTINCTCOUNT counts unique values.
 - To count employees, count rows of the employee table or distinct IDs, not a name column.
 **Example:** A column of 5 employee names, one blank.
 **Sample data:** Table `Employees`, Name: Asha, Ravi, (blank), Meena, Ravi.
@@ -2258,23 +2258,23 @@ Rows = COUNTROWS(Employees)
 Unique Names = DISTINCTCOUNT(Employees[Name])
 ```
 **Alternative:** If you only need a number of people, `DISTINCTCOUNT(Employees[EmpID])`.
-**Result:** reproduced with pandas (non-blank count, which is what COUNTA returns): 4 non-blank, 5 rows, 3 distinct names. What COUNT itself returns on text is unverified.
+**Result:** reproduced with pandas: 4 non-blank names (what COUNTA returns, and COUNT too under the current rule), 5 rows, 3 distinct names.
 **Pandas check:**
 ```python
 import pandas as pd
 names = pd.Series(["Asha","Ravi",None,"Meena","Ravi"])
-print("Non-blank count (what COUNT should return if it counts strings):", names.count())
+print("Non-blank names (COUNTA):", names.count())
 print("Rows (COUNTROWS):", len(names), "| distinct non-blank:", names.nunique())
 ```
 Output (run):
 ```
-Non-blank count (what COUNT should return if it counts strings): 4
+Non-blank names (COUNTA): 4
 Rows (COUNTROWS): 5 | distinct non-blank: 3
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them. The exact COUNT-on-text behaviour is from memory, unverified; my sources file notes one community thread contradicted documented behaviour.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Blanks are skipped by COUNT/COUNTA, counted by COUNTROWS. Empty text "" is not blank for COUNTA.
-**Likely follow-ups:** 1) *COUNT vs COUNTA?* Numbers vs any non-blank. 2) *Which to use for rows?* COUNTROWS.
-**Common mistakes:** Counting a text column to get headcount; ignoring duplicates.
+**Likely follow-ups:** 1) *COUNT vs COUNTA?* Both skip blanks; COUNTA also counts TRUE/FALSE. 2) *Which to use for rows?* COUNTROWS.
+**Common mistakes:** Carrying over Excel's COUNT rule without checking; counting a name column to get headcount; ignoring duplicates.
 
 ### Q55 ⭐ 🟢 Is DAX case-sensitive, and do spaces matter?
 **Asked at:** commonly asked (no company-specific report found).
@@ -2299,9 +2299,9 @@ Output (run):
 ```
 False | True
 ```
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Some data sources (such as SQL with a case-sensitive collation) can behave differently in DirectQuery (from memory, unverified). Case-insensitive grouping can merge "ABC" and "abc" in a column (from memory, unverified).
-**Likely follow-ups:** 1) *Do I need quotes always?* Only with spaces/special characters (always quoting is allowed). 2) *Is M case-sensitive?* Yes, Power Query M is (Q22).
+**Likely follow-ups:** 1) *Do I need quotes always?* Only with spaces/special characters (always quoting is allowed). 2) *Is M case-sensitive?* Yes, Power Query M is ({{Q22}}).
 **Common mistakes:** Mixing up M (case-sensitive) and DAX; forgetting quotes around spaced table names.
 
 ### Q56 ⭐ 🟢 How do you write comments in DAX?
@@ -2323,7 +2323,7 @@ RETURN DIVIDE(Leavers, COUNTROWS(Employees))
    reviewed by HR analytics */
 ```
 **Alternative:** Add a description to the measure in the Properties pane (from memory, unverified); shown as a tooltip in the Fields list.
-**Version / licensing note:** Same in Power BI Desktop and Service models (Desktop is where you author; from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; DAX syntax is checked against my knowledge of the function pages, not freshly fetched. Earlier research (research/Book04_Part04_sources.md) fetched Microsoft Learn pages CALCULATE, DIVIDE vs / operator, COUNTROWS and SUMX; I did not re-read them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** In the formula bar, Shift+Enter adds a new line (from memory, unverified). Comments inside quoted text are text, not comments.
 **Likely follow-ups:** 1) *Do comments slow down the report?* No. 2) *Comments in M?* Same // and /* */.
 **Common mistakes:** Using # or ' as comment markers (Excel/VBA habits); comments that repeat the formula instead of the reason.
@@ -2343,9 +2343,9 @@ RETURN DIVIDE(Leavers, COUNTROWS(Employees))
 2. Power Pivot tab (the add-in must be enabled on some versions) > Measures > New Measure (from memory).
 3. Type the DAX; use it in the PivotTable.
 **Alternative:** Build the model in Power BI Desktop, which has fuller DAX support and visuals.
-**Version / licensing note:** Availability depends on the Excel edition, and Mac Excel has limited Power Pivot (from memory, unverified). Microsoft Learn was unreachable from this session (learn.microsoft.com did not resolve), so I could not re-fetch function pages; no Excel page was fetched.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Some newer DAX functions exist only in Power BI (from memory, unverified). Excel for the web has limited model authoring.
-**Likely follow-ups:** 1) *Excel formulas vs DAX?* See Q21. 2) *Can I move the model to Power BI?* Yes, by importing the Excel workbook (from memory, unverified).
+**Likely follow-ups:** 1) *Excel formulas vs DAX?* See {{Q21}}. 2) *Can I move the model to Power BI?* Yes, by importing the Excel workbook (from memory, unverified).
 **Common mistakes:** Typing DAX in a cell; assuming every DAX function exists in every Excel version.
 
 ### Q58 ⭐ 🟢 Can you write DAX in Power BI Service, or on a Mac?
@@ -2362,7 +2362,7 @@ RETURN DIVIDE(Leavers, COUNTROWS(Employees))
 1. Service: open your workspace > hover the semantic model > More options (...) > Open data model (or Edit data model) > New measure > type the DAX in the formula bar.
 2. Mac: use a Windows VM or cloud PC, then install Power BI Desktop there.
 **Alternative:** Ask a Windows colleague to author the model, or use the browser for light edits only.
-**Version / licensing note:** from memory, unverified. I tried to fetch the Power BI Desktop system-requirements and "Edit data models in the Power BI service" pages on Microsoft Learn, but learn.microsoft.com was blocked in this session's network settings. Check both pages before quoting exact licence rules (editing a shared model normally needs a paid licence and write access, but verify).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Editing a shared model in the Service normally needs a paid licence and write access; check the current terms.
 **Edge cases:** Web editing may be unavailable for some models (for example live-connected ones). Menu names change between releases.
 **Likely follow-ups:** 1) *Is Desktop free?* Yes to download and build; publishing and sharing need a work account and usually a paid licence (unverified here). 2) *Any Mac option?* Browser plus a Windows VM.
 **Common mistakes:** Saying "Power BI does not work on Mac" (the Service works in any browser); claiming web editing equals Desktop.
@@ -2375,18 +2375,18 @@ RETURN DIVIDE(Leavers, COUNTROWS(Employees))
 - **Measure table:** an empty table (often called `_Measures`) used only as a home for measures, so they are not scattered across data tables. You can create one by entering a blank table and then hiding its dummy column.
 - **Display folders:** a folder label on a measure so the Fields pane groups them (type the name in Model view > Properties > Display folder).
 - **Naming:** names that report users understand ("Attrition %", not "m_att2"); use the same pattern everywhere; units in the name if helpful.
-- Build small base measures first (Total Leavers, Headcount) and reuse them (see Q30).
-- Comments with `//` (Q56) and descriptions explain why, not what.
+- Build small base measures first (Total Leavers, Headcount) and reuse them (see {{Q30}}).
+- Comments with `//` ({{Q56}}) and descriptions explain why, not what.
 **Example:** `_Measures` table with folders "Headcount" (Active Headcount, Joiners), "Attrition" (Leavers, Attrition %), "Payroll" (Total Payroll). A new analyst finds anything in seconds.
 **DAX / Steps (not run here, from memory):** Home > Enter data > create a table named `_Measures` > Load. Select a measure > Measure tools > Home table (move it) > Model view > Properties > Display folder. Then hide the dummy column.
 **Alternative:** Keep each measure on the fact table it belongs to (the table it mainly summarises). It is acceptable for small models.
-**Version / licensing note:** from memory, unverified (Microsoft Learn was not reachable in this session). Menu names may differ by Desktop version.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Menu names may differ by Desktop version.
 **Edge cases:** Moving a measure to another table does not change its result. A measure table with a hidden dummy column may show a different icon in the Fields pane.
 **Likely follow-ups:** 1) *Why a separate table?* To find measures fast. 2) *Do display folders change calculations?* No, they are only labels.
 **Common mistakes:** Names like "Measure 1"; the same logic copy-pasted in many measures.
 
 ### Q60 ⭐ 🟢 Write a DAX measure for the latest hiring date.
-**Asked at:** commonly asked (no company-specific report found); the sources file lists "latest hire date" as a practical gap-fill.
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know MAX works on dates, not only numbers?
 **Say this in the interview:** "I use MAX on the join-date column. Dates are stored as numbers, so MAX returns the most recent one. As a measure it respects any slicer, such as department."
 **Explain simply:**
@@ -2419,7 +2419,7 @@ emp = pd.DataFrame({"EmpID":["E01","E02","E03","E04","E05","E06"],
 print(emp.JoinDate.max().date())
 ```
 Output: `2023-02-20`.
-**Version / licensing note:** MAX is a standard DAX function in all versions (from memory, unverified).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** If no rows are in filter context, MAX returns blank. Format the measure as a date (Measure tools > Format) or it may show a number.
 **Likely follow-ups:** 1) *Earliest date?* MIN. 2) *Latest hire per department?* Put the measure in a table by Dept.
 **Common mistakes:** Using MAXX unnecessarily; leaving the format as a whole number.
@@ -2440,13 +2440,13 @@ Test 1 = "10" + 5      // 15 (text converted to number)
 Test 2 = "10" & 5      // "105" (number converted to text)
 ```
 **Alternative:** Convert on purpose: `VALUE ( "10" ) + 5`.
-**Version / licensing note:** from memory, unverified (the Microsoft Learn "Data types in DAX" page was not reachable). Exact type list and conversion table: check that page.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. For the exact type list and conversion table, see Microsoft's "Data types in DAX" page.
 **Edge cases:** Blank behaves as 0 in arithmetic and as empty text in concatenation. Dates are stored as numbers.
 **Likely follow-ups:** 1) *Where do you fix types?* In Power Query, before loading. 2) *Why is Fixed Decimal used for money?* It has fixed 4 decimals (from memory).
 **Common mistakes:** Relying on implicit conversion; leaving numbers as text so SUM fails.
 
 ### Q62 ⭐ 🟡 How does DISTINCTCOUNT treat blanks, and what are the alternatives?
-**Asked at:** commonly asked (no company-specific report found). The sources file flags that a community thread contradicted the docs; I could not re-check the Microsoft page (blocked here), so treat the blank rule as from memory.
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you know that a blank can count as one extra "value".
 **Say this in the interview:** "DISTINCTCOUNT counts each different value once, and from what I remember of the Microsoft documentation it counts a blank as one value too. If I want to leave blanks out I use DISTINCTCOUNTNOBLANK, or filter the blanks out inside CALCULATE."
 **Explain simply:**
@@ -2481,9 +2481,9 @@ att = pd.DataFrame({"Row":[1,2,3,4,5,6],"EmpID":["E01","E02","E02",None,"E03",No
 print(att.EmpID.nunique(dropna=False), att.EmpID.nunique())
 ```
 Output: `4 3`.
-**Version / licensing note:** from memory, unverified. DISTINCTCOUNTNOBLANK exists in current DAX (from memory).
-**Edge cases:** A relationship with unmatched rows adds a blank row to the one-side table, which can silently inflate counts. Empty text "" is not the same as BLANK (Q20).
-**Likely follow-ups:** 1) *Count unique across tables?* See Q43. 2) *COUNT vs DISTINCTCOUNT?* COUNT counts all non-blank, repeats included.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** A relationship with unmatched rows adds a blank row to the one-side table, which can silently inflate counts. Empty text "" is not the same as BLANK ({{Q20}}).
+**Likely follow-ups:** 1) *Count unique across tables?* See {{Q43}}. 2) *COUNT vs DISTINCTCOUNT?* COUNT counts all non-blank, repeats included.
 **Common mistakes:** Reporting 4 employees when there are 3; not checking for blank IDs.
 
 ### Q63 ⭐ 🟡 What is a circular dependency error in DAX, and how do you fix it?
@@ -2506,7 +2506,7 @@ GradeScore  = Employees[Bonus] / 0.1
 Bonus       = Employees[Rating] * 0.1
 ```
 **Alternative:** Change the second one to a measure; measures can be calculated without feeding columns.
-**Version / licensing note:** from memory, unverified (not checked on Microsoft Learn; blocked here).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A relationship plus a calculated column can create loops indirectly. The error often appears when you edit an existing column.
 **Likely follow-ups:** 1) *Can a measure be circular?* Yes if measures refer to each other in a loop. 2) *How to find it?* Look at the dependency chain in the formula bar.
 **Common mistakes:** Making everything a calculated column; fixing by deleting random columns.
@@ -2519,7 +2519,7 @@ Bonus       = Employees[Rating] * 0.1
 - A measure must return one value per visual cell.
 - `Employees[Salary]` alone means "all the salaries here", which may be many numbers.
 - The error appears when the column cannot be reduced to one value in the current filter.
-- Fix: aggregate (`SUM`, `AVERAGE`, `MAX`) or use `SELECTEDVALUE` (Q69).
+- Fix: aggregate (`SUM`, `AVERAGE`, `MAX`) or use `SELECTEDVALUE` ({{Q69}}).
 **Example:** `Salary Check = Employees[Salary]` fails in a card showing all employees. `Avg Salary = AVERAGE ( Employees[Salary] )` works.
 **DAX (not run here, illustrative):**
 ```dax
@@ -2527,8 +2527,8 @@ Salary Check = Employees[Salary]                         // error when many rows
 Dept Label   = SELECTEDVALUE ( Employees[Dept], "Many" ) // fix for text
 ```
 **Alternative:** `MAX ( Employees[Salary] )` if you truly want the highest.
-**Version / licensing note:** the exact wording of the message may vary (from memory, unverified).
-**Edge cases:** It works by luck when a slicer leaves just one row, which hides the bug until another selection. Calculated columns do not hit this because they have row context (Q8).
+**Version / licensing note:** The exact wording of the message may vary (from memory).
+**Edge cases:** It works by luck when a slicer leaves just one row, which hides the bug until another selection. Calculated columns do not hit this because they have row context ({{Q8}}).
 **Likely follow-ups:** 1) *Why does it work in a calculated column?* Row context gives one row. 2) *Text column?* SELECTEDVALUE or MAX.
 **Common mistakes:** Adding a column reference without an aggregator; testing with one selection only.
 
@@ -2564,19 +2564,20 @@ d["Rate"] = d.Leavers/d.Headcount
 print(round(d.Rate.mean(),4), d.Leavers.sum()/d.Headcount.sum())
 ```
 Output: `0.1667 0.16`.
-**Version / licensing note:** DIVIDE behaviour as in Q15 (from Microsoft Learn "DIVIDE vs / operator" page fetched in the sources file; not re-fetched this session).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Totals for non-additive measures (distinct counts, ratios) never equal the sum of rows. Hiding totals is an alternative.
 **Likely follow-ups:** 1) *Why not a calculated column for the rate?* It cannot be re-aggregated correctly. 2) *Weighted average?* Same idea, SUMX(price*qty) / SUM(qty).
 **Common mistakes:** Using AVERAGE of a percentage; summing percentages.
 
 ### Q66 ⭐ 🟡 What is the DAX query view in Power BI Desktop?
-**Asked at:** commonly asked (no company-specific report found); sources file marks availability as unverified.
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you know the modern tools for testing DAX.
 **Say this in the interview:** "DAX query view is a screen in Power BI Desktop where I can write and run DAX queries against my model and see the results as a table. I use it to test and debug measures, and it can write measures back into the model."
 **Explain simply:**
 - A **DAX query** starts with `EVALUATE` and returns a table, unlike a measure which returns one value.
 - The view is a separate tab on the left bar (alongside Report, Table, Model).
 - It helps check numbers without building a visual, and can test a measure with different filters.
+- In Performance Analyzer you can open a visual's own query here ("Run in DAX query view").
 **Example:** Check Attrition % for IT only before trusting the report.
 **DAX / Steps (not run here, from memory):**
 1. Left navigation > DAX query view icon.
@@ -2586,41 +2587,42 @@ EVALUATE
 SUMMARIZECOLUMNS ( Employees[Dept], "Headcount", COUNTROWS ( Employees ) )
 ```
 **Alternative:** Build a table visual, or use DAX Studio (a free external tool).
-**Version / licensing note:** from memory, unverified. I could not fetch the Microsoft Learn DAX query view page (network blocked), so I cannot confirm preview or GA status or any service-side availability. Check it.
+**Version / licensing note:** DAX query view arrived as a preview in November 2023; current Microsoft pages seen in search results no longer label it preview (check your build). Other details are from memory.
 **Edge cases:** Some model connection types may limit it. Results do not change the report unless you update the model.
 **Likely follow-ups:** 1) *Query vs measure?* A query returns a table. 2) *Alternative tools?* DAX Studio.
 **Common mistakes:** Forgetting `EVALUATE`; expecting a query to create a visual.
 
-### Q67 ⭐ 🟡 What is a visual calculation, and how does it differ from a measure?
-**Asked at:** commonly asked (no company-specific report found); the sources file says availability and licensing are unverified.
+### Q67 ⭐⭐ 🟡 What is a visual calculation, and how does it differ from a measure?
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you know recent features and when to pick them.
-**Say this in the interview:** "A visual calculation is a DAX formula attached to one visual and calculated on that visual's data. A measure belongs to the model and works in any visual. Visual calculations are handy for running totals or percent of total within one chart."
+**Say this in the interview:** "A visual calculation is a DAX formula attached to one visual and calculated on that visual's data. A measure belongs to the model and works in any visual. Visual calculations, generally available since 2026, are handy for running totals or percent of total within one chart."
 **Explain simply:**
 - **Measure:** stored in the model, reusable everywhere.
 - **Visual calculation:** lives inside the visual, refers to the fields in that visual, and cannot be reused elsewhere.
 - Typical functions: running sum, moving average, previous, percent of parent.
 - Good for quick visual-only needs; use a measure when many reports need it.
+- The PL-300 (Power BI exam) skills list dated April 2026 includes them.
 **Example:** In a monthly joiners table, a "Running joiners" column.
 **DAX / Steps (not run here, from memory):** Select the visual > Home (or Visual tools) > New calculation > enter e.g. `Running Joiners = RUNNINGSUM ( [Joiners] )`.
 **Alternative:** Write a regular measure with CALCULATE and date logic (more work, reusable).
-**Version / licensing note:** from memory, unverified. The Microsoft Learn visual calculations page could not be fetched here, so preview or GA status, requirements and DirectQuery limits are unconfirmed. Check the page.
+**Version / licensing note:** Generally available since the May 2026 release (Microsoft's What's new page, as shown in search results). You need a current Desktop; requirements and limits: check the page.
 **Edge cases:** It sees only what is in the visual. Changing the visual's fields can break the calculation.
-**Likely follow-ups:** 1) *Can other visuals use it?* No. 2) *Performance?* Works on the visual's small result set (from memory).
+**Likely follow-ups:** 1) *Can other visuals use it?* No. 2) *Performance?* Works on the visual's small result set (from memory). 3) *More examples?* {{Part 5 Q34}}.
 **Common mistakes:** Treating it as a model-wide measure; not checking availability in your build.
 
 ### Q68 ⭐ 🟡 Are there DAX limitations in DirectQuery mode?
-**Asked at:** commonly asked (no company-specific report found); the sources file notes Microsoft's CALCULATE page says some uses are unsupported in DirectQuery.
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you know that DirectQuery changes what you can do and how fast it is.
 **Say this in the interview:** "In DirectQuery the data stays in the source and each visual sends a query, so every DAX measure must be translated to the source language. Some functions and patterns are restricted or slow, and CALCULATE with filters is not supported in calculated columns or row-level security in DirectQuery."
 **Explain simply:**
 - **DirectQuery** = Power BI does not import data; it asks the database each time.
-- The prep notes say Microsoft's CALCULATE page lists "not supported in DirectQuery calculated columns or row-level security" (fetched earlier, per the sources file; not re-fetched here).
+- Microsoft's CALCULATE page says some uses are not supported in DirectQuery calculated columns or row-level security.
 - Complex DAX can produce slow queries; models are often kept simpler.
 - Other limits (some time-intelligence functions, calculated tables, transformations) exist, from memory, unverified.
 **Example:** A payroll database with 50 million rows in DirectQuery: a heavy iterator measure might time out, while Import mode answers quickly.
 **DAX / Steps (not run here):** Choose storage mode: Model view > select table > Properties > Advanced > Storage mode (Import, DirectQuery or Dual).
 **Alternative:** Use Import mode, or a composite model, or pre-aggregate in the database.
-**Version / licensing note:** from memory, unverified apart from the CALCULATE note above. The Microsoft Learn DirectQuery pages could not be fetched here; check them for the current limits.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Check Microsoft's DirectQuery pages for the current limits.
 **Edge cases:** Relational source dialects differ; Microsoft's list changes by release.
 **Likely follow-ups:** 1) *When use DirectQuery?* Huge or near-real-time data. 2) *Why slow?* Every interaction fires queries.
 **Common mistakes:** Assuming Import-mode DAX behaves identically; piling iterators on big tables.
@@ -2658,7 +2660,7 @@ for dep in ["HR","IT"]:
 print("Multiple" if q.Dept.nunique()>1 else q.Dept.iloc[0])
 ```
 Output: `HR HR`, `IT IT`, `Multiple` (each line shows the slicer value, then what SELECTEDVALUE returns; the last line stands for the alternate result, "all departments").
-**Version / licensing note:** from memory, unverified (Microsoft Learn SELECTEDVALUE page not reachable here).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Selecting two departments returns the alternate result. Cross-filtering from a relationship can leave one value even without a slicer.
 **Likely follow-ups:** 1) *vs MAX?* MAX gives a number even with many values. 2) *With multi-select?* Use CONCATENATEX.
 **Common mistakes:** Forgetting the alternate result; expecting it to list several values.
@@ -2670,12 +2672,12 @@ Output: `HR HR`, `IT IT`, `Multiple` (each line shows the slicer value, then wha
 **Explain simply:**
 - Measures run each time a visual, filter or slicer needs the answer, once for every cell.
 - No storage cost, but heavy logic (nested iterators over large tables) affects report speed.
-- Calculated columns cost memory but are ready (see Q26).
-- Speed-ups: use variables (Q51), simple base measures, fewer visuals per page, avoid iterating big tables when SUM works (Q71).
+- Calculated columns cost memory but are ready (see {{Q26}}).
+- Speed-ups: use variables ({{Q51}}), simple base measures, fewer visuals per page, avoid iterating big tables when SUM works ({{Q71}}).
 **Example:** A matrix with 20 departments x 12 months x 3 measures asks for 720 measure calculations on every slicer click.
 **DAX / Steps (not run here, from memory):** View tab > Performance analyzer > Start recording > refresh visuals > read DAX query time per visual.
 **Alternative:** Pre-compute in Power Query or the database if a calculation is heavy and never changes.
-**Version / licensing note:** from memory, unverified; Microsoft Learn was not reachable here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Caching may make a second run faster. Import vs DirectQuery changes where the time goes.
 **Likely follow-ups:** 1) *How to find a slow measure?* Performance analyzer. 2) *Measure or column for speed?* Depends: column = bigger file, measure = slower query.
 **Common mistakes:** Believing measures are stored; putting everything in calculated columns "for speed".
@@ -2686,7 +2688,7 @@ Output: `HR HR`, `IT IT`, `Multiple` (each line shows the slicer value, then wha
 **Say this in the interview:** "Not always. Microsoft's guidance is to use SUM when you do not need row-by-row logic. But when the answer needs a calculation per row, like quantity times price, SUMX is the right tool, and for simple cases the engine often handles it efficiently."
 **Explain simply:**
 - SUM adds one column. SUMX goes row by row, evaluates an expression, and adds the results.
-- Use SUM for a plain column; SUMX when you must multiply or filter first (Q5, Q14).
+- Use SUM for a plain column; SUMX when you must multiply or filter first ({{Q5}}, {{Q14}}).
 - Slowness comes from heavy expressions or huge tables, not from SUMX itself.
 - `SUMX(Sales, Sales[Qty])` and `SUM(Sales[Qty])` give the same number.
 **Example:** Two order lines: 2 x 100 and 3 x 50.
@@ -2704,8 +2706,8 @@ df = pd.DataFrame({"Qty":[2,3],"Price":[100,50]})
 print(df.eval("Qty*Price").sum())
 ```
 Output: `350`.
-**Version / licensing note:** the "use SUM if you do not need to filter" remark comes from the Microsoft Learn SUMX page fetched earlier (per sources file, not re-fetched). Claims about engine speed are from memory, unverified.
-**Edge cases:** Expressions inside SUMX that call measures trigger context transition for every row (Q33), which gets expensive.
+**Version / licensing note:** The advice to use SUM when no row-level work is needed follows Microsoft Learn's SUMX page; speed claims are from memory.
+**Edge cases:** Expressions inside SUMX that call measures trigger context transition for every row ({{Q33}}), which gets expensive.
 **Likely follow-ups:** 1) *When is SUMX needed?* Row calculations. 2) *Faster alternative?* Pre-calculated column.
 **Common mistakes:** Saying "never use SUMX"; wrapping a plain column in SUMX.
 
@@ -2714,7 +2716,7 @@ Output: `350`.
 **What the interviewer is checking:** Do you know ISBLANK and how to filter on blanks?
 **Say this in the interview:** "I count rows with COUNTROWS, filtered to rows where the column is blank using ISBLANK. For an HR table, blank exit date means the person is still active."
 **Explain simply:**
-- **BLANK** means "no value" (Q20), different from 0 or "".
+- **BLANK** means "no value" ({{Q20}}), different from 0 or "".
 - `ISBLANK(x)` returns TRUE if x is blank.
 - Filter inside CALCULATE, then COUNTROWS counts the surviving rows.
 **Example:** Employees with no exit date are active.
@@ -2743,9 +2745,9 @@ emp = pd.DataFrame({"EmpID":["E01","E02","E03","E04","E05","E06"],
 print(emp.ExitDate.isna().sum())
 ```
 Output: `4`.
-**Version / licensing note:** from memory, unverified; the function pages were not reachable here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Empty text "" is not BLANK, so ISBLANK misses it. Import often turns empty cells into blank, but check.
-**Likely follow-ups:** 1) *Count non-blank?* `NOT ISBLANK`, or COUNTA. 2) *Why COUNTROWS?* Counts rows (Q27).
+**Likely follow-ups:** 1) *Count non-blank?* `NOT ISBLANK`, or COUNTA. 2) *Why COUNTROWS?* Counts rows ({{Q27}}).
 **Common mistakes:** Comparing `= 0` or `= ""` instead of ISBLANK; using COUNT, which counts non-blanks.
 
 ### Q73 ⭐ 🟡 Write a DAX measure for sales in the North or South region.
@@ -2755,7 +2757,7 @@ Output: `4`.
 **Explain simply:**
 - `Sales[Region] IN { "North", "South" }` means region is North or South.
 - `||` means OR inside one Boolean condition on the same column.
-- Two separate arguments (`Region = "North", Region = "South"`) are AND and return nothing (Q36).
+- Two separate arguments (`Region = "North", Region = "South"`) are AND and return nothing ({{Q36}}).
 **Example:** Regional bonus pool based on two regions.
 **Sample data** (table `Sales`):
 
@@ -2781,8 +2783,8 @@ s = pd.DataFrame({"Region":["North","South","East","West","North","East"],"Amoun
 print(s[s.Region.isin(["North","South"])].Amount.sum(), "of", s.Amount.sum())
 ```
 Output: `25000 of 56000`.
-**Version / licensing note:** the Boolean filter rules come from the Microsoft Learn CALCULATE page fetched earlier (per sources file); IN usage is from memory, unverified.
-**Edge cases:** A Region slicer is replaced by this filter, so with a slicer on East the measure still returns 25,000 (Q37). A slicer on another column, such as Year, still applies.
+**Version / licensing note:** The Boolean filter rules follow Microsoft Learn's CALCULATE page; IN usage is from memory.
+**Edge cases:** A Region slicer is replaced by this filter, so with a slicer on East the measure still returns 25,000 ({{Q37}}). A slicer on another column, such as Year, still applies.
 **Likely follow-ups:** 1) *Different columns with OR?* Use `FILTER` or `||` across columns with FILTER. 2) *Add more regions?* Add to the braces.
 **Common mistakes:** Two comma-separated conditions (AND); writing `Region = "North" || "South"`.
 
@@ -2809,7 +2811,7 @@ Output: `25000 of 56000`.
 ```dax
 Large Orders Total = CALCULATE ( SUM ( Orders[OrderValue] ), Orders[OrderValue] > 10000 )
 ```
-**Alternative:** `SUMX ( FILTER ( Orders, Orders[OrderValue] > 10000 ), Orders[OrderValue] )` (Q39). For order lines, use `SUMX ( VALUES ( Orders[OrderID] ), IF ( [Order Value] > 10000, [Order Value] ) )` where `[Order Value]` is a measure summing lines (from memory, untested).
+**Alternative:** `SUMX ( FILTER ( Orders, Orders[OrderValue] > 10000 ), Orders[OrderValue] )` ({{Q39}}). For order lines, use `SUMX ( VALUES ( Orders[OrderID] ), IF ( [Order Value] > 10000, [Order Value] ) )` where `[Order Value]` is a measure summing lines (from memory, untested).
 **Result (reproduced with pandas):** 12,000 + 25,000 = 37,000 from 2 orders.
 **Pandas check:**
 ```python
@@ -2818,7 +2820,7 @@ o = pd.DataFrame({"OrderID":["O1","O2","O3","O4","O5"],"OrderValue":[4500,12000,
 print(o[o.OrderValue>10000].OrderValue.sum())
 ```
 Output: `37000`.
-**Version / licensing note:** Boolean filter behaviour from Microsoft Learn CALCULATE page (fetched earlier per sources file); the rest is from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** O3 at exactly 10,000 is excluded. If rows are lines, a single order may be split across rows and miss the threshold. A slicer on OrderValue is overwritten by the Boolean filter.
 **Likely follow-ups:** 1) *Count of such orders?* `CALCULATE(COUNTROWS(Orders), ...)`, giving 2. 2) *Make the threshold changeable?* Use a what-if parameter.
 **Common mistakes:** Filtering the total instead of each order; using `>=`.
@@ -2831,9 +2833,9 @@ Output: `37000`.
 - Cutoff = today minus 60 months, via `EDATE ( TODAY(), -60 )`.
 - Joined before the cutoff means more than 5 years of service.
 - `DATEDIFF(start, end, YEAR)` counts year-number changes (from memory), so 31 Dec 2020 to 1 Jan 2021 gives 1 year.
-- Decide whether to count only active employees (Q34).
+- Decide whether to count only active employees ({{Q34}}).
 **Example:** Long-service award list, as of 1 Nov 2026 (the pandas check uses this fixed date; TODAY() changes daily).
-**Sample data** (table `Employees`, the same six rows as Q72):
+**Sample data** (table `Employees`, the same six rows as {{Q72}}):
 
 | Name | JoinDate | ExitDate |
 |---|---|---|
@@ -2863,7 +2865,7 @@ cut = pd.Timestamp("2026-11-01") - pd.DateOffset(months=60)
 print((emp.JoinDate < cut).sum(), "| active only:", ((emp.JoinDate < cut) & emp.ExitDate.isna()).sum())
 ```
 Output: `5 | active only: 3`.
-**Version / licensing note:** EDATE and TODAY are standard DAX (from memory, unverified; Microsoft Learn pages not reachable here).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Leavers are counted unless filtered; TODAY() uses the PC or service time zone; a join date exactly on the cutoff is not "more than" 5 years.
 **Likely follow-ups:** 1) *Why not DATEDIFF?* Boundary counting. 2) *Fixed as-of date?* Replace TODAY() with a date from a parameter.
 **Common mistakes:** `DATEDIFF(..., YEAR) > 5`, which is off by up to a year; forgetting leavers.

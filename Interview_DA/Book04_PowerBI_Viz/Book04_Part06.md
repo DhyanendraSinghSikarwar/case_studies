@@ -9,13 +9,13 @@
 **Say this in the interview:** "A slicer is a visual on the page, like a Department drop-down, that the report reader clicks to filter other visuals. The Filters pane does the same job but sits at the side, is less prominent, and can be locked or hidden by the report author."
 **Explain simply:**
 - Slicer = a button panel on the canvas (a list of departments, a date range). The reader sees what is selected.
-- Filters pane = a side panel where the author sets filters at visual, page or report level (Q3). Readers can change them unless locked.
-- A slicer filters only the visuals it is allowed to affect (Edit interactions, Q9). A Filters-pane filter at page level hits every visual on that page.
-- A slicer can be synced across pages (Q10); a page-level filter cannot.
+- Filters pane = a side panel where the author sets filters at visual, page or report level ({{Q3}}). Readers can change them unless locked.
+- A slicer filters only the visuals it is allowed to affect (Edit interactions, {{Q9}}). A Filters-pane filter at page level hits every visual on that page.
+- A slicer can be synced across pages ({{Q10}}); a page-level filter cannot.
 **Example:** An HR dashboard has a Department slicer. The reader picks "Sales" and every chart shows only Sales' 200 employees. A report-level filter "Status = Active" in the Filters pane sits quietly in the background.
 **DAX / Steps (not run here):** Visualizations pane > Slicer icon > drag Department into Field. Filters pane opens via View tab > Filters.
 **Alternative:** A Filters-pane filter when you want the filter fixed and not tampered with; a slicer when readers must choose.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be fetched: ENOTFOUND). Slicers work in Desktop and the Service on all licences as far as I recall.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. As far as I recall, slicers work in Desktop and the Service on all licences.
 **Edge cases:** Slicers work only on fields related to the visuals through the model; an unrelated table filters nothing.
 **Likely follow-ups:** 1) *Can a slicer filter only some visuals?* Yes, Edit interactions. 2) *Which is better for end users?* Slicer.
 **Common mistakes:** Calling them identical; using many slicers where one report-level filter would do.
@@ -26,15 +26,15 @@
 **Say this in the interview:** "Drill down moves within the same visual along a hierarchy, like Year to Quarter to Month. Drill through jumps to a different page, carrying the item I clicked, such as one department, to show detail."
 **Explain simply:**
 - Hierarchy = ordered levels of a field set, e.g. Region > City > Branch.
-- Drill down: same visual, new level, same page. By default it does not change other visuals (Q37).
+- Drill down: same visual, new level, same page. By default it does not change other visuals ({{Q37}}).
 - Drill through: right-click a data point > Drillthrough > page name. A separate page opens already filtered to that point.
-- Drill through needs a page built for it (Q8).
+- Drill through needs a page built for it ({{Q8}}).
 **Example:** On "Attrition by Department", drill down splits Sales into its four cities on the same chart. Drill through on Sales opens an "Employee detail" page listing Sales' 36 leavers.
 **DAX / Steps (not run here):** Drill down: turn on drill mode (arrow icon at the visual's top) > click a bar > use the down arrow. Drill through: right-click a bar > Drillthrough > target page.
 **Alternative:** A button with a Page navigation action when no context needs carrying.
-**Version / licensing note:** from memory, unverified. The research file lists "Use drill mode" and "Drillthrough in Power BI reports" Microsoft pages, but I could not re-fetch them.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Drill down needs a hierarchy of at least two fields in the visual.
-**Likely follow-ups:** 1) *Does drill down filter other visuals?* Not by default. 2) *Can drill-through go to another report?* Yes, with conditions (Q49).
+**Likely follow-ups:** 1) *Does drill down filter other visuals?* Not by default. 2) *Can drill-through go to another report?* Yes, with conditions ({{Q49}}).
 **Common mistakes:** Mixing the two names; expecting drill through without building a target page.
 
 ### Q3 ⭐⭐⭐ 🟢 What are the different levels of filters in Power BI (visual, page and report level)?
@@ -50,9 +50,9 @@
 **Example:** Report filter: Employment Status = Active. Page filter on the Hiring page: Year = 2025. Visual filter on one chart: Top 5 departments by hires.
 **DAX / Steps (not run here):** View tab > Filters. Select a visual, page or nothing, then drag a field into "Filters on this visual", "on this page" or "on all pages".
 **Alternative:** A slicer when readers should choose.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A report-level filter hides data from every page, including pages where you wanted it; check totals.
-**Likely follow-ups:** 1) *Can I lock one?* Yes, Q40. 2) *Do filters stack?* Yes, AND.
+**Likely follow-ups:** 1) *Can I lock one?* Yes, {{Q40}}. 2) *Do filters stack?* Yes, AND.
 **Common mistakes:** Putting a filter at report level when it is only needed for one page; forgetting a hidden filter when numbers do not tie.
 
 ### Q4 ⭐⭐⭐ 🟢 What is a bookmark in Power BI, and what is it used for?
@@ -61,15 +61,15 @@
 **Say this in the interview:** "A bookmark captures the current state of a report page, including filters, slicers, and which visuals are visible. I use bookmarks with buttons for navigation, switching between a chart and a table, and guided storytelling."
 **Explain simply:**
 - Think of a screenshot you can click that restores the page exactly as saved.
-- It stores filters, slicer choices, sort, visibility from the Selection pane, and more, depending on options (Q27).
-- Uses: "Reset filters" button, chart/table switch (Q28), executive walkthrough.
+- It stores filters, slicer choices, sort, visibility from the Selection pane, and more, depending on options ({{Q27}}).
+- Uses: "Reset filters" button, chart/table switch ({{Q28}}), executive walkthrough.
 - Bookmarks do not store data; they store settings.
 **Example:** An attrition page with a bookmark "View: Chart" and another "View: Table" and two buttons to flip between them.
 **DAX / Steps (not run here):** View tab > Bookmarks pane > Add > rename. Then Insert > Buttons > Action type = Bookmark.
 **Alternative:** Page navigation buttons when you only need to go to another page.
-**Version / licensing note:** from memory, unverified. The research file lists Microsoft's "Create report bookmarks" page, not re-fetched by me.
-**Edge cases:** Slicers added after a bookmark was made may not be reflected (Q47).
-**Likely follow-ups:** 1) *Report vs personal bookmark?* Q46. 2) *What if the bookmark should not change filters?* Untick Data.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** Slicers added after a bookmark was made may not be reflected ({{Q47}}).
+**Likely follow-ups:** 1) *Report vs personal bookmark?* {{Q46}}. 2) *What if the bookmark should not change filters?* Untick Data.
 **Common mistakes:** Not updating the bookmark after changing the page; leaving Data ticked on a pure visibility toggle.
 
 ### Q5 ⭐⭐⭐ 🟢 What is a tooltip in Power BI, and what is a report page tooltip?
@@ -82,9 +82,9 @@
 - Report page tooltip: a small page, marked as a tooltip, that is shown on hover and filtered to the hovered point.
 - Hover only; it is not clickable.
 **Example:** Hover over the Sales bar in headcount and a mini line chart shows Sales' monthly attrition for the year.
-**DAX / Steps (not run here):** Page tooltip: add a page > Format page > Page information > Allow use as tooltip on; Canvas settings > Type = Tooltip. Then on the visual: Format > General > Tooltips > Type = Report page > choose page. Full steps in Q26.
+**DAX / Steps (not run here):** Page tooltip: add a page > Format page > Page information > Allow use as tooltip on; Canvas settings > Type = Tooltip. Then on the visual: Format > General > Tooltips > Type = Report page > choose page. Full steps in {{Q26}}.
 **Alternative:** Add fields to the Tooltips well for a simple text extension.
-**Version / licensing note:** from memory, unverified. The research file notes tooltips are non-interactive and not available on dashboards (Microsoft page "Create report tooltips"; not re-fetched by me).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Needs a field that exists in the hovered visual, or the tooltip page shows unfiltered data.
 **Likely follow-ups:** 1) *Can a user click inside it?* No. 2) *Phone use?* No hover.
 **Common mistakes:** Leaving the tooltip page full-size; forgetting to choose the page on the visual.
@@ -97,11 +97,11 @@
 - Table: every column is a field; good for an employee list.
 - Matrix: has Rows, Columns and Values wells; it can show Department down and Month across.
 - A matrix can drill with + / - and show subtotals; a table cannot.
-- Both support conditional formatting (Q11, Q32).
+- Both support conditional formatting ({{Q11}}, {{Q32}}).
 **Example:** Table: ID, Name, Dept for 200 staff. Matrix: Department rows, Month columns, leaver count in cells.
 **DAX / Steps (not run here):** Visualizations pane > Table or Matrix icon; drag fields to Columns/Rows/Values.
 **Alternative:** An Excel PivotTable with Analyze in Excel.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A matrix with a high-cardinality field (employee ID) on rows gets very slow.
 **Likely follow-ups:** 1) *Which for a heat map?* Matrix. 2) *Which for an export list?* Table.
 **Common mistakes:** Using a table for cross-tab data and then wondering why subtotals are missing.
@@ -112,20 +112,20 @@
 **Say this in the interview:** "A line chart, with month on the x-axis and headcount on the y-axis, because time trends read naturally as a line. For two years, I would draw two lines on the same Jan-Dec axis for year-over-year comparison, or one continuous 24-month line."
 **Explain simply:**
 - Line = best for change over time; the eye follows the slope.
-- Use a date hierarchy or a month column sorted in calendar order (Q25).
+- Use a date hierarchy or a month column sorted in calendar order ({{Q25}}).
 - A column chart also works for 24 bars, but a line is cleaner for trends.
-- Avoid pie charts (Q14) for time.
+- Avoid pie charts ({{Q14}}) for time.
 - Start the axis at zero for columns; for lines a tight axis is fine if clearly labelled.
 **Example:** Headcount grows 1,150 to 1,240 over 2024-25 with a dip in March. A line shows the dip immediately; a table would hide it.
 **DAX / Steps (not run here):** Line chart > X-axis: Month (from Date table) > Y-axis: [Headcount] > Legend: Year (optional for two lines).
-**Alternative:** Column chart, or area chart (Q39) if emphasising volume.
-**Version / licensing note:** from memory, unverified.
+**Alternative:** Column chart, or area chart ({{Q39}}) if emphasising volume.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Headcount is a snapshot at month end, not a sum; a SUM measure would double count (a measure design question for Part 5).
-**Likely follow-ups:** 1) *Add a target?* Analytics pane, Q22. 2) *Many categories?* Small multiples.
+**Likely follow-ups:** 1) *Add a target?* Analytics pane, {{Q22}}. 2) *Many categories?* Small multiples.
 **Common mistakes:** Using clustered columns with 24 categories; alphabetical month order.
 
 ### Q8 ⭐⭐⭐ 🟡 How do you create a drill-through page in Power BI, step by step?
-**Asked at:** commonly asked (no company-specific report found); drill-through set-up is listed in prep blogs (research/Book04_Part06_sources.md, snippet only).
+**Asked at:** commonly asked (no company-specific report found); drill-through set-up is listed in prep blogs (search snippet only).
 **What the interviewer is checking:** Can you actually build it, including the right field in the drillthrough well?
 **Say this in the interview:** "Add a new page, drag the field, for example Department, into the Drillthrough well, build the detail visuals, and Power BI adds a back button. Then on the summary page I right-click a department and choose Drillthrough."
 **Explain simply:**
@@ -137,12 +137,12 @@
 **DAX / Steps (not run here):**
 1. Home > New page; rename "Department detail".
 2. Select the page canvas; in the Build pane find Drill through (Add drill-through fields here).
-3. Drag Department into it (leave Cross-report off, Keep all filters as needed, Q48).
+3. Drag Department into it (leave Cross-report off, Keep all filters as needed, {{Q48}}).
 4. Add a card [Leavers], a table of Employee, Tenure.
 5. On the summary page: right-click a bar > Drillthrough > Department detail.
-**Alternative:** A button with Page navigation, or a report page tooltip (Q5) for light detail.
-**Version / licensing note:** from memory, unverified.
-**Edge cases:** The field must exist in the source visual; measures cannot be the drillthrough field (Q29).
+**Alternative:** A button with Page navigation, or a report page tooltip ({{Q5}}) for light detail.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** The field must exist in the source visual; measures cannot be the drillthrough field ({{Q29}}).
 **Likely follow-ups:** 1) *Multiple fields?* Yes, AND/OR rules depend on settings. 2) *Hide the page?* Yes.
 **Common mistakes:** Forgetting that no field in the well means no Drillthrough option; the field is not in the clicked visual.
 
@@ -157,9 +157,9 @@
 **Example:** Department slicer = Sales, but a card "Company headcount 550" should stay at 550.
 **DAX / Steps (not run here):** Click the slicer > Format tab > Edit interactions > on the card click None > turn off Edit interactions.
 **Alternative:** Use a measure with ALL(Department) (DAX, not run here), so the card ignores the slicer; or put the card on a different page.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Interactions are per page; a synced slicer on another page needs its own setting.
-**Likely follow-ups:** 1) *Does it apply to all slicers?* Per source visual. 2) *Cross-filter vs highlight?* Q15.
+**Likely follow-ups:** 1) *Does it apply to all slicers?* Per source visual. 2) *Cross-filter vs highlight?* {{Q15}}.
 **Common mistakes:** Forgetting the setting is one-directional (slicer to visual), or leaving Edit interactions on.
 
 ### Q10 ⭐⭐⭐ 🟡 How do you make one slicer control several pages of a report?
@@ -173,7 +173,7 @@
 **Example:** A Year slicer on Page 1 set to 2025 also filters the Hiring and Attendance pages.
 **DAX / Steps (not run here):** Click the slicer > View tab > Show panes > Sync slicers > tick the Sync column for each page and Visible if the slicer should show.
 **Alternative:** Put the field as a report-level filter if readers need no choice.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A slicer that is synced but not visible still filters; tell users.
 **Likely follow-ups:** 1) *Sync only some slicers?* Yes, groups. 2) *Same name in two tables?* Not linked.
 **Common mistakes:** Copying a slicer by hand to each page; synced-but-hidden slicers that confuse users.
@@ -214,7 +214,7 @@ d["Colour"]=d.Attrition.apply(lambda x:"Red" if x>0.15 else "Green")
 print(d); print(d.Leavers.sum()/d.AvgHeadcount.sum())   # total 0.1545...
 ```
 Output: Sales 0.18 Red; IT 0.12 Green; HR 0.20 Red; Finance 0.10 Green; Ops 0.17 Red; Total 0.1545 Red.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Exactly 15% is green with "> 0.15". Blank or divide-by-zero: DIVIDE returns blank, which gets no colour unless handled. Total row is a ratio of totals, not an average of rates.
 **Likely follow-ups:** 1) *Why DIVIDE?* Avoids divide-by-zero errors. 2) *Colour on a card?* Via the same Field value route where supported.
 **Common mistakes:** Typing 15 instead of 0.15; ignoring the Total row colour.
@@ -232,7 +232,7 @@ Output: Sales 0.18 Red; IT 0.12 Green; HR 0.20 Red; Finance 0.10 Green; Ops 0.17
 **Example:** A "Company headcount" card never changes with a Department slicer because it was set to None, which was intended.
 **DAX / Steps (not run here):** Select slicer > Format > Edit interactions and read the icons; Model view > check relationships.
 **Alternative:** Test by dragging the slicer field into a plain table to see the relationship work.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Many-to-many or inactive relationships can make a filter appear not to propagate.
 **Likely follow-ups:** 1) *Visual shows blank instead?* Filter direction. 2) *Only on Service?* Check the saved report.
 **Common mistakes:** Blaming the visual before checking relationships.
@@ -249,7 +249,7 @@ Output: Sales 0.18 Red; IT 0.12 Green; HR 0.20 Red; Finance 0.10 Green; Ops 0.17
 **Example:** Hires by department split into male and female: clustered to compare the two; stacked to show total hires too.
 **DAX / Steps (not run here):** Visualizations pane > pick Clustered bar / Stacked bar / Clustered column / Stacked column; add Legend for the series.
 **Alternative:** 100% stacked when share matters.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Too many segments make stacked charts unreadable.
 **Likely follow-ups:** 1) *Negative values?* Fine, but stacked gets confusing. 2) *Sort order?* By value for bars.
 **Common mistakes:** Stacking when comparison of segments is the goal.
@@ -266,7 +266,7 @@ Output: Sales 0.18 Red; IT 0.12 Green; HR 0.20 Red; Finance 0.10 Green; Ops 0.17
 **Example:** Workforce 60% permanent / 30% contract / 10% intern fits a pie. Attrition by 12 departments fits a sorted bar.
 **DAX / Steps (not run here):** Visualizations pane > Pie chart or Donut chart > Legend: category, Values: [Headcount].
 **Alternative:** Sorted bar, or treemap for many parts.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Negative values cannot be shown; slices that do not sum to a whole mislead.
 **Likely follow-ups:** 1) *Better for ranking?* Bar. 2) *Treemap?* Many parts.
 **Common mistakes:** Pie for 10+ slices; 3D effects.
@@ -278,14 +278,14 @@ Output: Sales 0.18 Red; IT 0.12 Green; HR 0.20 Red; Finance 0.10 Green; Ops 0.17
 **Explain simply:**
 - Cross-filter: other visuals show only the selected item's data.
 - Cross-highlight: other visuals keep the full bars but darken the selected share. Default for many chart types.
-- Controlled per visual pair with Edit interactions (Q9).
+- Controlled per visual pair with Edit interactions ({{Q9}}).
 - Click again to clear.
 **Example:** Click "Sales" in a department chart: a gender column chart shows only Sales (filter) or shows all with Sales' portion shaded (highlight).
 **DAX / Steps (not run here):** Select the source visual > Format tab > Edit interactions > on each target choose Filter, Highlight or None.
 **Alternative:** Slicer for explicit selection.
-**Version / licensing note:** from memory, unverified. The research file notes the Microsoft page "Change how visuals interact" (an older cross-filter page returned 404 in the earlier research pass).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Highlight is not available for some visual types, which then filter instead.
-**Likely follow-ups:** 1) *Stop one visual reacting?* None. 2) *Does drill affect others?* Q37.
+**Likely follow-ups:** 1) *Stop one visual reacting?* None. 2) *Does drill affect others?* {{Q37}}.
 **Common mistakes:** Confusing highlight with filter when numbers look unchanged.
 
 ### Q16 ⭐⭐ 🟢 What types of slicer are available, and when would you use each (list, dropdown, tile, between, relative date)?
@@ -298,11 +298,12 @@ Output: Sales 0.18 Red; IT 0.12 Green; HR 0.20 Red; Finance 0.10 Green; Ops 0.17
 - Tile (buttons): friendly for months or Yes/No.
 - Between (slider): a numeric or date range, for example tenure 0 to 10 years.
 - Relative date: rolling windows such as last 3 months, which update daily.
-- Relative time exists for time fields, and names change between Desktop versions.
+- Relative time exists for time fields.
+- Newer slicer visuals: the **button slicer** (clickable tiles), the **input slicer** (type the value you want) and the **list slicer**, which may still be marked preview in your build.
 **Example:** Department = dropdown, Year = tile, Tenure = between, "Joined in last 90 days" = relative date.
 **DAX / Steps (not run here):** Slicer visual > Format > Slicer settings > Options > Style: List / Dropdown / Tile / Between / Relative date (style choices depend on the field's data type).
 **Alternative:** Filters pane filter when no on-page control is wanted.
-**Version / licensing note:** from memory, unverified. The research file warns slicer names (for example, list slicer, input slicer) changed across recent builds; recheck your Desktop version.
+**Version / licensing note:** Button and input slicers are generally available (input slicer since February 2026), from Microsoft announcements seen as search results; the classic style names are from memory. Check your Desktop build.
 **Edge cases:** Relative date needs a real date field, not text.
 **Likely follow-ups:** 1) *Single-select?* Format > Selection > Single select. 2) *Search box?* Dropdown/list option.
 **Common mistakes:** A long list slicer taking half the page.
@@ -314,13 +315,13 @@ Output: Sales 0.18 Red; IT 0.12 Green; HR 0.20 Red; Finance 0.10 Green; Ops 0.17
 **Explain simply:**
 - Basic: choose items from a list.
 - Advanced: rules such as "Department contains 'Sales' and Tenure is greater than 2".
-- Top N: pick Top or Bottom, N, and the measure to rank by (Q18).
+- Top N: pick Top or Bottom, N, and the measure to rank by ({{Q18}}).
 - Relative date: last/next/this N days, weeks, months, years.
 - Which one appears depends on the field type (text, number, date).
 **Example:** Basic: Sales and IT. Advanced: Salary greater than 50,000. Top N: top 5 departments by attrition. Relative date: joined in last 3 months.
 **DAX / Steps (not run here):** Filters pane > hover on the field > expand > Filter type drop-down.
 **Alternative:** Slicers for reader-controlled versions.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Top N ties can return more than N rows.
 **Likely follow-ups:** 1) *Can a filter use a measure?* Yes, as a visual-level filter. 2) *Relative date vs slicer?* Same logic, different place.
 **Common mistakes:** Applying a filter without clicking "Apply filter" in the Filters pane.
@@ -362,7 +363,7 @@ print(p.nlargest(10,"Sales"))
 print(p.nlargest(10,"Sales").Sales.sum(), p.Sales.sum())
 ```
 Output: the ten rows above, then `1560 1625`.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Ties at rank 10 can return extra rows. Totals in the visual show the top 10 total only, not the grand total.
 **Likely follow-ups:** 1) *Top 10 per region?* Needs a RANKX-style measure. 2) *Include "Others"?* Needs a custom grouping.
 **Common mistakes:** Forgetting to click Apply filter; ranking by the wrong measure.
@@ -370,16 +371,16 @@ Output: the ten rows above, then `1560 1625`.
 ### Q19 ⭐⭐ 🟢 What is the difference between a card, a multi-row card and a KPI visual?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Choosing a headline-number visual.
-**Say this in the interview:** "A card shows a single number. A multi-row card shows several fields, one block per row. A KPI visual shows a value against a target and a trend."
+**Say this in the interview:** "A card shows headline numbers. The older multi-row card showed several fields, one block per row, and the newer Card visual now does both jobs. A KPI visual shows a value against a target and a trend."
 **Explain simply:**
 - Card: one measure, for example Headcount 550.
 - Multi-row card: a small block per category with several fields.
 - KPI: needs an indicator (value), a trend axis (e.g., month) and a target; colours show good or bad.
-- A newer "Card" visual may allow multiple values, and names have changed across builds.
+- Since November 2025 the newer **Card** visual is generally available and replaces the old Card and Multi-row card. Older reports and many courses still use the old names.
 **Example:** Card: Attrition 15.4%. KPI: Attrition 15.4% vs target 12% with a monthly trend.
-**DAX / Steps (not run here):** Visualizations pane > Card / Multi-row card / KPI > drag the fields; for KPI: Value, Trend axis, Target goals.
+**DAX / Steps (not run here):** Visualizations pane > Card (older builds: Card or Multi-row card) or KPI > drag the fields; for KPI: Value, Trend axis, Target goals.
 **Alternative:** A gauge (single value against range).
-**Version / licensing note:** from memory, unverified; card visuals were being redesigned, so check your build.
+**Version / licensing note:** New Card visual generally available since November 2025 (Microsoft announcement, seen as a search result). Format options are from memory.
 **Edge cases:** KPI colours treat higher as good by default; for attrition, flip the direction setting.
 **Likely follow-ups:** 1) *Lower is better?* Format > Direction. 2) *Cards and slicers?* Cards respond to them.
 **Common mistakes:** A KPI with no trend axis; leaving "higher is better" on for attrition.
@@ -387,19 +388,20 @@ Output: the ten rows above, then `1560 1625`.
 ### Q20 ⭐⭐ 🟢 What are buttons in Power BI, and what actions can a button perform?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know buttons are interaction elements for navigation and behaviour.
-**Say this in the interview:** "Buttons are clickable shapes or icons on the page. Their actions include Back, Bookmark, Page navigation, Drillthrough, Q&A, Apply all slicers, Clear all slicers, and Web URL."
+**Say this in the interview:** "Buttons are clickable shapes or icons on the page. Their actions include Back, Bookmark, Page navigation, Drillthrough, Q&A (being retired), Apply all slicers, Clear all slicers, and Web URL."
 **Explain simply:**
 - Action = what happens on click.
 - Back: return from a drill-through page.
-- Bookmark: restore a saved view (Q4).
+- Bookmark: restore a saved view ({{Q4}}).
 - Page navigation: jump to a page.
 - Drillthrough: go to a drill-through page.
+- Q&A: opens natural-language questions. Do not build new reports on it: Microsoft is retiring Q&A (its current page says February 2027).
 - Apply/Clear all slicers: reader sets several slicers, then applies once.
 - Web URL: open a link.
 **Example:** A "Reset" button runs a bookmark; "HR detail" navigates to another page.
 **DAX / Steps (not run here):** Home > Insert > Buttons > pick a style > select the button > Format > Action > On > Type and Destination.
 **Alternative:** Images or shapes can carry the same actions.
-**Version / licensing note:** from memory, unverified. The research file notes Apply all/Clear all button actions come from Microsoft's slicer page; I did not re-fetch it. Buttons do not work as actions when printed or in some embedded views.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Buttons do not act when printed or in some embedded views.
 **Edge cases:** Ctrl+click is needed to trigger a button in Desktop's editing mode.
 **Likely follow-ups:** 1) *Can a button be disabled?* With conditional formatting. 2) *Tooltip on a button?* Yes, text.
 **Common mistakes:** Forgetting to set the Action to On, or setting a destination that is empty.
@@ -416,7 +418,7 @@ Output: the ten rows above, then `1560 1625`.
 **Example:** An HR page has a headcount chart and a headcount table stacked in the same spot. In the Selection pane you hide the table (click its eye), save that as a bookmark, then reverse it for a second bookmark.
 **DAX / Steps (not run here):** 1) View > Show panes > Selection. 2) Click the eye next to an object to hide it. 3) Double-click a name to rename it. 4) Drag items up or down to reorder layers.
 **Alternative:** Select a visual on the canvas and use Format > Arrange > Bring forward / Send backward (slower for crowded pages).
-**Version / licensing note:** from memory, unverified (could not reach Microsoft Learn). Selection pane is a Desktop and Service editing feature; the Service needs edit rights on the report.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. The Selection pane is available in Desktop and in the Service; the Service needs edit rights on the report.
 **Edge cases:** Hidden visuals still exist and can still be filtered; hiding does not remove them from the data load. Slicers hidden this way still apply their selection.
 **Likely follow-ups:** 1) *Why rename objects?* So bookmarks and buttons are easy to maintain. 2) *Does hiding a visual reduce load time?* Not reliably; hidden visuals can still run queries (from memory, unverified).
 **Common mistakes:** Leaving default names like "Visual 17"; forgetting that a hidden slicer still filters.
@@ -454,7 +456,7 @@ import pandas as pd
 hc = pd.DataFrame({"Month":["Jan","Feb","Mar","Apr","May","Jun"],"Headcount":[410,420,415,430,445,450]})
 print(hc.Headcount.mean())   # 428.3333333333333
 ```
-**Version / licensing note:** from memory, unverified. DAX functions AVERAGEX and ALLSELECTED not checked against Microsoft Learn this session.
+**Version / licensing note:** From memory, not checked against Microsoft Learn (including the AVERAGEX and ALLSELECTED behaviour).
 **Edge cases:** The built-in average line responds to filters/slicers; a Constant line does not. With a legend, the average is per series.
 **Likely follow-ups:** 1) *Can the target come from data?* Yes, use a measure. 2) *Trend line vs average line?* A trend line shows direction; average is a flat level.
 **Common mistakes:** Hard-coding a Constant line and forgetting it when the target changes; looking for the pane on a visual that does not support it.
@@ -490,7 +492,7 @@ import pandas as pd
 s = pd.DataFrame({"Payroll":[12345678,9876543,4567890,15000000]})
 print((s.Payroll/1e6).round(1).tolist())   # [12.3, 9.9, 4.6, 15.0]
 ```
-**Version / licensing note:** from memory, unverified. Indian grouping (lakh/crore) is not a built-in display unit; I believe a custom approach is needed (unverified).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Indian grouping (lakh/crore) is not a built-in display unit; I believe a custom approach is needed (unverified).
 **Edge cases:** FORMAT returns text, so it cannot be sorted or used on an axis as a number. Rounding in the label does not change totals.
 **Likely follow-ups:** 1) *Lakhs and crores?* Divide the measure by 100,000 or 10,000,000 and label it. 2) *Axis units?* Same idea under the Axis settings.
 **Common mistakes:** Using FORMAT everywhere, which turns numbers into text; changing units on one visual but not others.
@@ -506,8 +508,8 @@ print((s.Payroll/1e6).round(1).tolist())   # [12.3, 9.9, 4.6, 15.0]
 - Good themes also care about contrast for colour-blind users.
 **Example:** The HR team imports `HR_Brand.json` with navy and teal. All new charts use those colours automatically, instead of someone recolouring 20 visuals by hand.
 **DAX / Steps (not run here):** 1) View > Themes (dropdown) > choose a theme. 2) Or Themes > Browse for themes > pick the .json. 3) Or Themes > Customize current theme to edit; save current theme to export it.
-**Alternative:** Format each visual manually (slow, inconsistent), or set colours through a conditional-formatting measure (Q31) for rule-based colours.
-**Version / licensing note:** from memory, unverified. Themes are available in free Desktop; the Service can import a theme in some cases (unverified).
+**Alternative:** Format each visual manually (slow, inconsistent), or set colours through a conditional-formatting measure ({{Q31}}) for rule-based colours.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Themes are available in free Desktop; the Service can import a theme in some cases (unverified).
 **Edge cases:** Manual formatting on a visual overrides the theme. Changing the theme later does not recolour manually formatted items.
 **Likely follow-ups:** 1) *Where do I get themes?* The built-in list, Microsoft's theme gallery or your brand team (from memory, unverified). 2) *Can I edit JSON?* Yes, but use Customize first.
 **Common mistakes:** Formatting visuals first and applying a theme afterwards; picking low-contrast colours.
@@ -547,13 +549,13 @@ import pandas as pd
 m = pd.DataFrame({"Month":["Jan","Feb","Mar","Apr","May","Jun"],"MonthNum":range(1,7),"Hires":[12,9,15,7,11,10]})
 print(m.sort_values("Month").Month.tolist()); print(m.sort_values("MonthNum").Month.tolist())
 ```
-**Version / licensing note:** from memory, unverified. Available in all Desktop versions.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Available in all Desktop versions.
 **Edge cases:** Each Month value must map to exactly one MonthNum, or Sort by column errors. For fiscal years (April start), number months from April = 1.
 **Likely follow-ups:** 1) *Fiscal months?* Make the helper number start at April. 2) *Why not sort by Hires?* That orders by value, not time.
 **Common mistakes:** Sorting the visual only (Sort axis) without fixing the column; mapping one name to two numbers.
 
 ### Q26 ⭐⭐ 🟡 How do you build a report page tooltip, step by step?
-**Asked at:** commonly asked (no company-specific report found); the sources file lists tooltips as a standard fresher question.
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you can build a custom hover card, not just use the default one.
 **Say this in the interview:** "I make a small new page, switch on Allow use as tooltip in Page information, set the page size to Tooltip, build visuals for it, then on the main visual I set Tooltips > Type > Report page and choose that page."
 **Explain simply:**
@@ -564,8 +566,8 @@ print(m.sort_values("Month").Month.tolist()); print(m.sort_values("MonthNum").Mo
 **Example:** Hover a department bar and the tooltip page shows that department's attrition trend and its top 3 exit reasons.
 **DAX / Steps (not run here):** 1) New page "Tip - Dept". 2) Format page > Canvas settings > Type = Tooltip. 3) Page information > Allow use as tooltip = On. 4) Add visuals filtered by Department. 5) Optionally Format page > Canvas background to preview. 6) On the main chart: Format > General > Tooltips > Type = Report page, Page = "Tip - Dept". 7) Hide the tooltip page (right-click tab > Hide page).
 **Alternative:** Drag extra measures into the visual's Tooltips well to enrich the default tooltip with no extra page.
-**Version / licensing note:** from memory, unverified. Menu names (Page information, Canvas settings) change between builds.
-**Edge cases:** If the tooltip page has no matching field, it shows unfiltered data. Tooltip pages are not interactive (see Q55, tooltip limitations) and are not available everywhere, e.g. dashboards (from memory, unverified).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Menu names (Page information, Canvas settings) change between builds.
+**Edge cases:** If the tooltip page has no matching field, it shows unfiltered data. Tooltip pages are not interactive (see {{Q55}}, tooltip limitations) and are not available everywhere, e.g. dashboards (from memory, unverified).
 **Likely follow-ups:** 1) *Can I click in a tooltip?* No (unverified). 2) *Why is it unfiltered?* Field mismatch.
 **Common mistakes:** Forgetting to hide the page; making it too big; not putting the filtering field in the visual.
 
@@ -581,8 +583,8 @@ print(m.sort_values("Month").Month.tolist()); print(m.sort_values("MonthNum").Mo
 **Example:** A "Chart view / Table view" toggle should use Display only, so it does not reset the department slicer the manager picked. Turn Data off.
 **DAX / Steps (not run here):** View > Show panes > Bookmarks > Add > click `...` next to the bookmark > untick Data, Display or Current page as needed > Update.
 **Alternative:** Use Page navigation buttons (no bookmarks) for pure page jumping.
-**Version / licensing note:** from memory, unverified. Option names may be reworded in new builds.
-**Edge cases:** A bookmark with Data on will overwrite a slicer the user just set. A visual added after the bookmark was saved may appear or behave unexpectedly until the bookmark is updated (see Q47 in this part).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Option names may be reworded in new builds.
+**Edge cases:** A bookmark with Data on will overwrite a slicer the user just set. A visual added after the bookmark was saved may appear or behave unexpectedly until the bookmark is updated (see {{Q47}} in this part).
 **Likely follow-ups:** 1) *Which to turn off for a view toggle?* Data. 2) *Where do you update them?* Bookmarks pane > Update.
 **Common mistakes:** Leaving Data on in a view switcher, so selections reset; forgetting to Update the bookmark after changing the layout.
 
@@ -598,13 +600,13 @@ print(m.sort_values("Month").Month.tolist()); print(m.sort_values("MonthNum").Mo
 **Example:** A manager sees monthly exits as a chart and clicks "Table" to see the exact numbers per month, without losing the selected department.
 **DAX / Steps (not run here):** 1) Insert > Buttons (blank or icons). 2) View > Selection pane: hide Table. 3) View > Bookmarks > Add > "Chart view". 4) Hide chart, show table > Add > "Table view". 5) For each, `...` > turn off Data. 6) Select button 1 > Format > Action > On > Type Bookmark > "Chart view"; same for button 2. 7) Test with Ctrl+click in Desktop.
 **Alternative:** A field parameter or a switch measure to change the visual content (works for measures, not for chart-vs-table layout), or newer built-in visual-type approaches (unverified).
-**Version / licensing note:** from memory, unverified. Buttons require Desktop; Ctrl+click activates actions while editing.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Buttons require Desktop; Ctrl+click activates actions while editing.
 **Edge cases:** Bookmark-driven toggles do not work on dashboards or in some embedded/mobile cases (unverified). Hidden visuals are still filtered by slicers.
 **Likely follow-ups:** 1) *Why turn Data off?* So slicers stay. 2) *Can the active button look highlighted?* Yes, with button states per bookmark (unverified).
 **Common mistakes:** Forgetting to name visuals; saving bookmarks with Data on; testing without Ctrl+click.
 
 ### Q29 ⭐⭐ 🟡 The Drillthrough option does not appear when you right-click a visual. What do you check?
-**Asked at:** commonly asked (no company-specific report found); the sources file notes drillthrough troubleshooting rules.
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you understand the matching rule behind drillthrough.
 **Say this in the interview:** "The field in my drillthrough well must also exist in the source visual, as a plain field, not an aggregated one. I check the field names match, the visual's field is in Axis/Legend/Rows and I right-click an actual data point, not blank space."
 **Explain simply:**
@@ -616,13 +618,13 @@ print(m.sort_values("Month").Month.tolist()); print(m.sort_values("MonthNum").Mo
 **Example:** The "Employee Detail" page has `Department` in its Drill-through well. A bar chart by `Division` has no Department, so nothing appears. Add Department (or use a matching field) and the option appears.
 **DAX / Steps (not run here):** 1) Go to the target page > Visualizations > Build > Drill through well: confirm the field. 2) On the source visual, make sure the same field is in Axis / Legend / Rows. 3) Right-click a data point > Drill through > target page. 4) Check that the field is not summarised (Don't summarize).
 **Alternative:** Add a page navigation button with a drillthrough action, or use a tooltip page instead.
-**Version / licensing note:** from memory, unverified; Microsoft's drillthrough page was listed in the sources file but I could not re-read it here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Selected multiple values across tables can disable it; a relationship to another table may be needed.
-**Likely follow-ups:** 1) *Can drillthrough use a measure as filter?* Not directly. 2) *Cross-report?* Needs same workspace and matching names (Q49).
+**Likely follow-ups:** 1) *Can drillthrough use a measure as filter?* Not directly. 2) *Cross-report?* Needs same workspace and matching names ({{Q49}}).
 **Common mistakes:** Right-clicking a card; using different field names; keeping the field summarised.
 
 ### Q30 ⭐⭐ 🟡 How do you create a dynamic visual title that shows the department selected in a slicer?
-**Asked at:** commonly asked (no company-specific report found); the sources file lists dynamic titles among HR build tasks.
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Can you write a text measure and attach it to a title?
 **Say this in the interview:** "I write a measure that builds the title text from the slicer selection with SELECTEDVALUE, then in the visual's Title > fx I pick that measure. If several departments are chosen, it falls back to 'All departments'."
 **Explain simply:**
@@ -661,13 +663,13 @@ def title(sel):
     return "Attrition - " + (u[0] if len(u)==1 else "All departments")
 print(title(["IT"]), "|", title(["IT","HR"]), "|", title([]))
 ```
-**Version / licensing note:** from memory, unverified. Field-value titles are available in current Desktop; DAX functions not checked against Microsoft Learn.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Field-value titles are available in current Desktop; DAX functions not checked against Microsoft Learn.
 **Edge cases:** Multi-select returns the alternate result; add CONCATENATEX if you want the list. Cross-filtering from other visuals also changes the title.
 **Likely follow-ups:** 1) *Date range in title?* Use MIN/MAX of the date column. 2) *Subtitle?* Same method.
 **Common mistakes:** Forgetting the alternate result (returns blank); typing text in the title box rather than binding a measure.
 
 ### Q31 ⭐⭐ 🟡 How do you use a DAX measure to control conditional formatting colours (field value formatting)?
-**Asked at:** commonly asked (no company-specific report found); the sources file lists conditional formatting as a live build task.
+**Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you can go beyond the rules dialog to fully custom colours.
 **Say this in the interview:** "I write a measure that returns a colour code as text, like a hex code, then in Format > Cell elements > Background colour > fx I choose Format style 'Field value' and pick that measure. The logic lives in DAX, so it can be as complex as I want."
 **Explain simply:**
@@ -708,7 +710,7 @@ def col(x):   # mirrors the IF logic
     return "green" if x >= .95 else "amber" if x >= .90 else "red"
 a["Colour"] = a.Attendance.map(col); print(a)
 ```
-**Version / licensing note:** from memory, unverified. Field value format style exists in Desktop; Microsoft Learn conditional formatting page not re-read here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Division results of 0/0 can give NaN; use DIVIDE. Totals row uses the measure at total level.
 **Likely follow-ups:** 1) *Can it colour fonts and icons?* Yes, font colour and icons too. 2) *Why not hard-code?* Thresholds change.
 **Common mistakes:** Not handling blanks; returning invalid colour text; formatting a field instead of a measure.
@@ -719,7 +721,7 @@ a["Colour"] = a.Attendance.map(col); print(a)
 **Say this in the interview:** "I use a matrix with employee on rows, day on columns and hours worked as values, then apply background colour conditional formatting, a gradient from light to dark, so low-attendance days stand out."
 **Explain simply:**
 - **Matrix:** a grid visual with rows and columns (like a pivot table).
-- Rows = Employee, Columns = Day (in weekday order, use Sort by column as in Q25), Values = Hours (or a status code).
+- Rows = Employee, Columns = Day (in weekday order, use Sort by column as in {{Q25}}), Values = Hours (or a status code).
 - Turn off subtotals if they distract. Apply **Cell elements > Background colour > fx > Gradient** (or Rules: 0 = red).
 - A heat map is just numbers with colour showing the pattern.
 **Example:** Asha was absent on Wednesday, Ravi worked a half day Tuesday and was absent Friday, Meena was absent Monday. Zero cells show red.
@@ -736,7 +738,7 @@ a["Colour"] = a.Attendance.map(col); print(a)
 Hours Worked = SUM ( Attendance[Hours] )
 ```
 Matrix: Rows = Attendance[Employee], Columns = Calendar[DayName] (sorted by DayNum), Values = Hours Worked. Then Format > Cell elements > Background colour > fx > Gradient (Minimum red, Maximum green) or Rules.
-**Alternative:** Show status text (P / A / L) using a measure with MAX of a status code and colour by a Field value measure (Q31).
+**Alternative:** Show status text (P / A / L) using a measure with MAX of a status code and colour by a Field value measure ({{Q31}}).
 **Result:** reproduced with pandas: the pivot table above (Asha 0 on Wed; Meena 0 on Mon; Ravi 0 on Fri, 4 on Tue).
 **Pandas check:**
 ```python
@@ -745,7 +747,7 @@ w = pd.DataFrame({"Employee":["Asha","Meena","Ravi"],"Mon":[8,0,8],"Tue":[8,8,4]
 att = w.melt(id_vars="Employee", var_name="Day", value_name="Hours")   # long format, as stored in the model
 print(att.pivot_table(index="Employee", columns="Day", values="Hours", aggfunc="sum")[["Mon","Tue","Wed","Thu","Fri"]])
 ```
-**Version / licensing note:** from memory, unverified. Matrix and conditional formatting are in all Desktop versions.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Matrix and conditional formatting are in all Desktop versions.
 **Edge cases:** A day with no row at all shows blank, not 0, unless Show items with no data is on. Gradient on subtotal cells distorts the scale.
 **Likely follow-ups:** 1) *Weekday order?* Sort by day number. 2) *Many employees?* Group by department or use a slicer.
 **Common mistakes:** Alphabetical day order; leaving subtotals on; treating blank as present.
@@ -761,10 +763,10 @@ print(att.pivot_table(index="Employee", columns="Day", values="Hours", aggfunc="
 - Some visuals (cards, gauges) never drill. Turn drill on from the icon (down arrow) in the visual header.
 **Example:** A headcount chart has Department in Axis and Location in Legend: no drill. Put both Department and Location in Axis (Department on top): the arrows appear.
 **DAX / Steps (not run here):** 1) Select visual > Build pane. 2) Drag both fields into the Axis well, order top-to-bottom = broad-to-detail. 3) Check the icons in the visual header (drill up, drill down, go to next level, expand). 4) For reuse, create a hierarchy in the Model/Data view (right-click field > Create hierarchy).
-**Alternative:** Use drillthrough to a detail page instead of drilling within the visual (Q8 and Q29).
-**Version / licensing note:** from memory, unverified; Microsoft's drill mode page was not re-read here.
+**Alternative:** Use drillthrough to a detail page instead of drilling within the visual ({{Q8}} and {{Q29}}).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Date hierarchy is automatic if Auto date/time is on; turning it off removes it. The Drill icons may be hidden if the report author turned off the visual header.
-**Likely follow-ups:** 1) *Difference between next level and expand all?* See Q50. 2) *Does drill filter other visuals?* Not by default (Q37).
+**Likely follow-ups:** 1) *Difference between next level and expand all?* See {{Q50}}. 2) *Does drill filter other visuals?* Not by default ({{Q37}}).
 **Common mistakes:** Putting the second field in Legend; expecting drill on a card; wrong order in the Axis well.
 
 ### Q34 ⭐⭐ 🟡 When would you use a combo chart (line and clustered column), and what is the risk of a dual axis?
@@ -798,7 +800,7 @@ import pandas as pd
 c = pd.DataFrame({"Exits":[8,6,12],"Headcount":[400,410,405]})
 c["Attr%"] = (c.Exits/c.Headcount*100).round(2); print(c)
 ```
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Different scales mislead; a line across categories (not time) implies a trend that does not exist. Use DIVIDE to avoid divide-by-zero.
 **Likely follow-ups:** 1) *Alternatives to dual axis?* Small multiples or two charts. 2) *Can the axes be synced?* Only manually.
 **Common mistakes:** Truncated axes; using it for unrelated measures; hiding the secondary axis labels.
@@ -808,7 +810,7 @@ c["Attr%"] = (c.Exits/c.Headcount*100).round(2); print(c)
 **What the interviewer is checking:** Do you know drillthrough in practice.
 **Say this in the interview:** "I build an Employee Detail page, put Department in the Drill through well, and add a table of employees. The manager right-clicks a department bar and chooses Drill through > Employee Detail, and the table shows only that department."
 **Explain simply:**
-- **Drillthrough** jumps to another page filtered by what you right-clicked; it is different from drill down (Q33).
+- **Drillthrough** jumps to another page filtered by what you right-clicked; it is different from drill down ({{Q33}}).
 - Target page: add a **Department** field to the Drill through well; Power BI adds a back button automatically.
 - Add a table with name, role, joining date, manager.
 - Optionally add a button with a drillthrough action so users see a visible cue.
@@ -832,8 +834,8 @@ import pandas as pd
 emp = pd.DataFrame({"Employee":["Asha","Ravi","Kiran","Meena","Divya"],"Department":["Sales"]*3+["IT","HR"]})
 print(emp[emp.Department=="Sales"].Employee.tolist())
 ```
-**Version / licensing note:** from memory, unverified.
-**Edge cases:** If the source visual has no Department field the option is missing (Q29). Right-click an actual bar. Keep-all-filters behaviour is in Q48.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** If the source visual has no Department field the option is missing ({{Q29}}). Right-click an actual bar. Keep-all-filters behaviour is in {{Q48}}.
 **Likely follow-ups:** 1) *Row-level security?* RLS still limits the visible employees. 2) *Hide the page?* Yes, hide it from tabs.
 **Common mistakes:** Forgetting to put the field in the well; leaving the detail page visible and confusing.
 
@@ -866,7 +868,7 @@ print(emp[emp.Department=="Sales"].Employee.tolist())
 Attrition Rate = DIVIDE ( SUM ( Employee[Left] ), COUNTROWS ( Employee ) )
 ```
 Bar chart: Axis = Dept; column chart: Axis = Tenure band (sorted by band order); Matrix: Rows = Dept, Columns = Tenure band, Values = Attrition Rate with Background colour gradient.
-**Alternative:** Treemap or decomposition tree (Part 11) for exploration; but ranked bars are more precise.
+**Alternative:** Treemap or decomposition tree ({{Q45}}) for exploration; but ranked bars are more precise.
 **Result:** reproduced with pandas: the two tables above; overall 33.3%.
 **Pandas check:**
 ```python
@@ -879,9 +881,9 @@ for by in ("Dept","Tenure"):
     g = e.groupby(by).Left.agg(["sum","count"]); g["rate%"] = (g["sum"]/g["count"]*100).round(1); print(g)
 print(round(100*e.Left.mean(),1))   # 33.3
 ```
-**Version / licensing note:** from memory, unverified. Sample is tiny and invented for illustration.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Sample is tiny and invented for illustration.
 **Edge cases:** Tiny groups give extreme rates (an HR cell with 1 person shows 100%); show counts alongside. Use average headcount for a proper annual rate.
-**Likely follow-ups:** 1) *Why not pie?* Too many slices; hard to compare. 2) *Tenure bands?* Create with a calculated column or SWITCH.
+**Likely follow-ups:** 1) *Why not pie?* Too many slices; hard to compare. 2) *Tenure bands?* Create with a calculated column or SWITCH. 3) *Live task: build an attrition page in 20 minutes. What first?* Agree the definition and period, then a rate card, the department bar, the tenure columns, and a check of the totals against the data. (Typical task style, not a company's actual question.)
 **Common mistakes:** Plotting counts; unordered tenure bands; ignoring small samples.
 
 ### Q37 ⭐⭐ 🟡 By default, does drilling down in one visual change the other visuals on the page, and how can you change that?
@@ -895,10 +897,10 @@ print(round(100*e.Left.mean(),1))   # 33.3
 - Drillthrough or bookmarks can pass the context to a different page.
 **Example:** Drilling a headcount chart from Year to Quarter leaves the attrition card unchanged. Clicking the 2025 bar, on the other hand, filters the card to 2025.
 **DAX / Steps (not run here):** Format tab > Edit interactions > click the filter/highlight/none icon above each other visual.
-**Alternative:** Use the "Expand all down one level" or "Go to next level" combos and select points for cross-filtering (see Q50).
-**Version / licensing note:** from memory, unverified. The sources file lists Microsoft's "Change how visuals interact" and "Use drill mode" pages, which I could not re-read here.
+**Alternative:** Use the "Expand all down one level" or "Go to next level" combos and select points for cross-filtering (see {{Q50}}).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Interactions are per page. Some visuals (cards) support Highlight poorly.
-**Likely follow-ups:** 1) *Difference between filter and highlight?* Filter removes other data; highlight dims it. 2) *Turn off a slicer on a visual?* Edit interactions > None (Q9).
+**Likely follow-ups:** 1) *Difference between filter and highlight?* Filter removes other data; highlight dims it. 2) *Turn off a slicer on a visual?* Edit interactions > None ({{Q9}}).
 **Common mistakes:** Expecting drill down to filter the page; forgetting that selecting a point does.
 
 ### Q38 ⭐ 🟢 What is a scatter chart, and when would you use it?
@@ -931,7 +933,7 @@ import pandas as pd
 sc = pd.DataFrame({"Tenure":[1,2,3,5,8,10],"Salary":[4.0,4.5,6.0,7.2,9.0,9.8]})
 print(round(sc.Tenure.corr(sc.Salary), 3))   # 0.988
 ```
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Without a Details field you see one dot; outliers stretch the axes; correlation is not causation.
 **Likely follow-ups:** 1) *Bubble chart?* A scatter with the Size well. 2) *Play axis?* Animates a time field.
 **Common mistakes:** Forgetting the Details field; using categories on the axes.
@@ -948,7 +950,7 @@ print(round(sc.Tenure.corr(sc.Salary), 3))   # 0.988
 **Example:** Monthly headcount 410 to 450: a line shows the climb; a stacked area by department shows how each team contributes to the 450.
 **DAX / Steps (not run here):** Visualizations > Line chart or Area chart (or Stacked area); Axis = Month, Values = Headcount, Legend = Department.
 **Alternative:** Column chart for discrete month snapshots.
-**Version / licensing note:** from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Gaps in dates; unsorted axes; negative values in area charts look odd.
 **Likely follow-ups:** 1) *When avoid area?* Many series. 2) *Continuous axis?* Use a date axis type.
 **Common mistakes:** Truncated area baselines; unstacked overlapping areas.
@@ -960,12 +962,12 @@ print(round(sc.Tenure.corr(sc.Salary), 3))   # 0.988
 **Explain simply:**
 - **Lock:** viewers see the filter but can't edit it.
 - **Hide:** viewers don't see it, yet it still filters the data.
-- Set at visual, page or report level (Q3).
+- Set at visual, page or report level ({{Q3}}).
 - Hidden filters are not security; they only hide, so use row-level security for confidentiality.
 **Example:** A report-level filter "Employment status = Active" is locked and hidden so readers can't remove it and don't see clutter.
 **DAX / Steps (not run here):** Desktop > open Filters pane > hover over a filter card > click the lock icon (lock) or the eye icon (hide). Alternatively View tab > Show panes > Filters.
 **Alternative:** Hide the whole Filters pane (Format/Report settings) or use row-level security for real restrictions.
-**Version / licensing note:** from memory, unverified. The sources file cites Microsoft's "Format filters in reports" page which I could not re-read here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** A hidden filter is still visible in Desktop edit mode. Users with edit rights can unhide it.
 **Likely follow-ups:** 1) *Is hiding secure?* No; use RLS. 2) *Filter levels?* Visual, page, report.
 **Common mistakes:** Treating hide as security; hiding a filter and forgetting it.
@@ -982,8 +984,8 @@ print(round(sc.Tenure.corr(sc.Salary), 3))   # 0.988
 **Example:** In a review meeting, spotlight the attrition chart while the rest of the page is dimmed; use Focus mode to read all its labels.
 **DAX / Steps (not run here):** Hover visual > Focus mode icon. Or visual `...` > Spotlight. Clear by clicking outside or choosing Remove spotlight.
 **Alternative:** Create a dedicated page for one visual.
-**Version / licensing note:** from memory, unverified; both are viewing features available in Desktop and Service.
-**Edge cases:** Spotlight state is saved with a bookmark that has Display on (Q27).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Both are viewing features available in Desktop and Service.
+**Edge cases:** Spotlight state is saved with a bookmark that has Display on ({{Q27}}).
 **Likely follow-ups:** 1) *Can readers use it?* Yes, in Reading view. 2) *Does Focus change interactions?* No.
 **Common mistakes:** Confusing Focus mode with a full-screen mode of the whole report.
 
@@ -999,7 +1001,7 @@ print(round(sc.Tenure.corr(sc.Salary), 3))   # 0.988
 **Example:** An HR analyst wants a Sankey (flow) chart of how 120 candidates move from "Applied" to "Hired". She picks a certified Sankey from AppSource, tests it on dummy data first, then confirms with IT that it is allowed.
 **DAX / Steps (not run here):** 1) Report view > Visualizations pane > three dots > **Get more visuals**. 2) Search, check the publisher and the certified badge, **Add**. 3) Or three dots > **Import a visual from a file** for a .pbiviz. 4) Test on non-sensitive data.
 **Alternative:** Try to build it with a built-in visual first (a stacked bar often works); fewer dependencies, no approval needed.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com was unreachable from this session, ENOTFOUND): menu names, the certified-visual benefits and the admin controls should be rechecked on Microsoft Learn.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Recheck menu names, certified-visual benefits and admin controls.
 **Edge cases:** Uncertified visuals may behave differently on refresh, export or mobile; a visual that disappears from the store can break old reports.
 **Likely follow-ups:** 1) *What is a certified visual?* One Microsoft has code-reviewed against its requirements. 2) *Can you build your own?* Yes, developers use the Power BI visuals SDK (from memory).
 **Common mistakes:** Importing random .pbiviz files from the internet; putting confidential employee data into an unchecked visual.
@@ -1016,7 +1018,7 @@ print(round(sc.Tenure.corr(sc.Salary), 3))   # 0.988
 **Example:** A branch HR head checks attendance on her phone each morning. The mobile layout shows "Present today: 142", "Absent: 8" and one chart of the last 7 days; the 12 detail visuals stay on the desktop page only.
 **DAX / Steps (not run here):** 1) Report view > **View** tab > **Mobile layout**. 2) From the Page visuals pane drag visuals onto the phone canvas. 3) Resize and align on the grid. 4) Return via View > Page layout (or the same toggle).
 **Alternative:** Design a single simple page (few big cards) that works on both screen shapes; less work, less control.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com unreachable): the Mobile layout ribbon button, and whether viewers need the Power BI mobile app and a licence, should be rechecked.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Recheck the Mobile layout button and what viewers need (app, licence).
 **Edge cases:** Slicers and filters can be placed too; text-heavy tables read badly on a phone; a new visual added later to the desktop page does not appear in the mobile layout automatically.
 **Likely follow-ups:** 1) *Do you build it for every page?* Only pages people will open on phones. 2) *Does it change the data?* No, only the layout.
 **Common mistakes:** Cramming the whole desktop page in; forgetting to update the mobile layout after adding visuals.
@@ -1033,7 +1035,7 @@ print(round(sc.Tenure.corr(sc.Salary), 3))   # 0.988
 **Example:** An attrition chart shows "Resigned" in red and "Retained" in green. The fix: labelled bars, and alt text "Attrition by department: IT highest at 50 per cent in Q1".
 **DAX / Steps (not run here):** 1) Select a visual > Visualizations pane > **Format** > **General** > **Alt text**, type a description. 2) View tab > **Selection** pane > use its tab-order options to reorder visuals. 3) View tab > **Themes** > pick a high-contrast or colour-blind-friendly theme. 4) Test by pressing Tab through the page.
 **Alternative:** Alt-text can also carry a dynamic value in some builds (a measure-driven alt text); treat as a nice-to-have (from memory, unverified).
-**Version / licensing note:** from memory, unverified (learn.microsoft.com unreachable): exact pane names and keyboard shortcuts move between releases.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Pane names and keyboard shortcuts move between releases.
 **Edge cases:** Decorative shapes should not carry alt text; a very long alt text is tiresome to hear; colour-only conditional formatting needs a text or icon backup.
 **Likely follow-ups:** 1) *How do you test it?* Tab through the whole page without a mouse and listen with a screen reader. 2) *Is accessibility compulsory?* Often a corporate or legal requirement.
 **Common mistakes:** Alt text like "chart"; random tab order; red/green status with no labels.
@@ -1048,24 +1050,24 @@ print(round(sc.Tenure.corr(sc.Salary), 3))   # 0.988
 - It is for exploring, not for a fixed report layout; it uses plain sums and counts, not complex ranking.
 **Example:** Headcount 9. Split by Department: Sales 3, Finance 2, IT 2, Ops 2. Click Sales and split by Location: Hyderabad 2, Bengaluru 1.
 **Sample data:** Employees table (active on 31-Mar-2025), counts as printed in the Pandas check.
-**DAX / Steps (not run here):** Measure used: `Headcount` (defined in Q51). Steps: 1) Visualizations > **Decomposition tree**. 2) Drag Headcount into **Analyze**. 3) Drag Dept, Location, Grade into **Explain by**. 4) Click the + under the root bar, pick Dept; click a bar and pick Location.
+**DAX / Steps (not run here):** Measure used: `Headcount` (defined in {{Q51}}). Steps: 1) Visualizations > **Decomposition tree**. 2) Drag Headcount into **Analyze**. 3) Drag Dept, Location, Grade into **Explain by**. 4) Click the + under the root bar, pick Dept; click a bar and pick Location.
 **Alternative:** A matrix with Dept and Location as row levels shows the same split in a fixed layout.
 **Result:** Reproduced with pandas (see below); not run in Power BI.
-**Pandas check:** (setup block from Q51)
+**Pandas check:** (setup block from {{Q51}})
 ```python
-exec(open("setup.py").read())          # Q51 setup: emp, start, end, active_on
+exec(open("setup.py").read())          # {{Q51}} setup: emp, start, end, active_on
 act = active_on(end)
 print("Total headcount:", len(act)); print(act.groupby("Dept").size().sort_values(ascending=False))
 print(act[act.Dept=="Sales"].groupby("Location").size())
 ```
 Output: Total headcount 9; Sales 3, Finance 2, IT 2, Ops 2; Sales by Location: Bengaluru 1, Hyderabad 2.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com unreachable): whether the AI splits need a particular licence or Service-only features.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Check whether the AI splits need a particular licence.
 **Edge cases:** Blank categories appear as (Blank) branches; very many categories get truncated; whether it can drive other visuals or drillthrough the way a bar chart does should be tested in your build (from memory, unverified).
 **Likely follow-ups:** 1) *Decomposition tree vs key influencers?* The tree lets you walk the path; key influencers ranks drivers statistically. 2) *Can users pick the order?* Yes, with the +.
 **Common mistakes:** Using it as a dashboard centrepiece for fixed numbers; adding a measure to Explain by.
 
 ### Q46 ⭐ 🟡 What is the difference between a report bookmark and a personal bookmark?
-**Asked at:** commonly asked (no company-specific report found); bookmarks appear in fresher Power BI question lists per research/Book04_Part06_sources.md.
+**Asked at:** commonly asked (no company-specific report found); bookmarks appear in fresher Power BI question lists.
 **What the interviewer is checking:** Do you know who creates and who sees each kind?
 **Say this in the interview:** "A report bookmark is created by the report author and everyone who opens the report sees it. A personal bookmark is created by a viewer in the Power BI Service for their own use, and only they see it."
 **Explain simply:**
@@ -1076,7 +1078,7 @@ Output: Total headcount 9; Sales 3, Finance 2, IT 2, Ops 2; Sales by Location: B
 **Example:** The author makes two report bookmarks, "Headcount view" and "Attrition view", behind two buttons. A manager saves her own "Hyderabad, Sales" slicer state as a personal bookmark.
 **DAX / Steps (not run here):** Author: View tab > **Bookmarks** pane > set the page the way you want > **Add**; rename; use the three dots to **Update** or choose Data / Display / Current page options. Viewer in the Service: open report > **Bookmarks** > **Add a personal bookmark**.
 **Alternative:** Reader-side alternative: browser favourite of a URL with filters, or "Subscribe" to a filtered email; both have different limits.
-**Version / licensing note:** The existence of personal vs report bookmarks and the Data/Display/Current page options comes from the Microsoft Learn bookmarks page as summarised in research/Book04_Part06_sources.md (fetched in an earlier research pass, not re-fetched here). The exact Service menu wording and any licence needed for personal bookmarks: from memory, unverified.
+**Version / licensing note:** Report and personal bookmarks and the Data, Display and Current page options follow Microsoft's bookmarks page (not re-read for this update); menu wording and licence needs are from memory.
 **Edge cases:** A reader opening the report can see only report bookmarks the author published; deleting a field in the model can break bookmarks that used it.
 **Likely follow-ups:** 1) *Can personal bookmarks be set as the default view?* In the Service you can mark one as the default (from memory, unverified). 2) *Bookmarks vs drillthrough?* A bookmark restores a saved state; drillthrough passes a selected item to a detail page.
 **Common mistakes:** Building navigation with personal bookmarks; forgetting to update a bookmark after changing a slicer.
@@ -1094,7 +1096,7 @@ Output: Total headcount 9; Sales 3, Finance 2, IT 2, Ops 2; Sales by Location: B
 **Example:** You create "Overview" with a Dept slicer. A month later you add a Location slicer. Clicking "Overview" now leaves Location at whatever the reader last chose; you must update the bookmark.
 **DAX / Steps (not run here):** View tab > **Bookmarks** > select the bookmark > make the page the way it should be > three dots > **Update**. Tick or untick **Data**, **Display**, **Current page** in the same menu.
 **Alternative:** Use a button with a page navigation action for simple page switching; it does not store filter state.
-**Version / licensing note:** The limitations list comes from the Microsoft Learn bookmarks page as summarised in research/Book04_Part06_sources.md (not re-fetched here, so I cannot quote exact wording); the visual-position point is from memory, unverified.
+**Version / licensing note:** The limitations follow Microsoft's bookmarks page (not re-read for this update); the visual-position point is from memory.
 **Edge cases:** Personal bookmarks have the same limits; bookmarks with hidden visuals still run those visuals' queries, which can slow a page (from memory).
 **Likely follow-ups:** 1) *How do you toggle two visuals?* Two bookmarks that show or hide each through the Selection pane, wired to buttons. 2) *How do you test?* Click every bookmark after each design change.
 **Common mistakes:** Making bookmarks before the layout is final; leaving Data on when navigation bookmarks should not reset slicers.
@@ -1112,14 +1114,14 @@ Output: Total headcount 9; Sales 3, Finance 2, IT 2, Ops 2; Sales by Location: B
 **DAX / Steps (not run here):** Detail page > Build/Visualizations pane > drag Dept into **Drill through** well > toggle **Keep all filters** On or Off > the page gets a Back button.
 **Alternative:** Leave the toggle On and add a text box or dynamic title showing the carried filters so the reader sees them.
 **Result:** Reproduced with pandas (below); not run in Power BI.
-**Pandas check:** (setup block from Q51)
+**Pandas check:** (setup block from {{Q51}})
 ```python
 exec(open("setup.py").read())
 act = active_on(end); src = act[act.Location == "Hyderabad"]
 print("ON :", (src.Dept == "Sales").sum()); print("OFF:", (act.Dept == "Sales").sum())
 ```
 Output: `ON : 2` and `OFF: 3`.
-**Version / licensing note:** The toggle is a known Desktop setting but the fetched Microsoft drillthrough page (per research/Book04_Part06_sources.md) did not describe it; the behaviour above is from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** The drill-through field must be in the source visual and not aggregated; if filters conflict (Location filter on a visual that excludes the selected item) the page can come up empty.
 **Likely follow-ups:** 1) *Default?* I believe On, but verify in your build (from memory, unverified). 2) *Drill-through vs drill down?* Drill down stays on the same visual; drillthrough opens another page.
 **Common mistakes:** Not noticing the detail page is also filtered by a hidden slicer; using Off then wondering why totals differ.
@@ -1127,18 +1129,18 @@ Output: `ON : 2` and `OFF: 3`.
 ### Q49 ⭐ 🟡 What are the requirements for cross-report drillthrough?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know it is a set-up feature with strict matching rules, and that it is Service-side?
-**Say this in the interview:** "The target report must allow cross-report drillthrough, and the drillthrough field must have the same table and column names and data types in both reports. It works in the Power BI Service, not in Desktop, and the reports need to be in the same workspace."
+**Say this in the interview:** "The target page must have cross-report drillthrough turned on, the source report must allow it, and the drillthrough field must have the same table name, column name and data type in both reports. It works in the Power BI Service when both reports are in the same workspace or the same app."
 **Explain simply:**
 - **Cross-report drillthrough**: right-click an item in report A and land on a page in report B (for example a summary report linking to a separate employee-detail report).
-- Requirements, per research/Book04_Part06_sources.md (from the Microsoft drillthrough page, not re-fetched here): same workspace, matching field names and types, Service only.
+- Requirements: both reports in the same workspace or the same app in the Service, matching table and column names and types, and access to both.
+- It is not available in Power BI Report Server.
 - Set-up, from memory (unverified): target page marked as drillthrough with the cross-report option On; source report allows drillthrough to other reports in its settings.
-- The user needs permission on both reports.
 **Example:** "HR Summary" report has Dept bars. "Employee Detail" report has a page with Dept as drillthrough field. Both sit in the HR workspace. Right-click Sales > Drill through > Employee Detail.
 **DAX / Steps (not run here):** 1) Target report page > Page information / drillthrough pane > add Dept > turn on **Cross-report**. 2) Source report > File > Options and settings > Options > Report settings > allow visuals to use drillthrough targets from other reports. 3) Publish both to one workspace; test in the Service.
-**Alternative:** One report with a drillthrough page, or a button with a URL carrying filters (a bookmark/filter URL) for different workspaces.
-**Version / licensing note:** Requirements above come from the sources file; menu paths and licence needs: from memory, unverified (learn.microsoft.com unreachable, ENOTFOUND).
+**Alternative:** One report with a drillthrough page, or a button with a URL carrying filters for reports in unrelated workspaces.
+**Version / licensing note:** Workspace or app and field-matching rules follow Microsoft's drillthrough guidance as shown in search results (2026-12-24); menu paths and licence needs are from memory.
 **Edge cases:** Rename Dept to Department in one report and the link silently stops working; a numeric vs text type mismatch breaks it too.
-**Likely follow-ups:** 1) *Does it work in Desktop?* Not per the sources (Service only). 2) *Why not merge reports?* Different owners or sizes.
+**Likely follow-ups:** 1) *Does it work in Desktop?* You set it up in Desktop, but test it in the Service. 2) *Why not merge reports?* Different owners or sizes.
 **Common mistakes:** Mismatched column names; testing in Desktop; forgetting to publish the target first.
 
 ### Q50 ⭐ 🟡 What is the difference between Go to the next level and Expand all down one level in a hierarchy visual?
@@ -1151,17 +1153,17 @@ Output: `ON : 2` and `OFF: 3`.
 - **Go to the next level (double down arrow)**: moves every item to the next level at once; Dept bars become Location bars (totals for all depts together).
 - **Expand all down one level (fork icon)**: shows both levels, such as "Sales Hyderabad" and "Sales Bengaluru".
 **Example:** Active headcount 9.
-**Sample data:** Employees table (Q51); output below.
+**Sample data:** Employees table ({{Q51}}); output below.
 **DAX / Steps (not run here):** Build visual with Dept > Location in the Axis well (or a hierarchy) > use the icons at the top-right of the visual: single arrow (drill mode), double arrow (next level), fork (expand).
 **Alternative:** A matrix with Dept and Location as rows gives the expanded view with +/- buttons.
 **Result:** Reproduced with pandas: next level gives Bengaluru 5, Hyderabad 4; expand shows Finance (Bng 1, Hyd 1), IT (Bng 2), Ops (Bng 1, Hyd 1), Sales (Bng 1, Hyd 2).
-**Pandas check:** (setup block from Q51)
+**Pandas check:** (setup block from {{Q51}})
 ```python
 exec(open("setup.py").read())
 act = active_on(end)
 print(act.groupby("Location").size().to_string()); print(act.groupby(["Dept","Location"]).size().to_string())
 ```
-**Version / licensing note:** Icon behaviour per Microsoft's "Use drill mode" page as listed in research/Book04_Part06_sources.md (not re-fetched); icon shapes from memory, unverified.
+**Version / licensing note:** Icon behaviour follows Microsoft's "Use drill mode" page (not re-read for this update); icon shapes are from memory.
 **Edge cases:** Drilling does not filter other visuals by default; icons vanish if only one field is in the axis.
 **Likely follow-ups:** 1) *Drill-through vs drill-down?* Different page vs same visual. 2) *Why no icons?* Only one field in axis or visual type has no drill.
 **Common mistakes:** Mixing up the two icons; expecting drill to filter the whole page.
@@ -1174,7 +1176,7 @@ print(act.groupby("Location").size().to_string()); print(act.groupby(["Dept","Lo
 - Old way: a disconnected table plus a SWITCH measure. New way: Modeling tab > New parameter > Fields, then tick the measures.
 - Power BI writes a calculated table (a table made by a DAX formula) with each item's display name, a reference to the field, and an order number.
 - Put the parameter in a slicer and in the chart's Values (or Axis) well; the chart follows the selection.
-- Limits: parameters cannot be used as a drillthrough or tooltip field (see Q59).
+- Limits: parameters cannot be used as a drillthrough or tooltip field (see {{Q59}}).
 **Example:** One bar chart by department; the user chooses Headcount, Attrition % or Average tenure.
 **Sample data:** Employees (active status as of 31-Mar-2025, quarter = Jan-Mar 2025).
 
@@ -1219,7 +1221,7 @@ Measure Pick = {
 Steps: Modeling tab > **New parameter** > **Fields** > add the three measures > tick **Add slicer** > put `Measure Pick` in the chart's Y axis, Dept in X axis.
 **Alternative:** Disconnected table `Pick[Name]` plus `SWITCH ( SELECTEDVALUE ( Pick[Name] ), "Headcount", [Headcount], "Attrition %", [Attrition %], [Avg Tenure (yrs)] )`; works in any build, but you maintain it by hand.
 **Result:** Reproduced with pandas (DAX not run here). Headcount Sales 3, Ops 2, IT 2, Finance 2; Attrition % (quarter, not annualised) Sales 33.3, Ops 40.0, IT 50.0, Finance 0.0; Avg tenure Sales 1.3, Ops 4.3, IT 2.9, Finance 1.7 years; company: 9, 33.3, 2.4.
-**Pandas check:** (this is the Q51 setup block reused by Q45, Q48, Q50, Q52, Q57, Q58, Q60, Q61 as `setup.py`)
+**Pandas check:** (this is the {{Q51}} setup block reused by {{Q45}}, {{Q48}}, {{Q50}}, {{Q52}}, {{Q57}}, {{Q58}}, {{Q60}}, {{Q61}} as `setup.py`)
 ```python
 import pandas as pd
 emp = pd.DataFrame([("E01","Sales","Hyderabad","G1","2022-06-01",None),("E02","Sales","Bengaluru","G2","2023-01-15","2025-02-10"),
@@ -1238,9 +1240,9 @@ def metrics(df):
 print(emp.groupby("Dept").apply(metrics, include_groups=False)); print(metrics(emp))
 ```
 Printed output (Headcount shows as 2.0, 3.0 etc. because pandas makes the table decimal): Finance 2 / 0.0 / 1.7; IT 2 / 50.0 / 2.9; Ops 2 / 40.0 / 4.3; Sales 3 / 33.3 / 1.3; total 9 / 33.3 / 2.4 (also by Location: Bengaluru 5 / 22.2 / 2.1, Hyderabad 4 / 44.4 / 2.8; by Grade: G1 3 / 66.7 / 1.1, G2 4 / 25.0 / 1.9, G3 2 / 0.0 / 5.3).
-**Version / licensing note:** Field parameters are described on the Microsoft Learn "Field parameters" page (listed in research/Book04_Part06_sources.md, not re-fetched here). Which Desktop release introduced them and whether it was once a preview: from memory, unverified. Nothing about licence was verified.
+**Version / licensing note:** Field parameters have been generally available since July 2025 (Microsoft announcement, seen as a search result). Community reports say Power BI Report Server does not support them; check there before promising it.
 **Edge cases:** Number formats differ per measure (a % next to a count) so set format inside each measure; average-of-ratios totals; a measure returning blank hides a bar.
-**Likely follow-ups:** 1) *Can you also switch the axis?* Yes, a second parameter with Dept, Location, Grade columns (Q61). 2) *Title?* `SELECTEDVALUE` of the parameter's name column.
+**Likely follow-ups:** 1) *Can you also switch the axis?* Yes, a second parameter with Dept, Location, Grade columns ({{Q61}}). 2) *Title?* `SELECTEDVALUE` of the parameter's name column.
 **Common mistakes:** Putting the parameter only in the slicer and not in the chart; editing the generated table by hand wrongly; mixing units without formatting.
 
 ### Q52 ⭐ 🟡 What does the Select all option in a slicer actually do to the filter?
@@ -1250,13 +1252,13 @@ Printed output (Headcount shows as 2.0, 3.0 etc. because pandas makes the table 
 **Explain simply:**
 - Turn on via the slicer's Format pane (Slicer settings > Selection > **Select all**).
 - Without it, ticking Sales, Ops and IT builds a fixed list of three; a new department is excluded.
-- With it, ticking Select all then unticking Finance builds "all except Finance"; new values flow in. Per the slicers page as listed in research/Book04_Part06_sources.md this is an inverted filter.
+- With it, ticking Select all then unticking Finance builds "all except Finance"; new values flow in. Microsoft's slicers page describes this as an inverted filter.
 **Example:** Four departments; Finance excluded. A new Legal team joins.
-**Sample data:** the Q51 Employees table plus E13 (Legal, joined 2025-03-20).
+**Sample data:** the {{Q51}} Employees table plus E13 (Legal, joined 2025-03-20).
 **DAX / Steps (not run here):** Select slicer > Format pane > **Slicer settings** > **Selection** > **Select all** On. Click Select all, then untick Finance.
 **Alternative:** Filter on the Filters pane with "Advanced filtering: is not Finance".
 **Result:** Reproduced with pandas. Before Legal: both approaches give 7. After Legal joins: "all except Finance" gives 8, an explicit Sales/Ops/IT list stays 7.
-**Pandas check:** (setup block from Q51)
+**Pandas check:** (setup block from {{Q51}})
 ```python
 exec(open("setup.py").read())
 act = active_on(end)
@@ -1267,7 +1269,7 @@ print((act.Dept != "Finance").sum(), act.Dept.isin(["Sales","Ops","IT"]).sum())
 print((act2.Dept != "Finance").sum(), act2.Dept.isin(["Sales","Ops","IT"]).sum())
 ```
 Output: `7 7` then `8 7`.
-**Version / licensing note:** Behaviour per the Microsoft slicers page via the sources file (not re-fetched); the Format pane path is from memory, unverified.
+**Version / licensing note:** Behaviour follows Microsoft's slicers page (not re-read for this update); the Format pane path is from memory.
 **Edge cases:** Unticking everything while Select all is on shows nothing; synced slicers and report-level filters inherit the same logic.
 **Likely follow-ups:** 1) *Why does it matter?* Reports stay correct as data grows. 2) *Is this like a NOT filter?* Yes.
 **Common mistakes:** Believing Select all lists every item; not testing after data refresh adds a new value.
@@ -1280,17 +1282,17 @@ Output: `7 7` then `8 7`.
 - Normally each slicer click immediately re-runs the visuals. With five slicers that is five refreshes.
 - **Apply all slicers** button: the user makes all choices, then clicks Apply, so the page refreshes once.
 - **Clear all slicers** button: one click removes every selection on the page.
-- Both are in Insert > Buttons (per the slicers page in the sources file, not re-fetched; exact menu from memory, unverified). A query-reduction option in report settings can also add Apply buttons.
+- Both are in Insert > Buttons (exact menu from memory). A query-reduction option in report settings can also add Apply buttons.
 **Example:** A payroll page has Dept, Location, Grade, Month and Cost-centre slicers on a DirectQuery source (queries run live on the database). Two Apply clicks beat ten refreshes.
 **DAX / Steps (not run here):** Home or Insert tab > **Buttons** > **Apply all slicers** (and **Clear all slicers**) > place on page > Format to style. For reduction: File > Options and settings > Options > Current file > **Query reduction**.
-**Alternative:** The slicer's own Reset (eraser icon) clears one slicer; or a Bookmark with Data On to reset (see Q47).
-**Version / licensing note:** Per the sources file; button wording and query-reduction path: from memory, unverified.
+**Alternative:** The slicer's own Reset (eraser icon) clears one slicer; or a Bookmark with Data On to reset (see {{Q47}}).
+**Version / licensing note:** Button wording and the query-reduction path are from memory.
 **Edge cases:** Clear all only affects slicers, not Filters pane filters; check synced slicers on other pages.
 **Likely follow-ups:** 1) *Clear all vs bookmark reset?* Clear is simpler; a bookmark can reset more things. 2) *Is Apply needed on small data?* Rarely.
 **Common mistakes:** Forgetting to label the buttons; adding Apply but leaving users to guess.
 
 ### Q54 ⭐ 🟡 How would you build a slicer of top customers without using a Top N filter on the visual (disconnected table approach)?
-**Asked at:** one AmbitionBox candidate review (interview Mar 2024, DataToBiz Power BI developer, snippet only) lists this slicer-of-top-customers question per research/Book04_Part06_sources.md; treat as one unverified report.
+**Asked at:** one AmbitionBox candidate review (interview Mar 2024, DataToBiz Power BI developer, snippet only) lists this slicer-of-top-customers question; treat as one unverified report.
 **What the interviewer is checking:** Can you drive a calculation from a slicer that is not connected to the data?
 **Say this in the interview:** "I create a small Top N table (3, 5, 10) with no relationship to the model, read the user's choice with SELECTEDVALUE, and use a measure that ranks customers and returns a value only for ranks up to N. The customer visual then shows just the top ones."
 **Explain simply:**
@@ -1333,7 +1335,7 @@ for n in (3,5): sales[f"Top{n}"] = sales.Sales.where(sales.Rank <= n)
 print(sales.to_string(index=False)); print(sales.Top3.sum(), sales.Top5.sum(), sales.Sales.sum())
 ```
 Output totals: `285.0 355.0 385`.
-**Version / licensing note:** RANKX, ALLSELECTED, SELECTEDVALUE syntax from memory; the Microsoft Learn DAX pages were not reachable (ENOTFOUND), so syntax is unverified against docs.
+**Version / licensing note:** RANKX, ALLSELECTED and SELECTEDVALUE syntax from memory, not checked against Microsoft Learn.
 **Edge cases:** Dense vs skip ranking changes the tie count (Delta ties Cipla at rank 3, so Top 3 shows four people); blank sales; the user's own page filters change the ranking because of ALLSELECTED.
 **Likely follow-ups:** 1) *Why not a Top N filter?* It is fixed; users cannot change N. 2) *Rank over everything instead?* Use ALL instead of ALLSELECTED.
 **Common mistakes:** Creating a relationship to the disconnected table; forgetting the SELECTEDVALUE default, giving blank when nothing is chosen.
@@ -1344,13 +1346,13 @@ Output totals: `285.0 355.0 385`.
 **Say this in the interview:** "A tooltip page is small, fixed in size and not interactive: you cannot click inside it. It also does not work on dashboards, so for anything the reader needs to click, I use drillthrough."
 **Explain simply:**
 - **Report page tooltip**: a mini report page that appears when you hover on a data point instead of the plain text tooltip.
-- Per the Microsoft tooltip page as listed in research/Book04_Part06_sources.md: non-interactive, and not available on dashboards.
+- Microsoft's tooltip page: non-interactive, and not available on dashboards.
 - Other practical limits (from memory, unverified): small default size (about 320 by 240 pixels), runs queries on every hover so many heavy visuals feel slow, and no scrolling.
 - Not usable for important content on touch screens or phones where hover does not exist.
 **Example:** Hovering over the "Sales" bar shows a tooltip page with attrition trend for that department; clicking a point inside it does nothing.
 **DAX / Steps (not run here):** 1) Add a page > Format > Page information > turn on **Allow use as tooltip**. 2) Format > Canvas settings > Type = Tooltip. 3) On the real chart: Format > General > Tooltips > Type: Report page > pick the page. 4) Add the field you want to receive as a tooltip field.
 **Alternative:** Drillthrough page or a bookmarked detail panel when reader interaction is required.
-**Version / licensing note:** Two limitations per the sources file; size and phone remarks from memory, unverified.
+**Version / licensing note:** The two limitations follow Microsoft's report tooltips page (not re-read for this update); size and phone remarks are from memory.
 **Edge cases:** Dashboard tiles show the standard tooltip; a tooltip page filtered by the hovered field only if that field matches.
 **Likely follow-ups:** 1) *Can a tooltip show many visuals?* Yes but keep it light. 2) *Phone?* Hover needs long-press (from memory, unverified).
 **Common mistakes:** Packing slicers in a tooltip; forgetting to hide the tooltip page from navigation.
@@ -1395,7 +1397,7 @@ m = staff.merge(dept, on="DeptID", how="left")
 print(m.assign(DeptName=m.DeptName.fillna("(Blank)")).groupby("DeptName").size())
 print(sorted(set(staff.DeptID.dropna()) - set(dept.DeptID)), staff.DeptID.isna().sum())
 ```
-**Version / licensing note:** DAX and M written from memory; Microsoft Learn was unreachable, so function behaviour (RELATED returning blank for no match) is unverified against docs.
+**Version / licensing note:** DAX and M written from memory, not checked against Microsoft Learn.
 **Edge cases:** Blank can be an empty string, not null (invisible but different); blank on a date axis is from missing dates; many-to-many relationships behave differently.
 **Likely follow-ups:** 1) *Hide the blank?* Visual filter, but the totals still contain those rows. 2) *Why does a total not match?* The blank row is included in the total.
 **Common mistakes:** Filtering the blank and hiding a data problem; replacing with 0 for text columns.
@@ -1410,14 +1412,14 @@ print(sorted(set(staff.DeptID.dropna()) - set(dept.DeptID)), staff.DeptID.isna()
 - Useful for time axes, matrices where gaps matter, and "zero hires this month" stories.
 - Cost: more rows, so slower on large models; also a measure that returns 0 instead of blank shows the item even without the option.
 **Example:** Q1 hires: Sales Jan 1, Finance Jan 1, IT Mar 1. Ops has none all quarter.
-**Sample data:** Employees (Q51), hires by JoinDate in Jan-Mar 2025.
+**Sample data:** Employees ({{Q51}}), hires by JoinDate in Jan-Mar 2025.
 **DAX / Steps (not run here):** Build pane > right-click the Dept (or Month) field in Rows/Axis > **Show items with no data**. Measure:
 ```dax
 Hires = COUNTROWS ( FILTER ( Employees, Employees[JoinDate] >= DATE ( 2025, 1, 1 ) && Employees[JoinDate] <= DATE ( 2025, 3, 31 ) ) )
 ```
 **Alternative:** Make the measure return 0 with `+ 0`, but then every item appears everywhere, even irrelevant ones.
 **Result:** Reproduced with pandas. Off: 3 rows (Finance-Jan 1, IT-Mar 1, Sales-Jan 1). On: 12 Dept x Month rows, 9 blank.
-**Pandas check:** (setup block from Q51)
+**Pandas check:** (setup block from {{Q51}})
 ```python
 exec(open("setup.py").read())
 h = emp[emp.JoinDate.between(start, end)].copy(); h["Month"] = h.JoinDate.dt.strftime("%b")
@@ -1425,13 +1427,13 @@ t = h.groupby(["Dept","Month"]).size()
 full = pd.MultiIndex.from_product([sorted(emp.Dept.unique()), ["Jan","Feb","Mar"]], names=["Dept","Month"])
 print(t.to_string()); print(t.reindex(full).to_string())
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com unreachable).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Dates should come from a proper date table; combined with a slicer filter the items still follow the model's relationships.
 **Likely follow-ups:** 1) *Why does zero hide gaps?* A 0 is a value; blank is not. 2) *Performance?* More cells to compute.
 **Common mistakes:** Using it on fields from unrelated tables; expecting it to invent categories that are not in any table.
 
 ### Q58 ⭐ 🟡 How would you build a headcount waterfall (opening headcount, hires, exits, closing headcount)?
-**Asked at:** commonly asked (no company-specific report found); a gap-fill question per research/Book04_Part06_sources.md.
+**Asked at:** commonly asked (no company-specific report found); a gap-fill question.
 **What the interviewer is checking:** Can you define the four measures so they reconcile, and shape them for the waterfall visual?
 **Say this in the interview:** "Closing equals opening plus hires minus exits. I write one measure for each, check that closing matches a direct count at the end date, and feed them to a waterfall through a small step table."
 **Explain simply:**
@@ -1439,7 +1441,7 @@ print(t.to_string()); print(t.reindex(full).to_string())
 - Opening = people employed the day before the period starts; Hires = joined inside the period; Exits = left inside the period (shown negative); Closing = opening + hires - exits.
 - Reconcile: closing must equal the count of active people on the last day.
 **Example:** Q1 2025: opening 9, hires 3, exits 3, closing 9.
-**Sample data:** Employees table from Q51.
+**Sample data:** Employees table from {{Q51}}.
 **DAX / Steps (not run here):**
 ```dax
 Step Value =
@@ -1452,14 +1454,14 @@ RETURN SWITCH ( SELECTEDVALUE ( Steps[Step] ), "Opening", _open, "Hires", _hires
 Steps: create table `Steps` (Step, Order: Opening 1, Hires 2, Exits 3, Closing 4; sort Step by Order) > Waterfall visual > Category = Steps[Step], Y = [Step Value]. Opening and Closing should be drawn as totals: the "set as total" option on a bar: from memory, unverified.
 **Alternative:** Stacked column with an invisible "base" series (classic trick), or a matrix of four lines for a plain table.
 **Result:** Reproduced with pandas: Opening 9, Hires 3, Exits -3, Closing 9; direct count at 31-Mar = 9. By department: Finance 1+1-0=2, IT 2+1-1=2, Ops 3+0-1=2, Sales 3+1-1=3.
-**Pandas check:** (setup block from Q51)
+**Pandas check:** (setup block from {{Q51}})
 ```python
 exec(open("setup.py").read())
 o = len(active_on(start - pd.Timedelta(days=1))); h = emp.JoinDate.between(start, end).sum(); x = emp.ExitDate.between(start, end).sum()
 print(o, h, -x, o + h - x, len(active_on(end)))
 ```
 Output: `9 3 -3 9 9`.
-**Version / licensing note:** From memory, unverified; Learn unreachable. Visual features (set as total, breakdown) vary by build.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Waterfall options vary by build.
 **Edge cases:** Rehires (same person twice); someone who joins and leaves in the same quarter counts as both; exit date equal to period start; time zones/dates stored with time.
 **Likely follow-ups:** 1) *Why is the closing a measure and not a sum?* A running sum can double count. 2) *By department?* Filter context handles it; the table above reconciles per dept.
 **Common mistakes:** Exits as positive numbers; opening counted at period end; no reconciliation check.
@@ -1469,20 +1471,20 @@ Output: `9 3 -3 9 9`.
 **What the interviewer is checking:** Do you know the documented limitation and have a practical way round it?
 **Say this in the interview:** "No. Microsoft documents that a field parameter cannot be a drillthrough or tooltip linked field. I use the real underlying columns (Department, Location) for drillthrough and tooltips, and keep the parameter only for the chart axis or values."
 **Explain simply:**
-- The limitation comes from the Microsoft Learn "Field parameters" page, as listed in research/Book04_Part06_sources.md (not re-fetched here).
+- Microsoft's "Field parameters" page lists this limitation.
 - Why it bites: the detail page needs a fixed field to filter on, and a parameter's field changes with the user's choice.
 - Workaround, unverified in a live build: (1) set the drillthrough page to use the real columns Dept, Location and Grade as drillthrough fields; (2) make sure the source visual contains the real column (for example in the Tooltips well); (3) for tooltip pages, add the real columns as the tooltip fields.
 - A safer fallback: a detail table on the same page that responds to cross-filtering (clicking a bar), which works with the underlying value (from memory, unverified).
 **Example:** A bar chart has the group parameter (Dept/Location/Grade). Right-click Sales > the drill-through page "Employee Detail" will not accept the parameter. Instead the page uses Dept, Location and Grade, and the chart also carries the real columns.
-**DAX / Steps (not run here):** Employee Detail page > Drill through well > add Dept, Location, Grade > keep **Keep all filters** On (see Q48). On the source visual drag the same real columns into **Tooltips**. Test each grouping choice.
+**DAX / Steps (not run here):** Employee Detail page > Drill through well > add Dept, Location, Grade > keep **Keep all filters** On (see {{Q48}}). On the source visual drag the same real columns into **Tooltips**. Test each grouping choice.
 **Alternative:** Use a button that navigates to the detail page, with the filter carried by the slicers (sync), instead of right-click drillthrough.
-**Version / licensing note:** Limitation per the sources file; workaround steps: from memory, unverified.
+**Version / licensing note:** The limitation follows Microsoft's field parameters page (not re-read for this update); workaround steps are from memory.
 **Edge cases:** If only Location is the active group, the Dept column in the Tooltips well aggregates over several values and may confuse the drillthrough.
 **Likely follow-ups:** 1) *Can the parameter be in the slicer?* Yes. 2) *Can it be a hierarchy?* Not in the way a native hierarchy drills.
 **Common mistakes:** Dropping the parameter into the drill-through well and wondering why nothing happens.
 
 ### Q60 ⭐ 🔴 How would you build a report where a slicer filters most visuals but one visual still shows the company-wide total for comparison?
-**Asked at:** commonly asked (no company-specific report found); a gap-fill scenario per research/Book04_Part06_sources.md.
+**Asked at:** commonly asked (no company-specific report found); a gap-fill scenario.
 **What the interviewer is checking:** Do you know the two tools: Edit interactions and DAX filter removal?
 **Say this in the interview:** "Two ways. The visual-level way is Edit interactions: set the slicer's effect on that visual to None. The measure way is a company-total measure that removes the slicer's filter with ALL, so it can sit next to the filtered measure. I prefer the measure, because it also works for a comparison like share of company."
 **Explain simply:**
@@ -1490,7 +1492,7 @@ Output: `9 3 -3 9 9`.
 - **ALL / REMOVEFILTERS**: a DAX instruction to ignore filters on a column inside one measure.
 - Only remove the filter you mean to: `ALL ( Employees[Dept] )` clears Dept but keeps Location slicers; REMOVEFILTERS ( Employees ) clears everything on the table.
 **Example:** Slicer Dept = Sales; the chart by Location shows selected and company numbers together.
-**Sample data:** Employees table from Q51, active at 31-Mar-2025.
+**Sample data:** Employees table from {{Q51}}, active at 31-Mar-2025.
 **DAX / Steps (not run here):**
 ```dax
 Company Headcount = CALCULATE ( [Headcount], ALL ( Employees[Dept] ) )
@@ -1499,29 +1501,29 @@ Share of Company % = DIVIDE ( [Headcount], [Company Headcount] )
 Steps: Dept slicer > both measures in a clustered bar by Location. Or: select the slicer > Format > **Edit interactions** > on the chosen visual click **None**.
 **Alternative:** Edit interactions (no DAX); the visual then ignores every choice from that slicer, not only a part.
 **Result:** Reproduced with pandas (DAX not run). With Dept = Sales: Bengaluru selected 1 vs company 5 (20.0%); Hyderabad 2 vs 4 (50.0%); totals 3 vs 9.
-**Pandas check:** (setup block from Q51)
+**Pandas check:** (setup block from {{Q51}})
 ```python
 exec(open("setup.py").read())
 act = active_on(end); sel = act[act.Dept == "Sales"]
 out = pd.DataFrame({"Selected": sel.groupby("Location").size(), "Company": act.groupby("Location").size()}).fillna(0).astype(int)
 out["Share %"] = (100*out.Selected/out.Company).round(1); print(out)
 ```
-**Version / licensing note:** Edit interactions behaviour per the Microsoft "Change how visuals interact" page listed in research/Book04_Part06_sources.md (not re-fetched). ALL/REMOVEFILTERS semantics from memory, unverified (Learn unreachable).
+**Version / licensing note:** Edit interactions follows Microsoft's "Change how visuals interact" page (not re-read for this update); ALL and REMOVEFILTERS points are from memory.
 **Edge cases:** Other slicers (Location) still filter the "company" number if you only remove Dept; if the visual is a card without Location this is fine, but a share % can exceed 100 if filters are removed inconsistently; page and report filters in the Filters pane still apply.
 **Likely follow-ups:** 1) *ALL vs ALLSELECTED?* ALLSELECTED respects outer filters; ALL ignores them. 2) *Does ALL also remove a Filters-pane filter?* Only a filter on the same column (here Dept); a page or report filter on another column, such as Year, still applies.
 **Common mistakes:** Removing all filters and losing the date filter too; using Edit interactions then forgetting a new visual picks up the slicer by default.
 
 ### Q61 ⭐ 🔴 How would you design one HR page where managers pick the measure (headcount, attrition, average tenure) and the grouping (department, location, grade) and can still drill through to employees?
-**Asked at:** commonly asked (no company-specific report found); a gap-fill scenario per research/Book04_Part06_sources.md.
+**Asked at:** commonly asked (no company-specific report found); a gap-fill scenario.
 **What the interviewer is checking:** Can you combine field parameters, measures and the drillthrough limitation into a working design?
 **Say this in the interview:** "I use two field parameters, one for the measure and one for the grouping, each with a slicer, and one chart that uses both. For employee detail I use a drillthrough page based on the real columns, because parameters cannot be drillthrough fields, and I test it for every grouping choice."
 **Explain simply:**
-- Measure parameter: Headcount, Attrition %, Avg tenure (Q51). Grouping parameter: columns Dept, Location, Grade.
+- Measure parameter: Headcount, Attrition %, Avg tenure ({{Q51}}). Grouping parameter: columns Dept, Location, Grade.
 - One bar chart: Axis = grouping parameter, Values = measure parameter. Slicers sit next to it.
-- Drillthrough: separate "Employee Detail" page with a table of employees; drillthrough fields are Dept, Location and Grade (real columns), per Q59.
+- Drillthrough: separate "Employee Detail" page with a table of employees; drillthrough fields are Dept, Location and Grade (real columns), per {{Q59}}.
 - Safety net: if right-click drillthrough does not fire for a chosen grouping, add a detail table filtered by clicking the bar.
 **Example:** Manager picks Attrition % by Location: Hyderabad 44.4, Bengaluru 22.2. Right-click Hyderabad > Drill through > list of Hyderabad employees.
-**Sample data:** Employees table from Q51.
+**Sample data:** Employees table from {{Q51}}.
 **DAX / Steps (not run here):**
 ```dax
 Group Pick = {
@@ -1531,16 +1533,16 @@ Group Pick = {
 }
 Chart Title = SELECTEDVALUE ( 'Measure Pick'[Measure Pick], "Headcount" ) & " by " & SELECTEDVALUE ( 'Group Pick'[Group Pick], "Department" )
 ```
-Steps: New parameter > Fields twice (Measure Pick from Q51; Group Pick above) > slicers > chart > Employee Detail page with drillthrough fields > Back button; hide the detail page from tabs.
+Steps: New parameter > Fields twice (Measure Pick from {{Q51}}; Group Pick above) > slicers > chart > Employee Detail page with drillthrough fields > Back button; hide the detail page from tabs.
 **Alternative:** Separate pages per grouping (simple, repetitive), or a matrix with the three columns as a hierarchy.
-**Result:** Reproduced with pandas (Q51 output): by Dept Attrition % Sales 33.3, Ops 40.0, IT 50.0, Finance 0.0; by Location Bengaluru 22.2, Hyderabad 44.4; by Grade G1 66.7, G2 25.0, G3 0.0; Headcount by Grade 3, 4, 2.
-**Pandas check:** (setup block from Q51)
+**Result:** Reproduced with pandas ({{Q51}} output): by Dept Attrition % Sales 33.3, Ops 40.0, IT 50.0, Finance 0.0; by Location Bengaluru 22.2, Hyderabad 44.4; by Grade G1 66.7, G2 25.0, G3 0.0; Headcount by Grade 3, 4, 2.
+**Pandas check:** (setup block from {{Q51}})
 ```python
 exec(open("setup.py").read())
 for by in ("Dept","Location","Grade"): print(emp.groupby(by).apply(metrics, include_groups=False))
 ```
 Output matches the figures in the Result line above.
-**Version / licensing note:** Field parameters and the drillthrough/tooltip limitation per the sources file (not re-fetched); the interaction of parameter axes with right-click drillthrough is unverified, from memory.
+**Version / licensing note:** The drillthrough and tooltip limit follows Microsoft's field parameters page (not re-read for this update); right-click behaviour with a parameter axis is from memory.
 **Edge cases:** Small groups give silly percentages (Grade G1 66.7 from 3 people); quarterly attrition is not annual; blank grades; an unsorted parameter order; formats per measure.
 **Likely follow-ups:** 1) *Row-level security?* Managers should only see their own team (a separate part). 2) *Why test each grouping?* Drillthrough context differs per choice.
 **Common mistakes:** Using the parameter in the drillthrough well; mixing percentage and count axes without formatting; no Back button.

@@ -11,7 +11,7 @@
 - **Table:** rows and columns of one subject (employees, attendance days). **Relationship:** a link between a column in one table and a column in another, so a filter on one table also filters the other.
 - A flat table repeats text on every row (the department name appears once per attendance day), which is wasteful and hard to correct.
 - A flat table also confuses counting: one employee appears on many rows, so "count of rows" is not headcount.
-- Microsoft's guidance is to build tables that are either filter/group tables (dimensions) or summarise tables (facts), which is the star schema (Q2). Source: Microsoft Learn, "Understand star schema and the importance for Power BI".
+- Microsoft's guidance is to build tables that are either filter/group tables (dimensions) or summarise tables (facts), which is the star schema ({{Q2}}). Source: Microsoft Learn, "Understand star schema and the importance for Power BI".
 **Example:** 4 employees, 2 attendance days each. The flat table has 8 rows; counting rows says "8 employees". The model has 4 Employee rows and 8 Attendance rows, and the correct headcount is 4.
 **Sample data:** Table `Employee`:
 
@@ -35,7 +35,7 @@ Table `Attendance` (one row per employee per day; first 4 of 8 rows shown):
 ```dax
 Headcount = DISTINCTCOUNT ( Employee[EmpID] )
 ```
-Steps: Home > Get data > load both tables > Model view icon (left edge) > check the line from Employee[EmpID] to Attendance[EmpID] (Q17).
+Steps: Home > Get data > load both tables > Model view icon (left edge) > check the line from Employee[EmpID] to Attendance[EmpID] ({{Q17}}).
 **Alternative:** `Headcount = COUNTROWS ( Employee )` on the model, because each employee is one row there. Syntax checked against Microsoft Learn: DISTINCTCOUNT function (DAX) and COUNTROWS function (DAX).
 **Result:** Reproduced with pandas (not run in Power BI): headcount is 4 on the model; the flat table gives 8 if you count rows.
 **Pandas check:**
@@ -79,10 +79,10 @@ Model: Employee rows = 4 | Attendance rows = 8
         (each line is one-to-many: dimension 1 ---> * fact)
 ```
 **DAX / Steps (not run here):** Model view > drag each dimension key (Employee[EmpID], Calendar[Date], Location[LocID]) onto the matching column in Payroll > confirm each line shows 1 at the dimension end and * at the fact end. Then `Total Net Pay = SUM ( Payroll[NetPay] )` (SUM function (DAX), checked).
-**Alternative:** Snowflake schema (Q10), where dimensions are split into several linked tables.
+**Alternative:** Snowflake schema ({{Q10}}), where dimensions are split into several linked tables.
 **Version / licensing note:** The guidance is design theory from Microsoft Learn, "Understand star schema and the importance for Power BI" (page date 2026-04); it applies to Desktop and the Service alike (the page does not say otherwise).
 **Edge cases:** Some models have several fact tables sharing dimensions (attendance and payroll sharing Employee and Calendar). Do not mix a fact and a dimension in one table, except for a degenerate dimension such as an order number kept in the fact (same page).
-**Likely follow-ups:** 1) *Why not one big table?* Q1. 2) *How do I know which table is the fact?* The "many" side of one-to-many relationships.
+**Likely follow-ups:** 1) *Why not one big table?* {{Q1}}. 2) *How do I know which table is the fact?* The "many" side of one-to-many relationships.
 **Common mistakes:** Calling any model with several tables a star; relating two fact tables directly.
 
 ### Q3 ⭐⭐⭐ 🟢 What is the difference between a fact table and a dimension table? Give an HR example.
@@ -199,10 +199,10 @@ Sales      20
 **Explain simply:**
 - The "one" side column has unique values; the "many" side may repeat values.
 - One-to-many (1:*) and many-to-one (*:1) are the same thing viewed from opposite ends and are the most common.
-- One-to-one (1:1) is uncommon and often signals a design that should be merged into one table. Many-to-many (*:*) is infrequent and for special cases (Q12).
+- One-to-one (1:1) is uncommon and often signals a design that should be merged into one table. Many-to-many (*:*) is infrequent and for special cases ({{Q12}}).
 - Power BI detects the cardinality from your data, but can get it wrong if tables are not loaded yet; you can change it as long as the "one" side is unique. If a refresh loads duplicates into a "one" side, the refresh fails. (All from Microsoft Learn: "Model relationships in Power BI Desktop".)
 **Example:** Department to Employee is 1:*. Employee to EmployeeContact (one phone row each) is 1:1. Employee to a Budget table that repeats DeptID is *:*.
-**Sample data:** Same `Department`, `Employee` tables as Q3, plus `Contact` (EmpID unique) and `Budget` (D1 twice, D2 once).
+**Sample data:** Same `Department`, `Employee` tables as {{Q3}}, plus `Contact` (EmpID unique) and `Budget` (D1 twice, D2 once).
 **DAX / Steps (not run here):** Model view > double-click the line > Edit relationship > Cardinality drop-down. Or Home > Manage relationships > Edit.
 **Alternative:** Check uniqueness yourself first: in Power Query, Column profile / Remove Duplicates, or `DISTINCTCOUNT` vs `COUNTROWS` in a test measure.
 **Result:** Reproduced with pandas by testing uniqueness: Department-Employee one-to-many; Employee-Contact one-to-one; Employee-Budget many-to-many.
@@ -240,7 +240,7 @@ Employee[DeptID] -> Budget[DeptID]:     many-to-many
 - Filters flow from one to many by default, so a department slicer filters employees and everything linked to employees.
 - If an employee's DeptID has no match in Department, Power BI adds a virtual blank row to Department to hold it (Microsoft Learn, relationships page).
 **Example:** Sales has 2 employees, Finance 1, HR 1, IT 0. The headcount measure returns 4 overall.
-**Sample data:** Tables `Department` and `Employee` as in Q3 (Employee: E1 D1, E2 D1, E3 D2, E4 D3).
+**Sample data:** Tables `Department` and `Employee` as in {{Q3}} (Employee: E1 D1, E2 D1, E3 D2, E4 D3).
 **DAX / Steps (not run here):**
 ```dax
 Headcount = COUNTROWS ( Employee )
@@ -268,8 +268,8 @@ IT         <NA>
 Grand total: 4
 ```
 **Version / licensing note:** Same in Desktop and Service; the "Show items with no data" option is mentioned in Microsoft Learn: "Many-to-many relationship guidance".
-**Edge cases:** Duplicate DeptID in the Department table makes it impossible to be the "one" side (Q30). Employees with a missing DeptID fall under Blank.
-**Likely follow-ups:** 1) *What if an employee is in two departments?* Many-to-many; use a bridge (Q28). 2) *Which side is the fact?* The many side.
+**Edge cases:** Duplicate DeptID in the Department table makes it impossible to be the "one" side ({{Q30}}). Employees with a missing DeptID fall under Blank.
+**Likely follow-ups:** 1) *What if an employee is in two departments?* Many-to-many; use a bridge ({{Q28}}). 2) *Which side is the fact?* The many side.
 **Common mistakes:** Reversing the sides; using DeptName (which can change) as the key.
 
 ### Q7 ⭐⭐⭐ 🟢 What are a primary key and a foreign key, and how do they relate to Power BI relationships?
@@ -281,7 +281,7 @@ Grand total: 4
 - Power BI does not enforce either rule: relationships "don't enforce data integrity" (Microsoft Learn). Unmatched foreign keys show up under a Blank row.
 - Microsoft says relationships use a single unique column; if a dimension lacks one, add an index column in Power Query (star-schema article).
 **Example:** Attendance has EmpID E9, who is not in Employee. Its 8 hours land on the (Blank) department, a data-quality flag.
-**Sample data:** Table `Employee` (PK EmpID E1-E4 as Q3). Table `Attendance` (FK EmpID):
+**Sample data:** Table `Employee` (PK EmpID E1-E4 as {{Q3}}). Table `Attendance` (FK EmpID):
 
 | EmpID | Hours |
 |---|---|
@@ -365,7 +365,7 @@ Both: Departments = 1
 ```
 **Version / licensing note:** Options per cardinality: 1:* offers Single or Both; 1:1 is always Both; *:* offers either direction or Both (Microsoft Learn relationships page).
 **Edge cases:** Power BI may refuse Both if it creates ambiguous paths (two routes between tables). Both also adds an RLS option on the relationship.
-**Likely follow-ups:** 1) *Default?* Single, from the one side. 2) *When is Both justified?* Many-to-many via a bridge (Q12), special slicer needs.
+**Likely follow-ups:** 1) *Default?* Single, from the one side. 2) *When is Both justified?* Many-to-many via a bridge ({{Q12}}), special slicer needs.
 **Common mistakes:** Setting everything to Both "so it works"; not noticing the arrowhead (single arrow = one direction, double = both).
 
 ### Q9 ⭐⭐⭐ 🟡 Why is a star schema recommended for Power BI models?
@@ -376,14 +376,14 @@ Both: Departments = 1
 - Fit with how visuals work: dimensions filter and group, facts summarise (Microsoft Learn, star schema article).
 - Shorter filter paths and fewer tables than a snowflake; Microsoft says the benefits of a single dimension table generally outweigh a snowflake.
 - Clear field list for report authors: columns to slice by live in obvious tables.
-- Consistent grain in each fact table avoids double counting (Q20).
+- Consistent grain in each fact table avoids double counting ({{Q20}}).
 - Microsoft also says design is "part science and part art"; break the rules when it makes sense.
 **Example:** An HR dashboard with Employee, Department, Calendar and Payroll answers "net pay by department by month" with simple one-to-many joins. A flat export repeats department names thousands of times.
 **DAX / Steps (not run here):** Model view > arrange facts in the centre and dimensions around them > keep every relationship one-to-many and single direction.
 **Alternative:** A flat denormalised table can work for a tiny single-purpose report; Microsoft's guidance is aimed at models, not one-off charts.
 **Version / licensing note:** Guidance page updated 2026-04 (Microsoft Learn); no licence dependency stated.
 **Edge cases:** Very large dimensions might justify a snowflake; some models legitimately have several facts.
-**Likely follow-ups:** 1) *Does star schema reduce size?* Microsoft says a snowflake is less efficient for storage and performance; I would not give a figure. 2) *What if the source is a flat export?* Shape it in Power Query (Q19).
+**Likely follow-ups:** 1) *Does star schema reduce size?* Microsoft says a snowflake is less efficient for storage and performance; I would not give a figure. 2) *What if the source is a flat export?* Shape it in Power Query ({{Q19}}).
 **Common mistakes:** Memorising "faster" without saying why; joining fact tables directly.
 
 ### Q10 ⭐⭐⭐ 🟡 What is the difference between a star schema and a snowflake schema?
@@ -440,7 +440,7 @@ DeptID DeptName Division
 **Version / licensing note:** Merge Queries is a Power Query feature in Desktop and in dataflows (not verified here, from memory).
 **Edge cases:** Merging can multiply rows if the key in Division is not unique; check row counts before and after.
 **Likely follow-ups:** 1) *When keep a snowflake?* Large dimension tables or special usability needs. 2) *Where is the merge done?* Power Query, before load.
-**Common mistakes:** Forgetting to remove the key after expanding; a left merge that silently drops nothing but duplicates rows.
+**Common mistakes:** Forgetting to remove the key after expanding; not checking that the lookup key is unique, so the left merge duplicates rows.
 
 ### Q11 ⭐⭐⭐ 🟡 What is a bi-directional relationship, and why should you avoid it unless needed?
 **Asked at:** commonly asked (no company-specific report found for this exact question); bi-directional filtering appears in the 2026 Weekday India list.
@@ -461,7 +461,7 @@ DeptID DeptName Division
 | E3 | Present |
 | E4 | Present |
 
-(Two rows per employee in the full test; Employee and Department as in Q3.)
+(Two rows per employee in the full test; Employee and Department as in {{Q3}}.)
 **DAX / Steps (not run here):**
 ```dax
 Absent Days = CALCULATE ( COUNTROWS ( Attendance ), Attendance[Status] = "Absent" )
@@ -492,7 +492,7 @@ Depts With Absence: 1
 ```
 **Version / licensing note:** Guidance page updated 2026-01 (Microsoft Learn); applies to Desktop models.
 **Edge cases:** Both plus RLS has its own checkbox; it applies bi-directional filtering when RLS is enforced.
-**Likely follow-ups:** 1) *Many-to-many?* Q12. 2) *Does Both affect table expansion?* Microsoft says no.
+**Likely follow-ups:** 1) *Many-to-many?* {{Q12}}. 2) *Does Both affect table expansion?* Microsoft says no.
 **Common mistakes:** Setting Both on every relationship; blaming slicers when the real fix is a visual filter.
 
 ### Q12 ⭐⭐⭐ 🟡 What is a many-to-many relationship in Power BI, and how do you handle it?
@@ -515,7 +515,7 @@ Depts With Absence: 1
 | E3 | S2 |
 | E4 | S1 |
 
-Table `Skill`: S1 Excel, S2 Power BI. Payroll (Jan) as Q3.
+Table `Skill`: S1 Excel, S2 Power BI. Payroll (Jan) as {{Q3}}.
 **DAX / Steps (not run here):**
 ```dax
 Total Net Pay = SUM ( Payroll[NetPay] )
@@ -544,9 +544,9 @@ Excel       135000
 Power BI    110000
 Add up the skill rows: 245000 | Visual total (no skill filter): 195000
 ```
-**Version / licensing note:** Two Microsoft pages differ: "Model relationships in Power BI Desktop" lists many-to-many as a normal cardinality, while "Create and Manage Relationships in Power BI Desktop" ties it to composite models. I have not resolved which is current; check the live page before stating service support.
+**Version / licensing note:** Microsoft's pages describe many-to-many cardinality differently (one as a normal option, one tied to composite models). Check the live page before stating what the Service supports.
 **Edge cases:** Many-to-many relationships are limited: no blank-row compensation, RELATED fails across them. Fixing grain issues beats forcing m:m.
-**Likely follow-ups:** 1) *Why is the total less than the sum?* Q15 style; non-additive. 2) *Bridge vs m:m?* Bridge is the recommended pattern for two dimensions.
+**Likely follow-ups:** 1) *Why is the total less than the sum of the rows?* One person is counted under each skill, but the total counts each person once (non-additive, see {{Q28}}). 2) *Bridge vs m:m?* Bridge is the recommended pattern for two dimensions.
 **Common mistakes:** Setting both bridge relationships to Both; leaving the bridge visible and unfiltered.
 
 ### Q13 ⭐⭐⭐ 🟡 Why do you need a separate date table, and how do you mark it as a date table?
@@ -574,7 +574,7 @@ Year = YEAR ( DimDate[Date] )
 Month No = MONTH ( DimDate[Date] )
 Month = FORMAT ( DimDate[Date], "mmm" )
 ```
-1) Modeling > New table (menu name from memory, unverified) and paste the first line; add the other three as New column. 2) Right-click DimDate in Fields > Mark as date table > Mark as date table (or Table tools > Mark as date table); choose the Date column. 3) Relate DimDate[Date] 1:* Absences[Date]. 4) Select Month column > Column tools > Sort by column > Month No (Q21).
+1) Modeling > New table (menu name from memory, unverified) and paste the first line; add the other three as New column. 2) Right-click DimDate in Fields > Mark as date table > Mark as date table (or Table tools > Mark as date table); choose the Date column. 3) Relate DimDate[Date] 1:* Absences[Date]. 4) Select Month column > Column tools > Sort by column > Month No ({{Q21}}).
 **Alternative:** `CALENDARAUTO()` builds the range from dates in the model, covering whole calendar years when the fiscal year end is 12 (CALENDARAUTO function (DAX), checked).
 **Result:** Reproduced with pandas: 365 rows, valid; a deleted day makes it invalid; months with data alone Jan, Mar; with the calendar Jan 2, Feb blank, Mar 1, Apr blank (pandas prints 0.0 where DAX shows BLANK, and blank rows hide unless Show items with no data is on).
 **Pandas check:**
@@ -612,7 +612,7 @@ Months that exist in the absence data alone: ['Jan', 'Mar']
 **What the interviewer is checking:** Can you turn a business description into dimensions, facts and relationships?
 **Say this in the interview:** "Employee, Department and Calendar are dimensions; Attendance (one row per employee per day) and Payroll (one row per employee per month) are facts. Department filters Employee, and Employee and Calendar filter both facts. I keep all relationships one-to-many and single direction."
 **Explain simply:**
-- Two facts at different grain: daily attendance and monthly payroll; do not join them directly (Q20).
+- Two facts at different grain: daily attendance and monthly payroll; do not join them directly ({{Q20}}).
 - Shared dimensions (Employee, Calendar) let one slicer drive both.
 - Payroll's date holds the first day of the month (Microsoft recommends this for facts at a higher grain than day).
 - Measures live on the facts; descriptive columns live on the dimensions.
@@ -623,7 +623,7 @@ Department 1--* Employee 1--* Attendance *--1 Calendar
                    *
                 Payroll *--1 Calendar
 ```
-**Sample data:** Tables as Q1 and Q3: Employee (E1-E4 with DeptID), Attendance (Status per day), Payroll (NetPay per month).
+**Sample data:** Tables as {{Q1}} and {{Q3}}: Employee (E1-E4 with DeptID), Attendance (Status per day), Payroll (NetPay per month).
 **DAX / Steps (not run here):**
 ```dax
 Headcount = COUNTROWS ( Employee )
@@ -657,8 +657,8 @@ HR                1            2          90000
 IT             <NA>         <NA>           <NA>
 ```
 **Version / licensing note:** Design guidance only (Microsoft Learn star-schema and many-to-many guidance pages).
-**Edge cases:** Leavers and joiners (a Type 2 slowly changing dimension needs a surrogate key and start/end dates (Q55); it is usually built in the source or ETL, from memory, unverified). Time zones for attendance stamps.
-**Likely follow-ups:** 1) *Employee-manager hierarchy?* Parent and Child functions. 2) *Sensitive pay?* Row-level security (not covered here).
+**Edge cases:** Leavers and joiners (a Type 2 slowly changing dimension needs a surrogate key and start/end dates ({{Q55}}); it is usually built in the source or ETL, from memory, unverified). Time zones for attendance stamps.
+**Likely follow-ups** (a typical whiteboard chain): 1) *What is the grain of each fact?* Attendance: one employee per day. Payroll: one employee per month. 2) *How do absence and pay appear in one visual?* Through the shared Employee and Calendar dimensions, with a measure from each fact. 3) *How would you check the totals?* Compare one month's payroll total with the source file. 4) *Employee-manager hierarchy?* Flatten it with the Parent and Child functions ({{Q56}}). 5) *Sensitive pay?* Row-level security limits rows; object-level security can hide the salary column.
 **Common mistakes:** One giant table; linking Payroll to Attendance directly.
 
 ### Q15 ⭐⭐⭐ 🟡 A visual shows the same total against every row. What do you check in the data model?
@@ -671,7 +671,7 @@ IT             <NA>         <NA>           <NA>
 - Inactive relationship, wrong direction, or ambiguous path.
 - A measure using ALL/REMOVEFILTERS on the grouping column (not covered in the pages fetched).
 **Example:** Payroll total 392,000 appears for every department because Payroll is not related to Department.
-**Sample data:** Table `Fact` with key "D1 " (trailing space), D2, D3, D1 amounts 100, 200, 300, 50; Department as Q3.
+**Sample data:** Table `Fact` with key "D1 " (trailing space), D2, D3, D1 amounts 100, 200, 300, 50; Department as {{Q3}}.
 **DAX / Steps (not run here):**
 ```dax
 Total Net Pay = SUM ( Payroll[NetPay] )
@@ -716,7 +716,7 @@ Sales       50
 - When several filters hit one table, they are ANDed.
 - Paths are deterministic; DAX like CALCULATE can modify them.
 **Example:** Department = Sales selects E1 and E2; they have 4 payroll rows worth 182,000; adding Month = Feb leaves 2 rows worth 92,000.
-**Sample data:** Employee and Payroll tables as in Q3.
+**Sample data:** Employee and Payroll tables as in {{Q3}}.
 **DAX / Steps (not run here):**
 ```dax
 Total Net Pay = SUM ( Payroll[NetPay] )
@@ -746,7 +746,7 @@ Step 3  AND Month=Feb -> Payroll rows: 2 | NetPay sum: 92000
 ```
 **Version / licensing note:** Described on Microsoft Learn: Model relationships in Power BI Desktop.
 **Edge cases:** Direction Single stops at the fact; ambiguity resolved by priority and weight.
-**Likely follow-ups:** 1) *Reverse direction?* Needs Both (Q8). 2) *What if two paths?* Ambiguity error.
+**Likely follow-ups:** 1) *Reverse direction?* Needs Both ({{Q8}}). 2) *What if two paths?* Ambiguity error.
 **Common mistakes:** Thinking filters flow from fact to dimension.
 
 ### Q17 ⭐⭐ 🟢 What is Model view in Power BI Desktop, and how do you create or edit a relationship there?
@@ -764,10 +764,10 @@ Step 3  AND Month=Feb -> Payroll rows: 2 | NetPay sum: 92000
 2. Drag Department[DeptID] onto Employee[DeptID], or Home > Manage relationships > New > choose tables and columns > OK.
 3. Double-click the line > check Cardinality (One to many), Cross filter direction (Single), Make this relationship active (ticked) > OK.
 4. Delete a wrong line: select it and press Delete (cannot be undone; a prompt asks to confirm).
-**Alternative:** Manage relationships > Autodetect (Q18), then review each line. Ribbon tab names (Home or Modeling) vary by build, from memory, unverified.
+**Alternative:** Manage relationships > Autodetect ({{Q18}}), then review each line. Ribbon tab names (Home or Modeling) vary by build, from memory, unverified.
 **Version / licensing note:** From the fetched pages: the guided Edit relationship dialog and the Properties-pane editor are described with preview wording, and the Properties pane needs the "Relationship pane" preview feature enabled (File > Options and settings > Options > Preview features). The page may be out of date for your Desktop build. That Desktop runs only on Windows is from memory, unverified.
 **Edge cases:** Ambiguous paths can block a change; a column cannot relate to another column in the same table.
-**Likely follow-ups:** 1) *Where else can I manage relationships?* Report, Table, and Model views via ribbons. 2) *Why can't I create it?* Duplicates on both sides (Q30).
+**Likely follow-ups:** 1) *Where else can I manage relationships?* Report, Table, and Model views via ribbons. 2) *Why can't I create it?* Duplicates on both sides ({{Q30}}).
 **Common mistakes:** Not checking cardinality after dragging; leaving autodetected relationships unchecked.
 
 ### Q18 ⭐⭐ 🟢 What does auto-detect relationships do, and should you rely on it?
@@ -827,7 +827,7 @@ Flat table cells repeating 'Sales': 4
 Rows to edit to rename in the flat table: 4 | rows to edit in a Department table: 1
 ```
 **Version / licensing note:** Concept from Microsoft Learn star-schema article; Power Query commands from memory, unverified.
-**Edge cases:** Over-normalising hurts (Q10); the same entity may need a unique surrogate key.
+**Edge cases:** Over-normalising hurts ({{Q10}}); the same entity may need a unique surrogate key.
 **Likely follow-ups:** 1) *Which is faster to query?* Microsoft prefers normalised star models for Power BI. 2) *Where to reshape?* Power Query.
 **Common mistakes:** Treating "denormalised" as always bad; normalising until the model is a maze.
 
@@ -888,9 +888,9 @@ Summed after joining to daily rows: 230000
 
 **DAX / Steps (not run here):**
 1. Make sure the date table has `MonthNo` as a Whole number (also load it in Power Query: Transform > Data Type > Whole Number).
-2. Switch to **Report view** (the Column tools tab is not available in Model or Table view).
+2. Switch to **Report view** or **Table view** (both show the Column tools tab).
 3. In the Data pane click `MonthName`; ribbon **Column tools > Sort by column > MonthNo**.
-4. Optionally hide `MonthNo` (see Q22).
+4. Optionally hide `MonthNo` (see {{Q22}}).
 **Alternative:** Build a calculated column `Month Sort = MONTH('Date'[Date])` (from memory, not fetched), or in the Service sort the visual through a tooltip field and **More options > Sort axis** as the Learn page describes.
 **Result:** reproduced with pandas: alphabetical order gives February, January, March; sorted by number gives January, February, March. A valid pair has at most 1 number per name; a bad pair has 2.
 **Pandas check:**
@@ -910,10 +910,10 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 1
 2
 ```
-**Version / licensing note:** Microsoft Learn: Sort One Column by Another Column in Power BI says this applies to Desktop and the Service; the Column tools path is Desktop Report view only, and the Service uses the tooltip workaround. Free vs Pro not stated. That page is not in this part's fetched-pages list, so treat these platform details as from memory, unverified.
+**Version / licensing note:** Microsoft Learn: Sort One Column by Another Column in Power BI says this applies to Desktop and the Service; the Column tools path is in Desktop, and the Service uses the tooltip workaround. Free vs Pro not stated. That page is not in this part's fetched-pages list, so treat these platform details as from memory, unverified.
 **Edge cases:** Month numbers stored as text sort wrongly ("10" before "2"). For fiscal years, use a fiscal month number.
 **Likely follow-ups:** 1) *Can two month names share one number?* Avoid it: each name should map to one number, and I would keep the sort number unique per name (from memory, unverified whether Power BI allows shared numbers). 2) *Should year be included?* Month Name alone merges all years, so also filter or group by Year.
-**Common mistakes:** Working in Model view and not finding Sort by column; sorting by a column at a different grain (Day Number); forgetting to hide the helper number.
+**Common mistakes:** Looking for the Column tools tab while in Model view; sorting by a column at a different grain (Day Number); forgetting to hide the helper number.
 
 ### Q22 ⭐⭐ 🟢 Why should you hide foreign key and helper columns from Report view?
 **Asked at:** commonly asked (no company-specific report found); this question was a gap-fill from standard practice.
@@ -924,12 +924,12 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 - Visible keys tempt people to put an ID on an axis or sum it by accident.
 - Microsoft's optimization guide lists hiding relationship ID columns, and hiding columns that already have a measure so authors use the measure.
 - Hidden fields can still be used in relationships, DAX and sorting. They are hidden from the field list, not deleted, and a consumer can un-hide them.
-**Example:** An HR model has `Unit Price`-style columns: `Salary` should not be summed across months blindly, so hide `Salary` and ship a measure `Avg Salary`.
+**Example:** In a payroll model, hide the raw `NetPay` column and the `EmpID` key, and offer the measures `Total Net Pay` and `Average Net Pay`. Nobody then drags an ID onto an axis or sums it by accident.
 **DAX / Steps (not run here):** In **Model view** (or the Data pane), right-click the column > **Hide in report view** (wording from memory, unverified). Do the same for the key columns and for `MonthNo`.
-**Alternative:** Use **Properties** pane in Model view > **Is hidden** toggle (from memory, unverified), or hide a whole table such as a bridge table (Q28).
+**Alternative:** Use **Properties** pane in Model view > **Is hidden** toggle (from memory, unverified), or hide a whole table such as a bridge table ({{Q28}}).
 **Version / licensing note:** Behaviour is described on Microsoft Learn: Optimization guide for Power BI and Many-to-many relationship guidance. Menu wording is from memory, unverified, and neither page is in this part's fetched-pages list. Hiding is guidance, not security (from memory, unverified).
 **Edge cases:** Hidden is not secure; use row-level security for protection. Do not hide a key you still want in a drill-through. If a visual used a column you later hide, the visual keeps working.
-**Likely follow-ups:** 1) *Does hiding reduce model size?* No; removing the column does (Q38). 2) *Which side's key should stay visible, if any?* The "one" side.
+**Likely follow-ups:** 1) *Does hiding reduce model size?* No; removing the column does ({{Q38}}). 2) *Which side's key should stay visible, if any?* The "one" side.
 **Common mistakes:** Deleting keys instead of hiding them (breaks relationships); leaving a summable ID visible so someone sums EmployeeID.
 
 ### Q23 ⭐⭐ 🟢 In Model view, what do the 1, the asterisk, the arrow, and a solid or dotted line on a relationship tell you?
@@ -946,7 +946,7 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 **Alternative:** The Properties pane for the selected relationship shows the same settings in text.
 **Version / licensing note:** All symbols are from Microsoft Learn: Model relationships in Power BI Desktop (tips on cardinality indicators, arrowheads, solid vs dashed line, limited relationship parentheses). Desktop only; no licence needed.
 **Edge cases:** A one-to-one relationship shows 1 and 1 with double arrows. The arrow shows the filter direction, not "which table is bigger".
-**Likely follow-ups:** 1) *What if the arrow points the wrong way?* Check cardinality; filters should run from dimension to fact. 2) *Why dashed?* Another path is already active (Q24).
+**Likely follow-ups:** 1) *What if the arrow points the wrong way?* Check cardinality; filters should run from dimension to fact. 2) *Why dashed?* Another path is already active ({{Q24}}).
 **Common mistakes:** Reading the arrow as the lookup direction of a VLOOKUP; assuming a dashed line is broken.
 
 ### Q24 ⭐⭐ 🟡 What is the difference between an active and an inactive relationship?
@@ -965,8 +965,8 @@ Sales by Ship Date =
 CALCULATE ( SUM ( Sales[Amount] ), USERELATIONSHIP ( Sales[ShipDate], 'Date'[Date] ) )
 ```
 Make a relationship inactive: Model view > double-click the line > untick **Make this relationship active**.
-**Alternative:** Duplicate the Date table so each role has its own active relationship (Q27).
-**Result:** concept question; the measure's numbers on sample data (reproduced with pandas, not run in a DAX engine) are in Q26.
+**Alternative:** Duplicate the Date table so each role has its own active relationship ({{Q27}}).
+**Result:** concept question; the measure's numbers on sample data (reproduced with pandas, not run in a DAX engine) are in {{Q26}}.
 **Version / licensing note:** Microsoft Learn: USERELATIONSHIP function (DAX), Active vs inactive relationship guidance. Learn also says row-level security filters never propagate through inactive relationships, even when USERELATIONSHIP is used.
 **Edge cases:** Inactive relationships still cause a BLANK member to appear on the dimension if the many side has blanks (table expansion). USERELATIONSHIP errors if RLS is defined on the table involved.
 **Likely follow-ups:** 1) *Can two slicers use different roles at once?* Not with one table; duplicate it. 2) *Does USERELATIONSHIP work in a visual filter?* It only works inside CALCULATE-type functions.
@@ -978,7 +978,7 @@ Make a relationship inactive: Model view > double-click the line > untick **Make
 **Say this in the interview:** "A role-playing dimension is one dimension table used in more than one way by the same fact table, like a Date table used as Hire Date and as Exit Date. The data is the same, the role is different."
 **Explain simply:**
 - One date table, many date columns in the fact: Order Date, Ship Date, Delivery Date.
-- In a data warehouse you join the same table several times. In Power BI only one relationship can be active, so extra roles are inactive or the table is copied (Q27).
+- In a data warehouse you join the same table several times. In Power BI only one relationship can be active, so extra roles are inactive or the table is copied ({{Q27}}).
 - Learn's examples: order, ship and delivery dates; departure and arrival airports.
 **Example:** HR headcount. `Employee` has `HireDate` and `ExitDate`. Hires per month use Hire role; exits per month use Exit role.
 **Sample data:** Table `Employee`
@@ -1047,7 +1047,7 @@ CALCULATE (
     USERELATIONSHIP ( Sales[ShipDate], 'Date'[Date] )
 )
 ```
-**Alternative:** A duplicated `Ship Date` table with its own active relationship, then plain `[Sales Amount]` filtered by it (Q27).
+**Alternative:** A duplicated `Ship Date` table with its own active relationship, then plain `[Sales Amount]` filtered by it ({{Q27}}).
 **Result:** reproduced with pandas (not from a DAX engine). By month: order date Jan 3000, Feb 2000, Mar 800; ship date Jan 1000, Feb 3500, Mar 500, plus 800 against a blank member (unshipped). Both columns total 5800.
 **Pandas check:**
 ```python
@@ -1092,10 +1092,10 @@ Ship Date = 'Date'
 ```
 (calculated table copy, as in Learn's refactor steps). Then Model view > drag `Ship Date[Date]` to `Sales[ShipDate]` (active).
 **Alternative:** In Power Query, create the copy with a referencing query (right-click query > Reference); use this for DirectQuery tables.
-**Result:** Design decision, no calculation. Pandas reproduction of the blank-member risk is in Q26.
+**Result:** Design decision, no calculation. Pandas reproduction of the blank-member risk is in {{Q26}}.
 **Version / licensing note:** Microsoft Learn: Active vs inactive relationship guidance (updated 2026-01 per page header); Understand star schema and importance for Power BI. The Learn guidance also says RLS filters never propagate through inactive relationships.
 **Edge cases:** With inactive design, a Ship Date slicer would need a disconnected table. Both designs create a blank member when the many side has blanks.
-**Likely follow-ups:** 1) *Does the copy refresh slower?* A little; calculated table is small. 2) *Mark the copy as date table?* Only one table can be the model's main date table; check Q13.
+**Likely follow-ups:** 1) *Does the copy refresh slower?* A little; calculated table is small. 2) *Mark the copy as date table?* Yes, more than one table can be marked (Microsoft community answers; check in your build). Mark each copy you use for time intelligence ({{Q13}}).
 **Common mistakes:** Duplicating but keeping identical column names ("Year" everywhere); using inactive relationships with RLS.
 
 ### Q28 ⭐⭐ 🟡 What is a bridge table, and when do you need one?
@@ -1197,7 +1197,7 @@ Sales      110
 Orphan keys: ['D9']
 ```
 **Version / licensing note:** Microsoft Learn: Model relationships in Power BI Desktop (regular relationships, table expansion, blank virtual rows; blank rows apply only to regular, not limited, relationships). Desktop and Service share the engine; not separately verified.
-**Edge cases:** A many-to-many (limited) relationship uses inner-join semantics, so orphans silently disappear instead of showing a blank. Blank rows also come from blank ship dates (Q26).
+**Edge cases:** A many-to-many (limited) relationship uses inner-join semantics, so orphans silently disappear instead of showing a blank. Blank rows also come from blank ship dates ({{Q26}}).
 **Likely follow-ups:** 1) *Why not delete the rows?* The totals would drop; investigate first. 2) *Assume referential integrity?* It makes DirectQuery faster but hides orphans; use only if data is clean.
 **Common mistakes:** Filtering out blanks in the visual; mismatched data types or trailing spaces in keys.
 
@@ -1231,7 +1231,7 @@ in
     Deduped
 ```
 Then Home > Close & Apply and recreate the relationship.
-**Alternative:** Build a clean dimension from the fact: copy the key column, Remove Duplicates, and relate to it; or a many-to-many via bridge (Q28).
+**Alternative:** Build a clean dimension from the fact: copy the key column, Remove Duplicates, and relate to it; or a many-to-many via bridge ({{Q28}}).
 **Result:** reproduced with pandas: `DeptID` is not unique (False); after trim and dedupe it has 3 unique rows (True). With two conflicting names for D2 two rows remain, so it needs a business decision.
 **Pandas check:**
 ```python
@@ -1336,8 +1336,8 @@ DeptID  Dept Region  TotalSalary  Headcount
 1. Power Query: right-click the flat query > **Reference** twice, rename `Customer` and `Product`.
 2. In each: keep only its columns (Home > Remove Columns > Remove Other Columns), **Remove Duplicates**, then Add Column > **Index Column** (from 1) as `CustomerKey` / `ProductKey`.
 3. In the flat query: Home > **Merge Queries** to Customer on name+city, expand `CustomerKey`; same for Product; remove the descriptive columns.
-4. Close & Apply; relate `Customer[CustomerKey]` 1 to * `Orders[CustomerKey]`, same for product; add a Date table (Q13).
-**Alternative:** Do it in SQL or the source system before loading, if you have access (Q39).
+4. Close & Apply; relate `Customer[CustomerKey]` 1 to * `Orders[CustomerKey]`, same for product; add a Date table ({{Q13}}).
+**Alternative:** Do it in SQL or the source system before loading, if you have access ({{Q39}}).
 **Result:** reproduced with pandas: Customer 2 rows, Product 2 rows, Orders fact 4 rows; Amount total 122500 in both flat and star.
 **Pandas check:**
 ```python
@@ -1360,7 +1360,7 @@ Amount flat: 122500 | Amount star: 122500
 ```
 **Version / licensing note:** Microsoft Learn: Understand star schema and importance for Power BI (denormalized exports, index column, surrogate keys). Desktop menu names for Power Query from memory, unverified.
 **Edge cases:** Same customer name in two cities (merge on name only would be wrong); mis-typed names create duplicate customers; the row counts and totals must match after the merge.
-**Likely follow-ups:** 1) *Keep OrderID?* Yes as a degenerate dimension in the fact. 2) *Why not keep it flat?* Bigger model, repeated text, harder filtering (Q1, Q9).
+**Likely follow-ups:** 1) *Keep OrderID?* Yes as a degenerate dimension in the fact. 2) *Why not keep it flat?* Bigger model, repeated text, harder filtering ({{Q1}}, {{Q9}}).
 **Common mistakes:** Merging on a non-unique column (row count grows); leaving descriptive columns in the fact; skipping the totals check.
 
 ### Q33 ⭐⭐ 🟡 What is a snowflake dimension, and would you flatten it in Power Query?
@@ -1384,7 +1384,7 @@ Amount flat: 122500 | Amount star: 122500
 
 (this is the flattened result). The three input tables, as loaded: `Category` (C1 IT, C2 Furniture); `SubCategory` (S1 Laptops C1, S2 Accessories C1, S3 Chairs C2); `Product` (Laptop X S1, Mouse M S2, Keyboard K S2, Chair C S3).
 **DAX / Steps (not run here):** In Power Query, select `Product` > Home > **Merge Queries** with `SubCategory` on SubID (Left Outer), expand the name; merge the result with `Category` on CatID, expand; remove key columns; disable load of the helper queries (right-click > untick **Enable load**).
-**Alternative:** Create a calculated table with `RELATED` columns (Q31) or keep the snowflake and use a measure; flattening in Power Query or SQL is preferred.
+**Alternative:** Create a calculated table with `RELATED` columns ({{Q31}}) or keep the snowflake and use a measure; flattening in Power Query or SQL is preferred.
 **Result:** reproduced with pandas: 4 products in, 4 rows out after two left merges, each with SubCategory and Category.
 **Pandas check:**
 ```python
@@ -1407,7 +1407,7 @@ Rows in: 4 | rows out: 4
 ```
 **Version / licensing note:** Microsoft Learn: Understand star schema and importance for Power BI (snowflake dimensions section). "Enable load" menu name from memory, unverified; Learn's data-reduction page mentions the option.
 **Edge cases:** A left merge never changes the row count unless the lookup key is duplicated; check row counts. Orphan products with no subcategory get blanks.
-**Likely follow-ups:** 1) *Any case to keep snowflake?* Very large dimension or reuse. 2) *Hierarchy after flattening?* Yes, all levels live in one table (Q37).
+**Likely follow-ups:** 1) *Any case to keep snowflake?* Very large dimension or reuse. 2) *Hierarchy after flattening?* Yes, all levels live in one table ({{Q37}}).
 **Common mistakes:** Flattening with an inner join (drops rows); leaving the helper tables loaded and visible.
 
 ### Q34 ⭐⭐ 🟡 How would you model Sales and Sales Target tables so that one Date slicer and one Product slicer filter both?
@@ -1500,8 +1500,8 @@ Target shown if Product = Laptop filters through Category: 1100
 | 2025-01-05 | Sun |
 | 2025-01-06 | Mon |
 
-**DAX / Steps (not run here):** Power Query: add column **EventDate** with Add Column > Custom Column `DateTime.Date([EventTime])` (function from memory, unverified) or change type: Transform > Data Type > **Date**. Relate `Dim[Date]` to `Fact[EventDate]`; hide `EventTime`'s role in the relationship.
-**Alternative:** Use a whole-number date key (yyyymmdd) in both tables; mark the date table (Q13). Learn notes that this case requires marking your own date table.
+**DAX / Steps (not run here):** Power Query: add column **EventDate** with Add Column > Custom Column `DateTime.Date([EventTime])` (function from memory, unverified) or change type: Transform > Data Type > **Date**. Relate `Dim[Date]` to `Fact[EventDate]`; keep `EventTime` only if you need time-of-day analysis.
+**Alternative:** Use a whole-number date key (yyyymmdd) in both tables; mark the date table ({{Q13}}). Learn notes that this case requires marking your own date table.
 **Result:** reproduced with pandas: joining on the raw timestamp leaves 3 of 3 rows unmatched; after normalizing to date, 0 unmatched and hours total Sun 15, Mon 9.
 **Pandas check:**
 ```python
@@ -1534,7 +1534,7 @@ Unmatched after removing time: 0 | Hours by weekday: {'Mon': 9, 'Sun': 15}
 - Learn's recommendation: keep it only for simple models, ad hoc exploration or profiling; otherwise use your own date table.
 **Example:** A model with Join Date, Exit Date and Review Date gets three hidden tables, and no single Date slicer.
 **DAX / Steps (not run here):** **File > Options and settings > Options**, then **Global** or **Current File** > **Data Load** > **Time intelligence** > untick Auto date/time (Learn gives this path). Turning it off in the current file removes the hidden tables, so repair visuals that used them.
-**Alternative:** Create your own Date table with CALENDAR or CALENDARAUTO and mark it as the date table (Q13).
+**Alternative:** Create your own Date table with CALENDAR or CALENDARAUTO and mark it as the date table ({{Q13}}).
 **Version / licensing note:** Microsoft Learn: Auto date/time in Power BI Desktop; Auto date/time guidance in Power BI Desktop. Both options default to on for a new installation. Desktop only.
 **Edge cases:** Turning it off in an old file can break visuals using the date hierarchy. When you mark your own date table, Desktop removes the built-in tables.
 **Likely follow-ups:** 1) *Does disabling reduce size?* Yes, hidden tables are calculated tables (Learn's data reduction page). 2) *Fiscal calendar?* Not possible with auto; build your own.
@@ -1556,7 +1556,7 @@ Unmatched after removing time: 0 | Hours by weekday: {'Mon': 9, 'Sun': 15}
 3. Rename the hierarchy `Org`. Add it to a visual and use the drill arrows.
 **Alternative:** Drag the three fields into the **Axis** well in order; no saved hierarchy needed, and use "Expand all down one level". (Interface wording from memory, unverified.)
 **Version / licensing note:** Microsoft Learn: Optimization guide for Power BI; Understand star schema and importance for Power BI; Model relationships in Power BI Desktop (parent-child functions pointer). Exact click labels beyond right-click not verified; the dedicated Create hierarchy page returned 404.
-**Edge cases:** Unsorted months in the hierarchy (Q21). Blank team names appear as a blank level. Hierarchy columns must be unique per path (two teams called "Support" under different departments).
+**Edge cases:** Unsorted months in the hierarchy ({{Q21}}). Blank team names appear as a blank level. If two departments each have a team called "Support", a visual that uses Team alone merges them into one value; use a unique team name or keep Department above it.
 **Likely follow-ups:** 1) *Employee to manager chain?* Parent-child DAX functions (PATH family, from memory). 2) *Does the date table need a hierarchy?* Convenient, not required.
 **Common mistakes:** Trying to build a hierarchy across two tables; wrong level order; forgetting to sort Month by number.
 
@@ -1572,7 +1572,7 @@ Unmatched after removing time: 0 | Hours by weekday: {'Mon': 9, 'Sun': 15}
 - **Design:** star schema with dimensions that filter and facts that sum; bi-directional relationships can hurt performance; hidden auto date/time tables add size.
 - Speed also depends on visuals (too many, unfiltered tables) and DAX, from memory beyond the optimization guide's visuals advice.
 **Example:** An HR attendance fact with 10 years of daily rows and a text `EmployeeID`: load 3 years, convert the ID to whole number, and drop unused columns.
-**DAX / Steps (not run here):** Power Query: remove columns (Home > Remove Columns); filter dates (column filter) or parameters; Transform > Data Type > Whole Number. Model: untick Auto date/time (Q36). Check: View > Performance analyzer in Desktop (from memory, unverified).
+**DAX / Steps (not run here):** Power Query: remove columns (Home > Remove Columns); filter dates (column filter) or parameters; Transform > Data Type > Whole Number. Model: untick Auto date/time ({{Q36}}). Check: View > Performance analyzer in Desktop (from memory, unverified).
 **Alternative:** DirectQuery or composite storage for the largest fact table, as Learn describes, with trade-offs.
 **Version / licensing note:** Microsoft Learn: Data reduction techniques for Import modeling (shared capacity can host models up to 1 GB per the page; Premium sizes depend on SKU; page notes Premium per-capacity SKUs are being retired in favour of Fabric capacity); Optimization guide for Power BI; Model relationships in Power BI Desktop (performance order of relationship types).
 **Edge cases:** Removing a column later can break reports; adding is easier. Summarising fact data removes drill-down.
@@ -1602,9 +1602,9 @@ Unmatched after removing time: 0 | Hours by weekday: {'Mon': 9, 'Sun': 15}
 **Say this in the interview:** "I reconcile totals and row counts to the source, check for blank rows and duplicate keys, test filters on slicers, and compare a few numbers by hand or with a SQL or Excel query. Then I ask the business owner to confirm key figures."
 **Explain simply:**
 - **Reconcile:** report total vs source total; row counts per table before and after merges.
-- **Blank members:** a (Blank) row in a dimension visual means orphan keys (Q29). The blank hides real money.
+- **Blank members:** a (Blank) row in a dimension visual means orphan keys ({{Q29}}). The blank hides real money.
 - **Key uniqueness:** the "one" side must be unique; Learn says a refresh with duplicates in a "one" side column fails.
-- **Test slicers and totals:** non-additive cases such as many-to-many (Q28) and role-playing dates (Q26).
+- **Test slicers and totals:** non-additive cases such as many-to-many ({{Q28}}) and role-playing dates ({{Q26}}).
 - **Spot-check** three known values with a different tool, and ask the business owner to sign off.
 **Example:** Source Excel sales total is 2100. The product visual shows A 300, B 700, C 500 and (Blank) 600. The total ties to 2100, and the blank row is the orphan key 9 with 600.
 **Sample data:** Tables `Sales` and `Product`
@@ -1629,7 +1629,7 @@ Unmatched after removing time: 0 | Hours by weekday: {'Mon': 9, 'Sun': 15}
 Sales Total = SUM ( Sales[Amount] )
 Sales Rows = COUNTROWS ( Sales )
 ```
-Put both in a card next to the source figures; then a table with `Product[Name]` and `[Sales Total]` and look for (Blank). Power Query: Merge Queries with **Left Anti** to list orphans (Q29).
+Put both in a card next to the source figures; then a table with `Product[Name]` and `[Sales Total]` and look for (Blank). Power Query: Merge Queries with **Left Anti** to list orphans ({{Q29}}).
 **Alternative:** Use DAX query view or Analyze in Excel to compare a pivot to the source (availability not verified; from memory).
 **Result:** reproduced with pandas: source total 2100; visual rows A 300, B 700, C 500, (Blank) 600, visual total 2100; orphan key 9 with amount 600; duplicate dimension keys 0; duplicate fact rows 0.
 **Pandas check:**
@@ -1684,7 +1684,7 @@ Orphan keys: [9] | duplicate dimension keys: 0 | duplicate fact rows: 0
 = Table.AddColumn(Source, "EmpMonthKey", each [EmpID] & "|" & [Month], type text)
 ```
 Then Model view: drag `Payroll[EmpMonthKey]` to `Attendance[EmpMonthKey]`. Prefer relating both to a small `EmployeeMonth` dimension (one-to-many from it to each).
-**Alternative:** Skip the relationship and use `LOOKUPVALUE` or `TREATAS` in a measure (Q60); or merge the two tables into one in Power Query if they share a grain.
+**Alternative:** Skip the relationship and use `LOOKUPVALUE` or `TREATAS` in a measure ({{Q60}}); or merge the two tables into one in Power Query if they share a grain.
 **Result:** reproduced with pandas: joined on the combined key gives 4 rows, NetPay 185,000, DaysPresent 82. Joined on EmpID only gives 8 rows.
 **Pandas check:**
 ```python
@@ -1701,7 +1701,7 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 Combined key: rows 4 | NetPay 185000 | DaysPresent 82
 EmpID only: rows 8
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Relationship rules (one column each side) are from memory.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Relationship rules (one column each side) are from memory.
 **Edge cases:** Blank in either part makes the key partly empty; both key columns must have the same data type (text); a key that is not unique on the "one" side forces many-to-many.
 **Likely follow-ups:** 1) *Why not relate on EmpID alone?* It is many-to-many and inflates totals. 2) *Calculated column or Power Query?* Power Query, it compresses better.
 **Common mistakes:** No separator; building the key in only one table; relating on a non-unique key.
@@ -1709,17 +1709,17 @@ EmpID only: rows 8
 ### Q42 ⭐ 🟢 What naming and documentation habits do you follow for tables, columns and measures in a model?
 **Asked at:** commonly asked (no company-specific report found); gap-fill from standard practice.
 **What the interviewer is checking:** Can others pick up your model without asking you what things mean?
-**Say this in the interview:** "I use clear business names, fact and dimension tables named consistently, no spaces tricks or abbreviations, measures kept in one place with descriptions, helper columns hidden, and a short note on the model's purpose."
+**Say this in the interview:** "I use clear business names, fact and dimension tables named consistently, no unexplained abbreviations, measures kept in one place with descriptions, helper columns hidden, and a short note on the model's purpose."
 **Explain simply:**
 - Name tables by what a row is: `Employee`, `Department`, `Attendance`, not `Sheet1` or `tbl_x_v2`.
-- Use friendly column names (`Hire Date`, not `HDT`); hide keys and helper columns (Q22).
+- Use friendly column names (`Hire Date`, not `HDT`); hide keys and helper columns ({{Q22}}).
 - Put measures in a dedicated **measures table** (an empty table that only holds measures) and group them in display folders.
 - Add a **description** (Properties pane) to each measure explaining the logic, and use consistent units (`Attrition %`, `Headcount`).
 - Keep one naming rule; a team convention beats a personal one.
 **Example:** `Attrition %` described as "Leavers in period / average headcount, excludes interns" saves a long debate with an HR head.
 **DAX / Steps (not run here):** Model view > select item > **Properties** pane > **Description**; **Display folder** box groups measures; **Home > Enter data** can create an empty `_Measures` table (names from memory, unverified).
 **Alternative:** Document outside the model (a data dictionary sheet or wiki page), or use tools that read model metadata.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Menu wording changes between releases.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Menu wording changes between releases.
 **Edge cases:** Renaming a column in Power Query after reports exist can break visuals; renaming in the model is safer. Measure names must be unique across the model.
 **Likely follow-ups:** 1) *Prefix or no prefix for tables?* Pick one rule and keep it. 2) *Where do descriptions show?* In the field hover in report view (from memory).
 **Common mistakes:** Names like `Measure 1`; leaving 40 raw columns visible; documenting only in your head.
@@ -1736,7 +1736,7 @@ EmpID only: rows 8
 **Example:** A recruiter analyst on a MacBook uses the company's Windows virtual desktop to open the `.pbix` file, then publishes to the Service.
 **DAX / Steps (not run here):** Desktop: left rail has **Report**, **Table**, **Model** and (in newer builds) **DAX query** views; relationships are drawn in **Model view**.
 **Alternative:** Build the model in the Service using a published semantic model and edit in the browser, accepting fewer features.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). The Windows-only claim and Service editing limits are both from memory; the research notes flag the Windows-only claim for verification against Microsoft's system-requirements page, which was not read here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. The Windows-only claim and Service editing limits are both from memory; the research notes flag the Windows-only claim for verification against Microsoft's system-requirements page, which was not read here.
 **Edge cases:** Apple-silicon Macs running Windows under emulation can be slow; company policy may block personal VMs.
 **Likely follow-ups:** 1) *Is Desktop free?* Yes, but sharing needs a licence (from memory). 2) *Can Mac users view reports?* Yes, in a browser.
 **Common mistakes:** Saying "just install it on Mac"; confusing Desktop with the web Service.
@@ -1774,9 +1774,9 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 ```
 True True 4
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Behaviour of one-to-one filtering both ways is from memory.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Behaviour of one-to-one filtering both ways is from memory.
 **Edge cases:** If one side has duplicates the relationship cannot be one-to-one; an employee with no contact row gives blanks after a merge.
-**Likely follow-ups:** 1) *Does it need bi-directional?* It filters both ways automatically. 2) *Security reason?* Keep salary in a separate table for RLS.
+**Likely follow-ups:** 1) *Does it need bi-directional?* It filters both ways automatically. 2) *Security reason?* Row-level security hides rows; object-level security (OLS) hides columns or tables. Putting salary in its own table lets you secure it separately.
 **Common mistakes:** Splitting a table "to be tidy"; picking one-to-one when data actually has duplicates.
 
 ### Q45 ⭐ 🟡 What is a degenerate dimension?
@@ -1816,7 +1816,7 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 ```
 {'R1': 2, 'R2': 1, 'R3': 3} distinct requisitions: 3 | rows: 6
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Terminology is standard Kimball modelling; page not read here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Terminology is standard Kimball modelling; page not read here.
 **Edge cases:** DISTINCTCOUNT counts a blank ReqNo as one extra value (DISTINCTCOUNTNOBLANK skips it; from memory, unverified), so clean blank IDs first.
 **Likely follow-ups:** 1) *Is it a key?* It is an ID, not a foreign key. 2) *Hide it?* Hide it if only used inside measures.
 **Common mistakes:** Building a one-column dimension; summing the ID.
@@ -1864,7 +1864,7 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
        4      F Night      Y
 Fact rows: 6 | junk rows: 4 | possible combinations: 8
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Concept is from the Microsoft star schema guidance as listed in the sources file, but that page was not re-read here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. The concept is from Microsoft's star schema guidance.
 **Edge cases:** New combinations appear later, so refresh must add rows. Gender is sensitive, so check policy.
 **Likely follow-ups:** 1) *Why not one table per flag?* Too many tiny tables. 2) *Junk vs degenerate?* Junk groups flags; degenerate is an ID.
 **Common mistakes:** Putting high-cardinality columns in a junk dimension; forgetting the key merge.
@@ -1917,7 +1917,7 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 Enrolments: 5 | distinct employees on POSH: 3
 Not enrolled in POSH: ['E4', 'E5'] | count: 2
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Function behaviours (`COUNTROWS`, `EXCEPT`, `VALUES`) are from memory; pages not read here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Function behaviours (`COUNTROWS`, `EXCEPT`, `VALUES`) are from memory; pages not read here.
 **Edge cases:** The course is fixed to POSH inside the measure; to follow a slicer instead, filter `TrainingEnrolment[Course]` from the slicer and make sure the dimensions are related.
 **Likely follow-ups:** 1) *Another example?* Daily attendance records. 2) *How is the grain stated?* One row per employee-course-month.
 **Common mistakes:** Adding a fake numeric column; forgetting people with zero rows do not appear in the fact.
@@ -1960,7 +1960,7 @@ Hike 0%: projected cost 150,000
 Hike 5%: projected cost 157,500
 Hike 10%: projected cost 165,000
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). What-if parameter menu names and `SELECTEDVALUE` behaviour are from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. What-if parameter menu names and `SELECTEDVALUE` behaviour are from memory, unverified.
 **Edge cases:** Multi-select returns the default (0); the parameter's measure is created for you; use the same trick for a measure-switching slicer.
 **Likely follow-ups:** 1) *Can it filter data?* Only via a measure or `TREATAS`. 2) *Can it be in the Service?* Parameter is a Desktop authoring feature (from memory).
 **Common mistakes:** Relating the table accidentally; using `VALUES` where more than one value is possible.
@@ -1972,7 +1972,7 @@ Hike 10%: projected cost 165,000
 **Explain simply:**
 - A **surrogate key** is a made-up whole number (1, 2, 3) with no business meaning, used only to link tables.
 - Text takes more memory when stored and joined, mismatches on spaces, case or typos (`D01` vs `d01 `).
-- Business codes can be reused or changed, a surrogate key is stable (and needed for history, Q55).
+- Business codes can be reused or changed, a surrogate key is stable (and needed for history, {{Q55}}).
 - Honest caveat: Power BI compresses columns well, so the gain depends on how many different values the column has.
 **Sample data:** 1,000,000 fact rows whose department code is one of 5,000 different values, stored once as a whole number (for example 17) and once as text (for example `DEPT-00017-IND`).
 **Example:** 1,000,000 fact rows, 5,000 different department codes. As plain Python data, the integer column takes 8 MB and the text column about 63 MB in pandas (15-character codes).
@@ -1991,9 +1991,9 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 ```
 int64 bytes: 8000000 | text bytes (pandas, deep): 63000000
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Performance claims are from memory, unverified; pandas memory is not the same as Power BI storage.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Performance claims are from memory, unverified; pandas memory is not the same as Power BI storage.
 **Edge cases:** Leading zeros in codes (`007`) get lost when stored as numbers; relationships need matching data types on both sides.
-**Likely follow-ups:** 1) *Do you hide the key?* Yes (Q22). 2) *Integer or GUID?* Integer.
+**Likely follow-ups:** 1) *Do you hide the key?* Yes ({{Q22}}). 2) *Integer or GUID?* Integer.
 **Common mistakes:** Claiming integers are always dramatically faster; mixing text and number types.
 
 ### Q50 ⭐ 🟡 How do you handle fact rows whose key has no match in the dimension, such as an unknown department code?
@@ -2058,8 +2058,8 @@ IT         200
 Unknown     75
 Total: 525
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). The blank virtual row behaviour is from memory (the sources file says the relationships page covers it, but the page was not read here).
-**Edge cases:** Rows with an empty key behave the same; DirectQuery and referential integrity settings change how orphans show (Q54).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. This includes the blank row behaviour.
+**Edge cases:** Rows with an empty key behave the same; DirectQuery and referential integrity settings change how orphans show ({{Q54}}).
 **Likely follow-ups:** 1) *Why not delete them?* Totals would no longer match finance. 2) *How do you catch them?* Anti-join in Power Query.
 **Common mistakes:** Filtering out unmatched rows; leaving a blank bar nobody explains.
 
@@ -2080,8 +2080,8 @@ CALCULATE ( COUNTROWS ( Employee ), USERELATIONSHIP ( Employee[Exit Date], 'Date
 ```
 Fix steps: Model view, find the loop, change **Cross filter direction** to **Single**, remove the redundant link, or mark one **Active** off.
 **Alternative:** Create a second `Date` table copy (role-playing dimension), one per date role.
-**Result:** concept question; the sample numbers for the USERELATIONSHIP pattern (reproduced with pandas, not a DAX engine) are in Q25 and Q26.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Behaviour of ambiguity handling and `USERELATIONSHIP` is from memory; pages not read here.
+**Result:** concept question; the sample numbers for the USERELATIONSHIP pattern (reproduced with pandas, not a DAX engine) are in {{Q25}} and {{Q26}}.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Behaviour of ambiguity handling and `USERELATIONSHIP` is from memory; pages not read here.
 **Edge cases:** Calculated column loops give a circular dependency message even with no relationship issue.
 **Likely follow-ups:** 1) *Can two relationships both be active?* Not between the same two tables. 2) *Why avoid bi-directional?* It causes the loops.
 **Common mistakes:** Turning everything to bi-directional; deleting the wrong relationship.
@@ -2098,7 +2098,7 @@ Fix steps: Model view, find the loop, change **Cross filter direction** to **Sin
 **Example:** A 200 million row attendance log stays in DirectQuery on the warehouse; the small `Department` list is Import/Dual.
 **DAX / Steps (not run here):** Model view > select table > **Properties > Advanced > Storage mode** (Import, DirectQuery, Dual) (path from memory, unverified).
 **Alternative:** Use fully Import with scheduled refresh if the data fits, or one DirectQuery source.
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Storage-mode names are standard; behaviour and limits are from memory. The sources file lists the relationships page as covering composite models, but it was not read here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Storage-mode names are standard; behaviour and limits are from memory.
 **Edge cases:** Limited relationships do not enforce a one side and may skip blank-row handling; DirectQuery sources may need a gateway.
 **Likely follow-ups:** 1) *Why Dual?* Slicers hit the cached copy. 2) *Downside?* Slower, more complex.
 **Common mistakes:** Calling any two-source Import model composite; ignoring query load on the source.
@@ -2114,8 +2114,8 @@ Fix steps: Model view, find the loop, change **Cross filter direction** to **Sin
 - Trade-off: report authors cannot freely change the model, and changes affect everyone, so test before publishing.
 **Example:** HR, Finance and Recruiting each use `Attrition %` from the same `People` model: all three show 12.4% on the same day.
 **DAX / Steps (not run here):** Publish the model from Desktop (**Home > Publish**). In another Desktop file: **Get data > Power BI semantic models**, select it, **Connect** (names from memory, unverified).
-**Alternative:** Each team builds its own import model (fast to start, drifts apart); or a composite model extending the shared one (Q52).
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Terminology (semantic model replaces dataset) and licence/permission details, such as Build permission, are from memory, unverified.
+**Alternative:** Each team builds its own import model (fast to start, drifts apart); or a composite model extending the shared one ({{Q52}}).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Terminology (semantic model replaces dataset) and licence/permission details, such as Build permission, are from memory, unverified.
 **Edge cases:** Authors need Build permission; changing a measure name breaks dependent reports.
 **Likely follow-ups:** 1) *Can authors add measures?* Report-level measures yes (from memory). 2) *Where does RLS live?* In the model.
 **Common mistakes:** Copying the .pbix per team; changing a shared measure without telling users.
@@ -2125,13 +2125,13 @@ Fix steps: Model view, find the loop, change **Cross filter direction** to **Sin
 **What the interviewer is checking:** Do you know it is a promise about clean data, used for speed?
 **Say this in the interview:** "It tells Power BI that every key in the many side exists in the one side, so queries can use faster inner joins instead of outer joins. It is only safe when that is truly the case, otherwise rows silently disappear."
 **Explain simply:**
-- **Referential integrity** means no orphan keys (Q50).
+- **Referential integrity** means no orphan keys ({{Q50}}).
 - With the setting on, Power BI trusts you and uses inner joins, mainly helping **DirectQuery** sources (from memory).
 - If any orphan exists, those fact rows are dropped from results that use the dimension.
 **Example:** Costs of 100, 200 and 50 (D99 has no department). Inner join returns 300, left join returns 350.
 **Sample data:** Table `Cost`: D1=100, D2=200, D99=50; table `Department`: D1, D2.
 **DAX / Steps (not run here):** Model view > double-click relationship > tick **Assume referential integrity** (available for DirectQuery-type relationships; from memory).
-**Alternative:** Leave it off (safe, slower), or fix orphans first with an Unknown member (Q50).
+**Alternative:** Leave it off (safe, slower), or fix orphans first with an Unknown member ({{Q50}}).
 **Result:** reproduced with pandas: inner join total 300, left join 350, true total 350.
 **Pandas check:**
 ```python
@@ -2144,12 +2144,12 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 ```
 300 350 350
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Option availability and behaviour are from memory, unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Option availability and behaviour are from memory, unverified.
 **Edge cases:** Later data loads may introduce orphans; add a check; the option applies to the relationship, not the table.
 **Likely follow-ups:** 1) *Import mode?* Little or no benefit (from memory). 2) *Risk?* Silent drop of rows.
 **Common mistakes:** Ticking it for speed without checking orphans.
 
-### Q55 ⭐ 🔴 An employee changes department during the year. How would you model this so history stays correct (slowly changing dimension Type 2)?
+### Q55 ⭐⭐ 🔴 An employee changes department during the year. How would you model this so history stays correct (slowly changing dimension Type 2)?
 **Asked at:** commonly asked (no company-specific report found); advanced topic, not in any India interview report seen.
 **What the interviewer is checking:** Can you keep history, not overwrite it?
 **Say this in the interview:** "I use a Type 2 slowly changing dimension: each change creates a new row with a surrogate key and start and end dates. Facts link to the row valid on their date, so past costs stay in the old department."
@@ -2198,7 +2198,7 @@ Dept
 Sales       45000
 Support    185000
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). SCD Type 1/2 descriptions are from the Microsoft star schema guidance named in the sources file but not read here; the M code is not run here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. SCD Type 1 and 2 are described in Microsoft's star schema guidance; the M code is not run here.
 **Edge cases:** Overlapping date ranges duplicate rows; gaps lose rows; counting rows instead of distinct EmpID inflates headcount.
 **Likely follow-ups:** 1) *Why a surrogate key?* EmpID repeats across versions. 2) *Type 3?* Adds a column for the previous value.
 **Common mistakes:** Joining facts on EmpID (duplicates cost); counting rows as headcount.
@@ -2256,13 +2256,13 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
      4 Kiran   1|2|4      3    Asha    Ravi   Kiran     NaN
      5  Zoya 1|2|4|5      4    Asha    Ravi   Kiran    Zoya
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). `PATH`, `PATHITEM`, `LOOKUPVALUE` are from memory (not read here); `PATH` needs a unique ID column.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. `PATH`, `PATHITEM`, `LOOKUPVALUE` are from memory (not read here); `PATH` needs a unique ID column.
 **Edge cases:** A cycle (A manages B, B manages A) makes `PATH` fail; the top person has a blank manager; unequal depths leave blank levels.
 **Likely follow-ups:** 1) *How many levels?* Pick the max depth (`MAX ( Employee[Depth] )`). 2) *Why not recursion?* DAX has none.
 **Common mistakes:** Hard-coding a depth smaller than the real one; forgetting `INTEGER` in `PATHITEM`.
 
 ### Q57 ⭐ 🔴 Sales targets are stored by category and year, but sales are stored by product and day. How do you relate them?
-**Asked at:** commonly asked (no company-specific report found); advanced, from the many-to-many/higher-grain scenario in Microsoft guidance as listed in the sources file.
+**Asked at:** commonly asked (no company-specific report found); advanced, a higher-grain scenario covered in Microsoft's many-to-many guidance.
 **What the interviewer is checking:** Can you relate tables at different grains through shared dimensions?
 **Say this in the interview:** "I do not relate targets to sales directly. I add a Category dimension and a Year (or date) dimension, relate both Sales and Targets to them, and slicers use those shared tables. A measure guards against showing targets at a finer grain."
 **Explain simply:**
@@ -2286,11 +2286,17 @@ Table `Targets`: Laptops 2026 = 1000; Phones 2026 = 500.
 ```dax
 Sales = SUM ( Sales[Amt] )
 Target = SUM ( Targets[Target] )
-Target (safe) = IF ( ISFILTERED ( Product[Product] ) || ISFILTERED ( 'Date'[Date] ), BLANK (), [Target] )
+Target (safe) =
+IF (
+    ISFILTERED ( Product[Product] )
+        || ISFILTERED ( 'Date'[Month] ) || ISFILTERED ( 'Date'[Date] ),   -- any level finer than the target
+    BLANK (),
+    [Target]
+)
 Achievement % = DIVIDE ( [Sales], [Target (safe)] )
 ```
 Model: `Category` (one) to `Product` and to `Targets`; `Year` (one) to `Date` and to `Targets`.
-**Alternative:** Spread the target evenly to product-day rows in Power Query (allocation, if the business agrees), or use `TREATAS` to push category and year onto Sales (Q60).
+**Alternative:** Spread the target evenly to product-day rows in Power Query (allocation, if the business agrees), or use `TREATAS` to push category and year onto Sales ({{Q60}}).
 **Result:** reproduced with pandas: Laptops 1,100 vs 1,000 (1.1), Phones 400 vs 500 (0.8); grand totals 1,500 vs 1,500. Joining targets directly to sales rows would repeat the targets and total 4,500.
 **Pandas check:**
 ```python
@@ -2312,13 +2318,13 @@ Category  Year  Amt  Target  Achievement
 Totals: 1500 1500
 Naive row-level join, summed target: 4500
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Guidance and DAX function behaviour from memory; the many-to-many page was not read here.
-**Edge cases:** Month slicer on targets: the year target repeats for each month unless you allocate; fiscal vs calendar year.
-**Likely follow-ups:** 1) *Why not a many-to-many relationship?* Q58. 2) *Quarterly targets?* Add them at a month or quarter grain.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Guidance and DAX function behaviour from memory; the many-to-many page was not read here.
+**Edge cases:** ISFILTERED only sees the columns you name, so list every finer column users can filter (Month, Date, Quarter if you have it). If the business wants monthly targets, allocate the year target; also check fiscal vs calendar year.
+**Likely follow-ups:** 1) *Why not a many-to-many relationship?* {{Q58}}. 2) *Quarterly targets?* Add them at a month or quarter grain.
 **Common mistakes:** Relating on Category text in both fact tables; showing targets by product.
 
 ### Q58 ⭐ 🔴 Why is relating two fact tables directly with a many-to-many relationship not recommended, and what is the alternative?
-**Asked at:** commonly asked (no company-specific report found); the many-to-many topic appears in Weekday's 2026 list and a Deloitte-tagged set whose attribution is unverified (per sources file).
+**Asked at:** commonly asked (no company-specific report found); the many-to-many topic appears in Weekday's 2026 list and a Deloitte-tagged set whose attribution is unverified.
 **What the interviewer is checking:** Do you understand how many-to-many inflates numbers and how shared dimensions fix it?
 **Say this in the interview:** "A direct many-to-many between facts matches every row with every matching row, so numbers multiply or become confusing. I relate both facts to shared dimension tables, or a bridge table, so each fact is filtered cleanly."
 **Explain simply:**
@@ -2348,7 +2354,7 @@ Hires = SUM ( Hires[Hires] )
 Exits = SUM ( Exits[Exits] )
 ```
 Model: `Department` (unique list, built in Power Query by appending both Dept columns and removing duplicates) to `Hires[Dept]` and `Exits[Dept]`, Single direction. Slicers use `Department[Dept]`.
-**Alternative:** A bridge table, or `TREATAS` in measures (Q60).
+**Alternative:** A bridge table, or `TREATAS` in measures ({{Q60}}).
 **Result:** reproduced with pandas: row-level join returns 7 rows and sums of 7 and 7; correct totals are 3 hires and 4 exits; grouped by department: Hires A=2, B=1; Exits A=3, B=1.
 **Pandas check:**
 ```python
@@ -2366,7 +2372,7 @@ Row-level join: rows 7 | Hires 7 | Exits 7
 Correct: 3 hires, 4 exits
 {'A': 2, 'B': 1} {'A': 3, 'B': 1}
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Power BI's actual many-to-many engine behaves differently from a pandas row join (it filters by distinct keys). My pandas figure shows why row-level matching is risky, not exactly what Power BI would display; the sources file notes Microsoft pages disagree on service support for many-to-many, so I would re-check the live page before stating support. Not verified here.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Power BI's actual many-to-many engine behaves differently from a pandas row join (it filters by distinct keys). My pandas figure shows why row-level matching is risky, not exactly what Power BI would display; Microsoft pages differ on Service support for many-to-many, so check the live page before stating it.
 **Edge cases:** Blank keys; totals in many-to-many may not add up.
 **Likely follow-ups:** 1) *When is many-to-many acceptable?* Higher-grain data like targets, with care. 2) *Bridge direction?* Bridge to facts one-to-many.
 **Common mistakes:** Turning on bi-directional filters to "fix" it; joining facts to each other.
@@ -2374,48 +2380,55 @@ Correct: 3 hires, 4 exits
 ### Q59 ⭐ 🔴 What does the CROSSFILTER function do, and when would you use it in a measure?
 **Asked at:** commonly asked (no company-specific report found); advanced DAX, not in any India interview report seen.
 **What the interviewer is checking:** Can you change filter direction for one measure instead of the whole model?
-**Say this in the interview:** "CROSSFILTER sets the filter direction of an existing relationship inside CALCULATE for that measure only. I use it to turn on both-way filtering just where needed, instead of making the relationship bi-directional for everything."
+**Say this in the interview:** "CROSSFILTER sets the filter direction of an existing relationship inside CALCULATE, for that measure only. I use it to turn on both-way filtering just where needed, for example to count departments for the employees a slicer has picked, instead of making the relationship bi-directional for everything."
 **Explain simply:**
 - **Cross-filter direction** is which way a filter travels along a relationship.
 - Syntax: `CROSSFILTER ( column1, column2, direction )` with direction `Both`, `OneWay` or `None`. It works only inside functions that take a filter, like `CALCULATE`.
 - The relationship must already exist.
 - Use `None` to switch a relationship off for one measure.
-**Example:** Departments: Sales, IT, HR. Employees only exist in Sales (2) and IT (2). A measure counting departments that have employees returns 2 of 3.
+**Example:** Departments: Sales, IT, HR. A slicer picks Grade = Junior on the employee table, and the only junior is in Sales. A plain department count still says 3; with CROSSFILTER it says 1.
 **Sample data:** Table `Department` (Sales, IT, HR) and `Employee`
 
-| EmpID | Dept |
-|---|---|
-| 1 | Sales |
-| 2 | Sales |
-| 3 | IT |
-| 4 | IT |
+| EmpID | Dept | Grade |
+|---|---|---|
+| 1 | Sales | Junior |
+| 2 | Sales | Senior |
+| 3 | IT | Senior |
+| 4 | IT | Senior |
 
 **DAX / Steps (not run here):**
 ```dax
-Depts With Employees =
+Depts In Selection =
 CALCULATE (
     DISTINCTCOUNT ( Department[Dept] ),
     CROSSFILTER ( Employee[Dept], Department[Dept], Both )
 )
 ```
 Click-path: none; this is typed as a measure (**Modeling > New measure**).
-**Alternative:** Set the relationship to bi-directional in Model view (affects everything) or use `COUNTROWS ( FILTER ( VALUES ( Department[Dept] ), CALCULATE ( COUNTROWS ( Employee ) ) > 0 ) )`.
-**Result:** reproduced with pandas logic: 2 departments have employees out of 3. (`Employee` rows 4, departments 3.)
+**Alternative:** `DISTINCTCOUNT ( Employee[Dept] )` answers this simple case with no direction change. `COUNTROWS ( FILTER ( VALUES ( Department[Dept] ), CALCULATE ( COUNTROWS ( Employee ) ) > 0 ) )` counts only departments that have employees, even with no slicer.
+**Result:** reproduced with pandas logic: with the Junior slicer, 3 without CROSSFILTER and 1 with it. With no slicer it returns 3, not 2: Both only passes on a filter that exists on `Employee`, so HR is still counted.
 **Pandas check:**
 ```python
 import pandas as pd
 dp = pd.DataFrame({"Dept":["Sales","IT","HR"]})
-emp2 = pd.DataFrame({"EmpID":[1,2,3,4],"Dept":["Sales","Sales","IT","IT"]})
-print("depts with employees:", emp2.Dept.nunique(), "of", len(dp))
+emp2 = pd.DataFrame({"EmpID":[1,2,3,4],"Dept":["Sales","Sales","IT","IT"],"Grade":["Junior","Senior","Senior","Senior"]})
+junior = emp2[emp2.Grade=="Junior"]                      # the slicer filters Employee
+print("Junior, one-way (filter does not reach Department):", dp.Dept.nunique())
+print("Junior, CROSSFILTER Both:", dp[dp.Dept.isin(junior.Dept)].Dept.nunique())
+print("No slicer, CROSSFILTER Both:", dp.Dept.nunique())      # nothing filtered, so HR is still counted
+print("Departments that have any employee:", emp2.Dept.nunique())
 ```
 Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DAX engine):
 ```
-depts with employees: 2 of 3
+Junior, one-way (filter does not reach Department): 3
+Junior, CROSSFILTER Both: 1
+No slicer, CROSSFILTER Both: 3
+Departments that have any employee: 2
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Syntax from memory; Microsoft Learn: CROSSFILTER function (DAX) could not be fetched, so unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Syntax from memory; Microsoft Learn: CROSSFILTER function (DAX) could not be fetched, so unverified.
 **Edge cases:** Fails for a missing relationship; does not work in DirectQuery with some settings (from memory); a one-to-one relationship already filters both ways.
 **Likely follow-ups:** 1) *Difference from USERELATIONSHIP?* That activates an inactive relationship. 2) *Performance?* Both-way filters can be slower.
-**Common mistakes:** Using it outside CALCULATE; passing columns in a relationship that does not exist.
+**Common mistakes:** Expecting Both to drop empty departments when nothing is filtered; using it outside CALCULATE; passing columns with no relationship between them.
 
 ### Q60 ⭐ 🔴 What does TREATAS do, and how does it create a virtual relationship?
 **Asked at:** commonly asked (no company-specific report found); advanced DAX, not in any India interview report seen.
@@ -2458,7 +2471,7 @@ Printed output (real run, pandas 3.0.5; reproduces the expected answer, not a DA
 ```
 600
 ```
-**Version / licensing note:** from memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft page was read for this answer). Syntax from memory; Microsoft Learn: TREATAS function (DAX) could not be fetched, so unverified.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Syntax from memory; Microsoft Learn: TREATAS function (DAX) could not be fetched, so unverified.
 **Edge cases:** Data types must match; values not in the target are ignored; column order must match.
 **Likely follow-ups:** 1) *TREATAS vs USERELATIONSHIP?* USERELATIONSHIP needs an existing inactive relationship, TREATAS does not. 2) *Cost?* Very large value lists can be slow.
 **Common mistakes:** Wrong column order; mismatched types; expecting it to filter outside the measure.

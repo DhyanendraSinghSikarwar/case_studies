@@ -1,6 +1,6 @@
 # Book 4 — Power BI & Visualization | Part 2: Power Query transformations in Power BI 🟢🟡
 
-**Target:** 60 questions | **Actual:** 61 questions
+**Target:** 60 questions | **Actual:** 62 questions
 **Scope:** Power BI-specific Power Query: shaping, cleaning, merging, appending, unpivoting, folding, parameters, errors and refresh-related behaviour (not Excel basics, data modelling or DAX).
 
 ### Q1 ⭐⭐⭐ 🟢 What is Power Query in Power BI, and why do we use it before building reports?
@@ -15,7 +15,7 @@
 **Example:** The HR team emails a monthly headcount file with "HR", "hr " and "Human Resources" for the same department. In Power Query you standardise the names once; every future file is fixed on refresh, so the department chart shows one HR bar, not three.
 **DAX / Steps (not run here):** Power BI Desktop > Home tab > Queries group > **Transform data** opens the editor. Left pane = list of queries, centre = data preview, right = Query Settings with Applied Steps.
 **Alternative:** Do the same cleaning in the source system (SQL view) or in Excel by hand. A SQL view is good when the database team owns it; Excel by hand is not repeatable.
-**Version / licensing note:** Power Query is also in Excel, Dataflows and Fabric, not only Power BI (Microsoft Learn: What Is Power Query?). That page's product table lists Excel for Windows and Mac. Microsoft's Power Query UI page says Power BI Desktop can be downloaded for free. Desktop being Windows-only: from memory, unverified.
+**Version / licensing note:** Power Query is also in Excel, Dataflows and Fabric, not only Power BI (Microsoft Learn: What Is Power Query?). That page's product table lists Excel for Windows and Mac. Microsoft's Power Query UI page says Power BI Desktop can be downloaded for free. Desktop is a Windows app (Microsoft Learn: What is Power BI?).
 **Edge cases:** Power Query only prepares data. Calculations that react to slicers (totals, ratios) belong in DAX, not here.
 **Likely follow-ups:** 1) *Is it ETL?* Yes, it covers the transform stage and hands the result to the model. 2) *Does it change my Excel file?* No, the source stays as is.
 **Common mistakes:** Cleaning data by hand in the source file and forgetting to repeat it next month; building charts first and discovering dirty data afterwards.
@@ -30,7 +30,7 @@
 - The editor has a ribbon (tabs: Home, Transform, Add Column, View), a Queries pane, the data preview, and a Query Settings pane with Applied Steps (Microsoft Learn: Query Overview in Power BI Desktop).
 - Right-click menus on columns repeat most ribbon commands.
 **Example:** You loaded the leave-balance file yesterday and now spot blank departments. Home > Transform data takes you back to fix it, and the fix is added as a new step.
-**DAX / Steps (not run here):** 1) Power BI Desktop > **Home** tab > **Queries** group > **Transform data**. 2) Or, when connecting: Get data > pick file > in the Navigator click **Transform Data**. 3) To close and save: **File** > **Close & Apply** (see Q8). 4) Advanced code view: **View** tab > **Advanced Editor**.
+**DAX / Steps (not run here):** 1) Power BI Desktop > **Home** tab > **Queries** group > **Transform data**. 2) Or, when connecting: Get data > pick file > in the Navigator click **Transform Data**. 3) To close and save: **File** > **Close & Apply** (see {{Q8}}). 4) Advanced code view: **View** tab > **Advanced Editor**.
 **Alternative:** Right-click a table in the Data pane (right-hand Fields list) and choose **Edit query** (from memory, unverified wording).
 **Version / licensing note:** Microsoft's page (dated 2026-09-19) says Desktop has a **new Power Query experience in preview** (File > Options and settings > Options > Preview features) and the legacy editor. Transform data on the Home tab opens the editor in both. Your screen may therefore look different from older tutorials.
 **Edge cases:** If the Transform data button is greyed out, no data has been loaded or you are in a view that does not support it (from memory, unverified).
@@ -59,16 +59,20 @@ Table `Employees`:
 Table `Departments`: (1, HR), (2, Finance). Tables `Jan` = Asha, Ravi; `Feb` = Meena.
 
 **DAX / Steps (M code, not run here):**
+Merge query:
 ```m
 let
     Merged   = Table.NestedJoin(Employees, {"DeptID"}, Departments, {"DeptID"}, "Departments", JoinKind.LeftOuter),
-    Expanded = Table.ExpandTableColumn(Merged, "Departments", {"Dept"}),
-    Stacked  = Table.Combine({Jan, Feb})
+    Expanded = Table.ExpandTableColumn(Merged, "Departments", {"Dept"})
 in
-    Stacked
+    Expanded
+```
+Append query (a separate query):
+```m
+= Table.Combine({Jan, Feb})
 ```
 Click-path: Home > Combine > **Merge Queries** (or Merge Queries as New); Home > Combine > **Append Queries** (or Append Queries as New).
-**Alternative:** Instead of merging for a lookup column, load both tables and join them with a relationship in the model (Q38).
+**Alternative:** Instead of merging for a lookup column, load both tables and join them with a relationship in the model ({{Q38}}).
 **Result:** Reproduced with pandas (not run in Power Query): the merge returns 3 rows with Dept = HR, Finance, HR; the append returns 3 rows: Asha, Ravi, Meena.
 **Pandas check:**
 ```python
@@ -94,7 +98,7 @@ Real printed output (pandas 3.0.5):
 2    103  Meena
 ```
 **Version / licensing note:** Both commands and the "as new" variants are described on the Microsoft Learn pages Merge Queries Overview (updated 2026-04) and Append Queries (2026-04). No licence needed beyond Power BI Desktop (free download per Microsoft's Power Query UI page).
-**Edge cases:** Merge keys must have the same data type or matches fail (Q33). Append creates nulls where a column exists in only one table. A left outer merge can duplicate left rows if the right key repeats.
+**Edge cases:** Merge keys must have the same data type or matches fail ({{Q33}}). Append creates nulls where a column exists in only one table. A left outer merge can duplicate left rows if the right key repeats.
 **Likely follow-ups:** 1) *Which join kind is default?* Left outer. 2) *Can you append more than two?* Yes, "Three or more tables".
 **Common mistakes:** Appending tables with different column names and getting half-empty columns; merging on a text key against a number key.
 
@@ -106,7 +110,7 @@ Real printed output (pandas 3.0.5):
 - Select the column(s) first. Selecting all columns removes only fully identical rows; selecting EmpID keeps one row per EmpID.
 - "Meena" and "MEENA" count as different values, so make text one case before removing duplicates (Microsoft Learn: Working with duplicate values).
 - Microsoft warns that Power Query does not guarantee that the first instance is kept.
-**Example:** An employee export has Ravi twice because he changed department. Removing duplicates on EmpID keeps one row, but you must decide which row (Q47 shows how to keep the latest).
+**Example:** An employee export has Ravi twice because he changed department. Removing duplicates on EmpID keeps one row, but you must decide which row ({{Q47}} shows how to keep the latest).
 **Sample data:**
 
 Table `Staff`:
@@ -124,7 +128,7 @@ Table `Staff`:
 = Table.Distinct(Source, {"EmpID"})
 ```
 Click-path: select column(s) > Home > Reduce Rows group > **Remove Rows** > **Remove Duplicates**.
-**Alternative:** Group By EmpID with a Max or "All rows" operation (Q22), which lets you choose which row survives.
+**Alternative:** Group By EmpID with a Max or "All rows" operation ({{Q22}}), which lets you choose which row survives.
 **Result:** Reproduced with pandas: 5 rows before; removing duplicates on all columns leaves 4 (MEENA is different from Meena); on EmpID only leaves 3; after Proper Case on Name and all columns, 3.
 **Pandas check:**
 ```python
@@ -145,9 +149,9 @@ all columns : 4
 EmpID only  : 3
 after Proper, all columns: 3
 ```
-**Version / licensing note:** Behaviour and warnings are from Microsoft Learn: Working with duplicate values (updated 2026-08) and Table.Distinct (PowerQuery M). The same page notes duplicate removal can use much memory when it cannot fold (Q13).
-**Edge cases:** Trailing spaces make "Asha" and "Asha " different (Q18). Blank keys all look duplicates of each other. Keep Duplicates (Home > Keep Rows) shows only the repeated rows, useful for auditing.
-**Likely follow-ups:** 1) *How do you keep the latest?* Sort descending by date, Table.Buffer, then remove duplicates, or use Group By (Q47). 2) *How do you just see the duplicates?* Keep Rows > Keep Duplicates.
+**Version / licensing note:** Behaviour and warnings are from Microsoft Learn: Working with duplicate values (updated 2026-08) and Table.Distinct (PowerQuery M). The same page notes duplicate removal can use much memory when it cannot fold ({{Q13}}).
+**Edge cases:** Trailing spaces make "Asha" and "Asha " different ({{Q18}}). Blank keys all look duplicates of each other. Keep Duplicates (Home > Keep Rows) shows only the repeated rows, useful for auditing.
+**Likely follow-ups:** 1) *How do you keep the latest?* Sort descending by date, Table.Buffer, then remove duplicates, or use Group By ({{Q47}}). 2) *How do you just see the duplicates?* Keep Rows > Keep Duplicates.
 **Common mistakes:** Removing duplicates across all columns when one column differs slightly; forgetting case; assuming the top row is kept.
 
 ### Q5 ⭐⭐⭐ 🟢 How do you change a column's data type in Power Query, and why does it matter?
@@ -192,10 +196,10 @@ as text, sorted descending:   ['9000', '7500', '45000', '120000']
 as number, sorted descending: [120000, 45000, 9000, 7500]
 sum as number: 181500
 ```
-**Version / licensing note:** Type list and menu locations from Microsoft Learn: Data Types in Power Query (updated 2026-08). Decimal Number is a 64-bit floating point; Fixed Decimal always has four decimal places (see Q28).
-**Edge cases:** A value like "NA" makes the conversion produce a cell error (Q19, Q39). Dates stored as text need the right locale (Q41). Changing type before cleaning commas fails (Q7).
-**Likely follow-ups:** 1) *Why not leave it as Any?* Microsoft recommends explicit types. 2) *Can Power Query guess types?* Yes, for files it adds a Changed Type step (Q52).
-**Common mistakes:** Leaving numbers as text; converting before removing symbols like commas; forgetting types on new custom columns.
+**Version / licensing note:** Type list and menu locations from Microsoft Learn: Data Types in Power Query (updated 2026-08). Decimal Number is a 64-bit floating point; Fixed Decimal always has four decimal places (see {{Q28}}).
+**Edge cases:** A value like "NA" makes the conversion produce a cell error ({{Q19}}, {{Q39}}). Dates stored as text need the right locale ({{Q41}}). Changing type before removing stray text such as "INR" fails ({{Q7}}). Thousands commas like "40,000" convert under an English (US or India) locale, but check the locale if commas mean decimals ({{Q41}}).
+**Likely follow-ups:** 1) *Why not leave it as Any?* Microsoft recommends explicit types. 2) *Can Power Query guess types?* Yes, for files it adds a Changed Type step ({{Q52}}).
+**Common mistakes:** Leaving numbers as text; converting before removing stray text such as a currency code; forgetting types on new custom columns.
 
 ### Q6 ⭐⭐⭐ 🟢 How do you handle null or blank values in Power Query?
 **Asked at:** commonly asked (no company-specific report found).
@@ -203,7 +207,7 @@ sum as number: 181500
 **Say this in the interview:** "First I check how many blanks there are with Column Quality. Then it depends on the business meaning: replace with a default like Unknown or 0, fill from neighbouring rows, or remove the rows. I also convert empty text to null first because they are different."
 **Explain simply:**
 - **null** means "no value". An **empty string** ("") looks blank but is text, and functions like Fill Up don't treat it as null (Microsoft Learn: Fill values in a column).
-- Fix options: Replace Values (null to a value), Fill Down/Up (Q20), Remove Empty or filter out, or leave null and handle it in DAX.
+- Fix options: Replace Values (null to a value), Fill Down/Up ({{Q20}}), Remove Empty or filter out, or leave null and handle it in DAX.
 - Choose by meaning: missing bonus is probably 0, missing department is "Unknown", missing employee ID means the row is useless.
 **Example:** In a bonus file, Ravi's bonus is blank. Replacing with 0 keeps him in averages; deleting the row hides him.
 **Sample data:**
@@ -256,8 +260,8 @@ Meena Finance    0.0
 Karan Unknown 2000.0
 ```
 **Version / licensing note:** Replace Values menu locations from Microsoft Learn: Replace values and errors; the empty-vs-null note from Microsoft Learn: Fill values in a column.
-**Edge cases:** Spaces-only cells are neither null nor empty; Trim first (Q18). A 0 is a real value, not blank. Average of a column ignores nulls but includes zeros.
-**Likely follow-ups:** 1) *Null or zero?* Depends: zero means "known none", null means "unknown". 2) *Where do you see blanks quickly?* Column Quality bar (Q23).
+**Edge cases:** Spaces-only cells are neither null nor empty; Trim first ({{Q18}}). A 0 is a real value, not blank. Average of a column ignores nulls but includes zeros.
+**Likely follow-ups:** 1) *Null or zero?* Depends: zero means "known none", null means "unknown". 2) *Where do you see blanks quickly?* Column Quality bar ({{Q23}}).
 **Common mistakes:** Treating "" as null; replacing nulls with 0 without asking whether that changes averages.
 
 ### Q7 ⭐⭐⭐ 🟢 What are Applied Steps in Power Query, and why does their order matter?
@@ -268,21 +272,21 @@ Karan Unknown 2000.0
 - Every transformation is saved as a step; click any step to see the data as it was at that point (Microsoft Learn: Applied Steps).
 - You can rename, delete, reorder (Move before/after or drag) and insert steps. Microsoft shows a warning when inserting in the middle, because later steps may break.
 - "All query steps are carried out in the order they appear" (Microsoft Learn: Query Overview in Power BI Desktop). The engine may reorder internally for folding, but don't rely on that.
-- Good order for speed: remove rows and columns early, expensive operations last (Q45).
-**Example:** Salary arrives as "40,000". Step 1 remove comma, step 2 change type to number gives 40000. Swap them and every salary becomes an error.
+- Good order for speed: remove rows and columns early, expensive operations last ({{Q45}}).
+**Example:** Salary arrives as "INR 40000". Step 1 remove "INR ", step 2 change type to number gives 40000. Swap them and every salary becomes an error.
 **Sample data:**
 
-Table `Pay`: Asha "40,000", Ravi "52,000", Meena "35,000" (all text).
+Table `Pay`: Asha "INR 40000", Ravi "INR 52000", Meena "INR 35000" (all text).
 
 **DAX / Steps (not run here):** View tab > Query Settings (if the pane is hidden). Right-click a step: Rename, Delete, Delete Until End, Insert Step After, Move Before/After, Extract Previous, Properties. The gear icon beside a step reopens its dialog.
-**Alternative:** Edit the same list as code in View > Advanced Editor (Q14).
-**Result:** Reproduced with pandas: removing the comma first gives 40000, 52000, 35000; converting first gives errors for all three (shown as NaN in pandas).
+**Alternative:** Edit the same list as code in View > Advanced Editor ({{Q14}}).
+**Result:** Reproduced with pandas: removing "INR " first gives 40000, 52000, 35000; converting first gives errors for all three (shown as NaN in pandas).
 **Pandas check:**
 ```python
 import pandas as pd
-df = pd.DataFrame({"Emp":["Asha","Ravi","Meena"],"Dept":["HR","HR","Finance"],"Salary":["40,000","52,000","35,000"]})
-# Good order: remove comma, THEN convert to number
-good = df.assign(Salary=pd.to_numeric(df["Salary"].str.replace(",","")))
+df = pd.DataFrame({"Emp":["Asha","Ravi","Meena"],"Dept":["HR","HR","Finance"],"Salary":["INR 40000","INR 52000","INR 35000"]})
+# Good order: remove "INR ", THEN convert to number
+good = df.assign(Salary=pd.to_numeric(df["Salary"].str.replace("INR ","")))
 print(good["Salary"].tolist())
 # Wrong order: convert first -> errors (coerce shows them as NaN)
 bad = pd.to_numeric(df["Salary"], errors="coerce")
@@ -306,7 +310,7 @@ Real printed output (pandas 3.0.5):
 - While you are in the editor you work on a preview of the data. Nothing reaches the report until Close & Apply.
 - Microsoft describes it as: select **Close & Apply** from the editor's File menu; it applies the changes and closes the editor, and Desktop shows a progress dialog (Microsoft Learn: Query Overview in Power BI Desktop).
 - Related choices: **Close** (closes without loading changes), **Apply** (loads but stays in the editor) (from memory, unverified wording).
-- Queries with **Enable load** switched off are not loaded (Q27).
+- Queries with **Enable load** switched off are not loaded ({{Q27}}).
 **Example:** You fix department names in Power Query. The bar chart still shows old names until you click Close & Apply, then it refreshes with the clean names.
 **DAX / Steps (not run here):** Power Query Editor > **File** > **Close & Apply**. Then save the report: Power BI Desktop > File > Save.
 **Alternative:** Home tab > Refresh in the main window re-runs queries from the source and reloads (it does not replace Close & Apply for new steps).
@@ -346,7 +350,7 @@ Table `Attendance` (right):
 | 5 | 22 |
 
 **DAX / Steps (M code, not run here):** `Table.NestedJoin(Employees, {"EmpID"}, Attendance, {"EmpID"}, "Att", JoinKind.LeftOuter)`; other kinds are `JoinKind.RightOuter`, `FullOuter`, `Inner`, `LeftAnti`, `RightAnti`. Click-path: Home > Combine > Merge Queries > pick both tables and key columns > choose Join Kind.
-**Alternative:** Use relationships in the model instead of joining (Q38), or SQL joins at the source.
+**Alternative:** Use relationships in the model instead of joining ({{Q38}}), or SQL joins at the source.
 **Result:** Reproduced with pandas: left outer gives 4 rows (Asha and Karan have no days); right outer gives 3 rows (ID 5 has no name); full outer 5 rows; inner 2 rows (Ravi, Meena); left anti gives Asha and Karan; right anti gives ID 5.
 **Pandas check:**
 ```python
@@ -394,7 +398,7 @@ Right anti
 ```
 **Version / licensing note:** Join-kind list from Microsoft Learn: Merge Queries Overview (updated 2026-04).
 **Edge cases:** Duplicate keys on the right multiply left rows. Nulls in keys match only each other, and keys must share a data type. The anti-join row description on the Microsoft page is terse ("only rows from the left table"); the practical meaning is "left rows with no match".
-**Likely follow-ups:** 1) *Which is default?* Left outer. 2) *How to find missing-from-attendance employees?* Left anti (Q37).
+**Likely follow-ups:** 1) *Which is default?* Left outer. 2) *How to find missing-from-attendance employees?* Left anti ({{Q37}}).
 **Common mistakes:** Picking inner and silently losing unmatched rows; swapping left and right.
 
 ### Q10 ⭐⭐⭐ 🟡 How do you clean a messy employee master (extra spaces, mixed case, inconsistent department names) in Power Query?
@@ -402,7 +406,7 @@ Right anti
 **What the interviewer is checking:** Practical cleaning skills on typical HR data.
 **Say this in the interview:** "I trim spaces, collapse double spaces, apply Capitalize Each Word to names, and standardise departments with Replace Values or a small mapping table. Then I check the result with Column Distribution so I know no variants are left."
 **Explain simply:**
-- **Trim** removes leading and trailing spaces; **Clean** removes hidden control characters; **Capitalize Each Word** fixes case (Q18).
+- **Trim** removes leading and trailing spaces; **Clean** removes hidden control characters; **Capitalize Each Word** fixes case ({{Q18}}).
 - Spaces inside a name ("asha  rao") need a small extra step.
 - For department variants, a **mapping table** (Raw name, Standard name) merged in is easier to maintain than many Replace Values steps.
 **Example:** Five employee rows with "hr", "H.R.", "Human Resources", "Finance ", "fin" become two clean departments: HR and Finance.
@@ -422,10 +426,11 @@ Table `EmpRaw`:
 ```m
 let
     Names = Table.TransformColumns(Source, {{"Name", each Text.Proper(Text.Combine(List.Select(Text.Split(Text.Trim(_), " "), each _ <> ""), " ")), type text}}),
-    Depts = Table.TransformColumns(Names, {{"Dept", each Text.Proper(Text.Trim(_)), type text}}),
-    Fixed = Table.TransformColumns(Depts, {{"Dept", each
-              if _ = "Hr" or _ = "H.R." or _ = "Human Resources" then "HR"
-              else if _ = "Fin" then "Finance" else _, type text}})
+    Fixed = Table.TransformColumns(Names, {{"Dept", each
+              let d = Text.Lower(Text.Trim(_)) in
+                  if d = "hr" or d = "h.r." or d = "human resources" then "HR"
+                  else if d = "fin" or d = "finance" then "Finance"
+                  else Text.Proper(d), type text}})
 in
     Fixed
 ```
@@ -440,9 +445,12 @@ raw = pd.DataFrame({"EmpID":[101,102,103,104,105],
   "Dept":["hr","H.R.","Finance ","fin","Human Resources"]})
 df = raw.copy()
 df["Name"] = df["Name"].str.strip().str.replace(r"\s+"," ",regex=True).str.title()
-df["Dept"] = df["Dept"].str.strip().str.title()
-fix = {"Hr":"HR","H.R.":"HR","Human Resources":"HR","Fin":"Finance"}
-df["Dept"] = df["Dept"].replace(fix)
+def std(x):
+    d = x.strip().lower()                      # compare in lower case, so spelling case cannot slip through
+    if d in ("hr", "h.r.", "human resources"): return "HR"
+    if d in ("fin", "finance"): return "Finance"
+    return x.strip().title()
+df["Dept"] = df["Dept"].map(std)
 print(df.to_string(index=False)); print(df["Dept"].value_counts().to_dict())
 ```
 Real printed output (pandas 3.0.5):
@@ -457,7 +465,7 @@ Real printed output (pandas 3.0.5):
 ```
 **Version / licensing note:** Text function behaviour from Microsoft Learn: Text.Trim, Text.Clean, Text.Proper (PowerQuery M).
 **Edge cases:** Text.Proper lowercases other letters, so "McDonald" becomes "Mcdonald" and "IT" becomes "It"; handle exceptions in the mapping step. Non-breaking spaces may survive Trim (not checked on the Microsoft page); test.
-**Likely follow-ups:** 1) *How to see variants?* Column Distribution or Group By count. 2) *Fuzzy match?* Possible for text merges (Q53).
+**Likely follow-ups:** 1) *How to see variants?* Column Distribution or Group By count. 2) *Fuzzy match?* Possible for text merges ({{Q53}}).
 **Common mistakes:** Cleaning only the display, not the key columns used in merges; typing 20 Replace Values steps instead of using a mapping table.
 
 ### Q11 ⭐⭐⭐ 🟡 What is the difference between adding a custom column in Power Query and creating a calculated column in DAX?
@@ -469,7 +477,7 @@ Real printed output (pandas 3.0.5):
 - DAX calculated column: Table tools > New column, written in **DAX**; it calculates a result for every row and is recalculated when data refreshes.
 - Calculated columns in Import mode are "materialized" at refresh and can slow refresh (same page).
 - Neither reacts to slicers. Only measures do.
-**Example:** Tenure band from years of service. Same logic, two places. If the source is SQL, the Power Query version might fold to the database (Q13).
+**Example:** Tenure band from years of service. Same logic, two places. If the source is SQL, the Power Query version might fold to the database ({{Q13}}).
 **Sample data:**
 
 Table `Employee`:
@@ -510,7 +518,7 @@ Karan          1.0  0-1
 **Version / licensing note:** Column locations and materialization from Microsoft Learn: Using calculated columns in Power BI Desktop (updated 2026-08). Smaller model size for Power Query columns: from memory, unverified.
 **Edge cases:** DAX can use RELATED to reach other tables; M cannot without a merge. A boundary value like exactly 1.0 must fall in one band only (here 0-1).
 **Likely follow-ups:** 1) *Which loads faster?* Depends; Power Query columns need no extra DAX evaluation. 2) *Can a DAX column use a slicer?* No.
-**Common mistakes:** Building a calculated column when a measure is needed (totals/ratios); doing text cleaning in DAX (Q46).
+**Common mistakes:** Building a calculated column when a measure is needed (totals/ratios); doing text cleaning in DAX ({{Q46}}).
 
 ### Q12 ⭐⭐⭐ 🟡 How do you combine many monthly Excel or CSV files from one folder into a single table in Power BI?
 **Asked at:** commonly asked (no company-specific report found); RADACAD publishes a "combine sheets" tutorial, indicating this is a standard technique.
@@ -573,8 +581,8 @@ rows: 6
 ```
 **Version / licensing note:** From Microsoft Learn: Folder connector (updated 2026-10; General availability; Power Query Online needs an on-premises data gateway for folders) and Combine files overview. The folder connector authenticates with Windows credentials per that page.
 **Edge cases:** If one month has an extra column or different header, the combine may error or leave nulls. A file open in Excel can leave a ~$ temp file in the folder that breaks combine; filter it out. Microsoft notes adding a Changed Type step after combining can cause a step-level error if column names changed.
-**Likely follow-ups:** 1) *What if file layouts differ?* Fix the sample query or standardise the files (Q48). 2) *Can you skip bad files?* The dialog has "Skip files with errors".
-**Common mistakes:** Combining everything including non-data files; hard-coding a local path that other users don't have (use a parameter, Q42).
+**Likely follow-ups:** 1) *What if file layouts differ?* Fix the sample query or standardise the files ({{Q48}}). 2) *Can you skip bad files?* The dialog has "Skip files with errors".
+**Common mistakes:** Combining everything including non-data files; hard-coding a local path that other users don't have (use a parameter, {{Q42}}).
 
 ### Q13 ⭐⭐⭐ 🟡 What is query folding, and why does it matter?
 **Asked at:** A Glassdoor Power BI question listing (crowd-sourced, undated; seen as a search snippet only) includes "What is query folding, how can we identify whether a query is folded"; recruiter and training blogs (KORE1, Simpliaxis) raise it too. No company is named.
@@ -593,8 +601,8 @@ SELECT EmpID, Dept FROM dbo.Employees WHERE Joined >= '2025-01-01'
 **DAX / Steps (not run here):** Right-click a step in Applied Steps. If **View Native Query** is enabled, that step folds; if greyed out, folding stopped at or before it (availability depends on the connector).
 **Alternative:** In Power Query Online, folding indicators beside steps and the Query plan show folding visually (Microsoft says these exist only in Power Query Online).
 **Version / licensing note:** Definition, outcomes, sources and the Online-only indicators are from Microsoft Learn: Understanding Query Evaluation and Query Folding in Power Query (updated 2026-08). The page says View Native Query availability depends on the connector.
-**Edge cases:** Engine may reorder steps during optimisation. Merging tables from two different sources cannot fold the merge. Custom columns with complex M often break folding (see Q36).
-**Likely follow-ups:** 1) *How do you check it?* View Native Query (Q35). 2) *Why does it matter for incremental refresh?* It needs folding so only new partitions are queried (Part 7).
+**Edge cases:** Engine may reorder steps during optimisation. Merging tables from two different sources cannot fold the merge. Custom columns with complex M often break folding (see {{Q36}}).
+**Likely follow-ups:** 1) *How do you check it?* View Native Query ({{Q35}}). 2) *Why does it matter for incremental refresh?* It needs folding so only new partitions are queried (Part 7).
 **Common mistakes:** Expecting folding on Excel/CSV; putting a non-foldable step early so every later step runs locally.
 
 ### Q14 ⭐⭐ 🟢 What is the M language, and when would you edit it in the Advanced Editor?
@@ -707,7 +715,7 @@ EmpID  Name Days
 ['EmpID', 'Name', 'Days']
 ```
 **Version / licensing note:** Menu locations from Microsoft Learn: Promote or demote column headers (2024) and Filter a table by row position (2022 date on page; updated 2024).
-**Edge cases:** If the number of title lines changes, the fixed number breaks; use a filter on a column pattern instead. Excel connector can add its own Promoted Headers step automatically (Q52).
+**Edge cases:** If the number of title lines changes, the fixed number breaks; use a filter on a column pattern instead. Excel connector can add its own Promoted Headers step automatically ({{Q52}}).
 **Likely follow-ups:** 1) *How to remove footers?* Remove Bottom Rows. 2) *Demote?* Home > Transform > Use Headers as First Row.
 **Common mistakes:** Promoting before removing the title rows; forgetting to reset data types afterwards.
 
@@ -748,7 +756,7 @@ Remove cols, next month: ['EmpID', 'Name', 'Salary', 'Phone']
 Choose cols, next month: ['EmpID', 'Name', 'Salary']
 ```
 **Version / licensing note:** Menu locations from Microsoft Learn: Choose or remove columns, and Best Practices When Working with Power Query (2026-08).
-**Edge cases:** Choose Columns errors if a chosen column disappears from the source (Q48). Sensitive columns should be removed, not just hidden.
+**Edge cases:** Choose Columns errors if a chosen column disappears from the source ({{Q48}}). Sensitive columns should be removed, not just hidden.
 **Likely follow-ups:** 1) *Hide vs remove?* Hide keeps data in the model. 2) *Remove Other Columns?* Same effect as choose.
 **Common mistakes:** Loading every column "just in case"; using Remove Columns when the source layout keeps changing.
 
@@ -778,7 +786,7 @@ Table `Names`:
 = Table.SplitColumn(Source, "FullName", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.None, false), {"First", "Last"})
 ```
 The exact splitter function the UI generates is from memory, unverified. Click-path: select FullName > Home > **Split Column** > **By Delimiter** > Space > Left-most delimiter > OK.
-**Alternative:** Column From Examples (Q49) or Text.BeforeDelimiter and Text.AfterDelimiter in a custom column.
+**Alternative:** Column From Examples ({{Q49}}) or Text.BeforeDelimiter and Text.AfterDelimiter in a custom column.
 **Result:** Reproduced with pandas: left-most split gives (Asha, Rao), (Ravi, Kumar), (Meena, "Iyer Nair"), (Karan, null); right-most gives (Asha, Rao), (Ravi, Kumar), ("Meena Iyer", Nair), (Karan, null).
 **Pandas check:**
 ```python
@@ -843,7 +851,7 @@ Real printed output (pandas 3.0.5):
 ```
 **Version / licensing note:** Behaviour from Microsoft Learn: Text.Trim, Text.Clean, Text.Proper (PowerQuery M); the ribbon label "Capitalize Each Word" maps to Text.Proper: from memory, unverified.
 **Edge cases:** Text.Proper turns "IT" into "It" and "McDonald" into "Mcdonald". Replace line breaks with a space before Clean if words would stick together.
-**Likely follow-ups:** 1) *Trim inner spaces?* Split and rejoin (Q10). 2) *Does Trim fix nulls?* Null stays null.
+**Likely follow-ups:** 1) *Trim inner spaces?* Split and rejoin ({{Q10}}). 2) *Does Trim fix nulls?* Null stays null.
 **Common mistakes:** Expecting Trim to remove double spaces in the middle; using Clean to remove normal spaces.
 
 ### Q19 ⭐⭐ 🟢 What is the difference between Replace Values and Replace Errors?
@@ -889,8 +897,8 @@ errors after type change: 2
 Replace Errors with 0: [40000.0, 0.0, 35000.0, 0.0]
 ```
 **Version / licensing note:** Menu paths from Microsoft Learn: Replace values and errors (2024) and Dealing with errors (2025-06).
-**Edge cases:** Replace Values is case-sensitive and finds only the exact value. Replace Errors hides real problems; check Column Quality first (Q23). Replacing errors with 0 can distort averages.
-**Likely follow-ups:** 1) *Why not just remove errors?* You lose rows. 2) *Step-level vs cell-level errors?* Step-level stops the query; cell-level shows Error in cells (Q39).
+**Edge cases:** Replace Values is case-sensitive and finds only the exact value. Replace Errors hides real problems; check Column Quality first ({{Q23}}). Replacing errors with 0 can distort averages.
+**Likely follow-ups:** 1) *Why not just remove errors?* You lose rows. 2) *Step-level vs cell-level errors?* Step-level stops the query; cell-level shows Error in cells ({{Q39}}).
 **Common mistakes:** Using Replace Values on a cell that is an error (it cannot match); replacing all errors with 0 without checking why.
 
 ### Q20 ⭐⭐ 🟢 How do you use Fill Down and Fill Up, and when are they needed?
@@ -974,7 +982,7 @@ Table `Perf`:
 = Table.AddColumn(Source, "Band", each if [Rating] >= 5 then "Top" else if [Rating] >= 3 then "Good" else "Low", type text)
 = Table.AddColumn(Source, "Bonus", each [Salary] * [Rating] / 10, type number)
 ```
-**Alternative:** Write the conditional as a custom column directly (same M), or use DAX SWITCH in the model (Q11).
+**Alternative:** Write the conditional as a custom column directly (same M), or use DAX SWITCH in the model ({{Q11}}).
 **Result:** Reproduced with pandas: Bands are Top, Good, Good, Low; bonuses are 20000, 15600, 14000, 12000.
 **Pandas check:**
 ```python
@@ -994,7 +1002,7 @@ Karan       2   60000  Low 12000.0
 ```
 **Version / licensing note:** From Microsoft Learn: Add a conditional column (updated 2026-06) and Add a custom column (2025-08, updated 2026-08). Online has a Data type picker in the custom column dialog; Desktop does not, per that page.
 **Edge cases:** Clause order matters (put the strictest first). Column names in M are case-sensitive. Null in a comparison gives null, so add a null check.
-**Likely follow-ups:** 1) *Which folds better?* Simple conditional logic can fold; complex custom M may not (Q36). 2) *Can the dialog edit a custom step?* Microsoft says simple formulas become a friendly dialog.
+**Likely follow-ups:** 1) *Which folds better?* Simple conditional logic can fold; complex custom M may not ({{Q36}}). 2) *Can the dialog edit a custom step?* Microsoft says simple formulas become a friendly dialog.
 **Common mistakes:** Wrong clause order giving everyone "Good"; forgetting to set the new column's type.
 
 ### Q22 ⭐⭐ 🟢 How do you use Group By in Power Query (for example, headcount by department)?
@@ -1005,7 +1013,7 @@ Karan       2   60000  Low 12000.0
 - "Group" means rows with the same value in a column (the same Department) are bundled together.
 - Each bundle becomes one row; you choose what to calculate for it: Count Rows, Count Distinct Rows, Sum, Average, Min, Max.
 - The Advanced option lets you group by several columns (Department + Location) and add several summaries at once.
-- The detail rows are gone after this step, so keep the original query if you still need them (see Q32, Reference).
+- The detail rows are gone after this step, so keep the original query if you still need them (see {{Q32}}, Reference).
 **Example:** 6 employees, headcount and total salary per department.
 **Sample data:** Table `Employees`
 
@@ -1056,13 +1064,13 @@ Sales          2        85000
 - Column Quality: a small bar under each header with Valid / Error / Empty percentages. It tells you at a glance if a column has blanks or errors.
 - Column Distribution: a mini bar chart per column plus counts of Distinct (different values) and Unique (values appearing exactly once). A "unique" count equal to the row count suggests a key column such as EmpID.
 - Column Profile: a large panel for the selected column with statistics (count, min, max, average, etc.) and a value-frequency chart.
-- By default the profile looks only at the first 1,000 rows; the status bar at the bottom can switch it to the entire data set (from memory, unverified; the sources file lists this option as unconfirmed). Profiling the whole set is slower on big data.
+- By default the profile looks only at the first 1,000 rows; the status bar at the bottom can switch it to the entire data set (from memory, unverified). Profiling the whole set is slower on big data.
 **Example:** In an attendance extract, Column Quality shows 8% Empty in `ExitDate`; that is expected (active staff) but 8% Empty in `EmpID` is a problem.
 **DAX / Steps:** Menu click-path, **not run here**: View tab > Data Preview group > tick Column quality, Column distribution, Column profile.
 **Alternative:** Use Home > Keep Rows > ... or sort/filter to eyeball problems; or in Excel use a pivot table of counts. Profiling is quicker.
-**Version / licensing note:** Available in Power BI Desktop's Power Query Editor; the Power Query best-practices page (per research/Book04_Part02_sources.md, fetched in the research wave) lists profiling tools. Exact menu text from memory, unverified.
+**Version / licensing note:** Available in Power BI Desktop's Power Query Editor; the Power Query best-practices page lists profiling tools. Exact menu text from memory, unverified.
 **Edge cases:** Judging "100% valid" from the first 1,000 rows can miss errors further down.
-**Likely follow-ups:** (1) "Where do errors come from?" Bad type conversions (Q39). (2) "Does profiling change the data?" No, it only displays.
+**Likely follow-ups:** (1) "Where do errors come from?" Bad type conversions ({{Q39}}). (2) "Does profiling change the data?" No, it only displays.
 **Common mistakes:** Trusting the default 1,000-row sample; confusing Distinct with Unique.
 
 ### Q24 ⭐⭐ 🟢 How do you extract the year, month name or day of week from a date column in Power Query?
@@ -1089,7 +1097,7 @@ Table.AddColumn(Hires, "MonthName", each Date.MonthName([JoinDate]), type text)
 Table.AddColumn(Hires, "DayName", each Date.DayOfWeekName([JoinDate]), type text)
 ```
 (chain each AddColumn as its own step, or use `Date.DayOfWeek([JoinDate], Day.Sunday)` for a number).
-**Alternative:** Do it in a DAX calculated column `YEAR(...)`, `FORMAT(...,"mmmm")`, but Power Query is preferred for fixed cleaning (Q46); best of all, use a calendar table (Q54).
+**Alternative:** Do it in a DAX calculated column `YEAR(...)`, `FORMAT(...,"mmmm")`, but Power Query is preferred for fixed cleaning ({{Q46}}); best of all, use a calendar table ({{Q54}}).
 **Result:** Reproduced with pandas: 2025-01-15 = 2025, January, Wednesday; 2024-07-04 = 2024, July, Thursday; 2023-12-31 = 2023, December, Sunday (Sunday-first numbering 0).
 **Pandas check:**
 ```python
@@ -1109,7 +1117,7 @@ Real printed output (pandas 3.0.5):
    103 2023-12-31  2023  December    Sunday                       0
 ```
 **Version / licensing note:** From memory, unverified (Microsoft Learn not reachable here). Month and day names follow the Power Query culture setting, from memory, unverified.
-**Edge cases:** Text dates (Q41) fail until converted; nulls stay null; month names sort alphabetically in a report unless you add a month-number column and use Sort by Column.
+**Edge cases:** Text dates ({{Q41}}) fail until converted; nulls stay null; month names sort alphabetically in a report unless you add a month-number column and use Sort by Column.
 **Likely follow-ups:** (1) "Why sort by month number?" Otherwise April comes before January. (2) "Fiscal year?" Add a custom column with a rule.
 **Common mistakes:** Extracting from a text column; using Transform (which overwrites) instead of Add Column.
 
@@ -1171,7 +1179,7 @@ Asha     3    1
 Ravi     0    3
 no aggregation -> ValueError
 ```
-**Version / licensing note:** Both are core Power Query transforms; menu names from memory, unverified. Unpivot options are described on the Microsoft Learn "Unpivot columns" page (per sources file, fetched in the research wave).
+**Version / licensing note:** Both are core Power Query transforms; menu names from memory, unverified. Unpivot options are described on the Microsoft Learn "Unpivot columns" page.
 **Edge cases:** Pivot with duplicates and no aggregation raises an error; null cells are dropped on unpivot.
 **Likely follow-ups:** (1) "Which is better for a model?" Long. (2) "What happens to blanks?" Unpivot drops null values.
 **Common mistakes:** Pivoting with the wrong Values column; leaving a wide month-per-column table in the model.
@@ -1203,7 +1211,7 @@ no aggregation -> ValueError
 ```m
 Table.ExpandTableColumn(Merged, "Departments", {"DeptName"}, {"DeptName"})
 ```
-**Alternative:** Skip the merge and create a relationship in the model (Q38).
+**Alternative:** Skip the merge and create a relationship in the model ({{Q38}}).
 **Result:** Reproduced with pandas: EmpID 1 Sales, 2 HR, 3 null (no match).
 **Pandas check:**
 ```python
@@ -1219,8 +1227,8 @@ Real printed output (pandas 3.0.5):
      2      20       HR
      3      30      NaN
 ```
-**Version / licensing note:** Per the Merge queries overview page (in sources file, fetched in the research wave): six join kinds, matching types, expand or aggregate. UI wording from memory, unverified.
-**Edge cases:** Duplicate keys in the right table multiply rows; a null result means no match (check Q33).
+**Version / licensing note:** Per the Merge queries overview page: six join kinds, matching types, expand or aggregate. UI wording from memory, unverified.
+**Edge cases:** Duplicate keys in the right table multiply rows; a null result means no match (check {{Q33}}).
 **Likely follow-ups:** (1) "Why did my row count grow?" Duplicate keys on the right. (2) "Aggregate vs expand?" Aggregate keeps one row per left row.
 **Common mistakes:** Leaving the Table column unexpanded and loading it; expanding every column instead of the needed ones.
 
@@ -1233,11 +1241,11 @@ Real printed output (pandas 3.0.5):
 - It still refreshes as needed when queries that reference it refresh.
 - Benefits: smaller model, a cleaner field list, less memory.
 **Example:** A raw `Raw_Attendance` query is cleaned by `Attendance_Clean`; only `Attendance_Clean` is loaded.
-**DAX / Steps:** **Not run here.** In the Power Query Editor, right-click the query in the left Queries pane > untick Enable load (also under Include in report refresh). Close & Apply.
+**DAX / Steps:** **Not run here.** In the Power Query Editor, right-click the query in the left Queries pane > untick Enable load. Close & Apply.
 **Alternative:** Delete the query if no other query uses it; or keep it loaded for debugging, then hide the table in the model view.
-**Version / licensing note:** From memory, unverified (Microsoft Learn not reachable here); the sources file marks the exact "Enable load" menu name as unconfirmed.
+**Version / licensing note:** From memory, not checked against Microsoft Learn, including the exact "Enable load" menu name.
 **Edge cases:** Disabling load on a query used in a relationship or measure breaks them; Enable load and Include in report refresh are separate options on the same right-click menu (their exact interaction: from memory, unverified).
-**Likely follow-ups:** (1) "Staging pattern?" See Q59. (2) "Hide vs disable load?" Hiding keeps the table in the model; disabling removes it.
+**Likely follow-ups:** (1) "Staging pattern?" See {{Q59}}. (2) "Hide vs disable load?" Hiding keeps the table in the model; disabling removes it.
 **Common mistakes:** Loading every helper query and bloating the model; disabling a query that visuals depend on.
 
 ### Q28 ⭐⭐ 🟢 What is the difference between Fixed Decimal Number, Decimal Number and Whole Number data types in Power Query?
@@ -1254,7 +1262,7 @@ Real printed output (pandas 3.0.5):
 ```m
 Table.TransformColumnTypes(Payroll, {{"Salary", Currency.Type}, {"Days", Int64.Type}, {"Rating", type number}})
 ```
-**Alternative:** Change the type in the model's Column tools after loading; but doing it in Power Query is better (Q46).
+**Alternative:** Change the type in the model's Column tools after loading; but doing it in Power Query is better ({{Q46}}).
 **Result:** Reproduced with plain Python as an illustration of float vs exact decimals (not Power Query): float 0.1 + 0.2 = 0.30000000000000004, exact decimal 0.3.
 **Pandas check:**
 ```python
@@ -1275,7 +1283,7 @@ Real printed output (pandas 3.0.5):
 ### Q29 ⭐⭐ 🟢 Your refresh fails because the source Excel file was moved. How do you fix the data source path?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you know where source paths live and why parameters help.
-**Say this in the interview:** "In Desktop I go to Home > Transform data > Data source settings, choose Change Source for that file and point it to the new path. Better still, my file path is a parameter, so I change it in one place. For a published report I fix it in the dataset's data source credentials and, if needed, the gateway."
+**Say this in the interview:** "In Desktop I go to Home > Transform data > Data source settings, choose Change Source for that file and point it to the new path. Better still, my file path is a parameter, so I change it in one place. For a published report I republish, or change the path parameter in the semantic model's settings, then check credentials and the gateway separately."
 **Explain simply:**
 - Power Query stores the path inside the first step (Source) of the query.
 - Data source settings lists every connection in the file, so one change updates all queries that use it.
@@ -1283,7 +1291,7 @@ Real printed output (pandas 3.0.5):
 - A moved local file in a published report needs a gateway (a small program that lets the cloud service reach files on your own computer).
 **Example:** `HR_Master.xlsx` moved from `C:\HR\2025` to `D:\HR\Master`; after Change Source, refresh works.
 **DAX / Steps:** **Not run here.** Home tab > Queries group > Transform data (dropdown) > Data source settings > Change Source > browse the new file > OK > Close > Refresh.
-**Alternative:** Create a parameter (Q42) `FilePath` and use it in Source; or store files in SharePoint/OneDrive so the URL does not change.
+**Alternative:** Create a parameter ({{Q42}}) `FilePath` and use it in Source; or store files in SharePoint/OneDrive so the URL does not change.
 **Version / licensing note:** Desktop steps from memory, unverified. Gateway needs for local files are covered in Part 7; not re-verified here.
 **Edge cases:** Sheet or table names inside the file must still exist; credentials may need re-entering.
 **Likely follow-ups:** (1) "How to avoid this?" Parameter or SharePoint. (2) "Service refresh still fails?" Check gateway and credentials.
@@ -1309,7 +1317,7 @@ Real printed output (pandas 3.0.5):
 ```m
 Table.UnpivotOtherColumns(Attendance_Wide, {"EmpID", "Name"}, "Day", "Status")
 ```
-**Alternative:** Select the D1-D3 columns and use Unpivot Only Selected Columns (Q31); it works but a new day column is not included.
+**Alternative:** Select the D1-D3 columns and use Unpivot Only Selected Columns ({{Q31}}); it works but a new day column is not included.
 **Result:** Reproduced with pandas: 6 rows: Asha P/A/P, Ravi P/P/L.
 **Pandas check:**
 ```python
@@ -1329,19 +1337,20 @@ Real printed output (pandas 3.0.5):
      2 Ravi  D3      L
 rows: 6
 ```
-**Version / licensing note:** Unpivot options and their refresh behaviour with new columns: per Microsoft Learn "Unpivot columns" (summarised in research/Book04_Part02_sources.md, fetched in the research wave). Menu names from memory.
-**Edge cases:** Null cells are removed in unpivot (absent days could vanish); header text like "01-Jan" must be converted to dates; merged header cells or top rows must be cleaned first (Q15).
+**Version / licensing note:** Unpivot options and their refresh behaviour with new columns: per Microsoft Learn "Unpivot columns". Menu names from memory.
+**Edge cases:** Null cells are removed in unpivot (absent days could vanish); header text like "01-Jan" must be converted to dates; merged header cells or top rows must be cleaned first ({{Q15}}).
 **Likely follow-ups:** (1) "How to count absences?" `COUNTROWS(FILTER(Attendance_Long, Attendance_Long[Status] = "A"))` in DAX (not run here), where `Attendance_Long` is the unpivoted table. (2) "Why not leave it wide?" Hard to slice by date.
-**Common mistakes:** Picking the day columns and unpivoting only those, which misses next month's columns; forgetting to rename Attribute/Value.
+**Common mistakes:** Using Unpivot Only Selected Columns on the day columns, which misses next month's columns; forgetting to rename Attribute/Value.
 
 ### Q31 ⭐⭐ 🟡 What is the difference between Unpivot Columns, Unpivot Other Columns and Unpivot Only Selected Columns?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you understand which option survives new columns.
-**Say this in the interview:** "Unpivot Columns and Unpivot Only Selected Columns both unpivot just the columns I selected and keep that fixed list. Unpivot Other Columns unpivots everything except the selected ones, so columns added later are unpivoted automatically."
+**Say this in the interview:** "Unpivot Columns and Unpivot Other Columns usually write the same step, which unpivots everything except the columns that stay, so columns added later are unpivoted too. Unpivot Only Selected Columns keeps a fixed list. I check the formula bar to see which step I got."
 **Explain simply:**
-- In Power Query, "Unpivot Columns" on the menu fixes the selected columns by name in the generated step (the Learn page describes it as unpivoting the selected columns); "Unpivot Only Selected Columns" does the same by name.
-- "Unpivot Other Columns" fixes the columns you did not select as identifiers; every other current and future column is unpivoted.
-- Choose Other Columns when the number of month/day columns will grow.
+- **Unpivot Columns:** you select the columns to turn into rows, but the generated step normally names the columns you did *not* select (`Table.UnpivotOtherColumns`), so a new month column is picked up on refresh.
+- **Unpivot Other Columns:** you select the columns to keep. Same kind of step, and your intention is clearer.
+- **Unpivot Only Selected Columns:** the step lists the unpivoted columns by name (`Table.Unpivot`); a new column stays as a separate column.
+- Some online guides say plain Unpivot Columns ignores new columns. Do not argue from memory: read the step in the formula bar in your own version.
 **Example:** Jan, Feb present now; Mar added next month.
 **Sample data:** Table `Leaves_Wide`
 
@@ -1352,11 +1361,13 @@ rows: 6
 
 **DAX / Steps:** M, **not run here**.
 ```m
+// Unpivot Columns (Jan, Feb selected) or Unpivot Other Columns (EmpID, Name selected)
 Table.UnpivotOtherColumns(Leaves_Wide, {"EmpID","Name"}, "Month", "Days")
+// Unpivot Only Selected Columns (Jan, Feb selected)
 Table.Unpivot(Leaves_Wide, {"Jan","Feb"}, "Month", "Days")
 ```
 **Alternative:** Rename the columns and filter later; not recommended.
-**Result:** Reproduced with pandas: today both give 4 rows. After a Mar column is added: Other Columns gives 6 rows (Mar included); Only Selected [Jan, Feb] gives 4 rows and Mar stays as a separate column.
+**Result:** Reproduced with pandas: today both give 4 rows. After a Mar column is added: Other Columns (also what plain Unpivot Columns normally writes) gives 6 rows (Mar included); Only Selected [Jan, Feb] gives 4 rows and Mar stays as a separate column.
 **Pandas check:**
 ```python
 import pandas as pd
@@ -1374,10 +1385,10 @@ today, only selected: (4, 4)
 after Mar, Other Columns  : (6, 4)
 after Mar, Only Selected  : (4, 5)
 ```
-**Version / licensing note:** Per Microsoft Learn "Unpivot columns" (via research/Book04_Part02_sources.md, fetched in the research wave): three options and refresh behaviour with new columns. I did not re-read the page.
-**Edge cases:** If a selected column is renamed or removed at the source, Only Selected breaks (see Q48).
-**Likely follow-ups:** (1) "Which is the default for a monthly file?" Other Columns. (2) "Does it keep nulls?" No, nulls are dropped.
-**Common mistakes:** Assuming plain "Unpivot Columns" picks up new columns.
+**Version / licensing note:** Based on Microsoft Learn "Unpivot columns" as shown in search results (2026-12-24); M not run here.
+**Edge cases:** If a selected column is renamed or removed at the source, Only Selected breaks (see {{Q48}}).
+**Likely follow-ups:** (1) "Which would you pick for a monthly file?" Unpivot Other Columns. (2) "How do you know which step you got?" Read the formula bar or Advanced Editor. (3) "Does it keep nulls?" No, nulls are dropped.
+**Common mistakes:** Choosing Only Selected for a file that gains a column every month; trusting the menu name without reading the generated step.
 
 ### Q32 ⭐⭐ 🟡 What is the difference between Reference and Duplicate for a query?
 **Asked at:** commonly asked (no company-specific report found).
@@ -1386,11 +1397,11 @@ after Mar, Only Selected  : (4, 5)
 **Explain simply:**
 - Duplicate: a full copy of the query's steps; later edits to the original do not affect the copy. The raw source is read again for each query.
 - Reference: starts from the result of another query; edits upstream flow down. Think of a recipe that says "take the cleaned dough" instead of re-making it.
-- Reference is the base of the staging pattern (Q59).
+- Reference is the base of the staging pattern ({{Q59}}).
 **Example:** `Employees_Clean` is referenced to make `Active_Employees` (filter) and `Exits` (filter), so cleaning is written once.
-**DAX / Steps:** **Not run here.** In the Queries pane, right-click the query > Reference (or Duplicate). Check the result in View > Query Dependencies (Q50).
-**Alternative:** Copy-paste the steps into a new query (manual duplicate), or use a custom function (Q55) for repeated logic.
-**Version / licensing note:** From memory, unverified. The Towards Data Science blog snippet in the sources file mentions a circular-reference limit; I did not fetch it.
+**DAX / Steps:** **Not run here.** In the Queries pane, right-click the query > Reference (or Duplicate). Check the result in View > Query Dependencies ({{Q50}}).
+**Alternative:** Copy-paste the steps into a new query (manual duplicate), or use a custom function ({{Q55}}) for repeated logic.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Do not make circular references. Whether the source is read once or several times depends on caching; for slow sources test refresh time (from memory, unverified).
 **Likely follow-ups:** (1) "Which is better for performance?" Reference usually avoids repeated work, but not guaranteed. (2) "Can deleting the original break the reference?" Yes.
 **Common mistakes:** Duplicating a query five times and then fixing a bug five times.
@@ -1400,11 +1411,11 @@ after Mar, Only Selected  : (4, 5)
 **What the interviewer is checking:** Practical debugging of key mismatches.
 **Say this in the interview:** "First data type: text 101 does not match number 101. Then hidden spaces, letter case, leading zeros, and finally the join kind and the right column pair. I Trim and Clean, make case consistent, set both keys to the same type, and re-check the merge preview."
 **Explain simply:**
-- Same data type is required on both sides (Merge queries overview, per the sources file).
+- Same data type is required on both sides (Merge queries overview).
 - Matching in Power Query is case-sensitive and exact; "e003" and "E003" differ.
 - Trailing spaces and non-printing characters make "E002 " different from "E002".
 - Also check you picked the right key columns, the join kind (left outer shows nulls for non-matches), and that the other table is not filtered.
-- Fuzzy matching (Q53) is only a last resort and works for text only.
+- Fuzzy matching ({{Q53}}) is only a last resort and works for text only.
 **Example:** HR master vs attendance, EmpIDs typed by hand.
 **Sample data:** Table `Master` and table `Attendance`
 
@@ -1444,9 +1455,9 @@ before cleaning: [20.0, nan, nan, 19.0]
 after Trim + Upper: [20, 18, 22, 19]
 text "101" == number 101 ? False
 ```
-**Version / licensing note:** Merge type and matching rules per Microsoft Learn "Merge queries overview" (via sources file, fetched in the research wave); case-sensitivity detail from memory, unverified.
+**Version / licensing note:** Merge type and matching rules per Microsoft Learn "Merge queries overview"; case-sensitivity detail from memory, unverified.
 **Edge cases:** Leading zeros lost when numbers were typed as whole numbers ("007" vs 7); duplicate keys multiply rows.
-**Likely follow-ups:** (1) "How to see mismatches?" Left anti join (Q37). (2) "Is the match case-sensitive?" Yes by default.
+**Likely follow-ups:** (1) "How to see mismatches?" Left anti join ({{Q37}}). (2) "Is the match case-sensitive?" Yes by default.
 **Common mistakes:** Cleaning one side only; fixing the type after the merge step instead of before.
 
 ### Q34 ⭐⭐ 🟡 How do you append tables whose column names do not match exactly?
@@ -1456,7 +1467,7 @@ text "101" == number 101 ? False
 **Explain simply:**
 - Append stacks rows of one table below another, like pasting more rows.
 - Power Query lines up columns with identical names; a column that exists in only one table gets null for the other table's rows.
-- Rename first (right-click header > Rename), or choose Transform > Use First Row as Headers where needed.
+- Rename first (right-click header > Rename).
 **Example:** Hyderabad file has `Dept`, Pune file has `Department` and an extra `City`.
 **Sample data:** Tables `Hyd` and `Pune`
 
@@ -1496,9 +1507,9 @@ after rename:
      2    IT  NaN
      3 Sales Pune
 ```
-**Version / licensing note:** From memory, unverified. Folder-combine structure requirement per the Folder connector page in the sources file (same structure needed).
+**Version / licensing note:** From memory, not checked against Microsoft Learn. The Folder connector page requires files with the same structure.
 **Edge cases:** Different data types in the same column turn it to Any or cause errors; column-name case differences also count as different names.
-**Likely follow-ups:** (1) "Append vs merge?" Rows vs columns. (2) "Many files?" Use the folder connector (Q12).
+**Likely follow-ups:** (1) "Append vs merge?" Rows vs columns. (2) "Many files?" Use the folder connector ({{Q12}}).
 **Common mistakes:** Appending before renaming and loading two near-identical columns.
 
 ### Q35 ⭐⭐ 🟡 How do you check whether a step in Power Query is folding to the source?
@@ -1508,13 +1519,13 @@ after rename:
 **Explain simply:**
 - Query folding means Power Query translates your steps into one SQL statement that the database runs, instead of downloading everything and processing it locally.
 - View Native Query greyed out means that step cannot be pushed to the source.
-- Excel and CSV files do not fold (per Microsoft Learn "Query evaluation and query folding", from sources file, fetched in the research wave); folding is mainly for relational sources like SQL Server.
+- Excel and CSV files do not fold (per Microsoft Learn "Query evaluation and query folding"); folding is mainly for relational sources like SQL Server.
 - Once a step breaks folding, all later steps usually run locally.
 **Example:** SQL Server table with 5 million attendance rows: filter by year folds (the server sends only 1 year); adding an Index column afterwards does not.
 **DAX / Steps:** **Not run here.** In Power Query Editor, Applied Steps pane > right-click a step > View Native Query. For more detail: View tab > Query plan (when available, from memory, unverified).
 **Alternative:** Look at the status icons in the Applied Steps (newer builds show folding indicators, from memory, unverified) or run SQL Profiler / the database's trace to see queries.
-**Version / licensing note:** View Native Query availability and folding rules: Microsoft Learn "Query evaluation and query folding" (per sources file). Query plan and indicator availability: from memory, unverified.
-**Edge cases:** Native-query (hand-written SQL) sources may disable View Native Query yet still run on the server (Q58).
+**Version / licensing note:** View Native Query availability and folding rules: Microsoft Learn "Query evaluation and query folding". Query plan and indicator availability: from memory, unverified.
+**Edge cases:** Native-query (hand-written SQL) sources may disable View Native Query yet still run on the server ({{Q58}}).
 **Likely follow-ups:** (1) "Greyed out at step 5, what now?" Move foldable steps before it. (2) "Why care?" Speed.
 **Common mistakes:** Assuming everything folds; checking only the last step.
 
@@ -1525,12 +1536,12 @@ after rename:
 **Explain simply:**
 - Folding fails when a step has no equivalent in the source (SQL).
 - Typical culprits: cross-source merges, custom columns using complex M, index columns, some text and date functions, Table.Buffer, hand-written native queries that you then keep transforming.
-- This depends on the source and connector; test with View Native Query (Q35).
-- Reordering steps, so foldable steps (filter, remove columns, sort, group) come first, often restores folding for them (steps can be reordered, per the folding basics page in the sources file).
+- This depends on the source and connector; test with View Native Query ({{Q35}}).
+- Reordering steps, so foldable steps (filter, remove columns, sort, group) come first, often restores folding for them.
 **Example:** Filter FY2025 rows first (folds), then add a custom tenure column (does not fold): server filters, Power BI computes tenure on the 100k remaining rows instead of 5 million.
 **DAX / Steps:** Concept, **not run here**. Test: right-click each step > View Native Query.
 **Alternative:** Push the logic to the source: a SQL view with the custom column, then Power Query reads the view.
-**Version / licensing note:** The list of exact breakers varies by connector and version: from memory, unverified; a Fabric Community thread in the sources file (not fetched) mentions custom columns and cross-source merges.
+**Version / licensing note:** The list of exact breakers varies by connector and version: from memory; community threads often mention custom columns and cross-source merges.
 **Edge cases:** Files (Excel, CSV) never fold, so this question applies mostly to databases.
 **Likely follow-ups:** (1) "Does a filter fold?" Usually yes. (2) "What if you must use a non-folding step?" Put it last, or filter first.
 **Common mistakes:** Assuming "custom column" always breaks folding (not always; simple expressions can fold); not testing.
@@ -1543,7 +1554,7 @@ after rename:
 - Left Anti join keeps rows from the first (left) table that have no match in the second.
 - The merged Table column in the result is empty for every row, so you can delete it.
 - Reverse the tables or use Right Anti to find attendance IDs missing from the master (usually typos).
-- Clean keys first (Q33), otherwise matching employees look missing.
+- Clean keys first ({{Q33}}), otherwise matching employees look missing.
 **Example:** 5 on the HR master, attendance has 101, 102, 104 (twice) and 106.
 **Sample data:** Tables `HR_Master` and `Attendance`
 
@@ -1582,7 +1593,7 @@ Real printed output (pandas 3.0.5):
 left anti (in master, not in attendance): [103, 105]
 right anti (in attendance, not in master): [106]
 ```
-**Version / licensing note:** Six join kinds including left anti per Microsoft Learn "Merge queries overview" (via sources file, fetched in the research wave).
+**Version / licensing note:** Six join kinds including left anti per Microsoft Learn "Merge queries overview".
 **Edge cases:** Duplicate attendance rows (104 twice) do not matter for anti join; a blank (null) EmpID matches only another blank, so clean blanks first.
 **Likely follow-ups:** (1) "Right Anti?" Attendance IDs not in master. (2) "Why not relationship?" Relationships do not list non-matches directly.
 **Common mistakes:** Using Inner join; putting tables in the wrong order.
@@ -1596,11 +1607,11 @@ right anti (in attendance, not in master): [106]
 - Merge: a one-time join at refresh that creates a wider table (more columns, maybe more memory).
 - Merge is also needed when you want to enrich rows (get department name on each row) and then load one table.
 - Do not merge big facts into dimensions for no reason; it duplicates data and loses model flexibility.
-**Example:** Merge for "employees missing from attendance" (Q37); relationship for Department-to-Employee reporting.
+**Example:** Merge for "employees missing from attendance" ({{Q37}}); relationship for Department-to-Employee reporting.
 **DAX / Steps:** Concept, **not run here**. Merge: Home > Merge Queries. Relationship: Model view > drag key from one table to the other.
 **Alternative:** A DAX calculated column with `RELATED` when a relationship exists.
 **Version / licensing note:** From memory, unverified; relationships belong to Part 3.
-**Edge cases:** Merging on a many-to-many key duplicates rows; a merge on a folding source may fold, a cross-source merge may not (Q36).
+**Edge cases:** Merging on a many-to-many key duplicates rows; a merge on a folding source may fold, a cross-source merge may not ({{Q36}}).
 **Likely follow-ups:** (1) "Which is faster?" Relationships are usually leaner. (2) "Can I do both?" Yes.
 **Common mistakes:** Merging everything into one giant flat table; merging then also creating a relationship on the same key.
 
@@ -1609,11 +1620,11 @@ right anti (in attendance, not in master): [106]
 **What the interviewer is checking:** That you find and fix bad values rather than ignore them.
 **Say this in the interview:** "I find the error rows with Keep Errors, look at what the values are, and fix the cause: clean the text, then convert again. For leftover values I use Replace Errors or a try ... otherwise, deliberately and with a count, so I never silently drop real data."
 **Explain simply:**
-- DataFormat.Error means a cell cannot be turned into the type, for example "N/A" into a number or "50,000" under a locale that does not accept commas.
-- Steps: Home > Keep Rows > Keep Errors to see offenders; fix (Replace Values, remove commas/symbols, change locale); then convert.
-- Replace Errors turns error cells into a value (null or 0); try ... otherwise does this inside a formula (Q43).
+- DataFormat.Error means a cell cannot be turned into the type, for example "N/A" into a number, or "INR 50000" with a currency code inside the cell.
+- Steps: Home > Keep Rows > Keep Errors to see offenders; fix (Replace Values, remove currency text/symbols, change locale); then convert.
+- Replace Errors turns error cells into a value (null or 0); try ... otherwise does this inside a formula ({{Q43}}).
 - Decide whether null or 0 is right: a null salary is not the same as 0.
-**Example:** Salary column typed as text containing "N/A" and "50,000".
+**Example:** Salary column typed as text containing "N/A" and "INR 50000".
 **Sample data:** Table `Payroll_Raw`
 
 | EmpID | Salary (text) |
@@ -1621,32 +1632,32 @@ right anti (in attendance, not in master): [106]
 | 1 | 45000 |
 | 2 | N/A |
 | 3 | 52000 |
-| 4 | 50,000 |
+| 4 | INR 50000 |
 
 **DAX / Steps:** M, **not run here**.
 ```m
-= Table.TransformColumns(Payroll_Raw, {{"Salary", each try Number.FromText(Text.Replace(_, ",", "")) otherwise null, type number}})
+= Table.TransformColumns(Payroll_Raw, {{"Salary", each try Number.FromText(Text.Trim(Text.Replace(_, "INR", ""))) otherwise null, type number}})
 ```
 Click-path to inspect: select column > Home > Keep Rows > Keep Errors.
 **Alternative:** Convert, then Transform > Replace Errors (null); simpler but hides the reason.
-**Result:** Reproduced with pandas: naive conversion makes N/A and 50,000 errors (2 errors, sum of valid = 97,000); after removing commas only N/A is left null, giving 45000, null, 52000, 50000 (sum 147,000).
+**Result:** Reproduced with pandas: naive conversion makes N/A and INR 50000 errors (2 errors, sum of valid = 97,000); after removing "INR" only N/A is left null, giving 45000, null, 52000, 50000 (sum 147,000).
 **Pandas check:**
 ```python
 import pandas as pd
-raw = pd.DataFrame({"EmpID":[1,2,3,4],"Salary":["45000","N/A","52000","50,000"]})
+raw = pd.DataFrame({"EmpID":[1,2,3,4],"Salary":["45000","N/A","52000","INR 50000"]})
 naive = pd.to_numeric(raw.Salary, errors="coerce")
 print("naive:", naive.tolist(), "errors:", int(naive.isna().sum()), "sum of valid:", naive.sum())
-fixed = pd.to_numeric(raw.Salary.str.replace(",",""), errors="coerce")
-print("after removing commas:", fixed.tolist(), "sum:", fixed.sum())
+fixed = pd.to_numeric(raw.Salary.str.replace("INR",""), errors="coerce")
+print("after removing INR:", fixed.tolist(), "sum:", fixed.sum())
 ```
 Real printed output (pandas 3.0.5):
 ```text
 naive: [45000.0, nan, 52000.0, nan] errors: 2 sum of valid: 97000.0
-after removing commas: [45000.0, nan, 52000.0, 50000.0] sum: 147000.0
+after removing INR: [45000.0, nan, 52000.0, 50000.0] sum: 147000.0
 ```
-**Version / licensing note:** try/otherwise per Microsoft Learn "Error handling" (via sources file, fetched in the research wave).
+**Version / licensing note:** try/otherwise per Microsoft Learn "Error handling".
 **Edge cases:** Errors in rows that are filtered out do not fail the refresh; errors in rows loaded to the model stay as error cells (how the Service and visuals then behave: from memory, unverified), so fix or count them before loading.
-**Likely follow-ups:** (1) "Replace with 0?" Only if 0 is meaningful. (2) "Locale issue?" See Q41.
+**Likely follow-ups:** (1) "Replace with 0?" Only if 0 is meaningful. (2) "Locale issue?" See {{Q41}}.
 **Common mistakes:** Replacing errors with 0 and hiding bad data; ignoring the Keep Errors check.
 
 ### Q40 ⭐⭐ 🟡 How do you create a tenure band column (0-1, 1-3, 3+ years) from a joining date in Power Query?
@@ -1737,7 +1748,7 @@ Real printed output (pandas 3.0.5):
 day-first  : ['2025-12-31', '2025-01-05', '2025-02-01']
 month-first: [nan, '2025-05-01', '2025-01-02']
 ```
-**Version / licensing note:** The menu name "Using Locale" is listed as unconfirmed in the sources file; from memory, unverified.
+**Version / licensing note:** The menu name "Using Locale" is from memory, not checked against Microsoft Learn.
 **Edge cases:** Mixed formats in one column; two-digit years; ambiguous dates that parse without an error but give the wrong date (05/01).
 **Likely follow-ups:** (1) "Which dates fail loudly?" Those with day over 12. (2) "Could DAX fix it?" Only awkwardly; do it in Power Query.
 **Common mistakes:** Letting auto-detect type guess; trusting dates that did not error.
@@ -1756,7 +1767,7 @@ month-first: [nan, '2025-05-01', '2025-01-02']
 
 | Parameter | Type | Current value |
 |---|---|---|
-| FolderPath | Text | src_dev |
+| FolderPath | Text | C:\HR\Dev\ |
 
 **DAX / Steps (not run here):**
 1. Home > Manage Parameters > New Parameter. Name `FolderPath`, Type Text, Current Value your folder. Repeat for `ServerName` if needed.
@@ -1789,7 +1800,7 @@ src_prod 5 rows
 ```
 **Version / licensing note:** Parameters work in Power Query in Excel and Power BI Desktop; multi-value (list) parameters are only in Power Query Online (Microsoft Learn: Parameters - Power Query, updated 2026-04). The claim that a parameter used in a data source call does not trigger Formula.Firewall errors is from memory, unverified.
 **Edge cases:** A parameter holding a path breaks if the new machine uses a different drive letter. After publishing, scheduled refresh still needs the service to reach that path (gateway; Part 7).
-**Likely follow-ups:** 1) *Parameter vs query?* A parameter is one constant value you can edit in a dialog; a query returns a table. 2) *Can a parameter feed a custom function?* Yes (Q55).
+**Likely follow-ups:** 1) *Parameter vs query?* A parameter is one constant value you can edit in a dialog; a query returns a table. 2) *Can a parameter feed a custom function?* Yes ({{Q55}}).
 **Common mistakes:** Leaving the type as Any; typing the path with a missing trailing backslash so `FolderPath & "file.csv"` joins wrongly.
 
 ### Q43 ⭐⭐ 🟡 How do you use try ... otherwise in Power Query?
@@ -1855,9 +1866,9 @@ Divya       abc    0.0
 - During development, Keep First Rows to speed up preview, then remove it.
 - Use Column quality / distribution / profile to spot junk.
 **Example:** A 5-million-row attendance table loads every column from SQL and filters to this year only at the end. Moving the date filter to step 2 (which folds) lets the database return only the rows needed.
-**Sample data:** Table `Employees_Raw` (8 rows): 5 are Active.
+**Sample data:** The 8-row `Employees_Raw` table in {{Q45}} (5 are Active).
 **DAX / Steps (not run here):** View tab > Column quality, Column distribution, Column profile (from memory, unverified path). Right-click a step > View Native Query. Home > Keep Rows / Remove Columns early.
-**Alternative:** Move heavy cleaning upstream (a SQL view or a dataflow, Q60), or set up incremental refresh (Q56).
+**Alternative:** Move heavy cleaning upstream (a SQL view or a dataflow, {{Q60}}), or set up incremental refresh ({{Q56}}).
 **Result:** Reproduced with pandas: a sort placed before the filter works on 8 rows, after the filter on 5. At scale this is the saving, but real timings were not measured here.
 **Pandas check:**
 ```python
@@ -1872,7 +1883,7 @@ rows: 8 active: 5
 sort before filter sorts 8 rows; sort after filter sorts 5 rows
 ```
 **Version / licensing note:** Folding, "filter early", "expensive operations last" and the folding indicators (Power Query Online only) are from Microsoft Learn: Understanding Query Evaluation and Query Folding; Best Practices When Working with Power Query. Refresh time limits (2 h Pro, 5 h Premium) are from Microsoft Learn: Configure incremental refresh (2026-07).
-**Edge cases:** Merging a folded SQL table with a CSV can force Power Query to pull the whole SQL table locally. Privacy levels can force buffering (Q57).
+**Edge cases:** Merging a folded SQL table with a CSV can force Power Query to pull the whole SQL table locally. Privacy levels can force buffering ({{Q57}}).
 **Likely follow-ups:** 1) *How do you know a step folds?* View Native Query is available. 2) *When is a full refresh unavoidable?* Small tables or non-date-filterable sources.
 **Common mistakes:** Adding many "Changed Type" and sort steps early; loading unused columns; testing only on the small preview.
 
@@ -1971,7 +1982,7 @@ Real printed output (pandas 3.0.5):
 **Explain simply:**
 - Group By EmpID; the aggregation returns a whole row, not just a number.
 - `Table.Max(_, {"EffectiveDate", "RecordID"})` returns the largest row in each group: latest date first, and RecordID breaks a tie (passing a list of columns as the comparison rule: from memory, unverified).
-- Alternative: sort descending, then Remove Duplicates on EmpID. Microsoft warns there is no guarantee which duplicate stays; buffering the sorted table first is a widely used workaround (a forum recommendation in the sources file, not a Microsoft guarantee).
+- Alternative: sort descending, then Remove Duplicates on EmpID. Microsoft warns there is no guarantee which duplicate stays; buffering the sorted table first is a widely used workaround (a forum recommendation, not a Microsoft guarantee).
 - Always test for ties.
 **Example:** Salary history: employee 103 has two records on the same date.
 **Sample data:** Table `Salary_History`.
@@ -2024,7 +2035,7 @@ rows at the max date per employee: {101: 1, 102: 1, 103: 2}
 ```
 **Version / licensing note:** Table.Max, Table.Group, Table.Sort, Table.Distinct, Table.ExpandRecordColumn semantics from their Microsoft Learn PowerQuery M pages (fetched). Grouping with Table.Max may not fold on database sources (not verified).
 **Edge cases:** Ties on date; null dates (how nulls sort); employees with a single record; text dates sorting alphabetically (convert to date first).
-**Likely follow-ups:** 1) *Why not just Remove Duplicates after sorting?* Order is not guaranteed unless buffered (Q61). 2) *Earliest record instead?* Table.Min or sort ascending.
+**Likely follow-ups:** 1) *Why not just Remove Duplicates after sorting?* Order is not guaranteed unless buffered ({{Q61}}). 2) *Earliest record instead?* Table.Min or sort ascending.
 **Common mistakes:** Sorting by a text date; ignoring ties; using Group By with Max date only and losing the other columns.
 
 ### Q48 ⭐⭐ 🔴 A refresh breaks with 'The column of the table wasn't found' after the source file changed. Why does this happen and how do you make the query more resilient?
@@ -2052,7 +2063,7 @@ let
 in
     Selected
 ```
-**Alternative:** Ask the data owner to freeze headers, or load through a staging query that standardises names once (Q59).
+**Alternative:** Ask the data owner to freeze headers, or load through a staging query that standardises names once ({{Q59}}).
 **Result:** Reproduced with pandas: selecting `["EmpID","Name","Dept","Salary"]` on the new file raises KeyError for Dept. Renaming first gives Dept = HR, Finance. Without the rename, `UseNull` style gives Dept = NaN for both rows.
 **Pandas check:**
 ```python
@@ -2160,7 +2171,7 @@ Raw_Attendance -> ['Fact_Attendance']
 ```
 **Version / licensing note:** The Desktop menu location is from memory, unverified. Diagram view is "only available in Power Query Online" per Microsoft Learn: Diagram view - Power Query (2026-06).
 **Edge cases:** Disabled-load queries still appear. Reference chains can make refresh evaluate a base query more than once (from memory, unverified).
-**Likely follow-ups:** 1) *Reference vs Duplicate?* Reference follows changes in the original (Microsoft documents this). 2) *How to group queries?* Right-click > Move to Group.
+**Likely follow-ups:** 1) *Reference vs Duplicate?* Reference follows changes in the original (Microsoft documents this); see {{Q32}}. 2) *How to group queries?* Right-click > Move to Group.
 **Common mistakes:** Deleting a "staging" query that others depend on; never looking at the view in big files.
 
 ### Q51 ⭐ 🟢 What is the difference between Power Query in Excel and Power Query in Power BI Desktop?
@@ -2171,10 +2182,10 @@ Raw_Attendance -> ['Fact_Attendance']
 - Microsoft's table lists the M engine and Power Query Desktop in both Excel (Windows and Mac) and Power BI.
 - Power BI also has Power Query Online and dataflows; Excel desktop does not.
 - Microsoft states connectors, authentication, destinations and capabilities can differ by host.
-- Power BI Desktop runs on Windows only (as in Q1: from memory, unverified; the sources file has this only from vendor blogs, not Microsoft); Excel for Mac has Power Query, but privacy levels are not supported on Excel for Mac.
+- Power BI Desktop runs on Windows only (see {{Q1}}); Excel for Mac has Power Query, but privacy levels are not supported on Excel for Mac.
 **Example:** An HR analyst cleans a joiners list in Excel for a quick pivot; the same query pasted into Power BI feeds a shared dashboard.
 **DAX / Steps (not run here):** Excel: Data tab > Get Data > Launch Power Query Editor. Power BI Desktop: Home > Transform data. M code can be copied via Advanced Editor.
-**Alternative:** Use Dataflows (Q60) when many reports need the same prepared data.
+**Alternative:** Use Dataflows ({{Q60}}) when many reports need the same prepared data.
 **Version / licensing note:** Hosts, Online vs Desktop, dataflows table from Microsoft Learn: What Is Power Query? (2026-09-30). "Free" from Microsoft Learn: Download Power BI Desktop (2026-10-09); the Windows 10 or later requirement: from memory, unverified. Excel Mac privacy levels from Microsoft Learn: Privacy Levels in Power Query (2026-08).
 **Edge cases:** Some connectors exist in one host only. A query copied between hosts may need credential setup and different privacy settings.
 **Likely follow-ups:** 1) *Can I copy queries between them?* Yes via Advanced Editor or copy/paste. 2) *Does Excel refresh on a schedule?* Not on its own; Microsoft names Power BI as a product with scheduled refresh.
@@ -2222,7 +2233,7 @@ Real printed output (pandas 3.0.5):
 ```
 **Version / licensing note:** 200-row detection, settings path and locale behaviour from Microsoft Learn: Data Types in Power Query (2026-08). Desktop only for the options path.
 **Edge cases:** Only the first 200 rows are inspected, so later bad values error at refresh. Extra Changed Type steps pile up if you keep adding them.
-**Likely follow-ups:** 1) *Fix a US/UK date?* Using Locale (Q41). 2) *Why Any type is bad?* It disables type-specific features.
+**Likely follow-ups:** 1) *Fix a US/UK date?* Using Locale ({{Q41}}). 2) *Why Any type is bad?* It disables type-specific features.
 **Common mistakes:** Letting IDs become numbers; accepting the auto step without checking errors.
 
 ### Q53 ⭐ 🟡 What is fuzzy matching in a Power Query merge, and when would you use it?
@@ -2392,7 +2403,7 @@ Divya    7.0  5+ yrs
 **Likely follow-ups:** 1) *Function vs parameter?* Parameter is a value; function is logic. 2) *Where used in folder combine?* Transform file function.
 **Common mistakes:** Editing the generated function by hand and losing the link to the sample query; forgetting to update invoke arguments.
 
-### Q56 ⭐ 🟡 What are RangeStart and RangeEnd, and how do they connect Power Query to incremental refresh?
+### Q56 ⭐⭐ 🟡 What are RangeStart and RangeEnd, and how do they connect Power Query to incremental refresh?
 **Asked at:** an EY intern review snippet mentions scheduled vs incremental refresh (one anecdote, content not detailed); no RangeStart-specific report found.
 **What the interviewer is checking:** Do you know the reserved parameters and why the filter must fold?
 **Say this in the interview:** "RangeStart and RangeEnd are two date/time parameters with those exact, case-sensitive names. I filter my date column with them, and the service overrides their values for each partition, so only recent partitions refresh. I keep one end inclusive and the other exclusive so rows are not duplicated, and I make sure the filter folds to the source."
@@ -2594,14 +2605,14 @@ all fact EmpIDs in Dim_Employee: True
    103        1 2026-09           18
 ```
 **Version / licensing note:** Split queries (Extract Previous), groups, Reference from Microsoft Learn: Best Practices When Working with Power Query and Diagram view (describes Enable load for Online; Desktop right-click is from memory, unverified).
-**Edge cases:** Many references from one base source can read it multiple times at refresh (from memory, unverified); keys must be unique in dimensions; privacy firewall issues when mixing sources across references (Q57).
-**Likely follow-ups:** 1) *Reference vs Duplicate?* Q50. 2) *Where does the star schema belong?* Part 3.
+**Edge cases:** Many references from one base source can read it multiple times at refresh (from memory, unverified); keys must be unique in dimensions; privacy firewall issues when mixing sources across references ({{Q57}}).
+**Likely follow-ups:** 1) *Reference vs Duplicate?* {{Q32}}. 2) *Where does the star schema belong?* Part 3.
 **Common mistakes:** Loading staging queries; dimensions with duplicate keys; hard-coding transformations in every query.
 
 ### Q60 ⭐ 🟡 What is a dataflow, and how does it relate to Power Query?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know dataflows are Power Query in the cloud for reuse?
-**Say this in the interview:** "A dataflow is Power Query running as a cloud service. I build and schedule the cleaning once in the browser, store the result, and many reports and datasets reuse it, so everyone gets one consistent version of, say, the employee table."
+**Say this in the interview:** "A dataflow is Power Query running as a cloud service. I build and schedule the cleaning once in the browser, store the result, and many reports and semantic models reuse it, so everyone gets one consistent version of, say, the employee table."
 **Explain simply:**
 - Dataflows use Power Query Online, the browser experience.
 - Goals: reusable logic, a single source of truth, less load on source systems, and (Gen1) storing data in Azure Data Lake Gen2.
@@ -2624,8 +2635,8 @@ all fact EmpIDs in Dim_Employee: True
 - It may or may not help; it can slow queries because all data is read and stored, and it prevents downstream folding.
 - If you only want to stop folding, use `Table.StopFolding` instead.
 - Table.Sort and Table.Distinct pages recommend buffering for predictable ordering.
-**Example:** Keep latest record per employee: sort descending, then remove duplicates; buffer the sorted table so which duplicate survives is predictable (Q47).
-**Sample data:** The Q47 `Salary_History` table.
+**Example:** Keep latest record per employee: sort descending, then remove duplicates; buffer the sorted table so which duplicate survives is predictable ({{Q47}}).
+**Sample data:** The {{Q47}} `Salary_History` table.
 **DAX / Steps (not run here):**
 ```m
 let
@@ -2660,3 +2671,51 @@ buffered reads: 1
 **Edge cases:** Large tables exhaust memory; buffering early blocks folding for every later step; buffering is shallow (nested tables, lists, records stay as-is).
 **Likely follow-ups:** 1) *Buffer vs StopFolding?* StopFolding avoids reading into memory. 2) *When is it a mistake?* Right after Source on a big SQL table.
 **Common mistakes:** Sprinkling Table.Buffer everywhere hoping for speed; buffering before filters.
+
+### Q62 ⭐⭐ 🟡 An AI assistant wrote a Power Query step for you. How do you check it, and what would you never paste into it?
+**Asked at:** typical of current "how did you check the AI's answer?" follow-ups (interview-prep sites, seen as search snippets); not a specific company's question.
+**What the interviewer is checking:** That you test generated code instead of trusting it, and that you protect employee data.
+**Say this in the interview:** "I treat it as a draft. I read the step, then test it on a small sample where I know the answer, comparing row count, totals, and the number of nulls and errors before and after. I especially look for silent fixes such as 'otherwise 0'. I never paste real employee data, salaries, IDs, passwords or server details into a public AI tool; I describe the columns and use made-up rows."
+**Explain simply:**
+- The M code may run without any error and still give a wrong total.
+- `try ... otherwise 0` hides bad values by turning them into zero. `otherwise null` keeps them visible so you can count them.
+- Also check: does the step refer to columns that exist, does it keep query folding ({{Q35}}), and will it still work next month?
+- Follow your company's AI policy. If there is none, ask before sharing anything from work.
+**Example:** You ask for "convert the Salary text column to numbers". The assistant returns a step that runs cleanly but drops one real salary from the total.
+**Sample data:** Table `Pay_Raw` (made-up values)
+
+| EmpID | Salary (text) |
+|---|---|
+| 1 | 45000 |
+| 2 | INR 52000 |
+| 3 | N/A |
+| 4 | 60000 |
+
+**DAX / Steps:** M, **not run here**.
+```m
+// AI draft: no error on screen, but bad values become 0
+= Table.TransformColumns(Pay_Raw, {{"Salary", each try Number.FromText(_) otherwise 0, type number}})
+
+// Checked version: remove the currency code, keep unreadable values as null
+= Table.TransformColumns(Pay_Raw, {{"Salary", each try Number.FromText(Text.Trim(Text.Replace(_, "INR", ""))) otherwise null, type number}})
+```
+**Alternative:** Convert the type without try, use Keep Errors to see the bad rows, then fix them ({{Q39}}). Slower, but nothing is hidden.
+**Result:** Reproduced with pandas: the draft gives a total of 105000 with two zeros; the checked step gives 157000 with one blank row to report back to HR.
+**Pandas check:**
+```python
+import pandas as pd
+pay = pd.DataFrame({"EmpID":[1,2,3,4],"Salary":["45000","INR 52000","N/A","60000"]})
+ai = pd.to_numeric(pay.Salary, errors="coerce").fillna(0)          # like: try ... otherwise 0
+mine = pd.to_numeric(pay.Salary.str.replace("INR",""), errors="coerce")
+for name, col in [("AI step", ai), ("Fixed step", mine)]:
+    print(name, "| rows:", len(col), "| total:", int(col.sum()), "| zeros:", int((col==0).sum()), "| blanks:", int(col.isna().sum()))
+```
+Real printed output (pandas 3.0.5):
+```text
+AI step | rows: 4 | total: 105000 | zeros: 2 | blanks: 0
+Fixed step | rows: 4 | total: 157000 | zeros: 0 | blanks: 1
+```
+**Version / licensing note:** The try ... otherwise syntax is covered in {{Q43}}. What an AI tool stores or trains on depends on the tool and your company's contract; check, do not assume.
+**Edge cases:** A real salary of 0 and a hidden error look the same after `otherwise 0`. Made-up sample rows should include the awkward cases (blank, text, currency code).
+**Likely follow-ups:** (1) "Where has AI been wrong for you?" Give one real example of your own and how you caught it. (2) "Interviewer bans AI: convert the column now." Use Replace Values for "INR", then change type, then Keep Errors. (3) "What can you safely share?" Column names, types, made-up rows and the error message with names removed.
+**Common mistakes:** Saying "it ran, so it is right"; pasting a real payroll extract into a public chatbot.

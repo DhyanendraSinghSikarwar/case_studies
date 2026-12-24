@@ -1,18 +1,18 @@
 # Book 4 — Power BI & Visualization | Part 5: DAX Advanced (Filter Context, Time Intelligence, ALL vs ALLEXCEPT, RANKX, Variables) 🔴
 
-**Target:** 35 questions | **Actual:** 35 questions
+**Target:** 35 questions | **Actual:** 36 questions
 **Scope:** advanced practical DAX for analysts: filter and row context, CALCULATE modifiers (ALL, ALLEXCEPT, ALLSELECTED, REMOVEFILTERS, KEEPFILTERS), context transition, time intelligence, RANKX and Top N, variables, DAX debugging and performance. Basics (calculated column vs measure, SUM vs SUMX, COUNT, basic CALCULATE) are in Part 4.
 
-**Pandas setup for the short checks in Q1 to Q18 (run once, then each check runs as written; Q19 onward are self-contained):**
+**Pandas setup for the short checks that use the tables `S`, `M`, `E`, `T` and `P` (run this once, then those checks run as written; the other checks are self-contained):**
 ```python
 import pandas as pd
 S = pd.DataFrame({"Region":["North"]*3+["East"]*3+["West"]*3, "Product":["Laptop","Phone","Tablet"]*3,
-                  "Amount":[300,200,100,200,100,50,100,150,50]})                  # Sales table of Q1
-m24 = [100,120,90,150,130,170,160,180,140,200,190,210]; m25 = [110,130,100,170,150,190]   # monthly totals of Q4
+                  "Amount":[300,200,100,200,100,50,100,150,50]})                  # Sales table of {{Q1}}
+m24 = [100,120,90,150,130,170,160,180,140,200,190,210]; m25 = [110,130,100,170,150,190]   # monthly totals of {{Q4}}
 M = pd.DataFrame({"Year":[2024]*12+[2025]*6, "Sales":m24+m25})
-E = pd.DataFrame({"Employee":["Asha","Ravi","Meena","Karan","Divya"], "Salary":[85000,62000,74000,58000,91000]})   # Q6
-T = pd.DataFrame({"Salary":[91000,85000,85000,74000,62000,62000]})                # Q16
-P = pd.DataFrame({"Product":list("ABCDEFG"), "Sales":[500,420,420,380,300,250,90]})  # Q17, Q18
+E = pd.DataFrame({"Employee":["Asha","Ravi","Meena","Karan","Divya"], "Salary":[85000,62000,74000,58000,91000]})   # {{Q6}}
+T = pd.DataFrame({"Salary":[91000,85000,85000,74000,62000,62000]})                # {{Q16}}
+P = pd.DataFrame({"Product":list("ABCDEFG"), "Sales":[500,420,420,380,300,250,90]})  # {{Q17}}, {{Q18}}
 ```
 All DAX and click-paths in this part are not run here (no DAX engine, Power BI or Power Query is available); every result is reproduced with pandas.
 
@@ -47,7 +47,7 @@ Total Sales = SUM ( Sales[Amount] )
 Grand Total = CALCULATE ( [Total Sales], ALL ( Sales ) )
 Region Total = CALCULATE ( [Total Sales], ALLEXCEPT ( Sales, Sales[Region] ) )
 ```
-**Alternative:** `CALCULATE ( [Total Sales], REMOVEFILTERS ( Sales[Product] ) )` gives the same Region Total when Product is the only other filter (see Q29).
+**Alternative:** `CALCULATE ( [Total Sales], REMOVEFILTERS ( Sales[Product] ) )` gives the same Region Total when Product is the only other filter (see {{Q29}}).
 **Result:** (reproduced with pandas) in the North rows:
 
 | Region | Product | Total Sales | Grand Total | Region Total |
@@ -61,9 +61,9 @@ Region Total = CALCULATE ( [Total Sales], ALLEXCEPT ( Sales, Sales[Region] ) )
 tot = S.Amount.sum(); north = S[S.Region=="North"].Amount.sum()
 print(tot, north)   # 1250 600
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** ALLEXCEPT keeps filters only on the columns you list; a slicer on any other column of that table is removed too. In a visual that has no filter on the kept column, ALLEXCEPT behaves like ALL.
-**Likely follow-ups:** 1) *Does ALL ignore slicers?* Yes, all of them on that table (use ALLSELECTED to respect them, Q7). 2) *Why do some experts avoid ALLEXCEPT?* It is fragile when columns are added (Q29).
+**Likely follow-ups:** 1) *Does ALL ignore slicers?* Yes, all of them on that table (use ALLSELECTED to respect them, {{Q7}}). 2) *Why do some experts avoid ALLEXCEPT?* It is fragile when columns are added ({{Q29}}).
 **Common mistakes:** Naming a column from another table in ALLEXCEPT; using ALL(Table) when only one column should be cleared.
 
 ### Q2 ⭐⭐⭐ 🟢 Why do time intelligence functions need a date table, and what rules must it follow?
@@ -77,11 +77,11 @@ print(tot, north)   # 1250 600
 - Mark it as a date table, and relate its Date column to the date column in the fact table (one-to-many, Date table on the one side).
 - Use the date table's columns (Month, Year) in visuals, not the fact table's dates.
 **Example:** An HR table of joining dates has no row for 5 March because nobody joined. Without a full calendar, "same period last year" can land on a missing day and give wrong or blank numbers.
-**DAX / Steps:** Creation steps in Q11. Check: Table view > select Date column > the table should show as marked (click-path from memory; not run here, no Power BI available).
-**Alternative:** Rely on Power BI's automatic date/time hidden tables (an option in Options > Data Load). Fine for quick work, but you cannot share one calendar across tables or add fiscal columns, so a real date table is preferred.
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
-**Edge cases:** Fact data with dates beyond the calendar end are not covered; time-of-day values in the fact column break the relationship match; several date columns in one fact table need extra relationships (Q22).
-**Likely follow-ups:** 1) *Can I use the fact table's date column?* Only with auto date/time; a dedicated table is better. 2) *Fiscal year?* Add FY columns or use the year-end argument (Q24).
+**DAX / Steps:** Creation steps in {{Q11}}. Check: Table view > select Date column > the table should show as marked (click-path from memory; not run here, no Power BI available).
+**Alternative:** Rely on Power BI's automatic date/time hidden tables (an option in Options > Data Load). Fine for quick work, but you cannot share one calendar across tables or add fiscal columns, so a real date table is preferred. Newer **calendar-based time intelligence** (calendars defined on your own columns) is still a preview feature, so do not present it as the default.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** Fact data with dates beyond the calendar end are not covered; time-of-day values in the fact column break the relationship match; several date columns in one fact table need extra relationships ({{Q22}}).
+**Likely follow-ups:** 1) *Can I use the fact table's date column?* Only with auto date/time; a dedicated table is better. 2) *Fiscal year?* Add FY columns or use the year-end argument ({{Q24}}).
 **Common mistakes:** Building the calendar only from the dates that appear in the data; not marking it; leaving it unrelated.
 
 ### Q3 ⭐⭐⭐ 🟡 Write a DAX measure for percentage of total sales (each product's share of the grand total).
@@ -93,7 +93,7 @@ print(tot, north)   # 1250 600
 - DIVIDE returns blank instead of an error if the denominator is 0.
 - Format the measure as Percentage.
 **Example:** Laptop sells 600 out of 1,250 in total, so its share is 48%.
-**Sample data:** Table Sales in Q1 (grouped by product):
+**Sample data:** Table Sales in {{Q1}} (grouped by product):
 
 | Product | Total Sales |
 |---|---|
@@ -106,14 +106,14 @@ print(tot, north)   # 1250 600
 Total Sales = SUM ( Sales[Amount] )
 % of Total = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( Sales[Product] ) ) )
 ```
-**Alternative:** Use `REMOVEFILTERS ( Sales[Product] )` instead of ALL, or use ALLSELECTED if the share should be of what the slicers selected (Q7).
+**Alternative:** Use `REMOVEFILTERS ( Sales[Product] )` instead of ALL, or use ALLSELECTED if the share should be of what the slicers selected ({{Q7}}).
 **Result:** (reproduced with pandas) Laptop 48.0%, Phone 36.0%, Tablet 16.0%; the Total row shows 100%.
 **Pandas check:**
 ```python
 p = S.groupby("Product").Amount.sum(); print((p/p.sum()*100).round(1).to_dict())
 # {'Laptop': 48.0, 'Phone': 36.0, 'Tablet': 16.0}
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** With a Region slicer, ALL(Sales[Product]) still keeps the Region filter, so the share is of the region total; use ALL(Sales) for the true grand total. Blank products show nothing.
 **Likely follow-ups:** 1) *Percent of parent in a hierarchy?* Use ISINSCOPE-based logic (later question). 2) *Why DIVIDE over `/`?* Safe zero handling.
 **Common mistakes:** Using ALL on the whole table when only one column should be cleared; writing the denominator as SUM, which still obeys the row filter.
@@ -146,16 +146,16 @@ p = S.groupby("Product").Amount.sum(); print((p/p.sum()*100).round(1).to_dict())
 Total Sales = SUM ( Sales[Amount] )
 Sales YTD = TOTALYTD ( [Total Sales], Dates[Date] )
 ```
-**Alternative:** `CALCULATE ( [Total Sales], DATESYTD ( Dates[Date] ) )` (Q9).
+**Alternative:** `CALCULATE ( [Total Sales], DATESYTD ( Dates[Date] ) )` ({{Q9}}).
 **Result:** (reproduced with pandas) 2025: Jan 110, Feb 240, Mar 340, Apr 510, May 660, Jun 850. 2024: Jan 100, Feb 220, Mar 310, Apr 460, May 590, Jun 760.
 **Pandas check:**
 ```python
 M["YTD"] = M.groupby("Year").Sales.cumsum(); print(M[M.Year==2025].YTD.tolist())
 # [110, 240, 340, 510, 660, 850]
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
-**Edge cases:** Month with no data still shows the carried YTD; a year-level total shows the full-year YTD. For a 31 March year end use the year_end_date argument (Q24).
-**Likely follow-ups:** 1) *MTD/QTD?* Q13. 2) *Fiscal year?* Q24.
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
+**Edge cases:** Month with no data still shows the carried YTD; a year-level total shows the full-year YTD. For a 31 March year end use the year_end_date argument ({{Q24}}).
+**Likely follow-ups:** 1) *MTD/QTD?* {{Q13}}. 2) *Fiscal year?* {{Q24}}.
 **Common mistakes:** Passing the fact table's date column; no marked date table; showing YTD against a Month name text column that sorts alphabetically.
 
 ### Q5 ⭐⭐⭐ 🟡 Write a DAX measure for year-over-year (YoY) sales growth percentage.
@@ -167,7 +167,7 @@ M["YTD"] = M.groupby("Year").Sales.cumsum(); print(M[M.Year==2025].YTD.tolist())
 - `SAMEPERIODLASTYEAR` shifts the dates in the current filter back one year.
 - A variable (VAR) stores a value once so it is easy to read and reuse.
 **Example:** March 2025 sales 100 vs March 2024 90: growth = 10/90 = 11.1%.
-**Sample data:** Monthly totals as in Q4.
+**Sample data:** Monthly totals as in {{Q4}}.
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
 ```dax
 Sales PY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( Dates[Date] ) )
@@ -176,14 +176,14 @@ VAR Cur = [Total Sales]
 VAR PY  = [Sales PY]
 RETURN DIVIDE ( Cur - PY, PY )
 ```
-**Alternative:** `CALCULATE ( [Total Sales], DATEADD ( Dates[Date], -1, YEAR ) )` for the prior-year measure (Q10).
+**Alternative:** `CALCULATE ( [Total Sales], DATEADD ( Dates[Date], -1, YEAR ) )` for the prior-year measure ({{Q10}}).
 **Result:** (reproduced with pandas) 2025 vs 2024: Jan 10.0%, Feb 8.3%, Mar 11.1%, Apr 13.3%, May 15.4%, Jun 11.8%.
 **Pandas check:**
 ```python
 M["PY"] = M.Sales.shift(12); print(((M.Sales-M.PY)/M.PY*100).round(1).iloc[12:].tolist())
 # [10.0, 8.3, 11.1, 13.3, 15.4, 11.8]
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** First year has no prior year, so DIVIDE returns blank. If the date table already runs to 31 Dec 2025 but data stops in June, the 2025 total (850) is compared with full-year 2024 (1,840) and shows -53.8%; like-for-like (Jan-Jun 2024 = 760) is +11.8%. Limit the calendar or add a cut-off.
 **Likely follow-ups:** 1) *Why not subtract in one line?* Variables read better and avoid recomputing. 2) *Difference vs previous month?* Use DATEADD(-1, MONTH).
 **Common mistakes:** Dividing by current year; using the fact table date; ignoring partial-year totals.
@@ -194,8 +194,8 @@ M["PY"] = M.Sales.shift(12); print(((M.Sales-M.PY)/M.PY*100).round(1).iloc[12:].
 **Say this in the interview:** "RANKX goes through each row of a table, calculates my measure for each, and returns where the current value sits. For employees I use ALL on the employee column so every employee is ranked against all others, highest salary first."
 **Explain simply:**
 - RANKX(table, expression, value, order, ties): the table is the list to compare; the expression is the measure.
-- Default order is descending (biggest = 1) and default ties is Skip (Q16).
-- The table must be un-filtered by the visual row, otherwise each row is alone and gets 1 (Q17).
+- Default order is descending (biggest = 1) and default ties is Skip ({{Q16}}).
+- The table must be un-filtered by the visual row, otherwise each row is alone and gets 1 ({{Q17}}).
 **Example:** Five employees: Divya 91,000 is rank 1, Karan 58,000 rank 5.
 **Sample data:** Table Employees:
 
@@ -212,16 +212,16 @@ M["PY"] = M.Sales.shift(12); print(((M.Sales-M.PY)/M.PY*100).round(1).iloc[12:].
 Total Salary = SUM ( Employees[Salary] )
 Salary Rank = RANKX ( ALL ( Employees[Employee] ), [Total Salary], , DESC )
 ```
-**Alternative:** `ALLSELECTED ( Employees[Employee] )` to rank only among employees left after slicers (Q7).
+**Alternative:** `ALLSELECTED ( Employees[Employee] )` to rank only among employees left after slicers ({{Q7}}).
 **Result:** (reproduced with pandas) Divya 1, Asha 2, Meena 3, Ravi 4, Karan 5.
 **Pandas check:**
 ```python
 E["Rank"]=E.Salary.rank(method="min",ascending=False).astype(int); print(E.sort_values("Rank").Rank.tolist())
 # [1, 2, 3, 4, 5]
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched). The research/Book04_Part05_sources.md file records an earlier fetch of the Microsoft Learn RANKX page (Skip default, Dense option, BLANK treated as 0); I did not re-read it.
+**Version / licensing note:** Skip as default and the Dense option follow Microsoft Learn's RANKX page; other details are from memory.
 **Edge cases:** Blank salaries are treated as 0 for ranking (per the sources note); at total level the rank is meaningless, so wrap with `IF ( HASONEVALUE ( Employees[Employee] ), ... )`.
-**Likely follow-ups:** 1) *Ascending rank?* Use ASC. 2) *Ties?* Q16.
+**Likely follow-ups:** 1) *Ascending rank?* Use ASC. 2) *Ties?* {{Q16}}.
 **Common mistakes:** Using the Employees table without ALL; ranking on a column instead of a measure.
 
 ### Q7 ⭐⭐ 🟢 What is the difference between ALL and ALLSELECTED?
@@ -233,7 +233,7 @@ E["Rank"]=E.Salary.rank(method="min",ascending=False).astype(int); print(E.sort_
 - ALLSELECTED = total of what the user has selected.
 - For percent-of-visible-total use ALLSELECTED so the visual adds to 100%.
 **Example:** Region slicer = North and East. Laptop is 500 of 950 visible (52.6%) but only 40% of 1,250 overall.
-**Sample data:** Table Sales in Q1 with a Region slicer on North + East.
+**Sample data:** Table Sales in {{Q1}} with a Region slicer on North + East.
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
 ```dax
 % of All     = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( Sales ) ) )
@@ -248,9 +248,9 @@ sel=S[S.Region.isin(["North","East"])]; ps=sel.groupby("Product").Amount.sum()
 print((ps/1250*100).round(1).tolist(), (ps/ps.sum()*100).round(1).tolist())
 # [40.0, 24.0, 12.0] [52.6, 31.6, 15.8]   (alphabetical: Laptop, Phone, Tablet)
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** ALLSELECTED depends on the visual shape; in a table with only a total row, it can behave differently. Filters inside the visual (visual-level filters) count as outside filters.
-**Likely follow-ups:** 1) *Running total?* Often built with ALLSELECTED (Q15). 2) *Can both take columns?* Yes.
+**Likely follow-ups:** 1) *Running total?* Often built with ALLSELECTED ({{Q15}}). 2) *Can both take columns?* Yes.
 **Common mistakes:** Expecting ALL to respect slicers; using ALL(Column) and still getting a region-filtered total.
 
 ### Q8 ⭐⭐ 🟢 What is the difference between ALL and REMOVEFILTERS?
@@ -262,7 +262,7 @@ print((ps/1250*100).round(1).tolist(), (ps/ps.sum()*100).round(1).tolist())
 - ALL(Column) also returns a table of distinct values, which you can loop over.
 - REMOVEFILTERS returns nothing; it is just an instruction to CALCULATE.
 **Example:** Share of Laptop: both versions return 600 / 1,250 = 48%.
-**Sample data:** Table Sales in Q1.
+**Sample data:** Table Sales in {{Q1}}.
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
 ```dax
 Share ALL     = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( Sales ) ) )
@@ -275,9 +275,9 @@ Rank          = RANKX ( ALL ( Sales[Product] ), [Total Sales] )  -- needs ALL, R
 ```python
 p=S.groupby("Product").Amount.sum(); print((p/S.Amount.sum()*100).tolist())  # [48.0, 36.0, 16.0]
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched). REMOVEFILTERS was added later than ALL; I could not confirm the exact Desktop release here, so very old Desktop versions may lack it.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. REMOVEFILTERS was added later than ALL; I could not confirm the exact Desktop release here, so very old Desktop versions may lack it.
 **Edge cases:** REMOVEFILTERS with no argument clears every filter in the model.
-**Likely follow-ups:** 1) *Which do you prefer?* REMOVEFILTERS for clearing, ALL when a table is needed. 2) *Why pair it with VALUES?* Q29.
+**Likely follow-ups:** 1) *Which do you prefer?* REMOVEFILTERS for clearing, ALL when a table is needed. 2) *Why pair it with VALUES?* {{Q29}}.
 **Common mistakes:** Using REMOVEFILTERS as an iterator table argument.
 
 ### Q9 ⭐⭐ 🟢 What is the difference between TOTALYTD and CALCULATE with DATESYTD?
@@ -287,9 +287,9 @@ p=S.groupby("Product").Amount.sum(); print((p/S.Amount.sum()*100).tolist())  # [
 **Explain simply:**
 - DATESYTD returns the list of dates from the start of the year to the last date in context.
 - CALCULATE applies that list to a measure; TOTALYTD does both in one call.
-- Both take an optional year-end date for fiscal years (Q24).
+- Both take an optional year-end date for fiscal years ({{Q24}}).
 **Example:** March 2025 YTD is 340 either way.
-**Sample data:** Monthly totals as in Q4.
+**Sample data:** Monthly totals as in {{Q4}}.
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
 ```dax
 YTD A = TOTALYTD ( [Total Sales], Dates[Date] )
@@ -297,8 +297,8 @@ YTD B = CALCULATE ( [Total Sales], DATESYTD ( Dates[Date] ) )
 ```
 **Alternative:** DATESYTD with extra filters, e.g. `CALCULATE ( [Total Sales], DATESYTD ( Dates[Date] ), Sales[Region] = "North" )`.
 **Result:** (reproduced with pandas) both: Jan 110, Feb 240, Mar 340, Apr 510, May 660, Jun 850 for 2025.
-**Pandas check:** Same as Q4: `M[M.Year==2025].YTD.tolist()` prints `[110, 240, 340, 510, 660, 850]`.
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched). The Part 5 sources file notes Microsoft Learn describes the optional year_end_date string such as "3/31" for TOTALYTD (checked in an earlier session, not re-read by me).
+**Pandas check:** Same as {{Q4}}: `M[M.Year==2025].YTD.tolist()` prints `[110, 240, 340, 510, 660, 850]`.
+**Version / licensing note:** year_end_date is an optional text such as "3/31" (default 31 December; the year part is ignored), and it cannot be used with calendar-based time intelligence (Microsoft Learn; not re-read for this update).
 **Edge cases:** Both give blank for dates not in the date table.
 **Likely follow-ups:** 1) *Which is faster?* Same engine behaviour in practice. 2) *Can I add a filter?* Yes, in both.
 **Common mistakes:** Believing they differ in result.
@@ -312,7 +312,7 @@ YTD B = CALCULATE ( [Total Sales], DATESYTD ( Dates[Date] ) )
 - DATEADD keeps the selected span (Jan-Feb stays Jan-Feb).
 - PARALLELPERIOD expands to full periods of the interval (a full year if the interval is YEAR).
 **Example:** Selection Jan-Feb 2025 (sales 240). SAMEPERIODLASTYEAR and DATEADD give Jan-Feb 2024 (220). PARALLELPERIOD(-1, YEAR) gives all of 2024 (1,840).
-**Sample data:** Monthly totals as in Q4.
+**Sample data:** Monthly totals as in {{Q4}}.
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
 ```dax
 PY SPLY  = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( Dates[Date] ) )
@@ -325,7 +325,7 @@ PY PARALLEL = CALCULATE ( [Total Sales], PARALLELPERIOD ( Dates[Date], -1, YEAR 
 ```python
 print(sum(m24[:2]), sum(m24[:2]), sum(m24))   # 220 220 1840
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** DATEADD needs a continuous selection of dates; month-end handling (31 Mar minus a month) follows the calendar. PARALLELPERIOD behaviour for partial periods is from memory; test it.
 **Likely follow-ups:** 1) *Which for YoY?* SAMEPERIODLASTYEAR. 2) *Which for previous month?* DATEADD.
 **Common mistakes:** Using PARALLELPERIOD for YoY and getting full-year denominators.
@@ -355,9 +355,9 @@ Click-path (menu names unverified, may differ by build): Modeling tab > New tabl
 ```python
 print((pd.Timestamp(2025,12,31)-pd.Timestamp(2024,1,1)).days+1)   # 731
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched). Desktop is the authoring tool; the calculated table is created in Desktop.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Desktop is the authoring tool; the calculated table is created in Desktop.
 **Edge cases:** CALENDARAUTO takes an optional fiscal year-end month (from memory); a stray date like 1900 in the data stretches the calendar for decades; pick CALENDAR then.
-**Likely follow-ups:** 1) *Why not use the fact dates?* Gaps (Q2). 2) *Fiscal year?* Q24.
+**Likely follow-ups:** 1) *Why not use the fact dates?* Gaps ({{Q2}}). 2) *Fiscal year?* {{Q24}}.
 **Common mistakes:** Forgetting Sort by column for months; leaving a 1900 default date in the data.
 
 ### Q12 ⭐⭐ 🟡 What happens when you pass two filters on the same column, or on different columns, to CALCULATE?
@@ -365,12 +365,12 @@ print((pd.Timestamp(2025,12,31)-pd.Timestamp(2024,1,1)).days+1)   # 731
 **What the interviewer is checking:** Do you know how CALCULATE combines filters?
 **Say this in the interview:** "Filters in CALCULATE are combined with AND. Two Boolean filters on the same column both have to be true, so Product = Laptop and Product = Phone returns blank. For OR I use IN or the || operator. Filters on different columns intersect, like North AND Laptop."
 **Explain simply:**
-- A filter in CALCULATE replaces any existing filter on the same column, unless wrapped in KEEPFILTERS (Q28).
+- A filter in CALCULATE replaces any existing filter on the same column, unless wrapped in KEEPFILTERS ({{Q28}}).
 - A filter on a different column adds to the existing filters.
 - Multiple arguments = AND.
 - A **Boolean filter** is a simple true/false condition on one column, such as `Sales[Product] = "Laptop"`.
 **Example:** Product IN {Laptop, Phone} = 1,050; Region North AND Product Laptop = 300.
-**Sample data:** Table Sales in Q1.
+**Sample data:** Table Sales in {{Q1}}.
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
 ```dax
 Both Same Col = CALCULATE ( [Total Sales], Sales[Product] = "Laptop", Sales[Product] = "Phone" )  -- blank
@@ -384,7 +384,7 @@ Diff Cols      = CALCULATE ( [Total Sales], Sales[Region] = "North", Sales[Produ
 print(S[(S.Product=="Laptop")&(S.Product=="Phone")].Amount.sum(), S[S.Product.isin(["Laptop","Phone"])].Amount.sum(), S[(S.Region=="North")&(S.Product=="Laptop")].Amount.sum())
 # 0 1050 300
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Boolean filters work on one column only; using two columns in one Boolean needs FILTER.
 **Likely follow-ups:** 1) *OR across two columns?* FILTER with ||. 2) *Visual filter on same column?* Overridden.
 **Common mistakes:** Expecting OR; expecting the slicer to combine with a same-column filter.
@@ -436,9 +436,9 @@ for a in ["2025-02-20","2025-03-28","2025-04-18","2025-05-06"]:
     print(a.date(), "MTD", w[w.Date.dt.to_period("M")==a.to_period("M")].Amount.sum(), "QTD", w[w.Date.dt.to_period("Q")==a.to_period("Q")].Amount.sum())
 # 2025-02-20 MTD 320 QTD 570 / 2025-03-28 MTD 270 QTD 840 / 2025-04-18 MTD 300 QTD 300 / 2025-05-06 MTD 110 QTD 410
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Quarters are calendar quarters; a fiscal quarter needs a custom calendar column approach.
-**Likely follow-ups:** 1) *Month-level visual?* Shows the full month to date. 2) *Fiscal?* Q24.
+**Likely follow-ups:** 1) *Month-level visual?* Shows the full month to date. 2) *Fiscal?* {{Q24}}.
 **Common mistakes:** Using the fact date column; expecting fiscal quarters.
 
 ### Q14 ⭐⭐ 🟡 Write a DAX measure for a rolling 3-month average using DATESINPERIOD.
@@ -449,29 +449,28 @@ for a in ["2025-02-20","2025-03-28","2025-04-18","2025-05-06"]:
 - DATESINPERIOD(dates, end, -3, MONTH) returns the 3 months up to the end date.
 - AVERAGEX loops over months, evaluates the monthly sales, and averages them (blank months are skipped).
 **Example:** March 2024: (100+120+90)/3 = 103.3.
-**Sample data:** Monthly totals as in Q4.
+**Sample data:** Monthly totals as in {{Q4}}.
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
-```dax
-Sales 3M Avg =
-AVERAGEX (
-    DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -3, MONTH ),
-    [Total Sales] )   -- averages daily totals, wrong
-```
-That version averages days, so use months. The window must be applied with CALCULATE around the whole AVERAGEX, so that both the list of months and each month's sales see the 3-month window:
 ```dax
 Sales 3M Avg =
 VAR Win = DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -3, MONTH )
 RETURN
     CALCULATE ( AVERAGEX ( VALUES ( Dates[YearMonth] ), [Total Sales] ), Win )
 ```
-(Needs a `YearMonth` column in Dates, e.g. `FORMAT ( Dates[Date], "yyyy-mm" )`. Reasoned, not run: if the visual axis is a different Dates column, such as Month name, test that the window still widens.)
+Apply the window with CALCULATE around the whole AVERAGEX, so both the list of months and each month's sales see the same 3 months. (Needs a `YearMonth` column in Dates, e.g. `FORMAT ( Dates[Date], "yyyy-mm" )`. Reasoned, not run: if the visual axis is a different Dates column, such as Month name, test that the window still widens.)
+
+Common wrong version, which averages the daily totals instead of the monthly totals:
+```dax
+-- wrong: iterates dates
+Sales 3M Avg = AVERAGEX ( DATESINPERIOD ( Dates[Date], MAX ( Dates[Date] ), -3, MONTH ), [Total Sales] )
+```
 **Alternative:** Divide `CALCULATE ( [Total Sales], Win )` by 3 (fixed divisor; wrong for the first months).
 **Result:** (reproduced with pandas, partial windows at the start averaged over available months) 2024: Jan 100.0, Feb 110.0, Mar 103.3, Apr 120.0, May 123.3, Jun 150.0, Jul 153.3, Aug 170.0; 2025: Jan 170.0, Feb 150.0, Mar 113.3, Apr 133.3, May 140.0, Jun 170.0.
 **Pandas check:**
 ```python
 M["Roll3"]=M.Sales.rolling(3,min_periods=1).mean().round(1); print(M.Roll3.iloc[:4].tolist())  # [100.0, 110.0, 103.3, 120.0]
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Whether the first window averages 1 month or shows blank is a design choice; the calendar must cover the prior months.
 **Likely follow-ups:** 1) *Why not AVERAGE?* Averages rows. 2) *Month-end problems?* Dates end at month end in a monthly visual.
 **Common mistakes:** Averaging the daily/row values; hard-coding divide by 3.
@@ -484,7 +483,7 @@ M["Roll3"]=M.Sales.rolling(3,min_periods=1).mean().round(1); print(M.Roll3.iloc[
 - ALL on the date column clears the date filter; the FILTER keeps dates less than or equal to the latest visible date.
 - Unlike YTD it never resets.
 **Example:** Cumulative at Mar 2024 = 100+120+90 = 310; at Jun 2025 = 2,690.
-**Sample data:** Monthly totals as in Q4 (2024 full, 2025 Jan-Jun).
+**Sample data:** Monthly totals as in {{Q4}} (2024 full, 2025 Jan-Jun).
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
 ```dax
 Running Total =
@@ -496,7 +495,7 @@ CALCULATE ( [Total Sales], FILTER ( ALL ( Dates[Date] ), Dates[Date] <= MAX ( Da
 ```python
 print(M.Sales.cumsum().iloc[[0,1,2,11,12,13,17]].tolist())  # [100, 220, 310, 1840, 1950, 2080, 2690]
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Future months with no sales still show the last cumulative value; hide with `IF ( MAX ( Dates[Date] ) <= MAX ( Sales[Date] ), ... )`. The Total row shows the grand cumulative.
 **Likely follow-ups:** 1) *Reset each year?* Use YTD. 2) *Performance?* ALL over the full date column is fine at normal sizes.
 **Common mistakes:** Forgetting ALL, so the filter stays at one month.
@@ -543,9 +542,9 @@ Rank Dense = RANKX ( ALL ( Employees[Employee] ), [Total Salary], , DESC, Dense 
 print(T.Salary.rank(method="min",ascending=False).astype(int).tolist(), T.Salary.rank(method="dense",ascending=False).astype(int).tolist())
 # [1, 2, 2, 4, 5, 5] [1, 2, 2, 3, 4, 4]
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched). Skip as default and the Dense option are recorded in research/Book04_Part05_sources.md from an earlier fetch of the RANKX page.
+**Version / licensing note:** Skip as default and the Dense option follow Microsoft Learn's RANKX page; other details are from memory.
 **Edge cases:** Decimal precision noise can break ties (tiny differences); round the measure.
-**Likely follow-ups:** 1) *Unique ranks?* Tie-breaker. 2) *Rank filter in a Top N?* Q18.
+**Likely follow-ups:** 1) *Unique ranks?* Tie-breaker. 2) *Rank filter in a Top N?* {{Q18}}.
 **Common mistakes:** Assuming no gaps; floating-point ties.
 
 ### Q17 ⭐⭐ 🟡 Why does a RANKX measure return 1 for every row in a visual, and how do you fix it?
@@ -580,7 +579,7 @@ Rank Fixed = RANKX ( ALL ( Products[Product] ), [Total Sales] )
 ```python
 print(P.Sales.rank(method="min",ascending=False).astype(int).tolist())  # [1, 2, 2, 4, 5, 6, 7]
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** At the total row, ranking is not meaningful; guard with HASONEVALUE.
 **Likely follow-ups:** 1) *Other cause?* Ranking over a fact table. 2) *Slicers?* ALLSELECTED respects them.
 **Common mistakes:** Ranking the visual's own table; ALL(Table) when other filters should stay.
@@ -594,7 +593,7 @@ print(P.Sales.rank(method="min",ascending=False).astype(int).tolist())  # [1, 2,
 - RANKX approach: `IF ( [Rank] <= 5, [Total Sales] )` hides the others.
 - Visual route: Filters pane > product field > Filter type Top N > Show items Top 5 > By value.
 **Example:** Sales A 500, B 420, C 420, D 380, E 300, F 250, G 90: top 5 are A to E (2,020 total).
-**Sample data:** Table Products in Q17.
+**Sample data:** Table Products in {{Q17}}.
 **DAX / Steps:** (Not run here (no DAX engine available); the values below were reproduced with pandas.)
 ```dax
 Top 5 Sales =
@@ -612,13 +611,13 @@ top = P.nlargest(5,"Sales",keep="all"); print(top.Product.tolist(), top.Sales.su
 P2 = P.copy(); P2.loc[5,"Sales"] = 300                                                  # tie case: E = F = 300
 print(P2.nlargest(5,"Sales",keep="all").Product.tolist())                               # ['A', 'B', 'C', 'D', 'E', 'F']
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com could not be reached from this session, so no Microsoft Learn page was fetched).
+**Version / licensing note:** From memory, not checked against Microsoft Learn.
 **Edge cases:** Ties at the cut-off return extra rows; the Total row of "Top 5 Sales" sums only the visible ones.
 **Likely follow-ups:** 1) *Top 5 plus Others?* Add a measure for total minus top 5. 2) *Top 5 per category?* Rank inside ALLEXCEPT or VALUES category.
 **Common mistakes:** Forgetting ALL, so TOPN sees one row; ignoring ties.
 
 ### Q19 ⭐⭐ 🟡 Write a DAX measure for employee attrition rate (leavers divided by average headcount).
-**Asked at:** commonly asked (no company-specific report found); HR measures are gap-fill questions in the sources file, not seen in a source list.
+**Asked at:** commonly asked (no company-specific report found); gap-fill question, not seen in a source list.
 **What the interviewer is checking:** Can you turn an HR formula (leavers / average headcount) into a DAX measure that follows the date filter?
 **Say this in the interview:** "Attrition rate is people who left in the period divided by the average headcount of that period. In DAX I count leavers between the first and last date in the filter, work out opening and closing headcount, average them, and use DIVIDE so a zero denominator does not error."
 **Explain simply:**
@@ -676,7 +675,7 @@ RETURN ( Opening + Closing ) / 2
 
 Attrition % = DIVIDE ( [Leavers], [Average Headcount] )
 ```
-**Alternative:** Average the 12 month-end headcounts with `AVERAGEX ( VALUES ( Dates[MonthEnd] ), [Headcount EOM] )` (see Q20). Smoother when headcount swings inside the year.
+**Alternative:** Average the 12 month-end headcounts with `AVERAGEX ( VALUES ( Dates[MonthEnd] ), [Headcount EOM] )` (see {{Q20}}). Smoother when headcount swings inside the year.
 **Result (reproduced with pandas, not run in Power BI):** Opening 8, closing 6, leavers 4, average 7.0, attrition 57.1% for 2025.
 **Pandas check:**
 ```python
@@ -723,9 +722,9 @@ opening 8 closing 6 leavers 4 avg 7.0 attrition % 57.1
 - A **snapshot** measure answers "how many on this exact day", not "how many events happened in the month".
 - `MAX ( Dates[Date] )` returns the last date visible in the current row, so in a month row it is the month end.
 - The exit rule is "ExitDate > month end": someone who leaves on 30 April is not on payroll at 30 April close. Agree that rule with HR first.
-- On a Total or Year row, MAX gives the last day of that period, so the total shows the latest headcount, not a sum (headcount is semi-additive, see Q30).
-**Example:** Using the same 10 employees as Q19: end of Jan 7, Feb 8, Mar 8, Apr 7.
-**Sample data:** Table `Employees` as in Q19 (EmpID, JoinDate, ExitDate).
+- On a Total or Year row, MAX gives the last day of that period, so the total shows the latest headcount, not a sum (headcount is semi-additive, see {{Q30}}).
+**Example:** Using the same 10 employees as {{Q19}}: end of Jan 7, Feb 8, Mar 8, Apr 7.
+**Sample data:** Table `Employees` as in {{Q19}} (EmpID, JoinDate, ExitDate).
 **DAX / Steps (not run here):**
 ```dax
 Headcount EOM =
@@ -739,7 +738,7 @@ RETURN
     )
 ```
 Put `Dates[MonthName]` on matrix rows and this measure in values.
-**Alternative:** Running difference: `joins to date - exits to date`, written as `VAR EndD = MAX ( Dates[Date] ) RETURN CALCULATE ( COUNT ( Employees[EmpID] ), Employees[JoinDate] <= EndD, REMOVEFILTERS ( Dates ) ) - CALCULATE ( COUNT ( Employees[EmpID] ), Employees[ExitDate] <= EndD, REMOVEFILTERS ( Dates ) )` (not run here; REMOVEFILTERS is needed or an active date relationship would still cut the rows to one month). Same answer, easier to read, and two Boolean filters are cheaper than FILTER on the table (Q31). COUNT skips blank IDs only, so make sure EmpID is never blank.
+**Alternative:** Running difference: `joins to date - exits to date`, written as `VAR EndD = MAX ( Dates[Date] ) RETURN CALCULATE ( COUNT ( Employees[EmpID] ), Employees[JoinDate] <= EndD, REMOVEFILTERS ( Dates ) ) - CALCULATE ( COUNT ( Employees[EmpID] ), Employees[ExitDate] <= EndD, REMOVEFILTERS ( Dates ) )` (not run here; REMOVEFILTERS is needed or an active date relationship would still cut the rows to one month). Same answer, easier to read, and two Boolean filters are cheaper than FILTER on the table ({{Q31}}). COUNT skips blank IDs only, so make sure EmpID is never blank.
 **Result (reproduced with pandas, not run in Power BI):** 7, 8, 8, 7, 7, 7 for Jan to Jun 2025 (month ends).
 **Pandas check:**
 ```python
@@ -835,7 +834,7 @@ Karan 2023-03-10              2  1027             2.81               2
 - Dates go to the matrix rows once; each measure picks its own date.
 - Rows with blank ExitDate never match a date, so they drop out of the leaver count automatically.
 **Example:** Month rows Jan to Dec 2025. Hires uses the active JoinDate link, Leavers uses ExitDate.
-**Sample data:** Table `Employees` as in Q19. Relationships: Dates[Date] to Employees[JoinDate] active; Dates[Date] to Employees[ExitDate] inactive.
+**Sample data:** Table `Employees` as in {{Q19}}. Relationships: Dates[Date] to Employees[JoinDate] active; Dates[Date] to Employees[ExitDate] inactive.
 **DAX / Steps (not run here):**
 ```dax
 Hires = COUNTROWS ( Employees )
@@ -937,7 +936,7 @@ Average of row %: 12.7
 **Common mistakes:** Assuming Total = sum of rows; "fixing" a correct weighted total with SUMX; using AVERAGE of a percentage column.
 
 ### Q24 ⭐⭐ 🟡 How do you make TOTALYTD follow an Indian financial year that ends on 31 March?
-**Asked at:** commonly asked (no company-specific report found); gap-fill question; behaviour of the year_end_date argument was checked on Microsoft Learn by the Wave A sources file (accessed 2026-10-24); not re-fetched here.
+**Asked at:** commonly asked (no company-specific report found); gap-fill question.
 **What the interviewer is checking:** Do you know TOTALYTD has an optional year-end argument for non-calendar years?
 **Say this in the interview:** "TOTALYTD takes an optional third argument, the year-end date as text. For an Indian financial year running April to March I pass \"3/31\", so the running total restarts every 1 April."
 **Explain simply:**
@@ -983,20 +982,20 @@ Output:
 2025-05-31 calendar YTD 550 FY YTD (Apr-Mar) 240
 2025-06-30 calendar YTD 700 FY YTD (Apr-Mar) 390
 ```
-**Version / licensing note:** Per the sources file, Microsoft Learn says year_end_date is an optional string, "month/day" recommended, year ignored, default 31 December, and is not allowed with calendar-based time intelligence (from the sources file, not re-fetched here).
+**Version / licensing note:** year_end_date is an optional text such as "3/31" (default 31 December; the year part is ignored), and it cannot be used with calendar-based time intelligence (Microsoft Learn; not re-read for this update).
 **Edge cases:** Format "3/31" is locale-safe; "31-Mar" may not be. The Jan to Mar rows belong to the previous FY, so a YTD there includes the earlier April months (not shown in this half-year sample).
 **Likely follow-ups:** 1) *Prior year FY YTD?* Wrap with `SAMEPERIODLASTYEAR`. 2) *Label as FY25-26?* Build it in the date table.
 **Common mistakes:** Passing a real date instead of text; forgetting the sample shows only half a year; using calendar year columns on the axis and thinking YTD is wrong.
 
 ### Q25 ⭐⭐ 🟡 What does EARLIER do in a calculated column, and how can variables replace it?
-**Asked at:** commonly asked (no company-specific report found); gap-fill question; EARLIER description from the Microsoft Learn check recorded in the sources file (2026-10-24).
+**Asked at:** commonly asked (no company-specific report found); gap-fill question.
 **What the interviewer is checking:** Do you understand row context and how to read an old-style DAX pattern?
 **Say this in the interview:** "EARLIER lets an inner calculation reach back to the outer row of a calculated column. Today I would store the outer row's values in variables instead, which is easier to read and does the same job."
 **Explain simply:**
 - A **calculated column** is evaluated row by row; the **row context** is "the current row".
 - Inside FILTER, a new row context starts, so plain `Employees[Salary]` means the inner row. EARLIER reaches the outer row.
 - A **variable** (`VAR`) saves a value before the inner loop starts, so there is nothing to reach back for.
-- The sources file notes Learn says EARLIER is mostly for calculated columns and can be slow.
+- Microsoft Learn says EARLIER is mostly for calculated columns and can be slow.
 **Example:** Rank each employee's salary within their department.
 **Sample data:** Table `Employees`.
 
@@ -1024,7 +1023,7 @@ VAR s = Employees[Salary]
 RETURN
     COUNTROWS ( FILTER ( Employees, Employees[Dept] = d && Employees[Salary] > s ) ) + 1
 ```
-**Alternative:** A measure with Name and Dept on the visual rows: `RANKX ( CALCULATETABLE ( VALUES ( Employees[Name] ), ALLEXCEPT ( Employees, Employees[Dept] ) ), SUM ( Employees[Salary] ), , DESC )`, which ranks only within the current department (reasoned, not run; ranking over ALLSELECTED ( Employees ) would rank across all departments; see Q16 and Q17).
+**Alternative:** A measure with Name and Dept on the visual rows: `RANKX ( CALCULATETABLE ( VALUES ( Employees[Name] ), ALLEXCEPT ( Employees, Employees[Dept] ) ), SUM ( Employees[Salary] ), , DESC )`, which ranks only within the current department (reasoned, not run; ranking over ALLSELECTED ( Employees ) would rank across all departments; see {{Q16}} and {{Q17}}).
 **Result (reproduced with pandas, not run in Power BI):** Asha 1, Ravi 2, Meena 2 (tie), Karan 3, Neha 1, Ola 2.
 **Pandas check:**
 ```python
@@ -1046,7 +1045,7 @@ Output:
 4   Neha   HR      70     1           1
 5    Ola   HR      60     2           2
 ```
-**Version / licensing note:** Calculated columns work in Desktop and are stored in the model; details from the sources file only, not re-fetched here.
+**Version / licensing note:** Calculated columns work in Desktop and are stored in the model.
 **Edge cases:** Ties get the same rank and the next rank is skipped (Meena and Ravi are both 2). EARLIER (not EARLIEST) is the one used in practice. Calculated columns are stored in memory, so large tables grow.
 **Likely follow-ups:** 1) *Why not a measure?* A column is fixed per row; a measure reacts to slicers. 2) *EARLIEST?* Reaches the very first outer row context; rarely needed.
 **Common mistakes:** Using EARLIER outside a row context (error); comparing the wrong column; forgetting the +1.
@@ -1161,7 +1160,7 @@ Output:
 YoY vs same period %: 6.9  vs full-year (wrong): -74.2
 ```
 **Version / licensing note:** From memory, unverified (learn.microsoft.com not reachable). Whether a date table must be marked depends on the model; recalled behaviour, verify.
-**Edge cases:** YTD in a month with no data yet (future dates) can show prior-year values only; filter to dates <= today. Fiscal years need the year-end argument (Q24). Leap day: SAMEPERIODLASTYEAR handles it.
+**Edge cases:** YTD in a month with no data yet (future dates) can show prior-year values only; filter to dates <= today. Fiscal years need the year-end argument ({{Q24}}). Leap day: SAMEPERIODLASTYEAR handles it.
 **Likely follow-ups:** 1) *Why does it work in a card but not in a matrix?* Different filter context. 2) *Blank vs 0?* Blank is hidden in visuals, 0 is shown.
 **Common mistakes:** Using the fact table's date column; not marking the date table; comparing partial year to full year; hiding errors with IFERROR.
 
@@ -1218,7 +1217,7 @@ Total row: plain 360 | no keep 150 | keep 150
 **Common mistakes:** Expecting a slicer to limit a CALCULATE that sets the same column; wrapping the whole CALCULATE instead of the filter argument.
 
 ### Q29 ⭐ 🟡 Why do many experts prefer REMOVEFILTERS with VALUES over ALLEXCEPT?
-**Asked at:** ALL vs ALLEXCEPT is named in research/interview_processes.md; this variant is a differentiator from the SQLBI article in the sources file (summary only).
+**Asked at:** ALL vs ALLEXCEPT is named in research/interview_processes.md; this variant is a differentiator discussed by SQLBI.
 **What the interviewer is checking:** Do you know modern DAX style and why it reads better?
 **Say this in the interview:** "ALLEXCEPT says 'remove all filters except these columns'. REMOVEFILTERS on the table plus VALUES of the column I want to keep says the same thing in two clear steps, and it is easier to extend, for example to keep a filter coming from another table. Results are the same here; the preference is clarity and flexibility."
 **Explain simply:**
@@ -1269,7 +1268,7 @@ Output:
 ```
 **Version / licensing note:** REMOVEFILTERS needs a reasonably current Power BI Desktop (a newer function than ALL, from memory, unverified); Microsoft Learn not reachable from this session.
 **Edge cases:** If one Dept is picked in a slicer, both keep it. Filters from related tables can behave differently from direct column filters; test when dimensions are involved.
-**Likely follow-ups:** 1) *ALL vs REMOVEFILTERS?* Q8. 2) *ALLSELECTED?* Q7.
+**Likely follow-ups:** 1) *ALL vs REMOVEFILTERS?* {{Q8}}. 2) *ALLSELECTED?* {{Q7}}.
 **Common mistakes:** Calling one "wrong"; forgetting VALUES, which makes the denominator the grand total.
 
 ### Q30 ⭐ 🟡 How do you write a closing-balance (semi-additive) measure using LASTDATE or LASTNONBLANK?
@@ -1355,7 +1354,7 @@ Big Orders (slow) = CALCULATE ( SUM ( Sales[Amount] ), FILTER ( Sales, Sales[Amo
 
 Big Orders (faster) = CALCULATE ( SUM ( Sales[Amount] ), Sales[Amount] > 1000 )
 ```
-**Alternative:** `FILTER ( ALL ( Sales[Amount] ), Sales[Amount] > 1000 )` is what the Boolean form expands to; use `KEEPFILTERS` (Q28) if you want to respect an existing Amount filter.
+**Alternative:** `FILTER ( ALL ( Sales[Amount] ), Sales[Amount] > 1000 )` is what the Boolean form expands to; use `KEEPFILTERS` ({{Q28}}) if you want to respect an existing Amount filter.
 **Result (reproduced with pandas, not run in Power BI):** With a North filter, both return 4,000 (1,500 + 2,500); all regions 5,200. Speed difference not measured here.
 **Pandas check:**
 ```python
@@ -1370,9 +1369,9 @@ Output:
 Big orders (>1000), North: 4000
 Big orders (>1000), all regions: 5200
 ```
-**Version / licensing note:** From memory, unverified (learn.microsoft.com not reachable). The size of the speed gain depends on table size and model; on recent engine versions the difference is often small (from memory, unverified), so measure it (Q32).
+**Version / licensing note:** From memory, unverified (learn.microsoft.com not reachable). The size of the speed gain depends on table size and model; on recent engine versions the difference is often small (from memory, unverified), so measure it ({{Q32}}).
 **Edge cases:** A condition that compares two columns or uses a measure needs FILTER; then iterate a small table such as `VALUES ( column )`.
-**Likely follow-ups:** 1) *How to measure?* Q32. 2) *Is FILTER bad?* No, only on a large table when avoidable.
+**Likely follow-ups:** 1) *How to measure?* {{Q32}}. 2) *Is FILTER bad?* No, only on a large table when avoidable.
 **Common mistakes:** FILTER over the fact table out of habit; assuming both forms are always equal.
 
 ### Q32 ⭐ 🟡 How do you find and fix a slow DAX measure with Performance Analyzer and DAX Studio?
@@ -1392,7 +1391,7 @@ Big orders (>1000), all regions: 5200
 4. DAX Studio: connect to the open model > paste > turn on Server Timings > Run.
 5. Check storage-engine queries (many, large) vs formula-engine time.
 6. Rewrite the measure, clear the cache, re-run, compare.
-**Alternative:** DAX query view in Desktop (from memory, recent builds) to run queries without an external tool; also use VAR to avoid recomputing.
+**Alternative:** DAX query view in Desktop: in Performance Analyzer, "Run in DAX query view" opens the visual's query without an external tool; also use VAR to avoid recomputing.
 **Result:** Not applicable (process question); no measurement was run here.
 **Version / licensing note:** From memory, unverified: Performance analyzer is in Desktop (Windows) and the Service; DAX Studio is Windows-only and free (verify). Microsoft Learn not reachable.
 **Edge cases:** First run is slower (cold cache); a model on DirectQuery has source delays; Performance Analyzer times include other visuals running at the same moment.
@@ -1450,20 +1449,20 @@ Output:
 2025-02    140      14        270     110.0          27       11.0
 2025-03    150      15        420     120.0          42       12.0
 ```
-**Version / licensing note:** From memory, unverified (Microsoft Learn not reachable; sources file flagged availability as unverified). Do not claim a licence tier.
+**Version / licensing note:** From memory, not checked against Microsoft Learn. Do not claim a licence tier.
 **Edge cases:** Creating a calculation group can switch off implicit measures (from memory); YoY % on a count and on a currency measure needs a format string expression; precedence when several groups exist.
 **Likely follow-ups:** 1) *Format string?* Use a dynamic format string per item. 2) *Tools?* Tabular Editor.
 **Common mistakes:** Using it without a proper date table; forgetting SELECTEDMEASURE; expecting item order to equal slicer order.
 
-### Q34 ⭐ 🔴 What are visual calculations in Power BI, and how do they differ from measures?
+### Q34 ⭐⭐ 🔴 What are visual calculations in Power BI, and how do they differ from measures?
 **Asked at:** commonly asked as a newer-feature differentiator (no company-specific report found).
 **What the interviewer is checking:** Do you know the newer feature and when it is simpler than a measure?
-**Say this in the interview:** "Visual calculations are DAX calculations written inside a visual. They work on the data in that visual, such as running sum or moving average, so there is no filter-context fiddling. A measure is stored in the model and works anywhere, a visual calculation only in that visual."
+**Say this in the interview:** "Visual calculations, generally available since 2026, are DAX calculations written inside a visual. They work on the data in that visual, such as running sum or moving average, so there is no filter-context fiddling. A measure is stored in the model and works anywhere, a visual calculation only in that visual."
 **Explain simply:**
 - Created from the visual itself, stored in the visual, not in the model.
 - They refer to fields already in the visual, row by row of the visual table.
 - Functions like `RUNNINGSUM`, `MOVINGAVERAGE`, `PREVIOUS`, `FIRST` (from memory, unverified).
-- A measure is reusable across visuals and available in Q&A and other tools.
+- A measure is reusable across visuals, reports and tools that read the model.
 - Where it fits: running totals and previous-period comparisons that need quick results.
 **Example:** A monthly sales table with a running sum and 3-month average.
 **Sample data:** Visual with Month and Sales.
@@ -1482,7 +1481,7 @@ Running Sales = RUNNINGSUM ( [Total Sales] )
 Moving Avg 3  = MOVINGAVERAGE ( [Total Sales], 3 )
 Prev Month    = PREVIOUS ( [Total Sales] )
 ```
-**Alternative:** The measure form of a running total (Q15), reusable in any visual.
+**Alternative:** The measure form of a running total ({{Q15}}), reusable in any visual.
 **Result (reproduced with pandas, not run in Power BI):** Running sum 100, 220, 310, 420, 550; 3-month moving avg 100.0, 110.0, 103.3, 106.7, 110.0 (the first two values assume the window shrinks at the start; the pandas line uses `min_periods=1` for that, and real MOVINGAVERAGE edge behaviour is unverified); previous blank, 100, 120, 90, 110.
 **Pandas check:**
 ```python
@@ -1502,13 +1501,13 @@ Output:
 3   Apr    110         420             106.7      90.0
 4   May    130         550             110.0     110.0
 ```
-**Version / licensing note:** From memory, unverified: it was introduced as a preview in 2024; check the current status on Microsoft Learn before claiming it is GA (the sources file also marks this unverified; learn.microsoft.com not reachable here).
+**Version / licensing note:** Preview from 2024; generally available since the May 2026 release, with small-multiples support added in September 2026 (Microsoft's What's new page, as shown in search results).
 **Edge cases:** If the field is removed from the visual the calculation breaks; sorting changes the order of calculation; moving-average window at the edges (check behaviour, pandas shown uses partial windows).
-**Likely follow-ups:** 1) *Can I use it in another visual?* No; copy it. 2) *Can it reference a column not in the visual?* No (from memory).
+**Likely follow-ups:** 1) *Can I use it in another visual?* No; copy it. 2) *Can it reference a column not in the visual?* No (from memory). 3) *Shorter comparison answer?* See {{Part 4 Q67}}.
 **Common mistakes:** Expecting reuse across visuals; confusing with measures or calculated columns.
 
 ### Q35 ⭐ 🔴 What does ISINSCOPE do, and how do you use it to show a different calculation at each level of a matrix hierarchy?
-**Asked at:** commonly asked as a differentiator (no company-specific report found); function behaviour per the sources file Learn check (2026-10-24), SWITCH(TRUE(), ISINSCOPE(...)) percent-of-parent example.
+**Asked at:** commonly asked as a differentiator (no company-specific report found); the usual example is percent of parent with SWITCH(TRUE(), ISINSCOPE(...)).
 **What the interviewer is checking:** Can you make one measure behave differently at each level of a matrix?
 **Say this in the interview:** "ISINSCOPE returns TRUE when a column is the level currently being shown in the matrix. I wrap SWITCH ( TRUE (), ... ) around it so the team level shows percent of department, the department level shows percent of total, and the grand total shows 100%."
 **Explain simply:**
@@ -1565,7 +1564,55 @@ IT    83.3
 Name: Dept % of total, dtype: float64
 Total row: 100
 ```
-**Version / licensing note:** From the sources file: ISINSCOPE checked on Microsoft Learn on 2026-10-24; not re-fetched. Works in matrix and other visuals with a hierarchy of columns.
+**Version / licensing note:** ISINSCOPE checked against Microsoft Learn in October 2026. It works in matrix and other visuals with a hierarchy of columns.
 **Edge cases:** Order of SWITCH conditions; a flat table with several columns is not "in scope" the same way; the Total row hits the default.
 **Likely follow-ups:** 1) *ISINSCOPE vs ISFILTERED?* ISFILTERED asks if a filter exists on the column, ISINSCOPE asks if it is a level in the visual. 2) *Why 1?* The grand total is 100% of itself.
 **Common mistakes:** Checking Dept before Team; forgetting the default value.
+
+### Q36 ⭐ 🔴 What are DAX user-defined functions, and when would you write one?
+**Asked at:** newer-feature question (generally available since June 2026); no company-specific report found.
+**What the interviewer is checking:** Do you keep up with DAX, and can you say when reuse is worth it?
+**Say this in the interview:** "A user-defined function lets me write a DAX rule once, give it parameters, and call it from many measures. I would use it when the same logic, such as a safe percentage or a tax rule, is repeated across measures, so there is one place to fix it. It needs a recent model, so I check that first."
+**Explain simply:**
+- A **function** is a named formula with inputs, like a custom Excel LAMBDA.
+- A measure answers one fixed question; a function takes parameters, so different measures can reuse it.
+- Test it in DAX query view with `DEFINE FUNCTION` before saving it to the model.
+- It needs compatibility level 1702 or higher, and functions cannot call themselves (no recursion).
+**Example:** Five measures all compute "part divided by total". One function holds the rule.
+**Sample data:** Exits and headcount by team.
+
+| Team | Leavers | Headcount |
+|---|---|---|
+| Sales | 4 | 16 |
+| IT | 1 | 8 |
+| New team | 0 | 0 |
+
+**DAX / Steps (not run here):**
+```dax
+DEFINE
+    FUNCTION SafeShare = ( part : NUMERIC, total : NUMERIC ) => DIVIDE ( part, total )
+
+EVALUATE
+    { SafeShare ( 4, 16 ) }      -- 0.25
+```
+After the function is saved in the model, a measure can use it: `Exit Share = SafeShare ( [Leavers], [Headcount] )`.
+**Alternative:** A normal measure with `DIVIDE` (fine for one or two uses); calculation groups when the repeated thing is time logic over many measures ({{Q33}}).
+**Result:** Reproduced with Python (not a DAX engine): Sales 0.25, IT 0.125, New team blank.
+**Pandas check:**
+```python
+def safe_share(num, den):
+    return None if den in (0, None) else num / den      # DIVIDE returns BLANK for a zero denominator
+teams = {"Sales": (4, 16), "IT": (1, 8), "New team": (0, 0)}
+for t, (l, h) in teams.items():
+    print(t, safe_share(l, h))
+```
+Output:
+```
+Sales 0.25
+IT 0.125
+New team None
+```
+**Version / licensing note:** Preview from September 2025, generally available from June 2026 (Microsoft announcements seen as search results). Older Desktop builds and models cannot use it.
+**Edge cases:** Parameters can be evaluated before the call or inside the function (`VAL` or `EXPR`), which changes how filter context applies; keep the default unless you have tested the difference.
+**Likely follow-ups:** 1) *Function or calculation group?* Function: your own inputs, called by name. Calculation group: the same transformation over whichever measure is in the visual. 2) *Have you used it in production?* Answer honestly; "I have tried it in a practice model" is fine.
+**Common mistakes:** Claiming it replaces measures; using it in a model or tool that does not support it.
