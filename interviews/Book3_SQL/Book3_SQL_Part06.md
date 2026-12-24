@@ -1,16 +1,16 @@
 # Book 3 — Part 6: Date/time: retention, cohorts, month-over-month and year-over-year, with pandas equivalents
 
-**Topic:** storing and truncating dates (TEXT ISO, Unix integers, Julian days; SQLite date(), datetime(), strftime(), julianday(), unixepoch(), modifiers), week-start conventions and ISO week traps, date arithmetic and end-of-month edge cases, timestamps versus dates and time zones, date-filter traps (BETWEEN, half-open ranges, sargability), date spines and calendar tables, gap filling, MoM and YoY (missing months, partial months), month-to-date, fiscal years, cohort analysis (first-order cohorts, retention tables, day-N retention definitions), churn and resurrection, new versus returning, active users per period, lifetime and recency, seasonality, business days, late-arriving data, and the pandas counterparts (to_datetime, dt, resample, Grouper, Period, date_range, DateOffset, tz_localize and tz_convert, pivot_table for cohort matrices).
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 18, ⭐⭐ 16, ⭐ 11)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Topic:** storing and truncating dates (TEXT ISO, Unix integers, Julian days; SQLite date(), datetime(), strftime(), julianday(), unixepoch(), modifiers), week-start conventions and ISO week traps, date arithmetic and end-of-month edge cases, timestamps versus dates and time zones, date-filter traps (BETWEEN, half-open ranges, sargability), date spines and calendar tables, gap filling, MoM and YoY (missing months, partial months), month-to-date, fiscal years, cohort analysis (first-order cohorts, retention tables, day-N retention definitions, feature-adoption retention), recurring-revenue movements, churn and resurrection, new versus returning, active users per period, lifetime and recency, seasonality, business days, late-arriving data, and the pandas counterparts (to_datetime, dt, resample, Grouper, Period, date_range, DateOffset, tz_localize and tz_convert, pivot_table for cohort matrices).
+**Target:** 45  |  **Actual:** 47 (⭐⭐⭐ 13, ⭐⭐ 19, ⭐ 15)  |  **Date:** 2026-10-24, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (re-run on pandas 3.0.5 with SQLite 3.45.1)
 
 Scope note: this part covers date and time handling for analytics and cohort retention. Funnels and DAU/MAU metric design (Part 8), gaps and islands, streaks and sessionization (Part 7), ranking and top-N (Part 4) and running-total mechanics (Part 5) are out; where a question touches them it stops at 'present in month m and m+1', LAG on a completed spine, or a cross-reference.
 
-Evidence limits: no candidate-reported SQL questions were found. Sources are the SQLite and pandas documentation (opened), practice-site pages (PracHub, DataDriven; opened), and search snippets of prep guides and LeetCode-style problem banks. PracHub tags one cohort-retention prompt as an Intuit data scientist technical screen; the page cites no primary source, so treat it as site-reported. 'Asked at' tags are source types, and 'expert gap-check' marks questions added from practice rather than from a found source. SQLite engine notes for Wave B (checked on the installed SQLite 3.45.1): strftime %U, %V, %G and %g return NULL, %W works; the 'floor' and 'ceiling' modifiers, 'end of month' and negative 'weekday' arguments (documented as newer additions) return NULL; run, do not assume.
+Evidence limits: no candidate-reported SQL questions were found. Sources are the SQLite and pandas documentation, practice-site listings (PracHub, DataDriven) and search snippets of prep guides and LeetCode-style problem banks. PracHub tags one cohort-retention prompt as an Intuit data scientist technical screen; the page cites no primary source, so treat it as site-reported. 'Asked at' tags are source types, and 'expert gap-check' marks questions added from practice rather than from a found source. SQLite engine notes (run on the installed SQLite 3.45.1): strftime %U, %V, %G and %g return NULL and %W works (the first four arrived in 3.46.0); the 'floor' and 'ceiling' modifiers (3.46), 'end of month' and negative 'weekday' arguments (3.54.0) return NULL on this build. Check your version; newer releases exist.
 
 ---
 
-### Q1 ⭐⭐⭐ 🟢 Storing dates in SQLite: SQLite has no native date type. Explain the three conventions (TEXT in ISO 8601 such as '2024-03-05' or '2024-03-05 14:30:00', INTEGER Unix seconds, REAL Julian day numbers), and show with a small table events(event_id, event_date) why ISO text sorts and compares correctly while 'DD/MM/YYYY' text does not (ORDER BY and a range filter go wrong). Show date(), datetime() and strftime() on both an ISO text value and a Unix integer (with the 'unixepoch' modifier), what an invalid date string returns (NULL), and the pandas side: pd.to_datetime with format=, errors='coerce' (NaT) and dayfirst.
-**Asked at:** SQLite date and time functions documentation (lang_datefunc, opened), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
+### Q1 ⭐⭐ 🟢 Storing dates in SQLite: SQLite has no native date type. Explain the three conventions (TEXT in ISO 8601 such as '2024-03-05' or '2024-03-05 14:30:00', INTEGER Unix seconds, REAL Julian day numbers), and show with a small table events(event_id, event_date) why ISO text sorts and compares correctly while 'DD/MM/YYYY' text does not (ORDER BY and a range filter go wrong). Show date(), datetime() and strftime() on both an ISO text value and a Unix integer (with the 'unixepoch' modifier), what an invalid date string returns (NULL), and the pandas side: pd.to_datetime with format=, errors='coerce' (NaT) and dayfirst.
+**Asked at:** SQLite date and time functions documentation (lang_datefunc), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** SQLite has no date type: a date is TEXT in ISO 8601 (`'2024-03-05'`, `'2024-03-05 14:30:00'`), INTEGER Unix seconds, or REAL Julian day, and `date()`, `datetime()`, `strftime()` and `julianday()` convert between them; ISO text is the one to store because its alphabetical order is its chronological order, and `DD/MM/YYYY` text is not.
 
 **Schema and sample data:** two copies of the same five events, one in ISO text and one in `DD/MM/YYYY` text. Convention for this whole answer: no time zone is stored, so every value is read as UTC.
@@ -144,7 +144,7 @@ asserts passed
 
 **Edge cases:**
 - Invalid input returns NULL: `date('hello')`, `date('31/12/2024')` and `date('2024-13-01')` were all NULL. Honest surprise: `date('2024-02-30')` returned `2024-03-01` and `date('2023-02-29')` returned `2023-03-01`. SQLite accepts any day 1 to 31 and rolls it over, so it does not validate the calendar. pandas rejects the same string (`'31/02/2024'` became `NaT` with `errors='coerce'`).
-- A bare integer with no modifier is read as a Julian day: `datetime(1709649000)` returned NULL because it is out of range. Always add `'unixepoch'` for Unix seconds (milliseconds are Part 6 Q37).
+- A bare integer with no modifier is read as a Julian day: `datetime(1709649000)` returned NULL because it is out of range. Always add `'unixepoch'` for Unix seconds (milliseconds are Q37).
 - A trailing offset is applied and converted to UTC: `datetime('2024-03-10T12:00:00+05:30')` gave `2024-03-10 06:30:00`, and a `Z` suffix gave `12:00:00` unchanged. A column that mixes offsets and bare values is therefore silently inconsistent.
 - pandas default parsing is month first: `'05/03/2024'` became 2024-05-03; a column that also holds `'31/03/2024'` raises `ValueError` under the default inference (pandas 3.0.5). `dayfirst=True` fixed the first case; for a fixed layout, prefer `format='%d/%m/%Y'`.
 - NULL dates: `strftime` of NULL is NULL, `NaT` in pandas; both drop out of range filters.
@@ -154,7 +154,7 @@ asserts passed
 - Text is easiest to read and debug; Unix integers are compact and zone-neutral; Julian day REAL is convenient for day arithmetic (`julianday(b) - julianday(a)`). The functions accept all three: text as is, numbers with `'unixepoch'` or as Julian days.
 - Mixed lengths still sort correctly against each other when the prefix is ISO: `'2024-01-31'` sorts before `'2024-01-31 00:00:00'` (shorter string first). That is the root of the BETWEEN trap in Q4.
 - pandas has real datetime64 values, so ordering and comparison are by instant, not by characters. The pandas 3 default unit for strings was `us` in my run (`datetime64[us]`).
-- Other engines (not executed here): PostgreSQL, MySQL, BigQuery and Snowflake have native DATE and TIMESTAMP types that reject invalid dates, unlike SQLite's rollover.
+- Other engines (not executed here): PostgreSQL, MySQL, BigQuery and Snowflake have native DATE and TIMESTAMP types that reject invalid dates (MySQL does so in its default strict mode), unlike SQLite's rollover.
 
 **Follow-ups:**
 - *Which convention would you pick?* ISO text for readability and portability, or Unix integers if you need compact storage and arithmetic; say which zone it is in.
@@ -168,7 +168,7 @@ asserts passed
 - Letting `to_datetime` guess day versus month on ambiguous strings.
 
 ### Q2 ⭐⭐⭐ 🟢 Truncate to day, week, month, quarter and year: orders(order_id, order_ts, amount) with ISO text timestamps. In SQLite return the month bucket two ways, strftime('%Y-%m', order_ts) (text) and date(order_ts, 'start of month') (a date), then a quarter bucket (SQLite has no quarter code, so derive it from the month number) and a year bucket. Give the DATE_TRUNC, EXTRACT and DATE_FORMAT equivalents in PostgreSQL, MySQL, BigQuery and Snowflake as hedged text (not executed), and the pandas versions: dt.to_period('M'), dt.to_period('Q'), dt.to_period('Y'), dt.normalize(), and why dt.floor('MS') is not allowed for calendar months.
-**Asked at:** SQLite date and time functions documentation (lang_datefunc, opened), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
+**Asked at:** SQLite date and time functions documentation (lang_datefunc), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** Truncating means mapping each timestamp to a bucket label: `date(ts)` for the day, `strftime('%Y-%m', ts)` or `date(ts,'start of month')` for the month, `(month + 2) / 3` for the quarter and `strftime('%Y', ts)` for the year; pandas does the same with `dt.normalize()` and `dt.to_period('M' / 'Q' / 'Y')`.
 
 **Schema and sample data:** six orders chosen to sit on bucket edges (the last second of 2023, the last evening of March, the first instant of April). Convention: naive timestamps, no time zone, read as UTC.
@@ -212,7 +212,7 @@ pd_df = pd.DataFrame({
 
 **Example:** - Order 1, `2023-12-31 23:59:59`: day `2023-12-31`, month `2023-12`, quarter `2023Q4` (month 12, `(12+2)/3 = 4`). One second later it would be a new month, quarter and year.
 - Order 3, `2024-03-31 23:30:00`: month 3, `(3+2)/3 = 1`, so `2024Q1`. Order 4, `2024-04-01 00:00:00`: month 4, `(4+2)/3 = 2`, `2024Q2`.
-- Quarter revenue: 2023Q4 = 100, 2024Q1 = 200 + 300 = 500, 2024Q2 = 400 + 500 = 900, 2024Q4 = 600. 2024Q3 has no orders and no row (the spine pattern is Part 6 Q6).
+- Quarter revenue: 2023Q4 = 100, 2024Q1 = 200 + 300 = 500, 2024Q2 = 400 + 500 = 900, 2024Q4 = 600. 2024Q3 has no orders and no row (the spine pattern is Q6).
 
 **Code:** run with `python3 -I`.
 ```python
@@ -308,23 +308,23 @@ asserts passed
 
 **Then explain:**
 - Choose the bucket type by use: text labels for display and joins to other text labels, a real date when you will do date arithmetic, an integer such as `year*100 + month` for compact keys.
-- Quarters here are calendar quarters (Jan to Mar = Q1). Fiscal quarters (April to March) are Part 6 Q25.
+- Quarters here are calendar quarters (Jan to Mar = Q1). Fiscal quarters (April to March) are Q25.
 - `dt.normalize()` returns midnight of the same day and keeps `datetime64`; `to_period` changes the dtype to `period[M]`, which prints as `2024-03` and sorts correctly.
 - Other engines, written from memory and not executed here. PostgreSQL: `DATE_TRUNC('month', ts)`, `EXTRACT(QUARTER FROM ts)`, `DATE_TRUNC('quarter', ts)`. MySQL has no `DATE_TRUNC`; people use `DATE_FORMAT(ts, '%Y-%m-01')` and `QUARTER(ts)`. BigQuery: `DATE_TRUNC(DATE(ts), MONTH)` or `TIMESTAMP_TRUNC(ts, MONTH)` and `EXTRACT(QUARTER FROM ts)`. Snowflake: `DATE_TRUNC('month', ts)` and `QUARTER(ts)`. Check the exact signatures in each manual.
 
 **Follow-ups:**
 - *Why is the month text safe to group on?* `YYYY-MM` is fixed width, so it sorts correctly; never use `%m` alone across years.
-- *How do you get week and fiscal buckets?* Week: Part 6 Q5. Fiscal: Part 6 Q25.
+- *How do you get week and fiscal buckets?* Week: Q5. Fiscal: Q25.
 - *Which would you use for a join to a calendar table?* The date form (`'2024-03-01'`), so keys match exactly.
 
 **Common mistakes:**
 - Grouping on `strftime('%m')` only, which merges March of different years.
 - `month / 3` for the quarter, or forgetting the `CAST` and getting text arithmetic surprises.
 - Calling `dt.floor('MS')` and expecting a month start.
-- Mixing a `Period` column with a `Timestamp` column in a merge (they never compare equal; see Q29 in this part).
+- Mixing a `Period` column with a `Timestamp` column in a merge (they never compare equal; see Q29).
 
-### Q3 ⭐⭐⭐ 🟢 Extracting parts and counting days between dates: orders(order_id, order_ts). Return year, month, day of month, day of week and day of year with strftime, and the days between two dates with julianday(b) - julianday(a) (a float) versus an integer count. Explain that strftime('%w') has Sunday = 0 while pandas dt.dayofweek has Monday = 0, that pandas (b - a).dt.days truncates while julianday gives a float (so a timestamp pair 36 hours apart is 1.5, not 1), and what rounding or date() wrapping you use to get whole calendar days.
-**Asked at:** SQLite date and time functions documentation (lang_datefunc, opened), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
+### Q3 ⭐⭐ 🟢 Extracting parts and counting days between dates: orders(order_id, order_ts). Return year, month, day of month, day of week and day of year with strftime, and the days between two dates with julianday(b) - julianday(a) (a float) versus an integer count. Explain that strftime('%w') has Sunday = 0 while pandas dt.dayofweek has Monday = 0, that pandas (b - a).dt.days truncates while julianday gives a float (so a timestamp pair 36 hours apart is 1.5, not 1), and what rounding or date() wrapping you use to get whole calendar days.
+**Asked at:** SQLite date and time functions documentation (lang_datefunc), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** `strftime` gives each part (`%Y`, `%m`, `%d`, `%w`, `%j`), and `julianday(b) - julianday(a)` gives elapsed days as a float, so 36 hours is 1.5; whole calendar days come from wrapping both sides in `date()` first, and whole elapsed days from `CAST` (truncate toward zero) or `ROUND`.
 
 **Schema and sample data:** five orders with a delivery timestamp: a pair 36 hours apart, a 2-hour pair that crosses midnight, a same-day pair, a pair across New Year (day 366), and a row where delivery is before the order. The question names only `order_ts`; I added `delivered_ts` so there is a second timestamp to subtract. Convention: naive timestamps (UTC), `%w` Sunday-first.
@@ -467,7 +467,7 @@ asserts passed
 - Whole calendar days: `julianday(date(b)) - julianday(date(a))`; it ignores clock times, so 23:00 to 01:00 is 1.
 - Whole elapsed days: `CAST(x AS INTEGER)` truncates; `ROUND` rounds half away from zero. Pick one and write it down.
 - In pandas, `.dt.days` is the whole-day component of a Timedelta and discards the remainder; the float is `total_seconds() / 86400`.
-- Other engines (not executed here): `DATEDIFF` argument order and unit semantics differ by engine; see Part 6 Q36.
+- Other engines (not executed here): `DATEDIFF` argument order and unit semantics differ by engine; see Q36.
 
 **Follow-ups:**
 - *How many full days old is an order as of a fixed date?* `julianday('2024-12-31') - julianday(date(order_ts))`; use an 'as of' date, not now (Q19).
@@ -594,13 +594,13 @@ asserts passed
 - Date-only columns behave differently: if the column holds `'2024-01-31'` with no time, `BETWEEN` to `'2024-01-31'` works. The trap is specific to timestamps; do not rely on that column staying date-only.
 - Separator: a column mixing `' '` and `'T'` between date and time sorts `'T'` after `' '`, so range filters with a time in the bound can mis-sort (string-order reasoning, not run here).
 - pandas partial string indexing: `df.loc['2024-01-01':'2024-01-31']` returned ids 2 to 7, including the `.500` row, because the string `'2024-01-31'` is treated as the whole day. The mask `index <= Timestamp('2024-01-31')` returned ids 2 to 4 (the Timestamp is midnight). I used a sorted index; I did not test an unsorted one.
-- parsing: a column with and without fractional seconds raised `ValueError` under the default `to_datetime` inference in pandas 3.0.5, so I passed `format='ISO8601'`.
+- Parsing: a column with and without fractional seconds raised `ValueError` under the default `to_datetime` inference in pandas 3.0.5, so I passed `format='ISO8601'`.
 
 **Then explain:**
 - A half-open range `[start, next_start)` includes the start instant and excludes the next one, so every instant belongs to exactly one bucket.
 - Adjacent buckets compose: the end of one is literally the start of the next, no gap and no overlap, so month totals add up to the year total.
 - The end bound is computed, not typed: `date('2024-01-01', '+1 month')` or a parameter, which avoids hard-coding 28, 29, 30 or 31.
-- Sargability: both sides are plain comparisons on the bare column, so an index on `order_ts` can be used (Part 6 Q40).
+- Sargability: both sides are plain comparisons on the bare column, so an index on `order_ts` can be used (Q40).
 - Other engines (not executed here): the same half-open rule applies in PostgreSQL, MySQL, BigQuery and Snowflake with real timestamp types; `BETWEEN` is inclusive on both ends everywhere.
 
 **Follow-ups:**
@@ -614,9 +614,9 @@ asserts passed
 - Using `<= '2024-02-01'` as the end bound and double counting midnight on the first.
 - Assuming a pandas slice string and a Timestamp mask behave the same.
 
-### Q5 ⭐⭐⭐ 🟡 Weekly buckets and the week-start trap: orders(order_id, order_ts, amount). Group revenue by week with weeks starting Monday in SQLite using date(order_ts, 'weekday 0', '-6 days') and with weeks starting Sunday, and show a week that spans a month boundary and a year boundary (late December into early January). Compare SQLite strftime('%W') (week 1 begins on the first Monday, days before it are week 00) with %U, and report what SQLite 3.45 does with the ISO codes %V and %G (check the installed version; the SQLite docs list them in newer versions). In pandas show resample('W') (default W-SUN, labelled by the Sunday that ends the week), resample('W-MON', closed='left', label='left') and dt.to_period('W') (Monday to Sunday), and the year-boundary difference of dt.isocalendar().
-**Asked at:** SQLite date and time functions documentation (lang_datefunc, opened), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
-**Say this first (1 line):** SQLite has no week-truncation function, so a Monday-start week is `date(ts, 'weekday 0', '-6 days')` (jump forward to the Sunday, step back six days) and a Sunday-start week is `date(ts, '-6 days', 'weekday 0')`; `strftime('%W')` is a Monday-based week number that is 0 before the first Monday, and in SQLite 3.45.1 `%U`, `%V` and `%G` return NULL, so ISO weeks need emulation.
+### Q5 ⭐⭐ 🟡 Weekly buckets and the week-start trap: orders(order_id, order_ts, amount). Group revenue by week with weeks starting Monday in SQLite using date(order_ts, 'weekday 0', '-6 days') and with weeks starting Sunday, and show a week that spans a month boundary and a year boundary (late December into early January). Compare SQLite strftime('%W') (week 1 begins on the first Monday, days before it are week 00) with %U, and report what SQLite 3.45 does with the ISO codes %V and %G (check the installed version; the SQLite docs list them in newer versions). In pandas show resample('W') (default W-SUN, labelled by the Sunday that ends the week), resample('W-MON', closed='left', label='left') and dt.to_period('W') (Monday to Sunday), and the year-boundary difference of dt.isocalendar().
+**Asked at:** SQLite date and time functions documentation (lang_datefunc), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
+**Say this first (1 line):** SQLite has no week-truncation function, so a Monday-start week is `date(ts, 'weekday 0', '-6 days')` (jump forward to the Sunday, step back six days) and a Sunday-start week is `date(ts, '-6 days', 'weekday 0')`; `strftime('%W')` is a Monday-based week number that is 0 before the first Monday, and in SQLite 3.45.1 `%U`, `%V` and `%G` return NULL (they arrived in 3.46.0), so ISO weeks need emulation on this build.
 
 **Schema and sample data:** eleven orders from 23 December 2024 to 2 February 2025 with amounts 1, 2, 4, 8 and so on, so any weekly total tells you exactly which orders it holds. Convention: weeks start Monday unless stated; naive timestamps, read as UTC.
 ```sql
@@ -783,7 +783,7 @@ asserts passed
 - Other engines (not executed here): PostgreSQL `DATE_TRUNC('week', ts)` is Monday-based; MySQL `WEEK(date, mode)` and `YEARWEEK` have several modes; BigQuery `DATE_TRUNC(d, WEEK)` is Sunday by default and `WEEK(MONDAY)` is Monday-based; Snowflake depends on the session parameter `WEEK_START`. Check each; I did not run them.
 
 **Follow-ups:**
-- *How do you compare 'same week last year'?* ISO week plus ISO year with care for 52 versus 53 week years (Part 6 Q43).
+- *How do you compare 'same week last year'?* ISO week plus ISO year with care for 52 versus 53 week years (Q43).
 - *Week labels for a chart?* Label by the week start date, and say Monday.
 - *A week that crosses a month?* Decide whether to split it (daily data) or assign it to its start date.
 
@@ -912,14 +912,14 @@ asserts passed
 
 **Edge cases:**
 - The spine must start and stop on purpose. A spine built from `MIN` and `MAX` of the data hides leading and trailing empty months; a spine hard-coded too short drops data (May here).
-- `date(m, '+1 month')` on a first-of-month is safe; on the 29th to 31st it overflows (Part 6 Q8), so always use month starts.
+- `date(m, '+1 month')` on a first-of-month is safe; on the 29th to 31st it overflows (Q8), so always use month starts.
 - `resample('MS').sum()` printed `2024-02: 0` and also `2024-05: 999`; the `to_period` groupby printed no February. For means, `resample` gives NaN for empty months, not 0.
 - Join on the date form (`date(order_ts,'start of month') = m`), not on text of mixed shapes.
 - NULL `amount` values would be ignored by `SUM`; a month with only NULL amounts would show `COALESCE(NULL,0) = 0` just like an empty month.
 
 **Then explain:**
 - The recursive CTE is standard SQL (`WITH RECURSIVE`), and it ran on SQLite 3.45. A recursive CTE has an anchor row and a step that stops by a condition; that is what makes it finite.
-- Better in production: a physical calendar table (Part 6 Q31), because every query reuses the same spine.
+- Better in production: a physical calendar table (Q31), because every query reuses the same spine.
 - Other engines (not executed here): PostgreSQL has `generate_series('2024-01-01'::date, '2024-04-01', interval '1 month')`; BigQuery has `GENERATE_DATE_ARRAY(..., INTERVAL 1 MONTH)` with `UNNEST`; Snowflake and others often use a numbers table or recursive CTE; I did not run any of these.
 - pandas: reindexing with an explicit `date_range` is the same idea as the spine and gives you control over the window.
 
@@ -936,7 +936,7 @@ asserts passed
 
 ### Q7 ⭐⭐⭐ 🟡 Month-over-month growth: monthly_revenue derived from orders(order_id, order_ts, amount). Compute revenue, the previous month's revenue with LAG, absolute change and percent change ROUND(100.0 * (rev - prev) / NULLIF(prev, 0), 1). Then show the bug: when a month has no orders, LAG compares with the wrong month (two months back) and the report looks fine. Fix by LEFT JOINing onto a month spine first so the empty month has revenue 0 and the next month shows growth from 0 (NULL, not infinity). Give the pandas version (resample('MS').sum(), pct_change(fill_method=None) giving inf on a zero base). Cross-reference Part 5 for LAG mechanics.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
-**Say this first (1 line):** Month-over-month needs a complete month list: `LAG` is positional, so on a list with a missing month it compares March with January and the report still looks fine; join onto a month spine first so February is 0, then `LAG`, and use `NULLIF(prev, 0)` so the percent after a zero month is NULL instead of a divide error (pandas gives `inf`).
+**Say this first (1 line):** Month-over-month needs a complete month list: `LAG` is positional, so on a list with a missing month it compares March with January and the report still looks fine; join onto a month spine first so February is 0, then `LAG`, and use `NULLIF(prev, 0)` so the percent after a zero month is NULL on every engine (pandas gives `inf`).
 
 **Schema and sample data:** four orders: January has two (100 in total), February has none, March 150, April 120. Convention: calendar months of naive timestamps (UTC). LAG mechanics are Part 5 (cross-reference); here only the gap matters.
 ```sql
@@ -1074,17 +1074,17 @@ asserts passed
 - Zero base: SQL with `NULLIF` returns NULL (unknown growth), pandas returns `inf`; both mean 'not defined', but only NULL survives averaging and charting safely. Say how a report should show it ('new' or n/a).
 - First month: `LAG` returns NULL (no previous month); not 0.
 - Partial current month: last month's total is incomplete if the data is mid-month; its percent change is not comparable (Q24 and Q17 handle this).
-- In pandas 3 `pct_change` has no default forward fill, so pass `fill_method=None` (as in my run) to be explicit.
+- pandas 3 `pct_change` never forward fills (`fill_method=None` is the only accepted value); writing it keeps the line correct on pandas 2.x, where the old default filled gaps.
 - Duplicated months in the input (a monthly table built by union) would make `LAG` compare a month with itself; aggregate first.
 
 **Then explain:**
 - `LAG(revenue)` looks at the previous row in the sort order; the spine guarantees the previous row is the previous month.
 - Absolute change versus percent: report both; percent alone hides scale.
-- `ROUND(..., 1)` and `100.0 *` keep the arithmetic in floating point; `100 *` on integers would still divide as REAL here because of `100.0`, but plain `(rev-prev)/prev` with two integers would truncate.
-- Other engines (not executed here): the same `LAG` query runs in PostgreSQL, MySQL 8, BigQuery and Snowflake; division by zero errors in some (PostgreSQL) and returns NULL in others (MySQL), which is why `NULLIF` is portable.
+- `100.0 *` forces floating-point division; a plain `(revenue - prev) / prev` on two integers would truncate toward zero in SQLite.
+- Other engines (not executed here): the same `LAG` query runs in PostgreSQL, MySQL 8, BigQuery and Snowflake; division by zero is an error in some (PostgreSQL) and NULL in others (SQLite, MySQL in a plain SELECT), which is why `NULLIF` is portable.
 
 **Follow-ups:**
-- *Year over year?* Same-month-last-year, with the spine (Part 6 Q17).
+- *Year over year?* Same-month-last-year, with the spine (Q17).
 - *How would you show the zero-base month?* 'n/a' or 'new', not infinity.
 - *Where do the LAG details live?* Part 5.
 
@@ -1094,8 +1094,8 @@ asserts passed
 - Treating a NULL first-month growth as 0.
 - Using `pct_change()` and not noticing `inf`.
 
-### Q8 ⭐⭐⭐ 🟡 Month arithmetic and end-of-month edge cases: what do date('2024-01-31', '+1 month'), date('2023-01-31', '+1 month') and date('2024-03-31', '-1 month') return in SQLite (overflow into the next month, so 2023-01-31 + 1 month is 2023-03-03), and how do you get the last day of the month safely (date(x, 'start of month', '+1 month', '-1 day'))? Show the pandas behaviour: Timestamp + pd.DateOffset(months=1) clips to the last valid day (2023-02-28), pd.offsets.MonthEnd, and Period arithmetic. Explain why 'one month later' needs a business definition, and give the effect on a subscription renewal on the 31st.
-**Asked at:** SQLite date and time functions documentation (lang_datefunc, opened), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
+### Q8 ⭐⭐ 🟡 Month arithmetic and end-of-month edge cases: what do date('2024-01-31', '+1 month'), date('2023-01-31', '+1 month') and date('2024-03-31', '-1 month') return in SQLite (overflow into the next month, so 2023-01-31 + 1 month is 2023-03-03), and how do you get the last day of the month safely (date(x, 'start of month', '+1 month', '-1 day'))? Show the pandas behaviour: Timestamp + pd.DateOffset(months=1) clips to the last valid day (2023-02-28), pd.offsets.MonthEnd, and Period arithmetic. Explain why 'one month later' needs a business definition, and give the effect on a subscription renewal on the 31st.
+**Asked at:** SQLite date and time functions documentation (lang_datefunc), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** SQLite overflows: adding a month to the 31st can land in the next month (`date('2023-01-31','+1 month')` is `2023-03-03`), so for last-day-of-month use `date(x,'start of month','+1 month','-1 day')`; pandas `DateOffset(months=1)` clips instead (`2023-02-28`), so the two tools disagree unless you emulate the clip.
 
 **Schema and sample data:** two subscriptions that start on a 31st, one in a leap year (2024) and one not (2023), and a small numbers table 0 to 4 for renewal counts.
@@ -1228,10 +1228,10 @@ asserts passed
 - Negative months: pandas `2024-03-31 - DateOffset(months=1)` gave `2024-02-29` (clipped), SQLite gave `2024-03-02`.
 
 **Then explain:**
-- 'One month later' is a business definition: same day number clipped to month end (typical for pandas and most billing systems), same day with overflow (SQLite default), or 30 days. Write the rule down.
+- 'One month later' is a business definition: same day number clipped to month end (what pandas does, and common in billing), same day with overflow (SQLite default), or 30 days. Write the rule down.
 - For a renewal on the 31st, clipped anchored dates bill Jan 31, Feb 29, Mar 31, Apr 30, which is the usual intent; the overflow rule would bill on 2 March and 1 May, which looks like a bug (a business rule, not a fact about SQLite).
 - Safe month math in SQLite: go through `'start of month'`, add months to the first, then add days back if needed.
-- The 'end of month', 'floor' and negative 'weekday' modifiers are documented as newer additions and returned NULL in my run on SQLite 3.45.1 (see the output); I used the `start of month` form that works.
+- `'floor'` and `'ceiling'` (SQLite 3.46) choose how a month shift resolves an invalid day; `'end of month'` and `'weekday -N'` arrived in 3.54.0 (2026-10-09). All returned NULL in my run on 3.45.1 (see the output), so I used the `start of month` form, which works on old and new builds.
 - Other engines (not executed here): PostgreSQL `date + interval '1 month'` clips to the month end; MySQL `DATE_ADD(d, INTERVAL 1 MONTH)` clips; BigQuery `DATE_ADD(d, INTERVAL 1 MONTH)` clips; Snowflake `DATEADD(month, 1, d)` clips. These are from memory and were not executed.
 
 **Follow-ups:**
@@ -1246,7 +1246,7 @@ asserts passed
 - Hard-coding 30 days for 'a month'.
 
 ### Q9 ⭐⭐⭐ 🟡 First-order (acquisition) cohort assignment: orders(order_id, user_id, order_ts, amount) and users(user_id, signup_date) where some users never ordered. Assign each user's cohort month as the month of their first order (MIN(order_ts) per user), compute cohort size per month, and contrast with a signup-month cohort that includes never-purchasers. Show the pandas version with groupby('user_id')['order_ts'].transform('min') and to_period('M'), and say what each definition does to the denominator.
-**Asked at:** search-result snippets of cohort-retention prep pages (Dataford 'joins for retention rates' Zomato-style first-order-month retention by city, PracHub Amazon-tagged monthly cohort retention, letsdatascience cohort guide, Level Up Gitconnected retention article; not opened, the Dataford page returned HTTP 429 and Level Up returned 403), not candidate reports; analyst and data scientist screens at product companies and GCCs
+**Asked at:** search-result snippets of cohort-retention prep pages (Dataford 'joins for retention rates' Zomato-style first-order-month retention by city, PracHub Amazon-tagged monthly cohort retention, letsdatascience cohort guide, Level Up Gitconnected retention article; not opened), not candidate reports; analyst and data scientist screens at product companies and GCCs
 **Say this first (1 line):** A first-order cohort puts each user in the month of their first order (`MIN(order_ts)` per user), so its denominator holds only people who ordered; a signup-month cohort keeps never-purchasers in the denominator, so the same retention numerator looks smaller.
 
 **Schema and sample data:** six users, two of whom never ordered (users 3 and 5); user 2 signed up in January but first ordered in February. Convention: months are calendar months of the stored text (naive, read as UTC).
@@ -1408,7 +1408,7 @@ asserts passed
 - Counting orders rather than users in the cohort size.
 
 ### Q10 ⭐⭐⭐ 🟡 Cohort retention counts (month 0 to n): orders(order_id, user_id, order_ts). For each first-order cohort month return cohort_month, months_since_first (0, 1, 2, ...) and the number of distinct active users, counting a user once per cohort and month. Compute the month offset as (year difference * 12 + month difference) from strftime, not by subtracting month numbers (December to January breaks the naive form). Show the pandas cohort matrix with pivot_table(index='cohort', columns='period_number', values='user_id', aggfunc='nunique'), and note the 'at least one event in the calendar month' definition used in the PracHub-style prompt.
-**Asked at:** PracHub 'compute cohort retention rate' listing (opened; the page tags it Intuit, Data Scientist, technical screen, but cites no primary source, so treat the attribution as site-reported and unverified); product-company data scientist screens
+**Asked at:** PracHub 'compute cohort retention rate' listing (the listing tags it Intuit, Data Scientist, technical screen, but cites no primary source, so treat the attribution as site-reported and unverified); product-company data scientist screens
 **Say this first (1 line):** For each user take the first order month as the cohort, compute each order's month offset as `(order year - cohort year) * 12 + (order month - cohort month)`, and count `DISTINCT user_id` per cohort and offset, so a user with three orders in one month counts once.
 
 **Schema and sample data:** five users around the December to January boundary: user 1 orders twice in November, then December and January; user 2 orders in November and again in February; users 3, 4 and 5 start in December and January. Convention: calendar months of naive timestamps (UTC); a user is active in a month if they have at least one order in it.
@@ -1578,11 +1578,11 @@ asserts passed
 - The month index trick (`year*12 + month`) avoids calendar functions for offsets and works in any engine.
 - `COUNT(DISTINCT)` handles users with several orders in a month; in pandas `nunique` does.
 - Matrix form: rows are cohorts, columns are offsets 0, 1, 2, ...; the diagonal triangle of missing cells is real, because later cohorts have fewer months of history.
-- Other engines (not executed here): PostgreSQL and others use `DATE_TRUNC('month', ...)` and `DATEDIFF` or `AGE` for the offset; the arithmetic form above is portable.
+- Other engines (not executed here): PostgreSQL uses `DATE_TRUNC('month', ...)` with `AGE`, Snowflake and SQL Server have `DATEDIFF`; the arithmetic form above is portable.
 
 **Follow-ups:**
 - *Retention percent?* Divide by the month-0 count (Q11).
-- *Day-based windows?* Different definition; Part 6 Q13.
+- *Day-based windows?* Different definition; Q13.
 - *Segment cohorts?* Add a segment column and a cohort size per segment (Q41).
 
 **Common mistakes:**
@@ -1592,7 +1592,7 @@ asserts passed
 - Joining orders to itself and double counting before the distinct.
 
 ### Q11 ⭐⭐⭐ 🟡 Cohort retention percentage and the triangle: from the cohort counts above return retention % = 100 * active_users / cohort_size (cohort size is the month-0 count) as one row per cohort with columns m0, m1, m2, m3. Explain NULL versus 0 for months that have not happened yet (the triangle) versus months with zero retained users, and why a partial current month understates the latest column. Give SQL with conditional aggregation (SUM(CASE WHEN months_since = 1 ...)) and pandas dividing the pivot by its first column (div(axis=0)).
-**Asked at:** DataDriven 'monthly cohort retention' / 'The Slow Fade' mock-interview page (opened; no company label, medium, L4 seniority), a practice-site problem and not a candidate report; analyst and data scientist screens
+**Asked at:** DataDriven 'monthly cohort retention' / 'The Slow Fade' mock-interview page (no company label, medium, L4 seniority), a practice-site problem and not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** Retention percent is `100 * active_users / cohort_size` where cohort size is the month-0 count; pivot to one row per cohort with `SUM(CASE WHEN months_since = k THEN active_users END)`, and show NULL for months that have not happened yet but 0 for months that happened and nobody came back.
 
 **Schema and sample data:** the same twelve orders as Q10 (five users, November 2023 to February 2024). Convention: calendar months of naive timestamps (UTC); the last loaded month is the latest month present in the data (February 2024). A second table, `orders_snap`, holds the same orders loaded only up to 5 February to show the partial-month effect.
@@ -2143,7 +2143,7 @@ asserts passed
 ```
 
 **Edge cases:**
-- The three numbers differ on the same data (cohort 2024-01-01, day 7: 25.0, 75.0, 50.0). Cumulative is never below classic; rolling is not comparable with either.
+- The three numbers differ on the same data (cohort 2024-01-01, day 7: 25.0, 75.0, 50.0). Cumulative and rolling are each never below classic, but they are not ordered relative to each other.
 - Rolling is unbounded: the same cohort and N gave 25.0 at as-of 2024-01-20 and 50.0 at as-of 2024-02-15, because user 4's login on day 40 arrived later. Classic day 7 stayed 25.0 in both runs. A rolling number therefore changes as time passes, which is why it cannot be reported for a young cohort.
 - Day 30 for cohort 2024-01-02 is 0.0 classic and rolling (mature, nobody came back on day 30 or later) but 50.0 cumulative, a mature zero versus a NULL immature cell. Do not fill NULL with 0.
 - Users with no logins at all (user 6, user 8) stay in the denominator through the LEFT JOIN. With an INNER JOIN the cohort size shrinks and every percentage inflates.
@@ -2358,9 +2358,9 @@ asserts passed
 
 **Then explain:**
 - The two SQL versions returned identical frames: month-level `NOT EXISTS` asks "did this customer order before this month started", which is the same as `month > first_month`.
-- The NOT EXISTS form is a correlated subquery per customer-month; the CTE form scans once. I did not time them on a large table.
+- The NOT EXISTS form is a correlated subquery per customer-month; the CTE form computes each first order once and joins it back. I did not time them on a large table.
 - `groupby('user_id')['order_ts'].transform('min')` gives each row its customer's first timestamp; `to_period('M')` makes months comparable, and `np.where` labels the rows.
-- `unstack(fill_value=0)` then `reindex(columns=[...], fill_value=0)` guarantees both columns even in a month with no returning customers (January here), where the `returning` column would otherwise be missing if no month had any.
+- `unstack(fill_value=0)` puts 0 in a month with no returning customers (January here); `reindex(columns=[...], fill_value=0)` guarantees the column exists even if no month has any.
 
 **Follow-ups:**
 - Percent new? `new_customers / (new_customers + returning_customers)` per month, guarding zero.
@@ -2522,7 +2522,7 @@ asserts passed
 - Empty periods: pandas `Grouper` emits weeks 01-15 and 01-22 with 0; SQL omits them. I filtered the zeros out to compare; spine them in SQL if the report needs zero rows (Q6).
 - `freq='MS'` labels each month by its first day and gave the same two months as `strftime('%Y-%m')` here (labels formatted for the comparison).
 - A user with events at 23:59:59 on 01-31 is January; timestamps at midnight in another zone would move a day or a month (Q16).
-- Year boundary: `strftime('%Y', event_ts)` with a Monday-start week label can show the calendar year of the Monday, while the ISO year differs (2024-12-30 is ISO week 1 of 2025). Using `date(d, '-3 days', 'weekday 4')` (the Thursday of the ISO week) as an emulation, the year matched pandas `isocalendar().year` for the six dates in the Code block (including 2023-01-01, 2024-12-30 and 2021-01-01), and `strftime('%V')` returned NULL on this SQLite 3.45.1 build (newer SQLite versions list it, I did not run one). Full ISO-week handling is Q43.
+- Year boundary: `strftime('%Y', event_ts)` with a Monday-start week label can show the calendar year of the Monday, while the ISO year differs (2024-12-30 is ISO week 1 of 2025). Using `date(d, '-3 days', 'weekday 4')` (the Thursday of the ISO week) as an emulation, the year matched pandas `isocalendar().year` for the six dates in the Code block (including 2023-01-01, 2024-12-30 and 2021-01-01), and `strftime('%V')` returned NULL on this SQLite 3.45.1 build (3.46.0 added it; I did not run that version). Full ISO-week handling is Q43.
 
 **Then explain:**
 - Count distinct users per period; never sum monthly or weekly counts over a longer span, recount distinct users over that span.
@@ -2531,7 +2531,7 @@ asserts passed
 
 **Follow-ups:**
 - Weekly actives for weeks starting Sunday? Change the week key (the Sunday-start and Monday-start arithmetic is Q5); the distinct count stays the same.
-- Rolling 7-day or 28-day actives? A different query (self join or range on dates); Part 8 territory.
+- Rolling 7-day or 28-day actives? A different query over a date spine (Part 5 Q45); metric design is Part 8.
 - Why not `strftime('%W')`? It numbers weeks without the year and starts them on Monday with a week 00 for the days before the first Monday; label by date instead.
 
 **Common mistakes:**
@@ -2540,8 +2540,8 @@ asserts passed
 - Leaving `W-MON` at the defaults and shipping labels that are the week end.
 - Forgetting that SQL drops empty periods while pandas keeps them.
 
-### Q16 ⭐⭐⭐ 🟡 Time zones and day boundaries ('my daily counts differ by timezone'): orders(order_id, order_ts_utc, amount) stored as UTC ISO text. An order at 2024-03-05 20:00:00 UTC is already 6 March in India (UTC+5:30). Show daily order counts grouped by the UTC date, then by the IST date with datetime(order_ts_utc, '+5 hours', '+30 minutes') (and why the 'localtime' modifier depends on the server's own time zone and is not a safe way to say IST), and which orders move between days. Give the pandas version: pd.to_datetime(..., utc=True), tz_convert('Asia/Kolkata'), dt.date. State the rule: store UTC, convert at the reporting edge, decide the reporting time zone once.
-**Asked at:** SQLite date and time functions documentation (lang_datefunc, opened), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
+### Q16 ⭐⭐ 🟡 Time zones and day boundaries ('my daily counts differ by timezone'): orders(order_id, order_ts_utc, amount) stored as UTC ISO text. An order at 2024-03-05 20:00:00 UTC is already 6 March in India (UTC+5:30). Show daily order counts grouped by the UTC date, then by the IST date with datetime(order_ts_utc, '+5 hours', '+30 minutes') (and why the 'localtime' modifier depends on the server's own time zone and is not a safe way to say IST), and which orders move between days. Give the pandas version: pd.to_datetime(..., utc=True), tz_convert('Asia/Kolkata'), dt.date. State the rule: store UTC, convert at the reporting edge, decide the reporting time zone once.
+**Asked at:** SQLite date and time functions documentation (lang_datefunc), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** The counts differ because the day boundary is different: UTC midnight is 05:30 in India, so evening-UTC orders belong to the next IST date; store UTC, convert once at the reporting edge with a fixed offset (`+5 hours`, `+30 minutes`), and decide the reporting zone in writing.
 
 **Schema and sample data:** six orders stored as UTC ISO text. Orders 2 and 3 straddle the IST midnight (18:29:59 versus 18:30:00 UTC), and order 6 moves across a month boundary. Reporting convention: IST is a fixed UTC+5:30 with no daylight saving.
@@ -2671,8 +2671,8 @@ asserts passed
 **Edge cases:**
 - Boundary: 18:29:59 UTC stays on the same IST day and 18:30:00 UTC does not. Test the second on either side of the cutoff when you write the conversion.
 - `'localtime'` converts using the time zone of the process running SQLite, not a business zone. On this host (tzname UTC) it returned `2024-03-05 20:00:00` for the 20:00 UTC order, i.e. no change; after I set the process `TZ` to `Asia/Kolkata` it returned `2024-03-06 01:30:00`, and with `America/New_York` it returned `2024-03-05 15:00:00`. The same query gives three different answers on three servers, so do not use it to mean IST.
-- A fixed `+5 hours +30 minutes` is right for India because it has no daylight saving; for a zone with DST SQLite 3.45 has no named zones, so you need an offsets table (Q38) or conversion upstream.
-- Strings with an offset such as `2024-03-10T12:00:00+05:30` are converted to UTC by SQLite's date functions (noted by Wave A on this build; I did not re-run it here). Keep the column in one convention.
+- A fixed `+5 hours +30 minutes` is right for India because it has no daylight saving; for a zone with DST, SQLite has no named zones, so you need an offsets table (Q38) or conversion upstream.
+- Strings with an offset such as `2024-03-10T12:00:00+05:30` are converted to UTC by SQLite's date functions (Q1 shows it). Keep the column in one convention.
 - pandas: `pd.to_datetime(..., utc=True)` treats naive strings as UTC and returns tz-aware values; the tz database was available on this host (`Asia/Kolkata` worked). Mixing tz-naive and tz-aware values in a comparison raises a `TypeError` (Q30).
 - `dt.date` returns Python `date` objects, so I turned them into strings (`astype(str)`) to compare with SQLite's text dates.
 
@@ -2680,7 +2680,7 @@ asserts passed
 - Rule: store timestamps in UTC, convert at the reporting edge, decide the reporting zone once and name it in the metric definition ("orders by IST date").
 - Dates move between days, which moves revenue between days and sometimes months; finance and product may legitimately want different zones, so the definition must be written.
 - Do the conversion before truncating: `date(datetime(ts, '+5 hours', '+30 minutes'))`, never `datetime(date(ts), '+5 hours')`.
-- Dialects (not executed here): PostgreSQL `ts AT TIME ZONE 'Asia/Kolkata'` (check which type you start with), MySQL `CONVERT_TZ(ts, 'UTC', 'Asia/Kolkata')` (needs the time zone tables loaded), BigQuery `DATE(ts, 'Asia/Kolkata')`, Snowflake `CONVERT_TIMEZONE`. I have not run any of them.
+- Dialects (not executed here): PostgreSQL `ts AT TIME ZONE 'Asia/Kolkata'` for `timestamptz`, but `ts AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata'` for a `timestamp` column holding UTC, MySQL `CONVERT_TZ(ts, 'UTC', 'Asia/Kolkata')` (needs the time zone tables loaded), BigQuery `DATE(ts, 'Asia/Kolkata')`, Snowflake `CONVERT_TIMEZONE`. I have not run any of them.
 
 **Follow-ups:**
 - Hourly profile in IST? Same conversion, then `strftime('%H', ...)` (Q26).
@@ -2693,7 +2693,7 @@ asserts passed
 - Converting after truncating to the day.
 - Adding 5.30 hours (5 hours 18 minutes) instead of 5 hours 30 minutes.
 
-### Q17 ⭐⭐⭐ 🔴 Year-over-year growth with missing months: monthly_revenue(month, revenue) built from orders over 2022-2024 where some months have no sales. Compute same-month-last-year revenue and YoY % per month. Show that LAG(revenue, 12) is wrong when a month is missing or duplicated, and fix with a self join on date(month, '-1 year') or on a completed spine. Handle the first year (NULL, not 0), a zero base (NULLIF), and a partial current month (exclude or compare to the same days of last year). pandas: pct_change(12) after reindexing versus shift(freq='12MS') or a merge on the shifted period.
+### Q17 ⭐⭐⭐ 🔴 Year-over-year growth with missing months: monthly_revenue(month, revenue) built from orders over 2023-2024 where some months have no sales. Compute same-month-last-year revenue and YoY % per month. Show that LAG(revenue, 12) is wrong when a month is missing or duplicated, and fix with a self join on date(month, '-1 year') or on a completed spine. Handle the first year (NULL, not 0), a zero base (NULLIF), and a partial current month (exclude or compare to the same days of last year). pandas: pct_change(12) after reindexing versus shift(freq='12MS') or a merge on the shifted period.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** `LAG(revenue, 12)` means "12 rows back", not "12 months back", so it is wrong the moment a month is missing or duplicated; build a complete month spine first and join each month to `date(month, '-1 year')`, returning NULL (not 0) for the first year and for a zero base.
 
@@ -2706,7 +2706,7 @@ INSERT INTO monthly_revenue VALUES
  ('2023-10-01',180),('2023-11-01',200),('2023-12-01',300),
  ('2024-01-01',150),('2024-03-01',90),('2024-04-01',30);
 ```
-The question mentions 2022 to 2024; I used 2023 to April 2024 so the hand check stays short. The first available year has no prior year to compare with.
+I used 2023 to April 2024 so the hand check stays short. The first available year has no prior year to compare with.
 
 **SQL answer:** `SQL_MAIN` in the Code block (spine, `LEFT JOIN` to fill gaps, self join one year back, partial month excluded); `SQL_LAG12_FULL` is the broken version:
 ```sql
@@ -2870,7 +2870,7 @@ asserts passed
 **Edge cases:**
 - Missing month: broken LAG(12) returned `NaN` for 2024-01 and the 2023-01 and 2023-02 revenues for 2024-03 and 2024-04, as the output shows. A report built on it looks plausible, which is the danger.
 - Duplicated month: with an extra 2023-06 row (a late adjustment) and the missing 2023-05 row, the two errors cancelled for 2024-01 (correct by accident, 2023-01) and then 2024-03 and 2024-04 were again off by one (2023-02 and 2023-03). Aggregate to one row per month before any LAG.
-- A zero base in SQL gave NULL via `NULLIF`; the same in pandas gave `inf` before I replaced it (the printed `inf` for 2024-03). pandas 3.0 `pct_change` needs `fill_method=None` (no forward fill).
+- A zero base in SQL gave NULL via `NULLIF`; the same in pandas gave `inf` before I replaced it (the printed `inf` for 2024-03). pandas 3 `pct_change` does not forward fill (`fill_method=None`).
 - Spine-filled zero is a business assumption: "missing" might mean no data loaded rather than no sales, in which case the YoY of -100.0 for 2024-02 is misleading. Flag it rather than hide it.
 - Partial current month: I excluded it with `date(month, '+1 month') <= date(:as_of, '+1 day')`. The other fair option is to compare with the same days of last year, which needs daily data; I did not demonstrate it here.
 - pandas without the reindex: `pct_change(12)` on the 14-row series printed -10.0 for 2024-03 (compared with 2023-01, wrong) and -75.0 for 2024-04, so reindex first. `shift(12, freq='MS')` shifts the index labels by 12 month starts, so it aligns by date, and its YoY equalled the reindex version in the run.
@@ -3061,10 +3061,10 @@ asserts passed
 - A month where nobody was active would be absent from the table (no spine), so the "next month" of the month before it shows everyone lost; add a spine if that can happen (Q6).
 
 **Then explain:**
-- The denominator is the active users in month m, not the cohort of new users (that is cohort retention, Q10 and Q11). This metric is also called month-over-month retention or stickiness-by-month; I define it as the share of month-m actives who are active again in m+1.
+- The denominator is the active users in month m, not the cohort of new users (that is cohort retention, Q10 and Q11). This metric is also called month-over-month retention ("stickiness" usually means DAU/MAU, so avoid that word); I define it as the share of month-m actives who are active again in m+1.
 - INTERSECT of the two user sets (users 1 and 3 for Jan and Feb) and the self join agree on who is retained; the self join also gives every month in one pass.
 - pandas: either shift the user-month frame back one period and merge (used here), or build `groupby('m')['user_id'].apply(set)` and use `&` and `-`; both matched the SQL.
-- Dialects (not executed here): `DATE_TRUNC('month', ts)` or `DATE_FORMAT(ts, '%Y-%m')` produce the month key in PostgreSQL and MySQL; `INTERSECT` exists in all four engines, but older MySQL versions lack it.
+- Dialects (not executed here): `DATE_TRUNC('month', ts)` or `DATE_FORMAT(ts, '%Y-%m')` produce the month key in PostgreSQL and MySQL; `INTERSECT` is in PostgreSQL and Snowflake, MySQL has it from 8.0.31 and BigQuery writes `INTERSECT DISTINCT` (from memory).
 
 **Follow-ups:**
 - Retained for three months in a row? That is a streak or island problem (Part 7).
@@ -3225,7 +3225,7 @@ asserts passed
 **Then explain:**
 - Lifetime = last order date minus first order date; it is a span, not tenure since signup (a customer with a signup date and no order has no lifetime here).
 - Recency = as-of date minus last order date. It is the "R" in RFM analysis, where frequency is the `COUNT(*)`.
-- In pandas, `groupby().agg()` with named aggregation gives min, max and count in one pass; a `Timedelta` difference exposes `.dt.days`, which truncates toward zero, so normalise to midnight first.
+- In pandas, `groupby().agg()` with named aggregation gives min, max and count in one pass; a `Timedelta` difference exposes `.dt.days`, which floors (a -0.5 day gap gives -1, Q3), so normalise to midnight first.
 - Dialects (not executed here): `DATEDIFF(day, first, last)` in SQL Server and Snowflake (check argument order), `last - first` for dates in PostgreSQL, `DATEDIFF(last, first)` in MySQL.
 
 **Follow-ups:**
@@ -3424,7 +3424,7 @@ asserts passed
 **Edge cases:**
 - Same-day orders need a tie-breaker. Without `order_id` in the `ORDER BY`, `ROW_NUMBER` may give either order as first, which only matters if the amounts or items differ, but the numbering must be deterministic.
 - Single-order customers have no gap and are excluded from the average and median (they are not zero); they stay in the repeat-rate denominator.
-- Median in SQLite: there is no `MEDIAN`. The row-number trick above works; `quantile(0.5)` in pandas interpolates linearly (7.5 here), which equals the two-middle-values average for an even count, though for other quantiles the two can differ.
+- Median in SQLite: 3.45.1 has no `MEDIAN` (3.51.0 and later can be built with `median()`). The row-number trick above works; `quantile(0.5)` in pandas interpolates linearly (7.5 here), which equals the two-middle-values average for an even count, though for other quantiles the two can differ.
 - The 30-day repeat rate must exclude customers whose first order is younger than 30 days as of the as-of date, as above; otherwise recent cohorts look worse than they are.
 - Gaps use calendar days from the date part; with elapsed hours instead, a 23:30 order followed by a 00:30 order is 0 days apart in hours-rounded terms but 1 calendar day (Q3, Q19).
 - Cancelled or returned orders: decide whether they count as an order before numbering.
@@ -3445,7 +3445,7 @@ asserts passed
 - No tie-breaker on equal timestamps.
 - Counting customers with one order as a 0-day gap.
 - Judging 30-day repeat for customers who have not had 30 days yet.
-- Using `AVG` of integers divided with integer division (use 100.0 or CAST).
+- Computing the rate as `100 * repeaters / customers` with integers, which truncates (use `100.0`).
 
 ### Q21 ⭐⭐ 🟡 Monthly Transactions I (the LeetCode 1193 pattern): transactions(id, country, state, amount, trans_date) with state in ('approved','declined'). For each month (YYYY-MM) and country return the number of transactions, approved count, total amount and approved amount, using strftime and conditional aggregation (SUM(CASE ...)). Note the NULL country group and the MySQL DATE_FORMAT version as hedged text, then give the pandas groupby with named aggregation.
 **Asked at:** public LeetCode-style problem bank (550 Game Play Analysis IV, 1193 Monthly Transactions I, 197 Rising Temperature and 262 Trips and Users known from search snippets and third-party write-ups, statements not opened), not candidate reports; analyst and data scientist screens at product companies and GCCs
@@ -3925,7 +3925,7 @@ asserts passed: SQL == pandas for both windows
 
 **Follow-ups:**
 - "Rate per day per city?" Add `city` to `GROUP BY`, and keep the spine as days x cities so empty cells are explicit.
-- "Weekly instead of daily?" Change the bucket; state the week start (Part 6 Q5).
+- "Weekly instead of daily?" Change the bucket; state the week start (Q5).
 - "Count a banned user's trips separately?" Move the ban test into a `CASE` instead of the join, so banned trips are counted in a second column.
 
 **Common mistakes:**
@@ -4235,9 +4235,9 @@ asserts passed: SQL fiscal arithmetic == pandas Q-MAR for 8 rows and for the qua
 - Other engines (not executed): PostgreSQL `date_trunc('quarter', d)` and `EXTRACT(QUARTER FROM d)` are calendar quarters, so a fiscal shift needs an interval offset such as `d + INTERVAL '9 months'`; MySQL has `QUARTER(d)` (calendar); BigQuery and Snowflake have no built-in April fiscal option that I know of, and some tools expose a fiscal-year-start setting. I am quoting these from memory.
 
 **Follow-ups:**
-- "Fiscal week number?" Needs an agreed week definition (Part 6 Q5 and Q43).
+- "Fiscal week number?" Needs an agreed week definition (Q5 and Q43).
 - "Fiscal year-to-date comparisons?" That is Q32.
-- "Fiscal year that starts in October (US federal) or July?" Change the 8 to 2 (October) or 6 (July) and the `< 4` test to match; same structure.
+- "Fiscal year that starts in October (US federal) or July?" Change the 8 to 2 (October) or 5 (July), and the `< 4` test to `< 10` or `< 7`. The US federal year is named by the calendar year in which it ends, so its label changes too.
 
 **Common mistakes:**
 - Using calendar quarters (`(month + 2) / 3`) for a fiscal report.
@@ -4444,7 +4444,7 @@ asserts passed: SQL == pandas for day-of-week, hourly profile and weekend share
 - Using `'localtime'` and getting the server's zone.
 - Reading a weekday average from a short window as seasonality.
 
-### Q27 ⭐⭐ 🟡 Business days and holidays: tasks(task_id, start_date, end_date) and holidays(holiday_date). Count working days (Monday to Friday, excluding holidays) between start and end inclusive using a recursive CTE calendar and LEFT JOIN or NOT EXISTS on holidays, and show the closed-form day arithmetic and why it fails with holidays. pandas: np.busday_count with holidays=, pd.bdate_range(freq='C', holidays=...), and CustomBusinessDay. State whether the end date is inclusive; that choice changes every answer by one.
+### Q27 ⭐ 🟡 Business days and holidays: tasks(task_id, start_date, end_date) and holidays(holiday_date). Count working days (Monday to Friday, excluding holidays) between start and end inclusive using a recursive CTE calendar and LEFT JOIN or NOT EXISTS on holidays, and show the closed-form day arithmetic and why it fails with holidays. pandas: np.busday_count with holidays=, pd.bdate_range(freq='C', holidays=...), and CustomBusinessDay. State whether the end date is inclusive; that choice changes every answer by one.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** I count Monday-to-Friday days from a recursive date calendar, `LEFT JOIN`ed to each task over `BETWEEN start_date AND end_date` (end inclusive), excluding holidays with `NOT EXISTS`; the closed-form arithmetic (full weeks times 5 plus the leftover days) is faster but breaks as soon as a holiday falls on a weekend or repeats, so it is only a check for the no-holiday case.
 
@@ -4624,12 +4624,12 @@ asserts passed: SQL == busday_count == bdate_range('C') == CustomBusinessDay
 **Common mistakes:**
 - Forgetting that `busday_count` excludes the end date.
 - Subtracting the number of holidays instead of the number of weekday holidays.
-- Counting `strftime('%w') BETWEEN 1 AND 5` with Sunday = 0 confusion (use `NOT IN ('0', '6')`).
+- Comparing the text from `strftime('%w', d)` with integers: in SQLite `BETWEEN 1 AND 5` matches nothing and `NOT IN (0, 6)` matches everything. Quote the values (`NOT IN ('0', '6')`) or `CAST` first.
 - An inner join that silently drops tasks with zero working days.
 - Mixing `DATE` strings with different formats so `BETWEEN` compares text wrongly.
 
-### Q28 ⭐⭐ 🟡 pandas resample details versus SQL grouping: daily_sales(sale_date, amount) with gaps. Show resample('MS') (month start labels, left closed), resample('ME') (month end labels, closed and label right by default) and resample('W') (W-SUN, right closed and labelled), why resample('MS') creates empty months (sum 0, mean NaN) where SQL GROUP BY omits them, and the 'M' alias being gone in pandas 3 (use 'ME'). Reproduce a SQLite monthly sum and assert both frames match after reindexing the SQL result to the pandas spine.
-**Asked at:** pandas time series user guide and DataFrame.resample reference (opened), official documentation and not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+### Q28 ⭐ 🟡 pandas resample details versus SQL grouping: daily_sales(sale_date, amount) with gaps. Show resample('MS') (month start labels, left closed), resample('ME') (month end labels, closed and label right by default) and resample('W') (W-SUN, right closed and labelled), why resample('MS') creates empty months (sum 0, mean NaN) where SQL GROUP BY omits them, and the 'M' alias being gone in pandas 3 (use 'ME'). Reproduce a SQLite monthly sum and assert both frames match after reindexing the SQL result to the pandas spine.
+**Asked at:** pandas time series user guide and DataFrame.resample reference, official documentation and not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** `resample('MS')` labels each month by its first day, closed left, and creates empty months (sum 0, mean NaN), while SQL `GROUP BY` omits months with no rows; `resample('ME')` labels by month end and is the pandas 3 spelling (`'M'` raises), and `resample('W')` is `W-SUN`, right closed and right labelled, so a week is named by the Sunday that ends it.
 
 **Schema and sample data:** six sales days with gaps (nothing in February). Conventions: weeks end on Sunday for `W` (Monday start needs `closed='left', label='left'` on `W-MON`); no time zone, timestamps are naive.
@@ -4765,7 +4765,7 @@ asserts passed: SQL (reindexed to the MS spine) == resample('MS').sum() == resam
 
 **Then explain:**
 - `GROUP BY` can only return groups that exist in the data; `resample` builds the full range from the first to the last timestamp, so gaps in the middle become rows. The range runs from the first to the last timestamp present in the data.
-- Default closure/label: left/left for `MS`, right/right for `ME`, `W` and `QE`/`YE` (the end-anchored ones), as in the pandas `resample` reference (opened for the sources note); I ran `MS`, `ME`, `W` and `W-MON` to confirm.
+- Default closure/label: left/left for `MS`, right/right for `ME`, `W` and `QE`/`YE` (the end-anchored ones), as in the pandas `resample` reference; I ran `MS`, `ME`, `W` and `W-MON` to confirm.
 - To reproduce a SQL monthly sum in pandas, either `groupby(dt.to_period('M'))` (no empty months, like SQL) or `resample` plus `reindex` on the SQL side; the assert in the code compares on the `MS` spine with `fill_value=0`.
 - Hedged (not executed): in other engines the equivalent spine is `generate_series` (PostgreSQL), `GENERATE_DATE_ARRAY` (BigQuery) or a calendar table; I have not run them.
 
@@ -4780,9 +4780,9 @@ asserts passed: SQL (reindexed to the MS spine) == resample('MS').sum() == resam
 - Treating an empty resampled month as zero when it really means data was not loaded.
 - Comparing `MS`-labelled and `ME`-labelled frames by index.
 
-### Q29 ⭐⭐ 🟡 SQL versus pandas date gotchas (translation table, each row demonstrated): week start defaults (SQLite %w Sunday = 0 versus pandas Monday = 0), integer versus float day differences (julianday versus Timedelta.days), NULL versus NaT in comparisons and groupby (pandas groupby drops NaT keys by default, SQL groups NULL together), string dates compared as text versus datetime64, ISO week year boundary (isocalendar().year versus calendar year), and Period('2024-01') versus Timestamp('2024-01-01') equality and merging. Run each side by side on a six-row frame.
-**Asked at:** pandas time series user guide and DataFrame.resample reference (opened), official documentation and not a candidate report; analyst and data scientist rounds that mix SQL and pandas
-**Say this first (1 line):** Same dates, different defaults: `%w` is Sunday = 0 but pandas `dayofweek` is Monday = 0; `julianday` differences are floats but `Timedelta.days` truncates; SQL comparisons with NULL are unknown but a pandas comparison with NaT is False (so its negation is True); SQL groups NULLs together but pandas drops NaT keys; text dates compare as text; the ISO year is not the calendar year near 1 January; and `Period('2024-01')` is not equal to `Timestamp('2024-01-01')`.
+### Q29 ⭐ 🟡 SQL versus pandas date gotchas (translation table, each row demonstrated): week start defaults (SQLite %w Sunday = 0 versus pandas Monday = 0), integer versus float day differences (julianday versus Timedelta.days), NULL versus NaT in comparisons and groupby (pandas groupby drops NaT keys by default, SQL groups NULL together), string dates compared as text versus datetime64, ISO week year boundary (isocalendar().year versus calendar year), and Period('2024-01') versus Timestamp('2024-01-01') equality and merging. Run each side by side on a six-row frame.
+**Asked at:** pandas time series user guide and DataFrame.resample reference, official documentation and not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+**Say this first (1 line):** Same dates, different defaults: `%w` is Sunday = 0 but pandas `dayofweek` is Monday = 0; `julianday` differences are floats but `Timedelta.days` floors to an integer; SQL comparisons with NULL are unknown but a pandas comparison with NaT is False (so its negation is True); SQL groups NULLs together but pandas drops NaT keys; text dates compare as text; the ISO year is not the calendar year near 1 January; and `Period('2024-01')` is not equal to `Timestamp('2024-01-01')`.
 
 **Schema and sample data:** a six-row frame `t` with a clean ISO date `d`, a loosely formatted text date `d_loose` (row 6 is `'2024-1-02'`, not zero-padded) and a timestamp pair `a`, `b`. Row 5 is all NULL. Conventions: week start Sunday = 0 in SQLite `%w`, Monday = 0 in pandas; ISO weeks start Monday; no time zone (all naive).
 ```sql
@@ -4962,7 +4962,7 @@ asserts passed (compared in id order)
 - The `NOT` trap: `~(d > x)` in pandas counted the NaT row (3 rows), the SQL `NOT (d > x)` did not (2 rows). That is why I wrote the assert as `pd_not - 1`: the one-row difference is the point.
 - `d_loose`: SQL `date('2024-1-02')` returns NULL because SQLite only accepts zero-padded `YYYY-MM-DD`; a text comparison puts `'2024-1-02'` after `'2024-01-05'` (character `1` versus `0` at the sixth position), so the row is wrongly excluded, while pandas parsed it correctly (pandas 3.0.5 parsed `'2024-1-02'` in a column that contained it, as I ran it).
 - Period merge: no error and no match; the frame just comes back empty. Convert with `to_timestamp()` first.
-- ISO emulation: I ran `date(d, '-3 days', 'weekday 4')` (the Thursday of the ISO week) against `isocalendar()` for every day from 2000-01-01 to 2040-12-31 (14976 days) and both the ISO year and the ISO week (`(%j - 1) / 7 + 1` of that Thursday) matched. Per the Wave A sources note, SQLite 3.45.1 returns NULL for `%G`, `%V`, `%U` and `%g` (I did not re-run those codes here), so the emulation is needed; newer SQLite versions list ISO codes, which this build does not have.
+- ISO emulation: I ran `date(d, '-3 days', 'weekday 4')` (the Thursday of the ISO week) against `isocalendar()` for every day from 2000-01-01 to 2040-12-31 (14976 days) and both the ISO year and the ISO week (`(%j - 1) / 7 + 1` of that Thursday) matched. SQLite 3.45.1 returns NULL for `%G`, `%V` and `%U` (Q5 and Q43 show it), so the emulation is needed on this build; 3.46.0 added the codes.
 - `%W` in SQLite (Monday-based, week 00 before the first Monday) is not the ISO week; I did not use it for the ISO assert.
 
 **Then explain:**
@@ -4983,9 +4983,9 @@ asserts passed (compared in id order)
 - `groupby` without `dropna=False` and silently losing the NaT group.
 - Grouping by calendar year and week number near 1 January.
 
-### Q30 ⭐⭐ 🟡 Time zones in pandas: pd.to_datetime(['2024-11-03 01:30'], ...) in America/New_York is ambiguous (clock falls back) and 2024-03-10 02:30 does not exist (spring forward). Show tz_localize raising AmbiguousTimeError and NonExistentTimeError, and the fixes ambiguous='NaT' / True / False array, nonexistent='shift_forward'. Show tz_convert('Asia/Kolkata') (no DST), comparing tz-naive with tz-aware (TypeError), and why timestamps should be stored in UTC. Concept: SQLite has only the 'localtime' and 'utc' modifiers, no named zones.
-**Asked at:** pandas time series user guide and DataFrame.resample reference (opened), official documentation and not a candidate report; analyst and data scientist rounds that mix SQL and pandas
-**Say this first (1 line):** Storing naive local times is ambiguous around DST (a clock that falls back repeats 01:30, one that springs forward skips 02:30), so store UTC, convert at the reporting edge, and when you must localise use the `ambiguous` and `nonexistent` arguments; in pandas 3.0.5 here the default failures were plain `ValueError`s (with `ambiguous` / `nonexistent` hints), not the `AmbiguousTimeError` and `NonExistentTimeError` class names in the question, which come from pytz (not installed here).
+### Q30 ⭐ 🟡 Time zones in pandas: pd.to_datetime(['2024-11-03 01:30'], ...) in America/New_York is ambiguous (clock falls back) and 2024-03-10 02:30 does not exist (spring forward). Show what tz_localize raises by default for each, and the fixes ambiguous='NaT' / True / False array, nonexistent='shift_forward'. Show tz_convert('Asia/Kolkata') (no DST), comparing tz-naive with tz-aware (TypeError), and why timestamps should be stored in UTC. Concept: SQLite has only the 'localtime' and 'utc' modifiers, no named zones.
+**Asked at:** pandas time series user guide and DataFrame.resample reference, official documentation and not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+**Say this first (1 line):** Storing naive local times is ambiguous around DST (a clock that falls back repeats 01:30, one that springs forward skips 02:30), so store UTC, convert at the reporting edge, and when you must localise use the `ambiguous` and `nonexistent` arguments; in pandas 3 the default failures are plain `ValueError`s with `ambiguous` / `nonexistent` hints; older pytz-based versions raised `AmbiguousTimeError` and `NonExistentTimeError`, so an `except` written for those names no longer matches.
 
 **Schema and sample data:** no table needed for the pandas part: two naive timestamps (`2024-11-03 01:30` and `2024-03-10 02:30`) and three UTC instants. For SQLite I use text values with explicit offsets. Conventions: America/New_York for the DST cases, Asia/Kolkata (UTC+5:30, no DST) for the report, UTC for storage; no week start involved.
 
@@ -5298,7 +5298,7 @@ asserts passed: SQL calendar == pandas calendar (731 rows x 10 cols), zero-fill 
 - Coverage: the calendar must span the data; a sale outside 2023 to 2024 would not match any calendar row on an inner join, and would be lost. Extend it (or check `MIN`/`MAX`) in the load job.
 - Sales on non-working days (a Saturday, a holiday) still add revenue but not working days, so revenue per working day is inflated for those months; decide whether to include them.
 - Duplicate holidays: `holiday_date` is a primary key, so the left join cannot fan out the calendar.
-- Changing holidays: a physical table needs a maintenance step; the holidays table is the part that changes each year (state dates are not looked up here, these are sample rows).
+- Changing holidays: a physical table needs a maintenance step; the holidays table is the part that changes each year (the dates here are sample rows, not checked against an official list).
 - Time zones: a `sale_date` derived from UTC may differ from the local date (Q16); build the date column in the reporting zone.
 - Leap years: 2024 has 366 days; the table has 731 rows for 2023 and 2024 together, as asserted.
 
@@ -5315,11 +5315,11 @@ asserts passed: SQL calendar == pandas calendar (731 rows x 10 cols), zero-fill 
 
 **Common mistakes:**
 - Generating a spine in every query slightly differently.
-- Forgetting the holiday flag for weekends (it still must not subtract twice).
+- Subtracting a holiday that falls on a weekend a second time when counting working days (Q27).
 - Hard-coding Sunday-start weeks in one report and Monday-start in another.
 - Letting the calendar end before the latest data date.
 
-### Q32 ⭐⭐ 🔴 Fiscal-year-over-year comparison with missing months: monthly_revenue(month, revenue) for FY2023-24 and FY2024-25 where some months are missing. Return for each fiscal month (April = 1 to March = 12) revenue this fiscal year, revenue last fiscal year, and YoY percent, plus fiscal year-to-date for both years up to the latest loaded month only (so a half-loaded FY2024-25 compares to the same months of the prior year, not the full year). Build with a fiscal calendar spine and conditional aggregation; pandas: pivot on fiscal month and fiscal year with reindex 1..12 and cumsum limited by the last loaded month.
+### Q32 ⭐ 🔴 Fiscal-year-over-year comparison with missing months: monthly_revenue(month, revenue) for FY2023-24 and FY2024-25 where some months are missing. Return for each fiscal month (April = 1 to March = 12) revenue this fiscal year, revenue last fiscal year, and YoY percent, plus fiscal year-to-date for both years up to the latest loaded month only (so a half-loaded FY2024-25 compares to the same months of the prior year, not the full year). Build with a fiscal calendar spine and conditional aggregation; pandas: pivot on fiscal month and fiscal year with reindex 1..12 and cumsum limited by the last loaded month.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Map each month to a fiscal year and a fiscal month (April = 1 ... March = 12), join onto a 1-to-12 fiscal-month spine, use conditional aggregation to put this year and last year side by side, and compute year-to-date only up to the latest loaded fiscal month of the current year so a half-loaded year is compared with the same months of the prior year, not with its full total.
 
@@ -5865,7 +5865,7 @@ SQL with EXCLUSIVE end_date (only active_at_end and mrr change):
 ```
 
 **Edge cases:**
-- Starts and ends in the same month (sub 3): it is counted in `new_subs` and `ended_subs` for February and never in `active_at_end`, so new minus ended does not equal the change in active when the month-end snapshot is used. Say which definition the report uses.
+- Starts and ends in the same month (sub 3): it is counted in `new_subs` and `ended_subs` for February and never in `active_at_end`, so new minus ended does not equal the change in active when the month-end snapshot is used. With an inclusive end, sub 2 is likewise both active on 03-31 and counted as ended in March. Say which definition the report uses.
 - End on the month-end day (sub 2): the single biggest source of off-by-one in this question. Inclusive end_date means active that day; exclusive means not. Ask which one the table uses, or read a few rows.
 - `end_date IS NULL` must be tested explicitly, because `NULL >= month_end` is unknown and would drop every open subscription.
 - A user with two subscriptions (user 2) is counted twice in `active_at_end` if both overlap; use `COUNT(DISTINCT user_id)` if the question is about users. `new_subs` also counts sub 6 as new although user 2 is a returning customer.
@@ -5877,12 +5877,12 @@ SQL with EXCLUSIVE end_date (only active_at_end and mrr change):
 - A range join matches a point (month end) to an interval (start to end); open-ended intervals use NULL, so the predicate must handle NULL on purpose.
 - The spine is what makes empty months appear; without it a month with zero active subscriptions vanishes and any later LAG compares the wrong months (Part 5 and Q45).
 - MRR here is the sum of the plan price of subscriptions active at month end; it ignores proration and mid-month changes, which is a modelling choice to state.
-- pandas does the same with a cross merge (6 months x 6 subs = 36 rows here), which is fine for a toy but grows as months x subscriptions; at scale use `merge_asof`, an interval index or sort-based counting (start counts minus end counts, cumulated).
+- pandas does the same with a cross merge (6 months x 6 subs = 36 rows here), which is fine for a toy but grows as months x subscriptions; at scale push the range join into the database or use sort-based counting (start counts minus end counts, cumulated).
 
 **Follow-ups:**
 - How would you get monthly churn? Ended in month m divided by active at the end of month m-1 (cohort classification of new, retained, churned is Q33).
-- What if the columns are timestamps? Then `end_date >= month_end` fails for an end at 14:00 on the last day; compare with a half-open `end_ts >= next_month_start` style bound (Q39, Q45).
-- How do you avoid the cross merge in pandas? Count starts and ends per month with `value_counts`/`resample`, then `cumsum` the difference; that would give the active count without the 36-row product (not run here).
+- What if the columns are timestamps? Then the bare-date upper bounds miss the last day: `start_date <= month_end` and `end_date BETWEEN month_start AND month_end` both drop a value at 14:00 on the 31st. Use `< next_month_start` (Q39, Q45).
+- How do you avoid the cross merge in pandas? Count starts per month and count each end on the day after `end_date` (inclusive rule), then `cumsum` starts minus ends; that gives the active count without the 36-row product (not run here).
 
 **Common mistakes:**
 - Joining once and computing `new`, `ended` and `active` from the same joined rows, which multiplies rows.
@@ -5912,7 +5912,7 @@ INSERT INTO events VALUES
  (8,  4, '2024-03-31 21:00:00', '2024-04-05 09:00:00');
 ```
 
-**SQL answer:** per event day, rows loaded by the first cut-off (`published`), rows loaded by the later cut-off (`restated`) and their difference (`SQL_MAIN`). `SUM(loaded_at <= :c1)` works in SQLite because a comparison is 0 or 1; other engines need `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` or `COUNT(*) FILTER (WHERE ...)` (PostgreSQL, not executed here).
+**SQL answer:** per event day, rows loaded by the first cut-off (`published`), rows loaded by the later cut-off (`restated`) and their difference (`SQL_MAIN`). `SUM(loaded_at <= :c1)` works in SQLite because a comparison is 0 or 1; the portable form is `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`; SQLite (3.30+) and PostgreSQL also accept `COUNT(*) FILTER (WHERE ...)` (not executed here).
 ```sql
 SELECT date(event_ts) AS event_day,
        SUM(loaded_at <= :c1) AS published,
@@ -6270,7 +6270,7 @@ bdate_range freq='C' with holiday: ['2024-01-01', '2024-01-03', '2024-01-04', '2
 
 **Edge cases:**
 - Month arithmetic: SQLite's `+1 month` overflows (`2023-01-31` gives `2023-03-03`), pandas clips to month end, and the engines above are said to clip as well (not executed). The result of "add a month" on day 29 to 31 is engine dependent.
-- `strftime('%V')`, `%G`, `%U` return NULL on SQLite 3.45.1 (shown in the output), and the `end of month`, `floor` and negative `weekday` modifiers also return NULL here; they exist only in newer SQLite versions according to its documentation, so use `start of month` arithmetic and the `weekday 1` trick shown above.
+- `strftime('%V')`, `%G`, `%U` return NULL on SQLite 3.45.1 (shown in the output), and the `end of month`, `floor` and negative `weekday` modifiers also return NULL here. `%V`, `%G`, `%U` and `floor` arrived in 3.46; `end of month` and `weekday -N` in 3.54.0. Use `start of month` arithmetic and the `weekday 1` form shown above when the build may be older.
 - Timestamps versus dates: `julianday` differences are fractional days; cast or `ROUND` before comparing.
 - NULL dates give NULL results everywhere; `DATEDIFF` of a NULL is NULL.
 - In pandas, `dt.floor('MS')` fails (non-fixed frequency); use `dt.to_period('M').dt.start_time`.
@@ -6285,16 +6285,16 @@ bdate_range freq='C' with holiday: ['2024-01-01', '2024-01-03', '2024-01-04', '2
 **Follow-ups:**
 - Why did your DATEDIFF give a negative number? The argument order is engine specific: MySQL and BigQuery take the later date first, SQL Server and Snowflake take the unit and then the earlier date first, PostgreSQL subtracts dates with `-`.
 - How do you do business days? In pandas `np.busday_count('2024-01-01', '2024-01-15')` is 10 (Monday to Friday, end excluded) and 9 with `holidays=['2024-01-02']`; `pd.bdate_range(..., freq='C', holidays=[...])` skips the holiday (both ran).
-- Does SQLite support the ISO week? Not via `%V` in 3.45.1; see Q43.
+- Does SQLite support the ISO week? From 3.46.0, with `%G` and `%V`; on 3.45.1 emulate it (Q43).
 
 **Common mistakes:**
 - Assuming `DATEDIFF(a, b)` means the same in every engine.
 - Using `DATEDIFF(month, ...)` boundary counting as "months of tenure".
 - Writing `date + 30 days` for "next month".
-- Assuming SQLite honours functions from the newer docs (`%V`, `end of month`) on an older build.
+- Assuming an older SQLite build honours what the current docs list (`%V`, `end of month`).
 
 ### Q37 ⭐ 🟡 Unix timestamps, milliseconds and subseconds: events(event_id, event_ms) stores epoch milliseconds from an app. Show datetime(event_ms / 1000, 'unixepoch') versus the bug of passing milliseconds as seconds (year about 56000, NULL or nonsense), unixepoch(), the 'auto' modifier and its first-63-days-of-1970 caveat, the subsec modifier and %f, and timediff() (text result, calendar-style). pandas: pd.to_datetime(unit='ms'), the pandas 3 default time unit (us for strings), and float precision loss.
-**Asked at:** SQLite date and time functions documentation (lang_datefunc, opened), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
+**Asked at:** SQLite date and time functions documentation (lang_datefunc), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** Divide epoch milliseconds by 1000 before the `'unixepoch'` modifier (use `/ 1000.0` with `'subsec'` to keep the milliseconds), because passing milliseconds as seconds means a year near 55,800, which SQLite 3.45.1 returns as NULL for current dates, and a nonsense but valid date for small values.
 
 **Schema and sample data:** four events. Event 1 is 2023-11-14 22:13:20.123 UTC, events 2 and 3 straddle 2024-01-01 by 999 ms, event 4 is 10 days after the epoch. Convention: epoch values are UTC, no time-zone conversion, no weeks.
@@ -6875,7 +6875,7 @@ P2+P3 only, positions per order (-1 = none): [-1, 0, 0, -1, 1, 0] | overlapping:
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** A function wrapped around the column (`strftime('%Y-%m', order_ts) = '2024-03'`) cannot use a plain index on `order_ts` and scans every row, while the range `order_ts >= '2024-03-01' AND order_ts < '2024-04-01'` is sargable and does an index search; an expression index on the function is the other fix.
 
-**Schema and sample data:** `orders(order_id, order_ts, amount)` with `order_ts` as `YYYY-MM-DD HH:MM:SS` text; the Code block generates 200,000 rows one every 157 seconds from 2024-01-01 (a stand-in for the 1,000,000 conceptual rows; a row count of this size is enough to show the plan). A plain index `idx_orders_ts` is on `order_ts`. Convention: naive timestamps, one time zone, no weeks. The data are synthetic, not hand-checkable row by row, so the hand check is on the March range: 31 days x 86400 s / 157 s = 17,058.9, which matches the printed count of 17,059.
+**Schema and sample data:** `orders(order_id, order_ts, amount)` with `order_ts` as `YYYY-MM-DD HH:MM:SS` text; the Code block generates 200,000 rows one every 157 seconds from 2024-01-01 (a stand-in for the 1,000,000 conceptual rows; a row count of this size is enough to show the plan). A plain index `idx_orders_ts` is on `order_ts`. Convention: naive timestamps, one time zone, no weeks. The data are synthetic, not hand-checkable row by row, so the hand check is on the March range: 31 days x 86400 s / 157 s = 17,059.9, so 17,059 or 17,060 rows; the run printed 17,059.
 ```sql
 CREATE TABLE orders(order_id INTEGER PRIMARY KEY, order_ts TEXT, amount INTEGER);
 CREATE INDEX idx_orders_ts ON orders(order_ts);
@@ -7004,7 +7004,7 @@ approx VM instructions  function: 102400 | range: 102400
 - An expression index is the fallback when you cannot change the query, for example a BI tool that always emits `strftime`/`DATE_TRUNC`.
 
 **Follow-ups:**
-- How would you write "last 7 days" as of a fixed date? `order_ts >= date('2024-04-15', '-7 days') AND order_ts < '2024-04-16'`, with the as-of date passed as a parameter.
+- How would you write "last 7 days" as of a fixed date? `order_ts >= date('2024-04-15', '-6 days') AND order_ts < '2024-04-16'` (9 to 15 April, seven days), with the as-of date passed as a parameter.
 - Does an index on `(order_ts, amount)` help more? It can make the query covering (no table lookups); verify with the plan, not by assumption.
 - Why can pandas filter by `.loc['2024-03']`? A sorted `DatetimeIndex` supports partial-string slicing; the slice includes the whole of March, end included.
 
@@ -7014,7 +7014,7 @@ approx VM instructions  function: 102400 | range: 102400
 - Creating an index and assuming every query uses it.
 - Believing timings from a tiny table.
 
-### Q41 ⭐ 🔴 Cohort retention by segment with a spine: users(user_id, signup_date, channel) and logins(user_id, login_date). Return one row per (channel, signup month, month offset 0 to 3) including offsets where nobody returned (0, not missing) by cross joining cohorts with an offset spine and LEFT JOINing activity. Explain why an INNER JOIN silently hides the zero cells that matter most and how to avoid mixing channels with different cohort sizes. pandas: reindex a MultiIndex pivot with fill_value=0.
+### Q41 ⭐⭐ 🔴 Cohort retention by segment with a spine: users(user_id, signup_date, channel) and logins(user_id, login_date). Return one row per (channel, signup month, month offset 0 to 3) including offsets where nobody returned (0, not missing) by cross joining cohorts with an offset spine and LEFT JOINing activity. Explain why an INNER JOIN silently hides the zero cells that matter most and how to avoid mixing channels with different cohort sizes. pandas: reindex a MultiIndex pivot with fill_value=0.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Build one row per (channel, signup month, offset 0 to 3) by cross joining the cohorts with an offset spine, then LEFT JOIN the activity counts and `COALESCE` to 0; an INNER JOIN to activity silently drops the zero cells, and a cohort with no returns at all disappears completely.
 
@@ -7458,7 +7458,7 @@ cohort
 - Cutting the cohort month from a UTC timestamp when the business month is in another time zone (Q45).
 
 ### Q43 ⭐ 🔴 ISO week and year-boundary traps in year-over-year weekly comparison: sales(sale_date, amount). 2024-12-30 belongs to ISO week 1 of 2025 and 2021-01-01 to ISO week 53 of 2020. Show a naive strftime('%Y') plus week grouping splitting or merging weeks, the SQLite %W result, the ISO year emulation with date(d, '-3 days', 'weekday 4') (Thursday of the ISO week determines the ISO year), and pandas isocalendar(). Explain the 52 versus 53 week year problem for same-week-last-year comparisons and the 364-day offset alternative.
-**Asked at:** SQLite date and time functions documentation (lang_datefunc, opened), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
+**Asked at:** SQLite date and time functions documentation (lang_datefunc), vendor documentation and not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** Group weeks by ISO year and ISO week, not by the calendar year plus `%W`; in SQLite 3.45.1 `%V` and `%G` return NULL, so I take the Thursday of the week, `date(d, '-3 days', 'weekday 4')`, whose year is the ISO year, and for same-week-last-year I either match ISO year minus 1 (week 53 then has no partner) or use a 364-day offset that always lands on the same weekday.
 
 **Schema and sample data:** sixteen daily sales rows chosen around the year boundaries 2019/2020, 2020/2021, 2023/2024 and 2024/2025. Convention: weeks start on Monday (ISO 8601: week 1 is the week with the first Thursday of the year), dates are plain text, no time zone. 2024-12-30 is a Monday in ISO week 1 of 2025; 2021-01-01 is a Friday in ISO week 53 of 2020 (both premises in the question are correct, and the code checks them).
@@ -7662,7 +7662,7 @@ SQLite %V, %G on 3.45.1: (None, None, None)
 - 52 versus 53 week years: an ISO year has 53 weeks when 1 January is a Thursday, or a Wednesday in a leap year (2020 is the example here). Week 53 has no partner the year before, and week 1 can contain days from December.
 - Never mix `%Y` with an ISO week: use the ISO year (Thursday's year) from the same expression. `%Y` of 2024-12-30 is 2024 but its ISO year is 2025.
 - `%W` is the week number with Monday as the first day and days before the first Monday in week 00; it is not ISO (2024-12-30 gives 53). `%U` and `%V` and `%G` returned NULL in this run on SQLite 3.45.1.
-- The 364-day offset (52 weeks) keeps weekday alignment, but after a few years the week drifts relative to the calendar (a 53-week year shifts it by one week), so holidays and seasons slide; fiscal calendars solve this with a 4-4-5 pattern (not executed or modelled here).
+- The 364-day offset (52 weeks) keeps weekday alignment, but after a few years the week drifts relative to the calendar (a 53-week year shifts it by one week), so holidays and seasons slide; retail 52/53-week calendars (for example 4-4-5) need a written rule for comparing the 53rd week (not modelled here).
 - Missing weeks: a LEFT JOIN returns NULL for the partner; in pandas `reindex` gives `NaN`. A week with partial data (as-of in mid-week) should not be compared with a full week.
 - pandas resampling anchors: `resample('W-SUN')` makes Monday-to-Sunday bins labelled by the Sunday (matches ISO weeks); `resample('W-MON')` makes Tuesday-to-Monday bins labelled by the Monday and gives different totals (30 and 180 against 10, 140, 60 in the output). `resample('MS')` labels months by their first day.
 
@@ -7806,6 +7806,19 @@ p = (as_of.to_period("M") - subs["start_date"].dt.to_period("M")).apply(lambda d
 print("\nperiod difference (calendar months from start month to as-of month):", p.tolist())
 print("elapsed full months via DateOffset (max t with anniversary <= as_of):",
       [max(t for t in range(30) if st + pd.DateOffset(months=t) <= as_of) for st in subs["start_date"]])
+
+# Kaplan-Meier on the same monthly grid: at each t, only those alive at t-1 AND old enough for t
+s, km = 1.0, [100.0]
+for t in range(1, 13):
+    prev = subs["start_date"] + pd.DateOffset(months=t - 1)
+    anniv = subs["start_date"] + pd.DateOffset(months=t)
+    at_risk = (anniv <= as_of) & (subs["end_date"].isna() | (subs["end_date"] >= prev))
+    died = at_risk & (subs["end_date"] < anniv)
+    if at_risk.sum():
+        s *= 1 - died.sum() / at_risk.sum()
+    km.append(round(float(100 * s), 1))
+assert all(x >= y for x, y in zip(km, km[1:]))
+print("\nKaplan-Meier survival %, t = 0..12:", km)
 ```
 
 **Output (my run):**
@@ -7835,11 +7848,13 @@ plain date(start,'+t months') overflow vs clipped, subscription 5 (start 2023-08
 
 period difference (calendar months from start month to as-of month): [17, 17, 15, 13, 10, 9, 7, 5, 3, 1]
 elapsed full months via DateOffset (max t with anniversary <= as_of): [17, 17, 15, 13, 10, 9, 7, 5, 3, 1]
+
+Kaplan-Meier survival %, t = 0..12: [100.0, 100.0, 77.8, 66.7, 66.7, 53.3, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0]
 ```
 
 **Edge cases:**
 - Right-censoring: an active subscription is not a survivor at t if it has not reached t yet; it is simply not in that month's denominator.
-- The observed share is not monotone: it rises at t = 10 and 11 (40.0%, 50.0%) because the observed set changes with t (different, older subscriptions). A proper survival estimate (Kaplan-Meier) uses the at-risk set at each step; this simple "share of observed" is a teaching version, and I did not implement Kaplan-Meier here.
+- The observed share is not monotone: it rises at t = 10 and 11 (40.0%, 50.0%) because the observed set changes with t (different, older subscriptions). The standard estimator, Kaplan-Meier, multiplies month by month the share of those still at risk who survive, so it never rises; the code prints it on the same monthly grid (the last line of the output). Offer it as soon as censoring comes up; the "share of observed" is only the simple version.
 - Month-end starts: `date('2023-08-31', '+6 months')` is `2024-03-02` in SQLite (overflow) while `DateOffset` gives `2024-02-29`; the code clips in SQL so the two agree, and the output prints both for subscriptions 5 and 8.
 - Start and end on the same day (tenure 0): `end_date >= anniversary` is true on day 0 with an inclusive end, so a same-day cancellation survives month 0 under this definition; decide whether that is wanted.
 - NULL start_date is dropped (comparison unknown); NULL end_date means active.
@@ -7924,7 +7939,7 @@ SELECT strftime('%Y-%m', order_ts) AS month, SUM(amount) AS total,
        MAX(CAST(strftime('%d', '2024-04-15') AS INTEGER)) AS days_covered
 FROM orders WHERE order_ts >= '2024-04-01' AND order_ts < '2024-04-16' GROUP BY 1
 ```
-The reconciliation, which adds an explicit bucket for unparseable months and compares the sum of the months with the overall total:
+The reconciliation, which adds an explicit bucket for unparseable months and compares the sum of the months with the overall total (the `raw_orders` version in the code drops the NULL month on purpose, to show the gap such a report would have):
 ```sql
 WITH m AS (
   SELECT COALESCE(strftime('%Y-%m', datetime(order_ts, '+330 minutes')), 'UNPARSED') AS month, SUM(amount) AS total
@@ -8080,7 +8095,7 @@ assert tuple(int(v) for v in r.iloc[0, :3]) == tuple(int(v) for v in recon)
 r2 = q(SQL_RECON_RAW)
 assert tuple(int(v) for v in r2.iloc[0, :3]) == (100, 50, 50)          # SQLite cannot parse two of the four dates
 assert tuple(int(v) for v in recon_raw) == (100, 70, 30)               # pandas parses '2024-1-6' but not '06/02/2024'
-print("\npandas equals SQL on suspects 1, 2, 3, 5 and both reconciliations on orders: OK; suspect 4 differs by design (see below)")
+print("\npandas equals SQL on suspects 1, 2, 3, 5 and the orders reconciliation: OK; suspect 4 and raw_orders differ by design (see below)")
 print("\npandas:")
 print(" S1 <= Timestamp('2024-01-31'):", int(p1_bad.sum()), "| half-open:", int(p1_ok.sum()), "| .loc['2024-01-01':'2024-01-31']:", int(p1_slice.sum()))
 print(" S2 monthly totals reindexed with fill_value=0:", filled.to_dict())
@@ -8143,7 +8158,7 @@ print(" reconciliation orders:", tuple(int(v) for v in recon), "| raw_orders:", 
  overall  sum_of_months  diff
      100             50    50
 
-pandas equals SQL on suspects 1, 2, 3, 5 and both reconciliations on orders: OK; suspect 4 differs by design (see below)
+pandas equals SQL on suspects 1, 2, 3, 5 and the orders reconciliation: OK; suspect 4 and raw_orders differ by design (see below)
 
 pandas:
  S1 <= Timestamp('2024-01-31'): 100 | half-open: 190 | .loc['2024-01-01':'2024-01-31']: 190
@@ -8180,3 +8195,404 @@ pandas:
 - Using `BETWEEN` for timestamps, and `LAG` on sparse months.
 - Ignoring NULL groups and dropped NaT keys.
 
+### Q46 ⭐⭐ 🔴 Retention of AI-assistant users versus non-users: users(user_id, signup_date) and activity(user_id, activity_date, used_ai), one row per user per active day. Week-4 retention (any activity on days 21 to 27 after signup) is much higher for users who ever used the assistant. Show why that comparison is biased, redo it with a fixed adoption window that ends before the outcome window (a landmark), split by week-1 engagement, and say what you would need before claiming that the feature causes retention.
+**Asked at:** expert gap-check from practice (2026 AI-feature analytics), no candidate report found; product analyst and data scientist rounds
+**Say this first (1 line):** "Ever used it" lets users who stayed longer have more chances to become adopters (immortal time bias), so I define adoption in days 0 to 6, measure retention in days 21 to 27 on mature users only, compare within the same week-1 engagement, and still call the result an association, because users choose to adopt; a causal claim needs a randomised holdout or rollout.
+
+**Schema and sample data:** sixteen users and one row per active day. Fifteen signed up on 2024-03-01; user 16 signed up on 2024-04-01 and is too young to judge. As-of date 2024-04-15 (fixed). Conventions: day 0 is the signup date, plain calendar dates, no time zone; "adopter" means used the assistant at least once in the stated window. The data are invented so that every number can be counted by hand; fifteen users are far too few to conclude anything.
+```sql
+CREATE TABLE users(user_id INTEGER PRIMARY KEY, signup_date TEXT);
+CREATE TABLE activity(user_id INTEGER, activity_date TEXT, used_ai INTEGER, PRIMARY KEY(user_id, activity_date));
+-- rows are generated from a per-user list of day offsets at the top of the Code block
+```
+
+**SQL answer:** first reduce to one row per mature user (`SQL_USER`: ever used, used in days 0 to 6, week-1 engagement, retained in week 4), then group it three ways. The one-row-per-user query:
+```sql
+WITH base AS (
+  SELECT user_id, signup_date FROM users WHERE date(signup_date, '+27 days') <= :as_of
+), d AS (
+  SELECT b.user_id, a.used_ai,
+         CAST(julianday(a.activity_date) - julianday(b.signup_date) AS INTEGER) AS dn
+  FROM base b LEFT JOIN activity a ON a.user_id = b.user_id AND a.activity_date <= :as_of
+)
+SELECT user_id,
+       MAX(CASE WHEN used_ai = 1 THEN 1 ELSE 0 END)                   AS ever_ai,
+       MAX(CASE WHEN used_ai = 1 AND dn BETWEEN 0 AND 6 THEN 1 ELSE 0 END) AS early_ai,
+       CASE WHEN COUNT(DISTINCT CASE WHEN dn BETWEEN 0 AND 6 THEN dn END) >= 2
+            THEN '2+ days' ELSE '1 day' END                           AS week1,
+       MAX(CASE WHEN dn BETWEEN 21 AND 27 THEN 1 ELSE 0 END)          AS retained_w4
+FROM d GROUP BY user_id
+```
+`SQL_NAIVE` groups that result by `ever_ai`, `SQL_LANDMARK` groups it by `early_ai`, and `SQL_STRATA` compares adopters with others inside each engagement level and weights the two gaps by the number of users in each.
+
+**pandas answer:** the same per-user table with named aggregation, then `groupby` on the flag; `pivot_table` gives the within-engagement comparison.
+```py
+f = j.groupby("user_id").agg(ever_ai=("ai", "max"), early_ai=("early", "max"),
+                             w1_days=("w1_day", "nunique"), retained_w4=("w4", "max")).astype(int)
+m = f.pivot_table(index="week1", columns="early_ai", values="retained_w4", aggfunc="mean")
+n = f.groupby("week1").size()
+gap = 100 * (m[1] - m[0])
+weighted = round(float((gap * n).sum() / n.sum()), 1)
+```
+
+**Example:** 15 mature users.
+- Ever used: 8 users, 6 retained = 75.0%; never used: 7 users, 2 retained = 28.6%. Gap 46.4 points.
+- Users 10 and 5 first open the assistant on day 22 and day 21, inside the outcome window. They had to survive to day 21 to do it, so they count as "adopters who were retained" by construction.
+- Landmark (adoption in days 0 to 6): adopters 6 users, 4 retained = 66.7%; others 9 users, 4 retained = 44.4%. Gap 22.3 points.
+- Within engagement: users with 2 or more active days in week 1 show 75.0% against 66.7% (8.3 points); users with 1 active day show 50.0% against 33.3% (16.7 points). Weighted by users: 12.8 points.
+- So the gap goes 46.4, 22.3, 12.8 as the two most obvious biases are removed. What is left may still be self-selection.
+
+**Code:** run with `python3 -I`
+```python
+# Q46: retention of AI-assistant adopters vs non-adopters: ever-used (biased), landmark, and within-engagement views
+import sqlite3
+import pandas as pd
+
+AS_OF = "2024-04-15"
+# one spec per user: days after signup with activity, and the first day the assistant was used (None = never)
+SPEC = {
+    1: ([0, 2, 5, 22], 2),   2: ([0, 1, 4, 23], 1),   3: ([0, 3, 6, 25], 3),   4: ([0, 2, 9], 2),       # 2+ days, early use
+    5: ([0, 4, 21], 21),     6: ([0, 1, 26], None),   7: ([0, 5, 12], None),                             # 2+ days, no early use
+    8: ([0, 24], 0),         9: ([0], 0),                                                               # 1 day, early use
+    10: ([0, 22], 22),      11: ([0, 27], None),     12: ([0], None),                                   # 1 day, no early use
+    13: ([0, 8], None),     14: ([0, 13], None),     15: ([0], None),
+    16: ([0, 2], 2),                                                                                    # signed up too recently
+}
+con = sqlite3.connect(":memory:")
+con.executescript("""
+CREATE TABLE users(user_id INTEGER PRIMARY KEY, signup_date TEXT);
+CREATE TABLE activity(user_id INTEGER, activity_date TEXT, used_ai INTEGER, PRIMARY KEY(user_id, activity_date));
+""")
+for uid, (days, first_ai) in SPEC.items():
+    signup = pd.Timestamp("2024-04-01" if uid == 16 else "2024-03-01")
+    con.execute("INSERT INTO users VALUES (?,?)", (uid, str(signup.date())))
+    for d in days:
+        used = int(first_ai is not None and d == first_ai)
+        con.execute("INSERT INTO activity VALUES (?,?,?)", (uid, str((signup + pd.Timedelta(days=d)).date()), used))
+
+# one row per mature user: adoption flags, week-1 engagement, week-4 outcome
+SQL_USER = """
+WITH base AS (
+  SELECT user_id, signup_date FROM users WHERE date(signup_date, '+27 days') <= :as_of
+), d AS (
+  SELECT b.user_id, a.used_ai,
+         CAST(julianday(a.activity_date) - julianday(b.signup_date) AS INTEGER) AS dn
+  FROM base b LEFT JOIN activity a ON a.user_id = b.user_id AND a.activity_date <= :as_of
+)
+SELECT user_id,
+       MAX(CASE WHEN used_ai = 1 THEN 1 ELSE 0 END)                   AS ever_ai,
+       MAX(CASE WHEN used_ai = 1 AND dn BETWEEN 0 AND 6 THEN 1 ELSE 0 END) AS early_ai,
+       CASE WHEN COUNT(DISTINCT CASE WHEN dn BETWEEN 0 AND 6 THEN dn END) >= 2
+            THEN '2+ days' ELSE '1 day' END                           AS week1,
+       MAX(CASE WHEN dn BETWEEN 21 AND 27 THEN 1 ELSE 0 END)          AS retained_w4
+FROM d GROUP BY user_id
+"""
+SQL_NAIVE = f"""
+WITH f AS ({SQL_USER})
+SELECT ever_ai AS adopter, COUNT(*) AS users, SUM(retained_w4) AS retained,
+       ROUND(100.0 * AVG(retained_w4), 1) AS w4_pct
+FROM f GROUP BY ever_ai ORDER BY ever_ai DESC
+"""
+SQL_LANDMARK = SQL_NAIVE.replace("ever_ai AS adopter", "early_ai AS adopter").replace("GROUP BY ever_ai ORDER BY ever_ai", "GROUP BY early_ai ORDER BY early_ai")
+SQL_STRATA = f"""
+WITH f AS ({SQL_USER}),
+s AS (
+  SELECT week1, COUNT(*) AS users,
+         SUM(early_ai) AS adopters,
+         ROUND(100.0 * AVG(CASE WHEN early_ai = 1 THEN retained_w4 END), 1) AS adopter_pct,
+         ROUND(100.0 * AVG(CASE WHEN early_ai = 0 THEN retained_w4 END), 1) AS other_pct,
+         100.0 * (AVG(CASE WHEN early_ai = 1 THEN retained_w4 END)
+                - AVG(CASE WHEN early_ai = 0 THEN retained_w4 END)) AS gap
+  FROM f GROUP BY week1
+)
+SELECT week1, users, adopters, adopter_pct, other_pct, ROUND(gap, 1) AS gap_pts,
+       ROUND(SUM(users * gap) OVER () / SUM(users) OVER (), 1) AS weighted_gap_pts
+FROM s ORDER BY week1 DESC
+"""
+def q(sql):
+    return pd.read_sql_query(sql, con, params={"as_of": AS_OF})
+
+naive, landmark, strata = q(SQL_NAIVE), q(SQL_LANDMARK), q(SQL_STRATA)
+
+# --- pandas ---
+u = pd.read_sql_query("SELECT * FROM users", con, parse_dates=["signup_date"])
+a = pd.read_sql_query("SELECT * FROM activity", con, parse_dates=["activity_date"])
+u = u[u["signup_date"] + pd.Timedelta(days=27) <= pd.Timestamp(AS_OF)]
+j = u.merge(a[a["activity_date"] <= pd.Timestamp(AS_OF)], on="user_id", how="left")
+j["dn"] = (j["activity_date"] - j["signup_date"]).dt.days
+j["ai"] = j["used_ai"] == 1
+j["early"] = j["ai"] & j["dn"].between(0, 6)
+j["w1_day"] = j["dn"].where(j["dn"].between(0, 6))
+j["w4"] = j["dn"].between(21, 27)
+f = j.groupby("user_id").agg(ever_ai=("ai", "max"), early_ai=("early", "max"),
+                             w1_days=("w1_day", "nunique"), retained_w4=("w4", "max")).astype(int)
+f["week1"] = f["w1_days"].ge(2).map({True: "2+ days", False: "1 day"})
+
+def rates(flag):
+    g = f.groupby(flag)["retained_w4"].agg(["size", "sum", "mean"]).sort_index(ascending=False)
+    return pd.DataFrame({"adopter": g.index, "users": g["size"].to_numpy(), "retained": g["sum"].to_numpy(),
+                         "w4_pct": (100 * g["mean"]).round(1).to_numpy()})
+
+m = f.pivot_table(index="week1", columns="early_ai", values="retained_w4", aggfunc="mean")
+n = f.groupby("week1").size()
+gap = 100 * (m[1] - m[0])
+weighted = round(float((gap * n).sum() / n.sum()), 1)
+# --- end pandas ---
+pd.testing.assert_frame_equal(rates("ever_ai"), naive, check_dtype=False)
+pd.testing.assert_frame_equal(rates("early_ai"), landmark, check_dtype=False)
+assert weighted == strata["weighted_gap_pts"].iloc[0]
+assert gap.round(1).to_dict() == dict(zip(strata["week1"], strata["gap_pts"]))
+
+def diff(df):
+    return round(float(df["w4_pct"].iloc[0] - df["w4_pct"].iloc[1]), 1)
+
+print("mature users:", len(f), "of", len(SPEC))
+print("\nA) ever used the assistant (biased):")
+print(naive.to_string(index=False))
+print("gap in points:", diff(naive))
+print("\nB) landmark: adopter = used it on days 0-6, outcome = days 21-27:")
+print(landmark.to_string(index=False))
+print("gap in points:", diff(landmark))
+print("\nC) landmark, split by week-1 active days:")
+print(strata.to_string(index=False))
+print("\npandas equals SQL: OK")
+```
+**Output (my run):**
+```text
+mature users: 15 of 16
+
+A) ever used the assistant (biased):
+ adopter  users  retained  w4_pct
+       1      8         6    75.0
+       0      7         2    28.6
+gap in points: 46.4
+
+B) landmark: adopter = used it on days 0-6, outcome = days 21-27:
+ adopter  users  retained  w4_pct
+       1      6         4    66.7
+       0      9         4    44.4
+gap in points: 22.3
+
+C) landmark, split by week-1 active days:
+  week1  users  adopters  adopter_pct  other_pct  gap_pts  weighted_gap_pts
+2+ days      7         4         75.0       66.7      8.3              12.8
+  1 day      8         2         50.0       33.3     16.7              12.8
+
+pandas equals SQL: OK
+```
+
+**Edge cases:**
+- Users too young for the outcome window (user 16) are left out of numerator and denominator; counting them as not retained would penalise recent signups, and a recent rollout makes adopters recent.
+- The adoption window and the outcome window must not overlap. If the feature launched in the middle of the data, start the clock at first exposure for everyone, not at signup.
+- Everyone here has a day-0 row. In real data, decide whether the population is all signups or only users still active at the end of the adoption window, and use the same rule for both groups.
+- A user with no activity stays in the denominator through the `LEFT JOIN`.
+- Small strata give unstable gaps: here one user moves a cell by 17 to 50 points. Report counts next to percentages and an interval before drawing conclusions (not computed here).
+- Accounts that were given the assistant by plan or by sales are selected differently from users who switched it on themselves; do not pool them without saying so.
+
+**Then explain:**
+- Immortal time bias: the group definition uses information from the period in which the outcome is measured. A landmark fixes the group at one point in time and measures only afterwards.
+- Stratifying removes the measured confounder that you chose (week-1 engagement), and nothing else: motivation, job role or workload can drive both adoption and return.
+- Stronger designs: a randomised holdout, a staged rollout compared with not-yet-enabled accounts, or an encouragement design (randomise a prompt to try it). Matching or regression adjustment narrows the gap but does not by itself prove cause.
+- State the product reading carefully: "users who adopt early are retained more often", not "the assistant raises retention by 22 points".
+
+**Follow-ups:**
+- What if usage intensity matters? Bucket by number of days with use inside the landmark window; a dose pattern is suggestive, but heavy users are also the most engaged.
+- How would you estimate the effect from a holdout? Compare retention of everyone assigned to each arm (intention to treat), whether or not they used the feature.
+- Which other metrics? Guardrails such as task success, error or correction rate and cost per active user, not only return visits.
+
+**Common mistakes:**
+- Comparing "ever used" with "never used".
+- Letting the adoption window run into the outcome window.
+- Including users who have not had time to be retained.
+- In a randomised test, comparing only the treated users who used the feature with the whole control group.
+
+### Q47 ⭐⭐ 🔴 Revenue retention from monthly rows: mrr(account, month, mrr) has one row per account per month in which it pays. For each month split the change into new, reactivation, expansion, contraction and churned MRR, show that the pieces reconcile from last month's total to this month's, and compute net revenue retention (NRR) and gross revenue retention (GRR).
+**Asked at:** expert gap-check from practice, no candidate report found; product and business analyst rounds at subscription companies
+**Say this first (1 line):** I build a complete account by month grid so that a missing row means zero, take last month's MRR with `LAG`, label each change (new, reactivation, expansion, contraction, churn), check that start plus movements equals end, and compute NRR from the accounts that were paying at the start: (start + expansion - contraction - churn) / start, with GRR leaving expansion out.
+
+**Schema and sample data:** seven accounts over January to March 2024. `month` is the first day of the month; an account has no row in a month in which it pays nothing. Conventions: MRR is a month-level amount in one currency, "churn" means zero this month after a paying month, and NRR here is month over month.
+```sql
+CREATE TABLE mrr(account TEXT, month TEXT, mrr INTEGER, PRIMARY KEY(account, month));
+INSERT INTO mrr VALUES
+ ('A','2024-01-01',100),('A','2024-02-01',100),('A','2024-03-01',150),
+ ('B','2024-01-01',200),('B','2024-02-01',150),('B','2024-03-01',150),
+ ('C','2024-01-01',80),
+ ('D','2024-02-01',60),('D','2024-03-01',90),
+ ('E','2024-01-01',50),('E','2024-03-01',70),
+ ('F','2024-03-01',40),
+ ('G','2024-01-01',120),('G','2024-02-01',120);
+```
+
+**SQL answer:** `months` builds the spine, `grid` crosses it with accounts and fills zero, `x` adds the previous month, and `g` sums each movement.
+```sql
+WITH RECURSIVE months(month) AS (
+  SELECT MIN(month) FROM mrr
+  UNION ALL SELECT date(month, '+1 month') FROM months WHERE month < (SELECT MAX(month) FROM mrr)
+), accounts AS (
+  SELECT account, MIN(month) AS first_month FROM mrr WHERE mrr > 0 GROUP BY account
+), grid AS (
+  SELECT a.account, a.first_month, m.month, COALESCE(r.mrr, 0) AS cur
+  FROM accounts a CROSS JOIN months m
+  LEFT JOIN mrr r ON r.account = a.account AND r.month = m.month
+), x AS (
+  SELECT account, first_month, month, cur,
+         LAG(cur) OVER (PARTITION BY account ORDER BY month) AS prev
+  FROM grid
+), g AS (
+  SELECT month,
+         SUM(prev) AS start_mrr,
+         SUM(CASE WHEN prev = 0 AND cur > 0 AND month = first_month THEN cur ELSE 0 END) AS new_mrr,
+         SUM(CASE WHEN prev = 0 AND cur > 0 AND month > first_month THEN cur ELSE 0 END) AS reactivation,
+         SUM(CASE WHEN prev > 0 AND cur > prev THEN cur - prev ELSE 0 END) AS expansion,
+         SUM(CASE WHEN cur > 0 AND cur < prev THEN prev - cur ELSE 0 END) AS contraction,
+         SUM(CASE WHEN prev > 0 AND cur = 0 THEN prev ELSE 0 END) AS churn,
+         SUM(cur) AS end_mrr
+  FROM x WHERE prev IS NOT NULL GROUP BY month
+)
+SELECT g.*,
+       ROUND(100.0 * (start_mrr + expansion - contraction - churn) / NULLIF(start_mrr, 0), 1) AS nrr_pct,
+       ROUND(100.0 * (start_mrr - contraction - churn) / NULLIF(start_mrr, 0), 1)             AS grr_pct
+FROM g ORDER BY month
+```
+
+**pandas answer:** pivot to an account by month matrix with `fill_value` zero on a `date_range` of months, then compare neighbouring columns with boolean masks.
+```py
+wide = r.pivot_table(index="account", columns="month", values="mrr", aggfunc="sum")
+wide = wide.reindex(columns=pd.date_range(r["month"].min(), r["month"].max(), freq="MS")).fillna(0).astype(int)
+p, c = wide[prev_m], wide[m]                      # inside a loop over neighbouring months
+expansion = (c - p)[(p > 0) & (c > p)].sum()
+churn = p[(p > 0) & (c == 0)].sum()
+```
+
+**Example:**
+- February starts at 550 (A 100, B 200, C 80, E 50, G 120). D is new (60), B contracts by 50, C and E churn (130). End = 550 + 60 - 50 - 130 = 430. NRR = (550 - 50 - 130) / 550 = 67.3%; with no expansion, GRR is the same.
+- March starts at 430. F is new (40), E comes back (70), A expands by 50 and D by 30, G churns (120). End = 430 + 40 + 70 + 80 - 120 = 500. NRR = (430 + 80 - 120) / 430 = 90.7%; GRR = (430 - 120) / 430 = 72.1%.
+- The total grew by 70 in March while the accounts paying at the start shrank by 40: new and returning money hides the loss unless you split it.
+
+**Code:** run with `python3 -I`
+```python
+# Q47: monthly recurring revenue movements and net revenue retention (NRR) from monthly MRR rows
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE mrr(account TEXT, month TEXT, mrr INTEGER, PRIMARY KEY(account, month));
+INSERT INTO mrr VALUES
+ ('A','2024-01-01',100),('A','2024-02-01',100),('A','2024-03-01',150),
+ ('B','2024-01-01',200),('B','2024-02-01',150),('B','2024-03-01',150),
+ ('C','2024-01-01',80),
+ ('D','2024-02-01',60),('D','2024-03-01',90),
+ ('E','2024-01-01',50),('E','2024-03-01',70),
+ ('F','2024-03-01',40),
+ ('G','2024-01-01',120),('G','2024-02-01',120);
+"""
+SQL_MAIN = """
+WITH RECURSIVE months(month) AS (
+  SELECT MIN(month) FROM mrr
+  UNION ALL SELECT date(month, '+1 month') FROM months WHERE month < (SELECT MAX(month) FROM mrr)
+), accounts AS (
+  SELECT account, MIN(month) AS first_month FROM mrr WHERE mrr > 0 GROUP BY account
+), grid AS (
+  SELECT a.account, a.first_month, m.month, COALESCE(r.mrr, 0) AS cur
+  FROM accounts a CROSS JOIN months m
+  LEFT JOIN mrr r ON r.account = a.account AND r.month = m.month
+), x AS (
+  SELECT account, first_month, month, cur,
+         LAG(cur) OVER (PARTITION BY account ORDER BY month) AS prev
+  FROM grid
+), g AS (
+  SELECT month,
+         SUM(prev) AS start_mrr,
+         SUM(CASE WHEN prev = 0 AND cur > 0 AND month = first_month THEN cur ELSE 0 END) AS new_mrr,
+         SUM(CASE WHEN prev = 0 AND cur > 0 AND month > first_month THEN cur ELSE 0 END) AS reactivation,
+         SUM(CASE WHEN prev > 0 AND cur > prev THEN cur - prev ELSE 0 END) AS expansion,
+         SUM(CASE WHEN cur > 0 AND cur < prev THEN prev - cur ELSE 0 END) AS contraction,
+         SUM(CASE WHEN prev > 0 AND cur = 0 THEN prev ELSE 0 END) AS churn,
+         SUM(cur) AS end_mrr
+  FROM x WHERE prev IS NOT NULL GROUP BY month
+)
+SELECT g.*,
+       ROUND(100.0 * (start_mrr + expansion - contraction - churn) / NULLIF(start_mrr, 0), 1) AS nrr_pct,
+       ROUND(100.0 * (start_mrr - contraction - churn) / NULLIF(start_mrr, 0), 1)             AS grr_pct
+FROM g ORDER BY month
+"""
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+sql_df = pd.read_sql_query(SQL_MAIN, con)
+
+# --- pandas ---
+r = pd.read_sql_query("SELECT * FROM mrr", con, parse_dates=["month"])
+wide = r.pivot_table(index="account", columns="month", values="mrr", aggfunc="sum")
+wide = wide.reindex(columns=pd.date_range(r["month"].min(), r["month"].max(), freq="MS")).fillna(0).astype(int)
+first = r[r["mrr"] > 0].groupby("account")["month"].min()
+rows = []
+for prev_m, m in zip(wide.columns[:-1], wide.columns[1:]):
+    p, c = wide[prev_m], wide[m]
+    back = (p == 0) & (c > 0)
+    move = {"month": m.strftime("%Y-%m-%d"), "start_mrr": p.sum(),
+            "new_mrr": c[back & (first == m)].sum(), "reactivation": c[back & (first < m)].sum(),
+            "expansion": (c - p)[(p > 0) & (c > p)].sum(), "contraction": (p - c)[(c > 0) & (c < p)].sum(),
+            "churn": p[(p > 0) & (c == 0)].sum(), "end_mrr": c.sum()}
+    kept = move["start_mrr"] - move["contraction"] - move["churn"]
+    move["nrr_pct"] = round(100.0 * (kept + move["expansion"]) / move["start_mrr"], 1)
+    move["grr_pct"] = round(100.0 * kept / move["start_mrr"], 1)
+    rows.append(move)
+pd_df = pd.DataFrame(rows)
+# --- end pandas ---
+pd.testing.assert_frame_equal(sql_df, pd_df, check_dtype=False)
+bridge = (sql_df["start_mrr"] + sql_df["new_mrr"] + sql_df["reactivation"] + sql_df["expansion"]
+          - sql_df["contraction"] - sql_df["churn"])
+assert (bridge == sql_df["end_mrr"]).all()
+
+print(sql_df.to_string(index=False))
+print("\nbridge: start + new + reactivation + expansion - contraction - churn == end in every month")
+print("pandas equals SQL: OK")
+
+# wrong version: LAG over the rows that exist (no month grid)
+SQL_SPARSE = """
+SELECT account, month, mrr, LAG(month) OVER (PARTITION BY account ORDER BY month) AS prev_month,
+       mrr - LAG(mrr) OVER (PARTITION BY account ORDER BY month) AS change
+FROM mrr WHERE account = 'E' ORDER BY month
+"""
+print("\nno month grid, account E (churned in Feb, back in Mar):")
+print(pd.read_sql_query(SQL_SPARSE, con).to_string(index=False))
+```
+**Output (my run):**
+```text
+     month  start_mrr  new_mrr  reactivation  expansion  contraction  churn  end_mrr  nrr_pct  grr_pct
+2024-02-01        550       60             0          0           50    130      430     67.3     67.3
+2024-03-01        430       40            70         80            0    120      500     90.7     72.1
+
+bridge: start + new + reactivation + expansion - contraction - churn == end in every month
+pandas equals SQL: OK
+
+no month grid, account E (churned in Feb, back in Mar):
+account      month  mrr prev_month  change
+      E 2024-01-01   50        NaN     NaN
+      E 2024-03-01   70 2024-01-01    20.0
+```
+
+**Edge cases:**
+- Without the grid, `LAG` over existing rows compares account E's March with January and reports +20 expansion instead of a churn and a reactivation (printed above).
+- The first month in the data has no previous month, so it is excluded; an account whose history starts before the data would otherwise look new.
+- NRR excludes new and reactivated revenue here. Some teams count quick reactivations as retained; write the rule down.
+- GRR cannot exceed 100% and is never above NRR.
+- An upgrade and a downgrade inside one month net out in monthly snapshots.
+- Annual plans, discounts, refunds and currency changes need a stated MRR definition before any of this.
+
+**Then explain:**
+- The reconciliation identity (start + new + reactivation + expansion - contraction - churn = end) is the test that no account was dropped or counted twice.
+- Trailing 12-month NRR takes the accounts that were paying 12 months ago and divides their MRR now by their MRR then; it is not the product of the monthly figures when accounts join in between.
+- An account that churned keeps a row in the grid, so it can return as a reactivation and not as new.
+- Account-level movements come first; netting at company level hides offsetting changes.
+
+**Follow-ups:**
+- NRR by signup cohort or plan? Keep the first month or plan in the grid and group by it too.
+- How do you handle a plan change and a seat change separately? Store price and quantity, and decompose the change into the two effects.
+- Logo retention? Count accounts instead of summing MRR.
+
+**Common mistakes:**
+- Putting new accounts into the NRR numerator.
+- Running `LAG` on rows that skip unpaid months.
+- Summing only month-end totals and calling the growth rate "retention".
+- Treating a reactivated account as new.

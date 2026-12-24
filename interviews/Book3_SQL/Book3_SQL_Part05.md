@@ -1,9 +1,9 @@
 # Book 3 — Part 5: Window functions: running totals, LAG/LEAD, moving averages, with pandas equivalents
 
 **Topic:** running totals and cumulative sums (SUM OVER ORDER BY), the default frame and the peers (duplicate date) trap, ROWS versus RANGE versus GROUPS and EXCLUDE, running totals per group, running count, average, percent of total, max and min, moving averages with ROWS BETWEEN n PRECEDING and the incomplete window at the start, centered and trailing windows, time-based windows with RANGE on day numbers (SQLite needs numeric offsets; INTERVAL RANGE is PostgreSQL), LAG and LEAD with offset and default, previous-row differences, day-over-day, month-over-month and year-over-year change and percent change (division by zero and NULL), missing months breaking LAG, FIRST_VALUE, LAST_VALUE trap, NTH_VALUE, running balance and inventory stock, cumulative distinct counts by first-occurrence flag, running rank, increase and decrease flags, Pareto cumulative share, reset-by-condition and forward fill with windows plus MAX, EWMA at concept level, time gaps with julianday, trailing 7-day customers, window performance concept, and the pandas side (cumsum, cummax, cummin, cumprod, cumcount, shift, diff, pct_change, groupby shift and cumsum, rolling with min_periods, center, closed and time offsets, expanding, ewm, resample and reindex for calendar completion) with the SQL-versus-pandas differences (NaN handling, min_periods defaults, pct_change inf, shift upcasting)
-**Target:** 45  |  **Actual:** 46 (⭐⭐⭐ 18, ⭐⭐ 16, ⭐ 12)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Target:** 45  |  **Actual:** 48 (⭐⭐⭐ 11, ⭐⭐ 23, ⭐ 14)  |  **Date:** 2026-10-24, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (re-run on pandas 3.0.5 with SQLite 3.45.1)
 
-Scope note: this part covers running aggregates, frames, LAG and LEAD, moving averages and period-over-period change. Ranking, top-N, deduplication, NTILE, PERCENT_RANK (Part 4), date and cohort logic such as retention and cohorts (Part 6), gaps and islands and sessionization (Part 7) are deliberately out; where a question touches them (streaks, reset by condition, time gaps) it stops at the LAG comparison or a flag and points to the later part. Every query question states its tables and columns so Wave B can build small sample data; answers must run on SQLite 3.45 (window functions since 3.25, GROUPS and EXCLUDE since 3.28) and compare with pandas 3.0.x; anything engine-specific (INTERVAL RANGE, IGNORE NULLS, DATEDIFF, DATE_TRUNC, other engines' default frames) is shown as hedged text labelled 'not executed' unless run.
+Scope note: this part covers running aggregates, frames, LAG and LEAD, moving averages and period-over-period change. Ranking, top-N, deduplication, NTILE, PERCENT_RANK (Part 4), date and cohort logic such as retention and cohorts (Part 6), gaps and islands and sessionization (Part 7) are deliberately out; where a question touches them (streaks, reset by condition, time gaps) it stops at the LAG comparison or a flag and points to the later part. Every query question states its tables and columns; answers run on SQLite 3.45 or later (window functions since 3.25, GROUPS and EXCLUDE since 3.28) and are compared with pandas 3.0.x; anything engine-specific (INTERVAL RANGE, IGNORE NULLS, DATEDIFF, DATE_TRUNC, other engines' default frames) is shown as hedged text labelled 'not executed' unless run.
 
 Evidence limits: no candidate-reported SQL questions were found; the search returned prep guides, practice-site pages, third-party LeetCode list snippets and documentation. One practice page (codemia) states that a Microsoft data scientist phone screen asked a per-user running total; this is the site's own claim, not verified. The 'Asked at' tags are source types, and 'expert gap-check' marks questions chosen from practice. Star ratings blend how often a topic appears across guides with judgement. See research_notes/Book3_Part05_sources.md for which pages were opened.
 
@@ -417,7 +417,7 @@ asserts passed: SQL LAG/LEAD == pandas groupby shift
 
 **Follow-ups:**
 - *Day-over-day change?* `close_price - LAG(close_price)` (Q4).
-- *Skip NULL prices?* SQLite has no `IGNORE NULLS`; see the forward-fill pattern (Q34). Some engines support it natively (not executed).
+- *Skip NULL prices?* SQLite has no `IGNORE NULLS`; see the forward-fill pattern (Q34). PostgreSQL 19 and several warehouses support it natively (not executed).
 - *Why does the default only apply at the edges?* Because it replaces "no row", not "row with NULL".
 
 **Common mistakes:**
@@ -740,7 +740,7 @@ pd_df["range_total"] = pd_df["order_date"].map(by_date)                # peers s
 ```
 
 **Example:**
-- Peers: rows 2 and 3 have the same `order_date`, so they are peers. For either row, the RANGE frame ends at the last peer, so it includes both: 100 + 50 + 30 = 180 on both rows. That is the "bug": order 2 cannot have 180, it only had 150 after it.
+- Peers: rows 2 and 3 have the same `order_date`, so they are peers. For either row, the RANGE frame ends at the last peer, so it includes both: 100 + 50 + 30 = 180 on both rows. That is the "bug": right after order 2 the total was 150, yet its row shows 180.
 - ROWS frame (or tie-breaker): row 2 = 100 + 50 = 150, row 3 = 150 + 30 = 180. Row 4 = 200.
 - Aggregate first: 01-01 = 100, 01-02 = 50 + 30 = 80, 01-04 = 20; running 100, 180, 200: one row per date, same final totals.
 - The query is not wrong, it just answers a different question: "total through the end of this date".
@@ -850,7 +850,7 @@ asserts passed: ROWS == tie-breaker == pandas cumsum; default RANGE == pandas da
 
 **Then explain:**
 - Frame modes: ROWS counts physical rows; RANGE counts by value of the ORDER BY key and takes all peers; GROUPS counts peer groups (Q7).
-- The standard default (with an ORDER BY) is RANGE, so the bug appears whenever the order key is not unique. In engines I know of the default is the same (hedged, not executed); the PostgreSQL documentation I opened states it.
+- The standard default (with an ORDER BY) is RANGE, so the bug appears whenever the order key is not unique. In engines I know of the default is the same (hedged, not executed); the PostgreSQL documentation states it.
 - Which fix I prefer: the tie-breaker in ORDER BY, because it also makes the order of tied rows deterministic and works with the default frame, plus I spell the frame out (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) in production code so the intent is clear. Aggregate per date when the report is a daily line, not a per-order list.
 - When RANGE is what you want: "balance as of end of day" or "total through this date" reports, where two same-day rows should show the same figure; and time windows by value (Q24).
 - pandas `cumsum()` is always row by row (like ROWS). To get peer-sharing behaviour map the date-level cumulative sum back to each row (code).
@@ -865,7 +865,7 @@ asserts passed: ROWS == tie-breaker == pandas cumsum; default RANGE == pandas da
 - Fixing with ROWS but no tie-breaker, leaving the intermediate rows undefined.
 - Using a non-unique tie-breaker.
 
-### Q7 ⭐⭐⭐ 🟡 ROWS versus RANGE versus GROUPS frames: on a table events(event_date, amount) with duplicate dates and a gap, show SUM(amount) with ROWS BETWEEN 1 PRECEDING AND CURRENT ROW, RANGE BETWEEN 1 PRECEDING AND CURRENT ROW (numeric day numbers, since SQLite needs numeric offsets) and GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW side by side and explain peers, what CURRENT ROW means in each mode, and when each is the right tool. State that PostgreSQL has all three, and run them on SQLite 3.45.
+### Q7 ⭐⭐ 🟡 ROWS versus RANGE versus GROUPS frames: on a table events(event_date, amount) with duplicate dates and a gap, show SUM(amount) with ROWS BETWEEN 1 PRECEDING AND CURRENT ROW, RANGE BETWEEN 1 PRECEDING AND CURRENT ROW (numeric day numbers, since SQLite needs numeric offsets) and GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW side by side and explain peers, what CURRENT ROW means in each mode, and when each is the right tool. State that PostgreSQL has all three, and run them on SQLite 3.45.
 **Asked at:** vendor documentation (PostgreSQL window-function syntax and function pages, SQLite window functions), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** All three frames slide a window, but they count differently: ROWS counts physical rows, RANGE counts by the value of the ORDER BY key (here day numbers) and includes all peers, GROUPS counts whole groups of peers (distinct dates); with duplicate dates and a gap the three give different sums.
 
@@ -1122,7 +1122,7 @@ asserts passed: SQL moving averages == pandas rolling (COUNT(amount) is the pand
 
 **Edge cases:**
 - Incomplete start: AVG over fewer rows is a different statistic. Decide whether to show it, hide it (the CASE), or mark it.
-- pandas defaults: `rolling(3)` needs 3 observations, `rolling(3, min_periods=1)` accepts fewer, which equals the SQL partial window. For an offset window like `'7D'` the default `min_periods` is 1 (per the pandas docs I opened).
+- pandas defaults: `rolling(3)` needs 3 observations, `rolling(3, min_periods=1)` accepts fewer, which equals the SQL partial window. For an offset window like `'7D'` the default `min_periods` is 1 (per the pandas documentation).
 - NULL in the data (I set 2024-01-05 to NULL and re-ran): `AVG` skips it, so the average of the remaining values is returned; `COUNT(*)` still counts the row, so the NULL guard passes and shows 27.0, 42.0 and 51.0 (printed). pandas `min_periods` counts non-NaN observations, so `rolling(3).mean()` returns NaN for those windows. The pandas-like guard in SQL is `COUNT(amount) = 3`, which printed NaN on exactly the same rows. Which one you want is a business choice; say it.
 - Missing days: ROWS frames count rows, not days. A missing day makes "3 rows" cover more than 3 days (Q9, Q24).
 - Ties: dates are unique here (primary key). With duplicates, aggregate per day first.
@@ -1281,7 +1281,7 @@ asserts passed: SQL ROWS frame == pandas rolling(7) on complete days
 ```
 
 **Edge cases:**
-- Missing calendar day: I deleted 2024-01-04 and re-ran. The ROWS frame then gives 640 for 01-08, because its seven rows reach back to 01-01, a window of eight calendar days; the calendar frame (RANGE on day numbers) gives 540. Also 01-07 comes back with only six real rows (520), as the first-date-plus-6 filter passes it. The fix is either a calendar table with zero-filled days, or RANGE on `julianday` (Q24). pandas shows the same split: `rolling(7)` is row-based, `rolling('7D', on=...)` is calendar-based (520, 540, 470, 470, printed).
+- Missing calendar day: I deleted 2024-01-04 and re-ran. The ROWS frame then gives 640 for 01-08, because its seven rows reach back to 01-01, a window of eight calendar days; the calendar frame (RANGE on day numbers) gives 540. Also 01-07 comes back with only six real rows (520), as the first-date-plus-6 filter passes it. The fix is either a calendar table with zero-filled days, or RANGE on `julianday` (Q24). pandas shows the same split: `rolling(7)` is row-based, `rolling('7D', on=...)` is calendar-based (520, 540, 470, 470, printed). One more trap: `average_amount_range` still divides by the rows that exist (540 / 6 = 90.00 on 01-08). If a missing day means zero sales, the 7-day average is the sum divided by 7 (540 / 7 = 77.14).
 - Why I filtered by date and not by row count: `COUNT(*) OVER (...) = 7` would also pass windows that hit seven rows over a longer span.
 - Rounding: SQLite `ROUND` and pandas `round` agreed here. They can differ on exact halves (half away from zero versus half to even on the binary value); I did not test that.
 - NULL amount: `SUM` ignores it; a day with only NULL amounts would be NULL.
@@ -1303,7 +1303,7 @@ asserts passed: SQL ROWS frame == pandas rolling(7) on complete days
 - Dropping the first six rows with LIMIT/OFFSET instead of a date rule, which breaks with gaps.
 - Rounding the daily numbers before averaging.
 
-### Q10 ⭐⭐⭐ 🟡 LAST_VALUE trap and first value per partition: employees(emp_id, dept_id, hire_date, salary). Show FIRST_VALUE(salary) OVER (PARTITION BY dept_id ORDER BY hire_date) and the broken LAST_VALUE with the default frame (returns the current row's salary), then fix it with ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING, and show the trick of reversing the ORDER BY. Explain why the default frame stops at the current row and give the pandas groupby('dept_id')['salary'].transform('first') and 'last'.
+### Q10 ⭐⭐ 🟡 LAST_VALUE trap and first value per partition: employees(emp_id, dept_id, hire_date, salary). Show FIRST_VALUE(salary) OVER (PARTITION BY dept_id ORDER BY hire_date) and the broken LAST_VALUE with the default frame (returns the current row's salary), then fix it with ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING, and show the trick of reversing the ORDER BY. Explain why the default frame stops at the current row and give the pandas groupby('dept_id')['salary'].transform('first') and 'last'.
 **Asked at:** vendor documentation (PostgreSQL window-function syntax and function pages, SQLite window functions), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** `FIRST_VALUE` works as expected because the default frame starts at the partition start, but `LAST_VALUE` with the default frame stops at the current row (and its peers), so it just returns the current row's own salary; widen the frame to `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`, or flip the ORDER BY and use `FIRST_VALUE`.
 
@@ -1424,7 +1424,7 @@ asserts passed: FIRST_VALUE, fixed LAST_VALUE and reversed FIRST_VALUE == pandas
 ```
 
 **Edge cases:**
-- NULL values: `FIRST_VALUE` and `LAST_VALUE` return NULL if that row's value is NULL. SQLite has no `IGNORE NULLS`, and neither does PostgreSQL (per the PostgreSQL docs I opened). Some engines have it (not executed).
+- NULL values: `FIRST_VALUE` and `LAST_VALUE` return NULL if that row's value is NULL. SQLite has no `IGNORE NULLS`. PostgreSQL added `IGNORE NULLS` in version 19, and several warehouses have it too (not executed here).
 - pandas surprise: `transform("first")` and `transform("last")` skip NaN, so dept 20's last becomes 90 and dept 30's first becomes 80 (printed columns `first_skipna`, `last_skipna`). To match SQL's positional meaning use `s.iloc[0]` and `s.iloc[-1]` (the code does and asserts equality).
 - Ties: always give the window a unique ORDER BY (`hire_date, emp_id`), otherwise "first hire" among same-day hires is arbitrary.
 - Single-row partition: first and last are that row.
@@ -1445,7 +1445,7 @@ asserts passed: FIRST_VALUE, fixed LAST_VALUE and reversed FIRST_VALUE == pandas
 - Forgetting the tie-breaker, so the "first" among same-day rows is arbitrary.
 - Using pandas `'last'` on data with NaN and expecting the last row.
 
-### Q11 ⭐⭐⭐ 🟡 Compare each row with the first value in its group: monthly_active(user_id, month, minutes). For each user show minutes in the first month, minutes this month, and the percentage of the first month's value, using FIRST_VALUE(minutes) OVER (PARTITION BY user_id ORDER BY month). Explain the NULL or zero first value case, and give the pandas groupby().transform('first') version.
+### Q11 ⭐⭐ 🟡 Compare each row with the first value in its group: monthly_active(user_id, month, minutes). For each user show minutes in the first month, minutes this month, and the percentage of the first month's value, using FIRST_VALUE(minutes) OVER (PARTITION BY user_id ORDER BY month). Explain the NULL or zero first value case, and give the pandas groupby().transform('first') version.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** `FIRST_VALUE(minutes) OVER (PARTITION BY user_id ORDER BY month)` puts each user's first-month minutes on every row, so `100.0 * minutes / first_minutes` is the percent of the first month; if the first value is 0, divide with `NULLIF(first, 0)` (NULL result, no crash), and if it is NULL the percent is NULL; in pandas it is `groupby("user_id")["minutes"].transform(...)`.
 
@@ -1896,7 +1896,7 @@ asserts passed: LAG+gap == self-join == pandas shift/diff == shift(freq='D')
 - `LAG(x)` is positional. It does not know about the calendar, so a gap makes "previous row" and "previous day" different things.
 - Self-join: join each row to the row dated exactly one day before (`p.record_date = date(t.record_date, '-1 day')`). A missing day has no partner row, so it drops out by itself; it needs no gap test. The cost is a second scan (an index on `record_date` helps; I did not time it).
 - pandas: `shift()` is also positional and `diff()` on a datetime column gives a `Timedelta`, so compare with `pd.Timedelta(days=1)`. `shift(freq="D")` is calendar-based: it moves the index labels by one day instead of moving the data, so `s.shift(freq="D").reindex(s.index)` is NaN where the previous day is missing. It returned the same three dates, but it needs a unique index (reindex raises on duplicate labels, from the documented behaviour; I did not test the error).
-- Dialects (not executed here): PostgreSQL can subtract DATE values directly (`record_date - prev_date = 1`), MySQL uses `DATEDIFF(record_date, prev_date) = 1`, BigQuery uses `DATE_DIFF`. As I remember the LeetCode problem it is written for MySQL, so check the platform's dialect.
+- Dialects (not executed here): PostgreSQL can subtract DATE values directly (`record_date - prev_date = 1`), MySQL uses `DATEDIFF(record_date, prev_date) = 1`, BigQuery uses `DATE_DIFF`. LeetCode lets you choose among several dialects, so write for the one you selected.
 
 **Follow-ups:**
 - *Temperature lower than the previous day?* Flip the comparison; same gap check.
@@ -1909,7 +1909,7 @@ asserts passed: LAG+gap == self-join == pandas shift/diff == shift(freq='D')
 - Comparing `julianday` differences with the wrong sign or against text dates in a non-ISO format.
 - In pandas, forgetting to sort before `shift()` or `diff()`.
 
-### Q14 ⭐⭐⭐ 🟡 Time since the previous order per customer: orders(order_id, customer_id, order_ts) with ISO timestamps text. Return each order with the number of days since the same customer's previous order (NULL for the first order) using LAG and julianday arithmetic, then the average gap per customer. Explain NULL for first orders, ties on order_ts, and give the pandas groupby().diff() version with pd.to_datetime and dt.total_seconds.
+### Q14 ⭐⭐ 🟡 Time since the previous order per customer: orders(order_id, customer_id, order_ts) with ISO timestamps text. Return each order with the number of days since the same customer's previous order (NULL for the first order) using LAG and julianday arithmetic, then the average gap per customer. Explain NULL for first orders, ties on order_ts, and give the pandas groupby().diff() version with pd.to_datetime and dt.total_seconds.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Partition by customer, order by timestamp with the order id as a tie-breaker, and subtract `julianday(LAG(order_ts))` from `julianday(order_ts)`; the first order of each customer has no previous row so the gap is NULL, and `AVG` of the gaps ignores those NULLs.
 
@@ -2075,7 +2075,7 @@ asserts passed: SQL LAG/julianday == pandas groupby().diff()
 
 **Follow-ups:**
 - *Gap in hours?* Multiply the day difference by 24 (SQL) or use `total_seconds() / 3600` (pandas).
-- *Median gap rather than average?* Needs a percentile function; SQLite has no percentile function; pandas has `median()`.
+- *Median gap rather than average?* Needs a percentile function. The SQLite used here (3.45.1) has none (3.51.0 and later can be compiled with `median()`), so number the gaps and take the middle one (Part 4); pandas has `median()`.
 - *Repeat customers only?* `HAVING COUNT(d) >= 1` on the grouped query.
 
 **Common mistakes:**
@@ -2084,7 +2084,7 @@ asserts passed: SQL LAG/julianday == pandas groupby().diff()
 - Ordering by `order_id`, which is not time order.
 - Using `.days` on the `Timedelta` in pandas, which drops the fractional part (the run prints 2 for a 2.5 day Timedelta).
 
-### Q15 ⭐⭐⭐ 🟡 Running count, running average and cumulative percent of total: daily_sales(sale_date, amount). Return for each day the running count of days, the running average (AVG OVER an ordered window, which is cumulative), the running total and the cumulative percent of the grand total using SUM(amount) OVER () as the denominator. Give the pandas cumcount()+1, expanding().mean() and cumsum()/sum() versions and explain that an AVG with ORDER BY in OVER is not a plain average.
+### Q15 ⭐⭐ 🟡 Running count, running average and cumulative percent of total: daily_sales(sale_date, amount). Return for each day the running count of days, the running average (AVG OVER an ordered window, which is cumulative), the running total and the cumulative percent of the grand total using SUM(amount) OVER () as the denominator. Give the pandas cumcount()+1, expanding().mean() and cumsum()/sum() versions and explain that an AVG with ORDER BY in OVER is not a plain average.
 **Asked at:** StrataScratch blog 'Top five SQL window functions for data science interviews' (month-over-month change with LEAD/LAG, cumulative cost with SUM, 10-day moving average, first visit with ROW_NUMBER), a guide and not a candidate report; analyst and data scientist screens at product companies and GCCs
 **Say this first (1 line):** All four are window aggregates over the same cumulative frame (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`) except the denominator, which is `SUM(amount) OVER ()` (whole table); `AVG(...) OVER (ORDER BY ...)` is a running average, not the plain average, because adding `ORDER BY` changes the frame.
 
@@ -2416,7 +2416,7 @@ asserts passed: SQL calendar versions == pandas asfreq versions
 - Using `resample().sum()` and not realising it invented zeros.
 - Calendar built from the data's own months (no help: the missing month must come from the calendar, not from the table).
 
-### Q17 ⭐⭐⭐ 🟡 Running Total for Different Genders (LeetCode 1308 style): Scores(player_name, gender, day, score_points) with PRIMARY KEY (gender, day). Return gender, day and the running total of score_points per gender ordered by day, ordered by gender and day. Explain PARTITION BY gender versus ORDER BY day, and give the pandas groupby('gender')['score_points'].cumsum().
+### Q17 ⭐⭐ 🟡 Running Total for Different Genders (LeetCode 1308 style): Scores(player_name, gender, day, score_points) with PRIMARY KEY (gender, day). Return gender, day and the running total of score_points per gender ordered by day, ordered by gender and day. Explain PARTITION BY gender versus ORDER BY day, and give the pandas groupby('gender')['score_points'].cumsum().
 **Asked at:** public LeetCode-style problem bank (1321 Restaurant Growth statement seen in a search snippet; 1308 Running Total for Different Genders, 197 Rising Temperature and 180 Consecutive Numbers known only by title from third-party lists), not candidate reports; analyst and data scientist screens at product companies and GCCs
 **Say this first (1 line):** `SUM(score_points) OVER (PARTITION BY gender ORDER BY day)`: `PARTITION BY gender` restarts the total for each gender, `ORDER BY day` makes it cumulative inside each gender; the final `ORDER BY gender, day` is a separate clause for the output.
 
@@ -2544,8 +2544,8 @@ asserts passed: SQL PARTITION BY/ORDER BY == pandas sort + groupby().cumsum()
 - Ordering the final result only by `day`, when the problem asks for gender then day.
 - Forgetting to sort in pandas before `cumsum`.
 
-### Q18 ⭐⭐⭐ 🟡 SQL versus pandas NaN and NULL in running totals and lag: a series with a missing value (amount NULL on one day). Show SUM(amount) OVER (ORDER BY day) (NULL ignored, total carries on), COUNT(amount) versus COUNT(*) as a running count, then pandas cumsum() (skipna=True keeps NaN at that position but continues the sum) and cumsum(skipna=False), and shift() turning integer columns into float64 unless fill_value is passed. Run both and assert where they match.
-**Asked at:** pandas reference pages (rolling, shift, pct_change; opened) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+### Q18 ⭐⭐ 🟡 SQL versus pandas NaN and NULL in running totals and lag: a series with a missing value (amount NULL on one day). Show SUM(amount) OVER (ORDER BY day) (NULL ignored, total carries on), COUNT(amount) versus COUNT(*) as a running count, then pandas cumsum() (skipna=True keeps NaN at that position but continues the sum) and cumsum(skipna=False), and shift() turning integer columns into float64 unless fill_value is passed. Run both and assert where they match.
+**Asked at:** pandas reference pages (rolling, shift, pct_change) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** SQL aggregates skip NULL, so `SUM(amount) OVER (ORDER BY day)` carries the total across the missing day, and `COUNT(amount)` is one lower than `COUNT(*)` from then on; pandas `cumsum()` also skips NaN but leaves NaN in that row's own output, so `cumsum().ffill()` is what matches SQL, while `cumsum(skipna=False)` turns everything after the NaN into NaN.
 
 **Schema and sample data:** five days, day 3 has a NULL amount.
@@ -2694,7 +2694,7 @@ asserts passed: SQL window == pandas cumsum().ffill(), notna().cumsum(), shift()
 - Using `COUNT(*)` when you mean the number of non-NULL values.
 - Not noticing the dtype switch to float64 after `shift()` and then writing it back to an integer column.
 
-### Q19 ⭐⭐ 🟢 NTH_VALUE and the second order per customer: orders(order_id, customer_id, order_date, amount). Return each customer's second order amount with NTH_VALUE(amount, 2) over a full-partition frame, explain that the answer is NULL when the customer has fewer than two orders and that the default frame also changes the result for the first row, and give the pandas groupby().nth(1) or iloc version. Mention that FROM LAST and IGNORE NULLS are not available in SQLite and PostgreSQL does not implement them.
+### Q19 ⭐⭐ 🟢 NTH_VALUE and the second order per customer: orders(order_id, customer_id, order_date, amount). Return each customer's second order amount with NTH_VALUE(amount, 2) over a full-partition frame, explain that the answer is NULL when the customer has fewer than two orders and that the default frame also changes the result for the first row, and give the pandas groupby().nth(1) or iloc version. Mention that FROM LAST and IGNORE NULLS are not available in SQLite, and say which of them PostgreSQL supports.
 **Asked at:** vendor documentation (PostgreSQL window-function syntax and function pages, SQLite window functions), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** `NTH_VALUE(amount, 2)` returns the second row's value of the window frame, so it needs `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING` to see the whole partition; with the default frame the first row gets NULL, and a customer with fewer than two orders gets NULL everywhere.
 
@@ -2823,7 +2823,7 @@ asserts passed: SQL NTH_VALUE == pandas groupby().nth(1) after reindex == iloc[1
 
 **Edge cases:**
 - Fewer than two orders: NULL in SQL; `nth(1)` simply has no row for that group (customer 2 is missing from the labels `[1, 5, 8]`), so reindexing creates NaN. The `iloc[1]` version needs an explicit length check.
-- NULL second value: `NTH_VALUE` counts rows, it does not skip NULLs, so customer 4 gives NULL. `nth(1)` in pandas 3.0.5 also kept the NaN row (label 8 is in the `nth` output labels), unlike `first()` which skips NaN. SQLite has no `IGNORE NULLS`: my run gave `syntax error near "NULLS"`; `FROM LAST` also gave a syntax error. PostgreSQL does not implement either (per the Wave A sources note on the PostgreSQL documentation; I did not run PostgreSQL); some other engines do (not executed here).
+- NULL second value: `NTH_VALUE` counts rows, it does not skip NULLs, so customer 4 gives NULL. `nth(1)` in pandas 3.0.5 also kept the NaN row (label 8 is in the `nth` output labels), unlike `first()` which skips NaN. SQLite has no `IGNORE NULLS`: my run gave `syntax error near "NULLS"`; `FROM LAST` also gave a syntax error. PostgreSQL 19 added `IGNORE NULLS` for `lead`, `lag`, `first_value`, `last_value` and `nth_value`; as far as I know `FROM LAST` is still not implemented there, and older PostgreSQL versions have neither (not executed here).
 - Ties on `order_date`: customer 3, handled by `order_id`.
 - pandas `nth` return shape: in this version it returns rows labelled by the original index (the output's `[1, 5, 8]`), like a filter, not a frame indexed by group key, so I looked the rows up with `loc` and set the index to `customer_id`. This is the behaviour I observed on pandas 3.0.5; older versions returned a different index (from memory, not executed).
 
@@ -3117,7 +3117,7 @@ asserts passed: SQL ROWS 1 PRECEDING..1 FOLLOWING == pandas rolling(3, center=Tr
 **Edge cases:**
 - Ends: both ends average only two values. `COUNT(amount) = 3` (not `COUNT(*)`) is the safer check because a NULL amount inside the window should also make the average unreliable; `AVG` skips NULL and would silently average two values. I expect pandas with its default `min_periods` (3) to give NaN for a window containing a NaN, but I did not run that case.
 - Ties and duplicates: `ROWS` counts rows, so duplicate dates would be treated as separate rows and a "3-day" average would span fewer days. The table has a primary key on the date; with duplicates, aggregate to one row per day first.
-- Missing days: `ROWS` frames count rows, not days. A missing date makes the window span a longer time. Use a calendar or `RANGE` over day numbers for calendar windows (Part 5 Q24).
+- Missing days: `ROWS` frames count rows, not days. A missing date makes the window span a longer time. Use a calendar or `RANGE` over day numbers for calendar windows (Q24).
 - Window size must be odd to be centered. With an even size pandas and SQL both need a choice of which side gets the extra row (not run here).
 - One or two rows in total: the centered value is NULL everywhere.
 
@@ -3663,7 +3663,7 @@ asserts passed: SQL RANGE on julianday == pandas rolling('7D') on daily rows
 ```
 
 **Edge cases:**
-- **Text date with a numeric offset:** in my run `ORDER BY sale_date RANGE BETWEEN 6 PRECEDING ...` raised no error and each row summed only its own day (1, 2, 12, 16, 32, 64), so no 7-day window at all. I did not dig into the mechanism; the rule is to give RANGE a numeric ORDER BY expression.
+- **Text date with a numeric offset:** in my run `ORDER BY sale_date RANGE BETWEEN 6 PRECEDING ...` raised no error and each row summed only its own day (1, 2, 12, 16, 32, 64), so no 7-day window at all. My results fit a simple rule: the offset has no effect on a text value, so the frame holds only the rows with that same date (its peers). The rule to remember: give RANGE a numeric ORDER BY expression.
 - **Duplicate dates:** with raw rows, both 2024-01-04 rows get 15 in SQL (RANGE treats equal day numbers as peers). pandas `rolling("7D")` on the same raw rows gives 7 for the first 01-04 row and 15 for the second: it moves row by row inside a tie. The last row of each date equals the SQL value (asserted). Aggregating to one row per day first removes the question, and that is what the main query does.
 - **Empty days:** a day with no sales produces no output row. If the report needs a row for every calendar day, join a calendar first (Part 6 territory); the windowed sum is then still a RANGE frame, now over a complete list.
 - **Timestamps instead of dates:** `julianday` of a timestamp has a fractional part, and `6 PRECEDING` then means exactly 6.0 days back. Cut to the date first if you want calendar days.
@@ -3671,7 +3671,7 @@ asserts passed: SQL RANGE on julianday == pandas rolling('7D') on daily rows
 
 **Then explain:**
 - ROWS frame = N physical rows; RANGE frame = rows whose ORDER BY value is within an offset of the current value. A calendar window is a value question, so it is RANGE.
-- RANGE with an offset allows exactly one ORDER BY expression (PostgreSQL docs, opened; I did not test the multi-column case on SQLite), and the run above shows what a text ORDER BY does.
+- RANGE with an offset allows exactly one ORDER BY expression (per the PostgreSQL documentation; SQLite 3.45.1 also rejects a two-column `ORDER BY` here with `RANGE with offset PRECEDING/FOLLOWING requires one ORDER BY expression`), and the run above shows what a text ORDER BY does.
 - The sum is over days that exist; if you want a 7-day average that divides by 7 even when days are missing, use `SUM / 7`, not `AVG`.
 
 **Follow-ups:**
@@ -4007,7 +4007,7 @@ asserts passed: SQL LAG labels, flags and monthly counts == pandas diff/shift
 - `WINDOW w AS (ORDER BY trade_date)` is a named window reused by three `LAG` calls; I did not repeat the ORDER BY.
 - You cannot filter on a window result in WHERE, hence the CTE.
 - pandas: `diff() > 0` is the up series; `up & up.shift(1) & up.shift(2)` is the same logic as the chained comparisons, with `fill_value=False` for the edges and `.where(...)` to put NULL back where history is missing.
-- LeetCode 180 (Consecutive Numbers) uses the same LAG(1), LAG(2) idea with equality. I know it by title only (Wave A notes), so I do not quote its statement. The longest streak of any length is a gaps-and-islands problem (Part 7).
+- LeetCode 180 (Consecutive Numbers) uses the same LAG(1), LAG(2) idea with equality. I know it by title only, so I do not quote its statement. The longest streak of any length is a gaps-and-islands problem (Part 7).
 
 **Follow-ups:**
 - *Longest streak of up days?* Gaps and islands, Part 7.
@@ -4019,7 +4019,7 @@ asserts passed: SQL LAG labels, flags and monthly counts == pandas diff/shift
 - Treating NULL (not enough history) as 0.
 - Using `LAG` across tickers without `PARTITION BY`.
 
-### Q27 ⭐⭐ 🟡 Differences of a cumulative counter with resets: meter_readings(meter_id, read_ts, reading) where reading is a cumulative counter that sometimes resets to 0 after maintenance. Compute the usage per interval as reading - LAG(reading) per meter, treat a negative difference as a reset (use the new reading as the usage) with CASE, and give the pandas diff() and where() version. Explain what you would do about a missing reading.
+### Q27 ⭐ 🟡 Differences of a cumulative counter with resets: meter_readings(meter_id, read_ts, reading) where reading is a cumulative counter that sometimes resets to 0 after maintenance. Compute the usage per interval as reading - LAG(reading) per meter, treat a negative difference as a reset (use the new reading as the usage) with CASE, and give the pandas diff() and where() version. Explain what you would do about a missing reading.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Usage per interval is `reading - LAG(reading)` per meter, but when the difference is negative the counter has reset, so use the new reading as the usage (`CASE WHEN reading >= prev THEN reading - prev ELSE reading END`); first readings stay NULL, and a missing reading is dropped first so that the next interval spans the gap.
 
@@ -4343,7 +4343,7 @@ asserts passed: SQL RANGE == correlated subquery == pandas groupby().rolling('7D
 ```
 
 **Edge cases:**
-- **Several orders on the same day:** SQL RANGE and the correlated subquery both include all same-day orders for each of them (count 3 for both 05-03 rows). pandas row-by-row rolling gives 2 for the first same-day row and 3 for the second, because it only sees rows up to the current one; the Output shows these before the fix. Which one is right is a business decision ("orders in the 7 days up to this date" says SQL's). If you want "strictly before this order" use `ROWS` with `ORDER BY order_date, order_id`.
+- **Several orders on the same day:** SQL RANGE and the correlated subquery both include all same-day orders for each of them (count 3 for both 05-03 rows). pandas row-by-row rolling gives 2 for the first same-day row and 3 for the second, because it only sees rows up to the current one; the Output shows these before the fix. Which one is right is a business decision ("orders in the 7 days up to this date" says SQL's). If later orders on the same day must not count, use the correlated subquery with an extra condition, `AND (p.order_date < o.order_date OR p.order_id <= o.order_id)`, or order by a real timestamp; a `ROWS` frame cannot express a calendar window.
 - **Timestamps:** here `order_date` is a date. With a time part, pandas `'7D'` would slide by exact time while the SQL day-number version would still be fractional days; cut both to the date for calendar semantics.
 - **Customer with a gap larger than 7 days:** the window holds just the current day (customer 2).
 - **NULL amount:** `SUM` skips it, `COUNT(*)` still counts the order; use `COUNT(amount)` if you want to count only non-NULL amounts.
@@ -4354,8 +4354,8 @@ asserts passed: SQL RANGE == correlated subquery == pandas groupby().rolling('7D
 - pandas: `groupby().rolling('7D', on=...)` needs sorted data; unsorted data in my scratch run raised "Each group within d must be monotonic". The result's index is not the original row index, so assign by position after sorting, or merge on keys.
 
 **Follow-ups:**
-- *Distinct customers in the trailing 7 days overall?* A distinct count over a frame is not allowed (Q33); see Part 6/8.
-- *Exclude the current order?* Subtract it, or a frame `7 PRECEDING AND 1 PRECEDING` with ROWS (Q35).
+- *Distinct customers in the trailing 7 days overall?* A distinct count over a frame is not allowed (Q33); Q45 builds it with a calendar.
+- *Exclude the current order?* Subtract it from the count and sum, or add `EXCLUDE CURRENT ROW` to the `RANGE` frame.
 
 **Common mistakes:**
 - No `PARTITION BY`, so one customer's orders fall into another's window.
@@ -4363,7 +4363,7 @@ asserts passed: SQL RANGE == correlated subquery == pandas groupby().rolling('7D
 - Not noticing that the pandas rolling index is not the original index.
 
 ### Q29 ⭐⭐ 🟡 Translate a SQL window pipeline to pandas groupby: given sales(store_id, sale_date, amount), write the SQL for previous-day amount (LAG), running total (SUM OVER) and running share of the store's total, then the pandas equivalent with sort_values, groupby().shift(fill_value=0), groupby().cumsum() and transform('sum'). Explain why you must sort first (SQL window ORDER BY is explicit, pandas is by row order) and index alignment after transform, and assert both results match row by row.
-**Asked at:** pandas reference pages (rolling, shift, pct_change; opened) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas reference pages (rolling, shift, pct_change) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** In SQL, `LAG(amount, 1, 0) OVER (PARTITION BY store_id ORDER BY sale_date)`, a running `SUM` over the same window and `SUM(amount) OVER (PARTITION BY store_id)` for the store total; in pandas, `sort_values(["store_id", "sale_date"])` first, then `groupby("store_id")["amount"]` with `shift(1, fill_value=0)`, `cumsum()` and `transform("sum")`, because SQL orders by its explicit ORDER BY while pandas uses whatever row order it has.
 
 **Schema and sample data:** two stores, three days each, rows inserted out of date order on purpose; `(store_id, sale_date)` is the primary key, so each store has one row per date.
@@ -4502,8 +4502,8 @@ asserts passed: SQL window pipeline == pandas groupby pipeline
 - Assigning a NumPy array back to an unsorted frame.
 - Forgetting `fill_value=0`, which leaves NaN and turns the column to float.
 
-### Q30 ⭐⭐ 🟡 shift versus LAG and LEAD in detail: series daily_sales(sale_date, amount). Show LAG(amount, 1, NULL) versus shift(1), the default value and fill_value, negative periods as LEAD, shift(freq='D') which moves the index rather than the data and is not the same as shift(periods), the integer-to-float upcast after shift with NaN and how Int64 or fill_value avoids it, and the difference with missing dates. Run and compare.
-**Asked at:** pandas reference pages (rolling, shift, pct_change; opened) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+### Q30 ⭐ 🟡 shift versus LAG and LEAD in detail: series daily_sales(sale_date, amount). Show LAG(amount, 1, NULL) versus shift(1), the default value and fill_value, negative periods as LEAD, shift(freq='D') which moves the index rather than the data and is not the same as shift(periods), the integer-to-float upcast after shift with NaN and how Int64 or fill_value avoids it, and the difference with missing dates. Run and compare.
+**Asked at:** pandas reference pages (rolling, shift, pct_change) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** `LAG(amount, n, default)` and `shift(n, fill_value=...)` both look n rows back (position, not date), a negative shift is `LEAD`, `shift(freq="D")` is different (it moves the index labels, so values land on the next calendar day and nothing is lost or filled), and a shift that introduces NaN turns an integer column into float64 unless you pass `fill_value` or use `Int64`.
 
 **Schema and sample data:** four days with 2024-01-03 missing.
@@ -4658,7 +4658,7 @@ asserts passed: LAG/LEAD == shift(periods); self-join on the previous day == shi
 - Not seeing the int to float change and then printing 20.0 where 20 was expected.
 
 ### Q31 ⭐⭐ 🟡 pandas rolling versus SQL frames: show rolling(7).mean() (row-based, min_periods defaults to 7), rolling('7D', on='date').mean() (time-based, min_periods defaults to 1, closed='right' means (t-7D, t]), expanding().mean() as the running average, and how each corresponds to ROWS BETWEEN 6 PRECEDING, RANGE with a 6-day offset, and ROWS BETWEEN UNBOUNDED PRECEDING. Use data with a missing day and a duplicate date, run both sides and show where pandas and SQL differ.
-**Asked at:** pandas reference pages (rolling, shift, pct_change; opened) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas reference pages (rolling, shift, pct_change) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** `rolling(7)` is `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` with `min_periods` defaulting to 7 (SQL's AVG averages whatever rows exist, so it matches `rolling(7, min_periods=1)`), `rolling("7D", on=...)` is a time window (t - 7D, t] that matches `RANGE` over a 6-day offset but treats rows with the same date one after the other instead of as peers, and `expanding().mean()` is `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`.
 
 **Schema and sample data:** nine rows; 2024-01-03 appears twice (ids 3 and 4); 01-04 and 01-07 are missing.
@@ -5118,7 +5118,7 @@ asserts passed: SQL first-occurrence flag == pandas drop_duplicates / ~duplicate
 - Cumulating a count of rows per day instead of first appearances.
 - Dropping days with 0 new users by grouping only the first-seen table.
 
-### Q34 ⭐⭐ 🔴 Forward fill (last non-null carried forward): sensor_readings(sensor_id, read_date, value) where value is sometimes NULL. Fill each NULL with the previous non-null value of the same sensor. SQLite and PostgreSQL have no IGNORE NULLS, so use the running COUNT(value) as a group id and MAX(value) over (PARTITION BY sensor_id, group_id), explain why it works, and give pandas groupby()['value'].ffill(). State what happens to leading NULLs.
+### Q34 ⭐⭐ 🔴 Forward fill (last non-null carried forward): sensor_readings(sensor_id, read_date, value) where value is sometimes NULL. Fill each NULL with the previous non-null value of the same sensor. SQLite (and PostgreSQL before version 19) has no IGNORE NULLS, so use the running COUNT(value) as a group id and MAX(value) over (PARTITION BY sensor_id, group_id), explain why it works, and give pandas groupby()['value'].ffill(). State what happens to leading NULLs.
 **Asked at:** guide snippets for forward fill and cumulative distinct counts (ibis forward-fill how-to, Red Gate Simple Talk, SingleStore forum, PostgreSQL mailing list; not opened), not candidate reports; analyst and data engineer screens
 **Say this first (1 line):** Running `COUNT(value) OVER (PARTITION BY sensor_id ORDER BY read_date)` goes up by one at every real reading and ignores NULLs, so a real value and the NULLs after it share one group number, and `MAX(value) OVER (PARTITION BY sensor_id, grp)` then spreads that value over the group; leading NULLs sit in group 0 and stay NULL; pandas does it with `groupby("sensor_id")["value"].ffill()`.
 
@@ -5248,8 +5248,8 @@ asserts passed: SQL COUNT/MAX group trick == correlated subquery == pandas group
 - **Leading NULLs:** nothing earlier to carry, so they stay NULL in SQL and in pandas (`ffill` has nothing before them); fill with `COALESCE(filled, 0)` or `bfill` only if the business agrees.
 - **A real 0 or negative value:** counted as a reading and carried forward (`COUNT(value)` counts it); `MAX` works because each group holds exactly one non-NULL value, so negative or zero values are not a problem.
 - **Duplicate dates:** the primary key prevents them. Duplicates would be peers in the default RANGE frame and would both increase the count; give a tie-breaker and a ROWS frame (I used an explicit ROWS frame).
-- **IGNORE NULLS:** `LAST_VALUE(value IGNORE NULLS) OVER (...)` is a syntax error on SQLite 3.45 (printed in the Output). PostgreSQL's docs, which I opened, say IGNORE NULLS is not implemented there; other engines that do offer it (hedged, not executed) make the whole trick unnecessary.
-- **Stale data:** forward fill can hide a sensor that has been silent for weeks; pandas has `ffill(limit=n)`, and in SQL you would also keep the date of the carried reading (`MAX(read_date)` of the group's real row) and cap the age.
+- **IGNORE NULLS:** `LAST_VALUE(value IGNORE NULLS) OVER (...)` is a syntax error on SQLite 3.45 (printed in the Output). PostgreSQL 19 added it (older versions do not have it), and engines such as Snowflake, BigQuery, Oracle and SQL Server 2022 offer it in some form (none executed here); there `LAST_VALUE(value) IGNORE NULLS` over a running frame replaces the whole trick.
+- **Stale data:** forward fill can hide a sensor that has been silent for weeks; pandas has `ffill(limit=n)`, and in SQL you would also carry the date of the real reading (`MAX(CASE WHEN value IS NOT NULL THEN read_date END) OVER (PARTITION BY sensor_id, grp)`) and cap the age.
 
 **Then explain:**
 - A running count of non-NULLs is a step counter that increases only at real values; rows between two steps belong to the earlier value. `PARTITION BY sensor_id, grp` therefore isolates "one real value plus its trailing NULLs".
@@ -5439,7 +5439,7 @@ asserts passed: SQL frames == pandas rolling(7).shift(1) == closed='left'; EXCLU
 - Centered with EXCLUDE: `(sum of the 3-row window - self) / (count - 1)` in pandas.
 
 **Follow-ups:**
-- *Use a median or a standard deviation instead of a mean?* A robust anomaly rule; SQLite has no median function, so use pandas or a percentile in an engine that has it.
+- *Use a median or a standard deviation instead of a mean?* A robust anomaly rule; the SQLite used here has no median function (3.51.0 and later can be compiled with one), so use pandas or an engine that has it.
 - *Why twice the average rather than a z-score?* A simple rule for the interview; a z-score needs the trailing standard deviation too.
 
 **Common mistakes:**
@@ -5486,10 +5486,10 @@ pd_avg = (sum_others / n_others.where(n_others > 0)).rename("others_avg")
 ```
 
 **Example:**
-- Department 10 salaries are 50, 70, 70, 100, total 290. Asha (50): (290 - 50) / 3 = 80. Ben (70): (290 - 70) / 3 = 73.33, and Chitra gets the same. Dev (100): 190 / 3 = 63.33.
+- Department 10 salaries are 50, 70, 70, 100, total 290. emp 1 (50): (290 - 50) / 3 = 80. emp 2 (70): (290 - 70) / 3 = 73.33, and emp 3 gets the same. emp 4 (100): 190 / 3 = 63.33.
 - Department 20 is 40 and 60: each person's "others" is just the other one, so 60 and 40.
 - Department 30 has one person: no others, so the answer is NULL, not 0 (the `NULLIF(..., 0)` and `.where(n_others > 0)` guard).
-- Department 40: Ila is 80 and Jay is NULL. Ila's others are {NULL}, so the average is NULL. Jay's others are {80}, so Jay gets 80. The `AVG` ignores NULL, so the portable formula must ignore it too.
+- Department 40: emp 8 has 80 and emp 9 is NULL. Emp 8's others are {NULL}, so the average is NULL. Emp 9's others are {80}, so emp 9 gets 80. The `AVG` ignores NULL, so the portable formula must ignore it too.
 - Result column `others_avg`: 80, 73.33, 73.33, 63.33, 60, 40, NULL, NULL, 80. Subtract it from `salary` for "versus the others".
 
 **Code:** run with `python3 -I`; the same code block also runs the EXCLUDE GROUP / TIES / NO OTHERS comparison.
@@ -5624,16 +5624,16 @@ asserts passed: EXCLUDE CURRENT ROW == portable NULL-safe formula == pandas
 ```
 
 **Edge cases:**
-- Naive portable formula `(SUM - salary) / (COUNT(*) - 1)` is wrong with NULLs. In my run it gave 0.0 for Ila (it counted Jay in `COUNT(*)` and divided 0 by 1) where EXCLUDE gives NULL, and NULL for Jay (`SUM - NULL` is NULL) where EXCLUDE gives 80. The NULL-safe version uses `COALESCE(salary, 0)`, `COUNT(salary)` and `(salary IS NOT NULL)`; it matched EXCLUDE on every row (asserted).
+- Naive portable formula `(SUM - salary) / (COUNT(*) - 1)` is wrong with NULLs. In my run it gave 0.0 for emp 8 (it counted emp 9 in `COUNT(*)` and divided 0 by 1) where EXCLUDE gives NULL, and NULL for emp 9 (`SUM - NULL` is NULL) where EXCLUDE gives 80. The NULL-safe version uses `COALESCE(salary, 0)`, `COUNT(salary)` and `(salary IS NOT NULL)`; it matched EXCLUDE on every row (asserted).
 - One-person department: NULL both ways.
-- Ties: `EXCLUDE CURRENT ROW` removes only my own row, so the other 70 still counts. That is why Ben and Chitra both get 73.33.
+- Ties: `EXCLUDE CURRENT ROW` removes only my own row, so the other 70 still counts. That is why emps 2 and 3 both get 73.33.
 - `EXCLUDE GROUP` and `EXCLUDE TIES` depend on what counts as a peer, so they need an `ORDER BY` in the window. With no `ORDER BY` the whole partition is one peer group, and `EXCLUDE GROUP` removed everything: the average came back NULL for all four rows of department 10 in my run.
 - Integer division: in SQLite `7 / 2` is 3 (I wrote `* 1.0` in the portable form so the average is not truncated).
 
 **Then explain:**
 - A frame says which rows the aggregate sees. `UNBOUNDED PRECEDING ... UNBOUNDED FOLLOWING` is the whole partition; `EXCLUDE` then removes some of those rows.
-- The four options, run on department 10 with `ORDER BY salary` (Ben = 70, tied with Chitra). The numbers below are from the output of the Code block:
-  | Option | What it removes | Ben (70, tied) | Asha (50, no tie) |
+- The four options, run on department 10 with `ORDER BY salary` (emp 2 = 70, tied with emp 3). The numbers below are from the output of the Code block:
+  | Option | What it removes | emp 2 (70, tied) | emp 1 (50, no tie) |
   |---|---|---|---|
   | `NO OTHERS` (default) | nothing | 72.5 | 72.5 |
   | `CURRENT ROW` | my row | 73.33 | 80 |
@@ -5641,11 +5641,11 @@ asserts passed: EXCLUDE CURRENT ROW == portable NULL-safe formula == pandas
   | `TIES` | my peers but keep my row | 73.33 | 72.5 |
   For a row with no ties, `TIES` removes nothing, so it equals `NO OTHERS`; `GROUP` equals `CURRENT ROW`.
 - Why `EXCLUDE CURRENT ROW` is useful: leave-one-out means and anomaly scores, where my own value should not pull the benchmark towards itself.
-- Version support: SQLite supports GROUPS and EXCLUDE from 3.28.0 (per the SQLite page opened in Part 4); I ran them on 3.45.1. PostgreSQL has `EXCLUDE CURRENT ROW / GROUP / TIES / NO OTHERS` (the PostgreSQL syntax page I opened lists them; "since 11" is from memory, not executed here). MySQL 8.0 has window functions but, as far as I remember, no `EXCLUDE` or `GROUPS` (not executed). On an engine without it, use the portable form.
+- Version support: SQLite supports GROUPS and EXCLUDE from 3.28.0 (per the SQLite documentation); I ran them on 3.45.1. PostgreSQL has `EXCLUDE CURRENT ROW / GROUP / TIES / NO OTHERS` (the PostgreSQL syntax documentation lists them; "since 11" is from memory, not executed here). MySQL (8.0 and later) has window functions but, as far as I remember, no `EXCLUDE` or `GROUPS` (not executed). On an engine without it, use the portable form.
 
 **Follow-ups:**
 - *Compare each salary with the others' average?* Add `salary - others_avg` in an outer SELECT.
-- *Leave-one-out median?* No portable shortcut; `EXCLUDE` helps with any aggregate that works over a frame, but a median function is not built in on SQLite.
+- *Leave-one-out median?* No portable shortcut; `EXCLUDE` helps with any aggregate that works over a frame, but SQLite 3.45.1 has no median function, and 3.51.0 and later have it only when compiled in.
 - *Why not a self-join?* It works, but it re-reads the department for every row; the window reads each department once.
 
 **Common mistakes:**
@@ -5655,7 +5655,7 @@ asserts passed: EXCLUDE CURRENT ROW == portable NULL-safe formula == pandas
 - Expecting `EXCLUDE TIES` to remove my own row; it keeps it.
 
 ### Q37 ⭐ 🟡 Exponentially weighted moving average at concept level: prices(trade_date, close_price). Explain the EWMA recursion ewma_t = alpha * x_t + (1 - alpha) * ewma_(t-1), build it with a recursive CTE in SQLite (not a window function), and compare with pandas ewm(alpha=0.3, adjust=False).mean(). Say why adjust=True (the pandas default) gives different values at the start, and state that most engines have no built-in EWMA window.
-**Asked at:** pandas reference pages (rolling, shift, pct_change; opened) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas reference pages (rolling, shift, pct_change) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** EWMA is `ewma_t = alpha * x_t + (1 - alpha) * ewma_(t-1)` with `ewma_0 = x_0`; SQLite has no built-in EWMA window, so I build it with a recursive CTE walking the rows in order, and it matches pandas `ewm(alpha=0.3, adjust=False).mean()`; the pandas default `adjust=True` is a different, normalised formula, so its early values differ.
 
 **Schema and sample data:** six trading days; the weekend gap is fine because the recursion goes by observation, not by calendar day. `trade_date` is a PRIMARY KEY, so there is exactly one price per date.
@@ -5802,7 +5802,7 @@ asserts passed: recursive CTE == ewm(alpha=0.3, adjust=False); adjust=True == we
 - Starting the recursion at 0 instead of `x_0`.
 
 ### Q38 ⭐ 🟡 Percent change pitfalls and index to 100: prices(trade_date, close_price) with a zero price, a NULL price and a negative value. Show LAG-based percent change with NULLIF, the pandas pct_change() result (inf for a zero base, NaN for missing, fill_method no longer fills in pandas 3: fill missing values yourself with ffill before pct_change), and rebasing a series to 100 using FIRST_VALUE or iloc[0]. Run both and assert matches.
-**Asked at:** pandas reference pages (rolling, shift, pct_change; opened) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas reference pages (rolling, shift, pct_change) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** Percent change is `(price - prev) / prev`; in SQL use `LAG` and `NULLIF(prev, 0)` so a zero base gives NULL, and in pandas `pct_change()` gives `inf` for a zero base and `NaN` for missing data without filling in pandas 3, so forward-fill first if that is what you want; index to 100 is `price / first price * 100`.
 
 **Schema and sample data:** eight days with a zero price, a NULL price and then negative values. One price per date (PRIMARY KEY).
@@ -6183,7 +6183,7 @@ asserts passed: SQL LAG/julianday == pandas groupby diff, flags equal
 - Calling a missing previous event a 'new burst' by accident, or not saying how the first event is treated.
 
 ### Q40 ⭐ 🟡 Cumulative product and compounding: returns(trade_date, daily_return) as decimals such as 0.01. Compute the growth of 1 unit with a running product. SQLite has no product aggregate, so show EXP(SUM(LN(1 + r)) OVER (...)) (run it; note SQLite math functions may be build dependent, hedged) and the pandas (1 + r).cumprod(). Explain the floating-point error and that a window PRODUCT aggregate is not in the SQL standard.
-**Asked at:** pandas reference pages (rolling, shift, pct_change; opened) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas reference pages (rolling, shift, pct_change) and user guide, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** A running product is `EXP(SUM(LN(1 + r)) OVER (ORDER BY trade_date ROWS UNBOUNDED PRECEDING))` in SQLite (a product is a sum of logs), or a recursive CTE for an exact multiply; pandas does it with `(1 + r).cumprod()`; floating point makes the two agree only to about 1e-15, and the SQL standard has no product aggregate.
 
 **Schema and sample data:** six daily returns as decimals (0.01 is 1 percent); one row per date (PRIMARY KEY).
@@ -6548,7 +6548,7 @@ asserts passed: window == pandas groupby cumsum == self-join
 **Then explain:**
 - Sorting: a window needs its rows in partition and order sequence. The engine either sorts or reads an index that already has that order. Cost is roughly n log n, and spills to disk when it exceeds memory (general engine behaviour, not measured here).
 - Incremental frames: `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` only adds the new row to the state. A sliding frame such as `ROWS 2000 PRECEDING` has to drop rows from the other end as well, which engines do cheaply for `SUM` and `COUNT` (subtract) but not for `MIN`/`MAX` (from memory about how engines work).
-- My measurements on one 20000-row partition (seconds): `SUM` unbounded 0.0152, `SUM ROWS 2000 PRECEDING` 0.0206, `MAX ROWS 2000 PRECEDING` 0.0283, `SUM RANGE 30 PRECEDING` over `julianday` 0.0145. So sliding `MAX` was the slowest, the unbounded and `RANGE` ones were similar, and the differences are small. I cannot back 'RANGE with offsets is expensive' from this run; on engines that scan peers for every row it can be (not measured).
+- My measurements on one 20000-row partition (seconds): `SUM` unbounded 0.0152, `SUM ROWS 2000 PRECEDING` 0.0206, `MAX ROWS 2000 PRECEDING` 0.0283, `SUM RANGE 30 PRECEDING` over `julianday` 0.0145. So in that run sliding `MAX` was the slowest, but in a later rerun `ROWS 2000` was slower than sliding `MAX`: treat the sliding cases as the same size. I cannot back 'RANGE with offsets is expensive' from this run; on engines that scan peers for every row it can be (not measured).
 - Several windows: each different PARTITION BY / ORDER BY combination needs its own ordering, so more sorts. Windows with the same specification can share one sort; windows with the same partition but a different order cannot. Reuse a named `WINDOW`.
 - Self-join: per partition of size m it does about m^2 / 2 row visits. In my timings with 2 customers and an index, 1000, 2000, 4000 rows took 0.0385, 0.1541, 0.5820 seconds (about 4x per doubling), while the window took 0.0021, 0.0039, 0.0076.
 - Scope: tuning (index design, partitioning, statistics, parallelism) is Part 11.
@@ -6707,18 +6707,18 @@ asserts passed: LAG default == shift(fill_value), default-frame peers == cumsum 
 Verified by running on SQLite 3.45.1 (this run) versus hedged (not executed here). Names in the first column are the probes in the Code block.
 | Topic | Verified by running on SQLite | Hedged, not executed |
 |---|---|---|
-| LAG default argument | `LAG(v, 1, -1)` works: [-1, 10, 20, 30, 40] | PostgreSQL and MySQL 8.0 accept the same three-argument form (from memory) |
+| LAG default argument | `LAG(v, 1, -1)` works: [-1, 10, 20, 30, 40] | PostgreSQL and MySQL 8.0 and later accept the same three-argument form (from memory) |
 | Default frame | `ORDER BY` without a frame gives `RANGE UNBOUNDED PRECEDING` to the current row including peers (60, 60 on the tied date) | The standard says the same; I have seen claims that a few engines default differently, so check each engine's docs (not verified) |
-| GROUPS frames | Works: `GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW` | PostgreSQL 11+ (from memory); not in MySQL 8.0 (from memory) |
-| EXCLUDE | `EXCLUDE CURRENT ROW` works | PostgreSQL 11+ (from memory); not in MySQL 8.0 (from memory) |
+| GROUPS frames | Works: `GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW` | PostgreSQL 11+ (from memory); not in MySQL 8.x (from memory) |
+| EXCLUDE | `EXCLUDE CURRENT ROW` works | PostgreSQL 11+ (from memory); not in MySQL 8.x (from memory) |
 | RANGE with a number offset | Works on a numeric key (`julianday(d)`); on TEXT dates it gave wrong sums with no error | PostgreSQL needs numeric or date/timestamp ordering key; MySQL has RANGE offsets too (from memory) |
-| RANGE with INTERVAL | `RANGE BETWEEN INTERVAL 1 DAY PRECEDING` is a syntax error | PostgreSQL uses `INTERVAL '1 day'` for date/timestamp keys (the docs page I opened says the offset is an interval); MySQL accepts `INTERVAL 1 DAY` (from memory); BigQuery and Snowflake support differs, check docs |
-| IGNORE NULLS | `LAST_VALUE(v) IGNORE NULLS` is a syntax error | The PostgreSQL docs I opened say it is not implemented there; other engines (for example Snowflake, BigQuery, Oracle) have it, from memory |
+| RANGE with INTERVAL | `RANGE BETWEEN INTERVAL 1 DAY PRECEDING` is a syntax error | PostgreSQL uses `INTERVAL '1 day'` for date/timestamp keys (per its documentation, the offset is an interval); MySQL accepts `INTERVAL 1 DAY` (from memory); BigQuery and Snowflake support differs, check docs |
+| IGNORE NULLS | `LAST_VALUE(v) IGNORE NULLS` is a syntax error | PostgreSQL 19 added it (18 and older do not have it); Snowflake, BigQuery, Oracle and SQL Server 2022 have it in some form (from memory) |
 | COUNT(DISTINCT) OVER | Error: DISTINCT is not supported for window functions | A PostgreSQL mailing-list snippet says the same for PostgreSQL; other engines vary |
 | Date difference | `julianday(b) - julianday(a)` works (4.0); `DATEDIFF` fails with no such function | MySQL `DATEDIFF(a, b)` returns days; SQL Server and Snowflake `DATEDIFF(day, a, b)`; BigQuery `DATE_DIFF`; PostgreSQL subtracts dates (all from memory) |
-| DATE_TRUNC | Fails: no such function. `date(d, 'start of month')` works | PostgreSQL, Snowflake and BigQuery have `DATE_TRUNC` (BigQuery's argument order differs); MySQL does not (use `DATE_FORMAT` or `DATE_SUB`); from memory |
+| DATE_TRUNC | Fails: no such function. `date(d, 'start of month')` works | PostgreSQL, Snowflake and BigQuery have `DATE_TRUNC` (BigQuery's argument order differs); SQL Server 2022 has `DATETRUNC`; MySQL has neither (use `DATE_FORMAT` or `DATE_SUB`); from memory |
 | QUALIFY | Syntax error | Snowflake, BigQuery and a few others have it (from memory) |
-| Window support | Works since 3.25 (per the SQLite page opened in Part 4) | MySQL 8.0 has window functions; 5.7 has none (from memory) |
+| Window support | Works since 3.25 (per the SQLite documentation) | MySQL has window functions from 8.0 (including 8.4 LTS); 5.7 has none (from memory) |
 | FILTER on a window aggregate | Works: `SUM(v) FILTER (WHERE v > 15) OVER (...)` | PostgreSQL has it; MySQL does not (from memory) |
 - Rule I follow in an interview: say which engine I am on, keep the portable core (`ROWS` + unique order), and look up the engine's rules for frames, intervals and date functions.
 
@@ -7307,7 +7307,7 @@ asserts passed: calendar join == segment-window version == pandas loop; rolling(
 - Why `COUNT(DISTINCT) OVER` fails: a distinct count over a sliding frame needs a set of seen values per frame; most window implementations cannot maintain one incrementally, so the engine rejects it (SQLite does here; I did not test others).
 - Calendar join: for each date, find orders in `[date - 6, date]` and count distinct customers. Easy to read and always correct. Cost: each calendar day touches all orders in its window, roughly days x orders per window; with an index on `order_date` that is fine; without one it is days x all orders.
 - Window alternative: a customer is active on day x if they ordered in `[x - 6, x]`. For each customer-day `d` with next order `n`, the days it newly covers are `d` to `min(d + 6, n - 1)`, so a customer's covered days form non-overlapping segments. Add +1 on a segment's start day and -1 the day after its end, then a running `SUM` of those deltas over the calendar gives the number of customers active. That is the 'first occurrence' idea: count a customer once at the start of each stretch of activity. It matched the join version on all 14 days. It scans orders about once plus one window pass; but it is harder to read, and the segment ends depend on `LEAD` and on the 6-day rule.
-- pandas: the loop in `pd:main` is O(days x orders); the code also runs a per-customer `rolling('7D')` on customer-days (used for the equivalence check with SQL `RANGE`); turning that into a daily distinct count needs one more step that I did not write. `nunique` per window is the simplest.
+- pandas: the loop in the pandas answer is O(days x orders); the code also runs a per-customer `rolling('7D')` on customer-days (used for the equivalence check with SQL `RANGE`); turning that into a daily distinct count needs one more step that I did not write. `nunique` per window is the simplest.
 - Scope: retention and cohort logic belongs to Part 6.
 
 **Follow-ups:**
@@ -7345,7 +7345,7 @@ FROM tx WHERE acct = 'A' ORDER BY d, id
 ```
 The check is `proof_sql` in the Code block.
 
-**pandas answer:** All five counterparts are in the `pd:main` block below; what each one reproduces is listed in the table under 'Then explain'.
+**pandas answer:** All five counterparts are in the block below; what each one reproduces is listed in the table under 'Then explain'.
 ```py
 a = tx[tx["acct"] == "A"].sort_values(["d", "id"])
 fix1 = a["amount"].cumsum()                                              # suspect 1: row-based, ties never merge
@@ -7604,3 +7604,380 @@ Order I would check, and why: cheapest and most common first.
 - Trusting a report because it matches on unique-date test data.
 - Replacing NULL by 0 without asking what NULL means.
 
+### Q47 ⭐⭐ 🟡 Moving average per store when some store-days are missing: store_sales(store_id, sale_date, amount), with several rows on some days, no row on days without sales, and stores that started on different dates. Return every store-day from the store's first sale onward with a 3-day moving average. Build a date spine per store, then apply the window, and give the pandas reindex and rolling version.
+**Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
+**Say this first (1 line):** A `ROWS` window counts rows, not days, so I first aggregate to one row per store and day, cross each store with a calendar that starts at its first sale, fill days without sales with 0, and only then run `AVG` with `PARTITION BY store_id` over `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`.
+
+**Schema and sample data:** store A has two rows on 03-02 and nothing on 03-03 and 03-04; store B's first sale is on 03-03.
+```sql
+CREATE TABLE store_sales(store_id TEXT, sale_date TEXT, amount INTEGER);
+INSERT INTO store_sales VALUES
+ ('A','2024-03-01',30),('A','2024-03-02',40),('A','2024-03-02',20),('A','2024-03-05',90),('A','2024-03-06',30),
+ ('B','2024-03-03',60),('B','2024-03-06',120);
+```
+
+**SQL answer:** `SQL_MAIN`; `SQL_NOSPINE` is the same window without the spine (Code block).
+```sql
+WITH RECURSIVE cal(d) AS (
+  SELECT MIN(sale_date) FROM store_sales
+  UNION ALL
+  SELECT date(d, '+1 day') FROM cal WHERE d < (SELECT MAX(sale_date) FROM store_sales)
+),
+daily AS (
+  SELECT store_id, sale_date, SUM(amount) AS amount FROM store_sales GROUP BY store_id, sale_date
+),
+store_start AS (
+  SELECT store_id, MIN(sale_date) AS first_date FROM daily GROUP BY store_id
+),
+filled AS (
+  SELECT s.store_id, c.d AS sale_date, COALESCE(dl.amount, 0) AS amount
+  FROM store_start s
+  JOIN cal c ON c.d >= s.first_date
+  LEFT JOIN daily dl ON dl.store_id = s.store_id AND dl.sale_date = c.d
+)
+SELECT store_id, sale_date, amount,
+       CASE WHEN COUNT(*) OVER w = 3 THEN ROUND(AVG(amount) OVER w, 2) END AS ma3
+FROM filled
+WINDOW w AS (PARTITION BY store_id ORDER BY sale_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+ORDER BY store_id, sale_date
+```
+
+**pandas answer:** one `reindex` per store over its own date range, then `rolling(3)`.
+```py
+daily = sales.groupby(["store_id", "sale_date"])["amount"].sum()
+end = sales["sale_date"].max()
+parts = []
+for store, s in daily.groupby(level="store_id"):
+    s = s.droplevel("store_id")
+    s = s.reindex(pd.date_range(s.index.min(), end, freq="D", name="sale_date"), fill_value=0)
+    parts.append(pd.DataFrame({"store_id": store, "amount": s, "ma3": s.rolling(3).mean().round(2)}).reset_index())
+pd_df = pd.concat(parts, ignore_index=True)
+pd_df["sale_date"] = pd_df["sale_date"].dt.strftime("%Y-%m-%d")
+pd_df = pd_df[["store_id", "sale_date", "amount", "ma3"]]
+```
+
+**Example:**
+- Store A per day from 03-01: 30, 60 (40 + 20), 0, 0, 90, 30. The averages on 03-03 to 03-06 are (30 + 60 + 0) / 3 = 30, (60 + 0 + 0) / 3 = 20, (0 + 0 + 90) / 3 = 30 and (0 + 90 + 30) / 3 = 40.
+- Without the spine, A on 03-05 averages the rows for 03-01, 03-02 and 03-05: (30 + 60 + 90) / 3 = 60, a five-day span reported as a 3-day average, twice the correct 30.
+- Store B starts on 03-03, so it gets no zero rows for 03-01 and 03-02: a store that was not open yet did not sell zero.
+
+**Code:** run with `python3 -I`.
+```python
+# Q47: 3-day moving average per store when some store-days are missing
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE store_sales(store_id TEXT, sale_date TEXT, amount INTEGER);
+INSERT INTO store_sales VALUES
+ ('A','2024-03-01',30),('A','2024-03-02',40),('A','2024-03-02',20),('A','2024-03-05',90),('A','2024-03-06',30),
+ ('B','2024-03-03',60),('B','2024-03-06',120);
+"""
+SQL_MAIN = """
+WITH RECURSIVE cal(d) AS (
+  SELECT MIN(sale_date) FROM store_sales
+  UNION ALL
+  SELECT date(d, '+1 day') FROM cal WHERE d < (SELECT MAX(sale_date) FROM store_sales)
+),
+daily AS (
+  SELECT store_id, sale_date, SUM(amount) AS amount FROM store_sales GROUP BY store_id, sale_date
+),
+store_start AS (
+  SELECT store_id, MIN(sale_date) AS first_date FROM daily GROUP BY store_id
+),
+filled AS (
+  SELECT s.store_id, c.d AS sale_date, COALESCE(dl.amount, 0) AS amount
+  FROM store_start s
+  JOIN cal c ON c.d >= s.first_date
+  LEFT JOIN daily dl ON dl.store_id = s.store_id AND dl.sale_date = c.d
+)
+SELECT store_id, sale_date, amount,
+       CASE WHEN COUNT(*) OVER w = 3 THEN ROUND(AVG(amount) OVER w, 2) END AS ma3
+FROM filled
+WINDOW w AS (PARTITION BY store_id ORDER BY sale_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+ORDER BY store_id, sale_date
+"""
+SQL_NOSPINE = """
+WITH daily AS (
+  SELECT store_id, sale_date, SUM(amount) AS amount FROM store_sales GROUP BY store_id, sale_date
+)
+SELECT store_id, sale_date, amount,
+       CASE WHEN COUNT(*) OVER w = 3 THEN ROUND(AVG(amount) OVER w, 2) END AS ma3_wrong
+FROM daily
+WINDOW w AS (PARTITION BY store_id ORDER BY sale_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+ORDER BY store_id, sale_date
+"""
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+sql_df = pd.read_sql_query(SQL_MAIN, con)
+print(sql_df.to_string(index=False))
+print("\nWithout the spine (3 rows, not 3 days):")
+print(pd.read_sql_query(SQL_NOSPINE, con).to_string(index=False))
+
+sales = pd.read_sql_query("SELECT * FROM store_sales", con, parse_dates=["sale_date"])
+# pd:main
+daily = sales.groupby(["store_id", "sale_date"])["amount"].sum()
+end = sales["sale_date"].max()
+parts = []
+for store, s in daily.groupby(level="store_id"):
+    s = s.droplevel("store_id")
+    s = s.reindex(pd.date_range(s.index.min(), end, freq="D", name="sale_date"), fill_value=0)
+    parts.append(pd.DataFrame({"store_id": store, "amount": s, "ma3": s.rolling(3).mean().round(2)}).reset_index())
+pd_df = pd.concat(parts, ignore_index=True)
+pd_df["sale_date"] = pd_df["sale_date"].dt.strftime("%Y-%m-%d")
+pd_df = pd_df[["store_id", "sale_date", "amount", "ma3"]]
+# pd:end
+pd.testing.assert_frame_equal(sql_df, pd_df, check_dtype=False)
+print("\nrows: raw", len(sales), "| store-days with sales", len(daily), "| after spine", len(sql_df))
+print("total amount unchanged:", int(sales["amount"].sum()), "==", int(sql_df["amount"].sum()))
+assert sales["amount"].sum() == sql_df["amount"].sum()
+print("asserts passed: SQL spine + ROWS == pandas reindex + rolling(3)")
+```
+
+**Output (my run):**
+```text
+store_id  sale_date  amount  ma3
+       A 2024-03-01      30  NaN
+       A 2024-03-02      60  NaN
+       A 2024-03-03       0 30.0
+       A 2024-03-04       0 20.0
+       A 2024-03-05      90 30.0
+       A 2024-03-06      30 40.0
+       B 2024-03-03      60  NaN
+       B 2024-03-04       0  NaN
+       B 2024-03-05       0 20.0
+       B 2024-03-06     120 40.0
+
+Without the spine (3 rows, not 3 days):
+store_id  sale_date  amount  ma3_wrong
+       A 2024-03-01      30        NaN
+       A 2024-03-02      60        NaN
+       A 2024-03-05      90       60.0
+       A 2024-03-06      30       60.0
+       B 2024-03-03      60        NaN
+       B 2024-03-06     120        NaN
+
+rows: raw 7 | store-days with sales 6 | after spine 10
+total amount unchanged: 390 == 390
+asserts passed: SQL spine + ROWS == pandas reindex + rolling(3)
+```
+
+**Edge cases:**
+- Zero versus unknown: 0 is right only when "no row" means "no sales". If it can mean "feed did not arrive", keep NULL and show how many days the average used (`COUNT(amount) OVER w`).
+- Closed stores: this spine runs to the last date in the whole table, so a store that closed keeps getting zeros. Join a store table with open and close dates if you have one.
+- Start of each store: the first two days have no full window and are NULL.
+- A day on which no store sold anything is still in the calendar, because the calendar is generated, not read from the data.
+- 7-day average: use `6 PRECEDING` and `rolling(7)`; nothing else changes.
+
+**Then explain:**
+- Order of work: aggregate, build the spine, left join, `COALESCE`, window. Filling after the window is too late.
+- `RANGE` over day numbers (Q24) also respects the calendar, but `AVG` there divides by the number of rows present, not by 3, and it returns no row for a missing day. A spine gives both the rows and the right divisor.
+- Other engines have date generators or a calendar table in place of the recursive CTE (not executed here).
+- Reconcile: the total amount after the spine must equal the raw total (390 in both).
+
+**Follow-ups:**
+- *Ten thousand stores and three years?* The spine is about 11 million rows; keep a calendar table and filter both sides by date first.
+- *Why not the data's own distinct dates as the calendar?* A day with no sales anywhere would be missing.
+- *Percent change against the previous day on the same spine?* `LAG` with the same partition, with `NULLIF` for the zero days (Q4).
+
+**Common mistakes:**
+- Running the window on the raw rows, so a day with two rows counts as two days.
+- Cross joining every store with the whole calendar and inventing zero sales before a store opened.
+- Forgetting `PARTITION BY store_id` after building the spine.
+- In pandas, calling `rolling(3)` on a frame that holds several stores without grouping.
+
+### Q48 ⭐⭐ 🟡 Where does a running total cross a limit? (a) queue(person_id, person_name, weight, turn): people board in turn order and the bus takes at most 1000 kg; return the last person who fits (LeetCode 1204 'Last Person to Fit in the Bus' style). (b) seller_sales(seller_id, sale_date, amount), where amount can be negative (refunds): return the first date each seller's cumulative sales reach 1000, NULL if never.
+**Asked at:** practice problem banks (the LeetCode title and limit are from memory, not checked) and expert gap-check from practice, not candidate reports; analyst and data scientist screens
+**Say this first (1 line):** Compute the running total in a CTE, because a window cannot be filtered in `WHERE`; for the queue keep rows with total at most 1000 and take the last by turn, and for sellers take `MIN(sale_date)` where the total is at least 1000, which stays correct when refunds pull the total back under the line.
+
+**Schema and sample data:** six people, inserted out of turn order; three sellers, seller 2 has a refund, seller 3 never gets there.
+```sql
+CREATE TABLE queue(person_id INTEGER PRIMARY KEY, person_name TEXT, weight INTEGER, turn INTEGER UNIQUE);
+INSERT INTO queue VALUES (1,'Anu',350,3),(2,'Bala',200,1),(3,'Carl',300,2),(4,'Dina',150,4),(5,'Evan',80,5),(6,'Farah',20,6);
+CREATE TABLE seller_sales(seller_id INTEGER, sale_date TEXT, amount INTEGER);
+INSERT INTO seller_sales VALUES
+ (1,'2024-04-01',600),(1,'2024-04-03',400),(1,'2024-04-05',300),
+ (2,'2024-04-01',700),(2,'2024-04-02',500),(2,'2024-04-04',-400),(2,'2024-04-06',300),
+ (3,'2024-04-02',100);
+```
+
+**SQL answer:** `SQL_BUS` for part (a).
+```sql
+WITH r AS (
+  SELECT person_name, turn,
+         SUM(weight) OVER (ORDER BY turn ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total_weight
+  FROM queue
+)
+SELECT person_name, turn, total_weight
+FROM r
+WHERE total_weight <= 1000
+ORDER BY turn DESC
+LIMIT 1
+```
+`SQL_FIRST` for part (b); `SQL_CROSSINGS` in the Code block lists every upward crossing instead.
+```sql
+WITH daily AS (
+  SELECT seller_id, sale_date, SUM(amount) AS amount FROM seller_sales GROUP BY seller_id, sale_date
+),
+r AS (
+  SELECT seller_id, sale_date, amount,
+         SUM(amount) OVER (PARTITION BY seller_id ORDER BY sale_date
+                           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total
+  FROM daily
+)
+SELECT s.seller_id, MIN(r.sale_date) AS first_reached
+FROM (SELECT DISTINCT seller_id FROM seller_sales) s
+LEFT JOIN r ON r.seller_id = s.seller_id AND r.total >= 1000
+GROUP BY s.seller_id
+ORDER BY s.seller_id
+```
+
+**pandas answer:**
+```py
+q = queue.sort_values("turn")
+q = q.assign(total_weight=q["weight"].cumsum())
+pd_bus = q.loc[q["total_weight"] <= 1000, ["person_name", "turn", "total_weight"]].tail(1).reset_index(drop=True)
+
+d = sales.groupby(["seller_id", "sale_date"], as_index=False)["amount"].sum()   # sorted by the keys
+d["total"] = d.groupby("seller_id")["amount"].cumsum()
+hit = d[d["total"] >= 1000].drop_duplicates("seller_id").set_index("seller_id")["sale_date"]
+pd_first = (hit.reindex(sorted(sales["seller_id"].unique()))
+               .rename_axis("seller_id").rename("first_reached").reset_index())
+```
+
+**Example:**
+- Queue in turn order: Bala 200, Carl 500, Anu 850, Dina 1000, Evan 1080. Dina is the last who fits; exactly 1000 is allowed.
+- Farah weighs 20 and would pass a test on the single weight, but the running total is already over the limit when Farah arrives.
+- Seller 2 goes 700, 1200, 800, 1100. The first date at 1000 or more is 04-02. The test "total at least 1000 and total minus amount below 1000" is true twice, on 04-02 and on 04-06.
+
+**Code:** run with `python3 -I`.
+```python
+# Q48: where does a running total cross a limit?
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE queue(person_id INTEGER PRIMARY KEY, person_name TEXT, weight INTEGER, turn INTEGER UNIQUE);
+INSERT INTO queue VALUES (1,'Anu',350,3),(2,'Bala',200,1),(3,'Carl',300,2),(4,'Dina',150,4),(5,'Evan',80,5),(6,'Farah',20,6);
+CREATE TABLE seller_sales(seller_id INTEGER, sale_date TEXT, amount INTEGER);
+INSERT INTO seller_sales VALUES
+ (1,'2024-04-01',600),(1,'2024-04-03',400),(1,'2024-04-05',300),
+ (2,'2024-04-01',700),(2,'2024-04-02',500),(2,'2024-04-04',-400),(2,'2024-04-06',300),
+ (3,'2024-04-02',100);
+"""
+SQL_BUS = """
+WITH r AS (
+  SELECT person_name, turn,
+         SUM(weight) OVER (ORDER BY turn ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total_weight
+  FROM queue
+)
+SELECT person_name, turn, total_weight
+FROM r
+WHERE total_weight <= 1000
+ORDER BY turn DESC
+LIMIT 1
+"""
+CTE = """
+WITH daily AS (
+  SELECT seller_id, sale_date, SUM(amount) AS amount FROM seller_sales GROUP BY seller_id, sale_date
+),
+r AS (
+  SELECT seller_id, sale_date, amount,
+         SUM(amount) OVER (PARTITION BY seller_id ORDER BY sale_date
+                           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total
+  FROM daily
+)
+"""
+SQL_FIRST = CTE + """
+SELECT s.seller_id, MIN(r.sale_date) AS first_reached
+FROM (SELECT DISTINCT seller_id FROM seller_sales) s
+LEFT JOIN r ON r.seller_id = s.seller_id AND r.total >= 1000
+GROUP BY s.seller_id
+ORDER BY s.seller_id
+"""
+SQL_CROSSINGS = CTE + """
+SELECT seller_id, sale_date, total
+FROM r
+WHERE total >= 1000 AND total - amount < 1000
+ORDER BY seller_id, sale_date
+"""
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+bus = pd.read_sql_query(SQL_BUS, con)
+first = pd.read_sql_query(SQL_FIRST, con)
+print("last person who fits (limit 1000):")
+print(bus.to_string(index=False))
+print("\nfirst date each seller reached 1000:")
+print(first.to_string(index=False))
+print("\nevery upward crossing of 1000 (not the same thing when there are refunds):")
+print(pd.read_sql_query(SQL_CROSSINGS, con).to_string(index=False))
+
+queue = pd.read_sql_query("SELECT * FROM queue", con)
+sales = pd.read_sql_query("SELECT * FROM seller_sales", con)
+# pd:main
+q = queue.sort_values("turn")
+q = q.assign(total_weight=q["weight"].cumsum())
+pd_bus = q.loc[q["total_weight"] <= 1000, ["person_name", "turn", "total_weight"]].tail(1).reset_index(drop=True)
+
+d = sales.groupby(["seller_id", "sale_date"], as_index=False)["amount"].sum()   # sorted by the keys
+d["total"] = d.groupby("seller_id")["amount"].cumsum()
+hit = d[d["total"] >= 1000].drop_duplicates("seller_id").set_index("seller_id")["sale_date"]
+pd_first = (hit.reindex(sorted(sales["seller_id"].unique()))
+               .rename_axis("seller_id").rename("first_reached").reset_index())
+# pd:end
+pd.testing.assert_frame_equal(bus, pd_bus, check_dtype=False)
+pd.testing.assert_frame_equal(first, pd_first, check_dtype=False)
+
+no_window = con.execute("SELECT person_name FROM queue WHERE weight <= 1000 ORDER BY turn DESC LIMIT 1").fetchone()[0]
+none_fit = con.execute(SQL_BUS.replace("<= 1000", "<= 100")).fetchall()
+print("\nfiltering single weights instead of the running total returns:", no_window)
+print("limit 100 (first person alone is too heavy) returns:", none_fit)
+print("asserts passed: SQL == pandas for both parts")
+```
+
+**Output (my run):**
+```text
+last person who fits (limit 1000):
+person_name  turn  total_weight
+       Dina     4          1000
+
+first date each seller reached 1000:
+ seller_id first_reached
+         1    2024-04-03
+         2    2024-04-02
+         3           NaN
+
+every upward crossing of 1000 (not the same thing when there are refunds):
+ seller_id  sale_date  total
+         1 2024-04-03   1000
+         2 2024-04-02   1200
+         2 2024-04-06   1100
+
+filtering single weights instead of the running total returns: Farah
+limit 100 (first person alone is too heavy) returns: []
+asserts passed: SQL == pandas for both parts
+```
+
+**Edge cases:**
+- Negative weights cannot happen; with values that can be negative, "last row under the limit" and "stop at the first row over the limit" are different questions. Say which one is asked.
+- First person alone over the limit: the query returns no row (printed for limit 100).
+- Ties in the order key: `turn` is unique here. On dates, aggregate to one row per date first, as `daily` does.
+- Sellers that never reach the target must stay in the result: join from the list of sellers, not from the filtered rows.
+- NULL amount: `SUM` skips it; decide whether that is right.
+
+**Then explain:**
+- Logical order: `WHERE` runs before window functions, so the filter goes in an outer query.
+- `ORDER BY turn DESC LIMIT 1` is portable across SQLite, PostgreSQL and MySQL; SQL Server uses `TOP (1)` (not executed here).
+- "First time it reached" is a `MIN` over qualifying rows. "Every time it crossed" needs the previous total, `total - amount`, or `LAG`.
+- pandas is the same two steps: `cumsum` after sorting, then a boolean filter with `tail(1)` or `drop_duplicates`.
+
+**Follow-ups:**
+- *One row per bus or per batch, restarting after each?* That is a reset on the running total, a recursive problem (Q43).
+- *Which date did they cross 1000, 5000 and 10000?* Join a thresholds table on `total >= threshold` and take `MIN(sale_date)` per seller and threshold.
+- *How far is each seller from the target?* `1000 - total` on the latest row of each seller. `MAX(total)` would ignore a later refund.
+
+**Common mistakes:**
+- Filtering on `weight <= 1000` instead of on the running total.
+- Using the default frame with a non-unique order key, so tied rows share a total.
+- Dropping sellers who never cross, then reporting an inflated success rate.
+- Treating a second crossing after a refund as the first.
