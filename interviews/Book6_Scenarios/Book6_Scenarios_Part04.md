@@ -2,7 +2,7 @@
 
 **Topic:** Scenario-based "the A/B shows X, what do you do" questions for Data Scientist, Product Analyst and ML Engineer loops: sample ratio mismatch, novelty and primacy effects, peeking and sequential testing, multiple metrics, guardrails and multiple comparisons, underpowered or flat tests, minimum detectable effect and sample-size planning, network effects and interference, switchback and geo experiments, two-sided marketplace experiments, ratio metrics and the delta method, CUPED and variance reduction, heterogeneous effects and subgroup claims, Simpson's paradox inside experiments, contradictory metrics, ship or no-ship decisions on partial evidence, long-term holdouts and cumulative effects, bot and outlier contamination, logging and assignment bugs, when you cannot randomize (difference-in-differences, synthetic control, observational comparisons), bandits versus A/B tests, and AI-era twists (LLM feature tests, LLM-as-judge evaluation, non-determinism, silent model updates).
 
-**Target:** 55  |  **Actual:** 55 (⭐⭐⭐ 18, ⭐⭐ 25, ⭐ 12)  |  **Date:** 2026-10-30  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 55  |  **Actual:** 58 (⭐⭐⭐ 18, ⭐⭐ 30, ⭐ 10)  |  **Date:** 2026-10-30, reviewed 2026-12-24  |  **Status:** Complete (answers merged, checked, reviewed)
 
 **Scope note:** this part owns the scenario, ambiguous-result and ship-decision angle (the data in front of you is messy, conflicting or suspicious; what do you do, in what order, with what evidence). It does not repeat the theory in Book 1 Part 10 (A/B testing, causal inference and experimentation); Wave B answers should cross-reference that part and Book 6 Parts 1 to 3 only by checked headings. Book 6 Part 2 owns models that degrade after launch and Part 3 owns imbalanced, noisy and missing data, so the object here is the experiment itself. All numbers in the prompts are invented illustrative numbers, not data from any company; every percentage names its base in the prompt and says whether it is a relative or absolute change, and every 'balanced' or 'significant' claim in a prompt is true of the numbers given. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
@@ -99,13 +99,13 @@ treatment rate with the 2,000 restored: 0.0494; gap 0.14 points; p = 0.31
 ```
 
 **Follow-ups:**
-- The SRM is small (50.5 / 49.5). Can I ignore it? No, the test is about the p-value, not the size of the gap: at 100,000 users a 1,000 gap (51,000 / 49,000) still gives chi-square 40. Small but significant means a real bug that touches fewer users.
+- The SRM is small (50.5 / 49.5). Can I ignore it? No. The chi-square test decides, not how small the percentage looks. At 100,000 users 51,000 / 49,000 gives chi-square 40, a clear failure. 50,500 / 49,500 gives 10 (p about 0.0016), close to a 0.001 alert, so I check it by day and platform. At 1,000,000 users the same 50.5 / 49.5 gives chi-square 100.
 - Can I just reweight to 50/50? No. Reweighting fixes counts, not the fact that the missing users differ. Find and fix the cause.
 - Where is this covered in theory? Book 1 Part 10, Q6 ("What is a Sample Ratio Mismatch (SRM)? How do you detect it and what are the common causes?").
 
 **Common mistakes:**
 - Reading the lift first and treating the SRM as a footnote.
-- Using the usual 0.05 for SRM and ignoring warnings at 0.01 (it is a health check, so a strict threshold is fine).
+- Alerting on SRM at 0.05 (across many tests that raises constant false alarms; use a strict level such as 0.001), or shrugging off a p-value below it.
 - Dropping users to rebalance.
 - Blaming "randomness" for a 4,000 gap on 100,000 users.
 
@@ -495,7 +495,7 @@ power at n=40,000 per arm if true lift = +0.3 pts: 0.29
 **Follow-ups:**
 - The manager says we do not have time. Then I decide on the cost: if it is cheap to reverse, ship with a monitored rollout and a holdout; if not, do not ship on this evidence.
 - Can I just combine this with the next test? Only if they are the same design and population, with the pooling plan fixed in advance. Otherwise I am peeking.
-- Where is this covered in theory? Book 1 Part 10, Q14 ("What do you do when the A/B test result is statistically insignificant? Can you conclude there is no effect?") and Q15 ("Statistical vs practical significance: how do you read the confidence interval of the lift and make a ship / no-ship call?").
+- Where is this covered in theory? Book 1 Part 10, Q14 ("What do you do when the A/B test result is statistically insignificant? Can you conclude there is no effect?") and Book 1 Part 10 Q15 ("Statistical vs practical significance: how do you read the confidence interval of the lift and make a ship / no-ship call?").
 
 **Common mistakes:**
 - Saying "no effect" when the interval is wide.
@@ -684,7 +684,7 @@ breach of the 5% limit is clear: True
 ```
 
 **Follow-ups:**
-- What if the latency increase was 4%? Under the rule, it passes, but I would still check the interval and the slowest segments, because the rule is a floor for my judgement.
+- What if the latency increase was 4%? Under the rule, it passes, but I would still check the interval and the slowest segments, because passing the rule is the minimum, not the whole judgement.
 - What if the team wants a waiver? A named owner decides in writing, with a rollout plan and a holdout so that the long-term cost is measured.
 - Where is this covered in theory? Book 1 Part 10, Q3 ("How do you choose the primary metric, guardrail metrics and secondary metrics for an experiment? Give an example.").
 
@@ -825,7 +825,7 @@ same data: impression-level z = 1.48, delta-method z = 0.89
 - Is the metric heavy-tailed? Heavy tails reduce the usable correlation and may need capping first.
 
 **Approach:**
-1. Do the arithmetic: the adjusted variance is Var(Y) x (1 - rho^2) = 0.51 x Var(Y). Sample size is proportional to variance, so 100,000 x 0.51 = 51,000 per arm. The reduction is 49%, not 70% (see Code). The standard error falls by sqrt(0.51) = 0.714, which is a 29% reduction, and this might be where "70%" came from.
+1. Do the arithmetic: the adjusted variance is Var(Y) x (1 - rho^2) = 0.51 x Var(Y). Sample size is proportional to variance, so 100,000 x 0.51 = 51,000 per arm. The reduction is 49%, not 70% (see Code). The standard error falls by sqrt(0.51) = 0.714, which is a 29% reduction, so the "70%" in the claim is just the correlation read as the saving.
 2. Choose the covariate: pre-experiment data only, ideally the same metric over a pre-period of similar length; a combination of a few pre-period metrics is fine (regression adjustment).
 3. Estimate theta = Cov(X, Y) / Var(X) on the pooled data from both arms (not separately per arm). The adjusted outcome is Y - theta x (X - mean of X).
 4. Validate: (a) the covariate is balanced between arms (it should be, since it is pre-assignment); (b) the adjusted effect estimate is close to the raw one (CUPED is unbiased; only the standard error shrinks); (c) an A/A test on past data gives a false-positive rate near 5%; (d) the variance ratio matches 1 - rho^2.
@@ -914,7 +914,7 @@ post-treatment covariate: estimated effect = -9.602 (true 0.5)
 **Follow-ups:**
 - Can CUPED ever give more than a 49% cut at rho 0.7? With several covariates, the R-squared of the regression replaces rho squared, so a richer model can do better.
 - Does CUPED change what I conclude? Only the width of the interval. If raw and adjusted effects differ a lot, I suspect a bad covariate or an imbalance.
-- Where is this covered in theory? Book 1 Part 14, Q15 ("Explain CUPED: what does it do, what is the formula, why is it unbiased, and how much variance does it remove?") and Q33 ("How do you choose a CUPED covariate? Why must it be pre-experiment, what happens with new users who have no history, and does CUPED work with ratio metrics?"). Book 1 Part 10 only points to CUPED in passing.
+- Where is this covered in theory? Book 1 Part 14, Q15 ("Explain CUPED: what does it do, what is the formula, why is it unbiased, and how much variance does it remove?") and Book 1 Part 14 Q33 ("How do you choose a CUPED covariate? Why must it be pre-experiment, what happens with new users who have no history, and does CUPED work with ratio metrics?"). Book 1 Part 10 only points to CUPED in passing.
 
 **Common mistakes:**
 - Mixing up rho (correlation) with rho squared.
@@ -1014,7 +1014,7 @@ observed web share: control 80%, treatment 20%
 - Choosing between aggregate and segment without checking the mix.
 - Treating the mix gap as a coincidence.
 - Reweighting and shipping without fixing assignment.
-- Confusing this with the normal case where a bigger overall effect is hidden by a mix (no randomization failure).
+- Assuming every Simpson reversal means broken randomization. With observational data or a post-treatment segment it can happen for other reasons.
 
 ### Q11 ⭐⭐⭐ 🟡 A messaging app tested a group-invite feature by randomizing 1,000,000 users 50/50, and treated users sent 20.6 invites per user against 20.0 for control (+3% relative to control). Control users who are friends with treated users also joined more groups. Explain what bias this creates, which way it pushes the measured lift, and how you would redesign the test.
 **Asked at:** A/B-testing pitfall guides (Dataford pages on pitfalls such as peeking, novelty effects, network interference and sample ratio mismatch, tagged in snippets to companies such as Lattice, Carvana and Arm; a datainterview.com A/B testing interview list; PracHub A/B testing topic pages); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
@@ -1028,7 +1028,7 @@ observed web share: control 80%, treatment 20%
 - How many clusters can we form, and how big are they? It sets the power cost of cluster randomization.
 
 **Approach:**
-1. Name the violation: the test assumes one user's outcome does not depend on others' assignments (no interference, SUTVA). Here control users get more invites and join more groups because their friends are treated.
+1. Name the violation: the test assumes one user's outcome does not depend on others' assignments (no interference, SUTVA). Here control users join more groups because their friends are treated. The metric is invites sent, so I state my assumption that the same spillover also raises control users' invites, and I check it in the data.
 2. Say which way it pushes: with a positive spillover, the control group is lifted by treated friends, so treated minus control understates the gap between a world with the feature and a world without it. In the stylised model below (direct effect +0.6, spillover +0.5 from a fully treated friend group) the user-level test shows +0.61 (3.0%), while launching to everyone would give +1.10 (5.6% of the nobody-treated baseline of 19.75).
 3. Note the caveat: if the spillover were competitive (treated users take attention from control), the bias would run the other way and the test would overstate the effect. The sign of the spillover must be measured, not assumed.
 4. Redesign: randomize by cluster. Build friend-graph communities (graph clustering), assign whole clusters to treatment or control, and analyse at the cluster level or with cluster-robust errors. In the model, the cluster design measures +1.05 against the global effect of +1.10.
@@ -1054,8 +1054,6 @@ observed web share: control 80%, treatment 20%
 - Strong: suggests a way to measure spillover (exposure by friend share). Weak: no diagnostic.
 
 **Example:** (illustrative numbers) A stylised graph: direct effect +0.6 invites per user, spillover +0.5 when all friends are treated, 90% of ties inside a 50-person community. User-level 50/50: control 20.00, treated 20.61, lift +0.61 (+3.0%). The baseline with nobody treated is 19.75, so control is already lifted by 0.25. Launching to all gives +1.10 (+5.6%). Cluster randomization measures +1.05. Weak answer: "3% lift, ship, the rest is noise." Strong answer: "3% understates the launch effect when spillover is positive. Cluster the test and measure exposure."
-
-**Prompt note (Q11):** the prompt gives the lift in invites per user (20.6 against 20.0) but the spillover evidence in control as "joined more groups." Those are different outcomes. The direction argument above needs the spillover to raise the same outcome (control invites), so I state that assumption in the answer. Nothing in the numbers is wrong.
 
 **Code:**
 ```python
@@ -1265,7 +1263,7 @@ all asserts passed
 - Strong: says what a randomised geo test would add. Weak: only repeats the formula.
 **Example:** Illustrative numbers from the prompt. Treated city 2.0 to 2.3 (+0.3). Comparison average 2.0 to 2.2 (+0.2). DiD = 0.1 orders, +5% of 2.0. If the treated city had already been growing 0.01 orders more per week than the others before launch, part of that 0.1 is trend, not price.
 - Weak answer: "Orders rose 15%, so the price change worked."
-- Strong answer: "Comparison cities rose 10% on their own, so the price effect is about 5 points, and I need the pre-trends and a placebo before I believe it."
+- Strong answer: "Comparison cities rose 10% on their own, so my estimate is +0.1 orders, about +5% of the baseline, and I need the pre-trends and a placebo before I believe it."
 **Code:**
 ```python
 # Q13: difference-in-differences for a one-city price change (illustrative numbers)
@@ -1346,7 +1344,7 @@ all asserts passed
 - Would you rather randomise? Yes: randomise by city or by time slice if the business can. Here it was already launched.
 **Common mistakes:** Quoting the before-after change as the effect. Skipping the pre-trend check. Calling a single-city study "significant" with a plain t-test. Using a comparison city that was also affected (for example by a rival's move). Mixing +10% and +5 points in the same sentence.
 
-### Q14 ⭐⭐⭐ 🟡 After a release, treatment shows 4% fewer add-to-cart events than control (relative to control), yet backend order counts are equal in the two arms. The release also renamed the add-to-cart event in the Android client, and Android is 45% of users. Explain how you diagnose this and what you do with the experiment.
+### Q14 ⭐⭐ 🟡 After a release, treatment shows 4% fewer add-to-cart events than control (relative to control), yet backend order counts are equal in the two arms. The release also renamed the add-to-cart event in the Android client, and Android is 45% of users. Explain how you diagnose this and what you do with the experiment.
 **Asked at:** No public page found, editor-designed from the standard experimentation judgement themes that the guides above describe in general terms; search snippets only, not opened
 **Say this first (1 line):** Equal backend orders with 4% fewer add-to-cart events, right after an Android event rename, points to a logging bug and not to user behaviour, so I would cut by platform and app version, and I would not read the experiment on that event until it is fixed.
 **Clarifying questions:**
@@ -1473,7 +1471,7 @@ all asserts passed
 1. Agree that the result is significant: the interval excludes 0 (z about 2.6, p about 0.009). Then say that is not the decision.
 2. Convert the lift into money with the base: lift x annual revenue. Convert the cost into the same unit and divide to get the break-even lift.
 3. Compare the interval with break-even: all above means ship; all below means do not; straddling means judge by risk, reversibility and cost of waiting.
-4. Shrink the estimate for the winner's curse, and for a one-time novelty effect. Book 1 Part 10, Q15 (Statistical vs practical significance) gives the reading of the interval; Book 1 Part 10, Q54 covers the winner's curse.
+4. Shrink the estimate for the winner's curse, and for a one-time novelty effect. Book 1 Part 10, Q15 (Statistical vs practical significance) gives the reading of the interval; Book 1 Part 10 Q54 covers the winner's curse.
 5. Options when it straddles: ship with a holdout (a small group stays on the old version) to measure the real long-run lift, run longer to narrow the interval, or reduce the cost (a cheaper version).
 6. Write down the decision rule before the readout next time.
 **Metrics:**
@@ -1554,7 +1552,7 @@ all asserts passed
 - What if the 3 engineer-months are already spent? Then only the upkeep matters for the decision (sunk cost); I would still count it.
 **Common mistakes:** Mixing statistical and practical significance. Using the upper end of the interval as the expected gain. Ignoring maintenance. Forgetting the break-even depends on the base the lift applies to.
 
-### Q16 ⭐⭐⭐ 🔴 A team looks at the experiment every day for 14 days and stops the first time p < 0.05, and an A/A simulation with that rule declares a 'winner' in roughly one run in five. Explain why, what you change in the process, and how you handle the business demand to be able to stop early.
+### Q16 ⭐⭐ 🔴 A team looks at the experiment every day for 14 days and stops the first time p < 0.05, and an A/A simulation with that rule declares a 'winner' in roughly one run in five. Explain why, what you change in the process, and how you handle the business demand to be able to stop early.
 **Asked at:** A/B-testing pitfall guides (Dataford pages on pitfalls such as peeking, novelty effects, network interference and sample ratio mismatch, tagged in snippets to companies such as Lattice, Carvana and Arm; a datainterview.com A/B testing interview list; PracHub A/B testing topic pages); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Checking daily and stopping at the first p below 0.05 gives a false winner in about one run in five (22% in my simulation) when nothing is different, because each look is another chance to cross the line; the fix is to fix the end date, or to use sequential boundaries that spend the 5% error budget across the looks.
 **Clarifying questions:**
@@ -1679,7 +1677,7 @@ all asserts passed
 - Is it cheap to launch to only that segment and keep a holdout? That changes the risk.
 **Approach:**
 1. State the base rate: 40 independent chances at the 1% level give 1 - 0.99^40 = 33% for at least one hit. (Segments overlap, so the true chance differs a little; the message is the same.)
-2. Apply a correction and see what happens: Bonferroni needs p at or below 0.05 / 40 = 0.00125; Benjamini-Hochberg (BH) for the smallest p needs the same 0.00125. The segment at p = 0.01 passes neither. Book 1 Part 10, Q9 (the multiple-testing problem and Bonferroni, BH) has the methods.
+2. Apply a correction and see what happens: Bonferroni needs p at or below 0.05 / 40 = 0.00125; Benjamini-Hochberg (BH), when this is the only small p-value, needs the same 0.00125. The segment at p = 0.01 passes neither. Book 1 Part 10, Q9 (the multiple-testing problem and Bonferroni, BH) has the methods.
 3. Read the interval, not the p: a +9% estimate with p = 0.01 has a standard error of about 3.5%, so its 95% CI is about +2% to +16%, and the best of 40 is biased upward (winner's curse).
 4. Ask whether the segment effect really differs from the rest: run an interaction test (does the treatment effect vary by this segment?) rather than a test inside the segment alone. Book 1 Part 10, Q47 (heterogeneous treatment effects) covers the danger of post-hoc subgroups.
 5. Confirm: pre-register this one segment and run a new test on fresh traffic, or keep a holdout inside a segment launch.
@@ -1769,7 +1767,7 @@ all asserts passed
 - Does the overall flat result mean no segment matters? No; it means no average effect. Segments can offset each other, but find that with planned analysis, not a scan.
 **Common mistakes:** Using the 1% level inside the segment and ignoring the 40 chances. Confusing "significant in the segment" with "different from the other segments". Reporting the unshrunk effect as the expected launch gain. Forgetting that the real number of looks was larger.
 
-### Q18 ⭐⭐⭐ 🔴 A test meant to split 1,000,000 users 50/50 has 495,000 in treatment and 505,000 in control. The treatment build crashes at launch on some older phones so those sessions never log events, treatment shows engagement per logged user up 2%, and the product manager says a 1% imbalance is small enough to ignore. Explain what is wrong and what the 2% means.
+### Q18 ⭐⭐ 🔴 A test meant to split 1,000,000 users 50/50 has 495,000 in treatment and 505,000 in control. The treatment build crashes at launch on some older phones so those sessions never log events, treatment shows engagement per logged user up 2%, and the product manager says a 1% imbalance is small enough to ignore. Explain what is wrong and what the 2% means.
 **Asked at:** A/B-testing pitfall guides (Dataford pages on pitfalls such as peeking, novelty effects, network interference and sample ratio mismatch, tagged in snippets to companies such as Lattice, Carvana and Arm; a datainterview.com A/B testing interview list; PracHub A/B testing topic pages); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** A 495,000 versus 505,000 split is a sample ratio mismatch (chi-square 100, p about 1e-23), not a small imbalance; the build that crashes removes users from treatment who are not random, so the +2% per logged user is a survivor effect, and it cannot be read as the feature's effect.
 **Clarifying questions:**
@@ -1782,7 +1780,7 @@ all asserts passed
 1. Compute the SRM test: expected 500,000 each, observed 495,000 and 505,000. Chi-square = 5,000^2 / 500,000 x 2 = 100, p about 1e-23. A random split would almost never do this.
 2. Say what it means: the arms no longer hold the same kind of people. Treatment lost users who crash, so the comparison is between survivors in treatment and everyone in control. The estimate is biased and the usual p-values are not valid. Book 1 Part 10, Q6 (What is a Sample Ratio Mismatch (SRM)?) lists the causes and tests.
 3. Bound the bias with a quick calculation: if f of the treatment arm is missing and the missing users engage at a share r of the average, the survivor mean is (1 - f r) / (1 - f) times the arm mean. With f about 2% and r near 0, the inflation can be about +2%, the same size as the reported lift.
-4. Confirm the cause: count users by device model and OS version in each arm; the missing ones should sit in the older phones. The 1% imbalance is that 1 point of the split; the size of the lost group is about 2% of the treatment arm.
+4. Confirm the cause: count users by device model and OS version in each arm; the missing ones should sit in the older phones. "1% imbalance" understates it: the 10,000 missing users are about 2% of the treatment arm.
 5. Do what the data allows: analyse on the assignment log (all users assigned, intention-to-treat) using server-side outcomes; or compare only the unaffected devices (by pre-defined device filter in both arms); or fix the crash and re-run.
 6. Tell the manager: the +2% is not a result, the crash is a real product bug that harms some users, and the test restarts after the fix.
 **Metrics:**
@@ -2096,11 +2094,11 @@ all asserts passed
 - Strong: is willing to say "do not test, decide on judgement" with a safety net. Weak: insists on testing.
 - Strong: keeps the manager's goal (a decision) in view. Weak: lectures.
 **Example:** Illustrative numbers. 2.0% baseline, 5% lift: 315,000 per arm, 79 months. With CUPED at 0.7: variance x 0.51, so 161,000 per arm, 40 months. With a click metric at 20%: 25,600 per arm, 6.4 months. 21,100 per arm detects a 20% lift in 5.3 months.
-- Weak answer: "Run it for 75 months."
+- Weak answer: "Run it for 79 months."
 - Strong answer: "This traffic can detect a 25% lift in 3 months, not 5%. I propose either a different metric, pooling pages, or shipping with a holdout and monitoring."
 **Code:**
 ```python
-# Q21: a test that needs 75 months: what can this traffic detect? (illustrative numbers)
+# Q21: a test that needs about 79 months: what can this traffic detect? (illustrative numbers)
 import numpy as np
 from scipy.stats import norm
 
@@ -2112,8 +2110,7 @@ def n_per_arm(p1, rel_lift, alpha_z=za, power_z=zb):
 n = n_per_arm(0.02, 0.05)
 monthly = 4_000
 print(f"n per arm for 2.0% -> 2.1%: {n:,.0f}; months at {monthly:,}/arm/month = {n / monthly:.0f}")
-print(f"the prompt's round figures: 300,000 / 4,000 = {300_000 / monthly:.0f} months")
-assert 310_000 < n < 320_000 and 77 < n / monthly < 80 and 300_000 / monthly == 75
+assert 310_000 < n < 320_000 and 77 < n / monthly < 80
 
 def mde_rel(p1, n):
     se = np.sqrt(2 * p1 * (1 - p1) / n)
@@ -2146,7 +2143,6 @@ print("all asserts passed")
 **Output (my run):**
 ```text
 n per arm for 2.0% -> 2.1%: 315,206; months at 4,000/arm/month = 79
-the prompt's round figures: 300,000 / 4,000 = 75 months
 
 what the traffic can detect (relative MDE at baseline 2.0%):
    1 months ( 4,000 per arm): MDE = 44%
@@ -3002,7 +2998,7 @@ smallest lift detectable with about 80% power is 2.8 x sd = 4.1% , so a true +2%
 ```
 
 **Follow-ups:**
-- Could I pair regions by size? With one region at 30% there is no partner of similar size, so pairing cannot balance it; in my simulation pairing was no better than random. Isolate or exclude it.
+- Could I pair regions by size? Pairing helps for the other 19, but the 30% region has no partner of similar size, so pairing cannot balance it. Isolate or exclude it.
 - What about synthetic control for the big region? It can work if other regions' history reproduces the big region well; check pre-period fit and run placebo tests on untreated regions.
 - Is the prompt's "about 3.7% each" exact? 19 x 3.7 = 70.3, so the true value is 70/19 = 3.68%; rounding only.
 
@@ -3331,9 +3327,9 @@ no true effect: asymmetric trigger reads +329%; symmetric trigger reads -1.4%
 
 **Common mistakes:** Filtering to feature users (selection). Using the triggered number as a company-wide lift. Hiding the ITT result. Changing the trigger after seeing results. Not checking the triggered share per arm.
 
-### Q33 ⭐⭐ 🟡 A team shipped 12 experiments over a year, each measured at about +1% on revenue, so adding them up gives about 12.7% (1.01 to the power 12). A long-term holdout group kept on the year-start experience shows +5.5% relative. Explain why the two differ and how you would report cumulative impact.
+### Q33 ⭐⭐ 🟡 A team shipped 12 experiments over a year, each measured at about +1% on revenue, so compounding them gives about 12.7% (1.01 to the power 12). A long-term holdout group kept on the year-start experience shows +5.5% relative. Explain why the two differ and how you would report cumulative impact.
 **Asked at:** No public page found, editor-designed from the standard experimentation judgement themes that the guides above describe in general terms; search snippets only, not opened
-**Say this first (1 line):** The holdout is the better number: individual tests overstate their lifts (winner's curse, novelty), the launches overlap and cannibalise each other, so 12 x +1% does not add up to 12.7%; I would report the holdout with its interval and treat the sum as an upper bound.
+**Say this first (1 line):** The holdout is the better number: individual tests overstate their lifts (winner's curse, novelty), the launches overlap and cannibalise each other, so twelve launches at +1% do not deliver 12.7%; I would report the holdout with its interval and treat the sum as an upper bound.
 
 **Clarifying questions:**
 - How big is the holdout and how long has it been held (users, months)? That gives the holdout's own interval.
@@ -3634,12 +3630,12 @@ sessions with 3+ queries  C 26.4%  T 32.1%
 In this simulation the purchase probability is identical by construction, so the "flat" is built in. The simulation shows the arithmetic and the interval width, not what real users do.
 
 **Follow-ups:**
-- What if purchases per session were up 1% but not significant? Report the interval, say the effect is small and unproven, and decide on cost and risk. See the Part 4 question on a flat result (Q5) in this part for how to read a CI that includes both zero and a useful effect.
+- What if purchases per session were up 1% but not significant? Report the interval, say the effect is small and unproven, and decide on cost and risk. See Q5 in this part for how to read a CI that includes both zero and a useful effect.
 - Why per session and not per query? A purchase belongs to a journey, and retries are part of the journey. See Book 1 Part 10 Q27 (ratio metrics, per-session versus per-user).
 
 **Common mistakes:** Reading CTR per query as quality. Ignoring that the denominator moved. Calling "flat" "no effect". Using a binomial interval on queries from the same user. Judging a ranking change without a query-type cut.
 
-### Q36 ⭐⭐ 🟡 A support assistant with a new model raises the share of conversations resolved without a human from 60% to 63% (3 points absolute, 5% relative to control) in a user-level test, but the same user can get different answers to the same question on a retry. Explain how nondeterminism affects the design, which unit you randomize and what you measure besides resolution.
+### Q36 ⭐⭐⭐ 🟡 A support assistant with a new model raises the share of conversations resolved without a human from 60% to 63% (3 points absolute, 5% relative to control) in a user-level test, but the same user can get different answers to the same question on a retry. Explain how nondeterminism affects the design, which unit you randomize and what you measure besides resolution.
 **Asked at:** AI-era experiment material (an Atlan 2026 guide to A/B testing LLM applications, tianpan.co 2026 posts on non-deterministic AI features, an efficientlyconnected.com post on nondeterminism); practitioner posts rather than confirmed interview banks, an emerging theme; search snippets only, not opened
 **Say this first (1 line):** Randomize by user, because the same user retrying must stay on one model, then analyse at user level (or with user-clustered errors), since conversations from one user are not independent and the same prompt can give different answers.
 
@@ -3857,7 +3853,7 @@ The audit table, the length bonus and the noise scale are invented for illustrat
 
 **Common mistakes:** Treating the judge as ground truth. Quoting raw agreement without chance correction. Ignoring length and position. Using the same model family as judge and candidate. Skipping the online test because the offline number is "significant".
 
-### Q38 ⭐⭐ 🟡 An LLM feature raises satisfaction by 2 points but also raises 95th-percentile latency from 1.4 to 3.1 seconds and cost per query from 0.002 to 0.012 dollars (6 times). Explain how you frame the ship decision, which guardrails and budgets you set and what you propose as the next experiment.
+### Q38 ⭐⭐⭐ 🟡 An LLM feature raises satisfaction by 2 points but also raises 95th-percentile latency from 1.4 to 3.1 seconds and cost per query from 0.002 to 0.012 dollars (6 times). Explain how you frame the ship decision, which guardrails and budgets you set and what you propose as the next experiment.
 **Asked at:** AI-era experiment material (an Atlan 2026 guide to A/B testing LLM applications, tianpan.co 2026 posts on non-deterministic AI features, an efficientlyconnected.com post on nondeterminism); practitioner posts rather than confirmed interview banks, an emerging theme; search snippets only, not opened
 **Say this first (1 line):** A 2-point satisfaction gain is worth shipping only if it pays for a 6 times cost and a slower tail, so I turn the guardrails into budgets, test a routed version that keeps most of the gain, and decide on value per query minus cost per query.
 
@@ -4184,7 +4180,7 @@ The simulated effects (about +9.7%, -3.9%, +5.4%) differ a little from the promp
 
 **Common mistakes:** Judging on a ratio whose denominator is also moved by treatment. Computing the interval with sessions as independent. Mixing ratio of sums and mean of ratios. Declaring success without guardrails. Dropping users with zero sessions.
 
-### Q41 ⭐⭐ 🔴 A product launched in one country, and 15 other countries are available as donors. With 8 pre-launch weeks the synthetic-control fit has an average error of 1.5% of weekly revenue, and the post-launch gap is +2.5% of weekly revenue. Explain how you judge whether +2.5% is real using placebo tests, and what could invalidate the donor pool.
+### Q41 ⭐ 🔴 A product launched in one country, and 15 other countries are available as donors. With 8 pre-launch weeks the synthetic-control fit has an average error of 1.5% of weekly revenue, and the post-launch gap is +2.5% of weekly revenue. Explain how you judge whether +2.5% is real using placebo tests, and what could invalidate the donor pool.
 **Asked at:** Causal-inference and when-you-cannot-randomize material (an Interview Query causal-inference guide on diff-in-diff and synthetic control, Codemia 'explain difference-in-differences' practice pages, NBER working paper 25532 on synthetic difference-in-differences); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** A +2.5% gap on a fit that is off by 1.5% in normal weeks is not convincing by itself; I would run the same method on every donor country as a fake launch, and with only 16 countries the best p-value I can ever get is 1/16 = 6.25%.
 
@@ -4293,15 +4289,15 @@ rank of the launch ratio among 16: 14  -> placebo p = 14/16 = 0.875
 true effect +2.5%: launch country has the top ratio in 8/80 worlds (10%); mean estimated gap +2.69%
 true effect +0.0%: launch country has the top ratio in 8/80 worlds (10%); mean estimated gap +0.14%
 ```
-The data-generating process (factor loadings, noise level) is invented and was tuned only so the pre-fit error is near 1.5%. The low power is a property of this simulated world; real data could be easier or harder. With 80 worlds, the 10% figures are noisy (about plus or minus 3 points).
+The data-generating process (factor loadings, noise level) is invented and was tuned only so the pre-fit error is near 1.5%. The low power is a property of this simulated world; real data could be easier or harder. With 80 worlds, the 10% figures are noisy (standard error about 3 points).
 
 **Follow-ups:**
-- How could you get more power? More pre-weeks, more donors (regions inside countries), a longer post period, or a design like difference-in-differences with several launch markets. See Book 1 Part 10 Q49 (synthetic control) and Q28 (difference-in-differences) for the method.
+- How could you get more power? More pre-weeks, more donors (regions inside countries), a longer post period, or a design like difference-in-differences with several launch markets. See Book 1 Part 10 Q49 (synthetic control) and Book 1 Part 10 Q28 (difference-in-differences) for the method.
 - Is the placebo p-value a real p-value? It is a permutation-style rank test; it is valid if the launch country is exchangeable with the donors, which is a strong assumption.
 
 **Common mistakes:** Reporting a gap without a pre-fit error. Skipping the placebo runs. Claiming p < 0.05 from 16 units. Letting one donor carry the weights. Forgetting spillover to donors and other launches at the same time.
 
-### Q42 ⭐⭐ 🔴 A teammate uses sessions during the first 3 days of the experiment as the CUPED covariate because it correlates 0.9 with the outcome (28-day sessions), and the adjusted confidence interval is much tighter. Treatment changes early sessions. Explain what is wrong, which direction the bias goes and what a valid covariate would be.
+### Q42 ⭐ 🔴 A teammate uses sessions during the first 3 days of the experiment as the CUPED covariate because it correlates 0.9 with the outcome (28-day sessions), and the adjusted confidence interval is much tighter. Treatment changes early sessions. Explain what is wrong, which direction the bias goes and what a valid covariate would be.
 **Asked at:** Ratio-metric, delta-method and variance-reduction material (Spotify Confidence ratio-metric RFP and variance-reduction docs, MetricGate CUPED and delta-method pages, a TechPrep '66 Variance Reduction Interview Questions' page); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** The covariate is measured after treatment started and treatment changes it, so CUPED subtracts part of the real effect, pulls the estimate toward zero here, and makes the wrong answer look more certain; use pre-experiment data.
 
@@ -4405,7 +4401,7 @@ The latent-engagement model and noise sizes are invented. The bias formula (effe
 
 **Common mistakes:** Choosing the covariate by correlation alone. Using data from after assignment. Not comparing adjusted and unadjusted estimates. Trusting a narrower interval as proof the method worked. Not A/A testing the pipeline.
 
-### Q43 ⭐⭐ 🔴 In an experiment with 50,000 users per arm the overall split is exactly 50/50, so the SRM check passes. By platform, control has 20,000 iOS and 30,000 Android users while treatment has 16,000 iOS and 34,000 Android users. Explain what this means, why the overall check missed it, and what you do with the result.
+### Q43 ⭐ 🔴 In an experiment with 50,000 users per arm the overall split is exactly 50/50, so the SRM check passes. By platform, control has 20,000 iOS and 30,000 Android users while treatment has 16,000 iOS and 34,000 Android users. Explain what this means, why the overall check missed it, and what you do with the result.
 **Asked at:** A/B-testing pitfall guides (Dataford pages on pitfalls such as peeking, novelty effects, network interference and sample ratio mismatch, tagged in snippets to companies such as Lattice, Carvana and Arm; a datainterview.com A/B testing interview list; PracHub A/B testing topic pages); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** The overall split is exactly 50/50, but the platform mix is 40% iOS in control and 32% in treatment, which is a very large sample-ratio mismatch inside platforms, so the experiment is broken and I would not read any result until I find the cause.
 
@@ -4731,7 +4727,7 @@ power to detect interaction -2 with 20,000 users: 0.4166666666666667
 1. Name the problem. 93,000 / 100,000 is a 7% loss in treatment only. The chi-square against an even 96,500 / 96,500 split is about 254, far beyond chance. It is a sample-ratio problem of the kind "differential logging after assignment", not a bucketing bug.
 2. Say why the bias is real. Users who drop in a redirect are rarely random. They are slower, on weaker devices or networks, or more impatient, and those users often convert less. Dropping them lifts the treatment average even with zero effect.
 3. Recover the valid estimate. Analyse by assignment: all 100,000 vs all 100,000, using the assignment log. This is intent to treat. It is unbiased but diluted by the 7%.
-4. If you need the effect on people who actually saw the page, scale ITT by the arrival rate only if arrival depends on assignment alone (an instrumental-variables view). State the assumption.
+4. If you need the effect on people who actually saw the page, divide ITT by the arrival rate only if users who never arrived were unaffected by the treatment (an instrumental-variables view). State the assumption; a broken redirect that annoys people breaks it.
 5. If assignment was not logged, use bounds. Lee bounds trim the control group by the lost share (monotone loss assumed). Report the range, not a point.
 6. Fix the pipe. Log assignment on the server, make control take the same redirect, and alert on assigned-versus-logged ratio per arm.
 
@@ -4804,7 +4800,7 @@ trim share 0.071 Lee bounds on effect among always-logged: 0.005 to 7.594 points
 
 **Common mistakes:** Running the SRM test on assigned counts only and declaring all good. Analysing logged users. "Fixing" by reweighting without a stated assumption. Not logging assignment on the server. Letting only the treatment arm go through a redirect.
 
-### Q47 ⭐ 🟡 A Bayesian dashboard shows 'probability treatment is best' at 96% on day 5 of a planned 14-day test, and the team wants to stop. Explain whether peeking is still a problem under a Bayesian readout, what the 96% depends on and how you would set a stopping rule.
+### Q47 ⭐⭐ 🟡 A Bayesian dashboard shows 'probability treatment is best' at 96% on day 5 of a planned 14-day test, and the team wants to stop. Explain whether peeking is still a problem under a Bayesian readout, what the 96% depends on and how you would set a stopping rule.
 **Asked at:** A/B-testing pitfall guides (Dataford pages on pitfalls such as peeking, novelty effects, network interference and sample ratio mismatch, tagged in snippets to companies such as Lattice, Carvana and Arm; a datainterview.com A/B testing interview list; PracHub A/B testing topic pages); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Peeking is still a problem. A Bayesian posterior is valid at any time, but stopping the moment it crosses 96% turns it into a rule that fires on noise often, so I fix a stopping rule in advance and wait for the planned sample.
 
@@ -4899,7 +4895,7 @@ A/A tests that cross 99% at day 7 or day 14 only: 0.018
 
 **Common mistakes:** Treating the posterior as immune to peeking. Reading P(best) as effect size. Stopping at a partial week. Using a flat prior without noticing it. Tuning the threshold after seeing the data.
 
-### Q48 ⭐ 🟡 A retention offer was piloted in the 100 stores with the weakest sales last quarter, and their sales rose 12% relative to their own previous quarter while the all-store average rose 2%. Explain regression to the mean, why the 12% overstates the offer's effect and how you would redo the pilot.
+### Q48 ⭐⭐ 🟡 A retention offer was piloted in the 100 stores with the weakest sales last quarter, and their sales rose 12% relative to their own previous quarter while the all-store average rose 2%. Explain regression to the mean, why the 12% overstates the offer's effect and how you would redo the pilot.
 **Asked at:** Causal-inference and when-you-cannot-randomize material (an Interview Query causal-inference guide on diff-in-diff and synthetic control, Codemia 'explain difference-in-differences' practice pages, NBER working paper 25532 on synthetic difference-in-differences); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** If you pick the stores with the worst last quarter, many of them were unlucky, and unlucky quarters bounce back by themselves. The 12% is mostly that bounce, so I would redo the pilot with random assignment among comparable weak stores.
 
@@ -5174,7 +5170,7 @@ simulated power with the SAME 630,000 users (heavy-tailed): A/B 315,000 per arm 
 
 **Common mistakes:** Claiming a fixed speed-up. Not randomizing which ranker goes first. Using interleaving for non-ranking changes. Treating the preference win rate as revenue lift. Skipping the final A/B test.
 
-### Q51 ⭐ 🔴 Leadership wants ship decisions after 7 days, but the target is 90-day retention, and across 60 past experiments the 7-day retention lift correlates 0.5 with the 90-day lift. Explain how you would build and validate a surrogate metric, what the 0.5 allows you to say and what long-term safeguards you keep.
+### Q51 ⭐⭐ 🔴 Leadership wants ship decisions after 7 days, but the target is 90-day retention, and across 60 past experiments the 7-day retention lift correlates 0.5 with the 90-day lift. Explain how you would build and validate a surrogate metric, what the 0.5 allows you to say and what long-term safeguards you keep.
 **Asked at:** Guardrail and ship-decision material (a Dataford 'primary vs guardrail metrics' page, a Spotify Confidence guardrail-metric glossary and blog post, PracHub analytics-and-experimentation question pages, a Dataford 'non significant test PM wants launch' page); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** A correlation of 0.5 between 7-day and 90-day lifts is useful but weak: it means the 7-day number points the right way about two times in three, and it explains about a quarter of the variation, so I use it as one input with an uncertainty band, and I keep long-term holdouts to check.
 
@@ -5372,13 +5368,13 @@ AUCTION-LEVEL split with half budgets in each arm: value -12.2% (truth -12.1%)
 ```
 
 **Follow-ups:**
-- Why does the toy show a loss from bidding higher? In a second-price auction with budgets that bind, higher bids buy impressions at higher prices against rivals who bid less, so the same money buys less value. The size is specific to my toy.
+- Why does the toy show a loss from bidding higher? When everyone bids 25% higher, second prices rise too while budgets stay fixed, so the same money buys fewer impressions. In the mixed market the boosted advertisers also run out of budget early, and rivals pick up what they can no longer bid for. The sizes are specific to my toy.
 - Is the bias always upward? No. Here the naive effect is more negative than the truth. Direction depends on the mechanism.
 - When is advertiser-level randomization acceptable? When each advertiser is small relative to the market and budgets do not bind.
 
 **Common mistakes:** Treating advertisers as independent. Splitting traffic without splitting budgets. Reporting the mixed-market gap as the launch effect. Ignoring spillover to control. Forgetting that platform revenue and advertiser value can disagree.
 
-### Q53 ⭐ 🔴 Two weeks into a 4-week test of an LLM feature, the provider silently updated the underlying model, and a fixed 500-prompt regression suite run on the treatment path shows its pass rate moving from 82% to 87% (+5 points absolute) between week 2 and week 3. Explain how you detect and handle a mid-test change in the treatment and what you would pin or log in advance.
+### Q53 ⭐⭐ 🔴 Two weeks into a 4-week test of an LLM feature, the provider silently updated the underlying model, and a fixed 500-prompt regression suite run on the treatment path shows its pass rate moving from 82% to 87% (+5 points absolute) between week 2 and week 3. Explain how you detect and handle a mid-test change in the treatment and what you would pin or log in advance.
 **Asked at:** AI-era experiment material (an Atlan 2026 guide to A/B testing LLM applications, tianpan.co 2026 posts on non-deterministic AI features, an efficientlyconnected.com post on nondeterminism); practitioner posts rather than confirmed interview banks, an emerging theme; search snippets only, not opened
 **Say this first (1 line):** The treatment changed under my feet, so the test no longer has one treatment. I split the data at the update date, report each period separately, stop pooling the weeks, and from now on I pin the model version and log it on every request.
 
@@ -5404,7 +5400,7 @@ AUCTION-LEVEL split with half budgets in each arm: value -12.2% (truth -12.1%)
 - Guardrails: latency, cost per request, refusal rate, version-string counts.
 
 **Risks:**
-- Pooled averages mix two treatments. Illustrative: effect 0 in weeks 1-2 and +4 points in weeks 3-4 pools to +2.4 points, which describes neither model.
+- Pooled averages mix two treatments. Illustrative: effect 0 in weeks 1-2 and +4 points in weeks 3-4 pools to about +2 points, which describes neither model.
 - The update may change style and cost as well as accuracy.
 - Users may adapt (novelty) at the same time and confound the break.
 - Pinning only works if the provider supports dated versions; otherwise rerun the suite on a schedule.
@@ -5504,7 +5500,7 @@ pooled 4-week estimate: 2.41 points  | pre-update weeks: 0.23 | post-update week
 - Weak: "each experiment is balanced, so the results are fine".
 - Weak: says to ignore the overlap because the effects are small.
 
-**Example:** Illustrative effects: A adds 1.0, B adds 2.0, noise sd 10, 100,000 users in the stated cells. Naive A reads 2.67 +/- 0.12 (true 1.0, formula 1.0 + 0.8 x 2.0 = 2.6). Naive B reads 2.82 +/- 0.12 (true 2.0, formula 2.0 + 0.8 x 1.0 = 2.8). A joint regression gives A 1.14 +/- 0.21 and B 1.91 +/- 0.21: close to truth, with an interval about 1.7 times wider than the naive one.
+**Example:** Illustrative effects: A adds 1.0, B adds 2.0, noise sd 10, 100,000 users in the stated cells. Naive A reads 2.67 +/- 0.12 (true 1.0, formula 1.0 + 0.8 x 2.0 = 2.6). Naive B reads 2.82 +/- 0.12 (true 2.0, formula 2.0 + 0.8 x 1.0 = 2.8). A joint regression gives A 1.14 +/- 0.21 and B 1.91 +/- 0.21: close to truth, with an interval about 1.6 times wider than the naive one.
 - Weak answer: "Both are 50/50, so both are fine." Strong answer: "A and B are 80% correlated, so each readout carries the other's effect. I fit both flags together, and I re-salt before the next test."
 
 **Code:**
@@ -5555,7 +5551,7 @@ CI width of A, naive vs joint: 0.25 vs 0.41
 
 **Common mistakes:** Running only an SRM check. Reading each experiment alone. Reusing a salt to "save" a bucket. Fixing it by reweighting without a model. Shipping on the contaminated readouts.
 
-### Q55 ⭐ 🔴 An uplift model ranks 1,000,000 users, the top 20% (200,000) get a coupon, and the team compares their conversion to the other 800,000 who got none and reports +15% relative. Explain why this does not validate the model, and how you would design a randomized evaluation with holdouts and an uplift curve.
+### Q55 ⭐⭐ 🔴 An uplift model ranks 1,000,000 users, the top 20% (200,000) get a coupon, and the team compares their conversion to the other 800,000 who got none and reports +15% relative. Explain why this does not validate the model, and how you would design a randomized evaluation with holdouts and an uplift curve.
 **Asked at:** No public page found, editor-designed from the standard experimentation judgement themes that the guides above describe in general terms; search snippets only, not opened
 **Say this first (1 line):** The coupon group was picked by the model, so it differs from the rest before any coupon is sent. To validate an uplift model I need random assignment of the coupon, with holdouts, and I look at the incremental conversions by score, not at who converts.
 
@@ -5665,3 +5661,285 @@ SE of treated-minus-holdout with a 10% holdout of the top 200,000: 0.174 points 
 
 **Common mistakes:** Comparing targeted with untargeted. Judging an uplift model by conversion. Giving everyone in the top group the coupon with no holdout. Ignoring coupon cost. Reading small deciles as precise.
 
+### Q56 ⭐⭐⭐ 🟡 Users who used a new AI assistant in its first month retain at about 61% the next month, against 45% for users who did not, and 20% of users used it. The product manager wants to tell leadership that the assistant adds 15 points of retention. Explain what is wrong and how you would measure the real effect.
+**Asked at:** Editor-designed scenario on a common product and experimentation theme; no interview page was located for the exact prompt
+**Say this first (1 line):** The 15 points mostly compare keen users with less keen ones, because people chose to use the assistant; I would randomise access if I can, and if I cannot, randomise a prompt that nudges people to try it and read the effect from that.
+
+**Clarifying questions:**
+- Could anyone use it, or was it rolled out to some users first? A random or staged rollout may already give me a comparison.
+- Can it still be withheld from a random group? That is the cleanest test.
+- How is "used" defined: opened once, or completed a task? Accidental opens dilute, heavy use selects even harder.
+- How active were users and non-users in the month before? It shows the size of the selection.
+- What does the decision need: keep the feature, invest more, or a number for a board slide?
+
+**Approach:**
+1. Name the problem: self-selection. Engagement drives both adoption and retention.
+2. Show it with pre-launch data: compare the two groups' activity before the assistant existed. A gap there cannot be caused by the assistant.
+3. Best design: a random holdout without access. Compare all users with access against all users without (intent to treat), whether or not they used it.
+4. If everyone already has access: an encouragement design. A random half gets an in-app prompt or tip. Compare all prompted users with all unprompted users, then divide the retention difference by the difference in usage rate.
+5. Say what that number is: the effect on users who use the assistant only because of the prompt. It assumes the prompt changes retention only through use, and never stops anyone from using it.
+6. Without any randomisation, matching on past activity or difference-in-differences can reduce the bias, but I would label the result as observational (Q13 covers difference-in-differences).
+
+**Metrics:**
+- Naive gap = retention of users - retention of non-users (not causal).
+- ITT = retention of all prompted - retention of all unprompted.
+- Effect on those moved by the prompt = ITT / (usage rate prompted - usage rate unprompted).
+- Guardrails: complaints or opt-outs caused by the prompt, latency and cost of the assistant.
+
+**Risks:**
+- A weak prompt moves few people, so the division has a tiny denominator and a very wide interval.
+- A pushy prompt can change retention by itself, which breaks the assumption.
+- The effect on prompted users may differ from the effect on enthusiasts who adopted alone.
+- One month is short; novelty can fade (Q3).
+
+**What the interviewer scores:**
+- Strong: says self-selection at once and offers a pre-period check. Weak: "control for age and country".
+- Strong: proposes a holdout or an encouragement design. Weak: only propensity matching, presented as proof.
+- Strong: knows the price in sample size. Weak: assumes the nudge test is as sharp as a direct test.
+- Strong: gives leadership an honest sentence they can use. Weak: refuses to give any number.
+
+**Example:** (illustrative simulation) The true effect built in is 4 points. The dashboard gap is 15.4 points, because users were already much more engaged. The prompt raises usage from 20.0% to 31.4% and retention by 0.49 points across all users, which gives 4.3 points for the people it moved (95% interval 3.1 to 5.5). The price: about 189,000 users per arm, against about 2,500 if use itself could be assigned.
+- Weak: "Adopters retain 15 points better, so the assistant adds 15 points."
+- Strong: "Fifteen points is the gap between kinds of users. I will randomise a prompt, and I expect a much smaller number."
+
+**Code:**
+```python
+# Q56: adopters of an AI assistant retain better. How much is the assistant? (illustrative simulation)
+import numpy as np
+rng = np.random.default_rng(56)
+
+TRUE = 0.04                                        # the assistant adds 4 points of retention for those who use it
+
+def world(n, prompted):
+    keen = rng.normal(size=n)                      # how engaged the user already was (we never see it fully)
+    taste = rng.random(n)                          # who gets round to trying it
+    p_use = 1 / (1 + np.exp(-(-1.75 + 1.2 * keen + 0.75 * prompted)))
+    uses = taste < p_use                           # same taste draw, so a prompt never stops anyone using it
+    base = 1 / (1 + np.exp(-(-0.11 + 0.48 * keen)))
+    kept = rng.random(n) < np.clip(base + TRUE * uses, 0, 1)
+    return uses, kept, keen
+
+# 1) what the dashboard shows: users against non-users, nobody prompted
+uses, kept, keen = world(2_000_000, 0)
+naive = kept[uses].mean() - kept[~uses].mean()
+print(f"use the assistant: {uses.mean():.1%}; retention users {kept[uses].mean():.1%} vs non-users {kept[~uses].mean():.1%}; gap {naive*100:.1f} points")
+print(f"users were already more engaged: mean engagement {keen[uses].mean():+.2f} vs {keen[~uses].mean():+.2f}")
+assert 0.13 < naive < 0.18 and 0.18 < uses.mean() < 0.24
+
+# 2) encouragement design: a random half gets an in-app prompt to try it
+n = 1_000_000
+u1, k1, _ = world(n, 1); u0, k0, _ = world(n, 0)
+itt = k1.mean() - k0.mean(); first = u1.mean() - u0.mean()
+se_itt = np.sqrt(k1.var() / n + k0.var() / n)
+cace, se_cace = itt / first, se_itt / first
+print(f"prompt raises use {u0.mean():.1%} -> {u1.mean():.1%} (+{first*100:.1f} points)")
+print(f"retention, all users (ITT): {itt*100:+.2f} points (SE {se_itt*100:.2f})")
+print(f"effect on those the prompt moved (ITT / change in use): {cace*100:+.1f} points, 95% CI {100*(cace-1.96*se_cace):+.1f} to {100*(cace+1.96*se_cace):+.1f}")
+assert 0.10 < first < 0.16 and abs(cace - TRUE) < 2 * se_cace and cace < naive / 2
+
+# 3) price of this design: users per arm for 80% power
+def per_arm(effect, p=0.5): return 2 * p * (1 - p) * (1.96 + 0.8416) ** 2 / effect ** 2
+print(f"users per arm: {per_arm(TRUE * first):,.0f} through the prompt, against {per_arm(TRUE):,.0f} if use itself could be randomised")
+assert per_arm(TRUE * first) > 30 * per_arm(TRUE)
+```
+
+**Output (my run):**
+```text
+use the assistant: 19.9%; retention users 60.6% vs non-users 45.1%; gap 15.4 points
+users were already more engaged: mean engagement +0.79 vs -0.20
+prompt raises use 20.0% -> 31.4% (+11.4 points)
+retention, all users (ITT): +0.49 points (SE 0.07)
+effect on those the prompt moved (ITT / change in use): +4.3 points, 95% CI +3.1 to +5.5
+users per arm: 188,626 through the prompt, against 2,453 if use itself could be randomised
+```
+
+**Follow-ups:**
+- Why not compare each user before and after they adopt? People often adopt during an active spell, so activity before and after moves for other reasons too.
+- Where is the theory? Book 1 Part 10 Q46 covers causal measurement of AI-assistant adoption when users self-select.
+- What if leadership needs a number this week? Give the estimate after matching on past activity, say it is not causal and is probably still too high, and give the date of the experiment that will replace it.
+
+**Common mistakes:** Quoting the adopter gap as the effect. Analysing only prompted users who clicked. Forgetting to check that the prompt moved usage. Treating matching as if it removed unseen motivation.
+
+### Q57 ⭐⭐ 🟡 A team wants to move an LLM feature to a model that costs 70% less. In an A/B test with 2,000 users per arm, task success is 72.0% on the current model and 71.2% on the cheaper one (p = 0.57), and the team says there is no significant difference, so switch. Explain what is wrong and how you would test it.
+**Asked at:** Editor-designed scenario on a common product and experimentation theme; no interview page was located for the exact prompt
+**Say this first (1 line):** "Not significant" does not mean "not worse"; I would agree the largest loss we can accept, say 2 points, and run a non-inferiority test that must rule out a bigger loss, which needs about four times this sample.
+
+**Clarifying questions:**
+- What loss in task success is worth a 70% saving? The product owner sets this margin before the test, not the analyst after it.
+- How is success measured: user behaviour, human audit or an LLM judge? A noisy or biased measure can hide a real loss.
+- Do all users in the test reach the feature? If not, the difference is diluted.
+- Are there groups where the cheaper model is likely weaker (languages, long inputs, rare tasks)?
+- Can we switch back quickly, and can we route hard cases to the old model?
+
+**Approach:**
+1. Read the interval, not the p-value: -0.8 points with a 95% interval of about -3.6 to +2.0. A loss of 3 points is still possible.
+2. Set the margin first, for example 2 points, with a money and user-harm reason.
+3. State the test: conclude "non-inferior" only if the lower limit of the interval for (new - old) is above -2 points.
+4. Size it: about 7,900 users per arm for 80% power if the models are truly equal, about 14,100 if the new one is 0.5 points worse.
+5. Analyse the users who trigger the feature, with the same trigger in both arms (Q32). Dilution pulls the difference toward zero and makes a non-inferiority test too easy to pass.
+6. Check guardrails and pre-planned slices: latency, escalations, the weakest language or task type.
+7. After the switch, keep a small holdback on the old model for a few weeks.
+
+**Metrics:**
+- Task success = successful tasks / users who triggered the feature, one task per user here.
+- Non-inferiority rule: lower 95% limit of (new - old) > -margin.
+- Saving per successful task = change in model cost / successful tasks.
+- Guardrails: p95 latency, escalation and re-contact rate, worst-slice success.
+
+**Risks:**
+- A margin chosen after seeing the data can be made to pass anything.
+- Repeated "not worse" switches add up: 2 points lost three times is 6 points.
+- Bugs that lose users or mix the arms push the difference toward zero, which helps the wrong answer.
+- A provider update in the middle of the test changes what you tested (Q53).
+
+**What the interviewer scores:**
+- Strong: separates "no evidence of a difference" from "evidence of no large loss". Weak: accepts p = 0.57.
+- Strong: asks for the margin and who owns it. Weak: invents it after the result.
+- Strong: notes that dilution and noise make non-inferiority easier to claim. Weak: carries over habits from superiority tests.
+- Strong: proposes routing or a holdback. Weak: only yes or no.
+
+**Example:** (illustrative numbers) With 2,000 per arm, a model that is truly 3 points worse gets "no significant difference" about 45% of the time. The non-inferiority rule lets it through less than 1% of the time. If only 40% of users reach the feature, an all-users analysis turns a 2-point loss into 0.8 points, so the 2-point margin would be far too generous there.
+- Weak: "p is 0.57, so the models are the same."
+- Strong: "The test cannot exclude a 3-point loss. I would agree a 2-point margin and run it at about 8,000 per arm."
+
+**Code:**
+```python
+# Q57: "no significant difference" is not "not worse" (illustrative numbers)
+import numpy as np
+from scipy.stats import norm
+rng = np.random.default_rng(57)
+
+n, p_old, p_new, margin = 2_000, 0.720, 0.712, 0.02
+diff = p_new - p_old
+se = np.sqrt(p_old * (1 - p_old) / n + p_new * (1 - p_new) / n)
+lo, hi = diff - 1.96 * se, diff + 1.96 * se
+print(f"difference {diff*100:+.1f} points, 95% CI {lo*100:+.1f} to {hi*100:+.1f}; two-sided p = {2*norm.sf(abs(diff)/se):.2f}")
+print(f"non-inferior at a {margin*100:.0f}-point margin? {bool(lo > -margin)}")
+assert lo < -margin < hi and round(2 * norm.sf(abs(diff) / se), 2) == 0.57
+
+def per_arm(true_diff, margin, p=p_old):
+    """users per arm for 80% power, one-sided 2.5% non-inferiority test."""
+    return 2 * p * (1 - p) * (1.96 + 0.8416) ** 2 / (margin + true_diff) ** 2
+print(f"users per arm needed: {per_arm(0, margin):,.0f} if truly equal; {per_arm(-0.005, margin):,.0f} if truly 0.5 points worse")
+assert 7800 < per_arm(0, margin) < 8100 and 13500 < per_arm(-0.005, margin) < 14500
+
+# how often does each rule let a model through that is truly 3 points worse?
+reps = 200_000
+a = rng.binomial(n, p_old, reps) / n
+b = rng.binomial(n, p_old - 0.03, reps) / n
+s = np.sqrt(a * (1 - a) / n + b * (1 - b) / n)
+not_sig = np.mean(np.abs(b - a) / s < 1.96)
+ni_small = np.mean(b - a - 1.96 * s > -margin)
+N = 8_000
+a2 = rng.binomial(N, p_old, reps) / N
+b2 = rng.binomial(N, p_old - 0.03, reps) / N
+ni_big = np.mean(b2 - a2 - 1.96 * np.sqrt(a2 * (1 - a2) / N + b2 * (1 - b2) / N) > -margin)
+print(f"3 points worse, 2,000 per arm: 'no significant difference' lets it through {not_sig:.0%} of the time")
+print(f"3 points worse, non-inferiority rule: {ni_small:.2%} at 2,000 per arm, {ni_big:.2%} at 8,000")
+assert 0.40 < not_sig < 0.50 and ni_small < 0.01 and ni_big < 0.001
+
+# dilution: only 40% of users in the test ever reach the feature
+share = 0.40
+print(f"all-users analysis: a {margin*100:.0f}-point loss among triggered users shows up as {share*margin*100:.1f} points")
+assert abs(share * margin - 0.008) < 1e-12
+```
+
+**Output (my run):**
+```text
+difference -0.8 points, 95% CI -3.6 to +2.0; two-sided p = 0.57
+non-inferior at a 2-point margin? False
+users per arm needed: 7,912 if truly equal; 14,065 if truly 0.5 points worse
+3 points worse, 2,000 per arm: 'no significant difference' lets it through 45% of the time
+3 points worse, non-inferiority rule: 0.41% at 2,000 per arm, 0.04% at 8,000
+all-users analysis: a 2-point loss among triggered users shows up as 0.8 points
+```
+
+**Follow-ups:**
+- Is this the same as an equivalence test? No. Equivalence limits the difference on both sides; here only "worse" matters. Book 1 Part 13 Q59 covers both.
+- Why a 95% interval for a one-sided question? Its lower limit is a one-sided 2.5% test, a common convention; agree the level with the margin.
+- What if the team will not name a margin? Show the interval and the saving, and ask which end of it they are willing to live with.
+
+**Common mistakes:** Treating p > 0.05 as proof of equality. Choosing the margin afterwards. Diluting with users who never saw the feature. Checking only the average. Removing the holdback on day one.
+
+### Q58 ⭐⭐ 🟡 A test runs at 10% treatment in week 1 and 50% in week 2, with 700,000 eligible users each week (different users). Treatment converts at 5.5% against 5.0% in week 1 and 4.4% against 4.0% in week 2, yet the pooled result shows treatment below control. Explain why and how you would analyse it.
+**Asked at:** Editor-designed scenario on a common product and experimentation theme; no interview page was located for the exact prompt
+**Say this first (1 line):** The ramp changed the mix: most control users come from the high-converting week 1 and most treatment users from week 2, so I compare within each week and combine those differences with the same weights for both arms.
+
+**Clarifying questions:**
+- When exactly did the split change, and was anything else different that week (season, campaign)?
+- Can a user appear in both weeks? If so, did anyone move from control to treatment at the ramp?
+- Was the ramp planned, with week 1 meant only as a safety check?
+- Is the outcome complete for week 2 users, or do late conversions still arrive?
+
+**Approach:**
+1. Show each week: treatment is 10% higher in both.
+2. Show the mix: only 17% of treatment users come from week 1, against 64% of control users. Week 1 converts better for reasons unrelated to the change, so pooling favours control (Simpson's paradox).
+3. Analyse stratified by period: take the difference within each week, then weight each week by its total users.
+4. Or read only the 50/50 period, and treat the 10% week as a safety check. Decide this rule before the test.
+5. With repeat users, keep assignment sticky and analyse by first assignment. A user who moves from control to treatment has seen both.
+6. Fix the platform: flag any readout that pools across a change in allocation.
+
+**Metrics:**
+- Conversion per arm and week = converters / users assigned that week.
+- Stratified difference = sum over weeks of (week's share of all users x that week's difference).
+- Guardrail: SRM checked against the planned split of each period separately (Q1).
+
+**Risks:**
+- An SRM check on the whole test against a single ratio gives a false alarm or hides a real one.
+- A week-1 effect may include novelty (Q3).
+- Treatment effects can differ by week; report both, not only the combined number.
+- Ramping by platform or country instead of at random confounds the comparison even within a week.
+
+**What the interviewer scores:**
+- Strong: computes the mix of weeks per arm. Weak: "the data must be wrong".
+- Strong: stratifies with common weights. Weak: averages the pooled rates.
+- Strong: raises users who switch arms. Weak: ignores repeat visitors.
+- Strong: says how to stop it happening again. Weak: fixes one readout by hand.
+
+**Example:** (illustrative numbers) Pooled, treatment is 4.583% against 4.643% (-1.3%). Within weeks it wins by 0.5 and 0.4 points; weighted equally, because both weeks have 700,000 users, the difference is +0.45 points with a 95% interval of about +0.35 to +0.55.
+- Weak: "Overall treatment is worse, stop the launch."
+- Strong: "That is the ramp, not the feature. Within each week it is up, and the stratified difference is +0.45 points."
+
+**Code:**
+```python
+# Q58: a ramp from 10% to 50% treatment reverses the pooled result (illustrative numbers)
+import numpy as np
+
+#            week 1 (10% treatment)      week 2 (50% treatment)
+users = {"T": np.array([70_000, 350_000]), "C": np.array([630_000, 350_000])}
+conv  = {"T": np.array([3_850, 15_400]),   "C": np.array([31_500, 14_000])}
+for w in (0, 1):
+    t, c = conv["T"][w] / users["T"][w], conv["C"][w] / users["C"][w]
+    print(f"week {w+1}: treatment {t:.2%} vs control {c:.2%}  ({t/c-1:+.0%})")
+    assert t > c
+pt, pc = conv["T"].sum() / users["T"].sum(), conv["C"].sum() / users["C"].sum()
+print(f"pooled: treatment {pt:.3%} vs control {pc:.3%}  ({pt/pc-1:+.1%})")
+assert pt < pc
+share = lambda a: users[a] / users[a].sum()
+print(f"share of each arm's users who come from week 1: treatment {share('T')[0]:.0%}, control {share('C')[0]:.0%}")
+assert round(share("T")[0], 3) == 0.167 and round(share("C")[0], 3) == 0.643
+
+# compare inside each week, then weight by the week's total users (same weights for both arms)
+n_week = users["T"] + users["C"]
+d = conv["T"] / users["T"] - conv["C"] / users["C"]
+weighted = (n_week * d).sum() / n_week.sum()
+var = sum((conv[a] / users[a]) * (1 - conv[a] / users[a]) / users[a] for a in "TC")
+se = np.sqrt(((n_week / n_week.sum()) ** 2 * var).sum())
+print(f"stratified by week: {weighted*100:+.2f} points, 95% CI {100*(weighted-1.96*se):+.2f} to {100*(weighted+1.96*se):+.2f}")
+assert abs(weighted - 0.0045) < 1e-9 and weighted - 1.96 * se > 0
+```
+
+**Output (my run):**
+```text
+week 1: treatment 5.50% vs control 5.00%  (+10%)
+week 2: treatment 4.40% vs control 4.00%  (+10%)
+pooled: treatment 4.583% vs control 4.643%  (-1.3%)
+share of each arm's users who come from week 1: treatment 17%, control 64%
+stratified by week: +0.45 points, 95% CI +0.35 to +0.55
+```
+
+**Follow-ups:**
+- How is this different from Q10? There the platform mix differed because randomisation broke. Here randomisation is fine within each week and only the pooling is wrong.
+- Can I use a regression? Yes: outcome on treatment plus a period indicator does a similar stratified comparison, with different weights.
+
+**Common mistakes:** Pooling across a ramp. Switching users between arms. Running one SRM test over two allocations. Reporting only the weighted number when the weekly effects disagree.

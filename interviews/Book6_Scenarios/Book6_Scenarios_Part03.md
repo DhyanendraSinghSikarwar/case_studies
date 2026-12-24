@@ -2,11 +2,11 @@
 
 **Topic:** Scenario-based "what do you do when the data looks like this" questions for Data Scientist and ML Engineer loops: extreme class imbalance (fraud, churn, rare disease), resampling, class weights, focal loss and their pitfalls (resampling before the split), metric and threshold choice (PR-AUC versus ROC-AUC), calibration after resampling, noisy and wrong labels and annotator disagreement, estimating label noise, missing-data mechanisms (MCAR, MAR, MNAR), imputation traps and leakage, missingness as signal, outliers versus errors, duplicates and near-duplicates across train and test, sampling bias and survivorship, small data, delayed, partial and positive-unlabelled labels, unit and encoding bugs, data-quality gates, subgroup under-representation, time-based and group splits, and AI-era twists (synthetic data, LLM-labelled data, weak supervision, model collapse).
 
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 16, ⭐⭐ 23, ⭐ 11)  |  **Date:** 2026-10-30  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 50  |  **Actual:** 52 (⭐⭐⭐ 14, ⭐⭐ 28, ⭐ 10)  |  **Date:** 2026-10-30, reviewed 2026-12-24  |  **Status:** Complete (answers merged, checked, reviewed)
 
 **Scope note:** this part owns the judgement angle (what do you do, in what order, with what evidence). It does not repeat the concept coverage in Book 1 (Part 3 on classification metrics, imbalance handling, resampling, thresholds and calibration; Part 2 on feature engineering and encoding); Wave B answers should cross-reference those and Book 6 Parts 1 and 2 only by checked headings. Book 6 Part 2 owns models that degrade after launch, and here the object is the data in hand. All numbers in the prompts are invented illustrative numbers, not data from any company; every percentage names its base in the prompt. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
-**Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch snippet or result summary only (see research_notes/Book6_Part03_sources.md). Searches returned imbalance and fraud-evaluation guides (techinterview.org, Dataford, KDnuggets), missing-data explainers, noisy-label research, leakage and duplicate guides, data-cleaning question banks, small-data prompts, data-quality-gate posts and AI-era labelling and synthetic-data papers. Positive-unlabelled, subgroup and label-noise estimation searches found research and practitioner pages, not interview pages. No result tied a scenario to a named employer, so 'Asked at' lines name guide families only ('commonly reported in public guides'); scenarios marked editor-designed have no located public page. Star counts and difficulty tags are editorial. No salary figures appear anywhere in this part.
+**Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch snippet or result summary only (see research_notes/Book6_Part03_sources.md). Searches returned imbalance and fraud-evaluation guides (techinterview.org, Dataford, KDnuggets), missing-data explainers, noisy-label research, leakage and duplicate guides, data-cleaning question banks, small-data prompts, data-quality-gate posts and AI-era labelling and synthetic-data papers. Positive-unlabelled, subgroup and label-noise estimation searches found research and practitioner pages, not interview pages. No result tied a scenario to a named employer, so 'Asked at' lines name guide families only ('commonly reported in public guides'); scenarios marked editor-designed have no located public page (this includes the questions added in the 2026-12 review). Star counts and difficulty tags are editorial. No salary figures appear anywhere in this part.
 
 ---
 
@@ -349,7 +349,7 @@ top 1,000 flagged: 274 true positives (precision 0.274), recall 0.137; random qu
 - Strong: proposes sensitivity analysis or a follow-up sample. Weak: stops at the label.
 - Strong: leakage-safe imputation in the training fold. Weak: impute on the full table.
 
-**Example:** (illustrative index units, not currency) Counts: 40% of 4,000 older users (1,600) and 10% of 6,000 younger ones (600) are missing, 22% overall. In my simulation both worlds show the same 40% / 10% pattern. In the MAR world only age drives missingness, the true mean is 88.8, the complete-case mean is 91.7 (biased up because younger, higher earners dominate), and the age-adjusted estimate is 88.9. In the MNAR world high earners also hide income inside each age group: true mean 88.0, complete-case 87.0, age-adjusted 83.6, so the adjustment overcorrects and is wrong by 4.4. From the observed data the two worlds look the same.
+**Example:** (illustrative index units, not currency) Counts: 40% of 4,000 older users (1,600) and 10% of 6,000 younger ones (600) are missing, 22% overall. In my simulation both worlds show the same 40% / 10% pattern. In the MAR world only age drives missingness, the true mean is 88.8, the complete-case mean is 91.7 (biased up because younger, higher earners dominate), and the age-adjusted estimate is 88.9. In the MNAR world high earners also hide income inside each age group: true mean 88.0, complete-case 87.0, age-adjusted 83.6, so the adjustment overcorrects and is wrong by 4.4. Nothing in the observed data tells you which of the two worlds you are in.
 - Weak: "It is MAR because age explains it."
 - Strong: "Age explains much of it, so not MCAR. Whether it is only age I cannot test, so I model with age and a missing flag and check sensitivity."
 
@@ -429,7 +429,7 @@ MNAR (also income)   missing by age: 0.400 / 0.107  true mean=88.0  complete-cas
 
 **Approach:**
 1. Frame it as a budgeted ranking: pick the 2,000 customers with the highest expected value. If scores are calibrated, expected value is p x save-rate x value minus call cost.
-2. Choose the rule: contact the top 2,000 by score, but stop earlier if the score falls below break-even (cost / (save-rate x value)). The threshold then comes from capacity and money, not from 0.5 or from F1 (Book 1 Part 3 Q12, how do you choose the classification threshold, and Q25, capacity-constrained operating point).
+2. Choose the rule: contact the top 2,000 by score, but stop earlier if the score falls below break-even (cost / (save-rate x value)). The threshold then comes from capacity and money, not from 0.5 or from F1 (Book 1 Part 3 Q12, how do you choose the classification threshold, and Book 1 Part 3 Q25, capacity-constrained operating point).
 3. Report in the business unit: expected churners reached, precision at 2,000, recall at 2,000 and the maximum possible recall, lift over random.
 4. Validate with a time-based hold-out and a random control group that is not called, so the benefit is measured and not assumed.
 5. If the team says the offer only works on persuadable people, move to uplift modelling (a separate problem).
@@ -1068,7 +1068,7 @@ random split with a 50% test set: AUC=0.814
 - Strong: gives a plan for the recent weeks (adjusted monitoring, proxy labels). Weak: ignores them or drops them silently.
 - Strong: notes the trade-off with reaction speed. Weak: no trade-off.
 
-**Example:** (illustrative simulation, my run) Daily 2,000 transactions for 210 days, fraud labels arrive after a late-heavy delay of up to 60 days. True fraud rate is about 0.94%. Observed rate in the last 60 days is 0.271% (matured older rows: 0.943%). By age band the observed rate is 0.003% (0-15 days), 0.113% (15-30), 0.310% (30-45), 0.657% (45-60) and 0.983% (60-90). In the last-90-day window 1,666 are true frauds but only 915 are labelled, so 751 (45%) sit in the data as "good". The average maturity of the last-60-day rows is 0.29, so 0.271% / 0.29 gives a maturity-adjusted rate of 0.919%, close to 0.943%. Model A trained on the last 90 days as labelled predicts a mean of 0.0051 against an observed 0.0095 on a matured test window (AUC 0.815). Model B trained on matured rows aged 60-150 days predicts 0.0095 (AUC 0.816). So the ranking is similar here, but the probabilities from A are about half of the truth, which breaks thresholds and expected-loss use.
+**Example:** (illustrative simulation, my run) Daily 2,000 transactions for 210 days, fraud labels arrive after a late-heavy delay of up to 60 days. True fraud rate is about 0.94%. Observed rate in the last 60 days is 0.271% (matured older rows: 0.943%). By age band the observed rate is 0.003% (0-15 days), 0.113% (15-30), 0.310% (30-45), 0.657% (45-60) and 0.983% (60-90). In the last-90-day window 1,666 are true frauds but only 915 are labelled, so 751 (45%) sit in the data as "good". The average maturity of the last-60-day rows is 0.29, so 0.271% / 0.29 gives a maturity-adjusted rate of 0.919%, close to 0.943%. For the model comparison I rewind to a training date 90 days ago and score the 30 days of transactions that followed it, now fully matured. Model A, trained on the last 90 days with the labels known on that date, predicts a mean of 0.0049 against an observed 0.0096 (AUC 0.803). Model B, trained on rows that were then 60-150 days old, predicts 0.0093 (AUC 0.803). So the ranking is similar here, but the probabilities from A are about half of the truth, which breaks thresholds and expected-loss use.
 - Weak: "Retrain weekly on the last three months, as the data is fresher."
 - Strong: "The last 60 days are censored, so I train on matured rows, evaluate on a later matured window, and monitor the recent weeks with a maturity-adjusted rate."
 
@@ -1124,16 +1124,27 @@ adj = y_obs[recent].mean() / mat
 print(f"average maturity of last-60-day rows={mat:.2f}; maturity-adjusted rate={adj:.3%} (vs matured {y_obs[older].mean():.3%})")
 assert abs(adj - y_obs[older].mean()) < 0.0015
 
-# Train two models: (A) last 90 days as labelled today, (B) only rows aged 60-150 days (fully matured)
-A = np.c_[np.ones(n), X]
-old_win = (age >= 60) & (age < 150)
-test = (age >= 150)                                                  # older, fully matured, evaluation window
-bA = fit(A[win], y_obs[win]); bB = fit(A[old_win], y_obs[old_win])
-for name, b in (("A: last 90 days, labels as they are", bA), ("B: matured rows aged 60-150 days   ", bB)):
+# Train two models as of a training date 90 days ago, then score the 30 days of transactions that FOLLOW it.
+# (separate 270-day stream, so the evaluation window is later than everything either model saw)
+D2, T = 270, 179                                                    # day 269 = today, T = training date
+day2 = np.repeat(np.arange(D2), PER_DAY); n2 = len(day2)
+X2 = rng.normal(size=(n2, 3))
+fraud2 = (rng.random(n2) < sig(-5.45 + X2 @ np.array([1.0, 0.7, 0.4]))).astype(int)
+delay2 = MAXD * rng.random(n2) ** (1 / 2.3)
+seen_at_T = ((fraud2 == 1) & (delay2 <= T - day2)).astype(int)       # labels known on the training date
+age_T = T - day2
+winA = (age_T >= 0) & (age_T < 90)                                  # last 90 days, labels as they stood
+winB = (age_T >= 60) & (age_T < 150)                                # matured rows aged 60-150 days
+test = (day2 > T) & (day2 <= T + 30)                                # later transactions, 60-89 days old today
+assert day2[winA].max() < day2[test].min() and (D2 - 1 - day2[test]).min() >= MAXD   # later than training, fully matured
+y_test = fraud2[test]
+A = np.c_[np.ones(n2), X2]
+bA = fit(A[winA], seen_at_T[winA]); bB = fit(A[winB], seen_at_T[winB])
+for name, b in (("A: last 90 days, labels as they were", bA), ("B: matured rows aged 60-150 days    ", bB)):
     p = sig(A[test] @ b)
-    print(f"{name}: matured-test AUC={auc(y_obs[test], p):.3f}; mean predicted={p.mean():.4f} vs observed {y_obs[test].mean():.4f}")
+    print(f"{name}: later-window AUC={auc(y_test, p):.3f}; mean predicted={p.mean():.4f} vs observed {y_test.mean():.4f}")
 pA = sig(A[test] @ bA); pB = sig(A[test] @ bB)
-assert pA.mean() < 0.6 * y_obs[test].mean() and abs(pB.mean() - y_obs[test].mean()) < 0.002
+assert pA.mean() < 0.65 * y_test.mean() and abs(pB.mean() - y_test.mean()) < 0.002
 ```
 
 **Output (my run):**
@@ -1148,8 +1159,8 @@ age band (days) | observed rate | share of final labels seen
   45-60          | 0.657%        | 70%
   60-90          | 0.983%        | 100%
 average maturity of last-60-day rows=0.29; maturity-adjusted rate=0.919% (vs matured 0.943%)
-A: last 90 days, labels as they are: matured-test AUC=0.815; mean predicted=0.0051 vs observed 0.0095
-B: matured rows aged 60-150 days   : matured-test AUC=0.816; mean predicted=0.0095 vs observed 0.0095
+A: last 90 days, labels as they were: later-window AUC=0.803; mean predicted=0.0049 vs observed 0.0096
+B: matured rows aged 60-150 days    : later-window AUC=0.803; mean predicted=0.0093 vs observed 0.0096
 ```
 
 **Follow-ups:**
@@ -1198,7 +1209,7 @@ B: matured rows aged 60-150 days   : matured-test AUC=0.816; mean predicted=0.00
 - Strong: says clip, drop or keep is a modelling decision made after the errors are removed, and names the cost of each.
 - Weak: "remove anything beyond 3 standard deviations" or "clip at the 99th percentile" with no check against evidence.
 - Weak: no plan to fix the source of the errors.
-- Cross-reference: Book 1 Part 2 covers the theory in "How do outliers affect linear regression and what robust options exist (winsorizing, Huber, quantile regression)?". This question is about proving which rows are errors first.
+- Cross-reference: Book 1 Part 2 Q25 covers the theory in "How do outliers affect linear regression and what robust options exist (winsorizing, Huber, quantile regression)?". This question is about proving which rows are errors first.
 
 **Example:** (illustrative numbers) 100,000 rows, 200 above 1,000,000. Of these, 80 are genuine corporate payments (customers with earlier payments of 1 to 6 million) and 120 are retail customers whose amount is a real amount times 1,000 (the ledger shows the right figure). Evidence rule: ledger mismatch, or amount at least 100 times the customer's earlier maximum, so 120 rows are auto-flagged as errors and all 120 are real errors; 70 genuine rows pass the history check; 10 genuine first-time corporate rows have no history, so they go to review. Effect on the mean amount: 7,587 before repair, 3,900 after, almost double. Clipping at the 99.9th percentile (2,971,627) leaves a mean of 6,349 (still inflated, because the errors stay in the data, only some of them capped) and truncates the largest genuine payment from 7,034,373 to 2,971,627. Weak answer: "clip at the 99.9th percentile." Strong answer: "I prove the errors first with the ledger and customer history, fix those, keep the genuine large payments with a flag, and only then decide on a transform."
 
@@ -1271,7 +1282,7 @@ log-scale mean: raw 6.703 fixed 6.695
 
 **Common mistakes:** Using a standard-deviation or percentile rule as proof of error. Treating all extreme rows the same way. Dropping rows silently. Fixing values by guessing the number of zeros. Cleaning once and not fixing the source.
 
-### Q12 ⭐⭐⭐ 🟡 A new partner feed covers 90,000 of 500,000 rows (18%) and reports distance in miles while the rest of the table is in kilometres, and nobody noticed until the delivery-time model's error rose. Explain how you would find the affected rows, how you would repair the data and the model, and which checks would catch this next time.
+### Q12 ⭐⭐ 🟡 A new partner feed covers 90,000 of 500,000 rows (18%) and reports distance in miles while the rest of the table is in kilometres, and nobody noticed until the delivery-time model's error rose. Explain how you would find the affected rows, how you would repair the data and the model, and which checks would catch this next time.
 **Asked at:** Data-cleaning question banks (an Educative data-science interview data-cleaning lesson, a TechPrep '82 Data Cleaning Interview Questions' page, StrataScratch 'data cleaning traps', a DataCamp cleaning checklist) covering outliers versus errors and unit mismatches; commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** I find the affected rows by comparing the reported distance with an independent distance (coordinates) per source, convert miles to kilometres only for the proven rows, retrain on the repaired table, and add a per-source unit check so the next feed cannot slip through.
 
@@ -1310,7 +1321,7 @@ log-scale mean: raw 6.703 fixed 6.695
 - Strong: puts the prevention at the contract and the pipeline (per-source check, unit column).
 - Weak: retrain and hope, or a manual one-off conversion with no check.
 - Weak: cannot say how to detect affected rows when there is no feed column.
-- Cross-reference: Book 6 Part 2 has a production-side version, "An upstream team renamed a column and changed its type, and a default of 0 is now silently filled in where the model expects order_value in rupees". Here the object is the data table.
+- Cross-reference: Book 6 Part 2 Q20 has a production-side version, "An upstream team renamed a column and changed its type, and a default of 0 is now silently filled in where the model expects order_value in rupees". Here the object is the data table.
 
 **Example:** (illustrative numbers) 500,000 rows, 90,000 from the partner (18%). In the simulation the partner median ratio reported/straight-line is 0.808 and the others' is 1.300; 0.808 / 1.300 = 0.621, which is 1 mile in km (0.6214). Partner distances after dividing by 0.621371 match the others (KS 0.311 before, 0.005 after). A line fitted for delivery minutes on the broken table has MAE 8.76 on partner rows versus 3.18 after the fix, and the overall MAE falls from 4.46 to 3.20. Weak answer: "Retrain with more data." Strong answer: "I prove the unit with the coordinate ratio, convert only the partner rows, check the two distributions match, and add a unit check per feed."
 
@@ -1388,7 +1399,7 @@ The row screen separates the sources perfectly here because the simulated detour
 
 **Common mistakes:** Judging by overall error only. Converting without a proof step. Repairing the data but not the stored features and past training sets. Ignoring serving-time conversion. No automated check afterwards.
 
-### Q13 ⭐⭐⭐ 🔴 You trained a fraud model after keeping all 10,000 fraud rows and a random 10% of the 990,000 legitimate rows (99,000 rows, so 109,000 in all and a training fraud share of about 9.2%). A transaction gets a score of 0.50, and finance wants to use the scores as true probabilities for expected-loss calculations. Explain what the 0.50 means, how you would correct it to the 1% base rate, and how you would check the result.
+### Q13 ⭐⭐ 🔴 You trained a fraud model after keeping all 10,000 fraud rows and a random 10% of the 990,000 legitimate rows (99,000 rows, so 109,000 in all and a training fraud share of about 9.2%). A transaction gets a score of 0.50, and finance wants to use the scores as true probabilities for expected-loss calculations. Explain what the 0.50 means, how you would correct it to the 1% base rate, and how you would check the result.
 **Asked at:** Imbalanced-data and fraud-evaluation guides (techinterview.org 'Handling Imbalanced Datasets in Machine Learning', Dataford fraud-evaluation prompts such as 'how do you evaluate a fraud detection model on imbalanced data', a KDnuggets piece on SMOTE misuse, a Coresignal 'class imbalance interview trap' post); commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** A 0.50 from a model trained on a 10%-sampled legit set is a score on the sampled mix, so at the true 1% base rate it means about 9.1%, using p = 0.1 x 0.5 / (0.1 x 0.5 + 0.5); I check it with a calibration table on a full-population sample.
 
@@ -1406,7 +1417,7 @@ The row screen separates the sources perfectly here because the simulated detour
 4. Check it. Score a full-rate validation sample, bin by corrected score, and compare mean predicted versus actual fraud rate per bin (a reliability table), plus the mean of corrected scores versus the base rate. If still off, fit a small calibration step (Platt or isotonic) on the full-rate validation data, never on the undersampled data.
 5. Tell finance about limits: bins with few frauds are noisy, and the correction fixes the prior shift only, not a model that is bad in other ways.
 6. Decide the threshold on the corrected scale (so "block above 5% fraud probability" means what it says).
-7. Cross-reference: Book 1 Part 3 asks "Does class weighting, SMOTE or undersampling break probability calibration? How do you correct p...". This question applies it with checkable numbers.
+7. Cross-reference: Book 1 Part 3 Q23 asks "Does class weighting, SMOTE or undersampling break probability calibration? How do you correct p...". This question applies it with checkable numbers.
 
 **Metrics:**
 - Training fraud share = fraud rows / training rows = 10,000 / 109,000 = 9.17%.
@@ -1507,7 +1518,7 @@ raw scores near 0.50: corrected 0.09  actual fraud rate 0.087
 
 **Common mistakes:** Reading the raw score as true probability. Applying the correction in the wrong direction. Validating calibration on undersampled data. Forgetting to set the threshold on the corrected scale. Correcting a model that also used class weights without tracking what each step did.
 
-### Q14 ⭐⭐⭐ 🔴 A lender trained a default model only on the 60,000 approved applications from last year's 100,000, because the 40,000 rejected applicants never produced repayment outcomes. The model looks excellent on approved loans, but a new policy now lets in applicants who would previously have been rejected. Explain what bias this creates, what you would do about the rejected group, and how you would validate under the new policy.
+### Q14 ⭐⭐ 🔴 A lender trained a default model only on the 60,000 approved applications from last year's 100,000, because the 40,000 rejected applicants never produced repayment outcomes. The model looks excellent on approved loans, but a new policy now lets in applicants who would previously have been rejected. Explain what bias this creates, what you would do about the rejected group, and how you would validate under the new policy.
 **Asked at:** Delayed-label, positive-unlabelled and selection-bias literature (Bekker and Davis PU survey, an arXiv paper on PU survival data, an arXiv paper on PU data under selection bias); no interview page for the exact prompt, so editor-designed from the literature; search snippets only, not opened
 **Say this first (1 line):** Training only on approved loans is selection bias: the model has never seen the risk of the people the old policy rejected, so under a looser policy it will underestimate their default, and I fix it with a small randomised exploration group, weighting, and a validation plan on the new band.
 
@@ -1548,7 +1559,7 @@ raw scores near 0.50: corrected 0.09  actual fraud rate 0.087
 - Weak: "use class weights" or "predict the rejected as defaults".
 - Weak: trusts the offline AUC computed only on approved loans.
 
-**Example:** (illustrative simulation) 100,000 applicants, the old policy approves the 60,000 lowest-risk ones and rejects 40,000. Default rate: 1.79% among approved, 20.82% among rejected. A logistic model on approved loans only predicts 4.88% for the next 25,000 applicants that the new policy would admit; the actual rate is 6.79%. In the riskiest 5,000 it predicts 22.41% when the actual is 78.84%. Approving a random 1,200 of the 40,000 rejected applicants (3%) and weighting those rows by 40,000 / 1,200 brings the prediction for the riskiest 5,000 to 76.32%, an error of 2.5 percentage points instead of 56.4. Weak answer: "AUC is 0.94 on approved loans, so launch." Strong answer: "The model has not seen these applicants; I get a small randomised sample of outcomes from the rejected group and launch in bands."
+**Example:** (illustrative simulation) 100,000 applicants, the old policy approves the 60,000 lowest-risk ones and rejects 40,000. Default rate: 1.79% among approved, 20.82% among rejected. A logistic model on approved loans only predicts 4.88% for the next 25,000 applicants that the new policy would admit; the actual rate is 6.79%. In the riskiest 5,000 it predicts 22.41% when the actual is 78.84%. Approving a random 1,200 of the 40,000 rejected applicants (3%) and weighting those rows by 40,000 / 1,200 brings the prediction for the riskiest 5,000 to 76.32%, an error of 2.5 percentage points instead of 56.4. Weak answer: "The model looks excellent on approved loans, so launch." Strong answer: "The model has not seen these applicants; I get a small randomised sample of outcomes from the rejected group and launch in bands."
 
 **Code:**
 ```python
@@ -1626,7 +1637,7 @@ The "AUC on approved" line (0.625) is low because approved loans are a narrow, l
 
 **Common mistakes:** Reporting offline AUC on approved loans as the launch metric. Treating all rejects as defaults or as good. Not recording selection probabilities for exploration. Using one big launch instead of bands. Forgetting that outcomes arrive late.
 
-### Q15 ⭐⭐⭐ 🔴 A feature's missing values were filled with the mean target value within each city, computed on the whole data set before the split, and offline AUC is 0.93 against 0.71 live. The author says imputation cannot leak because it only uses a single column. Explain the leak, how you would prove it with an experiment, and how imputation should be set up instead.
+### Q15 ⭐⭐ 🔴 A feature's missing values were filled with the mean target value within each city, computed on the whole data set before the split, and offline AUC is 0.93 against 0.71 live. The author says imputation cannot leak because it only uses a single column. Explain the leak, how you would prove it with an experiment, and how imputation should be set up instead.
 **Asked at:** Missing-data interview explainers (a PrachHub 'Missing Data, Imputation, And Selection Bias' concept page, ydata.ai 'understanding missing data mechanisms', a Towards Data Science 'Talking About Missing Data' article, a Daily Dose of Data Science post on three types of missing values); commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** It leaks, because the city mean of the target uses the label of the very row being filled (and of the test rows), so the filled value contains the answer; I prove it by running the same fill on pure-noise labels and by comparing against a fill computed on training rows only, and the fix is to compute the fill inside each training fold.
 
@@ -1644,7 +1655,7 @@ The "AUC on approved" line (0.625) is low because approved loans are a narrow, l
 4. Show the live gap: in production the label is unknown, so a target-based fill cannot run the same way. The model learned a pattern that does not exist live, and AUC falls from 0.93 towards 0.71.
 5. Fix: split first. Fit every imputation inside the training fold only. For a target-based fill on training rows use out-of-fold means (smoothed toward the global mean, so small cities do not carry noise); for validation and test rows use the training-fold means. Prefer fills that do not use the target at all (median, a model on other features, plus a missing flag) unless the target-based one earns its place on honest validation.
 6. Wrap it in a pipeline so the fill is part of the fitted model and cannot be fitted on all rows by mistake.
-7. Cross-reference: Book 1 Part 2 asks "How do you do target encoding without leakage (out-of-fold, smoothing)?" and the same fix applies here.
+7. Cross-reference: Book 1 Part 2 Q28 asks "How do you do target encoding without leakage (out-of-fold, smoothing)?" and the same fix applies here.
 
 **Metrics:**
 - AUC of the filled value on rows where it was missing: leaky fill versus fill computed on training rows only (noise-label test; honest value is about 0.5).
@@ -1754,7 +1765,7 @@ out-of-fold fill on training rows: AUC 0.498  (honest, close to 0.5)
 5. Serving changes: send the true missing state to the model (do not silently fill with a stale default), use a fallback source when it exists, and route to a smaller model without the feature if the missing rate stays high.
 6. Alerting: monitor the hourly missing rate per feature against its training rate with a binomial limit (about 6.9% at 2,000 requests an hour, below), page when it crosses, and also monitor mean score and share flagged.
 7. Test the setup: replay the outage in staging (force 40% missing) before the next one.
-8. Cross-reference: Book 6 Part 2 has "After an upstream deploy, the merchant_category feature's null rate jumped from 0.5% to 18% overnight" for the production-incident side.
+8. Cross-reference: Book 6 Part 2 Q5 has "After an upstream deploy, the merchant_category feature's null rate jumped from 0.5% to 18% overnight" for the production-incident side.
 
 **Metrics:**
 - Missing rate = rows with the feature missing / rows scored, per hour, per feature.
@@ -1856,7 +1867,7 @@ outage hour: 819 missing of 2000 -> alarm True
 
 **Common mistakes:** Filling with a stale default silently. Adding a missing flag without checking whether missingness was tied to the label. Alerting only on AUC, which arrives late. Treating all AUC loss as a bug instead of lost information.
 
-### Q17 ⭐⭐ 🟢 A data set of 60,000 rows has 300 positives (0.5%), and a tree ensemble takes two hours to train. A teammate suggests SMOTE, another suggests class weights, and a third suggests undersampling. Explain which you would try first, in what order you would compare them, and what metric you would compare them on.
+### Q17 ⭐⭐⭐ 🟢 A data set of 60,000 rows has 300 positives (0.5%), and a tree ensemble takes two hours to train. A teammate suggests SMOTE, another suggests class weights, and a third suggests undersampling. Explain which you would try first, in what order you would compare them, and what metric you would compare them on.
 **Asked at:** Imbalanced-data and fraud-evaluation guides (techinterview.org 'Handling Imbalanced Datasets in Machine Learning', Dataford fraud-evaluation prompts such as 'how do you evaluate a fraud detection model on imbalanced data', a KDnuggets piece on SMOTE misuse, a Coresignal 'class imbalance interview trap' post); commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** I would not start with any of them: I would first train a plain model with a proper metric (PR-AUC) and threshold tuning, then test class weights and undersampling because they are cheap, and try SMOTE last because it is the slowest and most error-prone, comparing all on PR-AUC across several seeds.
 
@@ -1873,8 +1884,8 @@ outage hour: 819 missing of 2000 -> alarm True
 3. Class weights: nearly free, no extra rows, no leakage risk. A weight near negatives / positives (199 here) is a starting point; lower weights are worth a try.
 4. Undersampling: keep all 300 positives and, say, ten negatives per positive (3,000), so the training set is 3,300 rows. This cuts training time sharply. Repeat with several random negative samples (bagging) to lose less information.
 5. SMOTE: only if the above leave a gap. Apply it inside each training fold only (never before the split), tune k, and check against weights. It needs numeric, well-scaled features and gets awkward with categoricals.
-6. Compare on the same folds and seeds and keep the simplest method inside the noise. If probabilities are needed, correct or recalibrate on full-rate validation data (Book 1 Part 3 "Does class weighting, SMOTE or undersampling break probability calibration?").
-7. Cross-reference: Book 1 Part 3 covers the concepts in "Class weights vs resampling (over/under-sampling): trade-offs, and which would you try first?", "PR-AUC: what is its random baseline" and "Where in the pipeline do you apply SMOTE or resampling?".
+6. Compare on the same folds and seeds and keep the simplest method inside the noise. If probabilities are needed, correct or recalibrate on full-rate validation data (Book 1 Part 3 Q23, does class weighting, SMOTE or undersampling break probability calibration).
+7. Cross-reference: Book 1 Part 3 Q11 (class weights versus resampling), Book 1 Part 3 Q27 (the PR-AUC random baseline) and Book 1 Part 3 Q10 (where in the pipeline to apply SMOTE) cover the concepts.
 
 **Metrics:**
 - Average precision (PR-AUC) = mean of the precision at each true positive's rank. No-skill value is the positive rate, 300 / 60,000 = 0.5%.
@@ -3102,7 +3113,7 @@ defaults needed in rural for SE about 0.01: 900
 
 ### Q28 ⭐⭐ 🟡 A model with 400 labelled rows and 40 positives (10%) gives five-fold CV AUCs between 0.62 and 0.91, and the manager asks if the model is ready. Each fold holds 80 rows with 8 positives. Explain how you would quantify the uncertainty, which procedure you would use to choose a model, and what you would tell the manager.
 **Asked at:** Small-data overfitting prompts (Dataford pages such as 'how do you handle overfitting in a model trained on small clinical datasets' and a high-dimensional few-samples prompt); commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
-**Say this first (1 line):** No, I would not call it ready; with 8 positives per fold a five-fold AUC range of 0.62 to 0.91 is what pure noise produces, so I would report an interval for the pooled AUC, choose models with repeated or nested cross-validation, and tell the manager what extra data would settle it.
+**Say this first (1 line):** No, I would not call it ready; with 8 positives per fold a five-fold AUC range of 0.62 to 0.91 is consistent with sampling noise alone, so I would report an interval for the pooled AUC, choose models with repeated or nested cross-validation, and tell the manager what extra data would settle it.
 
 **Clarifying questions:**
 - What decision will the model drive and what is the simplest alternative (a rule, a logistic model)? "Ready" means better than the alternative, not an AUC value.
@@ -3117,7 +3128,7 @@ defaults needed in rural for SE about 0.01: 900
 3. Repeated stratified cross-validation (for example 5-fold, repeated 10 times) smooths the split noise, but it does not remove the noise of having only 40 positives; say so.
 4. Select models with nested cross-validation (inner loop picks, outer loop scores) or a very small search space; keep the final model simple and regularised.
 5. Compare with a baseline (a simple model or the current rule) using the same folds and a paired comparison; a model must beat the baseline by more than the noise.
-6. Be honest in the answer: "The best guess is an AUC near 0.76 and the plausible range is about 0.65 to 0.85; that is not enough to promise a gain."
+6. Be honest in the answer: "The best guess is an AUC in the high 0.7s, the plausible range is roughly 0.70 to 0.85, and that is not enough to promise a gain."
 7. Suggest what would help: more positives, a pilot or shadow run, or a decision rule that is robust to this uncertainty.
 
 **Metrics:**
@@ -3141,8 +3152,8 @@ defaults needed in rural for SE about 0.01: 900
 - Strong: gives the manager a plain verdict and next step. Weak: a technical lecture.
 
 **Example:** (illustrative simulation) Scores drawn so the true AUC is 0.76; 400 rows, 40 positives. Over 2,000 simulated datasets the five fold AUCs spread by a median of 0.20 (max minus min), and a spread of 0.29 or more, as in the prompt, appears in 13.6% of datasets. The pooled AUC has a standard deviation of 0.039 across datasets. On one dataset, 50 repeats of 5-fold CV change the mean-of-folds AUC by only 0.0045, but the bootstrap 95% interval for the pooled AUC is 0.71 to 0.85 (width 0.14). So repeats make the number steadier without making it more certain.
-- Weak: "Mean CV AUC is 0.76, ship it."
-- Strong: "About 0.76 with an interval of roughly 0.71 to 0.85, from only 40 positives. I would run a shadow period or get more labels before committing."
+- Weak: "Mean CV AUC is 0.79, ship it."
+- Strong: "About 0.79 with an interval of roughly 0.71 to 0.85, from only 40 positives. I would run a shadow period or get more labels before committing."
 
 **Code:**
 ```python
@@ -3205,7 +3216,7 @@ bootstrap 95% CI for the pooled AUC: 0.71 to 0.85 (width 0.14)
 
 **Follow-ups:**
 - *Why does repeated CV not fix it?* It reuses the same 400 rows; the sampling noise from having 40 positives stays.
-- *Which model type?* A regularised linear model or a shallow tree; with 40 positives, complex models mostly fit noise. Book 1 Part 1 Q5 (cross-validation: k, how it works, when it fails) and Q23 (nested cross-validation) cover the mechanics.
+- *Which model type?* A regularised linear model or a shallow tree; with 40 positives, complex models mostly fit noise. Book 1 Part 1 Q5 (cross-validation: k, how it works, when it fails) and Book 1 Part 1 Q23 (nested cross-validation) cover the mechanics.
 - *How do you compare two models?* A paired bootstrap of the AUC difference on the same rows; see Book 1 Part 3 Q35 (comparing classifiers statistically).
 
 **Common mistakes:**
@@ -3458,7 +3469,7 @@ failed rules: [('psi_top_feature', 'WARN')]
 - Failing the job without telling anyone or without a fallback model.
 - Checking counts and schema but never the label or the distribution.
 
-### Q31 ⭐⭐ 🟡 A customer-level feature called spend_30d was computed with a window that sometimes extends up to 15 days after the prediction date, and the churn model's offline AUC is 0.91 against 0.77 live. The feature team says the window is just a rolling aggregate. Explain how you would prove the leak, how you would rebuild features with point-in-time correctness, and how you would check the rest of the feature set.
+### Q31 ⭐⭐⭐ 🟡 A customer-level feature called spend_30d was computed with a window that sometimes extends up to 15 days after the prediction date, and the churn model's offline AUC is 0.91 against 0.77 live. The feature team says the window is just a rolling aggregate. Explain how you would prove the leak, how you would rebuild features with point-in-time correctness, and how you would check the rest of the feature set.
 **Asked at:** Splitting and leakage guides (an arXiv paper on panel-data misuse of ML, a LetsDataScience 'science of data splitting' post, a Towards Data Science 'seven common causes of data leakage' article, an APXML recommender-splitting lesson); commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** A 30-day feature that reads up to 15 days after the prediction date uses the future, so I would prove it by replaying the feature from a snapshot cut at the prediction date, rebuild every feature as-of that date, and audit the rest of the feature set the same way.
 
@@ -3472,7 +3483,7 @@ failed rules: [('psi_top_feature', 'WARN')]
 **Approach:**
 1. Say what the bug is. The offline spend_30d at prediction date T uses days T-14 to T+15. Live, only days up to T exist. Churners stop spending after they churn, so a window that looks forward sees "no spend" exactly for the customers who are about to churn. The model learns "low future spend means churn", which is the label itself.
 2. Prove it with a replay test. Cut the raw events at T so nothing later exists, recompute the feature with the same code, and compare with the stored value. If values change, the feature used data from after T. Count the rows that change.
-3. Back it up with two cheap tests. Shift the window back by 15 days: a leak collapses, real signal stays. Compare offline feature values with the logged live values on the same customers and dates.
+3. Back it up with two cheap tests. Compute the same 30-day spend ending 15 days before T: if real signal barely changes, the jump above it came from days after T. Compare offline feature values with the logged live values on the same customers and dates.
 4. Rebuild with point-in-time correctness. Every feature row gets an `as_of` timestamp. Each source event gets an event time and, if it arrives late, an ingestion time. The join rule is: event_time <= as_of (and ingestion_time <= as_of for late data). In pandas this is `merge_asof` on time, per customer. Windows are trailing only.
 5. Audit all features with the same replay: truncate the data at T, recompute every feature, flag any that change. Add a screen for "too good" single-feature AUCs, which are a clue, not a proof.
 6. Retrain on the rebuilt table and re-evaluate with a time split. Expect AUC to fall to near the live number. Report the old number as inflated.
@@ -3487,7 +3498,7 @@ failed rules: [('psi_top_feature', 'WARN')]
 **Risks:**
 - The replay only catches leaks the code can express; a label-derived column (like a "closed account" flag) passes a time replay but is still a leak. Review semantics, not only timestamps.
 - Late-arriving events: a table keyed on event time can include rows that were not yet in the system at T. Use ingestion time for the as-of join.
-- Rebuilding fixes only the feature; a random split of rows from the same customer can still leak (see Book 6 Part 3 Q8 "A model trained on 40,000 rows from 8,000 customers..." and Q9 "A churn model scores AUC 0.88 under a random split...").
+- Rebuilding fixes only the feature; a random split of rows from the same customer can still leak (see Q8 "A model trained on 40,000 rows from 8,000 customers..." and Q9 "A churn model scores AUC 0.88 under a random split...").
 - Declaring victory because AUC dropped: the drop is expected, not a finding of quality.
 
 **What the interviewer scores:**
@@ -3495,9 +3506,9 @@ failed rules: [('psi_top_feature', 'WARN')]
 - Strong: as-of joins with event and ingestion time, trailing windows only, one code path for training and serving.
 - Strong: audits the whole feature set and sets up a permanent test.
 - Weak: "the rolling aggregate is fine", "just drop the feature" without proof, or "retrain with more data".
-- Cross-reference: Book 1 Part 1 has "What is data leakage? Give 4 real examples (target, preprocessing, temporal, group) and how you would detect it." and Book 1 Part 6 has "How do you build lag and rolling-window features for a GBM (XGBoost/LightGBM) forecaster without leaking future information?".
+- Cross-reference: Book 1 Part 1 Q7 has "What is data leakage? Give 4 real examples (target, preprocessing, temporal, group) and how you would detect it." and Book 1 Part 6 Q10 has "How do you build lag and rolling-window features for a GBM (XGBoost/LightGBM) forecaster without leaking future information?".
 
-**Example:** (illustrative numbers) Prediction date T = day 100. Customer A spent Rs 400, 0, 600 in her last three order days and stops buying on day 108 (she churns). Her stored spend_30d covers days 86 to 115, so it contains only the pre-day-108 spend and zero afterwards: it is low. A loyal customer B keeps buying until day 115, so his window is full. At scoring time on day 100 the live feature has no days 101 to 115 at all, so both look alike. Weak answer: "It is a rolling aggregate, it is fine." Strong answer: "Replay it with data cut at day 100. If the value changes for A and B, the window reaches past the prediction date. I would rebuild with an as-of join and re-evaluate."
+**Example:** (illustrative numbers) Prediction date T = day 100. Customer A spent Rs 400, 0, 600 over the last three order days and stops buying on day 108 (churns). The stored spend_30d covers days 86 to 115, so it contains only the pre-day-108 spend and zero afterwards: it is low. A loyal customer B keeps buying until day 115, so B's window is full. At scoring time on day 100 the live feature has no days 101 to 115 at all, so both look alike. Weak answer: "It is a rolling aggregate, it is fine." Strong answer: "Replay it with data cut at day 100. If the value changes for A and B, the window reaches past the prediction date. I would rebuild with an as-of join and re-evaluate."
 
 **Code:**
 ```python
@@ -3519,7 +3530,7 @@ p = rng.beta(3, 3, N) * np.where(churn, 0.55, 1.0)       # churners are slightly
 active = np.arange(D)[None, :] < c_day[:, None]
 spend = rng.random((N, D)) < p[:, None]
 spend = spend * rng.gamma(2.0, 250.0, (N, D)) * active
-y = churn.astype(int)                                      # label: churned in (T, T+30]
+y = churn.astype(int)                                      # label: churned in (T, T+15]
 
 # 1) the leaky feature: window [T-14, T+15] (centred on T); honest feature: window [T-29, T]
 leaky = spend[:, T - 14:T + 16].sum(1)
@@ -3545,9 +3556,9 @@ future_used = spend[:, T + 1:T + 16].sum(1) > 0
 assert np.array_equal(~np.isclose(rep_leaky, leaky), future_used)
 assert diff_ok == 0.0
 
-# 3) shift test: push the window back by 15 days; a leak vanishes, real signal stays
+# 3) control: a 30-day window ending 15 days BEFORE T; real spend signal should barely change
 shifted = spend[:, T - 29 - 15:T + 1 - 15].sum(1)
-print("AUC after shifting the window 15 days back:", round(auc(y, -shifted), 3))
+print("AUC, window ending 15 days before T      :", round(auc(y, -shifted), 3))
 
 # 4) audit the rest of the feature set with the same replay and a suspicious-AUC screen
 orders_7d = (spend[:, T - 6:T + 1] > 0).sum(1)                    # trailing, fine
@@ -3571,12 +3582,12 @@ assert diff_leaky > 0.3
 spend_30d offline AUC (leaky window)     : 0.861
 spend_30d point-in-time AUC (trailing)   : 0.782
 share of rows where replay != stored, leaky: 0.948  trailing: 0.0
-AUC after shifting the window 15 days back: 0.779
+AUC, window ending 15 days before T      : 0.779
 spend_30d                rows changed by replay: 0.948   single-feature AUC as stored: 0.861
 orders_7d                rows changed by replay: 0.000   single-feature AUC as stored: 0.727
 days_since_last_order    rows changed by replay: 0.948   single-feature AUC as stored: 0.948
 ```
-The text above matches this run: the leaky window gives AUC 0.861 against 0.782 for the trailing window (the real inflation is smaller than the prompt's 0.91 vs 0.77 because the simulation is simple, the direction is the point). The replay changes 94.8% of the leaky feature's rows and 0% of the trailing feature's, and exactly the rows with spend in days T+1 to T+15 (asserted). Shifting the window 15 days back gives 0.779, which is back to the honest level. In the audit, orders_7d is clean, and days_since_last_order, which looked 15 days ahead, changes in 94.8% of rows and has a suspicious single-feature AUC of 0.948.
+What the run shows: the leaky window gives AUC 0.861 against 0.782 for the trailing window (the real inflation is smaller than the prompt's 0.91 vs 0.77 because the simulation is simple, the direction is the point). The replay changes 94.8% of the leaky feature's rows and 0% of the trailing feature's, and exactly the rows with spend in days T+1 to T+15 (asserted). A window ending 15 days before T gives 0.779, close to the honest 0.782, so the extra 0.08 came from days after T. In the audit, orders_7d is clean, and days_since_last_order, which looked 15 days ahead, changes in 94.8% of rows and has a suspicious single-feature AUC of 0.948.
 
 **Follow-ups:**
 - Replay says some rows are unchanged. Is that fine? Those rows had no spend after T, so the leak did not touch them, but the code is still wrong; fix the code, not just the rows.
@@ -3623,7 +3634,7 @@ The text above matches this run: the leaky window gives AUC 0.861 against 0.782 
 - Strong: gives the pair-agreement (triplet) logic or an EM-style label model, and states the independence assumption and how to test it.
 - Strong: uses the hand labels for validation and error analysis, with intervals, and keeps a separate clean test set.
 - Weak: "take the majority vote" with no accuracy estimate, or "train on the 300 hand labels and ignore the rules".
-- Cross-reference: Book 1 Part 3 has "You use an LLM as a classifier or judge to label data. How do you evaluate it (metrics, imbalance, agreement with humans, calibration)?" for the measuring side.
+- Cross-reference: Book 1 Part 3 Q40 has "You use an LLM as a classifier or judge to label data. How do you evaluate it (metrics, imbalance, agreement with humans, calibration)?" for the measuring side.
 
 **Example:** (illustrative numbers) 1,000 posts. Rules 1 and 2 both vote on 70 posts and agree on 48 (68.6%). With votes as plus or minus 1, average product = 2 x 0.686 - 1 = 0.371, so m1 x m2 = 0.371. Suppose the other pairs give m1 x m3 = 0.22 and m2 x m3 = 0.15 (invented). Then m1 squared = 0.371 x 0.22 / 0.15 = 0.544, so m1 = 0.74 and accuracy 1 = (1 + 0.74) / 2 = 0.87. Weak answer: "majority vote of the three rules." Strong answer: "estimate each rule's accuracy from the overlap, weight by log-odds, validate on the 300 hand labels, train a classifier on the soft labels."
 
@@ -3714,7 +3725,7 @@ rule 1: hand-labelled posts where it fires n=74, accuracy 0.96, 95% CI 0.89-0.99
 rule 2: hand-labelled posts where it fires n=86, accuracy 0.79, 95% CI 0.69-0.87
 rule 3: hand-labelled posts where it fires n=161, accuracy 0.62, 95% CI 0.54-0.70
 ```
-The text above matches this run: coverage is 19%, 35% and 50% with 73.4% of posts voted on by at least one rule. Pair agreement on overlaps (68.6%, 61.1%, 57.7%) yields accuracy estimates of 0.864, 0.755 and 0.652 against true values of 0.90, 0.75 and 0.65, so the estimate is close but not exact (rule 1 is estimated from about 1,300 overlap posts). Weighted voting decides 73.4% of posts at 75.3% accuracy, while majority vote decides only 64.1% (ties abstain) at 76.1%; on the 64.1% both decide the two are nearly equal (76.1% vs 76.3%). So in this simulation the main gain from weights is coverage and sensible tie-breaking, not accuracy. On posts where rules vote both ways the weighted vote gets 70.7%. The 300 hand labels give wide intervals for each rule (rule 1: 74 posts, 0.89 to 0.99), which is why they validate rather than fit.
+What the run shows: coverage is 19%, 35% and 50% with 73.4% of posts voted on by at least one rule. Pair agreement on overlaps (68.6%, 61.1%, 57.7%) yields accuracy estimates of 0.864, 0.755 and 0.652 against true values of 0.90, 0.75 and 0.65, so the estimate is close but not exact (rule 1 is estimated from about 1,300 overlap posts). Weighted voting decides 73.4% of posts at 75.3% accuracy, while majority vote decides only 64.1% (ties abstain) at 76.1%; on the 64.1% both decide the two are nearly equal (76.1% vs 76.3%). So in this simulation the main gain from weights is coverage and sensible tie-breaking, not accuracy. On posts where rules vote both ways the weighted vote gets 70.7%. The 300 hand labels give wide intervals for each rule (rule 1: 74 posts, 0.89 to 0.99), which is why they validate rather than fit.
 
 **Follow-ups:**
 - What if two rules are copies of each other? Their agreement is inflated, the estimator trusts them too much; detect by checking pairwise error correlation on the hand labels and drop or merge one.
@@ -3761,7 +3772,7 @@ The text above matches this run: coverage is 19%, 35% and 50% with 73.4% of post
 - Strong: puts the generator inside the training fold, ablates against class weights and undersampling, and reports intervals.
 - Strong: keeps the test set 100% real, time-ordered, and untouched by the generator.
 - Weak: "more data is always good", or reporting accuracy or ROC-AUC on a mixed set.
-- Cross-reference: Book 6 Part 3 Q2 "A colleague balanced a table of 10,000 rows (500 positives, 5%) to 50/50 with SMOTE and only then split it into train and test..." covers the split-order version of the same mistake, and Book 1 Part 3 has "How do you handle class imbalance? Walk through the options and how you choose between them."
+- Cross-reference: Book 6 Part 3 Q2 "A colleague balanced a table of 10,000 rows (500 positives, 5%) to 50/50 with SMOTE and only then split it into train and test..." covers the split-order version of the same mistake, and Book 1 Part 3 Q8 has "How do you handle class imbalance? Walk through the options and how you choose between them."
 
 **Example:** (illustrative numbers) 400,000 transactions, 800 fraud. Adding 50,000 synthetic fraud rows: 800 + 50,000 = 50,800 fraud of 450,000 rows = 11.3%. Each real fraud is repeated or imitated about 62 times (50,000 / 800). A model trained there scores real fraud at roughly 11% base rate, so a score of 0.3 does not mean 30%. Weak answer: "balance the data with a GAN and test on the balanced set." Strong answer: "the generator is an ablation inside training folds; I would compare it with class weights, test only on real held-out time, and report PR-AUC with an interval."
 
@@ -3807,7 +3818,7 @@ def ap(t, s):
     o = np.argsort(-s); t = t[o]; tp = np.cumsum(t)
     return float(np.sum(tp / np.arange(1, len(t) + 1) * t) / t.sum())
 
-# generators fitted ONLY on the 560 real training frauds (the honest way), or on all frauds (the leak)
+# generators fitted ONLY on the 547 real training frauds (the honest way), or on all frauds (the leak)
 F_tr = Xtr[ytr == 1]; F_all = X[y == 1]
 def gaussian_gen(src, n):
     return rng.multivariate_normal(src.mean(0), np.cov(src.T), n)
@@ -3863,7 +3874,7 @@ share of synthetic rows within 0.3 of a real TEST fraud: honest 0.0585  leaky 0.
 copies per real training fraud: 91.4
 share of real train frauds with |x0|<1: 0.02   of gaussian synthetic rows: 0.338
 ```
-The text above matches this run: fraud share goes from 0.2% to 11.29% with 50,000 rows, and 398,400 rows would be needed for 50/50. In the simulation (800 frauds in two modes, 547 in train, 253 in test) a generator fitted on training fraud only gave no clear gain: logistic PR-AUC 0.128 (real only) versus 0.137 (single Gaussian) and 0.101 (copy-and-jitter), with the nearest-neighbour model going from 0.101 to 0.097 and 0.065. With one seed, differences of a few points are within noise, so I would not claim the Gaussian helped. The single Gaussian put 33.8% of synthetic rows in the gap between the two real modes (|x0| < 1) against 2.0% of real frauds, which is the fake-region risk. The leak is large: when the copy-and-jitter generator is fitted on all 800 frauds, the nearest-neighbour test PR-AUC jumps to 0.311, because 22.4% of synthetic rows sit within 0.3 of a real test fraud (5.9% in the honest version).
+What the run shows: fraud share goes from 0.2% to 11.29% with 50,000 rows, and 398,400 rows would be needed for 50/50. In the simulation (800 frauds in two modes, 547 in train, 253 in test) a generator fitted on training fraud only gave no clear gain: logistic PR-AUC 0.128 (real only) versus 0.137 (single Gaussian) and 0.101 (copy-and-jitter), with the nearest-neighbour model going from 0.101 to 0.097 and 0.065. With one seed, differences of a few points are within noise, so I would not claim the Gaussian helped. The single Gaussian put 33.8% of synthetic rows in the gap between the two real modes (|x0| < 1) against 2.0% of real frauds, which is the fake-region risk. The leak is large: when the copy-and-jitter generator is fitted on all 800 frauds, the nearest-neighbour test PR-AUC jumps to 0.311, because 22.4% of synthetic rows sit within 0.3 of a real test fraud (5.9% in the honest version).
 
 **Follow-ups:**
 - Is synthetic data ever useful? It can help when it is built from a domain simulator or known rules that add real information (for example new attack types), or to stress-test systems; a purely learned generator from 800 rows adds little.
@@ -3910,7 +3921,7 @@ The text above matches this run: fraud share goes from 0.2% to 11.29% with 50,00
 - Strong: proposes a random audit of unflagged rows and reports intervals.
 - Strong: chooses relabel-with-review over blind dropping and explains the cost of each.
 - Weak: "700 rows are noisy, drop them", or "62% means the data is 62% wrong".
-- Cross-reference: Book 6 Part 3 Q38 "An audit of 2,000 random transactions with intensive investigation found 25 frauds..." for noise that is not random, and Book 1 Part 3 has "Positive-unlabeled learning and noisy labels: when negatives are really unlabeled, how does that change metrics and training?".
+- Cross-reference: Book 6 Part 3 Q38 "An audit of 2,000 random transactions with intensive investigation found 25 frauds..." for noise that is not random, and Book 1 Part 3 Q46 has "Positive-unlabeled learning and noisy labels: when negatives are really unlabeled, how does that change metrics and training?".
 
 **Example:** (illustrative numbers) 28,000 rows, 700 flagged. 62 of 100 reviewed are wrong, so 434 of the 700 flagged rows are wrong and 266 are right. If you drop all 700 you lose 266 correct rows. Suppose a random 300 unflagged rows hold 9 errors (3%): that is about 819 more bad rows among 27,300 unflagged rows. The overall rate is (434 + 819) / 28,000 = 4.5%, nearly three times the 1.55% you get from the flagged rows alone. Weak answer: "2.5% are flagged, so noise is 2.5%." Strong answer: "62% precision on flags gives a floor of 1.55%; I would audit unflagged rows to get the real rate."
 
@@ -3985,7 +3996,7 @@ flagged: 340  flag precision: 0.626  flag recall of the noisy rows: 0.139
 test accuracy  noisy: 0.7644  drop flagged: 0.7645  relabel flagged: 0.7645
 clean rows lost by dropping: 127   clean rows corrupted by relabelling: 127
 ```
-The text above matches this run: 62% precision, interval 51.7% to 71.5%, so about 434 bad rows (362 to 501) and a floor of 1.55%; with the invented 9-of-300 audit the total is 4.47%. In the simulation (true noise 5.5%, 5-fold cross-validated model) flagging at 0.9 confidence found 340 rows with 62.6% precision but only 13.9% of the true noisy rows, so the flagged count says little about the total. In that simulation drop, relabel and no cleaning gave the same clean-test accuracy (0.764 to 0.765), because a low-capacity linear model on balanced data is quite robust to 5% noise; the gain from cleaning shows up in evaluation labels and in flexible models that memorise noise, not here. Dropping or relabelling would have touched 127 rows that were actually correct.
+What the run shows: 62% precision, interval 51.7% to 71.5%, so about 434 bad rows (362 to 501) and a floor of 1.55%; with the invented 9-of-300 audit the total is 4.47%. In the simulation (true noise 5.5%, 5-fold cross-validated model) flagging at 0.9 confidence found 340 rows with 62.6% precision but only 13.9% of the true noisy rows, so the flagged count says little about the total. In that simulation drop, relabel and no cleaning gave the same clean-test accuracy (0.764 to 0.765), because a low-capacity linear model on balanced data is quite robust to 5% noise; the gain from cleaning shows up in evaluation labels and in flexible models that memorise noise, not here. Dropping or relabelling would have touched 127 rows that were actually correct.
 
 **Follow-ups:**
 - Would you use soft down-weighting? Yes when review is not possible: weight a row by 1 minus the estimated probability that its label is wrong, so uncertain rows count less without being deleted.
@@ -4032,7 +4043,7 @@ The text above matches this run: 62% precision, interval 51.7% to 71.5%, so abou
 - Strong: asks which rare classes matter and reports per-class numbers with intervals.
 - Strong: handles rare classes in the training folds only and tunes per-class thresholds on validation.
 - Weak: "91% is good", or "use SMOTE" with no metric and no split discipline.
-- Cross-reference: Book 1 Part 3 has "Multiclass metrics: macro vs micro vs weighted F1. When do you pick each?" and "How do you extend ROC-AUC and calibration to multiclass problems (one-vs-rest, one-vs-one, macro/weighted)?".
+- Cross-reference: Book 1 Part 3 Q17 has "Multiclass metrics: macro vs micro vs weighted F1. When do you pick each?" and Book 1 Part 3 Q36 has "How do you extend ROC-AUC and calibration to multiclass problems (one-vs-rest, one-vs-one, macro/weighted)?".
 
 **Example:** (illustrative numbers) Class sizes 40,000, 15,000, 13,000, 11,000, 9,000, 5,000, 3,500 and the five rare ones 900, 800, 700, 600, 500 (total 100,000, so the rare five are 3.5%). The big classes have recall about 0.83 to 0.94 and the rare ones 0.55, 0.50, 0.45, 0.40 and 0.35. Accuracy comes to 91.0%, macro-F1 only 0.705, and the macro-recall over the rare five is 0.45. If the rare classes are all wrong, accuracy loses at most 3.5 points. Weak answer: "91% accuracy, good enough." Strong answer: "Accuracy hides the rare classes. I would report per-class P/R/F1 and macro-F1, then fix the rare classes with stratified folds, class weights and thresholds."
 
@@ -4095,7 +4106,7 @@ class 12 n=   500 precision=0.25 recall=0.35 F1=0.29
 baseline accuracy, always predict class 1: 0.4
 class 12 test positives 125, recall 0.35, 95% CI 0.27-0.44
 ```
-The text above matches this run: accuracy 0.9102, macro-F1 0.705 and weighted-F1 0.912, so weighted-F1 repeats the accuracy story while macro-F1 shows the gap. The rare five hold 3.5% of the tickets and have a macro recall of 0.45. An always-class-1 baseline gets 0.40. For class 12 a test set with 125 examples (25% of its 500 tickets) gives recall 0.35 with a 95% interval of 0.27 to 0.44.
+What the run shows: accuracy 0.9102, macro-F1 0.705 and weighted-F1 0.912, so weighted-F1 repeats the accuracy story while macro-F1 shows the gap. The rare five hold 3.5% of the tickets and have a macro recall of 0.45. An always-class-1 baseline gets 0.40. For class 12 a test set with 125 examples (25% of its 500 tickets) gives recall 0.35 with a 95% interval of 0.27 to 0.44.
 
 **Follow-ups:**
 - Why not only macro-F1? It hides which class is weak and gives equal weight to a class the business may not care about; use it as the headline and keep the table.
@@ -4122,7 +4133,7 @@ The text above matches this run: accuracy 0.9102, macro-F1 0.705 and weighted-F1
 4. Build a better test set: more positives. For 5 points of half-width around 70% you need about 323 positives. At a 0.1% rate that is 323,000 rows, so collect positives over a longer period, pool several time windows or regions, or label more of the backlog.
 5. Enrich the test set, with care: keep all positives and a random share of negatives (say 5%), then weight each kept negative by 20 when computing precision and false-alarm rates. This shrinks the set and the labelling cost, but it does not narrow the recall interval, which depends only on the number of positives.
 6. Use cross-validated or bootstrap out-of-fold scores across all data to get more positives into evaluation, and keep a time-based final check.
-7. Claim carefully: "On a small test with 20 positives, the new model caught 14 and the old 12; this is not statistically distinguishable. We need about 300 positives to resolve a 10-point difference" and say what extra evidence you will gather.
+7. Claim carefully: "On a small test with 20 positives, the new model caught 14 and the old 12; this is not statistically distinguishable. To detect a 10-point gap with 80% power we need roughly 75 to 235 shared positives, depending on how often the models disagree" and say what extra evidence you will gather.
 
 **Metrics:**
 - Recall = positives caught / positives (14 / 20). Report with an exact 95% interval.
@@ -4142,9 +4153,9 @@ The text above matches this run: accuracy 0.9102, macro-F1 0.705 and weighted-F1
 - Strong: proposes a paired test and a plan for more positives (count them, not rows).
 - Strong: knows enrichment needs reweighting and does not shrink the recall interval.
 - Weak: "70% beats 60%", or "add more negatives".
-- Cross-reference: Book 1 Part 3 has "How do you compare two classifiers statistically? Bootstrap CI for AUC, DeLong test, McNemar test."
+- Cross-reference: Book 1 Part 3 Q35 has "How do you compare two classifiers statistically? Bootstrap CI for AUC, DeLong test, McNemar test."
 
-**Example:** (illustrative numbers) New model catches 14 of 20 (70%), old catches 12 (60%). If 10 of the positives are caught by both, then new-only = 14 - 10 = 4 and old-only = 12 - 10 = 2. Under the null each discordant case is a coin flip, so the exact two-sided p-value for 4 versus 2 is about 0.69. Even if the old model's 12 are all inside the new model's 14 (2 versus 0) the p-value is 0.5. Weak answer: "recall rose from 60% to 70%, ship it." Strong answer: "20 positives cannot tell 70% from 60%; I would pair the models, report intervals and collect about 300 positives."
+**Example:** (illustrative numbers) New model catches 14 of 20 (70%), old catches 12 (60%). If 10 of the positives are caught by both, then new-only = 14 - 10 = 4 and old-only = 12 - 10 = 2. Under the null each discordant case is a coin flip, so the exact two-sided p-value for 4 versus 2 is about 0.69. Even if the old model's 12 are all inside the new model's 14 (2 versus 0) the p-value is 0.5. Weak answer: "recall rose from 60% to 70%, ship it." Strong answer: "20 positives cannot tell 70% from 60%; I would pair the models, report intervals and collect a few hundred positives."
 
 **Code:**
 ```python
@@ -4183,7 +4194,12 @@ n_pos = math.ceil(1.96 ** 2 * 0.7 * 0.3 / 0.05 ** 2)
 base = 20 / 20_000
 print("positives for +-5 points on recall 0.7:", n_pos, " rows needed at the current 0.1% rate:", round(n_pos / base))
 assert n_pos == 323 and round(n_pos / base) == 323_000
-# detecting 0.70 vs 0.60 paired, with discordance ~25%: rough n via normal approx on b-c
+# positives needed to detect 0.70 vs 0.60 (two-sided 5%, 80% power), normal approximations
+def n_paired(discord, d=0.10): return math.ceil((1.96 * discord ** 0.5 + 0.8416 * (discord - d * d) ** 0.5) ** 2 / d ** 2)
+pbar = 0.65
+n_unpaired = math.ceil((1.96 * (2 * pbar * (1 - pbar)) ** 0.5 + 0.8416 * (0.7 * 0.3 + 0.6 * 0.4) ** 0.5) ** 2 / 0.10 ** 2)
+print("paired positives needed at discordance 0.10 / 0.20 / 0.30:", [n_paired(x) for x in (0.10, 0.20, 0.30)], "; two separate test sets:", n_unpaired, "each")
+assert 70 < n_paired(0.10) < 90 and 220 < n_paired(0.30) < 240 and 340 < n_unpaired < 370
 # simulate: how often does a truly WORSE (0.60) model look at least as good as a 0.70 one on 20 positives?
 rng = np.random.default_rng(36)
 a = rng.random((200_000, 20)) < 0.70
@@ -4210,11 +4226,12 @@ best case b=2,c=0: two-sided exact McNemar p = 0.5
 overlap 10: new-only 4, old-only 2: p = 0.688
 unpaired Fisher on 14/20 vs 12/20: p = 0.741
 positives for +-5 points on recall 0.7: 323  rows needed at the current 0.1% rate: 323000
+paired positives needed at discordance 0.10 / 0.20 / 0.30: [77, 155, 234] ; two separate test sets: 356 each
 P(truly worse model catches >= as many of 20) : 0.308
 enriched set: rows 1019  positive share 0.02  weight on each negative 20.0
 200 positives: 140 vs 120 caught, exact CIs [(0.631, 0.763), (0.529, 0.668)]
 ```
-The text above matches this run: the exact interval for 14 of 20 is 0.457 to 0.881 and for 12 of 20 is 0.361 to 0.809. The best case for the new model (b = 2, c = 0) gives p = 0.5, the 4-versus-2 split gives 0.688, and an unpaired Fisher test gives 0.741. About 323 positives (323,000 rows at the current 0.1% rate) are needed for a plus or minus 5-point interval at recall 0.7. In a simulation, a model with true recall 0.60 catches at least as many of 20 positives as a model with true recall 0.70 about 30.8% of the time. Enriching to 5% of negatives gives 1,019 rows with 2.0% positives and a weight of 20 per negative, but the recall interval stays as wide. With 200 positives (140 vs 120) the intervals are 0.631 to 0.763 and 0.529 to 0.668, still touching, which is why a paired test on the same rows matters.
+What the run shows: the exact interval for 14 of 20 is 0.457 to 0.881 and for 12 of 20 is 0.361 to 0.809. The best case for the new model (b = 2, c = 0) gives p = 0.5, the 4-versus-2 split gives 0.688, and an unpaired Fisher test gives 0.741. About 323 positives (323,000 rows at the current 0.1% rate) are needed for a plus or minus 5-point interval at recall 0.7. Detecting 0.70 against 0.60 with 80% power needs about 77 to 234 shared positives for a paired test (discordance 0.10 to 0.30), or 356 in each of two separate test sets. In a simulation, a model with true recall 0.60 catches at least as many of 20 positives as a model with true recall 0.70 about 30.8% of the time. Enriching to 5% of negatives gives 1,019 rows with 2.0% positives and a weight of 20 per negative, but the recall interval stays as wide. With 200 positives (140 vs 120) the intervals are 0.631 to 0.763 and 0.529 to 0.668, which still overlap, which is why a paired test on the same rows matters.
 
 **Follow-ups:**
 - Could you bootstrap the 20? You can, but the bootstrap of 20 points is just as uncertain and tends to be too narrow at the extremes; the exact interval is safer.
@@ -4261,7 +4278,7 @@ The text above matches this run: the exact interval for 14 of 20 is 0.457 to 0.8
 - Strong: puts the imputer inside each training fold (a Pipeline) and never uses the target.
 - Strong: mentions the missing indicator and that trees can use missingness directly, with a note that the choice should still be tested.
 - Weak: "always use the median" or "iterative imputation is always better".
-- Cross-reference: Book 1 Part 1 has "How do you handle missing values? Compare dropping, mean/median, model-based imputation and missing-indicator features; when is missingness informative?", Book 1 Part 4 has "How do tree-based models handle missing values, categorical variables, outliers and unscaled features?", and Book 6 Part 3 Q15 "A feature's missing values were filled with the mean target value within each city..." covers the target-leak version.
+- Cross-reference: Book 1 Part 1 Q22 has "How do you handle missing values? Compare dropping, mean/median, model-based imputation and missing-indicator features; when is missingness informative?", Book 1 Part 4 Q14 has "How do tree-based models handle missing values, categorical variables, outliers and unscaled features?", and Book 6 Part 3 Q15 "A feature's missing values were filled with the mean target value within each city..." covers the target-leak version.
 
 **Example:** (illustrative numbers) 100,000 rows, a feature missing in 15,000 (15%). The feature has a standard deviation of 2.3 and is related to two other columns. Median fill guesses the same number for everyone, so its error on hidden values is about as large as the standard deviation (2.4 in my run). A regression from the two related columns brings the error to about 0.7. Weak answer: "median is simple and robust, use it." Strong answer: "mask some known values, compare errors and downstream AUC, keep it in the CV loop, add an indicator."
 
@@ -4358,10 +4375,10 @@ AUC with target-aware imputation (leak): all rows 0.9069   missing-rows only 0.9
 median fitted on all rows: 2.8294  fitted on train part: 2.8376
 MAR check: missing rate in x1 quartiles: [0.031, 0.082, 0.153, 0.336]
 ```
-The text above matches this run: 15.1% of the rows are missing, with the missing rate rising from 3.1% to 33.6% over quartiles of x1, so the pattern is predictable from observed columns. Median imputation has an error of 2.412 (the feature's standard deviation is 2.34), regression imputation 0.694. The downstream effect on AUC is small here because the feature is nearly a function of the two other columns and the model is linear: ceiling 0.9049 with the true values, 0.8988 (median), 0.9031 (regression); on the rows that were actually missing it is 0.8972 (ceiling), 0.8845 (median) and 0.8847 (regression). The missing indicator adds almost nothing (0.8998 vs 0.8988) because this mechanism depends on observed columns only. Target-aware imputation scores 0.9126 on the missing rows, above the 0.8972 ceiling you would get with the real values, which proves it is a leak that cannot be reproduced in production. The median fitted on all rows (2.8294) versus on the training part (2.8376) differs a little, which shows why fitting inside the fold is a habit, not a big effect for a median.
+What the run shows: 15.1% of the rows are missing, with the missing rate rising from 3.1% to 33.6% over quartiles of x1, so the pattern is predictable from observed columns. Median imputation has an error of 2.412 (the feature's standard deviation is 2.34), regression imputation 0.694. The downstream effect on AUC is small here because the feature is nearly a function of the two other columns and the model is linear: ceiling 0.9049 with the true values, 0.8988 (median), 0.9031 (regression); on the rows that were actually missing it is 0.8972 (ceiling), 0.8845 (median) and 0.8847 (regression). The missing indicator adds almost nothing (0.8998 vs 0.8988) because this mechanism depends on observed columns only. Target-aware imputation scores 0.9126 on the missing rows, above the 0.8972 ceiling you would get with the real values, which proves it is a leak that cannot be reproduced in production. The median fitted on all rows (2.8294) versus on the training part (2.8376) differs a little, which shows why fitting inside the fold is a habit, not a big effect for a median.
 
 **Follow-ups:**
-- Will the native tree handling just win? It often does when missingness carries signal, since it learns a branch for missing, but it is not guaranteed and I could not run one here with the standard library; test it against imputed versions on the same folds.
+- Will the native tree handling just win? It often does when missingness carries signal, since it learns a branch for missing, but it is not guaranteed and I did not run one here (my code uses only NumPy and SciPy); test it against imputed versions on the same folds.
 - Why add an indicator? If the reason for missing is related to the outcome, the flag carries information that any fill removes; test it and keep it only if it helps.
 - When do you need multiple imputation? When you report coefficients or intervals and need honest uncertainty; for prediction alone, it is rarely worth the cost.
 
@@ -4405,7 +4422,7 @@ The text above matches this run: 15.1% of the rows are missing, with the missing
 - Strong: states the direction of each bias (recall too high, precision too low, prevalence too low) and why.
 - Strong: proposes a random audit, segment-level sensitivity, and review of high-score unlabelled cases, not one global fudge factor.
 - Weak: "label noise is symmetric, so ignore it", or "just scale recall by 1.25".
-- Cross-reference: Book 1 Part 3 has "Positive-unlabeled learning and noisy labels: when negatives are really unlabeled, how does that change metrics and training?".
+- Cross-reference: Book 1 Part 3 Q46 has "Positive-unlabeled learning and noisy labels: when negatives are really unlabeled, how does that change metrics and training?".
 
 **Example:** (illustrative numbers) The model flags 600 transactions. Labels say 430 of them are fraud (measured precision 71.7%). Investigators check the 170 others and find 28 more true frauds, so true precision is 458 / 600 = 76.3%. Across the whole test set there are 1,925 labelled frauds and 2,420 true frauds (labelled share 79.5%, about 80%); the model catches 430 labelled and 458 true: measured recall 430 / 1,925 = 22.3%, true recall 458 / 2,420 = 18.9%. Weak answer: "recall is 22%, precision is 72%." Strong answer: "labels miss 20% of fraud, so recall is overstated and precision understated; I need an audit-based estimate."
 
@@ -4476,7 +4493,7 @@ recall of hidden frauds: 0.024  recall of seen frauds: 0.302
 audit sample: true frauds 23  labelled 18  est. sensitivity 0.78
 label sensitivity among frauds the model flagged: 0.937  among all frauds: 0.801
 ```
-The text above matches this run: the audit gives 80% sensitivity with an interval of 0.593 to 0.932. In the simulation (true fraud 1.25%, labelled 0.99%, sensitivity 0.791) the top-600 flags have measured precision 0.715 versus true precision 0.763, and measured recall 0.277 versus true recall 0.236. Recall of hidden frauds is 0.024 against 0.302 for seen frauds: the model learned the labelling process. The label sensitivity among frauds the model flagged is 0.937 versus 0.801 overall, which is why one global correction factor does not work. The second audit (23 true frauds, 18 labelled, sensitivity 0.78) shows how wide a 2,000-row audit stays.
+What the run shows: the audit gives 80% sensitivity with an interval of 0.593 to 0.932. In the simulation (true fraud 1.25%, labelled 0.99%, sensitivity 0.791) the top-600 flags have measured precision 0.715 versus true precision 0.763, and measured recall 0.277 versus true recall 0.236. Recall of hidden frauds is 0.024 against 0.302 for seen frauds: the model learned the labelling process. The label sensitivity among frauds the model flagged is 0.937 versus 0.801 overall, which is why one global correction factor does not work. The second audit (23 true frauds, 18 labelled, sensitivity 0.78) shows how wide a 2,000-row audit stays.
 
 **Follow-ups:**
 - Can you correct the metrics with the 80%? Only if label sensitivity is the same for the flagged and the unflagged frauds; it usually is not (0.937 versus 0.801 here), so audit the flagged rows and the unflagged rows separately.
@@ -4523,7 +4540,7 @@ The text above matches this run: the audit gives 80% sensitivity with an interva
 - Strong: proposes inverse propensity weighting from a random sample, implicit feedback, and unbiased evaluation.
 - Strong: notes weights need clipping and a check of effective sample size.
 - Weak: "average rating is 4.3, so users like the catalogue", or "impute the missing ratings with the mean".
-- Cross-reference: Book 6 Part 3 Q26 "An app sent a satisfaction survey to 250,000 users and 10,000 replied..." covers non-response bias in surveys, and Book 1 Part 7 has "Explain matrix factorization for recommendations. How is it trained (SGD vs ALS), why not treat missing entries as zeros, and what does the embedding size control?".
+- Cross-reference: Book 6 Part 3 Q26 "An app sent a satisfaction survey to 250,000 users and 10,000 replied..." covers non-response bias in surveys, and Book 1 Part 7 Q7 has "Explain matrix factorization for recommendations. How is it trained (SGD vs ALS), why not treat missing entries as zeros, and what does the embedding size control?".
 
 **Example:** (illustrative numbers) Suppose 100 watched titles with true ratings: 6 one-star, 10 two-star, 28 three-star, 30 four-star, 26 five-star (mean 3.6). People rate five-star titles 12.5 times as often as one-star ones (about 0.3% of one-star titles get rated against about 4% of five-star ones, which makes the overall rate about 2%). Rated titles then skew to four and five stars and the mean among rated titles is about 4.3. Weak answer: "the average rating is 4.3." Strong answer: "ratings are missing not at random; the random prompt says 3.6; weight by inverse propensity and evaluate on the probe."
 
@@ -4602,7 +4619,7 @@ model trained on observed ratings: mean prediction on probe 4.075  probe mean 3.
 RMSE on observed ratings (last 20,000 rated rows, rated-only view): 0.76  RMSE on the random probe: 1.02
 IPW model: mean prediction on probe 3.587  RMSE on probe 0.89
 ```
-The text above matches this run: with the invented propensities the true mean is 3.6, the rating rate 2.0% and the mean among rated titles 4.313 (simulated 4.308). The random probe gives 3.597 (standard error about 0.012 for 10,000 ratings). Inverse propensity weights estimated from the probe bring the observed mean back to 3.597. A per-title model trained on the observed ratings predicts 4.075 on average for probe items against a probe mean of 3.575, and its RMSE is 0.76 on observed ratings but 1.02 on the random probe. With probe-estimated weights, the mean prediction is 3.587 and the probe RMSE falls to 0.89. The weighted model is better, not perfect, because each title has only a few ratings.
+What the run shows: with the invented propensities the true mean is 3.6, the rating rate 2.0% and the mean among rated titles 4.313 (simulated 4.308). The random probe gives 3.597 (standard error about 0.012 for 10,000 ratings). Inverse propensity weights estimated from the probe bring the observed mean back to 3.597. A per-title model trained on the observed ratings predicts 4.075 on average for probe items against a probe mean of 3.575, and its RMSE is 0.76 on observed ratings but 1.02 on the random probe. With probe-estimated weights, the mean prediction is 3.587 and the probe RMSE falls to 0.89. The weighted model is better, not perfect, because each title has only a few ratings.
 
 **Follow-ups:**
 - Why not impute the missing ratings with the mean? The mean of observed ratings is biased high (4.3) and imputing it just copies the bias into the matrix; missing does not mean "average".
@@ -4648,7 +4665,7 @@ The text above matches this run: with the invented propensities the true mean is
 - Strong: says the correction mainly restores calibration and the threshold, and that ranking (AUC) barely changes.
 - Strong: lists failure modes: instance-dependent noise, a poorly estimated or near-singular T, trusted-label sampling bias.
 - Weak: "just remove the noisy labels" with no way to find them, or "use T without checking it".
-- Cross-reference: Book 6 Part 3 Q34 "On a training set of 28,000 rows, a cross-validated model strongly disagrees with the given label..." for flagging and auditing noisy rows, and Book 1 Part 3 has "Positive-unlabeled learning and noisy labels: when negatives are really unlabeled, how does that change metrics and training?".
+- Cross-reference: Book 6 Part 3 Q34 "On a training set of 28,000 rows, a cross-validated model strongly disagrees with the given label..." for flagging and auditing noisy rows, and Book 1 Part 3 Q46 has "Positive-unlabeled learning and noisy labels: when negatives are really unlabeled, how does that change metrics and training?".
 
 **Example:** (illustrative numbers) Of 500 trusted rows, 164 are positive and 336 negative. The crowd labelled 115 of the positives as positive and 49 as negative, and 326 of the negatives as negative and 10 as positive. Then T[1][0] = 49 / 164 = 0.299 and T[0][1] = 10 / 336 = 0.030. A model that outputs p = 0.60 for an item has noisy-label probability q1 = 0.60 x 0.70 + 0.40 x 0.03 = 0.432. Weak answer: "crowd labels are noisy, collect more." Strong answer: "estimate the flip rates from the trusted set, train with a forward-corrected loss, and validate on trusted labels."
 
@@ -4742,7 +4759,7 @@ instance-dependent noise: positives lost, hard 0.556  easy 0.119
 instance-dependent: AUC naive 0.8146  corrected with one global T 0.8137
 determinant of T (0 means labels carry no information): 0.66  if T=[[.8,.2],[.55,.45]]: 0.25
 ```
-The text above matches this run: the true positive rate is 32.9% but the crowd labels show 25.8%. The 500 trusted rows contain 164 positives and 336 negatives and give T[1][0] = 0.299 and T[0][1] = 0.03 against true 0.30 and 0.04. Across 300 redraws, the standard deviation of the positive-row flip rate is 0.037 against 0.010 for the negative row, so the rare class is the poorly known one. AUC is 0.8196 for the naive, forward-corrected (estimated T) and forward-corrected (true T) models, so ranking does not change, but the mean predicted positive probability is 0.255 for the naive model (truth 0.324), 0.335 with the estimated T and 0.326 with the true T. The model trained on the 500 trusted rows alone gets AUC 0.8188 and a mean of 0.310, which for a simple four-feature model is a serious competitor. When noise depends on the example (positives lost 0.556 of the time on hard items, 0.119 on easy ones), correcting with one global T does not help: AUC 0.8137 against 0.8146 for the naive model. The determinant of T is 0.66 here; for T = [[0.8, 0.2], [0.55, 0.45]] it is 0.25, closer to the point where labels carry no information.
+What the run shows: the true positive rate is 32.9% but the crowd labels show 25.8%. The 500 trusted rows contain 164 positives and 336 negatives and give T[1][0] = 0.299 and T[0][1] = 0.03 against true 0.30 and 0.04. Across 300 redraws, the standard deviation of the positive-row flip rate is 0.037 against 0.010 for the negative row, so the rare class is the poorly known one. AUC is 0.8196 for the naive, forward-corrected (estimated T) and forward-corrected (true T) models, so ranking does not change, but the mean predicted positive probability is 0.255 for the naive model (truth 0.324), 0.335 with the estimated T and 0.326 with the true T. The model trained on the 500 trusted rows alone gets AUC 0.8188 and a mean of 0.310, which for a simple four-feature model is a serious competitor. When noise depends on the example (positives lost 0.556 of the time on hard items, 0.119 on easy ones), correcting with one global T does not help: AUC 0.8137 against 0.8146 for the naive model. The determinant of T is 0.66 here; for T = [[0.8, 0.2], [0.55, 0.45]] it is 0.25, closer to the point where labels carry no information.
 
 **Follow-ups:**
 - Forward or backward correction? Forward correction keeps the loss a valid cross-entropy and is more stable; backward correction needs the inverse of T and can produce negative loss values.
@@ -4852,7 +4869,7 @@ The simulation is invented and easy (wrong labels have much higher loss than any
 
 **Follow-ups:**
 - Why not just oversample the group after dropping? It restores the count but not the lost hard examples; the rows you added back are copies of the easy ones.
-- How do you pick the 5%? From the estimated noise rate (an audit sample), not a fixed number. Here the audit would say about 3%, so 5% already drops too many valid rows. See Q40 in this part (asymmetric label noise).
+- How do you pick the 5%? From the estimated noise rate (an audit sample), not a fixed number. Here the audit would say about 3%, so 5% already drops too many valid rows. See Q34 in this part (estimating the noise rate with an audit).
 
 **Common mistakes:** Treating high loss as proof of a wrong label. Using one global cut-off. Judging the filter on an aggregate metric dominated by the 96% majority. Deleting instead of reviewing or down-weighting. Never auditing per group.
 
@@ -4968,7 +4985,7 @@ This is a toy: a categorical distribution, not a language model. It shows the di
 
 **Common mistakes:** Watching only average loss. Replacing old real data with new synthetic data. Having no provenance tags. Letting the test set include generated text. Assuming a detector can clean the corpus afterwards.
 
-### Q43 ⭐ 🔴 A team labelled training data with one LLM and now uses the same LLM as the judge to measure whether the trained classifier is accurate, and the reported agreement is 96%. Explain the circularity, how you would build an independent evaluation set, and how you would measure and report the bias of the LLM labels by segment.
+### Q43 ⭐⭐ 🔴 A team labelled training data with one LLM and now uses the same LLM as the judge to measure whether the trained classifier is accurate, and the reported agreement is 96%. Explain the circularity, how you would build an independent evaluation set, and how you would measure and report the bias of the LLM labels by segment.
 **Asked at:** AI-era LLM-labelling, weak-supervision and synthetic-data material (an arXiv 2026 abuse-detection paper using LLM annotators, an arXiv survey on LLM-driven synthetic data, an arXiv paper on weak data and model collapse, a Codemia labelling course page); emerging practitioner and research theme, not a confirmed interview staple; search snippets only, not opened
 **Say this first (1 line):** A 96% agreement with the same LLM that made the labels only says the classifier copies the LLM, including its mistakes, so I would build a small independent human-labelled set, sampled by segment, and report accuracy and LLM-label bias per segment with intervals.
 
@@ -5007,7 +5024,7 @@ This is a toy: a categorical distribution, not a language model. It shows the di
 - Weak: "96% is great, ship it."
 - Weak: swaps in a second LLM as the judge and calls it independent.
 
-**Example:** (illustrative numbers) In the code, the LLM has a blind spot in the code-mixed segment (20% of rows). The classifier agrees with the LLM judge on 96.9% of 20,000 test rows. Against human truth it is 91.8% accurate overall and 61.2% accurate in code-mixed rows. LLM labels alone are 60.6% right in that segment versus 97.1% in English. A stratified audit of 400 rows per segment finds 57.8% in code-mixed (plus or minus 4.8) and a population-weighted LLM label accuracy of 89.3%. Weak answer: "96% agreement." Strong answer: "That is copying; the human audit shows about 61% in the code-mixed segment."
+**Example:** (illustrative numbers) In the code, the LLM has a blind spot in the code-mixed segment (20% of rows). The classifier agrees with the LLM judge on 96.9% of 20,000 test rows. Against human truth it is 91.8% accurate overall and 61.2% accurate in code-mixed rows. LLM labels alone are 60.6% right in that segment versus 97.1% in English. A stratified audit of 400 rows per segment finds 57.8% in code-mixed (plus or minus 4.8) and a population-weighted LLM label accuracy of 89.3%. Weak answer: "96% agreement." Strong answer: "That is copying; the human audit puts the LLM labels at about 58% (plus or minus 5) in the code-mixed segment."
 
 **Code:**
 ```python
@@ -5321,7 +5338,7 @@ The churn rates are assumed, and the assumption that declined users behave like 
 
 ### Q46 ⭐ 🔴 An ad system sees 500 conversions in 50,000,000 impressions (1 in 100,000), and training on all rows is too costly, so the team keeps all conversions and 1% of non-conversions. Explain how this affects the calibration and the sampling variance of the model, how to correct the predicted probabilities for bidding, and how you would evaluate offline.
 **Asked at:** Imbalanced-data and fraud-evaluation guides (techinterview.org 'Handling Imbalanced Datasets in Machine Learning', Dataford fraud-evaluation prompts such as 'how do you evaluate a fraud detection model on imbalanced data', a KDnuggets piece on SMOTE misuse, a Coresignal 'class imbalance interview trap' post); commonly reported in public guides for data scientist and ML engineer loops; search snippets only, not opened
-**Say this first (1 line):** Keeping all conversions and 1% of non-conversions loses almost no information but inflates every predicted probability about 100 times, so I correct the odds by the sampling rate before bidding.
+**Say this first (1 line):** Keeping all conversions and 1% of non-conversions loses almost no information but inflates the predicted odds 100 times (so small probabilities look about 100 times too high), so I correct the odds by the sampling rate before bidding.
 
 **Clarifying questions:**
 - Was the 1% sample drawn at random from non-conversions, with no other filter? Why: the correction is only valid if the sampling rate is the same for every non-conversion.
@@ -5842,7 +5859,7 @@ s_share, s_prec, o_prec = 0.20, 0.20, 0.70
 overall = s_share * s_prec + (1 - s_share) * o_prec
 print(f"suspect stratum {s_share*F:,.0f} flags at {s_prec:.0%}, rest {(1-s_share)*F:,.0f} at {o_prec:.0%} -> overall {overall:.0%}")
 assert abs(overall - 0.60) < 1e-12
-# a random 500 contains 100 suspect + 400 other flags: 20 + 280 = 300 fine? (harmful)
+# a random 500 contains 100 suspect + 400 other flags: 20 + 280 = 300 harmful, 200 fine
 print(f"expected harmful in a random 500: {100*s_prec + 400*o_prec:.0f} -> fine {500 - (100*s_prec + 400*o_prec):.0f}")
 assert 100 * s_prec + 400 * o_prec == 300
 
@@ -5897,3 +5914,235 @@ The graph is simulated and easy (honest users share few posts), so the perfect d
 
 **Common mistakes:** Treating the review of flagged items as a measure of recall. Using raw flags as ground truth. Estimating one global precision when the strata differ. Banning a whole topic from training. Using a loose co-flag rule that hits honest users.
 
+
+### Q51 ⭐⭐ 🟡 A sensor feed has gaps in about 20% of its readings. A teammate fills them by linear interpolation over the whole series, then builds features and targets for a model that predicts the next reading, and the offline result is better than anything seen live. Explain what is wrong, how you would prove it, and how you would fill the gaps instead.
+**Asked at:** Editor-designed scenario on time-series leakage for data scientist and ML engineer loops (predictive maintenance, IoT, demand or finance data); no interview page was located for the exact prompt
+**Say this first (1 line):** Linear interpolation draws a line to the next reading, so every filled value contains the future; I would fill using only past readings, never score against a filled target, and give the model a flag and the age of the last real reading.
+
+**Clarifying questions:**
+- At prediction time, is the next reading available? If not, no fill may use it.
+- Why are readings missing: network drop, sensor off, or the machine stopped? A gap caused by the event you predict is a signal, not noise.
+- How long are the gaps? Carrying a value forward for 10 seconds is reasonable; for two hours it is not.
+- Do readings arrive late? A value that exists in the warehouse today may not have existed at decision time.
+- Who else reads the filled table? A filled value that looks real spreads into dashboards and other models.
+
+**Approach:**
+1. State the leak with four numbers. Readings 10, gap, gap, 16: a linear fill writes 12 and 14, so the "current" value 12 already knows that 16 is coming.
+2. Note that a time split does not catch it. The leak is inside each row, not between train and test.
+3. Prove it with a replay: cut the series at time t, run the fill again, and check that every feature at or before t is unchanged. Interpolation and backward fill fail this test.
+4. Fill causally: carry the last value forward up to a maximum age, or use a forecast from past values only. Add `was_filled` and `seconds_since_last_reading`.
+5. Targets: train and score only on rows whose target was really observed.
+6. Use one function for training and serving, and test it with the replay in CI.
+7. Cross-reference: Book 1 Part 6 Q14 covers handling missing timestamps and values in general, and Q31 in this part covers the same replay test for window features.
+
+**Metrics:**
+- Missing share = readings with no value / expected readings.
+- Replay mismatch = feature values that change when later data is removed / feature values checked. It must be 0.
+- Accuracy or error on real targets only, reported separately for rows whose current value was filled.
+- Guardrail: the age of the last real reading at serving, against training.
+
+**Risks:**
+- Removing filled targets but keeping interpolated features still leaks (see the numbers below).
+- Smoothing, centred rolling means and whole-series scaling read the future in the same way.
+- Forward fill over a long outage presents a stale value as current; cap the age.
+- Dropping all gaps biases the data if gaps happen just before failures.
+
+**What the interviewer scores:**
+- Strong: names the future reading as the source and shows it with a tiny series. Weak: "interpolation is standard for time series".
+- Strong: proposes a replay test, not only an argument. Weak: trusts the time split.
+- Strong: treats features and targets separately. Weak: fixes only one.
+- Strong: keeps a flag and the age of the reading. Weak: fills silently.
+
+**Example:** (illustrative simulation) The series is a random walk, so no model can honestly call the next direction better than 50%. With 19.0% of readings missing and filled linearly, the rule "same direction as last time" scores 0.596 when targets are filled too, and 0.531 on real targets only. On the rows whose current value was filled it scores 1.000. With forward fill, which is all serving can do, it scores 0.501.
+- Weak: "Offline is 60%, so live must be a drift problem."
+- Strong: "The fill reads the next reading. Replayed with past data only, the skill is gone."
+
+**Code:**
+```python
+# Q51: filling sensor gaps with a method that reads the future (illustrative simulation)
+import numpy as np
+
+rng = np.random.default_rng(51)
+
+# hand check: readings 10, gap, gap, 16
+x = np.array([10, np.nan, np.nan, 16.0]); t = np.arange(4); ok = ~np.isnan(x)
+lin = np.interp(t, t[ok], x[ok])
+ffill = x[np.maximum.accumulate(np.where(ok, t, 0))]
+print("linear fill :", lin.tolist()); print("forward fill:", ffill.tolist())
+assert lin.tolist() == [10, 12, 14, 16] and ffill.tolist() == [10, 10, 10, 16]
+
+# a random walk: nobody can predict whether the next change is up or down
+n = 200_000
+true = np.cumsum(rng.normal(size=n))
+seen = np.ones(n, bool)
+for start in np.flatnonzero(rng.random(n) < 0.06):
+    seen[start:start + rng.integers(1, 7)] = False      # gaps of 1 to 6 readings
+seen[:2] = True; seen[-1] = True
+print(f"missing share: {1 - seen.mean():.1%}")
+
+idx = np.arange(n)
+f_lin = np.interp(idx, idx[seen], true[seen])                    # uses the NEXT real reading
+f_ffill = true[np.maximum.accumulate(np.where(seen, idx, 0))]    # uses only the past
+
+t = np.arange(1, n - 1)
+def accuracy(f, next_value, rows):
+    """model: 'the next change has the same direction as the last change'."""
+    pred_up = (f[t] - f[t - 1]) >= 0
+    real_up = (next_value[t + 1] - f[t]) >= 0
+    return (pred_up == real_up)[rows].mean()
+
+every = np.ones(len(t), bool)
+real_target = seen[t + 1]
+a_off = accuracy(f_lin, f_lin, every)                 # fill first, then build features and targets
+a_off2 = accuracy(f_lin, true, real_target)           # "I dropped the filled targets"
+a_gap = accuracy(f_lin, true, real_target & ~seen[t]) # rows where the current value was filled
+a_live = accuracy(f_ffill, true, real_target)         # what serving can actually compute
+print(f"offline, linear fill, all targets      : {a_off:.3f}")
+print(f"offline, linear fill, real targets only: {a_off2:.3f}")
+print(f"  of which current value was filled    : {a_gap:.3f}")
+print(f"forward fill, real targets (= live)    : {a_live:.3f}")
+assert a_off > 0.58 and a_off2 > 0.52 and a_gap > 0.999 and abs(a_live - 0.5) < 0.01
+```
+
+**Output (my run):**
+```text
+linear fill : [10.0, 12.0, 14.0, 16.0]
+forward fill: [10.0, 10.0, 10.0, 16.0]
+missing share: 19.0%
+offline, linear fill, all targets      : 0.596
+offline, linear fill, real targets only: 0.531
+  of which current value was filled    : 1.000
+forward fill, real targets (= live)    : 0.501
+```
+
+**Follow-ups:**
+- Is interpolation ever fine? Yes, for a report or a chart built after the fact, where nobody is predicting. Not for features a live model must compute.
+- Would a better imputer (a smoother or a two-sided neural imputer) help? Only if it uses past values only. A two-sided one leaks more cleverly.
+- What if live readings arrive a few minutes late? Then the training features must also be cut at what had arrived by then, using arrival time.
+
+**Common mistakes:** Calling `interpolate()` on the whole table before splitting. Backward fill to remove the first missing values. Scoring against filled targets. Thinking a time split proves there is no leak. No flag for filled values.
+
+### Q52 ⭐⭐ 🟡 Income is missing in 3,000 of 10,000 loan applications (30%). A teammate has an LLM read the uploaded documents to fill it, and the missing share drops to 2% (200 rows). A human audit of 200 filled rows finds 140 correct, 36 values that appear nowhere in the documents and 24 that are a different amount from the document, such as the loan amount. Explain whether you would use the filled values, how you would check them and how you would ship this.
+**Asked at:** Editor-designed scenario on LLM document extraction inside a data pipeline, a current practice theme; no interview page was located for the exact prompt
+**Say this first (1 line):** A lower missing rate is not better data: here the audit says about 30% of the filled values are wrong, so I would accept only values grounded in the document, keep "not found" as a real answer, and record where each value came from.
+
+**Clarifying questions:**
+- Is income used in a credit decision? If so, a wrong value hurts a person, and policy and model-risk review apply.
+- May these documents be sent to this model (privacy, data location, contract)?
+- Does the prompt let the model answer "not found"? If it must return a number, it will invent one.
+- Was the audit a random sample of filled rows? Otherwise 70% correct does not describe the 2,800.
+- Will serving run the same extractor, at the same model and prompt version, before a decision?
+
+**Approach:**
+1. Do the arithmetic. 3,000 - 200 = 2,800 rows were filled. At audit rates that is about 1,960 correct, 504 invented and 336 taken from the wrong field.
+2. Do not use them as they are. An invented income also removes the missing flag, which may itself carry risk (Q7).
+3. Make the extractor return the value and the exact source text, or "not found".
+4. Check in code, not with another prompt alone: the amount must appear in the document (handle formats such as 4,50,000 and 4.5 lakh), and on a line that names income. Send the doubtful ones to a person.
+5. Audit again, by document type and language, on a fresh random sample with an interval.
+6. Keep three states as features: reported by the applicant, extracted and verified, missing. Do not mix them in one column without a source column.
+7. Train and serve with the same extractor version. A change of model or prompt is a data change: re-run the audit and backfill before switching.
+8. Compare the model with and without the extracted values on a time-based holdout, including calibration for the previously missing group.
+
+**Metrics:**
+- Precision of extracted values = correct / extracted values audited (140 / 200 = 70%).
+- Coverage = rows with an accepted value / rows with no reported income.
+- Invented rate = values not in the document / audited values (36 / 200 = 18%). Wrong-field rate = 24 / 200 = 12%.
+- Guardrails: review-queue size, share of "not found" per document type, default rate and calibration by income source.
+
+**Risks:**
+- The in-document check passes a wrong amount that really is in the document, such as the loan amount.
+- Errors may differ by language, scan quality or applicant group, which is a fairness problem.
+- A silent model update by a provider shifts values with no code change.
+- Documents can contain text that tries to instruct the model; treat them as untrusted input.
+
+**What the interviewer scores:**
+- Strong: refuses to equate a lower missing rate with quality. Weak: "missing fell from 30% to 2%, great".
+- Strong: grounding check plus human audit, with numbers. Weak: asks the same LLM to verify itself.
+- Strong: keeps the source of each value and allows abstention. Weak: overwrites the column.
+- Strong: versions the extractor and plans training and serving together. Weak: a one-off backfill.
+
+**Example:** (illustrative numbers) The audit gives 70% correct, with a 95% interval of 63.3% to 75.9%. Even a perfect in-document check would leave precision at 140 / 164 = 85.4%, because the 24 wrong-field values are in the document. That is why a second check on the label, and a review queue, are needed. A plain string search for "450,000" also misses "4,50,000", so the check must parse numbers.
+- Weak: "The LLM is 70% accurate, which is better than missing."
+- Strong: "A wrong number is worse than a known gap. I accept grounded values only and keep the rest missing."
+
+**Code:**
+```python
+# Q52: check LLM-filled income against the source document (illustrative)
+import math
+import re
+
+def amounts(text):
+    """Rupee amounts in a text; handles Indian commas (4,50,000) and '4.5 lakh'."""
+    out = set()
+    for num, unit in re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(lakh)?", text, flags=re.I):
+        out.add(round(float(num.replace(",", "")) * (100_000 if unit else 1)))
+    return out
+
+def income_lines(text):
+    return "\n".join(l for l in text.split("\n") if re.search(r"salary|income|net pay", l, re.I))
+
+def check(value, doc):
+    if value not in amounts(doc):
+        return "reject: not in document"
+    if value not in amounts(income_lines(doc)):
+        return "review: no income label near it"
+    return "accept"
+
+cases = [
+    ("Annual income: Rs 4,50,000\nLoan asked: Rs 2,00,000", 450000),
+    ("Gross salary 4.5 lakh per year", 450000),
+    ("Loan asked: Rs 2,00,000\nPurpose: repairs", 600000),          # invented value
+    ("Annual income: not stated\nLoan asked: Rs 2,00,000", 200000),  # wrong field
+    ("CTC 7,20,000", 720000),                                        # right value, unusual label
+]
+results = [check(v, doc) for doc, v in cases]
+for (doc, v), res in zip(cases, results):
+    print(f"{v:>7} -> {res}")
+assert results == ["accept", "accept", "reject: not in document",
+                   "review: no income label near it", "review: no income label near it"]
+assert "450,000" not in cases[0][0]        # a plain string match on Western commas would miss it
+
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return mid - half, mid + half
+
+total, missing, still = 10_000, 3_000, 200
+filled = missing - still
+audit, right, invented, wrong_field = 200, 140, 36, 24
+assert right + invented + wrong_field == audit
+lo, hi = wilson(right, audit)
+print(f"missing {missing/total:.0%} -> {still/total:.0%}; filled rows {filled:,}")
+print(f"audit: correct {right/audit:.0%} (95% interval {lo:.1%} to {hi:.1%}), "
+      f"invented {invented/audit:.0%}, wrong field {wrong_field/audit:.0%}")
+print(f"expected among filled rows: correct {filled*right//audit:,}, "
+      f"invented {filled*invented//audit:,}, wrong field {filled*wrong_field//audit:,}")
+grounded = right / (right + wrong_field)
+print(f"precision if the in-document check removes every invented value: {grounded:.1%}")
+assert (filled * right // audit, filled * invented // audit, filled * wrong_field // audit) == (1960, 504, 336)
+assert round(grounded, 3) == 0.854
+```
+
+**Output (my run):**
+```text
+ 450000 -> accept
+ 450000 -> accept
+ 600000 -> reject: not in document
+ 200000 -> review: no income label near it
+ 720000 -> review: no income label near it
+missing 30% -> 2%; filled rows 2,800
+audit: correct 70% (95% interval 63.3% to 75.9%), invented 18%, wrong field 12%
+expected among filled rows: correct 1,960, invented 504, wrong field 336
+precision if the in-document check removes every invented value: 85.4%
+```
+
+The test documents are hand-written to show each outcome, including a correct value rejected to review because "CTC" is not in the label list. They are not a measurement of how accurate such checks are.
+
+**Follow-ups:**
+- Why not ask the LLM for a confidence score? It can help to order the review queue, but it must be checked against the audit before anyone relies on it.
+- Would you fine-tune instead? Only after the labels, the prompt and the checks are sound, and with the same audit as the gate.
+- How does this differ from LLM-labelled targets? Q24 is about noisy labels; here the noise is in a feature, so it must also be reproduced at serving time.
+
+**Common mistakes:** Reporting the missing rate as the success metric. Forcing a value for every document. Verifying with the same model. Losing the source of each value. Backfilling training data with a newer extractor than serving uses.
