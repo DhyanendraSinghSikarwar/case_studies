@@ -1,16 +1,16 @@
 # Book 3 — Part 9: Recursive CTEs, hierarchies and graphs in SQL, with pandas equivalents
 
-**Topic:** WITH RECURSIVE syntax, anchor and recursive member, termination, UNION versus UNION ALL and cycles, depth counters and per-engine limits (SQLite LIMIT, MySQL cte_max_recursion_depth, SQL Server MAXRECURSION, PostgreSQL CYCLE and SEARCH, Oracle CONNECT BY, hedged); number and date series; toy recursion (factorial, Fibonacci, powers); employee-manager hierarchies (all reports, chain of command, level, path strings, leaf and root, org-size roll-ups); bill of materials with quantity multiplication; category trees and breadcrumbs; graph reachability, connected components, friends of friends, degrees of separation, flight routes with total cost and shortest paths with cycle guards; topological order of dependencies; state-dependent running calculations (reset by threshold, compound interest, loan amortisation, EWMA, depreciation); recursive CTE versus self-join and window alternatives; storage models (adjacency list, materialized path, nested sets, closure table); deleting and moving subtrees; cycle, orphan and multiple-root detection; performance and safety; and the pandas counterparts (iterative merges, while-loop frontiers, groupby and transform roll-ups, explode for paths, plain-Python BFS and DFS, networkx as a check).
-**Target:** 30  |  **Actual:** 30 (⭐⭐⭐ 12, ⭐⭐ 11, ⭐ 7)  |  **Date:** 2026-10-25  |  **Status:** Answers written (Wave B), Wave C review done
+**Topic:** WITH RECURSIVE syntax, anchor and recursive member, termination, UNION versus UNION ALL and cycles, depth counters and per-engine limits (SQLite LIMIT, MySQL cte_max_recursion_depth, SQL Server MAXRECURSION, PostgreSQL CYCLE and SEARCH, Oracle CONNECT BY, hedged); number and date series; toy recursion (factorial, Fibonacci, powers); employee-manager hierarchies (all reports, chain of command, level, path strings, leaf and root, org-size roll-ups); bill of materials with quantity multiplication; category trees and breadcrumbs; graph reachability, connected components, friends of friends, degrees of separation, flight routes with total cost and shortest paths with cycle guards; topological order of dependencies; cost roll-ups over LLM agent trace trees; state-dependent running calculations (reset by threshold, compound interest, loan amortisation, EWMA, depreciation); recursive CTE versus self-join and window alternatives; storage models (adjacency list, materialized path, nested sets, closure table); deleting and moving subtrees; cycle, orphan and multiple-root detection; performance and safety; and the pandas counterparts (iterative merges, while-loop frontiers, groupby and transform roll-ups, explode for paths, plain-Python BFS and DFS, networkx as a check).
+**Target:** 30  |  **Actual:** 31 (⭐⭐⭐ 3, ⭐⭐ 15, ⭐ 13)  |  **Date:** 2026-10-25, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (SQLite 3.45.1, pandas 3.0.5, networkx 3.6.1)
 
-Scope note: this part covers recursion in SQL and its pandas and plain-Python counterparts. Generic window functions belong to Parts 4 and 5, gaps, islands and sessionization to Part 7 (Q24 there defers the threshold-reset running total to this part), calendar tables and cohorts to Part 6 (Q31 there builds a calendar table with a recursive CTE; the date-series question here points to it and does not repeat it), and graph algorithm libraries are out of scope beyond a library check. Every question states its tables so Wave B can build sample data; keep trees small enough to verify by hand.
+Scope note: this part covers recursion in SQL and its pandas and plain-Python counterparts. Generic window functions belong to Parts 4 and 5, gaps, islands and sessionization to Part 7 (Part 7 Q24 defers the threshold-reset running total to this part), calendar tables and cohorts to Part 6 (Part 6 Q31 builds a calendar table with a recursive CTE; the date-series question here points to it and does not repeat it), and graph algorithm libraries are out of scope beyond a library check. Every question states its tables; most keep trees small enough to verify by hand.
 
-Evidence limits: no candidate-reported SQL questions were found. Sources are official documentation (SQLite lang_with, PostgreSQL WITH queries and MySQL 8.4 recursive CTE pages, all opened), guides (jdsatpathy manager-chain article, DataVidhya recursive hierarchy page, LeetCode 1270 on the doocs mirror, all opened) and search snippets only (SQL Server MAXRECURSION threads, Oracle hierarchical query docs, storage-model blogs, threshold-reset forum threads, datadriven.io, Medium and a 300-questions LinkedIn guide). leetcode.com pages were not opened. 'Asked at' tags are source types, not company reports. Environment (checked by running): SQLite 3.45.1 supports WITH RECURSIVE, LIMIT in the recursive select, ORDER BY as queue order, and power, exp and ln here; it does not support the CYCLE or SEARCH clauses (syntax error), has no generate_series without an extension, and rejects a second reference to the CTE in the recursive member, including inside a subquery (error: multiple recursive references). networkx 3.6.1 is installed; scipy and duckdb are not. All other engines are hedged as not executed.
+Evidence limits: no candidate-reported SQL questions were found. Sources are official documentation (SQLite lang_with, PostgreSQL WITH queries and MySQL 8.4 recursive CTE pages), public guides and problem statements (jdsatpathy, DataVidhya, LeetCode 1270 through a public mirror) and search snippets (SQL Server MAXRECURSION, Oracle hierarchical queries, storage-model blogs, threshold-reset forum threads). 'Asked at' tags are source types or judgement, not company reports. Environment (checked by running): SQLite 3.45.1 supports WITH RECURSIVE, LIMIT in the recursive select, ORDER BY as queue order, and power, exp and ln here; it does not support the CYCLE or SEARCH clauses (syntax error), has no generate_series here, and rejects a second reference to the CTE in the recursive member, including inside a subquery (error: multiple recursive references); the same probes behaved identically on SQLite 3.55.0. The blocks that import networkx need it installed (`pip install networkx`; outputs shown with 3.6.1, also run with 3.7). scipy and duckdb are not used. All other engines are hedged as not executed.
 
 ---
 
 ### Q1 ⭐⭐⭐ 🟢 How a recursive CTE executes: explain WITH RECURSIVE step by step using counter(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM counter WHERE n < 5). Name the anchor member and the recursive member, describe what the working table (queue) holds at each round, why the recursion stops (the recursive member returns no rows), what happens if the WHERE n < 5 is removed, and the rules the recursive member must follow (self-reference once, no aggregates or window functions in SQLite and MySQL). Show the round-by-round rows on this example and the same engine words for PostgreSQL (working table, intermediate table) and SQLite (queue). Say which row order is guaranteed (none without ORDER BY on the outer query).
-**Asked at:** SQLite lang_with documentation (opened: compound SELECT with a non-recursive initial select, UNION discards rows already queued and stops cycles, UNION ALL needs little memory, LIMIT on the recursive select, ORDER BY in the recursive select as queue order for breadth-first or depth-first, no aggregates or windows in the recursive select, queue algorithm) plus PostgreSQL WITH queries documentation (opened: working table and intermediate table evaluation); official documentation, not candidate reports; analyst, data scientist and data engineer rounds
+**Asked at:** grounded in the SQLite lang_with and PostgreSQL WITH queries documentation; official documentation, not candidate reports; analyst, data scientist and data engineer rounds
 **Say this first (1 line):** A recursive CTE is a loop: the anchor member runs once and seeds a queue, then the recursive member runs on the rows of the previous round only, adds what it returns to the result and the queue, and the whole thing stops the first time a round returns no rows; remove `WHERE n < 5` and a round never comes back empty, so it never stops.
 
 **Schema and sample data:** no table is needed; the anchor is the constant 1. (The later questions use real tables.)
@@ -52,7 +52,7 @@ pd_df = pd.concat(frames, ignore_index=True)
 
 - Why it stops: round 5 returns zero rows. The engine does not look at the result or count rounds; an empty round is the only stop signal.
 - Without `WHERE n < 5`: the stop test is gone, every round returns one row, and the query runs until memory, a row limit, a timer or an engine recursion limit stops it. In my run a bounded demo (outer `LIMIT 8`, or `LIMIT 8` inside the recursive select) returns 1 to 8 and then stops.
-- Terminology: SQLite calls the working set a queue (a row is taken out, the recursive member runs on it, new rows are added). PostgreSQL's documentation describes a working table (the previous round) and an intermediate table (the new round, where `UNION` discards duplicates) that replaces it. Same idea, different words; I read both pages, I did not run PostgreSQL.
+- Terminology: SQLite calls the working set a queue (a row is taken out, the recursive member runs on it, new rows are added). PostgreSQL's documentation describes a working table (the previous round) and an intermediate table (the new round, where `UNION` discards duplicates) that replaces it. Same idea, different words; PostgreSQL was not run.
 - Row order: none is guaranteed. SQLite happened to return 1 to 5 in queue order, but only the outer `ORDER BY` is a promise (the run shows `ORDER BY 1 DESC` giving 5 to 1).
 
 **Code:** run with `python3 -I`. The assert compares the manual round replay, the pandas loop and the SQL result as lists ordered by `n`; the bad queries are caught and their real SQLite error messages are printed.
@@ -168,7 +168,7 @@ asserts passed
 - Empty anchor (`SELECT 1 WHERE 0`): the queue starts empty, the recursive member never runs, the result is empty (printed `[]`).
 - Anchor already fails the stop test (`SELECT 9 ... WHERE n < 5`): you still get the anchor row, 9, and nothing else. The stop condition is checked only in the recursive member, never against the anchor.
 - `UNION ALL` versus `UNION`: `UNION` also drops a row that was already produced, which is the cycle protection discussed in Q7.
-- Rules in SQLite 3.45.1, each verified by running: an aggregate in the recursive member gives `recursive aggregate queries not supported`; a window function gives `cannot use window functions in recursive queries`; a second reference to `counter` gives `multiple references to recursive table: c` (a self-join of the CTE is the usual way to hit it); a recursive select placed first gives `circular reference: c`. MySQL also forbids `GROUP BY`, `ORDER BY` and `DISTINCT` in the recursive part (opened documentation, not executed). The rule lists for other engines are from documentation only, not executed.
+- Rules in SQLite 3.45.1, each verified by running: an aggregate in the recursive member gives `recursive aggregate queries not supported`; a window function gives `cannot use window functions in recursive queries`; a second reference to `counter` gives `multiple references to recursive table: c` (a self-join of the CTE is the usual way to hit it); a recursive select placed first gives `circular reference: c`. MySQL also forbids `GROUP BY`, `ORDER BY` and `DISTINCT` in the recursive part (MySQL documentation, not executed). The rule lists for other engines are from documentation only, not executed.
 - SQLite accepted `WITH c(n) AS (...)` without the `RECURSIVE` keyword (5 rows). MySQL requires `RECURSIVE`; SQL Server writes plain `WITH` and does not accept `RECURSIVE` (documentation and search snippets, not executed). Write `WITH RECURSIVE` where the engine allows it.
 
 **Then explain:**
@@ -190,7 +190,7 @@ asserts passed
 - Relying on the order SQLite happens to return.
 
 ### Q2 ⭐⭐⭐ 🟢 Number series and calendar spine: sales(sale_date, amount) with gaps (no rows on some days between 2024-03-01 and 2024-03-10). Generate the integers 1 to 10 and then every date in the range with a recursive CTE (SQLite date(d, '+1 day')), LEFT JOIN sales to return one row per day with 0 for missing days, and the seven-day moving total on the filled series. State why the stop condition is on the date, what changes in MySQL (date + INTERVAL 1 DAY, cte_max_recursion_depth default 1000 for long ranges), PostgreSQL generate_series and SQL Server (MAXRECURSION default 100), all not executed, and point to Part 6 Q31 (calendar table) and the pandas pd.date_range equivalent with reindex.
-**Asked at:** MySQL 8.4 recursive CTE documentation (opened: WITH RECURSIVE keyword, cte_max_recursion_depth default 1000, max_execution_time, LIMIT inside the recursive part, no aggregates, window functions, GROUP BY, ORDER BY or DISTINCT in the recursive part, column types fixed by the anchor, Fibonacci, date series and employee path examples) plus SQL Server MAXRECURSION search snippets (default 100, Msg 530, range 0 to 32767, hint on the outer statement, not opened); documentation and community answers, not candidate reports; analyst and data engineer rounds on MySQL and SQL Server stacks
+**Asked at:** MySQL 8.4 recursive CTE documentation (its examples include Fibonacci, a date series and an employee path) and SQL Server MAXRECURSION material seen as search snippets; documentation and community answers, not candidate reports; analyst and data engineer rounds on MySQL and SQL Server stacks
 **Say this first (1 line):** Generate the days with a recursive CTE that starts at the first date and adds `date(d, '+1 day')` until the last date, LEFT JOIN the daily sales onto that spine (summed per day first) with `COALESCE(..., 0)` for empty days, and take the seven-day total as a `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` sum over the filled series, because only a filled series makes "6 rows back" mean "6 days back".
 
 **Schema and sample data:** nine sales rows on purpose messy: two rows on 03-02, a day (03-07) whose only amount is NULL, two rows outside the range (02-28 and 03-12), and no rows on 03-03, 03-05, 03-06 and 03-09. Dates are ISO text.
@@ -354,7 +354,7 @@ asserts passed
 
 **Then explain:**
 - The spine is the left side; facts are joined to it. Gaps become 0 rather than missing rows.
-- Other engines, all not executed here: MySQL 8 uses `d + INTERVAL 1 DAY` inside `WITH RECURSIVE` and stops at `cte_max_recursion_depth` (default 1000) on a long range, so a three-year daily spine needs the variable raised. SQL Server uses `DATEADD(day, 1, d)` without the word `RECURSIVE` and stops at `MAXRECURSION` (default 100) unless you add `OPTION (MAXRECURSION 0)` (0 means no limit) at the end of the outer statement. PostgreSQL has `generate_series('2024-03-01'::date, '2024-03-10', '1 day')`, no recursion needed. SQLite 3.45.1 has no `generate_series` here (checked: no such table).
+- Other engines, all not executed here: MySQL 8 uses `d + INTERVAL 1 DAY` inside `WITH RECURSIVE` and stops at `cte_max_recursion_depth` (default 1000) on a long range, so a three-year daily spine needs the variable raised. SQL Server uses `DATEADD(day, 1, d)` without the word `RECURSIVE` and stops at `MAXRECURSION` (default 100) unless you add `OPTION (MAXRECURSION 0)` (0 means no limit) at the end of the outer statement. PostgreSQL has `generate_series('2024-03-01'::date, '2024-03-10', '1 day')`, no recursion needed. SQL Server 2022 and later has `GENERATE_SERIES` for numbers (database compatibility level 160 or higher), which you turn into dates with `DATEADD`, so it also avoids the recursion cap. SQLite 3.45.1 has no `generate_series` here (checked: no such table).
 - For a reusable spine, build a physical calendar table once; Part 6 Q31 builds that calendar table with the recursive CTE and the holiday join, so I do not repeat it here.
 - In pandas, `reindex(days, fill_value=0)` after `groupby` is the whole idea; `asfreq("D")` and `resample("D").sum()` are other ways to get the same filled series.
 
@@ -370,8 +370,8 @@ asserts passed
 - Stopping on `d <= :stop` and getting an extra day, or forgetting the range guard.
 - Letting a NULL amount turn the day's total into NULL.
 
-### Q3 ⭐⭐⭐ 🟢 Toy recursion with carried state: with a recursive CTE produce (a) n and n! for n from 1 to 10, (b) the first 15 Fibonacci numbers using columns (n, fib, next_fib), (c) powers of 2 up to 2^20, and (d) the digits of a number split into rows. Explain why state is carried as extra columns (a recursive member sees only the previous row, not the history), what happens when the factorial grows past the 64-bit integer range in SQLite (it turns into a float) and in other engines (overflow error or exact numerics, hedged, not executed), and that these are teaching problems, not production uses. Include the pandas or Python loop check with asserts.
-**Asked at:** MySQL 8.4 recursive CTE documentation (opened: WITH RECURSIVE keyword, cte_max_recursion_depth default 1000, max_execution_time, LIMIT inside the recursive part, no aggregates, window functions, GROUP BY, ORDER BY or DISTINCT in the recursive part, column types fixed by the anchor, Fibonacci, date series and employee path examples) plus SQL Server MAXRECURSION search snippets (default 100, Msg 530, range 0 to 32767, hint on the outer statement, not opened); documentation and community answers, not candidate reports; analyst and data engineer rounds on MySQL and SQL Server stacks
+### Q3 ⭐ 🟢 Toy recursion with carried state: with a recursive CTE produce (a) n and n! for n from 1 to 10, (b) the first 15 Fibonacci numbers using columns (n, fib, next_fib), (c) powers of 2 up to 2^20, and (d) the digits of a number split into rows. Explain why state is carried as extra columns (a recursive member sees only the previous row, not the history), what happens when the factorial grows past the 64-bit integer range in SQLite (it turns into a float) and in other engines (overflow error or exact numerics, hedged, not executed), and that these are teaching problems, not production uses. Include the pandas or Python loop check with asserts.
+**Asked at:** MySQL 8.4 recursive CTE documentation (its examples include Fibonacci, a date series and an employee path) and SQL Server MAXRECURSION material seen as search snippets; documentation and community answers, not candidate reports; analyst and data engineer rounds on MySQL and SQL Server stacks
 **Say this first (1 line):** The recursive member only sees the previous row, so any history it needs (the running product, the previous Fibonacci number, the remaining digits) has to travel as extra columns in every row; and in SQLite integer arithmetic that overflows 64 bits silently turns into a REAL (floating point) number, which I verified by running factorial to 40, so these are teaching problems, not production tools.
 
 **Schema and sample data:** no tables; every query starts from constants. The digits query takes the number as a parameter (`:num`, 90210 in the main run).
@@ -552,7 +552,7 @@ asserts passed
 **Edge cases:**
 - Overflow in SQLite (run): `fact` is an integer up to 20! = 2432902008176640000 (below 9223372036854775807). 21! is returned as a REAL (`5.109094217170944e+19`), not an error. 21! and 22! still match the exact value digit for digit (they have many factors of 2, so a double holds them exactly), but 25!, 30! and 40! do not (`digits equal exact n!: False`): the float has lost the low digits. So the dangerous part is that nothing fails; the type quietly changes and the numbers become approximate.
 - Fibonacci overflows later: F(92) fits as an integer, F(93) = 12200160415121876738 comes back as a REAL (`1.2200160415121877e+19`, not exact). A plain `SELECT 9223372036854775807 + 1` also returns a REAL in my run.
-- Other engines, from memory and not executed: PostgreSQL `bigint` would raise "bigint out of range" and `numeric` is exact for large values; MySQL integer overflow raises an out-of-range error for `BIGINT` in strict mode; SQL Server raises an arithmetic overflow error. In all of these the fix is to cast the anchor to a wide exact type (for example `CAST(1 AS DECIMAL(38,0))` or `NUMERIC`), because the column type is fixed by the anchor in MySQL and SQL Server. MySQL's documentation (opened) says exactly that about anchor types.
+- Other engines, from memory and not executed: PostgreSQL `bigint` would raise "bigint out of range" and `numeric` is exact for large values; MySQL raises an out-of-range error for `BIGINT` arithmetic; SQL Server raises an arithmetic overflow error. In all of these the fix is to cast the anchor to a wide exact type (for example `CAST(1 AS DECIMAL(38,0))` or `NUMERIC`), because the column type is fixed by the anchor in MySQL and SQL Server. MySQL's documentation says exactly that about anchor types.
 - Digits of 0 return `[0]`; of -705 return `[7, 0, 5]` because of `abs()`. Without `abs`, `%` of a negative number returns a negative digit (`-705 % 10` is -5 in SQLite, checked).
 - Stop conditions here are on the data (`n < 10`, `rest > 0`), so no guard is needed; still, a typo that drops the `WHERE` makes all four endless.
 
@@ -574,7 +574,7 @@ asserts passed
 - Forgetting that `/` on two integers is integer division in SQLite (it truncates), but a division by a REAL is not.
 
 ### Q4 ⭐⭐⭐ 🟢 All reports under a manager: employees(emp_id, manager_id, name, salary) where the CEO has manager_id NULL. Return everyone who reports to manager 3 directly or indirectly, with their level below that manager (1 for direct reports). This is the general form of LeetCode 1270 (all people who report to the head, directly or indirectly, with at most three levels). Show the recursive CTE, the fixed two- or three-join version that works only for known depth, and why the recursive version needs no change when the org gets deeper. State whether the starting manager should appear in the output.
-**Asked at:** LeetCode 1270 All People Report to the Given Manager (doocs mirror opened: head is employee 1, chain at most three managers, two self-joins; the 'given manager' framing at Hello Interview and DataVidhya seen only as search snippets, so a general version is an expert extension); public problem bank, not a candidate report; analyst and data scientist screens
+**Asked at:** LeetCode 1270 All People Report to the Given Manager (statement summarised from a public mirror: head is employee 1, chain of at most three managers; the general 'given manager' form is an expert extension); public problem bank, not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** Anchor on the direct reports of the manager (`manager_id = 3`, level 1), then join `employees` to the CTE on `e.manager_id = sub.emp_id` with level + 1, and the query stops by itself when a row has no reports; the fixed two- or three-join version gives the same answer only up to its built-in depth, and I leave the starting manager out of the output (level 1 means direct report) unless the interviewer wants him as level 0.
 
 **Schema and sample data:** thirteen employees. Tim (1) is the CEO with a NULL manager. Hari (3) manages Ben (5) and Chen (6). Ben manages Dev (7) and Esha (8); Chen manages Farid (9); Dev manages Gita (10) and Hugo (11); Gita manages Ivy (12). Jay (13) is an orphan whose manager 99 is not in the table. Salaries are toy column data (used in Q9).
@@ -791,8 +791,8 @@ asserts passed
 - `NOT IN` or `= NULL` on a nullable `manager_id`.
 - Putting the boss in the output without saying so, or putting him in as level 1.
 
-### Q5 ⭐⭐⭐ 🟢 Chain of command upwards: employees(emp_id, manager_id, name). For employee 'Ram' (emp_id 10) return every manager up to the CEO, with level 0 for Ram, 1 for his manager and so on, and the chain as one string 'Ram > Shyam > Hari > Radha > Tim'. Show the upward recursion (join e.emp_id = cte.manager_id), explain why it stops at the CEO (manager_id is NULL so the join finds nothing), what happens with an employee whose manager_id points to a missing row, and how to return the number of levels to the top for every employee at once rather than for one.
-**Asked at:** employee-manager hierarchy guides: jdsatpathy Substack 'Find All Managers of an Employee Up to the CEO' (opened; anchor at the employee, join employee to manager, no cycle guard, UNION ALL), DataVidhya recursive hierarchy pattern page (opened; reports under a manager, ancestors of a category, paths in a dependency graph, depth tracking and cycle detection), and search snippets of datadriven.io and a Medium recursive CTE interview post (not opened); guides, not candidate reports; analyst and data engineer rounds at product companies, GCCs and consulting firms
+### Q5 ⭐⭐ 🟢 Chain of command upwards: employees(emp_id, manager_id, name). For employee 'Ram' (emp_id 10) return every manager up to the CEO, with level 0 for Ram, 1 for his manager and so on, and the chain as one string 'Ram > Shyam > Hari > Radha > Tim'. Show the upward recursion (join e.emp_id = cte.manager_id), explain why it stops at the CEO (manager_id is NULL so the join finds nothing), what happens with an employee whose manager_id points to a missing row, and how to return the number of levels to the top for every employee at once rather than for one.
+**Asked at:** public guides on employee-manager hierarchies (a jdsatpathy article on finding every manager up to the CEO, DataVidhya's recursive hierarchy pattern page; datadriven.io and a Medium post seen as search snippets); guides, not candidate reports; analyst and data engineer rounds
 **Say this first (1 line):** Anchor on Ram (level 0), then join `employees e ON e.emp_id = chain.manager_id` so each round fetches the manager of the previous row, appending the name to a path string; it stops at the CEO because his `manager_id` is NULL and `emp_id = NULL` never matches, and for "levels to the top for everyone" I anchor on all employees, carry the starting id along, and take `MAX(level)` per start.
 
 **Schema and sample data:** ten employees: the chain Ram (10) to Shyam (4) to Hari (3) to Radha (2) to Tim (1, NULL manager), plus Sita (11) under Hari. Three bad rows on purpose: Orphan (20) with a missing manager 99, LoopA and LoopB (30 and 31) managing each other, and Self (40) managing himself.
@@ -1009,8 +1009,8 @@ asserts passed
 - Reporting `level = 0` for an orphan as if it were the CEO.
 - Concatenating without a delimiter, which makes ids 1 and 11 indistinguishable in a visited string.
 
-### Q6 ⭐⭐⭐ 🟡 Level, path and leaf or root flags: employees(emp_id, manager_id, name, salary). Return for every employee the level (CEO = 0), the path of names from the CEO ('Tim/Radha/Hari'), an indented name for display, is_root and is_leaf flags (leaf = nobody reports to them), and sort the output so each manager is followed by their subtree (depth-first). Show how the path column is the sort key, why path strings sort wrongly for numeric ids ('10' before '2') and the zero-padded fix, how ORDER BY in the recursive member gives breadth-first or depth-first queue order in SQLite, and the PostgreSQL SEARCH DEPTH FIRST clause (not executed).
-**Asked at:** SQLite lang_with documentation (opened: compound SELECT with a non-recursive initial select, UNION discards rows already queued and stops cycles, UNION ALL needs little memory, LIMIT on the recursive select, ORDER BY in the recursive select as queue order for breadth-first or depth-first, no aggregates or windows in the recursive select, queue algorithm) plus PostgreSQL WITH queries documentation (opened: working table and intermediate table evaluation); official documentation, not candidate reports; analyst, data scientist and data engineer rounds
+### Q6 ⭐⭐ 🟡 Level, path and leaf or root flags: employees(emp_id, manager_id, name, salary). Return for every employee the level (CEO = 0), the path of names from the CEO ('Tim/Radha/Hari'), an indented name for display, is_root and is_leaf flags (leaf = nobody reports to them), and sort the output so each manager is followed by their subtree (depth-first). Show how the path column is the sort key, why path strings sort wrongly for numeric ids ('10' before '2') and the zero-padded fix, how ORDER BY in the recursive member gives breadth-first or depth-first queue order in SQLite, and the PostgreSQL SEARCH DEPTH FIRST clause (not executed).
+**Asked at:** grounded in the SQLite lang_with and PostgreSQL WITH queries documentation; official documentation, not candidate reports; analyst, data scientist and data engineer rounds
 **Say this first (1 line):** Start at the root (`manager_id IS NULL`, level 0) and carry three things down: the level, the name path and a sort key made of zero-padded ids; the final `ORDER BY` on that sort key gives depth-first order (each manager followed by his subtree), `is_leaf` is a `NOT EXISTS` on the table and `is_root` is level 0, and padding matters because the text `'14'` sorts before `'2'`.
 
 **Schema and sample data:** fourteen employees: the Q4 tree (Tim at the root, ids 1 to 12), Jay (13, orphan with missing manager 99) and Kim (14, a direct report of Tim). Kim exists to expose the text sort bug: under Tim the siblings are 2, 3 and 14.
@@ -1054,19 +1054,19 @@ WITH RECURSIVE t(emp_id, name, level, sortkey) AS (
 )
 SELECT name FROM t                                         -- no outer ORDER BY: order is whatever the queue gave
 ```
- SQLite's documentation (opened) describes `ORDER BY` in the recursive select as the queue order, so `ORDER BY level` style variants give breadth-first and ordering by a depth-descending or path key gives depth-first. It returned the correct depth-first sequence on 3.45.1 in my run, but I would still sort in the final `SELECT`, because the order of an unordered outer query is not a promise.
-- PostgreSQL 14+ writes this as `SEARCH DEPTH FIRST BY emp_id SET ordercol` and orders by `ordercol`; not executed here; the Wave A sources note records that SQLite 3.45.1 gives a syntax error on `SEARCH` and `CYCLE` clauses (checked by running there).
+ SQLite's documentation describes `ORDER BY` in the recursive select as the queue order, so `ORDER BY level` style variants give breadth-first and ordering by a depth-descending or path key gives depth-first. It returned the correct depth-first sequence on 3.45.1 in my run, but I would still sort in the final `SELECT`, because the order of an unordered outer query is not a promise.
+- PostgreSQL 14+ writes this as `SEARCH DEPTH FIRST BY emp_id SET ordercol` and orders by `ordercol`; not executed here; SQLite 3.45.1 gives a syntax error on the `SEARCH` and `CYCLE` clauses (Q21 runs that check).
 
 **pandas answer:** top-down merge loop that carries the same three columns, identical to the Code block:
 ```py
 edges = employees.dropna(subset=["manager_id"]).astype({"manager_id": "int64"})
-cur = employees[employees["manager_id"].isna()].assign(level=0, path=lambda d: d["name"], sortkey=lambda d: d["emp_id"].map("{:03d}".format))
+cur = employees[employees["manager_id"].isna()].assign(level=0, path=lambda d: d["name"], sortkey=lambda d: d["emp_id"].astype(str).str.zfill(3))
 frames = [cur]
 while not cur.empty and cur["level"].iloc[0] < 20:
     cur = (cur[["emp_id", "level", "path", "sortkey"]].rename(columns={"emp_id": "manager_id"})
            .merge(edges[["emp_id", "manager_id", "name"]], on="manager_id")
            .assign(level=lambda d: d["level"] + 1, path=lambda d: d["path"] + "/" + d["name"],
-                   sortkey=lambda d: d["sortkey"] + "/" + d["emp_id"].map("{:03d}".format)))
+                   sortkey=lambda d: d["sortkey"] + "/" + d["emp_id"].astype(str).str.zfill(3)))
     frames.append(cur)
 t = pd.concat(frames, ignore_index=True)
 t["display_name"] = ["  " * l + n for l, n in zip(t["level"], t["name"])]
@@ -1142,13 +1142,13 @@ for r in sql_df.itertuples():
 employees = pd.read_sql_query("SELECT * FROM employees", con)
 # pd:main
 edges = employees.dropna(subset=["manager_id"]).astype({"manager_id": "int64"})
-cur = employees[employees["manager_id"].isna()].assign(level=0, path=lambda d: d["name"], sortkey=lambda d: d["emp_id"].map("{:03d}".format))
+cur = employees[employees["manager_id"].isna()].assign(level=0, path=lambda d: d["name"], sortkey=lambda d: d["emp_id"].astype(str).str.zfill(3))
 frames = [cur]
 while not cur.empty and cur["level"].iloc[0] < 20:
     cur = (cur[["emp_id", "level", "path", "sortkey"]].rename(columns={"emp_id": "manager_id"})
            .merge(edges[["emp_id", "manager_id", "name"]], on="manager_id")
            .assign(level=lambda d: d["level"] + 1, path=lambda d: d["path"] + "/" + d["name"],
-                   sortkey=lambda d: d["sortkey"] + "/" + d["emp_id"].map("{:03d}".format)))
+                   sortkey=lambda d: d["sortkey"] + "/" + d["emp_id"].astype(str).str.zfill(3)))
     frames.append(cur)
 t = pd.concat(frames, ignore_index=True)
 t["display_name"] = ["  " * l + n for l, n in zip(t["level"], t["name"])]
@@ -1204,10 +1204,11 @@ asserts passed
 - Depth guard: `WHERE t.level < 20` keeps a bad loop from running forever (Q8 shows the visited-path check); on a looping row set a top-down query from a real root does not loop anyway, but a restart from a loop node would.
 
 **Then explain:**
-- The sort key does the depth-first ordering; the recursion only builds the rows. Without a key you get breadth-first order (level by level) in most engines, which is not what an org chart display wants.
+- The sort key does the depth-first ordering; the recursion only builds the rows. Without a sort key the row order is not promised (SQLite currently happens to go level by level), which is not what an org chart display wants.
 - Name path versus id path: names for display, ids for ordering and joins.
+- pandas trap: build the padded key with `.astype(str).str.zfill(3)`. `Series.map("{:03d}".format)` on the last, empty frontier keeps the integer dtype, and adding it to a string column raised `TypeError` when pyarrow was installed (pandas 3.0.6).
 - Level 0 for the CEO is a convention; Oracle's `LEVEL` and many guides start at 1.
-- Other engines (not executed): Oracle `START WITH manager_id IS NULL CONNECT BY PRIOR emp_id = manager_id ORDER SIBLINGS BY ...` with `LEVEL`, `SYS_CONNECT_BY_PATH` and `CONNECT_BY_ISLEAF` does this natively (names from the Oracle documentation snippets in the sources note, `ORDER SIBLINGS BY` from memory); SQL Server uses `hierarchyid` or the same CTE with `+` and a padded string.
+- Other engines (not executed): Oracle `START WITH manager_id IS NULL CONNECT BY PRIOR emp_id = manager_id ORDER SIBLINGS BY ...` with `LEVEL`, `SYS_CONNECT_BY_PATH` and `CONNECT_BY_ISLEAF` does this natively (Oracle syntax, not executed); SQL Server uses `hierarchyid` or the same CTE with `+` and a padded string.
 
 **Follow-ups:**
 - Breadth-first instead? Order by `level, sortkey`.
@@ -1220,8 +1221,8 @@ asserts passed
 - Trusting the order of the unordered outer query.
 - Using `NOT IN` on a nullable column for leaf detection.
 
-### Q7 ⭐⭐⭐ 🟡 UNION versus UNION ALL in recursion: edges(src, dst) is a small directed graph in which node D can be reached from A by two routes (A to B to D and A to C to D) and also contains a cycle D to A. Show what UNION ALL does (duplicate rows, then infinite loop on the cycle), what UNION does (dedups whole rows and so terminates on a cycle when no extra column makes rows unique), and why adding a depth or path column to the row defeats UNION's cycle protection. State the cost of UNION (it must remember every row produced) and the PostgreSQL and MySQL equivalents (UNION DISTINCT), with the limits hedged as not executed.
-**Asked at:** PostgreSQL WITH queries documentation (opened: UNION versus UNION ALL on cycles, SEARCH DEPTH or BREADTH FIRST BY ... SET, CYCLE ... SET ... USING, LIMIT on the parent query as a test trick, not to be relied on) and the SQLite lang_with page (opened); official documentation, not candidate reports; analyst and data engineer rounds on PostgreSQL stacks
+### Q7 ⭐⭐ 🟡 UNION versus UNION ALL in recursion: edges(src, dst) is a small directed graph in which node D can be reached from A by two routes (A to B to D and A to C to D) and also contains a cycle D to A. Show what UNION ALL does (duplicate rows, then infinite loop on the cycle), what UNION does (dedups whole rows and so terminates on a cycle when no extra column makes rows unique), and why adding a depth or path column to the row defeats UNION's cycle protection. State the cost of UNION (it must remember every row produced) and the PostgreSQL and MySQL equivalents (UNION DISTINCT), with the limits hedged as not executed.
+**Asked at:** PostgreSQL WITH queries and SQLite lang_with documentation on UNION versus UNION ALL and cycles; official documentation, not candidate reports; analyst and data engineer rounds on PostgreSQL stacks
 **Say this first (1 line):** `UNION ALL` keeps every row, so a node reached by two routes appears twice and a cycle never stops; `UNION` throws away any row it has already produced, so on a key-only row (`node`) the cycle ends by itself, but the moment you add a depth or path column every row is unique again and `UNION` protects nothing; the price is that `UNION` has to remember every row it ever produced.
 
 **Schema and sample data:** five edges. A goes to B and to C; both B and C go to D (two routes to D); D goes back to A (a cycle).
@@ -1444,13 +1445,13 @@ asserts passed
 - `UNION` dedups on the entire row, so two different routes that arrive at D with the same extra columns collapse into one. Whether that is wanted decides the choice (Q10 shows a bill of materials where collapsing is a bug).
 
 **Then explain:**
-- Cycle protection by `UNION` works only when the row is exactly the identity you care about (a node id). A depth, path or cost column makes each row new. The PostgreSQL documentation (opened) says the same and adds that a `LIMIT` on the parent query can stop a loop in a test but is not to be relied on.
+- Cycle protection by `UNION` works only when the row is exactly the identity you care about (a node id). A depth, path or cost column makes each row new. The PostgreSQL documentation says the same and adds that a `LIMIT` on the parent query can stop a loop in a test but is not to be relied on.
 - Cost: `UNION` must keep and compare against every row produced so far (SQLite's documentation says `UNION ALL` needs little memory); `UNION ALL` only holds the current queue. I did not measure it here, Q29 compares route enumeration with distinct reachability.
 - Use `UNION` for reachability and connected components (Q16). Use `UNION ALL` plus a visited path or a depth cap when the route itself matters (Q17, Q23).
-- Other engines (not executed): MySQL and PostgreSQL accept `UNION` or `UNION ALL` (also written `UNION DISTINCT`) between the anchor and the recursive member; SQL Server (from memory) accepts only `UNION ALL` in a recursive CTE; PostgreSQL 14 and later has a `CYCLE ... SET ... USING` clause that tracks visited rows for you; Oracle uses `CONNECT BY NOCYCLE`. SQLite 3.45.1 has no `CYCLE` clause (syntax error, per the sources note's run).
+- Other engines (not executed): MySQL and PostgreSQL accept `UNION` or `UNION ALL` (also written `UNION DISTINCT`) between the anchor and the recursive member; SQL Server (from memory) accepts only `UNION ALL` in a recursive CTE; PostgreSQL 14 and later has a `CYCLE ... SET ... USING` clause that tracks visited rows for you; Oracle uses `CONNECT BY NOCYCLE`. SQLite 3.45.1 has no `CYCLE` clause (syntax error; Q21 runs that check).
 
 **Follow-ups:**
-- Why not just add `DISTINCT` in the recursive member? MySQL forbids it there (opened docs), SQLite's duplicate removal is only through `UNION`, and it would only dedupe within one round, not across rounds.
+- Why not just add `DISTINCT` in the recursive member? MySQL forbids it there (its documentation), and in SQLite only `UNION` removes duplicates across rounds.
 - How do you show the cycle edge itself? Keep the path guard but emit the row with `cycle = 1` when the next node is already on the path (PostgreSQL's `CYCLE` clause does that automatically).
 - Which one is faster? `UNION ALL` per row; but `UNION` can produce far fewer rows when routes multiply, so total work can go either way.
 
@@ -1460,8 +1461,8 @@ asserts passed
 - Not noticing that `UNION` also merges legitimately equal rows.
 - Treating the output of a path enumeration as a list of distinct nodes (D appears once per route).
 
-### Q8 ⭐⭐⭐ 🟡 Debug: my recursive query never terminates. The query lists the subtree of manager 1 on employees(emp_id, manager_id) using UNION ALL, and the data has a loop (emp 7 reports to 9 and 9 reports to 7) plus an employee who is their own manager. Reproduce the hang safely (a LIMIT on the recursive select, or a depth counter), find the bad rows with a query, and fix the query three ways: a depth cap, a visited-path check (path NOT LIKE '%,' || id || ',%'), and UNION on a key-only row. Name the engine-level guards: SQLite LIMIT inside the recursive select, MySQL cte_max_recursion_depth and max_execution_time, SQL Server OPTION (MAXRECURSION n), PostgreSQL CYCLE clause, Oracle NOCYCLE (all hedged, not executed).
-**Asked at:** cycle-handling guides (search snippets only, not opened: manual path string or array of visited ids with a flag, the itprotoday 'Cycling with CTEs' article, Oracle NOCYCLE and CONNECT_BY_ISCYCLE docs, PostgreSQL CYCLE); the opened PostgreSQL page says UNION cannot stop a cycle when a depth column makes every row unique; guides and documentation, not candidate reports; data engineer and analyst rounds
+### Q8 ⭐⭐ 🟡 Debug: my recursive query never terminates. The query lists the subtree of manager 1 on employees(emp_id, manager_id) using UNION ALL, and the data has a loop (emp 7 reports to 9 and 9 reports to 7) plus an employee who is their own manager. Reproduce the hang safely (a LIMIT on the recursive select, or a depth counter), find the bad rows with a query, and fix the query three ways: a depth cap, a visited-path check (path NOT LIKE '%,' || id || ',%'), and UNION on a key-only row. Name the engine-level guards: SQLite LIMIT inside the recursive select, MySQL cte_max_recursion_depth and max_execution_time, SQL Server OPTION (MAXRECURSION n), PostgreSQL CYCLE clause, Oracle NOCYCLE (all hedged, not executed).
+**Asked at:** cycle-handling guides and documentation (manual path or visited list, PostgreSQL CYCLE, Oracle NOCYCLE and CONNECT_BY_ISCYCLE; partly search snippets); not candidate reports; data engineer and analyst rounds
 **Say this first (1 line):** First a premise check: with one `manager_id` per employee, the 7-and-9 loop and the self-managed row cannot hang "the subtree of manager 1", because nobody on a loop reports into it from outside (my run: boss 1 returns 5 rows and stops); the query hangs when the start is on a loop, when the CEO himself sits in a loop, or when you walk upward from below a loop; so I reproduce it with a `LIMIT` inside the recursive select, find the bad rows with an upward walk, and fix it with a depth cap, a visited-path check, or `UNION` on a key-only row, knowing that only the last two give the right answer.
 
 **Schema and sample data:** twelve employees. A normal tree under Tim (1): 2, 3 (under 1), 4, 5 (under 2), 6 (under 3). A loop: 7 reports to 9 and 9 reports to 7. Below the loop: 8 reports to 7, 10 reports to 8. A self-managed employee: 15 reports to 15, with 16 below him.
@@ -1687,7 +1688,7 @@ asserts passed
 - NULL manager: the CEO's NULL is excluded in the finder (`manager_id IS NOT NULL`) and never matches in the join.
 
 **Then explain:**
-- Reproduce safely: `LIMIT` inside the recursive select in SQLite (opened documentation), or a depth counter. Never test an unguarded recursive query without one.
+- Reproduce safely: `LIMIT` inside the recursive select in SQLite (documented for this use), or a depth counter. Never test an unguarded recursive query without one.
 - Find the bad rows with data checks before you patch the query (Q15 gives the whole audit).
 - Three fixes with different meanings: depth cap (terminates, duplicates), path check (correct for routes and loops, costs a growing string), `UNION` on a key (correct for reachability, remembers every row).
 - Engine-level guards, hedged and not executed here: MySQL stops at `cte_max_recursion_depth` (default 1000, then an error) and `max_execution_time`; SQL Server stops at `OPTION (MAXRECURSION n)` with error 530 (default 100, 0 means unlimited; from search snippets); PostgreSQL 14+ has a `CYCLE` clause; Oracle `CONNECT BY NOCYCLE` with `CONNECT_BY_ISCYCLE` (snippets). They are a net, not a cure: the query fails instead of looping.
@@ -1704,8 +1705,8 @@ asserts passed
 - Using `UNION` with a depth column.
 - Leaving a diagnostic query unguarded.
 
-### Q9 ⭐⭐⭐ 🟡 Org-size roll-up: employees(emp_id, manager_id, name, salary). For every manager return the number of reports at any depth and the total salary of that subtree, and then only the managers with at least 3 reports at any depth. Show the closure-style approach (a recursive CTE producing ancestor, descendant pairs, then GROUP BY ancestor), why a plain GROUP BY manager_id counts direct reports only, and why the aggregate must be applied outside the recursive CTE (aggregates are not allowed in the recursive member). Include the pandas version (iterative expansion of the pairs frame then groupby) and assert equality.
-**Asked at:** employee-manager hierarchy guides: jdsatpathy Substack 'Find All Managers of an Employee Up to the CEO' (opened; anchor at the employee, join employee to manager, no cycle guard, UNION ALL), DataVidhya recursive hierarchy pattern page (opened; reports under a manager, ancestors of a category, paths in a dependency graph, depth tracking and cycle detection), and search snippets of datadriven.io and a Medium recursive CTE interview post (not opened); guides, not candidate reports; analyst and data engineer rounds at product companies, GCCs and consulting firms
+### Q9 ⭐⭐ 🟡 Org-size roll-up: employees(emp_id, manager_id, name, salary). For every manager return the number of reports at any depth and the total salary of that subtree, and then only the managers with at least 3 reports at any depth. Show the closure-style approach (a recursive CTE producing ancestor, descendant pairs, then GROUP BY ancestor), why a plain GROUP BY manager_id counts direct reports only, and why the aggregate must be applied outside the recursive CTE (aggregates are not allowed in the recursive member). Include the pandas version (iterative expansion of the pairs frame then groupby) and assert equality.
+**Asked at:** public guides on employee-manager hierarchies (a jdsatpathy article on finding every manager up to the CEO, DataVidhya's recursive hierarchy pattern page; datadriven.io and a Medium post seen as search snippets); guides, not candidate reports; analyst and data engineer rounds
 **Say this first (1 line):** Build the closure pairs (ancestor, descendant) with a recursive CTE, then do the counting and summing outside the CTE with `GROUP BY ancestor` after joining the descendants' salaries; a plain `GROUP BY manager_id` counts direct reports only, and the aggregate cannot live in the recursive member because SQLite and MySQL forbid aggregates there.
 
 **Schema and sample data:** the Q4 tree with two data traps: Ivy (12) has a NULL salary and Jay (13) is an orphan (manager 99 missing). Salaries are toy column data.
@@ -1906,7 +1907,7 @@ asserts passed
 - Letting a NULL salary turn a subtree total into NULL, or dropping NaN groups in pandas.
 - Including the manager's own row in the count without saying so.
 
-### Q10 ⭐⭐⭐ 🟡 Bill of materials explosion with quantity multiplication: parts(part_id, sub_part_id, qty) means one part_id uses qty of sub_part_id, and a part with no row as part_id is a raw component. For top-level product 'BIKE' return the total quantity of every raw component needed to build one bike, multiplying quantities along each path and summing across paths when the same component appears under two sub-assemblies (a wheel shared by a front and rear assembly). Show the path-level rows first, then the SUM per component, and explain why this is a DAG and not a tree, and why UNION would silently collapse legitimate equal rows.
+### Q10 ⭐⭐ 🟡 Bill of materials explosion with quantity multiplication: parts(part_id, sub_part_id, qty) means one part_id uses qty of sub_part_id, and a part with no row as part_id is a raw component. For top-level product 'BIKE' return the total quantity of every raw component needed to build one bike, multiplying quantities along each path and summing across paths when the same component appears under two sub-assemblies (a wheel shared by a front and rear assembly). Show the path-level rows first, then the SUM per component, and explain why this is a DAG and not a tree, and why UNION would silently collapse legitimate equal rows.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds at product companies and GCCs; tested on SQLite 3.45.1
 **Say this first (1 line):** Anchor on the direct components of the product with their quantities, then in each round join the sub-part's own components and multiply the quantity carried so far by the new row's quantity, so every row means "this many of this part per one product via this path"; keep only the raw components (parts that never appear as a `part_id`) and `SUM` the quantity per component, which adds the paths together; use `UNION ALL`, because `UNION` would collapse two legitimately equal rows (the front wheel and the rear wheel) and halve the answer.
 
@@ -2157,7 +2158,7 @@ asserts passed
 - `NOT IN` for the raw test on a nullable column.
 - No cycle guard on data that can be edited by hand.
 
-### Q11 ⭐⭐⭐ 🔴 Degrees of separation and friends of friends: friendships(user_a, user_b) stores each friendship once (a < b), so the graph is undirected. For user 1 return every user within 3 hops with the shortest distance, the friends-of-friends list (distance exactly 2, excluding existing friends and the user), and the count of mutual friends for each suggestion. Show how the edge list is made symmetric with UNION ALL, why a distance guard or visited check is required (friend loops are cycles), and why MIN(distance) over all paths is the shortest path in an unweighted graph.
+### Q11 ⭐⭐ 🔴 Degrees of separation and friends of friends: friendships(user_a, user_b) stores each friendship once (a < b), so the graph is undirected. For user 1 return every user within 3 hops with the shortest distance, the friends-of-friends list (distance exactly 2, excluding existing friends and the user), and the count of mutual friends for each suggestion. Show how the edge list is made symmetric with UNION ALL, why a distance guard or visited check is required (friend loops are cycles), and why MIN(distance) over all paths is the shortest path in an unweighted graph.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds at product companies and GCCs; tested on SQLite 3.45.1
 **Say this first (1 line):** Make the edge list symmetric with `UNION ALL`, walk outwards from user 1 with a recursive CTE that carries a distance and stops at 3, take `MIN(dist)` per user (in an unweighted graph the first level at which a user appears is the shortest path), then friends of friends are the users at distance exactly 2 and the mutual-friend count is the number of their friends who are also friends of user 1.
 
@@ -2387,6 +2388,7 @@ Honest notes from the run: the path-guard version shows user 4 reachable by 4 si
 **Follow-ups:**
 - "People you may know ranked by mutual friends?" Order the `fof` rows by `mutual_friends DESC` and cap with `LIMIT`; ties need a deterministic second key such as `user_id`.
 - "What about a million users?" The recursive CTE materialises each level; at scale use an adjacency table with an index on `src`, a depth of 2 only, or precompute friends-of-friends in a batch job (graph or Spark tools are out of scope here).
+- "Would you use graph query syntax?" SQL:2023 adds property graph queries (SQL/PGQ, `GRAPH_TABLE`) and Oracle Database supports them; a PostgreSQL 19 implementation was reverted before release, so do not promise it there (check the current docs; not executed here).
 - "Directed follows instead of friends?" Drop the `UNION ALL` reversal; mutual then means follows in both directions.
 
 **Common mistakes:**
@@ -2396,8 +2398,8 @@ Honest notes from the run: the path-guard version shows user 4 reachable by 4 si
 - Counting mutual friends with `COUNT(*)` on data that has duplicate edge rows.
 - Taking friends of friends as "distance 2 or less" and so suggesting existing friends, or forgetting to exclude the user themself.
 
-### Q12 ⭐⭐⭐ 🔴 Cumulative sum that resets once it passes a threshold: txns(acct_id, txn_id, amount) ordered by txn_id. Keep a running total and, when it reaches or exceeds 100, emit a flag and restart from 0 on the next row (so the total depends on where earlier resets happened). Show why a window function cannot do it (the group key depends on the output of the previous row), solve with a recursive CTE that carries (acct_id, rn, running, reset_flag) and joins to the next row number, and compare with the easy variant that resets on a stored flag (Part 7 Q24, solved there with a running SUM of is_reset as group key). Give the pandas loop version with an assert and say that a recursive CTE here is a row-by-row loop in disguise.
-**Asked at:** threshold-reset running total threads (search snippets only, not opened: SQLServerCentral 'reset running total', Microsoft Q&A 'Reset sum() OVER PARTITION BY for condition' saying there is no set-based form and a recursive CTE is the workaround, a recursive running total that 'forgets' after two rows); forum posts, not candidate reports; the deferred problem from Part 7 Q24; data engineer and analyst rounds
+### Q12 ⭐⭐ 🔴 Cumulative sum that resets once it passes a threshold: txns(acct_id, txn_id, amount) ordered by txn_id. Keep a running total and, when it reaches or exceeds 100, emit a flag and restart from 0 on the next row (so the total depends on where earlier resets happened). Show why a window function cannot do it (the group key depends on the output of the previous row), solve with a recursive CTE that carries (acct_id, rn, running, reset_flag) and joins to the next row number, and compare with the easy variant that resets on a stored flag (Part 7 Q24, solved there with a running SUM of is_reset as group key). Give the pandas loop version with an assert and say that a recursive CTE here is a row-by-row loop in disguise.
+**Asked at:** threshold-reset running total threads on SQL forums (search snippets only); forum posts, not candidate reports; the problem deferred from Part 7 Q24; data engineer and analyst rounds
 **Say this first (1 line):** A window function cannot do it, because whether row n starts a new group depends on the running total of row n-1, which is itself the output; so I carry the state (running total and reset flag) in a recursive CTE that walks the rows in order, and I say plainly that it is a row-by-row loop written in SQL.
 
 **Schema and sample data:** four accounts. A has 8 rows with overshoots (120, 110, 110), B has two exact hits of 100 in a row and an exact hit again at the end, C has a single row above the limit, D has a NULL amount. Reset rule used: the flag is set when the running total is `>= 100`, and the next row restarts from 0 (so the next row's amount is the new running total).
@@ -2626,7 +2628,7 @@ Honest notes from the run:
 - Other engines (not executed here): PostgreSQL and MySQL 8 accept the same query shape; SQL Server drops the `RECURSIVE` keyword; for very long histories a procedural loop, a cursor, or a pandas/Python job is usually the practical choice.
 
 **Follow-ups:**
-- "Can you do it without recursion?" Not as a single window; a self-join cannot either. Some engines offer `MODEL`/`MATCH_RECOGNIZE` (Oracle, others) or procedural code (not executed here).
+- "Can you do it without recursion?" Not as a single window; a self-join cannot either. Engines with `MATCH_RECOGNIZE` (Oracle, Snowflake, Trino, for example) can express it as a row pattern that keeps extending while the running sum is under 100, and Oracle also has `MODEL`; otherwise procedural code (none executed here).
 - "Reset at 100 and carry the excess?" Use `running - 100` after a flag instead of the new amount.
 - "How would you scale it?" Partition by account (the recursion already does), limit depth, or run it in pandas or a stored procedure.
 
@@ -2638,7 +2640,7 @@ Honest notes from the run:
 - Starting the next group with the old running total instead of the new amount.
 
 ### Q13 ⭐⭐ 🟢 Category tree and breadcrumbs: categories(category_id, parent_id, name) and products(product_id, category_id). Return for each category its breadcrumb ('Electronics > Phones > Android'), its depth, and the number of products in it including all descendant categories (a roll-up to every ancestor). Show the top-down recursion building the breadcrumb, the closure-pair recursion for the roll-up, why a product count by category_id alone misses the descendants, and how to list only leaf categories.
-**Asked at:** employee-manager hierarchy guides: jdsatpathy Substack 'Find All Managers of an Employee Up to the CEO' (opened; anchor at the employee, join employee to manager, no cycle guard, UNION ALL), DataVidhya recursive hierarchy pattern page (opened; reports under a manager, ancestors of a category, paths in a dependency graph, depth tracking and cycle detection), and search snippets of datadriven.io and a Medium recursive CTE interview post (not opened); guides, not candidate reports; analyst and data engineer rounds at product companies, GCCs and consulting firms
+**Asked at:** public guides on employee-manager hierarchies (a jdsatpathy article on finding every manager up to the CEO, DataVidhya's recursive hierarchy pattern page; datadriven.io and a Medium post seen as search snippets); guides, not candidate reports; analyst and data engineer rounds
 **Say this first (1 line):** Walk the tree top-down from the roots to build the breadcrumb and depth, build the ancestor-descendant pairs (including each category paired with itself) with a second recursion, join products to the descendant side and `GROUP BY ancestor` for the roll-up, and a leaf is a category that nobody lists as a parent.
 
 **Schema and sample data:** eight categories in two trees (Electronics and Books), 14 products. Product 113 has a NULL category and product 114 points to a category that does not exist; both are deliberately outside every count. Tablets is an empty leaf.
@@ -2854,7 +2856,7 @@ asserts passed
 - Aggregating inside the recursive member.
 
 ### Q14 ⭐⭐ 🟢 Recursive CTE versus self-join versus window: employees(emp_id, manager_id, name). For a company known to have at most three levels return each employee with manager and grand-manager names using LEFT JOINs, then the recursive version for unknown depth. State when each is right (fixed known depth and a tiny table versus unknown depth), why window functions (LAG, SUM OVER) cannot follow parent pointers by themselves, and one case where a window function beats recursion (a running total with no state dependence). Compare the readability, the query plan shape and the failure mode when the org gets a fourth level.
-**Asked at:** LeetCode 1270 All People Report to the Given Manager (doocs mirror opened: head is employee 1, chain at most three managers, two self-joins; the 'given manager' framing at Hello Interview and DataVidhya seen only as search snippets, so a general version is an expert extension); public problem bank, not a candidate report; analyst and data scientist screens
+**Asked at:** LeetCode 1270 All People Report to the Given Manager (statement summarised from a public mirror: head is employee 1, chain of at most three managers; the general 'given manager' form is an expert extension); public problem bank, not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** For a table known to have at most three levels, two `LEFT JOIN`s to the same table are the simplest, fastest and most readable answer; for unknown depth I use a recursive CTE that produces (employee, ancestor, distance) rows; window functions cannot follow a parent pointer, they only look at neighbouring rows in a sort order, so they are the right tool only for running or ranked calculations that need no per-row state.
 
 **Schema and sample data:** six employees on three levels (Tim is CEO). Later in the Code block I insert Meera under Shyam to create a fourth level and show what the fixed join does then.
@@ -3073,7 +3075,7 @@ The query plan lines are what SQLite 3.45.1 printed here; other versions may wor
 - Orphan (manager_id pointing to a missing row): the fixed join gives a NULL manager name (looks like a CEO); the recursive version stops at the missing row. See Q15 for the checks.
 - Cycle in the data: the fixed join is immune (it only goes two hops), the recursive version needs a guard; I used `a.dist < 20`.
 - Empty table: both return no rows (printed for the recursive one).
-- The LAG attempt shows why windows fail: `LAG(name) OVER (ORDER BY emp_id)` gives the previous row in id order, which happened to be right for Radha and wrong for everyone else (Hari gets Radha, Meera gets Ram).
+- The LAG attempt shows why windows fail: `LAG(name) OVER (ORDER BY emp_id)` gives the previous row in id order, which happened to be right only for Tim (NULL) and Radha and wrong for everyone else (Hari gets Radha, Meera gets Ram).
 
 **Then explain:**
 - Readability: the two-join query is easy to read, but each extra level is another join and another `COALESCE`; the recursive version is longer once but does not change with depth.
@@ -3095,7 +3097,7 @@ The query plan lines are what SQLite 3.45.1 printed here; other versions may wor
 - No depth cap or visited check when the data may contain loops.
 
 ### Q15 ⭐⭐ 🟡 Cycles, orphans and multiple roots in hierarchy data: employees(emp_id, manager_id, name) loaded from an HR export. Write queries that find (a) orphans (manager_id not NULL and not in the table), (b) self-managed rows, (c) rows with more than one root or no root, (d) employees whose upward chain loops (cycle membership, using a path or depth guard), and (e) employees unreachable from the CEO by a top-down walk. Explain why NOT IN with a NULL manager_id is a trap, why a cycle has no root and so is invisible to a top-down query, and give a data-quality summary row per problem type.
-**Asked at:** cycle-handling guides (search snippets only, not opened: manual path string or array of visited ids with a flag, the itprotoday 'Cycling with CTEs' article, Oracle NOCYCLE and CONNECT_BY_ISCYCLE docs, PostgreSQL CYCLE); the opened PostgreSQL page says UNION cannot stop a cycle when a depth column makes every row unique; guides and documentation, not candidate reports; data engineer and analyst rounds
+**Asked at:** cycle-handling guides and documentation (manual path or visited list, PostgreSQL CYCLE, Oracle NOCYCLE and CONNECT_BY_ISCYCLE; partly search snippets); not candidate reports; data engineer and analyst rounds
 **Say this first (1 line):** One query per problem type, then a summary row each: orphans with `NOT EXISTS` (never `NOT IN`), self-managed with `manager_id = emp_id`, roots by counting `manager_id IS NULL` (should be exactly one), cycles by an upward walk with a step cap, and unreachable rows by a top-down walk from the CEO, because a cycle has no root so a top-down query never sees it.
 
 **Schema and sample data:** twelve rows from an imaginary HR export, with every problem planted. Tim (1) is the CEO and has a proper tree (Radha, Hari, Shyam: 1 to 4). Employee 5 is an orphan (manager 99 does not exist) and 12 reports to the orphan. Employee 6 is self-managed. Employees 7, 8, 9 form a 3-cycle (7 reports to 8, 8 to 9, 9 to 7) and 10 reports into the cycle. Zed (11) is a second root.
@@ -3351,8 +3353,8 @@ In the run, the unguarded upward walk from employee 7 (UNION ALL, no step cap) p
 - No step cap on the upward walk, so the check query itself never ends on the bad data it is meant to find.
 - Counting roots with `COUNT(manager_id)`, which ignores NULLs and so counts non-roots.
 
-### Q16 ⭐⭐ 🟡 Graph reachability and connected components: edges(a, b) lists undirected edges between nodes 1 to 9 forming three clusters and an isolated node listed in nodes(node_id). Return for every node its component id as the smallest node id it can reach, and the component sizes. Show the symmetric edge list, the reachability recursion with UNION to stop cycles, and MIN(reached) per start node as the component label. Explain why this is O(nodes x reachable) and not suitable for big graphs, and compare with networkx connected_components (installed in this environment, version stated in the answer) and a plain Python union-find.
-**Asked at:** SQLite lang_with documentation (opened: compound SELECT with a non-recursive initial select, UNION discards rows already queued and stops cycles, UNION ALL needs little memory, LIMIT on the recursive select, ORDER BY in the recursive select as queue order for breadth-first or depth-first, no aggregates or windows in the recursive select, queue algorithm) plus PostgreSQL WITH queries documentation (opened: working table and intermediate table evaluation); official documentation, not candidate reports; analyst, data scientist and data engineer rounds
+### Q16 ⭐⭐ 🟡 Graph reachability and connected components: edges(a, b) lists undirected edges between nodes 1 to 9 forming three clusters and an isolated node listed in nodes(node_id). Return for every node its component id as the smallest node id it can reach, and the component sizes. Show the symmetric edge list, the reachability recursion with UNION to stop cycles, and MIN(reached) per start node as the component label. Explain why this is O(nodes x reachable) and not suitable for big graphs, and compare with networkx connected_components (a third-party library; state the version) and a plain Python union-find.
+**Asked at:** grounded in the SQLite lang_with and PostgreSQL WITH queries documentation; official documentation, not candidate reports; analyst, data scientist and data engineer rounds
 **Say this first (1 line):** Make the edge list symmetric, compute for every start node the set of nodes it can reach with a recursive CTE using plain `UNION` (so already-seen (start, node) pairs are dropped and cycles stop by themselves), and the component id of a node is the minimum node id it can reach; sizes are a count per component. It costs about the sum of component size squared, so it is a teaching and small-graph answer, not a big-graph one.
 
 **Schema and sample data:** nine nodes, seven edge rows. Cluster {1,2,3} is a triangle and also contains a duplicate edge in the opposite direction ((1,2) and (2,1)). Cluster {4,5,6} is a chain. Cluster {7,8} is a pair. Node 9 is isolated: it is only in the `nodes` table (that is why the node list is needed; edges alone would never mention it).
@@ -3553,7 +3555,7 @@ edge to unknown node 50: label of node 9 = 9 (50 is never a start, so it never g
 no edges: components = [1, 2, 3, 4, 5, 6, 7, 8, 9] (every node is its own component)
 asserts passed
 ```
-The environment has networkx 3.6.1; scipy is not installed, so no `scipy.sparse.csgraph` here. `nx.connected_components` and `nx.Graph.add_nodes_from`/`add_edges_from` were called exactly as written in the Code block.
+The block needs networkx (`pip install networkx`; shown with 3.6.1); scipy is not used, so no `scipy.sparse.csgraph` here. `nx.connected_components` and `nx.Graph.add_nodes_from`/`add_edges_from` were called exactly as written in the Code block.
 
 **Edge cases:**
 - Isolated node: only the `nodes` table gives it a row; derive nodes from the edge list and it disappears.
@@ -3566,8 +3568,9 @@ The environment has networkx 3.6.1; scipy is not installed, so no `scipy.sparse.
 **Then explain:**
 - Why `UNION` works here: the row is just (start, node), and there are at most nodes x nodes of those; a pair already produced is not produced again, so every cycle is cut.
 - Cost: O(nodes x reachable). A chain of 50, 100 and 200 nodes produced exactly 2500, 10000 and 40000 reach rows (printed): quadratic growth in the component size. A component with a million nodes would need 10 to the power 12 rows, which is why this is not a big-graph tool. Real systems use union-find (near linear) or a library.
+- Where this shows up in data work: identity resolution (accounts linked by a shared email or device become one entity). At warehouse scale it is usually an iterative min-label loop that materialises a table each round, or a graph library such as Spark GraphFrames `connectedComponents` (not executed here), not one recursive CTE.
 - Plain Python union-find: keep a parent map, `find` with path compression, `union` by the smaller root; one pass over the edges. It is the interview-friendly alternative, and it scales.
-- networkx `connected_components` (checked here, version 3.6.1) returns one set of nodes per component (I believe it is a breadth-first search inside; I did not check the source); the label is `min(component)`.
+- networkx `connected_components` (checked here, version 3.6.1) returns one set of nodes per component (a breadth-first search, per its source and docstring); the label is `min(component)`.
 - Other engines (not executed here): PostgreSQL 14+ could add `CYCLE`, but the `UNION` form works unchanged; MySQL 8 and SQL Server accept the same shape (SQL Server without the word `RECURSIVE`, and its `UNION` in the recursive member is not allowed there: SQL Server requires `UNION ALL` between anchor and recursive member, so the dedup approach needs a path or depth guard instead; stated from memory, not executed).
 
 **Follow-ups:**
@@ -3784,7 +3787,7 @@ Honest notes from the run:
 - Forgetting that parallel flights are separate routes.
 - Not stopping at the destination, so routes continue through it.
 
-### Q18 ⭐⭐ 🟡 Compound interest and loan amortisation schedule: accounts(acct_id, balance, annual_rate) and loans(loan_id, principal, annual_rate, months). (a) Grow each account balance monthly for 12 months with a recursive CTE and compare with the closed form balance * (1 + r/12)^n, (b) build the full amortisation schedule for a 10000 loan at 12 percent annual over 6 months (month, opening balance, interest, principal paid, closing balance, constant EMI computed in the query with power or a documented workaround), with the last-row rounding fix. Explain why rounding each month differs from the closed form by a few paise, that SQLite has power and exp here only when math functions are compiled in (hedge for other engines), and the pandas loop check with asserts.
+### Q18 ⭐ 🟡 Compound interest and loan amortisation schedule: accounts(acct_id, balance, annual_rate) and loans(loan_id, principal, annual_rate, months). (a) Grow each account balance monthly for 12 months with a recursive CTE and compare with the closed form balance * (1 + r/12)^n, (b) build the full amortisation schedule for a 10000 loan at 12 percent annual over 6 months (month, opening balance, interest, principal paid, closing balance, constant EMI computed in the query with power or a documented workaround), with the last-row rounding fix. Explain why rounding each month differs from the closed form by a few paise, that SQLite has power and exp here only when math functions are compiled in (hedge for other engines), and the pandas loop check with asserts.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds at product companies and GCCs; tested on SQLite 3.45.1
 **Say this first (1 line):** Compound interest and amortisation are state carried month to month, so the recursive CTE carries the opening balance and each month's row is derived from it; the closed form `balance * (1 + r/12)^n` is the check, it differs from the month-by-month answer by a few paise only because the schedule rounds to 2 decimals every month; and the last payment must be adjusted (pay off the remaining balance) so the loan ends at exactly zero.
 
@@ -4020,7 +4023,7 @@ asserts passed
 Honest notes from the run:
 - The month-by-month balance and the closed form disagree on two of the four rated accounts by 1 paisa (1126.84 versus 1126.83, 106.76 versus 106.75) and agree after rounding on the other two (the unrounded difference column shows 0.015, -0.0015, 0.0083 and 0); it is rounding, not a bug.
 - `power` and `exp`/`ln` worked in this SQLite 3.45.1 build (the math functions are compiled in here; I verified `power(1.01, 12)` equals `exp(12 * ln(1.01))` to 10 places). Other SQLite builds may not have them, and the other engines are described below as not executed.
-- SQLite `ROUND` and Python round differ on exact halves (Part 8 lesson: 2.675 style cases), so I used a half-up helper in Python; on this data the two agreed everywhere.
+- SQLite `ROUND` and Python round differ on exact halves (0.125 rounds to 0.13 in SQLite and 0.12 in Python; see Part 8 Q31), so I used a half-up helper in Python; on this data the two agreed everywhere.
 
 **Edge cases:**
 - Zero rate: the EMI formula divides by zero (NULL in SQLite; an error in most other engines, not executed here), so a `CASE` is required.
@@ -4048,7 +4051,7 @@ Honest notes from the run:
 - Rounding only at the end and then not reconciling with the statement.
 - Forgetting the cap `month < months`, so the recursion keeps producing rows past the term.
 
-### Q19 ⭐⭐ 🟡 Other state-dependent running calculations: daily_prices(day, close) and assets(asset_id, cost, life_years, rate). Compute (a) an exponentially weighted moving average s_t = a * x_t + (1 - a) * s_(t-1) with a = 0.3 using a recursive CTE, (b) a declining-balance depreciation schedule (book value times a fixed rate each year, floored at a salvage value), and (c) show with a short argument why neither is a plain window function. Verify (a) with pandas ewm(alpha=0.3, adjust=False).mean() and assert equality, and note the rounding and first-row (seed) conventions that make a result differ by the adjust parameter.
+### Q19 ⭐ 🟡 Other state-dependent running calculations: daily_prices(day, close) and assets(asset_id, cost, life_years, rate). Compute (a) an exponentially weighted moving average s_t = a * x_t + (1 - a) * s_(t-1) with a = 0.3 using a recursive CTE, (b) a declining-balance depreciation schedule (book value times a fixed rate each year, floored at a salvage value), and (c) show with a short argument why neither is a plain window function. Verify (a) with pandas ewm(alpha=0.3, adjust=False).mean() and assert equality, and note the rounding and first-row (seed) conventions that make a result differ by the adjust parameter.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds at product companies and GCCs; tested on SQLite 3.45.1
 **Say this first (1 line):** Both are "this period's value depends on last period's value", so a recursive CTE carries the previous value; but a premise check first: neither is strictly impossible as a non-recursive query (EWMA has a weighted-sum closed form that overflows on long series, and the floored declining balance is just `MAX(salvage, cost * (1 - rate)^year)`), what is true is that no built-in window function does either one, and the recursion is the transparent, numerically safe way.
 
@@ -4315,7 +4318,7 @@ Honest notes from the run:
 - Letting book value fall below the salvage value, or depreciating past the useful life.
 - Using the weighted-sum closed form on long series and getting NULL or garbage from huge powers.
 
-### Q20 ⭐⭐ 🟡 Delete or move a subtree with a recursive CTE: categories(category_id, parent_id, name, path) and employees(emp_id, manager_id). Delete category 5 and everything under it with DELETE ... WHERE category_id IN (WITH RECURSIVE ... SELECT ...), show the rows before and after, then move subtree 8 under parent 2 and rebuild the materialised path of all descendants, and prevent a move that would create a cycle (the new parent must not be a descendant of the moved node). State what a foreign key with ON DELETE CASCADE does instead, and which statements are portable (SQL Server needs the CTE before the DELETE, MySQL 8 supports CTE with DELETE, both hedged, not executed).
+### Q20 ⭐ 🟡 Delete or move a subtree with a recursive CTE: categories(category_id, parent_id, name, path) and employees(emp_id, manager_id). Delete category 5 and everything under it with DELETE ... WHERE category_id IN (WITH RECURSIVE ... SELECT ...), show the rows before and after, then move subtree 8 under parent 2 and rebuild the materialised path of all descendants, and prevent a move that would create a cycle (the new parent must not be a descendant of the moved node). State what a foreign key with ON DELETE CASCADE does instead, and which statements are portable (SQL Server needs the CTE before the DELETE, MySQL 8 supports CTE with DELETE, both hedged, not executed).
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds at product companies and GCCs; tested on SQLite 3.45.1
 **Say this first (1 line):** Find the subtree with a recursive CTE and delete by id (`DELETE ... WHERE category_id IN (WITH RECURSIVE ... SELECT id FROM sub)`), move it by updating one `parent_id` and then rebuilding the `path` of the moved node and all its descendants from the new parent's path, and before any move check that the new parent is not inside the moved subtree, because that would create a cycle; a foreign key with `ON DELETE CASCADE` can do the delete without a recursive query, if the engine enforces it.
 
@@ -4631,8 +4634,8 @@ Honest notes from the run:
 - Allowing a move under the node's own descendant, or under itself.
 - Doing the check and the move in separate transactions.
 
-### Q21 ⭐⭐ 🟡 Engine portability of hierarchical queries: take the employee subtree query and write it for MySQL 8 (WITH RECURSIVE, CAST in the anchor so the path column is wide enough, cte_max_recursion_depth), SQL Server (WITH without RECURSIVE, OPTION (MAXRECURSION 100 by default), + for concatenation), PostgreSQL 14+ (SEARCH DEPTH FIRST and CYCLE clauses) and Oracle (START WITH ... CONNECT BY PRIOR, LEVEL, SYS_CONNECT_BY_PATH, CONNECT_BY_ISLEAF, NOCYCLE). Run only the SQLite version and mark the others not executed. Include what SQLite 3.45.1 does not support (the CYCLE and SEARCH clauses fail with a syntax error and there is no generate_series without an extension), as checked by running them.
-**Asked at:** Oracle hierarchical query documentation (search snippets only, not opened: START WITH, CONNECT BY PRIOR, LEVEL, SYS_CONNECT_BY_PATH, CONNECT_BY_ISLEAF, NOCYCLE, CONNECT_BY_ISCYCLE, ORA-01436 on a loop; Snowflake CONNECT BY docs supporting SYS_CONNECT_BY_PATH but not NOCYCLE, ISCYCLE or ISLEAF) plus the opened PostgreSQL, MySQL 8.4 and SQLite pages; documentation, not candidate reports; interviews on Oracle, SQL Server and PostgreSQL stacks
+### Q21 ⭐ 🟡 Engine portability of hierarchical queries: take the employee subtree query and write it for MySQL 8 (WITH RECURSIVE, CAST in the anchor so the path column is wide enough, cte_max_recursion_depth), SQL Server (WITH without RECURSIVE, OPTION (MAXRECURSION 100 by default), + for concatenation), PostgreSQL 14+ (SEARCH DEPTH FIRST and CYCLE clauses) and Oracle (START WITH ... CONNECT BY PRIOR, LEVEL, SYS_CONNECT_BY_PATH, CONNECT_BY_ISLEAF, NOCYCLE). Run only the SQLite version and mark the others not executed. Include what SQLite 3.45.1 does not support (the CYCLE and SEARCH clauses fail with a syntax error and there is no generate_series without an extension), as checked by running them.
+**Asked at:** Oracle hierarchical query and Snowflake CONNECT BY documentation (search snippets), plus the PostgreSQL, MySQL 8.4 and SQLite documentation; documentation, not candidate reports; interviews on Oracle, SQL Server and PostgreSQL stacks
 **Say this first (1 line):** The shape of a hierarchical query (anchor, recursive step, guard) is the same everywhere, but the spelling is not: SQLite, MySQL 8 and PostgreSQL write `WITH RECURSIVE`, SQL Server writes plain `WITH` and caps recursion with `OPTION (MAXRECURSION n)`, Oracle has its own `START WITH ... CONNECT BY PRIOR`, and PostgreSQL 14+ adds `SEARCH` and `CYCLE` clauses that SQLite 3.45.1 rejects; I ran only the SQLite version and the other dialects below are written from the docs and memory, not executed.
 
 **Schema and sample data:** twelve employees, one tree (Tim is the CEO with a NULL manager), and the same data as the other hierarchy questions in this part; the subtree is Hari (emp 3).
@@ -4660,7 +4663,7 @@ ORDER BY s.path
 ```
 The `WHERE s.level < 20` line is a depth guard that I keep in every dialect: it is portable, it makes the intent visible, and it works even where the engine has its own cap.
 
-The dialect versions below are **not executed here** (no PostgreSQL, MySQL, SQL Server, Oracle or Snowflake server in this environment). They follow the opened MySQL 8.4 and PostgreSQL pages and my memory of the others; check each against your engine's documentation before relying on it.
+The dialect versions below are **not executed here** (no PostgreSQL, MySQL, SQL Server, Oracle or Snowflake server in this environment). They follow the MySQL 8.4 and PostgreSQL documentation and my memory of the others; check each against your engine's documentation before relying on it.
 
 MySQL 8 (not executed): `WITH RECURSIVE` is required, `CONCAT` is the safe string join (`||` means OR unless the `PIPES_AS_CONCAT` mode is on), and the column types come from the anchor, so the path column is cast wide enough:
 ```sql
@@ -4687,7 +4690,7 @@ WITH sub (emp_id, name, level, path) AS (
 SELECT s.emp_id, s.name, s.level, s.path FROM sub s ORDER BY s.path
 OPTION (MAXRECURSION 100);
 ```
-PostgreSQL 14+ (not executed; the version number comes from a search snippet, the clause syntax from the opened PostgreSQL page): `SEARCH` orders the output depth-first or breadth-first, `CYCLE` marks and stops rows that revisit a node, so no hand-written path guard is needed:
+PostgreSQL 14+ (not executed; the version number comes from a search snippet, the clause syntax from the PostgreSQL documentation): `SEARCH` orders the output depth-first or breadth-first, `CYCLE` marks and stops rows that revisit a node, so no hand-written path guard is needed:
 ```sql
 -- PostgreSQL 14+, NOT EXECUTED
 WITH RECURSIVE sub (emp_id, name, level) AS (
@@ -4699,7 +4702,7 @@ SEARCH DEPTH FIRST BY emp_id SET ordercol
 CYCLE emp_id SET is_cycle USING cycle_path
 SELECT * FROM sub ORDER BY ordercol;
 ```
-Oracle (not executed; from documentation snippets, not opened): a separate hierarchical syntax. `LEVEL` starts at 1, `SYS_CONNECT_BY_PATH` starts with the separator (so the path is `' > Hari > Shyam'`), `NOCYCLE` suppresses the loop error (ORA-01436 without it, per snippets), `CONNECT_BY_ISLEAF` is the leaf flag:
+Oracle (not executed; written from documentation search results): a separate hierarchical syntax. `LEVEL` starts at 1, `SYS_CONNECT_BY_PATH` starts with the separator (so the path is `' > Hari > Shyam'`), `NOCYCLE` suppresses the loop error (ORA-01436 without it, per snippets), `CONNECT_BY_ISLEAF` is the leaf flag:
 ```sql
 -- Oracle, NOT EXECUTED
 SELECT emp_id, name, LEVEL - 1 AS lvl, SYS_CONNECT_BY_PATH(name, ' > ') AS path, CONNECT_BY_ISLEAF AS is_leaf
@@ -4849,10 +4852,10 @@ asserts passed
 ```
 
 **Edge cases:**
-- Things SQLite 3.45.1 refused or did differently in my run: the `CYCLE` and `SEARCH` clauses are syntax errors; `generate_series` is "no such table" (it exists in some builds as an extension, not in this one); the CTE name used twice in the recursive member (here inside `NOT IN (SELECT n FROM t)`) fails with `multiple recursive references`; an aggregate in the recursive member fails with `recursive aggregate queries not supported`. So "remember what I already visited" cannot be written as a subquery on the CTE itself; use a path string, or `UNION`.
+- Things SQLite 3.45.1 refused or did differently in my run (the same on 3.55.0): the `CYCLE` and `SEARCH` clauses are syntax errors; `generate_series` is "no such table" (it exists in some builds as an extension, not in this one); the CTE name used twice in the recursive member (here inside `NOT IN (SELECT n FROM t)`) fails with `multiple recursive references`; an aggregate in the recursive member fails with `recursive aggregate queries not supported`. So "remember what I already visited" cannot be written as a subquery on the CTE itself; use a path string, or `UNION`.
 - `'a' + 'b'` is `0` in SQLite (numeric addition of two non-numeric strings), so SQL Server style concatenation does not fail loudly, it silently returns a number. Use `||`.
 - There is no built-in recursion cap in SQLite: a count to 1,000,000 ran in my run without any error. That is why a runaway query on SQLite keeps going until memory or a `LIMIT`, while SQL Server (100) and MySQL (1000) stop it with an error. The default caps are the reason a long chain can fail on SQL Server or MySQL with perfectly correct logic.
-- `CAST(... AS CHAR(1))` does not truncate in SQLite (the final path was 17 characters long in my run); in MySQL the anchor's declared width matters, which is why the cast is there (hedged: MySQL behaviour from the opened docs, not executed).
+- `CAST(... AS CHAR(1))` does not truncate in SQLite (the final path was 17 characters long in my run); in MySQL the anchor's declared width matters, which is why the cast is there (hedged: MySQL behaviour from its documentation, not executed).
 - NULL manager (the CEO) is never joined from a child row, so in a subtree query it matters only for the anchor; ordering by `path` makes the output deterministic across engines (collation differences aside).
 - Calendar spines: `generate_series` is the PostgreSQL way (not executed here) and the recursive CTE is the portable one; Part 6 Q31 (calendar table) shows both and `pd.date_range`.
 
@@ -4867,7 +4870,7 @@ asserts passed
 **Follow-ups:**
 - Which engine would stop first on a 500-deep chain? SQL Server with its default 100 (hedged, not executed) and MySQL with 1000 would stop at their caps; SQLite would not stop.
 - Can you do this in a view on SQL Server? The `MAXRECURSION` hint cannot be placed inside a view; it goes on the outer query (snippet, not executed).
-- How do you make breadth-first output in SQLite? A recursive select with no `ORDER BY` is a FIFO queue (breadth-first); Q27 shows the queue order.
+- How do you make breadth-first output in SQLite? Put `ORDER BY level` in the recursive select (or sort by level outside). With no `ORDER BY` SQLite currently behaves as a FIFO queue, but its documentation says not to rely on that; Q27 shows the queue order.
 
 **Common mistakes:**
 - Copying a PostgreSQL `CYCLE ...` query to SQLite and being surprised by a syntax error.
@@ -5182,7 +5185,7 @@ asserts passed
 - Trusting "no missing tasks" as proof of no cycle (the mixed dataset breaks it).
 - Treating the depth guard value as a result (stage 49 or 50 above is a cap, not a stage).
 
-### Q23 ⭐⭐ 🔴 Weighted shortest path with a cycle guard: roads(src, dst, km) on a small directed graph with a loop and two competing routes from 'A' to 'F'. Return the cheapest path with its path string and total km by enumerating all simple paths (path-string guard) and taking the minimum, then explain why this enumeration is exponential in the worst case, why a plain depth limit is not enough to be correct with cycles of negative or zero weight, and how Dijkstra differs (visited set with a priority queue, not expressible with plain recursion without extras). Check the answer with networkx shortest_path (installed here; scipy is not) and a hand-written heapq Dijkstra, asserting all agree.
+### Q23 ⭐ 🔴 Weighted shortest path with a cycle guard: roads(src, dst, km) on a small directed graph with a loop and two competing routes from 'A' to 'F'. Return the cheapest path with its path string and total km by enumerating all simple paths (path-string guard) and taking the minimum, then explain why this enumeration is exponential in the worst case, why a plain depth limit is not enough to be correct with cycles of negative or zero weight, and how Dijkstra differs (visited set with a priority queue, not expressible with plain recursion without extras). Check the answer with networkx shortest_path (installed here; scipy is not) and a hand-written heapq Dijkstra, asserting all agree.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds at product companies and GCCs; tested on SQLite 3.45.1
 **Say this first (1 line):** Enumerate every simple path from A with a path-string guard (never step to a node already in the path), keep the ones that end at F, and take the smallest total; that is correct but exponential in the worst case, a plain depth limit is not a correct guard once a cycle has zero or negative weight, and the real shortest-path algorithm is Dijkstra (priority queue plus a visited set, no negative edges), which I cross-check with `heapq` and networkx.
 
@@ -5403,12 +5406,13 @@ asserts passed
 - Why the enumeration is exponential: every branch point multiplies the number of simple paths. A chain of k diamonds (two routes per diamond) has 2^k simple paths: in my run 64, 1,024 and 16,384 routes for k = 6, 10 and 14 (SQL path guard, last block of the output; the elapsed times printed there are from this machine only). On a dense graph the count is worse than exponential in the number of nodes.
 - Dijkstra: keep the best-known distance for each node, always settle the unsettled node with the smallest distance (priority queue), never revisit a settled node; with non-negative weights each node is settled once, so it is about O((V+E) log V). It stores one distance per node, not one row per path.
 - Why plain recursion cannot do Dijkstra: the recursive member cannot reference the CTE twice (SQLite fails with `multiple recursive references`, checked in Q21), cannot use aggregates over the CTE, and cannot "settle" a node because the working table is a queue of all rows, not a priority queue with a visited set. You can approximate by keeping `MIN(km)` per node after a depth cap, which is a Bellman-Ford style relaxation, not Dijkstra; I did not run that here.
+- One engine-specific extra: DuckDB 1.3 and later has `WITH RECURSIVE ... USING KEY`, which keeps one row per key and lets a later iteration overwrite it, so you can relax distances without storing every path. It is still not a priority-queue Dijkstra (check the current docs; not executed here).
 - A depth limit is a safety net; a path guard (or `UNION` on node) is correctness for cycles. Use both in practice: the guard for correctness, the cap for safety.
 - Other engines: PostgreSQL 14+ `CYCLE` clause and SQL Server `MAXRECURSION` / MySQL `cte_max_recursion_depth` caps exist (hedged, not executed).
 
 **Follow-ups:**
 - Fewest legs instead of cheapest? Order by `legs` (BFS), then `km`.
-- Shortest path for all pairs on a large graph? Not in SQL; use a graph library or a graph database (not covered here; scipy is not installed in this environment, networkx is).
+- Shortest path for all pairs on a large graph? Not in SQL; use a graph library or a graph database (not covered here; networkx covers it for in-memory graphs).
 - Why did you not use `UNION` to dedupe? `UNION` removes duplicate rows only; rows with different paths or costs are different rows, so it does not prevent walks around a loop.
 
 **Common mistakes:**
@@ -5419,7 +5423,7 @@ asserts passed
 - Presenting enumeration as scalable: it is exponential in the worst case.
 
 ### Q24 ⭐ 🟡 Hierarchy storage models at concept level: adjacency list (parent_id), materialized path ('/1/4/9/'), nested sets (lft, rgt) and closure table (ancestor, descendant, depth). For one 8-node category tree load all four models in SQLite and write the same query in each: all descendants of node 4, the ancestors of node 9, the depth of each node and the move of a subtree, stating the read and write cost, the integrity risk and the index needed for each. Say which you would pick for a read-heavy catalogue, a comment thread with frequent inserts and a deep, frequently changing org chart. The trade-offs are rules of thumb, not benchmarks.
-**Asked at:** hierarchy storage-model guides (search snippets only, not opened: Medium 'From Trees to Tables', jopr, oneuptime MySQL hierarchical schema, dev.to PostgreSQL ltree versus adjacency versus closure table; adjacency is simplest but needs recursion, nested sets fast reads and costly writes, materialized path prefix queries, closure table all pairs with O(n squared) worst-case rows); blog posts, not candidate reports; data modelling and backend-adjacent analyst rounds
+**Asked at:** public guides on hierarchy storage models (search snippets only: adjacency list, materialized path, nested sets, closure table); blog posts, not candidate reports; data modelling and analyst rounds
 **Say this first (1 line):** I load the same tree four ways and run the same questions in each: adjacency list (simple writes, needs recursion to read), materialized path (prefix queries, a subtree move rewrites every path below it), nested sets (very fast subtree reads, an insert or move renumbers many rows) and closure table (every ancestor-descendant pair stored, fast reads both ways, more rows and more write work); the costs I give are rules of thumb from blogs, not benchmarks, and the only numbers here are row counts and query plans I ran.
 
 **Schema and sample data:** premise check: the question says an 8-node tree and also asks for the ancestors of node 9, so the ids cannot be 1 to 8. I use eight nodes with ids 1, 2, 3, 4, 5, 6, 7 and 9 (id 8 was "deleted earlier"), a realistic id gap. Tree: Root(1) has Electronics(2) and Books(3); Electronics has Phones(4) and Laptops(5); Books has Fiction(6); Phones has iOS(7) and Android(9).
@@ -5490,7 +5494,7 @@ pairs = pd.DataFrame([(a, i, k) for i in adj["id"] for k, a in enumerate(chain(i
                      columns=["ancestor", "descendant", "depth"])
 ```
 
-**Example:** the path column for node 9 is `/1/2/4/9/`, so its ancestors are the ids in the path before it (1, 2, 4), its depth is 4 slashes minus 2 = 3 (Root is depth 0), and the descendants of 4 are the rows whose path starts with `/1/2/4/` other than 4 itself (7 and 9). In nested sets the numbers from the walk are 1(1,16), 2(2,11), 4(3,8), 7(4,5), 9(6,7), 5(9,10), 3(12,15), 6(13,14); node 4 is (3,8), so descendants are nodes with `lft > 3 and rgt < 8`, which are 7 (4,5) and 9 (6,7), and the ancestors of 9 (6,7) are the nodes with `lft < 6 and rgt > 7`, which are 1, 2 and 4. In the closure table 22 rows exist: 8 self rows plus one per ancestor-descendant pair (depths 0, 1, 1, 2, 2, 2, 3, 3 sum to 14). Moving subtree 4 (nodes 4, 7, 9) under 3: adjacency changes 1 row; materialized path changes 3 paths; the closure table deletes 6 rows (3 nodes times 2 old ancestors, 1 and 2) and inserts 6 (3 nodes times 2 new ancestors, 3 and 1); nested sets changed 6 of 8 rows in my rebuild. After the move all four models agree again: ancestors of 9 are 1, 3 and 4 and its depth is still 3.
+**Example:** the path column for node 9 is `/1/2/4/9/`, so its ancestors are the ids in the path before it (1, 2, 4), its depth is 5 slashes minus 2 = 3 (Root is depth 0), and the descendants of 4 are the rows whose path starts with `/1/2/4/` other than 4 itself (7 and 9). In nested sets the numbers from the walk are 1(1,16), 2(2,11), 4(3,8), 7(4,5), 9(6,7), 5(9,10), 3(12,15), 6(13,14); node 4 is (3,8), so descendants are nodes with `lft > 3 and rgt < 8`, which are 7 (4,5) and 9 (6,7), and the ancestors of 9 (6,7) are the nodes with `lft < 6 and rgt > 7`, which are 1, 2 and 4. In the closure table 22 rows exist: 8 self rows plus one per ancestor-descendant pair (depths 0, 1, 1, 2, 2, 2, 3, 3 sum to 14). Moving subtree 4 (nodes 4, 7, 9) under 3: adjacency changes 1 row; materialized path changes 3 paths; the closure table deletes 6 rows (3 nodes times 2 old ancestors, 1 and 2) and inserts 6 (3 nodes times 2 new ancestors, 3 and 1); nested sets changed 6 of 8 rows in my rebuild. After the move all four models agree again: ancestors of 9 are 1, 3 and 4 and its depth is still 3.
 
 **Code:** run with `python3 -I`. It builds the four models, asserts that all three questions give identical results across them before and after the move, asserts the pandas path/prefix and pair frames equal the SQL results, prints the number of rows each move changed, and prints `EXPLAIN QUERY PLAN` for the path-prefix lookup.
 ```python
@@ -5694,7 +5698,7 @@ asserts passed
 - Nested sets: subtree and ancestor reads are range comparisons with no recursion, depth needs a count; every insert, delete or move touches many rows; integrity is easy to break. Index on `(lft, rgt)`.
 - Closure table: ancestors, descendants and depth are one indexed lookup each; storage is O(n squared) in the worst case (a chain); inserting a leaf adds one row per ancestor, moving a subtree rewrites the pairs between the subtree and its old and new ancestors; integrity needs the application or triggers. Index on `(ancestor, descendant)` and `(descendant, ancestor)`.
 - My picks (rules of thumb, not benchmarks): read-heavy catalogue with rare changes: closure table or materialized path (or nested sets if the tree almost never changes); comment thread with frequent inserts: adjacency list (plus a materialized path for sorting and fetching a thread); deep org chart that changes often: adjacency list with a recursive CTE, adding a closure table only if the recursive reads become the bottleneck.
-- The O(n squared) closure-table and the nested-set write cost come from blog posts I only saw as search snippets; what I measured here is only row counts on one tiny tree.
+- The O(n squared) worst case of a closure table is arithmetic (a chain); the write-cost comparisons are rules of thumb. What I measured here is only row counts on one tiny tree.
 
 **Follow-ups:**
 - Which gives ordered sibling output for a UI? Nested sets (order by `lft`), or a materialized path padded to fixed width, or an adjacency list with a sort key.
@@ -5950,7 +5954,7 @@ asserts passed
 **Follow-ups:**
 - Include the root of the subtree in the result? Add the anchor row with level 0 (the SQL anchor row `SELECT emp_id, 0` does that).
 - Many roots at once? Start the frontier from all of them (as `reports` does in Q28).
-- Can you avoid the loop? For a known small depth, repeated merges unrolled; for unknown depth use the loop; for very large frames use a graph library (networkx is installed; I did not use it here).
+- Can you avoid the loop? For a known small depth, repeated merges unrolled; for unknown depth use the loop; for very large frames use a graph library such as networkx (not used here).
 
 **Common mistakes:**
 - Merging float ids against int ids and not noticing `NaN` in the frontier.
@@ -6025,6 +6029,8 @@ roll = (pairs.merge(employees[["emp_id", "salary"]], left_on="descendant", right
              .rename_axis("emp_id").reset_index())
 # the reverse: collect the descendants of each ancestor back into a list
 desc_lists = pairs.groupby("ancestor")["descendant"].agg(lambda s: sorted(s)).rename("descendants")
+# transform: same group size written back on every pair row (no collapse)
+team_size = pairs.groupby("ancestor")["descendant"].transform("size")
 # groupby on manager_id alone gives direct reports only
 direct = (employees.dropna(subset=["manager_id"]).groupby("manager_id").size()
           .rename("direct_reports").rename_axis("emp_id").reset_index())
@@ -6102,6 +6108,8 @@ roll = (pairs.merge(employees[["emp_id", "salary"]], left_on="descendant", right
              .rename_axis("emp_id").reset_index())
 # the reverse: collect the descendants of each ancestor back into a list
 desc_lists = pairs.groupby("ancestor")["descendant"].agg(lambda s: sorted(s)).rename("descendants")
+# transform: same group size written back on every pair row (no collapse)
+team_size = pairs.groupby("ancestor")["descendant"].transform("size")
 # groupby on manager_id alone gives direct reports only
 direct = (employees.dropna(subset=["manager_id"]).groupby("manager_id").size()
           .rename("direct_reports").rename_axis("emp_id").reset_index())
@@ -6112,6 +6120,7 @@ direct["emp_id"] = direct["emp_id"].astype("int64")
 pd.testing.assert_frame_equal(emp[["emp_id", "depth", "path"]].sort_values("emp_id").reset_index(drop=True), sql_paths, check_dtype=False)
 pd.testing.assert_frame_equal(roll.sort_values("emp_id").reset_index(drop=True), sql_roll, check_dtype=False)
 pd.testing.assert_frame_equal(direct.sort_values("emp_id").reset_index(drop=True), sql_direct, check_dtype=False)
+assert team_size.groupby(pairs["ancestor"]).first().tolist() == sql_roll["subtree_size"].tolist()
 print("depth/path, roll-up and direct-report counts equal the SQL results")
 print(sql_paths.merge(sql_roll, on="emp_id").merge(sql_direct, on="emp_id", how="left").to_string(index=False))
 print("\nexploded pairs for Ram (10):", pairs[pairs["descendant"] == 10]["ancestor"].tolist(), "| descendants list of Hari (3):", desc_lists[3])
@@ -6175,6 +6184,7 @@ asserts passed
 - Why `explode`: a list-valued column (the chain) becomes one row per element; it is the pandas version of the SQL pairs CTE (one row per ancestor-descendant pair). The reverse is `groupby("ancestor")["descendant"].agg(list)`.
 - Memory and when it is acceptable: the pairs frame has one row per ancestor-descendant pair including self. For the toy tree that is 41 rows (984 bytes in `memory_usage(deep=True)` in my run). For a balanced tree of 50,000 nodes with 8 children per node I computed 307,202 rows, about 4.9 MB of int64 payload (rows times 16 bytes, computed, not allocated); for a straight chain of 2,000 nodes 2,001,000 rows, about 32 MB. It is fine for trees of ordinary depth (rows about nodes times depth) and a problem for very deep ones (rows about nodes squared over two).
 - When not to build it: if you only need subtree size and salary and the depth is small, aggregate bottom-up (children before parents, one pass by level) instead of materialising every pair.
+- `agg` returns one row per ancestor; `transform` returns one value per input row, so use it when the team size must sit next to each pair (or employee) for a ratio or a filter.
 - Depth and path are per-row facts; subtree size and salary are per-ancestor facts: the first comes from walking up, the second from grouping the pairs.
 - SQL parity: the CTE uses `UNION ALL` and a join back to `employees` for the salary; both versions equal after sorting.
 
@@ -6190,9 +6200,9 @@ asserts passed
 - Building the full pairs frame on a very deep or huge hierarchy without estimating its size.
 - Leaving NaN and float dtypes in the key columns.
 
-### Q27 ⭐ 🔴 Plain Python BFS and DFS against SQL: friendships and flights as edge lists. Write BFS (collections.deque) for shortest distance and connected components and DFS (stack) for all simple paths, then check results against the SQL recursive CTE answers with asserts. Say in the answer that networkx 3.6.1 is installed in this environment and scipy is not, show the networkx call (shortest_path_length, connected_components) as the library check, and keep the plain-Python version as the interview answer. Explain the equivalence between a BFS queue and the SQLite recursive queue with ORDER BY level.
+### Q27 ⭐ 🔴 Plain Python BFS and DFS against SQL: friendships and flights as edge lists. Write BFS (collections.deque) for shortest distance and connected components and DFS (stack) for all simple paths, then check results against the SQL recursive CTE answers with asserts. State the networkx version you use (scipy is not needed), show the networkx call (shortest_path_length, connected_components) as the library check, and keep the plain-Python version as the interview answer. Explain the equivalence between a BFS queue and the SQLite recursive queue with ORDER BY level.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds at product companies and GCCs; tested on SQLite 3.45.1
-**Say this first (1 line):** In plain Python I keep an adjacency dict, use a `collections.deque` queue for BFS (shortest distance in an unweighted graph, connected components) and a stack for DFS (all simple paths), then check each result against the SQL recursive CTE and against networkx; a SQLite recursive CTE is itself a queue, and with no `ORDER BY` it is the BFS queue.
+**Say this first (1 line):** In plain Python I keep an adjacency dict, use a `collections.deque` queue for BFS (shortest distance in an unweighted graph, connected components) and a stack for DFS (all simple paths), then check each result against the SQL recursive CTE and against networkx; a SQLite recursive CTE is itself a queue: `ORDER BY dist` in the recursive select makes it breadth-first (with no `ORDER BY` it currently behaves that way too, but the documentation says not to rely on it).
 
 **Schema and sample data:** `friendships(user_a, user_b)` stores each undirected friendship once: 1-2, 1-3, 2-4, 3-4, 4-5, 5-6 (one cluster), 7-8, 8-9 (a second cluster), and user 10 has no friends and is only in `nodes`. `flights(src, dst, cost)` is directed: DEL to BOM and HYD, BOM and HYD connect to each other, both reach BLR, and BLR flies back to DEL (a loop).
 ```sql
@@ -6289,7 +6299,7 @@ def all_simple_paths(g, cost, start, goal):
                 stack.append((v, path + [v], total + cost[(u, v)]))
     return sorted(out, key=lambda t: (t[1], t[0]))
 ```
-The library check (also in the Code block): `nx.shortest_path_length(G, 1)`, `nx.connected_components(G)` and `nx.all_simple_paths(D, "DEL", "BLR")`, called as written at run time with networkx 3.6.1. scipy is not installed in this environment, so I did not use `scipy.sparse.csgraph`.
+The library check (also in the Code block): `nx.shortest_path_length(G, 1)`, `nx.connected_components(G)` and `nx.all_simple_paths(D, "DEL", "BLR")`, run with networkx 3.6.1 (`pip install networkx`). I did not use `scipy.sparse.csgraph`.
 
 **Example:** BFS from user 1: queue `[1]`; pop 1, neighbours 2 and 3 get distance 1; pop 2, neighbour 4 gets distance 2; pop 3, its neighbour 4 is already seen; pop 4, neighbour 5 gets 3; pop 5, neighbour 6 gets 4; the queue empties. Distances 1:0, 2:1, 3:1, 4:2, 5:3, 6:4; users 7, 8, 9, 10 are never reached. Components: BFS from the smallest unseen node labels the whole cluster with that node: {1..6} gets 1, {7, 8, 9} gets 7, {10} gets 10, matching the SQL "smallest reachable id". DFS with a stack from DEL to BLR (never stepping to a node already on the path): DEL, HYD, BLR (150); DEL, BOM, BLR (190); DEL, BOM, HYD, BLR (190); DEL, HYD, BOM, BLR (195). The loop BLR to DEL is never used because DEL is already on every path.
 
@@ -6479,7 +6489,7 @@ asserts passed
 - The SQLite queue in my run (surprise): with `UNION` deduplicating whole rows `(node, dist)`, a node is revisited at each new distance (the FIFO output contains `1@2`, `1@4`, `1@6`, ... because friend 2 leads back to user 1) until the depth cap ends it, so the distance has to be taken with `MIN(dist)` per node, as `SQL_DIST` does. Dedup by node alone, as Python's `dist` dict does, would need the distance not to be a column, which is why SQL BFS needs the cap and the `MIN`.
 
 **Then explain:**
-- BFS equals the SQLite recursive queue: the engine takes the oldest row from the queue, runs the recursive select on it, appends the results, so rows come out in order of distance; in my run the distance column of the FIFO output is non-decreasing (asserted). With `ORDER BY dist DESC` in the recursive select the newest and deepest row is taken first (last-in-first-out), which is the depth-first style (SQLite documents `ORDER BY` as the queue order); the output above shows the deep rows first.
+- BFS equals the SQLite recursive queue: the engine takes the oldest row from the queue, runs the recursive select on it, appends the results, so rows come out in order of distance; in my run the distance column of the FIFO output is non-decreasing (asserted). That FIFO behaviour without `ORDER BY` is the current implementation, not a documented guarantee, so write `ORDER BY dist` when the order matters. With `ORDER BY dist DESC` in the recursive select the newest and deepest row is taken first (last-in-first-out), which is the depth-first style (SQLite documents `ORDER BY` as the queue order); the output above shows the deep rows first.
 - Differences from Python: Python's BFS marks a node visited once and never expands it again; the SQL carries the distance as data, so it re-expands unless the depth cap, a path string or `UNION` on node-only rows stops it.
 - Complexity: BFS and DFS visit each node and edge once, O(V + E). Enumerating all simple paths is exponential in the worst case (Q23, Q29).
 - Components: repeated BFS from unseen nodes; labelling by the smallest id matches the SQL.
@@ -7326,3 +7336,312 @@ asserts passed
 - Forgetting the empty result for different trees.
 - Hops off by one (counting nodes instead of edges).
 
+### Q31 ⭐⭐ 🟡 Agent trace tree roll-up: spans(span_id, parent_span_id, trace_id, name, kind, input_tokens, output_tokens, cost_usd, start_ms, end_ms) logs one LLM agent run as a tree (kind is agent, llm or tool). Return per trace the span count, LLM calls, maximum depth, tokens and cost, and per agent span the cost of its whole subtree. Report spans whose parent is missing, reconcile the totals, and explain the double count if a parent already stores a rolled-up cost and why summed child durations are not the trace latency.
+**Asked at:** expert judgement for LLM-product analytics and data engineering rounds, no candidate report found; a current framing of the classic hierarchy roll-up
+**Say this first (1 line):** It is a hierarchy roll-up: walk from the root spans with a recursive CTE for depth, build (agent, descendant) pairs for subtree cost, sum cost from the leaf `llm` spans only, and reconcile rooted cost plus unreachable cost against the table total, because an orphan span silently drops out of a top-down walk.
+**Conventions:** only `llm` spans carry tokens and cost (check that in the real data); a span's parent must be in the same trace; cost is in US dollars.
+
+**Schema and sample data:** two traces. In `t1` a planner agent calls a model and a tool, then a researcher sub-agent makes two model calls that run in parallel. `t2` is a short support bot. Span `s11` points to a parent that was never exported.
+```sql
+CREATE TABLE spans(span_id TEXT PRIMARY KEY, parent_span_id TEXT, trace_id TEXT, name TEXT, kind TEXT,
+                   input_tokens INTEGER, output_tokens INTEGER, cost_usd REAL, start_ms INTEGER, end_ms INTEGER);
+INSERT INTO spans VALUES
+ ('s1',  NULL, 't1', 'planner',     'agent', NULL, NULL, NULL,      0, 9000),
+ ('s2',  's1', 't1', 'plan',        'llm',   1200,  300, 0.0081,  100, 1100),
+ ('s3',  's1', 't1', 'sql_query',   'tool',  NULL, NULL, NULL,   1200, 1500),
+ ('s4',  's1', 't1', 'researcher',  'agent', NULL, NULL, NULL,   1600, 8800),
+ ('s5',  's4', 't1', 'read_docs',   'llm',   4000,  500, 0.0195, 1700, 6700),
+ ('s6',  's4', 't1', 'read_logs',   'llm',   3000,  400, 0.0150, 1800, 5800),
+ ('s7',  's4', 't1', 'write_file',  'tool',  NULL, NULL, NULL,   6800, 8600),
+ ('s8',  NULL, 't2', 'support_bot', 'agent', NULL, NULL, NULL,      0, 2500),
+ ('s9',  's8', 't2', 'classify',    'llm',    800,  200, 0.0054,  100,  900),
+ ('s10', 's8', 't2', 'answer',      'llm',    900,  250, 0.0065, 1000, 2400),
+ ('s11', 'sx', 't2', 'embed_query', 'llm',    500,    0, 0.0001,   50,  650);  -- parent 'sx' was never exported
+```
+**SQL answer:** the walk from the roots (the common part, `TREE` in the Code block):
+```sql
+WITH RECURSIVE tree(span_id, depth, path) AS (
+  SELECT span_id, 0, '/' || span_id || '/' FROM spans WHERE parent_span_id IS NULL
+  UNION ALL
+  SELECT s.span_id, t.depth + 1, t.path || s.span_id || '/'
+  FROM tree t
+  JOIN spans p ON p.span_id = t.span_id
+  JOIN spans s ON s.parent_span_id = p.span_id AND s.trace_id = p.trace_id
+  WHERE t.depth < 50 AND instr(t.path, '/' || s.span_id || '/') = 0     -- depth cap and cycle guard
+)
+```
+followed by the per-trace roll-up:
+```sql
+SELECT s.trace_id,
+       COUNT(*)                                  AS spans,
+       SUM(s.kind = 'llm')                       AS llm_calls,
+       MAX(t.depth)                              AS max_depth,
+       SUM(s.input_tokens)                       AS input_tokens,
+       SUM(s.output_tokens)                      AS output_tokens,
+       ROUND(SUM(s.cost_usd), 4)                 AS cost_usd,
+       MAX(CASE WHEN t.depth = 0 THEN s.end_ms - s.start_ms END)  AS wall_ms,
+       SUM(CASE WHEN s.kind = 'llm' THEN s.end_ms - s.start_ms END) AS llm_ms_summed
+FROM tree t JOIN spans s ON s.span_id = t.span_id
+GROUP BY s.trace_id
+ORDER BY s.trace_id
+```
+The per-agent roll-up builds (ancestor, descendant) pairs that start at every agent span, so it needs no depth column:
+```sql
+WITH RECURSIVE pairs(ancestor, descendant) AS (
+  SELECT span_id, span_id FROM spans WHERE kind = 'agent'
+  UNION                                              -- bare ids, so a loop cannot run forever
+  SELECT p.ancestor, s.span_id
+  FROM pairs p
+  JOIN spans d ON d.span_id = p.descendant
+  JOIN spans s ON s.parent_span_id = d.span_id AND s.trace_id = d.trace_id
+)
+SELECT a.span_id, a.name,
+       SUM(s.kind = 'llm')       AS llm_calls,
+       ROUND(SUM(s.cost_usd), 4) AS subtree_cost_usd
+FROM pairs p
+JOIN spans a ON a.span_id = p.ancestor
+JOIN spans s ON s.span_id = p.descendant
+GROUP BY a.span_id, a.name
+ORDER BY subtree_cost_usd DESC, a.span_id
+```
+and the spans the walk never reached:
+```sql
+SELECT s.span_id, s.trace_id, s.parent_span_id, s.cost_usd
+FROM spans s
+WHERE NOT EXISTS (SELECT 1 FROM tree t WHERE t.span_id = s.span_id)
+ORDER BY s.span_id
+```
+**pandas answer:** a frontier merge that carries the id list from the root, then `explode` for the pairs:
+```py
+def walk(spans, max_depth=50):
+    """Frontier merge from the roots: one row per reachable span with its depth and root-to-span id list."""
+    front = spans.loc[spans["parent_span_id"].isna(), ["span_id", "trace_id"]].assign(depth=0)
+    front["path"] = [[s] for s in front["span_id"]]
+    out, seen = [front], set(front["span_id"])
+    kids = spans.dropna(subset=["parent_span_id"])[["span_id", "parent_span_id", "trace_id"]]
+    while not front.empty and len(out) <= max_depth:
+        m = front.merge(kids, left_on=["span_id", "trace_id"], right_on=["parent_span_id", "trace_id"],
+                        suffixes=("_p", ""))
+        m = m[~m["span_id"].isin(seen)].copy()
+        m["depth"] += 1
+        m["path"] = [p + [s] for p, s in zip(m["path"], m["span_id"])]
+        front = m[["span_id", "trace_id", "depth", "path"]]
+        seen |= set(front["span_id"])
+        out.append(front)
+    return pd.concat(out, ignore_index=True)
+
+tree = walk(spans)
+full = tree.merge(spans.drop(columns="trace_id"), on="span_id")
+full["llm_ms"] = (full["end_ms"] - full["start_ms"]).where(full["kind"] == "llm")
+full["wall_ms"] = (full["end_ms"] - full["start_ms"]).where(full["depth"] == 0)
+pd_trace = (full.assign(is_llm=(full["kind"] == "llm").astype(int))
+            .groupby("trace_id", as_index=False)
+            .agg(spans=("span_id", "size"), llm_calls=("is_llm", "sum"), max_depth=("depth", "max"),
+                 input_tokens=("input_tokens", "sum"), output_tokens=("output_tokens", "sum"),
+                 cost_usd=("cost_usd", "sum"), wall_ms=("wall_ms", "max"), llm_ms_summed=("llm_ms", "sum")))
+pd_trace["cost_usd"] = pd_trace["cost_usd"].round(4)
+# explode the path: one row per (ancestor, descendant), then keep agent ancestors
+pairs = full[["span_id", "path", "kind", "cost_usd"]].explode("path").rename(columns={"path": "ancestor"})
+agents = spans.loc[spans["kind"] == "agent", ["span_id", "name"]].rename(columns={"span_id": "ancestor"})
+pd_agent = (pairs.merge(agents, on="ancestor").assign(is_llm=lambda d: (d["kind"] == "llm").astype(int))
+            .groupby(["ancestor", "name"], as_index=False)
+            .agg(llm_calls=("is_llm", "sum"), subtree_cost_usd=("cost_usd", "sum"))
+            .rename(columns={"ancestor": "span_id"}))
+pd_agent["subtree_cost_usd"] = pd_agent["subtree_cost_usd"].round(4)
+pd_agent = pd_agent.sort_values(["subtree_cost_usd", "span_id"], ascending=[False, True]).reset_index(drop=True)
+```
+**Example:** `s4` (researcher) has the llm calls `s5` (0.0195) and `s6` (0.0150), so its subtree costs 0.0345. The planner `s1` adds its own call `s2` (0.0081): 0.0426. Trace `t2` costs 0.0054 + 0.0065 = 0.0119 from rooted spans; the orphan `s11` (0.0001) is reported separately, and 0.0545 + 0.0001 = 0.0546 matches the table. Latency: the root of `t1` lasted 9000 ms while its llm spans add up to 10000 ms, because `s5` and `s6` overlap.
+
+**Code:**
+```python
+# Q31: cost and token roll-up over an agent trace tree (spans with parent ids)
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE spans(span_id TEXT PRIMARY KEY, parent_span_id TEXT, trace_id TEXT, name TEXT, kind TEXT,
+                   input_tokens INTEGER, output_tokens INTEGER, cost_usd REAL, start_ms INTEGER, end_ms INTEGER);
+INSERT INTO spans VALUES
+ ('s1',  NULL, 't1', 'planner',     'agent', NULL, NULL, NULL,      0, 9000),
+ ('s2',  's1', 't1', 'plan',        'llm',   1200,  300, 0.0081,  100, 1100),
+ ('s3',  's1', 't1', 'sql_query',   'tool',  NULL, NULL, NULL,   1200, 1500),
+ ('s4',  's1', 't1', 'researcher',  'agent', NULL, NULL, NULL,   1600, 8800),
+ ('s5',  's4', 't1', 'read_docs',   'llm',   4000,  500, 0.0195, 1700, 6700),
+ ('s6',  's4', 't1', 'read_logs',   'llm',   3000,  400, 0.0150, 1800, 5800),
+ ('s7',  's4', 't1', 'write_file',  'tool',  NULL, NULL, NULL,   6800, 8600),
+ ('s8',  NULL, 't2', 'support_bot', 'agent', NULL, NULL, NULL,      0, 2500),
+ ('s9',  's8', 't2', 'classify',    'llm',    800,  200, 0.0054,  100,  900),
+ ('s10', 's8', 't2', 'answer',      'llm',    900,  250, 0.0065, 1000, 2400),
+ ('s11', 'sx', 't2', 'embed_query', 'llm',    500,    0, 0.0001,   50,  650);  -- parent 'sx' was never exported
+"""
+
+TREE = """
+WITH RECURSIVE tree(span_id, depth, path) AS (
+  SELECT span_id, 0, '/' || span_id || '/' FROM spans WHERE parent_span_id IS NULL
+  UNION ALL
+  SELECT s.span_id, t.depth + 1, t.path || s.span_id || '/'
+  FROM tree t
+  JOIN spans p ON p.span_id = t.span_id
+  JOIN spans s ON s.parent_span_id = p.span_id AND s.trace_id = p.trace_id
+  WHERE t.depth < 50 AND instr(t.path, '/' || s.span_id || '/') = 0     -- depth cap and cycle guard
+)
+"""
+SQL_TRACE = TREE + """
+SELECT s.trace_id,
+       COUNT(*)                                  AS spans,
+       SUM(s.kind = 'llm')                       AS llm_calls,
+       MAX(t.depth)                              AS max_depth,
+       SUM(s.input_tokens)                       AS input_tokens,
+       SUM(s.output_tokens)                      AS output_tokens,
+       ROUND(SUM(s.cost_usd), 4)                 AS cost_usd,
+       MAX(CASE WHEN t.depth = 0 THEN s.end_ms - s.start_ms END)  AS wall_ms,
+       SUM(CASE WHEN s.kind = 'llm' THEN s.end_ms - s.start_ms END) AS llm_ms_summed
+FROM tree t JOIN spans s ON s.span_id = t.span_id
+GROUP BY s.trace_id
+ORDER BY s.trace_id
+"""
+SQL_AGENTS = """
+WITH RECURSIVE pairs(ancestor, descendant) AS (
+  SELECT span_id, span_id FROM spans WHERE kind = 'agent'
+  UNION                                              -- bare ids, so a loop cannot run forever
+  SELECT p.ancestor, s.span_id
+  FROM pairs p
+  JOIN spans d ON d.span_id = p.descendant
+  JOIN spans s ON s.parent_span_id = d.span_id AND s.trace_id = d.trace_id
+)
+SELECT a.span_id, a.name,
+       SUM(s.kind = 'llm')       AS llm_calls,
+       ROUND(SUM(s.cost_usd), 4) AS subtree_cost_usd
+FROM pairs p
+JOIN spans a ON a.span_id = p.ancestor
+JOIN spans s ON s.span_id = p.descendant
+GROUP BY a.span_id, a.name
+ORDER BY subtree_cost_usd DESC, a.span_id
+"""
+SQL_LOST = TREE + """
+SELECT s.span_id, s.trace_id, s.parent_span_id, s.cost_usd
+FROM spans s
+WHERE NOT EXISTS (SELECT 1 FROM tree t WHERE t.span_id = s.span_id)
+ORDER BY s.span_id
+"""
+
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+by_trace = pd.read_sql_query(SQL_TRACE, con)
+by_agent = pd.read_sql_query(SQL_AGENTS, con)
+lost = pd.read_sql_query(SQL_LOST, con)
+print("per trace (rooted spans only):")
+print(by_trace.to_string(index=False))
+print("\nper agent span, its whole subtree:")
+print(by_agent.to_string(index=False))
+print("\nspans not reachable from any root:")
+print(lost.to_string(index=False))
+
+spans = pd.read_sql_query("SELECT * FROM spans", con)
+# pd:main
+def walk(spans, max_depth=50):
+    """Frontier merge from the roots: one row per reachable span with its depth and root-to-span id list."""
+    front = spans.loc[spans["parent_span_id"].isna(), ["span_id", "trace_id"]].assign(depth=0)
+    front["path"] = [[s] for s in front["span_id"]]
+    out, seen = [front], set(front["span_id"])
+    kids = spans.dropna(subset=["parent_span_id"])[["span_id", "parent_span_id", "trace_id"]]
+    while not front.empty and len(out) <= max_depth:
+        m = front.merge(kids, left_on=["span_id", "trace_id"], right_on=["parent_span_id", "trace_id"],
+                        suffixes=("_p", ""))
+        m = m[~m["span_id"].isin(seen)].copy()
+        m["depth"] += 1
+        m["path"] = [p + [s] for p, s in zip(m["path"], m["span_id"])]
+        front = m[["span_id", "trace_id", "depth", "path"]]
+        seen |= set(front["span_id"])
+        out.append(front)
+    return pd.concat(out, ignore_index=True)
+
+tree = walk(spans)
+full = tree.merge(spans.drop(columns="trace_id"), on="span_id")
+full["llm_ms"] = (full["end_ms"] - full["start_ms"]).where(full["kind"] == "llm")
+full["wall_ms"] = (full["end_ms"] - full["start_ms"]).where(full["depth"] == 0)
+pd_trace = (full.assign(is_llm=(full["kind"] == "llm").astype(int))
+            .groupby("trace_id", as_index=False)
+            .agg(spans=("span_id", "size"), llm_calls=("is_llm", "sum"), max_depth=("depth", "max"),
+                 input_tokens=("input_tokens", "sum"), output_tokens=("output_tokens", "sum"),
+                 cost_usd=("cost_usd", "sum"), wall_ms=("wall_ms", "max"), llm_ms_summed=("llm_ms", "sum")))
+pd_trace["cost_usd"] = pd_trace["cost_usd"].round(4)
+# explode the path: one row per (ancestor, descendant), then keep agent ancestors
+pairs = full[["span_id", "path", "kind", "cost_usd"]].explode("path").rename(columns={"path": "ancestor"})
+agents = spans.loc[spans["kind"] == "agent", ["span_id", "name"]].rename(columns={"span_id": "ancestor"})
+pd_agent = (pairs.merge(agents, on="ancestor").assign(is_llm=lambda d: (d["kind"] == "llm").astype(int))
+            .groupby(["ancestor", "name"], as_index=False)
+            .agg(llm_calls=("is_llm", "sum"), subtree_cost_usd=("cost_usd", "sum"))
+            .rename(columns={"ancestor": "span_id"}))
+pd_agent["subtree_cost_usd"] = pd_agent["subtree_cost_usd"].round(4)
+pd_agent = pd_agent.sort_values(["subtree_cost_usd", "span_id"], ascending=[False, True]).reset_index(drop=True)
+# pd:end
+pd.testing.assert_frame_equal(pd_trace, by_trace, check_dtype=False)
+pd.testing.assert_frame_equal(pd_agent, by_agent, check_dtype=False)
+assert sorted(set(spans["span_id"]) - set(tree["span_id"])) == lost["span_id"].tolist()
+print("\npandas frontier walk and explode equal the SQL results")
+
+# reconciliation: rooted cost + lost cost must equal the table total
+total = con.execute("SELECT ROUND(SUM(cost_usd), 4) FROM spans").fetchone()[0]
+rooted = round(by_trace["cost_usd"].sum(), 4)
+orphan_cost = round(lost["cost_usd"].sum(), 4)
+assert round(rooted + orphan_cost, 4) == total
+print(f"reconciliation: rooted {rooted} + unreachable {orphan_cost} = table total {total}")
+
+# double counting: an exporter that ALSO writes the rolled-up cost on the agent span
+con.execute("UPDATE spans SET cost_usd = 0.0345 WHERE span_id = 's4'")        # 0.0195 + 0.0150
+naive = con.execute("SELECT ROUND(SUM(cost_usd), 4) FROM spans WHERE trace_id = 't1'").fetchone()[0]
+llm_only = con.execute("SELECT ROUND(SUM(cost_usd), 4) FROM spans WHERE trace_id = 't1' AND kind = 'llm'").fetchone()[0]
+print(f"t1 with a rolled-up value on the sub-agent: SUM over all spans {naive} | llm spans only {llm_only}")
+assert (naive, llm_only) == (0.0771, 0.0426)
+
+# a loop in the parent ids is unreachable from any root and must not hang the agent roll-up
+con.execute("INSERT INTO spans VALUES ('c1','c2','t3','a','agent',NULL,NULL,NULL,0,1), ('c2','c1','t3','b','agent',NULL,NULL,NULL,0,1)")
+print("loop c1<->c2: unreachable ids =", pd.read_sql_query(SQL_LOST, con)["span_id"].tolist(),
+      "| agent roll-up rows =", len(pd.read_sql_query(SQL_AGENTS, con)))
+print("asserts passed")
+```
+
+**Output (my run):**
+```text
+per trace (rooted spans only):
+trace_id  spans  llm_calls  max_depth  input_tokens  output_tokens  cost_usd  wall_ms  llm_ms_summed
+      t1      7          3          2          8200           1200    0.0426     9000          10000
+      t2      3          2          1          1700            450    0.0119     2500           2200
+
+per agent span, its whole subtree:
+span_id        name  llm_calls  subtree_cost_usd
+     s1     planner          3            0.0426
+     s4  researcher          2            0.0345
+     s8 support_bot          2            0.0119
+
+spans not reachable from any root:
+span_id trace_id parent_span_id  cost_usd
+    s11       t2             sx    0.0001
+
+pandas frontier walk and explode equal the SQL results
+reconciliation: rooted 0.0545 + unreachable 0.0001 = table total 0.0546
+t1 with a rolled-up value on the sub-agent: SUM over all spans 0.0771 | llm spans only 0.0426
+loop c1<->c2: unreachable ids = ['c1', 'c2', 's11'] | agent roll-up rows = 5
+asserts passed
+```
+
+**Edge cases:**
+- Orphan spans (a sampled or dropped parent): a top-down walk skips them without an error. Always reconcile against `SUM` over the whole table, and decide whether to attach them to the trace or report them.
+- Rolled-up cost on a parent: some tracing setups store the total on the agent span as well. Summing all spans then counts it twice (0.0771 instead of 0.0426 in the run). Sum leaf `llm` spans, or confirm which spans carry raw cost.
+- A loop in the parent ids: unreachable from every root, so the walk ignores it, and the pair CTE ends because it uses `UNION` on bare ids. It still emits rows for the looping agents, so check the unreachable list first.
+- A parent id that belongs to another trace: the `trace_id` condition treats the child as unreachable.
+- Agent spans with no llm call below them get NULL cost (`SUM` of NULLs); wrap with `COALESCE` for a report. Not in this data.
+**Then explain:**
+- Depth and reachability come from the top-down walk; subtree totals come from the pairs. Both are the patterns from Q4 and Q9.
+- Cost adds across parallel branches, latency does not. Trace latency is the root span's end minus start; a critical-path analysis is a different question.
+- At volume, roll up per trace once in the pipeline and store it, instead of walking the tree in every dashboard query.
+**Follow-ups:**
+- Cost per successful task and p95 latency per feature? See Part 8 Q46.
+- Which tool is called most before a failed run? Add a status column and count tool spans in failed traces.
+- A trace stored with only `trace_id` and no parents? You can still total cost per trace, but not per sub-agent.
+**Common mistakes:**
+- Summing cost over parents and children when parents already hold totals.
+- Using an inner join on the parent and losing orphans without noticing.
+- Adding child durations and calling it latency.
+- Grouping by `parent_span_id` and calling it the sub-agent total: that is direct children only.

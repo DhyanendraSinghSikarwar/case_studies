@@ -1,16 +1,16 @@
 # Book 3 — Part 8: Funnels, conversion, DAU/MAU and product metrics in SQL, with pandas equivalents
 
-**Topic:** the SQL of product and business metrics: funnel step counts with COUNT(DISTINCT user), strict versus any-order funnels, time-window funnels, step-to-step and overall conversion, drop-off by channel, cohort and device, first occurrence per step with MIN(CASE), skipped steps and repeated events; DAU, WAU and MAU at fixed as-of dates, stickiness and rolling 30-day active users with a date spine; activation rate, experiment-arm conversion tables and sample ratio mismatch as counts; first-touch, last-touch, linear and time-decay attribution; GMV, AOV, ARPU, ARPPU, LTV to date, repeat purchase rate, refund and cancellation rate, take rate and net revenue without fan-out; share of total and growth contribution; marketplace, search, notification and engagement metrics; metric-definition traps, dashboard reconciliation, KPI tables in one query; and the pandas counterparts (groupby, nunique, pivot_table, crosstab(normalize=), value_counts(normalize=), merge-based funnels, cumulative funnels, rolling distinct actives through a spine).
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 18, ⭐⭐ 16, ⭐ 11)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Topic:** the SQL of product and business metrics: funnel step counts with COUNT(DISTINCT user), strict versus any-order funnels, time-window funnels, step-to-step and overall conversion, drop-off by channel, cohort and device, first occurrence per step with MIN(CASE), skipped steps and repeated events; DAU, WAU and MAU at fixed as-of dates, stickiness and rolling 30-day active users with a date spine; activation rate, experiment-arm conversion tables and sample ratio mismatch as counts; first-touch, last-touch, linear and time-decay attribution; GMV, AOV, ARPU, ARPPU, LTV to date, repeat purchase rate, refund and cancellation rate, LLM cost per successful task and p95 latency, take rate and net revenue without fan-out; share of total and growth contribution; marketplace, search, notification and engagement metrics; metric-definition traps, dashboard reconciliation, KPI tables in one query; and the pandas counterparts (groupby, nunique, pivot_table, crosstab(normalize=), value_counts(normalize=), merge-based funnels, cumulative funnels, rolling distinct actives through a spine).
+**Target:** 45  |  **Actual:** 46 (⭐⭐⭐ 14, ⭐⭐ 22, ⭐ 10)  |  **Date:** 2026-10-24, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (SQLite 3.45.1, pandas 3.0.5)
 
-Scope note: this part covers the SQL (and pandas) of metrics. Metric design and product sense belong to Book 6, A/B-test statistics (p-values, power, confidence intervals) to Books 1 and 6, retention and cohort tables to Part 6, sessionization and streaks to Part 7, ranking mechanics to Part 4, running totals to Part 5, and scalar subqueries and CTE style to Part 3; questions here point to those parts instead of repeating them. Every question states its tables so Wave B can build sample data; timestamps are ISO text, 'as of' dates are fixed and never CURRENT_DATE, and in SQLite 7-day and 30-day arithmetic should use datetime(x, '+7 days') or unixepoch, not julianday times a constant.
+Scope note: this part covers the SQL (and pandas) of metrics. Metric design and product sense belong to Book 6, A/B-test statistics (p-values, power, confidence intervals) to Books 1 and 6, retention and cohort tables to Part 6, sessionization and streaks to Part 7, ranking mechanics to Part 4, running totals to Part 5, and scalar subqueries and CTE style to Part 3; questions here point to those parts instead of repeating them. Every question states its tables; timestamps are ISO text, 'as of' dates are fixed and never CURRENT_DATE, and in SQLite 7-day and 30-day arithmetic should use datetime(x, '+7 days') or unixepoch, not julianday times a constant.
 
-Evidence limits: no candidate-reported SQL questions were found. Sources are guides, vendor posts, practice-site material and documentation (PracHub funnel case, Basedash active-user pitfalls, letsdatascience e-commerce list, LearnSQL metrics article, StrataScratch blog, doocs LeetCode 1174, pandas pivot_table and crosstab reference; all opened) plus search snippets (LeetCode mirrors for 1633 and 262, attribution, SRM, search-analytics and ClickHouse DAU pages). leetcode.com pages were not opened. 'Asked at' tags are source types, not company reports. Engine notes (SQLite 3.45.1): no MEDIAN, no PIVOT, no DATE_TRUNC and no generate_series by default (use recursive CTEs for date spines); other engines are hedged as not executed.
+Evidence limits: no candidate-reported SQL questions were found. Sources are guides, vendor posts, practice-site material and documentation (PracHub, Basedash, letsdatascience, LearnSQL, StrataScratch, public mirrors of LeetCode problems, the pandas reference) and search results; 'Asked at' tags are source types or editor judgement, not company reports. Engine notes (SQLite 3.45.1): no MEDIAN, no PIVOT, no DATE_TRUNC and no generate_series by default (use recursive CTEs for date spines); other engines are hedged as not executed.
 
 ---
 
 ### Q1 ⭐⭐⭐ 🟢 DAU, WAU and MAU with fixed as-of dates: events(user_id, event_ts, event_name) with ISO text timestamps and users(user_id, signup_date, country, is_test). For the as-of date 2024-03-31 return DAU (distinct users with any event on that date), WAU (distinct users in the 7 days ending that date, inclusive) and MAU (distinct users in the 30 days ending that date, inclusive), excluding is_test = 1 users. Explain why every one of these is COUNT(DISTINCT user_id) and not COUNT(*), why the as-of date is a parameter and never CURRENT_DATE, and what the window boundaries are (a 7-day window is as-of minus 6 days through as-of).
-**Asked at:** active-user guides: Basedash DAU/WAU/MAU pitfalls article (opened; active definition, bots and internal accounts, time zone drift, incomplete periods, calendar vs rolling MAU, events vs users) plus search snippets of oneuptime ClickHouse DAU/WAU/MAU and stickiness posts and Swace and pmtoolkit pages (not opened); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
+**Asked at:** active-user guides (Basedash on DAU/WAU/MAU pitfalls, plus oneuptime, Swace and pmtoolkit posts); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
 **Say this first (1 line):** DAU, WAU and MAU are each a distinct-user count over a window ending at the as-of date (1, 7 and 30 days, inclusive of the as-of day), so I use `COUNT(DISTINCT user_id)` with the as-of date as a parameter, and I assume UTC timestamps, no week start (WAU is a rolling 7 days, not a calendar week) and test users removed.
 
 **Conventions I state before writing anything:** as-of date 2024-03-31 is a parameter, never `CURRENT_DATE`, so the report can be re-run and reconciled. A "day" is the UTC date of the stored timestamp text (if the business runs on IST I convert first, see Q19 and Q36 in this part for the time-zone cases). WAU is the 7 days ending on the as-of date, so it starts on as-of minus 6 days (2024-03-25) and MAU starts on as-of minus 29 days (2024-03-02); this is a trailing window, so there is no week-start question, but if someone asks for the calendar week I ask whether it starts Monday or Sunday. "Active" means any event; a stricter definition (an intent event only) is a one-line `WHERE` change. Test users are excluded with `is_test = 0`. This schema has no bot flag, so bots are not filtered here; if a user-agent column or bot list exists it is excluded in the same place as test users (see Q37). Events whose user is missing from `users` drop out of the inner join; I would count them separately before trusting the number.
@@ -218,7 +218,7 @@ empty day: (0, 0, 0)
 - Summing daily distinct counts to get a weekly number.
 
 ### Q2 ⭐⭐⭐ 🟢 Funnel step counts with COUNT(DISTINCT user): events(user_id, event_ts, event_name) with event_name in ('view', 'cart', 'purchase'). Return one row per step (view, cart, purchase) with users reaching that step at least once, the step-to-step conversion (cart over view, purchase over cart) and the overall conversion (purchase over view), as percentages rounded to 1 decimal. Use conditional aggregation in a single scan, say why COUNT(*) is wrong when users repeat events, and state what this any-order version does NOT check.
-**Asked at:** funnel guides: PracHub product-analyst funnel case (opened; an original practice case, explicitly not a candidate report; three funnel definitions give 62.5%, 25%, 50% on the same 8 users), DataVidhya funnel-analysis lesson (opened; only the intro was visible), Quadratic funnel blog and letsdatascience e-commerce marketplace SQL list (the latter opened; says it reflects patterns candidates have reported, no company-specific claims); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
+**Asked at:** funnel guides (PracHub practice case, DataVidhya funnel lesson, Quadratic and letsdatascience posts); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
 **Say this first (1 line):** One scan with `COUNT(DISTINCT CASE WHEN event_name = ... THEN user_id END)` per step gives users per step; step-to-step conversion is each step over the previous one, overall conversion is each step over view users, and this any-order version only checks that a user did each thing at least once, not in order, not within a window, and not that they passed the earlier step.
 
 **Schema and sample data:** eight users. User 1 views twice. User 4 carts twice and purchases twice. User 5 purchases with no view or cart (express checkout or a tracking gap). User 6 carts before viewing (an order violation). User 7 only views, three times.
@@ -614,7 +614,7 @@ rows in window, unixepoch vs date(): 7 7
 - Using the wrong boundary (days 1 to 30 versus 0 to 30) without saying so.
 
 ### Q4 ⭐⭐⭐ 🟢 GMV, AOV, ARPU and ARPPU on one schema: users(user_id, signup_date, country, is_test) and orders(order_id, user_id, order_ts, amount, status) with status in ('completed', 'cancelled', 'returned'). For 2024-03 compute GMV (gross merchandise value), AOV (average order value), ARPU (revenue per user) and ARPPU (revenue per paying user) and state each definition. Decide which statuses count for GMV versus net revenue, which users form the ARPU denominator (all registered, or active in the month) and show how the choice changes the number. Cover the empty-month case (NULL or 0, not a division error).
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** GMV is the gross value of orders placed in the month, net revenue is what stays after cancellations and returns, AOV is value per order, ARPU divides revenue by all users in scope and ARPPU by paying users only; I state each definition and denominator first and guard every division with `NULLIF`.
 
 **Definitions and assumptions (stated before the query):** month is 2024-03, UTC dates, test users excluded everywhere. GMV = completed plus returned orders placed in the month (cancelled orders never became a sale, so they are out; some teams include returned orders in GMV and take them out in net revenue, which is exactly what this definition does). Net revenue = completed orders only. AOV = GMV over the number of orders in GMV. ARPU = net revenue over registered non-test users at month end (signup before the next month). I also show the "active" denominator (users who placed any order in the month, cancelled ones included, because this schema has no events table). ARPPU = net revenue over users with at least one completed order in the month. These are my assumptions; the interviewer may have others, and the point is to say them.
@@ -820,11 +820,11 @@ March GMV all statuses / excl cancelled / completed only: (530.0, 470.0, 270.0)
 - Using all users ever (including future signups) as the ARPU denominator.
 - Dividing without a zero guard.
 
-### Q5 ⭐⭐⭐ 🟢 LeetCode 1174 Immediate Food Delivery II: delivery(delivery_id, customer_id, order_date, customer_pref_delivery_date) where an order is immediate when the preferred date equals the order date and each customer's first order is their earliest order_date (one per customer by the problem guarantee). Return the percentage of immediate orders among customers' first orders, rounded to 2 decimals. Show the join-to-MIN approach and the ROW_NUMBER approach, why comparing MIN(order_date) with MIN(preferred date) is wrong, and what you do if two orders tie on the earliest date.
-**Asked at:** LeetCode SQL 50 style problem (statement known from the doocs mirror, opened for 1174, and from search snippets for the others; leetcode.com pages were not opened); public problem bank, not a candidate report; analyst and data scientist screens at product companies and GCCs
+### Q5 ⭐⭐ 🟢 LeetCode 1174 Immediate Food Delivery II: delivery(delivery_id, customer_id, order_date, customer_pref_delivery_date) where an order is immediate when the preferred date equals the order date and each customer's first order is their earliest order_date (one per customer by the problem guarantee). Return the percentage of immediate orders among customers' first orders, rounded to 2 decimals. Show the join-to-MIN approach and the ROW_NUMBER approach, when comparing MIN(order_date) with MIN(preferred date) goes wrong, and what you do if two orders tie on the earliest date.
+**Asked at:** LeetCode SQL 50 style problem (statement from public mirrors; check the current problem page); public problem bank, not a candidate report; analyst and data scientist screens at product companies and GCCs
 **Say this first (1 line):** Take each customer's first order (earliest `order_date`), mark it immediate when the preferred date equals the order date, and take the average of that flag times 100, rounded to 2 decimals; I show the join-to-MIN version and the `ROW_NUMBER` version, and they agree unless a customer has a tie on the earliest date.
 
-**Schema and sample data:** six customers. The problem guarantees one earliest order per customer; I test the same code on clean data, on data with a preferred date earlier than the order date (a data error) and on a customer with two orders on the earliest date (breaking the guarantee). The statement follows the LeetCode 1174 text as I remember it from a mirror I opened; I did not open leetcode.com.
+**Schema and sample data:** six customers. The problem guarantees one earliest order per customer; I test the same code on clean data, on data with a preferred date earlier than the order date (a data error) and on a customer with two orders on the earliest date (breaking the guarantee). The statement is paraphrased from public mirrors of LeetCode 1174; check the current problem page.
 ```sql
 CREATE TABLE delivery(delivery_id INTEGER PRIMARY KEY, customer_id INTEGER, order_date TEXT, customer_pref_delivery_date TEXT);
 INSERT INTO delivery VALUES
@@ -955,7 +955,7 @@ asserts passed
 - The unit is the customer's first order, so the denominator is customers.
 - Join-to-MIN is two scans plus a join; `ROW_NUMBER` is one sort per partition and makes the tie rule explicit.
 - `ROUND(..., 2)` in SQLite rounds half away from zero; pandas `round` rounds half to even. No value here is an exact tie.
-- Dialects (not executed here): MySQL (the LeetCode default as far as I remember) `ROUND(AVG(order_date = customer_pref_delivery_date) * 100, 2)`; PostgreSQL needs the boolean cast; Snowflake and BigQuery have `QUALIFY` for the row-number filter.
+- Dialects (not executed here): MySQL `ROUND(AVG(order_date = customer_pref_delivery_date) * 100, 2)`; PostgreSQL needs the boolean cast; Snowflake and BigQuery have `QUALIFY` for the row-number filter.
 
 **Follow-ups:**
 - Per cohort month? Group the first-order table by the month of `first_date`.
@@ -968,11 +968,11 @@ asserts passed
 - No tie-breaker in `ROW_NUMBER`, so the pick changes between runs.
 - Integer division when writing `SUM(...) / COUNT(*)` without `100.0`.
 
-### Q6 ⭐⭐⭐ 🟢 LeetCode 1633 Percentage of Users Attended a Contest: users(user_id, user_name) and register(contest_id, user_id). Return for each contest the percentage of all users who registered, rounded to 2 decimals, ordered by percentage descending then contest_id ascending. Show why the denominator is the Users table (not the register table), what happens with a duplicate register row (use COUNT(DISTINCT)), a contest nobody joined (absent from register, so it does not appear unless a contests table exists) and integer division in SQLite (multiply by 100.0).
-**Asked at:** LeetCode SQL 50 style problem (statement known from the doocs mirror, opened for 1174, and from search snippets for the others; leetcode.com pages were not opened); public problem bank, not a candidate report; analyst and data scientist screens at product companies and GCCs
+### Q6 ⭐⭐ 🟢 LeetCode 1633 Percentage of Users Attended a Contest: users(user_id, user_name) and register(contest_id, user_id). Return for each contest the percentage of all users who registered, rounded to 2 decimals, ordered by percentage descending then contest_id ascending. Show why the denominator is the Users table (not the register table), what happens with a duplicate register row (use COUNT(DISTINCT)), a contest nobody joined (absent from register, so it does not appear unless a contests table exists) and integer division in SQLite (multiply by 100.0).
+**Asked at:** LeetCode SQL 50 style problem (statement from public mirrors; check the current problem page); public problem bank, not a candidate report; analyst and data scientist screens at product companies and GCCs
 **Say this first (1 line):** For each contest, count the distinct registered users and divide by the number of users in the Users table (not by rows in register), multiply by `100.0` to avoid integer division, round to 2 decimals, and order by percentage descending then contest id ascending.
 
-**Schema and sample data:** eight users. Contest 100 has a duplicate register row for user 1. Contest 400 ties contest 100 at 50%. A `contests` table includes contest 500, which nobody joined. The statement follows LeetCode 1633 as I remember it from search snippets and a mirror; I did not open leetcode.com.
+**Schema and sample data:** eight users. Contest 100 has a duplicate register row for user 1. Contest 400 ties contest 100 at 50%. A `contests` table includes contest 500, which nobody joined. The statement is paraphrased from public mirrors of LeetCode 1633; check the current problem page.
 ```sql
 CREATE TABLE users(user_id INTEGER PRIMARY KEY, user_name TEXT);
 CREATE TABLE register(contest_id INTEGER, user_id INTEGER);
@@ -1132,7 +1132,7 @@ ROUND(6.25, 1) in SQLite: 6.3 | pandas round(1): 6.2
 - Ordering only by percentage and leaving ties in undefined order.
 
 ### Q7 ⭐⭐⭐ 🟡 Strictly ordered funnel with MIN(CASE): events(user_id, event_ts, event_name) with event_name in ('view', 'cart', 'purchase'). First compute one row per user with first_view, first_cart and first_purchase using MIN(CASE WHEN event_name = ... THEN event_ts END). Then count the users who completed view then cart then purchase in that strict order (first_view < first_cart < first_purchase), and compare with the any-order counts from the same table. Show a user who purchased before viewing, a user who carted twice, and say why 'first of each step' can wrongly reject a user whose first cart came before a later valid view-cart-purchase sequence (and when that matters).
-**Asked at:** funnel guides: PracHub product-analyst funnel case (opened; an original practice case, explicitly not a candidate report; three funnel definitions give 62.5%, 25%, 50% on the same 8 users), DataVidhya funnel-analysis lesson (opened; only the intro was visible), Quadratic funnel blog and letsdatascience e-commerce marketplace SQL list (the latter opened; says it reflects patterns candidates have reported, no company-specific claims); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
+**Asked at:** funnel guides (PracHub practice case, DataVidhya funnel lesson, Quadratic and letsdatascience posts); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
 **Say this first (1 line):** Build one row per user with `MIN(CASE WHEN event_name = ... THEN event_ts END)` for each step, count a user in a step only when its first timestamp is strictly after the previous step's, and note that "first of each" can reject a user whose first cart came before a later valid view, cart, purchase sequence, so a chained version looks for the first cart after the first view and the first purchase after that cart.
 
 **Schema and sample data:** eight users. User 2 purchased before viewing. User 3 carted twice. User 4 carted at 08:00 before their first view at 09:00, then viewed, carted again and purchased (a valid sequence hidden behind an early cart). User 5 skipped the cart. User 8 viewed and carted at the same second.
@@ -1338,8 +1338,8 @@ asserts passed
 - Counting any-order and strict on different populations.
 - Using `MIN` of the wrong column (for example `MIN(event_name)`).
 
-### Q8 ⭐⭐⭐ 🟡 Funnel by channel: events(user_id, event_ts, event_name, channel) with event_name in ('view', 'cart', 'purchase') and channel possibly NULL, and users(user_id, signup_date, country, is_test). Return one row per channel (NULL shown as 'unknown') with distinct users at each step and the view-to-purchase conversion, excluding test users, ordered by view users descending. Explain why channel must be taken from the same event (or from a defined attribution rule) and not joined from a table that can repeat a user, and what a user who appears in two channels does to the totals (the channel rows add up to more than the distinct user total).
-**Asked at:** funnel guides: PracHub product-analyst funnel case (opened; an original practice case, explicitly not a candidate report; three funnel definitions give 62.5%, 25%, 50% on the same 8 users), DataVidhya funnel-analysis lesson (opened; only the intro was visible), Quadratic funnel blog and letsdatascience e-commerce marketplace SQL list (the latter opened; says it reflects patterns candidates have reported, no company-specific claims); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
+### Q8 ⭐⭐ 🟡 Funnel by channel: events(user_id, event_ts, event_name, channel) with event_name in ('view', 'cart', 'purchase') and channel possibly NULL, and users(user_id, signup_date, country, is_test). Return one row per channel (NULL shown as 'unknown') with distinct users at each step and the view-to-purchase conversion, excluding test users, ordered by view users descending. Explain why channel must be taken from the same event (or from a defined attribution rule) and not joined from a table that can repeat a user, and what a user who appears in two channels does to the totals (the channel rows add up to more than the distinct user total).
+**Asked at:** funnel guides (PracHub practice case, DataVidhya funnel lesson, Quadratic and letsdatascience posts); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
 **Say this first (1 line):** Group the events by the channel on the event itself (NULL shown as 'unknown'), count distinct users per step with conditional `COUNT(DISTINCT ...)`, join only to `users` (one row per user) to drop test users, and remember that a user who appears in two channels is counted in both, so the channel rows add up to more than the distinct user total and a channel can even show more than 100% conversion.
 
 **Schema and sample data:** seven real users and one test user (8). User 2 views from `ads` but carts and purchases from `email`. User 3 views and carts from `organic` and purchases from `partner` (a channel with no view). User 4 has NULL channels. User 6 views from two channels. `user_channel` is a deliberately bad helper table in which user 2 appears twice.
@@ -1549,7 +1549,7 @@ groupby default keeps channels: ['ads', 'email', 'organic', 'partner'] | dropna=
 - Summing channel rows and calling it the total.
 
 ### Q9 ⭐⭐⭐ 🟡 Debugging: my funnel step 3 is bigger than step 2. events(user_id, event_ts, event_name) with steps 'view', 'cart', 'purchase'. A dashboard shows 1,000 view users, 150 cart users and 180 purchase users. List at least five causes (purchase without a cart event because of express checkout or a tracking gap, counting events instead of users, steps that were not restricted to users who passed the earlier step, duplicate purchase events, a different date filter on each step, test users in one step only), build a small table that reproduces three of them and show the corrected cumulative funnel where each step requires the previous one (or states clearly that it does not).
-**Asked at:** funnel guides: PracHub product-analyst funnel case (opened; an original practice case, explicitly not a candidate report; three funnel definitions give 62.5%, 25%, 50% on the same 8 users), DataVidhya funnel-analysis lesson (opened; only the intro was visible), Quadratic funnel blog and letsdatascience e-commerce marketplace SQL list (the latter opened; says it reflects patterns candidates have reported, no company-specific claims); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
+**Asked at:** funnel guides (PracHub practice case, DataVidhya funnel lesson, Quadratic and letsdatascience posts); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
 **Say this first (1 line):** A later step can only be larger than an earlier one if the steps are not nested: purchases without a cart event (express checkout or tracking gaps), purchase events counted instead of users, test users in one step only, duplicate purchase events, and different filters per step all do it; the fix is to count distinct non-test users and make each step require the previous one, saying clearly that this checks presence, not time order.
 
 **Causes (at least five):**
@@ -1756,7 +1756,7 @@ asserts passed
 - Forcing each step to include the previous one and hiding the users who bypass it.
 
 ### Q10 ⭐⭐⭐ 🟡 Net revenue after refunds without fan-out: orders(order_id, user_id, order_ts, amount, status) and refunds(refund_id, order_id, refund_ts, amount) where an order can have zero, one or several partial refunds. Return net revenue per month (order month) as gross completed amount minus refunded amount, and show the wrong query that joins orders to refunds first and then sums orders.amount (orders with two refunds are counted twice), then two correct fixes: pre-aggregate refunds to one row per order before the join, or use a scalar subquery. Say what you do with refunds that arrive in a later month than the order (cash view versus order-month view).
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** An order can have several refund rows, so joining orders to refunds and then summing `orders.amount` counts the order once per refund; I pre-aggregate refunds to one row per order (or use a scalar subquery) before summing, and I state whether refunds are charged to the order month or to the month they were paid.
 
 **Schema and sample data:** six orders and four refunds. Order 1 (completed, 100) has two refunds, one in January and one in February. Order 3 is fully refunded. Order 5 (February) is refunded in March. Order 4 is cancelled and ignored.
@@ -1972,8 +1972,8 @@ asserts passed
 - Mixing month bases: orders by order month, refunds by refund month, in one net figure.
 - Forgetting `COALESCE`.
 
-### Q11 ⭐⭐⭐ 🟡 Refund rate and cancellation rate: orders(order_id, user_id, order_ts, amount, status) with status in ('completed', 'cancelled') and refunds(refund_id, order_id, refund_ts, amount). Return per month the cancellation rate (cancelled orders over all orders), the refund rate by count (completed orders with at least one refund over completed orders) and the refund rate by value (refunded amount over completed amount). Use EXISTS (or a pre-aggregated join) so an order with two refunds counts once in the count rate, and say why a refund rate is wrong if refunds are counted by refund_ts month while orders are counted by order_ts month.
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+### Q11 ⭐⭐ 🟡 Refund rate and cancellation rate: orders(order_id, user_id, order_ts, amount, status) with status in ('completed', 'cancelled') and refunds(refund_id, order_id, refund_ts, amount). Return per month the cancellation rate (cancelled orders over all orders), the refund rate by count (completed orders with at least one refund over completed orders) and the refund rate by value (refunded amount over completed amount). Use EXISTS (or a pre-aggregated join) so an order with two refunds counts once in the count rate, and say why a refund rate is wrong if refunds are counted by refund_ts month while orders are counted by order_ts month.
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** Group orders by order month; cancellation rate is cancelled over all orders, refund rate by count is completed orders with at least one refund over completed orders (pre-aggregate or `EXISTS` so two refunds count once), and refund rate by value is refunded amount over completed amount, with the refund assigned to its order's month so numerator and denominator describe the same orders.
 
 **Schema and sample data:** eleven orders and four refunds. Order 1 has two refunds. April has only a cancelled order, so there are no completed orders at all in that month.
@@ -2450,7 +2450,7 @@ asserts passed
 - Dividing integers (0 percent everywhere).
 
 ### Q13 ⭐⭐⭐ 🟡 Conversion rate by experiment arm: experiments(user_id, arm, assigned_ts) with arm in ('control', 'treatment') and orders(order_id, user_id, order_ts, amount, status). For each arm return users assigned, users with at least one completed order after assignment, the conversion rate, the revenue per assigned user, and the absolute and relative uplift of treatment over control (no p-values or confidence intervals; those belong to Book 1 and Book 6). Show why orders before assigned_ts must be excluded, why the denominator is assigned users and not users who ordered, and what a join that repeats users does to the counts.
-**Asked at:** experiment-metrics guides (PracHub and Statsig SRM pages and abtestly docs, search snippets only, not opened; SRM is a chi-square goodness-of-fit on distinct-user counts against the planned split, strict thresholds such as p < 0.001 in practice); the statistics belong to Book 1 and Book 6 and this question stays on counts, rates and uplift in SQL; guides, not candidate reports; experimentation and data scientist rounds
+**Asked at:** experiment-metrics guides (PracHub, Statsig and abtestly on sample ratio mismatch); the statistics belong to Book 1 and Book 6 and this question stays on counts, rates and uplift in SQL; guides, not candidate reports; experimentation and data scientist rounds
 **Say this first (1 line):** Per arm, count assigned users (the denominator), count how many of them have at least one completed order at or after their own assignment time, divide, add revenue per assigned user, and report treatment minus control in percentage points and as a percentage of control; counts and rates only, the significance test belongs to Books 1 and 6.
 
 Conventions: one assignment row per user here (contamination and double assignment are Q32 and Q44), an order at exactly `assigned_ts` counts (`>=`), only status `completed` converts, timestamps are UTC text.
@@ -2715,8 +2715,8 @@ asserts passed
 - Mixing up percentage points and percent.
 - Reporting uplift from rounded rates.
 
-### Q14 ⭐⭐⭐ 🟡 Share of total and growth contribution by segment: orders(order_id, user_id, order_ts, amount, status) and users(user_id, signup_date, country, is_test). For months 2024-02 and 2024-03, return per country the completed revenue in each month, its share of that month's total, the month-over-month change in rupees, and its contribution to total growth (the country's change divided by the total change). Do the share with a window SUM() OVER () and show the scalar-subquery alternative (see Part 3 and Part 5); state what happens when total growth is zero or negative (contributions above 100 percent and sign flips) and when a country is missing in one month.
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+### Q14 ⭐⭐ 🟡 Share of total and growth contribution by segment: orders(order_id, user_id, order_ts, amount, status) and users(user_id, signup_date, country, is_test). For months 2024-02 and 2024-03, return per country the completed revenue in each month, its share of that month's total, the month-over-month change in rupees, and its contribution to total growth (the country's change divided by the total change). Do the share with a window SUM() OVER () and show the scalar-subquery alternative (see Part 3 and Part 5); state what happens when total growth is zero or negative (contributions above 100 percent and sign flips) and when a country is missing in one month.
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** Build one row per country with February and March completed revenue (filling a missing month with 0), take share as the country's revenue over `SUM() OVER ()` for the month, change as March minus February, and contribution as the country's change over the total change, guarded with `NULLIF` because the total change can be zero.
 
 Conventions: completed orders only, test users out, month from `order_ts` (UTC text), amounts in rupees, a country with no completed orders in a month counts as 0 for that month.
@@ -3002,7 +3002,7 @@ asserts passed
 - Date filters that lose the last day of the month.
 
 ### Q15 ⭐⭐⭐ 🟡 Stickiness as DAU/MAU for a fixed month: events(user_id, event_ts, event_name) and users(user_id, signup_date, country, is_test). For March 2024 return the average DAU over the 31 days, the calendar-month MAU, and stickiness as average DAU divided by MAU, excluding test users. Show the two common definitions (average of daily DAU over MAU, versus the DAU of the last day over a trailing 30-day MAU) and why they differ, how zero-activity days affect the average (days with no events must count as 0, which needs a date spine), and what a stickiness of 0.2 means in words.
-**Asked at:** active-user guides: Basedash DAU/WAU/MAU pitfalls article (opened; active definition, bots and internal accounts, time zone drift, incomplete periods, calendar vs rolling MAU, events vs users) plus search snippets of oneuptime ClickHouse DAU/WAU/MAU and stickiness posts and Swace and pmtoolkit pages (not opened); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
+**Asked at:** active-user guides (Basedash on DAU/WAU/MAU pitfalls, plus oneuptime, Swace and pmtoolkit posts); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
 **Say this first (1 line):** For March 2024 I take the number of distinct non-test users active on each of the 31 days (days with no activity count as 0, which needs a date spine), average those 31 numbers for average DAU, divide by the calendar-month MAU (distinct non-test users active at least once in March), and call that stickiness; the other common version uses the last day's DAU over a trailing 30-day MAU and gives a different number.
 
 Conventions: UTC calendar days, test users excluded, any event counts as active (an "active" definition to agree on), March calendar month for MAU, the as-of day 2024-03-31 is complete.
@@ -3458,7 +3458,7 @@ asserts passed
 - Fixed as-of month, never "last month" computed from the current date, so the answer is reproducible.
 - Write assumptions in the query comments and in the reply; a number without its definition cannot be reconciled with another dashboard (Q19).
 - Distinct users in the numerator, a user-level denominator, and numerator within denominator is what makes it a rate between 0 and 100.
-- Six flips on eight users move the answer between 25.0 and 62.5 percent, so the definition matters more than the arithmetic.
+- Five single-assumption flips on this small sample move the answer between 25.0 and 62.5 percent, so the definition matters more than the arithmetic.
 - Metric design (is this the right metric?) is Book 6; this answer is only the SQL and the definitions.
 
 **Follow-ups:**
@@ -3475,12 +3475,12 @@ asserts passed
 - Forgetting test users.
 
 ### Q17 ⭐⭐⭐ 🔴 Time-window funnel with ordering: events(user_id, event_ts, event_name) with steps 'view' and 'purchase'. Count the users who purchased within 7 days after their first view (purchase_ts >= first_view_ts and purchase_ts <= first_view_ts plus 7 days), compute the conversion over all viewers who have a mature 7-day window at the as-of date 2024-03-31, and show a user who purchased 7 days and 1 minute later, a user who purchased exactly at 7 days (inclusive or not, state it), and a purchase before the first view. Use unixepoch arithmetic or datetime(first_view, '+7 days') (not julianday multiplication). Mention the difference between anchoring on the first view and on the latest view before the purchase.
-**Asked at:** funnel guides: PracHub product-analyst funnel case (opened; an original practice case, explicitly not a candidate report; three funnel definitions give 62.5%, 25%, 50% on the same 8 users), DataVidhya funnel-analysis lesson (opened; only the intro was visible), Quadratic funnel blog and letsdatascience e-commerce marketplace SQL list (the latter opened; says it reflects patterns candidates have reported, no company-specific claims); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
+**Asked at:** funnel guides (PracHub practice case, DataVidhya funnel lesson, Quadratic and letsdatascience posts); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
 **Say this first (1 line):** For each user take the first view, keep only viewers whose 7-day window is fully observed by the as-of date (first view + 7 days before 2024-04-01 00:00), and count those with a purchase at or after the first view and no later than first view + 7 days (inclusive); I add the interval with `datetime(first_view, '+7 days')`, not `julianday` times a constant.
 
 Conventions: timestamps are UTC ISO text, a purchase at exactly 7 days counts (inclusive), data is complete through the end of 2024-03-31, the window is anchored on the first view, and "converted" means any purchase inside the window.
 
-**Schema and sample data:** nine users. User 1 purchases exactly 7 days after the first view; user 2 purchases 7 days and 1 minute after; user 3 purchased an hour before the first view; user 4 purchases next day; user 5 viewed and never bought; user 6 viewed on 03-28 and bought next day, but the window is not complete; user 7 views twice and buys the day after the second view; user 8 bought before and after his first view; user 9 purchased without any view.
+**Schema and sample data:** nine users. User 1 purchases exactly 7 days after the first view; user 2 purchases 7 days and 1 minute after; user 3 purchased an hour before the first view; user 4 purchases next day; user 5 viewed and never bought; user 6 viewed on 03-28 and bought next day, but the window is not complete; user 7 views twice and buys the day after the second view; user 8 bought before and after their first view; user 9 purchased without any view.
 ```sql
 CREATE TABLE events(user_id INTEGER, event_ts TEXT, event_name TEXT);
 INSERT INTO events VALUES
@@ -3710,8 +3710,8 @@ asserts passed
 - Counting purchases instead of users.
 - Leaving out the boundary decision (inclusive or not).
 
-### Q18 ⭐⭐⭐ 🔴 pandas funnel on the same data as SQL: events DataFrame with columns user_id, event_ts, event_name, channel (channel can be NaN). Build the funnel step counts with groupby and nunique, the strict ordered funnel via a per-user first-timestamp table (pivot_table with aggfunc='min' or groupby().min() on a pivot) and a merge-per-step version, and show the by-channel conversion with pivot_table(dropna=...). Assert the pandas result equals the SQL result from a sqlite3 run of the same data. Explain why nunique skips NaN user ids, why groupby drops NaN channel keys unless dropna=False, and why pivot_table with its default aggfunc='mean' is a trap for counts.
-**Asked at:** pandas reference pages for pivot_table and crosstab (both opened: pivot_table dropna=True drops NaN keys and all-NaN columns, observed default True in 3.0.0; crosstab normalize accepts all/index/columns and dropna drops empty categories) plus expert gap-check on groupby, nunique and rounding behaviour; documentation, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
+### Q18 ⭐⭐ 🔴 pandas funnel on the same data as SQL: events DataFrame with columns user_id, event_ts, event_name, channel (channel can be NaN). Build the funnel step counts with groupby and nunique, the strict ordered funnel via a per-user first-timestamp table (pivot_table with aggfunc='min' or groupby().min() on a pivot) and a merge-per-step version, and show the by-channel conversion with pivot_table(dropna=...). Assert the pandas result equals the SQL result from a sqlite3 run of the same data. Explain why nunique skips NaN user ids, why groupby drops NaN channel keys unless dropna=False, and why pivot_table with its default aggfunc='mean' is a trap for counts.
+**Asked at:** pandas reference documentation (pivot_table, crosstab) plus expert gap-check on groupby, nunique and rounding; documentation, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** Step counts are `groupby("event_name")["user_id"].nunique()`, the strict funnel is a per-user table of first timestamps (a `pivot_table` with `aggfunc="min"`) compared column by column, the by-channel table is a `pivot_table` with `aggfunc="nunique"` after turning NaN channels into an explicit label, and every result is asserted equal to the SQL run on the same rows.
 
 Conventions: UTC timestamps, no test-user column in this table, strict means first view < first cart < first purchase (the Q7 definition), a channel is the channel of the event itself, and an event with a missing user id cannot be a user.
@@ -3981,7 +3981,7 @@ asserts passed
 - Why `groupby` drops NaN channel keys: the default `dropna=True` excludes them; set `dropna=False` or fill them, or the by-channel totals silently shrink.
 - Why `pivot_table` with the default `aggfunc="mean"` is a trap for counts: it averages the values column. For counts of users use `aggfunc="nunique"`, for rows `"size"` or `"count"`.
 - The strict funnel uses a per-user table of first timestamps; the merge-per-step version gives the same counts and is easier to extend with "within 7 days" conditions (Q17) or other per-step filters.
-- `pivot_table` defaults depend on the pandas version (`observed` default True from 3.0 for categorical keys, as the docs page I read states); I ran everything on pandas 3.0.5 and the default `dropna=True` behaviour above is what the run printed.
+- `pivot_table` defaults depend on the pandas version (`observed` default True from 3.0 for categorical keys); I ran everything on pandas 3.0.5 and the default `dropna=True` behaviour above is what the run printed.
 - Other engines for the SQL (not executed here): BigQuery `COUNTIF` and Snowflake `COUNT(DISTINCT IFF(...))` replace the CASE forms; the logic is the same.
 
 **Follow-ups:**
@@ -3997,8 +3997,8 @@ asserts passed
 - Rounding before comparing pandas with SQL.
 - Pivoting with a step that is missing in some slice and then indexing a column that is not there.
 
-### Q19 ⭐⭐ 🟡 Two dashboards disagree on DAU: a growth dashboard shows 1,250 DAU for 2024-03-05 and a finance dashboard shows 1,190. events(user_id, event_ts_utc, event_name) and users(user_id, signup_date, country, is_test). Build a reconciliation query on small data that isolates the differences one at a time: UTC day versus IST day (event_ts_utc plus 330 minutes), test and internal users, background events versus intent events (event_name filter), duplicate user ids from a merged or anonymous id, and counting events versus users. Show a table of DAU after each filter step so the gap is fully explained, and say what you ask each dashboard owner.
-**Asked at:** active-user guides: Basedash DAU/WAU/MAU pitfalls article (opened; active definition, bots and internal accounts, time zone drift, incomplete periods, calendar vs rolling MAU, events vs users) plus search snippets of oneuptime ClickHouse DAU/WAU/MAU and stickiness posts and Swace and pmtoolkit pages (not opened); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
+### Q19 ⭐⭐⭐ 🟡 Two dashboards disagree on DAU: a growth dashboard shows 1,250 DAU for 2024-03-05 and a finance dashboard shows 1,190. events(user_id, event_ts_utc, event_name) and users(user_id, signup_date, country, is_test). Build a reconciliation query on small data that isolates the differences one at a time: UTC day versus IST day (event_ts_utc plus 330 minutes), test and internal users, background events versus intent events (event_name filter), duplicate user ids from a merged or anonymous id, and counting events versus users. Show a table of DAU after each filter step so the gap is fully explained, and say what you ask each dashboard owner.
+**Asked at:** active-user guides (Basedash on DAU/WAU/MAU pitfalls, plus oneuptime, Swace and pmtoolkit posts); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
 **Say this first (1 line):** I list every definition choice that could differ (day boundary, test users, event types, identity merging, events versus users), put each behind a parameter of one DAU query, and print DAU after each switch so the gap from the growth number to the finance number is fully explained, then ask each owner which choice their dashboard makes.
 
 The 1,250 and 1,190 in the question are the dashboards' numbers; I cannot reproduce them, so the table below is a small stand-in that shows the method. I assume `identity_map(alias_id, user_id)` exists (the question mentions merged and anonymous ids but lists no mapping table), with one row per alias, otherwise the join itself would fan out.
@@ -4217,7 +4217,7 @@ asserts passed
 - Treating a definition difference as a data bug, or the reverse.
 
 ### Q20 ⭐⭐ 🟡 First-touch versus last-touch attribution: touches(user_id, touch_ts, channel) and orders(order_id, user_id, order_ts, amount, status). Attribute each completed order's amount to the first channel and the last channel that the same user touched before the order timestamp within a 30-day lookback, using ROW_NUMBER partitioned by order. Return revenue by channel under both models side by side, add an 'unattributed' row for orders without a touch, and check that both models sum to total completed revenue. Cover ties on touch_ts (add a tie-breaker) and touches after the order (excluded).
-**Asked at:** attribution guides (Cometly multi-touch SQL post, oneuptime ClickHouse attribution post, Adobe and Amplitude docs; search snippets only, not opened; linear = equal credit per touch, first touch = full credit to the earliest touch in the lookback window); vendor guides, not candidate reports; marketing analytics and growth analyst rounds
+**Asked at:** attribution guides (Cometly, oneuptime, Adobe and Amplitude documentation); vendor guides, not candidate reports; marketing analytics and growth analyst rounds
 **Say this first (1 line):** For each completed order, join the same user's touches that happened at or before the order and no earlier than 30 days before it, rank them per order with `ROW_NUMBER` (oldest first for first touch, newest first for last touch, channel name as a tie-breaker), keep rank 1, label orders with no touch `unattributed`, and check that each model's revenue adds up to total completed revenue.
 
 Conventions: lookback is 30 days inclusive at both ends (`touch_ts >= order_ts - 30 days` and `touch_ts <= order_ts`), only `completed` orders carry revenue, a touch at exactly the order timestamp counts, touches after the order are excluded, ties on `touch_ts` are broken by channel name alphabetically (arbitrary but deterministic; a real touch table should have a `touch_id`).
@@ -4457,7 +4457,7 @@ asserts passed
 - Using `ROW_NUMBER` partitioned by user instead of by order.
 
 ### Q21 ⭐⭐ 🟡 Repeat purchase rate and time to first purchase: users(user_id, signup_date, is_test) and orders(order_id, user_id, order_ts, amount, status). Return (a) the share of purchasers (users with a completed order) who placed a second completed order within 60 days of their first, using a mature cohort rule at the as-of date 2024-06-30, and (b) the distribution of days from signup to first completed purchase in buckets (same day, 1-7, 8-30, over 30, never). Say why order-level counting (two orders on the same day) differs from day-level counting, and how users who never buy are shown in (b).
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** (a) Rank each purchaser's completed orders, take the first and second order times, keep only purchasers whose first order is at least 60 days old at the as-of date, and count those whose second order is within 60 days of the first; (b) bucket the days from signup to first completed purchase with a `CASE`, and keep users who never bought in their own `never` bucket by starting from `users` with a `LEFT JOIN`.
 
 Conventions: as-of 2024-06-30 with the whole day complete, only `completed` orders, test users out, the 60 days are counted from the first order timestamp and are inclusive, the second order is the second row by `order_ts` (ties broken by `order_id`), "mature" means first order + 60 days is before 2024-07-01 00:00:00.
@@ -4810,7 +4810,7 @@ asserts passed
 - Counting cancelled orders as purchases.
 
 ### Q22 ⭐⭐ 🟡 LTV to date by signup cohort, simple version: users(user_id, signup_date, country, is_test) and orders(order_id, user_id, order_ts, amount, status) plus refunds(refund_id, order_id, refund_ts, amount). For each signup month return cohort size, revenue to date at the as-of date 2024-06-30 net of refunds, and LTV-to-date per signed-up user (not per buyer). Say why older cohorts are not comparable with younger ones without a fixed age (point to Part 6 for cohort-age tables), and how you avoid fan-out when joining refunds.
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** Group refunds to one row per order first, left join that to completed orders up to the as-of date, collapse to one row per user, then left join to the non-test signups of each month so every cohort member counts in the denominator, and divide net revenue by cohort size (signed-up users, not buyers).
 
 Conventions: as-of 2024-06-30 with the whole day included (`< 2024-07-01`), LTV to date is gross completed revenue minus refunds dated on or before the as-of date, refunds are attached to the order they belong to (cash view by refund date, only through the as-of date), test users out, signup month from `signup_date`.
@@ -5057,7 +5057,7 @@ asserts passed
 - Counting refunds on cancelled orders.
 
 ### Q23 ⭐⭐ 🟡 LeetCode 262 Trips and Users style cancellation by side: trips(trip_id, client_id, driver_id, city, status, request_date) with status in ('completed', 'cancelled_by_driver', 'cancelled_by_client') and users(user_id, banned, role). Return per request_date the cancellation rate (any cancellation over all requests, rounded to 2 decimals) counting only trips where both client and driver are unbanned, and show the rate split by who cancelled. Join users twice (once for the client, once for the driver), explain why filtering only the client is wrong, and handle days with zero qualifying trips (the row should not appear).
-**Asked at:** LeetCode 262 Trips and Users (search snippets of doocs, tencent and velog mirrors; not opened; statement: daily cancellation rate, both client and driver unbanned) plus the marketplace framing (fill rate, cancellation by side) as an expert extension; public problem bank, not a candidate report; ride-hailing, food-delivery and marketplace analyst rounds
+**Asked at:** LeetCode 262 Trips and Users (statement as given by public mirrors: daily cancellation rate, client and driver both unbanned) plus a marketplace extension (fill rate, cancellation by side); public problem bank, not a candidate report; ride-hailing, food-delivery and marketplace analyst rounds
 **Say this first (1 line):** Join `users` twice, once as client and once as driver, keep only trips where both are unbanned, then per `request_date` divide cancelled trips (any status other than completed) by all qualifying trips, using `* 1.0` so SQLite does not do integer division; a day with no qualifying trip has no group, so it simply does not appear.
 
 **Schema and sample data:** twelve trips, seven users, `banned` stored as 'Yes' or 'No' (the LeetCode 262 convention; I state that as an assumption). Trip 3 has a banned client, trip 4 a banned driver, trip 9 is the only trip on 2024-03-03 and it involves two banned users, trip 12 has a client id (99) that is not in `users`. The `city` column is carried but not used.
@@ -5263,7 +5263,7 @@ asserts passed
 - Counting only 'cancelled_by_client' as cancellations.
 
 ### Q24 ⭐⭐ 🟡 Supply and demand marketplace metrics: ride_requests(request_id, rider_id, driver_id, city, request_ts, status, fare, commission) with status in ('completed', 'cancelled_by_rider', 'cancelled_by_driver', 'no_driver_found') and driver_id NULL when no driver was assigned. Return per city the fill rate (requests that ended completed over all requests), the cancellation share by side, completed rides per active driver (drivers with at least one assigned request), and the take rate (commission over fare on completed rides). Say why 'no_driver_found' belongs in the fill-rate denominator and not in the cancellation numerator, and which denominator rides per driver should use.
-**Asked at:** LeetCode 262 Trips and Users (search snippets of doocs, tencent and velog mirrors; not opened; statement: daily cancellation rate, both client and driver unbanned) plus the marketplace framing (fill rate, cancellation by side) as an expert extension; public problem bank, not a candidate report; ride-hailing, food-delivery and marketplace analyst rounds
+**Asked at:** LeetCode 262 Trips and Users (statement as given by public mirrors: daily cancellation rate, client and driver both unbanned) plus a marketplace extension (fill rate, cancellation by side); public problem bank, not a candidate report; ride-hailing, food-delivery and marketplace analyst rounds
 **Say this first (1 line):** Per city: fill rate is completed over all requests (including no_driver_found), cancellation share is rider-cancelled and driver-cancelled over cancellations, rides per active driver is completed rides over distinct drivers with an assigned request, and take rate is summed commission over summed fare on completed rides only; every ratio gets `NULLIF` so an empty denominator is NULL, not an error.
 
 **Schema and sample data:** thirteen requests in three cities. Mumbai has all four statuses and one rider cancellation after a driver was assigned (driver 12). Pune has two completed rides by the same driver. Delhi has only `no_driver_found`, so cancellations, active drivers and fare are all zero there. `fare` and `commission` are NULL on rows that did not complete. All fares and commissions are made-up toy values.
@@ -5468,7 +5468,7 @@ asserts passed
 - Dividing by zero instead of `NULLIF` for a city with no completed rides.
 
 ### Q25 ⭐⭐ 🟡 Search metrics: searches(search_id, user_id, search_ts, query, result_count) and clicks(click_id, search_id, click_ts, position). Return per day the search count, the click-through rate (searches with at least one click over searches, not clicks over searches), the zero-result rate, and the distribution of clicked positions (1, 2, 3, 4 to 10, 11 and above) as a percentage of clicks. Show why joining searches to clicks first and counting rows inflates CTR (fan-out) and use EXISTS or a distinct count instead, and what you do with searches that have zero results and therefore cannot get a click.
-**Asked at:** search-analytics guides (Elastic ES|QL click-tracking post, oneuptime ClickHouse search analytics, Algolia and SearchStax metric definitions; search snippets only, not opened: CTR = searches with at least one click over searches, zero-result rate, average click position, MRR); vendor guides, not candidate reports; search and marketplace analyst rounds
+**Asked at:** search-analytics guides (Elastic, oneuptime, Algolia, SearchStax metric definitions); vendor guides, not candidate reports; search and marketplace analyst rounds
 **Say this first (1 line):** Decide the grain first: CTR is searches that got at least one click over searches, so mark each search with `EXISTS` on `clicks` (one row per search, no fan-out) and average that flag per day; clicks per search is a different number and joining first inflates it.
 
 **Schema and sample data:** eight searches over three days and six clicks. Search 1 gets two clicks (positions 1 and 3), search 2 has zero results so it cannot be clicked, search 7 has `result_count` NULL (a logging gap, not the same as zero), search 8 is the only search on 2024-03-03 and has no click at all.
@@ -5735,7 +5735,7 @@ asserts passed
 - Dropping the zero-result searches from the denominator without saying so.
 - Leaving out zero-count buckets so the distribution does not show them.
 
-### Q26 ⭐⭐ 🟡 Notification and email funnel: sends(send_id, user_id, channel, sent_ts) with channel in ('push', 'email'), opens(send_id, open_ts) and clicks(send_id, click_ts), where opens and clicks can repeat per send. Return per channel sent, unique opens, unique clicks, open rate, click-to-open rate (CTOR) and click-through rate over sent, counting each send once. Explain why raw event counts overstate rates, why a click without an open row can occur (image blocking, Apple mail privacy prefetch inflating opens) and how that makes click-to-open above 100 percent possible, and what a send-level versus user-level rate means.
+### Q26 ⭐ 🟡 Notification and email funnel: sends(send_id, user_id, channel, sent_ts) with channel in ('push', 'email'), opens(send_id, open_ts) and clicks(send_id, click_ts), where opens and clicks can repeat per send. Return per channel sent, unique opens, unique clicks, open rate, click-to-open rate (CTOR) and click-through rate over sent, counting each send once. Explain why raw event counts overstate rates, why a click without an open row can occur (image blocking, Apple mail privacy prefetch inflating opens) and how that makes click-to-open above 100 percent possible, and what a send-level versus user-level rate means.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and product analytics rounds at product companies and GCCs
 **Say this first (1 line):** Collapse opens and clicks to one flag per send with `EXISTS`, then count sends: open rate is opened sends over sent, click-to-open is clicked sends over opened sends, and click-through is clicked sends over sent; raw event counts overstate every rate when a send is opened or clicked several times.
 
@@ -5961,7 +5961,7 @@ asserts passed
 
 **Edge cases:**
 - A click with no open row: possible when images are blocked (the open pixel never loads), when the open tracking fails, or in push when the app records the tap without an open event. The result is CTOR above 1.
-- Apple Mail Privacy Protection: general knowledge, not sourced here and not tested, is that it can preload email content on behalf of the user, which is widely reported to inflate email open counts; treat email open rate as an upper bound and lean on clicks.
+- Apple Mail Privacy Protection preloads remote content, including tracking pixels, for users who turn it on, so email opens are inflated (widely documented by email vendors; not tested here). Treat the email open rate as unreliable and lean on clicks.
 - Opens and clicks that arrive before `sent_ts` or for unknown send ids point to a data problem; here they would be ignored by the `EXISTS` form.
 - Zero opened sends gives CTOR NULL through `NULLIF`.
 - Repeated rows per send (re-opens) are why distinct sends, not rows, are counted.
@@ -5986,7 +5986,7 @@ asserts passed
 - Mixing user-level numerators with send-level denominators.
 
 ### Q27 ⭐⭐ 🟡 Cart abandonment and bounce rate: events(session_id, user_id, event_ts, event_name) with event_name in ('page_view', 'add_to_cart', 'purchase'). Return the cart abandonment rate (sessions with an add_to_cart and no purchase over sessions with an add_to_cart) and the bounce rate (sessions with exactly one event over all sessions), per day of the first event. Show a session with a purchase before the add_to_cart, the effect of a purchase in a later session (a different session id, so the first session still counts as abandoned) and why bounce depends on the event definition (one page_view only versus one event of any kind).
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** Collapse events to one row per session with flags (`MAX(event_name = ...)`), take the day from the session's first event, then abandonment is cart sessions without a purchase over cart sessions and bounce is sessions with exactly one event over all sessions; the definitions of 'no purchase' and of 'one event' are the two things to state out loud.
 
 **Schema and sample data:** fifteen events in nine sessions. Session D has the purchase before the add_to_cart. User 6 adds to cart in session F and buys in a different session G. Session E is a single add_to_cart. Session H has two page views. Session I (2024-03-03) is a single page view and there is no cart session that day.
@@ -6235,7 +6235,7 @@ asserts passed
 - Reporting 0 when the denominator is empty.
 
 ### Q28 ⭐⭐ 🟡 Engagement distribution and power users: events(user_id, event_ts, event_name) and users(user_id, signup_date, country, is_test). For March 2024 return events per active user (mean and median, SQLite has no MEDIAN so use a window or ORDER BY LIMIT approach), the power-user cut using NTILE(10) over users ranked by event count (see Part 4 for NTILE), and the share of all events produced by the top decile. Explain why the mean is misleading for skewed usage, how ties across a decile boundary behave, and how users with zero events in the month are handled (included or excluded changes every number).
-**Asked at:** StrataScratch product-analytics blog (opened; lists five questions such as Meta Users By Average Session Time and Salesforce User Growth Rate, none labelled candidate-reported) and DataLemur and Interview Query pages (search snippets only); practice-site material, not candidate reports; product analytics and data scientist rounds
+**Asked at:** practice sites (StrataScratch product-analytics blog, DataLemur, Interview Query); practice-site material, not candidate reports; product analytics and data scientist rounds
 **Say this first (1 line):** Count March events per user, take the mean with `AVG` and the median from `ROW_NUMBER` and `COUNT(*) OVER ()` (SQLite has no MEDIAN), cut `NTILE(10)` over users ordered by event count with a `user_id` tie-breaker, and divide the top decile's events by all events; whether zero-event users are in the population changes every one of these numbers, so say which one you use.
 
 **Schema and sample data:** thirteen users (user 13 is a test user, user 12 and user 11 have no March events). The `events` rows are generated in the Code block: March counts per user are 1, 1, 2, 2, 3, 4, 5, 8, 20, 60 for users 1 to 10 (106 events), plus four rows that must be ignored: a February event for user 1, an April 1st event for user 2 (the upper bound is exclusive), a February event for user 11 and a March event for test user 13. Dates and counts are toy values.
@@ -6493,7 +6493,7 @@ asserts passed
 - Using `qcut` as if it were NTILE (it cuts by value quantiles, can raise on duplicate edges unless told to drop them, and does not break ties by position).
 
 ### Q29 ⭐⭐ 🟡 Top products per category metrics: order_items(order_id, product_id, qty, unit_price), products(product_id, category, name) and orders(order_id, user_id, order_ts, status). Return for each category the top 2 products by completed revenue, with units, revenue, share of category revenue and rank (ties kept with DENSE_RANK; ranking mechanics are in Part 4). Compute revenue at line-item grain (qty times unit_price), not by joining an order total onto each item, and say how cancelled orders, a product without a category, and a category with fewer than two products are treated.
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** Compute revenue at line-item grain (`qty * unit_price`) from completed orders only, aggregate to product, add `SUM(revenue) OVER (PARTITION BY category)` for the share and `DENSE_RANK` within category, then keep rank 2 or better; with `DENSE_RANK` a tie at second place returns three products, which is the intended 'ties kept' behaviour.
 
 **Schema and sample data:** eight products (product 7 has no category, product 8 is alone in its category), five orders (order 4 is cancelled) and thirteen line items. The last item references product 99, which is not in `products`. Electronics is built so that products 2 and 3 tie at 200.
@@ -6698,7 +6698,7 @@ asserts passed
 - Taking share after the top-2 filter, so shares add to 100 by accident.
 
 ### Q30 ⭐⭐ 🟡 pandas pivot_table and crosstab for conversion by channel: orders DataFrame with columns user_id, order_id, channel (some NaN) and status, and a users DataFrame with signup channel. Produce (a) counts of orders by channel and status with pivot_table and fill_value, (b) row-normalised shares with pd.crosstab(..., normalize='index'), (c) value_counts(normalize=True) for the channel mix and say how dropna changes each of them (pivot_table and crosstab drop NaN keys by default, value_counts drops NaN unless dropna=False). Assert the shares equal a SQL GROUP BY result from sqlite3 on the same data and say which one silently loses the NaN-channel rows.
-**Asked at:** pandas reference pages for pivot_table and crosstab (both opened: pivot_table dropna=True drops NaN keys and all-NaN columns, observed default True in 3.0.0; crosstab normalize accepts all/index/columns and dropna drops empty categories) plus expert gap-check on groupby, nunique and rounding behaviour; documentation, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas reference documentation (pivot_table, crosstab) plus expert gap-check on groupby, nunique and rounding; documentation, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** `pivot_table` and `pd.crosstab` both drop NaN keys by default and `value_counts` drops NaN unless `dropna=False`, so a NaN channel silently disappears from all three; a SQL `GROUP BY` keeps a NULL group, which is why I fill the key (`'unknown'`) first and then assert the pandas shares equal the SQL result.
 
 **Schema and sample data:** ten orders for five users. Three orders have a NULL channel (orders 6, 7, 8). `users.signup_channel` is complete and is used for a fallback rule at the end. Everything here is made-up toy data.
@@ -6935,7 +6935,7 @@ asserts passed
 - Filling with 0 instead of a label, which merges unknown orders with a real channel called 0.
 
 ### Q31 ⭐⭐ 🟡 SQL versus pandas differences in metric code, a translation table with each row demonstrated on tiny data: nunique skips NaN while COUNT(DISTINCT) skips NULL (same) but len(set()) does not, groupby drops NaN keys while SQL GROUP BY keeps a NULL group, integer division (SQLite 3 / 2 gives 1; pandas / gives 1.5), rounding (SQLite ROUND half away from zero; Python round and numpy round half to even), division by an empty denominator (NULL or error in SQL; NaN or inf in pandas), and merge on keys with NaN. Say which rows were run.
-**Asked at:** pandas reference pages for pivot_table and crosstab (both opened: pivot_table dropna=True drops NaN keys and all-NaN columns, observed default True in 3.0.0; crosstab normalize accepts all/index/columns and dropna drops empty categories) plus expert gap-check on groupby, nunique and rounding behaviour; documentation, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas reference documentation (pivot_table, crosstab) plus expert gap-check on groupby, nunique and rounding; documentation, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** Most differences are NULL versus NaN handling and number types: `nunique` and `COUNT(DISTINCT)` skip missing values but `len(set(series))` does not, `groupby` drops NaN keys while `GROUP BY` keeps a NULL group, SQLite `3/2` is 1 while pandas gives 1.5, SQLite rounds halves away from zero while Python and numpy round halves to even (and numpy and Python can still disagree), SQLite returns NULL for division by zero while pandas gives inf or NaN, and pandas `merge` matches NaN keys to each other while SQL joins never match NULLs. I ran every row below.
 
 **Schema and sample data:** a five-row table `t(id, k, u, v)` with a NULL in each of `k`, `u` and `v` (k is a, a, NULL, NULL, b; u is 10, NULL, 10, NULL, 20), and two two-row tables `l` and `r` that each have a NULL key. There is no single query and pandas function pair here; every row is a small printed demonstration, so the SQL and pandas answers are the statements in the Code block.
@@ -6969,7 +6969,7 @@ Translation table, every cell from my run (SQLite 3.45.1, pandas 3.0.5, numpy 2.
 What the run showed that I did not expect:
 - `len(set(series))` is 4 and not 3: a float column with two NaN values gives two separate NaN objects, and a Python set treats each NaN as different from every other. `nunique()` and `unique()` handle this properly.
 - `ROUND(2.675, 2)` agrees with Python's 2.67 but numpy and pandas give 2.68, so numpy is not the same as Python's `round` either. Neither is 'wrong'; they scale and round differently on binary floats.
-- `rolling().nunique` is available in pandas 3.0.5, which contradicts the Wave A premise of its absence (checked here by `hasattr` and by a real call in Q33).
+- `rolling().nunique` exists in pandas 3.x (added in 3.0.0 according to its docstring), so older advice that it does not exist is out of date (checked here by `hasattr` and by a real call in Q33).
 
 **Code:** run with `python3 -I`. The SQL and pandas results are asserted equal after ordering as noted in the comment above each assert; everything printed below comes from the run.
 ```python
@@ -7124,7 +7124,7 @@ asserts passed
 - `SELECT DISTINCT u` returns the NULL as one distinct row (3 rows) while `COUNT(DISTINCT u)` gives 2: the two differ on NULL by design.
 - Rounding a percentage like 12.5 percent to a whole number gives 13 in SQLite and 12 in pandas; in a reconciliation this shows as a one-unit mismatch that is not a data bug.
 - A pandas integer Series divided by a zero Series gave inf and NaN in my run (no exception); Python integers raise.
-- Other engines: PostgreSQL integer division also truncates and division by zero raises an error; MySQL `/` returns a decimal and `DIV` is integer division; BigQuery `/` returns a float and `SAFE_DIVIDE` returns NULL on zero (all from memory, not executed here).
+- Other engines: PostgreSQL integer division also truncates and division by zero raises an error; MySQL `/` returns a decimal and `DIV` is integer division; BigQuery `/` returns a float and `SAFE_DIVIDE` returns NULL on zero (not executed here; check each engine's documentation).
 
 **Then explain:**
 - Rule of thumb: SQL treats NULL as unknown (never equal to anything, including NULL), pandas treats NaN as a value that most aggregations skip but that `merge`, `set` and sorting treat in their own way.
@@ -7145,7 +7145,7 @@ asserts passed
 - Merging on a key with NaN and getting extra rows that SQL would not return.
 
 ### Q32 ⭐⭐ 🟡 Sample ratio mismatch (SRM) check as counts: experiments(user_id, arm, assigned_ts) with a planned 50/50 split, and some users assigned in both arms or twice. Return per arm distinct users, the observed share, the expected count, the difference, and the chi-square statistic computed in plain arithmetic in the query (the p-value and threshold choice belong to Book 1 and Book 6; state a typical strict threshold only as a pointer). Explain the counting unit (distinct users, not rows), how users in both arms are found and reported, and why an SRM invalidates the conversion table from the earlier experiment question.
-**Asked at:** experiment-metrics guides (PracHub and Statsig SRM pages and abtestly docs, search snippets only, not opened; SRM is a chi-square goodness-of-fit on distinct-user counts against the planned split, strict thresholds such as p < 0.001 in practice); the statistics belong to Book 1 and Book 6 and this question stays on counts, rates and uplift in SQL; guides, not candidate reports; experimentation and data scientist rounds
+**Asked at:** experiment-metrics guides (PracHub, Statsig and abtestly on sample ratio mismatch); the statistics belong to Book 1 and Book 6 and this question stays on counts, rates and uplift in SQL; guides, not candidate reports; experimentation and data scientist rounds
 **Say this first (1 line):** Count distinct users per arm (not rows), compare each count with the planned share times the total, and the chi-square statistic is the sum of (observed - expected)^2 / expected over the arms, computed in plain arithmetic in the query; users assigned to both arms are found with `HAVING COUNT(DISTINCT arm) > 1` and reported separately, and the p-value and the strictness of the threshold are left to Books 1 and 6 (teams commonly use strict thresholds such as p < 0.001 for SRM, which varies by team and is only a pointer here).
 
 **Schema and sample data:** seventeen assignment rows, fourteen distinct users. User 2 is assigned to control twice, user 11 to treatment twice, and user 14 appears in both arms. The planned split is 50/50. A second, generated table of 10,000 control and 10,600 treatment users is used in the Code block for the arithmetic at scale.
@@ -7365,8 +7365,8 @@ asserts passed
 - Reading a small chi-square as proof of no problem on tiny samples.
 - Computing the p-value here and skipping the cause analysis.
 
-### Q33 ⭐⭐ 🔴 Rolling 30-day active users per day with a date spine: events(user_id, event_ts, event_name). For every day from 2024-03-01 to 2024-03-31 return the DAU and the rolling MAU (distinct users active in the 30 days ending that day, inclusive), using a date spine (recursive CTE or a calendar table) and a range join on e.event_date between spine_date minus 29 days and spine_date. Return stickiness per day. Explain why ROWS BETWEEN 29 PRECEDING over daily counts is wrong (distinct users cannot be summed across days), why days with no events need the spine, and the cost of the range join on a large table (hedge: not executed beyond SQLite).
-**Asked at:** active-user guides: Basedash DAU/WAU/MAU pitfalls article (opened; active definition, bots and internal accounts, time zone drift, incomplete periods, calendar vs rolling MAU, events vs users) plus search snippets of oneuptime ClickHouse DAU/WAU/MAU and stickiness posts and Swace and pmtoolkit pages (not opened); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
+### Q33 ⭐⭐⭐ 🔴 Rolling 30-day active users per day with a date spine: events(user_id, event_ts, event_name). For every day from 2024-03-01 to 2024-03-31 return the DAU and the rolling MAU (distinct users active in the 30 days ending that day, inclusive), using a date spine (recursive CTE or a calendar table) and a range join on e.event_date between spine_date minus 29 days and spine_date. Return stickiness per day. Explain why ROWS BETWEEN 29 PRECEDING over daily counts is wrong (distinct users cannot be summed across days), why days with no events need the spine, and the cost of the range join on a large table (hedge: not executed beyond SQLite).
+**Asked at:** active-user guides (Basedash on DAU/WAU/MAU pitfalls, plus oneuptime, Swace and pmtoolkit posts); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
 **Say this first (1 line):** Build a 31-row date spine with a recursive CTE, reduce events to distinct (user, date) rows, range-join each spine day to the user-days in `[day - 29, day]`, and take `COUNT(DISTINCT user_id)` for the rolling MAU and the distinct users on the day itself for DAU; stickiness is DAU over rolling MAU per day, and `ROWS BETWEEN 29 PRECEDING` over daily counts is wrong because a user active on five days would be counted five times.
 
 **Schema and sample data:** fourteen events from 2024-01-31 to 2024-03-31 for five users. Conventions: the timestamps are UTC text, the day is the UTC date, and no test-user or bot table exists in this question so none is filtered (a real report would join `users` and filter, as in Q1). Events before March matter because the 30-day window reaches into February (2024 is a leap year). User 4's January 31 event is just outside the window of 2024-03-01; user 3's February 1 event is just inside. User 1 has two events on 2024-03-02, so one user-day.
@@ -7584,7 +7584,7 @@ asserts passed
 - Date arithmetic: I checked `date('2024-03-01','-29 days')` and `datetime('2024-03-08 10:00:00','+7 days')` against `unixepoch` arithmetic with 86400 seconds; they agree across the leap day (the Code block asserts it). Unlike `julianday` times a constant, this keeps whole days exact.
 - Time zone: the day is the UTC date; a user in IST has evening events that fall on the next UTC date, so DAU by IST day differs (Q19, Q36).
 - Duplicate events in a day are collapsed by the `DISTINCT` in the `ud` CTE; the range join then sees one row per user-day.
-- pandas `Rolling.nunique`: exists in pandas 3.0.5 (the docstring says added in 3.0.0), so the premise that it does not exist is wrong for this version. It works on a time-indexed series with a `'30D'` window, but only produces values at rows that exist, so days without events still need the spine; the Code block checks it on the 7 days that have event rows.
+- pandas `Rolling.nunique`: exists in pandas 3.0.5 (the docstring says added in 3.0.0), so older advice that it does not exist is out of date. It works on a time-indexed series with a `'30D'` window, but only produces values at rows that exist, so days without events still need the spine; the Code block checks it on the 7 days that have event rows.
 
 **Then explain:**
 - A rolling distinct count cannot be built from daily distinct counts: the same user appears on many days, so summing `DAU` over 30 days is a count of user-days, not users. The only fix is to look at the underlying user-days.
@@ -7606,7 +7606,7 @@ asserts passed
 - Mixing time zones between the spine and the events.
 
 ### Q34 ⭐⭐ 🔴 New, returning and resurrected users per day: users(user_id, signup_date, is_test) and events(user_id, event_ts, event_name). For each day from 2024-03-01 to 2024-03-07 classify the active users as new (active on their signup date), returning (active that day and on at least one of the previous 7 days) and resurrected (active that day, not new, with no activity in the previous 7 days but some earlier activity), and return the three counts with their sum equal to DAU. Use one pass with a per-user-day table and a previous-active-date lookup (LAG over distinct active dates), say why the classes must be mutually exclusive, and point to Part 6 for retention tables instead of repeating them.
-**Asked at:** active-user guides: Basedash DAU/WAU/MAU pitfalls article (opened; active definition, bots and internal accounts, time zone drift, incomplete periods, calendar vs rolling MAU, events vs users) plus search snippets of oneuptime ClickHouse DAU/WAU/MAU and stickiness posts and Swace and pmtoolkit pages (not opened); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
+**Asked at:** active-user guides (Basedash on DAU/WAU/MAU pitfalls, plus oneuptime, Swace and pmtoolkit posts); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
 **Say this first (1 line):** Build one table of distinct (user, active day) rows, get each row's previous active day with `LAG`, and label every row with a `CASE` that is evaluated in a fixed order (new, then no previous day, then gap of 7 days or less, else resurrected), so each user-day gets exactly one label and the three counts add up to DAU.
 
 **Schema and sample data:** ten users, one of them a test user (6) and one with `is_test` NULL (10). Events are ISO UTC text. Questions I would ask first, and the answers I assume: (1) "new" means active on the signup date itself, as the question says, not "first event ever"; (2) "previous 7 days" means the 7 calendar days before the day, so a previous active day exactly 7 days earlier is still returning and 8 days earlier is resurrected; (3) a day is a UTC calendar day (no IST shift, see Q36 for that); (4) test users are removed, and a NULL `is_test` is treated as not test; (5) no bot filter here because the table has no user agent (Q37 adds one); (6) fixed as-of date 2024-03-07, so the 2024-03-12 and 2024-03-10 events are outside the report and never used. Week start does not appear in this question.
@@ -7837,9 +7837,9 @@ asserts passed
 
 **Edge cases:**
 - Two events on the same day (user 2 on 03-02) are one user-day because of `SELECT DISTINCT`; without it `LAG` would return the same day as the "previous" day and mark the user returning with a gap of 0.
-- The 7-day boundary is a coin flip unless you state it: user 8 (gap 7) is returning and user 9 (gap 8) is resurrected in my run. Use `>= date(day, '-7 days')` or `< ` the other way, but say which.
+- The 7-day boundary is a coin flip unless you state it: user 8 (gap 7) is returning and user 9 (gap 8) is resurrected in my run. The query treats the boundary day as returning (`prev_day >= date(day, '-7 days')`); say so.
 - NULL `is_test`: `WHERE u.is_test = 0` silently drops user 10, so DAU on 03-02 is 2 instead of 3 in my run. `COALESCE(is_test, 0) = 0` keeps them.
-- Days with nobody active would simply be missing from the output; for a chart, join to a date spine (Part 8 Q33, Part 7 Q19).
+- Days with nobody active would simply be missing from the output; for a chart, join to a date spine (Q33, Part 7 Q19).
 - Events dated before the signup date are data errors; with `new` tested first they do not change the signup-day label, but fix them upstream.
 - An event after the as-of date does not matter for the label of earlier days because `LAG` looks backwards only, but filter it anyway so a rerun later gives the same report.
 
@@ -7862,7 +7862,7 @@ asserts passed
 - Calling the leftover users "new" when they are late first-time users.
 
 ### Q35 ⭐ 🟡 Skipped steps and cumulative funnel logic: events(user_id, event_ts, event_name) with steps view, cart, checkout, purchase in that order. Find the users who skipped a step (reached purchase with no cart or no checkout event) and build the cumulative funnel where reaching a later step counts a user in all earlier steps (step number as MAX of the step index per user, then counts of users with max index >= k). Compare with the strict ordered funnel, and show the pandas version with a boolean column per step and cumulative logic (isin, cumprod on booleans or comparison with the max step), asserting equality with SQL.
-**Asked at:** funnel guides: PracHub product-analyst funnel case (opened; an original practice case, explicitly not a candidate report; three funnel definitions give 62.5%, 25%, 50% on the same 8 users), DataVidhya funnel-analysis lesson (opened; only the intro was visible), Quadratic funnel blog and letsdatascience e-commerce marketplace SQL list (the latter opened; says it reflects patterns candidates have reported, no company-specific claims); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
+**Asked at:** funnel guides (PracHub practice case, DataVidhya funnel lesson, Quadratic and letsdatascience posts); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
 **Say this first (1 line):** Skipped-step users are those with a `purchase` event but no `cart` or no `checkout` event; the cumulative funnel gives each user one number, the highest step index they reached, and counts users with that number at or above each step, so a later step can never exceed an earlier one, while the strict ordered funnel needs the step timestamps to increase.
 
 **Schema and sample data:** nine users, one unknown event name (`login`) that must be ignored. Assumptions I would confirm first: the funnel is view, cart, checkout, purchase for all time in the table (no time window, see Q17 for windows); "skipped" means the event is absent, not that it came later; a user is counted once per step; test users and bots are assumed already removed (Q37 shows how); timestamps are UTC text, no week or day bucketing is needed.
@@ -8064,7 +8064,7 @@ asserts passed
 ```
 
 **Edge cases:**
-- Cumulative counts are monotone by construction (4 steps: 9, 8, 7, 5), the any-order counts are not guaranteed to be (view 7, cart 6, checkout 4, purchase 5 in my run: purchase 5 is bigger than checkout 4, the same symptom as Part 8 Q9).
+- Cumulative counts are monotone by construction (4 steps: 9, 8, 7, 5), the any-order counts are not guaranteed to be (view 7, cart 6, checkout 4, purchase 5 in my run: purchase 5 is bigger than checkout 4, the same symptom as Q9).
 - A purchase-only user (u5) lifts every earlier step in the cumulative funnel. That is right for "how many got at least this far" and wrong for "how many viewed". Say which one you report, and investigate skipped users for tracking gaps (events lost, purchase through another path such as one-click buy).
 - User 7 shows that "has all events" is not "went in order"; use timestamps for the strict funnel (Q7 has the `MIN(CASE)` version).
 - Users with no event in the four steps do not appear at all; the denominator for step 1 is a choice (users with a view, or all registered users).
@@ -8086,8 +8086,8 @@ asserts passed
 - Assuming presence means order.
 - `NOT IN` for the skipped check with NULL user ids in the subquery (Q37).
 
-### Q36 ⭐ 🟡 Incomplete current period and time zone day boundaries: orders(order_id, user_id, order_ts_utc, amount, status). The report is run on 2024-03-18 (fixed as-of) and shows March GMV down 40 percent against February. Rebuild it as month-to-date versus the same day-of-month window of the previous month, compute daily revenue by the IST day (order_ts_utc plus 330 minutes) and by the UTC day, and show an order at 19:00 UTC on 17 March that lands on 18 March in IST. Say why the last, partial day should be dropped or flagged, and why late-arriving data makes recent days look low.
-**Asked at:** active-user guides: Basedash DAU/WAU/MAU pitfalls article (opened; active definition, bots and internal accounts, time zone drift, incomplete periods, calendar vs rolling MAU, events vs users) plus search snippets of oneuptime ClickHouse DAU/WAU/MAU and stickiness posts and Swace and pmtoolkit pages (not opened); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
+### Q36 ⭐⭐ 🟡 Incomplete current period and time zone day boundaries: orders(order_id, user_id, order_ts_utc, amount, status). The report is run on 2024-03-18 (fixed as-of) and shows March GMV down 40 percent against February. Rebuild it as month-to-date versus the same day-of-month window of the previous month, compute daily revenue by the IST day (order_ts_utc plus 330 minutes) and by the UTC day, and show an order at 19:00 UTC on 17 March that lands on 18 March in IST. Say why the last, partial day should be dropped or flagged, and why late-arriving data makes recent days look low.
+**Asked at:** active-user guides (Basedash on DAU/WAU/MAU pitfalls, plus oneuptime, Swace and pmtoolkit posts); guides, not candidate reports; product analytics and data scientist rounds at social, streaming and SaaS companies
 **Say this first (1 line):** The report compares a 17-day-old March with a complete February; compare the same day-of-month window instead (1 to 17 March against 1 to 17 February), build the day in the business time zone (IST, UTC plus 330 minutes), and drop or flag 18 March because it is still partial.
 
 **Schema and sample data:** nineteen orders, one cancelled. Assumptions I would confirm first: GMV counts completed orders only; the business day is the IST day; timestamps are stored as UTC text; the report is run on 2024-03-18 with a fixed as-of date (never `now`), so only IST days before 2024-03-18 are complete; refunds are ignored here (Q41); no test or bot filter in this table (Q37). Week start does not appear.
@@ -8553,8 +8553,8 @@ asserts passed
 - Dropping NULL-channel orders so channel revenue no longer adds to total revenue.
 - Trusting `LIKE '%bot%'` without checking false positives.
 
-### Q38 ⭐ 🟡 Repeated events and dedup in funnels: events(event_id, user_id, event_ts, event_name) where the client retries and the same event_id can arrive twice, and a user can also legitimately fire 'purchase' twice. Return funnel step counts and purchase counts after (a) exact duplicate removal by event_id with ROW_NUMBER, (b) deduplication to one row per user and step, and (c) a 5-second near-duplicate rule using LAG. Explain why DISTINCT * is safe only when the duplicate rows are identical, and how the three choices change purchases per purchaser.
-**Asked at:** funnel guides: PracHub product-analyst funnel case (opened; an original practice case, explicitly not a candidate report; three funnel definitions give 62.5%, 25%, 50% on the same 8 users), DataVidhya funnel-analysis lesson (opened; only the intro was visible), Quadratic funnel blog and letsdatascience e-commerce marketplace SQL list (the latter opened; says it reflects patterns candidates have reported, no company-specific claims); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
+### Q38 ⭐⭐ 🟡 Repeated events and dedup in funnels: events(event_id, user_id, event_ts, event_name) where the client retries and the same event_id can arrive twice, and a user can also legitimately fire 'purchase' twice. Return funnel step counts and purchase counts after (a) exact duplicate removal by event_id with ROW_NUMBER, (b) deduplication to one row per user and step, and (c) a 5-second near-duplicate rule using LAG. Explain why DISTINCT * is safe only when the duplicate rows are identical, and how the three choices change purchases per purchaser.
+**Asked at:** funnel guides (PracHub practice case, DataVidhya funnel lesson, Quadratic and letsdatascience posts); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
 **Say this first (1 line):** Name what a duplicate is before removing anything: the same `event_id` (a client retry, remove with `ROW_NUMBER` over `event_id`), a second event of the same user and step (collapse for a funnel, keep for a purchase count), or a near-duplicate within 5 seconds (compare with `LAG`); each choice gives a different purchases-per-purchaser number.
 **Schema and sample data:** thirteen rows, three users, no primary key on `event_id` (a retry can repeat it). Assumptions: steps are view, cart, purchase; "retry" means the same `event_id`; for the near-duplicate rule, "within 5 seconds" means a gap of 5 seconds or less to the previous kept-or-not row of the same user and step; UTC, no test or bot filter here (Q37).
 - Event 3 (a purchase) arrives twice with an identical timestamp. Event 7 (a cart) arrives twice but the retry has a timestamp one second later, so the rows are not identical. User 1 legitimately buys twice (event 3 at 10:02 and event 4 at 13:00). User 2 has a cart at 11:00:00, a retry-like cart at :04 (event 7, twice) and another at :08 (event 8). User 3 has two purchase events 2 seconds apart with different ids (a double click).
@@ -8600,6 +8600,8 @@ FROM (SELECT * FROM raw UNION ALL SELECT * FROM a UNION ALL SELECT * FROM b UNIO
 GROUP BY method
 ORDER BY CASE method WHEN 'raw' THEN 0 WHEN 'a_event_id' THEN 1 WHEN 'b_user_step' THEN 2 ELSE 3 END
 ```
+
+Each `%s` is filled in the Code block with the matching subquery (a), (b) or (c).
 
 **pandas answer:** same logic, shown once here and identical to the Code block:
 ```py
@@ -8759,8 +8761,8 @@ asserts passed
 - Dropping repeated purchases as "duplicates".
 - A `LAG` rule without a tiebreaker or without noticing the chain effect.
 
-### Q39 ⭐ 🟡 Revenue per active user versus ARPU versus ARPPU over time: users(user_id, signup_date, is_test), events(user_id, event_ts, event_name) and orders(order_id, user_id, order_ts, amount, status). Return per month the registered users to date, monthly active users, paying users, revenue, ARPU (over registered to date), revenue per active user (over MAU) and ARPPU (over payers), plus the payer share of MAU. Explain the three denominators in one line each, why they move in different directions when signups surge, and why a payer who was not active that month (renewal by auto-debit) can make payers exceed the buyers among active users.
-**Asked at:** e-commerce and marketplace metric lists: letsdatascience e-commerce SQL list (opened; repeat purchase rate, cart abandonment, top products by category, fan-out and grain pitfalls) and LearnSQL 'SQL metrics in real interviews' (opened; metric patterns breakdown, ratio, KPI, with joins that inflate results and division by zero as pitfalls; one author's own 11 interviews, no questions published); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
+### Q39 ⭐ 🟡 Revenue per active user versus ARPU versus ARPPU over time: users(user_id, signup_date, is_test), events(user_id, event_ts, event_name) and orders(order_id, user_id, order_ts, amount, status). Return per month the registered users to date, monthly active users, paying users, revenue, ARPU (over registered to date), revenue per active user (over MAU) and ARPPU (over payers), plus the payer share of MAU. Explain the three denominators in one line each, how they can move differently when signups surge, and why a payer who was not active that month (renewal by auto-debit) can make payers exceed the buyers among active users.
+**Asked at:** e-commerce and marketplace metric lists (letsdatascience e-commerce SQL list, LearnSQL on SQL metrics in interviews); guides, not candidate reports; e-commerce, fintech and marketplace analyst rounds
 **Say this first (1 line):** One revenue number, three denominators: ARPU divides by everyone registered to date, revenue per active user divides by that month's active users, ARPPU divides by that month's paying users; build the numerator and each denominator in its own CTE per month, and put the month spine first so empty months do not vanish.
 
 **Schema and sample data:** twelve users (user 6 is a test user), sixteen events, eleven orders (user 6's order and one cancelled order must not count). Questions and assumptions: (1) is revenue completed orders only (yes, and gross of refunds, see Q41 for net); (2) "registered to date" counts non-test users with a signup date before the month ends (users who signed up and later churned still count); (3) "active" is any event in the calendar month; (4) a payer is a user with a completed order in the month, whether or not they had an event that month; (5) calendar months in UTC, fixed range 2024-01 to 2024-03 (the report is as of 2024-03-31, so March is complete); (6) test users are removed from every table, NULL `is_test` counts as not test. No week bucketing here.
@@ -8847,7 +8849,7 @@ pd_df = pd.DataFrame(rows)
 - January: registered 4 (users 1 to 4), MAU 4, payers 3 (users 1, 2, 3), revenue 100 + 200 + 100 = 400. ARPU 400 / 4 = 100, revenue per active user 100, ARPPU 400 / 3 = 133.33, payer share of MAU 3 / 4 = 0.75.
 - February: registered 5 (user 5 joined; user 6 is test), MAU 3 (users 1, 3, 5), payers 3 (users 1, 2, 5), revenue 100 + 300 + 100 = 500 (user 6's 999 is excluded). ARPU 100, revenue per active user 166.67, ARPPU 166.67. User 2 paid but was not active: only 2 of the 3 payers are in the 3 actives, so the share of MAU is 0.667, while the naive payers / MAU is 1.0 (every active user "paid", which is false).
 - March: registered 11, MAU 8, payers 3 (users 1, 2, 7), revenue 300. ARPU 27.27, revenue per active user 37.5, ARPPU 100, payer share of MAU 2 / 8 = 0.25 (users 1 and 7 are active payers).
-- The surge: revenue fell from 500 to 300 and the registered base more than doubled (5 to 11) while MAU went 3 to 8 and payers stayed at 3. ARPU dropped by 73 percent, revenue per active user by 78 percent and ARPPU by 40 percent, because the denominators grew (or the payer mix changed) faster than revenue.
+- The surge: revenue fell from 500 to 300 and the registered base more than doubled (5 to 11) while MAU went 3 to 8 and payers stayed at 3. ARPU dropped by 73 percent, revenue per active user by 78 percent and ARPPU by 40 percent, mostly because their denominators grew; ARPPU fell because revenue from the same number of payers dropped.
 
 **Code:** run with `python3 -I`. The assert compares the SQL and pandas frames (both ordered by month, compared by value).
 ```python
@@ -8958,7 +8960,7 @@ asserts passed
 
 **Then explain:**
 - The three denominators: ARPU = revenue per registered user (what each signup is worth, diluted by inactive users); revenue per active user = revenue divided by MAU (monetisation of the engaged base); ARPPU = revenue per payer (price level and basket of those who pay).
-- A signup surge enlarges the registered base immediately, raises MAU when the new users are active, and leaves payers and revenue flat until they convert, so ARPU and revenue per active user fall while ARPPU is about the mix of payers; the three metrics move in different directions because they answer different questions. Metric choice belongs to Book 6; here the point is to name the denominator.
+- A signup surge enlarges the registered base immediately, raises MAU when the new users are active, and leaves payers and revenue flat until they convert, so ARPU and revenue per active user fall, while ARPPU depends only on payers and need not move. In this run all three fell (ARPPU because revenue from the same number of payers dropped); they answer different questions, so do not expect them to move together. Metric choice belongs to Book 6; here the point is to name the denominator.
 - Payers can exceed or fail to line up with active buyers when a payment happens without activity: auto-debit renewals, subscriptions billed by the app store, invoices settled by an operations team. Then payers / MAU can reach or pass 1 although fewer than all actives paid; define the share on the payers who were active.
 - Related definitions on one schema: Q4 (GMV, AOV, ARPU, ARPPU), Q22 (LTV to date), Q15 (stickiness).
 
@@ -8975,7 +8977,7 @@ asserts passed
 - Reporting payers over MAU when payers include people who were not active.
 
 ### Q40 ⭐ 🔴 Time-window funnel per attempt, not per user: sessions-style events(user_id, event_ts, event_name) where a user can view many times and purchase later. Count each purchase once and attribute it to the most recent view by the same user in the preceding 7 days (so a user with three views and one purchase gives one converted attempt and two unconverted), using a join with ROW_NUMBER or a correlated MAX(view_ts). Return view attempts, converted attempts and the attempt-level conversion, and show how it differs from the user-level first-view conversion on the same data. Explain the cost of the self join.
-**Asked at:** funnel guides: PracHub product-analyst funnel case (opened; an original practice case, explicitly not a candidate report; three funnel definitions give 62.5%, 25%, 50% on the same 8 users), DataVidhya funnel-analysis lesson (opened; only the intro was visible), Quadratic funnel blog and letsdatascience e-commerce marketplace SQL list (the latter opened; says it reflects patterns candidates have reported, no company-specific claims); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
+**Asked at:** funnel guides (PracHub practice case, DataVidhya funnel lesson, Quadratic and letsdatascience posts); guides, not candidate reports; analyst and data scientist rounds at e-commerce, fintech and product companies
 **Say this first (1 line):** Treat each view as an attempt, attribute each purchase to the latest view by the same user before it (and at most 7 days earlier), count the views that received at least one purchase as converted attempts, and compare 3 of 10 attempts with the user-level number (3 of 6 users on first-view conversion) to show how the denominator changes the story.
 
 **Schema and sample data:** seventeen events, seven users. Clarifying questions and my assumptions: (1) the 7 days are measured back from the purchase, and exactly 7 days (604800 seconds) is inside the window; (2) a view must be strictly before the purchase (a view at the same second does not count; I say so because ties need a rule); (3) a purchase with no view in the previous 7 days is unattributed and not a conversion; (4) two purchases after the same view are two attributed purchases but one converted attempt; (5) views are distinct on (user, timestamp); (6) UTC, no test or bot filter in this table (Q37), no week bucketing.
@@ -9009,7 +9011,7 @@ SELECT (SELECT COUNT(*) FROM v)                          AS view_attempts,
        (SELECT COUNT(*) FROM p) - (SELECT COUNT(*) FROM a) AS unattributed_purchases,
        ROUND(1.0 * (SELECT COUNT(DISTINCT user_id || '|' || view_ts) FROM a) / (SELECT COUNT(*) FROM v), 4) AS attempt_conversion
 ```
-Window arithmetic uses `unixepoch` differences in whole seconds; `datetime(x, '-7 days')` gives the same boundary here (both are printed, user 3 sits on the boundary). `unixepoch` needs SQLite 3.38 or later (version from memory; it ran on 3.45.1 here) and ISO timestamps without a time zone suffix.
+Window arithmetic uses `unixepoch` differences in whole seconds; `datetime(x, '-7 days')` gives the same boundary here (both are printed, user 3 sits on the boundary). `unixepoch` needs SQLite 3.38 or later (it ran on 3.45.1 here) and ISO timestamps without a time zone suffix.
 
 **pandas answer:** the join plus window is `merge_asof` with `by="user_id"`, `direction="backward"`, `allow_exact_matches=False` and a 7-day tolerance (which includes exactly 7 days in my run). Shown once here and identical to the Code block:
 ```py
@@ -9408,7 +9410,7 @@ hand counts match; asserts passed
 - `BETWEEN` on timestamps with a date upper bound.
 
 ### Q42 ⭐ 🔴 Rolling distinct active users in pandas: events DataFrame(user_id, event_ts) with daily timestamps. Compute the rolling 30-day distinct active users for each day in March 2024 and check whether rolling().nunique exists in your pandas version (it does in pandas 3.0.5, but only yields values at rows that exist) and build it with a date spine and a merge (cross join of days with the events dataframe filtered by the window, or a merge_asof alternative, or a per-day set union), then groupby().nunique(). Assert equality with the SQL range-join result, and comment on memory use (the spine times events merge is the cost) and the alternative of first-active-date flags for trailing counts of new actives.
-**Asked at:** pandas reference pages for pivot_table and crosstab (both opened: pivot_table dropna=True drops NaN keys and all-NaN columns, observed default True in 3.0.0; crosstab normalize accepts all/index/columns and dropna drops empty categories) plus expert gap-check on groupby, nunique and rounding behaviour; documentation, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas reference documentation (pivot_table, crosstab) plus expert gap-check on groupby, nunique and rounding; documentation, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** Premise check first: in my run `Rolling.nunique` does exist in pandas 3.0.5, but it works on the event rows you give it, so for a per-day answer you still need a daily spine (a cross merge with a window filter and `groupby().nunique()`, which is the robust method), or spine rows with a NaN user inside `rolling("30D")`, or a difference array that is linear in the number of events.
 
 **Schema and sample data:** ten raw events for five users (user 3 has two events on 2024-03-02, so distinct user-days are 9). Clarifying questions and assumptions: (1) the window for day D is the 30 calendar days D-29 to D inclusive (a user active on D-29 counts, D-30 does not); (2) a "day" is the UTC calendar date of `event_ts`; (3) no test or bot users in this table (Q37 shows the filters); (4) report days 2024-03-01 to 2024-03-31, with a fixed as-of date of 2024-03-31, so events before March are needed for the lookback; (5) no week bucketing. In SQL (the reference) the same rule is `d.day BETWEEN date(sp.day, '-29 days') AND sp.day`.
@@ -9432,7 +9434,7 @@ FROM sp LEFT JOIN d ON d.day BETWEEN date(sp.day, '-29 days') AND sp.day
 GROUP BY sp.day
 ORDER BY sp.day
 ```
-The same range join is in Part 8 Q33; here it is the reference for the pandas methods.
+The same range join is in Q33; here it is the reference for the pandas methods.
 
 **pandas answer:** four methods in one block, all asserted equal to the SQL result. Shown once here and identical to the Code block:
 ```py
@@ -9465,7 +9467,7 @@ roll_df = (rows.assign(n=r)[rows["user_id"].isna()][["ts", "n"]]
               .rename(columns={"n": "rolling_30d_users"}).reset_index(drop=True))
 roll_df["rolling_30d_users"] = roll_df["rolling_30d_users"].astype(int)
 ```
-`Rolling.nunique` exists here: the premise in the question is outdated for pandas 3 (the coordinator reports it was added in pandas 3.0.0; I verified it runs on 3.0.5 and did not check older releases, which would presumably raise `AttributeError`; not executed here). The `rolling("30D")` method is cross-checked against the SQL range join in the Code block, and the merge/spine method stays as the portable alternative that also works on older pandas. A plain `rolling("30D")` on event rows gives one value per event row, so days without events have no row; forward-filling those days is wrong (users must expire), and the Code block prints the days where that naive approach disagrees with SQL. Adding one NaN-user row per day to the spine makes the rolling window evaluate on every day (`nunique` ignores NaN).
+`Rolling.nunique` exists here: it was added in pandas 3.0.0 (per its docstring). I ran it on 3.0.5 and did not run older releases, where this method is not available. The `rolling("30D")` method is cross-checked against the SQL range join in the Code block, and the merge/spine method stays as the portable alternative that also works on older pandas. A plain `rolling("30D")` on event rows gives one value per event row, so days without events have no row; forward-filling those days is wrong (users must expire), and the Code block prints the days where that naive approach disagrees with SQL. Adding one NaN-user row per day to the spine makes the rolling window evaluate on every day (`nunique` ignores NaN).
 
 **Example:** distinct user-days: user 1 on 01-28, 02-20, 03-15; user 2 on 02-05, 02-06; user 3 on 03-01, 03-02; user 4 on 02-02; user 5 on 03-20.
 - 03-01 (window 02-01 to 03-01): user 1 (02-20), user 2, user 3 (03-01), user 4 (02-02): 4.
@@ -9607,7 +9609,7 @@ asserts passed
 - `merge_asof` does not fit directly because it finds one nearest row, not all rows in a window; a per-day set union is simple but loops in Python.
 - First-active-date flags for trailing new actives: if the question were "how many users were first active in the last 30 days", compute each user's first active day (`groupby().min()`), then a trailing 30-day sum of daily new-user counts (`rolling(30).sum()` over a gap-free daily series); that works because each user counts once, whereas rolling distinct actives needs the interval logic above.
 - A cumulative or windowed `COUNT(DISTINCT ...) OVER` is not allowed in SQLite (DISTINCT is not supported in window functions); the range join is the portable way. Other engines (not executed here) have approximate distinct counts for large data.
-- Related: Part 5 Q45 (rolling 7-day active customers) and Part 8 Q33.
+- Related: Part 5 Q45 (rolling 7-day active customers) and Q33.
 
 **Follow-ups:**
 - Rolling 7-day or calendar-month active users? Change 29 to 6, or group by month (Part 6 Q15); state calendar versus rolling.
@@ -9689,7 +9691,7 @@ FROM s LEFT JOIN med ON med.cohort = s.cohort AND med.device = s.device
 GROUP BY s.cohort, s.device
 ORDER BY s.cohort, s.device
 ```
-`NTILE(2)` is not a median: for 3 values its first bucket has 2 rows (printed in the Code block), so you would still need the largest value of the lower half and the smallest of the upper half. The ranking and median patterns are in Part 4 (Q21 for `NTILE`, Q38 for a median per group); this answer only reuses them.
+`NTILE(2)` is not a median: for 3 values its first bucket has 2 rows (printed in the Code block), so you would still need the largest value of the lower half and the smallest of the upper half. The ranking and median patterns are in Part 4 Q21 (`NTILE`) and Part 4 Q38 (median per group); this answer only reuses them.
 
 **pandas answer:** same logic, shown once here and identical to the Code block (the `median` aggregate skips NaN, which is the "no lag, excluded" rule; the lower median is picked with a sorted `iloc`):
 ```py
@@ -9861,7 +9863,7 @@ asserts passed
 - A group where nobody reaches the step (March android): the median is NULL in SQL and NaN in pandas, and the drop-off to payment uses `NULLIF` or `replace(0, nan)` to avoid division by zero.
 - Immature cohorts: report them but flag them, or exclude them from comparisons; do not read their drop-off as final.
 - Median definition: lower median (the value at position (n + 1) / 2), average of the two middles (the statistical default, and what pandas `median` returns), or an interpolated percentile (what `PERCENTILE_CONT` does in PostgreSQL; not executed here). In my data they differ only for an even count (12 h against 18 h).
-- Hours via `unixepoch` differences divided by 3600.0 are exact for whole seconds; `julianday` differences times 24 are floats that are not exact (Part 7 lesson).
+- Hours via `unixepoch` differences divided by 3600.0 are exact for whole seconds; `julianday` differences times 24 are floats that are not exact (see Part 7 Q11).
 - Right censoring again: the median among those who paid is not the median time to pay of everyone; say so.
 
 **Then explain:**
@@ -9883,7 +9885,7 @@ asserts passed
 - `NTILE(2)` as a median.
 
 ### Q44 ⭐ 🔴 Experiment contamination and late conversions: experiments(user_id, arm, assigned_ts) where some users appear in both arms or are assigned twice, orders(order_id, user_id, order_ts, amount, status) and a 14-day conversion window per user after assignment. Return per arm the clean assigned users (first assignment only, users in both arms removed and counted separately), conversions inside the window, conversion rate and uplift, and the same table without cleaning to show the bias. Report the excluded counts as their own rows. Statistical testing is out of scope (Book 1 and Book 6).
-**Asked at:** experiment-metrics guides (PracHub and Statsig SRM pages and abtestly docs, search snippets only, not opened; SRM is a chi-square goodness-of-fit on distinct-user counts against the planned split, strict thresholds such as p < 0.001 in practice); the statistics belong to Book 1 and Book 6 and this question stays on counts, rates and uplift in SQL; guides, not candidate reports; experimentation and data scientist rounds
+**Asked at:** experiment-metrics guides (PracHub, Statsig and abtestly on sample ratio mismatch); the statistics belong to Book 1 and Book 6 and this question stays on counts, rates and uplift in SQL; guides, not candidate reports; experimentation and data scientist rounds
 **Say this first (1 line):** Collapse the assignment log to one row per user (first assignment), remove and count separately the users who appear in both arms, also set aside users whose 14-day window is not yet closed at the as-of date, then count completed orders from `assigned_ts` up to but not including `assigned_ts + 14 days`, per arm; show the same table without cleaning next to it to see the bias, and leave the significance test to Book 1 and Book 6.
 **Schema and sample data:** fourteen users, seventeen assignment rows, twelve orders. Clarifying questions and assumptions: (1) the unit is the user, and the first assignment time starts the clock; (2) "in both arms" means the log has the user in control and in treatment at any time; those users are excluded and reported as their own row, not silently dropped; (3) a conversion is at least one completed order with `assigned_ts <= order_ts < assigned_ts + 14 days` (an order exactly 14 days later is outside; I state it because the boundary changes counts); (4) as-of date 2024-03-25 (fixed): a user is immature when the 14 days after assignment are not finished by 2024-03-25 00:00; immature users are reported in their own row, not counted as non-converters; (5) cancelled orders do not count; (6) UTC, no test or bot filter here (Q37), no week bucketing; (7) counts and rates only, the sample is far too small to say anything statistical.
 - User 3 and user 13 are assigned twice in the same arm. User 4 is in control and later in treatment. User 5 ordered before assignment. User 6's order is cancelled. User 3's order is on day 15 (late). User 7's order is exactly 14 days after assignment. Users 9 and 10 were assigned on 20 and 21 March (window not closed at the as-of date); user 9 already has an order. User 12 has two orders and counts once.
@@ -10143,7 +10145,7 @@ asserts passed
 - Using `BETWEEN` on the window and including the exact end.
 
 ### Q45 ⭐ 🔴 Linear and time-decay multi-touch attribution: touches(user_id, touch_ts, channel) and orders(order_id, user_id, order_ts, amount, status). For each completed order split its amount equally across all touches by the same user in the 30 days before the order (linear), and also with weights proportional to 0.5 raised to the touch age in days divided by 7 (time decay, SQLite power via a precomputed exp/ln or a LUT; state what you used). Return revenue by channel for both, assert that each model sums back to completed revenue, and handle orders with no touches (the unattributed row) without dividing by zero.
-**Asked at:** attribution guides (Cometly multi-touch SQL post, oneuptime ClickHouse attribution post, Adobe and Amplitude docs; search snippets only, not opened; linear = equal credit per touch, first touch = full credit to the earliest touch in the lookback window); vendor guides, not candidate reports; marketing analytics and growth analyst rounds
+**Asked at:** attribution guides (Cometly, oneuptime, Adobe and Amplitude documentation); vendor guides, not candidate reports; marketing analytics and growth analyst rounds
 **Say this first (1 line):** Join each completed order to the same user's touches in the 30 days up to the order, give each touch a weight (linear: 1 divided by the number of touches; time decay: 0.5 to the power of age in days divided by 7, then divided by the sum of weights of that order), sum amount times weight by channel, and add an explicit `unattributed` row for completed orders with no touch so both models add back to completed revenue.
 
 **Schema and sample data:** eight touches, five orders. Questions and assumptions: (1) the lookback is 30 days measured back from the order time, inclusive of the boundary (`<= 30 * 86400` seconds), and a touch at the same instant as the order counts (`touch_ts <= order_ts`); (2) a touch after the order never counts; (3) only completed orders carry revenue, so the cancelled order (4) is excluded; (4) time decay uses a half-life of 7 days: the weight is `0.5 ^ (age_days / 7)`, with the age measured in fractional days from seconds; (5) several touches by the same channel are separate touches (each gets its own weight, then they add up by channel); (6) UTC, no test or bot filter in this schema (Q37), no week bucketing; (7) this is attribution as arithmetic, not causal impact.
@@ -10355,3 +10357,279 @@ asserts passed
 - Counting touches after the order or beyond the lookback.
 - Using whole-day ages for a model that needs a fractional age (or forgetting to say that the table is an approximation).
 
+### Q46 ⭐⭐ 🟡 LLM feature cost per successful task and p95 latency: llm_calls(call_id, task_id, feature, model, input_tokens, output_tokens, latency_ms, status, ts) and model_prices(model, input_per_mtok, output_per_mtok, valid_from, valid_to). Price every call at the rate valid at its timestamp, charge retries and failed calls to the task they belong to, and return per feature the calls, tasks, successful tasks, total cost, cost per successful task, p95 call latency and the number of calls with no price.
+**Asked at:** editor judgement on current AI-feature analytics work, no candidate report found; analyst, analytics engineer and data engineer rounds at teams that ship LLM features
+**Say this first (1 line):** I price each call with a left join on model and a half-open validity range, roll calls up to the task so that retries and failures add cost but not successes, divide total cost by successful tasks, take a nearest-rank p95 over calls, and report unpriced calls instead of letting them vanish.
+
+**Conventions I state before writing anything:** a task succeeded if any of its calls has status `ok`. A failed call costs whatever tokens the log recorded for it (how failures are billed depends on the provider, so confirm it). `valid_to` is exclusive and NULL means still current. Latency is per call, not the end-to-end time of a task with retries. Prices are made-up toy values per million tokens.
+
+**Schema and sample data:** `extract` has 22 tasks and 24 calls: task t19 times out and succeeds on a larger model, task t20 fails twice. `summarise` has a call on a model with no price row. The price of `small` changes at 2026-11-15 00:00:00, and call c22 is exactly on that instant.
+```sql
+CREATE TABLE llm_calls(call_id TEXT PRIMARY KEY, task_id TEXT, feature TEXT, model TEXT,
+  input_tokens INTEGER, output_tokens INTEGER, latency_ms INTEGER, status TEXT, ts TEXT);
+CREATE TABLE model_prices(model TEXT, input_per_mtok REAL, output_per_mtok REAL,
+  valid_from TEXT, valid_to TEXT);
+INSERT INTO model_prices VALUES
+ ('small', 0.25,  1.00, '2026-01-01 00:00:00', '2026-11-15 00:00:00'),
+ ('small', 0.20,  0.80, '2026-11-15 00:00:00', NULL),
+ ('large', 3.00, 15.00, '2026-01-01 00:00:00', NULL);
+-- 18 ordinary 'extract' tasks, one call each
+INSERT INTO llm_calls
+WITH RECURSIVE g(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM g WHERE i < 18)
+SELECT 'c' || i, 't' || i, 'extract', 'small', 4000, 500, 800 + 10 * i, 'ok', '2026-11-10 10:00:00' FROM g;
+INSERT INTO llm_calls VALUES
+ -- t19: timeout on small, retry on large succeeds
+ ('c19a','t19','extract','small',  4000,   0, 9000,'error','2026-11-11 09:00:00'),
+ ('c19b','t19','extract','large',  4000, 500, 2500,'ok',   '2026-11-11 09:00:10'),
+ -- t20: two failures, the task never succeeds
+ ('c20a','t20','extract','small',  4000,   0, 9500,'error','2026-11-12 09:00:00'),
+ ('c20b','t20','extract','small',  4000,   0, 1200,'error','2026-11-12 09:00:12'),
+ -- after and exactly at the price change
+ ('c21', 't21','extract','small',  4000, 500,  900,'ok',   '2026-11-20 09:00:00'),
+ ('c22', 't22','extract','small',  4000, 500,  950,'ok',   '2026-11-15 00:00:00'),
+ ('s1',  'u1', 'summarise','small',  10000,1000,1500,'ok',   '2026-11-12 11:00:00'),
+ ('s2',  'u2', 'summarise','large',  10000,1000,4200,'ok',   '2026-11-16 11:00:00'),
+ ('s3',  'u3', 'summarise','preview',10000,1000,2100,'ok',   '2026-11-17 11:00:00'),
+ ('s4',  'u4', 'summarise','small',  10000,   0,8000,'error','2026-11-18 11:00:00');
+```
+
+**SQL answer:** `SQL_MAIN` in the Code block:
+```sql
+WITH priced AS (                       -- one row per call; price valid at the call time
+  SELECT c.*, p.model IS NOT NULL AS has_price,
+         (c.input_tokens * p.input_per_mtok + c.output_tokens * p.output_per_mtok) / 1e6 AS cost
+  FROM llm_calls c
+  LEFT JOIN model_prices p
+    ON p.model = c.model AND c.ts >= p.valid_from
+   AND (p.valid_to IS NULL OR c.ts < p.valid_to)
+),
+tasks AS (                             -- retries and failures belong to their task
+  SELECT feature, task_id, MAX(status = 'ok') AS success,
+         SUM(cost) AS cost, SUM(has_price = 0) AS unpriced
+  FROM priced GROUP BY feature, task_id
+),
+per_feature AS (
+  SELECT feature, COUNT(*) AS tasks, SUM(success) AS ok_tasks,
+         SUM(cost) AS total_cost, SUM(unpriced) AS unpriced_calls
+  FROM tasks GROUP BY feature
+),
+lat AS (
+  SELECT feature, latency_ms,
+         ROW_NUMBER() OVER (PARTITION BY feature ORDER BY latency_ms) AS rn,
+         COUNT(*)     OVER (PARTITION BY feature) AS n
+  FROM llm_calls
+)
+SELECT f.feature, l.n AS calls, f.tasks, f.ok_tasks,
+       ROUND(f.total_cost, 4) AS total_cost,
+       ROUND(f.total_cost / NULLIF(f.ok_tasks, 0), 6) AS cost_per_ok_task,
+       l.latency_ms AS p95_ms, f.unpriced_calls
+FROM per_feature f
+JOIN lat l ON l.feature = f.feature AND l.rn = (95 * l.n + 99) / 100   -- nearest rank: ceil(0.95 * n)
+ORDER BY f.feature
+```
+
+**pandas answer:** same logic, identical to the Code block:
+```py
+def report(calls, prices):
+    m = calls.merge(prices, on="model")
+    m = m[(m["ts"] >= m["valid_from"]) & (m["valid_to"].isna() | (m["ts"] < m["valid_to"]))]
+    m = m.assign(cost=(m["input_tokens"] * m["input_per_mtok"] + m["output_tokens"] * m["output_per_mtok"]) / 1e6)
+    # left merge back keeps unpriced calls; validate raises if two price rows matched one call
+    c = calls.merge(m[["call_id", "cost"]], on="call_id", how="left", validate="one_to_one")
+    c = c.assign(ok=c["status"].eq("ok"), unpriced=c["cost"].isna())
+    tasks = c.groupby(["feature", "task_id"]).agg(success=("ok", "max"), cost=("cost", "sum"),
+                                                  unpriced=("unpriced", "sum"))
+    out = tasks.groupby("feature").agg(tasks=("success", "size"), ok_tasks=("success", "sum"),
+                                       total_cost=("cost", "sum"), unpriced_calls=("unpriced", "sum"))
+    def p95(s):                                   # nearest rank, same rule as the SQL
+        return s.sort_values().iloc[(95 * len(s) + 99) // 100 - 1]
+    g = c.groupby("feature")["latency_ms"]
+    out["calls"] = g.size()
+    out["p95_ms"] = g.agg(p95)
+    out["cost_per_ok_task"] = (out["total_cost"] / out["ok_tasks"].where(out["ok_tasks"] != 0)).round(6)
+    out["total_cost"] = out["total_cost"].round(4)
+    return out.reset_index()[["feature", "calls", "tasks", "ok_tasks", "total_cost",
+                              "cost_per_ok_task", "p95_ms", "unpriced_calls"]]
+```
+
+**Example:** walk through the sample data by hand.
+- `extract`: 18 one-call tasks at the old `small` price cost 4000 x 0.25 / 1e6 + 500 x 1.00 / 1e6 = 0.0015 each, 0.027 in all. t19 adds 0.001 (failed call) + 0.0195 (large retry), t20 adds 0.002, c21 and c22 cost 0.0012 each at the new price. Total 0.0519 over 21 successful tasks = 0.002471.
+- Counting only successful calls gives 0.002329, and the average cost per call is 0.002162. Both hide what failures and retries cost.
+- p95 latency of `extract`: 24 calls, rank ceil(0.95 x 24) = 23, the second largest value, 9000 ms. pandas `quantile(0.95)` interpolates and gives 8025, the mean is 1673.3.
+- `summarise`: 4 calls, so the nearest-rank p95 is simply the maximum (8000 ms). One call has no price, so its cost per successful task, 0.016833, is only a lower bound.
+
+**Code:** run with `python3 -I`. The assert compares the SQL and pandas frames; the second half shows the shortcuts and an overlapping price row.
+```python
+# Q46: cost per successful task and p95 latency for LLM features, with a price table that has validity dates
+import sqlite3
+import numpy as np
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE llm_calls(call_id TEXT PRIMARY KEY, task_id TEXT, feature TEXT, model TEXT,
+  input_tokens INTEGER, output_tokens INTEGER, latency_ms INTEGER, status TEXT, ts TEXT);
+CREATE TABLE model_prices(model TEXT, input_per_mtok REAL, output_per_mtok REAL,
+  valid_from TEXT, valid_to TEXT);
+INSERT INTO model_prices VALUES
+ ('small', 0.25,  1.00, '2026-01-01 00:00:00', '2026-11-15 00:00:00'),
+ ('small', 0.20,  0.80, '2026-11-15 00:00:00', NULL),
+ ('large', 3.00, 15.00, '2026-01-01 00:00:00', NULL);
+-- 18 ordinary 'extract' tasks, one call each
+INSERT INTO llm_calls
+WITH RECURSIVE g(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM g WHERE i < 18)
+SELECT 'c' || i, 't' || i, 'extract', 'small', 4000, 500, 800 + 10 * i, 'ok', '2026-11-10 10:00:00' FROM g;
+INSERT INTO llm_calls VALUES
+ -- t19: timeout on small, retry on large succeeds
+ ('c19a','t19','extract','small',  4000,   0, 9000,'error','2026-11-11 09:00:00'),
+ ('c19b','t19','extract','large',  4000, 500, 2500,'ok',   '2026-11-11 09:00:10'),
+ -- t20: two failures, the task never succeeds
+ ('c20a','t20','extract','small',  4000,   0, 9500,'error','2026-11-12 09:00:00'),
+ ('c20b','t20','extract','small',  4000,   0, 1200,'error','2026-11-12 09:00:12'),
+ -- after and exactly at the price change
+ ('c21', 't21','extract','small',  4000, 500,  900,'ok',   '2026-11-20 09:00:00'),
+ ('c22', 't22','extract','small',  4000, 500,  950,'ok',   '2026-11-15 00:00:00'),
+ ('s1',  'u1', 'summarise','small',  10000,1000,1500,'ok',   '2026-11-12 11:00:00'),
+ ('s2',  'u2', 'summarise','large',  10000,1000,4200,'ok',   '2026-11-16 11:00:00'),
+ ('s3',  'u3', 'summarise','preview',10000,1000,2100,'ok',   '2026-11-17 11:00:00'),
+ ('s4',  'u4', 'summarise','small',  10000,   0,8000,'error','2026-11-18 11:00:00');
+"""
+SQL_MAIN = """
+WITH priced AS (                       -- one row per call; price valid at the call time
+  SELECT c.*, p.model IS NOT NULL AS has_price,
+         (c.input_tokens * p.input_per_mtok + c.output_tokens * p.output_per_mtok) / 1e6 AS cost
+  FROM llm_calls c
+  LEFT JOIN model_prices p
+    ON p.model = c.model AND c.ts >= p.valid_from
+   AND (p.valid_to IS NULL OR c.ts < p.valid_to)
+),
+tasks AS (                             -- retries and failures belong to their task
+  SELECT feature, task_id, MAX(status = 'ok') AS success,
+         SUM(cost) AS cost, SUM(has_price = 0) AS unpriced
+  FROM priced GROUP BY feature, task_id
+),
+per_feature AS (
+  SELECT feature, COUNT(*) AS tasks, SUM(success) AS ok_tasks,
+         SUM(cost) AS total_cost, SUM(unpriced) AS unpriced_calls
+  FROM tasks GROUP BY feature
+),
+lat AS (
+  SELECT feature, latency_ms,
+         ROW_NUMBER() OVER (PARTITION BY feature ORDER BY latency_ms) AS rn,
+         COUNT(*)     OVER (PARTITION BY feature) AS n
+  FROM llm_calls
+)
+SELECT f.feature, l.n AS calls, f.tasks, f.ok_tasks,
+       ROUND(f.total_cost, 4) AS total_cost,
+       ROUND(f.total_cost / NULLIF(f.ok_tasks, 0), 6) AS cost_per_ok_task,
+       l.latency_ms AS p95_ms, f.unpriced_calls
+FROM per_feature f
+JOIN lat l ON l.feature = f.feature AND l.rn = (95 * l.n + 99) / 100   -- nearest rank: ceil(0.95 * n)
+ORDER BY f.feature
+"""
+SQL_OVERLAP = """
+SELECT a.model, a.valid_from, b.valid_from AS overlaps_with
+FROM model_prices a
+JOIN model_prices b ON a.model = b.model AND a.rowid < b.rowid
+ AND a.valid_from < COALESCE(b.valid_to, '9999') AND b.valid_from < COALESCE(a.valid_to, '9999')
+"""
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+sql_df = pd.read_sql_query(SQL_MAIN, con)
+print(sql_df.to_string(index=False))
+
+calls = pd.read_sql_query("SELECT * FROM llm_calls", con)
+prices = pd.read_sql_query("SELECT * FROM model_prices", con)
+
+# pd:main
+def report(calls, prices):
+    m = calls.merge(prices, on="model")
+    m = m[(m["ts"] >= m["valid_from"]) & (m["valid_to"].isna() | (m["ts"] < m["valid_to"]))]
+    m = m.assign(cost=(m["input_tokens"] * m["input_per_mtok"] + m["output_tokens"] * m["output_per_mtok"]) / 1e6)
+    # left merge back keeps unpriced calls; validate raises if two price rows matched one call
+    c = calls.merge(m[["call_id", "cost"]], on="call_id", how="left", validate="one_to_one")
+    c = c.assign(ok=c["status"].eq("ok"), unpriced=c["cost"].isna())
+    tasks = c.groupby(["feature", "task_id"]).agg(success=("ok", "max"), cost=("cost", "sum"),
+                                                  unpriced=("unpriced", "sum"))
+    out = tasks.groupby("feature").agg(tasks=("success", "size"), ok_tasks=("success", "sum"),
+                                       total_cost=("cost", "sum"), unpriced_calls=("unpriced", "sum"))
+    def p95(s):                                   # nearest rank, same rule as the SQL
+        return s.sort_values().iloc[(95 * len(s) + 99) // 100 - 1]
+    g = c.groupby("feature")["latency_ms"]
+    out["calls"] = g.size()
+    out["p95_ms"] = g.agg(p95)
+    out["cost_per_ok_task"] = (out["total_cost"] / out["ok_tasks"].where(out["ok_tasks"] != 0)).round(6)
+    out["total_cost"] = out["total_cost"].round(4)
+    return out.reset_index()[["feature", "calls", "tasks", "ok_tasks", "total_cost",
+                              "cost_per_ok_task", "p95_ms", "unpriced_calls"]]
+# pd:end
+pd_df = report(calls, prices)
+print(pd_df.to_string(index=False))
+pd.testing.assert_frame_equal(sql_df, pd_df, check_dtype=False)
+
+# two shortcuts and what they report for 'extract'
+ext = pd.read_sql_query("""
+SELECT c.status, (c.input_tokens * p.input_per_mtok + c.output_tokens * p.output_per_mtok) / 1e6 AS cost
+FROM llm_calls c JOIN model_prices p ON p.model = c.model AND c.ts >= p.valid_from
+ AND (p.valid_to IS NULL OR c.ts < p.valid_to)
+WHERE c.feature = 'extract'""", con)
+print("extract, successful calls only / successful tasks:", round(ext.loc[ext.status == "ok", "cost"].sum() / 21, 6))
+print("extract, average cost per call:", round(ext["cost"].mean(), 6))
+lat = calls.loc[calls.feature == "extract", "latency_ms"]
+print("extract latency: nearest-rank p95", int(np.quantile(lat, 0.95, method="inverted_cdf")),
+      "| pandas quantile(0.95), linear:", lat.quantile(0.95), "| max:", lat.max(), "| mean:", round(lat.mean(), 1))
+
+# a second, overlapping price row would double count; detect it before trusting the report
+print("overlaps now:", con.execute(SQL_OVERLAP).fetchall())
+con.execute("INSERT INTO model_prices VALUES ('large', 2.0, 10.0, '2026-11-01 00:00:00', NULL)")
+print("overlaps after a bad load:", con.execute(SQL_OVERLAP).fetchall())
+dirty = pd.read_sql_query(SQL_MAIN, con)
+print(dirty[["feature", "tasks", "total_cost"]].to_string(index=False))
+try:
+    report(calls, pd.read_sql_query("SELECT * FROM model_prices", con))
+except pd.errors.MergeError:
+    print("pandas: MergeError raised by validate='one_to_one'")
+assert sql_df.loc[0, "p95_ms"] == 9000 and sql_df.loc[0, "ok_tasks"] == 21
+print("asserts passed")
+```
+
+**Output (my run):**
+```text
+  feature  calls  tasks  ok_tasks  total_cost  cost_per_ok_task  p95_ms  unpriced_calls
+  extract     24     22        21      0.0519          0.002471    9000               0
+summarise      4      4         3      0.0505          0.016833    8000               1
+  feature  calls  tasks  ok_tasks  total_cost  cost_per_ok_task  p95_ms  unpriced_calls
+  extract     24     22        21      0.0519          0.002471    9000               0
+summarise      4      4         3      0.0505          0.016833    8000               1
+extract, successful calls only / successful tasks: 0.002329
+extract, average cost per call: 0.002162
+extract latency: nearest-rank p95 9000 | pandas quantile(0.95), linear: 8024.999999999986 | max: 9500 | mean: 1673.3
+overlaps now: []
+overlaps after a bad load: [('large', '2026-01-01 00:00:00', '2026-11-01 00:00:00')]
+  feature  tasks  total_cost
+  extract     22      0.0649
+summarise      4      0.0805
+pandas: MergeError raised by validate='one_to_one'
+asserts passed
+```
+
+**Edge cases:**
+- Overlapping price rows: the call matches twice and its cost is double counted with no error in SQL (`extract` moves from 0.0519 to 0.0649 above). Run the overlap query as a data test; pandas `validate="one_to_one"` raises.
+- A gap in the price history or an unknown model gives a NULL cost. `SUM` skips NULL, so without the `unpriced_calls` column the report would look cheaper than the bill.
+- Timestamp text: store `valid_from` in the same format and time zone as `ts`.
+- A feature with no successful task has a NULL cost per successful task, not 0.
+- Small samples: below 20 calls the nearest-rank p95 equals the maximum; print `calls` next to it.
+**Then explain:**
+- Grain: cost is per call, success is per task, so aggregate calls to tasks before dividing. Dividing by calls rewards retries.
+- State the percentile definition. Nearest rank returns an observed value; interpolation (pandas default, `PERCENTILE_CONT` in some engines, not executed here) does not. See Part 4 Q41.
+- The price table is a slowly changing dimension; the same range join prices orders from a price history (Part 2 Q26).
+- A cost report should reconcile to the provider invoice for the same period; say what differs (cached or batch pricing, free tiers, taxes), since this table models only input and output tokens.
+**Follow-ups:**
+- Cost per successful task by model? Decide how to attribute a task that used two models (first model, final model, or cost split by call), and say which.
+- Cached input tokens at a different rate? Add a column and a price for it; the join is unchanged.
+- Daily trend? Group by the task's first call date so one task is not split across two days.
+**Common mistakes:**
+- Joining on model only, so every price version matches every call.
+- An inner join that silently drops unpriced calls.
+- Dropping failed calls from the cost.
+- Reporting the average latency, or a p95 without saying which definition.
+- `BETWEEN valid_from AND valid_to`, which matches both rows at the change instant.

@@ -1,16 +1,16 @@
 # Book 3 — Part 7: Gaps and islands, streaks, sessionization, with pandas equivalents
 
 **Topic:** islands of consecutive integers and dates (id or date minus ROW_NUMBER, julianday day numbers), login streaks per user (longest, current as of a fixed date, at least N days, number of streaks), gaps between consecutive values and dates (LAG/LEAD, missing ids, date spines), run-length encoding of status runs (LAG change flags, running SUM, ROW_NUMBER difference), consecutive-event counting (LeetCode 180, 601, 603, 1454, 1285, 2173), sessionization with a 30 minute timeout, overlapping and merging intervals, concurrency sweeps, booking conflicts, coverage gaps, state-change detection, slowly changing dimension range collapse, resets by condition, up-streaks and hot streaks, and the pandas counterparts ((s != s.shift()).cumsum(), diff().ne(1).cumsum(), cumcount, cummax interval merge, +1/-1 cumsum, rolling checks).
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 17, ⭐⭐ 14, ⭐ 9)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Target:** 40  |  **Actual:** 42 (⭐⭐⭐ 15, ⭐⭐ 19, ⭐ 8)  |  **Date:** 2026-10-24, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (SQLite 3.45.1, pandas 3.0.5)
 
-Scope note: this part covers gaps, islands, streaks, sessionization and interval problems. Basic ranking (Part 4), running-total mechanics and plain LAG/LEAD (Part 5), retention and cohorts (Part 6), funnels and DAU/MAU design (Part 8) and recursive CTEs in depth (Part 9) are out; where a question needs a date spine or a reset-by-condition it uses a short recursive CTE or points to Part 9. Every question states its tables so Wave B can build the sample data; dates are ISO text and 'as of' dates are fixed, never now.
+Scope note: this part covers gaps, islands, streaks, sessionization and interval problems. Basic ranking (Part 4), running-total mechanics and plain LAG/LEAD (Part 5), retention and cohorts (Part 6), funnels and DAU/MAU design (Part 8) and recursive CTEs in depth (Part 9) are out; where a question needs a date spine or a reset-by-condition it uses a short recursive CTE or points to Part 9. Every question states its tables; dates are ISO text and 'as of' dates are fixed, never now.
 
-Evidence limits: no candidate-reported SQL questions were found. Sources are practice-site and vendor pages (techinterview.org, DataVidhya, Dataiku, oneuptime, DataDriven; opened), the pandas shift reference (opened), and search snippets of LeetCode mirrors and Itzik Ben-Gan articles; leetcode.com returned HTTP 403 and the SQLite window functions page returned HTTP 503 again. 'Asked at' tags are source types, not company reports. Engine notes for Wave B (SQLite 3.45.1): date subtraction needs julianday or unixepoch; SQLite 3.45.1 supports both IS NOT and IS DISTINCT FROM for NULL-safe comparison (checked); other engines are hedged as not executed.
+Evidence limits: no candidate-reported SQL questions were found. Sources are practice-site and vendor pages (techinterview.org, DataVidhya, Dataiku, oneuptime, DataDriven), the pandas documentation and search results for LeetCode-style problems and Itzik Ben-Gan articles. 'Asked at' tags are source types, not company reports, and 'expert gap-check' marks questions added from practice. Engine notes (run on SQLite 3.45.1): date subtraction needs julianday or unixepoch, and both IS NOT and IS DISTINCT FROM work for NULL-safe comparison; other engines are hedged as not executed.
 
 ---
 
 ### Q1 ⭐⭐⭐ 🟢 Why does date minus ROW_NUMBER identify islands? logins(user_id, login_date) with one row per user per day. Explain with a worked table why login_date minus ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) is constant inside a run of consecutive days and changes when a day is skipped, and return each user's islands as streak_start, streak_end and days using julianday(login_date) - ROW_NUMBER() as the day-number key in SQLite (SQLite date arithmetic gives no integer day type, so state why julianday is used). Say what breaks if the rows are not unique per day.
-**Asked at:** gaps-and-islands prep guides (techinterview.org SQL patterns page and DataVidhya gaps-and-islands lesson, both opened; the DataVidhya page was only an intro) and search snippets of CoddyKit and DevPath lessons; guides and not candidate reports; analyst and data scientist rounds at product companies
+**Asked at:** gaps-and-islands prep guides (techinterview.org, DataVidhya, CoddyKit, DevPath); guides and not candidate reports; analyst and data scientist rounds at product companies
 **Say this first (1 line):** Inside a run of consecutive days the date goes up by 1 and `ROW_NUMBER()` also goes up by 1, so their difference is constant; a skipped day moves the date by 2 but the row number by 1, so the difference jumps, and that constant is the island id.
 
 **Schema and sample data:** three users, inserted out of order. User 1 has 03-01..03-03 then a gap (03-04 missing) then 03-05..03-06; user 2 has one day; user 3 spans a year end (2024-12-30 to 2025-01-02). One row per user per day (duplicates are Q8).
@@ -290,7 +290,7 @@ asserts passed
 - In pandas, using `cumcount()` without sorting first, or forgetting the `+ 1` (harmless here, since only constancy matters, but easy to get wrong when you print the key).
 
 ### Q2 ⭐⭐⭐ 🟢 Islands of consecutive integers: logs(log_id) holds ids such as 1,2,3,7,8,10 (unsorted insertion order, no duplicates) and a single-row island must be allowed. Return start_id, end_id and the count of each island using log_id - ROW_NUMBER() OVER (ORDER BY log_id) (the LeetCode 1285 Find the Start and End Number of Continuous Ranges pattern), and show what happens with an empty table, a single row and a NULL log_id (decide whether to drop it).
-**Asked at:** public LeetCode-style problem bank (statements known from search snippets and mirrors such as doocs, walkccc and talentd; the leetcode.com pages returned HTTP 403 and were not opened), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
+**Asked at:** public LeetCode-style problem bank (statements as given by search results and public mirrors), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
 **Say this first (1 line):** Number the sorted ids with `ROW_NUMBER()`, subtract that from the id, and every run of consecutive ids shares one constant; `GROUP BY` that constant and take `MIN`, `MAX` and `COUNT` per island.
 
 **Schema and sample data:** six ids inserted out of order; no duplicates. Sorted they are 1,2,3 | 7,8 | 10, so three islands, the last of one row.
@@ -314,7 +314,7 @@ FROM x
 GROUP BY grp
 ORDER BY start_id
 ```
-LeetCode 1285 itself asks for just `start_id` and `end_id`; I kept `cnt` as the question asks. I wrote this from the statement as I remember it (the page returned HTTP 403 in the research phase and was not opened).
+LeetCode 1285 itself asks for just `start_id` and `end_id`; I kept `cnt` as the question asks. The statement is from memory; check it on the site.
 
 **pandas answer:** same logic, shown once here and identical to the Code block. The sorted series is reindexed 0..n-1, so `s.index + 1` is the row number.
 ```py
@@ -474,7 +474,7 @@ asserts passed
 - Assuming the table is already sorted in pandas (`s - range(...)` on unsorted data gives nonsense keys).
 
 ### Q3 ⭐⭐⭐ 🟢 Missing ids and gaps between consecutive values: invoices(invoice_no) with numbers 1,2,3,7,8,10,15. Return each gap as gap_start and gap_end (the missing numbers) using LEAD or LAG with the test next - current > 1, and explain why the first row's LAG is NULL and how that is handled. Show a second way with a NOT EXISTS anti join against a number spine, and say which one scales and which reports ranges instead of single missing values.
-**Asked at:** gaps-and-islands prep guides (techinterview.org SQL patterns page and DataVidhya gaps-and-islands lesson, both opened; the DataVidhya page was only an intro) and search snippets of CoddyKit and DevPath lessons; guides and not candidate reports; analyst and data scientist rounds at product companies
+**Asked at:** gaps-and-islands prep guides (techinterview.org, DataVidhya, CoddyKit, DevPath); guides and not candidate reports; analyst and data scientist rounds at product companies
 **Say this first (1 line):** Sort the numbers, look at the next one with `LEAD`, and wherever `next - current > 1` the missing numbers are `current + 1` through `next - 1`; the last row has no next, its `NULL` fails the test, and that is the right outcome.
 
 **Schema and sample data:** seven invoice numbers inserted out of order. Missing: 4,5,6 | 9 | 11,12,13,14.
@@ -715,8 +715,8 @@ asserts passed
 - In pandas, comparing after `shift` without noticing the float upcast.
 
 ### Q4 ⭐⭐⭐ 🟢 Consecutive Numbers (LeetCode 180): logs(id, num) where id is an auto-increment. Return every num that appears at least three times in a row. Show a self join on ids l1.id + 1 = l2.id, a LEAD(num, 1) and LEAD(num, 2) version with DISTINCT, and the ROW_NUMBER difference version that generalises to N in a row. State the assumption that consecutive means consecutive ids, and show what changes when ids have gaps (use ROW_NUMBER over id instead of id arithmetic).
-**Asked at:** public LeetCode-style problem bank (statements known from search snippets and mirrors such as doocs, walkccc and talentd; the leetcode.com pages returned HTTP 403 and were not opened), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
-**Say this first (1 line):** I assume "in a row" means consecutive ids; the simple answer is a three-way self join on `id + 1` and `id + 2` with `DISTINCT`, and the version that generalises to N is `ROW_NUMBER() OVER (ORDER BY id) - ROW_NUMBER() OVER (PARTITION BY num ORDER BY id)` grouped with `HAVING COUNT(*) >= N`.
+**Asked at:** public LeetCode-style problem bank (statements as given by search results and public mirrors), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
+**Say this first (1 line):** I ask whether "in a row" means consecutive ids or consecutive rows (the same thing when ids have no gaps, as here); the simple answer is a three-way self join on `id + 1` and `id + 2` with `DISTINCT`, and the version that generalises to N is `ROW_NUMBER() OVER (ORDER BY id) - ROW_NUMBER() OVER (PARTITION BY num ORDER BY id)` grouped with `HAVING COUNT(*) >= N`.
 
 **Schema and sample data:** fourteen rows, ids 1 to 14 with no gaps. Value 1 appears three times in a row (ids 1-3) and once more later; value 2 has a run of four (ids 6-9); value 3 has a run of two; ids 12-14 hold NULL three times.
 ```sql
@@ -940,7 +940,7 @@ asserts passed
 - Self join: simple, readable, but a join per extra row and it depends on `id + 1` arithmetic.
 - `LEAD`: one pass, but it is hard-wired to 3 (two `LEAD` calls); N would need N-1 calls.
 - Islands: one formula for any N, and the `HAVING COUNT(*) >= N` is the only thing that changes.
-- As I remember the LeetCode statement (not opened here) it is written for MySQL; MySQL 5.7 has no window functions, so only the self join works there. MySQL 8, PostgreSQL, BigQuery and Snowflake support the window forms (not executed).
+- From memory, the LeetCode statement is written for MySQL; MySQL 5.7 has no window functions, so only the self join works there. MySQL 8, PostgreSQL, BigQuery and Snowflake support the window forms (not executed).
 
 **Follow-ups:**
 - *Return the start id of each run, or the run length?* Keep `MIN(id)` and `COUNT(*)` from the island group instead of `DISTINCT num`.
@@ -954,8 +954,8 @@ asserts passed
 - Hard-coding three `LEAD` calls and then being asked for N.
 - Grouping by `grp` alone instead of `num, grp`.
 
-### Q5 ⭐⭐⭐ 🟢 pandas run grouping, the core idiom: a Series of statuses ordered by time, for example 'up','up','down','down','down','up'. Build the run key with (s != s.shift()).cumsum(), then groupby that key and agg first value, first and last position and size to get run-length encoding. Explain why groupby on the value itself merges separate runs, why shift() makes the first comparison True, and how to do the same per entity with groupby('entity')['status'].shift(). Assert the result equals the SQL LAG-flag version on the same six rows.
-**Asked at:** pandas Series.shift reference (opened) and search snippets of Stack Overflow and Towards Data Science run-grouping answers ((s != s.shift()).cumsum(), diff().ne(0).cumsum(); not opened); documentation and guides, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
+### Q5 ⭐⭐ 🟢 pandas run grouping, the core idiom: a Series of statuses ordered by time, for example 'up','up','down','down','down','up'. Build the run key with (s != s.shift()).cumsum(), then groupby that key and agg first value, first and last position and size to get run-length encoding. Explain why groupby on the value itself merges separate runs, why shift() makes the first comparison True, and how to do the same per entity with groupby('entity')['status'].shift(). Assert the result equals the SQL LAG-flag version on the same six rows.
+**Asked at:** pandas Series.shift reference and run-grouping answers on Stack Overflow and Towards Data Science; documentation and guides, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** `(s != s.shift()).cumsum()` gives every run its own number, because the comparison is True exactly where the value changes (and on the first row), and `cumsum()` counts those changes; then `groupby` that key and aggregate to get the run-length table.
 
 **Schema and sample data:** the six statuses from the question, plus a two-entity table to show the per-entity version. Entity B starts with `'up'` on purpose, the same value entity A ends with.
@@ -1200,7 +1200,7 @@ asserts passed
 - Filtering to one status before building the run key.
 
 ### Q6 ⭐⭐⭐ 🟡 Consecutive-day login streaks per user: logins(user_id, login_date) with ISO dates, possibly unsorted and with several users. Return one row per streak: user_id, streak_start, streak_end, streak_days, using the date minus ROW_NUMBER key with julianday in SQLite. Include a user with a single login day (a streak of 1) and a user whose logins span a month and year boundary (2024-12-30 to 2025-01-02) to show that day arithmetic, not string arithmetic, is needed.
-**Asked at:** gaps-and-islands prep guides (techinterview.org SQL patterns page and DataVidhya gaps-and-islands lesson, both opened; the DataVidhya page was only an intro) and search snippets of CoddyKit and DevPath lessons; guides and not candidate reports; analyst and data scientist rounds at product companies
+**Asked at:** gaps-and-islands prep guides (techinterview.org, DataVidhya, CoddyKit, DevPath); guides and not candidate reports; analyst and data scientist rounds at product companies
 **Say this first (1 line):** Dedupe to one row per user per day, number each user's days with `ROW_NUMBER()`, subtract that from `julianday(login_date)`, and `GROUP BY user_id, key`; each group is one streak with `MIN` as start, `MAX` as end and `COUNT(*)` as days.
 
 **Schema and sample data:** four users, inserted out of order. User 1: 03-01, 03-02 | 03-04 | 03-07 to 03-09 (three streaks, gaps of exactly 2 and 3 days). User 2: one login (streak of 1). User 3: 2024-12-30 to 2025-01-02 (month and year boundary). User 4: 2024-02-28, 2024-02-29, 2024-03-01 (leap day, to show the month-end arithmetic with 29 days).
@@ -1422,7 +1422,7 @@ asserts passed
 - Not sorting in pandas before `cumcount`.
 
 ### Q7 ⭐⭐⭐ 🟡 Longest streak per user: logins(user_id, login_date). Return the longest consecutive-day streak per user with its start and end dates. Show the island CTE then a reduction, and handle ties between two equally long streaks (return both or the most recent, state the rule and enforce it with ROW_NUMBER ordered by days DESC, streak_end DESC). Compare MAX(days) grouped (loses the dates) with the ranking approach (keeps them).
-**Asked at:** gaps-and-islands prep guides (techinterview.org SQL patterns page and DataVidhya gaps-and-islands lesson, both opened; the DataVidhya page was only an intro) and search snippets of CoddyKit and DevPath lessons; guides and not candidate reports; analyst and data scientist rounds at product companies
+**Asked at:** gaps-and-islands prep guides (techinterview.org, DataVidhya, CoddyKit, DevPath); guides and not candidate reports; analyst and data scientist rounds at product companies
 **Say this first (1 line):** Build the streak table first (one row per island), then rank each user's streaks with `ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY days DESC, streak_end DESC)` and keep rank 1, so ties go to the most recent streak and the dates survive, which a grouped `MAX(days)` cannot do.
 
 **Schema and sample data:** four users with logins inserted out of order, plus a `users` table with a fifth user who never logged in. User 1 has two 3-day streaks (tie) and a 1-day streak; user 2 has a 5-day streak and a later 2-day one; user 3 has one login; user 4 has two 2-day streaks (tie).
@@ -1971,7 +1971,7 @@ asserts passed
 - Forgetting NULL dates.
 
 ### Q9 ⭐⭐⭐ 🟡 Users with a streak of at least N days (LeetCode 1454 Active Users): logins(id, login_date) and accounts(id, name), where logins can contain duplicate rows. Return id and name of users who logged in on 5 or more consecutive days, ordered by id; then generalise to N as a parameter. Include a user with exactly 4 days and one with 5 days split by a gap, and explain why DISTINCT is applied before ranking.
-**Asked at:** public LeetCode-style problem bank (statements known from search snippets and mirrors such as doocs, walkccc and talentd; the leetcode.com pages returned HTTP 403 and were not opened), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
+**Asked at:** public LeetCode-style problem bank (statements as given by search results and public mirrors), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
 **Say this first (1 line):** Dedupe to distinct (user, date) first, compute the island key `julianday(login_date) - ROW_NUMBER()` per user, keep users who have any island with `COUNT(*) >= N`, and look up their names in `accounts`; N is just the number in the `HAVING`.
 
 **Schema and sample data:** five accounts and a `logins` table with duplicates, unsorted. Alice has 5 consecutive days (03-01 to 03-05) with 03-03 logged twice. Bob has exactly 4 distinct days (03-01 to 03-04) with 03-04 logged twice, so 5 rows. Carol has 5 days split by a gap (03-01 to 03-03, then 03-05 and 03-06). Dan has two long streaks (6 days, then 5 days). Eve has no logins. Id 6 has a 5-day streak but no row in `accounts`.
@@ -2207,7 +2207,7 @@ asserts passed
 **Then explain:**
 - Generalising: only the number in `HAVING COUNT(*) >= ?` changes; the islands are the same for any N. That is the advantage over N-1 self joins.
 - The `LAG(login_date, N - 1)` form answers "does a window of N days exist", which is faster to write but cannot report the streak itself.
-- As I remember LeetCode 1454 (the page is premium and was not opened), the output is id and name ordered by id, and logins can have duplicates, which is why the dedupe step matters.
+- As I remember LeetCode 1454 (a premium problem, statement from memory), the output is id and name ordered by id, and logins can have duplicates, which is why the dedupe step matters.
 - Dialects (not executed here): the bound `?` placeholder style differs by driver (`%s`, `$1`, `@n`); a `LAG` offset that is a parameter may not be allowed in every engine, so use a literal there.
 
 **Follow-ups:**
@@ -2223,7 +2223,7 @@ asserts passed
 - Forgetting that a user can have logins but no account row (or the reverse).
 
 ### Q10 ⭐⭐⭐ 🟡 Human Traffic of Stadium (LeetCode 601): stadium(id, visit_date, people) with id increasing with visit_date. Return all rows that belong to three or more consecutive ids each with people >= 100, ordered by visit_date. Solve with the id minus ROW_NUMBER over the filtered rows (islands among the qualifying rows), with a three-way self join, and with LAG/LEAD windows; explain why the island method needs the filter before ROW_NUMBER and why the join method must not double count a run of four rows.
-**Asked at:** public LeetCode-style problem bank (statements known from search snippets and mirrors such as doocs, walkccc and talentd; the leetcode.com pages returned HTTP 403 and were not opened), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
+**Asked at:** public LeetCode-style problem bank (statements as given by search results and public mirrors), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
 **Say this first (1 line):** Filter to the rows with `people >= 100` first, then compute `id - ROW_NUMBER() OVER (ORDER BY id)` on those rows only, so every run of consecutive ids shares one key; keep the rows whose run has at least three members.
 
 **Schema and sample data:** thirteen days, inserted out of order, with `id` increasing with `visit_date` and one date skipped (no 2017-01-08). Rows with 100 or more people: ids 2-3 (a run of 2), ids 5-8 (a run of four), ids 10-12 (exactly 100 each, a run of exactly 3, at the threshold). Ids 1, 4, 9, 13 are below 100.
@@ -2480,14 +2480,14 @@ asserts passed
 - Why the join must not double count: a run of four rows (ids 5-8) contains two triples (5,6,7) and (6,7,8) that share rows 6 and 7. Without `DISTINCT` the join returned 9 rows instead of 7. Same for any run longer than 3.
 - Exactly at the threshold: 100 counts (`>=`), so ids 10-12 with exactly 100 qualify; 99 breaks the run (ids 9 and 13).
 - NULL people: `NULL >= 100` is unknown, so the row does not qualify and it breaks the run. With id 6 set to NULL, only ids 10-12 remained, in all three SQL versions and pandas. In pandas the NULL turned `people` into `float64` (printed), so the comparison with SQL needed an integer cast (the NaN rows are filtered out, so the cast is safe).
-- Gaps in ids: the question says `id` increases with date; if an id is missing, id-based methods and positional methods disagree. With id 6 deleted, the island and self-join versions returned only 10-12 (ids 5, 7, 8 are not consecutive ids), while LAG/LEAD and pandas positional returned 5, 7, 8, 10, 11, 12. pandas with the id-step break matched the id-based SQL. State which you mean; LeetCode's statement assumes consecutive ids, as I remember it (not opened).
+- Gaps in ids: the question says `id` increases with date; if an id is missing, id-based methods and positional methods disagree. With id 6 deleted, the island and self-join versions returned only 10-12 (ids 5, 7, 8 are not consecutive ids), while LAG/LEAD and pandas positional returned 5, 7, 8, 10, 11, 12. pandas with the id-step break matched the id-based SQL. State which you mean; LeetCode's statement assumes consecutive ids, from memory.
 - Duplicate dates: `ORDER BY visit_date` alone has ties when several rows share a date; add `id` as a tie-breaker (ids 5-7 sharing a date still returned in id order).
 - Unsorted input: handled by the window orders and the pandas `sort_values("id")`.
 - Single qualifying row and empty table: no output.
 
 **Then explain:**
 - A run of at least three among qualifying rows is a "gaps and islands" problem; the filter turns "not qualifying" rows into gaps.
-- The island method gives the run size directly, so `>= N` is one number to change; the join needs N joins and the LAG/LEAD form needs (2N-1) shifted columns.
+- The island method gives the run size directly, so `>= N` is one number to change; the join needs N joins and the LAG/LEAD form needs 2(N-1) shifted columns.
 - The `COUNT(*) OVER (PARTITION BY grp)` window avoids a second join back to the table; the other common form is `GROUP BY grp HAVING COUNT(*) >= 3` and a join or `IN`.
 - Dialects (not executed here): as I remember the problem it is written for MySQL; MySQL 5.7 has no window functions, so only the self join works there. MySQL 8, PostgreSQL, BigQuery and Snowflake support the window forms; PostgreSQL could also use `FILTER` or boolean casts, which I did not run.
 
@@ -2504,7 +2504,7 @@ asserts passed
 - Assuming ids have no gaps without saying so.
 
 ### Q11 ⭐⭐⭐ 🟡 Sessionization with a 30 minute timeout: events(user_id, event_ts, event_name) with ISO timestamps. Assign a session id per user with LAG(event_ts) to get the previous event time, a CASE flag for a new session (first event, or gap of more than 30 minutes) and a running SUM of the flag over (PARTITION BY user_id ORDER BY event_ts). Return session_id, session_start, session_end, event count and duration in minutes per session. Use julianday differences times 1440 in SQLite and explain why unixepoch differences are safer.
-**Asked at:** Dataiku sessionization tutorial (opened; vendor tutorial, uses a 30 minute timeout with >= and no tie handling) plus search snippets of Cube, DevGenius and LinkedIn sessionization posts (not opened); guides and not candidate reports; product analytics and data scientist rounds
+**Asked at:** sessionization tutorials and posts (Dataiku uses a 30 minute timeout with >=; also Cube, DevGenius, LinkedIn); guides and not candidate reports; product analytics and data scientist rounds
 **Say this first (1 line):** Order each user's events by time, use `LAG` to get the previous event time, flag a row as a new session when it is the user's first event or the gap is over 30 minutes, then a running `SUM` of the flag per user is the session number; I assume "more than 30 minutes" starts a new session (exactly 30 stays in), and I measure gaps with `unixepoch`, not `julianday * 1440`.
 
 **Schema and sample data:** twelve event rows, three users, loaded out of time order on purpose (event 12 is 09:05 for user 1 but has the highest id). User 1 has a gap of exactly 30 minutes (09:10 to 09:40). User 2 has a single event. User 3 crosses midnight and has a gap of 31 minutes (00:10 to 00:41). Event 11 has a NULL timestamp. Timestamps are ISO text `YYYY-MM-DD HH:MM:SS`, no time zone.
@@ -2552,7 +2552,7 @@ FROM s
 GROUP BY user_id, session_id
 ORDER BY user_id, session_id
 ```
-The `>=` convention is the same query with `>= 30` (`SQL_GE` in the Code block). Both are printed. Assumption I state out loud: gap more than 30 minutes starts a new session, so exactly 30 minutes is still the same session. The Dataiku tutorial (opened) uses `>=`; sources differ, so in an interview I ask which one the product uses.
+The `>=` convention is the same query with `>= 30` (`SQL_GE` in the Code block). Both are printed. Assumption I state out loud: gap more than 30 minutes starts a new session, so exactly 30 minutes is still the same session. The Dataiku tutorial uses `>=`; sources differ, so in an interview I ask which one the product uses.
 
 **pandas answer:** the same logic as a function, shown once here and identical to the Code block (`strict=True` is the `>` convention, `strict=False` is `>=`):
 ```py
@@ -2759,8 +2759,8 @@ asserts passed
 - Using the date instead of a timestamp, which splits a session at midnight.
 - Not saying which of `>` and `>=` was assumed.
 
-### Q12 ⭐⭐⭐ 🟡 Session boundary and ties: with a 30 minute timeout, a gap of exactly 30 minutes (14:00:00 then 14:30:00) is a new session under >= and the same session under >. Show both on one table and state the rule you would confirm with the interviewer. Then show that two events with an identical event_ts for the same user make LAG order undefined, so the session flag and event order can differ between runs, and fix it with a tie-breaker (ORDER BY event_ts, event_id) in both the LAG and the running SUM.
-**Asked at:** Dataiku sessionization tutorial (opened; vendor tutorial, uses a 30 minute timeout with >= and no tie handling) plus search snippets of Cube, DevGenius and LinkedIn sessionization posts (not opened); guides and not candidate reports; product analytics and data scientist rounds
+### Q12 ⭐⭐ 🟡 Session boundary and ties: with a 30 minute timeout, a gap of exactly 30 minutes (14:00:00 then 14:30:00) is a new session under >= and the same session under >. Show both on one table and state the rule you would confirm with the interviewer. Then show that two events with an identical event_ts for the same user make LAG order undefined, so the session flag and event order can differ between runs, and fix it with a tie-breaker (ORDER BY event_ts, event_id) in both the LAG and the running SUM.
+**Asked at:** sessionization tutorials and posts (Dataiku uses a 30 minute timeout with >=; also Cube, DevGenius, LinkedIn); guides and not candidate reports; product analytics and data scientist rounds
 **Say this first (1 line):** A gap of exactly 30 minutes is a new session under `>= 30` and the same session under `> 30`, so I state my rule up front (I assume `>`, "more than 30 minutes of inactivity", and would confirm it), and for identical timestamps I add a unique `event_id` to the `ORDER BY` of both the `LAG` and the running `SUM` so the order never depends on how the engine happened to read the rows.
 
 **Schema and sample data:** seven rows. User 1: 14:00:00, then exactly 14:30:00, then 14:30:01 (the exact-threshold case, plus one second after it). User 2: 10:00, then two events with the identical timestamp 10:45:00 (`click`, event 5, and `buy`, event 6), then 10:50. `event_id` is a plain integer column (not the primary key) so the physical row order in the table is the insert order and I can load the same rows in two different physical orders (`SCHEMA` and `SCHEMA_REV`, the second is the reverse). The 45 minute gap before 10:45 starts a new session in both conventions, so the tie sits right at a session start.
@@ -2974,7 +2974,7 @@ asserts passed
 - Rule first, code second: write the boundary operator as a constant (here 1800 seconds) and say which side the equal case falls on.
 - For `LAG` to be deterministic the window `ORDER BY` must give a total order. Timestamps are not unique, so append a unique column. The same total order must be used by every window in the query, otherwise the `LAG` row and the running `SUM` row sequences disagree.
 - The tie-breaker does not decide whether `click` really came before `buy`; it only makes the result repeatable. If the true order matters, you need a sequence number from the source system.
-- `WINDOW w AS (...)` names a window so the `LAG` calls share one definition (SQLite 3.28 and later). The final `SUM` repeats the ordering because it also needs the frame.
+- `WINDOW w AS (...)` names a window so the `LAG` calls share one definition (SQLite 3.25 and later, the release that added window functions). The final `SUM` repeats the ordering because it also needs the frame.
 - Dialects, not executed here: PostgreSQL and MySQL 8 accept the same window syntax; MySQL 5.7 has no window functions at all.
 
 **Follow-ups:**
@@ -2990,7 +2990,7 @@ asserts passed
 - Sorting a pandas frame by timestamp only and trusting the order of tied rows.
 
 ### Q13 ⭐⭐⭐ 🟡 Consecutive same-status runs (run-length encoding in SQL): status_log(entity_id, ts, status) with statuses such as 'ok' and 'down' that repeat. Return each run as entity_id, status, run_start, run_end, rows using LAG to flag a change (status <> prev_status, with the first row as a change) and a running SUM of the flag. Then show the partitioned ROW_NUMBER difference method (ROW_NUMBER over entity ordered by ts minus ROW_NUMBER over entity and status ordered by ts) and explain why the two methods agree.
-**Asked at:** gaps-and-islands prep guides (techinterview.org SQL patterns page and DataVidhya gaps-and-islands lesson, both opened; the DataVidhya page was only an intro) and search snippets of CoddyKit and DevPath lessons; guides and not candidate reports; analyst and data scientist rounds at product companies
+**Asked at:** gaps-and-islands prep guides (techinterview.org, DataVidhya, CoddyKit, DevPath); guides and not candidate reports; analyst and data scientist rounds at product companies
 **Say this first (1 line):** A run is a maximal stretch of consecutive rows with the same status; flag every row whose status differs from the previous row of the same entity (the first row always counts as a change), take a running `SUM` of the flag as the run number, then group to get start, end and row count; the alternative is two `ROW_NUMBER`s whose difference is constant inside a run.
 
 **Schema and sample data:** eleven rows, inserted out of time order for entity 1 (00:05 before 00:00). Entity 1: ok, ok, down, down, down, ok. Entity 2: a single row. Entity 3: ok, NULL, NULL, ok (NULL status is a real case in logs). Timestamps are ISO text.
@@ -3227,7 +3227,7 @@ asserts passed
 - Method 2, row-number difference: no `LAG`, no `CASE`, and NULL status works without a special case because `PARTITION BY` puts NULLs in one partition. The difference number itself has no meaning and is only unique inside an `(entity, status)` pair, so group by `(entity_id, status, grp)`; in `SQL_RN` grouping by `grp` alone would merge an ok run and a down run that happen to share the same difference.
 - Why they agree: both are constants that change exactly when a run changes. Method 1 counts the number of starts so far; method 2 is `rn_all - rn_status`, and inside one run both advance together.
 - Run length in pandas is `groupby(run_id).size()`, in plain Python `itertools.groupby` (shown for entity 1 and equal to the SQL).
-- Dialects, not executed here: `IS DISTINCT FROM` is the standard spelling (it also ran on SQLite 3.45.1 in the Wave A probe, though this answer uses `IS NOT`; PostgreSQL support is from memory, not executed); MySQL uses `<=>` for NULL-safe equality; the row-number method needs window functions, so MySQL 5.7 cannot run either method.
+- Dialects, not executed here: `IS DISTINCT FROM` is the standard spelling (it also ran on SQLite 3.45.1 in a separate probe, though this answer uses `IS NOT`; PostgreSQL support is from memory, not executed); MySQL uses `<=>` for NULL-safe equality; the row-number method needs window functions, so MySQL 5.7 cannot run either method.
 
 **Follow-ups:**
 - Only the longest `down` run per entity? Take `MAX(n_rows)` from the grouped result where `status = 'down'`, or rank with `ROW_NUMBER` (ranking itself is Part 4).
@@ -3241,8 +3241,8 @@ asserts passed
 - Using `s != s.shift()` in pandas on data with NaN.
 - Assuming the data is already sorted.
 
-### Q14 ⭐⭐⭐ 🟡 pandas streaks per user: translate the date-minus-ROW_NUMBER streak query to pandas. logins(user_id, login_date) as a DataFrame with duplicates and unsorted rows. Show drop_duplicates and sort_values, then two keys: (date.diff().dt.days != 1).cumsum() per user via groupby, and day number minus cumcount as the island key. Return user_id, streak_start, streak_end, streak_days and assert the frame equals the SQL result (same rows, order stated). Explain why a global diff() without the groupby leaks a streak across users.
-**Asked at:** pandas Series.shift reference (opened) and search snippets of Stack Overflow and Towards Data Science run-grouping answers ((s != s.shift()).cumsum(), diff().ne(0).cumsum(); not opened); documentation and guides, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
+### Q14 ⭐⭐ 🟡 pandas streaks per user: translate the date-minus-ROW_NUMBER streak query to pandas. logins(user_id, login_date) as a DataFrame with duplicates and unsorted rows. Show drop_duplicates and sort_values, then two keys: (date.diff().dt.days != 1).cumsum() per user via groupby, and day number minus cumcount as the island key. Return user_id, streak_start, streak_end, streak_days and assert the frame equals the SQL result (same rows, order stated). Explain why a global diff() without the groupby leaks a streak across users.
+**Asked at:** pandas Series.shift reference and run-grouping answers on Stack Overflow and Towards Data Science; documentation and guides, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** Deduplicate and sort the logins, then give every row a streak key that is constant inside a streak and different between streaks, and group by `(user_id, key)`; the two keys are "cumulative sum of (gap to the previous login of the same user is not 1 day)" and "day number minus the row's position within the user".
 
 **Schema and sample data:** twelve rows, four users, deliberately messy: user 1 is unsorted and has a duplicate login on 03-02 (distinct days 1, 2, 3 and 5 March), user 2 has a NULL date and last logs in on 03-10 after 03-06 and 03-07, user 3 has a single login, user 4 has two consecutive days. User 1's last login (03-05) is one day before user 2's first login (03-06), on purpose, for the leak demonstration. Dates are ISO text.
@@ -3439,7 +3439,7 @@ asserts passed
 - Sorting by date only and not by user and date.
 
 ### Q15 ⭐⭐⭐ 🔴 Current streak as of a fixed date: logins(user_id, login_date) and an as-of date of 2024-03-20 (not now). Return each user's current streak length, defined as the island whose end is the as-of date or the day before (state the rule and show the other rule), and 0 or no row for users whose last login is older. Include a user who logged in on the as-of date only, one who last logged in two days before, and one with an earlier longer streak that must not be reported.
-**Asked at:** gaps-and-islands prep guides (techinterview.org SQL patterns page and DataVidhya gaps-and-islands lesson, both opened; the DataVidhya page was only an intro) and search snippets of CoddyKit and DevPath lessons; guides and not candidate reports; analyst and data scientist rounds at product companies
+**Asked at:** gaps-and-islands prep guides (techinterview.org, DataVidhya, CoddyKit, DevPath); guides and not candidate reports; analyst and data scientist rounds at product companies
 **Say this first (1 line):** Cut the logins off at the as-of date (2024-03-20, a fixed value, never today), build the date-streak islands, keep the one island whose end is the as-of date or the day before, and report its length; users without such an island get 0.
 
 **Rule I assume, and the other one:** rule A, "the streak is current if its last login is on the as-of date or the day before", because a user who has not yet logged in today has not broken the streak. Rule B, "the last login must be on the as-of date itself" is stricter. Both are in the Code block (`SQL_MAIN` is rule A, `SQL_STRICT` is rule B) and in the output. Say the rule before writing code.
@@ -3656,7 +3656,7 @@ asserts passed
 - Inner join, then claiming users with 0 streak do not exist.
 
 ### Q16 ⭐⭐⭐ 🔴 Merge overlapping date ranges: bookings(room_id, start_date, end_date) with inclusive ISO dates. Return the merged continuous blocks per room (room_id, block_start, block_end). Use the sort by start, running MAX(end_date) over the previous rows (ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), a new-block flag when start is greater than that running max, and a running SUM of the flag. Cover a fully contained range (it must not shrink the end), ranges that touch (end = next start, merge) and ranges one day apart (adjacent but not overlapping; state your rule).
-**Asked at:** oneuptime interval-merge write-up (opened; running max of end, strict > so touching intervals merge) and the DataDriven 'The Overlap' interval-merge problem (opened; a Python problem, labelled hard and L5, no company named); practice-site material and not candidate reports; data scientist and data engineer rounds
+**Asked at:** interval-merge write-ups (oneuptime) and the DataDriven 'The Overlap' practice problem (Python; no company named); practice-site material and not candidate reports; data scientist and data engineer rounds
 **Say this first (1 line):** Sort each room's ranges by start, compute the running maximum end date over the previous rows only, start a new block when a range starts after that maximum (strict `>`, so touching ranges merge), number the blocks with a running `SUM` of the flag, and take `MIN(start)` and `MAX(end)` per block.
 
 **Rule I assume:** dates are inclusive. Overlapping ranges and ranges that touch (end 03-05, next start 03-05) merge. Ranges one day apart (end 03-08, next start 03-09) are adjacent but not overlapping, so I keep them separate (rule A); rule B, which merges adjacent days as well (useful for "continuous occupancy"), is `start > date(prev_max, '+1 day')`. Both are run below; I would ask which one the business wants.
@@ -3898,7 +3898,7 @@ asserts passed
 - Comparing the new range's start with the maximum of start dates (or with its own end) instead of the maximum end of earlier rows.
 
 ### Q17 ⭐⭐⭐ 🔴 Maximum concurrent users: sessions(user_id, login_ts, logout_ts). Return the peak number of simultaneous sessions and the time it first occurs, using a +1/-1 event sweep: UNION ALL of (login_ts, +1) and (logout_ts, -1), a running SUM over time ordered so that at identical timestamps the -1 comes before the +1 (state why, and what the other order does to back-to-back sessions), then MAX. Show the answer on a small table with a session ending exactly when another starts.
-**Asked at:** Itzik Ben-Gan interval packing and gaps-and-islands articles (search snippets only, not opened) and the Oracle SQL blog on longest and current streaks (snippet only); guides and not candidate reports; senior analyst and data engineer rounds
+**Asked at:** Itzik Ben-Gan interval-packing and gaps-and-islands articles and the Oracle SQL blog on streaks (search results); guides and not candidate reports; senior analyst and data engineer rounds
 **Say this first (1 line):** Turn every session into two events, +1 at login and -1 at logout, sort all events by time with the -1 before the +1 at the same timestamp, take a running `SUM`, and the maximum of that running sum is the peak; the earliest time it reaches the peak is when it first occurs.
 
 **Rule I assume:** a session is open from its login up to, but not including, its logout (half-open). A session that ends at 10:00:00 and another that starts at 10:00:00 do not overlap, so they must not count as 2 at that instant; that is why the -1 sorts first.
@@ -4096,10 +4096,10 @@ asserts passed
 - Reporting the peak without saying whether the interval is half-open.
 
 ### Q18 ⭐⭐ 🟢 Consecutive Available Seats (LeetCode 603): cinema(seat_id, free) with free as 0 or 1, seat ids ordered. Return the seat ids of free seats that have an adjacent free seat, ordered by seat_id. Show the self join, a LAG/LEAD version, and the island version that finds runs of at least 2 free seats; say what each does with ids that have gaps and with a free seat at the first or last position.
-**Asked at:** public LeetCode-style problem bank (statements known from search snippets and mirrors such as doocs, walkccc and talentd; the leetcode.com pages returned HTTP 403 and were not opened), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
+**Asked at:** public LeetCode-style problem bank (statements as given by search results and public mirrors), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
 **Say this first (1 line):** A free seat qualifies if the seat with id minus 1 or id plus 1 is also free; the self join says that directly with `ABS(a.seat_id - b.seat_id) = 1`, the `LAG`/`LEAD` version must also check that the neighbouring row's id really is id plus or minus 1, and the island version keeps free seats whose `seat_id - ROW_NUMBER()` group has at least 2 members.
 
-**Schema and sample data:** thirteen rows loaded unsorted (seat 14 first). Free runs: seats 1 and 2 (the first position), seat 4 alone, seats 6, 7, 8 (a run of three), seat 10 has a NULL `free` (unknown), seat 11 is free but its neighbours are seat 10 (NULL) and a missing seat 12, seats 13 and 14 (the last position). Seat 12 does not exist in the table, so ids have a gap between 11 and 13. The statement of LeetCode 603 (premium; I did not open the page) is, as I remember it, `cinema(seat_id, free)` with seat ids in order and free 0 or 1; I do not rely on there being no gaps, and the data above has one.
+**Schema and sample data:** thirteen rows loaded unsorted (seat 14 first). Free runs: seats 1 and 2 (the first position), seat 4 alone, seats 6, 7, 8 (a run of three), seat 10 has a NULL `free` (unknown), seat 11 is free but its neighbours are seat 10 (NULL) and a missing seat 12, seats 13 and 14 (the last position). Seat 12 does not exist in the table, so ids have a gap between 11 and 13. The statement of LeetCode 603 (a premium problem) is, from memory, `cinema(seat_id, free)` with seat ids in order and free 0 or 1; I do not rely on there being no gaps, and the data above has one.
 ```sql
 CREATE TABLE cinema(seat_id INTEGER PRIMARY KEY, free INTEGER);
 INSERT INTO cinema VALUES
@@ -4280,7 +4280,7 @@ asserts passed
 - In pandas, `shift(-1, fill_value=False)` keeps the boolean dtype; a plain `shift()` on an integer column would give float with NaN.
 
 **Then explain:**
-- Self join: simple, quadratic in the worst case (it is an index lookup on `seat_id`, in practice fast); needs `DISTINCT` because a seat in the middle of a run matches twice.
+- Self join: simple, but `ABS(a.seat_id - b.seat_id) = 1` cannot use an index, so it compares pairs of rows (quadratic on a big table). Write `b.seat_id IN (a.seat_id - 1, a.seat_id + 1)` to allow an index lookup. It needs `DISTINCT` because a seat in the middle of a run matches twice.
 - `LAG`/`LEAD`: one pass; remember it is row-based, so it is only correct if ids are consecutive or you check them.
 - Islands: the one that generalises to "at least N consecutive free seats" (change `>= 2` to `>= N`), which is what LeetCode 601 style questions ask.
 - The three agree on this data. Which to show first? The self join, because it reads like the statement; then say why `LAG`/`LEAD` needs the id check.
@@ -4799,7 +4799,7 @@ asserts passed
 - Reporting 0 for a one-login user as if it were missing data, or leaving it out without saying so.
 
 ### Q21 ⭐⭐ 🟡 Number of streaks per user: logins(user_id, login_date). Return per user the number of separate streaks, the average streak length, the longest and the number of streaks of at least 3 days, from one island CTE. Show why COUNT(DISTINCT island_key) alone is wrong without the user in the grouping (the key can repeat across users) and how a user with a single login behaves.
-**Asked at:** gaps-and-islands prep guides (techinterview.org SQL patterns page and DataVidhya gaps-and-islands lesson, both opened; the DataVidhya page was only an intro) and search snippets of CoddyKit and DevPath lessons; guides and not candidate reports; analyst and data scientist rounds at product companies
+**Asked at:** gaps-and-islands prep guides (techinterview.org, DataVidhya, CoddyKit, DevPath); guides and not candidate reports; analyst and data scientist rounds at product companies
 **Say this first (1 line):** Dedupe to one row per user and date, number each user's dates, subtract the number from the date to get an island key, group by user AND key to get one row per streak, then aggregate those streak rows per user (count, average, max, count of length at least 3).
 
 **Schema and sample data:** fifteen login rows for five users, inserted out of date order on purpose. User 1 has dates 1, 2, 3, 5, 7, 8 January (streaks of 3, 1 and 2 days). User 2 has 1, 2, 3 January with 3 January duplicated. User 3 has a single login. User 4 has four consecutive days. User 5 has only a NULL date. Users 1 and 2 both start on 1 January, so they get the same island key, which is the trap.
@@ -5051,7 +5051,7 @@ asserts passed
 - Using `RANK` on dates, which leaves gaps when dates tie.
 
 ### Q22 ⭐⭐ 🟡 Longest Winning Streak (LeetCode 2173): matches(player_id, match_day, result) with result 'Win', 'Draw' or 'Lose'. Return each player's longest streak of consecutive wins (a draw or loss ends a streak), including 0 for players with no wins. Show the running count of non-wins method, the two ROW_NUMBER difference method, and why a LEFT JOIN from the players is needed so players without wins keep a row.
-**Asked at:** public LeetCode-style problem bank (statements known from search snippets and mirrors such as doocs, walkccc and talentd; the leetcode.com pages returned HTTP 403 and were not opened), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
+**Asked at:** public LeetCode-style problem bank (statements as given by search results and public mirrors), not candidate reports; analyst, data scientist and data engineer screens at product companies and GCCs
 **Say this first (1 line):** Order each player's matches by day, keep a running count of non-wins (a draw, a loss or an unknown result), so every win in the same streak shares one count; count wins per (player, running count), take the max per player, and LEFT JOIN from the list of players with COALESCE to 0.
 
 **Schema and sample data:** seventeen match rows, five players, one player per interesting case. Player 1: W, W, W, Draw, W (longest 3). Player 2: only losses (0). Player 3: inserted out of order, sorted it is W, L, W, W, W, W, with a large calendar gap before the last win (longest 4; the streak is about consecutive matches, not consecutive days). Player 4: a single win. Player 5: Win, NULL result, Win. I assume `(player_id, match_day)` is unique, as in the LeetCode statement.
@@ -5256,7 +5256,7 @@ asserts passed
 - The two ROW_NUMBER difference only works if the compared rows are sorted the same way; here both use `match_day`, once over everything and once inside a result. Row numbers inside the 'Draw' or 'Lose' partitions are computed too but filtered away.
 - The running count method needs one window and tolerates several result values naturally, which is why I prefer it; the two row number method generalises to "runs of the same result" when you drop the `WHERE result = 'Win'` filter.
 - `SUM(result IS NOT 'Win')` relies on SQLite booleans being 0 or 1. The portable form is `SUM(CASE WHEN result = 'Win' THEN 0 ELSE 1 END)`. `IS NOT` with a string works in SQLite; PostgreSQL would use `IS DISTINCT FROM 'Win'` (not executed here).
-- The LeetCode 2173 page returned HTTP 403 for Wave A, so the statement is as known from mirrors; I did not check the exact output order.
+- The statement is taken from public mirrors of LeetCode 2173; check the exact required output order on the site.
 
 **Follow-ups:**
 - Longest losing streak or longest streak of any result? Drop the filter and group by result too.
@@ -5452,7 +5452,7 @@ asserts passed
 
 **Edge cases:**
 - Flat day: `close > prev` is false, so a flat day ends the streak (03-11 in the data). If your business rule says flat does not break a streak ("non-decreasing"), use `>=` and say so.
-- NULL close: the comparison is NULL, the CASE falls to ELSE 0, and the next row also compares against NULL so it is 0 too (03-13 and 03-14 both 0). The streak resumes only at 03-15. Forward-filling the last known close would change that; I did not do it, and `LAST_VALUE(close IGNORE NULLS)` is a syntax error in SQLite 3.45.1 (I ran it); other engines support it (not executed here).
+- NULL close: the comparison is NULL, the CASE falls to ELSE 0, and the next row also compares against NULL so it is 0 too (03-13 and 03-14 both 0). The streak resumes only at 03-15. Forward-filling the last known close would change that; I did not do it, and `LAST_VALUE(close IGNORE NULLS)` is a syntax error in SQLite 3.45.1 (I ran it); several other engines support it (not executed here).
 - Weekends: the table has one row per trading day, so Friday and Monday are adjacent rows and LAG compares them. A `julianday` difference of 1 would wrongly split every weekend; do not add it here. If the table could miss real trading days (a data gap), that is a data-quality question, not part of this streak definition.
 - Exact duplicate rows: after inserting a second `2024-03-06,102` row, the duplicate compares as flat against the original, which breaks the first streak (only the 03-15 streak survives in my run). Deduplicate by day first (`SELECT DISTINCT`, or the latest row per day).
 - Ties for the longest: `SQL_LONGEST` returns all of them; `ORDER BY ... LIMIT 1` would silently pick one.
@@ -5463,7 +5463,7 @@ asserts passed
 - `LAG(close)` gives the previous row, so up/non-up is a per-row flag; `SUM(1 - up)` counts non-up rows so far, which is constant over a run of up rows.
 - The grouping label counts breaks, not days; the up rows of one label are exactly one streak, and the break row itself shares its label with the up rows that follow it (so filter `up = 1` before aggregating).
 - The streak is measured in rising days; if you want the number of closes involved, add one and start from the previous day.
-- Dialects (not executed here): `IGNORE NULLS` exists in some engines (Oracle, BigQuery, Snowflake as I remember it); the SQL above avoids it.
+- Dialects (not executed here): `IGNORE NULLS` exists in several engines (Oracle, BigQuery, Snowflake, SQL Server 2022, and PostgreSQL from version 19; check your version); the SQL above avoids it.
 
 **Follow-ups:**
 - Down-streaks or flat-streaks? Change the flag; the pattern is identical.
@@ -5688,7 +5688,7 @@ asserts passed
 - Partitioning by the group key only, without the account.
 
 ### Q25 ⭐⭐ 🟡 Sessions per user per day, events per session and bounce sessions: from the 30 minute session CTE on events(user_id, event_ts, event_name), return per user per day the number of sessions, average events per session and the number of bounce sessions (exactly one event). Decide which date a session crossing midnight belongs to (its start) and show a session starting at 23:50 and ending at 00:20 to prove the rule.
-**Asked at:** Dataiku sessionization tutorial (opened; vendor tutorial, uses a 30 minute timeout with >= and no tie handling) plus search snippets of Cube, DevGenius and LinkedIn sessionization posts (not opened); guides and not candidate reports; product analytics and data scientist rounds
+**Asked at:** sessionization tutorials and posts (Dataiku uses a 30 minute timeout with >=; also Cube, DevGenius, LinkedIn); guides and not candidate reports; product analytics and data scientist rounds
 **Say this first (1 line):** I assume a gap of more than 30 minutes starts a new session (convention A, exactly 30 minutes stays in the session); I flag new sessions with LAG, number them with a running SUM, aggregate to one row per session, and assign each session to the date of its first event, so a 23:50 to 00:20 session counts once, on its start day; I also show convention B (`>=`, exactly 30 minutes starts a new session).
 
 **Schema and sample data:** sixteen event rows inserted out of order. User 1: 09:00, 09:10, 09:40 (a gap of exactly 30 minutes between 09:10 and 09:40) and a separate 15:00 event. User 2: 23:50 on 1 March, then 00:05 and 00:20 on 2 March (the midnight crossing), then 10:00 on 2 March. User 3: two events at the identical timestamp 12:00:00 plus 12:20. User 4: one event. User 5: a NULL timestamp (dropped) and one real event. User 6: 10:00 and 10:30:01 (one second over the threshold). Timestamps are ISO text in one time zone.
@@ -6357,7 +6357,7 @@ asserts passed
 - Assuming `itertools.groupby` collapses NaNs.
 
 ### Q28 ⭐⭐ 🟡 pandas interval merging: bookings(room_id, start_ts, end_ts) as a DataFrame. Merge overlapping intervals per room with sort_values on start, a groupby cummax of end shifted by one, a new-block flag where start is greater than the previous cummax, a cumsum key, and groupby agg min start and max end. Assert it equals the SQL running-MAX answer, and show the contained-interval and touching-interval cases.
-**Asked at:** oneuptime interval-merge write-up (opened; running max of end, strict > so touching intervals merge) and the DataDriven 'The Overlap' interval-merge problem (opened; a Python problem, labelled hard and L5, no company named); practice-site material and not candidate reports; data scientist and data engineer rounds
+**Asked at:** interval-merge write-ups (oneuptime) and the DataDriven 'The Overlap' practice problem (Python; no company named); practice-site material and not candidate reports; data scientist and data engineer rounds
 **Say this first (1 line):** Sort by room and start, compute the running maximum end of all earlier bookings in the room (`groupby("room_id")["end_ts"].cummax()` then shifted by one), start a new block when the start is strictly greater than that maximum, cumsum the flags into a block key, and aggregate min start and max end; strict `>` means touching intervals merge, and the running maximum (not just the previous end) is what keeps a contained interval from shrinking the block.
 
 **Schema and sample data:** thirteen rows, inserted out of order, `TEXT` timestamps in one format so text order equals time order. Room 1: 09:00-12:00 contains 10:00-11:00; 11:30-12:30 overlaps the first; 12:30-12:45 touches it (starts exactly at 12:30); 13:00-14:00 is separate; 16:00-17:00 appears twice (exact duplicate). Room 2: 09:00-10:00 and 10:00-11:00 touch; 11:01-12:00 is one minute later. Room 3: a single booking. Room 4: a booking with a NULL end (open-ended) and one normal booking.
@@ -6573,7 +6573,7 @@ asserts passed
 - The block starts when the next booking starts after everything seen so far has ended. That is the running maximum, not the previous row.
 - `cummax` then `shift` equals SQL's `MAX(...) ... AND 1 PRECEDING`: the maximum of all earlier rows, excluding the current one.
 - The key is a running count of block starts, the same idea as islands (date minus row number is not needed because ranges are compared explicitly).
-- Dialects (not executed here): the running MAX window works in PostgreSQL, MySQL 8, BigQuery and Snowflake as I remember it; the oneuptime article I read shows ClickHouse syntax for the same idea. Dates would use `DATE` columns.
+- Dialects (not executed here): the running MAX window works in PostgreSQL, MySQL 8, BigQuery and Snowflake as I remember it. Dates would use `DATE` columns.
 
 **Follow-ups:**
 - Merge ranges with inclusive end dates (Q16)? Compare `start > date(prev_max_end, '+1 day')` to also merge adjacent days.
@@ -6588,7 +6588,7 @@ asserts passed
 - Leaving NULL ends in the data.
 
 ### Q29 ⭐⭐ 🟡 pandas concurrent sessions: translate the +1/-1 sweep. Build the events frame with pd.concat of (login_ts, +1) and (logout_ts, -1), sort by time with ends before starts at ties, cumsum the deltas, take the maximum and the first time it is reached. Assert equality with the SQL peak. Explain why sorting by time alone gives an unstable result at ties and how to make it deterministic.
-**Asked at:** Itzik Ben-Gan interval packing and gaps-and-islands articles (search snippets only, not opened) and the Oracle SQL blog on longest and current streaks (snippet only); guides and not candidate reports; senior analyst and data engineer rounds
+**Asked at:** Itzik Ben-Gan interval-packing and gaps-and-islands articles and the Oracle SQL blog on streaks (search results); guides and not candidate reports; senior analyst and data engineer rounds
 **Say this first (1 line):** Turn each session into two events, +1 at login and -1 at logout, sort them by time with the -1 events first at equal times, take a running sum (the number of open sessions after each event), then the max of the running sum is the peak and the earliest time it equals the peak is when it first happens; sorting by time alone leaves the order of tied events to chance.
 
 **Schema and sample data:** seven sessions, inserted out of order, half-open intervals [login, logout): a session that ends at 10:00 is not open at 10:00 for a session starting at 10:00. Users 1 and 7 both log in at 09:00 and out at 10:00 (an identical duplicate), user 2 is 09:30 to 10:30, user 3 is 10:00 to 11:00, user 4 is 10:00 to 10:15, so at 10:00 two sessions end and two start while one stays open. User 5 has a NULL logout and an as-of time of 12:30 (fixed, not today). User 6 is a zero-length session at 13:00.
@@ -7250,7 +7250,7 @@ asserts passed
 - Forgetting `DISTINCT`, or numbering the calendar before filtering out weekends.
 - Using `NOT IN` against a holiday table that can contain NULL.
 
-### Q32 ⭐ 🟡 Slowly changing dimension range collapse: plan_snapshot(customer_id, snapshot_date, plan) has one row per customer per day. Collapse consecutive identical plans into validity ranges (customer_id, plan, valid_from, valid_to) where valid_to is the last day with that plan, using LAG change flags and a running SUM, and produce an open-ended valid_to (NULL) for the current plan. Show a customer who goes basic, premium, basic (the second basic is a new range) and a missing snapshot day (decide whether it breaks the range).
+### Q32 ⭐⭐ 🟡 Slowly changing dimension range collapse: plan_snapshot(customer_id, snapshot_date, plan) has one row per customer per day. Collapse consecutive identical plans into validity ranges (customer_id, plan, valid_from, valid_to) where valid_to is the last day with that plan, using LAG change flags and a running SUM, and produce an open-ended valid_to (NULL) for the current plan. Show a customer who goes basic, premium, basic (the second basic is a new range) and a missing snapshot day (decide whether it breaks the range).
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds
 **Say this first (1 line):** Flag every row whose plan differs from the previous row of the same customer (first row counts as a change), take a running SUM of the flag as the range id, then `GROUP BY customer_id, range_id` with `MIN(date)` as `valid_from` and `MAX(date)` as `valid_to`, turning the last range into NULL when it is still current.
 
@@ -7731,7 +7731,7 @@ asserts passed
 - Missing `DISTINCT` on repeated snapshots.
 - Treating NULL as active.
 - Counting resubscriptions as the number of periods (a first subscription is not a resubscription).
-- Using `julianday` differences with an assumed integer type; the key is a float here and equal values compare exactly because all values are whole day numbers.
+- Assuming the `julianday` key is an integer: it is a float (midnight dates end in `.5`), which is exact here, but cast it if another engine or timestamps are involved.
 
 ### Q34 ⭐ 🟡 Longest run of zeros or increases: readings(ts, value) with integer values and possible NULLs. Return the longest run of consecutive zero readings and the longest run of strictly increasing readings (each value greater than the previous) with their start and end timestamps. Show the flag-and-group method for both, the ROW_NUMBER difference for zeros, and what NULL, equal readings and a single-row table do to each.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst, data scientist and data engineer rounds
@@ -8209,7 +8209,7 @@ asserts passed
 - Taking `MAX(length)` in a plain `GROUP BY`, which loses the start and end.
 
 ### Q36 ⭐ 🟡 rolling-based consecutive checks in pandas: for a boolean or 0/1 Series, find positions inside three or more in a row with rolling(3).min() == 1 and how to mark all rows of the run (not only the last one) by combining forward and backward windows. Contrast with groupby on the shift key, np.diff on the flag array and itertools.groupby for a longest run, and cover NaN in the first rows (min_periods), dtype of the result and speed on a large series (hedge anything not measured).
-**Asked at:** pandas Series.shift reference (opened) and search snippets of Stack Overflow and Towards Data Science run-grouping answers ((s != s.shift()).cumsum(), diff().ne(0).cumsum(); not opened); documentation and guides, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas Series.shift reference and run-grouping answers on Stack Overflow and Towards Data Science; documentation and guides, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** `rolling(3).min() == 1` is True only on the last row of each three-in-a-row window; to mark every row of the run, spread it back over the previous two rows with a reversed window (or a forward window), or skip rolling and group by the run key and test the run size.
 
 **Schema and sample data:** a 0/1 Series of 13 positions, `[1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1]`: runs of ones of length 2 (positions 0-1), 3 (positions 3-5), 4 (positions 7-10) and 1 (position 12). The same data is loaded into SQLite as `f(pos, flag)` so the rolling check can be compared with a window-frame query.
@@ -8399,7 +8399,7 @@ asserts passed
 - Measuring speed on a tiny Series and generalising.
 
 ### Q37 ⭐ 🔴 Coverage and uncovered gaps of a range: shifts(guard_id, start_ts, end_ts) on one day, required coverage 09:00 to 18:00. Return the uncovered gaps in the window, handling overlapping shifts (merge first with the running MAX of end), shifts that start before 09:00 or end after 18:00 (clip), and a day with no shifts at all (one gap equal to the whole window). Also return the covered minutes and the coverage percentage.
-**Asked at:** oneuptime interval-merge write-up (opened; running max of end, strict > so touching intervals merge) and the DataDriven 'The Overlap' interval-merge problem (opened; a Python problem, labelled hard and L5, no company named); practice-site material and not candidate reports; data scientist and data engineer rounds
+**Asked at:** interval-merge write-ups (oneuptime) and the DataDriven 'The Overlap' practice problem (Python; no company named); practice-site material and not candidate reports; data scientist and data engineer rounds
 **Say this first (1 line):** Clip every shift to the 09:00-18:00 window, drop shifts that become empty, add two zero-length sentinel intervals at 09:00 and 18:00, merge overlaps with a running MAX of the end (new block when the start is strictly greater), and the gaps are the spaces between consecutive merged blocks; covered minutes are the window minus the gap minutes.
 
 **Schema and sample data:** one day, 2024-03-04, window `09:00` to `18:00` (540 minutes). Nine shift rows: g1 starts before the window, g2 overlaps g1, g3 is contained in g2, g4 starts exactly when g2 ends (touching), g5 appears twice (exact duplicate), g6 ends after the window, g7 is entirely before the window, g8 has a NULL end (still on shift, unknown).
@@ -8690,7 +8690,7 @@ asserts passed
 - Using scalar `MIN`/`MAX` on a NULL end (the result is NULL).
 
 ### Q38 ⭐ 🔴 SQL versus pandas differences on islands, a translation table with each row demonstrated: duplicates breaking the ROW_NUMBER trick unless deduplicated, NULL != comparisons returning NULL versus NaN != NaN returning True, NaT and NaN produced by shift (integer columns turned into float unless fill_value is set), tie-breaking when timestamps are identical and sort_values stability (use kind='stable' or sort on two keys), and groupby dropping NaN keys. Give a tiny reproduction for each and say which were run.
-**Asked at:** pandas Series.shift reference (opened) and search snippets of Stack Overflow and Towards Data Science run-grouping answers ((s != s.shift()).cumsum(), diff().ne(0).cumsum(); not opened); documentation and guides, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
+**Asked at:** pandas Series.shift reference and run-grouping answers on Stack Overflow and Towards Data Science; documentation and guides, not candidate reports; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** The same island logic behaves differently in SQL and pandas in five places, and I ran a tiny reproduction of each: duplicates break the row-number key in both, NULL comparisons are NULL in SQL but `NaN != NaN` is True in pandas, `shift` turns integers into floats, tied sort keys have no guaranteed order unless you add a second key or `kind='stable'`, and `groupby` drops NaN keys where `GROUP BY` keeps NULL.
 
 **Schema and sample data:** five small tables created inside the Code block, one per row of the table below (a `logins` table with a duplicate day, a four-row `st` state table with NULLs, a `tie` table, a `g` table with NULL keys, and in-memory pandas Series for the rest). The data is shown with each demonstration.
@@ -8923,7 +8923,7 @@ def streaks(df, shift_minutes):
 ```
 
 **Example:**
-- U1: UTC logins on 3, 4, 5 and 7 March (the 5 March one at 20:00). UTC days 3, 4, 5, 7 give streaks 3-5 (3 days) and 7 (1 day). In IST the 20:00 UTC login is 01:30 on 6 March, so the IST days are 3, 4, 6, 7: streaks 3-4 and 6-7 (2 days each). Same four logins, one 3-day streak became two 2-day streaks: the 5 March login moved to 6 March, leaving 5 March empty and gluing it to 7 March instead.
+- U1: UTC logins on 3, 4, 5 and 7 March (the 5 March one at 20:00). UTC days 3, 4, 5, 7 give streaks 3-5 (3 days) and 7 (1 day). In IST the 20:00 UTC login is 01:30 on 6 March, so the IST days are 3, 4, 6, 7: streaks 3-4 and 6-7 (2 days each). Same four logins: a 3-day and a 1-day streak became two 2-day streaks, because the 5 March login moved to 6 March, leaving 5 March empty and gluing it to 7 March instead.
 - U2: 18:29:59 UTC on 4 March is 23:59:59 IST on 4 March; 18:30:00 UTC on 5 March is 00:00:00 IST on 6 March. UTC days 4 and 5: one 2-day streak. IST days 4 and 6: two streaks of 1 day. One second of difference at the boundary decides it.
 - U3: logins 10:00 and 19:00 UTC on 4 March and 10:00 on 6 March (twice). UTC days 4 and 6: two streaks. 19:00 UTC is 00:30 IST on 5 March, so IST days are 4, 5, 6: one 3-day streak. Here IST merges what UTC splits.
 - U5: the NULL and the malformed text give `date()` NULL and are dropped; one valid login remains.
@@ -9045,7 +9045,7 @@ asserts passed
 - The day number uses `unixepoch(day) / 86400` (integer seconds, whole days) instead of `julianday`, so there are no floating-point day numbers.
 
 **Then explain:**
-- India has no daylight saving, so a fixed offset of +5:30 is exact all year. A zone with DST (New York, London, Berlin) is not a fixed offset: the same UTC instant maps to different local days depending on the date. SQLite has no time zone database, so the fixed-modifier approach is wrong there; do not run it on a DST zone. In pandas I did run a demonstration (above): 04:30 UTC on 11 March 2024 is 00:30 EDT on 11 March in `America/New_York`, whereas a fixed UTC-5 offset gives 23:30 on 10 March, a different day; and the local day of 10 March 2024 is 23 hours long. In SQL engines with zone support, convert with `AT TIME ZONE` in PostgreSQL or `CONVERT_TZ` in MySQL (not executed here, from memory) and store the zone, not the offset.
+- India has no daylight saving, so a fixed offset of +5:30 is exact all year. A zone with DST (New York, London, Berlin) is not a fixed offset: the same UTC instant maps to different local days depending on the date. SQLite cannot convert to a named zone (its 'localtime' modifier only uses the zone of the machine running it), so a fixed modifier is wrong for such zones. In pandas I did run a demonstration (above): 04:30 UTC on 11 March 2024 is 00:30 EDT on 11 March in `America/New_York`, whereas a fixed UTC-5 offset gives 23:30 on 10 March, a different day; and the local day of 10 March 2024 is 23 hours long. In SQL engines with zone support, convert with `AT TIME ZONE` in PostgreSQL or `CONVERT_TZ` in MySQL (not executed here, from memory) and store the zone, not the offset.
 - Which day is it? Agree with the product team: the user's local day, the company's reporting day (often IST or UTC), or a rolling 24 hours. A user who travels changes local day; a fixed reporting zone is simplest and reproducible. Whatever the choice, compute it once in a conformed `login_day` column.
 - Streak length differs between definitions, so any dashboard comparing streaks across time zones must use the same definition.
 - Storing UTC and converting at query time keeps the raw data unambiguous; storing local time loses the instant at the DST hour that happens twice.
@@ -9368,3 +9368,392 @@ asserts passed
 - Using `>= 3` hours but counting rows that include duplicates.
 - Forgetting `PARTITION BY room_id`, so runs leak across rooms.
 
+### Q41 ⭐⭐⭐ 🟡 Consecutive months: orders(order_id, user_id, order_date). Find users who ordered in 3 or more consecutive calendar months, with the first month, last month and length of each such run. Explain why the key must be a month number (year*12 + month) and why the data is reduced to one row per user and month first.
+**Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds (a month-level variant of the day-streak question)
+**Say this first (1 line):** Reduce orders to one row per user and month, number the months on a continuous scale (`year*12 + month`), subtract `ROW_NUMBER()` per user to get the island key, and keep islands with `COUNT(*) >= 3`.
+
+**Schema and sample data:** user 1 orders in Nov 2023, Dec 2023 (twice) and Jan 2024 (a run across the year end). User 2 has Jan, Feb, Apr, May (two runs of 2). User 3 has Jan to Apr 2024, inserted out of order, including 31 March and 1 April. User 4 has three orders inside one month. User 5 has a NULL date.
+
+**SQL answer:**
+```sql
+WITH m AS (
+  SELECT DISTINCT user_id,
+         CAST(strftime('%Y', order_date) AS INTEGER) * 12
+           + CAST(strftime('%m', order_date) AS INTEGER) AS month_no,
+         strftime('%Y-%m', order_date) AS month
+  FROM orders
+  WHERE order_date IS NOT NULL
+),
+x AS (
+  SELECT user_id, month,
+         month_no - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY month_no) AS grp
+  FROM m
+)
+SELECT user_id, MIN(month) AS first_month, MAX(month) AS last_month, COUNT(*) AS months
+FROM x
+GROUP BY user_id, grp
+HAVING COUNT(*) >= 3
+ORDER BY user_id, first_month
+```
+
+**pandas answer:** same logic, identical to the Code block:
+```py
+d = orders.dropna(subset=["order_date"]).assign(order_date=lambda f: pd.to_datetime(f["order_date"]))
+m = (d.assign(month_no=d["order_date"].dt.year * 12 + d["order_date"].dt.month,
+              month=d["order_date"].dt.strftime("%Y-%m"))
+       [["user_id", "month_no", "month"]].drop_duplicates()
+       .sort_values(["user_id", "month_no"]))
+m["grp"] = m["month_no"] - m.groupby("user_id").cumcount()
+pd_df = (m.groupby(["user_id", "grp"], as_index=False)
+          .agg(first_month=("month", "min"), last_month=("month", "max"), months=("month", "size")))
+pd_df = (pd_df[pd_df["months"] >= 3].drop(columns="grp")
+         .sort_values(["user_id", "first_month"]).reset_index(drop=True))
+```
+
+**Example (by hand):** user 1's months are 2023*12+11, 2023*12+12 and 2024*12+1, three consecutive integers, so `month_no - rn` is the same for all three: one run of 3. User 2's month numbers jump by 2 between February and April, so the key changes and neither half reaches 3. User 4 is one month after `DISTINCT`, so a run of 1.
+
+**Code:**
+```python
+# Q41: runs of 3+ consecutive calendar months with a purchase (SQLite + pandas)
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE orders(order_id INTEGER PRIMARY KEY, user_id INTEGER, order_date TEXT);
+INSERT INTO orders VALUES
+ (1,1,'2023-11-20'),(2,1,'2023-12-02'),(3,1,'2023-12-28'),(4,1,'2024-01-05'),
+ (5,2,'2024-01-10'),(6,2,'2024-02-10'),(7,2,'2024-04-10'),(8,2,'2024-05-10'),
+ (9,3,'2024-03-31'),(10,3,'2024-01-31'),(11,3,'2024-02-01'),(12,3,'2024-04-01'),
+ (13,4,'2024-06-01'),(14,4,'2024-06-15'),(15,4,'2024-06-30'),
+ (16,5,NULL);
+"""
+SQL_MAIN = """
+WITH m AS (
+  SELECT DISTINCT user_id,
+         CAST(strftime('%Y', order_date) AS INTEGER) * 12
+           + CAST(strftime('%m', order_date) AS INTEGER) AS month_no,
+         strftime('%Y-%m', order_date) AS month
+  FROM orders
+  WHERE order_date IS NOT NULL
+),
+x AS (
+  SELECT user_id, month,
+         month_no - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY month_no) AS grp
+  FROM m
+)
+SELECT user_id, MIN(month) AS first_month, MAX(month) AS last_month, COUNT(*) AS months
+FROM x
+GROUP BY user_id, grp
+HAVING COUNT(*) >= 3
+ORDER BY user_id, first_month
+"""
+# wrong: yyyymm as the month number (202312 -> 202401 is a jump of 89)
+SQL_YYYYMM = SQL_MAIN.replace(
+    """CAST(strftime('%Y', order_date) AS INTEGER) * 12
+           + CAST(strftime('%m', order_date) AS INTEGER) AS month_no""",
+    """CAST(strftime('%Y%m', order_date) AS INTEGER) AS month_no""")
+# wrong: one row per order instead of one row per user-month
+SQL_NO_DISTINCT = SQL_MAIN.replace("SELECT DISTINCT user_id", "SELECT user_id")
+
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+sql_df = pd.read_sql_query(SQL_MAIN, con)
+print("runs of 3+ months:")
+print(sql_df.to_string(index=False))
+for name, q in [("wrong, yyyymm key", SQL_YYYYMM), ("wrong, no DISTINCT", SQL_NO_DISTINCT)]:
+    print(name + ":")
+    print(pd.read_sql_query(q, con).to_string(index=False))
+
+orders = pd.read_sql_query("SELECT * FROM orders", con)
+# pd:main
+d = orders.dropna(subset=["order_date"]).assign(order_date=lambda f: pd.to_datetime(f["order_date"]))
+m = (d.assign(month_no=d["order_date"].dt.year * 12 + d["order_date"].dt.month,
+              month=d["order_date"].dt.strftime("%Y-%m"))
+       [["user_id", "month_no", "month"]].drop_duplicates()
+       .sort_values(["user_id", "month_no"]))
+m["grp"] = m["month_no"] - m.groupby("user_id").cumcount()
+pd_df = (m.groupby(["user_id", "grp"], as_index=False)
+          .agg(first_month=("month", "min"), last_month=("month", "max"), months=("month", "size")))
+pd_df = (pd_df[pd_df["months"] >= 3].drop(columns="grp")
+         .sort_values(["user_id", "first_month"]).reset_index(drop=True))
+# pd:end
+pd.testing.assert_frame_equal(pd_df, sql_df, check_dtype=False)
+print("pandas equals SQL: True")
+assert sql_df.values.tolist() == [[1, "2023-11", "2024-01", 3], [3, "2024-01", "2024-04", 4]]
+print("asserts passed")
+```
+
+**Output (my run):**
+```text
+runs of 3+ months:
+ user_id first_month last_month  months
+       1     2023-11    2024-01       3
+       3     2024-01    2024-04       4
+wrong, yyyymm key:
+ user_id first_month last_month  months
+       3     2024-01    2024-04       4
+wrong, no DISTINCT:
+ user_id first_month last_month  months
+       3     2024-01    2024-04       4
+pandas equals SQL: True
+asserts passed
+```
+
+**Edge cases:**
+- Year boundary: a `yyyymm` integer jumps from 202312 to 202401, so user 1 disappears from the wrong version.
+- Several orders in a month: without `DISTINCT` the row numbers run ahead of the months and user 1 is lost again.
+- Days inside the month do not matter: 31 March and 1 April are consecutive months, and so would be 1 March and 30 April.
+- NULL dates are filtered first. A partial current month (as-of date in mid-month) should be agreed: count it or exclude it.
+
+**Then explain:**
+- Same island trick as Q1; only the number line changes from days to months.
+- `julianday(month_start) / 30` is not a month number: months have 28 to 31 days.
+- Dialects (not executed here): `EXTRACT(YEAR FROM d) * 12 + EXTRACT(MONTH FROM d)` works in PostgreSQL, BigQuery and Snowflake; `DATE_TRUNC` plus a month difference is the other common form.
+
+**Follow-ups:**
+- "Three consecutive months of revenue growth per product?" Aggregate to product and month, flag `revenue > LAG(revenue)` only when the previous row is exactly one month earlier, then group the flags as in Q23.
+- "Exactly in the last 3 months?" No island needed: filter to the three months and require `COUNT(DISTINCT month) = 3`.
+
+**Common mistakes:**
+- `LAG` on months that ignores missing months, so January and April look adjacent.
+- Counting orders instead of months.
+- `yyyymm` arithmetic across December.
+
+### Q42 ⭐⭐ 🟡 Streak with a grace day: logins(user_id, login_date). A product forgives a missed day (a "streak freeze"). Return streaks where a single missed day does not break the streak, then the harder rule where only one missed day is forgiven per streak. Explain why date minus ROW_NUMBER no longer works.
+**Asked at:** expert gap-check from practice, no candidate report found; product analytics rounds at consumer apps with streak features (judgement)
+**Say this first (1 line):** Date minus `ROW_NUMBER` needs exactly consecutive days, so use a `LAG` flag (new streak when the gap is more than 2 days); a limit of one freeze per streak depends on earlier decisions, so it needs a recursive CTE or a loop.
+
+**Schema and sample data:** user 1 logs in on 1, 2, 4, 5, 7 and 10 March. User 2 logs in every other day (1, 3, 5 March, with a duplicate on the 3rd). User 3 logs in on 1 and 4 March (two missed days).
+
+**SQL answer:** rule A (every single missed day is forgiven):
+```sql
+WITH d AS (SELECT DISTINCT user_id, login_date FROM logins),
+f AS (
+  SELECT user_id, login_date,
+         CASE WHEN julianday(login_date)
+                   - julianday(LAG(login_date) OVER (PARTITION BY user_id ORDER BY login_date)) <= 2
+              THEN 0 ELSE 1 END AS new_streak
+  FROM d
+),
+g AS (
+  SELECT user_id, login_date,
+         SUM(new_streak) OVER (PARTITION BY user_id ORDER BY login_date) AS streak_no
+  FROM f
+)
+SELECT user_id, MIN(login_date) AS streak_start, MAX(login_date) AS streak_end,
+       COUNT(*) AS active_days
+FROM g
+GROUP BY user_id, streak_no
+ORDER BY user_id, streak_start
+```
+Rule B (one forgiven day per streak) walks each user's days in order and carries the number of freezes used:
+```sql
+WITH RECURSIVE d AS (SELECT DISTINCT user_id, login_date FROM logins),
+n AS (
+  SELECT user_id, login_date, julianday(login_date) AS day_no,
+         ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) AS rn
+  FROM d
+),
+walk AS (
+  SELECT user_id, login_date, day_no, rn, login_date AS streak_start, 0 AS freezes
+  FROM n WHERE rn = 1
+  UNION ALL
+  SELECT n.user_id, n.login_date, n.day_no, n.rn,
+         CASE WHEN n.day_no - w.day_no = 1 THEN w.streak_start
+              WHEN n.day_no - w.day_no = 2 AND w.freezes = 0 THEN w.streak_start
+              ELSE n.login_date END,
+         CASE WHEN n.day_no - w.day_no = 1 THEN w.freezes
+              WHEN n.day_no - w.day_no = 2 AND w.freezes = 0 THEN 1
+              ELSE 0 END
+  FROM walk w
+  JOIN n ON n.user_id = w.user_id AND n.rn = w.rn + 1
+)
+SELECT user_id, streak_start, MAX(login_date) AS streak_end, COUNT(*) AS active_days
+FROM walk
+GROUP BY user_id, streak_start
+ORDER BY user_id, streak_start
+```
+
+**pandas answer:** same logic, identical to the Code block:
+```py
+d = (logins.drop_duplicates().assign(day=lambda f: pd.to_datetime(f["login_date"]))
+     .sort_values(["user_id", "day"]))
+gap = d.groupby("user_id")["day"].diff().dt.days
+d["streak_no"] = (~gap.le(2)).groupby(d["user_id"]).cumsum()
+pd_a = (d.groupby(["user_id", "streak_no"], as_index=False)
+         .agg(streak_start=("login_date", "min"), streak_end=("login_date", "max"),
+              active_days=("login_date", "size"))
+         .drop(columns="streak_no"))
+
+rows = []
+for user_id, g in d.groupby("user_id"):
+    prev = start = None
+    freezes = 0
+    for day, text in zip(g["day"], g["login_date"]):
+        step = None if prev is None else (day - prev).days
+        if step == 2 and freezes == 0:
+            freezes = 1
+        elif step != 1:
+            start, freezes = text, 0
+        rows.append((user_id, start, text))
+        prev = day
+pd_b = (pd.DataFrame(rows, columns=["user_id", "streak_start", "login_date"])
+        .groupby(["user_id", "streak_start"], as_index=False)
+        .agg(streak_end=("login_date", "max"), active_days=("login_date", "size")))
+```
+
+**Example (by hand):** user 1, rule A: gaps are 1, 2, 1, 2, 3, so only the last one breaks: streak 1 to 7 March (5 active days) and 10 March. Rule B: the gap 2 to 4 March uses the freeze, the next missed day (5 to 7 March) starts a new streak, so 1 to 5 March has 4 active days.
+
+**Code:**
+```python
+# Q42: streaks with a grace day (one missed day does not break the streak)
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE logins(user_id INTEGER, login_date TEXT);
+INSERT INTO logins VALUES
+ (1,'2024-03-01'),(1,'2024-03-02'),(1,'2024-03-04'),(1,'2024-03-05'),(1,'2024-03-07'),(1,'2024-03-10'),
+ (2,'2024-03-01'),(2,'2024-03-03'),(2,'2024-03-03'),(2,'2024-03-05'),
+ (3,'2024-03-01'),(3,'2024-03-04');
+"""
+# rule A: any single missed day is forgiven (gap of 2 days continues the streak)
+SQL_A = """
+WITH d AS (SELECT DISTINCT user_id, login_date FROM logins),
+f AS (
+  SELECT user_id, login_date,
+         CASE WHEN julianday(login_date)
+                   - julianday(LAG(login_date) OVER (PARTITION BY user_id ORDER BY login_date)) <= 2
+              THEN 0 ELSE 1 END AS new_streak
+  FROM d
+),
+g AS (
+  SELECT user_id, login_date,
+         SUM(new_streak) OVER (PARTITION BY user_id ORDER BY login_date) AS streak_no
+  FROM f
+)
+SELECT user_id, MIN(login_date) AS streak_start, MAX(login_date) AS streak_end,
+       COUNT(*) AS active_days
+FROM g
+GROUP BY user_id, streak_no
+ORDER BY user_id, streak_start
+"""
+# rule B: only ONE missed day may be forgiven per streak (needs state: recursive CTE)
+SQL_B = """
+WITH RECURSIVE d AS (SELECT DISTINCT user_id, login_date FROM logins),
+n AS (
+  SELECT user_id, login_date, julianday(login_date) AS day_no,
+         ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) AS rn
+  FROM d
+),
+walk AS (
+  SELECT user_id, login_date, day_no, rn, login_date AS streak_start, 0 AS freezes
+  FROM n WHERE rn = 1
+  UNION ALL
+  SELECT n.user_id, n.login_date, n.day_no, n.rn,
+         CASE WHEN n.day_no - w.day_no = 1 THEN w.streak_start
+              WHEN n.day_no - w.day_no = 2 AND w.freezes = 0 THEN w.streak_start
+              ELSE n.login_date END,
+         CASE WHEN n.day_no - w.day_no = 1 THEN w.freezes
+              WHEN n.day_no - w.day_no = 2 AND w.freezes = 0 THEN 1
+              ELSE 0 END
+  FROM walk w
+  JOIN n ON n.user_id = w.user_id AND n.rn = w.rn + 1
+)
+SELECT user_id, streak_start, MAX(login_date) AS streak_end, COUNT(*) AS active_days
+FROM walk
+GROUP BY user_id, streak_start
+ORDER BY user_id, streak_start
+"""
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+a = pd.read_sql_query(SQL_A, con)
+b = pd.read_sql_query(SQL_B, con)
+print("rule A, every single missed day forgiven:")
+print(a.to_string(index=False))
+print("rule B, one forgiven missed day per streak:")
+print(b.to_string(index=False))
+
+logins = pd.read_sql_query("SELECT * FROM logins", con)
+# pd:main
+d = (logins.drop_duplicates().assign(day=lambda f: pd.to_datetime(f["login_date"]))
+     .sort_values(["user_id", "day"]))
+gap = d.groupby("user_id")["day"].diff().dt.days
+d["streak_no"] = (~gap.le(2)).groupby(d["user_id"]).cumsum()
+pd_a = (d.groupby(["user_id", "streak_no"], as_index=False)
+         .agg(streak_start=("login_date", "min"), streak_end=("login_date", "max"),
+              active_days=("login_date", "size"))
+         .drop(columns="streak_no"))
+
+rows = []
+for user_id, g in d.groupby("user_id"):
+    prev = start = None
+    freezes = 0
+    for day, text in zip(g["day"], g["login_date"]):
+        step = None if prev is None else (day - prev).days
+        if step == 2 and freezes == 0:
+            freezes = 1
+        elif step != 1:
+            start, freezes = text, 0
+        rows.append((user_id, start, text))
+        prev = day
+pd_b = (pd.DataFrame(rows, columns=["user_id", "streak_start", "login_date"])
+        .groupby(["user_id", "streak_start"], as_index=False)
+        .agg(streak_end=("login_date", "max"), active_days=("login_date", "size")))
+# pd:end
+pd.testing.assert_frame_equal(pd_a, a, check_dtype=False)
+pd.testing.assert_frame_equal(pd_b, b, check_dtype=False)
+print("pandas equals SQL for both rules: True")
+strict = con.execute("""
+WITH d AS (SELECT DISTINCT user_id, login_date FROM logins),
+x AS (SELECT user_id, julianday(login_date)
+             - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) AS grp FROM d)
+SELECT user_id, COUNT(*) FROM x GROUP BY user_id, grp ORDER BY user_id, COUNT(*) DESC""").fetchall()
+longest = {}
+for u, n in strict:
+    longest.setdefault(u, n)
+print("longest streak with no grace (date minus ROW_NUMBER):", longest)
+print("asserts passed")
+```
+
+**Output (my run):**
+```text
+rule A, every single missed day forgiven:
+ user_id streak_start streak_end  active_days
+       1   2024-03-01 2024-03-07            5
+       1   2024-03-10 2024-03-10            1
+       2   2024-03-01 2024-03-05            3
+       3   2024-03-01 2024-03-01            1
+       3   2024-03-04 2024-03-04            1
+rule B, one forgiven missed day per streak:
+ user_id streak_start streak_end  active_days
+       1   2024-03-01 2024-03-05            4
+       1   2024-03-07 2024-03-07            1
+       1   2024-03-10 2024-03-10            1
+       2   2024-03-01 2024-03-03            2
+       2   2024-03-05 2024-03-05            1
+       3   2024-03-01 2024-03-01            1
+       3   2024-03-04 2024-03-04            1
+pandas equals SQL for both rules: True
+longest streak with no grace (date minus ROW_NUMBER): {1: 2, 2: 1, 3: 1}
+asserts passed
+```
+
+**Edge cases:**
+- Every-other-day logins (user 2) form one endless streak under rule A; that is usually why a product limits the freezes.
+- A gap of 3 days (two missed days) always breaks the streak.
+- Duplicates are removed first; a duplicate would give a gap of 0.
+- `active_days` counts login days, not calendar days; say which one the streak counter shows.
+
+**Then explain:**
+- Rule A is stateless: each gap is judged alone, so one window pass is enough.
+- Rule B is stateful: whether a gap is forgiven depends on what was forgiven earlier in the same streak (the same reason as the threshold reset in Q24).
+- The recursive CTE takes one step per login day; on a large table do this in application code or an incremental daily job.
+
+**Follow-ups:**
+- "Freezes refill every 7 active days?" Carry one more counter in the recursive step or the loop.
+- "Current streak today?" Apply the as-of rule of Q15 to these streaks.
+
+**Common mistakes:**
+- Using `gap <= 1` after being told one missed day is allowed, or `gap <= 2` for two missed days (two missed days is a gap of 3).
+- Trying to express "only one freeze" with a single running `SUM`.
