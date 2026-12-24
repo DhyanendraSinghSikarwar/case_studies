@@ -1099,7 +1099,7 @@ Request ids that were generated differ on every run. No real server or rate limi
 |---|---|---|---|
 | pickle / joblib | Python object graph (class paths plus state) | Fragile: same Python and library versions | No, can run code |
 | ONNX | Computation graph plus weights, operator set | Yes: many languages and runtimes | Mostly yes (a model file, not code), but custom ops and parser bugs exist; validate and scan |
-| TorchScript | Serialized PyTorch graph/code (deprecated since PyTorch 2.10, use `torch.export`) | PyTorch runtime needed | Treat like pickle-family, check current docs |
+| TorchScript | Serialized PyTorch graph/code (deprecated in 2.10, Python API removed in 2.16; use `torch.export`) | PyTorch runtime needed | Treat like pickle-family, check current docs |
 | TF SavedModel | Graph, weights, signatures | TF ecosystem | Can contain ops with side effects; check current docs |
 | safetensors | Tensors only (weights), no code | Yes, fast load | Yes, by design; but you still need the architecture code |
 | skops | Scikit-learn objects with a type allow-list | Python only | Safer: unknown types need explicit trust |
@@ -1205,7 +1205,7 @@ Byte sizes are for this tiny iris model only. Temporary files were deleted by th
 **Then explain:**
 - ONNX is a graph of operators plus weights. The opset version (here 17) decides which operator definitions you get; the runtime must support the opset you export.
 - scikit-learn: `skl2onnx.to_onnx(model, X[:1], target_opset=17, options={id(model): {"zipmap": False}})`. `zipmap=False` returns probabilities as an array, not a list of dicts. Pipelines convert as a unit (the scaler is inside the graph).
-- PyTorch: `torch.onnx.export` with `dynamic_axes` (legacy exporter) or `dynamic_shapes` (the newer default exporter, which needs the `onnxscript` package in my test) so the batch size is not frozen to the example input. The new exporter has been the default since PyTorch 2.9, and TorchScript is deprecated since 2.10.
+- PyTorch: `torch.onnx.export` with `dynamic_axes` (legacy exporter) or `dynamic_shapes` (the newer default exporter, which needs the `onnxscript` package in my test) so the batch size is not frozen to the example input. The new exporter has been the default since PyTorch 2.9. TorchScript was deprecated in 2.10 and its Python API (`torch.jit.script`, `trace`) was removed in 2.16.
 - ONNX Runtime session: pick execution providers in order, for example `["CUDAExecutionProvider", "CPUExecutionProvider"]` on a GPU box, or TensorRT at concept level. Here only CPU (and an Azure provider entry) was available. Check current docs for the provider names and builds.
 - What breaks: an unsupported operator or custom Python in preprocessing (a `FunctionTransformer(lambda ...)` does not convert); opset mismatch between exporter and runtime; float64 data fed to a float32 graph; dynamic control flow baked in by tracing; tokenisation or feature code that lives outside the graph and drifts from training.
 - Parity: compare labels exactly and probabilities within a tolerance (1e-5 is typical for float32; choose yours), on real rows plus edge cases, and also test batch sizes 1 and more than 1.
@@ -3662,9 +3662,10 @@ def test_expiry():
 ```text
 test_q30.py::test_submit_poll_result PASSED
 test_q30.py::test_idempotency_key_reuses_job PASSED
+test_q30.py::test_concurrent_retries_make_one_job PASSED
 test_q30.py::test_failure_and_unknown PASSED
 test_q30.py::test_expiry PASSED
-============================== 4 passed in 1.22s ===============================
+========================= 5 passed, 1 warning in 1.54s =========================
 ```
 
 **Follow-ups:**
@@ -5108,17 +5109,17 @@ kernel time per op type (us, 3 runs): {'FusedGemm': 167739, 'Sub': 127, 'Concat'
 **Say this first (1 line):** Most export failures are one of five things: tracing freezes a Python branch, an operator has no ONNX mapping, a batch dimension was not marked dynamic, the dtype is wrong, or preprocessing never made it into the graph; each has a clear error or a one-line fix.
 
 **Then explain:**
-- Tracing records the ops run for one example input, so a Python `if` on a tensor value is frozen to the branch taken. It does not error, it gives wrong answers later (shown). Fixes: write the branch with `torch.where`, use `torch.jit.script` for TorchScript, or use the newer `torch.export`-based exporter (the default in recent torch; check current docs for its limits and what it needs installed).
+- Tracing records the ops run for one example input, so a Python `if` on a tensor value is frozen to the branch taken. It does not error, it gives wrong answers later (shown). Fixes: write the branch with `torch.where` (or `torch.cond`). The newer `torch.export`-based exporter (the default in recent torch) refuses such a branch loudly instead of freezing it.
 - Unsupported operator: the exporter raises `UnsupportedOperatorError` naming the op (here `aten::fft_rfft`). Options: rewrite with supported ops (a DFT matrix in the run), register a custom symbolic or op, or keep that step outside the model (then it is a skew risk, Q35).
 - Missing dynamic axis: a model exported with batch 1 fails for batch 7 with an `INVALID_ARGUMENT ... Expected: 1` error. Declare `dynamic_axes` for inputs and outputs.
 - Opset mismatch: the exporter's opset must be one the runtime supports. A model newer than the runtime fails at load (simulated here by editing the opset number). Pin the export opset and the runtime version together.
 - dtype: ONNX graphs are strict, float64 into a float32 graph errors. Cast at the edge.
 - Preprocessing outside the graph: no error, just wrong numbers. Put it inside the module before export.
-- TorchScript is deprecated since PyTorch 2.10; the `torch.jit` cases are here because older codebases still have them. TorchScript save/load is shown at the end. Note `torch.load` and TorchScript files should still come from trusted sources only.
+- TorchScript was deprecated in PyTorch 2.10, and 2.16 removed `torch.jit.script`, `trace`, `save` and `load` from Python (release notes, search snippet). Old code moves to `torch.export` or `torch.compile`; case 8 shows the replacement for save and load. Load model files from trusted sources only.
 
 **Example:** Branchy model: `if x.sum() > 0: return x * 2 else x - 100`. Exported with an all-ones example, the trace keeps `x * 2`. For input -1,-1,-1,-1 eager gives -101, the trace gives -2 (hand check: -1 times 2 is -2). The fixed version with `torch.where` gives -101.
 
-**Code:** one script with eight numbered cases. It uses the legacy TorchScript-based exporter (`dynamo=False`) for the failing cases because its messages are the classic ones, and calls the default exporter once in case 7. Run with Python 3.13.17 in a venv: fastapi 0.162.0, uvicorn 0.54.0, httpx 0.28.1, pytest 9.1.1, scikit-learn 1.9.1, skl2onnx 1.20.0, onnxruntime 1.31.0, torch 2.14.1 (CPU only). Sandbox timings are machine-specific demos, not benchmarks.
+**Code:** one script with eight numbered cases. It uses the legacy tracing exporter (`dynamo=False`) for the failing cases because its messages are the classic ones, and calls the default exporter in case 7. Run on Python 3.13 with torch 2.16.0 (CPU use), onnx 1.24.0 and onnxruntime 1.32.0.
 ```python
 import io, os, tempfile, warnings, traceback
 import numpy as np, torch, onnx, onnxruntime as ort
@@ -5141,14 +5142,15 @@ class Branchy(torch.nn.Module):
         if x.sum() > 0: return x * 2          # python if on a tensor value
         return x - 100
 b = Branchy().eval()
-traced = torch.jit.trace(b, torch.ones(1, 4), check_trace=False)
 neg = -torch.ones(1, 4)
-print("eager on negative input:", b(neg).tolist()[0], "| traced on negative input:", traced(neg).tolist()[0], "  <- silently wrong (branch frozen)")
+traced = sess(export(b, torch.ones(1, 4), input_names=["x"], opset_version=17))     # legacy exporter traces one example
+print("eager on negative input:", b(neg).tolist()[0], "| traced ONNX on negative input:", traced.run(None, {"x": neg.numpy()})[0].tolist()[0], "  <- silently wrong (branch frozen)")
 class Fixed(torch.nn.Module):
     def forward(s, x): return torch.where(x.sum() > 0, x * 2, x - 100)   # branch inside the graph
 fx = Fixed().eval(); o = sess(export(fx, torch.ones(1, 4), input_names=["x"], opset_version=17))
 print("fixed with torch.where, ONNX on negative input:", o.run(None, {"x": neg.numpy()})[0].tolist()[0])
-scripted = torch.jit.script(b); print("torch.jit.script keeps the branch, negative input:", scripted(neg).tolist()[0])
+try: torch.export.export(b, (torch.ones(1, 4),)); print("torch.export: accepted")
+except Exception as e: print("torch.export refuses the python if:", type(e).__name__)
 
 print("\n== 2. unsupported operator (no ONNX mapping) ==")
 class Fft(torch.nn.Module):
@@ -5203,9 +5205,11 @@ try:
     f = io.BytesIO(); torch.onnx.export(net, (torch.ones(1, 4),), f); print("default exporter wrote", len(f.getvalue()), "bytes")
 except Exception as e: print("default exporter:", err(e, 300))
 
-print("\n== 8. TorchScript save and load ==")
-ts = torch.jit.trace(net, torch.ones(1, 4)); ts.save("net.pt"); back = torch.jit.load("net.pt")
-print("loaded matches eager on batch 7:", bool(torch.allclose(back(torch.from_numpy(x7)), net(torch.from_numpy(x7)))), "| file size > 0:", os.path.getsize("net.pt") > 0)
+print("\n== 8. save and load a torch.export program (replaces TorchScript save and load) ==")
+ep = torch.export.export(net, (torch.ones(2, 4),), dynamic_shapes=({0: torch.export.Dim("batch")},))
+torch.export.save(ep, "net.pt2"); back = torch.export.load("net.pt2").module()
+print("loaded matches eager on batch 7:", bool(torch.allclose(back(torch.from_numpy(x7)), net(torch.from_numpy(x7)))), "| file size > 0:", os.path.getsize("net.pt2") > 0)
+print("torch.jit.script still available:", hasattr(torch.jit, "script"))
 ```
 ```bash
 python -I q42_export.py 2>/dev/null
@@ -5213,12 +5217,12 @@ python -I q42_export.py 2>/dev/null
 
 **Output (my run):** real run, exact messages (long lines cut at about 230 characters by my script; the progress lines of the default exporter were filtered out). Exporter messages change between torch versions, check current docs.
 ```text
-torch 2.14.1+cu130 | onnx 1.23.2 | onnxruntime 1.31.0
+torch 2.16.0+cu132 | onnx 1.24.0 | onnxruntime 1.32.0
 
 == 1. data-dependent control flow: trace bakes in one branch ==
-eager on negative input: [-101.0, -101.0, -101.0, -101.0] | traced on negative input: [-2.0, -2.0, -2.0, -2.0]   <- silently wrong (branch frozen)
+eager on negative input: [-101.0, -101.0, -101.0, -101.0] | traced ONNX on negative input: [-2.0, -2.0, -2.0, -2.0]   <- silently wrong (branch frozen)
 fixed with torch.where, ONNX on negative input: [-101.0, -101.0, -101.0, -101.0]
-torch.jit.script keeps the branch, negative input: [-101.0, -101.0, -101.0, -101.0]
+torch.export refuses the python if: GuardOnDataDependentSymNode
 
 == 2. unsupported operator (no ONNX mapping) ==
 fft: UnsupportedOperatorError: Exporting the operator 'aten::fft_rfft' to ONNX opset version 17 is not supported
@@ -5230,21 +5234,22 @@ with dynamic_axes, batch 7 output shape: (7, 2) | matches torch: True
 
 == 4. opset mismatch between exporter and runtime ==
 exported opset: 17
-runtime too old for opset 99: Fail: [ONNXRuntimeError] : 1 : FAIL : /onnxruntime_src/onnxr ... before next ONNX release and in this case ONNX Runtime will not guarantee backward compatibility. Current official support for domain ai.onnx is till opset 26. 
+runtime too old for opset 99: Fail: [ONNXRuntimeError] : 1 : FAIL : /onnxruntime_src/onnxr ... before next ONNX release and in this case ONNX Runtime will not guarantee backward compatibility. Current official support for domain ai.onnx is till opset 28. 
 
 == 5. float64 input to a float32 graph ==
 float64: InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Unexpected input data type. Actual: (tensor(double)) , expected: (tensor(float))
 fix: x.astype(np.float32) -> shape (7, 2)
 
 == 6. preprocessing outside the graph ==
-expected (normalised first): [[0.8385999798774719]] | graph without preprocessing on raw input: [[6.509099960327148]] | graph with preprocessing: [[0.8385999798774719]]
+expected (normalised first): [[0.8184999823570251]] | graph without preprocessing on raw input: [[21.59149932861328]] | graph with preprocessing: [[0.8184999823570251]]
 
 == 7. newer torch.export-based exporter (default dynamo=True in recent torch) ==
-default exporter wrote 1860 bytes
+default exporter wrote 1870 bytes
 
-== 8. TorchScript save and load ==
+== 8. save and load a torch.export program (replaces TorchScript save and load) ==
 loaded matches eager on batch 7: True | file size > 0: True
-(torch then prints its internal IR graph for the failing op; trimmed here)
+torch.jit.script still available: False
+(torch also prints its internal graph for the failing op in case 2; trimmed here)
 ```
 
 **Follow-ups:**
@@ -5679,7 +5684,7 @@ RECOMMENDATION: KEEP | all deltas inside thresholds
 |---|---|
 | A few models, a team that writes Python | FastAPI, or BentoML for packaging and batching |
 | Many models on Kubernetes with shared rollout | KServe with a serving runtime (Q23) |
-| GPUs, dynamic batching, several frameworks | Dynamo-Triton (Q14); may need ONNX or TorchScript-free export |
+| GPUs, dynamic batching, several frameworks | Dynamo-Triton (Q14); its LibTorch backend expects TorchScript files, which current PyTorch no longer writes, so plan on ONNX or check the newer PyTorch backend |
 | LLMs | An LLM server such as vLLM (Book 2) |
 
 - **Port the hidden behaviour:** preprocessing and label mapping in the handler, request and response shapes (including the batch list), error codes, payload limits, timeouts, `eval()` and inference mode.

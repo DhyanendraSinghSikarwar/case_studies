@@ -1,20 +1,22 @@
 # Book 4 — Part 5: Pipelines and orchestration: Airflow, Kubeflow, Prefect
 
 **Topic:** pipelines and orchestration for ML: Apache Airflow (DAGs, operators, sensors, XCom, scheduling and catchup, retries, idempotency, backfills, TaskFlow API, executors, pools, testing, secrets), Kubeflow Pipelines (components, kfp DSL, compile to YAML, caching), Prefect (flows, tasks, deployments, retries), comparisons (Dagster, Argo Workflows, Step Functions, Vertex and SageMaker Pipelines at concept level), and ML pipeline design (training and inference DAGs, data dependencies, failure handling, parametrisation, SLAs, alerting, retraining triggers)
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 15, ⭐⭐ 17, ⭐ 8)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 41 (⭐⭐⭐ 10, ⭐⭐ 17, ⭐ 14)  |  **Date:** 2026-12-24
 
 Scope note: Part 1 owns Git and testing basics; Part 2 owns Docker; Part 3 owns Kubernetes and the Kubeflow platform overview; Part 4 owns DVC, MLflow and W&B (and OpenLineage); Part 6 owns serving frameworks; Part 7 owns CI/CD and promotion gates; Part 8 owns model monitoring, drift and data-quality monitoring; Part 9 owns feature stores and streaming; Parts 10 and 11 own AWS, Azure and GCP services; Part 12 owns cost and system design in depth; Book 2 owns LLM internals; Book 3 owns SQL; Book 6 owns product and business.
 
-Evidence limits: the pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND for airflow.apache.org), so every source is a search snippet only (see research_notes/Book4_Part05_sources.md). No page was found that reports exact Airflow, Kubeflow or Prefect questions asked by a named company at an India or global ML role; 'Asked at' tags therefore name source types (editorial guides, docs, job postings), not verified company reports. Execution limit: pip install worked through the proxy in fresh venvs, so Wave B can really run Apache Airflow 3.3.2 (DagBag parsing, airflow db migrate and airflow dags test on SQLite, no scheduler or web server), Prefect 3.9.0 (local flow runs with a temporary server) and kfp 2.17.3 (compile to YAML, no cluster) on Python 3.13. Everything needing a scheduler, API server, Celery or Kubernetes executor, Kubeflow or Argo cluster, Prefect Cloud, or any cloud service must be labelled 'not executed'.
+Evidence limits: the pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND for airflow.apache.org), so every source is a search snippet only (see research_notes/Book4_Part05_sources.md). No page was found that reports exact Airflow, Kubeflow or Prefect questions asked by a named company at an India or global ML role; 'Asked at' tags therefore name source types (editorial guides, docs, job postings), not verified company reports. Code was run with Apache Airflow 3.4.1 (DagBag parsing, `airflow db migrate` and `airflow dags test` on SQLite, no scheduler or API server), Prefect 3.9.9 (local runs and a local server) and kfp 2.18.3 (compile to YAML, no cluster) on Python 3.13. Anything that needs a scheduler, Celery or Kubernetes executors, a Kubeflow or Argo cluster, Prefect Cloud or a cloud service is labelled 'not executed'. Long logs are trimmed, and run ids and timestamps differ on every run.
+
+**Versions to know:** Airflow 2 reached end of life on 22 April 2026, so these answers use Airflow 3 (3.4 was released in November 2026).
 
 ---
 
-### Q1 ⭐⭐⭐ 🟢 What is Apache Airflow, and what is a DAG, a task, an operator and a task instance? Explain how a DAG file is just Python that declares structure, the scheduler, the DAG processor, the executor, workers, the metadata database and the web UI or API server, and what 'directed acyclic' rules out. Show a three-task ML DAG (extract, train, evaluate) written with the TaskFlow API. Parse it with DagBag and run it with airflow dags test on SQLite; no scheduler or web server is started.
+### Q1 ⭐⭐⭐ 🟢 What is Airflow, and what are a DAG, a task, an operator and a task instance?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** Airflow is a scheduler for workflows written as Python: a DAG is the graph of tasks and their order, the scheduler decides when each task runs, and workers do the work.
 
 **Then explain:**
-- A **DAG** is a directed acyclic graph: arrows have a direction (A before B) and you can never walk a loop back to where you started. "Acyclic" rules out train -> evaluate -> train. A loop would never finish, so the scheduler could not order the tasks.
+- A **DAG** is a directed acyclic graph: arrows have a direction (A before B) and you can never walk a loop back to where you started. "Acyclic" rules out train -> evaluate -> train. A loop would never finish, so the scheduler could not order the tasks. (Airflow 3.4 can repeat a task group a bounded number of times with `.loop()`: each round creates new task instances, so the graph stays acyclic, see Q18.)
 - A **task** is one node. An **operator** is the template for a task (`BashOperator`, `PythonOperator`, a cloud operator). With the TaskFlow API, a function with `@task` becomes a task. A **task instance** is one task in one DAG run (one date), with its own state, try number and logs.
 - A DAG file is just Python that declares structure. The **DAG processor** parses the files and stores the result. The **scheduler** creates runs and queues task instances. The **executor** hands them to **workers**. The **metadata database** holds all state (runs, task states, XComs). The **API server** (Airflow 3) serves the UI and the REST API; check current docs for the exact process list in your version.
 - Orchestrator rule: Airflow decides what runs when. Heavy work (Spark, a GPU job) belongs in other systems that the task only calls or waits on.
@@ -48,12 +50,15 @@ def ml_train():
     evaluate(train(extract()))
 
 ml_train()
+```
 
+```python
 # check.py: parse with DagBag (Airflow 3 DagBag has no include_examples argument)
-#   from airflow.models import DagBag
-#   bag = DagBag(dag_folder=sys.argv[1])
-#   print("import_errors:", bag.import_errors)
-#   for d in bag.dags.values(): print(d.dag_id, "tasks:", [t.task_id for t in d.tasks])
+import sys
+from airflow.models import DagBag
+bag = DagBag(dag_folder=sys.argv[1] if len(sys.argv) > 1 else "dags")
+print("import_errors:", bag.import_errors)
+for d in bag.dags.values(): print(d.dag_id, "tasks:", [t.task_id for t in d.tasks])
 ```
 
 ```bash
@@ -65,7 +70,7 @@ airflow dags test ml_train 2026-10-01   # runs all tasks in-process: no schedule
 airflow tasks list ml_train
 ```
 
-**Output (my run):** apache-airflow 3.3.2, Python 3.13, SQLite, own temp AIRFLOW_HOME. The `dags test` log is verbose (structlog lines); I kept the lines that matter.
+**Output (my run):** apache-airflow 3.4.1, Python 3.13, SQLite, own temp AIRFLOW_HOME. The `dags test` log is verbose (structlog lines); I kept the lines that matter.
 ```
 import_errors: {}
 ml_train tasks: ['extract', 'train', 'evaluate']
@@ -79,6 +84,7 @@ evaluating model-v1
 info: Marking run <DagRun ml_train @ 2026-10-01 00:00:00+00:00 ... run_type: manual> successful
 (airflow tasks list ml_train prints: evaluate, extract, train)
 ```
+On SQLite, 3.4.1 also logged an `Exception closing connection ... MissingGreenlet` error at the end of some `dags test` runs; the run itself succeeded.
 Not executed: scheduler, DAG processor, API server, triggerer, any executor other than the in-process one used by `dags test`.
 
 **Follow-ups:**
@@ -91,16 +97,16 @@ Not executed: scheduler, DAG processor, API server, triggerer, any executor othe
 - Thinking `airflow dags test` equals a real scheduled run. It runs in one process, with no queueing or worker limits.
 - Using Airflow 2 import paths (`from airflow.decorators import dag`) in new code; in Airflow 3 use `airflow.sdk` (the old path may still work with a warning; check current docs).
 
-### Q2 ⭐⭐⭐ 🟡 Airflow scheduling: schedule, start_date, data interval, logical date and catchup. Explain why a daily run for 2026-01-01 starts only after that interval ends, what logical date and data_interval_start and data_interval_end mean, cron strings versus presets versus timetables, why a dynamic start_date such as datetime.now() is a bug, time zones (pendulum) and daylight saving, and what catchup=True does the first time a DAG is unpaused. Show a DAG with a fixed start_date and print its data interval from a test run. Check the Airflow 3 docs for renamed fields.
+### Q2 ⭐⭐⭐ 🟡 How do Airflow schedules, data intervals, logical date and catchup work?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
-**Say this first (1 line):** A schedule is a rule for making runs, each run covers a data interval, and the logical date names that run; with the classic interval timetables a run for Jan 1 starts only after Jan 1 has ended, because the data is not complete before that.
+**Say this first (1 line):** Each run has a logical date and a data interval; in Airflow 3 a bare cron string fires at the cron time with a zero-length interval by default, while the Airflow 2 style interval timetable runs a Jan 1 interval only after Jan 1 has ended.
 
 **Then explain:**
 - `start_date` is the earliest point the DAG may produce runs. It must be a fixed date. `datetime.now()` moves every parse, so the first interval never completes and you get confusing or missing runs. Use a fixed value with a time zone (pendulum).
-- **Interval timetable** (the Airflow 2 default for cron strings and presets): the daily run for 2026-01-01 has data interval Jan 1 00:00 to Jan 2 00:00 and starts at Jan 2 00:00. **Trigger timetable** (`CronTriggerTimetable`): the run starts at the cron time and the interval is a point.
-- In my install (3.3.2) a plain `"@daily"` or `"0 2 * * *"` string became `CronTriggerTimetable`, and the config key `create_cron_data_intervals` was `False`. So do not assume Airflow 2 behaviour; check current docs for your version. If you want "run after the day ends" semantics, use `CronDataIntervalTimetable` explicitly.
+- **Airflow 3 default:** a plain `"@daily"` or `"0 2 * * *"` string becomes `CronTriggerTimetable` (`create_cron_data_intervals` is `False`): the run starts at the cron time, `logical_date` is that time, and the interval is a point.
+- **Interval timetable** (`CronDataIntervalTimetable`, the Airflow 2 behaviour): the daily run for 2026-01-01 has data interval Jan 1 00:00 to Jan 2 00:00 and starts at Jan 2 00:00. If your SQL reads "all of the previous day" from the interval, choose this timetable explicitly, or compute the window from `logical_date`. Teams migrating from 2.x get this wrong.
 - A manual run (and `dags test`) has `data_interval_start = data_interval_end = logical_date`. In Airflow 3 the field is `logical_date`; `execution_date` was removed from the context.
-- `catchup=True` the first time you unpause creates a run for every missed interval since `start_date`. That can mean hundreds of runs and a flood on your warehouse. In 3.3.2 `catchup_by_default` is `False`. Time zones: store in UTC, and remember a local day around daylight saving is 23 or 25 hours, so "daily" in local time can shift against UTC.
+- `catchup=True` the first time you unpause creates a run for every missed interval since `start_date`. That can mean hundreds of runs and a flood on your warehouse. In 3.4.1 `catchup_by_default` is `False`. Time zones: store in UTC, and remember a local day around daylight saving is 23 or 25 hours, so "daily" in local time can shift against UTC.
 
 **Example:** `@daily`, start 2026-01-01 UTC, interval timetable. First run: interval Jan 1 -> Jan 2, starts Jan 2 00:00. Trigger timetable, same cron: first run starts Jan 1 00:00 with an empty interval. The first reading is what you want when the job reads "all of Jan 1".
 
@@ -146,7 +152,7 @@ airflow config get-value scheduler create_cron_data_intervals
 airflow config get-value scheduler catchup_by_default
 ```
 
-**Output (my run):** apache-airflow 3.3.2, own AIRFLOW_HOME.
+**Output (my run):** apache-airflow 3.4.1, own AIRFLOW_HOME.
 ```
 logical_date        : 2026-10-01 00:00:00+00:00
 data_interval_start : 2026-10-01 00:00:00+00:00
@@ -167,10 +173,10 @@ Note: the DAG has an Asia/Kolkata start_date, but the manual run shows UTC becau
 
 **Common mistakes:**
 - Reading `{{ ds }}` as "today". It is the logical date.
-- Assuming Airflow 2 and 3 treat `"@daily"` the same. I saw `CronTriggerTimetable` in 3.3.2; hedge and verify on your version.
+- Assuming Airflow 2 and 3 treat `"@daily"` the same (3 uses the trigger timetable by default).
 - Scheduling in local time with no thought for daylight saving.
 
-### Q3 ⭐⭐⭐ 🟡 Idempotency in pipeline tasks. Define it, explain why retries, reruns and backfills make it mandatory, and show three patterns: write to a partition keyed by the data interval and overwrite it, upsert on a business key, and write to a temp location then atomically rename. Show a bad task (append to a table on every run) and the fixed one, in Python with a local directory standing in for storage, and prove that running both twice gives different and identical results. Cover non-idempotent side effects such as emails, model registrations and external API calls.
+### Q3 ⭐⭐⭐ 🟡 What makes a pipeline task idempotent, and how do you write one?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** A task is idempotent if running it twice for the same input leaves the world in the same state as running it once; retries, reruns and backfills all run tasks again, so without idempotency every one of them corrupts data.
 
@@ -253,7 +259,7 @@ email run 2: skipped (already sent)
 - Overwriting in place: a crash mid-write leaves a half file.
 - Registering a model on every retry and ending with duplicate versions.
 
-### Q4 ⭐⭐⭐ 🟡 XCom and passing data between tasks. Explain what XCom is (small values in the metadata database, keyed by dag, run, task and key), push and pull, the automatic return-value XCom of TaskFlow, size limits and why a DataFrame or model must never go through XCom, the 'pass a path or ID and keep data in object storage' rule, custom XCom backends at concept level, and templating with Jinja. Show a task that passes an S3-style URI to the next task. Run it with airflow dags test and show what was pushed.
+### Q4 ⭐⭐ 🟡 How do tasks pass data with XCom, and what must not go through it?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** XCom is Airflow's small message box between tasks: values are stored in the metadata database keyed by DAG, run, task and key, so pass a path or an ID and keep the real data in object storage.
 
@@ -290,18 +296,23 @@ def xcom_demo():
                  bash_command="echo model at {{ ti.xcom_pull(task_ids='train')['model_uri'] }}").set_upstream(meta)
 
 xcom_demo()
+```
 
-# after `airflow dags test`, read what was pushed straight from SQLite
+```python
+# read_xcom.py: run after `airflow dags test`; a look inside the SQLite file, not a supported API
 import sqlite3, os
-c = sqlite3.connect(os.environ["AIRFLOW_HOME"] + "/airflow.db")
-for r in c.execute("select task_id, key, value from xcom order by task_id"): print(r)
+c = sqlite3.connect(os.environ.get("AIRFLOW_HOME", ".") + "/airflow.db")
+q = """select ti.task_id, x.key, x.value from xcom_v2 x
+       join task_instance ti on ti.id = x.task_instance_id order by ti.task_id"""
+for r in c.execute(q): print(r)
 ```
 
 ```bash
 airflow dags test xcom_demo 2026-10-01
+python -I read_xcom.py
 ```
 
-**Output (my run):** apache-airflow 3.3.2, SQLite, own AIRFLOW_HOME.
+**Output (my run):** apache-airflow 3.4.1, SQLite, own AIRFLOW_HOME.
 ```
 reading s3://ml-bucket/features/dt=2026-10-01/part-0.parquet
 info: model at s3://ml-bucket/models/dt=2026-10-01/model.pkl
@@ -309,6 +320,7 @@ info: model at s3://ml-bucket/models/dt=2026-10-01/model.pkl
 ('extract', 'return_value', '"s3://ml-bucket/features/dt=2026-10-01/part-0.parquet"')
 ('train', 'return_value', '{"model_uri": "s3://ml-bucket/models/dt=2026-10-01/model.pkl", "rows": 1000}')
 ```
+The table layout is internal and changed in 3.4 (the rows moved from `xcom` to `xcom_v2`), which is why production code uses the Task SDK or the REST API and never queries the metadata database.
 Not executed: a custom XCom backend or real S3. I did not test the size limit, so I give none.
 
 **Follow-ups:**
@@ -321,7 +333,7 @@ Not executed: a custom XCom backend or real S3. I did not test the size limit, s
 - Returning credentials or tokens from a task.
 - Pulling from the wrong `task_ids` (returns None and fails later).
 
-### Q5 ⭐⭐⭐ 🟡 Retries, timeouts and failure handling in Airflow. Explain retries, retry_delay, retry_exponential_backoff, max_retry_delay, execution_timeout, on_failure_callback, trigger rules (all_success, all_done, one_failed, none_failed), default_args versus task-level settings, and the difference between a failed and an up_for_retry or skipped state. Show a DAG with a task that fails twice then succeeds, and a cleanup task that runs with trigger_rule all_done. Run it with airflow dags test and show the retry log lines. Alerting channels are not executed.
+### Q5 ⭐⭐⭐ 🟡 How do retries, timeouts and failure callbacks work in Airflow?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** Retries handle flaky tasks, timeouts stop hung ones, callbacks tell you about final failures, and trigger rules decide whether a downstream task still runs when an upstream one failed.
 
@@ -374,7 +386,7 @@ retry_demo()
 airflow dags test retry_demo 2026-10-01
 ```
 
-**Output (my run):** apache-airflow 3.3.2, SQLite. Log trimmed (tracebacks cut to the last line).
+**Output (my run):** apache-airflow 3.4.1, SQLite. Log trimmed (tracebacks cut to the last line).
 ```
 ValueError: bad schema
 ALERT callback: always_fails failed on try 1
@@ -387,7 +399,7 @@ warning: No tasks to run. unrunnable tasks: {<TaskInstance: retry_demo.cleanup .
 attempt number 3
 cleanup runs even though a sibling failed
 info: Marking run <DagRun retry_demo @ 2026-10-01 ...> successful
-final task_instance rows (task_id, state, try_number, max_tries):
+latest try of each task (task_id, state, try_number, max_tries):
 ('always_fails', 'failed', 1, 0)
 ('cleanup', 'success', 1, 2)
 ('flaky_fetch', 'success', 3, 2)
@@ -405,7 +417,7 @@ Not executed: real alert channels (email, Slack, pager), a real scheduler (the r
 - Trusting the DAG run state when the last task is a cleanup with `all_done`.
 - No timeout, so a hung task holds a worker slot forever.
 
-### Q6 ⭐⭐⭐ 🟡 Backfills and catchup. A feature table was wrong for the last 30 days; you must recompute it. Explain airflow backfill create (Airflow 3) versus the older airflow dags backfill, clearing task instances, catchup versus manual backfill, max_active_runs, why idempotent tasks make backfills safe, how to avoid flooding downstream systems, and what depends_on_past does. Show the command forms (check current docs) and run a short backfill on SQLite if the installed version allows, or show the real error.
+### Q6 ⭐⭐⭐ 🟡 A feature table was wrong for 30 days. How do you backfill it safely?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** To recompute 30 bad days I use a backfill: a bounded set of runs for past dates, created on demand; it is safe only because each task overwrites its own date's partition.
 
@@ -443,14 +455,17 @@ airflow backfill create --dag-id rebuild_features --from-date 2026-10-01 --to-da
 airflow dags backfill rebuild_features      # old Airflow 2 form
 ```
 
-**Output (my run):** apache-airflow 3.3.2, SQLite. Before `dags reserialize` both create calls raised `DagNotFound: Could not find Dag rebuild_features`: a real error worth knowing.
+**Output (my run):** apache-airflow 3.4.1, SQLite. Before `dags reserialize` both create calls raised `DagNotFound: Could not find Dag rebuild_features`: a real error worth knowing.
 ```
 Performing dry run of backfill.
 Printing params:
     - dag_id = rebuild_features
     - from_date = 2026-10-01 00:00:00+00:00
-    - to_date = 2026-10-03 00:00:00+00:00
-(dry run for 10-01..10-05 then printed a table with one row per logical date: 10-01 to 10-05, five rows)
+    - to_date = 2026-10-05 00:00:00+00:00
+    ...
+    - run_on_latest_version = True
+Runs to be attempted:
+  (table with five logical dates, 2026-10-01 to 2026-10-05)
 info: Created backfill Dag run. backfill_id=1 dag_id=rebuild_features logical_date=2026-10-01
 info: Created backfill Dag run. ... logical_date=2026-10-02
 info: Created backfill Dag run. ... logical_date=2026-10-03
@@ -470,7 +485,7 @@ Not executed: the runs themselves (no scheduler was started, so they stay `queue
 - Forgetting that `dags backfill` is removed in Airflow 3.
 - Backfilling 30 dates with no concurrency limit.
 
-### Q7 ⭐⭐⭐ 🟡 Airflow sensors versus plain tasks. When do you wait for a file, a partition, an upstream DAG (ExternalTaskSensor or asset events) or an API? Explain poke versus reschedule mode, deferrable operators and the triggerer, timeout, poke_interval and soft_fail, and why many long-poking sensors can exhaust worker slots. Show a file sensor in reschedule mode and a deferrable alternative. Run the sensor DAG against a local file with airflow dags test. Real S3 or cloud sensors are not executed.
+### Q7 ⭐⭐ 🟡 Sensors: when do you use poke, reschedule or deferrable mode?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** Use a sensor when the thing you need is produced outside Airflow's control and you must wait for it; use reschedule or deferrable mode so waiting does not hold a worker slot.
 
@@ -507,6 +522,12 @@ def wait_for_file():
 wait_for_file()
 
 # dags/wait_deferrable.py : same wait, handed to the triggerer
+from pendulum import datetime
+from airflow.sdk import dag, task
+from airflow.providers.standard.sensors.filesystem import FileSensor
+
+LANDING = "/tmp/q7/landing/_SUCCESS"
+
 @dag(schedule=None, start_date=datetime(2026, 1, 1, tz="UTC"), catchup=False)
 def wait_deferrable():
     wait = FileSensor(task_id="wait_async", filepath=LANDING, fs_conn_id="fs_default",
@@ -522,6 +543,7 @@ wait_deferrable()
 ```
 
 ```bash
+mkdir -p /tmp/q7/landing
 export AIRFLOW_CONN_FS_DEFAULT='fs://?path=/'      # without a fs_default connection the sensor has nothing to use
 ( sleep 8; touch /tmp/q7/landing/_SUCCESS ) &      # the file appears while the sensor waits
 airflow dags test wait_for_file 2026-10-01
@@ -530,7 +552,7 @@ rm -f /tmp/q7/landing/_SUCCESS
 airflow dags test wait_deferrable 2026-10-01
 ```
 
-**Output (my run):** apache-airflow 3.3.2, local file, own AIRFLOW_HOME. `connections get fs_default` said "Connection not found." until I set the env var.
+**Output (my run):** apache-airflow 3.4.1, local file, own AIRFLOW_HOME. `connections get fs_default` said "Connection not found." until I set the env var.
 ```
 --- wait_for_file (reschedule)
 info: Poking for file /tmp/.../landing/_SUCCESS
@@ -540,6 +562,7 @@ info: Marking run <DagRun wait_for_file ...> successful
 --- wait_deferrable
 info: Poking for file /tmp/.../landing/_SUCCESS
 info: [DAG TEST] running trigger in line
+info: Found File /tmp/.../landing/_SUCCESS last modified: ...
 info: [DAG TEST] Trigger completed
 info: wait_async completed successfully as /tmp/.../landing/_SUCCESS found.
 marker found (deferrable), training starts
@@ -557,7 +580,7 @@ info: Marking run <DagRun wait_deferrable ...> successful
 - Waiting for the data file instead of a completion marker.
 - `soft_fail=True` hiding a real outage.
 
-### Q8 ⭐⭐⭐ 🟡 Airflow TaskFlow API versus classic operators. Explain @dag and @task, automatic XCom wiring, type hints, multiple_outputs, mixing with BashOperator and PythonOperator, dynamic task mapping with expand, @task.virtualenv or external Python for isolated dependencies, and when classic operators and provider packages are still the better choice. Show the same two-step ML DAG both ways. Parse and test both with DagBag and show the task lists.
+### Q8 ⭐⭐ 🟡 TaskFlow API or classic operators: what is the difference?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** TaskFlow turns plain Python functions into tasks and wires XCom for you, which is shorter and easier to read; classic operators are still the right tool when a provider operator already does the job or you need an operator's exact features.
 
@@ -600,6 +623,7 @@ def two_step():
 two_step()
 
 # dag_classic.py
+from pendulum import datetime
 from airflow.sdk import DAG
 from airflow.providers.standard.operators.python import PythonOperator
 
@@ -618,12 +642,12 @@ with DAG("two_step_classic", schedule=None, start_date=datetime(2026, 1, 1, tz="
 ```
 
 ```bash
-python3 -I check.py $AIRFLOW__CORE__DAGS_FOLDER      # DagBag parse of both files
+python3 -I check.py $AIRFLOW__CORE__DAGS_FOLDER      # check.py from Q1: DagBag parse of both files
 airflow dags test two_step_classic 2026-10-01
 airflow dags test two_step_taskflow 2026-10-01
 ```
 
-**Output (my run):** apache-airflow 3.3.2, SQLite. Note that `dags test` really ran the virtualenv task: it pip-installed scikit-learn 1.5.2 into a fresh venv through the proxy and returned its version.
+**Output (my run):** apache-airflow 3.4.1, SQLite. Note that `dags test` really ran the virtualenv task: it pip-installed scikit-learn 1.5.2 into a fresh venv through the proxy and returned its version.
 ```
 import_errors: {}
 two_step_taskflow tasks: ['prepare', 'train', 'isolated_score']
@@ -641,11 +665,11 @@ Not executed: `@task.docker`, `external_python`, mapping (see Q18).
 - *Why venv per task?* Dependency isolation, at the cost of build time on every run.
 
 **Common mistakes:**
-- Calling a `@task` function twice in the DAG by accident (I did this in Q5 at first and got two copies of the task, `cleanup` and `cleanup__1`).
+- Calling a `@task` function twice in the DAG by accident: you get two tasks, for example `cleanup` and `cleanup__1`.
 - Returning big objects (Q4).
 - Using `@task.virtualenv` for a task that runs every minute.
 
-### Q9 ⭐⭐⭐ 🟡 Design a daily model-training pipeline as an Airflow DAG: ingest, validate data, build features, train, evaluate, compare with the production model, register, and notify. Draw the task graph (Mermaid), say which steps run in Airflow itself and which are delegated to Spark, a Kubernetes pod or a cloud training job, where artifacts live, the gate between evaluate and register (branching), and what happens on a partial failure. Show the DAG with BranchPythonOperator or @task.branch and run it with airflow dags test. Real training platforms are not executed.
+### Q9 ⭐⭐⭐ 🟡 Design a daily model-training pipeline as an Airflow DAG.
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** The Airflow DAG is the control plane: it orders ingest, validate, features, train, evaluate, a gate and register, while the heavy compute runs elsewhere (Spark, a Kubernetes pod, a cloud training job) and Airflow just launches and waits.
 
@@ -674,7 +698,7 @@ from pendulum import datetime
 from airflow.sdk import dag, task
 
 @dag(schedule="@daily", start_date=datetime(2026, 1, 1, tz="UTC"), catchup=False,
-     default_args={"retries": 1}, tags=["ml", "training"], params={"prod_auc": 0.90})
+     default_args={"retries": 1}, tags=["ml", "training"], params={"prod_auc": 0.90, "min_gain": 0.005})
 def daily_train():
     @task
     def ingest(ds=None):
@@ -700,8 +724,8 @@ def daily_train():
 
     @task.branch
     def gate(result: dict, params=None):
-        better = result["auc"] > params["prod_auc"]
-        print(f"candidate auc {result['auc']} vs prod {params['prod_auc']} -> {'register' if better else 'skip_register'}")
+        better = result["auc"] >= params["prod_auc"] + params["min_gain"]
+        print(f"candidate auc {result['auc']} vs prod {params['prod_auc']} + margin {params['min_gain']} -> {'register' if better else 'skip_register'}")
         return "register" if better else "skip_register"
 
     @task
@@ -725,22 +749,23 @@ daily_train()
 
 ```bash
 airflow dags test daily_train 2026-10-01 --conf '{"prod_auc": 0.90}'
-airflow dags test daily_train 2026-10-01 --conf '{"prod_auc": 0.95}'
+airflow dags test daily_train 2026-10-01 --conf '{"prod_auc": 0.928}'
 ```
 
-**Output (my run):** apache-airflow 3.3.2, SQLite; DagBag showed tasks `['ingest', 'validate', 'build_features', 'train', 'evaluate', 'gate', 'register', 'skip_register', 'notify']`. The training "job" is just a print.
+**Output (my run):** apache-airflow 3.4.1, SQLite; DagBag showed tasks `['ingest', 'validate', 'build_features', 'train', 'evaluate', 'gate', 'register', 'skip_register', 'notify']`. The training "job" is just a print.
 ```
 === conf {"prod_auc": 0.90}
-candidate auc 0.93 vs prod 0.9 -> register
+candidate auc 0.93 vs prod 0.9 + margin 0.005 -> register
 info: Downstream tasks skipped
 registered s3://lake/models/dt=2026-10-01/model.pkl
 notify team: run finished
-=== conf {"prod_auc": 0.95}
-candidate auc 0.93 vs prod 0.95 -> skip_register
+=== conf {"prod_auc": 0.928}
+candidate auc 0.93 vs prod 0.928 + margin 0.005 -> skip_register
 info: Downstream tasks skipped
 kept production model
 notify team: run finished
 ```
+The second run shows why the margin matters: the candidate is higher than production (0.93 against 0.928) but not by enough to replace it.
 Not executed: any real Spark job, pod, cloud training job, registry or notification channel.
 
 **Follow-ups:**
@@ -753,7 +778,7 @@ Not executed: any real Spark job, pod, cloud training job, registry or notificat
 - Training inside the Airflow worker.
 - A gate with no margin, so noise swaps models daily.
 
-### Q10 ⭐⭐⭐ 🟡 Kubeflow Pipelines basics. Explain a pipeline as a graph of components, each running in its own container on Kubernetes, the kfp SDK (@dsl.component, @dsl.pipeline), typed inputs and outputs, Artifacts versus parameters, compile to IR YAML, and the cluster pieces (API server, persistence, workflow engine, UI, metadata). Write a two-component pipeline, compile it with kfp to YAML, and inspect the YAML keys. Submitting to a cluster is not executed; no cluster is available.
+### Q10 ⭐⭐ 🟡 What are components and pipelines in Kubeflow Pipelines?
 **Asked at:** Kubeflow Pipelines docs and prep pages (kubeflow.org KFP v2 caching docs, climbtheladder Kubeflow interview questions; search snippets only, not opened); docs and generic prep page, not interview reports; Kubernetes-heavy MLOps and ML platform roles
 **Say this first (1 line):** Kubeflow Pipelines (KFP) describes a pipeline as a graph of components, each one a container step on Kubernetes; you write it in Python with the kfp SDK, compile it to an IR YAML file, and submit that file to a KFP backend.
 
@@ -813,7 +838,7 @@ print("train image           :", doc["deploymentSpec"]["executors"]["exec-train"
 python3 -I pipe.py && head -3 two_step.yaml && python3 -I inspect_yaml.py
 ```
 
-**Output (my run):** kfp 2.17.3, Python 3.13, in a temp dir, no cluster.
+**Output (my run):** kfp 2.18.3, Python 3.13, in a temp dir, no cluster.
 ```
 compiled
 # PIPELINE DEFINITION
@@ -829,8 +854,8 @@ train inputs          : {'artifacts': ['data'], 'parameters': ['lr']}
 train outputs         : {'artifacts': ['metrics', 'model'], 'parameters': ['Output']}
 root params           : {'lr': {'defaultValue': 0.1, 'isOptional': True, 'parameterType': 'NUMBER_DOUBLE'}, 'n_rows': {'defaultValue': 100.0, 'isOptional': True, 'parameterType': 'NUMBER_INTEGER'}}
 train image           : python:3.12
-schemaVersion: 2.1.0 / sdkVersion: kfp-2.17.3
-executor command starts: ['sh', '-c', '... python3 -m pip install --quiet ... kfp==2.17.3 --no-deps ... && "$0" "$@"']
+schemaVersion: 2.1.0 / sdkVersion: kfp-2.18.3
+executor command starts: ['sh', '-c', '... python3 -m pip install --quiet ... kfp==2.18.3 --no-deps ... && "$0" "$@"']
 ```
 Not executed: submitting to a cluster (no cluster is available), so the pods, artifact store and UI are described from docs only; the compile and YAML checks above did run.
 
@@ -844,7 +869,7 @@ Not executed: submitting to a cluster (no cluster is available), so the pods, ar
 - Passing a big dataset as a parameter instead of an artifact.
 - Forgetting that every lightweight step installs packages on each run (build an image instead).
 
-### Q11 ⭐⭐⭐ 🟡 Kubeflow Pipelines components in depth. Compare lightweight Python components (@dsl.component with base_image and packages_to_install), container components (@dsl.container_component), and loading a component from YAML. Explain Input[Dataset], Output[Model], Output[Metrics], artifact paths, why the function must be self-contained (imports inside), and how packages_to_install slows each step. Compile a pipeline with one of each type and show the generated executor containers. Not run on a cluster.
+### Q11 ⭐ 🟡 Which kinds of Kubeflow Pipelines components are there, and when do you use each?
 **Asked at:** Kubeflow Pipelines docs and prep pages (kubeflow.org KFP v2 caching docs, climbtheladder Kubeflow interview questions; search snippets only, not opened); docs and generic prep page, not interview reports; Kubernetes-heavy MLOps and ML platform roles
 **Say this first (1 line):** There are three ways to build a Kubeflow step, a Python function that KFP wraps in a container, a container you build yourself, or a ready-made YAML spec, and all three compile into the same pipeline YAML.
 
@@ -853,7 +878,7 @@ Not executed: submitting to a cluster (no cluster is available), so the pods, ar
 - **Container component** (`@dsl.container_component`): you return a `ContainerSpec(image, command, args)`. KFP does not touch your image, so it can be any language and needs no kfp library. Inputs reach it only as placeholders in `args`; outputs must be written to the paths you were given.
 - **From YAML** (`components.load_component_from_file`): reuse a component another team published as a spec file. Good for sharing, bad for reading, because the logic is hidden in an image.
 - **Parameters versus artifacts:** small values (str, int, float, bool, list, dict) are parameters. Files are artifacts: `Input[Dataset]`, `Output[Model]`, `Output[Metrics]`. In the function you use `.path` for the local file and `.metadata` for extra info; `Output[Metrics]` has `log_metric`. Where the bytes live is the backend's job (object storage); check your deployment.
-- **Startup cost:** `packages_to_install` becomes a pip install at the start of every run of that step. In my compile, even `train` (no packages asked) carries a `kfp==2.17.3` install, because the lightweight runtime needs kfp inside the image. So bake heavy dependencies into the image and keep the list short.
+- **Startup cost:** `packages_to_install` becomes a pip install at the start of every run of that step. In my compile, even `train` (no packages asked) carries a `kfp==2.18.3` install, because the lightweight runtime needs kfp inside the image. So bake heavy dependencies into the image and keep the list short.
 - Failure modes: import at file top then used in the function (NameError in the pod); pip install fails in an air-gapped cluster; a parameter without a type annotation (I ran it: `TypeError: Missing type annotation for argument: x` as soon as the decorator runs, because KFP builds the interface from the annotations).
 
 **Example:** `make_data(n=100)` writes a CSV with a header and 100 rows. `train` counts lines minus the header, so `rows = 100`, writes `model trained on 100 rows` to the Model path and logs metric `rows=100`. This arithmetic is from reading the code; the step bodies were not run on a cluster. What I did run is the compile, and I read the executor containers in the YAML.
@@ -919,7 +944,7 @@ if __name__ == "__main__":
     print("loaded from YAML:", type(loaded).__name__, "inputs:", list(loaded.component_spec.inputs))
 ```
 
-**Output (my run):** kfp 2.17.3, Python 3.13, compile only (no cluster, so the steps themselves are **not executed**).
+**Output (my run):** kfp 2.18.3, Python 3.13, compile only (no cluster, so the steps themselves are **not executed**).
 ```text
 components: ['comp-make-data', 'comp-notify', 'comp-train']
 
@@ -939,8 +964,8 @@ args-tail: --executor_input {{$}} --function_to_execute train
 train input artifacts: {'data': {'artifactType': {'schemaTitle': 'system.Dataset', 'schemaVersion': '0.0.1'}}}
 train output artifacts: {'metrics': {'artifactType': {'schemaTitle': 'system.Metrics', 'schemaVersion': '0.0.1'}}, 'model': {'artifactType': {'schemaTitle': 'system.Model', 'schemaVersion': '0.0.1'}}}
 train params: {'lr': {'defaultValue': 0.1, 'isOptional': True, 'parameterType': 'NUMBER_DOUBLE'}}
-exec-make-data pip installs: ['pandas==2.2.3', 'kfp==2.17.3']
-exec-train pip installs: ['kfp==2.17.3']
+exec-make-data pip installs: ['pandas==2.2.3', 'kfp==2.18.3']
+exec-train pip installs: ['kfp==2.18.3']
 loaded from YAML: YamlComponent inputs: ['msg']
 ```
 
@@ -955,7 +980,7 @@ loaded from YAML: YamlComponent inputs: ['msg']
 - Putting 15 pip packages in `packages_to_install` and wondering why each step starts slowly.
 - Not setting `base_image`: I saw a `FutureWarning` that the SDK default (python:3.11) will change to python:3.12 on 2027-10-01. Pin it explicitly, and never use `:latest`.
 
-### Q12 ⭐⭐⭐ 🟡 Kubeflow Pipelines caching and re-runs. Explain how step-level caching works (same component spec, same inputs and parameters give a reused output), enable_caching at submit, set_caching_options(False) per task, what breaks it (a changing timestamp input, external data that changed behind the same path), and why cache hits can serve stale data. Show a pipeline that disables caching on a data-fetch step and compile it, pointing at the cache setting in the YAML. Whether a cache hit occurs on a live cluster is not executed.
+### Q12 ⭐ 🟡 How does step caching work in Kubeflow Pipelines, and when does it mislead you?
 **Asked at:** Kubeflow Pipelines docs and prep pages (kubeflow.org KFP v2 caching docs, climbtheladder Kubeflow interview questions; search snippets only, not opened); docs and generic prep page, not interview reports; Kubernetes-heavy MLOps and ML platform roles
 **Say this first (1 line):** KFP reuses a step's old output when the step's definition and its inputs are the same, which saves time, but it can hand you stale data when the data changed behind an unchanged path, so I switch caching off on fetch steps.
 
@@ -1004,7 +1029,7 @@ print("enable_caching in create_run_from_pipeline_func:", "enable_caching" in si
       "default:", sig.parameters["enable_caching"].default)
 ```
 
-**Output (my run):** kfp 2.17.3, compile only. Whether a live cluster hits the cache is **not executed**.
+**Output (my run):** kfp 2.18.3, compile only. Whether a live cluster hits the cache is **not executed**.
 ```text
 fetch -> cachingOptions: {}
 train -> cachingOptions: {'enableCache': True}
@@ -1022,7 +1047,7 @@ enable_caching in create_run_from_pipeline_func: True default: None
 - Calling `set_caching_options(False)` and assuming downstream steps also rerun.
 - Never recording which steps were cache hits when debugging a bad model.
 
-### Q13 ⭐⭐⭐ 🟡 Prefect basics: @flow and @task, running a flow as a normal Python function, parameters with type validation, task retries and retry_delay_seconds, result persistence and caching at concept level, logging and states (Completed, Failed, Retrying). Write a flow with a task that fails twice then succeeds and run it locally with the temporary server. Show the real log lines and the return value. Prefect Cloud and a persistent server are not executed.
+### Q13 ⭐⭐ 🟡 What are flows and tasks in Prefect?
 **Asked at:** Prefect docs and tutorials (docs.prefect.io concepts and deployments tutorials, MotherDuck Prefect glossary, Tessl registry pages; search snippets only, not opened); docs, no interview question bank found; Python-first data and ML teams
 **Say this first (1 line):** In Prefect a flow is just a decorated Python function and a task is a decorated function inside it, so I get retries, states and logs without changing how I write the code.
 
@@ -1075,10 +1100,10 @@ if __name__ == "__main__":
 ```
 ```bash
 export PREFECT_HOME=$(mktemp -d) PREFECT_SERVER_ANALYTICS_ENABLED=false
-/tmp/claude-0/b5p05/pf/bin/python -I q13_prefect_basics.py
+python -I q13_prefect_basics.py
 ```
 
-**Output (my run):** prefect 3.9.0, Python 3.13, temporary local server, `PREFECT_HOME` in a temp dir, `PREFECT_SERVER_ANALYTICS_ENABLED=false`. Timestamps removed and long lines cut for space. Prefect Cloud and a persistent server are **not executed**.
+**Output (my run):** prefect 3.9.9, Python 3.13, temporary local server, `PREFECT_HOME` in a temp dir, `PREFECT_SERVER_ANALYTICS_ENABLED=false`. Timestamps removed and long lines cut for space. Prefect Cloud and a persistent server are **not executed**.
 ```text
 INFO    | Task run 'flaky_fetch-8fd' - Task run failed with exception: ConnectionError('try 1 failed') - Retry 1/2 will start immediately
 INFO    | Task run 'flaky_fetch-8fd' - Task run failed with exception: ConnectionError('try 2 failed') - Retry 2/2 will start immediately
@@ -1105,7 +1130,7 @@ PLAIN FLOW .fn: MissingContextError - There is no active flow or task run contex
 - Passing huge objects between tasks and expecting them to be persisted.
 - Skipping type hints on flow parameters and losing validation.
 
-### Q14 ⭐⭐⭐ 🟡 Airflow versus Prefect versus Kubeflow Pipelines versus Dagster for ML, in a table: unit of work, scheduling, dynamic and Python-native workflows, Kubernetes fit, UI and lineage, learning curve, ops burden, and where each shines (Airflow for scheduled data work and a big provider ecosystem, KFP for container-per-step on Kubernetes, Prefect for Python-first flows, Dagster for assets). Say how you would choose for a team of four ML engineers with one Kubernetes cluster. Concept answer, with a small script that counts how the same pipeline is declared in each tool; vendor blogs disagree, hedge claims.
+### Q14 ⭐⭐⭐ 🟡 Airflow, Prefect, Kubeflow Pipelines or Dagster: how do you choose?
 **Asked at:** Orchestrator comparison write-ups (zenml.io 'Orchestration showdown: Dagster vs Prefect vs Airflow', risingwave, dzone, deploybase, hightouch; search snippets only, not opened); vendor-adjacent blogs, treat specifics with caution; data and ML platform roles
 **Say this first (1 line):** Airflow is the mature scheduler for data work with a huge provider library, Prefect is the lightest Python-first option, Kubeflow Pipelines is container-per-step on Kubernetes, and Dagster models data assets instead of tasks; I pick by what the team already runs and where the heavy compute lives.
 
@@ -1113,6 +1138,7 @@ PLAIN FLOW .fn: MissingContextError - There is no active flow or task run contex
 - The table below is my summary of how each tool is usually described. Vendor blogs disagree, so treat the cells as starting points and check current docs.
 - Same three-step pipeline (extract, train, evaluate) written in each tool is 13 to 15 code lines. The tools differ less in writing than in running: who owns the scheduler, where the code executes, and how you see lineage.
 - Failure modes by tool: Airflow, heavy top-level code slows parsing and one shared metadata DB becomes a bottleneck. KFP, every step pays image pull and pip install time, and debugging is `kubectl logs`. Prefect, hosted features can differ from self-hosted (a concern for on-prem; check). Dagster, smaller ecosystem and a new mental model.
+- News to know: Prefect announced in July 2026 that it had agreed to acquire Dagster Labs and that Dagster stays open source (from search snippets; check the current state before you bet on a roadmap).
 - **My pick for four ML engineers and one Kubernetes cluster:** if the company already has Airflow, use it and run heavy steps as pods. If not, and the pipelines are mostly Python and scheduled, Prefect is the cheapest to operate. If the steps are GPU container jobs and the team is happy on Kubernetes, KFP fits. If the pain is "what produced this table or model", look at Dagster. Spend a week on a pilot with one real pipeline before deciding.
 
 | | Airflow 3 | Prefect 3 | Kubeflow Pipelines 2 | Dagster |
@@ -1134,19 +1160,23 @@ PLAIN FLOW .fn: MissingContextError - There is no active flow or task run contex
 """Same 3-step pipeline in four tools: load each declaration for real where the tool is installed,
 count code lines, and note how dependencies are declared."""
 import ast
+import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 
 BASE = pathlib.Path(__file__).parent / "q14"
-VENV = "/tmp/claude-0/b5p05"
+# one interpreter per tool (separate venvs avoid dependency clashes); default: the current one
+AF_PY, PF_PY, KF_PY = (os.environ.get(v, sys.executable) for v in ("AF_PY", "PF_PY", "KF_PY"))
+OUT = pathlib.Path(tempfile.mkdtemp()) / "q14.yaml"
 rows = [
-    ("Airflow 3", "af_pipe.py", f"{VENV}/af/bin/python",
+    ("Airflow 3", "af_pipe.py", AF_PY,
      "import runpy; ns=runpy.run_path('{f}'); print('ok')", "data-flow in function calls (TaskFlow)"),
-    ("Prefect 3", "pf_pipe.py", f"{VENV}/pf/bin/python",
+    ("Prefect 3", "pf_pipe.py", PF_PY,
      "import runpy; ns=runpy.run_path('{f}'); print('ok, flow =', ns['ml_pipe'].name)", "plain function calls inside a flow"),
-    ("KFP 2", "kfp_pipe.py", f"{VENV}/kf/bin/python",
-     "import runpy; from kfp import compiler; ns=runpy.run_path('{f}'); compiler.Compiler().compile(ns['ml_pipe'], '/tmp/claude-0/b5p05_q11_20/q14.yaml'); print('compiled')",
+    ("KFP 2", "kfp_pipe.py", KF_PY,
+     "import runpy; from kfp import compiler; ns=runpy.run_path('{f}'); compiler.Compiler().compile(ns['ml_pipe'], '{out}'); print('compiled')",
      ".output of one step passed into the next"),
     ("Dagster", "dagster_pipe.py.txt", None, None, "asset names as function arguments"),
 ]
@@ -1156,7 +1186,7 @@ for tool, fname, py, snippet, style in rows:
     lines = [l for l in src.splitlines() if l.strip() and not l.strip().startswith("#")]
     deco = sum(1 for l in lines if l.lstrip().startswith("@"))
     if py:
-        r = subprocess.run([py, "-I", "-c", snippet.format(f=BASE / fname)], capture_output=True, text=True)
+        r = subprocess.run([py, "-I", "-c", snippet.format(f=BASE / fname, out=OUT)], capture_output=True, text=True)
         status = r.stdout.strip().splitlines()[-1] if r.returncode == 0 and r.stdout.strip() else f"FAILED rc={r.returncode}"
     else:
         status = "not executed"
@@ -1235,7 +1265,37 @@ def ml_pipe():
     evaluate(m=t.output)
 ```
 
-**Output (my run):** counts and load checks are real (airflow 3.3.2, prefect 3.9.0, kfp 2.17.3). Dagster is **not executed** (not installed; its snippet is from memory of the asset API, check current docs). Line counts depend on how I formatted the files, so they show "similar", not "shorter".
+`q14/dagster_pipe.py.txt` (**not executed**):
+```text
+# NOT executed: dagster is not installed here. Written from memory of the asset API; check current docs.
+from dagster import asset, Definitions, ScheduleDefinition, define_asset_job
+
+
+@asset
+def raw() -> str:
+    return "s3://b/raw"
+
+
+@asset
+def model(raw: str) -> str:
+    return "model"
+
+
+@asset
+def score(model: str) -> float:
+    return 0.9
+
+
+job = define_asset_job("ml_pipe", selection="*")
+defs = Definitions(assets=[raw, model, score], jobs=[job],
+                   schedules=[ScheduleDefinition(job=job, cron_schedule="0 0 * * *")])
+```
+
+```bash
+AF_PY=af/bin/python PF_PY=pf/bin/python KF_PY=kf/bin/python python -I q14_compare.py
+```
+
+**Output (my run):** counts and load checks are real (airflow 3.4.1, prefect 3.9.9, kfp 2.18.3). Dagster is **not executed** (not installed; its snippet is from memory of the asset API, check current docs). Line counts depend on how I formatted the files, so they show "similar", not "shorter".
 ```text
 tool       code lines decorators  loaded/compiled    dependency style
 Airflow 3          15          4  ok                 data-flow in function calls (TaskFlow)
@@ -1255,7 +1315,7 @@ Dagster            13          3  not executed       asset names as function arg
 - Comparing tools on features you will never use.
 - Moving big data through the orchestrator in any of them.
 
-### Q15 ⭐⭐⭐ 🟡 Orchestration for ML: why a cron script or a notebook is not enough, and what an orchestrator gives you (dependency order, retries, backfills, state, logs, alerting, parametrised runs, audit trail), what it must not do (carry big data or heavy compute itself), and how an ML pipeline differs from an ETL pipeline (GPU steps, long training, artifact and model versions, evaluation gates, non-deterministic outputs). Give a before and after example: a cron script that retrains weekly versus the same steps as a DAG. Pure concept; a small simulated failure-and-retry script runs locally.
+### Q15 ⭐⭐⭐ 🟡 Why is cron or a notebook not enough for ML pipelines?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** A cron script runs steps in order and hopes; an orchestrator adds dependencies, retries, state, backfills, logs and alerts, so a failure in step three is visible, retried and resumable instead of silent.
 
@@ -1399,16 +1459,16 @@ run ok: False | registered: 0
 - No alert on the final failure, only logs.
 - Retrying forever.
 
-### Q16 ⭐⭐ 🟡 Airflow executors: Local, Celery, Kubernetes and the older CeleryKubernetes hybrid (check Airflow 3 docs for current names and multi-executor support). Explain how a task gets from the scheduler to a worker, a message broker such as Redis or RabbitMQ for Celery, pod-per-task for Kubernetes with isolation and cold-start cost, and how to choose for a mix of light SQL tasks and heavy training tasks. Give a configuration snippet for each (airflow.cfg or env vars). Validate the config keys against the installed Airflow with airflow config get-value; no Celery or Kubernetes executor is run.
+### Q16 ⭐⭐ 🟡 Which Airflow executor would you use, and how does a task reach a worker?
 **Asked at:** Airflow guides on executors and operations (datadriven.io executors page, oneuptime.com 'How to Configure Airflow Executors' 2026, datavidhya.com; search snippets only, not opened); generic prep blogs, some inaccurate, check Airflow docs; platform and MLOps roles
 **Say this first (1 line):** The executor decides where a task actually runs: Local runs it next to the scheduler, Celery sends it to warm workers through a broker, Kubernetes starts one pod per task, so I choose by isolation needs versus start-up cost.
 
 **Then explain:**
 - Flow: the scheduler decides a task instance is ready, hands it to the executor, the executor runs it (a process, a Celery message, a pod) and reports state back through the metadata database.
-- **LocalExecutor:** simplest, same machine, limited by that machine. It was the default in my install (`core/executor = LocalExecutor`); some blogs still say SequentialExecutor is the default, which did not match what I saw.
+- **LocalExecutor:** simplest, same machine, limited by that machine. It is the default (`core/executor = LocalExecutor` in my install); blogs that name SequentialExecutor describe Airflow 2.
 - **CeleryExecutor:** a broker (Redis or RabbitMQ) holds queued tasks, long-running worker processes pick them up. Fast task start, shared dependencies on the worker image, noisy neighbours.
 - **KubernetesExecutor:** one pod per task, from a pod template. Strong isolation and per-task resources, but a cold start for every task.
-- **Hybrid:** the older `CeleryKubernetesExecutor` mixed both. In recent Airflow the config accepts a list of executors (I set `LocalExecutor,CeleryExecutor` and the config read it back) and a task picks one; I did not run multi-executor, and I believe the old hybrid classes are deprecated or removed, so check Airflow 3 docs.
+- **Mixing executors:** Airflow 3.0 removed the hybrid `CeleryKubernetesExecutor` and `LocalKubernetesExecutor` (and `SequentialExecutor` and `DebugExecutor`). Instead set a comma-separated list, for example `executor = LocalExecutor,CeleryExecutor`; the first is the default and a task picks another with `executor="CeleryExecutor"`. The hybrids routed by `queue`, so a migration has to set `executor` on those tasks. I checked that the list is read back by the config, not a multi-executor run.
 - **Light SQL tasks plus heavy training:** keep light tasks on warm workers (or Local for a small setup), push training to a pod (`KubernetesPodOperator` or a Kubernetes executor), so torch is not in the Airflow image (Q35).
 - Failure modes: broker down means nothing runs; worker OOM kills neighbouring tasks; pod pending because the cluster is full looks like a hung task; a task stuck "queued" because parallelism or pool slots are exhausted.
 - Important gotcha I hit: `airflow config get-value` echoes an environment variable even if the key does not exist (a typo `AIRFLOW__CELERY__BROKR_URL` read back fine). Validate names in a clean environment, where an unknown key prints a "not found in config" warning.
@@ -1417,9 +1477,9 @@ run ok: False | registered: 0
 
 **Code:** env-var form works for every setting (`AIRFLOW__<SECTION>__<KEY>`); same keys go in `airflow.cfg`.
 ```bash
-H=/tmp/claude-0/b5p05_q11_20/q16; rm -rf $H; mkdir -p $H
+H=$(mktemp -d)
 export AIRFLOW_HOME=$H AIRFLOW__CORE__LOAD_EXAMPLES=False
-AF=/tmp/claude-0/b5p05/af/bin/airflow
+AF=airflow
 echo "# 1. env-var form: get-value echoes the env var (it does NOT prove the key exists)"
 AIRFLOW__CORE__EXECUTOR=CeleryExecutor AIRFLOW__CELERY__BROKER_URL=redis://redis:6379/0 $AF config get-value celery broker_url 2>&1 | tail -1
 AIRFLOW__CELERY__BROKR_URL=oops $AF config get-value celery brokr_url 2>&1 | tail -1
@@ -1436,7 +1496,7 @@ check core executr
 check scheduler min_file_process_interval
 check dag_processor min_file_process_interval
 echo "# 3. executor classes importable in this venv?"
-/tmp/claude-0/b5p05/af/bin/python -I - <<'PY' 2>&1 | grep -v -i warn
+python -I - <<'PY' 2>&1 | grep -v -i warn
 import importlib
 for m in ["airflow.executors.local_executor", "airflow.providers.celery.executors.celery_executor", "airflow.providers.cncf.kubernetes.executors.kubernetes_executor"]:
     try: importlib.import_module(m); print("importable:", m)
@@ -1444,7 +1504,7 @@ for m in ["airflow.executors.local_executor", "airflow.providers.celery.executor
 PY
 ```
 
-**Output (my run):** apache-airflow 3.3.2. Config validation only. The Celery and Kubernetes provider packages are not installed in this venv, and no Celery worker, broker or Kubernetes executor was started: **not executed**.
+**Output (my run):** apache-airflow 3.4.1. Config validation only. The Celery and Kubernetes provider packages are not installed in this venv, and no Celery worker, broker or Kubernetes executor was started: **not executed**.
 ```text
 # 1. env-var form: get-value echoes the env var (it does NOT prove the key exists)
 redis://redis:6379/0
@@ -1477,7 +1537,7 @@ NOT installed: airflow.providers.cncf.kubernetes.executors.kubernetes_executor -
 - Putting heavy ML libraries in the shared worker image.
 - Forgetting that the scheduler must reach the broker and database.
 
-### Q17 ⭐⭐ 🟡 Airflow pools, concurrency and priority. Explain parallelism, max_active_tasks, max_active_runs, pools and slots (limit calls to a GPU cluster, a database or an API), pool_slots, priority_weight and weight_rule, and queues with Celery. Scenario: 200 dynamic training tasks must not exceed 4 GPUs. Show a pool being created with the CLI or API and a DAG using it; run on SQLite and show the pool listing. A real parallel run on workers is not executed.
+### Q17 ⭐⭐ 🟡 How do you stop 200 training tasks from using more than 4 GPUs (pools, limits, priority)?
 **Asked at:** Airflow guides on executors and operations (datadriven.io executors page, oneuptime.com 'How to Configure Airflow Executors' 2026, datavidhya.com; search snippets only, not opened); generic prep blogs, some inaccurate, check Airflow docs; platform and MLOps roles
 **Say this first (1 line):** Pools cap how many task instances may hit one scarce resource at once, so for 200 training tasks and 4 GPUs I create a pool with 4 slots and put every training task in it, and Airflow queues the rest.
 
@@ -1518,9 +1578,9 @@ gpu_sweep()
 ```
 ```bash
 set -e
-H=/tmp/claude-0/b5p05_q11_20/q17; rm -rf $H; mkdir -p $H/dags; cp q17_pool_dag.py $H/dags/
+H=$(mktemp -d); mkdir -p $H/dags; cp q17_pool_dag.py $H/dags/
 export AIRFLOW_HOME=$H AIRFLOW__CORE__DAGS_FOLDER=$H/dags AIRFLOW__CORE__LOAD_EXAMPLES=False
-AF=/tmp/claude-0/b5p05/af/bin/airflow
+AF=airflow
 $AF db migrate >/dev/null 2>&1
 $AF pools list 2>&1 | grep -v -i warn
 $AF pools set gpu 4 "4 GPUs on the training cluster" 2>&1 | tail -4
@@ -1528,7 +1588,7 @@ $AF pools list 2>&1 | grep -v -i warn
 $AF dags test gpu_sweep 2026-10-01 2>&1 | grep -oE "Returned value was: trial-[0-9]-done" | sort | uniq -c
 ```
 
-**Output (my run):** apache-airflow 3.3.2, SQLite, `airflow dags test` runs the tasks in one process. I do **not** claim it enforced the pool; it only proves the DAG parses and the pool exists. Real parallel enforcement on workers is **not executed**. (Six mapped tasks finished, shown by the count of returned values.)
+**Output (my run):** apache-airflow 3.4.1, SQLite, `airflow dags test` runs the tasks in one process. I do **not** claim it enforced the pool; it only proves the DAG parses and the pool exists. Real parallel enforcement on workers is **not executed**. (Six mapped tasks finished, shown by the count of returned values.)
 ```text
 pool         | slots | description  | include_deferred | team_name
 =============+=======+==============+==================+==========
@@ -1559,7 +1619,7 @@ gpu          | 4     | 4 GPUs on the training cluster | False            | None
 - Using `parallelism` as a per-team limit.
 - Letting a sensor in `poke` mode eat the slots (Q7).
 
-### Q18 ⭐⭐ 🟡 Dynamic task mapping and dynamic DAGs in Airflow. Train one model per region or per hyperparameter set: .expand and .partial, mapped task limits and what happens when the list is empty, versus generating DAGs from a config file in a loop (and the parse-time cost that causes). Show a mapped training task over four parameter sets and run it with airflow dags test, showing the map indexes. Mention the DAG-file top-level-code rule: no network or database calls at parse time.
+### Q18 ⭐⭐ 🟡 How do you train one model per item with dynamic task mapping?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** Dynamic task mapping lets one task definition fan out into N task instances at run time with `.expand`, which is how I train one model per region or per hyperparameter set, while generating whole DAGs in a loop is a parse-time trick with a cost.
 
@@ -1626,9 +1686,9 @@ map_empty()
 ```
 ```bash
 set -e
-H=/tmp/claude-0/b5p05_q11_20/q18; rm -rf $H; mkdir -p $H/dags; cp q18_mapping_dag.py $H/dags/
+H=$(mktemp -d); mkdir -p $H/dags; cp q18_mapping_dag.py $H/dags/
 export AIRFLOW_HOME=$H AIRFLOW__CORE__DAGS_FOLDER=$H/dags AIRFLOW__CORE__LOAD_EXAMPLES=False
-AF=/tmp/claude-0/b5p05/af/bin/airflow
+AF=airflow
 $AF db migrate >/dev/null 2>&1
 for d in map_train map_empty; do
   echo "=== dags test $d"
@@ -1639,7 +1699,7 @@ for d in map_train map_empty; do
 done
 ```
 
-**Output (my run):** apache-airflow 3.3.2, SQLite, `airflow dags test`. A harmless-looking `XCom not found ... offset=4` line was logged at error level at the end of the reduce step in the `map_train` run (the run still ended in `success`); I read it as the lazy sequence probing past the last item, which I have not confirmed. (Output below has the `map_empty` case after it.)
+**Output (my run):** apache-airflow 3.4.1, SQLite, `airflow dags test`. Map indexes finish in any order. (Output below has the `map_empty` case after it.)
 ```text
 === dags test map_train
 MAP_INDEX=2 region=east lr=0.01 epochs=3
@@ -1648,14 +1708,14 @@ MAP_INDEX=0 region=north lr=0.1 epochs=3
 MAP_INDEX=1 region=south lr=0.1 epochs=3
 RESULTS_COUNT= 4 BEST= {'region': 'east', 'score': 0.89}
 state=success
-2026-10-26T14:32:22.973176Z [error    ] XCom not found                 [airflow.sdk.api.client] dag_id=map_train detail={'reason': 'not_found', 'messa
 === dags test map_empty
 AFTER_RAN
 state=success
-2026-10-26T14:32:31.996853Z [info     ] Marking <TaskInstance: map_empty.work manual__2026-10-26T14:32:27.393284+00:00 [None] ti_id=01a178a0-8231-70e3
+info: Marking <TaskInstance: map_empty.work ...> as SKIPPED since the map has 0 ...
 ```
 
 **Follow-ups:**
+- *Can a DAG loop until a model is good enough?* Since Airflow 3.4, a `@task_group` can be repeated with `group.loop(max_iterations=5, until=check)`; the limit is required, and each round is a new set of task instances. I ran a fixed three-round loop with `dags test`; I did not run an `until` condition. On older versions, trigger a new DAG run or loop inside one task.
 1. *Mapping over files in a bucket?* One task lists keys, another maps over them (keep the list small; check limits).
 2. *Reduce step?* A normal task taking the mapped output as its input.
 3. *Retry one map index?* Clear that mapped task instance only.
@@ -1666,7 +1726,7 @@ state=success
 - Expecting results in index order of execution.
 - Forgetting the empty case.
 
-### Q19 ⭐⭐ 🟡 Testing Airflow DAGs. Show the test layers: a DagBag import test (no import errors, expected dag ids and task counts, tags and owner set, no cycles), unit tests for task logic as plain functions, airflow dags test for a full run on SQLite, and mocking connections. Write a pytest file that fails when a DAG has an import error or a missing retries setting. Run it with pytest and show real output, one passing and one deliberately failing case. CI wiring belongs to Part 7.
+### Q19 ⭐⭐ 🟡 How do you test Airflow DAGs?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** I test DAGs in layers: a DagBag import test that is fast and runs everywhere, plain unit tests for the logic inside tasks, and an `airflow dags test` full run before merge, with a few house rules (owner, tags, retries) enforced by tests.
 
@@ -1764,14 +1824,14 @@ def test_plain_function_logic():
     assert clean_rows([1, None, -2, 3]) == [1, 3]
 ```
 ```bash
-H=/tmp/claude-0/b5p05_q11_20/q19; rm -rf $H; mkdir -p $H
+H=$(mktemp -d)
 export AIRFLOW_HOME=$H AIRFLOW__CORE__LOAD_EXAMPLES=False PYTHONDONTWRITEBYTECODE=1
 cd q19
-/tmp/claude-0/b5p05/af/bin/airflow db migrate >/dev/null 2>&1
-/tmp/claude-0/b5p05/af/bin/python -m pytest -q -p no:cacheprovider tests 2>&1 | tail -25
+airflow db migrate >/dev/null 2>&1
+python -m pytest -q -p no:cacheprovider tests 2>&1 | tail -25
 ```
 
-**Output (my run):** apache-airflow 3.3.2, pytest 9.1.1 (installed into the Airflow venv for this run), Python 3.13. The failure is deliberate. CI wiring is Part 7.
+**Output (my run):** apache-airflow 3.4.1, pytest 9.2.0 (installed into the Airflow venv for this run), Python 3.13. The failure is deliberate. CI wiring is Part 7.
 ```text
 ...F.                                                                    [100%]
 =================================== FAILURES ===================================
@@ -1805,7 +1865,7 @@ FAILED tests/test_dags.py::test_every_task_has_retries[bad_no_retries] - Asse...
 - Putting all logic inside `@task` bodies so nothing is unit-testable.
 - Letting a test share the real `AIRFLOW_HOME` and metadata DB.
 
-### Q20 ⭐⭐ 🟡 Secrets, connections and variables in Airflow. Explain Connections and Variables in the metadata database versus environment variables (AIRFLOW_CONN_...) versus a secrets backend (Vault, AWS Secrets Manager, GCP Secret Manager, Kubernetes secrets), why a secret must never be written in the DAG file or an XCom or logged, masking in logs, and Fernet encryption. Show a connection defined by environment variable and read in a task, and show that the secret is masked in the log if it is. Real secret backends are not executed.
+### Q20 ⭐⭐ 🟡 How do you manage secrets, connections and variables in Airflow?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** Secrets never go in the DAG file, in XCom or in logs; they live in a secrets backend or environment variables, tasks read them at run time, and I do not rely on log masking as my only protection.
 
@@ -1834,7 +1894,7 @@ from airflow.sdk.log import mask_secret
 def secrets_demo():
     @task
     def use_conn():
-        c = Connection.get("warehouse")          # resolved: env var first, then secrets backend, then DB
+        c = Connection.get("warehouse")          # resolved: secrets backend (if set), then env var, then DB
         print("CONN host=", c.host, "login=", c.login, "type=", c.conn_type)
         print("LEAK_TEST password printed:", c.password)         # masked by Airflow's log masker
         print("LEAK_TEST in f-string:", f"postgresql://{c.login}:{c.password}@{c.host}")
@@ -1870,12 +1930,12 @@ print("partial/other text:", redact("S3cretPassw0rd!"), "|", redact("s3cretpassw
 ```
 ```bash
 set -e
-H=/tmp/claude-0/b5p05_q11_20/q20; rm -rf $H; mkdir -p $H/dags; cp q20_secrets_dag.py $H/dags/
+H=$(mktemp -d); mkdir -p $H/dags; cp q20_secrets_dag.py $H/dags/
 export AIRFLOW_HOME=$H AIRFLOW__CORE__DAGS_FOLDER=$H/dags AIRFLOW__CORE__LOAD_EXAMPLES=False
 export AIRFLOW_CONN_WAREHOUSE='postgresql://etl_user:S3cretPassw0rd@db.internal:5432/analytics'
 export AIRFLOW_VAR_MODEL_API_KEY='sk-demo-123456789'
 export AIRFLOW_VAR_REGION='ap-south-1'
-AF=/tmp/claude-0/b5p05/af/bin/airflow
+AF=airflow
 $AF db migrate >/dev/null 2>&1
 $AF connections get warehouse 2>&1 | tail -3 || true
 $AF dags test secrets_demo 2026-10-01 > $H/run.log 2>&1 || echo "exit $?"
@@ -1883,7 +1943,7 @@ grep -E "CONN host|LEAK_TEST" $H/run.log | sed -E 's/.*(CONN host|LEAK_TEST)/\1/
 echo "raw secret anywhere in log? $(grep -c -e S3cretPassw0rd -e sk-demo-123456789 $H/run.log)"
 ```
 
-**Output (my run):** apache-airflow 3.3.2, SQLite, `airflow dags test`, fake credentials. First block: the dags test run (leaks are the finding, the count at the end is lines of the log containing the raw secret). Real secrets backends are **not executed**. Lines are cut for width.
+**Output (my run):** apache-airflow 3.4.1, SQLite, `airflow dags test`, fake credentials. First block: the dags test run (leaks are the finding, the count at the end is lines of the log containing the raw secret). Real secrets backends are **not executed**. Lines are cut for width.
 ```text
 None | warehouse | postgres  | None        | db.internal | analytics | etl_user | S3cretPassw0rd | 5432 | True         | True               | {}      
      |           |           |             |             |           |          |                |      |              |                    |         
@@ -1917,20 +1977,22 @@ partial/other text: ***! | s3cretpassw0rd
 - Using the same credentials for dev and prod.
 - Sharing one all-powerful service account across all DAGs.
 
-### Q21 ⭐⭐ 🟡 Airflow 2 versus Airflow 3 and what changed that matters to ML teams (check current docs and release notes): the Task SDK and airflow.sdk imports, the API server replacing the web server, assets replacing datasets, DAG versioning, backfills run by the scheduler, and removal of execution_date in favour of logical_date. Say how you would migrate a fleet of old DAGs. Show an old-style DAG and the new-style one; parse the new one with the installed Airflow and show the real result of parsing the old one (an error or a deprecation warning).
+### Q21 ⭐⭐⭐ 🟡 What changed from Airflow 2 to Airflow 3, and how do you migrate old DAGs?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** Airflow 3 moves DAG authoring to `airflow.sdk`, puts an API server in front, renames datasets to assets and drops `execution_date` and `schedule_interval`, so I migrate a fleet by linting with ruff, fixing imports, parsing every DAG with DagBag in CI, then upgrading a canary first.
 
 **Then explain:**
-- What I verified by running Airflow 3.3.2 here: `schedule_interval` is gone (TypeError at parse), `execution_date` is not in the task context but `logical_date` is, `airflow.datasets` does not exist any more, and `from airflow.operators.python import PythonOperator` still imports but warns that it moved to the standard provider.
+- Airflow 2 reached end of life on 22 April 2026, so an unmigrated fleet gets no more security fixes; say that when you argue for the project.
+- What I verified by running Airflow 3.4.1 here: `schedule_interval` is gone (TypeError at parse), `execution_date` is not in the task context but `logical_date` is, `airflow.datasets` does not exist any more, and `from airflow.operators.python import PythonOperator` still imports but warns that it moved to the standard provider.
 - What I know from release notes but did NOT run here (check current docs): the API server replaces the old web server; tasks talk to the API server through the Task SDK instead of opening the metadata DB directly (so a task that queries the Airflow DB breaks); DAG versioning; backfills are run by the scheduler; SLAs and SubDAGs are removed. For ML teams the two that bite are the direct-DB access and the removed SLAs.
+- Newer 3.x features worth naming: deadline alerts (Q23) and, in 3.4, bounded task-group loops (Q18). Check the release notes of the version you move to.
 - Migration plan for many DAGs: (1) inventory and owners, (2) `ruff check --preview --select AIR3` on the repo and apply the safe fixes, (3) a CI job that loads every file with DagBag on Airflow 3 and fails on any `import_errors`, (4) install the standard provider and any provider the DAGs need, (5) canary environment with a copy of the metadata DB backup, compare run counts and task states for a week, (6) cut over with a rollback plan.
 - Failure mode: a DAG that fails to import does not crash anything. It just disappears from the UI. So alert on the import-error count.
-- Trust the DagBag test over the linter. Here ruff said `airflow.datasets.Dataset` "still works", but on 3.3.2 the module was already gone. Linter notes are written against one release, your install may be newer.
+- Trust the DagBag test over the linter. Here ruff said `airflow.datasets.Dataset` "still works", but on 3.4.1 the module was already gone. Linter notes are written against one release, your install may be newer.
 
-**Example:** `old_dag.py` below has three problems that a reader can count: the `Dataset` import (line 5), `schedule_interval` (line 12) and `execution_date` used in the callable. On 3.3.2 the first one stops the parse. `old2_dag.py` has no Dataset import, so the next one shows up: `schedule_interval`. `old3_dag.py` (only in the code folder) uses `schedule=` and `PythonOperator` and does parse, with a deprecation warning, and its context has `logical_date` but no `execution_date`. The new style file parses clean.
+**Example:** `old_dag.py` below has three problems that a reader can count: the `Dataset` import (line 5), `schedule_interval` (line 12) and `execution_date` used in the callable. On 3.4.1 the first one stops the parse. `old2_dag.py` has no Dataset import, so the next one shows up: `schedule_interval`. `old3_dag.py` uses `schedule=` and `PythonOperator` and does parse, with a deprecation warning, and its context has `logical_date` but no `execution_date`. The new style file parses clean.
 
-**Code:** the driver `code/q21/run.sh` builds its own AIRFLOW_HOME in a temp dir. Python block: the old DAGs, the new DAG and the parse script. Bash block: the commands.
+**Code:** Python block: the old DAGs, the new DAG and the parse script. Bash block: the commands.
 ```python
 # --- old_dag.py ---
 # Airflow 2 style DAG (what a legacy fleet looks like)
@@ -1958,6 +2020,18 @@ with DAG("old2_train", schedule_interval="@daily", start_date=datetime(2026, 1, 
     def train(execution_date=None):
         print("run for", execution_date)
     train()
+
+# --- old3_dag.py ---
+# Airflow 2 style: provider-less PythonOperator import and 'schedule' fine; execution_date only used at run time
+from datetime import datetime
+from airflow import DAG
+from airflow.operators.python import PythonOperator
+
+def train(**ctx):
+    print("keys has execution_date:", "execution_date" in ctx, "| has logical_date:", "logical_date" in ctx)
+
+with DAG("old3_train", schedule="@daily", start_date=datetime(2026, 1, 1), catchup=False) as dag:
+    PythonOperator(task_id="train", python_callable=train)
 
 # --- new_dag.py ---
 # Airflow 3 style DAG
@@ -1991,14 +2065,15 @@ print("warnings:", sorted({f"{x.category.__name__}: {str(x.message)[:110]}" for 
 ```bash
 export AIRFLOW_HOME=/tmp/some_own_dir AIRFLOW__CORE__LOAD_EXAMPLES=False   # never share this with another run
 airflow db migrate
+for n in old old2 old3 new; do mkdir -p $n && cp ${n}_dag.py $n/; done
 python -I parse.py ./old            # DagBag(dag_folder=...) -> import_errors
 AIRFLOW__CORE__DAGS_FOLDER=./new airflow dags test new_train 2026-10-01
 ruff check --preview --select AIR3 --output-format concise ./old   # migration lint (ruff 0.16.9)
 ```
 
-**Output (my run):** Airflow 3.3.2, Python 3.13, SQLite, no scheduler or API server started (only `dags test`). Log lines were filtered with grep/sed.
+**Output (my run):** Airflow 3.4.1, Python 3.13, SQLite, no scheduler or API server started (only `dags test`). Log lines were filtered with grep/sed.
 ```text
-airflow 3.3.2
+airflow 3.4.1
 file: old
 dags: []
 import_errors: {'old_dag.py': "ModuleNotFoundError: No module named 'airflow.datasets'"}
@@ -2040,7 +2115,7 @@ Found 8 errors.
 
 **Common mistakes:** Upgrading everything in one go. Trusting the linter and skipping the parse test. Leaving `from airflow.models import ...` DB queries inside tasks. Forgetting the standard provider. Not alerting on import errors.
 
-### Q22 ⭐⭐ 🟡 Event-driven and asset-aware scheduling versus time-based scheduling. Explain Airflow assets (formerly datasets): a producer task updates an asset, a consumer DAG is scheduled on it, plus sensors, external triggers through the REST API, cloud events (S3 event to Lambda to Step Functions or a message queue) at concept level, and why new-data-arrived beats 'every night at 2 a.m.'. Show a producer and consumer DAG pair and parse them with DagBag, showing the schedule of each. Real event triggering is not executed.
+### Q22 ⭐⭐ 🟡 Asset-aware scheduling or time-based scheduling: when do you use each?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** Time-based scheduling says "run at 2 a.m. and hope the data is there"; asset-based scheduling says "run when the producer says the data is ready", and in Airflow 3 that is an `Asset` listed in the producer's `outlets` and in the consumer's `schedule`.
 
@@ -2054,7 +2129,7 @@ Found 8 errors.
 
 **Example:** Producer `build_features` runs `0 2 * * *` and writes `s3://ml-bucket/features/daily/`. Consumer `train_on_features` has `schedule=[features]`, so it runs after the producer finishes: 02:07 on a good day, 04:40 if the producer was slow, and not at all if the producer failed. With a fixed 03:00 cron, the slow day would train on yesterday's features and the failed day would too, silently.
 
-**Code:** the three DAGs and the check script (python block), then the commands (bash block). The driver `code/q22/run.sh` also reads the `asset`, `asset_event` and `dag_run` tables from its own SQLite file.
+**Code:** the three DAGs and the check script (python block), then the commands (bash block). The asset rows in the output were read from the run's own SQLite file.
 ```python
 # --- ml_dags.py ---
 import pendulum
@@ -2111,7 +2186,7 @@ python -I check.py /tmp/own_dir/dags                 # DagBag parse, print sched
 airflow dags test build_features 2026-10-01          # producer only; consumer needs a running scheduler
 ```
 
-**Output (my run):** Airflow 3.3.2. Scheduler, triggerer and API server were not started.
+**Output (my run):** Airflow 3.4.1. Scheduler, triggerer and API server were not started.
 ```text
 import_errors: {}
 build_features     timetable=CronTriggerTimetable   schedule='0 2 * * *'
@@ -2134,7 +2209,7 @@ consumer dag run rows: 0
 
 **Common mistakes:** Emitting the event before the data is complete. Forgetting that the consumer has no calendar interval (do not use `data_interval_start` as the data date; pass the date in the asset event extra or read it from the data). Using a sensor in poke mode that holds a worker for hours. Creating two assets with slightly different URIs.
 
-### Q23 ⭐⭐ 🟡 Monitoring and SLAs of a pipeline itself (not the model; Part 8 owns model monitoring). What do you alert on: task failure, a run that did not start, a late run, a run slower than usual, a stuck sensor, a growing queue, scheduler heartbeat, a zero-row output? Explain Airflow callbacks, deadline alerts or SLA replacements in recent versions (SLAs were removed in Airflow 3; check current docs), emails and Slack hooks, and a heartbeat or dead-man's-switch check. Show a failure callback and a custom data-freshness check as code and run it locally. Real paging channels are not executed.
+### Q23 ⭐⭐ 🟡 How do you monitor a pipeline itself, and what replaced Airflow SLAs?
 **Asked at:** Airflow interview guides (hyring.com Airflow Interview Questions 2026, datavidhya.com Airflow interview pages, prachub.com 'Airflow Interview Questions for Data Engineers', datadriven.io, hirist.tech top 20 Airflow questions; search snippets only, not opened); editorial guides, not verified candidate reports; data engineering, MLOps and ML platform roles, including IT-services firms and GCCs
 **Say this first (1 line):** I alert on the pipeline's health separately from the model's: failed task, run that never started, run that is late or slow, stuck sensor, queue growth, scheduler heartbeat and a zero-row output, and I put one check outside Airflow because a dead scheduler cannot alert about itself.
 
@@ -2151,14 +2226,14 @@ consumer dag run rows: 0
 | Zero rows or stale data | a data check task that raises | in the DAG |
 
 - Callbacks: `on_failure_callback` gets the task context. Here it fired once, on the final failed try (try 2 with one retry), not on every try. A callback that itself raises means no alert, so keep it tiny and wrap the sender in try/except.
-- SLAs were removed in Airflow 3 (per the Airflow 3 release notes; check current docs). The replacement is deadline alerts. In 3.3.2 I found `DeadlineAlert(reference=..., interval=..., callback=AsyncCallback(...))` and it parsed. Findings from running it: the callback target must be an `async` function (a plain function raised "not awaitable" at parse time), and the DAG object stores the alerts as a list. I did NOT run a scheduler, so I did not see a deadline actually fire. `sla_miss_callback` is still in the `DAG` signature, but I did not test it and would not build on it.
+- SLAs were removed in Airflow 3 (per the Airflow 3 release notes; check current docs). The replacement is deadline alerts (a newer and still changing API; 3.2 added `SyncCallback` next to `AsyncCallback`, so check your version). In 3.4.1 I found `DeadlineAlert(reference=..., interval=..., callback=AsyncCallback(...))` and it parsed. Findings from running it: the callback target must be an `async` function (a plain function raised "not awaitable" at parse time), and the DAG object stores the alerts as a list. I did NOT run a scheduler, so I did not see a deadline actually fire. `sla_miss_callback` is still in the `DAG` signature, but I did not test it and would not build on it.
 - Dead-man's switch: a successful run pings an outside URL (a healthchecks-style service or your monitoring system). If no ping arrives within the window, the outside system pages you. This catches "nothing ran at all", which in-Airflow alerts cannot.
 - Data freshness and row count belong in the DAG as a task that raises with a clear message. Keep the check functions pure Python so they can be unit tested.
 - Real email, Slack and paging channels are not executed; the `notify` function here is a print.
 
 **Example:** Now is 2026-10-26 12:00 UTC, the last update was 2026-10-24 00:00, the limit is 26 hours (daily job plus 2 hours grace). Age is 60 hours = 2 days 12:00, over the limit, so the check says stale. Rows are 0, so the row check also fires. The task fails with both reasons, retries once, then the callback alerts once.
 
-**Code:** `checks.py` (pure functions plus the callback), the DAG that uses them and a deadline alert (python block). The driver `code/q23/run.sh` runs them.
+**Code:** `checks.py` (pure functions plus the callback), the DAG that uses them and a deadline alert (python block).
 ```python
 # --- checks.py ---
 """Pipeline health checks: pure Python, no Airflow import, so they are easy to unit test."""
@@ -2185,7 +2260,7 @@ def notify(context_like):
 
 
 async def notify_async(context_like):
-    """AsyncCallback targets must be async functions (Airflow 3.3.2 refused a plain function at parse time)."""
+    """AsyncCallback targets must be async functions (Airflow 3.4.1 refused a plain function at parse time)."""
     notify(context_like)
 
 
@@ -2207,7 +2282,7 @@ if __name__ == "__main__":
 from datetime import datetime, timedelta, timezone
 import pendulum
 from airflow.sdk import dag, task
-from airflow.sdk.definitions.deadline import AsyncCallback, DeadlineAlert, DeadlineReference
+from airflow.sdk import AsyncCallback, DeadlineAlert, DeadlineReference
 from checks import freshness_problem, on_failure, row_count_problem
 
 
@@ -2247,7 +2322,7 @@ python3 -I checks.py                                  # pure checks, no Airflow
 AIRFLOW__CORE__DAGS_FOLDER=./dags airflow dags test health_demo 2026-10-01   # failing check task + callback
 ```
 
-**Output (my run):** Airflow 3.3.2, `dags test` only (no scheduler, so no deadline fired). The `check` task is meant to fail.
+**Output (my run):** Airflow 3.4.1, `dags test` only (no scheduler, so no deadline fired). The `check` task is meant to fail.
 ```text
 --- pure checks
 fresh  -> None
@@ -2272,7 +2347,7 @@ DagRun Finished: dag_id=health_demo state=failed
 
 **Common mistakes:** Alerting only inside Airflow. Alert storms from per-try callbacks. A success status with an empty output table. Callback code that needs a connection that is itself broken. Treating an SLA example from an Airflow 2 blog as valid on 3.
 
-### Q24 ⭐⭐ 🟡 Prefect deployments, work pools and workers. Explain how a flow becomes a deployment (flow.serve versus flow.deploy, prefect.yaml), what a work pool and a worker do, schedules (cron, interval), parameters per run, infrastructure types (process, Docker, Kubernetes) at concept level, and how it differs from Airflow where the scheduler loads DAG files. Show a flow.serve or deployment definition and run the flow once with different parameters locally. A hosted work pool and a worker on Kubernetes are not executed.
+### Q24 ⭐ 🟡 How do Prefect deployments, work pools and workers run a flow on a schedule?
 **Asked at:** Prefect docs and tutorials (docs.prefect.io concepts and deployments tutorials, MotherDuck Prefect glossary, Tessl registry pages; search snippets only, not opened); docs, no interview question bank found; Python-first data and ML teams
 **Say this first (1 line):** In Prefect a flow becomes a deployment that is stored on the API with its entrypoint, schedule, parameters and work pool; `flow.serve()` runs it from one long-lived process, while `flow.deploy()` or `prefect.yaml` plus a work pool and a worker launch each run in separate infrastructure.
 
@@ -2286,7 +2361,7 @@ DagRun Finished: dag_id=health_demo state=failed
 
 **Example:** `train` has defaults `rows=5, lr=0.1`. `train()` uses 5 rows. `train(rows=12, lr=0.01)` uses 12. `train(rows=3, dry_run=True)` returns "skipped" without training. `train(rows="many")` is refused by validation. The deployment `train/nightly` has a cron of `0 2 * * *` and default parameter `rows=10`; the manual run overrode it with `rows=7, dry_run=true`.
 
-**Code:** flow, serve script, and a `prefect.yaml` sketch (python and yaml blocks); the driver `code/q24/run.sh` runs everything with its own `PREFECT_HOME`.
+**Code:** flow, serve script, and a `prefect.yaml` sketch (python and yaml blocks).
 ```python
 # --- train_flow.py ---
 from prefect import flow, task, get_run_logger
@@ -2336,7 +2411,7 @@ print("entrypoint function found in", file, ":", any(isinstance(n, ast.FunctionD
 ```yaml
 # prefect.yaml sketch (keys as I know them from Prefect 3 docs; check current docs). Not deployed: needs a server and a work pool.
 name: ml-flows
-prefect-version: 3.9.0
+prefect-version: 3.9.9
 pull:
   - prefect.deployments.steps.git_clone:
       repository: https://example.com/team/ml-flows.git
@@ -2361,7 +2436,7 @@ prefect deployment run train/nightly --param rows=7 --param dry_run=true
 prefect deployment inspect train/nightly
 ```
 
-**Output (my run):** Prefect 3.9.0. Part 1 used the in-process temporary API; part 2 used a real local server and a served deployment; part 3 parsed the `prefect.yaml` sketch only (nothing was deployed). Both processes were stopped at the end.
+**Output (my run):** Prefect 3.9.9. Part 1 used the in-process temporary API; part 2 used a real local server and a served deployment; part 3 parsed the `prefect.yaml` sketch only (nothing was deployed). Both processes were stopped at the end.
 ```text
 --- (1) local runs, no server configured (ephemeral API inside the process)
 14:40:34.483 | INFO    | Flow run 'talkative-toucanet' - rows=5 lr=0.1 dry_run=False
@@ -2393,7 +2468,7 @@ entrypoint function found in train_flow.py : True
 
 **Common mistakes:** Running `serve` in a terminal and closing it. Assuming a Prefect run sees your laptop's code when a worker runs it elsewhere. Putting secrets in parameters (they are visible in the UI). Forgetting the timezone on a cron.
 
-### Q25 ⭐⭐ 🟡 Prefect for an ML training flow: parameters, task runners for concurrency (ThreadPoolTaskRunner, submit and map), retries on a flaky data fetch, task caching with cache_key_fn and expiration, result storage, and failure hooks (on_failure). Show a flow that fans out three training tasks with .submit, caches a data task, and fails fast on a bad parameter. Run it locally and show the log lines. Prefect Cloud automations and notifications are not executed.
+### Q25 ⭐ 🟡 How do you write an ML training flow in Prefect with retries, caching and concurrency?
 **Asked at:** Prefect docs and tutorials (docs.prefect.io concepts and deployments tutorials, MotherDuck Prefect glossary, Tessl registry pages; search snippets only, not opened); docs, no interview question bank found; Python-first data and ML teams
 **Say this first (1 line):** In Prefect I give the flow typed parameters, fan out training with `.submit()` on a thread-pool task runner, put retries on the flaky fetch, cache the data task with a `cache_key_fn` and an expiry, and fail fast on a bad parameter before any work starts.
 
@@ -2407,7 +2482,7 @@ entrypoint function found in train_flow.py : True
 
 **Example:** Fetch returns `[1, 2, 3, 4]`, mean 2.5. Score = mean x lr, doubled for `gbm`: logreg 2.5 x 0.5 = 1.25, gbm = 2.5, mlp = 1.25. Best is gbm, score 2.5, as in the output. Call 1 fetches (one failure plus one retry, so the body ran twice). Call 2, same day, hits the cache (body not run). Call 3, a new day, runs the body again: 3 body executions in total. Call 4 with `lr=0` fails before any task.
 
-**Code:** one file; the driver `code/q25/run.sh` runs it with its own `PREFECT_HOME`.
+**Code:** one file.
 ```python
 from datetime import timedelta
 from prefect import flow, task
@@ -2463,7 +2538,7 @@ if __name__ == "__main__":
         print("RESULT 4 (bad param): ValueError:", e)
 ```
 
-**Output (my run):** Prefect 3.9.0 with the in-process temporary server. Lines were filtered (the `train` task lines, "Beginning" lines, the stack trace and the telemetry 403 noise from the sandbox proxy were removed).
+**Output (my run):** Prefect 3.9.9 with the in-process temporary server. Lines were filtered (the `train` task lines, "Beginning" lines, the stack trace and the telemetry 403 noise from the sandbox proxy were removed).
 ```text
 INFO    | Task run 'fetch-541' - Task run failed with exception: ConnectionError('flaky source, first call fails') - Retry 1/2 will start immediately
 INFO    | Task run 'fetch-541' - Finished in state Completed()
@@ -2492,7 +2567,7 @@ RESULT 4 (bad param): ValueError: lr must be > 0, got 0.0
 
 **Common mistakes:** Caching on a key that leaves out the data version. Retrying a non-idempotent step. Threads for CPU-bound training. Putting the guard after the expensive fetch. Assuming hooks run for task failures when I wrote a flow hook.
 
-### Q26 ⭐⭐ 🟡 Kubeflow Pipelines control flow and data passing: dsl.If or Condition, dsl.ParallelFor, dsl.ExitHandler, dsl.Collected, pipeline parameters, resource requests per task (set_cpu_limit, set_memory_limit, set_accelerator_type), node selectors and tolerations through kfp-kubernetes, and secrets as environment variables. Write a pipeline that trains in a ParallelFor, picks the best with a condition and cleans up in an exit handler. Compile to YAML and show the DAG structure in the YAML; running it is not executed.
+### Q26 ⭐ 🟡 How do control flow and data passing work in Kubeflow Pipelines?
 **Asked at:** Kubeflow Pipelines docs and prep pages (kubeflow.org KFP v2 caching docs, climbtheladder Kubeflow interview questions; search snippets only, not opened); docs and generic prep page, not interview reports; Kubernetes-heavy MLOps and ML platform roles
 **Say this first (1 line):** In KFP v2 I write the control flow with `dsl.ParallelFor`, `dsl.Collected`, `dsl.If` and `dsl.ExitHandler`, set resources and scheduling per task, and compile to YAML where each of those shows up as a sub-DAG component and a policy field.
 
@@ -2503,11 +2578,11 @@ RESULT 4 (bad param): ValueError: lr must be > 0, got 0.0
 - Resources per task: `set_cpu_limit("2")`, `set_memory_limit("4G")`, `set_accelerator_type(...)`, `set_accelerator_limit(1)` land in the executor `resources` block. Node selector, tolerations and secrets come from the separate `kfp-kubernetes` package and land in a second YAML document (platform spec): `nodeSelector`, `tolerations`, `secretAsEnv`. Accelerator type names are platform specific; check current docs.
 - Secrets as env vars: reference a Kubernetes secret by name; the value never appears in the YAML (the compiled file only has `wandb-key` and the key name).
 - Failure modes: loops over big lists create many pods; no limit means the cluster fills; a missing `Collected` means the next step gets one value only; a node selector that matches no node leaves the pod Pending (see Q27).
-- Not executed: submitting the pipeline. No cluster here. What ran: compile and inspect the YAML with kfp 2.17.3 and kfp-kubernetes 2.17.3 (kfp-kubernetes was installed in its own venv).
+- Not executed: submitting the pipeline. No cluster here. What ran: compile and inspect the YAML with kfp 2.18.3 and kfp-kubernetes 2.18.3 (kfp-kubernetes was installed in its own venv).
 
 **Example:** `lrs = [0.1, 0.01, 0.001]`, score = `1 - abs(lr - 0.01) * 10`: 0.1 gives 0.1, 0.01 gives 1.0, 0.001 gives 0.91. `pick_best` returns 1.0; with `min_score = 0.8`, 1.0 >= 0.8 so `deploy` runs. If every score were below 0.8, deploy is skipped and `cleanup` still runs.
 
-**Code:** the pipeline and the inspection script (python block). The driver `code/q26/run.sh` compiles in a temp dir and copies `pipeline.yaml` into the code folder.
+**Code:** the pipeline and the inspection script (python block).
 ```python
 # --- pipeline.py ---
 from typing import List
@@ -2588,10 +2663,10 @@ if len(docs) > 1:
         print("   nodeSelector:", v.get("nodeSelector"), "| tolerations:", v.get("tolerations"), "| secretAsEnv:", v.get("secretAsEnv"))
 ```
 
-**Output (my run):** compile only; the output is my script reading the real compiled YAML. The full file is `code/q26/pipeline.yaml`.
+**Output (my run):** compile only; the output is my script reading the real compiled YAML.
 ```text
-kfp                      2.17.3
-kfp-kubernetes           2.17.3
+kfp                      2.18.3
+kfp-kubernetes           2.18.3
 compiled pipeline.yaml
 yaml documents: 2 (0 = pipeline spec, 1 = platform spec)
 pipelineInfo.name: train-select-deploy
@@ -2619,14 +2694,14 @@ platform executor exec-train -> ['nodeSelector', 'secretAsEnv', 'tolerations']
 
 **Common mistakes:** Reading `t.output` after a loop without `Collected`. Putting real logic in the exit handler. Memory limit set below what the data needs (OOMKilled). Forgetting that `kfp-kubernetes` is a separate package. Hard-coding secret values into parameters.
 
-### Q27 ⭐⭐ 🟡 Kubeflow Pipelines in operation: recurring runs, experiments and runs, run parameters, artifacts stored in object storage (MinIO or S3 or GCS), ML Metadata lineage, standalone KFP versus full Kubeflow versus managed Vertex AI Pipelines, and common failures (image pull errors, OOMKilled steps, missing service account permission to storage, large artifacts). Give a troubleshooting table for a step stuck in Pending or failing. Concept and YAML only; no cluster is available, nothing is executed against one.
+### Q27 ⭐ 🟡 What does running Kubeflow Pipelines in production involve?
 **Asked at:** Kubeflow Pipelines docs and prep pages (kubeflow.org KFP v2 caching docs, climbtheladder Kubeflow interview questions; search snippets only, not opened); docs and generic prep page, not interview reports; Kubernetes-heavy MLOps and ML platform roles
 **Say this first (1 line):** In operation I think in four layers: runs and experiments in the KFP backend, artifacts in object storage, lineage in ML Metadata, and each step as a Kubernetes pod, so most failures are pod failures: Pending, ImagePullBackOff, OOMKilled or a storage permission error.
 
 **Then explain:**
 - Vocabulary: an experiment groups runs; a run is one execution of a pipeline with parameters; a recurring run is a schedule (cron or interval) that creates runs. Artifacts (datasets, models) go to object storage (MinIO, S3 or GCS, depending on the install); ML Metadata records which run produced which artifact, which is the lineage you read when someone asks "which data made this model".
-- Three ways to run it: standalone KFP (just Pipelines), full Kubeflow (Pipelines plus notebooks, Katib, auth, multi-user), or managed Vertex AI Pipelines (no cluster to run; compiled KFP YAML goes in, see Q29). Install details and versions change; check current docs.
-- What I ran: kfp 2.17.3 compile with `set_retry`, `set_caching_options(False)` and a memory limit, and checked that the `Client` class has methods for experiments, runs and recurring runs. No cluster, so no real run, no real recurring run and no UI.
+- Three ways to run it: standalone KFP (just Pipelines), full Kubeflow (Pipelines plus notebooks, Katib, auth, multi-user), or managed Vertex AI Pipelines (Google now markets Vertex AI as part of Gemini Enterprise Agent Platform) (no cluster to run; compiled KFP YAML goes in, see Q29). Install details and versions change; check current docs.
+- What I ran: kfp 2.18.3 compile with `set_retry`, `set_caching_options(False)` and a memory limit, and checked that the `Client` class has methods for experiments, runs and recurring runs. No cluster, so no real run, no real recurring run and no UI.
 - Observed in the YAML: retries became `retryPolicy: maxRetryCount: 2, backoffDuration: 60s, backoffFactor: 2`. With caching off, the `cachingOptions` field was an empty `{}` (compare `enableCache: true` in Q26), so I read empty as "not cached" but treat that as a reading of the file, not a documented rule.
 - Failure mode to say out loud: a step that works on a laptop fails on the cluster because of a different image, no GPU node, different service account, or data bigger than the memory limit.
 
@@ -2642,7 +2717,7 @@ platform executor exec-train -> ['nodeSelector', 'secretAsEnv', 'tolerations']
 
 **Example:** A training step asks for `memory: 4Gi` and loads a 6 GB frame, so it dies with exit 137. The KFP UI shows a failed step; `kubectl describe` shows `OOMKilled`. Fix: raise the limit to fit with headroom or read in chunks. If the same step instead shows Pending with "Insufficient nvidia.com/gpu", nothing is wrong with the code; no node can offer a GPU.
 
-**Code:** a sketch pod manifest with the settings that cause these failures (yaml block), and the SDK check (python block). Driver: `code/q27/run.sh`.
+**Code:** a sketch pod manifest with the settings that cause these failures (yaml block), and the SDK check (python block).
 ```yaml
 # What a KFP step pod roughly asks Kubernetes for (hand-written sketch of the failure-prone settings, not KFP output)
 apiVersion: v1
@@ -2719,13 +2794,13 @@ create_recurring_run args: ['self', 'experiment_id', 'job_name', 'description', 
 
 **Common mistakes:** Debugging code when the pod never started. Using the default service account. Requesting a GPU and forgetting the toleration. Passing a big dataframe as a parameter. Not noticing a cache hit and thinking the step "ran".
 
-### Q28 ⭐⭐ 🟡 Argo Workflows and how it relates to Kubeflow Pipelines. Explain Workflow, Template, DAG and steps templates, artifacts and parameters, CronWorkflow, why Kubeflow Pipelines v1 compiled to Argo and what KFP v2 does differently (check current docs), and when a team uses Argo directly. Write a small two-step Argo Workflow YAML and validate that it parses with pyyaml and has the expected keys. Argo is not installed; nothing was submitted to a cluster.
+### Q28 ⭐ 🟡 What is Argo Workflows, and how does it relate to Kubeflow Pipelines?
 **Asked at:** Orchestrator comparison write-ups (zenml.io 'Orchestration showdown: Dagster vs Prefect vs Airflow', risingwave, dzone, deploybase, hightouch; search snippets only, not opened); vendor-adjacent blogs, treat specifics with caution; data and ML platform roles
 **Say this first (1 line):** Argo Workflows is the general Kubernetes workflow engine (a Workflow is a list of templates, usually a DAG or steps of containers); Kubeflow Pipelines v1 compiled your Python to Argo YAML, and KFP v2 compiles to its own pipeline spec that the backend runs, so most ML teams do not write Argo directly.
 
 **Then explain:**
 - Argo objects: `Workflow` (one run), `WorkflowTemplate` (reusable, run by reference), `CronWorkflow` (a schedule that creates Workflows). Inside `spec.templates` you have container templates (do work) and `dag` or `steps` templates (wire them). Parameters are strings passed with `{{inputs.parameters.x}}`; artifacts are files moved through an artifact store; `dependencies: [train]` makes the DAG.
-- KFP link: v1 SDK compiled to an Argo Workflow YAML. KFP v2 compiles to a platform-neutral IR YAML (header `# PIPELINE DEFINITION`, seen in Q26) and the backend decides how to run it. I am recalling this from docs and release notes, did not open them here; check current docs. In my own run the kfp 2.17.3 output was the IR, not an Argo Workflow.
+- KFP link: v1 SDK compiled to an Argo Workflow YAML. KFP v2 compiles to a platform-neutral IR YAML (header `# PIPELINE DEFINITION`, seen in Q26) and the backend decides how to run it. I am recalling this from docs and release notes, did not open them here; check current docs. In my own run the kfp 2.18.3 output was the IR, not an Argo Workflow.
 - When a team uses Argo directly: non-ML or mixed workflows on Kubernetes (builds, ETL, batch), GitOps style, many small steps, need for Argo features like `CronWorkflow` concurrency rules and fine control of retries and templates. ML teams that want Python authoring, an experiment UI and lineage pick KFP or another tool.
 - Failure modes: parameters are strings, so a number needs conversion inside the container; a typo in `dependencies` or a template name fails at submit; artifact store not configured means artifact steps fail.
 - Not executed: Argo is not installed and nothing was submitted. What ran: a pyyaml check of the structure (kind, entrypoint exists, DAG dependencies exist, parameters used are declared), including a deliberately broken copy that the check caught.
@@ -2788,7 +2863,8 @@ kind: CronWorkflow
 metadata:
   name: nightly-train-eval
 spec:
-  schedule: "0 2 * * *"
+  schedules:                   # a list; the old singular `schedule:` field was deprecated in 3.6 and removed in 4.0
+    - "0 2 * * *"
   concurrencyPolicy: Forbid
   workflowSpec:                # same shape as a Workflow spec; a workflowTemplateRef is the other option
     entrypoint: train
@@ -2842,7 +2918,7 @@ for d in docs:
     if d["kind"] == "Workflow":
         check_workflow(d["spec"], "good workflow")
     else:
-        print("cron schedule:", d["spec"]["schedule"], "| concurrencyPolicy:", d["spec"]["concurrencyPolicy"])
+        print("cron schedule:", d["spec"]["schedules"], "| concurrencyPolicy:", d["spec"]["concurrencyPolicy"])
         check_workflow(d["spec"]["workflowSpec"], "cron workflowSpec")
 # negative test: break it on purpose
 bad = yaml.safe_load(open(sys.argv[1]).read().split("---")[0])
@@ -2856,7 +2932,7 @@ check_workflow(bad["spec"], "broken workflow")
 kind: Workflow
 good workflow: templates=['evaluate', 'main', 'train'] errors=none
 kind: CronWorkflow
-cron schedule: 0 2 * * * | concurrencyPolicy: Forbid
+cron schedule: ['0 2 * * *'] | concurrencyPolicy: Forbid
 cron workflowSpec: templates=['train'] errors=none
 broken workflow: templates=['evaluate', 'main', 'train'] errors=["task evaluate: unknown dependency 'trian'", 'template train: uses inputs.parameters.epochs but does not declare it']
 ```
@@ -2866,13 +2942,14 @@ broken workflow: templates=['evaluate', 'main', 'train'] errors=["task evaluate:
 2. *Argo Events?* A separate project for triggers from webhooks and queues; concept only.
 3. *Why not write Argo for ML?* Authoring a lot of YAML for data scientists, and no ML lineage or experiment UI by default.
 
-**Common mistakes:** Treating all parameters as typed. Forgetting the artifact repository config. Assuming KFP v2 still produces Argo YAML. Using `generateName` in a file that a CronWorkflow must reference (use a `WorkflowTemplate`).
+**Common mistakes:** Treating all parameters as typed. Forgetting the artifact repository config. Assuming KFP v2 still produces Argo YAML. Writing the singular `schedule:` field on Argo 4.x. Copying the same templates into a `Workflow` and a `CronWorkflow` (keep one `WorkflowTemplate` and point both at it with `workflowTemplateRef`).
 
-### Q29 ⭐⭐ 🟡 Cloud-managed ML pipelines at concept level: SageMaker Pipelines, Vertex AI Pipelines (runs KFP and TFX definitions), Azure ML pipelines, and AWS Step Functions. Compare what each is for, how steps map to managed training jobs, registry and lineage integration, cost and lock-in, and when a team picks Airflow (MWAA or Cloud Composer) instead. Give a comparison table with hedged claims (check current docs). Parts 10 and 11 own the service detail. Nothing cloud is executed; show how a Vertex pipeline reuses the compiled KFP YAML from the local compile.
+### Q29 ⭐⭐ 🟡 SageMaker Pipelines, Vertex AI Pipelines, Azure ML or Step Functions: how do you choose?
 **Asked at:** Cloud ML orchestration study guides (open-exam-prep AWS ML Engineer guide on SageMaker Pipelines versus Step Functions and EventBridge retraining, insertchat ML pipeline orchestration glossary, wecreateproblems MLOps interview questions; search snippets only, not opened); study guides and glossaries, not interview reports; MLOps roles on AWS, GCP and Azure
 **Say this first (1 line):** Managed pipeline services trade control for less ops: SageMaker Pipelines for AWS ML jobs and registry, Vertex AI Pipelines for KFP and TFX definitions on GCP, Azure ML pipelines on Azure, Step Functions for general AWS service orchestration, and I pick Airflow (MWAA or Cloud Composer) when the workflow is bigger than ML or must be portable.
 
 **Then explain:**
+- Names have moved: AWS renamed Amazon SageMaker to SageMaker AI in December 2024 (API names kept), and in April 2026 Google folded Vertex AI into Gemini Enterprise Agent Platform. Interviewers still say "SageMaker" and "Vertex"; say both once.
 - All claims below are concept level and from my memory of vendor docs; I did not open them and nothing cloud ran. Check current docs and the parts on AWS (Part 10) and Azure and GCP (Part 11).
 - The shape is the same everywhere: define steps, each step becomes a managed job (training job, processing job, container), the service tracks runs and artifacts, and ties into a model registry.
 
@@ -2955,11 +3032,11 @@ print("states:", list(S), "| missing targets:", sorted(missing) or "none", "| un
 # What did run: python -I compile_for_vertex.py && python -I check_yaml.py && python3 -I check_asl.py
 ```
 
-**Output (my run):** kfp 2.17.3 compile and my two checks. No cloud call.
+**Output (my run):** kfp 2.18.3 compile and my two checks. No cloud call.
 ```text
 first line: # PIPELINE DEFINITION
 top-level keys: ['components', 'defaultPipelineRoot', 'deploymentSpec', 'pipelineInfo', 'root', 'schemaVersion', 'sdkVersion']
-schemaVersion: 2.1.0 | sdkVersion: kfp-2.17.3
+schemaVersion: 2.1.0 | sdkVersion: kfp-2.18.3
 pipelineInfo: {'name': 'vertex-demo'} | default pipeline_root: gs://YOUR_BUCKET/pipeline_root
 states: ['Train', 'Good?', 'Register', 'Stop'] | missing targets: none | unreachable: none
 ```
@@ -2971,7 +3048,7 @@ states: ['Train', 'Good?', 'Register', 'Stop'] | missing targets: none | unreach
 
 **Common mistakes:** Comparing tools without naming the workload. Claiming a service does lineage without checking. Hard-coding project IDs in the pipeline file. Treating managed Airflow as zero-ops (versions, plugins, networking still need care).
 
-### Q30 ⭐⭐ 🟡 Retraining triggers and pipeline parametrisation. Compare schedule-based, data-volume-based, drift-alert-based and performance-based triggers, how a trigger starts a pipeline (Airflow REST API or TriggerDagRunOperator, Prefect run_deployment, KFP create run, EventBridge to SageMaker), and what parameters a run takes (data date range, model version, dry-run flag, hyperparameters). Part 8 owns drift detection itself. Show a trigger-decision function and a parametrised DAG run with conf, run locally with airflow dags test and its --conf option if available.
+### Q30 ⭐⭐⭐ 🟡 What should trigger retraining, and how do you parametrise the pipeline?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** A retraining trigger is one small decision function (performance, then drift, then data volume, then age) that returns yes or no with a reason, and starting the run just means calling the orchestrator with a conf or parameters dict, so the pipeline code is the same whoever pulls the trigger.
 
@@ -2984,7 +3061,7 @@ states: ['Train', 'Good?', 'Register', 'Stop'] | missing targets: none | unreach
 
 **Example:** Today is 2026-10-26, last trained 2026-10-01 (25 days). Case "quiet": 5,000 new rows, PSI 0.05, AUC 0.86, so no trigger (25 < 30 days). Case "volume": 250,000 rows >= 100,000, so train. Case "drift": PSI 0.31 > 0.25, so train. Case "perf+drift": AUC 0.74 < 0.80 wins as the first rule, so the reason says performance. "No labels yet": AUC missing, other signals quiet, so no trigger. A model last trained 2026-09-01 is 55 days old, over the limit, so the schedule rule fires.
 
-**Code:** decision function, a parametrised DAG with `Param` validation, and a gate DAG using `TriggerDagRunOperator` (python block); commands (bash block). The driver `code/q30/run.sh` runs everything with its own AIRFLOW_HOME.
+**Code:** decision function, a parametrised DAG with `Param` validation, and a gate DAG using `TriggerDagRunOperator` (python block); commands (bash block).
 ```python
 # --- triggers.py ---
 """Retraining trigger decision. Pure Python; the inputs come from your monitoring job (Part 8 owns drift detection)."""
@@ -3092,7 +3169,7 @@ airflow dags test retrain 2026-10-26 --conf '{"lookback_days":9999}'   # refused
 #        -H "Content-Type: application/json" -d '{"logical_date": null, "conf": {"reason": "drift", "dry_run": true}}'
 ```
 
-**Output (my run):** Airflow 3.3.2, `dags test` with `--conf` (the option exists in this version). The gate DAG with `TriggerDagRunOperator` was parsed only, not run (no scheduler).
+**Output (my run):** Airflow 3.4.1, `dags test` with `--conf` (the option exists in this version). The gate DAG with `TriggerDagRunOperator` was parsed only, not run (no scheduler).
 ```text
 --- decide()
 quiet          (False, 'no trigger: age 25d, rows 5000, psi 0.05, auc 0.86')
@@ -3125,7 +3202,7 @@ airflow.sdk.exceptions.ParamValidationError: Invalid input for param lookback_da
 
 **Common mistakes:** Treating drift as proof the model is bad. No cooldown. Training on the newest window with no check of the data. Letting `dry_run` write to production. Keeping the trigger logic inside the DAG so it cannot be unit tested.
 
-### Q31 ⭐⭐ 🟡 Failure-handling design for ML pipelines: partial failure in the middle of training, a poisoned upstream table, a late upstream partition, a model that trains but fails the evaluation gate, a spot-instance interruption, duplicate runs. Cover checkpoints, atomic publish (write to a staging path then promote), data validation gates, circuit breakers, dead-letter handling, and the human on-call runbook. Simulate three failure modes in a small Python pipeline runner and show the real output of rerunning after each failure.
+### Q31 ⭐⭐ 🟡 How do you design failure handling for a multi-step ML pipeline?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** Make every stage safe to rerun: checkpoint inside long steps, gate on validation and evaluation before anything touches production, publish with one atomic rename, and guard against duplicate runs with a lock.
 
@@ -3249,7 +3326,7 @@ Nothing here ran on a real orchestrator or spot instance; the crash is a raised 
 - No lock timeout, so one killed run blocks every later run.
 - Treating "gate failed" and "pipeline crashed" as the same alert.
 
-### Q32 ⭐⭐ 🟢 Orchestration skills in India MLOps hiring: what do Bengaluru-style postings and screens ask about Airflow, Kubeflow, Prefect, Vertex AI Pipelines and SageMaker Pipelines, and how do you build proof without a company budget? Summarise skills lists from postings (not interview reports), then give a lab plan: an Airflow standalone or dags test project, a Prefect flow, a kfp compile, a README and a diagram. Include a skills-to-lab table and a list of free-tier limits to check. Run the core of the lab locally.
+### Q32 ⭐ 🟢 Which orchestration skills do India MLOps postings ask for, and how do you prove them?
 **Asked at:** Bengaluru MLOps job postings that list Airflow, Kubeflow, Vertex AI or SageMaker Pipelines (Infosys via jobs.weekday.works, Deloitte Bengaluru, Stats Perform via foundit, GlobalLogic, Datamatics via metaintro; search snippets only, not opened); postings show required skills, not interview questions; IT-services firms, product companies and GCCs
 **Say this first (1 line):** Postings pair Airflow or Kubeflow with Python, Docker, Kubernetes, MLflow and a cloud, so I build a small public lab that proves each of those: an Airflow DAG tested locally, a Prefect flow with retries, a kfp pipeline compiled to YAML, and a README with a diagram.
 
@@ -3329,27 +3406,28 @@ print("compiled")
 ```bash
 #!/bin/bash
 # runs the three lab pieces with throwaway homes outside the repo
-B=/tmp/claude-0/b5p05; T=$(mktemp -d /tmp/claude-0/b5p05_q31_40/lab.XXXX); D=$(cd "$(dirname "$0")"; pwd)
+# run from q32_lab/ with airflow, prefect and kfp installed (one venv each avoids clashes)
+T=$(mktemp -d); D=$(cd "$(dirname "$0")"; pwd)
 echo "== Airflow dags test"
-AIRFLOW_HOME=$T/af AIRFLOW__CORE__DAGS_FOLDER=$D/dags AIRFLOW__CORE__LOAD_EXAMPLES=False $B/af/bin/airflow db migrate >/dev/null 2>&1
-AIRFLOW_HOME=$T/af AIRFLOW__CORE__DAGS_FOLDER=$D/dags AIRFLOW__CORE__LOAD_EXAMPLES=False $B/af/bin/airflow dags test ml_train 2026-10-01 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^training on|^evaluating|Pushing xcom|DagRun Finished|Marking run" | sed -E 's/^[^ ]+ \[info *\] //; s/ ti=.*task_id=.([a-z_]+).*/ task_id=\1/' | cut -c1-170
+AIRFLOW_HOME=$T/af AIRFLOW__CORE__DAGS_FOLDER=$D/dags AIRFLOW__CORE__LOAD_EXAMPLES=False airflow db migrate >/dev/null 2>&1
+AIRFLOW_HOME=$T/af AIRFLOW__CORE__DAGS_FOLDER=$D/dags AIRFLOW__CORE__LOAD_EXAMPLES=False airflow dags test ml_train 2026-10-01 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "^training on|^evaluating|Pushing xcom|DagRun Finished|Marking run" | sed -E 's/^[^ ]+ \[info *\] //; s/ ti=.*task_id=.([a-z_]+).*/ task_id=\1/' | cut -c1-170
 echo "== Prefect flow"
-PREFECT_HOME=$T/pf $B/pf/bin/python -I $D/pf_flow.py 2>&1 | grep -E "Retry|Completed|result:" | sed 's/\x1b\[[0-9;]*m//g' | cut -c1-160
+PREFECT_HOME=$T/pf python -I $D/pf_flow.py 2>&1 | grep -E "Retry|Completed|result:" | sed 's/\x1b\[[0-9;]*m//g' | cut -c1-160
 echo "== kfp compile"
-(cd $T && $B/kf/bin/python -I $D/kfp_pipe.py && head -3 lab_pipeline.yaml && grep -c "" lab_pipeline.yaml)
+(cd $T && python -I $D/kfp_pipe.py && head -3 lab_pipeline.yaml && grep -c "" lab_pipeline.yaml)
 rm -rf $T
 ```
 
-**Output (my run):** `run_lab.sh` with apache-airflow 3.3.2, prefect 3.9.0, kfp 2.17.3, each with its own temp home. The Airflow log is verbose, so the script filters it. Real output:
+**Output (my run):** `run_lab.sh` with apache-airflow 3.4.1, prefect 3.9.9, kfp 2.18.3, each with its own temp home. The Airflow log is verbose, so the script filters it. Real output:
 ```text
 == Airflow dags test
-Pushing xcom                   [task] loc=task_runner.py:2280 task_id=extract
+Pushing xcom                   [task] loc=task_runner.py:2491 task_id=extract
 training on s3://bucket/raw/2026-10-01.parquet
-Pushing xcom                   [task] loc=task_runner.py:2280 task_id=train
+Pushing xcom                   [task] loc=task_runner.py:2491 task_id=train
 evaluating model-v1
-Pushing xcom                   [task] loc=task_runner.py:2280 task_id=evaluate
-Marking run <DagRun ml_train @ 2026-10-01 00:00:00+00:00: manual__2026-10-26T14:27:15.046651+00:00, state:running, queued_at: None. run_type: manual> successful [airflow.
-DagRun Finished: dag_id=ml_train, logical_date=2026-10-01 00:00:00+00:00, run_id=manual__2026-10-26T14:27:15.046651+00:00, run_start_date=2026-10-01 00:00:00+00:00, run_e
+Pushing xcom                   [task] loc=task_runner.py:2491 task_id=evaluate
+Marking run <DagRun ml_train @ 2026-10-01 00:00:00+00:00: manual__..., state:running, queued_at: None. run_type: manual> successful
+DagRun Finished: dag_id=ml_train, logical_date=2026-10-01 00:00:00+00:00, run_id=manual__..., ...
 == Prefect flow
 14:27:37.697 | INFO    | Task run 'flaky_load-6d0' - Task run failed with exception: ValueError('transient') - Retry 1/2 will start immediately
 14:27:37.700 | INFO    | Task run 'flaky_load-6d0' - Task run failed with exception: ValueError('transient') - Retry 2/2 will start immediately
@@ -3376,7 +3454,7 @@ The compiled YAML has 73 lines. No Airflow scheduler, no Kubeflow cluster, no cl
 - Claiming cloud pipeline experience from reading docs.
 - Leaving an AIRFLOW_HOME, SQLite file or logs in the repo.
 
-### Q33 ⭐ 🔴 Design question: a multi-team ML orchestration platform for 30 pipelines. Cover one shared Airflow versus per-team deployments, DAG repository layout and ownership (CODEOWNERS), a DAG deployment path (git-sync or image bake), executor choice, resource isolation with pools and queues, secrets, the base operator or pod template library, SLAs and on-call, cost, and an onboarding template. Give a component table with owners and a DAG linter script that enforces tags, owner, retries and no top-level network calls. Pure design; the linter runs locally.
+### Q33 ⭐ 🔴 Design an orchestration platform for several teams and 30 pipelines.
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** For about 30 pipelines I would start with one shared Airflow deployment run by a platform team, one repo with CODEOWNERS per team folder, per-task containers for heavy code, and a linter in CI that rejects DAGs without owner, tags and retries.
 
@@ -3488,7 +3566,7 @@ Pure design otherwise: no shared deployment, git-sync, Celery or Kubernetes was 
 - Per-team Airflow for every team from day one.
 - A linter that imports DAG files, which runs the bad code it is meant to catch.
 
-### Q34 ⭐ 🔴 Airflow scheduler internals and scale. Explain how the scheduler loop works at concept level (DAG processing, creating runs, queueing task instances, heartbeats), what slows it down (heavy top-level code, thousands of tiny DAGs, database load), running multiple schedulers with row-level locking, min_file_process_interval, and measuring DAG parse time. Show a script that times DagBag parsing of generated DAG files (10 versus 500) and show real numbers from this machine. A real multi-scheduler cluster is not executed.
+### Q34 ⭐ 🔴 How does the Airflow scheduler work, and what limits it at scale?
 **Asked at:** Airflow guides on executors and operations (datadriven.io executors page, oneuptime.com 'How to Configure Airflow Executors' 2026, datavidhya.com; search snippets only, not opened); generic prep blogs, some inaccurate, check Airflow docs; platform and MLOps roles
 **Say this first (1 line):** The scheduler (with the DAG processor) loops: parse DAG files, create runs that are due, queue ready task instances, and heartbeat; most slowness I have seen comes from heavy top-level code, too many files and a busy database, so I measure parse time first.
 
@@ -3496,7 +3574,7 @@ Pure design otherwise: no shared deployment, git-sync, Celery or Kubernetes was 
 - Concept loop: (1) the DAG processor parses files and stores the DAG structure in the metadata DB (in Airflow 3 it is a separate component; check docs for your version); (2) the scheduler creates DAG runs whose time has come; (3) it finds task instances whose dependencies are met and hands them to the executor; (4) it records heartbeats and state changes, and cleans up tasks that died.
 - What slows it: top-level code that imports big libraries or calls a network or database (runs on every parse); thousands of tiny DAG files each paying a fixed cost; DB load from many task state updates; very frequent re-parsing.
 - Multiple schedulers: you can run more than one against the same database. They coordinate with row-level locks in the DB (`SELECT ... FOR UPDATE SKIP LOCKED` style), so the DB must support it (PostgreSQL or MySQL 8, not SQLite). More schedulers add throughput and availability but also DB load.
-- Knobs I would look up, not trust from memory: in the installed 3.3.2 default config, `min_file_process_interval`, `parsing_processes` and `dag_file_processor_timeout` appear under `[dag_processor]`, and `use_row_level_locking` and `max_dagruns_to_create_per_loop` under `[scheduler]`. Older docs put several of these under `[scheduler]`; check current docs for your version.
+- Knobs I would look up, not trust from memory: in the installed 3.4.1 default config, `min_file_process_interval`, `parsing_processes` and `dag_file_processor_timeout` appear under `[dag_processor]`, and `use_row_level_locking` and `max_dagruns_to_create_per_loop` under `[scheduler]`. Older docs put several of these under `[scheduler]`; check current docs for your version.
 - Measure before tuning: time how long the parse takes per file. Put heavy imports inside the task function.
 
 **Example:** 500 files at 2 ms each parse in about a second here. Ten files that each sleep 0.2 s at import time cost two seconds. Ten slow files cost twice as much as 500 light ones, so file count is not the whole story.
@@ -3505,7 +3583,7 @@ Pure design otherwise: no shared deployment, git-sync, Celery or Kubernetes was 
 ```python
 """Time DagBag parsing of N generated DAG files. Run with the Airflow venv python."""
 import os, sys, tempfile, time, pathlib
-home = tempfile.mkdtemp(prefix="q34home_", dir="/tmp/claude-0/b5p05_q31_40")
+home = tempfile.mkdtemp(prefix="q34home_")
 os.environ.update(AIRFLOW_HOME=home, AIRFLOW__CORE__LOAD_EXAMPLES="False")
 TEMPLATE = '''import pendulum
 {heavy}
@@ -3523,7 +3601,7 @@ def gen_{i}():
 gen_{i}()
 '''
 def make(n, heavy=""):
-    d = pathlib.Path(tempfile.mkdtemp(prefix="dags_", dir="/tmp/claude-0/b5p05_q31_40"))
+    d = pathlib.Path(tempfile.mkdtemp(prefix="dags_"))
     for i in range(n):
         (d / f"gen_{i}.py").write_text(TEMPLATE.format(i=i, heavy=heavy))
     return d
@@ -3536,11 +3614,11 @@ for label, n, heavy in [("10 light files", 10, ""), ("500 light files", 500, "")
     print(f"{label:40s} dags={len(bag.dags):4d} errors={len(bag.import_errors)} total={dt:6.2f}s per_file={dt/n*1000:7.1f}ms")
 ```
 
-**Output (my run):** apache-airflow 3.3.2, Python 3.13, this sandbox, one in-process run after a one-file warm-up (so the Airflow import cost is excluded):
+**Output (my run):** apache-airflow 3.4.1, Python 3.13, this sandbox, one in-process run after a one-file warm-up (so the Airflow import cost is excluded):
 ```text
-10 light files                           dags=  10 errors=0 total=  0.03s per_file=    3.1ms
-500 light files                          dags= 500 errors=0 total=  0.99s per_file=    2.0ms
-10 files, 0.2 s top-level sleep each     dags=  10 errors=0 total=  2.04s per_file=  204.4ms
+10 light files                           dags=  10 errors=0 total=  0.02s per_file=    1.7ms
+500 light files                          dags= 500 errors=0 total=  0.76s per_file=    1.5ms
+10 files, 0.2 s top-level sleep each     dags=  10 errors=0 total=  2.04s per_file=  203.9ms
 ```
 Caveats: one run, no repeats, so treat the numbers as rough; they are specific to this machine. The real processor parses in separate worker processes and adds serialization and DB writes, so `DagBag` time understates the real cost. No scheduler, multi-scheduler cluster or Postgres was run (not executed).
 
@@ -3555,7 +3633,7 @@ Caveats: one run, no repeats, so treat the numbers as rough; they are specific t
 - Adding schedulers when the DB is the bottleneck.
 - Quoting parse numbers from another machine.
 
-### Q35 ⭐ 🔴 Containerised and per-task environments for ML in Airflow: KubernetesPodOperator, @task.docker, @task.virtualenv or external Python, and the pod template. Explain why heavy ML dependencies (torch, tensorflow) should not live in the Airflow image, how to pass GPU requests and secrets, how logs and XCom return values come back from a pod, and the cold-start trade-off. Show a KubernetesPodOperator task with resources and a pod spec; validate the YAML parse locally and parse the DAG with DagBag if the provider is installed. No pod is run.
+### Q35 ⭐⭐ 🔴 How do you run heavy ML steps in their own containers from Airflow?
 **Asked at:** Airflow guides on executors and operations (datadriven.io executors page, oneuptime.com 'How to Configure Airflow Executors' 2026, datavidhya.com; search snippets only, not opened); generic prep blogs, some inaccurate, check Airflow docs; platform and MLOps roles
 **Say this first (1 line):** Keep Airflow's image small and run each ML step in its own container, with KubernetesPodOperator for real isolation and GPUs, and `@task.virtualenv` or `@task.docker` for lighter cases.
 
@@ -3612,7 +3690,7 @@ train_gpu()
 
 # ===== q35_check.py =====
 import os, sys, tempfile, yaml
-home = tempfile.mkdtemp(prefix="q35home_", dir="/tmp/claude-0/b5p05_q31_40")
+home = tempfile.mkdtemp(prefix="q35home_")
 os.environ.update(AIRFLOW_HOME=home, AIRFLOW__CORE__LOAD_EXAMPLES="False")
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.environ["K8S_PROVIDER_DIR"])        # provider unpacked outside the Airflow venv
@@ -3655,7 +3733,7 @@ spec:
     - {name: out, emptyDir: {}}
 ```
 
-**Output (my run):** the provider (apache-airflow-providers-cncf-kubernetes 10.25.0) is NOT in the shared Airflow venv. I unpacked it with `pip install --target` (no deps) plus the `kubernetes` client libraries into a separate folder, and added that folder to `sys.path` in the script. Real output:
+**Output (my run):** the provider (apache-airflow-providers-cncf-kubernetes 12.1.0) is NOT in the shared Airflow venv. I unpacked it with `pip install --target` (no deps) plus the `kubernetes` client libraries and the provider's other imports (`aiohttp`, `aiofiles`) into a separate folder, and added that folder to `sys.path` in the script. Real output:
 ```text
 pod yaml parses: kind = Pod | container = base | gpu limit = 1
 import_errors: {}
@@ -3676,7 +3754,7 @@ Not executed: no pod, cluster, GPU or secret was used, and `@task.virtualenv` wa
 - No resource requests, so the scheduler packs pods badly.
 - Secrets in `env_vars` in plain text.
 
-### Q36 ⭐ 🔴 Dagster and the asset-centric view. Explain software-defined assets, jobs, schedules and sensors, partitions, IO managers, how a model becomes an asset with lineage, and what that gives versus a task-centric DAG in Airflow. Include honest trade-offs (smaller ecosystem, new mental model). If dagster installs, define two assets and materialise them locally and show the output; otherwise state the install error. Dagster Cloud and a webserver are not executed.
+### Q36 ⭐ 🔴 What is Dagster's asset-centric view, and when would you pick it?
 **Asked at:** Orchestrator comparison write-ups (zenml.io 'Orchestration showdown: Dagster vs Prefect vs Airflow', risingwave, dzone, deploybase, hightouch; search snippets only, not opened); vendor-adjacent blogs, treat specifics with caution; data and ML platform roles
 **Say this first (1 line):** In Dagster you declare the data things you want to exist (assets, such as a table or a model) and what each depends on, and the tool works out the graph; Airflow asks you to declare the steps. For ML this gives lineage and "what is stale" almost for free.
 
@@ -3721,6 +3799,7 @@ model value: {'w': 2.0, 'rows': 5}
 materialized: training_table
 materialized: churn_model
 ```
+Company news: in July 2026 Prefect announced an agreement to acquire Dagster Labs and said Dagster stays open source (search snippets; check whether it closed and what changed).
 Not executed: the Dagster webserver and UI, daemon (schedules and sensors), partitions and Dagster Cloud. Schedules, sensors, partitions and IO managers above are described from general knowledge; check the current Dagster docs for exact APIs, which have changed between versions.
 
 **Follow-ups:**
@@ -3733,7 +3812,7 @@ Not executed: the Dagster webserver and UI, daemon (schedules and sensors), part
 - Keeping huge values in the default IO manager.
 - Claiming Dagster is better without naming the migration cost.
 
-### Q37 ⭐ 🔴 Step Functions versus Airflow versus SageMaker Pipelines for an AWS-only team. Explain state machines in Amazon States Language (Task, Choice, Parallel, Map, Retry and Catch), standard versus express workflows at concept level, waiting for a training job with the .sync integration, and when a Lambda glue plus Step Functions beats MWAA. Write a small ASL JSON state machine for train, evaluate and conditionally register, and validate that it parses and every Next target exists, with a script. Nothing is deployed or executed on AWS.
+### Q37 ⭐ 🔴 Step Functions, Airflow or SageMaker Pipelines for an AWS-only team?
 **Asked at:** Cloud ML orchestration study guides (open-exam-prep AWS ML Engineer guide on SageMaker Pipelines versus Step Functions and EventBridge retraining, insertchat ML pipeline orchestration glossary, wecreateproblems MLOps interview questions; search snippets only, not opened); study guides and glossaries, not interview reports; MLOps roles on AWS, GCP and Azure
 **Say this first (1 line):** For an AWS-only team, Step Functions is a good glue layer for service-to-service flows with Lambda and SageMaker jobs, SageMaker Pipelines is built for the ML DAG itself, and Airflow (MWAA) wins when you already have Airflow skills or many non-AWS systems. Check current docs for features and limits.
 
@@ -3840,7 +3919,7 @@ Not executed: nothing was deployed or run on AWS. The script only checks the JSO
 - Putting training logic inside Lambda (time limit).
 - Choosing a tool by brand instead of by who will operate it.
 
-### Q38 ⭐ 🔴 Data dependencies and pipeline-level data contracts: how a training DAG learns that an upstream table is complete (a success marker file, an asset event, a row-count check, a watermark), schema checks with pandera or Great Expectations at concept level, and stopping bad data from reaching training. Compare 'wait for upstream' versus 'check and fail'. Show a validation task that checks schema, null rate and row-count bounds on a small DataFrame and blocks the next step, and run it with airflow dags test or plain Python. Part 8 owns production data-quality monitoring.
+### Q38 ⭐⭐ 🔴 How do you stop bad data from reaching training?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** I check the data before training reads it: wait for a completeness signal from upstream, then run a validation task for schema, null rate and row count, and make it fail the run so the training task never starts.
 
@@ -3896,7 +3975,9 @@ small = good.head(3)
 for name, df in [("good", good), ("many nulls", nulls), ("schema drift", schema), ("too few rows", small)]:
     try: print(f"{name:13s} -> {pipeline(df)}")
     except DataContractError as e: print(f"{name:13s} -> BLOCKED: {e}")
+```
 
+```python
 # ===== q38_dags/gate_dag.py =====
 import pendulum
 from airflow.sdk import dag, task
@@ -3919,14 +4000,14 @@ def gate():
 gate()
 ```
 
-**Output (my run):** plain Python with pandas 3.0.5, `python3 -I q38_validate.py`:
+**Output (my run):** plain Python with pandas 3.0, `python3 -I q38_validate.py`:
 ```text
 good          -> trained on 8 rows
 many nulls    -> BLOCKED: amount null rate 0.38 > 0.1
 schema drift  -> BLOCKED: amount is text, expected float
 too few rows  -> BLOCKED: row count 3 outside [5, 1000]
 ```
-Then `airflow dags test gate 2026-10-01` with apache-airflow 3.3.2 (own temp AIRFLOW_HOME, no scheduler):
+Then `airflow dags test gate 2026-10-01` with apache-airflow 3.4.1 (own temp AIRFLOW_HOME, no scheduler):
 ```text
 airflow dags test gate: exit code 1
 ValueError: data contract broken: {'rows': 3, 'null_rate': 0.4}
@@ -3946,7 +4027,7 @@ A real finding while writing this: my first version compared dtype strings to `o
 - Checking row count only.
 - Comparing dtype names without testing on the pandas version you deploy.
 
-### Q39 ⭐ 🔴 Reproducible and cost-aware pipeline runs: pin the image and library versions, pass a run date and a data snapshot ID instead of 'latest', record git SHA and parameters with the run (Part 4 owns MLflow and DVC), ephemeral compute per run, scale to zero, skip unchanged steps with caching, and tag cost per pipeline. Show a run-manifest function that captures date, snapshot, git SHA, params and image digest into JSON, and a test that two runs with the same manifest pick identical inputs. Runs locally; cloud cost reports are not executed.
+### Q39 ⭐ 🔴 How do you make pipeline runs reproducible and cost-aware?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** A run should be a pure function of a manifest: run date, data snapshot id, git SHA, parameters and an image digest, all recorded and none of them "latest".
 
@@ -4026,7 +4107,7 @@ Not executed: any cloud cost report, tag-based cost allocation, KFP caching on a
 - Recording parameters but not the data snapshot.
 - Caching steps that read mutable paths.
 
-### Q40 ⭐ 🔴 Migration scenario: a team has 40 cron jobs and notebooks that retrain models. You move them to an orchestrator over three months. Cover inventory and dependency discovery, picking the tool, wrapping scripts first (lift and shift with BashOperator or a container) before refactoring, running old and new in parallel and comparing outputs, idempotency fixes, cutover and rollback, and what to measure (failure rate, time to recover, on-time rate). Give a migration plan table and a script that compares the outputs of old and new runs and flags diffs. The comparison runs locally; nothing else is executed.
+### Q40 ⭐ 🔴 A team retrains with 40 cron jobs and notebooks. How do you migrate?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** Inventory first, wrap the existing scripts as they are, run old and new side by side and compare outputs, fix idempotency, then cut over one job at a time with a rollback ready.
 
@@ -4123,3 +4204,164 @@ Nothing else was executed: no cron, no orchestrator, no real jobs. The three-mon
 - Deleting the cron entry on day one.
 - Measuring success by "jobs migrated" rather than by failures and recovery time.
 
+### Q41 ⭐⭐ 🟡 How do you orchestrate a pipeline that keeps a RAG index fresh?
+**Asked at:** No verified interview report; added as editorial judgement because RAG ingestion is now part of many MLOps and LLMOps roles. Index design itself is in Book 2 Part 6 Q19 and Book 2 Part 6 Q20.
+**Say this first (1 line):** I treat it as an incremental, idempotent sync: snapshot the source, re-embed only the chunks whose content hash changed, delete the ones that disappeared, guard against a broken source listing, and switch embedding models by building a second index and moving an alias after an evaluation gate.
+
+**Then explain:**
+- **Incremental:** store a hash per chunk id. Compare the new snapshot with the index; embed only new or changed chunks. Embedding calls cost money and hit rate limits, so a full rebuild every hour does not scale.
+- **Idempotent:** upsert by a stable chunk id, so a retry or a rerun changes nothing (Q3).
+- **Deletes:** a chunk that is no longer in the source must leave the index, otherwise the assistant keeps quoting a withdrawn policy. An empty or partial listing looks like "everything was deleted", so refuse to delete more than a set share without a human.
+- **One writer:** `max_active_runs=1`, because two syncs racing can resurrect deleted chunks.
+- **Model change:** vectors from two embedding models are not comparable. Build a new index next to the old one, score both on a golden question set, move the alias only if the new one passes, and keep the old one for rollback.
+- **Trigger:** a schedule, or an asset or webhook event when the source changes (Q22), plus a periodic full reconciliation to catch missed events.
+- Failure modes: a half-finished run (publish atomically), a chunking change that renumbers every chunk and re-embeds everything, and permissions that changed while the text did not (hash the access list too).
+
+**Example:** First load embeds 5 chunks, the same run again embeds 0. One edit, one new document and one removal embed 2 and delete 1. An empty listing is refused.
+
+**Code:** the sync logic in plain Python, a demo, and the Airflow DAG. The embedder is a hashed bag of words so it runs offline; it stands in for a real embedding model.
+```python
+# dags/rag_sync.py
+import hashlib, math, re
+
+MODELS = {"embed-v1": (64, False), "embed-v2": (128, True)}   # (dimensions, strips punctuation and case)
+
+def embed(text, model):                      # stand-in for a real embedding API: hashed bag of words
+    dims, clean = MODELS[model]
+    words = re.findall(r"[a-z0-9]+", text.lower()) if clean else text.split()
+    vec = [0.0] * dims
+    for w in words:
+        vec[int(hashlib.sha256(w.encode()).hexdigest(), 16) % dims] += 1.0
+    norm = math.sqrt(sum(v * v for v in vec)) or 1.0
+    return [v / norm for v in vec]
+
+def chunks(source, size=8):
+    for doc_id, text in sorted(source.items()):
+        words = text.split()
+        for n in range(0, len(words), size):
+            yield f"{doc_id}#{n // size}", " ".join(words[n:n + size])
+
+def plan(source, index, model, max_delete_share=0.5):
+    want = {cid: (hashlib.sha256(text.encode()).hexdigest(), text) for cid, text in chunks(source)}
+    upsert = [c for c, (fp, _) in want.items() if index.get(c, {}).get("fp") != fp]
+    delete = sorted(set(index) - set(want))
+    if index and len(delete) / len(index) > max_delete_share:
+        raise ValueError(f"refusing to delete {len(delete)} of {len(index)} chunks: is the source listing broken?")
+    return want, upsert, delete
+
+def sync(source, index, model):
+    want, upsert, delete = plan(source, index, model)
+    for cid in upsert:                                       # upsert by chunk id: safe to run twice
+        fp, text = want[cid]
+        index[cid] = {"fp": fp, "vec": embed(text, model)}
+    for cid in delete:
+        del index[cid]
+    return {"embedded": len(upsert), "deleted": len(delete), "chunks": len(index)}
+
+def recall_at_1(index, golden, model):
+    hits = 0
+    for question, want_doc in golden:
+        q = embed(question, model)
+        best = max(sorted(index), key=lambda c: sum(a * b for a, b in zip(q, index[c]["vec"])))
+        hits += best.split("#")[0] == want_doc
+    return hits / len(golden)
+```
+
+```python
+# demo.py
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent / "dags"))
+from rag_sync import sync, recall_at_1
+
+docs = {"refunds": "Refunds are paid within 7 days of approval. Keep your receipt.",
+        "leave": "Employees get 24 days of annual leave, pro rata.",
+        "travel": "Book travel through the portal. Economy class only."}
+golden = [("when are refunds paid?", "refunds"), ("annual leave days?", "leave"), ("which class for travel?", "travel")]
+
+blue = {}
+print("first load      ", sync(docs, blue, "embed-v1"))
+print("same run again  ", sync(docs, blue, "embed-v1"))
+docs["refunds"] = "Refunds are paid within 14 days of approval. Keep your receipt."
+del docs["travel"]
+docs["laptops"] = "Laptops are replaced every four years."
+print("edit, delete, add", sync(docs, blue, "embed-v1"))
+golden[2] = ("when are laptops replaced?", "laptops")
+try:
+    sync({}, blue, "embed-v1")
+except ValueError as e:
+    print("empty listing   ", e)
+
+# new embedding model: vectors are not comparable, so build a second index and switch only if it passes
+green = {}
+print("build green     ", sync(docs, green, "embed-v2"))
+old, new = recall_at_1(blue, golden, "embed-v1"), recall_at_1(green, golden, "embed-v2")
+alias = "green" if new >= max(old, 0.9) else "blue"
+print(f"recall@1 blue {old:.2f} | green {new:.2f} -> alias points to {alias}")
+```
+
+```python
+# dags/rag_index_dag.py
+import json, pathlib, os
+import pendulum
+from datetime import timedelta
+from airflow.sdk import dag, task
+from rag_sync import sync
+
+BASE = pathlib.Path(os.environ.get("RAG_DIR", "/tmp/rag_demo"))      # stands in for object storage and the vector DB
+
+@dag(schedule="@hourly", start_date=pendulum.datetime(2026, 1, 1, tz="UTC"), catchup=False,
+     max_active_runs=1, default_args={"retries": 1, "retry_delay": timedelta(seconds=5)}, tags=["llm", "rag"])   # one writer at a time
+def rag_index_sync():
+    @task
+    def snapshot() -> str:
+        docs = {p.stem: p.read_text() for p in sorted((BASE / "docs").glob("*.txt"))}
+        out = BASE / "snapshot.json"
+        out.write_text(json.dumps(docs))
+        return str(out)                                   # XCom carries the path, not the documents
+
+    @task
+    def upsert_and_delete(snapshot_path: str):
+        index_path = BASE / "index.json"
+        index = json.loads(index_path.read_text()) if index_path.exists() else {}
+        print("SYNC", sync(json.loads(pathlib.Path(snapshot_path).read_text()), index, "embed-v1"))
+        tmp = index_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(index))
+        tmp.replace(index_path)                           # atomic swap of the file
+
+    upsert_and_delete(snapshot())
+
+rag_index_sync()
+```
+
+```bash
+python -I demo.py
+export RAG_DIR=$(mktemp -d); mkdir -p $RAG_DIR/docs      # put a few .txt files here
+airflow dags test rag_index_sync 2026-10-01              # AIRFLOW__CORE__DAGS_FOLDER points at dags/
+```
+
+**Output (my run):** `demo.py`, then `dags test` run four times on Airflow 3.4.1: a first load of two files, an unchanged rerun, one file removed, and all files removed.
+```text
+first load       {'embedded': 5, 'deleted': 0, 'chunks': 5}
+same run again   {'embedded': 0, 'deleted': 0, 'chunks': 5}
+edit, delete, add {'embedded': 2, 'deleted': 1, 'chunks': 5}
+empty listing    refusing to delete 5 of 5 chunks: is the source listing broken?
+build green      {'embedded': 5, 'deleted': 0, 'chunks': 5}
+recall@1 blue 0.33 | green 1.00 -> alias points to green
+
+SYNC {'embedded': 4, 'deleted': 0, 'chunks': 4}          (run 1: success)
+SYNC {'embedded': 0, 'deleted': 0, 'chunks': 4}          (run 2: success)
+SYNC {'embedded': 0, 'deleted': 2, 'chunks': 2}          (run 3: success)
+ValueError: refusing to delete 2 of 2 chunks ...         (run 4: tried twice, then failed)
+```
+The recall numbers only show the gate working: the old toy embedder is case and punctuation sensitive, so they say nothing about real models. Not executed: a real embedding API, a vector database, a scheduler.
+
+**Follow-ups:**
+- *Why did the guard get retried?* A plain exception uses the task's retries. Raise `AirflowFailException` for errors that a retry cannot fix.
+- *Millions of documents?* Read a change feed instead of a full snapshot, map the embedding step over batches (Q18), cap it with a pool for the API rate limit (Q17).
+- *How do you know it is stale?* Alert on the age of the newest indexed source change, not only on task failure (Q23).
+
+**Common mistakes:**
+- Appending new chunks without removing the old versions.
+- Rebuilding everything on every run.
+- Mixing vectors from two embedding models in one index.
+- Treating an empty source listing as a real delete.
