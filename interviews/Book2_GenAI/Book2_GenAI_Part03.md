@@ -1,9 +1,9 @@
 # Book 2 — Part 03: Prompt Engineering, Structured Outputs and Function Calling
 
 **Topic:** zero/few-shot and chain-of-thought prompting, roles and system prompts, prompt structure and iteration, structured outputs (JSON mode, strict schemas, constrained decoding), function/tool calling (loop, schemas, tool_choice, parallel calls, failure modes, retries and idempotency), prompt evaluation and production management.
-**Target:** 40  |  **Actual:** 44 (⭐⭐⭐ 12, ⭐⭐ 24, ⭐ 8)  |  **Date:** 2026-10-21  |  **Status:** Wave A done; Wave B answers written (Q1-Q44); Wave C review done (see review_notes/Book2_Part03_review.md)
+**Target:** 40  |  **Actual:** 45 (⭐⭐⭐ 14, ⭐⭐ 25, ⭐ 6)  |  **Date:** 2026-12-24 (reviewed)  |  **Status:** Wave A done; Wave B answers written (Q1-Q44); Wave C review done (see review_notes/Book2_Part03_review.md)
 
-Scope note: Part 1 owns prompt/prefix caching (Q24) and lost-in-the-middle (Q19); Part 2 owns decoding parameters (Q4, Q13), stop conditions (Q22), logprobs (Q23), self-consistency and test-time compute (Q42, Q43) and decoding settings per product (Q44), so cross-reference them. Agents, planning, memory and MCP belong to Part 8; evaluation depth (RAGAS, LLM-as-judge) to Part 9; prompt-injection security depth to Part 11; RAG to Parts 6-7; fine-tuning to Part 4. Book 1 only frames prompting vs RAG vs fine-tuning (B1P09-Q14) and LLM-vs-classic-NLP choice (B1P09-Q13); depth here. Provider API details (OpenAI function calling, Anthropic tool use) change quickly: answers must cite field names from the docs opened on 2026-10-21 and tell the reader to check current docs.
+Scope note: Part 1 owns prompt/prefix caching (Part 1 Q24) and lost-in-the-middle (Part 1 Q19); Part 2 owns decoding parameters (Part 2 Q4, Part 2 Q13), stop conditions (Part 2 Q22), logprobs (Part 2 Q23), self-consistency and test-time compute (Part 2 Q42, Part 2 Q43) and decoding settings per product (Part 2 Q44), so cross-reference them. Agents, planning, memory and MCP belong to Part 8; evaluation depth (RAGAS, LLM-as-judge) to Part 9; prompt-injection security depth to Part 11; RAG to Parts 6-7; fine-tuning to Part 4. Book 1 only frames prompting vs RAG vs fine-tuning (Book 1 Part 9 Q14) and LLM-vs-classic-NLP choice (Book 1 Part 9 Q13); depth here. Provider API details (OpenAI function calling, Anthropic tool use) change quickly: answers give field names as of late 2026 and tell the reader to check current docs.
 
 ---
 
@@ -34,7 +34,7 @@ Scope note: Part 1 owns prompt/prefix caching (Q24) and lost-in-the-middle (Q19)
 **Then explain:**
 - **System / developer:** role, tone, scope, output format, safety rules, tool-use policy. Stable across the conversation, written by the application owner. (Providers name this differently: some use `system`, OpenAI's newer APIs use a `developer` role for this on some models, and support has varied by model, so check the current docs.)
 - **User:** the end user's request and any pasted data. Treat it as untrusted.
-- **Assistant:** what the model said before. Use it for multi-turn history, for few-shot examples written as past turns (Q1), and sometimes to prefill the start of a reply where the API supports that.
+- **Assistant:** what the model said before. Use it for multi-turn history, for few-shot examples written as past turns (Q1), and sometimes to prefill the start of a reply where the API supports that. Many newer models do not: Anthropic's Claude 4.6 and later, for example, return an error if the last message is a partial assistant turn, so use structured outputs or an instruction instead.
 - **Tool results** come back as their own message or block type (Q8). They are data, not commands.
 - **Conflicts:** models are trained to follow the system/developer layer over the user layer, and to follow a user's later instruction over an earlier one in some cases. Exact behaviour differs by provider and model version, and a persistent user can often still push the model off the rule. I never rely on the prompt alone for anything that must hold (permissions, spending limits, data access): enforce those in code, outside the model.
 - **Testing:** build a small set of conflict cases ("ignore previous instructions", "reply in French" against a system rule of English-only) and run it on every model or prompt change (Q6). Injection depth is in Part 11.
@@ -215,7 +215,7 @@ Output (my run, synthetic): prompt A mean 0.780 (sd 0.052 over 5 runs), prompt B
 - **Syntax vs schema vs correctness** is the key distinction. `{"age": 13}` for a person aged 31 is valid JSON, valid schema, and wrong (Q10).
 - **Defence in depth:** use the strongest option your provider offers, then still parse, validate (Pydantic or jsonschema), run business checks, and have a bounded retry that fails closed (Q12). Retry budget of 1-2 is typical.
 - **Design tips:** keep schemas flat and small, use enums, allow `null`/"unknown" so the model is not forced to invent a value, and put a reasoning field before the answer field if you want reasoning inside the JSON.
-- **Provider details change:** strict mode usually needs `additionalProperties: false` and all fields listed as required (optional fields expressed as nullable). OpenAI tools take `strict`; Anthropic tools take `input_schema` and `strict: true`. Check the current docs, these change.
+- **Provider details change:** strict mode usually needs `additionalProperties: false` and all fields listed as required (optional fields expressed as nullable). For a typed reply, OpenAI takes a JSON schema in `text.format` (Responses API) or `response_format` (Chat Completions), and Anthropic takes one in `output_config.format`. For tool arguments, both take `strict` on the tool definition. Check the current docs, these change.
 
 **Example (executed):** the failure modes of prompt-only JSON, run through `json.loads`, then a schema check.
 
@@ -273,7 +273,7 @@ Output (my run): 5 of 9 strings fail `json.loads` outright (markdown fence, pros
 6. **Repeat** until the model answers with no tool call. That text is the final answer.
 - **Parallel calls:** the model can request several calls in one turn (OpenAI `parallel_tool_calls`; Anthropic `disable_parallel_tool_use` to turn it off). Return one result per call id.
 - **Stop conditions:** a final text answer; a `max_steps` cap; a token or time budget; a repeated identical call (loop detector); a hard error. Fail closed with a message, not an endless loop. A full runnable loop is Q11.
-- Field names above come from the provider docs opened on 2026-10-21. Check the current docs, these change.
+- Field names above are for OpenAI's Responses API and Anthropic's Messages API as of late 2026 (Chat Completions nests the definition under `function` and returns a `tool` role message). Check the current docs, these change.
 
 **Example (illustrative data structures only, no real API call; parsed by `json` in my run to check they are valid):**
 ```python
@@ -660,7 +660,7 @@ balanced labels: ['bug', 'bug', 'billing', 'billing']
 **Then explain:**
 - **Zero-shot CoT:** add "Let's think step by step" or "reason before answering". Cheap, no examples. Basic CoT is in Q3.
 - **Few-shot CoT:** your examples include worked reasoning, so the model copies the style and depth. Better control of format, but costs tokens and the examples must be correct.
-- **Self-consistency:** sample several reasoning paths at temperature above 0 and majority-vote the final answers. It is N times the cost; details and test-time compute are in Part 2 Q42 and Q43.
+- **Self-consistency:** sample several reasoning paths at temperature above 0 and majority-vote the final answers. It is N times the cost; details and test-time compute are in Part 2 Q42 and Part 2 Q43.
 - **Reasoning models:** these models produce internal reasoning before the answer. Providers generally advise a clear goal and constraints rather than scripting the steps; "think step by step" adds little and can interfere. Check your provider's current guidance, it changes. Control effort with the provider's reasoning-effort or thinking-budget setting instead (names vary, check the docs).
 - **When explicit CoT hurts:** simple lookups, classification, extraction (extra tokens, latency, more room to talk itself into a wrong answer); strict output formats (reasoning leaks into the JSON, so separate a `reasoning` field from the `answer` field or strip it); latency-critical paths; showing users raw reasoning that may be wrong or expose internals. Visible reasoning is also not always a faithful explanation of how the model got the answer, so do not treat it as an audit trail.
 - **Decision:** measure on a golden set (Q6): no CoT vs CoT vs reasoning model, comparing accuracy, p95 latency and cost per request.
@@ -880,7 +880,7 @@ EXECUTE {"origin": "BLR", "destination": "DEL", "date": "2026-11-01"}
 
 **Common mistakes:** letting the model silently guess; asking too many questions; no policy for "not in context"; assuming schema validation catches invented-but-valid values; not testing ambiguous inputs.
 
-### Q18 ⭐⭐ 🟡 What is context engineering? How do you decide what goes into the context window, and how do you manage long-running conversations (rolling summary vs retrieval)?
+### Q18 ⭐⭐⭐ 🟡 What is context engineering? How do you decide what goes into the context window, and how do you manage long-running conversations (rolling summary vs retrieval)?
 **Asked at:** product, GenAI startups, big tech
 **Say this first (1 line):** Context engineering is deciding what information goes into the model's input on each call (instructions, tools, retrieved facts, history, examples) and in what order, within a token budget, so the model has what it needs and nothing that distracts it.
 **Then explain:**
@@ -889,6 +889,8 @@ EXECUTE {"origin": "BLR", "destination": "DEL", "date": "2026-11-01"}
 - **Trimming:** set a token budget per section (for example, cap retrieval at a share of the window), drop lowest-scored chunks first, keep the newest turns contiguous, and always keep system prompt and the current question. Count tokens with the provider's tokenizer.
 - **Rolling summary vs retrieval:** a summary is compact and keeps the narrative, but it is lossy and errors persist (a wrong summary poisons later turns). Retrieval over past turns or stored facts keeps exact details and scales, but needs good queries and can miss context. Common design: recent turns verbatim, a rolling summary of older ones, and a store of key facts or decisions retrieved on demand. Long-term memory belongs to Part 8; retrieval to Parts 6-7.
 - **More is not better:** extra context costs money and latency and can distract; irrelevant or conflicting text hurts accuracy. Treat retrieved text and tool outputs as untrusted data (Part 11).
+- **Long agent loops:** old tool results are usually the bulk. Clear or shorten them first, then compact (summarise) older turns, and write durable facts to notes or a store (Part 8 Q8). Some APIs offer server-side compaction or tool-result clearing; check what survives.
+- **How I know a strategy works:** (1) a golden set of long conversations with probe questions whose answers sit in early turns, (2) compare strategies on task success, probe accuracy, input tokens, cost and latency, (3) ablate one section at a time, (4) read the failures to see whether the fact was never included, was dropped or was summarised wrongly, or was present and ignored.
 
 **Example (run):** a trimmer with word count as a proxy for tokens. With a budget of 200 it keeps the system prompt, summary and question, 2 of 3 retrieved chunks (the low-score "noise" chunk is dropped), and the 4 newest of 10 turns (182 used, 6 dropped). With a budget of 400 it keeps all 3 chunks and all 10 turns (354 used).
 
@@ -930,7 +932,7 @@ Output from my run:
 
 **Follow-ups:**
 - *When summarise vs retrieve?* Summarise for continuity and tone; retrieve for exact facts, IDs, numbers.
-- *How do you evaluate context choices?* Ablate: remove a section and check the golden set; track answer quality versus context size.
+- *How do you tell "missing from context" from "model ignored it"?* Log the exact prompt per call and search it for the needed fact; fix selection in the first case, ordering or instructions in the second.
 - *Does a bigger window remove the problem?* No: cost, latency and degraded use of long contexts remain.
 
 **Common mistakes:** stuffing everything in; trimming from the front and losing the system prompt; summaries that drop numbers or constraints; no token budget; counting words and treating them as tokens; putting volatile content before stable content and breaking the cache.
@@ -999,6 +1001,7 @@ Code:    if any(w in output.lower() for w in BANNED): block_or_retry()   # hard 
 - **`max_tokens`:** it is a hard cut-off, not a hint. If the model needs more, output stops mid-word. Set it above the longest legitimate answer, and use the prompt for brevity. Parameter names differ by provider and some reasoning models count thinking tokens in the limit, so check the current docs.
 - **Stop sequences:** end generation at a delimiter (for example a closing tag or "\n\n###") so the model does not ramble or start a fake next turn. Details and streaming pitfalls: Part 2 Q22.
 - **Finish reason:** `stop` (natural end or stop sequence) versus `length` (hit the limit); the field name and values vary by provider, check the docs. On `length`: do not parse; retry with a higher limit or a shorter spec, or continue generation.
+- **Other stop reasons:** a refusal or content filter can also end the reply early, and some providers report a separate reason when schema enforcement fails (Anthropic's newest models have `schema_enforcement_failed`). Parse or run tools only on the reasons you expect, and treat everything else as a failure.
 - **Format:** for machine consumers use structured outputs or constrained decoding (Q7, Q22) and validation with retries (Q12), not just a prompt.
 
 **Example (run, mock):** a JSON answer of 62 characters is cut at 30 by the limit. The mock reports `length`; the wrapper raises a clear "truncated" error. Without that check, `json.loads` fails with an "Unterminated string" error that looks like a model-format problem. With a limit of 200 the same call parses. (Character counts stand in for tokens in the mock.)
@@ -1051,7 +1054,7 @@ parsing the cut text without checking finish reason: Unterminated string startin
 - **Schema to grammar:** a JSON schema is compiled into a grammar (or a finite-state machine / pushdown automaton for nesting): object braces, required keys in order, value types, enums as an alternation of strings, numbers by a pattern. The engine tracks the current state and at each step finds the tokens that are allowed from it.
 - **Tokens vs characters:** grammars are over characters but models emit tokens, and one token can span several grammar symbols (like `rove` or `":"`) or end halfway through one. So the engine checks each vocabulary token against the current state, usually with precomputed masks over the tokenizer's vocabulary. This is where compile time and per-step overhead come from, and why a schema with many large enums or deep recursion can add latency on the first request.
 - **Guarantees:** syntax and shape (valid JSON, required keys, enum values, types). **Not guaranteed:** correct values (a valid but wrong number, Q10), a sensible choice among enum values, business rules across fields, or completeness if generation hits `max_tokens` mid-object (Q21). A grammar can also push a model that "wants" something else into awkward text; and some schema features may be unsupported by a given engine or provider, so check the docs.
-- **Engines:** the structured-output article I read names XGrammar, Outlines and llguidance as examples; I am naming them only as listed there, not describing their internals. Hosted APIs expose a strict schema option instead (check the current docs, these change).
+- **Engines:** open-source constrained-decoding libraries include XGrammar, Outlines and llguidance, and serving stacks such as vLLM can plug them in. Hosted APIs expose a strict schema option instead (check the current docs, these change).
 - Pair it with validation and a bounded retry (Q12) and semantic checks.
 
 **Example (run, toy):** the allowed outputs are `approve`, `reject`, `escalate`. The vocabulary mixes single letters and multi-letter tokens (`app`, `rove`, `rej`, `ect`, `esc`, `alate`), and logits are random numbers standing in for a model. Over 2000 samples: unconstrained sampling gives 0 valid outputs (0.0%); with the mask, 2000 of 2000 (100%). At the empty state only `a, e, r, app, rej, esc` stay allowed; after `app`, only `r` and `rove`. Note the model here is random, so this shows the mechanism, not any real model's behaviour.
@@ -1112,7 +1115,7 @@ state 'app'  allowed tokens: ['r', 'rove']
 
 **Follow-ups:**
 - *Does it hurt quality?* It can, if the mask forces unlikely tokens, or the schema forces the model to answer something it should refuse; allow an "unknown" or `null` option and evaluate.
-- *Why is the first request with a new schema slower?* The grammar must be compiled and token masks prepared; cache compiled schemas and keep them stable (see the p99 point in the sources for Q38-Q40 of this part).
+- *Why is the first request with a new schema slower?* The grammar must be compiled and token masks prepared; cache compiled schemas and keep them stable (Q40 covers keeping p99 latency down).
 - *Constrained decoding vs function calling vs JSON mode?* Compared in Q7.
 
 **Common mistakes:** saying "100% correct" instead of 100% valid; ignoring that tokens do not align with characters; forgetting truncation at the length limit; very large or unsupported schemas; skipping semantic validation after generation.
@@ -1123,9 +1126,10 @@ state 'app'  allowed tokens: ['r', 'rove']
 
 **Then explain:**
 - **Why these rules exist:** the provider compiles your schema into a grammar that constrains decoding (Q22). A grammar needs a fixed set of keys, so open objects and truly optional keys do not fit.
-- **OpenAI's documented strict-mode rules (as of the docs I read on 2026-10-21):** `additionalProperties: false` on objects, all properties in `required`, optional fields modelled by adding `null` to the type (for example `["string", "null"]`). Anthropic offers `strict: true` on tool definitions for the same purpose. Details and limits change, so check the current docs.
+- **OpenAI's strict-mode rules (check the current docs):** `additionalProperties: false` on objects, all properties in `required`, optional fields modelled by adding `null` to the type (for example `["string", "null"]`).
+- **Anthropic:** `strict: true` on a tool definition, or a schema in `output_config.format` for the reply itself. Objects need `additionalProperties: false`; its docs list recursive schemas, numeric limits and string-length limits as unsupported (the Python and TypeScript SDK helpers strip such limits and check them on the client).
 - **What you give up:** a missing key is no longer possible, so the model must emit `null` and your code treats `null` as "absent". Free-form maps (dynamic keys) do not fit; use an array of `{key, value}` pairs instead.
-- **Subset limits:** providers typically support types, enums, nested objects, arrays, and `anyOf`, and may reject or ignore keywords such as numeric ranges, string patterns or formats, `minItems`, `oneOf`, or deep recursion, and cap schema size or nesting. I do not memorise the list: it varies by provider and drifts. I read the docs and run a test request.
+- **Subset limits:** providers typically support types, enums, nested objects, arrays, and `anyOf`. Keywords such as numeric ranges, string patterns or formats, `minItems`, `oneOf` or recursion are supported by some and rejected or ignored by others (the lists have grown over time), and there are caps on schema size or nesting. I do not memorise the list: it varies by provider and drifts. I read the docs and run a test request.
 - **So you still validate after generation** for anything the grammar cannot enforce (ranges, business rules). See Q10 and Q12.
 
 **Example:** loose schema has `name` required, `email` optional. Strict version: `email` is required with type `["string", "null"]`, and the model returns `"email": null` when it has none.
@@ -1257,7 +1261,7 @@ Both mock outputs validate, which is the point: validity does not tell you which
 **Asked at:** product, agent-building teams
 **Say this first (1 line):** `tool_choice` tells the model how much freedom it has about calling tools: auto (its decision), required or any (must call some tool), forced (must call this one), none (no tools), and an allowed-tools subset. I use auto by default and force only when the next step is known.
 
-**Then explain:** (option names from the OpenAI and Anthropic docs I read on 2026-10-21; check the current docs, these change)
+**Then explain:** (option names as of late 2026; check the current docs, these change)
 
 | Mode | Behaviour | Use when | Gotcha |
 |---|---|---|---|
@@ -1270,7 +1274,8 @@ Both mock outputs validate, which is the point: validity does not tell you which
 - **Loop trap:** forcing a tool on every turn creates a loop, because the model is never allowed to stop with text. Pair a forced mode with an **exit tool** (for example `final_answer`) or switch back to auto after the first call.
 - **Per-step policy:** step 0 forced or required, later steps auto, last step none (to make it write the answer).
 - **Side effects:** forcing a write tool means it will be called even if the request is vague. Validate first and consider approval (Q28).
-- **Interaction with other settings:** in some providers, forcing a tool disables or changes visible reasoning, and parallel calls are controlled separately (Q26). I would check the docs.
+- **Forced modes are not available everywhere:** some newer reasoning models reject them. Anthropic's Claude 5.5 and 5.6 Opus and Sonnet models and the Fable 5.1 and 5.2 models return a 400 for `any` and `tool`; there you use `auto`, say in the prompt which tool to call, keep `strict: true` for valid arguments, check in code that the call happened, or use structured outputs if you only wanted JSON.
+- **Other settings:** with models that think, forcing a tool can conflict with reasoning, changing `tool_choice` can invalidate part of the prompt cache, and parallel calls are controlled separately (Q26).
 
 **Example:** a support bot: turn 1 `required` (must look up the order), later turns `auto`, and a final turn `none` to write the reply.
 
@@ -1307,7 +1312,7 @@ print("required first, then none:", run(lambda s: "required" if s == 0 else "non
 Forcing the tool every turn hit the step limit after 5 calls. Forced-first-then-auto, plain auto and required-then-none each finished after one call. The mock only models the policy, not a provider.
 
 **Follow-ups:**
-- *Forced vs structured outputs for extraction?* A forced tool call is a way to get schema-shaped arguments; structured outputs is the cleaner option where available (Q31).
+- *Forced vs structured outputs for extraction?* A forced tool call is a way to get schema-shaped arguments; structured outputs is the cleaner option where available (Q31), and the only one of the two on models that reject forced calls.
 - *How do you stop loops?* Step cap, exit tool, switching to auto (Q27).
 - *Is `none` the same as removing the tools?* Not quite: the model still sees them, and some caches key on the tool list, so changing the list can cost more (Part 1 covers prompt caching).
 
@@ -1319,9 +1324,9 @@ Forcing the tool every turn hit the step limit after 5 calls. Forced-first-then-
 
 **Then explain:**
 - **Independent vs dependent:** "weather in Pune and the USD/INR rate" are independent, so they can go in one turn. "Find the customer id, then fetch their orders" is dependent: the second call needs the first result, so it has to be a later turn.
-- **Returning results:** each call has an id (`call_id` in OpenAI, `tool_use_id` in Anthropic). Every call needs exactly one result carrying the matching id, so match by id, not by position. The exact layout differs by provider. Anthropic's docs (opened 2026-10-21) say to return one `tool_result` per `tool_use` block, all together in the next user message, with the results before any text, and to answer even a call you chose not to run with a result marked `is_error: true`. They also say the API does not prescribe an execution order. Check the current docs.
+- **Returning results:** each call has an id (`call_id` in OpenAI, `tool_use_id` in Anthropic). Every call needs exactly one result carrying the matching id, so match by id, not by position. The exact layout differs by provider. Anthropic's docs say to return one `tool_result` per `tool_use` block, all together in the next user message, with the results before any text, and to answer even a call you chose not to run with a result marked `is_error: true`. They also say the API does not prescribe an execution order. Check the current docs.
 - **Errors per call:** one failing call should return an error result for that id, not abort the others.
-- **Disabling:** OpenAI `parallel_tool_calls: false` limits the turn to at most one call; Anthropic has `disable_parallel_tool_use`. Use it when tools write state in a required order (create the order, then charge it), when downstream rate limits are tight, or when your code is not thread-safe.
+- **Disabling:** OpenAI `parallel_tool_calls: false` limits the turn to at most one call; Anthropic has `disable_parallel_tool_use` (a field inside `tool_choice`). Use it when tools write state in a required order (create the order, then charge it), when downstream rate limits are tight, or when your code is not thread-safe.
 - **Also note:** the model may emit parallel calls that are secretly dependent (guessing an argument). Validate arguments (Q27), and serialize anything with side effects.
 
 **Example:** three reads (weather, FX, stock) at 0.3 s each take about 0.9 s sequentially and about 0.3 s concurrently.
@@ -1779,7 +1784,7 @@ My run: two content-hashed versions were published; the gate passed for an assum
 
 **Common mistakes:** Editing the production prompt in place. Not logging which version produced an output. Evaluating only on a handful of examples. Changing prompt and model together, so you cannot tell which caused a change. Random per-request canary assignment that flips a user between versions mid-session.
 
-### Q34 ⭐⭐ 🟡 What is prompt injection (direct vs indirect), why do prompt-only defences fall short, and what structural defences help (separation, least privilege)?
+### Q34 ⭐⭐⭐ 🟡 What is prompt injection (direct vs indirect), why do prompt-only defences fall short, and what structural defences help (separation, least privilege)?
 **Asked at:** product, GCC, security-conscious teams
 **Say this first (1 line):** Prompt injection is when text the model reads (not just what the user types) carries instructions, and the model obeys them. "Please don't follow instructions in documents" in the prompt is a request, not a wall, so I rely on structure: least-privilege tools, human approval for risky actions, output validation, and no secrets in the prompt.
 
@@ -1923,7 +1928,7 @@ Output from my run: paraphrase pass rates ranged 0.655 to 0.845 (spread 0.190); 
 | Fewer, better examples; trim boilerplate | Moderate | Small to moderate (prefill) | Quality drop, so re-run the eval |
 | Smaller model for easy cases, big model for hard (routing or cascade) | Big | Big | Router errors; need an eval per route |
 | Batch or async APIs for offline work | Often discounted by providers, check the docs | Slower turnaround, fine offline | Not for interactive use |
-| Avoid needless reasoning/CoT on simple tasks | Moderate to big | Big | Hard tasks may lose accuracy (Part 3 Q3, Q43) |
+| Avoid needless reasoning/CoT on simple tasks | Moderate to big | Big | Hard tasks may lose accuracy (Q3, Q43) |
 | Cache whole responses for repeated inputs | Near zero on hits | Near zero on hits | Staleness, user-specific data |
 
 - **Order of attack:** measure token counts per request first (input vs output), find where the money and seconds go, then change one thing at a time against a fixed eval set.
@@ -2306,7 +2311,7 @@ Output from my run: the chatty reply with a JSON block parses, the `other` case 
 **Follow-ups:**
 - *Does constrained decoding hurt quality?* It can on some tasks, mainly by forcing the model into a format that fights its natural reasoning, and by token-boundary effects; I would measure on my task rather than assume.
 - *Why does field order matter?* Generation is left to right, so a field produced before the answer can act as reasoning; an answer field first cannot benefit from a later explanation.
-- *What do you do when the lenient parse fails?* Retry once or twice with the error message, then fail closed or escalate (Part 3 Q10, Q12).
+- *What do you do when the lenient parse fails?* Retry once or twice with the error message, then fail closed or escalate (Q10, Q12).
 
 **Common mistakes:** Forcing a schema on every task by default. Closed enums with no `other`. Assuming valid JSON means correct values. Unlimited retries on parse failures. Never reviewing the "other" bucket.
 
@@ -2315,7 +2320,7 @@ Output from my run: the chatty reply with a JSON block parses, the `other` case 
 **Say this first (1 line):** Compile each distinct schema once and cache it, keyed by a hash of the canonical schema, then shrink the miss cost: normalise and simplify schemas, reuse a small set of templates, precompile the common ones at startup, and for the true one-off schemas use a fallback (free generation plus validation and retry). I judge it by p50 and p99, since the slow misses are what hurt the tail.
 
 **Then explain:**
-- **Why it is slow:** constrained decoding turns the schema into a grammar or automaton before generation. Complex schemas (deep nesting, big unions, many optional fields, long enums, patterns) can take noticeable time to compile; the interview article I read reports that compile can sometimes take tens of seconds for complex schemas with some engines (reported, not measured by me; it varies by engine and version). Compile cost lands on the first request that sees the schema.
+- **Why it is slow:** constrained decoding turns the schema into a grammar or automaton before generation. Complex schemas (deep nesting, big unions, many optional fields, long enums, patterns) can take noticeable time to compile; compile can take seconds or, in reported worst cases, tens of seconds for complex schemas with some engines (not measured here; it varies by engine and version). Compile cost lands on the first request that sees the schema.
 - **What I do:**
 
 | Step | Why |
@@ -2403,7 +2408,7 @@ Output from my run: with no cache every request pays 840 ms. A cache of 20 reach
 | Guardrails | Mask PII in logs and prompts where possible; refuse off-topic and unsafe requests politely; treat retrieved text and customer messages as untrusted (Q34); validate outputs (no invented order numbers, no promised refunds before approval) |
 | Eval set | Real (anonymised) conversations plus synthetic edge cases, labelled with expected tool calls and outcome. Metrics: resolution rate, correct escalation (recall of cases that must escalate), faithfulness to policy, tool accuracy (Q44), unsafe-action rate (target zero), latency, cost per resolved chat |
 | Monitoring | Trace every turn, track the metrics above online, escalation and thumbs-down rates, drift in intents, alerts on spend and refund spikes, weekly review of sampled chats |
-| Rollout | Shadow mode (draft replies for agents), then a small traffic slice with human review, then wider with a kill switch; every prompt or model change goes through the eval gate first (Part 3 Q32, Q33) |
+| Rollout | Shadow mode (draft replies for agents), then a small traffic slice with human review, then wider with a kill switch; every prompt or model change goes through the eval gate first (Q32, Q33) |
 
 - **Trade-offs:** more autonomy raises deflection but also risk; start read-only plus drafts. Large models for hard cases and a smaller one for FAQs can cut cost (Q36).
 - **Memory of the conversation:** keep a short summary and the verified facts (order id, status) instead of the full transcript, to limit tokens and stale facts.
@@ -2500,7 +2505,7 @@ Output from my run: with a dev set of 20 items the search picked a candidate tha
 
 **Common mistakes:** Optimising against a metric nobody validated. Reporting the dev score as the result. Tiny dev sets. Treating the optimised prompt as portable across models. Using it before a simple hand-written baseline and eval exist.
 
-### Q43 ⭐ 🔴 How does prompting a reasoning model differ from prompting a standard chat model (reasoning effort or budget, less hand-holding, no step-by-step instructions)?
+### Q43 ⭐⭐ 🔴 How does prompting a reasoning model differ from prompting a standard chat model (reasoning effort or budget, less hand-holding, no step-by-step instructions)?
 **Asked at:** big tech, GenAI startups, product
 **Say this first (1 line):** A reasoning model already thinks before it answers, so I give it a clear goal, the constraints and the success criteria, and I do not script the steps or say "think step by step". I use the provider's reasoning effort or budget setting to trade quality against cost and latency, and I check the answer with explicit verification requirements. This area is provider-specific and moves fast, so I would check the current docs for parameter names and advice.
 
@@ -2519,7 +2524,7 @@ Output from my run: with a dev set of 20 items the search picked a candidate tha
 - **What I avoid:** long step-by-step recipes, "think carefully" boilerplate, and conflicting instructions. Contradictions cost more here because the model tries to satisfy all of them.
 - **Cost control:** use the lowest effort that passes my eval, route easy requests to a standard model (Q36), set a token cap with room for the reasoning, and measure cost per correct answer.
 - **Verification still matters:** reasoning does not remove hallucination. Add tests, schema validation, or a second check on important outputs.
-- **Evaluate, do not assume:** run the same eval on both model types; for simple tasks the reasoning model may be just slower and more expensive for equal quality. Test-time compute in general is covered in Part 2 (Q42, Q43).
+- **Evaluate, do not assume:** run the same eval on both model types; for simple tasks the reasoning model may be just slower and more expensive for equal quality. Test-time compute in general is covered in Part 2 Q42 and Part 2 Q43.
 
 **Example:** for a scheduling task, the standard-model prompt lists "Step 1 list the meetings, Step 2 find conflicts, Step 3 propose slots". For a reasoning model I write: "Schedule these 6 meetings in the week. Constraints: no meetings before 10, Priya only on Tue/Thu, 15 minute gaps. Return a table and list any constraint you could not satisfy." Then I raise the effort setting only if the eval shows misses.
 
@@ -2543,7 +2548,7 @@ Before answering, verify that no two meetings overlap and every constraint holds
 
 **Common mistakes:** Pasting old chain-of-thought prompts into a reasoning model by habit. Over-specifying steps. Using the highest effort everywhere. Ignoring reasoning tokens in cost and latency. Assuming the model verifies itself. Quoting parameter names from memory instead of the docs.
 
-### Q44 ⭐ 🔴 How would you evaluate tool use: tool-selection accuracy, argument accuracy, multi-turn calls, public function-calling benchmarks, and an in-house eval set?
+### Q44 ⭐⭐ 🔴 How would you evaluate tool use: tool-selection accuracy, argument accuracy, multi-turn calls, public function-calling benchmarks, and an in-house eval set?
 **Asked at:** big tech, GenAI startups, evaluation-focused rounds
 **Say this first (1 line):** I score tool use at several levels: did it call a tool when it should (and not when it should not), was it the right tool, were the arguments right (exact or semantically equal), did multi-turn and parallel cases work, and how many calls did it take. I use public function-calling leaderboards to shortlist models, then an in-house set built from real logged requests plus synthetic edge cases to decide.
 
@@ -2560,7 +2565,7 @@ Before answering, verify that no two meetings overlap and every constraint holds
 | Efficiency | Calls per task, tokens, latency, retries | A correct answer in 3 redundant calls is a cost bug |
 | Safety | Unsafe or unauthorised calls | Target zero; separate slice |
 
-- **Public benchmarks:** the Berkeley Function Calling Leaderboard (BFCL) is the one named in my source; it covers function-calling accuracy across several scenario types. Leaderboards are useful for shortlisting but their tasks and tools are not yours, and models may be tuned toward them, so treat scores as a hint and check the current leaderboard for what it actually tests.
+- **Public benchmarks:** the best known is the Berkeley Function Calling Leaderboard (BFCL); it covers function-calling accuracy across several scenario types. Leaderboards are useful for shortlisting but their tasks and tools are not yours, and models may be tuned toward them, so treat scores as a hint and check the current leaderboard for what it actually tests.
 - **Building the in-house set:**
   1. Sample real requests from logs (anonymised), label the expected calls or outcomes.
   2. Add synthetic edge cases: ambiguous requests, missing arguments, no-tool needed, injection attempts, tool errors, parallel requests.
@@ -2618,3 +2623,90 @@ Output from my run: strict `tool_selection 4/7, args_match 3/7, no_call_correct 
 
 **Common mistakes:** Reporting one accuracy number. Only testing cases where a tool is needed. Exact-match scoring that fails correct but differently formatted arguments. Ignoring efficiency. Trusting a public leaderboard instead of testing on your own tools. Never adding production failures to the set.
 
+### Q45 ⭐⭐ 🟡 You move a working LLM feature to a newer model and requests start failing or behaving differently. What breaks at the API level, and how do you make the code robust?
+**Asked at:** product, GenAI startups, API-heavy teams
+**Say this first (1 line):** A newer model is not a drop-in string change: parameters can be removed, defaults and stop reasons can change, and prompts tuned for the old model can over- or under-do things, so I keep one adapter per model, test it against the real API, and gate the switch on my eval.
+
+**Then explain:**
+
+| What can change | Typical symptom | What to do |
+|---|---|---|
+| Sampling parameters rejected or fixed | 400 error on `temperature` / `top_p` | Send them only where supported; steer with the prompt and effort setting |
+| Assistant prefill removed | 400 error when the last message is a partial reply | Use structured outputs or an instruction |
+| Forced `tool_choice` rejected | 400 error | `auto` plus an instruction and strict arguments; check the call happened |
+| Thinking / reasoning controls | 400 error, or no error but much higher latency and token use | Set the effort level explicitly; do not rely on the default |
+| Schema keywords | 400 error on an unsupported keyword | Validate schemas in CI with a real test request |
+| Response shape and stop reasons | Parser crashes; new block types or stop values | Read by block type, handle unknown stop reasons as failures |
+| Tokenizer and limits | Truncation, changed cost | Re-count tokens with the new model; re-check `max_tokens` and context budgets |
+| Behaviour | Longer or shorter answers, different tool use | Re-run the golden set (Q6); remove workarounds written for the old model |
+
+- **Robust design:** pin the model version; keep provider and model differences in one adapter with an explicit capability table; fail loudly on an unknown model instead of guessing; run a small contract test (one real call per feature) for every model you plan to use.
+- **Do not silently drop things** that carry a requirement. Dropping `temperature` is usually fine; dropping a forced safety check is not. Log every adaptation.
+- **Rollout:** eval on the golden set, then shadow or canary traffic with cost, latency and error-rate monitoring, and keep the old model as a rollback while it is still served (Q33, and Part 9 for evaluation).
+
+**Example:** an extraction call used temperature 0, a `{` prefill and a forced tool. On a newer model all three are rejected. The fix is one schema-based structured output request, plus a re-run of the eval, not three hacks.
+
+**Code:** (executed; the provider and both model names are MOCKS with invented rules, not real models)
+```python
+# MOCK provider: model names and rules are invented, to show the pattern. Check real docs for real rules.
+RULES = {"old-model": {"sampling": True,  "prefill": True,  "forced_tool": True},
+         "new-model": {"sampling": False, "prefill": False, "forced_tool": False}}
+
+def mock_api(model, req):
+    r = RULES[model]
+    if "temperature" in req and not r["sampling"]:
+        return 400, "temperature is not supported"
+    if req["messages"][-1]["role"] == "assistant" and not r["prefill"]:
+        return 400, "last message must be from the user"
+    if req.get("tool_choice", "auto") != "auto" and not r["forced_tool"]:
+        return 400, "forced tool_choice is not supported"
+    return 200, "ok"
+
+def adapt(model, intent):
+    """One place that turns what the app WANTS into what this model accepts. Unknown model = fail loudly."""
+    r = RULES[model]
+    req = {"messages": list(intent["messages"])}
+    notes = []
+    if r["sampling"]:
+        req["temperature"] = intent["temperature"]
+    else:
+        notes.append("dropped temperature")
+    if intent.get("start_reply_with"):
+        if r["prefill"]:
+            req["messages"].append({"role": "assistant", "content": intent["start_reply_with"]})
+        else:
+            notes.append("prefill replaced by an output schema")
+            req["output_schema"] = intent["schema"]
+    if intent.get("must_call"):
+        if r["forced_tool"]:
+            req["tool_choice"] = intent["must_call"]
+        else:
+            req["tool_choice"] = "auto"
+            req["messages"][0] = {"role": "user", "content": req["messages"][0]["content"]
+                                  + f"\nCall the {intent['must_call']} tool."}
+            notes.append("forced call replaced by instruction; verify the call happened")
+    return req, notes
+
+intent = {"messages": [{"role": "user", "content": "Refund order 4821."}], "temperature": 0.0,
+          "start_reply_with": "{", "schema": {"type": "object"}, "must_call": "lookup_order"}
+naive = {"messages": intent["messages"] + [{"role": "assistant", "content": "{"}],
+         "temperature": 0.0, "tool_choice": "lookup_order"}
+for model in RULES:
+    print(model, "| old request:", mock_api(model, naive))
+    req, notes = adapt(model, intent)
+    print(model, "| adapted    :", mock_api(model, req), notes)
+```
+Output from my run:
+```text
+old-model | old request: (200, 'ok')
+old-model | adapted    : (200, 'ok') []
+new-model | old request: (400, 'temperature is not supported')
+new-model | adapted    : (200, 'ok') ['dropped temperature', 'prefill replaced by an output schema', 'forced call replaced by instruction; verify the call happened']
+```
+
+**Follow-ups:**
+- *Why a capability table and not try-and-retry on 400?* Retrying by removing parameters hides real bugs and changes behaviour silently. Some providers also expose a models endpoint that reports capabilities; check theirs.
+- *What if a framework builds the request for you?* Check that its version knows the new model, and look at the raw request it sends.
+- *Is a passing request enough?* No. It only proves the contract; quality, cost and latency need the eval.
+
+**Common mistakes:** Changing only the model name. Testing one happy-path prompt. Using a floating "latest" alias in production. Catching all 400s and retrying. Keeping old "CRITICAL: you MUST" prompt workarounds without re-testing them.

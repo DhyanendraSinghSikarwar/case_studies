@@ -1,9 +1,9 @@
 # Book 2 — Part 02: Tokenization, Pretraining, Scaling Laws and Decoding
 
 **Topic:** subword tokenizers (BPE, WordPiece, Unigram, byte-level), token economics, pretraining objective, data pipeline, optimisation recipe and precision, scaling laws and compute estimates, and decoding strategies (greedy, sampling, beam, penalties, determinism, logprobs, test-time compute).
-**Target:** 40  |  **Actual:** 44 (⭐⭐⭐ 13, ⭐⭐ 21, ⭐ 10)  |  **Date:** 2026-10-21  |  **Status:** Wave A done; Wave B answers written (Q1-Q44); Wave C review done (see review_notes/Book2_Part02_review.md)
+**Target:** 40  |  **Actual:** 45 (⭐⭐⭐ 13, ⭐⭐ 21, ⭐ 11)  |  **Date:** 2026-12-24 (reviewed)  |  **Status:** Wave A done; Wave B answers written (Q1-Q44); Wave C review done (see review_notes/Book2_Part02_review.md)
 
-Scope note: Part 1 already covers input embeddings, unembedding and the vocabulary's effect on model size (Q25), BERT vs GPT objectives (Q16), training-stability tricks (Q44) and multi-token prediction (Q45). Here those are cross-referenced, not repeated. Overlaps with Book 1 are intentional but deeper here: subword tokenization (B1P09-Q27: here the merge algorithm, byte-level and design trade-offs), LM perplexity (B1P09-Q18: here bits-per-byte and cross-tokenizer comparison), beam search (B1P09-Q44: here cost and length normalisation), LR schedules, loss curves and mixed precision (B1P08-Q14/Q16/Q40: here LLM-pretraining specifics), benchmark contamination (B1P01-Q34: here decontamination of a corpus), and calibration from logprobs (B1P03-Q44: here logprob mechanics). Answers must cross-reference, not copy. Constrained/structured decoding belongs to Part 3, fine-tuning to Part 4, RLHF/DPO to Part 5, and speculative decoding, PagedAttention and serving to Part 10. Generic distributed-training and MLOps detail belongs to Book 4.
+Scope note: Part 1 already covers input embeddings, unembedding and the vocabulary's effect on model size (Part 1 Q25), BERT vs GPT objectives (Part 1 Q16), training-stability tricks (Part 1 Q44) and multi-token prediction (Part 1 Q45). Here those are cross-referenced, not repeated. Overlaps with Book 1 are intentional but deeper here: subword tokenization (Book 1 Part 9 Q27: here the merge algorithm, byte-level and design trade-offs), LM perplexity (Book 1 Part 9 Q18: here bits-per-byte and cross-tokenizer comparison), beam search (Book 1 Part 9 Q44: here cost and length normalisation), LR schedules, loss curves and mixed precision (Book 1 Part 8 Q14, Book 1 Part 8 Q16 and Book 1 Part 8 Q40: here LLM-pretraining specifics), benchmark contamination (Book 1 Part 1 Q34: here decontamination of a corpus), and calibration from logprobs (Book 1 Part 3 Q44: here logprob mechanics). Answers must cross-reference, not copy. Constrained/structured decoding belongs to Part 3, fine-tuning to Part 4, RLHF/DPO to Part 5, and speculative decoding, PagedAttention and serving to Part 10. Generic distributed-training and MLOps detail belongs to Book 4.
 
 ---
 
@@ -18,7 +18,7 @@ Scope note: Part 1 already covers input embeddings, unembedding and the vocabula
 - **BPE:** start from characters (or bytes), repeatedly merge the most frequent adjacent pair. Encoding replays the merges in order. Used by GPT-style and Llama-style models.
 - **WordPiece:** also builds by merging, but picks the pair that most improves training-data likelihood (not raw count). Encoding is greedy longest-match, with `##` continuation pieces. BERT uses it.
 - **Unigram (SentencePiece):** goes the other way. Start with a big candidate vocabulary and prune pieces that hurt corpus likelihood least. It gives a probabilistic segmentation, so you can sample several splits (subword regularisation). SentencePiece is a library that works on raw text, treats space as a symbol, and needs no pre-tokenizer, which suits languages without spaces. It can train BPE or Unigram.
-- Basics are in B1P09-Q27. Here the point is the mechanism and the trade-offs.
+- Basics are in Book 1 Part 9 Q27. Here the point is the mechanism and the trade-offs.
 
 **Example:** My toy BPE below trained on 17 words (10 merges). "lowest" was never in the corpus, yet it encodes as `low` + `est</w>`. A word-level vocabulary would give `<UNK>`.
 
@@ -65,7 +65,7 @@ Output from my run: `newest ['newest</w>']`, `lowest ['low', 'est</w>']`, `wides
 **Then explain:**
 - **Greedy** (argmax, same as temperature 0): fast and deterministic in principle, but short-sighted. A locally best token can lead to a poor sequence, and it tends to loop and repeat.
 - **Sampling:** randomness gives variety and more natural text. Pure sampling can pick junk from the long tail, so in practice it is combined with temperature, top-k or top-p (Q4).
-- **Beam search:** tracks k candidates by cumulative log-probability. It finds higher-probability sequences than greedy, but costs about k times the compute and memory, has no randomness, and often yields dull, repetitive text for open-ended generation. Scores need length normalisation or short outputs win (a sum of negative log-probs favours short sequences). Deeper treatment in B1P09-Q44.
+- **Beam search:** tracks k candidates by cumulative log-probability. It finds higher-probability sequences than greedy, but costs about k times the compute and memory, has no randomness, and often yields dull, repetitive text for open-ended generation. Scores need length normalisation or short outputs win (a sum of negative log-probs favours short sequences). Deeper treatment in Book 1 Part 9 Q44.
 - **When:** extraction, classification, code, SQL, tool-call JSON: greedy or low temperature. Chat and creative writing: sampling with top-p. Translation, summarisation, ASR (one right answer, fixed-length-ish output): beam search is classic. Most modern chat APIs expose sampling only.
 - Caveat: temperature 0 is not a guarantee of identical outputs across runs (batching and floating-point order can change results).
 
@@ -136,6 +136,7 @@ print(F.cross_entropy(logits[:, :-1].reshape(-1, V), lab[:, 1:].reshape(-1), ign
 - **Top-k:** fixed cutoff. Simple, but k is blind to context: k=40 is too loose when the model is sure and too tight when many continuations are valid.
 - **Top-p (nucleus):** adaptive cutoff. Sort by probability, keep tokens until cumulative mass reaches p. A confident step keeps 1-2 tokens, an uncertain one keeps many.
 - They combine: usual order is temperature, then top-k / top-p, then renormalise (more on order in Q19).
+- **Not every hosted model lets you set these:** several newer reasoning-style models reject `temperature` / `top_p` or accept only the default (for example, Anthropic's most recent Claude models, and OpenAI's GPT-5 family at most reasoning-effort levels, at the time of writing). Check the model's parameter list; where they are unavailable you steer with the prompt and the effort setting.
 - **Sensible defaults** (rules of thumb, tune per task): factual QA, extraction, code, JSON: T 0-0.3. Chat: T about 0.7 with top-p about 0.9-0.95. Creative writing: T 0.8-1.0+. Do not push both temperature and top-p to extremes together; many providers advise changing one.
 
 **Example:** logits `[4,3,2,1,0,-1]` (my run). At T=1 the probabilities are `[0.634, 0.233, 0.086, 0.032, 0.012, 0.004]`. At T=0.5 the top token has 0.865. At T=2 it falls to 0.414. Top-p 0.9 keeps 3 tokens here (cumulative 0.634, 0.867, 0.953), renormalised to `[0.665, 0.245, 0.09]`. On a flat distribution (`1.0 ... 0.5` logits) top-p 0.9 keeps all 6 tokens, while top-k=3 would still keep only 3. That is the adaptivity.
@@ -246,7 +247,7 @@ print(ltr("1234567"), rtl("1234567"))   # ['123','456','7'] ['1','234','567']
 **Say this first (1 line):** Perplexity is `exp` of the average per-token cross-entropy (negative log-likelihood) on held-out text: `PPL = exp(-(1/N) sum log p(x_t | x_<t))`. It is "the effective number of equally likely choices per token", and it is only comparable when the token units are the same.
 
 **Then explain:**
-- It is just the training loss (Q3) exponentiated, in nats. If the loss is in bits (log base 2), use `2^loss`. Lower is better. Basics are in B1P09-Q18.
+- It is just the training loss (Q3) exponentiated, in nats. If the loss is in bits (log base 2), use `2^loss`. Lower is better. Basics are in Book 1 Part 9 Q18.
 - **Sanity anchors:** a model that predicts uniformly over V tokens has perplexity exactly V. A perfect model has perplexity 1.
 - **Tokenizer problem:** the average is per token. A tokenizer with bigger tokens (fewer tokens per text) makes each prediction harder, so per-token loss and perplexity rise even when the total information in the text is unchanged. A character-level model with a low perplexity and a subword model with a much higher one can be equally good.
 - **Fair comparison:** normalise by something fixed, such as the text itself. **Bits per byte (bpb)** = total NLL in bits over the whole text divided by the number of UTF-8 bytes. Bits per character and word-level perplexity are similar ideas. Use the same evaluation text for both models.
@@ -315,7 +316,7 @@ for name, tokens in [("pretrain, 2T tokens", 2e12), ("CPT, 50B tokens", 50e9), (
 
 **Common mistakes:** saying fine-tuning teaches the model new knowledge reliably; thinking SFT uses a different loss from pretraining (it is the same loss on different data and masking); skipping evaluation for forgetting after CPT; going straight to fine-tuning when prompting or RAG would do.
 
-### Q9 ⭐⭐⭐ 🟡 Walk through a pretraining data pipeline: sources, cleaning, quality filtering, language ID, PII/toxicity filtering, deduplication and mixing.
+### Q9 ⭐⭐ 🟡 Walk through a pretraining data pipeline: sources, cleaning, quality filtering, language ID, PII/toxicity filtering, deduplication and mixing.
 **Asked at:** product, big tech, GenAI startups
 **Say this first (1 line):** Collect raw web and other text, extract and clean it, filter by language and quality, remove PII and toxic content, deduplicate (exact and near-duplicate), then mix sources with chosen weights and tokenize. Data quality and deduplication move model quality as much as extra tokens do.
 
@@ -325,7 +326,7 @@ for name, tokens in [("pretrain, 2T tokens", 2e12), ("CPT, 50B tokens", 50e9), (
 3. **Language ID:** a fast classifier (such as fastText-style models) tags the language; keep the target languages and a confidence threshold.
 4. **Quality filtering:** heuristic rules (length, symbol ratio, repeated lines or words) plus model-based scores (a classifier trained to separate reference text from random crawl, or perplexity from a small LM). Over-aggressive filters can remove dialects and minority-language text.
 5. **Safety and privacy:** remove or mask PII (emails, phone numbers, IDs; regex plus ML), drop toxic or adult content by classifier or blocklist. This is a trade-off: too much toxicity filtering can hurt the model's ability to recognise harmful text.
-6. **Deduplication:** exact (hash of normalised text) and near-duplicate (MinHash with LSH, which approximates Jaccard similarity of n-gram shingles without comparing all pairs; the exact all-pairs comparison is O(n^2)). Also remove eval benchmark text (decontamination, Part 6 and Q30).
+6. **Deduplication:** exact (hash of normalised text) and near-duplicate (MinHash with LSH, which approximates Jaccard similarity of n-gram shingles without comparing all pairs; the exact all-pairs comparison is O(n^2)). Also remove eval benchmark text (decontamination, Q30).
 7. **Mixing:** choose proportions across sources and languages (upsample high-quality, downsample noisy), often tuned with small proxy runs. Then shuffle, tokenize and pack into fixed-length sequences.
 - Why dedup matters: repeated text is memorised, wastes compute and inflates benchmark scores if it overlaps eval data.
 
@@ -393,13 +394,13 @@ print(round(float(np.exp(icpt) * 1e11**slope), 3))             # 2.921 (extrapol
 
 **Common mistakes:** saying "bigger is always better" without the diminishing-returns shape; presenting `C ~ 6ND` as a Chinchilla result (it is a standard approximation); treating loss as accuracy; extrapolating far outside the fitted range; forgetting the irreducible-loss floor.
 
-### Q11 ⭐⭐⭐ 🟡 What did Chinchilla find? Use C ~ 6ND to work out the compute-optimal model size and token count for a given budget.
+### Q11 ⭐⭐ 🟡 What did Chinchilla find? Use C ~ 6ND to work out the compute-optimal model size and token count for a given budget.
 **Asked at:** big tech, product, research-leaning teams
 **Say this first (1 line):** Chinchilla (Hoffmann et al., DeepMind, 2022) found that earlier large models were undertrained: for a fixed compute budget, parameters and training tokens should scale together, at roughly 20 tokens per parameter. Their 70B model trained on 1.4T tokens beat the 280B Gopher, which used about the same compute.
 
 **Then explain:**
 - **Finding:** they trained 400+ models of varying size and data, and fitted how loss depends on N and D. Result: for compute-optimal training, N and D should grow in equal proportion (each about the square root of compute). Kaplan et al. (2020) had favoured growing the model faster than the data (Q10).
-- **Headline result:** Chinchilla 70B, 1.4T tokens, ratio 20. Gopher 280B. Reported MMLU about 67.5 vs 60 for Gopher (from the explainer page I used). Smaller models are also cheaper to serve.
+- **Headline result:** Chinchilla 70B, 1.4T tokens, ratio 20. Gopher 280B. The paper reports about 67.6% vs 60% on MMLU for Chinchilla vs Gopher at the same compute budget. Smaller models are also cheaper to serve.
 - **The maths, with the standard approximation `C ~ 6ND`:** put `D = 20N`, so `C = 6 * N * 20N = 120 N^2`, hence `N = sqrt(C/120)` and `D = 20N`. (The `6ND` approximation is standard, not something the Chinchilla result itself states.)
 - **Caveats:** the 20:1 ratio is approximate. Other fits and a replication attempt put the optimum somewhere in the teens to twenties, with wide uncertainty. It optimises training compute only. If a model will serve billions of requests, you should train a smaller model on far more tokens than compute-optimal, since inference cost dominates (many open models are trained at hundreds of tokens per parameter). And it assumes enough fresh, quality data exists.
 
@@ -599,7 +600,7 @@ Output: `hello` 5 chars 5 bytes; `café` 4 chars 5 bytes (`é` = 195,169); `न�
 **Common mistakes:** Saying byte-level BPE has a 256-token vocab (that is only the base; merges are added on top). Confusing byte fallback with byte-level BPE. Forgetting multi-byte characters. Claiming "no OOV" means "good quality on every language".
 
 
-### Q16 ⭐⭐ 🟡 What are special tokens (BOS, EOS, PAD, role/chat tokens) and chat templates? What breaks if the template or padding side is wrong?
+### Q16 ⭐⭐⭐ 🟡 What are special tokens (BOS, EOS, PAD, role/chat tokens) and chat templates? What breaks if the template or padding side is wrong?
 **Asked at:** product, GCC, API-heavy and fine-tuning teams
 **Say this first (1 line):** Special tokens are reserved IDs that carry structure (start, end, padding, who is speaking); a chat template is the exact string format that turns a message list into those tokens, and getting it or the padding side wrong silently degrades output instead of raising an error.
 
@@ -704,7 +705,7 @@ Output: English 17 chars, 17 bytes, 1.0 bytes/char; Hindi 11 chars, 29 bytes, 2.
 **Then explain:**
 - **Min-p:** `keep p_i >= min_p * p_max`, then renormalise. Confident step (big `p_max`): high bar, few candidates. Flat step: low bar, many candidates. That is its appeal over a fixed top-k.
 - **Typical sampling (locally typical):** keeps tokens whose surprise (-log p) is close to the distribution's entropy, rather than simply the most probable ones. I know it as a concept and would describe it at that level.
-- **Order:** a common order (the llama.cpp-style order described in the pyshine page) is repetition/frequency/presence penalties on logits, then temperature, then truncation (top-k, top-p, min-p), then sample. Order matters: temperature before min-p changes which tokens pass the threshold. Other frameworks apply temperature last or in a different sequence, and APIs often do not expose the order, so I check the docs of the stack I use.
+- **Order:** I apply repetition/frequency/presence penalties on logits, then temperature, then truncation (top-k, top-p, min-p), then sample. That is a choice, not a standard: llama.cpp's default sampler chain, for example, applies temperature last, after the truncation samplers. Order matters: temperature before min-p changes which tokens pass the threshold. APIs often do not expose the order, so I check the docs of the stack I use.
 
 **Example (executed):** logits `[4,3,1,0,-1]` give p = `[.693,.255,.035,.013,.005]`. `min_p=0.1` has threshold 0.069, so two tokens survive: `[.731,.269,0,0,0]`. On a flat distribution `[1,.9,.8,.7,.6]` with `min_p=0.5` all 5 survive; on the peaked one only 1 does. Order effect at T=2: temperature then min-p keeps 4 tokens, min-p on the T=1 probabilities then temperature keeps 2. At T=0.5 both keep 2.
 
@@ -760,7 +761,7 @@ print(openai_pen(l, np.array([3, 1, 0, 0]), .5, .5))   # [ 0.  -2.   0.5  0. ]
 **Common mistakes:** Subtracting or dividing without handling the sign of the logit. Using penalties for extraction, code or JSON. Raising the penalty instead of fixing the prompt or temperature. Confusing presence with frequency.
 
 
-### Q21 ⭐⭐ 🟡 Is temperature 0 deterministic? What causes run-to-run differences in LLM output, and how do you get reproducibility?
+### Q21 ⭐⭐⭐ 🟡 Is temperature 0 deterministic? What causes run-to-run differences in LLM output, and how do you get reproducibility?
 **Asked at:** product, GCC, API-heavy teams, evaluation teams
 **Say this first (1 line):** Temperature 0 means argmax, which is deterministic on paper, but real serving is not bit-exact, so outputs can still differ run to run; a fixed seed only controls the sampling randomness.
 
@@ -840,9 +841,10 @@ print(stream_with_stop(["Hi\nUs", "ing it"], ["\nUser:"]))                      
 **Then explain:**
 - `logprob = log_softmax(logits)[token]`. It is always <= 0. `exp(logprob)` gives the probability. `top_logprobs` (API option, name varies by provider) returns the top-k alternatives at each position with their logprobs.
 - **Sequence score** = sum of token logprobs = log of the joint probability. Longer sequences score lower just by being longer, so for comparing answers of different length use the mean (length-normalised) score.
+- **Availability:** not every API returns logprobs; some providers do not offer them, and several newer reasoning models restrict them. Check before designing a feature around them.
 - **Uses:** classification (restrict to the label tokens, compare their logprobs, so you get a score and not just a label), ranking candidate answers, spotting low-confidence tokens (hallucination hints), and evaluation (perplexity is `exp(-mean logprob)`).
 - **Logit bias:** `logits[token] += b` before softmax. +b multiplies that token's odds by `e^b`; a large negative value effectively bans it. It does not touch the other tokens' relative odds.
-- **Caveat:** token probabilities are not calibrated probabilities of being correct. Instruction-tuned and RLHF models tend to be over-confident, and a fluent wrong answer can have high logprobs. Calibrate on a labelled set, for example temperature scaling or a reliability curve (see B1P03-Q44), before treating them as confidence.
+- **Caveat:** token probabilities are not calibrated probabilities of being correct. Instruction-tuned and RLHF models tend to be over-confident, and a fluent wrong answer can have high logprobs. Calibrate on a labelled set, for example temperature scaling or a reliability curve (see Book 1 Part 3 Q44), before treating them as confidence.
 
 **Example:** For a sentiment label, ask for one token and compare `logprob("positive")` vs `logprob("negative")`. Mapping the margin to a calibrated probability with a small validation set gives a usable confidence score for routing low-confidence cases to a human.
 
@@ -869,7 +871,7 @@ print(round(logp[0].exp()[4].item(), 3),
 
 **Common mistakes:** Reading `exp(logprob)` as the chance the answer is right. Summing logprobs across unequal lengths. Forgetting that logit bias is applied before softmax, so it changes all probabilities through the normaliser. Using bias on multi-token words, where only the first token is affected.
 
-### Q24 ⭐⭐ 🟡 Beam search in detail: length normalisation, cost in compute and KV memory, and why it works for translation but not open-ended chat.
+### Q24 ⭐ 🟡 Beam search in detail: length normalisation, cost in compute and KV memory, and why it works for translation but not open-ended chat.
 **Asked at:** product, research-leaning teams
 **Say this first (1 line):** Beam search keeps the k best partial sequences by cumulative logprob at every step, so it finds higher-probability sequences than greedy, at about k times the compute and KV memory. Beam 1 is exactly greedy.
 
@@ -954,12 +956,13 @@ for s in (0.3, 0.5, 0.8, 0.9):
 **Say this first (1 line):** A common recipe is AdamW with decoupled weight decay, a short linear warmup, a decay to a fraction of peak LR (cosine, or warmup-stable-decay), gradient clipping at global norm 1.0, and no weight decay on norms, biases and embeddings. These are typical reported community practice, not universal laws.
 
 **Then explain:** (values are typical, vary by lab and scale)
+- **Muon** is the main alternative to know: several recent large open models use it for the 2-D weight matrices and keep AdamW for the rest (Q45).
 - **AdamW:** weight decay is applied directly to weights, separate from the adaptive gradient step (decoupled), so it behaves as real regularisation. Typical decay about 0.1. **beta1 0.9, beta2 about 0.95** (lower than the 0.999 default, so the second-moment estimate adapts faster and large-batch spikes are less sticky; commonly reported for LLMs). **eps small** (1e-8 to 1e-5; matters more in low precision).
 - **Warmup** (about 1-10% of steps, sometimes a fixed few thousand steps): Adam's moment estimates are noisy early and the loss surface is sharp at init, so ramp LR up from near zero to avoid early divergence.
 - **Decay:** cosine goes smoothly from peak to about 10% of peak, but you must know the total steps in advance. **WSD** (warmup, long stable plateau, short final decay) lets you stop or branch from the plateau and decay later, which suits continued training and scaling experiments. Both reach similar final loss in reports I have seen; treat that as reported, not guaranteed.
 - **Gradient clipping** at global norm 1.0 caps the update when a bad batch produces a huge gradient. It is a safety net against spikes (Q29, Part 1 Q44).
 - **No decay on** RMSNorm/LayerNorm gains, biases and often embeddings: they are scale parameters, and shrinking them hurts rather than regularises.
-- General LR schedule background is in B1P08-Q14; mixed precision in Q27.
+- General LR schedule background is in Book 1 Part 8 Q14; mixed precision in Q27.
 
 **Example:** 1,000-step toy run, peak 3e-4, 2% warmup, floor 10% of peak. Cosine is already 1.69e-4 at the midpoint, while WSD stays at 3e-4 until step 900 and then drops linearly to 3e-5.
 
@@ -1002,7 +1005,7 @@ Param groups in PyTorch: `AdamW([{"params": decay, "weight_decay": 0.1}, {"param
 - bf16 is coarser (about 2-3 significant digits), so small updates get rounded away. That is why training keeps **fp32 master weights** and **fp32 Adam moments**, does the update in fp32, then casts a bf16 copy for forward and backward.
 - Typical **fp32 ops** (common practice): softmax and log-softmax/loss, normalisation statistics, reductions, optimizer math, sometimes MoE router logits. Matmul hardware accumulates in higher precision internally.
 - **FP8** (8-bit floats, E4M3/E5M2 variants) can raise matmul throughput and cut memory traffic on supporting GPUs, but needs per-tensor or per-block scaling and care. Use in large runs is reported, but recipes are less standard than bf16, so hedge this in an interview.
-- Mixed precision basics: B1P08-Q40.
+- Mixed precision basics: Book 1 Part 8 Q40.
 
 **Example (computed):** Adding 1e-4 a thousand times to 1.0: fp32 gives 1.1000; bf16 and fp16 both stay at 1.0 because each increment is below half the spacing between neighbours. With pure low-precision weights the model would stop learning, hence fp32 master weights.
 
@@ -1036,7 +1039,7 @@ bf16 shows 70,144 for 70,000: representable range, but rounded.
 - **Critical batch size / gradient noise scale** (from the gradient-noise-scale line of work, e.g. McCandlish et al.; I am citing from memory): small batch means noisy gradients and more steps; past a point, a bigger batch gives almost no fewer steps, only more compute per step. The critical size tends to grow as loss falls, so late training tolerates larger batches.
 - **LR scaling** with batch size (linear or square-root rules) is a heuristic that works over limited ranges; retune and warm up. Adam favours square-root-like scaling in some reports. Do not present either as a law.
 - Practical constraints: GPU count and data-parallel degree, memory (micro-batch), step-time/throughput, and keeping enough steps for the schedule (too big a batch means too few updates in a fixed token budget).
-- Related: B1P08-Q14 for LR schedules.
+- Related: Book 1 Part 8 Q14 for LR schedules.
 
 **Example (computed):** 4 micro-batches of 8 sequences, each loss divided by 4, give a gradient identical to one batch of 32 (`allclose` True). Forgetting the division makes the gradient exactly 4.0x too large.
 
@@ -1058,14 +1061,14 @@ Equal micro-batch sizes are assumed. With padding or variable valid-token counts
 - *Does accumulation change batch norm or dropout?* Batch norm statistics differ per micro-batch (rare in LLMs, which use layer/RMS norm). Dropout is fine.
 - *How would you measure the critical batch size?* Estimate gradient noise scale from gradient norms at two batch sizes, or run short sweeps; a heuristic, not exact.
 
-**Common mistakes:** Quoting batch size in sequences without sequence length. Not dividing by accumulation steps. Believing the LR scaling rule is exact. Assuming bigger batch is always faster to a given loss.⭐⭐ 🟡 How do you read a pretraining loss curve? What do spikes, divergence, plateaus and a train/validation gap tell you, and what would you do?
+**Common mistakes:** Quoting batch size in sequences without sequence length. Not dividing by accumulation steps. Believing the LR scaling rule is exact. Assuming bigger batch is always faster to a given loss.
 
 ### Q29 ⭐⭐ 🟡 How do you read a pretraining loss curve? What do spikes, divergence, plateaus and a train/validation gap tell you, and what would you do?
 **Asked at:** big tech, GenAI startups, research-leaning teams
 **Say this first (1 line):** A healthy pretraining curve falls smoothly on a log-log-like trend; I watch loss against tokens together with gradient norm, update size and per-domain validation loss, and I treat spikes and divergence as data or optimiser-stability problems to fix with skipped batches, lower LR or a restart from an earlier checkpoint.
 
 **Then explain:**
-- **What to plot:** train loss vs tokens (not wall-clock), validation loss on held-out sets per domain (web, code, math, languages), **global grad norm**, LR, and loss-scale/NaN counters. Compare against smaller proxy runs (loss curves in general: B1P08-Q16).
+- **What to plot:** train loss vs tokens (not wall-clock), validation loss on held-out sets per domain (web, code, math, languages), **global grad norm**, LR, and loss-scale/NaN counters. Compare against smaller proxy runs (loss curves in general: Book 1 Part 8 Q16).
 - **Spike (sudden jump then recovery):** often a bad data batch, or Adam's second moment lagging a gradient burst. Check grad norm and which batch. Mitigations: gradient clipping (already on), skip the offending batch, lower LR or lengthen warmup, lower beta2 (Q26), and if the loss does not recover, **restart from an earlier checkpoint** with those batches skipped or reshuffled.
 - **Divergence (loss climbs or NaN):** stop, roll back to a stable checkpoint, then reduce peak LR, check precision (Q27), and look for stability tricks such as QK-norm or z-loss (Part 1 Q44).
 - **Plateau:** may be normal mid-run, or LR too low/decayed early, data stuck in one domain, or a bug (frozen layers, bad masking). Check per-domain curves.
@@ -1106,7 +1109,7 @@ f = flag_spikes(loss); print(f[0], f[-1], len(f))       # 1201 1210 10
 - **Canary strings:** a unique marker string embedded in a benchmark file, to tell crawlers to exclude it and to let you test whether a model has seen it. It helps only if people respect it.
 - **Dynamic / time-split benchmarks:** use questions written after the training cutoff, or refresh them regularly, so they cannot have been seen.
 - **Detecting contamination in a finished model:** compare perplexity or accuracy on the original vs a paraphrased/shuffled version, check whether the model reproduces the benchmark verbatim from a prefix, or membership-inference style tests. Per the research I know of (a perplexity-estimation paper and a later study reporting such methods near random for seen vs unseen), perplexity-based detection is weak and should be treated as a hint, not proof.
-- Also report a clean-subset score next to the full score. For the evaluation-side view, see B1P01-Q34.
+- Also report a clean-subset score next to the full score. For the evaluation-side view, see Book 1 Part 1 Q34.
 
 **Example (computed):** Benchmark item of 15 words. A training doc containing it verbatim shares all 3 of its 13-grams (3/3), and 11/11 of its 5-grams. A paraphrase ("name the capital of france and the river that runs through paris") shares 0/3 13-grams and 1/11 5-grams, so it slips through. That is why n-gram decontamination is necessary but not sufficient.
 
@@ -1642,7 +1645,7 @@ for p in (0.4, 0.6):
 
 **Common mistakes:** Calling self-consistency "free" or assuming it fixes systematic errors. Using temperature 0 for the samples. Describing contrastive decoding as just "subtract logits" without the plausibility constraint. Stating benchmark gains from memory.
 
-### Q43 ⭐ 🔴 Test-time compute: best-of-n, majority voting and long chain-of-thought sampling. How do cost, latency and accuracy trade off?
+### Q43 ⭐⭐ 🔴 Test-time compute: best-of-n, majority voting and long chain-of-thought sampling. How do cost, latency and accuracy trade off?
 **Asked at:** big tech, GenAI startups, product
 **Say this first (1 line):** Test-time compute means spending more inference compute per question to get better answers: sample n answers and pick by majority vote or by a verifier/reward model (best-of-n), or let the model think longer in one long chain of thought. Cost is roughly n x tokens x price, accuracy gains diminish, and for best-of-n the verifier's quality caps what you can gain.
 
@@ -1706,7 +1709,7 @@ Samples are assumed independent, which flatters real systems.
 
 - **Why temperature is not the only knob:** top-p/min-p cut the unreliable tail so higher temperature stays coherent (Q4, Q13); stop sequences and `max_tokens` bound cost and latency.
 - **Latency and cost:** completion is interactive (target well under a second, shorter outputs, smaller model, caching of the prefix); extraction is batchable; chat streams tokens so time-to-first-token matters. Output tokens are usually priced higher than input and generated sequentially, so tight caps save money and time.
-- **Determinism caveat:** temperature 0 is not always bit-identical across runs or hardware (see Part 2 determinism question), so do not promise it; cache by input where needed.
+- **Determinism caveat:** temperature 0 is not always bit-identical across runs or hardware (Q21), so do not promise it; cache by input where needed.
 - **Evaluation per product:** completion: pass rate on unit tests and acceptance rate in production, latency p95. Chat: resolution rate, faithfulness to sources, human or LLM-judge rubric (with spot checks), escalation rate. Creative: human preference and diversity measures (distinct n-grams) at fixed quality. Extraction: field-level precision/recall and schema-validity rate. Tune the settings by a small grid on these evals.
 - **Not for every product:** for reasoning-heavy tasks, sampling many answers (Q42, Q43) is a separate cost decision.
 
@@ -1726,8 +1729,71 @@ for name, s in SETTINGS.items():
 ```
 
 **Follow-ups:**
+- *What if the model does not accept `temperature`?* Then this table is only half the answer: ask for consistency or variety in the prompt, set the effort level, enforce structure with a schema, and cache by input where you need identical answers (Q4).
 - *Why not temperature 0 for chat?* Repetitive, brittle replies and loops; a moderate temperature with top-p usually reads better. Test on your own conversations.
 - *Why change only one of temperature and top-p?* Both reshape the distribution and interact; tune one at a time against the eval.
 - *How do you pick values in practice?* Start from the table, run a small grid on a held-out eval, and monitor online metrics after launch.
 
 **Common mistakes:** One global setting for every product. Temperature above 0 for extraction. No stop sequence or cap, so completions run on and cost more. Promising determinism at temperature 0. Tuning by looking at a few examples instead of an eval.
+
+### Q45 ⭐ 🔴 What is the Muon optimiser, and why have several large open models moved to it from AdamW?
+**Asked at:** research-leaning teams, pretraining and foundation-model roles
+**Say this first (1 line):** Muon takes the momentum of a weight matrix's gradient and pushes its singular values towards 1 before applying it, so weak directions get a real update instead of being drowned by a few strong ones; its authors report better compute efficiency than AdamW, at the cost of extra matrix multiplications.
+
+**Then explain:**
+- **The problem it targets:** a matrix gradient is often dominated by a few directions. AdamW rescales each entry separately and ignores this matrix structure.
+- **The step:** (1) keep a momentum buffer (one per parameter, where Adam keeps two moments), (2) orthogonalise the momentum-mixed gradient approximately with a few **Newton-Schulz** iterations (matrix multiplies only, no SVD), (3) apply it with a learning rate. The version used at scale adds decoupled weight decay.
+- **Where it applies:** 2-D hidden-layer weights. Embeddings, the output head, and 1-D parameters such as norm gains usually stay on AdamW.
+- **Evidence:** Moonshot's "Muon is Scalable for LLM Training" (2025) reports about 2x compute efficiency over AdamW in its setup, and Kimi K2 was trained with a clipped variant (MuonClip). Treat these as the authors' results; tuned AdamW baselines and your own scale may differ.
+- **Costs and catches:** extra compute for the matrix products, more care when a matrix is sharded across GPUs (the orthogonalisation needs the whole matrix or a distributed version), and Kimi K2's report links it to faster attention-logit growth, which they control with clipping (related to Part 1 Q44).
+- **What I would do:** treat it as a change to test on a small proxy run with matched tuning, compare loss against both tokens and wall-clock time, then scale.
+
+**Example (computed):** a gradient whose singular values span 1 to 0.001 (relative) comes out with values between 0.45 and 1.18, so the weakest direction is now hundreds of times more prominent. Multiplying the gradient by 1000 does not change the step, so the learning rate alone sets its size.
+
+**Code:** (executed, torch; a teaching version, not a production optimiser)
+```python
+import torch
+torch.manual_seed(0)
+
+def newton_schulz(g, steps=5, eps=1e-7):
+    """Push all singular values of g towards 1 using only matrix multiplies (no SVD)."""
+    a, b, c = 3.4445, -4.7750, 2.0315                 # coefficients from the public Muon code
+    x = g / (g.norm() + eps)
+    if g.shape[0] > g.shape[1]: x = x.T               # work on the smaller side
+    for _ in range(steps):
+        s = x @ x.T
+        x = a * x + (b * s + c * s @ s) @ x
+    return x.T if g.shape[0] > g.shape[1] else x
+
+# a gradient dominated by a few strong directions
+U, _ = torch.linalg.qr(torch.randn(8, 8)); V, _ = torch.linalg.qr(torch.randn(8, 8))
+G = U @ torch.diag(torch.tensor([100., 30., 10., 3., 1., .5, .2, .1])) @ V.T
+sv = lambda m: torch.linalg.svdvals(m)
+print("raw      :", [round(v, 3) for v in (sv(G) / sv(G)[0]).tolist()])
+print("muon dir :", [round(v, 2) for v in sv(newton_schulz(G)).tolist()])
+
+def muon_step(w, grad, buf, lr, beta=0.95, wd=0.01):
+    buf.mul_(beta).add_(grad, alpha=1 - beta)          # momentum first
+    update = newton_schulz(grad.lerp(buf, beta))       # then orthogonalise (Nesterov-style mix)
+    w.mul_(1 - lr * wd).sub_(update, alpha=lr)         # decoupled weight decay
+    return w
+w = torch.zeros(8, 8); buf = torch.zeros(8, 8)
+muon_step(w, G, buf, lr=0.1)
+print("first step: RMS entry =", round(w.pow(2).mean().sqrt().item(), 4))
+w2 = torch.zeros(8, 8); muon_step(w2, G * 1000, torch.zeros(8, 8), lr=0.1)
+print("same step with gradient x1000:", torch.allclose(w, w2, atol=1e-4))
+```
+Output from my run:
+```text
+raw      : [1.0, 0.3, 0.1, 0.03, 0.01, 0.005, 0.002, 0.001]
+muon dir : [1.18, 1.1, 0.92, 0.83, 0.75, 0.68, 0.68, 0.45]
+first step: RMS entry = 0.0302
+same step with gradient x1000: True
+```
+
+**Follow-ups:**
+- *Is it a second-order method?* It is often described as related to matrix preconditioning; in practice it is a cheap first-order update on the orthogonalised momentum.
+- *Why not exact SVD?* Too slow per step; a few Newton-Schulz iterations get close enough, and exactness is not required.
+- *Does it replace learning-rate tuning?* No. You still tune learning rate and schedule, and match them fairly in comparisons.
+
+**Common mistakes:** Applying it to vectors (norms, biases). Quoting "2x faster" as a general fact. Forgetting that the baseline must be tuned equally well. Saying it needs a full SVD.

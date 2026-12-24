@@ -1,7 +1,7 @@
 # Book 2 — Part 01: Transformer Internals (attention, positional encoding, KV cache)
 
 **Topic:** self-attention and multi-head attention, transformer block, encoder/decoder variants, positional encodings (sinusoidal, RoPE, ALiBi), KV cache, prefill vs decode, MQA/GQA/MLA, FlashAttention, long-context, MoE, alternatives to attention.
-**Target:** 45  |  **Actual:** 47 (⭐⭐⭐ 15, ⭐⭐ 20, ⭐ 12)  |  **Date:** 2026-10-21  |  **Status:** Wave A done; Wave B answers written (Q1-Q47); Wave C review done (see review_notes/Book2_Part01_review.md)
+**Target:** 45  |  **Actual:** 48 (⭐⭐⭐ 16, ⭐⭐ 20, ⭐ 12)  |  **Date:** 2026-12-24 (reviewed)  |  **Status:** Wave A done; Wave B answers written (Q1-Q47); Wave C review done (see review_notes/Book2_Part01_review.md)
 
 Scope note: Book 1 Part 9 gave a light transformer intro (self-attention, positional encoding, O(n^2)); this part is the deep treatment and must not repeat Book 1 answers verbatim. Tokenization, pretraining and decoding strategies are Part 2; serving (vLLM, PagedAttention, quantization, speculative decoding) is Part 10; LoRA/PEFT is Part 4.
 
@@ -44,7 +44,7 @@ print(scores.shape, w.sum(-1).round(3), out.shape)
 
 **Common mistakes:** Saying "K and V are the same thing". Forgetting the softmax axis (it is over keys, not queries). Forgetting the `sqrt(d_k)` scale. Saying attention weights are an explanation of the model's decision (they are not reliable as one).
 
-### Q2 ⭐⭐⭐ 🟢 Why did transformers replace RNNs/LSTMs? What are the remaining drawbacks of transformers?
+### Q2 ⭐⭐ 🟢 Why did transformers replace RNNs/LSTMs? What are the remaining drawbacks of transformers?
 **Asked at:** all types; service-company and GCC GenAI loops
 **Say this first (1 line):** Transformers process all tokens in parallel and connect any two tokens in one step, so they train much faster on GPUs and handle long-range dependencies better than RNNs. The price is quadratic attention cost and a growing KV cache at inference.
 
@@ -189,7 +189,7 @@ print(torch.allclose(out[:4], out2[:4]), not torch.allclose(out[4], out2[4]))
 - Per token it is `2 * layers * kv_heads * head_dim * bytes`.
 
 **Example (computed):**
-- Llama-2-7B style (32 layers, 32 KV heads, head_dim 128), fp16: 0.5 MiB per token, so 4096 tokens at batch 1 = 2.00 GiB. At batch 16 that is 32 GiB, more than the 13 GB of fp16 weights.
+- Llama-2-7B style (an older model, used because its numbers are well known: 32 layers, 32 KV heads, head_dim 128), fp16: 0.5 MiB per token, so 4096 tokens at batch 1 = 2.00 GiB. At batch 16 that is 32 GiB, more than the 13 GB of fp16 weights.
 - Llama-3-8B style (32 layers, 8 KV heads, head_dim 128), fp16: 128 KiB per token, so 8192 tokens = 1.00 GiB.
 
 **Code:** (executed, torch) cached decode equals full recompute
@@ -361,7 +361,7 @@ print(torch.allclose(gqa(q, k, v, H), ref, atol=1e-5))      # True
 
 **Follow-ups:**
 - *Does GQA reduce FLOPs?* Slightly in the K/V projections, not in the attention scores.
-- *How is it related to MLA?* MLA (DeepSeek) compresses K/V into a low-rank latent per token, shrinking the cache even further (Part 01 later question).
+- *How is it related to MLA?* MLA (DeepSeek) compresses K/V into a low-rank latent per token, shrinking the cache even further (Q33).
 - *Convert MHA to GQA?* Mean-pool K/V heads in each group, then fine-tune briefly.
 
 **Common mistakes:** Using the number of query heads in the cache formula for a GQA model. Claiming GQA speeds up prefill by the same factor. Forgetting that group size must divide the head count.
@@ -375,7 +375,7 @@ print(torch.allclose(gqa(q, k, v, H), ref, atol=1e-5))      # True
 - FlashAttention loads blocks of Q, K, V into SRAM, computes the block's scores, softmax and partial output there, and writes only the final output. Memory use is O(n) instead of O(n^2). FLOPs are the same, so it is still O(n^2) compute.
 - **Trick: online softmax.** Softmax needs the max and the sum over all keys. Keep a running max `m`, running sum `l`, and running output `acc`. When a new block raises the max, rescale old values by `exp(m_old - m_new)`.
 - **Backward pass:** it does not store the attention matrix. It recomputes scores block-wise from saved row statistics (a small log-sum-exp per row), trading a little extra compute for a lot less memory traffic.
-- Later versions (FlashAttention-2, 3) improve work partitioning and use newer hardware features. The idea is unchanged. It supports causal masks by skipping fully masked blocks.
+- Later versions (FlashAttention-2, 3, and 4 for NVIDIA Blackwell) improve work partitioning and use newer hardware features. The idea is unchanged. It supports causal masks by skipping fully masked blocks.
 
 **Example:** n = 32,768, fp16: the score matrix is 2 GiB per head per layer. FlashAttention never builds it, which is what makes long-context training and inference fit in memory.
 
@@ -566,7 +566,7 @@ print(tuple(logits.shape), tuple(p.shape), round(p.sum().item(), 4))   # (1, 7, 
 **Say this first (1 line):** Parameters come to about `12·L·d²` plus embeddings, and KV cache is `2 · L · n_kv · d_head · T · B · bytes`. For Llama-2-7B that is 6.7B parameters and 0.5 MiB of cache per token.
 
 **Then explain:**
-- **Config I assume (Llama-2-7B):** L=32, d=4096, 32 heads, n_kv=32 (full MHA), d_head=128, SwiGLU hidden 11008, vocab 32000, untied embeddings, fp16 (2 bytes).
+- **Config I assume (Llama-2-7B, an older model kept here because the arithmetic is well known):** L=32, d=4096, 32 heads, n_kv=32 (full MHA), d_head=128, SwiGLU hidden 11008, vocab 32000, untied embeddings, fp16 (2 bytes).
 - **Per layer:**
   - Attention: `Wq + Wk + Wv + Wo = 4·d² = 67.1M`.
   - SwiGLU FFN: 3 matrices, `3·d·11008 = 135.3M`.
@@ -713,7 +713,7 @@ for dk in [4, 64, 512]:
 - **Needle-in-a-haystack is too easy:** finding one planted sentence tests lookup, not reasoning. Multi-needle, aggregation and multi-hop long-context benchmarks (RULER-style) usually show a lower effective length than the advertised one.
 - **Practical mitigations:**
   - Put instructions and the key facts at the start and end.
-  - Retrieve and rerank so you send the top few chunks instead of everything (Parts 6 and 7).
+  - Retrieve and rerank so you send the top few chunks instead of everything (Part 6 and Part 7).
   - Trim and summarise history.
   - Evaluate on your own task at the lengths you actually use.
 
@@ -807,7 +807,7 @@ print(m(torch.randn(2, 5, 64)).shape, sum(p.numel() for p in m.parameters()))  #
 - **Where it is used:**
   - **T5 / original transformer / BART:** the decoder attends to the encoder's output in every layer (translation, summarisation).
   - **Whisper:** the text decoder attends to the audio encoder's features.
-  - **Diffusion models (Stable Diffusion-style):** image latents are the queries and the text-encoder embeddings are the keys and values, which is how the prompt conditions the image.
+  - **Diffusion models (original Stable Diffusion-style U-Net):** image latents are the queries and the text-encoder embeddings are the keys and values, which is how the prompt conditions the image. Many newer diffusion transformers instead run joint self-attention over image and text tokens together.
   - **Multimodal LLMs:** some designs insert cross-attention layers so text queries read image features (Flamingo-style). Others skip it and simply concatenate image tokens into the text sequence (see Q31).
 
 **Example:** translating a 12-token English sentence into 9 French tokens so far. Cross-attention weights have shape `(heads, 9, 12)`, and each French token distributes its attention over the English tokens.
@@ -867,7 +867,7 @@ print(torch.allclose(out, F.scaled_dot_product_attention(q, k, v).transpose(1, 2
 
 **Common mistakes:** treating paging as a way to shrink the live cache (it removes waste); forgetting that GQA must be trained in; assuming eviction is free; quoting savings without naming the baseline (fp16 MHA); forgetting that weights, not just cache, take memory.
 
-### Q24 ⭐⭐ 🟡 What are prompt/prefix caching in LLM APIs, and how do they relate to the KV cache? How do you structure prompts to benefit?
+### Q24 ⭐⭐⭐ 🟡 What are prompt/prefix caching in LLM APIs, and how do they relate to the KV cache? How do you structure prompts to benefit?
 **Asked at:** product, GCC, API-heavy teams
 **Say this first (1 line):** Prompt (prefix) caching stores the KV cache of a prompt prefix so that a later request starting with the exact same tokens skips recomputing that part of prefill. It is the KV cache reused across requests, not just across decode steps. To benefit, put the static content first and the changing content last.
 
@@ -939,12 +939,11 @@ With untied matrices and V = 128,256, the two together are about 1.05 B params, 
 ```python
 import torch.nn as nn
 V, d = 128256, 4096
-emb = nn.Embedding(V, d)
-head = nn.Linear(d, V, bias=False)
+emb = nn.Embedding(V, d, device="meta")             # "meta" = shapes only, no 2 GB allocation
+head = nn.Linear(d, V, bias=False, device="meta")
 head.weight = emb.weight          # weight tying: same tensor, one set of params
 print(emb.weight.numel() / 1e6)   # 525.336576 (million params, counted once)
 ```
-(Parameter counts above were checked in a script; the 3-line tying snippet is standard PyTorch, shown for the idea.)
 
 **Follow-ups:**
 - *Why is tying valid?* Both map between token space and hidden space, so "token t" should live at the same place in both directions.
@@ -954,7 +953,7 @@ print(emb.weight.numel() / 1e6)   # 525.336576 (million params, counted once)
 
 ### Q26 ⭐⭐ 🟡 Where do a transformer's parameters live (attention vs FFN vs embeddings)? How is head dimension chosen?
 **Asked at:** big tech, product
-**Say this first (1 line):** In a typical modern decoder LLM, about two thirds or more of the parameters sit in the feed-forward (FFN) layers, a sixth or so in attention, and the rest in embeddings; head dimension is usually fixed at 64 or 128 and the number of heads is `d_model / head_dim`.
+**Say this first (1 line):** In a typical modern decoder LLM, about two thirds or more of the parameters sit in the feed-forward (FFN) layers, a sixth or so in attention when it uses GQA (about a third with full multi-head attention), and the rest in embeddings; head dimension is usually fixed at 64 or 128 and the number of heads is `d_model / head_dim`.
 **Then explain:**
 - **Attention per layer** (with GQA): `Wq` is `d x (H*dh)`, `Wk` and `Wv` are `d x (Hkv*dh)` each, `Wo` is `(H*dh) x d`. With plain MHA this is `4*d^2`.
 - **FFN per layer:** classic is `2 * d * 4d = 8*d^2`. Modern SwiGLU uses three matrices, `3 * d * d_ff`, with `d_ff` about `8/3 * d` (or a bit larger) so the total stays near `8*d^2`.
@@ -993,7 +992,7 @@ print(attn/1e6, mlp/1e6, total/1e9)  # 41.94304 176.160768 8.030261248
 - **Transformer:** every token looks at every cached token. Strong exact retrieval and in-context learning. Cost: attention is `O(n^2)` in training/prefill and the KV cache grows with `n`.
 - **SSM (Mamba-style):** keeps a fixed-size hidden state that is updated token by token (a learned, input-dependent recurrence). Decode is `O(1)` per token with constant memory; training uses a parallel scan. Cost: the state is a lossy summary, so exact copy/lookup of far-back details is weaker.
 - **Linear attention:** rewrite softmax attention with a kernel so it becomes a running state (also constant memory per token). Same trade-off: compressed memory, usually some quality loss against full softmax attention.
-- **Hybrids:** mostly SSM/linear layers plus a few full-attention layers (open models such as Jamba mix Mamba and attention layers, and add MoE). Idea: cheap long-range mixing for most layers, a few attention layers for precise recall.
+- **Hybrids:** mostly SSM/linear layers plus a few full-attention layers. Open examples include Jamba (Mamba plus attention, with MoE), Qwen3-Next and Kimi Linear (mostly linear-attention-style layers with one full-attention layer in every few) and NVIDIA's Nemotron 3 (Mamba plus attention). Check each model card for the exact mix. Idea: cheap long-range mixing for most layers, a few attention layers for precise recall. The cache arithmetic is in Q48.
 - **When to pick:**
 
 | Need | Choice |
@@ -1051,7 +1050,7 @@ Run output: row 7 is `[1,0,0,0,0,1,1,1]`: the sink token 0 plus the last 3 token
 
 **Follow-ups:**
 - *Does windowed attention fit with RoPE?* Yes, RoPE is relative, though StreamingLLM re-indexes positions inside the cache.
-- *Which models use sliding windows?* For example Mistral 7B uses sliding-window attention.
+- *Which models use sliding windows?* Mistral 7B was an early example. More recent open models often mix layer types: Gemma 3 puts five sliding-window layers (window 1024) between global ones, and gpt-oss alternates dense and locally banded layers (both per their reports; check the current model card). See Q48.
 
 **Common mistakes:** Believing a window gives long-term memory. Evicting the first token. Mixing up "reach grows with layers" with "can retrieve any old fact".
 
@@ -1176,7 +1175,7 @@ print(mla*L*2*128000/1e9)             # 8.85 GB (bf16, 128k tokens)
 
 **Common mistakes:** Saying MLA shares K/V across heads like MQA (it does not, per-head K/V are reconstructed). Forgetting the decoupled RoPE key (the `+64`). Quoting cache sizes without stating the config.
 
-### Q34 ⭐⭐ 🔴 Explain Mixture-of-Experts layers: routing, load balancing, active vs total parameters, and the serving trade-offs.
+### Q34 ⭐⭐⭐ 🔴 Explain Mixture-of-Experts layers: routing, load balancing, active vs total parameters, and the serving trade-offs.
 **Asked at:** big tech, GenAI startups, product
 **Say this first (1 line):** A Mixture-of-Experts layer replaces one FFN with many parallel FFN "experts" and a small router that sends each token to only the top-k of them, so total parameters are large but active parameters (and FLOPs) per token stay small.
 **Then explain:**
@@ -1218,7 +1217,7 @@ torch.manual_seed(0); y, aux = MoE()(torch.randn(1000, 16)); print(aux.item())  
 - *Is MoE cheaper to train?* Cheaper per quality in FLOPs, but needs more memory and engineering.
 - *Why does an untrained router collapse?* Experts that win early get more gradient, improve, and win more.
 
-**Common mistakes:** Equating active parameters with memory needed. Saying every layer part is an expert (only FFN). Forgetting load balancing.
+**Common mistakes:** Equating active parameters with memory needed. Thinking the whole block is replicated per expert (in the usual design only the FFN is). Forgetting load balancing.
 
 ### Q35 ⭐⭐ 🔴 Code: write a decoding loop with a KV cache and verify it matches the no-cache output.
 **Asked at:** product, big tech, inference teams
@@ -1229,7 +1228,7 @@ torch.manual_seed(0); y, aux = MoE()(torch.randn(1000, 16)); print(aux.item())  
 - **Details that cause bugs:** position embeddings must use the *absolute* position (`start=S`), not 0; the mask for T>1 with a non-empty cache must be offset (`tril(diagonal=S-T)`); store K/V after the projection (and, with RoPE, store keys *after* rotation, since their position is fixed).
 - **Correctness test:** greedy decode both ways and compare tokens, then compare logits for the final step. They will not be bit-identical in floating point (different matmul shapes, summation order), so expect a tiny difference, not exactly zero.
 
-**Example:** Tiny random 2-layer model (vocab 50, d=32, 4 heads, seed 0), 7-token prompt, 20 new tokens. Run result: generated tokens equal `True`; max abs logit diff `1.79e-07`; cache K shape per layer `(2, 4, 26, 8)` (batch 2, 4 heads, 7 + 19 cached positions = 26, head dim 8; the last generated token has not been fed back yet).
+**Example:** Tiny random 2-layer model (vocab 50, d=32, 4 heads, seed 0), 7-token prompt, 20 new tokens. Run result: generated tokens equal `True`; max abs logit diff about `2e-07` (it varies with the torch build); cache K shape per layer `(2, 4, 26, 8)` (batch 2, 4 heads, 7 + 19 cached positions = 26, head dim 8; the last generated token has not been fed back yet).
 
 **Code:**
 ```python
@@ -1304,7 +1303,7 @@ with torch.no_grad():
         step = m(a[:, t:t+1], caches, start=t)[:, -1]
 print("max abs logit diff:", (full - step).abs().max().item())
 print("cache K shape per layer:", tuple(caches[0]["k"].shape))
-# output: tokens equal: True / max abs logit diff: 1.7881393432617188e-07 / (2, 4, 26, 8)
+# output: tokens equal: True / max abs logit diff: about 2e-07 (build-dependent) / (2, 4, 26, 8)
 ```
 
 **Follow-ups:**
@@ -1426,10 +1425,11 @@ RoPE itself is implemented and checked in Q42.
 | **SwiGLU** FFN | `W2( silu(W1 x) * W3 x )`: a gated FFN with 3 matrices | Shazeer (2020) found GLU variants beat plain ReLU/GELU FFN at equal compute, empirically. Hidden size is cut to about 8/3 * d so the parameter count matches a 4d two-matrix FFN |
 | **RoPE** | Rotates q, k by position (Q42) | Relative position inside attention, no extra parameters, can be stretched to longer context (Q38) |
 | **GQA** | Many query heads share a few KV heads (Q10) | KV cache and decode memory traffic shrink by `heads/kv_heads` with a small quality cost. Llama 2 70B and Llama 3 use it |
-| **No biases** | Linear layers without `+ b` | Slightly fewer parameters and simpler/faster kernels; reported to make no real quality difference. Exception: Qwen2/2.5 keep a bias on the Q, K, V projections only |
+| **No biases** | Linear layers without `+ b` | Slightly fewer parameters and simpler/faster kernels; reported to make no real quality difference. Exception: Qwen2/2.5 keep a bias on the Q, K, V projections; Qwen3 dropped it and added QK-norm (Q44) |
 | **Tied embeddings** | Input embedding matrix = LM head transposed | Saves `vocab * d` parameters. That matters for small models (e.g. the 1B/3B class), where the embedding is a big share of total size. Large models usually do not tie |
 
 - **DeepSeek is different in attention:** DeepSeek-V2/V3 use MLA (compress K and V into a small latent, Q33) instead of GQA, and a fine-grained MoE FFN (many small experts plus shared experts) instead of a dense SwiGLU FFN. The SwiGLU-style expert itself is still used.
+- **What has changed since that recipe:** many newer releases are MoE (Q34), add QK-norm (Q44), and mix full attention with sliding-window or linear layers to control long-context cost (Q48). Name the model and version you mean, and check its model card.
 - **Why one recipe?** Copying what was validated at scale is lower risk than ablating each part when a training run costs millions of dollars. Ablations at small scale (like Shazeer's) support the choices, but not all were tested rigorously at the largest scales.
 
 **Example:** SwiGLU with d=4096: hidden size about `8/3 * 4096 ~ 10923`, which Llama-style models round up to a multiple (e.g. 11008 for 7B). Parameters: `3 * 4096 * 11008 ~ 135M` per layer, close to the classic `2 * 4096 * 16384 ~ 134M`.
@@ -1450,7 +1450,7 @@ class SwiGLU(nn.Module):
 - *Why is GQA a good deal?* Decode is memory-bandwidth-bound and the KV cache is a large share of the traffic; 8 KV heads instead of 32 is a 4x cut with small quality loss.
 - *Why does tying help small models only?* The embedding table is about `vocab * d`; with a 128k vocab and d=2048 that is ~262M parameters, a large fraction of a 1-3B model but a rounding error in a 70B one.
 
-**Common mistakes:** Claiming every model uses every item (Qwen has QKV bias, DeepSeek uses MLA and MoE, tying differs by size). Saying SwiGLU is "proven" better rather than empirically better. Forgetting the 8/3 hidden-size adjustment.
+**Common mistakes:** Claiming every model uses every item (Qwen2 had a QKV bias, DeepSeek uses MLA and MoE, tying differs by size). Saying SwiGLU is "proven" better rather than empirically better. Forgetting the 8/3 hidden-size adjustment.
 
 ### Q40 ⭐ 🟡 Do attention heads specialise? What does head pruning or head ablation tell you?
 **Asked at:** research-leaning teams
@@ -1500,9 +1500,9 @@ def buggy_mha(x):                               # x: (B, T, D), H heads, dh = D 
 
 | # | Bug | Effect | Evidence from my run (B=2, T=6, D=16, H=4) |
 |---|---|---|---|
-| 1 | `softmax(dim=-2)` | Weights sum to 1 over *queries* for each key. Each query's weights over keys do not sum to 1, so outputs have the wrong scale and meaning | Row sums were 0.47, 0.50, 0.68 (should be 1); column sums were 1.0 |
-| 2 | No causal mask | Token t sees future tokens. In training the model cheats and the loss looks great; at inference it falls apart. Silent | Changing only the last token changed earlier outputs by up to 10.1; with the mask the change was exactly 0.0 |
-| 3 | No `/ sqrt(dh)` | Dot products of `dh` random unit-variance entries have variance `dh`, so scores are large, softmax saturates to near one-hot and gradients vanish | With dh=64: score std 8.01 unscaled vs 1.00 scaled. Mean max-attention-weight per row 0.707 vs 0.017 |
+| 1 | `softmax(dim=-2)` | Weights sum to 1 over *queries* for each key. Each query's weights over keys do not sum to 1, so outputs have the wrong scale and meaning | Row sums ran from 0.07 to 2.71 (should be 1); column sums were 1.0 |
+| 2 | No causal mask | Token t sees future tokens. In training the model cheats and the loss looks great; at inference it falls apart. Silent | Adding noise to only the last token changed earlier outputs by up to 0.92; with the mask the change was exactly 0.0 |
+| 3 | No `/ sqrt(dh)` | Dot products of `dh` random unit-variance entries have variance `dh`, so scores are large, softmax saturates to near one-hot and gradients vanish | Separate test, dh=64 and 1,000 random keys: score std 8.01 unscaled vs 1.00 scaled. Mean largest weight per row 0.71 vs 0.017 |
 | 4 | `view(B,H,T,dh)` on a `(B,T,D)` tensor | Shape is right, content is wrong. `view` reinterprets memory in order, so a "head" holds chunks of dimension slices from different tokens. Never raises an error | `bad[0,0,1]` equals dims 4-7 of token 0; `bad[0,0,4]` equals dims 0-3 of token 1 |
 
 - Max abs difference from the reference output when only one bug is injected: softmax dim 2.41, no mask 2.30, no scaling 0.95, wrong reshape 3.68. All four together: 2.78. The fixed version: 2.4e-7 (float32 rounding).
@@ -1654,7 +1654,7 @@ A one-row check of just the max and denominator also matched (`m == s.max()`, `l
 - *Is FlashAttention approximate?* No. Output is the same up to floating-point reordering. (Approximate attention methods are a different family.)
 - *Does it reduce FLOPs?* No, slightly more in backward due to recomputation. It cuts HBM traffic and memory from O(N^2) to O(N).
 - *Why does it matter for decode?* In decode there is one query, so the N x N matrix is not the issue; the cost is reading the KV cache. Split-K style kernels ("flash-decoding") parallelise over the KV length. Details depend on the kernel.
-- *What changed in later versions?* FlashAttention-2 reorganised loops and work split for better GPU utilisation, FlashAttention-3 targets Hopper-specific hardware features. I would not quote speed-up numbers from memory.
+- *What changed in later versions?* FlashAttention-2 reorganised loops and work split for better GPU utilisation, FlashAttention-3 targets Hopper-specific hardware features, and FlashAttention-4 (2026) is redesigned for NVIDIA's data-centre Blackwell GPUs. I would not quote speed-up numbers from memory.
 
 **Common mistakes:** Saying it is an approximation or that it lowers FLOPs. Forgetting to rescale the accumulator `acc` (only rescaling `l`). Normalising each tile separately. Claiming O(N) *time*; time is still O(N^2), memory is O(N).
 
@@ -1668,8 +1668,8 @@ A one-row check of just the max and denominator also matched (`m == s.max()`, `l
 |---|---|---|
 | **Pre-norm** | Normalise at the *input* of each attention/FFN block, residual path stays clean (`x + f(norm(x))`) | Gradients flow through the residual path, so deep models train with less fuss than post-norm. Cost: the residual stream can grow with depth, so some models add a final norm or extra norms (e.g. norms on sub-block outputs) |
 | **Warmup** | Learning rate rises from ~0 over the first few thousand steps | Early on, Adam's second-moment estimates are poor and weights are random, so a full-size step can blow up |
-| **QK-norm** | Normalise q and k (per head) before the dot product | Bounds attention logits, which otherwise can grow until softmax is almost one-hot (attention entropy collapse). Used in e.g. ViT-22B (Dehghani et al. 2023) and several recent LLMs |
-| **Logit soft-capping** | `cap * tanh(x / cap)` on attention and/or final logits | Smooth hard bound. Gemma 2 used it (reported caps: 50 attention, 30 final logits); a later model family reportedly moved to QK-norm instead. Check the model card; it is not universal and can conflict with fused attention kernels |
+| **QK-norm** | Normalise q and k (per head) before the dot product | Bounds attention logits, which otherwise can grow until softmax is almost one-hot (attention entropy collapse). Used in e.g. ViT-22B (Dehghani et al. 2023), Gemma 3 and Qwen3 |
+| **Logit soft-capping** | `cap * tanh(x / cap)` on attention and/or final logits | Smooth hard bound. Gemma 2 used it (reported caps: 50 attention, 30 final logits); Gemma 3 replaced it with QK-norm, per its report. Check the model card; it is not universal and can conflict with fused attention kernels |
 | **z-loss** | Add `c * (log Z)^2` to the loss, with `Z = sum exp(logits)`, c ~ 1e-4 (PaLM) | Keeps the softmax normaliser near 1, so output logits do not drift in scale |
 | **Others** | Gradient clipping (norm 1.0 is common), lower Adam beta2 (0.95 rather than 0.999), eps tuning, careful init, bf16 rather than fp16 | Adam with a slow beta2 reacts slowly to a sudden gradient jump, which can produce a spike |
 
@@ -1681,11 +1681,12 @@ A one-row check of just the max and denominator also matched (`m == s.max()`, `l
   - *Numerics:* low precision, rare large activations.
 - **Operational response:** PaLM reported restarting from a checkpoint a bit before the spike and skipping the batches around it. This is a mitigation, not a root-cause fix.
 
-**Example (executed):** soft-capping at 30 maps logits [-200, -50, -5, 0, 5, 50, 200] to [-30.00, -27.93, -4.95, 0, 4.95, 27.93, 30.00], so small values are nearly untouched and huge ones saturate. With exploded activations (q, k scaled by 50), `q.k/sqrt(d)` was 4047 raw but 1.74 after RMS-normalising q and k.
+**Example (executed):** soft-capping at 30 maps logits [-200, -50, -5, 0, 5, 50, 200] to [-30.00, -27.93, -4.95, 0, 4.95, 27.93, 30.00], so small values are nearly untouched and huge ones saturate. With exploded activations (q, k scaled by 50), the logit `q.k/sqrt(d)` had magnitude about 2,246 raw but 0.74 after RMS-normalising q and k.
 
 **Code:** (executed, torch)
 ```python
 import torch
+torch.manual_seed(0)
 cap = 30.0
 x = torch.tensor([-200., -50., -5., 0., 5., 50., 200.])
 print((cap * torch.tanh(x / cap)).round(decimals=2))             # soft-cap
@@ -1754,7 +1755,7 @@ print(np.mean([one() for _ in range(200000)]).round(3), round(expected(a, k), 3)
 | Length | Stops at EOS naturally | Often fixed canvas or block size chosen up front; variable length needs extra design |
 | Editing / infilling | Awkward | Natural (bidirectional context) |
 
-- **Examples (to my knowledge, check current status):** LLaDA (Nie et al., 2025, an ~8B masked-diffusion model trained from scratch, reported competitive with similar-size AR models on several benchmarks), plus commercial or preview systems from companies such as Inception Labs (Mercury) and Google (a Gemini Diffusion demo) that emphasise speed. I would not quote their speed numbers from memory.
+- **Examples (check current status, this moves fast):** LLaDA (Nie et al., 2025, an ~8B masked-diffusion model trained from scratch, reported competitive with similar-size AR models on several benchmarks); Google's DiffusionGemma, announced in June 2026 as an experimental open-weight diffusion model; Inception Labs' Mercury models as a commercial API; and Google's earlier Gemini Diffusion demo. They emphasise speed. I would not quote their speed numbers from memory.
 - **Why parallel decode is not free:** tokens unmasked in the same step are sampled independently given the context, so strongly dependent tokens (e.g. two halves of a name) can become inconsistent. Fewer steps means more of this error. Quality improves with more steps, which erodes the speed advantage.
 - **Compute view:** each denoising step is a full forward pass over the whole sequence (no cache), so total FLOPs can exceed AR unless steps are few. The gain is latency per token on hardware that is under-used in AR decode (batch size 1, memory-bound), not necessarily total cost at high batch.
 - **Other trade-offs:** training and serving ecosystems (kernels, vLLM-style schedulers, RLHF recipes, evaluation) are far more mature for AR; instruction tuning and reasoning-style RL for diffusion LMs are earlier-stage. At the frontier scale, diffusion LMs have not (as far as I know) shown clear superiority over AR.
@@ -1762,7 +1763,7 @@ print(np.mean([one() for _ in range(200000)]).round(3), round(expected(a, k), 3)
 **Example:** Generate 256 tokens. AR: 256 sequential passes (each cheap with a KV cache). Diffusion with 64 steps unmasking 4 tokens per step: 64 passes, each over the full 256-token canvas. Whether that wins depends on step quality and hardware; at large serving batch AR with a cache may be cheaper per token. *(Illustrative arithmetic, not a benchmark.)*
 
 **Code:** (not executed: conceptual; shown as pseudocode to explain the decode loop)
-```python
+```text
 # not executed: pseudocode (MASK, model, top_k_most_confident are placeholders)
 # masked-diffusion decoding sketch
 x = [MASK] * L
@@ -1795,7 +1796,7 @@ for step in range(T):                       # T << L is the speed idea
 | GQA, 4 KV heads | 64 KiB | 2.00 GiB | 1.00 GiB |
 
   Weights of an 8B model: 14.9 GiB in fp16, 7.5 GiB in int8, 3.7 GiB in 4-bit.
-  Assuming 10% of GPU memory is reserved for activations and overhead, with GQA-8 and fp16 KV the number of full 32k sequences that fit is: 24 GB GPU 1 (fp16 weights) or 3 (int8 weights); 40 GB 5 or 7; 80 GB 14 or 16. With plain MHA, one 32k sequence alone takes 16 GiB, so a 24 GB card would be unusable at long context.
+  Assuming 10% of GPU memory is reserved for activations and overhead, with GQA-8 and fp16 KV the number of full 32k sequences that fit is: 24 GB GPU 1 (fp16 weights) or 3 (int8 weights); 40 GB 5 or 7; 80 GB 14 or 16. With plain MHA, one 32k sequence alone takes 16 GiB of fp16 cache; together with 14.9 GiB of fp16 weights it does not fit on a 24 GB card at all, and even with int8 weights only one sequence would fit.
 - **Attention variant:** GQA is the safe default (small quality loss, mature kernels, easy to serve). MLA (Q33) cuts the cache further but needs it trained in from the start (or an expensive conversion) and custom kernels. Sliding-window layers help a lot if some layers are windowed (e.g. half the layers at a 4k window: 2.25 GiB instead of 4.00 GiB per 32k sequence in my calculation), at the risk of weaker long-range retrieval; check quality on your own long tasks.
 - **Positions:** RoPE, trained or extended to 32k with interpolation/YaRN-style scaling plus a long-context fine-tune (Q38). Evaluate with real long-context retrieval, not just perplexity.
 - **Why not MoE or SSMs here?** MoE saves compute per token but all experts must sit in memory, which is the scarce resource on one GPU. SSM/hybrid models (Q27) shrink the cache but have less proven recall quality and a thinner tooling ecosystem; a hybrid is a reasonable experiment if memory is the binding limit.
@@ -1827,3 +1828,69 @@ for gpu in (24, 40, 80):
 - *Would you use retrieval instead of 32k context?* Often yes for cost and latency: long-context is expensive per request. Choose by task; long context for whole-document reasoning, RAG when the answer lives in a few passages.
 
 **Common mistakes:** Sizing only the weights and forgetting the KV cache (it is 4 GiB per 32k sequence even with GQA). Choosing MoE for a single-GPU deployment. Choosing the architecture before clarifying the GPU, concurrency and latency targets. Claiming exact latency numbers without hardware specifics. Evaluating long context only by perplexity.
+
+### Q48 ⭐⭐ 🟡 Live maths: some layers use global attention and some a sliding window. How much KV cache does that save, and what do you give up?
+**Asked at:** big tech, GenAI startups, inference teams
+**Say this first (1 line):** Only global layers keep a cache that grows with the sequence; a sliding-window layer keeps at most `w` tokens, so at long context the cache is roughly proportional to the number of global layers, and a few global layers are enough to keep every token reachable.
+
+**Then explain:**
+- **Why models do this:** at long context the KV cache, not the weights, often limits how many users fit (Q6, Q23). Making most layers local cuts that cost without changing the basic transformer. Gemma 3 (five local layers per global one) and gpt-oss (alternating) are public examples.
+- **The formula:** bytes per sequence = `sum over layers of 2 · n_kv · d_head · bytes · T_layer`, where `T_layer = T` for a global layer and `min(T, w)` for a local one.
+- **What you save:** KV memory, and KV bytes read per decode step, so decode is faster at long context. Prefill compute for local layers also becomes `O(T · w)`.
+- **What you give up:** a local layer cannot look directly at a far token. Information can still hop: after `L` local layers it travels about `L · (w - 1)` tokens back. Global layers give the direct jump, so exact long-range recall depends on how many there are and where.
+- **Cousins of the same idea:** linear-attention or Mamba layers in place of the local ones (Q27), and compressing K and V (MLA, Q33). These combine: GQA and local layers multiply.
+- **How I would compare two layouts:** same training budget, then long-context retrieval and multi-document tasks at your real lengths, short-context quality, KV GiB per sequence, and time per token. Perplexity alone hides recall failures.
+
+**Example (computed, assumed 8B-class shapes: 32 layers, 8 KV heads, head_dim 128, fp16, window 1,024):** at 32k one sequence needs 4.00 GiB with all layers global, 2.06 GiB with every second layer global, and 0.73 GiB with one in six. At 128k it is 16.00, 8.06 and 2.61 GiB.
+
+**Code:** (executed, numpy)
+```python
+import numpy as np
+L, KVH, DH, BYTES = 32, 8, 128, 2                  # assumed 8B-class shapes, fp16 KV
+per_tok_layer = 2 * KVH * DH * BYTES               # K and V for one token in one layer
+
+def kv_gib(T, pattern, window):
+    total = 0
+    for layer in range(L):
+        is_global = pattern[layer % len(pattern)] == "G"
+        total += per_tok_layer * (T if is_global else min(T, window))
+    return total / 2**30
+
+layouts = {"all global": "G", "1 global per 2": "LG", "1 global per 6": "LLLLLG", "all local": "L"}
+print(f"{'layout':16}" + "".join(f"{T:>9}" for T in ("8k", "32k", "128k")))
+for name, p in layouts.items():
+    print(f"{name:16}" + "".join(f"{kv_gib(T, p, 1024):9.2f}" for T in (8192, 32768, 131072)))
+
+# Who can influence the last token? Toy: 64 tokens, window 4, 6 layers.
+def reach(T, pattern, window, layers):
+    i, j = np.indices((T, T))
+    causal, local = j <= i, (j <= i) & (i - j < window)
+    r = np.eye(T, dtype=bool)
+    for layer in range(layers):
+        m = causal if pattern[layer % len(pattern)] == "G" else local
+        r = r | ((m.astype(int) @ r.astype(int)) > 0)
+    return int(r[-1].sum())
+
+for name, p in layouts.items():
+    print(f"{name:16} last token is influenced by {reach(64, p, 4, 6):2d} of 64 tokens")
+```
+Output from my run (GiB per sequence, then reach):
+```text
+layout                 8k      32k     128k
+all global           1.00     4.00    16.00
+1 global per 2       0.56     2.06     8.06
+1 global per 6       0.26     0.73     2.61
+all local            0.12     0.12     0.12
+all global       last token is influenced by 64 of 64 tokens
+1 global per 2   last token is influenced by 64 of 64 tokens
+1 global per 6   last token is influenced by 64 of 64 tokens
+all local        last token is influenced by 19 of 64 tokens
+```
+Reach only says a path exists, not that the model uses it well.
+
+**Follow-ups:**
+- *Why not make every layer local?* The cache stays tiny, but facts beyond the reach (19 tokens in the toy, `6 · 3 + 1`) cannot affect the output at all, and hopping through many layers is lossy.
+- *Does this help a short chat?* Barely. Below the window length local and global layers cost the same.
+- *Is it the same as attention sinks?* No. Sinks (Q29) keep the first few tokens so that a windowed layer stays stable.
+
+**Common mistakes:** Saying a windowed model has a short context window (global layers still see everything). Applying the saving to the weights. Quoting a layout for a model without checking its card.
