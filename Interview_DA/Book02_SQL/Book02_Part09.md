@@ -1,6 +1,6 @@
 # Book 2 — SQL | Part 9: Retention, Cohorts, Funnels, MoM Growth 🔴
 
-**Target:** 40 questions | **Actual:** 46 questions
+**Target:** 40 questions | **Actual:** 47 questions
 **Scope:** MoM/YoY/QoQ growth, retention and churn, cohort tables, funnel conversion, DAU/WAU/MAU, new vs repeat customers, consecutive-day activity, sessions, repeat purchase. (Generic dedupe, nth-highest, recursive CTE and optimisation sit in Part 10; plain window-function basics in Parts 5-6.)
 
 ### Q1 ⭐⭐⭐ 🟢 Using an events table (user_id, event_time), calculate DAU, WAU and MAU (daily, weekly and monthly active users). Why must you use COUNT(DISTINCT user_id)?
@@ -134,11 +134,12 @@ Result (actual run):
 2025-01    4
 2025-02    2
 ```
-**Edge cases:** Users with several events in one day are counted once in DAU. A day with no events has no row at all (use a calendar table if you need a 0 row, see Q5). `event_time` must be a proper timestamp; if it is stored as text in another format, convert first. A rolling 7-day or 30-day active count is a different metric from the calendar week/month used here.
+**Edge cases:** Users with several events in one day are counted once in DAU. A day with no events has no row at all (use a calendar table if you need a 0 row, see {{Q5}}). `event_time` must be a proper timestamp; if it is stored as text in another format, convert first. A rolling 7-day or 30-day active count is a different metric from the calendar week/month used here.
 **Likely follow-ups:**
 - Why is MAU not the sum of DAU? Because the same person is active on many days; summing counts them again and again.
 - How do you get a rolling 30-day MAU? Self-join each date to events in the previous 30 days and count distinct users (heavier query).
 - What if there are bots or test users? Filter them out before counting.
+- What is one row of your result, and how would you check it? One row per day (or week, or month). DAU on any day can never be larger than that month's MAU.
 **Common mistakes:** Using `COUNT(user_id)` or `COUNT(*)` (counts events, not people), adding DAUs to get MAU, and grouping by the full timestamp instead of the date.
 
 ### Q2 ⭐⭐⭐ 🟢 Using an orders table (order_id, order_date, amount), calculate monthly revenue and the month-over-month (MoM) growth percentage using LAG.
@@ -193,8 +194,8 @@ ORDER BY month;
 | month | revenue | prev_revenue | mom_pct |
 |---|---|---|---|
 | 2025-01 | 1200 | NULL | NULL |
-| 2025-02 | 1500 | 1200 | 25 |
-| 2025-03 | 1350 | 1500 | -10 |
+| 2025-02 | 1500 | 1200 | 25.0 |
+| 2025-03 | 1350 | 1500 | -10.0 |
 | 2025-04 | 1800 | 1350 | 33.3 |
 
 **pandas equivalent:**
@@ -214,11 +215,12 @@ Result (actual run):
 2025-03     1350        1500.0    -10.0
 2025-04     1800        1350.0     33.3
 ```
-**Edge cases:** First month = NULL (no previous). A month with no orders is simply missing, so LAG would compare with two months ago: fix with a calendar table (Q5). If last month is 0 the division fails: use NULLIF (Q5). Multiply by 100.0 (not 100) so integers do not use integer division.
+**Edge cases:** First month = NULL (no previous). A month with no orders is simply missing, so LAG would compare with two months ago: fix with a calendar table ({{Q5}}). If last month is 0 the division fails: use NULLIF ({{Q5}}). Multiply by 100.0 (not 100) so integers do not use integer division.
 **Likely follow-ups:**
-- How do you do YoY? Compare with the same month last year (Q12).
+- How do you do YoY? Compare with the same month last year ({{Q12}}).
 - Why not LAG on orders directly? Each order row would be compared with the previous order, not the previous month.
 - Percent points or percent? Growth is a percent change; if the metric is itself a percentage, report the difference in percentage points.
+- How would you check the numbers? The monthly revenues must add up to `SUM(amount)` of the whole `orders` table.
 **Common mistakes:** Applying LAG before grouping, dividing by the current month instead of the previous, and integer division (with whole numbers `(a-b)/b` gives 0 and even `100 * (a-b) / b` drops the decimals; use `100.0 *`).
 
 ### Q3 ⭐⭐⭐ 🟢 Given a funnel_events table (user_id, step: view/cart/purchase), count the users at each step and the overall conversion percentage from view to purchase.
@@ -276,7 +278,7 @@ FROM (SELECT COUNT(DISTINCT CASE WHEN step = 'view'     THEN user_id END) AS vie
 
 | step | users | pct_of_view |
 |---|---|---|
-| view | 6 | 100 |
+| view | 6 | 100.0 |
 | cart | 4 | 66.7 |
 | purchase | 2 | 33.3 |
 
@@ -313,10 +315,10 @@ Result (actual run):
  viewers  buyers  view_to_purchase_pct
        6       2                  33.3
 ```
-**Edge cases:** Duplicate rows are handled by DISTINCT. If a user has a purchase but no view row (tracking gap), the simple count can overstate conversion: use the order-aware version in Q10. If nobody viewed, `viewers` is 0 and the division fails: wrap with NULLIF(viewers, 0). Steps missing from the data simply have no row.
+**Edge cases:** Duplicate rows are handled by DISTINCT. If a user has a purchase but no view row (tracking gap), the simple count can overstate conversion: use the order-aware version in {{Q10}}. If nobody viewed, `viewers` is 0 and the division fails: wrap with NULLIF(viewers, 0). Steps missing from the data simply have no row.
 **Likely follow-ups:**
-- How do you get step-to-step conversion? Divide each step by the previous one (Q10).
-- Should a user be counted if they bought without a view? Usually only if they also did the earlier steps (strict funnel, Q10).
+- How do you get step-to-step conversion? Divide each step by the previous one ({{Q10}}).
+- Should a user be counted if they bought without a view? Usually only if they also did the earlier steps (strict funnel, {{Q10}}).
 - Time window? Often you restrict the funnel to one session or 7 days.
 **Common mistakes:** Using COUNT(*) (counts events), dividing by the wrong base (previous step instead of first step, or the reverse), and forgetting that percent needs `100.0` not `100`.
 
@@ -373,8 +375,8 @@ ORDER BY month;
 |---|---|---|---|---|
 | 2025-01 | 3 | NULL | NULL | NULL |
 | 2025-02 | 4 | 3 | 1 | 33.3 |
-| 2025-03 | 2 | 4 | -2 | -50 |
-| 2025-04 | 3 | 2 | 1 | 50 |
+| 2025-03 | 2 | 4 | -2 | -50.0 |
+| 2025-04 | 3 | 2 | 1 | 50.0 |
 
 **pandas equivalent:**
 ```python
@@ -393,11 +395,11 @@ Result (actual run):
 2025-03        2           4.0    -2.0       -50.0
 2025-04        3           2.0     1.0        50.0
 ```
-**Edge cases:** First month: previous, change and percent are NULL. A month with zero signups has no row, so the next month would be compared with the wrong month (use a calendar spine, Q5). Duplicate user rows inflate the count unless you use DISTINCT. Signups with a NULL signup_date form their own NULL group: filter them out or report them.
+**Edge cases:** First month: previous, change and percent are NULL. A month with zero signups has no row, so the next month would be compared with the wrong month (use a calendar spine, {{Q5}}). Duplicate user rows inflate the count unless you use DISTINCT. Signups with a NULL signup_date form their own NULL group: filter them out or report them.
 **Likely follow-ups:**
 - How do you show a running total of signups? `SUM(signups) OVER (ORDER BY month)`.
 - Why compute change in the SQL rather than Excel? So the dashboard stays refreshable and consistent.
-- What about a month with 0 signups? Build a month list and LEFT JOIN (Q5).
+- What about a month with 0 signups? Build a month list and LEFT JOIN ({{Q5}}).
 **Common mistakes:** Comparing with the previous row when a month is missing, grouping by full date, and dividing by zero when the previous month is 0.
 
 ### Q5 ⭐⭐⭐ 🟡 Calculate MoM growth safely: how do you handle the first month (no previous value), a previous month of zero (divide by zero) and months with no data at all?
@@ -457,9 +459,9 @@ ORDER BY month;
 | month | revenue | prev_revenue | mom_pct | note |
 |---|---|---|---|---|
 | 2025-01 | 1000 | NULL | NULL | first month |
-| 2025-02 | 0 | 1000 | -100 |  |
+| 2025-02 | 0 | 1000 | -100.0 |  |
 | 2025-03 | 600 | 0 | NULL | no base (previous = 0) |
-| 2025-04 | 0 | 600 | -100 |  |
+| 2025-04 | 0 | 600 | -100.0 |  |
 | 2025-05 | 900 | 0 | NULL | no base (previous = 0) |
 
 **pandas equivalent:**
@@ -572,8 +574,8 @@ ORDER BY c.cohort_month;
 
 | cohort_month | cohort_size | retained | month1_retention_pct |
 |---|---|---|---|
-| 2025-01 | 4 | 3 | 75 |
-| 2025-02 | 4 | 2 | 50 |
+| 2025-01 | 4 | 3 | 75.0 |
+| 2025-02 | 4 | 2 | 50.0 |
 | 2025-03 | 3 | 2 | 66.7 |
 
 **pandas equivalent:**
@@ -599,9 +601,10 @@ cohort_month  cohort_size  retained  month1_retention_pct
 ```
 **Edge cases:** The April cohort (1 user) is excluded as immature. Users with no activity at all still count in the cohort size (LEFT JOIN from users). Duplicate activity rows are harmless thanks to DISTINCT. 'Active in the next month' means calendar month; some teams use 'within 30 days' instead, so state your definition.
 **Likely follow-ups:**
-- How do you get month 2, 3 ...? Build the full cohort table (Q11).
+- How do you get month 2, 3 ...? Build the full cohort table ({{Q11}}).
 - Calendar month or 30 days? Say which; 30 days avoids month-length effects.
 - What if activity includes the signup event itself? Exclude it, or retention is inflated.
+- Why LEFT JOIN here? It keeps users with no activity next month in the cohort size. An INNER JOIN would drop them and show 100% retention.
 **Common mistakes:** Counting rows not users, using an INNER JOIN (drops non-returners and gives 100%), and showing the newest cohort as 0% retention.
 
 ### Q7 ⭐⭐⭐ 🟡 For each month, split customers into new (first ever order that month) and repeat (ordered before), with their counts and revenue.
@@ -686,6 +689,7 @@ Result (actual run):
 - How do you get the repeat share? repeat revenue / total revenue per month.
 - Why not just check if the customer exists in an earlier month? You can, but MIN(order_date) is simpler and faster.
 - What about data that starts mid-history? Everyone looks new in the first month of data: exclude that month.
+- What if a customer orders twice in their first month? Both orders count as 'new', because the tag is by month, not by order.
 **Common mistakes:** Using the current month's data to define 'new' (so everyone is new), counting orders instead of customers, and forgetting that the first month of the dataset is all 'new'.
 
 ### Q8 ⭐⭐⭐ 🟡 Find customers who bought in January but not in February (lost customers), and explain the LEFT JOIN / NOT EXISTS options.
@@ -872,6 +876,7 @@ Result (actual run):
 - What if you need 7 consecutive days? Change `>= 3` to `>= 7` (the same query).
 - Longest streak per user? `MAX(streak_days)` over the groups, without the HAVING.
 - Why not LAG? You can check 2 gaps with LAG for exactly 3 days, but the row-number trick works for any length.
+- What if a user logs in twice in a day? Keep one row per day first, or the row numbers run ahead of the dates and the streak breaks.
 **Common mistakes:** Forgetting DISTINCT, comparing day-of-month numbers (breaks at month end), and checking only `date = previous date + 1` for one step, which finds 2-day runs.
 
 ### Q10 ⭐⭐⭐ 🟡 For a view -> cart -> checkout -> payment funnel, calculate the step-to-step conversion and the drop-off percentage at each stage.
@@ -952,10 +957,10 @@ FROM u;
 
 | step_no | step | users | prev_users | step_conv_pct | dropoff_pct | overall_pct |
 |---|---|---|---|---|---|---|
-| 1 | view | 8 | NULL | NULL | NULL | 100 |
+| 1 | view | 8 | NULL | NULL | NULL | 100.0 |
 | 2 | cart | 5 | 8 | 62.5 | 37.5 | 62.5 |
-| 3 | checkout | 4 | 5 | 80 | 20 | 50 |
-| 4 | payment | 3 | 4 | 75 | 25 | 37.5 |
+| 3 | checkout | 4 | 5 | 80.0 | 20.0 | 50.0 |
+| 4 | payment | 3 | 4 | 75.0 | 25.0 | 37.5 |
 
 *2) Order-aware (strict) funnel: only users who did every earlier step*
 
@@ -1123,9 +1128,10 @@ cohort_month  cohort_size  m0  m1  m2  m3
 ```
 **Edge cases:** Cells that are not observable yet are NULL (e.g. the Feb cohort in M3 and Apr cohort in M1). Because the data ends in April, the Apr cohort shows only M0. Cohort size comes from users, so M0 equals the cohort size here only because every sample user has activity in the signup month; if signup is not counted as activity, M0 can be smaller. Add more `m4, m5 ...` columns for a longer table, or return the long form (cohort_month, month_no, users) and let the BI tool pivot it.
 **Likely follow-ups:**
-- How do you turn counts into percentages? Divide each column by M0 (cohort size), as in Q6.
+- How do you turn counts into percentages? Divide each column by M0 (cohort size), as in {{Q6}}.
 - Why not PIVOT? SQLite, PostgreSQL and MySQL have no PIVOT keyword; conditional aggregation works everywhere (SQL Server and Oracle do have PIVOT, not run here).
 - Why a cohort per signup month and not per day? Daily cohorts are too small and noisy for most businesses.
+- How would you check the table? No month column can be larger than the cohort size, and the cohort sizes must add up to the number of users.
 **Common mistakes:** Counting rows instead of distinct users, showing 0 instead of NULL for future months, and computing month_no with only the month number (breaks across years).
 
 ### Q12 ⭐⭐⭐ 🟡 Calculate year-over-year (YoY) growth in monthly revenue by comparing each month with the same month last year.
@@ -1179,10 +1185,10 @@ ORDER BY cur.month_start;
 
 | month | revenue | revenue_last_year | yoy_pct |
 |---|---|---|---|
-| 2025-01 | 130000 | 100000 | 30 |
+| 2025-01 | 130000 | 100000 | 30.0 |
 | 2025-02 | 110000 | NULL | NULL |
-| 2025-03 | 150000 | 120000 | 25 |
-| 2025-04 | 99000 | 90000 | 10 |
+| 2025-03 | 150000 | 120000 | 25.0 |
+| 2025-04 | 99000 | 90000 | 10.0 |
 
 **pandas equivalent:**
 ```python
@@ -1202,14 +1208,14 @@ Result (actual run):
 2025-03   150000           120000.0     25.0
 2025-04    99000            90000.0     10.0
 ```
-**Edge cases:** February 2024 has no sales, so Feb 2025 has no comparison and shows NULL (growth from nothing is undefined). **LAG(revenue, 12) trap (actual run):** with missing months it looks 12 *rows* back, not 12 *months*; on this data it returned 0 non-NULL values for the 2025 months instead of 3, so it would have printed no growth at all. LAG(revenue, 12) is only safe on a complete month list (see the spine in Q5). Compare like with like: a partial current month against a full last-year month looks like a fall.
+**Edge cases:** February 2024 has no sales, so Feb 2025 has no comparison and shows NULL (growth from nothing is undefined). **LAG(revenue, 12) trap (actual run):** with missing months it looks 12 *rows* back, not 12 *months*; on this data it returned 0 non-NULL values for the 2025 months instead of 3, so it would have printed no growth at all. LAG(revenue, 12) is only safe on a complete month list (see the spine in {{Q5}}). Compare like with like: a partial current month against a full last-year month looks like a fall.
 **Likely follow-ups:**
 - What about QoQ? Same idea with quarters (`'-3 months'` for month-level, or quarter labels).
 - Why compare to the same month and not the previous month? To remove seasonality; MoM mixes seasonality with real growth.
 - How would you show YTD? Cumulative sum within the year, compared with last year's cumulative sum.
 **Common mistakes:** Using LAG(12) with gaps, comparing partial months, and dividing by the current year instead of last year.
 
-### Q13 ⭐⭐⭐ 🔴 Calculate weekly retention by cohort using window functions: for each signup week, the percentage of users active in week 0, 1, 2, 3 ...
+### Q13 ⭐⭐ 🔴 Calculate weekly retention by cohort using window functions: for each signup week, the percentage of users active in week 0, 1, 2, 3 ...
 **Asked at:** commonly asked (no company-specific report found). Generic interview-prep lists name this as a standard product-analytics pattern (aggregator pages, unverified).
 **What the interviewer is checking:** Whether you can combine a calendar grid, week arithmetic and window functions (FIRST_VALUE) for a retention table, and avoid immature weeks.
 **Say this in the interview:** I assign each user to a signup week (Monday start), compute week_no = weeks between the signup week and the activity week, count distinct active users per cohort and week_no, then divide by week 0 using FIRST_VALUE over each cohort.
@@ -1298,15 +1304,15 @@ ORDER BY cohort_week, week_no;
 
 | cohort_week | week_no | active_users | cohort_size | retention_pct |
 |---|---|---|---|---|
-| 2025-01-06 | 0 | 4 | 4 | 100 |
-| 2025-01-06 | 1 | 3 | 4 | 75 |
-| 2025-01-06 | 2 | 2 | 4 | 50 |
-| 2025-01-06 | 3 | 1 | 4 | 25 |
-| 2025-01-13 | 0 | 3 | 3 | 100 |
+| 2025-01-06 | 0 | 4 | 4 | 100.0 |
+| 2025-01-06 | 1 | 3 | 4 | 75.0 |
+| 2025-01-06 | 2 | 2 | 4 | 50.0 |
+| 2025-01-06 | 3 | 1 | 4 | 25.0 |
+| 2025-01-13 | 0 | 3 | 3 | 100.0 |
 | 2025-01-13 | 1 | 2 | 3 | 66.7 |
 | 2025-01-13 | 2 | 1 | 3 | 33.3 |
-| 2025-01-20 | 0 | 1 | 1 | 100 |
-| 2025-01-20 | 1 | 1 | 1 | 100 |
+| 2025-01-20 | 0 | 1 | 1 | 100.0 |
+| 2025-01-20 | 1 | 1 | 1 | 100.0 |
 
 **pandas equivalent:**
 ```python
@@ -1344,7 +1350,7 @@ cohort_week  week_no  active_users  cohort_size  retention_pct
 ```
 **Edge cases:** Data ends in the week of 27 Jan, so the 20 Jan cohort has only weeks 0 and 1 and the 13 Jan cohort weeks 0 to 2: later weeks are left out, not shown as 0%. This query assumes every user is active in their signup week (so week 0 equals the cohort size); if not, take cohort size from the users table. A user with two events in one week (user 3, week 1) counts once. Week boundaries depend on the start day: this uses Monday (ISO-style).
 **Likely follow-ups:**
-- How do you turn it into a wide table? Conditional aggregation as in Q11, or pivot in pandas/BI.
+- How do you turn it into a wide table? Conditional aggregation as in {{Q11}}, or pivot in pandas/BI.
 - Why FIRST_VALUE instead of a join? It keeps the query to one pass and shows window functions.
 - Rolling vs classic retention? Classic = active exactly in week k; rolling = active in week k or later. Say which one you mean.
 **Common mistakes:** Letting the latest incomplete weeks show 0%, missing zero rows because there is no grid, and using different week-start rules for signup and activity.
@@ -1405,7 +1411,7 @@ Result (actual run):
 **Likely follow-ups:**
 - Why does the time window matter? Repeat rate rises with time since first order; compare the same age (e.g. 90 days).
 - Orders per customer on average? `AVG(n)`.
-- Repeat rate by month? Group the first-order month (Q7) and count second orders.
+- Repeat rate by month? Group the first-order month ({{Q7}}) and count second orders.
 **Common mistakes:** Dividing by all users instead of buyers, counting rows instead of distinct orders, and using `>= 1`.
 
 ### Q15 ⭐⭐ 🟢 Calculate stickiness (DAU/MAU ratio) for a given month and explain what a good value means.
@@ -1413,7 +1419,7 @@ Result (actual run):
 **What the interviewer is checking:** Whether you know the stickiness formula and divide average daily users by monthly users, over calendar days.
 **Say this in the interview:** Stickiness is average DAU divided by MAU for the same month. It says what share of monthly users show up on a typical day. I sum daily distinct users, divide by the days in the month, then divide by the month's distinct users.
 **Explain simply:**
-- **DAU** = distinct users per day; **MAU** = distinct users in the month (Q1).
+- **DAU** = distinct users per day; **MAU** = distinct users in the month ({{Q1}}).
 - **Stickiness = average DAU / MAU.** 20% means a typical monthly user is active about 6 days a month (20% x 30).
 - Average over *calendar days* (31 for January), so days with no activity count as 0.
 - The sample is tiny on purpose (4 users, 3 days), so the value is low; real products compare against their own history.
@@ -1560,8 +1566,8 @@ Result (actual run):
 **Edge cases:** User 2 ordered on day 9 (not activated); user 5 ordered exactly on day 7 (activated, because the window is inclusive); user 6's two orders count once. Orders before the signup date (data errors) are excluded by the `>=`. Users with a NULL signup_date drop out of the WHERE. If nobody is eligible the rate is NULL. Whether 'within 7 days' means 7 or 8 calendar days is a definition choice: state it.
 **Likely follow-ups:**
 - How would you do it by signup month? Add `strftime('%Y-%m', u.signup_date)` and GROUP BY it.
-- Time to activation? Days between signup and first order (see Q18 for first-to-second).
-- Why exclude recent signups? Otherwise the rate is biased downward, like the immature cohort problem in Q6.
+- Time to activation? Days between signup and first order (see {{Q18}} for first-to-second).
+- Why exclude recent signups? Otherwise the rate is biased downward, like the immature cohort problem in {{Q6}}.
 **Common mistakes:** Putting the date filter in WHERE (turns the LEFT JOIN into an inner join and inflates the rate), counting orders instead of users, and including users whose 7 days are not over.
 
 ### Q17 ⭐⭐ 🟢 Calculate the average number of orders per active customer per month.
@@ -1697,7 +1703,7 @@ Result (actual run):
 ```
 **Edge cases:** C3 has one order, so is excluded (an inner join drops them; say so, and report how many customers that is). C4 placed two orders the same day: gap 0 pulls the average down; decide whether same-day orders count as one. If a customer's second order never happens, the average is only about repeat buyers.
 **Likely follow-ups:**
-- Median instead of average? Averages are pulled by a few very long gaps; compute the median with a window trick (see Q36).
+- Median instead of average? Averages are pulled by a few very long gaps; compute the median with a window trick (see {{Q36}}).
 - Gap between every consecutive pair? Use `LAG(order_date)` instead of ranks.
 **Common mistakes:** Averaging all gaps instead of just first-to-second, forgetting a tie-break, and using `DATEDIFF` in SQLite (it does not exist).
 
@@ -1776,7 +1782,7 @@ Result (actual run):
 2025-03                  2        1      50.00
 2025-04                  2        1      50.00
 ```
-**Edge cases:** Reactivated customers (away a month, back later) count as churned in the gap month: that is a definition choice, say it. A month with zero data in the middle would divide by nothing; use a calendar and NULLIF. 'Active' might need a minimum spend: filter before `cm`.
+**Edge cases:** Reactivated customers (away a month, back later) count as churned in the gap month: that is a definition choice, say it. A month with no orders at all shows 100% churn, and the month after it gets no row (there is nobody left to churn); use a calendar if you need every month. 'Active' might need a minimum spend: filter before `cm`.
 **Likely follow-ups:**
 - Retention rate? It is 100 minus churn for the same base.
 - Churn by plan or city? Add that column to both CTE and GROUP BY.
@@ -1936,7 +1942,7 @@ Result (actual run):
 **Explain simply:**
 - **Rolling 7-day active users**: for date D, how many different users did something between D minus 6 and D (7 days including D).
 - A window function like `COUNT(DISTINCT ...) OVER (...)` is not allowed in most databases, so we join the calendar to the events with a date range instead.
-- A **recursive CTE** (a query that calls itself to generate rows, see Q5) makes the calendar in SQLite (PostgreSQL has `generate_series`; not run here).
+- A **recursive CTE** (a query that calls itself to generate rows, see {{Q5}}) makes the calendar in SQLite (PostgreSQL has `generate_series`; not run here).
 - Using a calendar means days with no events still get a row.
 **Example:** On 8 Jan the window is 2 to 8 Jan. User 1 appears on 3 Jan and 8 Jan but is counted once, so users 1, 2 and 3 give 3.
 **Sample data:**
@@ -2150,13 +2156,13 @@ ORDER BY fy_end, fq;
 | fiscal_quarter | revenue | prev_revenue | qoq_growth_pct |
 |---|---|---|---|
 | FY24-25 Q1 | 100 | NULL | NULL |
-| FY24-25 Q2 | 120 | 100.0 | 20.0 |
-| FY24-25 Q3 | 150 | 120.0 | 25.0 |
-| FY24-25 Q4 | 215 | 150.0 | 43.33 |
-| FY25-26 Q1 | 210 | 215.0 | -2.33 |
-| FY25-26 Q2 | 230 | 210.0 | 9.52 |
-| FY25-26 Q3 | 260 | 230.0 | 13.04 |
-| FY25-26 Q4 | 300 | 260.0 | 15.38 |
+| FY24-25 Q2 | 120 | 100 | 20.0 |
+| FY24-25 Q3 | 150 | 120 | 25.0 |
+| FY24-25 Q4 | 215 | 150 | 43.33 |
+| FY25-26 Q1 | 210 | 215 | -2.33 |
+| FY25-26 Q2 | 230 | 210 | 9.52 |
+| FY25-26 Q3 | 260 | 230 | 13.04 |
+| FY25-26 Q4 | 300 | 260 | 15.38 |
 
 **Same logic for calendar quarters (Jan-Mar = Q1), real output:**
 ```sql
@@ -2376,7 +2382,7 @@ user_id  sessions  finished_sessions  avg_minutes
 ```
 **Edge cases:** U2 has a session with no end time (still open or the app crashed): it counts as a session but not in the average. Negative durations (end before start) are bad data; filter with `end_time >= start_time`. Very long sessions (tab left open) can be capped. Users with no sessions do not appear unless you LEFT JOIN from a users table.
 **Likely follow-ups:**
-- Median duration? Averages are skewed by long sessions; use a window-function median (see Q36).
+- Median duration? Averages are skewed by long sessions; use a window-function median (see {{Q36}}).
 - Sessions per user per day? Group by user and date.
 **Common mistakes:** Averaging averages, treating NULL end times as zero, and using SQL Server `DATEDIFF(minute, ...)`, which counts minute boundaries crossed, not full elapsed minutes (from memory, not run here).
 
@@ -2466,10 +2472,10 @@ Result (actual run):
  d1_eligible  d1_returned  day1_pct  d7_eligible  d7_returned  day7_pct
            6            4     66.67            5            2      40.0
 ```
-**Edge cases:** 'Exactly day 7' misses a user who returned on day 6 or 8; that is the classic definition, and Q35 covers the 'on or after' version. Several events on the same day count once (MAX/DISTINCT). Timestamps must be cut to dates first. Which date is the 'data end' matters; use the latest loaded date, not today.
+**Edge cases:** 'Exactly day 7' misses a user who returned on day 6 or 8; that is the classic definition, and {{Q35}} covers the 'on or after' version. Several events on the same day count once (MAX/DISTINCT). Timestamps must be cut to dates first. Which date is the 'data end' matters; use the latest loaded date, not today.
 **Likely follow-ups:**
 - Per signup cohort instead of overall? Add `signup_date` (or month) to GROUP BY.
-- Why exclude recent users? Their day 7 is in the future, so they would show as lost when they are simply not old enough (see Q41).
+- Why exclude recent users? Their day 7 is in the future, so they would show as lost when they are simply not old enough (see {{Q41}}).
 **Common mistakes:** Using BETWEEN 1 AND 7 and calling it Day-7 retention, including immature users in the denominator, and an inner join that drops users who never returned.
 
 ### Q28 ⭐⭐ 🟡 Calculate cumulative new customers over time (running total by month) and the cumulative share of total.
@@ -2634,9 +2640,9 @@ Result (actual run):
 2025-02        0      210                 210            2                     105.0
 2025-02        1       30                 240            2                     120.0
 ```
-**Edge cases:** Months with no revenue (e.g. Jan cohort, month 2) have no row, so the curve skips from month 1 to month 3 (the running total is still right; add a month-number grid for a smooth chart). Customers with no orders still count in cohort size (that is why size comes from `customers`). Recent cohorts have fewer months, so compare cohorts at the same month_n only. Refunds: net them off the amount first.
+**Edge cases:** A month with no revenue has no row (this sample has none). The running total stays right, but add a month-number grid if a chart needs every month. Customers with no orders still count in cohort size (that is why size comes from `customers`). Recent cohorts have fewer months, so compare cohorts at the same month_n only. Refunds: net them off the amount first.
 **Likely follow-ups:**
-- Show it as a pivot (one column per month)? Use `SUM(CASE WHEN month_n = k THEN ...)`; see Q34.
+- Show it as a pivot (one column per month)? Use `SUM(CASE WHEN month_n = k THEN ...)`; see {{Q34}}.
 - Why is this only a 'simple' LTV? It has no margin, discounting or future prediction.
 **Common mistakes:** Taking cohort size from the orders table (loses silent customers), mixing cohorts at different ages, and forgetting PARTITION BY (one running total across all cohorts).
 
@@ -2912,9 +2918,9 @@ FROM x ORDER BY month;
 | month | mau | new_users | retained | resurrected | churned | prev_mau | reconciles |
 |---|---|---|---|---|---|---|---|
 | 2025-01 | 3 | 3 | 0 | 0 | 0 | NULL | yes |
-| 2025-02 | 3 | 1 | 2 | 0 | 1 | 3.0 | yes |
-| 2025-03 | 4 | 1 | 2 | 1 | 1 | 3.0 | yes |
-| 2025-04 | 3 | 1 | 2 | 0 | 2 | 4.0 | yes |
+| 2025-02 | 3 | 1 | 2 | 0 | 1 | 3 | yes |
+| 2025-03 | 4 | 1 | 2 | 1 | 1 | 3 | yes |
+| 2025-04 | 3 | 1 | 2 | 0 | 2 | 4 | yes |
 
 **pandas equivalent:**
 ```python
@@ -3040,7 +3046,7 @@ purchase             2                25.0            6
 ```
 **Edge cases:** Two events at the exact same time fail the `>` test (change to `>=` only if your business says a tie is fine). A user with several carts: taking the first cart after the first view is enough, but if a user views again later you may prefer to chain from the latest view (say which rule you chose). A user can reach purchase only if they reached cart, so strict counts always shrink step by step. Empty result: if nobody carts after a view, `c` is empty and `p` is empty (the counts are 0, and the pct is 0.0).
 **Likely follow-ups:**
-- How do you get step-to-step conversion? Divide the next step by the previous step, not by views (see Q10).
+- How do you get step-to-step conversion? Divide the next step by the previous step, not by views (see {{Q10}}).
 - What if the funnel has a time limit (purchase within 24 hours of view)? Add `AND e.event_time <= datetime(v.t, '+1 day')` to the join (SQLite syntax; other dialects use DATEADD / INTERVAL, not run here).
 **Common mistakes:** Counting `COUNT(DISTINCT user_id)` per step without comparing times (the loose funnel), joining without taking `MIN`, which multiplies rows, and forgetting that the order can be broken by data issues like delayed logging.
 
@@ -3142,7 +3148,7 @@ cohort_month  cohort_users    m0   m1   m2   m3
      2025-02             3 100.0 66.7 33.3  0.0
      2025-03             2 100.0 50.0  0.0  0.0
 ```
-**Edge cases:** Cells for months that have not happened yet (the March cohort's m2 and m3, the February cohort's m3) show 0.0, which looks like 'everyone left'. The data simply ends in April 2025. See Q41 to blank those cells. Duplicates: `COUNT(DISTINCT ...)` stops a user with many activity rows from counting twice. A user with no activity at all still counts in the cohort size because of the LEFT JOIN. Months with zero activity give 0.0, not NULL.
+**Edge cases:** Cells for months that have not happened yet (the March cohort's m2 and m3, the February cohort's m3) show 0.0, which looks like 'everyone left'. The data simply ends in April 2025. See {{Q41}} to blank those cells. Duplicates: `COUNT(DISTINCT ...)` stops a user with many activity rows from counting twice. A user with no activity at all still counts in the cohort size because of the LEFT JOIN. Months with zero activity give 0.0, not NULL.
 **Likely follow-ups:**
 - How do you make the column list dynamic? Plain SQL cannot; build the SQL string in the app/Python, or pivot in pandas/BI.
 - How do you show it as heat-map-ready numbers? Export this table; the percentages already line up by month number.
@@ -3254,7 +3260,7 @@ Result (actual run):
      7           10              3         30.0              7         70.0
     14           10              2         20.0              4         40.0
 ```
-**Edge cases:** Users with only day-0 activity have `max_d = 0` so they fail every bracket test, which is correct. Every user must be old enough: here data runs 20+ days after signup; for recent signups use the immature-cohort fix in Q41. `classic_users` uses `COUNT(DISTINCT)` because a user can have several events on the same day.
+**Edge cases:** Users with only day-0 activity have `max_d = 0` so they fail every bracket test, which is correct. Every user must be old enough: here data runs at least 18 days after each signup, enough for day 14; for recent signups use the immature-cohort fix in {{Q41}}. `classic_users` uses `COUNT(DISTINCT)` because a user can have several events on the same day.
 **Likely follow-ups:**
 - Which number is bigger? Bracket is always greater than or equal to classic for the same N.
 - Why can bracket retention never go up as N increases? A user counted on day 14 is also counted on day 7, so the curve only falls.
@@ -3334,7 +3340,7 @@ Result (actual run):
 **Edge cases:** Users who never purchased (user 6) are dropped by the inner join: say that the median is among buyers only, or the real median could be 'never'. Same-day purchase gives 0 days. NULLs in `days` would sort first, so filter them. Ties are fine because only the values matter.
 **Likely follow-ups:**
 - How would you get the 90th percentile? Use position `CEIL(0.9 * cnt)` instead of the middle (or PERCENTILE_CONT in PostgreSQL, not run here).
-- What about users who have not purchased yet? Report the share of non-buyers separately, or only count customers old enough to have bought, as in Q41.
+- What about users who have not purchased yet? Report the share of non-buyers separately, or only count customers old enough to have bought, as in {{Q41}}.
 **Common mistakes:** Reporting the average, taking the middle row without handling an even count, using all purchases instead of the first one, and ignoring users who never bought.
 
 ### Q37 ⭐ 🟡 Calculate week-over-week (WoW) growth correctly across the year boundary (week 52/53 to week 1).
@@ -3425,9 +3431,9 @@ week_start  revenue  prev_revenue  wow_pct
 2025-01-06      550         260.0    111.5
 2025-01-13      400         550.0    -27.3
 ```
-**Edge cases:** First week has no previous week, so `prev_revenue` and `wow_pct` are NULL. A previous revenue of 0 gives NULL via `NULLIF`. A week with no orders at all is missing from the table: join to a calendar of weeks if you need a row for it (see Q43 for a generated calendar). ISO weeks (Monday start, week 1 contains 4 January) differ from `%W`; state which week definition you use.
+**Edge cases:** First week has no previous week, so `prev_revenue` and `wow_pct` are NULL. A previous revenue of 0 gives NULL via `NULLIF`. A week with no orders at all is missing from the table: join to a calendar of weeks if you need a row for it (see {{Q43}} for a generated calendar). ISO weeks (Monday start, week 1 contains 4 January) differ from `%W`; state which week definition you use.
 **Likely follow-ups:**
-- What about weeks that start on Sunday? Change the offset to `% 7` using `strftime('%w')` directly (Sunday = 0).
+- What about weeks that start on Sunday? Subtract `strftime('%w', order_date)` days directly, without the `+ 6` and `% 7` (Sunday = 0).
 - Why not use LAG? It is fine if every week is present; the self-join is safer when weeks can be missing.
 **Common mistakes:** Using `year` and `week number` as separate columns, assuming week 52 is followed by week 1 of the same year, and dividing by zero in a quiet week.
 
@@ -3520,7 +3526,7 @@ referral      3            3             100.0
  organic      5            3              60.0
     paid      4            1              25.0
 ```
-**Edge cases:** Small groups swing wildly: referral's 100.0% is only 3 users, so show the user counts next to the percentage. A channel with NULL value groups as its own NULL row (label it 'unknown'). Users with several activities in the target month are counted once by `COUNT(DISTINCT)`. If a channel's cohorts are different ages, compare cohort by cohort (see Q41).
+**Edge cases:** Small groups swing wildly: referral's 100.0% is only 3 users, so show the user counts next to the percentage. A channel with NULL value groups as its own NULL row (label it 'unknown'). Users with several activities in the target month are counted once by `COUNT(DISTINCT)`. If a channel's cohorts are different ages, compare cohort by cohort (see {{Q41}}).
 **Likely follow-ups:**
 - How do you add the cohort month? Add `strftime('%Y-%m', u.signup_date)` to the SELECT and GROUP BY.
 - How do you know the difference is real? Check the sample size; a statistical test is beyond SQL.
@@ -3743,7 +3749,7 @@ Result (actual run):
 - Counting them as 0% retained is wrong: they did not leave, we just have not seen the future. It makes the latest cohort look like a quality drop.
 - Fix 1: find the **as-of date** (last day with complete data). A cell for month N counts only if the end of the cohort's month N is on or before it.
 - Fix 2: show NULL for those cells, or compare cohorts only at an age they have all reached (for example only month 1 for all cohorts that have one).
-- Fix 3 for day-based windows (Day-7, Day-30): only include users who signed up at least N days before the as-of date (see Q39).
+- Fix 3 for day-based windows (Day-7, Day-30): only include users who signed up at least N days before the as-of date (see {{Q39}}).
 **Example:** April's cohort has 2 users, and month 1 would be May, which has not happened. Naive output says 0.0% (looks like a collapse). The fair table shows NULL. March's 50.0% is real because April is complete.
 **Sample data:**
 
@@ -3919,7 +3925,7 @@ Result (actual run):
 2025-02           450                        320.0     71.1     66.7
 2025-03           400                        390.0     97.5     87.5
 ```
-**Edge cases:** A customer who skips a month and returns is treated as churned that month and 'new' on return (they are excluded the next time). Months with no previous month give no row, since `next_month` must exist in the data. Customers with 0 revenue rows in the prior month do not enter the base. If revenue can be negative (credits), say how you treat it. Divide-by-zero cannot occur because the base is a sum over existing customers, but guard with `NULLIF` if zero revenue rows exist.
+**Edge cases:** A customer who skips a month and returns is treated as churned that month and 'new' on return (they are excluded the next time). The first month gives no row, because it has no previous month. Customers with no row in the prior month do not enter the base. If revenue can be negative (credits), say how you treat it. Divide-by-zero cannot occur because the base is a sum over existing customers, but guard with `NULLIF` if zero revenue rows exist.
 **Likely follow-ups:**
 - What is a healthy NRR? Above 100% is generally seen as good for subscription businesses; the exact benchmark depends on the industry (not sourced here).
 - How do you split NRR into parts? Sum positive differences (expansion), negative differences (contraction) and churned amounts separately.
@@ -4000,7 +4006,7 @@ Result (actual run):
 2025-05 2025-05-31                   2
 2025-06 2025-06-30                   2
 ```
-**Edge cases:** NULL end_date means still subscribed, so it needs the explicit `IS NULL` branch. A subscription that starts and ends within one month (user 5) is never counted at a month end, which is correct for a snapshot. The recursive stop condition must exist, or it loops forever. `COUNT(s.user_id)` returns 0 for empty months, while `COUNT(*)` would wrongly return 1. Re-subscribers have several rows; use `COUNT(DISTINCT s.user_id)` if ranges can overlap.
+**Edge cases:** NULL end_date means still subscribed, so it needs the explicit `IS NULL` branch. A subscription that starts and ends inside a month before its last day (user 5) is never counted; one that ends on the last day (user 4, 28 Feb) is counted. Both are correct for a month-end snapshot. The recursive stop condition must exist, or it loops forever. `COUNT(s.user_id)` returns 0 for empty months, while `COUNT(*)` would wrongly return 1. Re-subscribers have several rows; use `COUNT(DISTINCT s.user_id)` if ranges can overlap.
 **Likely follow-ups:**
 - How would you count at the start of the month instead? Use the day before the first day, or the first day with the same rule.
 - Why not use `GROUP BY month` on the table? It misses months without events.
@@ -4015,7 +4021,7 @@ Result (actual run):
 - Each session gives two events. The running total after each event is the number of open sessions at that time.
 - **Boundary rule**: a session ending at 10:30 and another starting at 10:30 are not overlapping here. Sorting `delta` ascending puts -1 before +1. Say your rule out loud; a different business rule is possible.
 - `LEAD(t)` gives the time the peak lasts until (the next event).
-**Example:** Sessions s1 (10:00-10:30), s2 (10:10-10:40) and s3 (10:20-10:25) all overlap between 10:20 and 10:25, so peak = 3. s4 starts at 10:30 exactly when s1 ends, so it does not push the count to 4.
+**Example:** Sessions s1 (10:00-10:30), s2 (10:10-10:40) and s3 (10:20-10:25) all overlap between 10:20 and 10:25, so peak = 3. At 10:30 s1 ends exactly as s4 starts; the end is processed first, so only s2 and s4 are open then (2, not 3).
 **Sample data:**
 
 `sessions`
@@ -4194,7 +4200,7 @@ customer_id streak_from streak_to  increases
 **Edge cases:** Equal spend is not an increase (`>` is strict). A customer's first month has no LAG (NULL), so it is flagged 0 and begins the group. Customer with a single order month never qualifies. Ties are not an issue. Months with zero orders are missing rows, not zeros; the `mi` check treats them as a break. A customer can have several streaks, and each shows as a row.
 **Likely follow-ups:**
 - How do you get only the longest streak per customer? Rank the streaks by `increases` desc and keep rank 1.
-- Is there a version that treats a missing month as zero spend? Join to a customer-by-month calendar first (see Q43), then use the same logic.
+- Is there a version that treats a missing month as zero spend? Join to a customer-by-month calendar first (see {{Q43}}), then use the same logic.
 **Common mistakes:** Not aggregating to month first, ignoring missing months, using `>=` instead of `>` for 'increased', and off-by-one on streak length (3 increases = 4 months).
 
 ### Q46 ⭐ 🔴 Find the largest gap (in days) between two consecutive visits for each user, and flag users with a gap above 30 days.
@@ -4281,3 +4287,127 @@ user_id  max_gap_days gap_over_30
 - How would you include the gap up to today? Add an extra row per user for the as-of date before applying LAG.
 **Common mistakes:** Forgetting `PARTITION BY user_id` (compares different users), using `COUNT` instead of date subtraction, not de-duplicating same-day visits, and treating NULL (single visit) as a large gap.
 
+### Q47 ⭐⭐ 🟡 You ran an A/B test. Using the experiment and orders tables, calculate the conversion rate and revenue per user for each variant.
+**Asked at:** commonly asked (no company-specific report found). The wording is typical, not a company's actual question.
+**What the interviewer is checking:** Whether you count exposed users as the base, count only orders placed after exposure, and check the assignment before comparing.
+**Say this in the interview:** "First I check that no user is in both variants and that the group sizes look as planned. Then I take one row per user with their first exposure date, LEFT JOIN orders placed within 7 days after it, and calculate conversion and revenue per exposed user for each variant."
+**Explain simply:**
+- **Variant** = the version a user saw (A = old, B = new). **Exposed** = the user actually saw it.
+- The base is every exposed user, including those who bought nothing, so use LEFT JOIN.
+- Orders before exposure cannot be caused by the variant, so leave them out.
+- A user who saw both versions cannot be credited to either: count such users, then exclude them.
+- One row per user before averaging, so a user with two orders is one converter, not two.
+**Example:** Variant A: 4 users, 2 bought, so 50%. Variant B: 4 users, 3 bought, so 75%.
+**Sample data:**
+
+`experiment_users`
+
+| user_id | variant | exposed_date |
+|---|---|---|
+| 1 | A | 2025-06-01 |
+| 1 | A | 2025-06-03 |
+| 2 | A | 2025-06-01 |
+| 3 | A | 2025-06-02 |
+| 4 | A | 2025-06-02 |
+| 5 | B | 2025-06-01 |
+| 6 | B | 2025-06-02 |
+| 7 | B | 2025-06-02 |
+| 8 | B | 2025-06-03 |
+| 9 | A | 2025-06-03 |
+| 9 | B | 2025-06-04 |
+
+`orders`
+
+| order_id | user_id | order_date | amount |
+|---|---|---|---|
+| 1 | 1 | 2025-05-30 | 100 |
+| 2 | 2 | 2025-06-03 | 200 |
+| 3 | 3 | 2025-06-02 | 150 |
+| 4 | 3 | 2025-06-05 | 50 |
+| 5 | 5 | 2025-06-02 | 300 |
+| 6 | 6 | 2025-06-04 | 100 |
+| 7 | 7 | 2025-06-06 | 120 |
+| 8 | 9 | 2025-06-05 | 500 |
+
+**SQL:** Check the assignment first.
+```sql
+SELECT user_id, COUNT(DISTINCT variant) AS variants
+FROM experiment_users
+GROUP BY user_id
+HAVING COUNT(DISTINCT variant) > 1;
+```
+
+| user_id | variants |
+|---|---|
+| 9 | 2 |
+
+**SQL:** Conversion and revenue per variant.
+```sql
+WITH first_seen AS (          -- one row per user
+    SELECT user_id, MIN(variant) AS variant, MIN(exposed_date) AS first_date
+    FROM experiment_users
+    GROUP BY user_id
+    HAVING COUNT(DISTINCT variant) = 1          -- drop users who saw both
+), per_user AS (
+    SELECT f.variant, f.user_id,
+           COUNT(o.order_id)          AS orders,
+           COALESCE(SUM(o.amount), 0) AS revenue
+    FROM first_seen f
+    LEFT JOIN orders o
+           ON o.user_id = f.user_id
+          AND o.order_date >= f.first_date               -- only after seeing the variant
+          AND o.order_date <  date(f.first_date, '+7 days')
+    GROUP BY f.variant, f.user_id
+)
+SELECT variant,
+       COUNT(*) AS users,
+       SUM(CASE WHEN orders > 0 THEN 1 ELSE 0 END) AS converted,
+       ROUND(100.0 * SUM(CASE WHEN orders > 0 THEN 1 ELSE 0 END) / COUNT(*), 1) AS conversion_pct,
+       ROUND(1.0 * SUM(revenue) / COUNT(*), 2) AS revenue_per_user
+FROM per_user
+GROUP BY variant
+ORDER BY variant;
+```
+```sql
+-- PostgreSQL (not run here): o.order_date < f.first_date + 7
+-- MySQL (not run here): DATE_ADD(f.first_date, INTERVAL 7 DAY)   SQL Server (not run here): DATEADD(day, 7, f.first_date)
+```
+
+**Output:**
+
+| variant | users | converted | conversion_pct | revenue_per_user |
+|---|---|---|---|---|
+| A | 4 | 2 | 50.0 | 100.0 |
+| B | 4 | 3 | 75.0 | 130.0 |
+
+**pandas equivalent:**
+```python
+# DataFrames named like the tables hold the same data
+experiment_users["exposed_date"] = pd.to_datetime(experiment_users["exposed_date"])
+orders["order_date"] = pd.to_datetime(orders["order_date"])
+f = experiment_users.groupby("user_id").agg(variants=("variant", "nunique"), variant=("variant", "min"),
+                                              first_date=("exposed_date", "min")).reset_index()
+f = f[f["variants"] == 1]                     # drop users who saw both
+m = f.merge(orders, on="user_id", how="left")
+in_window = (m["order_date"] >= m["first_date"]) & (m["order_date"] < m["first_date"] + pd.Timedelta(days=7))
+spend = m[in_window].groupby("user_id")["amount"].sum()
+f = f.assign(revenue=f["user_id"].map(spend).fillna(0))
+f["converted"] = f["user_id"].isin(spend.index)
+result = f.groupby("variant").agg(users=("user_id", "count"), converted=("converted", "sum"),
+                                  revenue=("revenue", "sum")).reset_index()
+result["conversion_pct"] = (100 * result["converted"] / result["users"]).round(1)
+result["revenue_per_user"] = (result["revenue"] / result["users"]).round(2)
+result = result[["variant", "users", "converted", "conversion_pct", "revenue_per_user"]]
+```
+Result (actual run):
+```text
+variant  users  converted  conversion_pct  revenue_per_user
+      A      4          2            50.0             100.0
+      B      4          3            75.0             130.0
+```
+**Edge cases:** User 1's order came before exposure, so user 1 is not a converter. User 9 saw both versions and is excluded, which also removes a 500 order. With dates only, an order placed earlier on the exposure day would still count: use timestamps if you have them. Exclude users exposed less than 7 days before the data ends, so everyone gets the same window.
+**Likely follow-ups:**
+- Is B the winner? Not from 8 users. Decide the sample size before the test and run a significance test (statistics is covered in Book 5).
+- What if one group is much larger than planned? Suspect broken assignment (called sample ratio mismatch) and fix that before reading any result.
+- How would you check your query? Users per variant plus users in both must add up to the distinct exposed users (4 + 4 + 1 = 9).
+**Common mistakes:** Using only buyers as the base, joining orders without a date condition, counting orders instead of users, and announcing a winner from a tiny sample.

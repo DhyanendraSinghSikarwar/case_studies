@@ -198,8 +198,8 @@ PostgreSQL and MySQL use `EXPLAIN` (PostgreSQL `EXPLAIN ANALYZE` actually runs t
 - **Update anomaly:** change the HR head on one row and the others keep the old name.
 - **Insert anomaly:** you cannot record a new department until an employee joins it.
 - **Delete anomaly:** deleting the last employee of a department also deletes the department facts.
-- Fix: one `departments` table, one `employees` table, linked by `dept_id`. Normal forms (1NF, 2NF, 3NF; see Q9) are the rules.
-- Trade-off: more joins when reading (see Q21 on denormalization).
+- Fix: one `departments` table, one `employees` table, linked by `dept_id`. Normal forms (1NF, 2NF, 3NF; see {{Q9}}) are the rules.
+- Trade-off: more joins when reading (see {{Q21}} on denormalization).
 **Example:** Four employees, two departments. The department head "Nisha" is typed on 2 rows; change it on 1 and the data disagrees.
 **SQL:** (run in SQLite 3.45.1)
 ```sql
@@ -220,8 +220,8 @@ SELECT dept_name, dept_head, COUNT(*) AS n FROM emp_flat GROUP BY 1,2;
 HR now has two heads. After splitting into `departments(dept_id, dept_name, dept_head)` (2 rows: 10 HR Nisha, 20 Sales Vikram) and `employees(emp_id, name, dept_id)` (4 rows), a join gives back the original view: Asha-HR, Karan-HR, Ravi-Sales, Meena-Sales (actual run).
 **Edge cases:** Over-normalizing makes reporting queries need many joins.
 **Likely follow-ups:**
-- What are the normal forms? See Q9.
-- Do data warehouses normalize? Usually not (Q8, Q21).
+- What are the normal forms? See {{Q9}}.
+- Do data warehouses normalize? Usually not ({{Q8}}, {{Q21}}).
 **Common mistakes:** Saying normalization "speeds up queries" (it mainly protects data accuracy), and mixing it up with data cleaning.
 
 ### Q7 ⭐⭐⭐ 🟢 What are the ACID properties of a database transaction?
@@ -277,7 +277,7 @@ Isolation was **not** demonstrated here (needs two concurrent sessions). Isolati
 **Code / Steps:** No query needed. The same table can be queried both ways; the difference is the workload and design. Running heavy analytics directly on the OLTP database can slow the live system, so companies copy data into a warehouse.
 **Likely follow-ups:**
 - Which is normalized? OLTP.
-- Where do star schemas live? OLAP (Q10).
+- Where do star schemas live? OLAP ({{Q10}}).
 **Common mistakes:** Saying OLAP is "bigger SQL", forgetting that the data is copied (ETL) from OLTP, and mixing up the acronyms.
 
 ### Q9 ⭐⭐⭐ 🟡 What are 1NF, 2NF and 3NF? Explain each with a simple table example.
@@ -316,11 +316,11 @@ INSERT INTO scores SELECT emp_id, course_id, score FROM training;
 | 1 | 102 | 90 |
 | 2 | 101 | 70 |
 
-3NF split is the same idea (department columns moved to `departments`), shown in Q6.
+3NF split is the same idea (department columns moved to `departments`), shown in {{Q6}}.
 **Edge cases:** A table with a single-column key is automatically free of partial dependencies, so it is in 2NF if it is in 1NF. BCNF is a stricter 3NF (follow-up).
 **Likely follow-ups:**
 - What is BCNF? Every determinant must be a candidate key.
-- Is 3NF always best? Not for reporting (Q21).
+- Is 3NF always best? Not for reporting ({{Q21}}).
 **Common mistakes:** Memorising names without being able to point at the violating column, and applying 2NF to single-column keys.
 
 ### Q10 ⭐⭐⭐ 🟡 What is a star schema? What are fact tables and dimension tables?
@@ -359,7 +359,7 @@ GROUP BY p.category, r.region ORDER BY 1, 2;
 
 **Edge cases:** A real date dimension usually exists (year, month, weekday). A fact row with an unknown dimension needs a "Unknown" dimension row.
 **Likely follow-ups:**
-- Star vs snowflake? See Q22.
+- Star vs snowflake? See {{Q22}}.
 - What is grain? The level of detail of one fact row.
 **Common mistakes:** Putting descriptive text in the fact table, mixing different grains in one fact table, and forgetting to say why it suits reporting.
 
@@ -423,7 +423,7 @@ INSERT INTO cust(cust_code, city) VALUES ('C-101','Pune'),('C-102','Delhi');
 - RDBMS = a clerk who files everything in tables (rows and columns) and links them with keys.
 - Not all DBMSs are relational: MongoDB (documents) and Redis (key-value) are NoSQL DBMSs (from memory).
 - A DBMS handles: storage, queries, security, concurrency (many users at once), backup and recovery.
-**Example:** The HR team's employee data = database. PostgreSQL running on the server = DBMS/RDBMS. The `employees` and `departments` tables linked by `dept_id` make it relational (Q1).
+**Example:** The HR team's employee data = database. PostgreSQL running on the server = DBMS/RDBMS. The `employees` and `departments` tables linked by `dept_id` make it relational ({{Q1}}).
 **Code / Steps:** Concept only. SQLite (used for demos in this book) is a small RDBMS stored in a single file; the others run as server programs.
 **Likely follow-ups:**
 - Excel vs RDBMS? Excel has no enforced keys, no multi-user safety, and limited rows.
@@ -462,7 +462,7 @@ negative salary -> CHECK constraint failed: salary > 0
 **Common mistakes:** Thinking CHECK catches NULLs, and relying only on the application to validate.
 
 ### Q15 ⭐⭐ 🟢 What is a transaction? What do COMMIT and ROLLBACK do?
-**Asked at:** commonly asked (no company-specific report found); transactions/ACID appear in service MNC reports (Q7)
+**Asked at:** commonly asked (no company-specific report found); transactions/ACID appear in service MNC reports ({{Q7}})
 **What the interviewer is checking:** Whether you know a transaction groups steps and that COMMIT makes them permanent while ROLLBACK undoes them.
 **Say this in the interview:** A transaction is a group of SQL steps treated as one unit. COMMIT saves all of them permanently; ROLLBACK cancels all of them since the transaction started.
 **Explain simply:**
@@ -473,7 +473,7 @@ negative salary -> CHECK constraint failed: salary > 0
 **Example:** Giving a department a 10% raise: 40 UPDATEs. If step 25 fails you roll back and nobody is left half-paid.
 **SQL:** (run in SQLite 3.45.1)
 ```sql
--- setup (same as Q7): acct(1 Asha 1000, 2 Ravi 500)
+-- setup (same as {{Q7}}): acct(1 Asha 1000, 2 Ravi 500)
 BEGIN;
 UPDATE acct SET balance = balance - 300 WHERE acct_id = 1;
 SELECT * FROM acct;       -- Asha 700 inside the transaction
@@ -496,7 +496,7 @@ COMMIT;                   -- now permanent: Asha 700, Ravi 800
 **Explain simply:**
 - Data flows in through **ETL/ELT** (extract from sources, transform/clean, load).
 - Subject-oriented (sales, HR), integrated (one definition of "employee" across systems), time-variant (keeps history), non-volatile (rarely changed after loading).
-- Typically modelled as star schemas (Q10).
+- Typically modelled as star schemas ({{Q10}}).
 - Keeps heavy analytics from slowing the live application.
 **Example:** The HRMS, payroll tool and recruiting portal each hold part of the story. The warehouse combines them so you can compute attrition by tenure by department.
 **Code / Steps:** Concept question. A sketch: nightly job copies yesterday's `payroll` rows into `fact_payroll` and refreshes `dim_employee`. Not run here.
@@ -542,7 +542,7 @@ UNION ALL (4 rows, Ravi twice)
 | Ravi | Delhi |
 | Ravi | Delhi |
 
-**Edge cases:** UNION compares whole rows, and treats NULLs as equal for de-duplication. Within one query both rows must match on all columns to be a duplicate. Use `EXCEPT`/`INTERSECT` for other set operations (PostgreSQL/SQLite; Oracle uses `MINUS`, from memory).
+**Edge cases:** UNION compares whole rows, and treats NULLs as equal for de-duplication. Within one query both rows must match on all columns to be a duplicate. Use `EXCEPT`/`INTERSECT` for other set operations (PostgreSQL/SQLite; Oracle traditionally writes `MINUS` instead of `EXCEPT`, from memory).
 **Likely follow-ups:**
 - Which is faster? UNION ALL.
 - How is UNION different from JOIN? UNION stacks rows; JOIN adds columns side by side.
@@ -554,7 +554,7 @@ UNION ALL (4 rows, Ravi twice)
 **Say this in the interview:** A schema is a named group of database objects (tables, views, and so on); it can also mean the overall design. A table stores data physically; a view stores only a query and shows data from tables when you read it.
 **Explain simply:**
 - Premise note: "schema" means different things. In PostgreSQL/SQL Server it is a namespace inside a database (`hr.employees`). In MySQL, schema is a synonym for database. In general talk it means the design blueprint.
-- **Table:** holds rows on disk. **View:** saved SELECT, no rows of its own (Q4).
+- **Table:** holds rows on disk. **View:** saved SELECT, no rows of its own ({{Q4}}).
 - Schemas help organise (hr, sales, finance) and control permissions.
 **Example:** `hr.employees` (table), `hr.active_headcount` (view), `sales.orders` (table).
 **SQL:** (run in SQLite 3.45.1; SQLite has no `CREATE SCHEMA`, but an attached database plays a similar role)
@@ -647,19 +647,19 @@ CALL raise_salary('HR', 10);
 **Say this in the interview:** Denormalization means deliberately storing redundant or pre-joined data to avoid joins and speed up reads. I choose it for reporting and analytics (warehouses), where reads dominate and data rarely changes; I keep it normalized for transactional systems where accuracy of updates matters.
 **Explain simply:**
 - Benefit: fewer joins, simpler and faster read queries.
-- Cost: duplicate data, bigger storage, risk of inconsistency, harder updates (Q6 anomalies come back).
+- Cost: duplicate data, bigger storage, risk of inconsistency, harder updates ({{Q6}} anomalies come back).
 - Common forms: a wide reporting table, copied columns, precomputed totals.
 - Fix the risk with a controlled load process: rebuild the table nightly from the normalized source.
 **Example:** A dashboard shows employee name, department name and head thousands of times a day; build `emp_report` once nightly.
 **SQL:** (run in SQLite 3.45.1)
 ```sql
--- setup: the normalized departments and employees tables from Q6
+-- setup: the normalized departments and employees tables from {{Q6}}
 CREATE TABLE emp_report AS
 SELECT e.emp_id, e.name, d.dept_name, d.dept_head
 FROM employees e JOIN departments d USING (dept_id);
 SELECT * FROM emp_report;       -- no join needed to read it
 ```
-**Output (actual run of the normalized join from Q6):** emp_id 1 Asha HR Nisha; 2 Karan HR Nisha; 3 Ravi Sales Vikram; 4 Meena Sales Vikram. `Nisha` and `Vikram` are now repeated: that is the redundancy being accepted.
+**Output (actual run of the normalized join from {{Q6}}):** emp_id 1 Asha HR Nisha; 2 Karan HR Nisha; 3 Ravi Sales Vikram; 4 Meena Sales Vikram. `Nisha` and `Vikram` are now repeated: that is the redundancy being accepted.
 **Edge cases:** If `dept_head` changes, `emp_report` is stale until rebuilt.
 **Likely follow-ups:**
 - Where would you not denormalize? Payroll or banking transactions.
@@ -681,7 +681,7 @@ SELECT * FROM emp_report;       -- no join needed to read it
 
 - Most BI tools and analysts prefer star for simplicity (editorial view; trade-offs are standard textbook).
 **Example:** `dim_product` holds category text on every product (star). In the snowflake, `dim_product_sf` holds a `category_id` and `dim_category` holds the name once.
-**SQL:** (run in SQLite 3.45.1, same fact table as Q10)
+**SQL:** (run in SQLite 3.45.1, same fact table as {{Q10}})
 ```sql
 CREATE TABLE dim_category(category_id INTEGER PRIMARY KEY, category TEXT);
 CREATE TABLE dim_product_sf(product_id INTEGER PRIMARY KEY, product_name TEXT,
@@ -951,7 +951,7 @@ DEPARTMENT (dept_id PK, dept_name) 1 ---- N EMPLOYEE (emp_id PK, name, dept_id F
 EMPLOYEE 1 ---- N ATTENDANCE (emp_id, work_date, status)
 ```
 **Likely follow-ups:**
-- Primary key? A column uniquely identifying a row. See Q42 for a full runnable design.
+- Primary key? A column uniquely identifying a row. See {{Q42}} for a full runnable design.
 - Weak entity? An entity that needs its parent to be identified (an attendance row needs an employee).
 **Common mistakes:** Turning attributes into entities needlessly; forgetting cardinality.
 
@@ -1059,7 +1059,7 @@ FROM student_trainer s JOIN trainer_subject t USING(trainer) ORDER BY 1,2;
 The rebuild returns the same 4 rows (Asha/Excel/Rao, Asha/SQL/Mehta, Meena/Excel/Rao, Ravi/SQL/Mehta).
 **Edge cases:** Every BCNF table is in 3NF, not the other way. Some designs cannot be decomposed to BCNF without losing a dependency (theory, from memory).
 **Likely follow-ups:**
-- Is BCNF always needed? Analytics models often denormalize anyway (Q21).
+- Is BCNF always needed? Analytics models often denormalize anyway ({{Q21}}).
 - 3NF in one line? No non-key column depends on another non-key column.
 **Common mistakes:** Confusing it with 4NF; saying it is "3NF with more tables" without the key rule.
 
@@ -1200,7 +1200,7 @@ SELECT dept, COUNT(*) AS n FROM tmp_high GROUP BY dept ORDER BY dept;   -- reusa
 `sqlite_temp_master` lists `tmp_high` (type table) while the connection is open; the CTE leaves no object.
 **Edge cases:** Temp tables disappear when the session ends. Table variables are not available in SQLite, PostgreSQL or MySQL.
 **Likely follow-ups:**
-- Can a CTE be recursive? Yes (Part on recursive CTEs).
+- Can a CTE be recursive? Yes, with a recursive CTE (see {{Part 10 Q22}}).
 - Temp table vs view? A view is a saved query; a temp table is saved data.
 **Common mistakes:** Expecting a CTE to persist; forgetting to drop temp tables in long sessions.
 
@@ -1362,6 +1362,8 @@ SELECT SUM(amount) AS right_payroll FROM fact_pay;
 Employee 1's 50,000 was counted twice because that employee has two attendance rows.
 **pandas equivalent:** (run here, pandas 3.0.5; same numbers)
 ```python
+# fact_pay and fact_att are DataFrames holding the two tables
+pay, att = fact_pay, fact_att
 wrong = pay.merge(att, on='emp_id')['amount'].sum()   # 162000
 right = pay['amount'].sum()                          # 112000
 ```
@@ -1378,7 +1380,7 @@ right = pay['amount'].sum()                          # 112000
 **Explain simply:**
 - One department has many employees (1:N); one employee has many salary rows and many attendance rows (1:N).
 - **Manager** is a foreign key from employee to employee (a self join).
-- Salary lives in its own table so history is kept, not overwritten (SCD idea, Q34).
+- Salary lives in its own table so history is kept, not overwritten (SCD idea, {{Q34}}).
 - Constraints (NOT NULL, UNIQUE, CHECK) block bad data at the door.
 ```text
 department 1---N employee 1---N salary_history
@@ -1423,10 +1425,10 @@ ORDER BY e.emp_id;
 | Ravi | Analytics | Asha | 62000 | 0 |
 
 Constraint tests (run): a second attendance row for the same employee and date fails with `UNIQUE constraint failed: attendance.emp_id, attendance.work_date`; attendance for non-existent employee 99 fails with `FOREIGN KEY constraint failed`.
-**Edge cases:** Meena (the top manager) has NULL manager and no salary rows, so LEFT JOINs and NULL handling matter. Leaving staff keep their rows (`left_date`) rather than being deleted. Store salary as DECIMAL in other engines (Q30). Sensitive columns need access control (not run here).
+**Edge cases:** Meena (the top manager) has NULL manager and no salary rows, so LEFT JOINs and NULL handling matter. Leaving staff keep their rows (`left_date`) rather than being deleted. Store salary as DECIMAL in other engines ({{Q30}}). Sensitive columns need access control (not run here).
 **Likely follow-ups:**
-- Employee changes department? Add a department-history table (Type 2, Q34).
-- Reporting design? Build a star schema on top (Q43).
+- Employee changes department? Add a department-history table (Type 2, {{Q34}}).
+- Reporting design? Build a star schema on top ({{Q43}}).
 **Common mistakes:** Salary as a column on employee (history lost); no composite key on attendance; text dates in mixed formats.
 
 ### Q43 ⭐ 🔴 How would you design a star schema for a sales or hiring-funnel report? Name the fact table, dimensions and measures.
@@ -1435,9 +1437,9 @@ Constraint tests (run): a second attendance row for the same employee and date f
 **Say this in the interview:** I state the grain first, say one row per order line. The fact table holds the measures, quantity and revenue, plus foreign keys to dimension tables for date, product and customer. Reports are then simple joins and GROUP BYs.
 **Explain simply:**
 - **Fact table** = numbers to add up; **dimensions** = the who/what/when used to slice; **measure** = a numeric column to aggregate.
-- **Star** = one fact in the centre, dimensions around it, one join each (snowflake normalises dimensions further, Q22).
+- **Star** = one fact in the centre, dimensions around it, one join each (snowflake normalises dimensions further, {{Q22}}).
 - Hiring funnel version: grain = one row per candidate per stage; dimensions = date, job, recruiter, source, stage; measures = candidate count, days in stage.
-- Use surrogate integer keys in dimensions (Q34).
+- Use surrogate integer keys in dimensions ({{Q34}}).
 **Example:** Sales grain = one row per order line. Order 502 (June, Laptop, Ravi in Pune, 1 unit, 55,000) is one fact row with keys to date, product and customer. Hiring funnel grain = one row per candidate per stage: candidate 7, stage "Interview", entered 3 Mar, left 10 Mar gives one row with days_in_stage = 7, linked to dim_job, dim_source and dim_stage. Both are the same star shape with different grain and measures.
 **SQL:**
 ```sql
@@ -1468,14 +1470,16 @@ GROUP BY d.month, p.category, c.city ORDER BY d.month, p.category, c.city;
 
 **pandas equivalent:** (run here, pandas 3.0.5; same four rows)
 ```python
+# DataFrames named like the tables hold the same data
+f, d, p, c = fact_sales, dim_date, dim_product, dim_customer
 r = (f.merge(d, on='date_key').merge(p, on='product_key').merge(c, on='customer_key')
        .groupby(['month','category','city'], as_index=False)
        .agg(revenue=('revenue','sum'), units=('qty','sum')))
 ```
-**Edge cases:** Non-additive measures (prices, ratios) should not be summed; store the components. Unknown dimension values need a default "Unknown" row. Order-level amounts repeated on each line cause double counting (Q41).
+**Edge cases:** Non-additive measures (prices, ratios) should not be summed; store the components. Unknown dimension values need a default "Unknown" row. Order-level amounts repeated on each line cause double counting ({{Q41}}).
 **Likely follow-ups:**
 - Why a date dimension? Month, quarter, weekday and holiday flags without date functions.
-- Why not one big table? It repeats text, is harder to maintain and slower to scan in row stores (denormalisation trade-off, Q21).
+- Why not one big table? It repeats text, is harder to maintain and slower to scan in row stores (denormalisation trade-off, {{Q21}}).
 **Common mistakes:** Skipping the grain; putting measures in dimensions; joining dimension to dimension.
 
 ### Q44 ⭐ 🔴 What is the CAP theorem, and why do analytics databases often relax consistency?
