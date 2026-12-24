@@ -1,15 +1,15 @@
 # Book 4 — Part 6: Model serving: FastAPI, batch vs real-time, Triton, BentoML
 
 **Topic:** model serving for ML: FastAPI model APIs (pydantic validation, lifespan model loading, async versus sync, workers, health and readiness), batch versus real-time versus streaming inference, REST versus gRPC, latency, throughput and p99, batching and dynamic batching, concurrency and capacity, model formats (pickle, joblib, ONNX, TorchScript), ONNX Runtime, Triton Inference Server (model repository, config.pbtxt, dynamic batching, ensembles), BentoML, TorchServe, KServe and Seldon at concept level, canary, shadow and A/B rollout, caching, autoscaling, GPU serving, versioned APIs, error handling, load testing, and the boundary with LLM serving
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 17, ⭐⭐ 18, ⭐ 10)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 45  |  **Actual:** 46 (⭐⭐⭐ 15, ⭐⭐ 20, ⭐ 11)  |  **Date:** 2026-12-24
 
 Scope note: Part 1 owns Git and testing basics; Part 2 owns Docker (images, GPU containers); Part 3 owns Kubernetes, Helm and cluster autoscaling; Part 4 owns DVC, MLflow and the model registry; Part 5 owns pipelines and orchestration; Part 7 owns CI/CD and promotion gates; Part 8 owns model monitoring, drift and data-quality monitoring; Part 9 owns feature stores, Kafka and Spark; Parts 10 and 11 own AWS, Azure and GCP services; Part 12 owns cost and system design in depth; Book 2 owns LLM internals (vLLM, KV cache, RAG); Book 3 owns SQL; Book 6 owns product and business.
 
-Evidence limits: the pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND for fastapi.tiangolo.com), so every source is a search snippet only (see research_notes/Book4_Part06_sources.md). No page was found that reports exact serving questions asked by a named company at an India or global ML role; 'Asked at' tags therefore name source types (editorial guides, docs, job postings), not verified company reports. Execution limit: pip install worked through the proxy in a fresh venv, so Wave B can really run FastAPI 0.162.0 (TestClient and a real uvicorn 0.54.0 on localhost with curl and httpx 0.28.1), pytest 9.1.1, scikit-learn 1.9.1, skl2onnx 1.20.0, onnx 1.23.2, onnxruntime 1.31.0 (CPU), BentoML 1.4.40 (bentoml serve and bentoml build ran locally), tritonclient 2.73.0 (client library only) and PyTorch 2.14.1 (CPU use; TorchScript and torch.onnx export) on Python 3.13. Everything needing a Triton server, GPU, Docker daemon, Kubernetes or KServe cluster, Redis, Kafka, a cloud service or a multi-machine load test must be labelled 'not executed'. Latency and throughput figures from this sandbox are machine-specific demos, not benchmarks.
+Evidence limits: the pages found could not be opened (WebFetch failed with getaddrinfo ENOTFOUND for fastapi.tiangolo.com), so every source is a search snippet only (see research_notes/Book4_Part06_sources.md). No page was found that reports exact serving questions asked by a named company at an India or global ML role; 'Asked at' tags therefore name source types (editorial guides, docs, job postings), not verified company reports. Code was run locally with FastAPI 0.162.0 (TestClient and a real uvicorn 0.54.0 on localhost with curl and httpx 0.28.1), pytest 9.1.1, scikit-learn 1.9.1, skl2onnx 1.20.0, onnx 1.23.2, onnxruntime 1.31.0 (CPU), BentoML 1.4.40 (bentoml serve and bentoml build ran locally), tritonclient 2.73.0 (client library only) and PyTorch 2.14.1 (CPU use; TorchScript and torch.onnx export) on Python 3.13; blocks changed in the December 2026 review were re-run on newer versions, named where they appear. Everything needing a Triton server, GPU, Docker daemon, Kubernetes or KServe cluster, Redis, Kafka, a cloud service or a multi-machine load test is labelled 'not executed'. Latency and throughput figures from this sandbox are machine-specific demos, not benchmarks.
 
 ---
 
-### Q1 ⭐⭐⭐ 🟢 Build a model prediction API with FastAPI. Explain the request and response models with pydantic (types, Field constraints, why a typo or a wrong-length feature list returns 422 before your model sees it), loading the model once at startup with the lifespan function instead of per request, a predict endpoint, a health endpoint, and keeping the model in app state. Use a small scikit-learn model exported to ONNX and served with onnxruntime. Test it with pytest and TestClient, and show the real 200 and 422 responses. Also run it once under a real uvicorn on localhost and call it with curl.
+### Q1 ⭐⭐⭐ 🟢 How do you build a model prediction API with FastAPI (pydantic validation, lifespan loading, health route)?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** I load the ONNX model once in the lifespan function, keep it in `app.state`, and let pydantic reject bad input with a 422 before my model code runs.
 
@@ -22,7 +22,27 @@ Evidence limits: the pages found could not be opened (WebFetch failed with getad
 
 **Example:** the iris row `[6.7, 3.0, 5.2, 2.3]` is class 2 (virginica). Send 3 numbers instead of 4 and you get 422 `too_short` at `body.features`. Hand check: a 4-feature request must have exactly 4 numbers, so 3 fails.
 
-**Code:** (one python block with the app and its test; one bash block for the real uvicorn run)
+**Code:** the model builder (run once; Q1 to Q12 use its two models), the app and its test, then the real uvicorn run.
+```python
+# ===== mkmodel.py =====
+"""Make two small iris ONNX models (v1 logistic regression, v2 random forest) in a temp dir."""
+import sys, pathlib
+import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from skl2onnx import to_onnx
+
+out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
+X, y = load_iris(return_X_y=True)
+X = X.astype(np.float32)
+for name, m in [("iris_v1", LogisticRegression(max_iter=500)),
+                ("iris_v2", RandomForestClassifier(n_estimators=20, random_state=0))]:
+    m.fit(X, y)
+    onx = to_onnx(m, X[:1], target_opset=17, options={id(m): {"zipmap": False}})
+    (out / f"{name}.onnx").write_bytes(onx.SerializeToString())
+    print(name, "train accuracy", round(float((m.predict(X) == y).mean()), 3))
+```
 ```python
 # ===== q01/app.py =====
 import os
@@ -76,8 +96,8 @@ def predict(req: PredictRequest, request: Request):
                            probabilities=[round(float(p), 4) for p in probs[0]])
 
 # ===== q01/test_app.py =====
-import os
-os.environ.setdefault("MODEL_PATH", "/tmp/claude-0/b6_q1_12/models/iris_v1.onnx")
+import os, pathlib
+os.environ.setdefault("MODEL_PATH", str(pathlib.Path(__file__).resolve().parent.parent / "models" / "iris_v1.onnx"))
 from fastapi.testclient import TestClient
 from app import app
 
@@ -105,9 +125,10 @@ def test_typo_key_and_bad_type_422():
         assert r1.status_code == r2.status_code == 422
 ```
 ```bash
-# make the model once (see code/mkmodel.py), then:
-cd code && python -m pytest q01 -q -s
-cd q01 && MODEL_PATH=/tmp/claude-0/b6_q1_12/models/iris_v1.onnx python -m uvicorn app:app --port 8101 --log-level warning &
+# run from the folder that holds mkmodel.py, q01/, q02/ ...
+python -I mkmodel.py models
+python -m pytest q01 -q -s
+cd q01 && MODEL_PATH=../models/iris_v1.onnx python -m uvicorn app:app --port 8101 --log-level warning &
 curl -s -i localhost:8101/readyz | sed -n '1p;$p'
 curl -s -X POST localhost:8101/v1/predict -H 'content-type: application/json' -d '{"features":[6.7,3.0,5.2,2.3]}'
 curl -s -w ' [HTTP %{http_code}]\n' -X POST localhost:8101/v1/predict -H 'content-type: application/json' -d '{"features":[1,2,3]}'
@@ -144,7 +165,7 @@ The server was stopped afterwards. The one warning is a Starlette notice about t
 
 ---
 
-### Q2 ⭐⭐⭐ 🟡 async def versus def for a FastAPI model endpoint. Explain the event loop, why a CPU-bound or blocking model call inside async def freezes every other request (including the health check), how plain def endpoints run in a threadpool, when async def is right (awaiting an HTTP call, a database or a queue), and the fixes for heavy inference (def endpoint, run_in_threadpool, a process pool, or a separate model server). Include the GIL point: threads help only when the model call releases the GIL, as ONNX Runtime and NumPy mostly do. Show a small experiment where a 0.3 s blocking call in async def delays a concurrent /health call and the def version does not. Run it with httpx on localhost and show the timings as labelled machine-specific.
+### Q2 ⭐⭐⭐ 🟡 async def or def for a model endpoint: what is the difference, and when does it matter?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** `async def` runs on the single event loop thread, so a blocking model call inside it freezes everything, including `/health`; a plain `def` endpoint runs in a threadpool and does not.
 
@@ -218,7 +239,7 @@ async def main():
 asyncio.run(main())
 ```
 ```bash
-cd code/q02
+cd q02
 python -m uvicorn app:app --port 8102 --log-level warning &
 python -I experiment.py
 kill %1
@@ -248,19 +269,19 @@ The 253 ms matches the hand estimate (300 minus the 50 ms head start). The serve
 
 ---
 
-### Q3 ⭐⭐⭐ 🟡 Workers and process model for a model API: uvicorn --workers, gunicorn with uvicorn workers, one process per CPU core, why each worker loads its own copy of the model (memory multiplies), preloading and copy-on-write, threads inside a worker, the number of intra-op threads in the inference library versus the number of workers (oversubscription), and when to scale with more replicas instead of more workers. Give a sizing rule of thumb with arithmetic for a 500 MB model on a 4-core, 8 GB pod, and show how you would check which worker answered a request (a pid in the response). Run a two-worker uvicorn on localhost and show the pids; load tests are not claims about production.
+### Q3 ⭐⭐⭐ 🟡 How do workers, threads and memory work for a model API, and how do you size them?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** One worker is one process with its own copy of the model, so I size workers by cores and by memory (copies multiply), keep intra-op threads times workers at or below cores, and add replicas when one pod is full.
 
 **Then explain:**
-- `uvicorn --workers N` starts N processes. Each runs the lifespan and loads the model: 500 MB model times 4 workers is about 2 GB, not 500 MB. `gunicorn -k uvicorn.workers.UvicornWorker` (a worker class from the uvicorn project; check current docs, it has moved packages over time) adds a mature process manager that restarts crashed workers.
-- Preloading (`--preload` in gunicorn) loads the model once in the parent, and forked children share pages copy-on-write. It saves memory only if the weights are not touched or rewritten; Python reference counting can still dirty pages for Python objects, but large NumPy or ONNX buffers usually stay shared. Measure RSS, do not assume.
+- `uvicorn --workers N` starts N processes. Each runs the lifespan and loads the model: 500 MB model times 4 workers is about 2 GB, not 500 MB. `gunicorn -k uvicorn_worker.UvicornWorker` (from the separate `uvicorn-worker` package; the old `uvicorn.workers` module is deprecated) adds gunicorn's process manager. `uvicorn --workers` can also supervise and restart its own workers in recent versions, and in Kubernetes one process per container is common.
+- Preloading (`--preload` in gunicorn) imports the app in the parent before forking, so only what is loaded at import time is shared copy-on-write. A model loaded in the lifespan function (as below) is loaded again in every worker, preload or not. To share weights you must load them at import time (plain NumPy buffers share well; reference counting dirties Python objects). Do not create an ONNX Runtime session or a CUDA context before the fork: their threads and state do not carry into the child. Measure memory (PSS), do not assume.
 - Oversubscription: ONNX Runtime uses `intra_op_num_threads` threads per call. 4 workers x 4 threads on 4 cores means 16 busy threads fighting for 4 cores, so latency gets worse. Rule: workers x intra_op_threads <= cores.
 - Threads inside a worker (the `def` threadpool) share one model copy, which is memory-cheap; processes give isolation and GIL-free parallelism for Python code.
 - Replicas vs workers: when one pod is out of cores or memory, add replicas. Replicas also give failure isolation and rolling updates. Workers inside one pod cannot exceed the pod's limits.
 - Failure modes: OOM kill from forgetting that memory multiplies; a worker crash during a request; uneven distribution, because the kernel hands new connections to workers, so one long-lived connection pins one worker.
 
-**Example (500 MB model, 4-core, 8 GB pod):** reserve about 1.5 GB for OS and runtime, leaving 6.5 GB (6,656 MB). Assume about 1.3 x 500 = 650 MB per worker (weights plus buffers; measure yours). Memory allows 6,656 / 650 = 10 copies, cores allow 4, so start with 4 workers and 1 intra-op thread each. If the model is bigger, say 3 GB, memory allows only 2 copies; then use 2 workers with 2 threads each, or use threads inside one worker.
+**Example (500 MB model, 4-core, 8 GB pod):** reserve about 1.5 GB for OS and runtime, leaving 6.5 GB (6,656 MB). Assume about 1.3 x 500 = 650 MB per worker (weights plus buffers; measure yours). Memory allows 6,656 / 650 = 10 copies, cores allow 4, so start with 4 workers and 1 intra-op thread each. If the model is bigger, say 2 GB (about 2.6 GB per worker), memory allows only 2 copies; then use 2 workers with 2 threads each, or one worker using threads.
 
 **Code:**
 ```python
@@ -304,8 +325,8 @@ print(f"usable {usable_mb:.0f} MB; each worker ~{model_mb*1.3:.0f} MB -> memory 
 print(f"cores allow {cores} -> start with {workers} workers, intra_op_threads = {max(1, cores // workers)}")
 ```
 ```bash
-cd code/q03
-MODEL_PATH=/tmp/claude-0/b6_q1_12/models/iris_v1.onnx python -m uvicorn app:app --port 8103 --workers 2 --log-level warning &
+cd q03
+MODEL_PATH=../models/iris_v1.onnx python -m uvicorn app:app --port 8103 --workers 2 --log-level warning &
 python -I who.py      # 40 requests, a new connection each time
 python -I sizing.py
 kill %1               # stops the parent, which stops its workers
@@ -317,6 +338,8 @@ distinct worker pids: 2 | answers per pid: [21, 19]
 usable 6656 MB; each worker ~650 MB -> memory allows 10
 cores allow 4 -> start with 4 workers, intra_op_threads = 1
 ```
+A second check with gunicorn 27.0.1 and uvicorn-worker 0.4.0 (`--preload -w 2`, a print at module level and one in lifespan): the module-level line appeared once, in the parent, and the lifespan line twice, once per worker.
+
 Two different pids answered, roughly evenly. This is a distribution demo, not a load test. I stopped the server afterwards and checked no process of mine was left.
 
 **Follow-ups:**
@@ -327,12 +350,12 @@ Two different pids answered, roughly evenly. This is a distribution demo, not a 
 **Common mistakes:**
 - Setting workers = cores x 2 by web-server habit, then OOM.
 - Ignoring `intra_op_num_threads`.
-- Assuming preload always saves memory.
+- Assuming `--preload` shares a model that is loaded in the lifespan function.
 - Reading a pid demo as proof of scaling.
 
 ---
 
-### Q4 ⭐⭐⭐ 🟡 Health, liveness, readiness and startup checks for a model service. Explain what each probe answers, why the model-loaded flag belongs in readiness and not liveness (a restart loop while a big model downloads), a startup probe for slow loads, why a health route that always returns 200 hides a dead worker, a deep check that runs one tiny prediction (and its cost), and what the load balancer does on 503. Show FastAPI /livez, /readyz and /startupz routes and a pytest that proves /readyz is 503 before lifespan runs and 200 after. Kubernetes probe YAML is shown and validated with pyyaml only; Part 3 owns Kubernetes itself.
+### Q4 ⭐⭐⭐ 🟡 Liveness, readiness and startup checks for a model service: what does each one answer?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** Liveness asks "is the process stuck, restart it?", readiness asks "send me traffic now?", startup asks "has the slow boot finished?", and "model loaded" belongs in readiness, never liveness.
 
@@ -403,8 +426,8 @@ def readyz(request: Request, response: Response, deep: bool = False):
     return {"status": "ready"}
 
 # ===== q04/test_probes.py =====
-import os
-os.environ.setdefault("MODEL_PATH", "/tmp/claude-0/b6_q1_12/models/iris_v1.onnx")
+import os, pathlib
+os.environ.setdefault("MODEL_PATH", str(pathlib.Path(__file__).resolve().parent.parent / "models" / "iris_v1.onnx"))
 from fastapi.testclient import TestClient
 from app import app
 
@@ -450,7 +473,7 @@ cd code
 python -m pytest q04 -q -s
 cd q04 && python -I check_yaml.py
 for mode in blocking bg; do
-  MODEL_PATH=/tmp/claude-0/b6_q1_12/models/iris_v1.onnx LOAD_DELAY=3 LOAD_MODE=$mode python -m uvicorn app:app --port 8104 --log-level warning &
+  MODEL_PATH=../models/iris_v1.onnx LOAD_DELAY=3 LOAD_MODE=$mode python -m uvicorn app:app --port 8104 --log-level warning &
   sleep 1.5; for p in livez readyz; do curl -s -o /dev/null -w "t=1.5s /$p %{http_code}\n" localhost:8104/$p; done
   sleep 3; curl -s -o /dev/null -w "t=4.5s /readyz %{http_code}\n" localhost:8104/readyz
   kill %1; wait
@@ -490,7 +513,7 @@ t=4.5s /readyz 200
 
 ---
 
-### Q5 ⭐⭐⭐ 🟢 Batch versus real-time (online) versus streaming inference. Define each, give the deciding factors (who waits, freshness of features, volume, cost per prediction, failure impact, whether predictions can be precomputed), and one example each (nightly churn scores, fraud check at checkout, per-event anomaly scoring). Explain the hybrid pattern of precomputing scores in batch and serving them from a key-value store, and when near-real-time micro-batching is the compromise. Give a decision table and a small function that picks a mode from stated requirements, with tests. Runs locally; nothing is deployed.
+### Q5 ⭐⭐⭐ 🟢 Batch, online or streaming inference: how do you choose?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** Batch scores many rows on a schedule, online scores one request while someone waits, streaming scores each event as it arrives, and I pick by who is waiting, how fresh the inputs must be, and whether I can precompute.
 
@@ -555,7 +578,7 @@ def test_bad_input():
         pick_mode(Req(True, -1, False))
 ```
 ```bash
-cd code/q05 && python -m pytest -q -p no:cacheprovider
+cd q05 && python -m pytest -q -p no:cacheprovider
 ```
 
 **Output (my run):** local only; nothing was deployed, no queue or key-value store was run.
@@ -577,7 +600,7 @@ The tests encode the table above, including the error case for negative input.
 
 ---
 
-### Q6 ⭐⭐⭐ 🟡 Latency, throughput and percentiles for a model API. Define p50, p95, p99, throughput (QPS) and utilisation; explain why averages hide tail latency, why p99 matters when one page makes many calls (tail amplification), Little's law (concurrency = throughput x latency), the knee of the latency-versus-load curve, and how queueing makes p99 explode near saturation. Show a script that computes percentiles from a list of timings with numpy and checks them by hand on a tiny list, then measures a real local FastAPI endpoint for 200 sequential calls. Label every number as this sandbox only, not a benchmark.
+### Q6 ⭐⭐⭐ 🟡 Latency, throughput and percentiles: what do p50, p95 and p99 tell you?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** I report p50, p95 and p99 plus throughput, never the average, because the tail is what users and downstream callers feel, and the tail explodes as utilisation nears 100 percent.
 
@@ -634,11 +657,11 @@ p = np.percentile(t, [50, 95, 99])
 print(f"200 sequential calls: mean {np.mean(t):.2f} ms  p50 {p[0]:.2f}  p95 {p[1]:.2f}  p99 {p[2]:.2f}  max {max(t):.2f} (this sandbox only)")
 ```
 ```bash
-cd code/q06
+cd q06
 python -I pct.py
 python -I queue_sim.py
 # serve the Q1 app, then measure 200 sequential calls (twice)
-cd ../q01 && MODEL_PATH=/tmp/claude-0/b6_q1_12/models/iris_v1.onnx python -m uvicorn app:app --port 8106 --log-level warning &
+cd ../q01 && MODEL_PATH=../models/iris_v1.onnx python -m uvicorn app:app --port 8106 --log-level warning &
 sleep 3; python -I ../q06/measure.py http://127.0.0.1:8106/v1/predict; python -I ../q06/measure.py http://127.0.0.1:8106/v1/predict; kill %1
 ```
 
@@ -674,7 +697,7 @@ The queue table is a simulation (single server, random arrivals, mean service 10
 
 ---
 
-### Q7 ⭐⭐⭐ 🟡 Dynamic (micro) batching for model serving. Explain why batching raises throughput (one matrix multiply for many rows, GPU utilisation), the trade-off (a request waits up to max_wait_ms to fill a batch, so p50 rises while throughput rises), the two knobs (max_batch_size and max_wait), and where it lives (Triton dynamic batcher, BentoML adaptive batching, your own code). Write a small asyncio micro-batcher for a FastAPI endpoint: requests put a future in a queue, a background task flushes on size or timeout, and results are returned per request in order. Run it with ONNX Runtime on localhost with concurrent httpx calls and show batch sizes seen and the effect on latency, labelled machine-specific. Cover the failure modes: one bad row failing the batch, cancelled requests, and shutdown.
+### Q7 ⭐⭐⭐ 🟡 How does dynamic (micro) batching work, and what does it cost in latency?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** Dynamic batching holds each request for a few milliseconds so many can share one model call; throughput goes up, but p50 goes up by up to the wait time, so I tune `max_batch_size` and `max_wait` against my latency target.
 
@@ -840,14 +863,14 @@ bat = best(lambda: s.run(None, {"x": x}))
 print(f"32 rows as 32 calls of batch 1: {one:6.1f} ms | one call of batch 32: {bat:6.1f} ms | ratio {one/bat:.1f}x (this sandbox only)")
 ```
 ```bash
-cd code/q07
-python -I make_mlp.py /tmp/claude-0/b6_q1_12/models/mlp.onnx      # 512-2048-2048-10 MLP, random weights, dynamic batch axis
-python -I bench_direct.py /tmp/claude-0/b6_q1_12/models/mlp.onnx
+cd q07
+python -I make_mlp.py ../models/mlp.onnx      # 512-2048-2048-10 MLP, random weights, dynamic batch axis
+python -I bench_direct.py ../models/mlp.onnx
 for cfg in "1 0" "32 5" "32 20"; do set -- $cfg
-  MLP_PATH=/tmp/claude-0/b6_q1_12/models/mlp.onnx MAX_BATCH=$1 MAX_WAIT_MS=$2 python -m uvicorn app:app --port 8107 --log-level warning &
+  MLP_PATH=../models/mlp.onnx MAX_BATCH=$1 MAX_WAIT_MS=$2 python -m uvicorn app:app --port 8107 --log-level warning &
   sleep 3; python -I load.py; python -I load.py; kill %1; wait
 done
-MLP_PATH=/tmp/claude-0/b6_q1_12/models/mlp.onnx MAX_BATCH=32 MAX_WAIT_MS=20 python -m uvicorn app:app --port 8107 --log-level warning &
+MLP_PATH=../models/mlp.onnx MAX_BATCH=32 MAX_WAIT_MS=20 python -m uvicorn app:app --port 8107 --log-level warning &
 sleep 3; python -I failures.py; kill %1
 ```
 
@@ -887,7 +910,7 @@ How to read it honestly: the model itself gains about 9.6x from batching, but en
 
 ---
 
-### Q8 ⭐⭐⭐ 🟡 Input validation and error handling in a model API. Explain what pydantic can enforce (types, ranges, lengths, enums, custom validators for impossible values such as age -5 or NaN), 422 versus 400 versus 404 versus 429 versus 500 versus 503, why NaN and infinity must be rejected explicitly, consistent error bodies with an error code and a request id, custom exception handlers, never returning stack traces, a fallback prediction versus failing loudly, and request size limits. Show a FastAPI app with a validator that rejects NaN and out-of-range values, a handler for a model exception that returns 503 with a request id, and pytest cases for each. Run them for real with TestClient.
+### Q8 ⭐⭐⭐ 🟡 How do you validate input and handle errors in a model API?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** I make the schema strict with pydantic (types, ranges, enums, finite numbers), return one consistent error body with a request id, map model failures to 503, and never leak a stack trace.
 
@@ -979,8 +1002,8 @@ def predict(f: Flower, request: Request):
     return {"label": int(label[0]), "request_id": request.state.rid}
 
 # ===== q08/test_errors.py =====
-import os
-os.environ.setdefault("MODEL_PATH", "/tmp/claude-0/b6_q1_12/models/iris_v1.onnx")
+import os, pathlib
+os.environ.setdefault("MODEL_PATH", str(pathlib.Path(__file__).resolve().parent.parent / "models" / "iris_v1.onnx"))
 import pytest
 from fastapi.testclient import TestClient
 from app import app
@@ -1038,7 +1061,7 @@ def test_unknown_route_404(c):
     assert c.get("/v1/nope").status_code == 404
 ```
 ```bash
-cd code && python -m pytest q08 -q -s
+python -m pytest q08 -q -s
 ```
 
 **Output (my run):** TestClient, fastapi 0.162.0, pydantic 2.14.1, nine tests (the 200 and 422 lines come from `-s` prints):
@@ -1067,7 +1090,7 @@ Request ids that were generated differ on every run. No real server or rate limi
 
 ---
 
-### Q9 ⭐⭐⭐ 🟡 Model formats for serving: pickle, joblib, ONNX, TorchScript, SavedModel and safetensors (weights only). For each give what is stored (Python object graph, a computation graph, weights only), portability across Python and library versions, speed, language support, and the security point that loading pickle or joblib (and torch.load of a pickled checkpoint) can run arbitrary code, so never load one from an untrusted source; compare skops, ONNX and safetensors as safer routes (check current docs for the exact scikit-learn and PyTorch guidance). Show a harmless demo where unpickling an object with a __reduce__ method runs a function (prints a line only), a joblib save and load round trip, and the ONNX alternative. Run it for real and show the output.
+### Q9 ⭐⭐ 🟡 pickle, joblib, ONNX, TorchScript, SavedModel, safetensors: which format, and what is safe to load?
 **Asked at:** Model format and safety sources (scikit-learn model persistence docs, arxiv.org 2410.04490 on Hugging Face model exploits, labs.snyk.io deep-learning file format vulnerabilities, union.ai secure-AI post, ProtectAI ModelScan docs; search snippets only, not opened); docs and security write-ups, not interview reports; ML engineer and MLOps roles, security-aware teams
 **Say this first (1 line):** Pickle and joblib store Python objects and run code on load, so I never load them from an untrusted source; for serving I prefer ONNX (a graph), safetensors (weights only) or skops (checked loading), and I verify parity.
 
@@ -1076,11 +1099,11 @@ Request ids that were generated differ on every run. No real server or rate limi
 |---|---|---|---|
 | pickle / joblib | Python object graph (class paths plus state) | Fragile: same Python and library versions | No, can run code |
 | ONNX | Computation graph plus weights, operator set | Yes: many languages and runtimes | Mostly yes (a model file, not code), but custom ops and parser bugs exist; validate and scan |
-| TorchScript | Serialized PyTorch graph/code | PyTorch runtime needed | Treat like pickle-family, check current docs |
+| TorchScript | Serialized PyTorch graph/code (deprecated since PyTorch 2.10, use `torch.export`) | PyTorch runtime needed | Treat like pickle-family, check current docs |
 | TF SavedModel | Graph, weights, signatures | TF ecosystem | Can contain ops with side effects; check current docs |
 | safetensors | Tensors only (weights), no code | Yes, fast load | Yes, by design; but you still need the architecture code |
 | skops | Scikit-learn objects with a type allow-list | Python only | Safer: unknown types need explicit trust |
-- The attack: `pickle.loads` calls whatever `__reduce__` returns. A file from a model hub can run a shell command at load time. `torch.load` on a pickled checkpoint is the same risk; `weights_only=True` blocks arbitrary objects (check current PyTorch docs for defaults in your version).
+- The attack: `pickle.loads` calls whatever `__reduce__` returns. A file from a model hub can run a shell command at load time. `torch.load` on a pickled checkpoint is the same risk; `weights_only=True`, the default since PyTorch 2.6, blocks arbitrary objects. Do not switch it off for files you did not create.
 - Speed and size: ONNX Runtime is usually fast to start and has no Python class dependency; joblib is quick for NumPy-heavy sklearn models but breaks across scikit-learn versions. Do not trust a number from me for your model; measure.
 - Failure modes: pickle files that load on your laptop and fail in the container (version skew); trusting a "safe" format and skipping a hash check; ONNX models with custom operators that the serving runtime lacks.
 - Defences: verify the source and a hash, load in a sandbox, scan (for example ModelScan), prefer weights-only formats, pin library versions.
@@ -1099,7 +1122,7 @@ import onnxruntime as ort
 import skops.io as sio
 from safetensors.torch import save_file, load_file
 
-_td = tempfile.TemporaryDirectory(prefix="q09_", dir="/tmp/claude-0/b6_q1_12"); tmp = pathlib.Path(_td.name)
+_td = tempfile.TemporaryDirectory(prefix="q09_"); tmp = pathlib.Path(_td.name)
 
 # 1. Harmless "attack": unpickling runs a function chosen by whoever made the file.
 class Evil:
@@ -1145,7 +1168,7 @@ save_file(sd, str(tmp / "w.safetensors"))
 print("   safetensors round trip:", bool(torch.equal(load_file(str(tmp / "w.safetensors"))["w"], sd["w"])))
 ```
 ```bash
-cd code/q09 && python -I formats_demo.py
+cd q09 && python -I formats_demo.py
 ```
 
 **Output (my run):** scikit-learn 1.9.1, skops 0.16.0, safetensors 0.8.0, torch 2.14.1, onnxruntime 1.31.0 (I installed skops and safetensors into the shared test venv for this). Warnings omitted.
@@ -1175,14 +1198,14 @@ Byte sizes are for this tiny iris model only. Temporary files were deleted by th
 
 ---
 
-### Q10 ⭐⭐⭐ 🟡 Export a model to ONNX and run it with ONNX Runtime. Explain what ONNX is (a graph format plus operator sets, opset version), converting a scikit-learn pipeline with skl2onnx and a PyTorch module with torch.onnx.export (dynamic axes for the batch dimension), ONNX Runtime sessions and execution providers (CPU, CUDA, TensorRT at concept), and why you always check parity between the original and ONNX outputs on real rows. Include what breaks: unsupported operators, opset mismatches, custom Python preprocessing that is not in the graph, and float32 versus float64. Run a scikit-learn export with a parity check and a small PyTorch module export with a dynamic batch axis, and show the real results.
+### Q10 ⭐⭐ 🟡 How do you export a model to ONNX, run it with ONNX Runtime and check parity?
 **Asked at:** Model format and safety sources (scikit-learn model persistence docs, arxiv.org 2410.04490 on Hugging Face model exploits, labs.snyk.io deep-learning file format vulnerabilities, union.ai secure-AI post, ProtectAI ModelScan docs; search snippets only, not opened); docs and security write-ups, not interview reports; ML engineer and MLOps roles, security-aware teams
 **Say this first (1 line):** I export to ONNX so serving does not need the training stack, then I always compare ONNX Runtime outputs against the original on real rows before I ship.
 
 **Then explain:**
 - ONNX is a graph of operators plus weights. The opset version (here 17) decides which operator definitions you get; the runtime must support the opset you export.
 - scikit-learn: `skl2onnx.to_onnx(model, X[:1], target_opset=17, options={id(model): {"zipmap": False}})`. `zipmap=False` returns probabilities as an array, not a list of dicts. Pipelines convert as a unit (the scaler is inside the graph).
-- PyTorch: `torch.onnx.export` with `dynamic_axes` (legacy exporter) or `dynamic_shapes` (the newer default exporter, which needs the `onnxscript` package in my test) so the batch size is not frozen to the example input.
+- PyTorch: `torch.onnx.export` with `dynamic_axes` (legacy exporter) or `dynamic_shapes` (the newer default exporter, which needs the `onnxscript` package in my test) so the batch size is not frozen to the example input. The new exporter has been the default since PyTorch 2.9, and TorchScript is deprecated since 2.10.
 - ONNX Runtime session: pick execution providers in order, for example `["CUDAExecutionProvider", "CPUExecutionProvider"]` on a GPU box, or TensorRT at concept level. Here only CPU (and an Azure provider entry) was available. Check current docs for the provider names and builds.
 - What breaks: an unsupported operator or custom Python in preprocessing (a `FunctionTransformer(lambda ...)` does not convert); opset mismatch between exporter and runtime; float64 data fed to a float32 graph; dynamic control flow baked in by tracing; tokenisation or feature code that lives outside the graph and drifts from training.
 - Parity: compare labels exactly and probabilities within a tolerance (1e-5 is typical for float32; choose yours), on real rows plus edge cases, and also test batch sizes 1 and more than 1.
@@ -1200,7 +1223,7 @@ from sklearn.preprocessing import StandardScaler, FunctionTransformer
 from sklearn.linear_model import LogisticRegression
 from skl2onnx import to_onnx
 
-_td = tempfile.TemporaryDirectory(prefix="q10_", dir="/tmp/claude-0/b6_q1_12"); tmp = pathlib.Path(_td.name)
+_td = tempfile.TemporaryDirectory(prefix="q10_"); tmp = pathlib.Path(_td.name)
 print("onnx", onnx.__version__, "| onnxruntime", ort.__version__, "| providers:", ort.get_available_providers())
 
 # ---- A. scikit-learn pipeline -> ONNX, parity on all 150 real rows
@@ -1254,7 +1277,7 @@ except Exception as e:
     print("D. default exporter failed here:", type(e).__name__, str(e).splitlines()[0][:120])
 ```
 ```bash
-cd code/q10 && python -I export_demo.py
+cd q10 && python -I export_demo.py
 ```
 
 **Output (my run):** warnings removed; the tracebacks are shortened to their message.
@@ -1286,7 +1309,7 @@ Torch 2.14.1, onnxscript 0.7.2, scikit-learn 1.9.1, skl2onnx 1.20.0 (the legacy 
 
 ---
 
-### Q11 ⭐⭐⭐ 🟡 REST versus gRPC for model inference. Compare payload encoding (JSON text versus protobuf binary), HTTP/1.1 versus HTTP/2 multiplexing and streaming, schema and code generation, browser and curl friendliness, load balancer and gateway support, debugging, and how much the protocol matters next to model time and payload size (a 2 ms model behind a 20 ms network hop). Explain that Triton, TorchServe and TensorFlow Serving expose both, the KServe v2 / Open Inference Protocol shape at concept level, and the common pattern of REST at the edge and gRPC between internal services. Show a JSON request and the equivalent proto message definition, measure JSON size versus a packed float32 buffer for a 224x224x3 image tensor with Python, and say what was not run (no gRPC server). Do not quote vendor benchmark numbers.
+### Q11 ⭐⭐ 🟡 REST or gRPC for model inference?
 **Asked at:** Protocol and framework comparisons (aws.amazon.com ML blog on gRPC with TensorFlow Serving on SageMaker, itea4.org inference scaling summary, aiwiki.ai serving page, smartdev.com REST versus gRPC page whose numbers are placeholders; search snippets only, not opened); weak-to-medium sources, treat numbers as unverified; serving and platform roles
 **Say this first (1 line):** REST with JSON is easy to debug and works everywhere; gRPC with protobuf is compact, typed and streams over HTTP/2; the protocol matters mainly for big tensors and chatty internal calls, and I measure before I switch.
 
@@ -1298,7 +1321,7 @@ Torch 2.14.1, onnxscript 0.7.2, scikit-learn 1.9.1, skl2onnx 1.20.0 (the legacy 
 | Schema | Optional (OpenAPI) | Mandatory `.proto`, generated clients |
 | Debugging | curl, browser, easy logs | Needs grpcurl or tooling |
 | Gateways / browsers | Universal | Needs gRPC-aware proxy; browsers need gRPC-web |
-- Triton, TorchServe and TensorFlow Serving expose both REST and gRPC (check each tool's current docs for ports and details). KServe v2 / Open Inference Protocol defines the same inference shape over both: a request with named `inputs`, each with `name`, `shape`, `datatype` and `data`, and matching `outputs`.
+- Triton, TensorFlow Serving and TorchServe (now archived, Q23) expose both REST and gRPC (check each tool's current docs for ports and details). KServe v2 / Open Inference Protocol defines the same inference shape over both: a request with named `inputs`, each with `name`, `shape`, `datatype` and `data`, and matching `outputs`.
 - Common pattern: REST at the edge (clients, partners, browsers), gRPC between internal services, or REST everywhere until a measurement says otherwise.
 - Perspective: a 2 ms model behind a 20 ms network hop is dominated by the network; switching protocol will not fix that, but cutting a 3 MB JSON body might. Payload size and serialization CPU matter most for images and large embeddings.
 - Failure modes: long-lived gRPC connections pin to one pod behind an L4 load balancer (balance per request with an L7 proxy or client-side balancing); proxies that drop HTTP/2; schema changes that reuse field numbers.
@@ -1360,9 +1383,9 @@ service Inference {
 {"inputs": [{"name": "x", "shape": [1, 3, 224, 224], "datatype": "FP32", "data": [0.85, 0.63, "..."]}]}
 ```
 ```bash
-cd code/q11
+cd q11
 python -I sizes.py
-OUT=/tmp/claude-0/b6_q1_12/proto && mkdir -p $OUT
+OUT=$(mktemp -d)
 python -m grpc_tools.protoc -I. --python_out=$OUT infer.proto     # pip install grpcio-tools
 python -I check_proto.py $OUT
 ```
@@ -1394,7 +1417,7 @@ round trip shape: [1, 3, 224, 224]
 
 ---
 
-### Q12 ⭐⭐⭐ 🟡 Model versioning and versioned APIs. Explain URL versions (/v1/predict) versus a header, the difference between the API contract version and the model version, returning model_version and a request id in every response, serving two model versions side by side, backward-compatible changes (add optional fields) versus breaking ones, deprecation with a sunset period, and tying the served version to the registry entry and the git SHA (Part 4 owns the registry; Part 7 owns promotion). Show a FastAPI app with /v1 and /v2 routers that load different ONNX models, a response that carries model_version, and a pytest that checks the v1 schema did not change. Run it with TestClient.
+### Q12 ⭐⭐⭐ 🟡 How do you version a model API separately from the model?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** I version the API contract in the URL (`/v1`, `/v2`) and report the model version separately in every response, so I can swap models without breaking clients and break the contract only on purpose.
 
@@ -1404,7 +1427,7 @@ round trip shape: [1, 3, 224, 224]
 - Every response carries `model_version` and `request_id`. The model version string should tie to the registry entry (name and version, Part 4) and the git SHA of the serving build; promotion rules are Part 7.
 - Two versions side by side: separate routers, separate sessions in `app.state`, or separate deployments behind a gateway. Side by side doubles memory, so watch the pod size.
 - Backward compatible: add optional response fields, add optional request fields with defaults. Breaking: remove or rename a field, change a type or unit, tighten validation, change what a label means.
-- Deprecation: announce, add `Deprecation` and `Sunset` response headers (the Sunset date is a policy decision; the date here is an example), watch traffic on the old version, remove after the sunset.
+- Deprecation: announce, add the `Deprecation` header (RFC 9745: a date written as `@unix-seconds`) and the `Sunset` header (RFC 8594: an HTTP date, not earlier than the deprecation date), watch traffic on the old version, remove after the sunset. The dates here are examples.
 - Failure modes: a "small" model upgrade that changes the score range under the same `/v1`; clients that parse by position; losing the mapping from a prediction in a log to the model that made it.
 
 **Example:** `/v1/predict` returns `{label, model_version, request_id}`. `/v2/predict` returns the same three plus `name` and `probabilities`, so a v1 client could read v2 responses too. The test fails the build if anyone removes or renames a v1 field.
@@ -1445,8 +1468,8 @@ v1, v2 = APIRouter(prefix="/v1"), APIRouter(prefix="/v2")
 
 @v1.post("/predict", response_model=PredictResponseV1)
 def predict_v1(req: PredictRequest, request: Request, response: Response):
-    response.headers["Deprecation"] = "true"                       # tell clients early
-    response.headers["Sunset"] = "Wed, 31 Dec 2026 23:59:59 GMT"   # example date, set by your policy
+    response.headers["Deprecation"] = "@1798761600"                # RFC 9745 date: 2027-01-01 UTC
+    response.headers["Sunset"] = "Wed, 30 Jun 2027 23:59:59 GMT"   # example date, set by your policy
     label, _ = run(request.app.state.models["v1"], req.features)
     return PredictResponseV1(label=label, model_version=request.app.state.versions["v1"], request_id=uuid.uuid4().hex[:12])
 
@@ -1474,8 +1497,8 @@ def versions(request: Request):
     return request.app.state.versions
 
 # ===== q12/test_versions.py =====
-import os
-M = "/tmp/claude-0/b6_q1_12/models/"
+import os, pathlib
+M = str(pathlib.Path(__file__).resolve().parent.parent / "models") + "/"
 os.environ.setdefault("MODEL_V1", M + "iris_v1.onnx"); os.environ.setdefault("MODEL_V2", M + "iris_v2.onnx")
 os.environ.setdefault("GIT_SHA", "abc1234")
 import pytest
@@ -1493,7 +1516,7 @@ def test_v1_schema_frozen(c):
     r = c.post("/v1/predict", json=X)
     print("v1:", r.status_code, r.json(), {k: v for k, v in r.headers.items() if k in ("deprecation", "sunset")})
     assert set(r.json()) == {"label", "model_version", "request_id"}        # the contract: exactly these keys
-    assert r.headers["deprecation"] == "true" and "sunset" in r.headers
+    assert r.headers["deprecation"].startswith("@") and "sunset" in r.headers
 
 def test_v1_openapi_fields_frozen(c):
     props = c.get("/openapi.json").json()["components"]["schemas"]["PredictResponseV1"]["properties"]
@@ -1514,12 +1537,12 @@ def test_versions_endpoint(c):
     assert set(c.get("/versions").json()) == {"v1", "v2"}
 ```
 ```bash
-cd code && python -m pytest q12 -q -s
+python -m pytest q12 -q -s
 ```
 
 **Output (my run):** TestClient with two ONNX models (logistic regression as v1, random forest as v2) and `GIT_SHA=abc1234` set by the test; request ids vary per run.
 ```
-v1: 200 {'label': 2, 'model_version': 'iris-logreg:1+abc1234', 'request_id': '53740c0f527e'} {'deprecation': 'true', 'sunset': 'Wed, 31 Dec 2026 23:59:59 GMT'}
+v1: 200 {'label': 2, 'model_version': 'iris-logreg:1+abc1234', 'request_id': '53740c0f527e'} {'deprecation': '@1798761600', 'sunset': 'Wed, 30 Jun 2027 23:59:59 GMT'}
 v2: {'label': 2, 'model_version': 'iris-rf:3+abc1234', 'request_id': '72b0c153e6c8', 'name': 'virginica', 'probabilities': [0.0, 0.05, 0.95]}
 /versions: {'v1': 'iris-logreg:1+abc1234', 'v2': 'iris-rf:3+abc1234'}
 5 passed, 1 warning in 0.46s
@@ -1539,7 +1562,7 @@ The registry names `iris-logreg:1` and `iris-rf:3` are made up for the demo; no 
 
 ---
 
-### Q13 ⭐⭐⭐ 🟡 Safe rollout of a new model: shadow, canary, A/B test and blue-green. Define each, what it protects against (shadow: no user risk, compares outputs and latency; canary: small traffic share with automatic rollback; A/B: measures business impact with a proper experiment; blue-green: instant switch and instant rollback), the metrics to watch (error rate, p99, prediction distribution, business KPI), sticky assignment by user id, and why a canary cannot detect a slow quality regression that needs labels. Give a decision table and a runnable simulation: a router that sends 5 percent of requests to model B by hashing the user id, logs both predictions in shadow mode, and reports agreement rate and latency difference. Real infrastructure (Istio, KServe, a service mesh) is not executed; Part 3 owns Kubernetes and Part 7 owns CI/CD promotion.
+### Q13 ⭐⭐⭐ 🟡 Shadow, canary, A/B and blue-green: which rollout for a new model?
 **Asked at:** Deployment-strategy guides (techinterview.org 'ML model serving system low-level design: versioned deployment, A/B testing, shadow mode', seldon.io 'Essential guide to ML model serving strategies', qwak.com A/B testing ML models; search snippets only, not opened); vendor and editorial pages, thresholds are examples; MLOps and ML platform roles
 **Say this first (1 line):** Shadow shows a new model's answers to nobody, canary gives it a small slice of real users with a rollback, A/B is a proper experiment on a business metric, and blue-green keeps the old stack warm so I can flip back instantly.
 
@@ -1625,14 +1648,15 @@ The latency difference is this-sandbox-only, in-process sklearn and not a benchm
 
 ---
 
-### Q14 ⭐⭐⭐ 🟡 What is NVIDIA Triton Inference Server and how is a model repository laid out? Explain the repository directory (model name, numeric version folders, model file, config.pbtxt), the config fields (name, platform or backend such as onnxruntime, max_batch_size, input and output tensors with data_type and dims, instance_group), supported backends at concept level (ONNX Runtime, TensorRT, PyTorch, Python), HTTP and gRPC ports and the health and metrics endpoints, and when Triton is worth its complexity over FastAPI (many models, GPU, batching, multi-framework). Build a real repository directory for the ONNX iris model with a valid config.pbtxt, check it with a Python script (file layout, text parses, dims match the ONNX model), and state clearly that the Triton server itself was not executed because no container or GPU is available here.
+### Q14 ⭐⭐ 🟡 What is NVIDIA Triton, and how is a model repository laid out?
 **Asked at:** Triton write-ups (apxml.com serving models with Triton, reintech.io Triton deep dive, oneuptime.com Triton posts 2026, softwaremill.com Triton tips and tricks, a 2025 academia.edu FastAPI-versus-Triton benchmark note; search snippets only, not opened); tutorials and one small benchmark note, not interview reports, check NVIDIA docs; GPU serving and ML platform roles
 **Say this first (1 line):** Triton is NVIDIA's open-source inference server: you point it at a model repository (a folder per model, numeric version folders, a model file and a `config.pbtxt`) and it serves every model over HTTP and gRPC with batching, multiple frameworks and metrics.
 
 **Then explain:**
+- **Name:** NVIDIA renamed the product Dynamo-Triton in 2025. Containers, the GitHub repo and most job ads still say Triton.
 - **Layout:** `repo/<model_name>/config.pbtxt` and `repo/<model_name>/<version>/model.<ext>` (for ONNX the default file name is `model.onnx`). Version folders must be numbers. By default Triton serves the latest version; a version policy can change that (check current docs).
 - **Config fields:** `name` (matches the folder), `backend` (or the older `platform`) such as `onnxruntime`, `max_batch_size` (0 means the model does no batching and shapes include the batch dim), `input` and `output` with `name`, `data_type` and `dims` (dims leave out the batch dimension when `max_batch_size` > 0), and `instance_group` (how many copies and on CPU or GPU).
-- **Backends, concept level:** ONNX Runtime, TensorRT, PyTorch (LibTorch), TensorFlow, Python backend for custom code, and others. Check the current docs for the list in your version.
+- **Backends, concept level:** ONNX Runtime, TensorRT, PyTorch (LibTorch), Python backend for custom code, TensorFlow in older releases, and others. Check the current docs for the list in your version.
 - **Ports and endpoints (defaults, check docs):** HTTP 8000, gRPC 8001, Prometheus metrics 8002 at `/metrics`; health at `/v2/health/live` and `/v2/health/ready`.
 - **When it is worth it:** many models, GPUs, need for dynamic batching, several frameworks, one protocol for all. For one small sklearn model, FastAPI is simpler. Triton adds a repo format, a container, and a config language to learn.
 - **Failure modes:** dims that do not match the ONNX file make the model fail to load; a config `name` that differs from the folder; a version folder that is not a number is ignored; a per-item scalar output needs `dims: [1]` with a `reshape` (check docs) because empty dims are not allowed with batching.
@@ -1750,10 +1774,15 @@ for mdir in sorted(p for p in repo.iterdir() if p.is_dir()):
 print("ALL OK" if ok else "PROBLEMS"); sys.exit(0 if ok else 1)
 ```
 ```bash
-# how it was run: make_model.py writes iris.onnx, then the folders are built and checked
+# files: make_model.py and pbtxt.py here, q14/check_repo.py below them
 python3 -I make_model.py ./out
 mkdir -p model_repository/iris_onnx/1 && cp out/iris.onnx model_repository/iris_onnx/1/model.onnx
-python3 -I check_repo.py model_repository
+# save the config.pbtxt above as model_repository/iris_onnx/config.pbtxt
+find model_repository | sort
+python3 -I q14/check_repo.py model_repository
+echo "--- broken copy (config dims 5 instead of 4):"
+cp -r model_repository bad && sed -i 's/dims: \[ 4 \]/dims: [ 5 ]/' bad/iris_onnx/config.pbtxt
+python3 -I q14/check_repo.py bad | grep -E "FAIL|PROBLEMS|ALL"
 ```
 
 **Output (my run):**
@@ -1791,7 +1820,7 @@ PROBLEMS
 
 ---
 
-### Q15 ⭐⭐⭐ 🟡 Capacity planning for a model service: how many replicas do you need for 800 requests per second at p99 under 100 ms? Explain measuring single-replica throughput at the target latency (not at saturation), headroom (target 50 to 70 percent utilisation), N+1 or zone failure margin, the effect of batching and of CPU versus GPU, warm-up time, and why you plan from measured numbers, not from the model's FLOPs. Work the arithmetic with sample numbers (state they are invented inputs) in a small Python function with tests, and add a tiny measured demo against a local FastAPI endpoint with a labelled-machine-specific throughput figure. No cluster is used.
+### Q15 ⭐⭐⭐ 🟡 How many replicas do you need for 800 requests per second at p99 under 100 ms?
 **Asked at:** Load-testing and latency sources (docs.databricks.com 'what is a load test' for model serving, tianpan.co 'Load testing LLM applications', loadforge.com guides, mintlify ml-in-production-practice module 6; search snippets only, not opened); docs and blogs, some promotional; serving and SRE-leaning ML roles
 **Say this first (1 line):** Measure how many requests per second ONE replica sustains while still meeting the p99 target, divide the goal by that number times a utilisation I choose (50 to 70 percent), round up, and add a spare replica or a zone's worth for failures.
 
@@ -1894,7 +1923,8 @@ async def main():
 asyncio.run(main())
 ```
 ```bash
-. "$(dirname "$0")/../env.sh"; D=$(cd "$(dirname "$0")" && pwd)
+# PY: your venv python. W: a work folder with model/iris.onnx (make_model.py). Run from this question's folder.
+PY=${PY:-python}; W=${W:-$(mktemp -d)}; D=$PWD
 cd $D && $PY -I -m pytest -q -p no:cacheprovider --rootdir=$D test_capacity.py 2>&1 | tail -4
 export MODEL_PATH=$W/model/iris.onnx
 cd $D/..; PYTHONPATH=$D/.. $PY -m uvicorn serve_app:app --port 8213 --log-level warning > $W/q15_uvicorn.log 2>&1 &
@@ -1931,7 +1961,7 @@ These throughput figures are specific to this sandbox (4 cores, the load client 
 
 ---
 
-### Q16 ⭐⭐⭐ 🟡 Load testing an inference API. Explain what to measure (p50, p95, p99, throughput, error rate, saturation of CPU, memory and GPU), ramp, steady-state, spike and soak patterns, closed-loop versus open-loop load (and coordinated omission, which makes tail latency look better than it is), realistic payloads and input sizes instead of one repeated request, warm-up before measuring, and tools (Locust, k6, hey, vegeta, Triton perf_analyzer, wrk) at concept level. Write a small asyncio plus httpx load generator with a fixed concurrency and a fixed request rate, run it against a local uvicorn FastAPI/ONNX app, and report percentiles with a clear note that the numbers are specific to this sandbox. Other load tools are not executed.
+### Q16 ⭐⭐⭐ 🟡 How do you load test an inference API properly?
 **Asked at:** Load-testing and latency sources (docs.databricks.com 'what is a load test' for model serving, tianpan.co 'Load testing LLM applications', loadforge.com guides, mintlify ml-in-production-practice module 6; search snippets only, not opened); docs and blogs, some promotional; serving and SRE-leaning ML roles
 **Say this first (1 line):** Drive the API with realistic payloads at a controlled load, measure percentiles (p50, p95, p99), throughput and errors after a warm-up, and use an open-loop generator (fixed arrival rate) so slow responses cannot hide by slowing the test down.
 
@@ -2029,7 +2059,8 @@ async def main():
 asyncio.run(main())
 ```
 ```bash
-. "$(dirname "$0")/../env.sh"; D=$(cd "$(dirname "$0")" && pwd)
+# PY: your venv python. W: a work folder with model/iris.onnx (make_model.py). Run from this question's folder.
+PY=${PY:-python}; W=${W:-$(mktemp -d)}; D=$PWD
 export MODEL_PATH=$W/model/iris.onnx
 cd $D; PYTHONPATH=$D/..:$D $PY -m uvicorn app_stall:app --port 8216 --log-level warning > $W/q16_uvicorn.log 2>&1 &
 SRV=$!
@@ -2060,7 +2091,7 @@ Numbers are specific to this sandbox: one 4-core machine, client and server toge
 
 ---
 
-### Q17 ⭐⭐⭐ 🔴 Design question: a real-time fraud or recommendation scoring service with a 50 ms p99 budget, 2,000 requests per second at peak, and a model that is retrained weekly. Cover the request path (gateway, feature lookup, model, response), where each millisecond of the budget goes, FastAPI versus Triton, online feature fetch and caching (Part 9 owns feature stores), model loading and versioning, autoscaling, canary, fallbacks when the model or feature store is slow, observability, and what you would test first. Draw the architecture in Mermaid, give a latency budget table, and write a small script that checks the budget sums to under the target. Nothing is deployed; numbers are planning inputs, not measurements.
+### Q17 ⭐⭐⭐ 🔴 Design a real-time scoring service with a 50 ms p99 budget at 2,000 requests per second
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** I split the 50 ms p99 into a budget per hop, keep the model call and the feature lookup in one process or very close, protect the tail with timeouts and fallbacks, and test the slowest hop (the feature fetch) first.
 
@@ -2151,7 +2182,7 @@ The Mermaid diagram was **not rendered or syntax-checked** here (no mermaid-cli 
 
 ---
 
-### Q18 ⭐⭐ 🟡 Loading models in a service: at startup, lazily on first request, or per request. Explain why per-request loading is a bug (seconds of latency, memory churn), eager loading at startup with readiness gating, lazy loading with a lock (avoid two requests loading at once), memory-mapped weights, cold-start cost, and reloading a new model without downtime (load the new one beside the old and swap a reference atomically). Show a small FastAPI model holder class with a thread-safe swap and an admin reload endpoint, and a pytest that proves requests during a reload never see a half-loaded model. Run it with TestClient.
+### Q18 ⭐⭐ 🟡 Should the model be loaded at startup, lazily or per request?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** Load the model once at startup (before the service reports ready), never per request, and to change versions load the new one beside the old and swap one reference.
 
@@ -2278,7 +2309,7 @@ test_holder.py::test_naive_in_place_reload_is_caught PASSED              [100%]
 
 ---
 
-### Q19 ⭐⭐ 🟡 Triton dynamic batching and instance groups. Explain the dynamic_batching block (preferred_batch_size, max_queue_delay_microseconds), what the server does with client batch size 1 requests, instance_group (count and kind GPU or CPU, several instances of one model to overlap work), sequence batching at concept level, and how you would tune with perf_analyzer or Model Analyzer (check current docs). Write the config.pbtxt for the iris ONNX model with dynamic batching and two CPU instances, validate it with a Python parser script (required keys present, values sane, preferred sizes not above max_batch_size), and compute by hand the queue delay added to p50. The Triton server and perf_analyzer are not executed.
+### Q19 ⭐ 🟡 How do Triton dynamic batching and instance groups work?
 **Asked at:** Triton write-ups (apxml.com serving models with Triton, reintech.io Triton deep dive, oneuptime.com Triton posts 2026, softwaremill.com Triton tips and tricks, a 2025 academia.edu FastAPI-versus-Triton benchmark note; search snippets only, not opened); tutorials and one small benchmark note, not interview reports, check NVIDIA docs; GPU serving and ML platform roles
 **Say this first (1 line):** Dynamic batching lets Triton hold single-item requests for a very short time and glue them into one batch, and instance groups run several copies of the model so work overlaps; the price is a small queue delay added to latency.
 
@@ -2426,7 +2457,7 @@ hand check: one lone request waits the full 0.100 ms, so p50 added is at most ab
 
 ---
 
-### Q20 ⭐⭐ 🔴 Triton ensembles, the Python backend and pre- and post-processing. Explain an ensemble model (an ensemble_scheduling graph that wires the output of a preprocessing model into a classifier and then a postprocessor, with input_map and output_map), why it moves glue logic out of the client, the Python backend (model.py with initialize, execute and finalize) for tokenisers and business rules, business logic scripting at concept level, and the trade-offs (Python backend speed, debugging, one failing step fails the whole request). Write an ensemble config.pbtxt for preprocess -> classify -> postprocess and a Python-backend model.py skeleton, and validate the ensemble wiring (every tensor consumed is produced) with a Python script. Triton itself is not executed.
+### Q20 ⭐ 🔴 Triton ensembles and the Python backend: how do you move pre- and post-processing into the server?
 **Asked at:** Triton write-ups (apxml.com serving models with Triton, reintech.io Triton deep dive, oneuptime.com Triton posts 2026, softwaremill.com Triton tips and tricks, a 2025 academia.edu FastAPI-versus-Triton benchmark note; search snippets only, not opened); tutorials and one small benchmark note, not interview reports, check NVIDIA docs; GPU serving and ML platform roles
 **Say this first (1 line):** A Triton ensemble is a graph in config that feeds one model's output into the next (preprocess, classify, postprocess), so the client sends raw input and gets the final answer in one call.
 
@@ -2434,7 +2465,7 @@ hand check: one lone request waits the full 0.100 ms, so p50 added is at most ab
 - **Ensemble:** a model with `platform: "ensemble"` and an `ensemble_scheduling` block of steps. Each step names a model and uses `input_map` and `output_map` to connect that model's tensor names to names inside the ensemble. The ensemble's own inputs and outputs are what the client sees.
 - **Why:** glue logic (tokenising, scaling, label names) moves out of every client, runs next to the model, and stays versioned with it. Tensors pass between steps inside the server.
 - **Python backend:** a `model.py` with a `TritonPythonModel` class: `initialize` (once: load vocab or rules), `execute` (gets a list of requests, returns one response per request), `finalize` (clean up). Good for tokenisers and business rules.
-- **Business logic scripting** (concept): newer Triton versions have a way to call other models from Python code with control flow. Check current docs for the exact API.
+- **Business logic scripting** (concept): a Python-backend model can call other models with normal control flow (loops, branches), which a fixed ensemble graph cannot. Check current docs for the API.
 - **Trade-offs:** Python backend code is slower than C++ backends and has the Python GIL; debugging is harder (logs only, no breakpoint in the server); one failing step fails the whole request; ensemble steps with different batch sizes need care.
 - **Failure modes:** a tensor name typo in a map (the model fails to load or the request fails), shape or dtype mismatch between steps, `output_map` naming an output the model does not have.
 
@@ -2442,7 +2473,31 @@ hand check: one lone request waits the full 0.100 ms, so p50 added is at most ab
 
 **Code:**
 ```protobuf
-# repo/pipeline/config.pbtxt (the other three configs: see the files in the scratch folder, each a few lines)
+# repo/preprocess/config.pbtxt
+name: "preprocess"
+backend: "python"
+max_batch_size: 8
+input [ { name: "RAW", data_type: TYPE_STRING, dims: [ 1 ] } ]
+output [ { name: "FEATURES", data_type: TYPE_FP32, dims: [ 4 ] } ]
+
+# repo/classifier/config.pbtxt
+name: "classifier"
+backend: "onnxruntime"
+max_batch_size: 8
+input [ { name: "X", data_type: TYPE_FP32, dims: [ 4 ] } ]
+output [
+  { name: "label", data_type: TYPE_INT64, dims: [ 1 ], reshape: { shape: [ ] } },
+  { name: "probabilities", data_type: TYPE_FP32, dims: [ 3 ] }
+]
+
+# repo/postprocess/config.pbtxt
+name: "postprocess"
+backend: "python"
+max_batch_size: 8
+input [ { name: "LABEL", data_type: TYPE_INT64, dims: [ 1 ] } ]
+output [ { name: "NAME", data_type: TYPE_STRING, dims: [ 1 ] } ]
+
+# repo/pipeline/config.pbtxt
 name: "pipeline"
 platform: "ensemble"
 max_batch_size: 8
@@ -2496,6 +2551,28 @@ class TritonPythonModel:
         return responses                              # one response per request, same order
 
     def finalize(self):                               # on unload: release files, sockets
+        pass
+
+# ===== q20/repo/postprocess/1/model.py =====
+# Label id -> name. Runs inside Triton only, like preprocess.
+import numpy as np
+import triton_python_backend_utils as pb_utils
+
+NAMES = ["setosa", "versicolor", "virginica"]
+
+class TritonPythonModel:
+    def initialize(self, args):
+        self.names = NAMES
+
+    def execute(self, requests):
+        responses = []
+        for request in requests:
+            ids = pb_utils.get_input_tensor_by_name(request, "LABEL").as_numpy()     # shape [batch, 1]
+            names = np.array([[self.names[int(row[0])]] for row in ids], dtype=object)
+            responses.append(pb_utils.InferenceResponse(output_tensors=[pb_utils.Tensor("NAME", names)]))
+        return responses
+
+    def finalize(self):
         pass
 
 # ===== pbtxt.py =====
@@ -2582,9 +2659,10 @@ print("after introducing a typo:", check(cfgs))
 models found: ['classifier', 'pipeline', 'postprocess', 'preprocess']
 wiring problems: none
 preprocess/1/model.py: class TritonPythonModel, methods ['initialize', 'execute', 'finalize']
+postprocess/1/model.py: class TritonPythonModel, methods ['initialize', 'execute', 'finalize']
 after introducing a typo: ['step 2: tensor features_typo is consumed before anything produces it']
 ```
-**Triton was not executed**, and `model.py` imports `triton_python_backend_utils`, which exists only inside Triton, so it was only parsed (class and method names) and never run. The wiring checker is my own script, not Triton's validator. `postprocess` has a config but no `model.py` in my scratch repo; its shape matches `preprocess`.
+**Triton was not executed**, and each `model.py` imports `triton_python_backend_utils`, which exists only inside Triton, so they were only parsed (class and method names) and never run. The wiring checker is my own script, not Triton's validator.
 
 **Follow-ups:**
 - *Ensemble or client-side glue?* Ensemble when many clients need the same preprocessing; client-side if only one client exists and the logic changes often.
@@ -2598,7 +2676,7 @@ after introducing a typo: ['step 2: tensor features_typo is consumed before anyt
 
 ---
 
-### Q21 ⭐⭐ 🟡 Calling an inference server with the KServe v2 / Open Inference Protocol and the tritonclient library. Show the JSON request body (inputs with name, shape, datatype, data), the response shape, the health endpoints (v2/health/live, v2/health/ready), model metadata, and the same call with tritonclient.http. Explain why binary tensor data and gRPC are used for big payloads, shape and dtype mismatches (the usual 400), and batch dimension handling. Install tritonclient, build the request in Python, and show that the client raises a connection error when no server is running; also write a tiny FastAPI mock that speaks the v2 infer route for the iris model and call it with the real client body shape. A real Triton server is not executed.
+### Q21 ⭐ 🟡 How do you call an inference server with the KServe v2 (Open Inference) protocol and tritonclient?
 **Asked at:** Triton write-ups (apxml.com serving models with Triton, reintech.io Triton deep dive, oneuptime.com Triton posts 2026, softwaremill.com Triton tips and tricks, a 2025 academia.edu FastAPI-versus-Triton benchmark note; search snippets only, not opened); tutorials and one small benchmark note, not interview reports, check NVIDIA docs; GPU serving and ML platform roles
 **Say this first (1 line):** The KServe v2 / Open Inference Protocol is a standard REST and gRPC shape for inference: `POST /v2/models/<name>/infer` with a list of named inputs (each with shape, datatype and data), health at `/v2/health/live` and `/v2/health/ready`, and the `tritonclient` library speaks it for Triton and other servers.
 
@@ -2675,7 +2753,8 @@ try: h.InferenceServerClient(url="localhost:8999").is_server_live()
 except Exception as e: print("no server running ->", type(e).__name__)
 ```
 ```bash
-. "$(dirname "$0")/../env.sh"; D=$(cd "$(dirname "$0")" && pwd)
+# PY: your venv python. W: a work folder with model/iris.onnx (make_model.py). Run from this question's folder.
+PY=${PY:-python}; W=${W:-$(mktemp -d)}; D=$PWD
 $PY -I $D/nosrv.py
 export MODEL_PATH=$W/model/iris.onnx
 cd $D; $PY -m uvicorn mock_v2:app --port 8221 --log-level warning > $W/q21.log 2>&1 &
@@ -2716,7 +2795,7 @@ The `tritonclient` calls were real (version 2.73.0 from pip) but they talked to 
 
 ---
 
-### Q22 ⭐⭐ 🟡 BentoML for packaging and serving models. Explain a BentoML service (the @bentoml.service class, @bentoml.api methods, input and output typing), running it with bentoml serve, health endpoints (/livez, /readyz), adaptive batching with batchable=True at concept level, building a Bento (bentofile or pyproject, bentoml build), containerising it (bentoml containerize; Part 2 owns Docker), the model store versus a plain file, and how it compares with hand-written FastAPI. Write a service that wraps the iris ONNX model, serve it on localhost with the real bentoml CLI, call it with curl, run bentoml build, and show the output. Docker containerisation and BentoCloud are not executed.
+### Q22 ⭐⭐ 🟡 What does BentoML add over a hand-written FastAPI service?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** BentoML turns a Python class into a served, versioned, containerisable service: you write `@bentoml.service` and `@bentoml.api`, run it with `bentoml serve`, package it with `bentoml build`, and ship the result with `bentoml containerize`.
 
@@ -2727,6 +2806,7 @@ The `tritonclient` calls were real (version 2.73.0 from pip) but they talked to 
 - **Build and containerise:** a `bentofile.yaml` (or `pyproject.toml`) lists the service, files and packages; `bentoml build` makes a Bento (a versioned bundle with code, dependencies and metadata); `bentoml containerize` makes a Docker image (Part 2 owns Docker). I did not run containerize.
 - **Model store vs plain file:** BentoML has a local model store (`bentoml.models`) that versions models by tag. A plain file path (what I used) is simpler, and the file travels in the Bento through `include`. A registry such as MLflow (Part 4) can also be the source of truth.
 - **Versus hand-written FastAPI:** BentoML gives the packaging, the batching, the CLI and the Bento artifact for free, at the price of a framework to learn and its release cadence; FastAPI gives full control and a very small surface. Choose with the team's needs, not with a speed claim.
+- **Status:** BentoML joined Modular (announced February 2026) and stays Apache 2.0. Newer releases prefer defining the runtime environment in Python (`bentoml.images`); `bentofile.yaml`, which I used, is still supported. Check the docs for your version.
 - **Failure modes:** model path wrong at startup (the service never becomes ready); dependencies missing from `bentofile.yaml` so the container fails later; `bentoml serve` run from a different directory than the service file.
 
 **Example:** POST `{"features": [6.7, 3.0, 5.2, 2.3]}` to `/predict` and the answer is `2` (the same label as sklearn and the plain ONNX model). A string instead of a list gives HTTP 400.
@@ -2757,8 +2837,9 @@ python:
     - numpy
 ```
 ```bash
-. "$(dirname "$0")/../env.sh"; D=$(cd "$(dirname "$0")" && pwd)
-export BENTOML_HOME=$W/q22_home; rm -rf $BENTOML_HOME $W/q22_proj; mkdir -p $W/q22_proj
+# PY: your venv python. W: a work folder with model/iris.onnx (make_model.py). Run from this question's folder.
+PY=${PY:-python}; W=${W:-$(mktemp -d)}; D=$PWD
+export BENTOML_DO_NOT_TRACK=True BENTOML_HOME=$W/q22_home; rm -rf $BENTOML_HOME $W/q22_proj; mkdir -p $W/q22_proj
 cp $D/service.py $D/bentofile.yaml $W/model/iris.onnx $W/q22_proj/
 cd $W/q22_proj; export MODEL_PATH=$W/q22_proj/iris.onnx; BIN=$(dirname $PY)
 $BIN/bentoml serve service:Iris --port 8222 > $W/q22_serve.log 2>&1 &
@@ -2800,25 +2881,25 @@ Successfully built Bento(tag="iris:zczkhlgrlow3wax4").
 
 ---
 
-### Q23 ⭐⭐ 🟡 TorchServe, KServe and Seldon at concept level. For each say what it is (TorchServe: PyTorch model server with .mar archives and handlers; KServe: Kubernetes InferenceService with a standard protocol, transformers, autoscaling and canary; Seldon Core: Kubernetes serving with inference graphs and routers), what problem each solves, how they relate to Triton and BentoML, and the maintenance and licensing situation you should check before adopting (project status and licences change; check current repos and release notes). Give a comparison table with hedged claims, an InferenceService YAML example validated for structure with pyyaml, and say what is not executed (no cluster, no CRDs installed). Part 3 owns Kubernetes and Part 11 owns managed cloud serving.
+### Q23 ⭐ 🟡 TorchServe, KServe and Seldon: what is each, and what is its status?
 **Asked at:** KServe, Seldon and TorchServe concept pages (ubuntu.com 'what is KFServing', oneuptime.com model-serving tag, slideshare KFServing deck, equinor MLOps pre-production testing page; search snippets only, not opened); vendor-adjacent and tutorial pages, not interview reports; Kubernetes-heavy ML platform roles
 **Say this first (1 line):** TorchServe is a model server for PyTorch, KServe is a Kubernetes layer that runs model servers behind a standard `InferenceService` resource, and Seldon Core is another Kubernetes serving framework built around inference graphs; check the project status of each before adopting.
 
 **Then explain:**
-- **TorchServe:** a PyTorch model server. You package a model and a handler into a `.mar` archive with `torch-model-archiver`, then serve it with REST and gRPC, with management and metrics APIs. Handlers hold the pre- and post-processing. Its maintenance state has been reported as limited; **check the repo and release notes** before starting new work on it.
-- **KServe:** Kubernetes custom resource `InferenceService` with a predictor (the model server), optional transformer (pre/post-processing), a standard v2 protocol (Q21), autoscaling (including scale to zero in the serverless mode through Knative, if installed), and canary rollout with a traffic percentage. It runs servers such as Triton, sklearn, XGBoost or a custom container as runtimes. Needs a cluster with its controllers installed.
-- **Seldon Core:** Kubernetes serving with `SeldonDeployment`, routers and **inference graphs** (several models and combiners in a graph), and A/B routing. Its licence and the split between version lines (Core 1 vs Core 2) changed over time; **check the current licence and support status**.
-- **How they relate:** Triton and BentoML are model servers / packaging frameworks that run on one box or in a container. KServe and Seldon are the platform that deploys servers on Kubernetes and handles rollout and scaling. KServe can run Triton as its runtime. TorchServe is one more runtime.
-- **Decision:** one team, a few models, existing Kubernetes skills gives a plain Deployment with FastAPI or BentoML; many models and teams with a platform group gives KServe; graphs and routing gives look at Seldon. Part 3 owns Kubernetes; Part 11 owns managed cloud serving.
+- **TorchServe:** a PyTorch model server. You package a model and a handler into a `.mar` archive with `torch-model-archiver`, then serve it over REST and gRPC, with management and metrics APIs. **Status:** the repository was archived in August 2025 with a "limited maintenance" notice, so no new fixes or security patches. Do not start new work on it, and plan a migration for what you run (Q46).
+- **KServe:** Kubernetes custom resource `InferenceService` with a predictor (the model server), optional transformer (pre/post-processing), the v2 protocol (Q21), autoscaling and rollout. It runs servers such as Triton, sklearn, XGBoost or a custom container as runtimes. It is a CNCF incubating project (November 2025). Canary by traffic percentage and request-based scale to zero come with the Knative (serverless) mode; the standard (plain Deployment) mode does not give them, so ask which mode a cluster uses. Newer releases add `LLMInferenceService` for LLMs.
+- **Seldon Core:** Kubernetes serving with inference graphs, routing and experiments. Core 1 uses `SeldonDeployment`; Core 2 uses resources such as `Model` and `Pipeline`. Since January 2024 both are under the Business Source License 1.1: production use needs a commercial licence.
+- **How they relate:** Triton and BentoML are model servers / packaging frameworks that run on one box or in a container. KServe and Seldon are the platform that deploys servers on Kubernetes and handles rollout and scaling. KServe can run Triton as its runtime.
+- **Decision:** one team, a few models, existing Kubernetes skills gives a plain Deployment with FastAPI or BentoML; many models and teams with a platform group gives KServe; a need for inference graphs is a reason to look at Seldon, after checking the licence cost. Part 3 owns Kubernetes; Part 11 owns managed cloud serving.
 - **Failure modes:** adopting a project with no maintenance, a CRD version mismatch with the cluster, cluster-level dependencies (Istio or Knative, cert-manager) that the platform team must own, scale-to-zero cold starts that break a latency budget.
 
 | | TorchServe | KServe | Seldon Core |
 |---|---|---|---|
 | What it is | PyTorch model server | Kubernetes serving platform | Kubernetes serving platform |
-| Unit | `.mar` archive plus handler | `InferenceService` | `SeldonDeployment` |
+| Unit | `.mar` archive plus handler | `InferenceService` | `SeldonDeployment` (Core 1), `Model` / `Pipeline` (Core 2) |
 | Strength | PyTorch-specific handlers | standard protocol, canary, autoscaling | inference graphs, routing |
 | Needs a cluster | no | yes | yes |
-| Check before adopting | maintenance status | which runtimes, Knative or not | licence, version line, support |
+| Status to know | archived: migrate away | standard or Knative mode decides features | BSL 1.1: paid licence for production |
 
 (Hedged: the table says what each is for, not a ranking, and statuses change.)
 
@@ -2836,7 +2917,7 @@ spec:
   predictor:
     minReplicas: 1
     maxReplicas: 5
-    canaryTrafficPercent: 10          # send 10% to the newest revision, the rest to the previous good one
+    canaryTrafficPercent: 10          # Knative mode: 10% to the newest revision, the rest to the previous good one
     model:
       modelFormat:
         name: onnx
@@ -2890,7 +2971,7 @@ after two deliberate typos: ['kind must be InferenceService', 'canaryTrafficPerc
 
 ---
 
-### Q24 ⭐⭐ 🟡 Caching predictions. When is it safe (deterministic model, repeated inputs, tolerable staleness), cache key design (a hash of the canonicalised features plus the model version, so a new model never serves old answers), in-process LRU versus Redis, TTLs, caching negative results, cache stampede protection, and the risk of caching features that change. Show a FastAPI endpoint with a functools-style LRU or a dict cache keyed by a stable hash of the request and the model version, a test that proves a model version bump misses the cache, and a tiny measurement of hit rate and latency on repeated requests (labelled machine-specific). Redis is not executed.
+### Q24 ⭐⭐ 🟡 When is it safe to cache predictions, and how do you key the cache?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** Cache only when the model is deterministic and a slightly old answer is fine, key the cache on the model version plus a canonical hash of the features, and never let a new model read an old model's answers.
 
@@ -3059,7 +3140,9 @@ Reading the timing: the model is tiny and TestClient overhead dominates, so a hi
 - Caching non-deterministic models (sampling, dropout left on) or error responses.
 - Unbounded dict as a cache: memory grows until the pod is killed. Always set a size.
 
-### Q25 ⭐⭐ 🟡 Autoscaling a model service. Explain scaling signals (CPU, requests in flight per replica, queue depth, GPU utilisation, custom metrics), why CPU alone misleads for batching or GPU services, HPA, KEDA and Knative at concept level (Part 3 owns Kubernetes autoscaling), scale-up lag from image pull and model load, minimum replicas to avoid cold start, scale-down grace and draining, and flapping. Give a worked calculation of the replica count from requests in flight and a target concurrency per replica, as a tested Python function, and a simple simulation of a traffic spike with a 90-second start-up delay that shows how many requests would exceed the latency budget. All numbers are inputs, no cluster is used.
+---
+
+### Q25 ⭐⭐ 🟡 How do you autoscale a model service, and on which signal?
 **Asked at:** Autoscaling and cold-start sources (feedly.com engineering 'fast autoscaling on GPUs', designgurus.io 'what to expect in the Baseten system design interview' (not an official Baseten source), uwaterloo.ca GPU cold-start paper listing; search snippets only, not opened); engineering blog and secondary prep page; GPU serving and inference platform roles
 **Say this first (1 line):** I scale on requests in flight per replica (or queue depth), not CPU, and I size for start-up time, because a replica that takes 90 seconds to become ready does not help the spike that already happened.
 
@@ -3149,7 +3232,9 @@ Read it: with 90 s start-up and one warm replica, almost every request in the wi
 - Ignoring start-up time in the plan.
 - Scaling down while requests are in flight, which drops them.
 
-### Q26 ⭐⭐ 🟡 GPU serving for a model API. When a GPU pays off (large models, big batches, heavy convolution or transformer maths) versus CPU (small tree models, tiny inputs, low traffic), why a GPU idles without batching, multiple model instances per GPU, GPU memory limits and out-of-memory failures, mixed precision, MIG and time slicing at concept level, the image and driver compatibility boundary (Part 2 owns GPU Docker), and cost per prediction. Show how you would pick the provider in ONNX Runtime (CUDAExecutionProvider with a CPU fallback) and print the available providers on this machine. No GPU is available here; GPU execution is not executed.
+---
+
+### Q26 ⭐⭐ 🟡 When does a GPU pay off for serving, and what changes in the service?
 **Asked at:** Autoscaling and cold-start sources (feedly.com engineering 'fast autoscaling on GPUs', designgurus.io 'what to expect in the Baseten system design interview' (not an official Baseten source), uwaterloo.ca GPU cold-start paper listing; search snippets only, not opened); engineering blog and secondary prep page; GPU serving and inference platform roles
 **Say this first (1 line):** A GPU pays off when the model is big and I can batch enough work to keep it busy; for small tree models or low traffic a CPU is cheaper and simpler, and I always verify which provider the session really got.
 
@@ -3189,7 +3274,7 @@ except Exception as e:
 
 **Output (my run):** real run on a CPU-only sandbox, onnxruntime 1.31. GPU execution is not executed (no GPU here); only provider selection ran.
 ```text
-/tmp/claude-0/b6p06/v/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+.../site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:197: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
 onnxruntime 1.31.0
 available: ['AzureExecutionProvider', 'CPUExecutionProvider']
 device: CPU
@@ -3210,7 +3295,9 @@ Notice the last line: asking for CUDA only did not fail, it warned and ran on CP
 - Mismatched CUDA, driver and runtime versions.
 - Benchmarking with batch 1 and concluding the GPU is useless, or with huge batches and ignoring latency.
 
-### Q27 ⭐⭐ 🟡 Batch inference job design. Score 50 million rows nightly. Cover reading in chunks or partitions, loading the model once per worker, vectorised prediction, writing partitioned output (a date partition) idempotently with a temp-then-rename step, checkpointing so a failed job resumes, parallelism with multiprocessing or Spark at concept level (Part 9 owns Spark), joining scores back to keys, and validating row counts. Write a Python batch scorer with chunked reading of a CSV, ONNX Runtime prediction, atomic output, and a resume test. Run it on 100,000 generated rows and show real counts; Spark and cloud batch services are not executed.
+---
+
+### Q27 ⭐⭐ 🟡 How do you design a nightly batch inference job for 50 million rows?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** I read the input in chunks, load the model once, predict in vectorised batches, write each output part to a temp file then rename it, and skip finished parts on restart, so a crash at part 6 costs me parts 6 onward, not the whole night.
 
@@ -3305,7 +3392,9 @@ parts: 10 elapsed 0.1s (this sandbox)
 - Not validating counts before publishing.
 - Treating `.tmp` files as output.
 
-### Q28 ⭐⭐ 🟡 Streaming and event-driven inference at the serving boundary. A consumer reads events from a queue, scores each, and writes results. Explain at-least-once delivery and duplicate scoring (idempotent writes by event id), ordering and partitioning, micro-batching consumer polls to use the model efficiently, backpressure and lag as the key signal, dead-letter handling for poison events, and when a request-response API is simpler. Part 9 owns Kafka and Flink in depth. Write a runnable simulation with an in-memory queue, a scorer with a deduplication set, and a poison message that goes to a dead-letter list; show the real counts. Kafka itself is not executed.
+---
+
+### Q28 ⭐ 🟡 How do you score events from a queue safely (duplicates, retries, backlog)?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** Streaming inference is at-least-once, so I make the write idempotent by event id, score in micro-batches, watch consumer lag, and send events that keep failing to a dead-letter queue instead of blocking the partition.
 
@@ -3378,7 +3467,9 @@ check: scored + dead-lettered == unique ids (40): 40
 - Dedupe set in memory only, lost on restart (use the output store as the source of truth).
 - Ignoring lag until users complain.
 
-### Q29 ⭐⭐ 🟡 Optimising a model for serving: ONNX Runtime graph optimisation levels, dynamic quantisation to int8, smaller models and distillation at concept level, operator fusion, batching, and thread settings. Explain the accuracy trade-off and how you check it (compare metrics on a validation set, not just a few rows), plus size, latency and memory measurements. Quantise a small ONNX model (onnxruntime.quantization.quantize_dynamic) and compare file size, accuracy on held-out data and CPU latency for an original and quantised model, showing real output labelled machine-specific. If the quantiser rejects the model, show that error. GPU and TensorRT are not executed.
+---
+
+### Q29 ⭐⭐ 🟡 How do you make a model faster and smaller for serving (graph optimisation, int8 quantisation)?
 **Asked at:** Model format and safety sources (scikit-learn model persistence docs, arxiv.org 2410.04490 on Hugging Face model exploits, labs.snyk.io deep-learning file format vulnerabilities, union.ai secure-AI post, ProtectAI ModelScan docs; search snippets only, not opened); docs and security write-ups, not interview reports; ML engineer and MLOps roles, security-aware teams
 **Say this first (1 line):** I quantise with ONNX Runtime dynamic int8 to cut size and often CPU time, then I decide by accuracy on a held-out set and by latency at my real batch size, not by a few sample rows.
 
@@ -3402,7 +3493,7 @@ from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 from skl2onnx import to_onnx
-d = sys.argv[1]
+d = sys.argv[1]; os.makedirs(d, exist_ok=True)
 X, y = make_classification(n_samples=6000, n_features=64, n_informative=30, n_classes=3, random_state=0)
 X = X.astype(np.float32)
 Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.3, random_state=0)
@@ -3457,7 +3548,9 @@ Read it: the file is about a quarter of the size; accuracy moved from 0.9444 to 
 - Skipping the accuracy check per class or slice.
 - Forgetting to re-run the golden and parity tests (Q33) on the quantised artifact.
 
-### Q30 ⭐⭐ 🟡 Long-running or slow models behind an API: the asynchronous job pattern. Explain why you do not hold an HTTP connection for 40 seconds, POST returns 202 with a job id, GET /jobs/{id} polls (or a webhook or a message when done), a queue plus workers (Celery, RQ, a cloud queue at concept level), job states, result expiry, idempotency keys for retries, and timeouts at each hop. Write a FastAPI version using an in-process queue and a worker thread (stand-in for a real queue) with job states and a test that follows submit, poll and result. Run it with TestClient. Celery and Redis are not executed.
+---
+
+### Q30 ⭐⭐ 🟡 A model takes 40 seconds to answer. How do you design the API?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** For a 40-second model I do not hold the connection: POST returns 202 with a job id, a worker does the job from a queue, and the client polls GET /jobs/id or gets a callback.
 
@@ -3465,7 +3558,7 @@ Read it: the file is about a quarter of the size; accuracy moved from 0.9444 to 
 - **Why not wait:** proxies, gateways and browsers time out (often 30 to 60 seconds, check yours), and a held connection pins a worker and breaks on any retry.
 - **Flow:** `POST /jobs` returns 202, a `Location` header and a job id; `GET /jobs/{id}` returns `queued`, `running`, `done` or `failed` with the result or error.
 - **Queue plus workers:** in production Celery, RQ or a cloud queue with Redis or a broker; here an in-process queue and a thread stand in. A real queue survives an API restart; this does not.
-- **Idempotency key:** the client sends `Idempotency-Key`; a retried POST returns the same job instead of running the model twice.
+- **Idempotency key:** the client sends `Idempotency-Key`; a retried POST returns the same job instead of running the model twice. The check and the insert must be atomic (a lock here, a unique constraint or `SET NX` in a shared store).
 - **Result expiry:** keep results for a TTL, then return 404 or 410. Store big results in object storage and return a link.
 - **Timeouts at each hop:** client, gateway, API, queue visibility timeout and worker timeout, with the inner ones shorter than the outer.
 - **Alternatives:** webhook or a message when done, to avoid polling.
@@ -3486,6 +3579,7 @@ class Job(BaseModel):
 
 def make_app(work_seconds=0.3, ttl=3600):
     jobs, idem, q = {}, {}, queue.Queue()
+    lock = threading.Lock()      # sync endpoints run in a threadpool: check-then-insert must be atomic
     def worker():
         while True:
             jid = q.get()
@@ -3506,12 +3600,14 @@ def make_app(work_seconds=0.3, ttl=3600):
     app = FastAPI(lifespan=lifespan)
     @app.post("/jobs", status_code=202)
     def submit(j: Job, response: Response, idempotency_key: str | None = Header(default=None)):
-        if idempotency_key and idempotency_key in idem:      # retry of the same request: same job
-            response.headers["Location"] = f"/jobs/{idem[idempotency_key]}"
-            return {"job_id": idem[idempotency_key], "state": jobs[idem[idempotency_key]]["state"], "deduplicated": True}
-        jid = uuid.uuid4().hex[:8]
-        jobs[jid] = {"state": "queued", "n": j.n, "created": time.time()}
-        if idempotency_key: idem[idempotency_key] = jid
+        with lock:
+            old = idem.get(idempotency_key) if idempotency_key else None
+            if old in jobs:                                  # retry of the same request: same job
+                response.headers["Location"] = f"/jobs/{old}"
+                return {"job_id": old, "state": jobs[old]["state"], "deduplicated": True}
+            jid = uuid.uuid4().hex[:8]
+            jobs[jid] = {"state": "queued", "n": j.n, "created": time.time()}
+            if idempotency_key: idem[idempotency_key] = jid
         q.put(jid); response.headers["Location"] = f"/jobs/{jid}"
         return {"job_id": jid, "state": "queued", "deduplicated": False}
     @app.get("/jobs/{jid}")
@@ -3545,6 +3641,12 @@ def test_idempotency_key_reuses_job():
         a = c.post("/jobs", json={"n": 2}, headers={"Idempotency-Key": "k1"}).json()
         b = c.post("/jobs", json={"n": 2}, headers={"Idempotency-Key": "k1"}).json()
         assert a["job_id"] == b["job_id"] and b["deduplicated"] is True
+def test_concurrent_retries_make_one_job():
+    from concurrent.futures import ThreadPoolExecutor
+    with TestClient(make_app(0.05)) as c:
+        post = lambda _: c.post("/jobs", json={"n": 4}, headers={"Idempotency-Key": "same"}).json()["job_id"]
+        with ThreadPoolExecutor(8) as ex: ids = set(ex.map(post, range(40)))
+        assert len(ids) == 1
 def test_failure_and_unknown():
     with TestClient(make_app(0.05)) as c:
         jid = c.post("/jobs", json={"n": -1}).json()["job_id"]
@@ -3576,12 +3678,14 @@ test_q30.py::test_expiry PASSED
 - Retrying POST without an idempotency key, running the model twice.
 - Polling in a tight loop with no backoff.
 
-### Q31 ⭐⭐ 🟡 Timeouts, retries, backpressure and load shedding for a model service. Explain client timeouts shorter than the server's, retries with exponential backoff and jitter (and only for idempotent calls), retry storms, a concurrency limit per replica with a 429 or 503 when full (shed load early instead of queueing forever), circuit breakers, bulkheads, and degraded modes (a cheaper model or a default score). Write a FastAPI middleware or semaphore-based limiter that returns 503 with Retry-After when more than N requests are in flight, and a test with concurrent httpx calls showing shed and served counts. Run it locally.
+---
+
+### Q31 ⭐⭐⭐ 🟡 How do you handle timeouts, retries, backpressure and load shedding in a model service?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** I put a hard cap on requests in flight per replica and answer 503 with Retry-After when it is full, because failing fast early is better than a queue that grows until everything times out.
 
 **Then explain:**
-- **Timeouts:** the client's timeout is shorter than the server's, so the client gives up first and the server does not keep working for nobody. Set a timeout at every hop.
+- **Timeouts:** set one at every hop, and make each inner one shorter than its caller's (client longer than gateway, gateway longer than the model call). Then the server gives up before the caller does, instead of working for someone who has left. Where possible pass the remaining deadline down.
 - **Retries:** only for idempotent calls (a prediction is, a "charge the card" is not). Exponential backoff with jitter, a retry budget, and honour Retry-After.
 - **Retry storm:** when a service slows, every client retries, load multiplies, the service dies. Backoff, jitter and a retry budget stop it.
 - **Load shedding:** limit concurrency (here N in flight). Over the limit return 503 (or 429 for per-client limits) at once.
@@ -3666,9 +3770,11 @@ PASSED
 - Retrying without jitter (all clients retry together).
 - Retrying non-idempotent calls.
 - Limit counted per process while running several workers (each has its own count).
-- Client timeout longer than the server's.
+- An inner timeout longer than the caller's, so work continues after the caller has gone.
 
-### Q32 ⭐⭐ 🟡 Observability inside the serving layer (Part 8 owns model drift and data-quality monitoring). Cover structured logs with a request id and model version, request count, latency histogram and error counters exposed on a /metrics endpoint in Prometheus text format, what to alert on (error rate, p99, saturation, readiness flapping), logging inputs and predictions safely (sampling, hashing, no PII) for later drift analysis, and trace ids across services. Add a small middleware to a FastAPI app that records latency into a histogram and exposes /metrics; use prometheus_client if it installs (otherwise hand-write the text format), and show the real output. Prometheus and Grafana servers are not executed.
+---
+
+### Q32 ⭐⭐ 🟡 What do you log and measure inside the serving layer?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** Inside the serving layer I want structured logs with a request id and model version, request, error and latency metrics on /metrics, and alerts on error rate, p99 and saturation; drift and data quality belong to Part 8.
 
@@ -3769,7 +3875,9 @@ predict_in_flight 1.0
 - Logging full request bodies with personal data.
 - No model version in logs, so you cannot tell which model made a bad call.
 
-### Q33 ⭐⭐ 🟡 Testing a model API beyond unit tests. Cover pytest with TestClient, contract tests on the schema, golden-file prediction tests (fixed inputs, expected outputs with tolerance), parity between the training pipeline and the served artifact (the ONNX output must match the original), a startup test (service becomes ready), a load smoke test in CI, and property tests (batch of N equals N singles). Part 7 owns CI wiring. Write a pytest suite for the iris ONNX FastAPI app with a golden test, a parity test and a batch-equals-singles test, run it, and show the real result.
+---
+
+### Q33 ⭐⭐ 🟡 How do you test a model API beyond unit tests?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** I test the API in layers: schema contract, golden predictions, parity with the training pipeline, a startup test, and a batch-equals-singles property, all in pytest with TestClient so CI runs them in seconds.
 
@@ -3944,7 +4052,9 @@ FAILED test_q33.py::test_golden_file - AssertionError:
 - Golden file made from the model it tests, never reviewed.
 - Testing the Python model but not the exported artifact that really ships.
 
-### Q34 ⭐⭐ 🟡 Serving LLMs at the boundary with Book 2. Do not repeat vLLM, KV cache or RAG internals (Book 2 owns them). Cover what changes for the serving layer: streaming tokens with Server-Sent Events from FastAPI, time to first token versus tokens per second as the latency metrics, request timeouts and cancellation when the client disconnects, an OpenAI-compatible interface as the common contract, putting an API gateway in front of a model server, and why classic fixed-size batching is replaced by continuous batching inside the engine. Write a FastAPI streaming endpoint that streams tokens from a fake generator and a httpx client that measures time to first chunk and total time, run it for real, and say that no real LLM or GPU server is executed.
+---
+
+### Q34 ⭐⭐⭐ 🟡 What changes when the model behind the API is an LLM?
 **Asked at:** Serving interview-prep and glossary pages (nerdleveltech.com MLOps engineer interviews 'model serving infrastructure', techinterview.org MLOps interview and model-serving design posts, wecreateproblems.com MLOps interview questions, insertchat.com model-serving glossary; search snippets only, not opened); editorial guides, not verified candidate reports; MLOps, ML platform and ML engineer roles
 **Say this first (1 line):** For LLMs the serving layer streams tokens over Server-Sent Events, I measure time to first token and tokens per second separately, and I cancel generation when the client disconnects, while the engine does the continuous batching.
 
@@ -4036,7 +4146,9 @@ stats after one full stream and one early disconnect: {'started': 2, 'completed'
 - Buffering proxies.
 - Setting a total timeout shorter than a long answer needs.
 
-### Q35 ⭐⭐ 🟡 Training-serving skew and preprocessing in the serving path. Explain how skew appears (different tokenisers, different scaling, a missing category, a feature computed in SQL for training and in Python for serving, float precision), why the preprocessing should live inside the model artifact (a scikit-learn Pipeline exported to ONNX, a shared package imported by both training and serving) and not be re-implemented, and tests that catch it (parity on a held-out sample, a schema contract). Show a bug where serving forgets to scale features, the parity test that catches it, and the fix by exporting the whole Pipeline with skl2onnx. Run it for real and show the output. Part 8 owns drift monitoring and Part 9 feature stores.
+---
+
+### Q35 ⭐⭐ 🟡 What is training-serving skew in the serving path, and how do you prevent it?
 **Asked at:** Model format and safety sources (scikit-learn model persistence docs, arxiv.org 2410.04490 on Hugging Face model exploits, labs.snyk.io deep-learning file format vulnerabilities, union.ai secure-AI post, ProtectAI ModelScan docs; search snippets only, not opened); docs and security write-ups, not interview reports; ML engineer and MLOps roles, security-aware teams
 **Say this first (1 line):** Skew means training and serving compute the features differently, so the fix is one artifact: export the whole preprocessing plus model Pipeline as one ONNX file, and keep a parity test on held-out rows that fails the build if serving and training disagree.
 
@@ -4104,7 +4216,7 @@ for name, arr in [("ok", Xho[:2]), ("3 columns", Xho[:2, :3]), ("float64", Xho[:
     except ValueError as e: print("contract", name, "-> reject:", e)
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -I q35_skew.py
+python -I q35_skew.py
 ```
 
 **Output (my run):** real run.
@@ -4131,7 +4243,7 @@ contract NaN -> reject: NaN or inf in input
 
 ---
 
-### Q36 ⭐ 🔴 Multi-model serving: hosting dozens or thousands of models (one per customer or region) behind one service. Cover the model registry lookup, a bounded LRU cache of loaded models with eviction, lazy loading with per-model locks, memory accounting, cold-start latency for a rarely used model, routing by tenant id, Triton model control and KServe ModelMesh at concept level (check current docs), and noisy-neighbour isolation. Write a Python model manager with an LRU of ONNX sessions limited by count, thread-safe loading, and tests that show eviction and no double load under concurrency. Run it for real. Triton and ModelMesh are not executed.
+### Q36 ⭐ 🔴 How do you serve hundreds or thousands of models behind one service?
 **Asked at:** Triton write-ups (apxml.com serving models with Triton, reintech.io Triton deep dive, oneuptime.com Triton posts 2026, softwaremill.com Triton tips and tricks, a 2025 academia.edu FastAPI-versus-Triton benchmark note; search snippets only, not opened); tutorials and one small benchmark note, not interview reports, check NVIDIA docs; GPU serving and ML platform roles
 **Say this first (1 line):** Keep a bounded LRU of loaded sessions, load lazily on first request under a per-model lock so two callers never load the same model twice, and look the file up in the registry by tenant id.
 
@@ -4141,7 +4253,7 @@ contract NaN -> reject: NaN or inf in input
 - Memory: a count limit is the simple version. Real services also track bytes per model (file size is a rough guide, measure resident memory) and evict until under budget. Count limits fail when one model is 100 times bigger than the rest.
 - Cold start: the first request for a rarely used tenant pays download plus session creation. Mitigate with a warm list for top tenants, a pre-fetch to local disk, and a timeout so the caller gets a clear 503 or a fallback instead of hanging.
 - Noisy neighbour: one tenant with a huge request rate can evict everyone else (cache thrash) and eat CPU. Use per-tenant rate limits and a concurrency cap, or give big tenants dedicated replicas. Route by tenant id with consistent hashing so the same tenant lands on the same replica and the cache stays warm.
-- Concept only, not executed: Triton has model control (explicit load and unload through its repository API, check current docs) and KServe ModelMesh packs many models into shared pods and loads/evicts them on demand (check current docs for status and setup).
+- Concept only, not executed: Triton has model control (explicit load and unload through its repository API, check current docs) and KServe ModelMesh packs many models into shared pods and loads/evicts them on demand (check its status first: Red Hat OpenShift AI 3.x, for one, deprecates it).
 
 **Example:** Capacity 3. Calls: t0, t1, t2 (cache = t0 t1 t2), t0 again (t0 becomes newest, t1 is now oldest), t3. Cache would hold 4, so t1 is evicted: cache = t2 t0 t3. Asking for t1 again is a fresh, slow load and evicts t2. The test asserts exactly this order.
 
@@ -4256,7 +4368,7 @@ def test_predictions_are_per_tenant(registry):
     assert a != b
 
 # ===== q36_cold.py =====
-import sys,time,tempfile,pathlib; sys.path.insert(0,"/home/user/case_studies/interviews/scratch/B4P06_Q35-45/code")
+import sys,time,tempfile,pathlib; sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from skl2onnx import to_onnx
@@ -4270,8 +4382,8 @@ t=time.perf_counter(); s.run(None,{"X":X[:1]}); inf=time.perf_counter()-t
 print(f"cold get {cold*1000:.2f} ms, cached get {warm*1000:.4f} ms, one inference {inf*1000:.3f} ms (this sandbox only)")
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -m pytest -q -p no:cacheprovider test_q36_manager.py
-/tmp/claude-0/b6p06/v/bin/python -I q36_cold.py
+python -m pytest -q -p no:cacheprovider test_q36_manager.py
+python -I q36_cold.py
 ```
 
 **Output (my run):** real run for the manager and tests. Triton model control and ModelMesh are not executed (no Triton server, no Kubernetes here).
@@ -4295,7 +4407,7 @@ cold get 4.05 ms, cached get 0.0066 ms, one inference 0.502 ms (this sandbox onl
 
 ---
 
-### Q37 ⭐ 🔴 Implement weighted traffic splitting and a mirror (shadow) path in your own gateway. Explain deterministic assignment by hashing a user id so a user does not flip between versions, sticky ramp-ups (5 to 25 to 100 percent) that only move users in one direction, sending a copy of the request to the shadow model without waiting for it (fire and forget with a timeout, so shadow latency never touches the caller), comparing outputs, and automatic rollback on error or p99 breach. Write the router in FastAPI with httpx.AsyncClient calling two local model apps, run the three apps on localhost, and show the observed split, shadow agreement and caller latency. Service meshes and KServe canary are not executed.
+### Q37 ⭐ 🔴 How would you implement canary splitting and shadow traffic in your own gateway?
 **Asked at:** Deployment-strategy guides (techinterview.org 'ML model serving system low-level design: versioned deployment, A/B testing, shadow mode', seldon.io 'Essential guide to ML model serving strategies', qwak.com A/B testing ML models; search snippets only, not opened); vendor and editorial pages, thresholds are examples; MLOps and ML platform roles
 **Say this first (1 line):** Hash the user id into a stable bucket 0 to 99, send buckets below the canary percent to the new version, copy each request to the shadow model as a background task with a timeout, and roll back automatically on error rate or p99.
 
@@ -4335,6 +4447,7 @@ async def brk(): state["broken"] = True; return {"broken": True}
 # Gateway: deterministic hash split, sticky ramp, fire-and-forget shadow, automatic rollback.
 import asyncio, hashlib, os, time
 from collections import deque
+from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI
 
@@ -4366,9 +4479,12 @@ def check_rollback():
     p99 = sorted(canary_lat)[int(0.99 * (len(canary_lat) - 1))]
     if err_rate > ERR_LIMIT or p99 > P99_LIMIT: state["rolled_back"] = True
 
-app = FastAPI()
-@app.on_event("startup")
-async def _s(): app.state.client = httpx.AsyncClient()
+@asynccontextmanager
+async def lifespan(app):
+    async with httpx.AsyncClient() as client:     # one shared client, closed on shutdown
+        app.state.client = client
+        yield
+app = FastAPI(lifespan=lifespan)
 @app.post("/predict")
 async def predict(body: dict):
     c = app.state.client; uid = str(body["user_id"])
@@ -4388,7 +4504,7 @@ async def predict(body: dict):
         t_ = asyncio.create_task(mirror(c, {"x": body["x"]}, out["label"])); tasks.add(t_); t_.add_done_callback(tasks.discard)
     return {**out, "routed": "canary" if to_canary else "stable"}
 @app.post("/admin/percent/{p}")
-async def set_percent(p: int): state["percent"] = max(state["percent"], p) if p >= state["percent"] else state["percent"]; return state   # ramp only goes up
+async def set_percent(p: int): state["percent"] = max(state["percent"], p); return state   # ramp only goes up
 @app.get("/admin/state")
 async def get_state(): return {**state, "canary_p99_recent": (sorted(canary_lat)[int(0.99*(len(canary_lat)-1))] if canary_lat else None)}
 
@@ -4444,7 +4560,7 @@ finally:
     print("servers stopped:", all(p.poll() is not None for p in procs))
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -I q37_run.py
+python -I q37_run.py
 ```
 
 **Output (my run):** real run (stable 8401, canary 8402, shadow 8403, gateway 8404; all stopped at the end). The p99 branch of the rollback rule is in the code but this run only exercised the error-rate branch. Latencies are machine-specific.
@@ -4477,7 +4593,7 @@ servers stopped: True
 
 ---
 
-### Q38 ⭐ 🔴 Zero-downtime deploys and graceful shutdown of a model service. Explain rolling updates, readiness gating so traffic only reaches pods that have loaded the model, SIGTERM handling (stop accepting, finish in-flight requests, then exit), uvicorn's graceful shutdown timeout, a preStop sleep and terminationGracePeriodSeconds at concept level (Part 3 owns Kubernetes), connection draining at the load balancer, and in-flight batches during shutdown. Run a real uvicorn on localhost, start a slow request, send SIGTERM, and show that the in-flight request still completes and the process then exits. Kubernetes rolling updates are not executed.
+### Q38 ⭐⭐ 🔴 How do you deploy a model service with zero downtime and shut it down gracefully?
 **Asked at:** FastAPI docs and tutorials (fastapi.tiangolo.com advanced events/lifespan page, reintech.io 'FastAPI ML model serving production REST APIs', docs.truefoundry.com deploy-model-fastapi; search snippets only, not opened); docs and tutorials, not interview reports; ML engineer and MLOps roles that ship model APIs, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** On SIGTERM, uvicorn stops accepting new connections, lets in-flight requests finish up to a graceful timeout, runs lifespan shutdown and exits; Kubernetes adds readiness gating, a preStop sleep and a grace period that is longer than all of that.
 
@@ -4578,8 +4694,8 @@ spec:
         preStop: {exec: {command: ["sleep", "10"]}}   # let endpoints/load balancer stop sending traffic first
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -I q38_run.py
-/tmp/claude-0/b6p06/v/bin/python -I q38_check_yaml.py
+python -I q38_run.py
+python -I q38_check_yaml.py
 ```
 
 **Output (my run):** real run of uvicorn on localhost (second trial shows the window being too short). Kubernetes rolling update, preStop and load-balancer draining are not executed; the validation that did run is the YAML parse and the time-budget check at the end.
@@ -4611,7 +4727,7 @@ YAML parses; grace 45 | preStop sleep 10 | uvicorn graceful timeout 25 | budget 
 
 ---
 
-### Q39 ⭐ 🔴 Security of a model API. Cover authentication (API keys, JWT or mutual TLS at the gateway), authorisation per model, rate limiting per key, input size and shape limits against denial of service (a huge JSON array, a pathological image), never accepting a pickle or joblib upload, model supply-chain checks (hash and signature of artifacts, scanning with a model scanner), secrets handling, logging without PII, and model extraction through unlimited queries at concept level. Show a FastAPI dependency that checks an API key with constant-time compare, a body-size limit, a per-key token-bucket rate limiter, and tests that exercise 401, 413 and 429. Run it with TestClient. Penetration testing and a WAF are not executed.
+### Q39 ⭐⭐ 🔴 How do you secure a model API?
 **Asked at:** Model format and safety sources (scikit-learn model persistence docs, arxiv.org 2410.04490 on Hugging Face model exploits, labs.snyk.io deep-learning file format vulnerabilities, union.ai secure-AI post, ProtectAI ModelScan docs; search snippets only, not opened); docs and security write-ups, not interview reports; ML engineer and MLOps roles, security-aware teams
 **Say this first (1 line):** Put the checks in dependencies: hash and constant-time compare the API key, cap the body size while streaming, charge a per-key token bucket, check the key may use this model, and never accept pickle or joblib from outside.
 
@@ -4732,7 +4848,7 @@ def test_bad_key_does_not_spend_tokens():
     assert c.post("/v1/models/iris/predict", json=GOOD, headers=H("key-alice")).status_code == 200
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -m pytest -v -p no:cacheprovider -W ignore test_q39_secure_api.py
+python -m pytest -v -p no:cacheprovider -W ignore test_q39_secure_api.py
 ```
 
 **Output (my run):** real run with TestClient (no network port). Penetration testing, a WAF, mTLS, JWT validation and Redis-backed limits are not executed.
@@ -4763,7 +4879,7 @@ collecting ... collected 8 items
 
 ---
 
-### Q40 ⭐ 🔴 Where does p99 latency come from, and how do you cut it? Cover queueing near saturation, dynamic-batching wait, garbage collection pauses, cold caches and lazy imports on first request, slow outliers from a noisy neighbour or CPU throttling (container CPU limits), large payload serialisation, connection setup without keep-alive, and slow dependencies. Remedies: warm-up requests, fixed concurrency limits, hedged requests at concept level, pre-allocation, keep-alive, profiling a trace. Write an experiment that injects a 2 percent slow-path into a local endpoint, shows p50 versus p99, and shows how a concurrency cap or a timeout-and-fallback changes the tail. Report numbers as machine-specific.
+### Q40 ⭐⭐ 🔴 Where does p99 latency come from, and how do you cut it?
 **Asked at:** Load-testing and latency sources (docs.databricks.com 'what is a load test' for model serving, tianpan.co 'Load testing LLM applications', loadforge.com guides, mintlify ml-in-production-practice module 6; search snippets only, not opened); docs and blogs, some promotional; serving and SRE-leaning ML roles
 **Say this first (1 line):** p99 is mostly waiting, not computing: queues near saturation, slow outliers, pauses and cold paths; you cut it with warm-up, bounded queues, timeouts with a fallback, and by keeping load below saturation.
 
@@ -4843,7 +4959,7 @@ finally:
     p.terminate(); p.wait(timeout=10); print("server stopped:", p.poll() is not None)
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -I q40_run.py
+python -I q40_run.py
 ```
 
 **Output (my run):** real run (server started and stopped by the script). Numbers are machine-specific demos, not benchmarks; a rerun will differ.
@@ -4874,7 +4990,7 @@ server stopped: True
 
 ---
 
-### Q41 ⭐ 🔴 ONNX Runtime tuning. Explain session options (graph_optimization_level, intra_op_num_threads and inter_op_num_threads, execution_mode), execution providers and fallback order, IO binding to avoid host-device copies on GPU, dynamic versus fixed input shapes, why session creation is expensive and a session is reused across threads, and profiling (enable_profiling). On CPU, run a small model with 1, 2 and 4 intra-op threads and different optimisation levels, show timings labelled machine-specific, and show the profile file keys. GPU, TensorRT and OpenVINO providers are not executed; print the providers that are available here.
+### Q41 ⭐ 🔴 How do you tune ONNX Runtime?
 **Asked at:** Model format and safety sources (scikit-learn model persistence docs, arxiv.org 2410.04490 on Hugging Face model exploits, labs.snyk.io deep-learning file format vulnerabilities, union.ai secure-AI post, ProtectAI ModelScan docs; search snippets only, not opened); docs and security write-ups, not interview reports; ML engineer and MLOps roles, security-aware teams
 **Say this first (1 line):** Create one InferenceSession per model and reuse it across threads, set threads and graph optimisation on purpose, list providers in fallback order, measure instead of assuming, and use the profiler to see which operators cost time.
 
@@ -4887,7 +5003,7 @@ server stopped: True
 - Threads: do not set intra-op threads times worker processes above the cores you have (oversubscription makes the tail worse).
 - Profiling: `enable_profiling=True` then `end_profiling()` writes a Chrome-trace style JSON.
 
-**Example:** Machine has 4 cores and you run 4 uvicorn workers. Give each session 1 intra-op thread: 4 x 1 = 4. Giving each 4 threads means 16 threads fighting for 4 cores. In the run below, 1, 2 and 4 threads on a big batch of 1024 rows speed up; for a batch of 1 the work is tiny, so measure before adding threads.
+**Example:** Machine has 4 cores and you run 4 uvicorn workers. Give each session 1 intra-op thread: 4 x 1 = 4. Giving each 4 threads means 16 threads fighting for 4 cores. In the run below, 1, 2 and 4 threads on a big batch of 1024 rows speed up; for a batch of 1, four threads still helped here (0.228 to 0.115 ms), but the same setting in four worker processes would oversubscribe the cores.
 
 **Code:** one script: builds an MLP (two 1024-wide hidden layers) with scikit-learn, exports it with skl2onnx, times it, and dumps the profile keys. Run with Python 3.13.17 in a venv: fastapi 0.162.0, uvicorn 0.54.0, httpx 0.28.1, pytest 9.1.1, scikit-learn 1.9.1, skl2onnx 1.20.0, onnxruntime 1.31.0, torch 2.14.1 (CPU only). Sandbox timings are machine-specific demos, not benchmarks.
 ```python
@@ -4941,7 +5057,7 @@ for e in ev:
 print("kernel time per op type (us, 3 runs):", dict(sorted(tot.items(), key=lambda kv: -kv[1])))
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -I q41_ort.py
+python -I q41_ort.py
 ```
 
 **Output (my run):** real run on CPU, 4 visible cores. Times are medians in this sandbox only and are noisy (the optimisation levels differ by less than the noise here, so do not read a ranking into them). GPU, TensorRT and OpenVINO providers are not executed; the available providers are printed below.
@@ -4975,7 +5091,7 @@ kernel time per op type (us, 3 runs): {'FusedGemm': 167739, 'Sub': 127, 'Concat'
 
 **Follow-ups:**
 - Why FusedGemm in the profile? Graph optimisation fused a matrix multiply with its bias and activation. With optimisation disabled you would see separate nodes.
-- Is bigger batch always better? It raises throughput but adds latency per request; Q30-style dynamic batching is the trade.
+- Is bigger batch always better? It raises throughput but adds latency per request; dynamic batching (Q7) is the usual way to manage that trade.
 - Quantisation? `onnxruntime.quantization.quantize_dynamic` exists; always re-check accuracy afterwards (not run here).
 
 **Common mistakes:**
@@ -4987,7 +5103,7 @@ kernel time per op type (us, 3 runs): {'FusedGemm': 167739, 'Sub': 127, 'Concat'
 
 ---
 
-### Q42 ⭐ 🔴 Export failures and portability. Show and fix the common ones: a PyTorch export that fails on an unsupported operator or data-dependent control flow (tracing versus scripting versus the newer torch.export-based exporter; check current docs), a missing dynamic axis so a batch of 7 fails on a model exported with batch 1, opset mismatch between exporter and runtime, float64 inputs to a float32 graph, and a custom preprocessing step that is not in the graph. Write the failing cases and the fixes with PyTorch CPU and ONNX Runtime, run them for real, and show the exact error messages. TorchScript save and load are also shown.
+### Q42 ⭐ 🔴 Why do ONNX exports fail or give wrong answers, and how do you fix them?
 **Asked at:** Model format and safety sources (scikit-learn model persistence docs, arxiv.org 2410.04490 on Hugging Face model exploits, labs.snyk.io deep-learning file format vulnerabilities, union.ai secure-AI post, ProtectAI ModelScan docs; search snippets only, not opened); docs and security write-ups, not interview reports; ML engineer and MLOps roles, security-aware teams
 **Say this first (1 line):** Most export failures are one of five things: tracing freezes a Python branch, an operator has no ONNX mapping, a batch dimension was not marked dynamic, the dtype is wrong, or preprocessing never made it into the graph; each has a clear error or a one-line fix.
 
@@ -4998,7 +5114,7 @@ kernel time per op type (us, 3 runs): {'FusedGemm': 167739, 'Sub': 127, 'Concat'
 - Opset mismatch: the exporter's opset must be one the runtime supports. A model newer than the runtime fails at load (simulated here by editing the opset number). Pin the export opset and the runtime version together.
 - dtype: ONNX graphs are strict, float64 into a float32 graph errors. Cast at the edge.
 - Preprocessing outside the graph: no error, just wrong numbers. Put it inside the module before export.
-- TorchScript save/load is shown at the end. Note `torch.load` and TorchScript files should still come from trusted sources only.
+- TorchScript is deprecated since PyTorch 2.10; the `torch.jit` cases are here because older codebases still have them. TorchScript save/load is shown at the end. Note `torch.load` and TorchScript files should still come from trusted sources only.
 
 **Example:** Branchy model: `if x.sum() > 0: return x * 2 else x - 100`. Exported with an all-ones example, the trace keeps `x * 2`. For input -1,-1,-1,-1 eager gives -101, the trace gives -2 (hand check: -1 times 2 is -2). The fixed version with `torch.where` gives -101.
 
@@ -5092,7 +5208,7 @@ ts = torch.jit.trace(net, torch.ones(1, 4)); ts.save("net.pt"); back = torch.jit
 print("loaded matches eager on batch 7:", bool(torch.allclose(back(torch.from_numpy(x7)), net(torch.from_numpy(x7)))), "| file size > 0:", os.path.getsize("net.pt") > 0)
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -I q42_export.py 2>/dev/null
+python -I q42_export.py 2>/dev/null
 ```
 
 **Output (my run):** real run, exact messages (long lines cut at about 230 characters by my script; the progress lines of the default exporter were filtered out). Exporter messages change between torch versions, check current docs.
@@ -5145,7 +5261,7 @@ loaded matches eager on batch 7: True | file size > 0: True
 
 ---
 
-### Q43 ⭐ 🔴 Cost model for serving: cost per 1,000 predictions for batch, real-time on CPU and real-time on GPU. Explain utilisation (idle capacity is the biggest cost), batching raising throughput per dollar, spot or preemptible capacity for batch only, reserved baseline plus autoscaled burst, scale to zero versus warm replicas, and the trade between cost and p99. Write a Python calculator with explicit invented inputs (hourly price, throughput per replica, utilisation, peak-to-average ratio) and tests; run it and show the break-even point between always-on real-time and nightly batch. No real prices or vendor numbers are used; Part 12 owns cost in depth.
+### Q43 ⭐ 🔴 How do you estimate the cost of serving (batch, CPU, GPU)?
 **Asked at:** Autoscaling and cold-start sources (feedly.com engineering 'fast autoscaling on GPUs', designgurus.io 'what to expect in the Baseten system design interview' (not an official Baseten source), uwaterloo.ca GPU cold-start paper listing; search snippets only, not opened); engineering blog and secondary prep page; GPU serving and inference platform roles
 **Say this first (1 line):** Cost per 1,000 predictions is hourly price divided by useful predictions per hour, so utilisation decides it: an idle replica is the biggest cost, and batching and autoscaling work by raising utilisation.
 
@@ -5255,8 +5371,8 @@ def test_low_utilisation_costs_more_per_prediction():
     c1 = per_1000(24.0, 100_000); c2 = per_1000(24.0, 1_000_000); assert c1 == 10 * c2
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -I q43_cost.py
-/tmp/claude-0/b6p06/v/bin/python -m pytest -q -p no:cacheprovider test_q43_cost.py
+python -I q43_cost.py
+python -m pytest -q -p no:cacheprovider test_q43_cost.py
 ```
 
 **Output (my run):** real run. All inputs are invented; no real prices or vendor numbers.
@@ -5277,7 +5393,7 @@ scoring 50,000,000 rows per run (workers sized to finish in ~6h): batch = always
 **Follow-ups:**
 - When is always-on real-time cheaper than batch? When you would have to run the batch very often to keep scores fresh: above the break-even runs per day the always-on replica wins. If users wait for the answer, batch is not an option anyway.
 - Why not size at 100 percent utilisation? Queueing: the tail grows fast near saturation, and a failed node has no spare.
-- How do you get the throughput number? Load-test your own model with a realistic payload (Part 6 Q40 style) and use p99-safe throughput, not the max.
+- How do you get the throughput number? Load-test your own model with a realistic payload (Q16) and use p99-safe throughput, not the max.
 
 **Common mistakes:**
 - Dividing price by peak throughput instead of real average traffic.
@@ -5288,12 +5404,12 @@ scoring 50,000,000 rows per run (workers sized to finish in ~6h): batch = always
 
 ---
 
-### Q44 ⭐ 🔴 Serverless and managed endpoints for models at concept level: AWS Lambda, Cloud Run, Azure Container Apps and the managed endpoints in SageMaker, Vertex AI and Azure ML. Cover cold starts and package or image size limits (check current limits), no GPU or limited GPU on some options, scale to zero, per-request pricing versus always-on, concurrency per instance, and when serverless fits (spiky, small models) versus when it does not (large models, steady heavy traffic, strict p99). Give a comparison table with hedged claims and a decision function with tests. Nothing is deployed; Parts 10 and 11 own the cloud services.
+### Q44 ⭐ 🔴 Serverless or managed endpoints for models: what are the trade-offs?
 **Asked at:** Autoscaling and cold-start sources (feedly.com engineering 'fast autoscaling on GPUs', designgurus.io 'what to expect in the Baseten system design interview' (not an official Baseten source), uwaterloo.ca GPU cold-start paper listing; search snippets only, not opened); engineering blog and secondary prep page; GPU serving and inference platform roles
 **Say this first (1 line):** Serverless fits small models with spiky or low traffic and relaxed p99; it does not fit big models, steady heavy traffic, strict tail latency or GPU needs, so measure cold start and decide from traffic shape, not from fashion.
 
 **Then explain:**
-- The options at concept level: AWS Lambda (functions, also container images), Cloud Run (serverless containers, concurrency per instance), Azure Container Apps (serverless containers), and the managed endpoints in SageMaker, Vertex AI and Azure ML (model-focused, some can scale to zero or have serverless modes; check each one's current docs).
+- The options at concept level: AWS Lambda (functions, also container images), Cloud Run (serverless containers, concurrency per instance), Azure Container Apps (serverless containers), and the managed endpoints in SageMaker AI, Vertex AI (now part of Gemini Enterprise Agent Platform) and Azure ML (model-focused, some can scale to zero or have serverless modes; check each one's current docs).
 - Cold start: the first request after idle pays image pull, runtime start and model load. A bigger package or image means a longer one. Keep the model small, load at startup not per request, or keep minimum instances above zero (which costs idle money).
 - Limits: package or image size, memory, timeout, payload size and GPU support differ per service and change; check current limits before designing around any of them.
 - Pricing shape: per request or per busy second is cheap when traffic is rare, expensive when traffic is steady. Always-on is the reverse.
@@ -5380,8 +5496,8 @@ for n, w in cases.items():
     c, why = choose(w); print(f"{n:42s} -> {c}\n    {why[0]}")
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && /tmp/claude-0/b6p06/v/bin/python -I q44_demo.py
-/tmp/claude-0/b6p06/v/bin/python -m pytest -q -p no:cacheprovider test_q44_serverless.py
+python -I q44_demo.py
+python -m pytest -q -p no:cacheprovider test_q44_serverless.py
 ```
 
 **Output (my run):** real run of the decision function and tests. Nothing was deployed to Lambda, Cloud Run, Azure or any managed endpoint, and no cloud limit was checked (not executed).
@@ -5414,7 +5530,7 @@ large transformer needing GPU              -> managed endpoint (GPU) or cluster
 
 ---
 
-### Q45 ⭐ 🔴 Scenario: after a new model version rolls out, p99 latency doubles and the 5xx rate rises to 2 percent, but accuracy dashboards look fine. Walk through triage: confirm the change with the deploy timeline, compare resource saturation and queueing, check readiness flapping and OOM kills, compare model size and input pre-processing cost between versions, look at batch wait settings, then roll back first and debug after. Include the communication steps and a short blameless post-incident list. Write a Python script that takes two latency and error logs (before and after) and produces a comparison report with percentile deltas and a rollback recommendation; run it on generated logs. Real incident tooling is not executed.
+### Q45 ⭐⭐ 🔴 After a model rollout, p99 doubles and 5xx errors rise to 2 percent. What do you do?
 **Asked at:** Expert extension (no source found for this exact question); typical of senior ML engineer and MLOps loops at product companies and GCCs
 **Say this first (1 line):** Roll back first, debug after: confirm the change lines up with the deploy time, protect users by restoring the old version, then compare saturation, restarts and per-version differences on the evidence you kept.
 
@@ -5505,11 +5621,11 @@ def test_summarise_counts_5xx_and_excludes_them_from_latency():
     s = summarise(rows); assert s["err_rate"] == 0.25 and s["p99"] == 30.0 and s["replica_err"]["b"] == 0.5
 ```
 ```bash
-cd /tmp/claude-0/b6_q35_45 && mkdir -p logs45
-/tmp/claude-0/b6p06/v/bin/python -I q45_gen_logs.py logs45
-/tmp/claude-0/b6p06/v/bin/python -I q45_compare.py logs45/before.csv logs45/after_bad.csv
-/tmp/claude-0/b6p06/v/bin/python -I q45_compare.py logs45/before.csv logs45/after_ok.csv
-/tmp/claude-0/b6p06/v/bin/python -m pytest -q -p no:cacheprovider test_q45_compare.py
+mkdir -p logs45
+python -I q45_gen_logs.py logs45
+echo "--- before vs after_bad"; python -I q45_compare.py logs45/before.csv logs45/after_bad.csv
+echo "--- before vs after_ok"; python -I q45_compare.py logs45/before.csv logs45/after_ok.csv
+python -m pytest -q -p no:cacheprovider test_q45_compare.py
 ```
 
 **Output (my run):** real run on generated (fake) logs. Real incident tooling (paging, dashboards, deploy system) is not executed.
@@ -5550,3 +5666,109 @@ RECOMMENDATION: KEEP | all deltas inside thresholds
 
 ---
 
+### Q46 ⭐⭐ 🟡 TorchServe is archived and you own models on it. How do you choose a replacement and migrate safely?
+**Asked at:** Expert extension (no source found for this exact question); likely where PyTorch models were put on TorchServe
+**Say this first (1 line):** I treat it as a behaviour-preserving port: inventory what TorchServe does for us, pick the replacement by need, replay real requests against old and new until they match, then shadow and canary with the old one ready for rollback.
+
+**Then explain:**
+- **Why move:** the repository was archived in August 2025 with no planned fixes or security patches. Until the move is done, restrict network access to it, and never expose the management API.
+- **Inventory:** every `.mar` (it is a zip file: weights, handler, extra files), custom handler code, batching settings, workers per model, the APIs clients call, metrics and alerts built on them, and who calls the management API.
+- **Choose by need:**
+
+| Need | Candidate |
+|---|---|
+| A few models, a team that writes Python | FastAPI, or BentoML for packaging and batching |
+| Many models on Kubernetes with shared rollout | KServe with a serving runtime (Q23) |
+| GPUs, dynamic batching, several frameworks | Dynamo-Triton (Q14); may need ONNX or TorchScript-free export |
+| LLMs | An LLM server such as vLLM (Book 2) |
+
+- **Port the hidden behaviour:** preprocessing and label mapping in the handler, request and response shapes (including the batch list), error codes, payload limits, timeouts, `eval()` and inference mode.
+- **Prove parity:** record real requests (remove personal data), replay them through both, compare labels and scores with a tolerance, include bad inputs. Then load test, because batching and worker settings change p99.
+- **Cut over:** shadow, canary by traffic share (Q13, Q37), keep the old deployment until the new one has passed a full traffic cycle.
+- **Failure modes:** porting the model but not the handler; a different library version changing outputs; a client that depends on an error body; no batching in the new server so GPU cost rises.
+
+**Example:** A handler scales four features before the model. Someone ports the model and forgets the scaling. The service starts, returns 200 and passes a smoke test, and every score is wrong. A 200-request replay shows it at once.
+
+**Code:**
+```python
+# Q46: replay the same requests through the old handler logic and the new service, then compare.
+# OldHandler copies the preprocess / inference / postprocess shape of a TorchServe handler; TorchServe is not needed.
+import copy, warnings
+warnings.filterwarnings("ignore")
+import numpy as np, torch
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, Field
+
+torch.manual_seed(0)
+MEAN, STD = torch.tensor([5.8, 3.0, 3.8, 1.2]), torch.tensor([0.8, 0.4, 1.8, 0.8])
+LABELS = ["setosa", "versicolor", "virginica"]
+net = torch.nn.Sequential(torch.nn.Linear(4, 16), torch.nn.ReLU(), torch.nn.Dropout(0.5),
+                          torch.nn.Linear(16, 3)).eval()     # random weights: only parity matters here
+
+class OldHandler:
+    def preprocess(self, data):
+        return (torch.tensor([d["body"]["features"] for d in data]) - MEAN) / STD
+    def inference(self, x):
+        with torch.inference_mode():
+            return net(x)
+    def postprocess(self, y):
+        p = y.softmax(1)
+        return [{"label": LABELS[i], "score": round(float(p[n, i]), 4)} for n, i in enumerate(p.argmax(1).tolist())]
+    def handle(self, data):
+        return self.postprocess(self.inference(self.preprocess(data)))
+
+class Req(BaseModel):
+    features: list[float] = Field(min_length=4, max_length=4)
+
+def new_app(model, normalise=True):
+    app = FastAPI()
+    @app.post("/predictions/iris")                 # same path the old clients already call
+    def predict(r: Req):
+        x = torch.tensor([r.features])
+        if normalise:
+            x = (x - MEAN) / STD
+        with torch.inference_mode():
+            p = model(x).softmax(1)[0]
+        i = int(p.argmax())
+        return {"label": LABELS[i], "score": round(float(p[i]), 4)}
+    return app
+
+def parity(app, recorded, tol=1e-3):
+    old, diffs = OldHandler(), []
+    with TestClient(app) as c:
+        for feats in recorded:
+            want = old.handle([{"body": {"features": feats}}])[0]
+            got = c.post("/predictions/iris", json={"features": feats}).json()
+            if got["label"] != want["label"] or abs(got["score"] - want["score"]) > tol:
+                diffs.append((feats, want, got))
+    return diffs
+
+rng = np.random.default_rng(0)
+recorded = rng.normal(MEAN.numpy(), STD.numpy(), size=(200, 4)).round(1).tolist()   # stands in for logged requests
+
+print("correct port        :", len(parity(new_app(net), recorded)), "of 200 differ")
+print("forgot normalisation:", len(parity(new_app(net, normalise=False), recorded)), "of 200 differ")
+print("left in train mode  :", len(parity(new_app(copy.deepcopy(net).train()), recorded)), "of 200 differ")
+with TestClient(new_app(net)) as c:
+    print("3 features instead of 4 -> HTTP", c.post("/predictions/iris", json={"features": [1, 2, 3]}).status_code)
+```
+
+**Output (my run):** torch 2.16.0 (CPU), fastapi 0.168.4, TestClient.
+```text
+correct port        : 0 of 200 differ
+forgot normalisation: 200 of 200 differ
+left in train mode  : 200 of 200 differ
+3 features instead of 4 -> HTTP 422
+```
+The model has random weights and the "recorded" requests are generated, so this tests the harness, not a real model. TorchServe itself was not installed or run; `OldHandler` only copies the shape of its handler steps. No load test was run.
+
+**Follow-ups:**
+- *Outputs differ only in the fourth decimal. Fail?* Set the tolerance from what the business decision can absorb, and check no labels or threshold decisions flip.
+- *Can you keep the handler code?* The preprocessing functions, usually yes. The base class and context object are TorchServe APIs, so lift the logic into plain functions first and test them.
+- *What about the `.mar` in the registry?* Re-register the weights and code as the new format with a new version; keep the old artifact for rollback.
+
+**Common mistakes:**
+- Rewriting and improving the model in the same change, so you cannot tell where a difference came from.
+- Comparing only a handful of happy-path requests.
+- Leaving the old server reachable "just in case" with no owner.

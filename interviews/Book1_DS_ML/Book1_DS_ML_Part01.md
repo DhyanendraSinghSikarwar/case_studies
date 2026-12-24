@@ -1,10 +1,10 @@
 # Book 1 — Part 01: Stats/Probability Basics, ML Fundamentals, From-Scratch Code
 
 **Topic:** Statistics & probability essentials, ML fundamentals (bias-variance, overfitting, CV, leakage, splits), from-scratch NumPy
-**Target:** >=30 questions  |  **Actual:** 35  |  **Date:** 2026-10-20
+**Target:** >=30 questions  |  **Actual:** 36  |  **Date:** 2026-12-24
 **Lane note:** deep stats -> Parts 13-14; regression/regularization -> Part 2.
 
-> Dedupe pass: removed 1 cross-part duplicate(s); renumbered Q1–Q35. Stars: 14 x ⭐⭐⭐ (Q1–14), 16 x ⭐⭐ (Q15–30), 5 x ⭐ (Q31–35).
+> Stars re-rated 2026-12-24 to current interview frequency. Code checked with scikit-learn 1.10 and NumPy 2.5.
 
 ---
 
@@ -107,7 +107,7 @@ for d in [None, 3]:
 **Example:** Spotify: supervised (will user skip this track?), unsupervised (cluster listeners), self-supervised (embed tracks from co-listening sequences), RL/bandits (which playlist tile to show).
 
 **Follow-ups:**
-- *Where do LLMs fit?* Pretraining is self-supervised, instruction tuning is supervised, RLHF is reinforcement learning.
+- *Where do LLMs fit?* Pretraining is self-supervised and instruction tuning is supervised. Preference tuning comes next: RLHF uses reinforcement learning, DPO reaches a similar goal with a supervised-style loss, and reasoning models add RL with checkable rewards (tests pass, answer is correct).
 - *Bandit vs RL?* A bandit has no long-term state; each choice is independent.
 
 **Common mistakes:** Calling clustering "supervised"; saying self-supervised needs manual labels; calling every recommender "unsupervised".
@@ -137,7 +137,7 @@ for d in [None, 3]:
 
 **Then explain:**
 - **k-fold:** shuffle, cut into k equal folds; for each fold train on the other k-1 folds, score on it; average the k scores (and report the std).
-- **Choosing k:** k=5 or 10 is the standard. Small k = more bias (less training data per fold), cheaper. Large k (LOO) = low bias, high variance in the estimate, expensive. 
+- **Choosing k:** k=5 or 10 is the standard. Small k = more bias (less training data per fold), cheaper. Large k (LOO) = low bias but expensive; its estimate is often said to have higher variance, though that depends on how stable the model is.
 - **Variants:** `StratifiedKFold` for imbalanced classes, `GroupKFold` when rows share an entity, `TimeSeriesSplit` for temporal data.
 - **When it fails:** time-ordered data (random folds train on the future), grouped/duplicated rows (leak across folds), preprocessing done before the split, very small or heavily imbalanced data (high-variance scores), and tuning on the same CV you report (use nested CV).
 
@@ -347,7 +347,7 @@ print(fit_normal_eq(X, y).round(3), fit_gd(X, y).round(3))
 - **Separable data:** weights grow without bound unless you regularize (L2).
 - Loss is convex, so GD reaches the global optimum.
 
-**Example (real run of the code below: 500 rows, 5 standardized features, 300 epochs):** `lr=0.001` final loss 0.677 (barely moved from log 2 = 0.693); `lr=0.1` 0.480; `lr=5` 0.460 (fast); `lr=500` 10.52 (diverged/bouncing). With `lr=1`, 5000 epochs, the learned coefficients match sklearn's (near-unregularised `C=1e6`) to 2 decimals: `[1.5 0.16 -0.05 -1.24 2.91]`.
+**Example (real run of the code below: 500 rows, 5 standardized features, 300 epochs):** `lr=0.001` final loss 0.677 (barely moved from log 2 = 0.693); `lr=0.1` 0.480; `lr=5` 0.460 (fast); `lr=500` far above log 2 (diverged and bouncing; the exact value changes with library versions, we have seen about 6 and 10). With `lr=1`, 5000 epochs, the learned coefficients match sklearn's (near-unregularised `C=1e6`) to 2 decimals: `[1.5 0.16 -0.05 -1.24 2.91]`.
 
 **Code:**
 ```python
@@ -374,8 +374,9 @@ from sklearn.linear_model import LogisticRegression
 X, y = make_classification(500, 5, n_informative=3, n_redundant=0, random_state=0)
 X = StandardScaler().fit_transform(X)
 for lr in [0.001, 0.1, 5, 500]:
-    print(lr, round(fit_logreg(X, y, lr=lr, epochs=300)[1][-1], 3))   # 0.677 0.48 0.46 10.522
+    print(lr, round(fit_logreg(X, y, lr=lr, epochs=300)[1][-1], 3))   # 0.677 0.48 0.46, then a large diverged value
 w, _ = fit_logreg(X, y, lr=1, epochs=5000)
+# C=1e6 means almost no penalty. sklearn >= 1.10 deprecates C: write alpha=1e-6 (alpha = 1/C)
 print(w[1:].round(2), LogisticRegression(C=1e6, max_iter=5000).fit(X, y).coef_.round(2))
 ```
 
@@ -432,7 +433,7 @@ print(round(kmeans(X, 4)[2], 1), round(KMeans(4, n_init=10, random_state=0).fit(
 
 **Common mistakes:** Not scaling features; a single random init; crashing on empty clusters (`mean` of empty slice gives NaN); choosing k by inertia alone (it always falls as k grows).
 
-### Q13 ⭐⭐⭐ 🟡 Implement k-nearest neighbours from scratch. How does choice of k and distance metric affect bias/variance, and how do you make prediction fast?
+### Q13 ⭐⭐ 🟡 Implement k-nearest neighbours from scratch. How does choice of k and distance metric affect bias/variance, and how do you make prediction fast?
 **Asked at:** Microsoft IDC, Walmart GCC, MLE screens
 **Say this first (1 line):** KNN stores the training data and predicts by majority vote (or average) of the k closest points; small k means low bias and high variance, large k means the reverse, and for speed you use vectorised distances, `argpartition`, or a KD-tree/ANN index.
 
@@ -442,7 +443,7 @@ print(round(kmeans(X, 4)[2], 1), round(KMeans(4, n_init=10, random_state=0).fit(
 - **Cost:** training is O(1) (just stores data); each query is O(n·d). Fast ways: vectorised distance matrix, `argpartition` for top-k in O(n) instead of a sort, KD/ball trees (good for low d), approximate nearest neighbours like HNSW/FAISS for big or high-d data.
 - Suffers from the curse of dimensionality and needs scaled features.
 
-**Code (matches sklearn: both 1.0 on iris test split):**
+**Code (from-scratch class plus an iris demo):**
 ```python
 import numpy as np
 from collections import Counter
@@ -455,9 +456,18 @@ class KNN:
         d2 = (Q**2).sum(1)[:, None] - 2 * Q @ self.X.T + (self.X**2).sum(1)[None]
         idx = np.argpartition(d2, self.k, axis=1)[:, :self.k]    # top-k, no full sort
         return np.array([Counter(self.y[r]).most_common(1)[0][0] for r in idx])
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+X, y = load_iris(return_X_y=True)
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=.3, random_state=0, stratify=y)
+for k in [1, 5, 25]:
+    m = KNN(k).fit(Xtr, ytr)
+    print(k, (m.predict(Xtr) == ytr).mean().round(3), (m.predict(Xte) == yte).mean().round(3))
+# 1 1.0 0.978 | 5 0.962 1.0 | 25 0.924 0.978
 ```
 
-**Example (iris, real run):** k=1 train 1.00 / test 0.978; k=5 train 0.962 / test 1.0; k=25 train 0.924 / test 0.978. Train accuracy falls as k grows, the sign of rising bias.
+**Example (iris, real run of the code above):** k=1 train 1.00 / test 0.978; k=5 train 0.962 / test 1.0; k=25 train 0.924 / test 0.978. Train accuracy falls as k grows, the sign of rising bias.
 
 **Follow-ups:**
 - *Ties?* Use odd k, or break by nearest neighbour/weighted vote.
@@ -516,7 +526,7 @@ print(run(n, .1), run(1, .005), run(32, .05))   # batch, SGD, mini-batch
 
 | Model | Parameters (learned) | Hyperparameters (chosen) |
 |---|---|---|
-| Linear/logistic regression | coefficients, intercept | regularization strength (C or alpha), penalty type, solver |
+| Linear/logistic regression | coefficients, intercept | regularization strength (`alpha`; `C = 1/alpha` in logistic regression before scikit-learn 1.10), L1/L2 mix (`l1_ratio`), solver |
 | Decision tree / random forest | split features and thresholds, leaf values | `max_depth`, `min_samples_leaf`, `n_estimators`, `max_features` |
 | Neural network | weights, biases | learning rate, layers, width, batch size, dropout |
 | KNN | none (stores the data) | k, distance metric |
@@ -612,8 +622,14 @@ print(skew(np.log(inc)))                              # ~0
 
 **Code:**
 ```python
+import numpy as np
 from sklearn.model_selection import train_test_split
-tr, te = train_test_split(df, test_size=.2, random_state=0, stratify=df["y"])
+y = np.r_[np.ones(10), np.zeros(490)]                  # 500 rows, 2% positives
+plain, strat = [], []
+for seed in range(200):
+    plain.append(train_test_split(y, test_size=.2, random_state=seed)[1].mean())
+    strat.append(train_test_split(y, test_size=.2, random_state=seed, stratify=y)[1].mean())
+print(min(plain), max(plain), min(strat), max(strat))   # 0.0 0.06 0.02 0.02
 ```
 
 **Follow-ups:**
@@ -688,7 +704,7 @@ for kw in [{}, dict(max_depth=5, min_samples_leaf=20)]:
 
 **Common mistakes:** Jumping straight to regularization without checking leakage or split; tuning on the test set; treating a smaller gap as a better model.
 
-### Q21 ⭐⭐ 🟡 How do you split data for time-series, grouped (user-level) or duplicated data? Why does random k-fold leak there?
+### Q21 ⭐⭐⭐ 🟡 How do you split data for time-series, grouped (user-level) or duplicated data? Why does random k-fold leak there?
 **Asked at:** Klarna, Booking, Swiggy, PhonePe
 **Say this first (1 line):** Split the way production will see data: by time for time series, by entity (GroupKFold) for user-level data, and deduplicate first; random k-fold leaks because near-identical or future rows land on both sides.
 
@@ -926,7 +942,7 @@ print(softmax(z).round(3).tolist(), round(cross_entropy(z, y), 4))
 
 **Common mistakes:** Subtracting the max over the whole matrix instead of per row; forgetting `keepdims`; passing probabilities into a loss that expects logits (double softmax).
 
-### Q28 ⭐⭐ 🟡 Your model is great offline but poor in production. List the causes (train-serve skew, drift, leakage, label delay) and how to investigate.
+### Q28 ⭐⭐⭐ 🟡 Your model is great offline but poor in production. List the causes (train-serve skew, drift, leakage, label delay) and how to investigate.
 **Asked at:** Swiggy, Flipkart, Spotify, Zalando, senior loops
 **Say this first (1 line):** Offline-online gaps almost always come from the data the model sees in production being different from training: train-serve skew, drift, leakage, or labels that arrive late; I investigate by logging live features and comparing them to training.
 
@@ -972,12 +988,12 @@ print(softmax(z).round(3).tolist(), round(cross_entropy(z, y), 4))
 
 **Common mistakes:** Assuming complex always wins; presenting SHAP as causal; using AUC jargon with business audiences; ignoring legal requirements for explanations.
 
-### Q30 ⭐⭐ 🟡 AI-era code review: an LLM wrote this sklearn pipeline (scaler fit on all data, random split on time-ordered data, test set used for tuning). Find the bugs.
+### Q30 ⭐⭐⭐ 🟡 AI-era code review: an LLM wrote this sklearn pipeline (scaler fit on all data, random split on time-ordered data, test set used for tuning). Find the bugs.
 **Asked at:** AI-era loops: Meta-style, product cos, MLE live-coding rounds
 **Say this first (1 line):** There are four bugs: scaling before the split (preprocessing leakage), a random split on time-ordered data (temporal leakage), tuning on the test set (selection leakage), and the scaler not being inside a pipeline; the reported score is too optimistic.
 
 **Buggy snippet (typical LLM output; an excerpt, not standalone; the runnable demo below has both versions):**
-```python
+```text
 X = StandardScaler().fit_transform(X)                         # BUG 1: fit on all data
 Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=.2, random_state=0)   # BUG 2: random split, time data
 g = GridSearchCV(RandomForestRegressor(random_state=0), {"max_depth": [None, 3, 8]}, cv=3)
@@ -992,8 +1008,8 @@ print(g.score(Xte, yte))                                      # BUG 3: test used
 3. **Tuning plus reporting on test:** if config choice uses test, the test score is optimistic. Tune with CV on train only; touch test once.
 4. **Also check:** `cv=3` default is not shuffled/time-aware, features computed with future aggregates, missing seed, no baseline.
 
-**Fixed:**
-```python
+**Fixed (excerpt):**
+```text
 k = int(len(y) * .8)
 pipe = make_pipeline(StandardScaler(), RandomForestRegressor(random_state=0, n_estimators=50))
 gs = GridSearchCV(pipe, {"randomforestregressor__max_depth": [None, 3, 8]},
@@ -1022,10 +1038,10 @@ k = int(len(y) * .8)
 pipe = make_pipeline(StandardScaler(), RandomForestRegressor(random_state=0, n_estimators=50))
 gs = GridSearchCV(pipe, {"randomforestregressor__max_depth": [None, 3, 8]},
                   cv=TimeSeriesSplit(3)).fit(X[:k], y[:k])
-print("honest R2", round(gs.score(X[k:], y[k:]), 3))               # -1.995
+print("honest R2", round(gs.score(X[k:], y[k:]), 3))               # about -1.9
 ```
 
-**Example (real run of the demo above, 600 points with trend + seasonality):** buggy version test R² 0.983; time-split pipeline test R² -1.995. The buggy number looked great because the random split interpolates between neighbouring points; the honest number shows the forest cannot extrapolate the trend into the future (the future `t` values are outside anything it saw), which is the real production risk. The exact values depend on the synthetic data and seed; the gap is the point.
+**Example (real run of the demo above, 600 points with trend + seasonality):** buggy version test R² 0.983; time-split pipeline test R² about -1.9 (small differences between library versions). The buggy number looked great because the random split interpolates between neighbouring points; the honest number shows the forest cannot extrapolate the trend into the future (the future `t` values are outside anything it saw), which is the real production risk. The exact values depend on the synthetic data and seed; the gap is the point.
 
 **Follow-ups:**
 - *Is scaling leakage really that big?* Often small for scalers, huge for target encoding or feature selection; it is still wrong and trivially avoidable.
@@ -1130,7 +1146,7 @@ print(grad_check(bad, w, X, y))                                          # ~0.33
 
 **Common mistakes:** Using float32; absolute instead of relative error; checking with dropout on; leaving the check enabled in training.
 
-### Q34 ⭐ 🟡 AI-era follow-up: how can benchmark/test contamination happen when fine-tuning or evaluating an LLM, and how is it the same as classical data leakage?
+### Q34 ⭐⭐ 🟡 AI-era follow-up: how can benchmark/test contamination happen when fine-tuning or evaluating an LLM, and how is it the same as classical data leakage?
 **Asked at:** GenAI-leaning DS loops, Fractal-style GenAI scenario rounds
 **Say this first (1 line):** Contamination is when benchmark questions or answers were in the model's pretraining or fine-tuning data, so the score measures memorisation, not ability; it is the same as classical test-set leakage, just at web scale.
 
@@ -1162,7 +1178,25 @@ print(grad_check(bad, w, X, y))                                          # ~0.33
 - **Reading it:** simpler models raise bias, flexible models raise variance; the sum is often U-shaped in complexity.
 - **Caveat:** the clean decomposition is for squared loss; for 0-1 loss there are several variants.
 
-**Example (real run, `y = sin(2πx) + noise`, depth-3 trees, 30 points per training set, 2,000 training sets, predicting at x=0.3, noise std 0.5 so σ²=0.25):** bias² 0.002 (essentially zero: this point happens to be well fit by the tree, so do not read it as "trees have no bias"), variance 0.101, so predicted total 0.352; measured MSE against fresh noisy targets 0.353. They match within sampling error.
+**Example (real run, `y = sin(2πx) + noise`, depth-3 trees, 30 points per training set, 2,000 training sets, predicting at x=0.3, noise std 0.5 so σ²=0.25):** bias² 0.002 (essentially zero: this point happens to be well fit by the tree, so do not read it as "trees have no bias"), variance 0.101, so predicted total 0.352; measured MSE against fresh noisy targets 0.352. Both come out at 0.352 (they agree within sampling error).
+
+**Code:**
+```python
+import numpy as np
+from sklearn.tree import DecisionTreeRegressor
+rng = np.random.default_rng(0)
+f = lambda x: np.sin(2 * np.pi * x)
+x0, sigma = 0.3, 0.5
+preds = []
+for _ in range(2000):                                   # 2000 independent training sets
+    x = rng.uniform(0, 1, (30, 1)); y = f(x[:, 0]) + rng.normal(0, sigma, 30)
+    preds.append(DecisionTreeRegressor(max_depth=3, random_state=0).fit(x, y).predict([[x0]])[0])
+preds = np.array(preds)
+bias2, var = (preds.mean() - f(x0)) ** 2, preds.var()
+y_new = f(x0) + rng.normal(0, sigma, (500, 2000))       # fresh noisy targets at x0
+print(round(bias2, 3), round(var, 3), round(bias2 + var + sigma**2, 3), round(((y_new - preds) ** 2).mean(), 3))
+# 0.002 0.101 0.352 0.352
+```
 
 **Follow-ups:**
 - *How do you lower each term?* Bias: richer model. Variance: more data, regularization, bagging. Noise: better features or labels, not the model.
@@ -1170,3 +1204,65 @@ print(grad_check(bad, w, X, y))                                          # ~0.33
 
 **Common mistakes:** Forgetting the cross term vanishes only because ε is independent and zero-mean; treating bias as something you can measure from one fit; saying noise can be reduced by a better model.
 
+### Q36 ⭐⭐ 🟡 Validation looked good but new data scores much worse. What kinds of distribution shift are there, and how does adversarial validation help you find which one you have?
+**Asked at:** Product companies, fintech, competition-style and MLE loops
+**Say this first (1 line):** Either the inputs changed, the class mix changed, or the relationship between inputs and target changed; adversarial validation (train a model to tell old rows from new rows) tells me quickly whether the inputs moved and which columns gave it away.
+
+**Then explain:**
+
+| Shift | What changed | Typical example | What to do |
+|---|---|---|---|
+| Covariate | P(x); P(y given x) same | New city, new device mix | Add recent or similar data, reweight rows, check weak segments |
+| Label (prior) | P(y); P(x given y) same | Fraud rate doubles in a sale week | Correct the probabilities and threshold for the new base rate |
+| Concept | P(y given x) | New price or policy changes how users behave | Retrain on post-change data; old rows may now mislead |
+
+- **Adversarial validation:** stack training and new rows, label them 0/1 by source, and cross-validate a classifier. AUC near 0.5 means it cannot tell them apart. A high AUC means the inputs differ, and feature importance points at the columns.
+- **Its blind spot:** it never looks at the target, so it cannot see concept shift. For that you need labelled recent data.
+- **A high AUC is not automatically harmful:** an ID or a timestamp separates the sets perfectly. Drop such columns and run it again. A real shift in a feature the model ignores may also cost nothing.
+- **Also check for a bug first:** a unit change or a new null pattern looks exactly like covariate shift.
+
+**Example (real run of the code below):**
+
+| New data | Adversarial AUC | Top feature | Model AUC on new data |
+|---|---|---|---|
+| Same distribution | 0.49 | (noise) | 0.85 |
+| Covariate shift in x0 | 0.75 | x0 | 0.86 |
+| Concept shift (x1 effect flips) | 0.49 | (noise) | 0.65 |
+
+The covariate shift is easy to detect but did no harm here, because the model is correctly specified and still holds. The concept shift is invisible to the detector and did the damage.
+
+**Code:**
+```python
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_predict
+from sklearn.metrics import roc_auc_score
+
+rng = np.random.default_rng(0)
+def make(n, mean0=0.0, flip=False):
+    X = rng.normal(size=(n, 3)); X[:, 0] += mean0
+    w = np.array([1.5, -1.0, 0.0]) if not flip else np.array([1.5, 1.0, 0.0])
+    y = (rng.random(n) < 1 / (1 + np.exp(-X @ w))).astype(int)
+    return X, y
+
+Xtr, ytr = make(3000)
+model = LogisticRegression().fit(Xtr, ytr)
+cases = {"same": make(3000), "covariate": make(3000, mean0=1.0), "concept": make(3000, flip=True)}
+for name, (Xnew, ynew) in cases.items():
+    Xa = np.r_[Xtr, Xnew]; src = np.r_[np.zeros(len(Xtr)), np.ones(len(Xnew))]   # 0 = train, 1 = new
+    rf = RandomForestClassifier(200, min_samples_leaf=50, random_state=0)
+    p = cross_val_predict(rf, Xa, src, cv=5, method="predict_proba")[:, 1]        # out-of-fold
+    imp = rf.fit(Xa, src).feature_importances_
+    print(f"{name:9s} adv AUC {roc_auc_score(src, p):.2f}  top feature x{imp.argmax()}"
+          f"  model AUC {roc_auc_score(ynew, model.predict_proba(Xnew)[:, 1]):.2f}")
+# same      adv AUC 0.49  top feature x2  model AUC 0.85
+# covariate adv AUC 0.75  top feature x0  model AUC 0.86
+# concept   adv AUC 0.49  top feature x1  model AUC 0.65
+```
+
+**Follow-ups:**
+- *How do you monitor this in production?* Per-feature drift tests plus performance on matured labels; see Book 4 Part 8 Q1 and Book 4 Part 8 Q20.
+- *Can you use it to build a better validation set?* Yes: pick the training rows the classifier scores as most like the new data and validate on them.
+
+**Common mistakes:** Calling every drop "drift"; concluding "no shift" from an adversarial AUC of 0.5; keeping ID or time columns in the adversarial model; retraining before checking the pipeline.

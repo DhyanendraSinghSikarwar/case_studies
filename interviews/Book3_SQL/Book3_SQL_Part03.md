@@ -1,11 +1,11 @@
 # Book 3 — Part 3: Subqueries and CTEs with pandas equivalents
 
 **Topic:** scalar subqueries in SELECT and WHERE (zero and many rows per engine), IN and NOT IN subqueries and the NULL trap, EXISTS and NOT EXISTS, correlated subqueries and per-row execution, derived tables and aliasing, ANY/SOME/ALL and their MAX/MIN/EXISTS equivalents, subquery versus JOIN equivalence, subqueries in HAVING, percent of total and above-average comparisons with scalar subqueries, nth-highest, median and top-N per group without window functions, max-per-group ties, relational division (GROUP BY HAVING COUNT DISTINCT and double NOT EXISTS), CTE syntax, naming, chained CTEs and CTE reuse, CTE versus subquery versus view versus temp table, CTE scaffolding for cohort and funnel questions, refactoring nested queries, debugging a join fan-out hidden in a CTE, UPDATE, DELETE and INSERT ... SELECT with subqueries, LIMIT inside subqueries, and the pandas side (boolean masks, groupby transform, isin and map from aggregated frames, merge of aggregated frames, query, pipe and assign, NaN pitfalls)
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 16, ⭐⭐ 14, ⭐ 10)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Target:** 40  |  **Actual:** 42 (⭐⭐⭐ 10, ⭐⭐ 16, ⭐ 16)  |  **Date:** 2026-10-24, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (re-run on pandas 3.0.5 with SQLite 3.55.0; Q42 also uses DuckDB)
 
-Scope note: this part covers subqueries and non-recursive CTEs. Window functions (Parts 4 and 5) are deliberately absent: nth-highest, top-N per group, max-per-group and running comparisons are answered here without them and each points to the window version in Part 4 or 5. Recursive CTEs (Part 9), retention and funnel logic (Parts 6 and 8) and EXPLAIN-level tuning (Part 11) are out of scope; the CTE scaffolding questions only build the step-by-step structure. Every query question states its tables and columns so Wave B can build small sample data; answers must run on SQLite 3.45 and compare with pandas 3.0.x, and anything engine-specific is shown as hedged text labelled 'not executed'.
+Scope note: this part covers subqueries and non-recursive CTEs. Window functions (Parts 4 and 5) are deliberately absent: nth-highest, top-N per group, max-per-group and running comparisons are answered here without them and each points to the window version in Part 4 or 5. Recursive CTEs (Part 9), retention and funnel logic (Parts 6 and 8) and EXPLAIN-level tuning (Part 11) are out of scope; the CTE scaffolding questions only build the step-by-step structure. Every query question states its tables and columns; answers must run on SQLite 3.45 or later and compare with pandas 3.0.x, and anything engine-specific is shown as hedged text labelled 'not executed'.
 
-Verification notes for Wave B (from pages opened in Wave A, as summarised by the fetch tool): the SQLite expression page says a scalar subquery's value is the first row of its result and NULL when there are no rows, EXISTS gives 1 or 0 regardless of NULLs, an empty right side gives IN false and NOT IN true even for a NULL left operand, a NULL on either side with no match gives NULL for IN and NOT IN, and a correlated subquery is re-evaluated when needed while an uncorrelated one is evaluated once. The SQLite WITH page says CTEs can prefix SELECT, INSERT, DELETE and UPDATE, MATERIALIZED and NOT MATERIALIZED need 3.35.0, the default lets SQLite choose, and WITH cannot be used inside CREATE TRIGGER. The PostgreSQL pages say a non-recursive side-effect-free CTE referenced once is folded into the parent by default and a multiply referenced CTE is materialised by default, that a scalar subquery returning more than one row is an error, that IN is = ANY and NOT IN is <> ALL, and that ALL over an empty subquery is true. The MySQL 8.4 pages say modifying a table and selecting from it in a subquery is restricted (error number 1093 was not on the page and comes from general knowledge), a materialized derived table is the workaround, LIMIT in IN, ALL, ANY or SOME subqueries gives error 1235, WITH is allowed before SELECT, UPDATE and DELETE, and a CTE can be referenced several times unlike a derived table. The pandas groupby page says transform returns a result indexed like the input with the aggregate broadcast, and that NA group keys are dropped unless dropna=False; the Comparison with SQL page says null merge keys match each other. Items NOT verified from pages (run or hedge): whether SQLite requires an alias on a FROM-subquery (the SELECT page excerpt was truncated), SQLite behaviour for LIMIT -1 and expression LIMIT/OFFSET, UPDATE ... FROM support in SQLite 3.33+, row-value comparison support, the exact MySQL error for a many-row scalar subquery (1242 from general knowledge), PostgreSQL 12 as the version of the inlining change (from a guide and general knowledge), and any SQL Server, Oracle, BigQuery or Snowflake behaviour.
+Verification notes: SQL and pandas results come from running the Code blocks; statements about PostgreSQL, MySQL, SQL Server, Oracle, BigQuery or Snowflake are from documentation or memory and were not executed. Where a plan or call count differs between SQLite 3.45.1 and 3.55.0, the answer says so.
 
 Evidence limits: no candidate-reported SQL questions were found; the search returned prep guides, practice-site lesson pages and documentation. The 'Asked at' tags are source types, and 'expert gap-check' marks questions chosen from practice. Star ratings blend how often a topic appears across guides with judgement. See research_notes/Book3_Part03_sources.md for which pages were opened.
 
@@ -181,7 +181,7 @@ asserts passed: SQL == pandas for both queries
 - Expecting the NULL-salary rows to appear in the filter result, or to be counted as below average.
 - In pandas, computing `emp["salary"].mean()` inside a per-row apply, which recomputes it for every row.
 
-### Q2 ⭐⭐⭐ 🟢 What happens when a scalar subquery returns more than one row, or none? products(product_id, name, category, price): write WHERE price = (SELECT price FROM products WHERE category = 'Books') where Books has several rows, and a variant where the category has no rows. State the behaviour per engine (SQLite uses the first row silently, PostgreSQL and MySQL raise an error, hedged as not executed), what zero rows gives (NULL, so no rows match), and the safe rewrites (MAX or MIN, IN, LIMIT 1 with ORDER BY, or a join).
+### Q2 ⭐⭐ 🟢 What happens when a scalar subquery returns more than one row, or none? products(product_id, name, category, price): write WHERE price = (SELECT price FROM products WHERE category = 'Books') where Books has several rows, and a variant where the category has no rows. State the behaviour per engine (SQLite uses the first row silently, PostgreSQL and MySQL raise an error, hedged as not executed), what zero rows gives (NULL, so no rows match), and the safe rewrites (MAX or MIN, IN, LIMIT 1 with ORDER BY, or a join).
 **Asked at:** vendor documentation (SQLite, PostgreSQL, MySQL) on subquery expressions, WITH and subquery restrictions, not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** SQLite does not complain when a scalar subquery returns several rows: it silently takes the first one, which without ORDER BY is whatever row it meets first; zero rows gives NULL, so `price = NULL` is unknown and nothing matches; the safe fix is to say what you mean with MAX, MIN, IN, ORDER BY ... LIMIT 1, or a join.
 
@@ -830,7 +830,7 @@ pandas transform('mean') per row: [60.0, 60.0, 60.0, 65.0, 65.0, 55.0, 65.0, nan
       4  Dev     20.0    90.0
 
 with dropna=False pandas also returns: ['Ben', 'Dev', 'Hari']
-tick() calls for the correlated form over 9 rows: 19
+tick() calls for the correlated form over 9 rows: 16
 asserts passed: correlated == join == pandas transform
 ```
 
@@ -842,7 +842,7 @@ asserts passed: correlated == join == pandas transform
 
 **Then explain:**
 - **"Executed once per outer row":** think of a loop. For each employee, plug that employee's dept_id into the inner query, get an average, compare. The correlation predicate is `i.dept_id = e.dept_id`: it ties the inner query to the current outer row.
-- **What I measured:** I wrapped a Python function around the salary in the inner query and counted calls. For these 9 employees it was called 19 times: 3 x 3 for dept 10, 3 x 3 for dept 20, 1 for dept 30, and 0 for the NULL-department rows. So SQLite did re-read the department rows per outer row here (it did not cache by department). Other engines may decorrelate the query into a join (not executed here), so do not say "always slow".
+- **What I measured:** I wrapped a Python function around the salary in the inner query and counted calls. For these 9 employees it was called 16 times on SQLite 3.55.0 (the output above) and 19 times on 3.45.1: 3 x 3 for dept 10, 1 for dept 30, 0 for the NULL-department rows, and either 2 x 3 or 3 x 3 for dept 20 (16 matches the newer build skipping the subquery for Gita, whose salary is NULL). Either way SQLite re-read the department rows per outer row (it did not cache by department); the exact count depends on the version. Other engines may decorrelate the query into a join (not executed here), so do not say "always slow".
 - **Join to a derived table:** compute each department's average once, join on dept_id, compare. Same result in my run, and usually the form I write for big tables.
 - **pandas:** `transform` is the equivalent of the join, one value per row, no merge needed.
 - Window function form (`AVG(salary) OVER (PARTITION BY dept_id)`) belongs to Part 4; I do not use it here.
@@ -858,7 +858,7 @@ asserts passed: correlated == join == pandas transform
 - Using an INNER JOIN to the averages and silently dropping NULL-department rows; a LEFT JOIN would keep them, but the comparison with NULL would still drop them.
 - In pandas, `df.groupby("dept_id").salary.mean()` without transform, which has a different length from the frame.
 
-### Q6 ⭐⭐⭐ 🟢 Derived tables (subquery in FROM) and the aliasing rule: orders(order_id, customer_id, amount). Find the average of per-customer total spend, which needs an aggregate of an aggregate. Write it as a derived table, say why you cannot nest AVG(SUM(amount)) in plain SQL, state the alias rule (PostgreSQL and MySQL require an alias on a derived table; test whether SQLite does), and give pandas groupby then mean.
+### Q6 ⭐⭐ 🟢 Derived tables (subquery in FROM) and the aliasing rule: orders(order_id, customer_id, amount). Find the average of per-customer total spend, which needs an aggregate of an aggregate. Write it as a derived table, say why you cannot nest AVG(SUM(amount)) in plain SQL, state the alias rule (MySQL, and PostgreSQL before 16, require an alias on a derived table; test whether SQLite does), and give pandas groupby then mean.
 **Asked at:** datadriven.io subquery interview patterns and a LetsDataScience CTE-vs-subquery guide, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** To average the per-customer totals you first compute one total per customer in a subquery in the FROM clause (a derived table), then average that; SQL does not let you nest `AVG(SUM(amount))` in one plain query, and in pandas it is `groupby().sum().mean()`.
 
@@ -970,7 +970,7 @@ asserts passed: SQL == pandas (and == dropna=False after the NULL row)
 
 **Then explain:**
 - **Why no AVG(SUM(...)):** an aggregate cannot take another aggregate directly as its argument in the same query level. SQLite gave `OperationalError - misuse of aggregate function SUM()` in my run. You need two levels: group first, average second. A derived table (or a CTE, Q7) is how you get two levels.
-- **Alias rule:** PostgreSQL and MySQL require an alias on a derived table, as the question says (I recall errors like "subquery in FROM must have an alias" and MySQL "Every derived table must have its own alias"; not executed). SQLite does not require one: in my run `SQL_NO_ALIAS` ran and returned the same 156.67. I still write the alias, `AS t`, because it is portable and lets me qualify columns. I have heard newer PostgreSQL versions relaxed the rule, but I have not verified that.
+- **Alias rule:** MySQL requires an alias on a derived table ("Every derived table must have its own alias"). PostgreSQL required one up to version 15 ("subquery in FROM must have an alias"); PostgreSQL 16 made it optional. Neither was run here. SQLite does not require one: in my run `SQL_NO_ALIAS` ran and returned the same 156.67. I still write the alias, `AS t`, because it is portable and lets me qualify columns.
 - **Naming the columns:** give the aggregate an alias (`AS total`), or the outer query has no stable name to refer to.
 - **pandas:** the first `groupby(...).sum()` is the inner query; `.mean()` on the resulting Series is the outer one.
 
@@ -1139,7 +1139,7 @@ asserts passed: derived table == CTE == pandas (Mumbai has no orders, so it is a
 - Giving the CTE a column list of the wrong length.
 - Forgetting the comma between two CTEs in one WITH.
 
-### Q8 ⭐⭐⭐ 🟡 Customers whose total spend is above the average customer total: orders(order_id, customer_id, amount) and customers(customer_id, name). Write it as a CTE of per-customer totals plus a scalar subquery on that CTE, and as a derived table. Explain the difference between the average of order amounts and the average of customer totals (a common wrong answer), what happens to customers with no orders, and give pandas groupby plus a boolean mask.
+### Q8 ⭐⭐ 🟡 Customers whose total spend is above the average customer total: orders(order_id, customer_id, amount) and customers(customer_id, name). Write it as a CTE of per-customer totals plus a scalar subquery on that CTE, and as a derived table. Explain the difference between the average of order amounts and the average of customer totals (a common wrong answer), what happens to customers with no orders, and give pandas groupby plus a boolean mask.
 **Asked at:** StrataScratch 'Understanding Subqueries' lesson (problem names such as Find Above-Average Earners; labels from the platform, not candidate reports); product-company data scientist screens
 **Say this first (1 line):** Build per-customer totals in a CTE, take the average of those totals with a scalar subquery on the same CTE, and keep customers above it; the common wrong answer averages the individual order amounts instead of the customer totals.
 
@@ -1325,9 +1325,9 @@ asserts passed: SQL == pandas for the main and the zero-spend variants
 - Comparing totals with `AVG(amount)` over orders.
 - Dropping the zero-spend customers without saying so.
 - Writing `HAVING SUM(amount) > AVG(SUM(amount))`, which is not valid.
-- Joining to customers before aggregating and multiplying rows (Part 2, Q13).
+- Joining a second one-to-many table before aggregating, which multiplies rows (Part 2 Q13).
 
-### Q9 ⭐⭐⭐ 🟡 Percent of total with a scalar subquery (no window functions): sales(sale_id, region, amount). Report each region's total, its share of the grand total as a percentage rounded to 1 decimal, ordered by share. Show the scalar subquery in the SELECT list, the integer-division trap (use 100.0 or CAST), the cross-join-to-a-one-row-CTE alternative, what happens if the grand total is NULL or zero (NULLIF), and the pandas version (sum then divide).
+### Q9 ⭐⭐ 🟡 Percent of total with a scalar subquery (no window functions): sales(sale_id, region, amount). Report each region's total, its share of the grand total as a percentage rounded to 1 decimal, ordered by share. Show the scalar subquery in the SELECT list, the integer-division trap (use 100.0 or CAST), the cross-join-to-a-one-row-CTE alternative, what happens if the grand total is NULL or zero (NULLIF), and the pandas version (sum then divide).
 **Asked at:** datadriven.io subquery interview patterns and a LetsDataScience CTE-vs-subquery guide, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** Put the grand total in a scalar subquery next to each region's `SUM`, multiply by `100.0` (not `100`) so the division is not integer, round, and wrap the denominator in `NULLIF(..., 0)` so a zero total cannot divide by zero.
 
@@ -1640,7 +1640,7 @@ asserts passed: SQL == pandas (ties kept, and tie-broken)
 - Writing `WHERE order_date = (SELECT MAX(order_date) FROM orders)` without the correlation, which returns only the globally latest orders.
 - Using `idxmax` and not noticing it silently picks the first of the ties.
 
-### Q11 ⭐⭐⭐ 🟡 Refactor a messy nested query into CTEs. Given customers(customer_id, name, city), orders(order_id, customer_id, order_date, amount) and this three-level query: SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM (SELECT customer_id, SUM(amount) AS total FROM orders WHERE order_date >= '2025-01-01' GROUP BY customer_id) WHERE total > (SELECT AVG(total) FROM (SELECT SUM(amount) AS total FROM orders WHERE order_date >= '2025-01-01' GROUP BY customer_id))). Rewrite it with two chained, well-named CTEs, show the results are identical, and explain what the CTE version buys (named steps, the filtered per-customer totals computed once in the text, easier debugging by selecting from each CTE).
+### Q11 ⭐⭐ 🟡 Refactor a messy nested query into CTEs. Given customers(customer_id, name, city), orders(order_id, customer_id, order_date, amount) and this three-level query: SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM (SELECT customer_id, SUM(amount) AS total FROM orders WHERE order_date >= '2025-01-01' GROUP BY customer_id) WHERE total > (SELECT AVG(total) FROM (SELECT SUM(amount) AS total FROM orders WHERE order_date >= '2025-01-01' GROUP BY customer_id))). Rewrite it with two chained, well-named CTEs, show the results are identical, and explain what the CTE version buys (named steps, the filtered per-customer totals computed once in the text, easier debugging by selecting from each CTE).
 **Asked at:** datadriven.io subquery interview patterns and a LetsDataScience CTE-vs-subquery guide, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** Name each step as a CTE: `customer_totals` (the filtered per-customer sums) and `above_average` (the customers over the average of those totals), then join to `customers`; the result is identical, but the filter is written once and you can run each step on its own.
 
@@ -1802,7 +1802,7 @@ EXPLAIN QUERY PLAN of the CTE version:
    SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
    USE TEMP B-TREE FOR ORDER BY
 
-scans of orders in the plan: nested = 2 | CTE = 1
+scans of orders in the plan: nested = 3 | CTE = 1
 
 pandas: ['Asha', 'Chitra']
 asserts passed: nested == CTE == pandas
@@ -1816,8 +1816,8 @@ asserts passed: nested == CTE == pandas
 
 **Then explain:**
 - **What the CTE buys:** names for each step (`customer_totals`, `above_average`), the `WHERE order_date >= ...` filter written once instead of twice, and a debugging path: replace the final SELECT with `SELECT * FROM customer_totals` and check each step against the sample data. My run does exactly that and prints the four totals.
-- **Computed once:** in the text, yes. In the engine it depends. The SQLite plan for the CTE version shows `MATERIALIZE customer_totals` and one `SCAN orders`; the nested version has two `SCAN orders` lines (my run printed 2 versus 1). I would not promise that for other engines (not executed here): some inline a CTE referenced twice and compute it twice.
-- **Alias point:** SQLite accepted `FROM (SELECT ...)` without an alias in my run. PostgreSQL and MySQL are commonly said to require an alias on every derived table (from memory, not executed here). A CTE name avoids the question.
+- **Computed once:** in the text, yes. In the engine it depends. The SQLite plan for the CTE version shows `MATERIALIZE customer_totals` and one `SCAN orders`; the nested version scans `orders` more than once (3 on SQLite 3.55.0 in the output above, 2 on 3.45.1). I would not promise that for other engines (not executed here): some inline a CTE referenced twice and compute it twice.
+- **Alias point:** SQLite accepted `FROM (SELECT ...)` without an alias in my run. MySQL requires an alias on every derived table, and PostgreSQL did until version 16 (not executed here). A CTE name avoids the question.
 - **Why not leave it nested:** the reader has to start at the innermost SELECT and work outwards.
 
 **Follow-ups:**
@@ -1831,7 +1831,7 @@ asserts passed: nested == CTE == pandas
 - Naming CTEs `t1`, `t2`, so the refactor reads no better than the original.
 - Assuming the CTE is "computed once" in every engine without checking the plan.
 
-### Q12 ⭐⭐⭐ 🟡 Subquery in HAVING: employees(emp_id, name, dept_id, salary) and departments(dept_id, dept_name). List departments whose average salary is higher than the company-wide average salary. Write it with a scalar subquery in HAVING, explain why the subquery is evaluated once, why WHERE cannot hold an aggregate, and the equivalent with a CTE. Give the pandas groupby mean then mask version and state how a department with all-NULL salaries behaves.
+### Q12 ⭐⭐ 🟡 Subquery in HAVING: employees(emp_id, name, dept_id, salary) and departments(dept_id, dept_name). List departments whose average salary is higher than the company-wide average salary. Write it with a scalar subquery in HAVING, explain why the subquery is evaluated once, why WHERE cannot hold an aggregate, and the equivalent with a CTE. Give the pandas groupby mean then mask version and state how a department with all-NULL salaries behaves.
 **Asked at:** GeeksforGeeks SQL interview questions (subquery, correlated subquery, EXISTS vs IN, CTE entries), not candidate reports; analyst screens at IT services, GCCs and startups
 **Say this first (1 line):** Group by department, then in HAVING compare `AVG(salary)` with a scalar subquery `(SELECT AVG(salary) FROM employees)`; WHERE runs before grouping so it cannot see an aggregate, and HAVING runs after.
 
@@ -2007,7 +2007,7 @@ asserts passed: SQL == pandas; the all-NULL department (Ops) is not returned
 - Forgetting that NULL salaries are ignored by AVG and that an all-NULL group is silently dropped.
 - Using `sum()` in pandas and expecting NaN for an all-NaN group.
 
-### Q13 ⭐⭐⭐ 🟡 Both an EXISTS and a NOT EXISTS in one query: users(user_id, name) and orders(order_id, user_id, status), where status is 'paid' or 'returned'. List users who have at least one paid order and no returned order. Write it with EXISTS plus NOT EXISTS, and a GROUP BY ... HAVING version using conditional SUM, state which is more readable, and give the pandas version (isin on two key sets).
+### Q13 ⭐⭐ 🟡 Both an EXISTS and a NOT EXISTS in one query: users(user_id, name) and orders(order_id, user_id, status), where status is 'paid' or 'returned'. List users who have at least one paid order and no returned order. Write it with EXISTS plus NOT EXISTS, and a GROUP BY ... HAVING version using conditional SUM, state which is more readable, and give the pandas version (isin on two key sets).
 **Asked at:** StrataScratch 'Understanding Subqueries' lesson (problem names such as Find Above-Average Earners; labels from the platform, not candidate reports); product-company data scientist screens
 **Say this first (1 line):** Use `EXISTS` for "has a paid order" and `NOT EXISTS` for "has no returned order" in the same WHERE; each subquery is correlated on `user_id` and only asks whether a row exists, so users with several paid orders are not duplicated.
 
@@ -2149,7 +2149,7 @@ asserts passed: EXISTS version == HAVING version == pandas; NOT IN version retur
 - Joining to orders and filtering `status = 'paid' AND status <> 'returned'`, which tests one row at a time and can never exclude a user.
 - Using `HAVING SUM(status = 'returned') = 0` and forgetting that a user with no rows is already gone after the join.
 
-### Q14 ⭐⭐⭐ 🔴 Customers who bought every product (the Customers Who Bought All Products idea): products(product_id, name) and orders(order_id, customer_id, product_id), where a customer may buy the same product several times and product_id is never NULL. List customers who bought every product. Use GROUP BY customer_id HAVING COUNT(DISTINCT product_id) = (SELECT COUNT(*) FROM products), explain why DISTINCT is essential, what breaks if orders contains a product_id not in products, and give pandas (groupby nunique compared with the product count).
+### Q14 ⭐⭐ 🔴 Customers who bought every product (the Customers Who Bought All Products idea): products(product_id, name) and orders(order_id, customer_id, product_id), where a customer may buy the same product several times and product_id is never NULL. List customers who bought every product. Use GROUP BY customer_id HAVING COUNT(DISTINCT product_id) = (SELECT COUNT(*) FROM products), explain why DISTINCT is essential, what breaks if orders contains a product_id not in products, and give pandas (groupby nunique compared with the product count).
 **Asked at:** public LeetCode-style problem bank (Customers Who Bought All Products, Nth Highest Salary, Department Highest Salary; known only from list snippets), not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** Group orders by customer and keep customers where `COUNT(DISTINCT product_id)` equals the number of products; DISTINCT is essential because repeat purchases inflate a plain count, and the product list must be limited to real products.
 
@@ -2634,7 +2634,7 @@ asserts passed: SQL == pandas; revenue ties to the orders table (430)
 **Follow-ups:**
 - *What if I need units and revenue in one report?* Fix 1 gives both: revenue from `orders`, units from the aggregated items.
 - *What if I only want orders that have items?* Use `WHERE EXISTS (SELECT 1 FROM order_items ...)` instead of a join, which does not multiply rows.
-- *Two child tables?* See the chasm-trap question in Part 2 (Q13).
+- *Two child tables?* See the chasm-trap question, Part 2 Q13.
 
 **Common mistakes:**
 - Adding DISTINCT to the SUM.
@@ -2642,7 +2642,7 @@ asserts passed: SQL == pandas; revenue ties to the orders table (430)
 - Using an inner join and silently dropping orders.
 - Testing only the final number against a single order.
 
-### Q17 ⭐⭐ 🟢 Subquery versus CTE versus view versus temporary table: for the same per-customer totals over orders(order_id, customer_id, amount), show each form in SQLite (subquery, CTE, CREATE VIEW, CREATE TEMP TABLE). Compare lifetime, reuse across statements, whether data is stored, indexability, and who sees the result. Explain that whether a CTE is materialised or inlined is engine specific (SQLite and PostgreSQL have MATERIALIZED and NOT MATERIALIZED hints; hedge MySQL and others, not executed) and that readability is the main reason to choose a CTE.
+### Q17 ⭐⭐⭐ 🟢 Subquery versus CTE versus view versus temporary table: for the same per-customer totals over orders(order_id, customer_id, amount), show each form in SQLite (subquery, CTE, CREATE VIEW, CREATE TEMP TABLE). Compare lifetime, reuse across statements, whether data is stored, indexability, and who sees the result. Explain that whether a CTE is materialised or inlined is engine specific (SQLite and PostgreSQL have MATERIALIZED and NOT MATERIALIZED hints; MySQL has MERGE and NO_MERGE optimizer hints; not executed) and that readability is the main reason to choose a CTE.
 **Asked at:** vendor documentation (SQLite, PostgreSQL, MySQL) on subquery expressions, WITH and subquery restrictions, not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** All four give the same numbers today; they differ in lifetime and reuse: a subquery or CTE lives for one statement, a view is a saved query that re-runs on every use and everyone sees it, a temp table stores a snapshot that only your session sees and can be indexed.
 
@@ -2820,7 +2820,7 @@ asserts passed: subquery == CTE == view == temp table == pandas
 | Who sees it | nobody else | nobody else | everyone with access to the database | only your connection |
 
 - **Materialised or inlined (SQLite, my run):** for a CTE referenced twice, SQLite inlined a plain filter CTE (two scans of `orders`) but materialised an aggregate CTE (one scan). `AS MATERIALIZED` forced materialisation of the filter CTE, and `AS NOT MATERIALIZED` did not stop SQLite from materialising the aggregate: the hint is not binding. These hints need SQLite 3.35 or later.
-- **PostgreSQL and MySQL:** PostgreSQL's documentation (as summarised in Wave A) describes the same hints and says a CTE used once is folded into the parent by default while one used several times is materialised; I did not run PostgreSQL. I am not sure how MySQL 8.4 decides (not executed here). Treat engine behaviour as something to check with the plan, not assume.
+- **PostgreSQL and MySQL:** PostgreSQL 12 and later has the same hints and, by default, folds a side-effect-free CTE used once into the parent and materialises one used several times. MySQL 8 decides between merging and materialising, and the `MERGE` and `NO_MERGE` optimizer hints apply to CTEs. I ran neither engine. Treat engine behaviour as something to check with the plan, not assume.
 - **Why choose a CTE:** readability and the ability to name and reference a step, not speed.
 - **When a temp table is justified:** an expensive step reused by many statements, or when you need an index on the intermediate result.
 
@@ -2972,7 +2972,7 @@ asserts passed: SQL == pandas for both questions; query() == mask
 
 **Then explain:**
 - **transform versus agg:** `agg` collapses to one row per department, so you must merge it back to compare. `transform` keeps the index of the input, so alignment is automatic.
-- **Lambda versus built-in:** `transform("mean")` uses the optimised path; `transform(lambda s: s.mean())` calls Python once per group. On 300,000 rows and 3,000 groups my run took 0.0123 seconds against 0.2505 seconds (same values; timings vary by machine). Use the string name whenever one exists.
+- **Lambda versus built-in:** `transform("mean")` uses the optimised path; `transform(lambda s: s.mean())` calls Python once per group. On 300,000 rows and 3,000 groups my run took 0.0123 seconds against 0.2022 seconds (same values; timings vary by machine). Use the string name whenever one exists.
 - **query:** `emp.query("salary > @company_avg")` reads a Python variable with `@`. For the department version the average must exist as a column first (`assign`, then `query`), because `query` has no groupby.
 - **Mask versus query:** both returned the same rows (my run: `True True`); the mask is easier to debug, `query` reads like SQL.
 
@@ -2987,7 +2987,7 @@ asserts passed: SQL == pandas for both questions; query() == mask
 - Forgetting that NaN keys are dropped and the rows come back as NaN.
 - Writing `query("salary > company_avg")` without the `@`.
 
-### Q19 ⭐⭐ 🟢 CTE chains versus pandas pipelines: translate a three-CTE SQL query (filtered orders, per-customer totals, customers above the overall average of those totals) over orders(order_id, customer_id, order_date, amount) into pandas using named intermediate DataFrames, then into one .pipe() / assign() chain. Explain the mapping of each CTE to a variable or pipe step, the benefit of debugging a single intermediate, and the copy-on-write behaviour of pandas 3 that makes intermediate frames safe to modify.
+### Q19 ⭐ 🟢 CTE chains versus pandas pipelines: translate a three-CTE SQL query (filtered orders, per-customer totals, customers above the overall average of those totals) over orders(order_id, customer_id, order_date, amount) into pandas using named intermediate DataFrames, then into one .pipe() / assign() chain. Explain the mapping of each CTE to a variable or pipe step, the benefit of debugging a single intermediate, and the copy-on-write behaviour of pandas 3 that makes intermediate frames safe to modify.
 **Asked at:** pandas user guide (groupby transform, dropna) and Comparison with SQL, not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** Each CTE becomes a named DataFrame (or a function used with `.pipe()`), the final SELECT becomes the last step, and the "average of the totals" CTE becomes a scalar or an `assign` column; debugging means inspecting any one intermediate frame.
 
@@ -3163,7 +3163,7 @@ asserts passed: SQL == named variables == pipe/assign chain
 - Computing the overall average from the unfiltered frame.
 - Long unreadable one-liners instead of named steps.
 
-### Q20 ⭐⭐ 🟢 INSERT ... SELECT: tables orders(order_id, customer_id, order_date, amount) and orders_archive with the same columns. Archive orders older than 2024-01-01 with INSERT INTO orders_archive (column list) SELECT ..., then delete them in a way that cannot lose rows. Explain why you name the columns, what happens if the archive already holds some ids (primary-key conflict) and how to skip them with NOT EXISTS, and the pandas parallel (concat of a filtered frame). Note the transaction and the dialect points (hedged, not executed).
+### Q20 ⭐ 🟢 INSERT ... SELECT: tables orders(order_id, customer_id, order_date, amount) and orders_archive with the same columns. Archive orders older than 2024-01-01 with INSERT INTO orders_archive (column list) SELECT ..., then delete them in a way that cannot lose rows. Explain why you name the columns, what happens if the archive already holds some ids (primary-key conflict) and how to skip them with NOT EXISTS, and the pandas parallel (concat of a filtered frame). Note the transaction and the dialect points (hedged, not executed).
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** In one transaction, `INSERT INTO orders_archive (columns) SELECT ... WHERE order_date < '2024-01-01' AND NOT EXISTS (already archived)`, then `DELETE` only the old orders that now have an identical archived copy, so a failure can only roll the whole thing back and never lose a row.
 
@@ -3567,7 +3567,7 @@ asserts passed: SQL IN == pandas isin == map == merge (compared after sorting by
 - Using an inner merge and losing the customers with no orders.
 - Forgetting that the NaN-key rows were dropped by `groupby` and then reconciling totals against the orders table (900 is missing from the pandas side).
 
-### Q22 ⭐⭐ 🟡 ANY, SOME and ALL when the engine lacks them (SQLite has none; PostgreSQL and MySQL do): products(product_id, name, category, price). Write 'price greater than ALL prices in Books' and 'price greater than ANY price in Books' as the native syntax (hedged text, not executed) and as the runnable equivalents (> MAX(...), > MIN(...), or NOT EXISTS / EXISTS). Explain what each does when the Books subquery is empty and when it contains NULL prices, and that = ANY is IN and <> ALL is NOT IN.
+### Q22 ⭐ 🟡 ANY, SOME and ALL when the engine lacks them (SQLite has none; PostgreSQL and MySQL do): products(product_id, name, category, price). Write 'price greater than ALL prices in Books' and 'price greater than ANY price in Books' as the native syntax (hedged text, not executed) and as the runnable equivalents (> MAX(...), > MIN(...), or NOT EXISTS / EXISTS). Explain what each does when the Books subquery is empty and when it contains NULL prices, and that = ANY is IN and <> ALL is NOT IN.
 **Asked at:** vendor documentation (SQLite, PostgreSQL, MySQL) on subquery expressions, WITH and subquery restrictions, not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** `> ALL (subquery)` means greater than every value, so it is `> MAX(...)` only when the subquery has no NULLs and is not empty, and `> ANY` means greater than at least one value, which is `> MIN(...)`; SQLite has neither keyword, so I use the MAX/MIN form with care or the `NOT EXISTS` / `EXISTS` form, which is exact.
 
@@ -3776,7 +3776,7 @@ asserts passed: NOT EXISTS == pandas all, EXISTS == MIN == pandas any; MAX diffe
 - Writing `NOT EXISTS (... WHERE p.price <= b.price)` and forgetting the unknown case when prices are NULL (use `NOT COALESCE(p.price > b.price, 0)` as in the Code block).
 - Assuming SQLite supports `ANY`/`ALL` because other engines do.
 
-### Q23 ⭐⭐ 🟡 Subquery versus JOIN: do they always return the same rows? customers(customer_id, name) and orders(order_id, customer_id, amount) with several orders per customer and a NULL customer_id order. Compare SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM orders) with the same via JOIN, and NOT IN versus LEFT JOIN ... IS NULL. Show where counts differ (duplicates from the JOIN, the NULL in NOT IN), say when you need DISTINCT, and when a subquery is clearer than a join because you only need a yes or no.
+### Q23 ⭐⭐⭐ 🟡 Subquery versus JOIN: do they always return the same rows? customers(customer_id, name) and orders(order_id, customer_id, amount) with several orders per customer and a NULL customer_id order. Compare SELECT name FROM customers WHERE customer_id IN (SELECT customer_id FROM orders) with the same via JOIN, and NOT IN versus LEFT JOIN ... IS NULL. Show where counts differ (duplicates from the JOIN, the NULL in NOT IN), say when you need DISTINCT, and when a subquery is clearer than a join because you only need a yes or no.
 **Asked at:** datadriven.io subquery interview patterns and a LetsDataScience CTE-vs-subquery guide, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** No, not always: `IN (subquery)` returns each customer once, a JOIN returns one row per matching order (so Asha with 3 orders appears 3 times), and `NOT IN` returns nothing at all when the subquery contains one NULL while `LEFT JOIN ... IS NULL` and `NOT EXISTS` return the right customers.
 
@@ -4554,7 +4554,7 @@ asserts passed: join == correlated == pandas transform mask (ids 1,2,4,5); idxma
 - **Tie behaviour:** the join compares with `=` to the max, so every employee at the max qualifies. That is usually what "the highest-paid, and all of them when tied" asks for.
 - **`LIMIT 1` per group:** a correlated `ORDER BY salary DESC LIMIT 1` returns one row per department. With a tie the choice depends on the engine and plan unless you add a tie-breaker such as `, e2.emp_id`.
 - **Bare column with GROUP BY:** SQLite accepted `SELECT dept_id, name, MAX(salary) ... GROUP BY dept_id`, and returned Asha for department 10; the other engines I know of reject a non-aggregated column like that or pick arbitrarily (not executed here; PostgreSQL rejects it from what I know, MySQL depends on `ONLY_FULL_GROUP_BY`). Do not rely on it. It also hides the tie.
-- **Two other SQLite facts from the run:** a FROM-subquery without an alias is accepted (the Code block ran `FROM (SELECT ...)` with no name; other engines may require one, not executed), and a scalar subquery that returns several rows does not error, it returns the first row in its `ORDER BY` (70 ascending, 90 descending for department 10). PostgreSQL documents an error for that case, which I did not run.
+- **Two other SQLite facts from the run:** a FROM-subquery without an alias is accepted (the Code block ran `FROM (SELECT ...)` with no name; MySQL and PostgreSQL before 16 require one, not executed), and a scalar subquery that returns several rows does not error, it returns the first row in its `ORDER BY` (70 ascending, 90 descending for department 10). PostgreSQL documents an error for that case, which I did not run.
 - **pandas:** `transform("max")` keeps the original index and length, so a boolean mask works directly (the same idea as the derived-table join). `idxmax` returns the index label of the first max in each group, so it returns one row and drops the tie.
 - Window version, `RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) = 1`, is in Part 4.
 
@@ -4769,7 +4769,7 @@ asserts passed: strict-> SQL == rank(method='min'); tie-break SQL == row-value S
 - Forgetting NULL salaries rank as top.
 - Believing `LIMIT` inside the subquery limits per department.
 
-### Q28 ⭐⭐ 🟡 Subqueries with LIMIT: customers(customer_id, name) and orders(order_id, customer_id, amount). Show the orders of the top 3 customers by total spend. Write WHERE customer_id IN (SELECT customer_id FROM orders GROUP BY customer_id ORDER BY SUM(amount) DESC LIMIT 3), explain that SQLite accepts it, that MySQL rejects LIMIT inside IN, ALL, ANY or SOME subqueries with error 1235 (hedged, not executed) and that a derived-table join is the portable workaround. Cover the tie at rank 3 and ORDER BY determinism, and give pandas nlargest then isin.
+### Q28 ⭐ 🟡 Subqueries with LIMIT: customers(customer_id, name) and orders(order_id, customer_id, amount). Show the orders of the top 3 customers by total spend. Write WHERE customer_id IN (SELECT customer_id FROM orders GROUP BY customer_id ORDER BY SUM(amount) DESC LIMIT 3), explain that SQLite accepts it, that MySQL rejects LIMIT inside IN, ALL, ANY or SOME subqueries with error 1235 (hedged, not executed) and that a derived-table join is the portable workaround. Cover the tie at rank 3 and ORDER BY determinism, and give pandas nlargest then isin.
 **Asked at:** vendor documentation (SQLite, PostgreSQL, MySQL) on subquery expressions, WITH and subquery restrictions, not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** Rank customers by `SUM(amount)` in a subquery with `ORDER BY ... DESC LIMIT 3` and keep the orders whose customer is in that list; SQLite accepts the `LIMIT` inside `IN`, MySQL (per its documentation) does not, so the portable form joins to the same query as a derived table, and you must add a tie-breaker because customer 3 and customer 4 tie for third place.
 
@@ -4965,7 +4965,7 @@ asserts passed: SQL IN(LIMIT) == derived join == pandas (customers 1, 2, 3); tie
 - Using `SUM` per order row without `GROUP BY` in the subquery.
 - Assuming `LIMIT` inside `IN` works everywhere.
 
-### Q29 ⭐⭐ 🟡 CTE scaffolding for a cohort-style question (scaffolding only; retention logic is Part 6): orders(order_id, customer_id, order_date, amount) with ISO date strings. Using chained CTEs, compute each customer's first order date, label every order as 'first' or 'repeat', and count new versus repeat customers per month (strftime). Explain why each CTE has one purpose and one grain, how to check grain with COUNT(*) versus COUNT(DISTINCT customer_id), and give the pandas groupby/transform('min') version.
+### Q29 ⭐ 🟡 CTE scaffolding for a cohort-style question (scaffolding only; retention logic is Part 6): orders(order_id, customer_id, order_date, amount) with ISO date strings. Using chained CTEs, compute each customer's first order date, label every order as 'first' or 'repeat', and count new versus repeat customers per month (strftime). Explain why each CTE has one purpose and one grain, how to check grain with COUNT(*) versus COUNT(DISTINCT customer_id), and give the pandas groupby/transform('min') version.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Build it in layers: one CTE gives each customer's first order date (one row per customer), the next labels every order `first` or `repeat` by comparing its date with that first date (one row per order), and the last counts distinct customers per month and label; each layer has one job and one grain, which I check with `COUNT(*)` against `COUNT(DISTINCT customer_id)`.
 
@@ -5158,7 +5158,7 @@ asserts passed: SQL == pandas (4 customers, 5 rows labelled 'first' because cust
 - Comparing dates stored as text in a non-ISO format.
 - Putting everything in one 40-line query so no layer can be checked alone.
 
-### Q30 ⭐⭐ 🟡 CTE scaffolding for a funnel-style question (scaffolding only; funnel metrics are Part 8): events(user_id, event_name, event_time) with names 'view', 'cart', 'purchase'. With one CTE per step (users who viewed, users who carted, users who purchased) and joins, count users at each step and the step-to-step conversion. Explain why a CTE of DISTINCT users per step avoids double counting, that step order is ignored by this simple version, and give pandas sets or isin. Note that ordering within a session is a later part.
+### Q30 ⭐ 🟡 CTE scaffolding for a funnel-style question (scaffolding only; funnel metrics are Part 8): events(user_id, event_name, event_time) with names 'view', 'cart', 'purchase'. With one CTE per step (users who viewed, users who carted, users who purchased) and joins, count users at each step and the step-to-step conversion. Explain why a CTE of DISTINCT users per step avoids double counting, that step order is ignored by this simple version, and give pandas sets or isin. Note that ordering within a session is a later part.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Make one CTE per step holding the DISTINCT users who did it, chain them with LEFT JOINs from the first step so each later step only counts users who passed the earlier ones, count each column, and divide for conversion; DISTINCT users per step is what stops a user with two views and two carts from counting four times.
 
@@ -5341,7 +5341,7 @@ asserts passed: SQL == pandas sets == isin counts (5 viewers, 4 carted, 2 purcha
 - **Repeated events:** `SELECT DISTINCT user_id` per step removes them; the grain of each step CTE is one row per user. In pandas, `drop_duplicates` or a set does the same.
 - **Skipped steps:** user 5 carted without a view. Joining from `viewed` leaves them out of the cart step, so the funnel is "of the viewers". If you want raw reach per step, count each CTE alone (5 carters in my run, versus 4 in the funnel).
 - **Order:** the simple version asks "did the user ever do each thing". It does not know about order or time windows (see `SQL_ORDERED`, which uses text comparison on ISO timestamps). Sessions and ordering belong to Part 8 and Part 7.
-- **Empty step:** if no one purchased, `COUNT(buyer)` is 0 and `cart_to_buy` is 0 (fine). If no one carted, `bought_users / carted_users` would divide by zero (SQLite returns NULL for division by zero; I did not run that case) and pandas would raise or return inf for a float division; guard with `NULLIF` or an `if`.
+- **Empty step:** if no one purchased, `COUNT(buyer)` is 0 and `cart_to_buy` is 0 (fine). If no one carted, `bought_users / carted_users` would divide by zero (SQLite returns NULL for division by zero; I did not run that case), and the plain Python division in the pandas version would raise `ZeroDivisionError`; guard with `NULLIF` or an `if`.
 - **Duplicate users in the join:** the join key `user_id` is unique in each CTE, so no step can multiply the rows.
 
 **Then explain:**
@@ -5720,7 +5720,7 @@ all region totals: {'East': 200, 'North': 150, 'South': 80, 'West': 70} | averag
 **Then explain:**
 - **Reuse:** the CTE is defined once and referenced four times. A derived table exists only inside the FROM clause that declares it, so I had to write it out four times in `SQL_DERIVED`. In my run, using the name outside its scope fails with `no such table` (see Q40). MySQL's documentation states the same point: a derived table is derived again for each reference (as summarised from the page; I did not run MySQL).
 - **What the engine does:** it may inline the CTE text at each use, or compute it once and keep the result. SQLite 3.45 chose to materialise it when referenced several times: the plan printed `MATERIALIZE region_totals` once. With the `NOT MATERIALIZED` hint the same plan repeated the `SCAN sales` and `GROUP BY` for every reference, so the hint did change the plan; the rows were identical. Both hints parsed and ran on SQLite 3.45.
-- **Other engines (not executed here):** PostgreSQL's documentation says a CTE referenced once is inlined by default and one referenced more than once is materialised (the version that introduced inlining is not stated on the page I read; I recall 12, treat as unverified); both hints exist there. MySQL 8.x has CTEs but, as far as I know, no materialisation hint. Check each engine's manual.
+- **Other engines (not executed here):** since PostgreSQL 12, a CTE referenced once is inlined by default and one referenced more than once is materialised, and both hints exist there. MySQL 8 has no `MATERIALIZED` keyword, but its `MERGE` and `NO_MERGE` optimizer hints apply to CTEs; `NO_MERGE` asks for materialisation. Check each engine's manual.
 - **Readability:** naming the intermediate result and giving it a business name beats a four-times-pasted subquery, and one edit fixes all uses.
 - **pandas:** `region_totals` is a variable; `avg_total` and `best_total` are scalars computed once and broadcast with `assign`. Nothing is recomputed, which is the behaviour a materialised CTE gives you.
 - **Not the same as a view or temp table:** a CTE lives for one statement only.
@@ -6612,7 +6612,7 @@ LIMIT / OFFSET with expressions on SQLite 3.45:
 - **Why `AVG` and not just a pick:** for even n the median is the mean of the two middle rows; for odd n the `AVG` of one row is that row. One formula covers both.
 - **Why `LIMIT 2 - n % 2`:** it equals 1 when n is odd and 2 when n is even.
 - **LIMIT and OFFSET with expressions:** SQLite 3.45 accepted `LIMIT 1 + 1`, `LIMIT (SELECT 2)` and `OFFSET (3 - 1) / 2`, and also `LIMIT -1` (no limit). `OFFSET` alone, without `LIMIT`, is a syntax error. PostgreSQL accepts expressions there, as I recall; MySQL, as I recall, wants literals or variables for `LIMIT` and `OFFSET` (a scalar subquery there is not allowed); neither was executed here.
-- **Easier engines (not executed):** PostgreSQL, Snowflake and Oracle offer `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)`; BigQuery has `PERCENTILE_CONT` as an analytic function; SQLite 3.45 has neither. Check each manual.
+- **Easier engines (not executed):** PostgreSQL, Snowflake and Oracle offer `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)`; BigQuery has `PERCENTILE_CONT` as an analytic function; SQLite 3.45 has neither. SQLite 3.51.0 and later can provide `median()` and `percentile_cont(x, p)`, but only in builds compiled with `SQLITE_ENABLE_PERCENTILE`, so do not assume your build has them. Check each manual.
 - **Window version:** `ROW_NUMBER` and `COUNT` windows give the middle rows without a LIMIT trick (Parts 4-5).
 - **pandas:** `Series.median()` skips NaN by default (`skipna=True`) and returns NaN for an empty or all-NaN Series, which is the same thing the SQL returns; the code asserts equality for all eight scenarios.
 
@@ -6796,7 +6796,7 @@ assert: SQL == pandas
 - Forgetting that the first order is dropped (and not realising it silently).
 - In pandas, `expanding().mean()` without `shift`, which includes the current row, or `shift` on the whole frame instead of per group.
 
-### Q39 ⭐ 🔴 Correlated subquery performance, concept and equivalence: a correlated COUNT subquery runs once per outer row, so n outer rows and m inner rows may cost about n times m without an index. Using orders(order_id, customer_id, amount) and customers(customer_id, name), write the customers with more than 3 orders as a correlated subquery in WHERE, as IN with GROUP BY HAVING, and as a join to a derived table, confirm the three give identical results on small data, and state how an index on orders(customer_id) and the optimiser's decorrelation change things (hedged by engine, not executed). Say EXPLAIN-level work belongs to Part 11.
+### Q39 ⭐⭐ 🔴 Correlated subquery performance, concept and equivalence: a correlated COUNT subquery runs once per outer row, so n outer rows and m inner rows may cost about n times m without an index. Using orders(order_id, customer_id, amount) and customers(customer_id, name), write the customers with more than 3 orders as a correlated subquery in WHERE, as IN with GROUP BY HAVING, and as a join to a derived table, confirm the three give identical results on small data, and state how an index on orders(customer_id) and the optimiser's decorrelation change things (hedged by engine, not executed). Say EXPLAIN-level work belongs to Part 11.
 **Asked at:** datadriven.io subquery interview patterns and a LetsDataScience CTE-vs-subquery guide, not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** A correlated `COUNT` in `WHERE` is run once for each customer row, so without an index it costs roughly customers x orders; `IN` with `GROUP BY ... HAVING` and a join to a derived table compute the counts once and give the same rows, and an index on `orders(customer_id)` turns each inner scan into a lookup.
 
@@ -6964,7 +6964,7 @@ plan (with index): ['SCAN c', 'CORRELATED SCALAR SUBQUERY 1', 'SEARCH o USING CO
 
 ### Q40 ⭐ 🔴 Dialect map for subqueries and CTEs (hedge everything not run on SQLite 3.45): scalar subquery returning many rows (first row in SQLite, error in PostgreSQL and MySQL), alias required on a derived table, ANY/SOME/ALL support, LIMIT inside IN subqueries (MySQL error 1235), UPDATE/DELETE reading the same table (MySQL error 1093), WITH before UPDATE, DELETE and INSERT, MATERIALIZED and NOT MATERIALIZED hints (SQLite 3.35+, PostgreSQL 12+), a derived table referenced once versus a CTE referenced many times, and LATERAL (not covered here). Present a table with a 'verified by running on SQLite' column and a 'hedged, not executed' column.
 **Asked at:** vendor documentation (SQLite, PostgreSQL, MySQL) on subquery expressions, WITH and subquery restrictions, not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
-**Say this first (1 line):** On SQLite 3.45 I ran every row of the table below; the engines differ most on a many-row scalar subquery (SQLite returns the first row, PostgreSQL and MySQL are documented to raise an error), on `ANY`/`ALL` (SQLite has no syntax for them), and on rules about aliases, `LIMIT` in subqueries and modifying the table you read (all of which SQLite accepts); everything else is from the vendor documentation or memory and is marked "not executed".
+**Say this first (1 line):** On SQLite 3.45 (re-run on 3.55.0 with the same results) I ran every row of the table below; the engines differ most on a many-row scalar subquery (SQLite returns the first row, PostgreSQL and MySQL are documented to raise an error), on `ANY`/`ALL` (SQLite has no syntax for them), and on rules about aliases, `LIMIT` in subqueries and modifying the table you read (all of which SQLite accepts); everything else is from the vendor documentation or memory and is marked "not executed".
 
 **Schema and sample data:**
 ```sql
@@ -7101,7 +7101,7 @@ probe("LATERAL (SELECT ...)", "SELECT * FROM prices p, LATERAL (SELECT 1 AS x WH
 
 **Output (my run):**
 ```text
-SQLite version: 3.45.1
+SQLite version: 3.55.0
 
 UPDATE ... FROM result (SQLite):
  id  price
@@ -7177,7 +7177,7 @@ LATERAL (SELECT ...)                           -> ERROR: near "SELECT": syntax e
 | Feature | Verified by running on SQLite 3.45.1 | Hedged, not executed here |
 |---|---|---|
 | Scalar subquery returning many rows | No error; returns the first row it produces (10 with no ORDER BY, 30 with `ORDER BY price DESC`); used in `WHERE price = (...)` it also ran | PostgreSQL and MySQL are documented to raise an error when a scalar subquery returns more than one row |
-| Alias on a derived table | `SELECT * FROM (SELECT 1 AS a)` ran without an alias; two un-aliased derived tables joined fine (a clash of column names gave `ambiguous column name`) | PostgreSQL (before 16, as I recall) and MySQL require an alias; Oracle does not; always write one |
+| Alias on a derived table | `SELECT * FROM (SELECT 1 AS a)` ran without an alias; two un-aliased derived tables joined fine (a clash of column names gave `ambiguous column name`) | MySQL requires an alias, PostgreSQL did until version 16, Oracle does not; always write one |
 | `ANY` / `SOME` / `ALL` | Syntax error for `> ANY (SELECT ...)`, `> ALL` and `= SOME`; emulate with `> (SELECT MIN(...))` and `>= (SELECT MAX(...))` (ran) | PostgreSQL and MySQL support `ANY`, `SOME` and `ALL` with a subquery; MySQL restricts them on `LIMIT` subqueries; semantics on an empty set per the PostgreSQL docs: `ALL` true, `ANY` false |
 | `LIMIT` inside an `IN` subquery | Ran | MySQL raises error 1235 for `LIMIT` inside `IN`/`ALL`/`ANY`/`SOME` subqueries (number from the MySQL 8.4 restrictions page as summarised, not run); workaround is a derived table |
 | `LIMIT`/`OFFSET` with expressions | `LIMIT 1 + 1`, `LIMIT (SELECT COUNT(*) - 1 ...)` and `LIMIT -1 OFFSET 1` ran; `OFFSET` without `LIMIT` is a syntax error | MySQL wants literals or variables as I recall; PostgreSQL accepts `OFFSET` alone and expressions |
@@ -7185,14 +7185,14 @@ LATERAL (SELECT ...)                           -> ERROR: near "SELECT": syntax e
 | `UPDATE ... FROM` | Ran and matches the pandas result | PostgreSQL has it; MySQL and standard SQL use a multi-table `UPDATE` or a correlated subquery instead; SQL Server has `UPDATE ... FROM` with different join syntax |
 | `WITH` before `UPDATE`, `DELETE`, `INSERT` | Ran: `WITH ... UPDATE`, `WITH ... DELETE`, `WITH ... INSERT INTO ... SELECT` and `INSERT INTO ... WITH ... SELECT` | MySQL 8.4: `WITH` before `UPDATE`, `DELETE` and `SELECT`, and `WITH` inside `INSERT ... SELECT` (per its CTE page, as summarised); PostgreSQL also has data-modifying CTEs (`WITH x AS (DELETE ... RETURNING ...)`) |
 | Row-value comparison | `(1, 2) < (1, 3)` is true; `(1, NULL) = (1, 2)` is NULL; `(id, price) IN (SELECT ...)` and `IN (VALUES ...)` ran | PostgreSQL and MySQL support row values as I recall; SQL Server does not |
-| `MATERIALIZED` / `NOT MATERIALIZED` | Both parse and ran (SQLite 3.35 and later); Q32 shows the plan change | PostgreSQL 12 and later has both hints (the version is not on the page I read); I did not check other engines |
+| `MATERIALIZED` / `NOT MATERIALIZED` | Both parse and ran (SQLite 3.35 and later); Q32 shows the plan change | PostgreSQL 12 and later has both hints; MySQL uses `MERGE` / `NO_MERGE` optimizer hints instead |
 | CTE referenced many times, derived table once | A CTE used twice ran; a derived table name used outside its subquery gives `no such table` | MySQL's docs say a derived table is derived again for each reference |
 | CTE order and syntax | A later CTE referenced by an earlier one ran in SQLite; `WITH inside a subquery` ran; two `WITH` keywords in a row is a syntax error | MySQL: a CTE may refer only to earlier CTEs in the list (per its page); one `WITH` per query level |
-| `LATERAL` | Syntax error in SQLite 3.45 | PostgreSQL, MySQL 8.0.14 and later, Oracle (as `LATERAL` and `CROSS APPLY`), SQL Server (`CROSS APPLY`), Snowflake and BigQuery have forms of it; not covered here |
+| `LATERAL` | Syntax error in SQLite 3.45 | PostgreSQL, MySQL 8.0.14 and later, Snowflake and Oracle have `LATERAL`; SQL Server (and Oracle) have `CROSS APPLY`; BigQuery users normally write `CROSS JOIN UNNEST(...)`; see Q42 |
 
 **Edge cases:**
 - **SQLite accepts more than other engines:** a query that runs on SQLite is not proof that it runs elsewhere. The first-row scalar subquery is the dangerous one, since the answer depends on the row order the engine happens to produce.
-- **Version dependence inside SQLite:** `UPDATE ... FROM` needs 3.33, `MATERIALIZED` hints 3.35, `RETURNING` 3.35; the Code block prints `sqlite3.sqlite_version` (3.45.1 in my run).
+- **Version dependence inside SQLite:** `UPDATE ... FROM` needs 3.33, `MATERIALIZED` hints 3.35, `RETURNING` 3.35; the Code block prints `sqlite3.sqlite_version` (3.55.0 in the re-run shown; 3.45.1 originally, with the same rows).
 - **Row order of the many-row scalar subquery:** with no `ORDER BY` the result is not guaranteed; I saw 10 because that row came first.
 
 **Then explain:**
@@ -7201,7 +7201,7 @@ LATERAL (SELECT ...)                           -> ERROR: near "SELECT": syntax e
 - **Honest limit:** this is a map of what I ran and what I recall or read in documentation; in an interview say "I would check the manual for that engine" for any hedged cell.
 
 **Follow-ups:**
-- *Is `LATERAL` covered?* No, not in Part 3; the SQLite syntax error is shown only to prove it is unavailable here.
+- *Is `LATERAL` covered?* Yes, in Q42; the SQLite syntax error here only shows it is unavailable in SQLite.
 - *Why does a derived table need an alias in some engines?* They require every table expression in `FROM` to have a name so columns can be qualified.
 - *How to emulate `ALL`?* `price > ALL (S)` is `price > (SELECT MAX(...))` when S is non-empty; on an empty S, `ALL` is true while `> (SELECT MAX)` is NULL, so add `OR NOT EXISTS`.
 
@@ -7211,3 +7211,336 @@ LATERAL (SELECT ...)                           -> ERROR: near "SELECT": syntax e
 - Using `ANY`/`ALL` in code meant to be portable to SQLite.
 - Quoting MySQL error numbers or PostgreSQL version numbers with more confidence than the source gives.
 
+### Q41 ⭐⭐ 🟡 Upsert from a staging table: dim_customer(customer_id, email, city, updated_at, tier) and today's batch stg_customer(load_id, customer_id, email, city, updated_at), which can hold two rows for one customer and rows older than what is stored. Insert new customers, update existing ones only when the incoming row is newer, make a rerun change nothing, and give the pandas version. Name the MERGE and ON DUPLICATE KEY forms.
+**Asked at:** expert gap-check from practice, no candidate report found; data engineer, analytics engineer and data scientist rounds that cover incremental loads
+**Say this first (1 line):** First reduce the batch to one row per key, then `INSERT ... ON CONFLICT (key) DO UPDATE ... WHERE excluded.updated_at > stored.updated_at`, so new keys are inserted, newer rows update, stale rows are ignored and a rerun is a no-op.
+
+**Schema and sample data:**
+```sql
+CREATE TABLE dim_customer(customer_id INTEGER PRIMARY KEY, email TEXT, city TEXT,
+                          updated_at TEXT, tier TEXT DEFAULT 'basic');
+CREATE TABLE stg_customer(load_id INTEGER PRIMARY KEY, customer_id INTEGER, email TEXT,
+                          city TEXT, updated_at TEXT);
+INSERT INTO dim_customer VALUES
+ (1,'a@x.com','Pune','2025-01-10','gold'),
+ (2,'b@x.com','Delhi','2025-03-01','basic'),
+ (3,'c@x.com','Goa','2025-02-01','silver');
+INSERT INTO stg_customer VALUES
+ (1,1,'a@new.com','Pune','2025-04-01'),
+ (2,2,'b@old.com','Surat','2025-02-01'),
+ (3,4,'d@x.com','Agra','2025-04-02'),
+ (4,4,'d2@x.com','Agra','2025-04-05'),
+ (5,3,'c@x.com','Goa','2025-02-01');
+```
+
+**SQL answer:**
+```sql
+INSERT INTO dim_customer (customer_id, email, city, updated_at)
+SELECT s.customer_id, s.email, s.city, s.updated_at
+FROM stg_customer s
+WHERE NOT EXISTS (SELECT 1 FROM stg_customer n
+                  WHERE n.customer_id = s.customer_id
+                    AND (n.updated_at > s.updated_at
+                         OR (n.updated_at = s.updated_at AND n.load_id > s.load_id)))
+ON CONFLICT (customer_id) DO UPDATE
+SET email = excluded.email, city = excluded.city, updated_at = excluded.updated_at
+WHERE excluded.updated_at > dim_customer.updated_at
+```
+
+**pandas answer:** dedupe the batch, keep only rows newer than the stored ones, update those keys and append the new ones.
+```python
+cols = ["email", "city", "updated_at"]
+d = dim.set_index("customer_id")
+latest = (stg.sort_values(["customer_id", "updated_at", "load_id"])
+             .drop_duplicates("customer_id", keep="last")
+             .set_index("customer_id")[cols])
+stored_ts = d["updated_at"].reindex(latest.index).fillna("")
+newer = latest[latest["updated_at"] > stored_ts]
+to_update = newer.index.intersection(d.index)
+d.loc[to_update, cols] = newer.loc[to_update]
+inserts = newer.loc[newer.index.difference(d.index)].assign(tier="basic")
+pd_df = pd.concat([d, inserts]).sort_index().rename_axis("customer_id").reset_index()
+```
+
+**Example:**
+- Customer 1: incoming 2025-04-01 is newer than 2025-01-10, so email changes. `tier` is not in the column list, so `gold` stays.
+- Customer 2: incoming 2025-02-01 is older than 2025-03-01. Ignored.
+- Customer 3: same timestamp. The guard is strict `>`, so nothing changes.
+- Customer 4: two rows in the batch; the 2025-04-05 one wins. It is new, so it is inserted and `tier` takes the default `basic`.
+
+**Code:** run with `python3 -I`.
+```python
+# Q41: upsert a staging batch into a dimension table, newest row wins, safe to rerun
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE dim_customer(customer_id INTEGER PRIMARY KEY, email TEXT, city TEXT,
+                          updated_at TEXT, tier TEXT DEFAULT 'basic');
+CREATE TABLE stg_customer(load_id INTEGER PRIMARY KEY, customer_id INTEGER, email TEXT,
+                          city TEXT, updated_at TEXT);
+INSERT INTO dim_customer VALUES
+ (1,'a@x.com','Pune','2025-01-10','gold'),
+ (2,'b@x.com','Delhi','2025-03-01','basic'),
+ (3,'c@x.com','Goa','2025-02-01','silver');
+INSERT INTO stg_customer VALUES
+ (1,1,'a@new.com','Pune','2025-04-01'),
+ (2,2,'b@old.com','Surat','2025-02-01'),
+ (3,4,'d@x.com','Agra','2025-04-02'),
+ (4,4,'d2@x.com','Agra','2025-04-05'),
+ (5,3,'c@x.com','Goa','2025-02-01');
+"""
+SQL_UPSERT = """
+INSERT INTO dim_customer (customer_id, email, city, updated_at)
+SELECT s.customer_id, s.email, s.city, s.updated_at
+FROM stg_customer s
+WHERE NOT EXISTS (SELECT 1 FROM stg_customer n
+                  WHERE n.customer_id = s.customer_id
+                    AND (n.updated_at > s.updated_at
+                         OR (n.updated_at = s.updated_at AND n.load_id > s.load_id)))
+ON CONFLICT (customer_id) DO UPDATE
+SET email = excluded.email, city = excluded.city, updated_at = excluded.updated_at
+WHERE excluded.updated_at > dim_customer.updated_at
+"""
+ALL_ROWS = "SELECT * FROM dim_customer ORDER BY customer_id"
+
+def fresh():
+    con = sqlite3.connect(":memory:")
+    con.executescript(SCHEMA)
+    return con
+
+con = fresh()
+before = con.total_changes
+con.execute(SQL_UPSERT)
+first_run = con.total_changes - before
+sql_df = pd.read_sql_query(ALL_ROWS, con)
+print(f"first run changed {first_run} rows")
+print(sql_df.to_string(index=False))
+before = con.total_changes
+con.execute(SQL_UPSERT)
+print("second run changed", con.total_changes - before, "rows")
+assert pd.read_sql_query(ALL_ROWS, con).equals(sql_df)
+
+# wrong 1: no freshness guard, so an older row overwrites a newer one
+bad = fresh()
+bad.execute(SQL_UPSERT.replace("WHERE excluded.updated_at > dim_customer.updated_at", ""))
+print("\nwithout the guard, customer 2:",
+      bad.execute("SELECT city, updated_at FROM dim_customer WHERE customer_id = 2").fetchone())
+
+# wrong 2: INSERT OR REPLACE deletes the old row, so unlisted columns fall back to defaults
+rep = fresh()
+rep.execute("""INSERT OR REPLACE INTO dim_customer (customer_id, email, city, updated_at)
+               SELECT customer_id, email, city, updated_at FROM stg_customer WHERE load_id = 1""")
+print("after INSERT OR REPLACE, customer 1:",
+      rep.execute("SELECT email, tier FROM dim_customer WHERE customer_id = 1").fetchone())
+
+# pandas, from the original data
+src = fresh()
+dim = pd.read_sql_query(ALL_ROWS, src)
+stg = pd.read_sql_query("SELECT * FROM stg_customer", src)
+# pd:main
+cols = ["email", "city", "updated_at"]
+d = dim.set_index("customer_id")
+latest = (stg.sort_values(["customer_id", "updated_at", "load_id"])
+             .drop_duplicates("customer_id", keep="last")
+             .set_index("customer_id")[cols])
+stored_ts = d["updated_at"].reindex(latest.index).fillna("")
+newer = latest[latest["updated_at"] > stored_ts]
+to_update = newer.index.intersection(d.index)
+d.loc[to_update, cols] = newer.loc[to_update]
+inserts = newer.loc[newer.index.difference(d.index)].assign(tier="basic")
+pd_df = pd.concat([d, inserts]).sort_index().rename_axis("customer_id").reset_index()
+# pd:end
+print("\npandas:")
+print(pd_df.to_string(index=False))
+pd.testing.assert_frame_equal(sql_df, pd_df, check_dtype=False)
+assert first_run == 2
+print("asserts passed: SQL == pandas; rerun changes nothing")
+```
+
+**Output (my run):**
+```text
+first run changed 2 rows
+ customer_id     email  city updated_at   tier
+           1 a@new.com  Pune 2025-04-01   gold
+           2   b@x.com Delhi 2025-03-01  basic
+           3   c@x.com   Goa 2025-02-01 silver
+           4  d2@x.com  Agra 2025-04-05  basic
+second run changed 0 rows
+
+without the guard, customer 2: ('Surat', '2025-02-01')
+after INSERT OR REPLACE, customer 1: ('a@new.com', 'basic')
+
+pandas:
+ customer_id     email  city updated_at   tier
+           1 a@new.com  Pune 2025-04-01   gold
+           2   b@x.com Delhi 2025-03-01  basic
+           3   c@x.com   Goa 2025-02-01 silver
+           4  d2@x.com  Agra 2025-04-05  basic
+asserts passed: SQL == pandas; rerun changes nothing
+```
+
+**Edge cases:**
+- **Two batch rows for one key:** always dedupe first. PostgreSQL rejects the statement ("ON CONFLICT DO UPDATE command cannot affect row a second time"; not executed here), and `MERGE` there has the same rule. SQLite would apply the rows one after another, so the result would depend on their order.
+- **Ties on `updated_at` inside the batch:** broken by the larger `load_id`. A tie with the stored row is ignored; use `>=` only if a re-sent row with the same timestamp should overwrite.
+- **NULL `updated_at`:** `excluded.updated_at > ...` is unknown, so the row never updates; a NULL stored value can never be replaced either. Make the column `NOT NULL` or `COALESCE` it (not run here).
+- **SQLite parser quirk:** with a `SELECT` source, the SELECT needs a `WHERE` clause (use `WHERE true` if it has none) before `ON CONFLICT`.
+
+**Then explain:**
+- **What makes it idempotent:** the key constraint stops duplicate inserts and the freshness guard stops repeat updates. My second run changed 0 rows.
+- **`INSERT OR REPLACE` is not an upsert:** it deletes the old row and inserts a new one, so unlisted columns fall back to their defaults (my run turned `gold` into `basic`). Foreign keys and triggers can also be affected.
+- **`MERGE` (not executed here):** PostgreSQL 15+, SQL Server, Oracle, BigQuery and Snowflake use `MERGE INTO target USING source ON key WHEN MATCHED AND source.updated_at > target.updated_at THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...`. Exact clauses differ, and engines differ on what happens when two source rows match one target row, so dedupe the source.
+- **MySQL (not executed here):** `INSERT ... ON DUPLICATE KEY UPDATE`. It has no `WHERE` on the update part, so the guard goes inside each assignment with `IF(...)`, and the column used in the test must be assigned last. The manual marks `VALUES()` there as deprecated in favour of a row alias.
+- **pandas:** there is no upsert call for this; write the three steps (dedupe, compare timestamps, update and append). `DataFrame.update` skips NaN values, so I assign with `.loc` to copy NULLs as well.
+
+**Follow-ups:**
+- *How do you keep history instead of overwriting?* A type 2 dimension: close the old row with an end date and insert a new one, in one transaction.
+- *Is `ON CONFLICT` safe with two loaders at once?* The unique constraint prevents duplicate keys; isolation behaviour is engine specific, so check it for yours.
+- *How do you delete keys that vanished from the source?* Only if the batch is a full snapshot: an anti-join delete, or `WHEN NOT MATCHED BY SOURCE` where the engine has it.
+
+**Common mistakes:**
+- Delete-then-insert outside a transaction.
+- Forgetting to dedupe the staging table.
+- No freshness guard, so late-arriving data overwrites newer data (my run moved customer 2 back to Surat).
+- Using `INSERT OR REPLACE` and losing columns.
+
+### Q42 ⭐ 🟡 LATERAL join (CROSS APPLY in SQL Server): customers(customer_id, name) and orders(order_id, customer_id, amount). Return each customer's two largest orders with a subquery in FROM that refers to the current customer. Show the version that keeps customers with no orders, compare with a correlated scalar subquery and a window function, and say which engines support it.
+**Asked at:** expert gap-check from practice, no candidate report found; senior analyst and data engineer rounds on PostgreSQL, Snowflake or SQL Server
+**Say this first (1 line):** `LATERAL` lets a subquery in `FROM` use columns of the tables before it, so it runs once per customer like a correlated subquery but can return several rows and several columns.
+
+**Schema and sample data:** Chitra has no orders.
+```sql
+CREATE TABLE customers(customer_id INTEGER, name VARCHAR);
+CREATE TABLE orders(order_id INTEGER, customer_id INTEGER, amount INTEGER);
+INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chitra');
+INSERT INTO orders VALUES (101,1,50),(102,1,200),(103,1,120),(104,2,80);
+```
+
+**SQL answer:** run in DuckDB, because SQLite has no `LATERAL`.
+```sql
+SELECT c.name, t.order_id, t.amount
+FROM customers c
+CROSS JOIN LATERAL (SELECT o.order_id, o.amount
+                    FROM orders o
+                    WHERE o.customer_id = c.customer_id
+                    ORDER BY o.amount DESC, o.order_id
+                    LIMIT 2) AS t
+ORDER BY c.name, t.amount DESC, t.order_id
+```
+To keep customers with no orders, use `LEFT JOIN LATERAL (...) AS t ON TRUE`.
+
+**pandas answer:** sort, take `head(2)` per group, then merge (inner or left).
+```python
+top2 = (orders.sort_values(["customer_id", "amount", "order_id"], ascending=[True, False, True])
+        .groupby("customer_id").head(2))
+
+def shape(how):
+    out = customers.merge(top2, on="customer_id", how=how)
+    return (out.sort_values(["name", "amount", "order_id"], ascending=[True, False, True])
+            [["name", "order_id", "amount"]].reset_index(drop=True))
+
+pd_cross, pd_left = shape("inner"), shape("left")
+```
+
+**Example:** for Asha the subquery sees only her three orders, sorts them and returns 200 and 120. Ben has one order, so one row. Chitra's subquery returns nothing: `CROSS JOIN LATERAL` drops her, `LEFT JOIN LATERAL ... ON TRUE` keeps her with NULLs.
+
+**Code:** run with `python3 -I` (needs `duckdb`).
+```python
+# Q42: LATERAL join for the top 2 orders per customer (DuckDB); SQLite has no LATERAL
+import sqlite3
+import duckdb
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE customers(customer_id INTEGER, name VARCHAR);
+CREATE TABLE orders(order_id INTEGER, customer_id INTEGER, amount INTEGER);
+INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chitra');
+INSERT INTO orders VALUES (101,1,50),(102,1,200),(103,1,120),(104,2,80);
+"""
+SQL_CROSS = """
+SELECT c.name, t.order_id, t.amount
+FROM customers c
+CROSS JOIN LATERAL (SELECT o.order_id, o.amount
+                    FROM orders o
+                    WHERE o.customer_id = c.customer_id
+                    ORDER BY o.amount DESC, o.order_id
+                    LIMIT 2) AS t
+ORDER BY c.name, t.amount DESC, t.order_id
+"""
+SQL_LEFT = SQL_CROSS.replace("CROSS JOIN LATERAL", "LEFT JOIN LATERAL").replace(
+    ") AS t\n", ") AS t ON TRUE\n")
+
+duck = duckdb.connect()
+duck.execute(SCHEMA)
+cross = duck.execute(SQL_CROSS).df()
+left = duck.execute(SQL_LEFT).df()
+print("duckdb", duckdb.__version__)
+print("CROSS JOIN LATERAL:")
+print(cross.to_string(index=False))
+print("\nLEFT JOIN LATERAL ... ON TRUE:")
+print(left.to_string(index=False))
+
+lite = sqlite3.connect(":memory:")
+lite.executescript(SCHEMA)
+try:
+    lite.execute(SQL_CROSS)
+except sqlite3.OperationalError as e:
+    print("\nSQLite:", e)
+
+customers = pd.read_sql_query("SELECT * FROM customers", lite)
+orders = pd.read_sql_query("SELECT * FROM orders", lite)
+# pd:main
+top2 = (orders.sort_values(["customer_id", "amount", "order_id"], ascending=[True, False, True])
+        .groupby("customer_id").head(2))
+
+def shape(how):
+    out = customers.merge(top2, on="customer_id", how=how)
+    return (out.sort_values(["name", "amount", "order_id"], ascending=[True, False, True])
+            [["name", "order_id", "amount"]].reset_index(drop=True))
+
+pd_cross, pd_left = shape("inner"), shape("left")
+# pd:end
+pd.testing.assert_frame_equal(cross, pd_cross, check_dtype=False)
+pd.testing.assert_frame_equal(left, pd_left, check_dtype=False)
+print("\nasserts passed: LATERAL == pandas (inner and left)")
+```
+
+**Output (my run):**
+```text
+duckdb 2.0.1
+CROSS JOIN LATERAL:
+name  order_id  amount
+Asha       102     200
+Asha       103     120
+ Ben       104      80
+
+LEFT JOIN LATERAL ... ON TRUE:
+  name  order_id  amount
+  Asha       102     200
+  Asha       103     120
+   Ben       104      80
+Chitra      <NA>    <NA>
+
+SQLite: near "SELECT": syntax error
+
+asserts passed: LATERAL == pandas (inner and left)
+```
+
+**Edge cases:**
+- **Ties:** `ORDER BY amount DESC, order_id` makes `LIMIT 2` deterministic. To keep all ties, use `RANK` (Part 4).
+- **No matching rows:** choose `CROSS` or `LEFT` deliberately.
+- **`ORDER BY` inside the subquery** picks which rows survive `LIMIT`; the outer `ORDER BY` still decides the output order.
+
+**Then explain:**
+- **Versus a scalar subquery:** a scalar subquery returns one column of one row. `LATERAL` can return `order_id` and `amount` together, and more than one row.
+- **Versus a window function:** `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY amount DESC)` then `<= 2` is the portable answer (Part 4). `LATERAL` can be cheaper when there are few outer rows and an index on `(customer_id, amount)`, because each lookup stops after N rows; check the plan, I did not measure it.
+- **Support (hedged, only DuckDB was run):** PostgreSQL and MySQL 8.0.14+ have `LATERAL`; Snowflake has `LATERAL`; SQL Server uses `CROSS APPLY` and `OUTER APPLY`; Oracle 12c+ has both spellings. In BigQuery the usual correlated form is `CROSS JOIN UNNEST(...)`; check the current docs for `LATERAL`. SQLite raised a syntax error in my run.
+
+**Follow-ups:**
+- *Write it without `LATERAL` in SQLite.* A window function, or `WHERE order_id IN (SELECT ... LIMIT 2)` correlated on the customer.
+- *Where else is it useful?* Expanding arrays or JSON per row, and "latest event before this timestamp" lookups.
+
+**Common mistakes:**
+- Forgetting `ON TRUE` after `LEFT JOIN LATERAL`.
+- Using an inner lateral join and silently losing customers with no rows.
+- Omitting the tie-break inside the subquery.

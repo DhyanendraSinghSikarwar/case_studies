@@ -1,7 +1,7 @@
 # Book 4 — Part 7: CI/CD for ML, GitHub Actions, model registry
 
 **Topic:** CI/CD for ML: CI for ML code (lint, unit tests, data tests, training smoke tests), CD for models versus code, GitHub Actions (workflows, triggers, matrix, caching, secrets, OIDC to cloud, environments and approvals, reusable workflows, self-hosted and GPU runners, artifacts, concurrency), pipeline-as-code, continuous training triggers, model registry promotion (aliases, approvals, lineage, rollback), promotion gates (metric thresholds, fairness checks, shadow and canary tie-in), GitOps with Argo CD and Flux at concept level, Jenkins and GitLab CI comparison, Docker image build, scan and push in CI, semantic versioning of models and data, release notes and model cards, rollback and blue-green for models, CI cost and time optimisation, and security (secrets, supply chain, SBOM at concept level)
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 15, ⭐⭐ 15, ⭐ 10)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 41 (⭐⭐⭐ 13, ⭐⭐ 20, ⭐ 8)  |  **Date:** 2026-10-26, refreshed 2026-12-24  |  **Status:** answered; 2026 refresh done
 
 Scope note: Part 1 owns Git, pre-commit and pytest for ML code; Part 2 owns Docker (images, tags, scanning concepts); Part 3 owns Kubernetes, Helm and cluster rollouts; Part 4 owns DVC, MLflow and registry basics and governance; Part 5 owns pipelines and orchestration; Part 6 owns serving and rollout mechanics (shadow, canary, blue-green); Part 8 owns model monitoring, drift and data-quality monitoring; Part 9 owns feature stores, Kafka and Spark; Parts 10 and 11 own AWS, Azure and GCP services (IAM depth); Part 12 owns cost and system design in depth; Book 2 owns LLM internals; Book 3 owns SQL; Book 6 owns product and business. This part owns the automation around them: CI workflows, promotion gates, CD and rollback.
 
@@ -974,7 +974,7 @@ bad exit=1
 - Letting the same person trigger and approve.
 - Assuming a `wait timer` is a security control; it is only a delay.
 
-### Q8 ⭐⭐⭐ 🟡 Caching in GitHub Actions for ML CI: what to cache and what not to. Explain actions/cache with key and restore-keys, hashFiles on requirements or a lock file, the setup-python cache option, why a cache key that never changes serves stale wheels and a key that changes every run never hits, scoping (a cache saved on a PR branch is not visible to unrelated branches; check current docs), the repository cache size limit (check current docs), and why you should not cache models or datasets there (use the registry or DVC remote; Part 4). Write the workflow, then a Python script that computes a hashFiles-style key from a requirements file and show the key changing when a pin changes. Docker layer caching is Part 2; do not repeat it.
+### Q8 ⭐⭐ 🟡 Caching in GitHub Actions for ML CI: what to cache and what not to. Explain actions/cache with key and restore-keys, hashFiles on requirements or a lock file, the setup-python cache option, why a cache key that never changes serves stale wheels and a key that changes every run never hits, scoping (a cache saved on a PR branch is not visible to unrelated branches; check current docs), the repository cache size limit (check current docs), and why you should not cache models or datasets there (use the registry or DVC remote; Part 4). Write the workflow, then a Python script that computes a hashFiles-style key from a requirements file and show the key changing when a pin changes. Docker layer caching is Part 2; do not repeat it.
 **Asked at:** GitHub documentation and blog (docs.github.com OIDC in AWS, 'control deployments' on environments and protection rules, github.blog reusable workflows, aws-actions configure-aws-credentials marketplace page; search snippets only, docs.github.com could not be opened because WebFetch failed with getaddrinfo ENOTFOUND); official docs, not interview reports; DevOps, MLOps and ML engineer roles that own CI/CD | Expert extension: no source found for the exact question; the topic follows from the GitHub and MLflow behaviour tested in this sandbox and from general CI/CD practice, and Wave B must verify against current docs; MLOps, ML platform and ML engineer roles, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** Cache dependency downloads with a key built from the lockfile hash and a `restore-keys` fallback, and keep models and datasets out of the Actions cache.
 
@@ -2125,7 +2125,7 @@ ERROR: failed to connect to the docker API at unix:///var/run/docker.sock; check
 - Pinning actions by a moving tag (`@v3`) only, when a SHA pin would protect from a rewritten tag.
 - Scanning one build and pushing another.
 
-### Q15 ⭐⭐⭐ 🟡 Semantic versioning for models and for data. Explain what MAJOR, MINOR and PATCH mean for a model contract (input schema or output meaning changes is MAJOR, retrain on new data with the same contract is MINOR or PATCH by policy, a bug fix in preprocessing is PATCH), why the data version is a separate identifier (a dataset hash or date) recorded next to the model version, and a composite release identifier such as 2.3.1+data.20261001.git.ab12cd3. Write a script that decides the bump from a list of change labels, tags a temp git repository with git tag -a, and shows git describe and version-sorted tags; run it and show the output. Part 1 covers versioning a Python package; here it is the model and data contract.
+### Q15 ⭐⭐ 🟡 Semantic versioning for models and for data. Explain what MAJOR, MINOR and PATCH mean for a model contract (input schema or output meaning changes is MAJOR, retrain on new data with the same contract is MINOR or PATCH by policy, a bug fix in preprocessing is PATCH), why the data version is a separate identifier (a dataset hash or date) recorded next to the model version, and a composite release identifier such as 2.3.1+data.20261001.git.ab12cd3. Write a script that decides the bump from a list of change labels, tags a temp git repository with git tag -a, and shows git describe and version-sorted tags; run it and show the output. Part 1 covers versioning a Python package; here it is the model and data contract.
 **Asked at:** MLOps interview question banks and guides (goodspace.ai MLOps interview questions, wecreateproblems.com MLOps interview questions, Devinterview-io mlops-interview-questions on GitHub, towardsai '101 ML LLM agentic AIOps interview questions', dev.to 'top MLOps interview questions'; search snippets only, not opened); editorial question lists, not verified candidate reports; MLOps, ML platform and ML engineer roles at IT-services firms, product companies and GCCs | Expert extension: no source found for the exact question; the topic follows from the GitHub and MLflow behaviour tested in this sandbox and from general CI/CD practice, and Wave B must verify against current docs; MLOps, ML platform and ML engineer roles, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** I version the model contract with MAJOR.MINOR.PATCH (input or output meaning change is MAJOR), keep the data version as a separate id, and join them into one release id so I can trace any prediction back to model, data and code.
 
@@ -3594,7 +3594,7 @@ Not executed: the GitHub environment with required reviewers, who may approve, a
 - A break-glass path that skips all checks and leaves no tag.
 - Letting the training job write `approved_by`.
 
-### Q25 ⭐⭐ 🟡 Release notes and model cards generated in CI. Explain what a release note for a model should contain (version, data version, git SHA, what changed, metrics versus the previous champion, known limitations, rollback target), generating it from the registry and metrics files instead of writing it by hand, attaching it to a GitHub Release, and the changelog from tags. Write a script that takes two metrics JSON files and tag names and prints markdown release notes with a metric-diff table, run it on sample data and show the output. Part 4 owns what a model card contains; this is the automation.
+### Q25 ⭐ 🟡 Release notes and model cards generated in CI. Explain what a release note for a model should contain (version, data version, git SHA, what changed, metrics versus the previous champion, known limitations, rollback target), generating it from the registry and metrics files instead of writing it by hand, attaching it to a GitHub Release, and the changelog from tags. Write a script that takes two metrics JSON files and tag names and prints markdown release notes with a metric-diff table, run it on sample data and show the output. Part 4 owns what a model card contains; this is the automation.
 **Asked at:** MLOps interview question banks and guides (goodspace.ai MLOps interview questions, wecreateproblems.com MLOps interview questions, Devinterview-io mlops-interview-questions on GitHub, towardsai '101 ML LLM agentic AIOps interview questions', dev.to 'top MLOps interview questions'; search snippets only, not opened); editorial question lists, not verified candidate reports; MLOps, ML platform and ML engineer roles at IT-services firms, product companies and GCCs | GitHub documentation and blog (docs.github.com OIDC in AWS, 'control deployments' on environments and protection rules, github.blog reusable workflows, aws-actions configure-aws-credentials marketplace page; search snippets only, docs.github.com could not be opened because WebFetch failed with getaddrinfo ENOTFOUND); official docs, not interview reports; DevOps, MLOps and ML engineer roles that own CI/CD
 **Say this first (1 line):** I generate the release note from the registry and metrics files in CI, so it is always consistent with what shipped and nobody types numbers by hand.
 
@@ -4456,7 +4456,7 @@ The saving percentage comes from my assumptions (30 percent docs-only PRs, 40 pe
 - Counting only wall-clock time.
 - Forgetting that cancelled runs still burn some minutes.
 
-### Q31 ⭐ 🔴 Supply-chain security for ML CI. Explain why tags are mutable (the March 2025 tj-actions/changed-files compromise rewrote tags, so pinning to a tag did not help while a full commit SHA did), pinning third-party actions to SHAs and updating them with Dependabot or Renovate, least-privilege permissions, pull_request_target, dependency pinning with hashes, and loading pickled models from untrusted places. Write a scanner script that flags uses: lines not pinned to a 40-character SHA and workflows without a permissions block, run it on a good and a bad sample tree and show the output.
+### Q31 ⭐⭐ 🔴 Supply-chain security for ML CI. Explain why tags are mutable (the March 2025 tj-actions/changed-files compromise rewrote tags, so pinning to a tag did not help while a full commit SHA did), pinning third-party actions to SHAs and updating them with Dependabot or Renovate, least-privilege permissions, pull_request_target, dependency pinning with hashes, and loading pickled models from untrusted places. Write a scanner script that flags uses: lines not pinned to a 40-character SHA and workflows without a permissions block, run it on a good and a bad sample tree and show the output.
 **Asked at:** Actions supply-chain incident reports (orca.security, wiz.io, infoworld.com, phoenix.security, securityboulevard.com on the March 2025 tj-actions/changed-files compromise CVE-2025-30066; search snippets only, not opened; nothing found on SBOM or provenance attestations); security vendor posts, not interview reports; DevSecOps, platform and MLOps roles | GitHub documentation and blog (docs.github.com OIDC in AWS, 'control deployments' on environments and protection rules, github.blog reusable workflows, aws-actions configure-aws-credentials marketplace page; search snippets only, docs.github.com could not be opened because WebFetch failed with getaddrinfo ENOTFOUND); official docs, not interview reports; DevOps, MLOps and ML engineer roles that own CI/CD
 **Say this first (1 line):** A tag like `@v4` can be moved by whoever controls that repo, so I pin every third-party action to a full 40-character commit SHA, give each workflow the least permissions it needs, never run untrusted PR code with secrets, and never unpickle a model I did not produce.
 
@@ -4761,7 +4761,7 @@ trivy: not installed
 - Signing tags, not digests.
 - Generating the SBOM once and never attaching it to the release.
 
-### Q33 ⭐ 🔴 GitOps for model deployment with Argo CD or Flux at concept level. Explain the pull model (a controller in the cluster syncs the cluster to a Git repo) versus a CI job that runs kubectl apply, an Argo CD Application manifest (repoURL, path, destination, syncPolicy), automated sync, prune and self-heal, Flux's controllers and Kustomization, a separate config repo, a CI job that opens a PR bumping the image digest or model version in values.yaml, and rollback as git revert. Parse an Application manifest with pyyaml, then in a temp git repository bump a values file by script, show the git diff and revert it as a rollback. Argo CD and Flux were not executed. Part 3 owns Kubernetes and Helm.
+### Q33 ⭐⭐ 🔴 GitOps for model deployment with Argo CD or Flux at concept level. Explain the pull model (a controller in the cluster syncs the cluster to a Git repo) versus a CI job that runs kubectl apply, an Argo CD Application manifest (repoURL, path, destination, syncPolicy), automated sync, prune and self-heal, Flux's controllers and Kustomization, a separate config repo, a CI job that opens a PR bumping the image digest or model version in values.yaml, and rollback as git revert. Parse an Application manifest with pyyaml, then in a temp git repository bump a values file by script, show the git diff and revert it as a rollback. Argo CD and Flux were not executed. Part 3 owns Kubernetes and Helm.
 **Asked at:** GitOps comparison posts (devtron.ai, codefresh.io, earthly.dev, harness.io, oneuptime.com 2026 Argo CD versus Flux; search snippets only, not opened); vendor and editorial blogs, nothing found on ML-specific GitOps or interview lists; platform and DevOps roles with ML workloads | MLOps interview question banks and guides (goodspace.ai MLOps interview questions, wecreateproblems.com MLOps interview questions, Devinterview-io mlops-interview-questions on GitHub, towardsai '101 ML LLM agentic AIOps interview questions', dev.to 'top MLOps interview questions'; search snippets only, not opened); editorial question lists, not verified candidate reports; MLOps, ML platform and ML engineer roles at IT-services firms, product companies and GCCs
 **Say this first (1 line):** In GitOps a controller inside the cluster keeps pulling a config repo and makes the cluster match it, so a deploy is a merged PR that bumps an image digest or model version, and a rollback is a `git revert`.
 
@@ -5753,7 +5753,7 @@ repo:acme@111/churn@222:environment:production
 - Treating a green CI as proof of model quality.
 - Believing actionlint verifies cloud permissions.
 
-### Q40 ⭐ 🔴 CI/CD for an LLM application, kept to the CI side (Book 2 owns LLM internals and RAG). Explain versioning prompts and configs in Git, a golden evaluation set run on every PR, deterministic checks (format, schema, banned content) versus LLM-as-judge scores (noisy, cost per run, needs repeated runs and a tolerance), threshold gates on a sampled subset, caching of model calls, and secrets for API keys. Implement the evaluation gate with a stub model function (no real API call, so say the real provider call is not executed), a tolerance for noise, and pytest cases, and run it.
+### Q40 ⭐⭐ 🔴 CI/CD for an LLM application, kept to the CI side (Book 2 owns LLM internals and RAG). Explain versioning prompts and configs in Git, a golden evaluation set run on every PR, deterministic checks (format, schema, banned content) versus LLM-as-judge scores (noisy, cost per run, needs repeated runs and a tolerance), threshold gates on a sampled subset, caching of model calls, and secrets for API keys. Implement the evaluation gate with a stub model function (no real API call, so say the real provider call is not executed), a tolerance for noise, and pytest cases, and run it.
 **Asked at:** MLOps interview question banks and guides (goodspace.ai MLOps interview questions, wecreateproblems.com MLOps interview questions, Devinterview-io mlops-interview-questions on GitHub, towardsai '101 ML LLM agentic AIOps interview questions', dev.to 'top MLOps interview questions'; search snippets only, not opened); editorial question lists, not verified candidate reports; MLOps, ML platform and ML engineer roles at IT-services firms, product companies and GCCs | Expert extension: no source found for the exact question; the topic follows from the GitHub and MLflow behaviour tested in this sandbox and from general CI/CD practice, and Wave B must verify against current docs; MLOps, ML platform and ML engineer roles, including IT-services firms, product companies and GCCs
 **Say this first (1 line):** Keep prompts and configs in Git, run a golden evaluation set on every PR, split the checks into cheap deterministic ones (format, schema, banned content) that must pass and noisy LLM-judge scores that are repeated, averaged and compared with a tolerance, and keep the API key out of fork PRs.
 
@@ -5942,3 +5942,216 @@ exit=0
 - Running the key-holding job on fork PRs.
 - Calling a real API in every unit test.
 
+### Q41 ⭐⭐ 🟡 How do you version, gate and roll back the prompt, the model version and the tool definitions of an LLM app together in CI/CD?
+**Asked at:** Expert extension: a 2026 topic added from the trend review (research_notes/trends_2026/Book4.md, search snippets only) and general CI/CD practice; no source was found that reports this exact question from a named company; MLOps, ML platform and LLM application engineer roles
+**Say this first (1 line):** I treat prompt, pinned model snapshot, parameters, tool definitions and eval set as one release with one id, accept an eval report only if it was produced for that id, promote by moving a pointer, and roll back by moving it to the previous id.
+
+**Then explain:**
+- **Why together.** Behaviour comes from the combination. A new tool argument with an old prompt, or a new model with an old prompt, is a release nobody tested. A prompt registry plus a separately edited tool schema gives you exactly that.
+- **The manifest.** One file in Git: prompt text (or its hash), a dated model snapshot rather than a `latest` alias, sampling parameters, tool definitions, retrieval settings if any, and the eval set version. Its hash is the release id. Stamp the id on every request trace.
+- **Gate.** The eval report carries the release id. CI blocks if the ids differ, so yesterday's green report cannot approve today's prompt.
+- **Tool compatibility.** Removing a tool or argument, or adding a required argument, breaks sessions and agents that are still running on the old definition. Treat it as a breaking change: add a new tool or version, keep both for a while.
+- **Rollout and rollback.** Production is a pointer to a release id (flag, config value or GitOps file, Q33). Canary the new id, compare by id, and roll back by pointing to the old one. Keep the code able to serve both.
+- **What a pin does not fix.** Providers retire old snapshots, so keep the eval set ready to re-qualify a replacement. Data behind retrieval can change with the manifest unchanged, so version or record the index build too.
+- **Where the rest lives.** Q40 has the eval gate itself; Book 2 Part 11 Q5 covers prompt management and Book 2 Part 11 Q6 covers rollout of a prompt or model change.
+
+**Example:** Release v2 only adds one sentence to the prompt, yet it gets a new id, so the report produced for v1 is rejected. v3 makes `region` a required argument of `get_order`; the compatibility check reports it before any model call is made.
+
+**Code:** the manifest, the gate, the tool-compatibility check and the pointer with rollback; a demo, tests, and the workflow that would call them. Model names and data are invented.
+```python
+# --- file: release.py ---
+"""One release id for an LLM app: prompt + model snapshot + parameters + tool definitions + eval set."""
+import hashlib, json, pathlib
+
+PARTS = ("prompt", "model", "params", "tools", "eval_set")
+
+
+def digest(obj):
+    raw = json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()
+    return hashlib.sha256(raw).hexdigest()[:12]
+
+
+def manifest(release):
+    """release: dict with the five PARTS. Returns per-part hashes and one id over all of them."""
+    missing = [p for p in PARTS if p not in release]
+    if missing:
+        raise ValueError(f"missing parts: {missing}")
+    if release["model"].endswith("latest"):
+        raise ValueError("pin a dated model snapshot, not a moving alias")
+    parts = {p: digest(release[p]) for p in PARTS}
+    return {"id": digest(parts), "parts": parts}
+
+
+def changed(old, new):
+    return [p for p in PARTS if old["parts"][p] != new["parts"][p]]
+
+
+def breaking_tool_changes(old_tools, new_tools):
+    """A call that was valid before must stay valid (in-flight sessions still send it)."""
+    problems, new = [], {t["name"]: t for t in new_tools}
+    for t in old_tools:
+        n = new.get(t["name"])
+        if n is None:
+            problems.append(f"tool removed: {t['name']}")
+            continue
+        for arg in sorted(set(n["required"]) - set(t["required"])):
+            problems.append(f"{t['name']}: new required argument '{arg}'")
+        for arg in sorted(set(t["properties"]) - set(n["properties"])):
+            problems.append(f"{t['name']}: argument '{arg}' removed")
+    return problems
+
+
+def gate(candidate, report, min_pass=0.95):
+    """The eval report must have been produced for exactly this release id."""
+    if report["release_id"] != candidate["id"]:
+        return f"BLOCK: report is for {report['release_id']}, candidate is {candidate['id']}"
+    if report["pass_rate"] < min_pass:
+        return f"BLOCK: pass rate {report['pass_rate']:.2f} < {min_pass}"
+    return "PASS"
+
+
+class Channel:
+    """The production pointer: a list of release ids, newest last. Rollback never edits a release."""
+    def __init__(self, path):
+        self.path = pathlib.Path(path)
+
+    def history(self):
+        return json.loads(self.path.read_text()) if self.path.exists() else []
+
+    def promote(self, release_id):
+        self.path.write_text(json.dumps(self.history() + [release_id]))
+
+    def rollback(self):
+        h = self.history()
+        if len(h) < 2:
+            raise RuntimeError("nothing to roll back to")
+        self.path.write_text(json.dumps(h + [h[-2]]))
+        return h[-2]
+
+# --- file: demo.py ---
+import copy, sys, tempfile
+sys.path.insert(0, ".")
+from release import Channel, breaking_tool_changes, changed, gate, manifest
+
+v1 = {"prompt": "You are a support bot. Use the tools. Answer in two sentences.",
+      "model": "example-model-2026-06-01",                       # invented name
+      "params": {"temperature": 0.0, "max_tokens": 300},
+      "tools": [{"name": "get_order", "properties": ["order_id"], "required": ["order_id"]}],
+      "eval_set": ["refund-1", "reset-1", "delivery-1", "cancel-1"]}
+
+v2 = copy.deepcopy(v1)
+v2["prompt"] += " Always quote the order status."
+
+v3 = copy.deepcopy(v2)
+v3["tools"][0] = {"name": "get_order", "properties": ["order_id", "region"], "required": ["order_id", "region"]}
+
+m1, m2, m3 = manifest(v1), manifest(v2), manifest(v3)
+print("v1", m1["id"], "| v2", m2["id"], "changed:", changed(m1, m2), "| v3 changed:", changed(m2, m3))
+print("v2 with v1's old report :", gate(m2, {"release_id": m1["id"], "pass_rate": 0.99}))
+print("v2 with its own report  :", gate(m2, {"release_id": m2["id"], "pass_rate": 0.97}))
+print("v3 tool check           :", breaking_tool_changes(v2["tools"], v3["tools"]))
+ch = Channel(tempfile.mkdtemp() + "/production.json")
+ch.promote(m1["id"]); ch.promote(m2["id"])
+print("production history      :", ch.history())
+print("rolled back to          :", ch.rollback(), "-> current", ch.history()[-1])
+try:
+    manifest(dict(v1, model="example-model-latest"))
+except ValueError as e:
+    print("refused                 :", e)
+
+# --- file: test_release.py ---
+import pytest
+from release import Channel, breaking_tool_changes, changed, gate, manifest
+
+R = {"prompt": "p", "model": "m-2026-06-01", "params": {"temperature": 0.0, "max_tokens": 10},
+     "tools": [], "eval_set": ["a"]}
+
+def test_id_ignores_key_order():
+    assert manifest(R)["id"] == manifest(dict(reversed(list(R.items()))))["id"]
+
+@pytest.mark.parametrize("part,value", [("prompt", "p2"), ("model", "m-2026-09-01"),
+    ("params", {"temperature": 0.2, "max_tokens": 10}), ("eval_set", ["a", "b"])])
+def test_any_part_changes_the_id(part, value):
+    a, b = manifest(R), manifest(dict(R, **{part: value}))
+    assert a["id"] != b["id"] and changed(a, b) == [part]
+
+def test_stale_report_is_blocked():
+    m = manifest(R)
+    assert gate(m, {"release_id": "old", "pass_rate": 1.0}).startswith("BLOCK")
+    assert gate(m, {"release_id": m["id"], "pass_rate": 0.5}).startswith("BLOCK")
+    assert gate(m, {"release_id": m["id"], "pass_rate": 0.96}) == "PASS"
+
+def test_optional_argument_is_not_breaking():
+    old = [{"name": "t", "properties": ["a"], "required": ["a"]}]
+    new = [{"name": "t", "properties": ["a", "b"], "required": ["a"]}]
+    assert breaking_tool_changes(old, new) == []
+    assert breaking_tool_changes(old, []) == ["tool removed: t"]
+
+def test_rollback_appends(tmp_path):
+    ch = Channel(tmp_path / "p.json")
+    with pytest.raises(RuntimeError):
+        ch.rollback()
+    ch.promote("a"); ch.promote("b")
+    assert ch.rollback() == "a" and ch.history() == ["a", "b", "a"]
+```
+```yaml
+# --- file: llm-release.yml ---
+name: llm-release
+on:
+  pull_request:
+    paths: ["prompts/**", "tools/**", "evals/**", "release.yaml"]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7          # pin to a full commit SHA in real use
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pytest -q tests/release       # hashes, tool compatibility, pinned model: no API key needed
+      - run: python ci/run_evals.py --release release.yaml --out report.json   # not written here
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}     # empty on fork PRs, so this step must fail closed
+      - run: python ci/gate.py --release release.yaml --report report.json     # not written here
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eval-report
+          path: report.json
+```
+```bash
+python -I demo.py
+python -m pytest -q -p no:cacheprovider test_release.py
+actionlint llm-release.yml
+check-jsonschema --builtin-schema vendor.github-workflows llm-release.yml
+```
+
+**Output (my run):** Python 3.13, pytest 9.2.0, actionlint 1.7.12. No model was called, and the `ci/` scripts and `tests/release` path named in the workflow are placeholders. The workflow was linted, not executed.
+```text
+v1 d4d001cbf43b | v2 fb24dd20fb65 changed: ['prompt'] | v3 changed: ['tools']
+v2 with v1's old report : BLOCK: report is for d4d001cbf43b, candidate is fb24dd20fb65
+v2 with its own report  : PASS
+v3 tool check           : ["get_order: new required argument 'region'"]
+production history      : ['d4d001cbf43b', 'fb24dd20fb65']
+rolled back to          : d4d001cbf43b -> current d4d001cbf43b
+refused                 : pin a dated model snapshot, not a moving alias
+$ python -m pytest -q -p no:cacheprovider test_release.py
+8 passed
+$ actionlint llm-release.yml
+exit=0
+$ check-jsonschema --builtin-schema vendor.github-workflows llm-release.yml
+ok -- validation done
+```
+
+**Follow-ups:**
+- *Where do prompts live, Git or a prompt registry?* Either, as long as a release records the exact version and production reads that version, not "the newest".
+- *Fork PRs?* They get no API key, so the model eval fails closed for them; a maintainer re-runs it from a branch in the main repo.
+- *Can the required check use this `paths` filter?* No, a filtered workflow that never starts leaves the check pending. Use the summary-job pattern in Q29.
+- *Is a hash enough for audit?* No. Keep the manifest and the eval report themselves, so you can show what the id meant.
+
+**Common mistakes:**
+- Versioning the prompt and leaving tool schemas or parameters unversioned.
+- Calling a moving model alias in production and then wondering why behaviour changed with no commit.
+- Rolling back the prompt only, while the new tool definitions stay live.
+- Reusing an old eval report after "a small prompt tweak".

@@ -2,7 +2,7 @@
 
 **Topic:** cost control without price figures (FinOps tagging and attribution, showback and chargeback, right-sizing, idle GPUs, spot and preemptible capacity, batching, quantisation, caching, scale-to-zero, storage tiering, egress, unit economics and budgeting), scaling and capacity arithmetic (queues, backpressure, autoscaling, load shedding), security (secrets, least-privilege IAM, model and image supply chain, network isolation, PII and India data residency, model theft and extraction, policy as code, the agent and prompt-injection boundary at platform level), reliability (SLOs, rollback, disaster recovery, multi-Region, incident response), organisation (build versus buy, platform versus embedded teams, maturity, ML technical debt) and six timed end-to-end MLOps system-design sets (fraud detection, recommender, demand forecasting, regulated credit risk, LLM-serving boundary, edge and on-device)
 
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 13, ⭐⭐ 19, ⭐ 13)  |  **Date:** 2026-10-26  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 13, ⭐⭐ 19, ⭐ 13)  |  **Date:** 2026-10-26, reviewed 2026-12-24  |  **Status:** Answered and reviewed
 
 How the sets work: there are 6 sets of 4 questions (24 of the 45 questions); the other 21 questions are standalone. Each set question is tagged `[Set F, Q1 of 4, 6 min, 10 pts]`. Questions are listed by star rating (⭐⭐⭐ first) as the book requires, so the four questions of a set are scattered through the file; to run a set as a mock, collect its tag. Inside a set, Q1 is the clarify-and-requirements warm-up (10 pts), Q2 the core design or capacity step (20 pts), Q3 the data, operations or governance step (30 pts) and Q4 the hard integrative step with failure, cost and security (40 pts): 100 points per set, 40 to 45 minutes. Suggested scoring per question: 30 percent for clarifying questions and stated assumptions, 30 percent for a design that meets the stated numbers (check the arithmetic), 20 percent for naming the failure modes, security and cost consequences, 10 percent for the runnable check (a short Python simulation, validator or table with assertions), 10 percent for a crisp spoken summary in under 60 seconds. Bands: 85 to 100 strong hire-style answer, 70 to 84 solid with gaps, 50 to 69 needs the weak parts reviewed, below 50 redo the linked earlier parts. Time budgets and bands are practice targets set by this book, not any company's published rules.
 
@@ -17,7 +17,9 @@ How the sets work: there are 6 sets of 4 questions (24 of the 45 questions); the
 
 Scope note: this part integrates, it does not reteach. Part 1 owns Git and pytest; Part 2 Docker; Part 3 Kubernetes and Helm; Part 4 DVC, MLflow and registry; Part 5 pipelines and orchestration; Part 6 serving mechanics, latency, shadow, canary and rollout; Part 7 CI/CD and promotion gates; Part 8 monitoring, drift and alerting; Part 9 feature stores, Kafka and Spark; Part 10 AWS and SageMaker depth; Part 11 Azure ML, Vertex AI and cross-cloud comparison; Book 1 owns ML theory; Book 2 owns LLM and RAG internals and prompt-injection technique; Book 3 SQL; Book 6 product and business metrics. This part owns cost, scaling, security, reliability and organisation decisions across the stack and end-to-end design. Every prompt names the earlier question it builds on (cited as Part N Qn) and all 87 distinct references were checked by script against the headings of Book4_MLOps_Part01 to Part11. Part 12 is the last part of Book 4.
 
-Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND) so no page was opened; every external source is a WebSearch snippet only (see research_notes/Book4_Part12_sources.md). No page was found that reports exact system-design or FinOps questions asked by a named company, so 'Asked at' tags name source types (ML system-design guides and courses, FinOps prep lists, regulator and law-firm explainers, OWASP summaries, maturity-model posts, job-posting patterns), not verified company reports; set contents are expert designs. All numbers in the prompts are invented, no prices or salary figures are used, and Indian regulatory statements (RBI FREE-AI of 13 Aug 2025, DPDP Act and Rules, RBI payment-data direction, SEBI cloud framework) come from adviser snippets and are hedged 'check the regulator's site and current law'. Wave B may run only: Python cost and capacity arithmetic in abstract units, queue, autoscaling, spot and failover simulations with seeds, the simplified IAM evaluator sketch scratch/B4P10_wavea/iam_eval_sketch.py (it does not model all IAM rules), secret and pickle scanners, policy YAML validators (pyyaml and pydantic), hash-chained logs, signature checks, threat-model and controls tables, and a small ONNX export and quantisation. No cloud calls, no credentials, no prices.
+Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND) so no page was opened; every external source is a WebSearch snippet only (see research_notes/Book4_Part12_sources.md). No page was found that reports exact system-design or FinOps questions asked by a named company, so 'Asked at' tags name source types (ML system-design guides and courses, FinOps prep lists, regulator and law-firm explainers, OWASP summaries, maturity-model posts, job-posting patterns), not verified company reports; set contents are expert designs. All numbers in the prompts are invented, no prices or salary figures are used, and Indian regulatory statements (RBI FREE-AI of 13 Aug 2025, RBI model risk management guidance reported on 3 Dec 2026, DPDP Act and Rules, RBI payment-data direction, SEBI cloud framework) come from adviser snippets and are hedged 'check the regulator's site and current law'. Runnable code was limited to: Python cost and capacity arithmetic in abstract units, queue, autoscaling, spot and failover simulations with seeds, the simplified IAM evaluator sketch `iam_eval_sketch.py` (printed in Part 10 Q7; it does not model all IAM rules), secret and pickle scanners, policy YAML validators (pyyaml and pydantic), hash-chained logs, signature checks, threat-model and controls tables, and a small ONNX export and quantisation. No cloud calls, no credentials, no prices.
+
+Review note (2026-12-24): dated points (RBI model risk guidance, DPDP dates, `torch.load` defaults) were checked with search snippets only. Q11, Q12, Q19 and Q44 code no longer depends on session paths.
 
 ---
 
@@ -32,7 +34,7 @@ Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND) so no page was opened; 
 - Failure modes: peak assumed too low (ratio is a guess, ask for the real busiest minute), labels delayed so recall looks worse than it is, nobody owns false positives.
 - Scoring note (10 pts, Set F Q1, 6 min): full points for asking at least four of the clarifying questions, stating assumptions out loud, and getting 231 and 1,389 right with the 6x ratio shown. Partial (5-7) for good questions but arithmetic or metrics missing. Little credit for jumping to an architecture.
 
-**Example:** 20,000,000 / 86,400 = 231.5 TPS average. Times 6 = 1,388.9 peak. If the interviewer later says "700 TPS peak", that means either a different daily volume (about 10 million) or a different ratio. Say so and ask, do not silently switch. (Note: Set F Q2 starts from 700 TPS; at 20 million a day and 6x the arithmetic gives about 1,389, so state which input you changed.)
+**Example:** 20,000,000 / 86,400 = 231.5 TPS average. Times 6 = 1,388.9 peak. If the interviewer later says "700 TPS peak", that means either a different daily volume (about 10 million) or a different ratio. Say so and ask, do not silently switch. (Set F Q2 then takes 700 TPS as a new input, about 10 million a day at 6x; in a live round, say which input changed.)
 
 **Code:**
 ```python
@@ -118,6 +120,7 @@ busy-hour rps (70% in 4h, invented) 2333.3
 **Then explain:**
 - Controls to ask about: approval authority (model risk committee), explainability and reasons for a decline, fairness review, audit trail and retention, data residency and where processing is allowed, third-party and cloud outsourcing rules, independent validation.
 - Hedge the regulation: RBI and bank policy rules change. Say "check the RBI site and the bank's own policy"; I do not quote circular text from memory.
+- Newer than FREE-AI: search snippets report that the RBI issued final Guidance on Regulatory Principles for Model Risk Management on 3 December 2026 (board-approved model risk policy; third-party and AI models in scope; extra safeguards for generative and agentic AI), with one summary giving 1 April 2027 as the effective date. I have not read the primary text, so confirm scope, dates and validation requirements on rbi.org.in.
 - Put it in YAML with an owner and an evidence artefact per control, so every row answers "who" and "show me". A pydantic model plus a coverage check turns a forgotten control into a failed validation.
 - Failure modes: a control with no owner, no evidence, or a whole area missing; requirements kept in a slide deck that nobody checks.
 - Scoring note (10 pts, Set C Q1, 8 min): full for covering all seven areas, giving owners and evidence, hedging regulation and running a validator that rejects an incomplete file. Partial for a list without owners. Do not invent legal text.
@@ -243,13 +246,13 @@ sum 2000.0 bill 2000
 
 **Common mistakes:** No assertion that the split adds up. Ignoring untagged cost. Starting with chargeback on bad data. Quoting prices instead of units.
 
-### Q5 ⭐⭐⭐ 🟡 [Set F, Q2 of 4, 10 min, 20 pts] Fraud platform capacity. Using your Set F Q1 numbers (peak 700 TPS after the 6x ratio, invented per-replica service time 12 ms with 4 worker threads, p99 budget 60 ms for the model hop, 30 percent headroom, two availability zones), compute replicas, show that losing one zone still meets the budget, and run a small M/M/c-style queue simulation that shows p99 wait rising near saturation. Reference Part 6 Q15 for the capacity method and Part 6 Q31 for timeouts, retries and load shedding; say what you shed first and what you never shed (the decision must fail closed or open by policy).
+### Q5 ⭐⭐⭐ 🟡 [Set F, Q2 of 4, 10 min, 20 pts] Fraud platform capacity. Take a peak of 700 TPS (a new invented input, about half the Set F Q1 volume at the same 6x ratio; an invented per-replica service time 12 ms with 4 worker threads, p99 budget 60 ms for the model hop, 30 percent headroom, two availability zones), compute replicas, show that losing one zone still meets the budget, and run a small M/M/c-style queue simulation that shows p99 wait rising near saturation. Reference Part 6 Q15 for the capacity method and Part 6 Q31 for timeouts, retries and load shedding; say what you shed first and what you never shed (the decision must fail closed or open by policy).
 **Asked at:** ML system-design prep guides and course pages (Educative 'end-to-end examples of ML system design', DataTalks.Club ML system design podcast page, a dev.to 'ML system design interview questions' post, a Maven ML design course page; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); editorial and paid-course material, not verified candidate reports | Builds on the question families already recorded for Parts 1 to 11 (see research_notes/Book4_Part12_sources.md for how each earlier part's sources are reused); integrated design question, not a verified company report
 **Say this first (1 line):** One replica handles 333 requests a second, peak with headroom is 910, so each zone needs 3 replicas (6 in total) so that either zone alone carries the peak at 70 percent utilisation; a split of 2 per zone would run at 105 percent after a zone loss.
 
 **Then explain:**
 - Method (see Part 6 Q15): replica capacity = threads / service time = 4 / 0.012 = 333 rps. Required capacity = peak x (1 + headroom) = 700 x 1.3 = 910. Sizing is per zone because the survivor must carry everything.
-- Queue sim (M/M/c style, exponential arrivals and service, sandbox numbers only): p99 wait is nearly zero at 50 percent utilisation and climbs steeply past 85 percent. With one zone lost at 700 rps, utilisation is 0.70, simulated p99 wait is about 8 ms. Add the 12 ms service time and a typical request is near 20 ms, inside the 60 ms budget. The sim's exponential service time is pessimistic (its p99 service alone would be about 55 ms, total about 64 ms), so confirm with a real load test.
+- Queue sim (M/M/c style, exponential arrivals and service, toy numbers only): p99 wait is nearly zero at 50 percent utilisation and climbs steeply past 85 percent. With one zone lost at 700 rps, utilisation is 0.70, simulated p99 wait is about 8 ms and simulated p99 total (wait plus service) stays inside the 60 ms budget, but with little margin. Do not add the p99 wait to the p99 service time: percentiles do not add. Exponential service is only a model, so confirm with a real load test.
 - Timeouts, retries and load shedding (Part 6 Q31): shed first low-value work such as batch re-scoring, enrichment calls and non-critical features. Never silently drop the authorisation decision: fail closed or fail open is a written policy per merchant risk tier (for example, small amounts fail open to a rules fallback; high risk fails closed). Retries need budgets or they multiply load during an outage.
 - Failure modes: assuming N/2 capacity is enough, retry storms, a shared dependency (feature store) that fails both zones at once.
 - Scoring note (20 pts, Set F Q2, 10 min): full for the replica arithmetic including the zone-loss check (6 pts each for per-replica capacity and zone survival), the saturation curve (5 pts), shed/never-shed policy (3 pts). Partial for sizing on the total only.
@@ -270,18 +273,19 @@ print("after losing one AZ: replicas",surv,"util at peak",round(peak/(surv*per_r
 assert peak/(surv*per_rep)<1
 print("naive N/2 split (2 per AZ) would give util",round(peak/(2*per_rep),3),"-> saturated")
 def sim(lam,c,n=60000,seed=1):
-    rnd=random.Random(seed); free=[0.0]*c; heapq.heapify(free); t=0; waits=[]
+    rnd=random.Random(seed); free=[0.0]*c; heapq.heapify(free); t=0; waits=[]; total=[]
     for _ in range(n):
         t+=rnd.expovariate(lam); s=rnd.expovariate(1/svc)
-        f=heapq.heappop(free); st=max(t,f); waits.append(st-t); heapq.heappush(free,st+s)
-    waits.sort(); return waits[int(.99*n)]*1000, sum(waits)/n*1000
+        f=heapq.heappop(free); st=max(t,f); waits.append(st-t); heapq.heappush(free,st+s); total.append(st-t+s)
+    total.sort(); waits.sort(); return waits[int(.99*n)]*1000, sum(waits)/n*1000, total[int(.99*n)]*1000
 c=reps_az*threads
 print("servers (threads) in sim:",c,"full cap",round(c/svc))
-print("util  p99_wait_ms  mean_wait_ms   (full fleet, then one AZ lost)")
+print("full fleet:  util  p99_wait_ms  mean_wait_ms")
 for u in (0.5,0.7,0.85,0.95,0.99):
-    p,m=sim(u*c/svc,c); print(f"{u:.2f}  {p:8.2f}  {m:8.2f}")
+    p,m,_=sim(u*c/svc,c); print(f"{u:.2f}  {p:8.2f}  {m:8.2f}")
 c2=surv*threads
-p,m=sim(peak,c2); print("one AZ lost at 700 rps: util",round(peak*svc/c2,2),"p99 wait ms",round(p,2),"p99 total ~",round(p+12*4.6,1),"(service p99 for exp ~4.6x mean, sandbox model)")
+p,m,tot=sim(peak,c2); print("one AZ lost at 700 rps: util",round(peak*svc/c2,2),"p99 wait ms",round(p,2),"p99 total ms",round(tot,1),"budget",budget*1000)
+assert tot<budget*1000
 ```
 
 **Output (my run):**
@@ -290,13 +294,13 @@ per-replica capacity rps 333.3 needed with headroom 910.0 replicas per AZ 3 -> d
 after losing one AZ: replicas 3 util at peak 0.7
 naive N/2 split (2 per AZ) would give util 1.05 -> saturated
 servers (threads) in sim: 24 full cap 2000
-util  p99_wait_ms  mean_wait_ms   (full fleet, then one AZ lost)
+full fleet:  util  p99_wait_ms  mean_wait_ms
 0.50      0.00      0.00
 0.70      2.53      0.08
 0.85      8.20      0.89
 0.95     37.21      6.51
 0.99    105.56     24.23
-one AZ lost at 700 rps: util 0.7 p99 wait ms 8.46 p99 total ~ 63.7 (service p99 for exp ~4.6x mean, sandbox model)
+one AZ lost at 700 rps: util 0.7 p99 wait ms 8.46 p99 total ms 55.3 budget 60.0
 ```
 
 **Follow-ups:**
@@ -357,6 +361,7 @@ combined prefilter 150 + cache 30%: 94500
 - Separation of duties (Part 7 Q24): the approver must not be the validator or builder; the deployer must not be the approver. The state machine enforces this in code.
 - Refusal is the point: a missing field, a skipped gate or a duplicate signer returns an error and the state does not change. Tests prove each refusal.
 - Failure modes: evidence stored as free text that nobody checks, a gate bypassed under delivery pressure, retirement forgotten so old models keep scoring.
+- Map the gates to current rules. Newer than FREE-AI: search snippets report that the RBI issued final Guidance on Regulatory Principles for Model Risk Management on 3 December 2026 (board-approved model risk policy; third-party and AI models in scope; extra safeguards for generative and agentic AI), with one summary giving 1 April 2027 as the effective date. I have not read the primary text, so confirm scope, dates and validation requirements on rbi.org.in.
 - Scoring note (20 pts, Set C Q2, 10 min): full for all gates with an evidence artefact and signer each (10 pts), working refusal logic with tests (6 pts), monitoring and retirement (4 pts). Partial if the gates are listed without evidence.
 
 **Example:** Promoting to approval with approver = validator raises "approver must differ from validator/builder" and the model stays at validation.
@@ -444,7 +449,7 @@ OK
 - Sim result: with all labels on a 7-45 day delay, apparent recall (caught and labelled / all eventual frauds) is 0.000 at day 7 and 0.054 at day 14, against a true recall of 0.339. If confirmed flagged cases arrive faster than chargebacks, recall among labelled cases only looks too high (1.000 at day 7), a bias in the other direction.
 - Scoring note (30 pts, Set F Q3, 12 min): full for explaining delay and selection bias (8), matured-window training with point-in-time features (8), pre-label monitoring and retrain trigger (6), the simulation and both bias directions (8). Partial for naming delay without a fix.
 
-**Example:** First-week cohort has 56 frauds, 19 caught (0.339). At day 14 only 10 labels exist, so naive recall reads 5.4 percent.
+**Example:** First-week cohort has 56 frauds, 19 caught (0.339). At day 14 only 10 labels exist, so naive recall reads 5.4 percent. The 0.339 is for those 56 cases; over all 412 frauds the true recall is 0.272, a gap that is small-sample noise, so quote a confidence interval with any recall on a small cohort.
 
 **Code:**
 ```python
@@ -668,7 +673,7 @@ history="""commit 1a2b (removed secret)
 commit 9f9f
 + pwd_in_code = 'p@ss' + 'word123456'
 """
-d=tempfile.mkdtemp(prefix="b12q11_",dir="/tmp/claude-0/b12_q01_11")
+d=tempfile.mkdtemp(prefix="q11_")
 for n,t in tree.items(): open(os.path.join(d,n),"w").write(t)
 hits=[]
 for n in sorted(os.listdir(d)): hits+=scan(open(os.path.join(d,n)).read(),n)
@@ -696,7 +701,7 @@ entropy README value 3.51 ; base64 greeting 4.37
 
 **Common mistakes:** Deleting the file and moving on. Cleaning history before rotating. Trusting a scanner to catch everything. Putting secrets in env files that get committed.
 
-### Q12 ⭐⭐⭐ 🟡 [Least privilege review] An ML platform role is allowed s3:*, sagemaker:*, kms:* and iam:PassRole on * (invented). Write the tightened policy set for a training job role, a serving role and a CI deploy role, and explain how you find what is really used (access-advisor style reports, CloudTrail-style logs, policy simulation) without breaking jobs. Reuse the IAM evaluator sketch in scratch/B4P10_wavea/iam_eval_sketch.py to show allow, explicit-deny and missing-allow cases, reference Part 10 Q7, Part 10 Q8 and Part 10 Q30, and list what the sketch does not model.
+### Q12 ⭐⭐⭐ 🟡 [Least privilege review] An ML platform role is allowed s3:*, sagemaker:*, kms:* and iam:PassRole on * (invented). Write the tightened policy set for a training job role, a serving role and a CI deploy role, and explain how you find what is really used (access-advisor style reports, CloudTrail-style logs, policy simulation) without breaking jobs. Reuse the IAM evaluator sketch `iam_eval_sketch.py` from Part 10 Q7 to show allow, explicit-deny and missing-allow cases, reference Part 10 Q7, Part 10 Q8 and Part 10 Q30, and list what the sketch does not model.
 **Asked at:** ML system-design prep guides and course pages (Educative 'end-to-end examples of ML system design', DataTalks.Club ML system design podcast page, a dev.to 'ML system design interview questions' post, a Maven ML design course page; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); editorial and paid-course material, not verified candidate reports | OWASP Top 10 for LLM Applications 2025 summaries (opensourcesecurity substack, Trend Micro, HackerOne, Bright Security, Coralogix; search snippets only, not opened): supply chain moved to LLM03, data and model poisoning LLM04, model theft folded out of the standalone list; no source on classic ML model-extraction attacks surfaced, so extraction questions rest on general knowledge, hedged | Builds on the question families already recorded for Parts 1 to 11 (see research_notes/Book4_Part12_sources.md for how each earlier part's sources are reused); integrated design question, not a verified company report
 **Say this first (1 line):** Give each role only the actions and resource ARNs its job needs, pin `iam:PassRole` to one named role and one service, and find the real usage from access reports and logs, then replay that usage against the new policy before you remove the old one.
 
@@ -710,7 +715,7 @@ entropy README value 3.51 ; base64 greeting 4.37
 
 **Example:** The old role allows `s3:*`, `sagemaker:*`, `kms:*` and PassRole on `*`. Logs show the training role used 5 actions, serving 2, CI 3. The new policies cover exactly those. A serving job trying to read `train/` is now an implicit deny (missing allow). Any delete on `models/` is an explicit deny, and an explicit deny wins even over an allow-everything policy.
 
-**Code:** (the evaluator is a copy of `scratch/B4P10_wavea/iam_eval_sketch.py`, unmodified; policies and names are invented)
+**Code:** (needs `iam_eval_sketch.py` from Part 10 Q7 saved next to this script; policies and names are invented)
 ```python
 """Q12: tightened role policies checked with the IAM evaluator sketch. Invented names, no cloud."""
 import os, sys, collections
@@ -778,7 +783,7 @@ for r, acts in used.items():
 print("replay: every observed action is still allowed by the candidate policies")
 ```
 
-**Output (my run):** (python3 -I, Python in the b10p10 venv; no cloud, no credentials)
+**Output (my run):** (python3 -I; no cloud, no credentials)
 ```
 train reads train data                           Allow identity or resource policy allows (same account)
 train writes model                               Allow identity or resource policy allows (same account)
@@ -1327,7 +1332,7 @@ warnings.filterwarnings("ignore")
 import numpy as np, torch, onnx, onnxruntime as ort
 from onnxruntime.quantization import quantize_dynamic, QuantType
 torch.manual_seed(19); np.random.seed(19)
-d = tempfile.mkdtemp(prefix="q19_", dir="/tmp/claude-0/b12_q12_22")
+d = tempfile.mkdtemp(prefix="q19_")
 # synthetic 3-class "defect" data, 128 features
 C = np.random.randn(3, 128) * 0.25
 def make(n):
@@ -1491,7 +1496,7 @@ holdout ratio over days 15-40: mean 0.77  -> ALERT rule: ratio < 0.8 for 5 days
 - Tamper evidence: each record hashes the previous hash plus its own content. Edit, delete or reorder any record and the verifier reports the first bad row. Limit: editing and re-hashing the last row is only caught if the head hash is anchored elsewhere. It is tamper-evident, not tamper-proof.
 - Reason codes: here the top points lost against a reference applicant; test stability under small input noise (100 percent unchanged in the run, gate at 95). Check the real method with legal and model-risk teams.
 - Fairness slice report each release (Part 7 Q27 gate, Part 8 Q28 monitoring): approval rate by slice and the ratio; run showed 52.2 percent versus 58.5 percent, ratio 0.89. The four-fifths figure is a rule of thumb, not a legal test.
-- Regulation: RBI FREE-AI (13 Aug 2025) coverage mentions board-approved policy and AI-specific audit; check the regulator's site for current text. I have not read the primary text.
+- Regulation: RBI FREE-AI (13 Aug 2025) coverage mentions board-approved policy and AI-specific audit; the RBI's model risk management guidance reported on 3 December 2026 (Q3) is newer. Check the regulator's site for current text; I have not read either primary text.
 - Scoring note (30 pts, 12 min): about 9 for clarifying and assumptions (retention rule, who reads logs, what a reason code must satisfy), 9 for a log design that is auditable, minimal and protected, 6 for failure modes (tail rewrite, PII in logs, unstable reasons), 3 for the runnable chain and tamper test, 3 for the summary.
 
 **Example:** Row 7 edited and only that row re-hashed: the verifier flags row 8 (its stored prev no longer matches). Row 100's decision flipped: flagged at 100. Row 50 deleted: flagged at 50. Last row edited: flagged at 399 only because the chain head is known here.
@@ -2144,12 +2149,12 @@ Reading it: `wait>10s` counts requests that waited more than 10 s. Predictive pr
 **Say this first (1 line):** A pickle is a program, not data: loading it can run code, so I never load pickles from outside my trust boundary, prefer safetensors or ONNX, pin every dependency by hash and digest, and scan before anything is loaded.
 
 **Then explain:**
-- Pickle risk: the format can reference any importable callable and call it on load. Joblib and some torch checkpoints use pickle underneath. Check the current docs of each library for safer load options.
+- Pickle risk: the format can reference any importable callable and call it on load. Joblib and PyTorch checkpoints use pickle underneath. Since PyTorch 2.6, `torch.load` defaults to `weights_only=True`, which restricts what can be unpickled; `weights_only=False` or an older version brings the full risk back. Check the current docs of each library for safer load options.
 - Safer formats: safetensors (weights only, no code) and ONNX (a graph of operators, no Python), but they are not magic: a custom operator, a bad parser or poisoned weights still need review (Part 6 Q9). Signing and provenance of the artefact are separate controls (Part 7 Q32).
 - Dependency confusion: a public package with the same name as an internal one wins if the resolver looks at the public index first. Typosquats (`reqests`) work the same way. Defence: private index with explicit priority, exact pins with hashes, an allowlist of names.
 - Unpinned base images and mutable CI action tags: a tag can be moved. Pin images by digest and actions by commit SHA (Part 2 Q32, Part 7 Q31).
 - OWASP's LLM list (2025 edition, hedged: I only saw summaries) names supply chain and data and model poisoning as separate risks. Poisoned training data is not caught by a pickle scanner: that needs data provenance and evaluation.
-- What a scanner cannot do: it uses a denylist, so a novel callable passes. An allowlist of globals is stronger, and the safest rule is not to unpickle untrusted data at all. Treat scan results as a filter, not a guarantee.
+- What a scanner cannot do: it uses a denylist, so a novel callable passes, and this short version reads names only from nearby string opcodes, so a crafted pickle that fetches them from the memo can slip past. An allowlist of globals is stronger, and the safest rule is not to unpickle untrusted data at all. Treat scan results as a filter, not a guarantee.
 
 **Example:** `pickle.dumps(Harmless())` where `__reduce__` returns `os.getcwd` produces a pickle whose global is `posix.getcwd` (on Linux); the scanner lists it with its byte position and flags it because module `posix` is denied. Nothing is ever unpickled. A plain dict of weights and a name has no global at all, so it is clean. In requirements, `requests>=2.0` and `torch` fail the pin rule, `reqests` is not on the approved list, and `actions/checkout@v4` is a mutable tag.
 
@@ -2239,7 +2244,7 @@ The hash lines in the requirements are made-up placeholders, so this checks the 
 - What leaves: aggregates, tokenised features, model artefacts and metrics. Logs that leave carry only internal-class fields (no names, no raw identifiers; Part 8 Q29).
 - Keys: customer-managed keys in an India Region, key policy limiting who can use them, separate keys per data class, rotation and audit logs (Part 10 Q38). A vendor-managed service gets only tokenised data and network isolation (Part 10 Q39).
 - Proving residency to an auditor: the policy file in Git with review history, CI output showing every flow validated, resource inventory by Region, key locations, access and transfer logs, and a periodic scan for restricted fields outside India. Evidence, not a diagram.
-- Law, hedged: the DPDP Act, as reported by advisers, allows cross-border transfer by default except to countries the government restricts, with possible extra rules for significant data fiduciaries; some provisions were reported to start from 13 May 2027; sector rules (RBI payment-data direction, SEBI cloud framework) can require India storage for their data, and RBI's FREE-AI framework of 13 Aug 2025 adds governance expectations. I only saw adviser summaries, so I would check the regulator's site and current law, and ask legal.
+- Law, hedged: the DPDP Act, as reported by advisers, allows cross-border transfer by default except to countries the government restricts, with possible extra rules for significant data fiduciaries; the DPDP Rules were notified on 13 November 2025 and most operational duties were reported to apply from 13 May 2027, under five months from now (December 2026); changes to some timelines were proposed in 2026 and I did not see them confirmed as notified; sector rules (RBI payment-data direction, SEBI cloud framework) can require India storage for their data, and RBI's FREE-AI framework of 13 Aug 2025 and its model risk management guidance reported on 3 December 2026 (Q3) add governance expectations. I only saw adviser summaries, so I would check the regulator's site and current law, and ask legal.
 - Failure modes: a "temporary" copy in another Region, backups and replication to a global Region, a vendor sub-processor, debug logs with names, a new field nobody classified (the validator rejects unclassified fields by default).
 
 **Example:** the run checks 7 flows. Allowed: restricted data moved between two India Regions with the key in India, and a tokenised flow to a global ML Region with the vault in India. Rejected: raw PAN to the global Region; tokenised phone where the vault itself is in the EU Region; a log to the US Region carrying `customer_name`; an account-number store with its key in the US Region; and a field `salary_band` that nobody classified.
@@ -2841,7 +2846,7 @@ sensitivity of 10x naive to unit costs (each +50%):
 **Say this first (1 line):** I present one governed path from data zone to decommissioning, and I answer the examiner with evidence I can produce on demand: reason codes for a decline, a tamper-evident change log, and a signed independent validation.
 
 **Then explain:**
-- Design in order: restricted data zone with residency tags and customer-managed encryption keys; feature store with single definitions (registry governance as in Part 4 Q25); training that records data hash, code commit and seed; independent validation in a separate team; registry with approvals (Part 4 Q29); deployment behind authentication on a private network; monitoring; an append-only audit log; a retirement checklist. Cloud depth is in Part 10 Q39 and Part 11 Q35. Regulatory points (RBI model-risk and localisation expectations) are from adviser summaries: check the regulator's site and current law.
+- Design in order: restricted data zone with residency tags and customer-managed encryption keys; feature store with single definitions (registry governance as in Part 4 Q25); training that records data hash, code commit and seed; independent validation in a separate team; registry with approvals (Part 4 Q29); deployment behind authentication on a private network; monitoring; an append-only audit log; a retirement checklist. Cloud depth is in Part 10 Q39 and Part 11 Q35. Regulatory points (RBI model-risk and localisation expectations) are from adviser summaries: check the regulator's site and current law. Newer than FREE-AI: search snippets report that the RBI issued final Guidance on Regulatory Principles for Model Risk Management on 3 December 2026 (board-approved model risk policy; third-party and AI models in scope; extra safeguards for generative and agentic AI), with one summary giving 1 April 2027 as the effective date. I have not read the primary text, so confirm scope, dates and validation requirements on rbi.org.in.
 - Probe 1, why declined: store reason codes with each decision and the model and feature versions; I show the top negative contributors. Probe 2, who changed prod last quarter: query the hash-chained promotion log and show the chain verifies. Probe 3, independent validation: show the signed validation memo from a person outside the build team, linked to the model version.
 - Failure modes: reasons not stored at decision time, registry edits outside the log, validator who reports to the builder, a retired model still scoring.
 - Scoring note [Set C, Q4 of 4, 15 min, 40 pts]: about 12 for scoping assumptions (who the examiner is, which decisions are covered), 12 for a design with the controls, 8 for failures and residency, 4 for the table check, 4 for the summary. Partial: architecture drawn, but no evidence for the probes.
@@ -3104,12 +3109,12 @@ update traffic units: full 4800000 MB-units, delta 960000 (20%)
 
 **Then explain:**
 - Framework: required capabilities (registry, pipelines, serving, monitoring), team size and skills, lock-in (Part 11 Q32), compliance and residency fit (Part 10, Part 11), total cost including upgrades, on-call and people time, an exit plan, and what would change the decision.
-- Cost shape in my toy model: build has low per-model cost but high people cost; managed has higher per-model cost and low people cost; buy adds a licence. With few models and a small team, managed wins; with many models, build overtakes.
+- Cost shape in my toy model: build has the lowest cost per extra model but the highest cost per team member; managed and buy cost more per model, and buy adds a licence. So build looks better as the model count rises, and managed looks better as the team you have to staff gets bigger.
 - Failure modes: counting build cost without maintenance and on-call, ignoring that the platform team is also a product team, picking a tool the compliance team cannot approve.
 - Pilot first: one model end to end on the managed platform, measuring time to first deploy, audit evidence available and team hours.
 - Scoring note [Not a timed set]: full marks need criteria plus a computed comparison with sensitivity; partial for a pros-and-cons list.
 
-**Example:** Read the output: at 20 models and 4 people, build is cheapest in the toy numbers (81.0 vs 84.5); at 8 people managed wins. At 400 models build wins at every team size shown. No real prices were used; all values are abstract units.
+**Example:** At 20 models managed wins with 8 or 16 people, and build is slightly cheaper with 4 (81.0 vs 84.5). At 400 models build wins at every team size shown. The table gives every option the same team size, which flatters build, because building usually needs more people than adopting: compare build with 8 people (117.0) against managed with 4 (84.5) and managed wins. All values are abstract units, not prices.
 
 **Code:** run with `python3 -I q41.py`.
 ```python
@@ -3278,7 +3283,7 @@ residency: per-region independent keeps data in region; replication across regio
 - Forgetting the registry and secrets in the DR Region.
 - Never running the failover.
 
-### Q44 ⭐ 🔴 [Agent and prompt-injection boundary] An agent platform lets LLM agents call internal tools with a service identity (invented). Without teaching prompt-injection techniques (Book 2), define the platform security boundary: per-agent identities and scopes, human approval for write actions, sandboxed execution, egress allow-lists, secrets never in context, rate and spend limits and audit logs of tool calls. Reference Part 10 Q3, Part 10 Q8 and Part 11 Q31. Reuse the IAM evaluator sketch in scratch/B4P10_wavea/iam_eval_sketch.py to show an agent role being denied a write action it was not granted.
+### Q44 ⭐ 🔴 [Agent and prompt-injection boundary] An agent platform lets LLM agents call internal tools with a service identity (invented). Without teaching prompt-injection techniques (Book 2), define the platform security boundary: per-agent identities and scopes, human approval for write actions, sandboxed execution, egress allow-lists, secrets never in context, rate and spend limits and audit logs of tool calls. Reference Part 10 Q3, Part 10 Q8 and Part 11 Q31. Reuse the IAM evaluator sketch `iam_eval_sketch.py` from Part 10 Q7 to show an agent role being denied a write action it was not granted.
 **Asked at:** OWASP Top 10 for LLM Applications 2025 summaries (opensourcesecurity substack, Trend Micro, HackerOne, Bright Security, Coralogix; search snippets only, not opened): supply chain moved to LLM03, data and model poisoning LLM04, model theft folded out of the standalone list; no source on classic ML model-extraction attacks surfaced, so extraction questions rest on general knowledge, hedged | LLM and GPU inference cost guides (Cast AI, Morph, DataCamp, machinelearningatscale.com, an alpeshnakrani.com playbook; search snippets only, not opened; vendor-authored figures such as utilisation percentages are one vendor's data and are NOT reused here); practitioner blogs, not interview reports | Builds on the question families already recorded for Parts 1 to 11 (see research_notes/Book4_Part12_sources.md for how each earlier part's sources are reused); integrated design question, not a verified company report
 **Say this first (1 line):** I give each agent its own identity with the smallest scopes, make write actions go through human approval, and enforce those limits in the platform, not in the prompt.
 
@@ -3291,9 +3296,9 @@ residency: per-region independent keeps data in region; replication across regio
 
 **Example:** The read-only agent role can GetItem but PutItem is denied (nothing allows it). After approval a separate role may PutItem. DeleteItem is denied for both because the boundary does not include it; an explicit deny guard beats even a broad allow.
 
-**Code:** run with `cd code && python3 -I q44.py`; it imports an unmodified copy of `scratch/B4P10_wavea/iam_eval_sketch.py` kept next to it. Account id and table are fake.
+**Code:** run with `python3 -I q44.py`; needs `iam_eval_sketch.py` from Part 10 Q7 saved next to it. Account id and table are fake.
 ```python
-# Q44: agent role denied a write it was not granted, using a COPY of iam_eval_sketch.py (unmodified).
+# Q44: agent role denied a write it was not granted, using iam_eval_sketch.py from Part 10 Q7.
 import sys; sys.path.insert(0, "."); from iam_eval_sketch import evaluate
 A = lambda a, r="*", e="Allow": {"Version": "2012-10-17", "Statement": [{"Effect": e, "Action": a, "Resource": r}]}
 tickets = "arn:aws:dynamodb:ap-south-1:111122223333:table/tickets"

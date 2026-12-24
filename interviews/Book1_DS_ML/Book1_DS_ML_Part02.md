@@ -1,8 +1,8 @@
 # Book 1 — Part 02: Linear/Logistic Regression, Regularization (L1/L2/Elastic Net), Feature Engineering
 
 **Topic:** Linear and logistic regression, regularization, feature engineering
-**Target:** >=45 questions | **Actual:** 51 questions | **Date:** 2026-10-20
-**Stars:** 15 x ⭐⭐⭐ (Q1-Q15), 24 x ⭐⭐ (Q16-Q39), 12 x ⭐ (Q40-Q51)
+**Target:** >=45 questions | **Actual:** 51 questions | **Date:** 2026-12-24
+**Stars:** re-rated 2026-12-24 to current interview frequency. Code checked with scikit-learn 1.10 (note: 1.10 renames logistic regression's `C` to `alpha = 1/C`; `C` still works but warns)
 **Status:** Answers written and reviewed (Wave C)
 
 ---
@@ -288,7 +288,7 @@ loss = lambda w: -np.mean(y*np.log(sig(Xb@w)) + (1-y)*np.log(1-sig(Xb@w)))
 w = np.zeros(4)
 for _ in range(2000): w -= 0.5 * Xb.T @ (sig(Xb@w) - y) / n          # gradient = Xt(p-y)/n
 print(w.round(2))                                                      # [ 0.79  1.41 -1.86 -0.05]
-print(LogisticRegression(penalty=None).fit(X, y).coef_.round(2))      # [[ 1.41 -1.86 -0.05]]
+print(LogisticRegression(C=np.inf).fit(X, y).coef_.round(2))          # [[ 1.41 -1.86 -0.05]]  no penalty (1.10+: alpha=0)
 w0 = rng.normal(size=4); g = Xb.T @ (sig(Xb@w0) - y) / n               # numerical gradient check
 num = np.array([(loss(w0+1e-6*e) - loss(w0-1e-6*e))/2e-6 for e in np.eye(4)])
 print(np.abs(g - num).max() < 1e-6)                                    # True
@@ -389,7 +389,7 @@ print(round(RidgeCV(alphas=np.logspace(-2, 3, 20)).fit(X, y).alpha_, 2))    # 0.
 
 **Common mistakes:** Listing features without saying what moved the metric; no baseline; random split on time-dependent data; claiming a gain from a single run; features that quietly use future information.
 
-### Q13 ⭐⭐⭐ 🟡 What feature-selection methods do you know (filter, wrapper, embedded)? Is feature selection important for linear models, and can L1/L2 do it?
+### Q13 ⭐⭐ 🟡 What feature-selection methods do you know (filter, wrapper, embedded)? Is feature selection important for linear models, and can L1/L2 do it?
 **Asked at:** Product cos, GCCs, consulting
 **Say this first (1 line):** Filter methods score each feature on its own (correlation, mutual information, chi-square), wrappers search subsets by repeatedly fitting a model (forward/backward, RFE), and embedded methods select during training (Lasso, tree importance). For linear models selection helps interpretability, speed, and variance, and yes, L1 does selection while L2 only shrinks.
 
@@ -425,7 +425,7 @@ print(np.where(LassoCV(cv=5, random_state=0).fit(X, y).coef_ != 0)[0])          
 
 **Common mistakes:** Selecting features on the whole dataset before CV; relying on univariate p-values; treating Lasso's chosen set as "the true features" (it is unstable with correlated features).
 
-### Q14 ⭐⭐⭐ 🟡 How do you solve linear regression: normal equation vs gradient descent (batch/SGD/mini-batch)? When do you prefer which?
+### Q14 ⭐⭐ 🟡 How do you solve linear regression: normal equation vs gradient descent (batch/SGD/mini-batch)? When do you prefer which?
 **Asked at:** Amazon, Microsoft IDC, Flipkart, consulting
 **Say this first (1 line):** The normal equation `w = (XᵀX)⁻¹Xᵀy` gives the exact answer in one step but costs about O(n·p² + p³); gradient descent is iterative and approximate but scales to huge n and p, and works for models with no closed form.
 
@@ -465,7 +465,7 @@ print(w_ne.round(3), w.round(3))                         # both [ 3.018  1.975 -
 - **MSE/RMSE:** squares errors, so outliers dominate; training on MSE targets the conditional mean. RMSE is in target units.
 - **MAE:** treats all errors linearly; robust to outliers; training on it targets the conditional median.
 - **Huber:** quadratic for small errors, linear beyond a threshold δ: smooth like MSE near zero, robust like MAE in the tails.
-- **MAPE:** percentage error, easy to explain, but explodes when y is near 0 and penalizes over-prediction less than under-prediction (asymmetric). Alternatives: sMAPE, WAPE, or RMSLE.
+- **MAPE:** percentage error, easy to explain, but explodes when y is near 0. It is also asymmetric: an under-prediction (down to zero) can cost at most 100%, while an over-prediction has no cap, so optimising MAPE pushes forecasts low. Alternatives: WAPE, MASE, or RMSLE.
 - Evaluation metric and training loss need not be the same, but a mismatch (train MSE, evaluate MAE with skewed errors) can hurt.
 
 **Example:** actuals [10, 12, 11, 13, 12], predictions [11, 11, 12, 12, 12]: MAE 0.8, RMSE 0.9. Change the first actual to 100 (a data glitch): MAE 18.4, RMSE 39.8, so RMSE reacts about twice as strongly.
@@ -571,7 +571,7 @@ print(LinearRegression().fit(Xs, y).coef_.round(2), Ridge(alpha=1e3).fit(Xs, y).
 ```
 
 **Follow-ups:**
-- *In sklearn's LogisticRegression is the intercept penalized?* Not by default with lbfgs, but `liblinear` does penalize it unless `intercept_scaling` is raised.
+- *In sklearn's LogisticRegression is the intercept penalized?* Not with lbfgs. The old `liblinear` solver does penalize it; scikit-learn 1.10 deprecates that solver (removal planned for 1.12).
 - *Min-max vs standardization for penalties?* Either works; standardization is the usual choice (Q19).
 
 **Common mistakes:** Fitting the scaler on the full data before the split; forgetting to scale before Lasso; penalizing the intercept by adding a column of ones and treating it as a feature.
@@ -679,6 +679,7 @@ print(Ridge(alpha=lam, fit_intercept=False).fit(X, y).coef_.round(3))   # same n
 
 **Then explain:**
 - **Objective (sklearn):** `min ½||w||² + C·Σᵢ logloss_i`. Small C = strong regularization (weights shrink); large C = weak. Default C=1. This is the opposite direction from Ridge's `alpha`.
+- **Version note:** scikit-learn 1.10 adds `alpha = 1/C` to `LogisticRegression` (same direction as Ridge) and deprecates `C` (removal planned for 1.14). The older `penalty=` argument is gone: use `l1_ratio` (0 = L2, 1 = L1). Interviewers still say "C".
 - **Gradient:** `∇ = Xᵀ(p - y) + λw` (with the mean-loss form: `Xᵀ(p-y)/n + λw`). Each step pulls weights toward 0 ("weight decay"). Intercept is not penalized (except in liblinear, Q18).
 - **MAP view:** posterior ∝ likelihood × prior. A Gaussian prior `w ~ N(0, σ²)` gives `-log prior = ||w||²/(2σ²)`, so L2 penalty with λ = 1/σ². Laplace prior gives L1.
 - **Why it helps:** it keeps the model well-posed when classes are separable (weights would go to infinity, Q38), reduces overfitting with many features, and stabilises correlated features.
@@ -994,7 +995,7 @@ print(round(G[0, 0], 6), round((nll(W + E) - nll(W - E)) / 2e-6, 6))      # anal
 ```
 
 **Follow-ups:**
-- *Which does sklearn use by default?* Multinomial softmax for most solvers (in current versions).
+- *Which does sklearn use by default?* Multinomial softmax. The old `multi_class` switch has been removed; wrap the model in `OneVsRestClassifier` if you want OvR.
 - *When OvR?* Huge number of classes with a linear SVM, or when you need to scale/parallelize.
 - *Link to neural nets?* The last layer of a classifier is softmax regression on learned features.
 
@@ -1102,7 +1103,7 @@ print(sm.OLS(y, sm.add_constant(x)).fit().params[1].round(2), sm.OLS(y, sm.add_c
 - **Leakage:** fit the vectorizer inside a Pipeline so the vocabulary and IDF come from the training fold only.
 - **Regularization:** dimensions >> samples and the data are sparse, so regularize. L2 is the default and works well; L1 gives a short word list (interpretable, smaller model); Elastic Net balances both with correlated words. Tune `C` (inverse strength).
 - **Evaluation:** stratified CV; AUC / PR-AUC / F1 depending on class balance; look at top positive/negative words to sanity-check; hold out data by time if the vocabulary drifts.
-- Use `liblinear` or `saga` solvers for sparse data.
+- `lbfgs` (default), `newton-cg` and `saga` all accept sparse input. Avoid `liblinear` in new code (deprecated in scikit-learn 1.10).
 
 **Example:** For reviews, words like "refund" and "broke" would typically get large negative weights and "love" positive; you can print the top 20 each way to explain the model to the business. The code below uses a tiny synthetic toy corpus (6 sentences repeated) only to show the pipeline; its cross-validated AUC of 1.0 is an artefact of that toy data, not a result.
 
@@ -1139,7 +1140,7 @@ print(cross_val_score(p, docs, y, cv=5, scoring="roc_auc").mean().round(3))
 **Then explain:**
 - **Causes:** two codebases (SQL/Spark offline vs Java/Python online), different null/default handling, different time windows or timezones, stale or late data, unseen categories, library version changes, and point-in-time leakage (offline uses future data that is not available online).
 - **Fixes:**
-  - **One definition:** a feature store (Feast, Tecton, SageMaker/Vertex feature stores) or shared feature library used by both batch and online paths.
+  - **One definition:** a feature store (Feast, Tecton, which is now part of Databricks, or the SageMaker and Google Cloud feature stores) or a shared feature library used by both batch and online paths.
   - **Fitted pipeline as one artifact:** scaler, encoders, imputers and model saved together (sklearn `Pipeline`, ONNX, MLflow) and versioned.
   - **Point-in-time correct joins** when building training data.
   - **Log features at serving time** and train on the logged values when possible ("log and replay").
@@ -1177,8 +1178,8 @@ print(served.predict_proba(req)[0, 1].round(3), np.allclose(pipe.predict_proba(d
 **Asked at:** AI-era code-review rounds, product cos, GCCs
 **Say this first (1 line):** The code has two leaks (scaler and target encoder fit before the split) and also uses p-values for feature selection, so its reported score is optimistic and its feature set is unreliable; the fix is one `Pipeline` fitted on training folds only.
 
-**Buggy snippet (typical LLM output):**
-```python
+**Buggy snippet (typical LLM output; an excerpt, not standalone):**
+```text
 df["city_te"] = df.city.map(df.groupby("city").y.mean())            # bug 1
 X = StandardScaler().fit_transform(df[["city_te", "x1", "x2"]])      # bug 2
 Xtr, Xte, ytr, yte = train_test_split(X, df.y, random_state=0)
@@ -1191,7 +1192,7 @@ Xtr, Xte, ytr, yte = train_test_split(X, df.y, random_state=0)
 - **P-value feature dropping:** p-values describe in-sample association, not predictive value; dropping after peeking at the data invalidates later p-values (Q47), is unstable with correlated features, and is not tied to a validation metric. Use CV-based selection or L1/Elastic Net inside the pipeline.
 - Also check: no group/time split when rows repeat per user, no unseen-category handling, metric reported on data used for selection, `random_state` unset.
 
-**Example:** On a target with no signal at all (random labels, 600 city levels), the buggy pipeline reports test AUC 0.763. The fixed pipeline reports CV AUC 0.504 and test AUC 0.502, which is the truth.
+**Example:** On a target with no signal at all (random labels, 600 city levels), the buggy pipeline reports test AUC of about 0.76. The fixed pipeline reports CV AUC 0.504 and test AUC 0.502, which is the truth.
 
 **Fixed code:**
 ```python
@@ -1281,7 +1282,7 @@ for C in [1, 1e2, 1e4]:
 
 **Follow-ups:**
 - *Is it a problem for prediction?* Often not for ranking, but probabilities are overconfident and inference is invalid; also unstable out of sample.
-- *Firth in Python?* Not in sklearn/statsmodels core; use the `firthlogist` package, or R's `logistf`.
+- *Firth in Python?* Not in sklearn or statsmodels core; R's `logistf` is the standard. Python packages such as `firthlogist` exist, so check they support your sklearn version.
 - *Does it happen with many features?* Yes, when p is large relative to n, data are almost always separable; regularization is then mandatory.
 
 **Common mistakes:** Trusting the huge coefficient and p-value; "fixing" it by raising `max_iter`; dropping the warning; not checking if the separating variable is a leak.
@@ -1590,7 +1591,7 @@ print(naive/runs, split/runs)   # 0.39 0.11 = share of runs with >=1 "significan
 - **Monotonic constraints:** more missed payments must never lower risk; higher income must not raise default risk. Enforced in boosted trees (`monotonic_cst` in sklearn HistGradientBoosting, XGBoost, LightGBM) and in splines (constrained fits). They reduce overfit noise and make models auditable.
 - **Regulated settings:** adverse-action reasons come from the per-feature contributions; constraints and shape review are part of model-risk documentation.
 
-**Example:** Synthetic credit-like data with a saturating effect of x0, a negative effect of x1, and a wiggle in x2. Test AUC: logistic 0.747, unconstrained depth-2 boosting 0.761, boosting with monotone constraints on x0 (increasing) and x1 (decreasing) 0.762. Checking the partial-dependence curve: unconstrained model has 1 violation on x0 and 5 on x1 (wiggles going the wrong way); the constrained model has 0.
+**Example:** Synthetic credit-like data with a saturating effect of x0, a negative effect of x1, and a wiggle in x2. Test AUC: logistic 0.747, unconstrained depth-2 boosting 0.761, boosting with monotone constraints on x0 (increasing) and x1 (decreasing) 0.762. Sweeping one feature at a time (others fixed at 0): the unconstrained model steps the wrong way a few times (about 4 on x1; the count changes with library version); the constrained model never does.
 
 **Code:**
 ```python
@@ -1612,7 +1613,7 @@ free = HistGradientBoostingClassifier(max_depth=2, max_iter=150, learning_rate=.
 print(round(roc_auc_score(yte, LogisticRegression().fit(Xtr, ytr).predict_proba(Xte)[:, 1]), 3),   # 0.747 logistic
       round(roc_auc_score(yte, free.predict_proba(Xte)[:, 1]), 3))                                  # 0.761 unconstrained
 G1 = np.zeros((50, 3)); G1[:, 1] = np.linspace(-3, 3, 50)
-print([int((np.diff(free.predict_proba(g)[:, 1]) * s < -1e-9).sum()) for g, s in [(G, 1), (G1, -1)]])    # violations x0, x1: [1, 5]
+print([int((np.diff(free.predict_proba(g)[:, 1]) * s < -1e-9).sum()) for g, s in [(G, 1), (G1, -1)]])    # violations x0, x1: a few, e.g. [0, 4]
 ```
 
 **Follow-ups:**

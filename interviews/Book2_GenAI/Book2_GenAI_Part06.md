@@ -2729,6 +2729,17 @@ cases = [{"query": l.query, "retrieved": l.chunk_ids, "expected_chunk_ids": None
 print("eval cases from thumbs-down:", cases)
 ```
 
+Output from my run:
+```
+stage      base p50/p95 (ms)   today p50/p95 (ms)
+embed         20.2 /   30.5      20.0 /   30.4
+search        24.5 /   44.4      43.9 /   79.6
+rerank        66.6 /  108.2      66.6 /  108.9
+generate     545.2 / 1042.3     542.4 / 1032.8
+ALERT: search p95 44.4 -> 79.6 ms (1.79x, threshold 1.25x)
+eval cases from thumbs-down: [{'query': 'toy query', 'retrieved': ['c1a', 'c1b'], 'expected_chunk_ids': None, 'note': 'label me'}]
+```
+
 **Follow-ups:**
 - *How do you know an answer was wrong without labels?* I cannot fully. I use proxies (thumbs, retries, no citation, low scores) to choose what humans review, and an LLM judge for broad sampling with a human check on a subset (Part 9).
 - *What do you alert on first?* Errors and timeouts, then p95 per stage against baseline, then abstention rate and thumbs-down rate. Quality metrics are noisy, so I alert on trends over a window.
@@ -2804,6 +2815,14 @@ for name, fn in [("no filter (buggy)", search_no_filter), ("pre-filter", search_
 assert assert_no_leak(search_filter, QUERIES, ["t1", "t2", "t3", "unknown"]) == []
 assert assert_no_leak(search_namespace, QUERIES, ["t1", "t2", "t3", "unknown"]) == []
 print("tests passed for pre-filter and namespace")
+```
+
+Output from my run:
+```
+no filter (buggy)  leaks=36 [('t1', 'refund policy', 'c4', 't3'), ('t1', 'refund policy', 'c2', 't2')]
+pre-filter         leaks=0 []
+namespace          leaks=0 []
+tests passed for pre-filter and namespace
 ```
 
 **Follow-ups:**
@@ -2932,6 +2951,24 @@ def chunk_by_tokens(text, budget): t = toy_tokens(text); return ["".join(t[i:i +
 assert all(len(toy_tokens(c)) <= 150 for c in chunk_by_tokens(code_, 150)); print("FIX6 token-based chunks all <= 150 toy tokens")
 ```
 
+Output from my run:
+```
+BUG1 same model recall@1: 1.0 | ingest A, query B (same dim): 0.2
+BUG1 dimension mismatch raises: matmul: Input operand 1 has a mismatch i ...
+FIX1 rejects: embedder mismatch
+BUG2 dot: {'short_relevant': 3.0, 'long_offtopic': 18.0} | cosine: {'short_relevant': 1.0, 'long_offtopic': 0.61}
+BUG3 filter after top-10: 1 results | filter before ranking: 10 results
+BUG4 after metadata-only delete, top hit for 'refund damaged items': d1
+FIX4 after real delete, top hit: d3
+BUG5 buggy ov=2: chunks=3 missing tokens=[] overlaps=[1, 1]
+BUG5 fixed ov=2: chunks=3 missing tokens=[] overlaps=[2, 2]
+BUG5 buggy ov=0: chunks=3 missing tokens=[8, 17] overlaps=[0, 0]
+BUG5 fixed ov=0: chunks=3 missing tokens=[] overlaps=[0, 0]
+BUG6 prose: 600-char chunk = 175 toy tokens (budget 150)
+BUG6 numbers/code: 600-char chunk = 600 toy tokens (budget 150)
+FIX6 token-based chunks all <= 150 toy tokens
+```
+
 **Follow-ups:**
 - *Which bug is the most dangerous?* The silent same-dimension model mismatch and the post-filter leak or recall loss, since nothing crashes.
 - *Cosine or dot after normalisation?* Identical ranking for unit vectors; dot is faster and many indexes use it for normalised vectors. Check the index metric setting (Q9).
@@ -3001,6 +3038,20 @@ def run(sel, nprobe=4):
 run(0.20); run(0.01)
 ```
 
+Output from my run:
+```
+selectivity 20% (about 4000 eligible vectors), nprobe=4 of 64
+  post-filter ANN, k=10                      results/query= 1.87  recall@10 vs exact-filtered=0.19
+  post-filter, over-fetch k/sel (cap 200)    results/query= 8.70  recall@10 vs exact-filtered=0.87
+  pre-filter inside IVF cells                results/query=10.00  recall@10 vs exact-filtered=1.00
+  pre-filter, nprobe x4                      results/query=10.00  recall@10 vs exact-filtered=1.00
+selectivity 1% (about 200 eligible vectors), nprobe=4 of 64
+  post-filter ANN, k=10                      results/query= 0.13  recall@10 vs exact-filtered=0.01
+  post-filter, over-fetch k/sel (cap 200)    results/query= 2.10  recall@10 vs exact-filtered=0.21
+  pre-filter inside IVF cells                results/query= 9.37  recall@10 vs exact-filtered=0.71
+  pre-filter, nprobe x4                      results/query=10.00  recall@10 vs exact-filtered=0.96
+```
+
 **Follow-ups:**
 - *Why not always raise k?* Cost grows with k, and for a 0.1 percent filter you would need k in the thousands. At that point partition or scan.
 - *Does a strict filter break HNSW recall?* It can, since the nodes that remain may not be connected well; this is widely reported and engine-specific, so test it.
@@ -3054,6 +3105,26 @@ print(f"\nSSD rerank (ASSUMED {qps} QPS, shortlist {shortlist}): {qps*shortlist:
 for per_machine in (200e9,):
     print(f"Alternative: shard full fp32 vectors in RAM: {raw32/(per_machine*0.7):.0f} machines at 70% usable RAM each (ASSUMED)")
 print(f"Sharded IVF-PQ(96) over 4 machines: {GB(N*96+IDS+cent)/4:.1f} GB per machine for codes+ids+centroids")
+```
+
+Output from my run:
+```
+raw fp32: 2,458 GB = 2.46 TB  -> 12.3x the 200 GB budget (does not fit)
+raw fp16: 1,229 GB | int8: 614 GB (still too big)
+
+ASSUMED IVF with nlist=1,048,576: centroids 3.2 GB, ids 6.4 GB
+PQ bytes/vec  codes GB  +ids+centroids GB  fits 200 GB?  compression
+          16      12.8               22.4           yes         192x
+          32      25.6               35.2           yes          96x
+          64      51.2               60.8           yes          48x
+          96      76.8               86.4           yes          32x
+         128     102.4              112.0           yes          24x
+
+In-RAM HNSW is the wrong tool: graph links alone for M=32 (ASSUMED, ~2*M links x 4 B per vector on layer 0): 205 GB, and it still needs full vectors for distances (2,458 GB).
+
+SSD rerank (ASSUMED 1000 QPS, shortlist 100): 100,000 random 3 KB reads/s, 307 MB/s; NVMe drives are commonly rated for hundreds of thousands of IOPS (check the drive spec).
+Alternative: shard full fp32 vectors in RAM: 18 machines at 70% usable RAM each (ASSUMED)
+Sharded IVF-PQ(96) over 4 machines: 21.6 GB per machine for codes+ids+centroids
 ```
 
 **Follow-ups:**
@@ -3114,6 +3185,19 @@ for nprobe in (1, 2, 4, 8, 16, 32, 64, 128):
     t = time.perf_counter(); res = [ivf(q, nprobe) for q in Q]; ms = (time.perf_counter() - t) / NQ * 1000
     rec = np.mean([len(set(r) & t_) / K for r, t_ in zip(res, truth)])
     print(f"  nprobe={nprobe:3d}  recall@10={rec:.3f}  {ms:6.2f} ms/query (this machine)")
+```
+
+Output from my run:
+```
+IVF nprobe sweep (recall@10 vs exact):
+  nprobe=  1  recall@10=0.635    0.05 ms/query (this machine)
+  nprobe=  2  recall@10=0.748    0.05 ms/query (this machine)
+  nprobe=  4  recall@10=0.852    0.10 ms/query (this machine)
+  nprobe=  8  recall@10=0.915    0.20 ms/query (this machine)
+  nprobe= 16  recall@10=0.963    0.47 ms/query (this machine)
+  nprobe= 32  recall@10=0.986    1.27 ms/query (this machine)
+  nprobe= 64  recall@10=1.000    1.95 ms/query (this machine)
+  nprobe=128  recall@10=1.000    3.70 ms/query (this machine)
 ```
 
 **Follow-ups:**
@@ -3184,6 +3268,16 @@ for x, y in [(60, 20), (120, 60)]:
     d, ci = paired_bootstrap(R[x], R[y]); print(f"span-hit {x}-word vs {y}-word chunks: diff {d:+.3f}, 95% paired-bootstrap CI [{ci[0]:+.3f}, {ci[1]:+.3f}]")
 ```
 
+Output from my run:
+```
+size/overlap  #chunks span-hit@3  doc-hit@3  naive chunk-recall@3  ctx words
+    20/0         1800      0.820      0.887                 0.074         60
+    60/10         750      0.527      0.540                 0.113        164
+   120/20         450      0.413      0.420                 0.149        292
+span-hit 60-word vs 20-word chunks: diff -0.293, 95% paired-bootstrap CI [-0.387, -0.200]
+span-hit 120-word vs 60-word chunks: diff -0.113, 95% paired-bootstrap CI [-0.193, -0.033]
+```
+
 **Follow-ups:**
 - *Do you need a separate golden set per chunker?* No. Mark answer spans in the source text once, then map to whichever chunks contain them.
 - *Is the best chunk size universal?* No. It depends on the corpus, the query types and the embedder; the usual 256 to 512 token starting range is a starting point, not a result.
@@ -3243,6 +3337,14 @@ print("true topic starts at sentences:", sorted(truth), "| sentences per topic:"
 for name, M in [("sentence vectors", V), ("3-sentence windows", W)]:
     bp, _ = breakpoints(M, 8); print(f"semantic ({name}, 8th percentile): boundaries {sorted(bp)} F1(tol=1)={f1(bp, truth):.2f} chunk sizes {sizes(bp, len(sents))}")
 fixed = set(range(7, len(sents), 7)); print(f"fixed 7-sentence chunks: boundaries {sorted(fixed)} F1(tol=1)={f1(fixed, truth):.2f} chunk sizes {sizes(fixed, len(sents))}")
+```
+
+Output from my run:
+```
+true topic starts at sentences: [7, 19, 24] | sentences per topic: [7, 12, 5, 9]
+semantic (sentence vectors, 8th percentile): boundaries [7, 19, 22] F1(tol=1)=0.67 chunk sizes [7, 12, 3, 11]
+semantic (3-sentence windows, 8th percentile): boundaries [8, 23, 24] F1(tol=1)=0.80 chunk sizes [8, 15, 1, 9]
+fixed 7-sentence chunks: boundaries [7, 14, 21, 28] F1(tol=1)=0.29 chunk sizes [7, 7, 7, 7, 5]
 ```
 
 **Follow-ups:**
@@ -3310,6 +3412,14 @@ assert toks(ctx) + reserve <= CONTEXT, "token budget violated"
 print(f"words kept per document: {120/600:.0%} after map, {toks(ctx)/6000:.0%} of the original in the final context (the mock keeps the first words; a real map step should be question-aware)")
 ```
 
+Output from my run:
+```
+raw total: 6000 words vs context 1000 -> does not fit
+after map: 1210 words in 10 partial summaries
+final context: 605 words; budget 700 ; LLM calls (mock): 16
+words kept per document: 20% after map, 10% of the original in the final context (the mock keeps the first words; a real map step should be question-aware)
+```
+
 **Follow-ups:**
 - *When is a long-context model enough?* If the 10 documents fit and cost and latency allow (Q13); it still suffers from lost-in-the-middle (Part 1 Q19), so test.
 - *Why not summarise at ingest time?* You can (RAPTOR-style), but summaries go stale and cost ingest tokens; useful for stable corpora.
@@ -3354,6 +3464,18 @@ print("ASSUMED latency budget to first token (ms):", budget, "-> total", sum(bud
 cache_hit = 0.20
 print(f"if a semantic/answer cache (keyed by ACL scope) hit {cache_hit:.0%} (ASSUMED), LLM prompt tokens/day drop to ~{q_day*(1-cache_hit)*prompt_ctx_tok/1e9:.1f}B")
 print(f"rerank load at peak: {peak_qps*topk_retrieve:,} passages/s scored by the reranker")
+```
+
+Output from my run:
+```
+chunks: 60M ; corpus tokens: 24.0B
+raw fp32 vectors: 184 GB ; with HNSW links (ASSUMED M=16 -> ~32 links x 4 B): 192 GB ; fp16 vectors: 92 GB
+IVF-PQ at 96 B/vector: 5.8 GB codes + 0.5 GB ids
+daily churn: 100,000 docs -> 1.2M chunks to re-embed/day = 0.48B tokens/day, 14 chunks/s average
+queries/day ~0.52M ; LLM prompt tokens/day ~1.6B, output ~0.18B
+ASSUMED latency budget to first token (ms): {'auth+ACL lookup': 20, 'query embed': 30, 'search top-50 (filtered)': 60, 'rerank to 6': 120, 'LLM time-to-first-token': 700} -> total 930 ms
+if a semantic/answer cache (keyed by ACL scope) hit 20% (ASSUMED), LLM prompt tokens/day drop to ~1.2B
+rerank load at peak: 3,000 passages/s scored by the reranker
 ```
 
 **Follow-ups:**
@@ -3416,6 +3538,18 @@ print(f"numeric exact match: {ok}/{len(golden)}")
 print("unit trap: the same revenue in Rs million is", table['rows'][0][1][1] * 10, "(1 crore = 10 million): a wrong unit looks like a wrong answer")
 ```
 
+Output from my run:
+```
+ToyCo Ltd, Consolidated statement of profit and loss, FY2024: Revenue from operations was 1,200.0 Rs crore.
+{'company': 'ToyCo Ltd', 'period': 'FY2024', 'page': 41, 'unit': 'Rs crore', 'value': 1200.0, 'row': 'Revenue from operations'}
+Net profit in FY2025 (Rs crore)?           gold=  190.0 pred=  190.0 OK
+Revenue growth FY2024 to FY2025 (%)?       gold=   15.0 pred=   15.0 OK
+Operating expenses FY2024 (Rs crore)?      gold=  900.0 pred=  900.0 OK
+Net profit margin FY2025 (%)?              gold=   13.8 pred=   13.8 OK
+numeric exact match: 4/4
+unit trap: the same revenue in Rs million is 13800.0 (1 crore = 10 million): a wrong unit looks like a wrong answer
+```
+
 **Follow-ups:**
 - *Table spans two pages or has merged headers?* Detect and stitch it in parsing, repeat headers on each part; test on such pages specifically because parsers fail there.
 - *How do you handle restated figures?* Keep the filing date and version in metadata and prefer the latest filing unless the question asks for the original.
@@ -3476,6 +3610,14 @@ m2 = train(True);  print("after InfoNCE, + 1 mined hard negative:    ", {k: roun
 print("held-out: 500 queries vs a pool of 3500 passages; training used 600 other pairs. SYNTHETIC; single run, single seed.")
 ```
 
+Output from my run:
+```
+before training (generic identity embedder): {1: 0.0, 10: 0.004}
+after InfoNCE, in-batch negatives:          {1: 0.676, 10: 0.928}
+after InfoNCE, + 1 mined hard negative:     {1: 0.72, 10: 0.938}
+held-out: 500 queries vs a pool of 3500 passages; training used 600 other pairs. SYNTHETIC; single run, single seed.
+```
+
 **Follow-ups:**
 - *Why a small temperature?* It sharpens the softmax so hard negatives matter more; too small makes training unstable. Tune it.
 - *Can you avoid re-embedding the whole index?* Only by training a small transform on the query side that maps into the existing document space (a design some teams use); otherwise plan a versioned migration (Q21).
@@ -3524,6 +3666,22 @@ for dim in (32, 64, 128, 256, 300): print(f"  embedding dim {dim:3d}: {leak(dim)
 print("with noise added to the stored vectors (dim 128):")
 for nz in (0.0, 0.25, 0.5, 1.0): print(f"  noise std {nz:4.2f}: recovered {leak(128, nz):.2f}")
 print("example doc words:", [vocab[i] for i in docs[0]])
+```
+
+Output from my run:
+```
+vocabulary 300, 8 words per document; fraction of a document's words recovered from its vector alone:
+  embedding dim  32: 0.47
+  embedding dim  64: 0.76
+  embedding dim 128: 0.99
+  embedding dim 256: 1.00
+  embedding dim 300: 1.00
+with noise added to the stored vectors (dim 128):
+  noise std 0.00: recovered 0.99
+  noise std 0.25: recovered 0.64
+  noise std 0.50: recovered 0.28
+  noise std 1.00: recovered 0.11
+example doc words: ['word249', 'word22', 'word4', 'word150', 'word91', 'word79', 'word12', 'word187']
 ```
 
 **Follow-ups:**
@@ -3624,6 +3782,6 @@ Both failures are built in to show the mechanisms: following identifiers beats o
 **Follow-ups:**
 - *Why not just use a long context?* It works for small corpora (Q13); cost grows with every query and permissions are harder to apply.
 - *What breaks in production for agentic search?* Cost spikes, loops, tool output carrying injected instructions (Q36), and unfiltered tools that expose data the user may not see.
-- *How is it evaluated?* Final-answer correctness plus trajectory metrics: steps, tokens, whether the needed source was actually read (Part 8 for agent evaluation).
+- *How is it evaluated?* Final-answer correctness plus trajectory metrics: steps, tokens, whether the needed source was actually read (Part 8 Q14).
 
 **Common mistakes:** saying vector databases are obsolete; comparing without counting tokens and latency; giving the agent a search tool with no tenant filter; no step limit.

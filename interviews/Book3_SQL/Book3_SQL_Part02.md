@@ -1381,7 +1381,7 @@ ORDER BY c.customer_id
 ```
 
 **pandas answer:** aggregate each child with `groupby`, then merge the two small frames onto customers. `validate="one_to_one"` makes pandas raise if either aggregate is not one row per customer.
-```python
+```py
 order_tot = orders.groupby("customer_id", as_index=False).agg(total_amount=("amount", "sum"))
 ticket_cnt = tickets.groupby("customer_id", as_index=False).agg(ticket_count=("ticket_id", "size"))
 pd_df = (customers[["customer_id", "name"]]
@@ -1557,7 +1557,7 @@ ORDER BY st.student_id, su.subject_name
 ```
 
 **pandas answer:** `how="cross"` for the grid, `groupby(...).size()` for the counts, then a left merge and `fillna`.
-```python
+```py
 grid = students.merge(subjects, how="cross")
 counts = exams.groupby(["student_id", "subject_name"], as_index=False).agg(attended_exams=("subject_name", "size"))
 pd_df = (grid.merge(counts, on=["student_id", "subject_name"], how="left", validate="one_to_one")
@@ -1717,7 +1717,7 @@ ORDER BY a.dept_id, a.emp_id, b.emp_id
 ```
 
 **pandas answer:** merge the frame with itself on `dept_id`, filter on the id order. I drop NaN departments first (reason below). The alternative is `itertools.combinations` per group; both are in the Code block.
-```python
+```py
 m = emp.dropna(subset=["dept_id"]).merge(emp.dropna(subset=["dept_id"]), on="dept_id", suffixes=("_a", "_b"))
 pd_df = (m[m["emp_id_a"] < m["emp_id_b"]][["dept_id", "name_a", "name_b", "emp_id_a", "emp_id_b"]]
          .sort_values(["dept_id", "emp_id_a", "emp_id_b"]).reset_index(drop=True))
@@ -1860,7 +1860,7 @@ ORDER BY status, order_id, payment_id
 Dialect notes, **not executed here**: PostgreSQL, SQL Server, Oracle, Snowflake and BigQuery support `FULL OUTER JOIN`; MySQL has no `FULL OUTER JOIN` (the MySQL 8.4 JOIN page I read lists only LEFT and RIGHT), so there you emulate it with a LEFT JOIN plus the unmatched right rows (Q32). That SQLite added RIGHT and FULL JOIN in version 3.39 is from memory; I could only run on 3.45.1, where both work (my run printed a RIGHT JOIN result too).
 
 **pandas answer:** the indicator column says which side each row came from.
-```python
+```py
 m = payments.merge(orders, on="order_id", how="outer", indicator=True,
                    suffixes=("_pay", "_ord"), validate="many_to_one")
 m["status"] = m["_merge"].map({"both": "matched", "left_only": "payment_without_order",
@@ -2046,7 +2046,7 @@ ORDER BY o.order_id
 ```
 
 **pandas answer:** chain the merges, left from the fact table, each with `validate="many_to_one"` (each dimension key is unique).
-```python
+```py
 pd_df = (orders
          .merge(customers.rename(columns={"name": "customer"})[["customer_id", "customer"]],
                 on="customer_id", how="left", validate="many_to_one")
@@ -2260,7 +2260,7 @@ ORDER BY t.customer_id
 Grain: `t` has one row per customer (customer total), `a` has one row per city (average of those totals), so the join `a.city = t.city` is many-to-one and adds no rows. The two variants (`SQL_ZERO`, `SQL_WRONG`) are also in the Code block.
 
 **pandas answer:** (also in the Code block; the `transform` alternative is checked there too)
-```python
+```py
 totals = (customers.merge(orders, on="customer_id")
           .groupby(["customer_id", "name", "city"], as_index=False).agg(total_spend=("amount", "sum")))
 city_avg = totals.groupby("city", as_index=False).agg(city_avg=("total_spend", "mean"))
@@ -2426,7 +2426,7 @@ ORDER BY s.store_id, s.product_id
 The broken version (`SQL_WRONG`) joins on `product_id` only and is run in the Code block.
 
 **pandas answer:**
-```python
+```py
 pd_df = sales.merge(prices, on=["store_id", "product_id"], how="inner", validate="many_to_one")
 pd_df["revenue"] = pd_df["qty"] * pd_df["price"]
 pd_df = pd_df.sort_values(["store_id", "product_id"]).reset_index(drop=True)
@@ -2562,7 +2562,7 @@ SELECT * FROM employees e JOIN departments d USING (dept_id) ORDER BY emp_id;
 The other `Q` entries cover LEFT, RIGHT and FULL joins with USING, FULL with ON, and qualified or unqualified names.
 
 **pandas answer:**
-```python
+```py
 p_on = employees.merge(departments, on="dept_id", how="left")                                   # like USING: one key column
 p_lr = employees.merge(departments, left_on="dept_id", right_on="dept_id", how="left")           # same, spelled with left_on/right_on
 d2 = departments.rename(columns={"dept_id": "id"})
@@ -2727,7 +2727,7 @@ FROM employees e JOIN departments d ON d.dept_id = e.dept_id ORDER BY e.emp_id
 ```
 
 **pandas answer:** `merge` with no `on=` is a natural join too; the explicit version names the key.
-```python
+```py
 p_default = employees.merge(departments)                                           # no on=: joins on ALL common columns
 p_explicit = employees.merge(departments[["dept_id", "dept_name"]], on="dept_id", validate="many_to_one")
 ```
@@ -2873,7 +2873,7 @@ ORDER BY m.emp_id
 ```
 
 **pandas answer:**
-```python
+```py
 names_pd = (emp.merge(emp[["emp_id", "name"]], left_on="manager_id", right_on="emp_id",
                       how="left", suffixes=("", "_mgr"), validate="many_to_one")
             .rename(columns={"name_mgr": "manager_name"})[["emp_id", "name", "manager_name"]]
@@ -3037,7 +3037,7 @@ FROM left_t l FULL JOIN right_t r ON r.customer_id = l.customer_id ORDER BY 1
 ```
 
 **pandas answer:**
-```python
+```py
 joined = left.join(right)                                                   # default how='left', aligns on index
 merged = pd.merge(left, right, left_index=True, right_index=True)           # default how='inner'
 stacked = pd.concat([left, right], axis=1)                                  # default join='outer', aligns on index
@@ -3207,19 +3207,19 @@ ORDER BY c.customer_id
 Anti-join is `NOT EXISTS`, semi-join is `EXISTS`. The `NOT IN` version is also in the Code block, only to show that it returns zero rows here (Part 1 Q13 and Part 2 Q2 cover that trap).
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 # (a) merge + indicator, then filter _merge
 m = customers.merge(orders[["customer_id"]].drop_duplicates(), on="customer_id",
                     how="left", indicator=True, validate="one_to_one")
 anti_a = m.loc[m["_merge"] == "left_only", ["customer_id", "name"]]
 semi_a = m.loc[m["_merge"] == "both", ["customer_id", "name"]]
 ```
-```python
+```py
 # (b) isin
 anti_b = customers[~customers["customer_id"].isin(orders["customer_id"])]
 semi_b = customers[customers["customer_id"].isin(orders["customer_id"])]
 ```
-```python
+```py
 # (c) inner merge on deduplicated keys (semi-join only)
 keys = orders[["customer_id"]].drop_duplicates()
 semi_c = customers.merge(keys, on="customer_id", how="inner")
@@ -3401,25 +3401,25 @@ ORDER BY e.emp_id, g.grade
 I use `LEFT JOIN` so an employee above every band (Farid, 250) is kept with a NULL grade instead of silently disappearing.
 
 **pandas answer:** (same text as in the Code block; all four give the same result)
-```python
+```py
 # 1. cross merge then filter (the literal non-equi join)
 x = employees.merge(grades, how="cross")
 x = x[(x["salary"] >= x["min_salary"]) & (x["salary"] < x["max_salary"])]
 p_cross = employees.merge(x[["emp_id", "grade"]], on="emp_id", how="left", validate="one_to_one")
 ```
-```python
+```py
 # 2. pd.cut with right=False (half-open)
 bins = [0, 50, 100, 200]                      # edges taken from the grade table, sorted
 p_cut = employees.assign(grade=pd.cut(employees["salary"], bins=bins, right=False,
                                       labels=["C", "B", "A"]).astype(object))
 ```
-```python
+```py
 # 3. IntervalIndex lookup
 iv = pd.IntervalIndex.from_arrays(grades["min_salary"], grades["max_salary"], closed="left")
 idx = iv.get_indexer(employees["salary"])    # -1 when no interval contains the value
 p_interval = employees.assign(grade=np.where(idx >= 0, grades["grade"].to_numpy()[idx], None))
 ```
-```python
+```py
 # 4. merge_asof on the lower bound, then check the upper bound
 asof = pd.merge_asof(employees.sort_values("salary"), grades.sort_values("min_salary"),
                      left_on="salary", right_on="min_salary", direction="backward")
@@ -3624,7 +3624,7 @@ ORDER BY a.product_id
 ```
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 # merge on product_id, filter the window, then merge back so unpriced orders stay
 m = orders.merge(ph, on="product_id", how="left")
 ok = (m["valid_from"] <= m["order_date"]) & (m["valid_to"].isna() | (m["order_date"] <= m["valid_to"]))
@@ -3632,7 +3632,7 @@ hit = m.loc[ok, ["order_id", "price", "valid_from"]]
 p_main = orders.merge(hit, on="order_id", how="left")
 p_main["revenue"] = p_main["qty"] * p_main["price"]
 ```
-```python
+```py
 # merge_asof: latest valid_from <= order_date per product, then check valid_to
 a = pd.merge_asof(orders.sort_values("order_date"), ph.sort_values("valid_from"),
                   left_on="order_date", right_on="valid_from", by="product_id", direction="backward")
@@ -3828,7 +3828,7 @@ ORDER BY a.booking_id, b.booking_id
 ```
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 m = bk.merge(bk, on="room_id", suffixes=("_a", "_b"))
 hit = m[(m["booking_id_a"] < m["booking_id_b"]) &
         (m["start_date_a"] < m["end_date_b"]) &
@@ -3997,7 +3997,7 @@ WHERE o.price <> n.price OR o.status <> n.status ORDER BY 1
 ```
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 m = old.merge(new, on="product_id", how="outer", suffixes=("_old", "_new"), indicator=True, validate="one_to_one")
 def differs(a, b):                       # NaN-safe "not equal": two NaN count as equal
     return ~(a.eq(b) | (a.isna() & b.isna()))
@@ -4007,7 +4007,7 @@ m["change"] = np.select([m["_merge"] == "right_only", m["_merge"] == "left_only"
                         ["added", "removed", "changed"], default="same")
 p_main = m.loc[m["change"] != "same", ["product_id", "change", "price_old", "price_new", "status_old", "status_new"]]
 ```
-```python
+```py
 # DataFrame.compare on the keys present in both snapshots
 both_ids = sorted(set(old["product_id"]) & set(new["product_id"]))
 o2 = old.set_index("product_id").loc[both_ids]
@@ -4197,12 +4197,12 @@ WHERE NOT EXISTS (SELECT 1 FROM customers_2025 b WHERE b.customer_id IS a.custom
 ```
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 in_both = c24[c24.isin(c25)].drop_duplicates()
 only_24 = c24[~c24.isin(c25)].drop_duplicates()
 only_25 = c25[~c25.isin(c24)].drop_duplicates()
 ```
-```python
+```py
 k24, k25 = c24.drop_duplicates().to_frame(), c25.drop_duplicates().to_frame()
 mm = k24.merge(k25, on="customer_id", how="outer", indicator=True, validate="one_to_one")
 m_both = mm.loc[mm["_merge"] == "both", "customer_id"]
@@ -4358,7 +4358,7 @@ SELECT day FROM days
 ```
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 # cross merge, aggregate sales to one row per store and day, merge, fill
 grid = stores.merge(calendar, how="cross")
 daily = sales.groupby(["store_id", "sale_date"], as_index=False).agg(total=("amount", "sum"))
@@ -4367,7 +4367,7 @@ p_cross = (grid.merge(daily, left_on=["store_id", "day"], right_on=["store_id", 
            .assign(total=lambda d: d["total"].fillna(0).astype("int64"))
            .loc[:, ["store_id", "store_name", "day", "total"]])
 ```
-```python
+```py
 # MultiIndex.from_product + reindex
 idx = pd.MultiIndex.from_product([stores["store_id"], calendar["day"]], names=["store_id", "day"])
 p_re = (sales.groupby(["store_id", "sale_date"])["amount"].sum().rename_axis(["store_id", "day"])
@@ -4521,11 +4521,11 @@ JOIN products p ON p.product_id = o.product_id
 ```
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 # the bug: a cross merge with no key
 p_bad = orders.merge(customers, on="customer_id").merge(products, how="cross")
 ```
-```python
+```py
 # the fix, with validate so a duplicated product key would raise
 p_main = orders.merge(customers, on="customer_id").merge(products, on="product_id", validate="many_to_one")
 ```
@@ -4673,12 +4673,12 @@ ORDER BY 1, 2, 3
 MySQL has no FULL OUTER JOIN (hedged: its 8.4 JOIN documentation shows only LEFT and RIGHT; I did not run MySQL), which is why these emulations exist.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 left = a.merge(b, on="user_id", how="left")
 b_only = b[~b["user_id"].isin(a["user_id"])].assign(name=None)
 p_main = pd.concat([left, b_only[["user_id", "name", "email"]]], ignore_index=True)
 ```
-```python
+```py
 # the direct equivalent
 p_full = a.merge(b, on="user_id", how="outer", indicator=True)
 ```
@@ -4818,7 +4818,7 @@ ORDER BY 1
 ```
 
 **pandas answer:** (same text as in the Code block). No `shift`: shift the key instead and merge.
-```python
+```py
 def consecutive(df):
     n1 = df.assign(id=df["id"] - 1).rename(columns={"num": "num1"})     # row at id+1, keyed by this row's id
     n2 = df.assign(id=df["id"] - 2).rename(columns={"num": "num2"})     # row at id+2
@@ -4942,12 +4942,12 @@ SELECT SUM(na * nb) FROM
 ```
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 m = a.merge(b, on="order_id", how="inner")
 expected = int((a["order_id"].value_counts() * b["order_id"].value_counts()).sum())   # per key: na * nb (inner)
 assert len(m) == expected
 ```
-```python
+```py
 for v in ["one_to_one", "one_to_many", "many_to_one", "many_to_many"]:
     try:
         r = a.merge(b, on="order_id", validate=v)

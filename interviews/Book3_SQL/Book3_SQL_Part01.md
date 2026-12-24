@@ -5,13 +5,13 @@
 
 Scope note: this part stops before joins (Part 2), subqueries and CTEs (Part 3: only a scalar subquery and NOT IN/NOT EXISTS appear here), and window functions (Parts 4 and 5: 'second highest salary', top-N per group and running totals are deliberately absent). Pivot and string depth belong to Part 10 and indexes to Part 11. Every query question states its tables and columns so Wave B can build small sample data; answers must run on SQLite 3.45 and compare with pandas 3.0.x, and anything engine-specific (ILIKE, DATE_TRUNC, ROLLUP, PERCENTILE_CONT, FILTER outside SQLite and PostgreSQL, NULL sort order elsewhere) is shown as hedged text labelled 'not executed'.
 
-Verification notes for Wave B: the pandas groupby defaults (as_index=True, dropna=True, sort=True, observed=True since 3.0.0) and the notna/isna, size() vs count() and head/nlargest equivalents were read on the pandas documentation pages; the PostgreSQL NULL ordering rule (NULLs sort as if larger than any value: last for ASC, first for DESC) was read on the PostgreSQL docs. Everything else about other engines (MySQL, SQL Server, Oracle, BigQuery, Snowflake) comes from general knowledge or search snippets and must be hedged or re-checked.
+Verification notes: the pandas groupby defaults (as_index=True, dropna=True, sort=True, observed=True since 3.0.0) and the notna/isna, size() vs count() and head/nlargest equivalents were read on the pandas documentation pages; the PostgreSQL NULL ordering rule (NULLs sort as if larger than any value: last for ASC, first for DESC) was read on the PostgreSQL docs. Everything else about other engines (MySQL, SQL Server, Oracle, BigQuery, Snowflake) comes from general knowledge or search snippets and must be hedged or re-checked.
 
 Evidence limits: no candidate-reported SQL questions were found; the search returned prep guides, question banks and documentation. The 'Asked at' tags are source types, and 'expert gap-check' marks questions chosen from practice. Star ratings blend how often a topic appears across guides with judgement. See research_notes/Book3_Part01_sources.md for which pages were opened.
 
 ---
 
-### Q1 ⭐⭐⭐ 🟢 Why is SELECT * risky in production queries and interviews? Cover column order and schema changes, extra I/O and network, breaking views and joins with duplicate column names, covering indexes, and when SELECT * is fine (ad hoc exploration with LIMIT). What is the pandas habit that has the same risk (reading every column with read_sql or read_csv instead of usecols)?
+### Q1 ⭐⭐ 🟢 Why is SELECT * risky in production queries and interviews? Cover column order and schema changes, extra I/O and network, breaking views and joins with duplicate column names, covering indexes, and when SELECT * is fine (ad hoc exploration with LIMIT). What is the pandas habit that has the same risk (reading every column with read_sql or read_csv instead of usecols)?
 **Asked at:** interview-prep guide, not a candidate report; SQL screens and rounds for data analyst and data scientist roles at product companies, GCCs, IT services and startups
 **Say this first (1 line):** SELECT * ties your code to whatever the table looks like today, so it breaks or slows down when the table changes, drags unneeded columns over the network, blocks covering indexes and gives duplicate names in joins; it is fine for a quick look with LIMIT, and the pandas twin is reading every column with read_sql or read_csv when you need two.
 
@@ -38,7 +38,7 @@ pd_df = (all_cols.loc[all_cols["status"] == "completed", ["customer_id", "amount
          .sort_values(["customer_id", "amount"]).reset_index(drop=True))
 ```
 
-**Example:** the orders table has three completed/cancelled/completed rows. The explicit query returns only the two completed rows and only two columns: (customer 1, 500) and (customer 2, 700). `SELECT *` over the join `orders JOIN customers` returns seven columns with `id` twice (orders.id and customers.id), so in pandas `df["id"]` is a two-column DataFrame, not a Series. After `ALTER TABLE orders ADD COLUMN coupon TEXT`, `SELECT *` grows a sixth column; a consumer that reads column 5 by position or expects exactly five columns now fails or misreads. The explicit view over three named columns does not change.
+**Example:** the orders table has three rows (completed, cancelled, completed). The explicit query returns only the two completed rows and only two columns: (customer 1, 500) and (customer 2, 700). `SELECT *` over the join `orders JOIN customers` returns seven columns with `id` twice (orders.id and customers.id), so in pandas `df["id"]` is a two-column DataFrame, not a Series. After `ALTER TABLE orders ADD COLUMN coupon TEXT`, `SELECT *` grows a sixth column; a consumer that reads column 5 by position or expects exactly five columns now fails or misreads. The explicit view over three named columns does not change.
 
 **Code:** (one block; run with `python3 -I`)
 ```python
@@ -893,7 +893,7 @@ NULLIF('', '') -> None | NULLIF('x', '') -> x
 ```
 
 **Edge cases:**
-- **Division by zero differs by engine:** SQLite returned NULL for `200.0/0` even without NULLIF (shown in the output). I recall PostgreSQL and SQL Server raise an error and MySQL returns NULL unless strict mode is set (not executed here), so NULLIF is the portable guard. pandas goes a third way: it returns `inf` (shown in the output), which then poisons an average.
+- **Division by zero differs by engine:** SQLite returned NULL for `200.0/0` even without NULLIF (shown in the output). I recall PostgreSQL and SQL Server raise an error, while MySQL returns NULL with a warning in a SELECT and errors only on INSERT or UPDATE under strict mode with `ERROR_FOR_DIVISION_BY_ZERO` (not executed here), so NULLIF is the portable guard. pandas goes a third way: it returns `inf` (shown in the output), which then poisons an average.
 - **NULLIF on units that is NULL:** NULLIF(NULL, 0) is NULL, so NULL stays NULL.
 - **COALESCE vs CASE:** `COALESCE(a, b, c)` is defined as the CASE expression `CASE WHEN a IS NOT NULL THEN a WHEN b IS NOT NULL THEN b ELSE c END`; the code block asserts they return the same values. Differences are only in how it reads and, in some engines, in how the result type is chosen (not executed here).
 - **Type mixing:** all COALESCE arguments should have compatible types; engines differ on whether an integer and a date raise an error.
@@ -1445,7 +1445,7 @@ pandas groupby sort=True orders by (month, status) before our sort_values: [['20
 ```
 
 **Edge cases:**
-- **Alias and ordinal in GROUP BY:** `GROUP BY month, status` and `GROUP BY 1, 2` both returned the same rows in SQLite (asserted in the code). Alias support in GROUP BY varies by engine (I recall PostgreSQL, MySQL and BigQuery accept it and SQL Server and Oracle do not; not executed here), and ordinals break when the SELECT list is reordered, so repeating the expression is the portable form (Q23).
+- **Alias and ordinal in GROUP BY:** `GROUP BY month, status` and `GROUP BY 1, 2` both returned the same rows in SQLite (asserted in the code). Alias support in GROUP BY varies by engine (I recall PostgreSQL, MySQL and BigQuery accept it and SQL Server does not; Oracle added it in 23ai, now 26ai, and older releases reject it; not executed here), and ordinals break when the SELECT list is reordered, so repeating the expression is the portable form (Q23).
 - **Missing months:** a month with no completed or shipped orders produces no row. To show zeros you need a calendar table and a left join (Part 6).
 - **NULL timestamps and NULL statuses:** both fall out of the WHERE (UNKNOWN is not TRUE); say so if the business wants them counted.
 - **Year boundary:** `created_at < '2026-01-01'` is safer than `BETWEEN '2025-01-01' AND '2025-12-31'`, which would drop 2025-12-31 23:59:59 unless the time is included (Q30).
@@ -2118,7 +2118,7 @@ asserts passed
 - Believing `NOT IN` and `NOT EXISTS` are always interchangeable.
 - Reading a `float64` key column in pandas as a data problem and casting it away without handling the NaN first.
 
-### Q14 ⭐⭐⭐ 🟡 ORDER BY with NULLs and ties: employees(emp_id, name, dept, salary) where salary can be NULL. Where do NULLs sort in ascending and descending order in PostgreSQL, MySQL, SQLite, SQL Server and Oracle (state as hedged dialect behaviour; check the engine docs) and how do you force NULLS LAST portably with a CASE or an IS NULL sort key? Explain multi-column ORDER BY, sorting by an expression or ordinal, and why ties make output order non-deterministic. Show pandas sort_values with na_position and a stable sort.
+### Q14 ⭐⭐ 🟡 ORDER BY with NULLs and ties: employees(emp_id, name, dept, salary) where salary can be NULL. Where do NULLs sort in ascending and descending order in PostgreSQL, MySQL, SQLite, SQL Server and Oracle (state as hedged dialect behaviour; check the engine docs) and how do you force NULLS LAST portably with a CASE or an IS NULL sort key? Explain multi-column ORDER BY, sorting by an expression or ordinal, and why ties make output order non-deterministic. Show pandas sort_values with na_position and a stable sort.
 **Asked at:** interview-prep guide, not a candidate report; SQL screens and rounds for data analyst and data scientist roles at product companies, GCCs, IT services and startups
 **Say this first (1 line):** There is no portable default for where NULLs sort (SQLite and, from memory, MySQL and SQL Server treat NULL as smallest, PostgreSQL and, from memory, Oracle as largest), so when it matters I write the NULL position explicitly with `NULLS LAST` where supported or a `CASE WHEN x IS NULL` sort key where not, and I always add a unique tie-breaker column.
 
@@ -2244,7 +2244,7 @@ asserts passed
 - pandas default: `na_position="last"` in both directions. So the pandas default matches SQLite for DESC but not for ASC. I had to pass `na_position="first"` to match SQLite's ASC.
 
 **Then explain:**
-- **Force NULLS LAST portably:** `ORDER BY CASE WHEN salary IS NULL THEN 1 ELSE 0 END, salary DESC`. In several engines you can sort on the boolean `salary IS NULL` directly, but a CASE is the most portable (Oracle has no boolean type, from memory).
+- **Force NULLS LAST portably:** `ORDER BY CASE WHEN salary IS NULL THEN 1 ELSE 0 END, salary DESC`. In several engines you can sort on the boolean `salary IS NULL` directly, but a CASE is the most portable (Oracle SQL had no BOOLEAN type before 23ai, and SQL Server does not accept a bare predicate in ORDER BY, from memory).
 - **Multi-column:** `ORDER BY dept ASC, salary DESC, emp_id ASC`; the first key is the major sort.
 - **Expression or ordinal:** you can sort on any expression; ordinal positions are legal but fragile.
 - **Ties are not stable:** a stable sort is a pandas feature you opt into (`kind="stable"`); SQL gives no such promise, so make the order total with a unique key.
@@ -2519,7 +2519,7 @@ pandas mean of all-NaN: nan
 - Reporting 0 revenue for a group that has no data (should be NULL/"no data").
 - Dividing by `size` instead of `count` for an average.
 
-### Q17 ⭐⭐⭐ 🟡 Debugging: 'This query returns the wrong totals.' A teammate computes revenue per customer from orders(order_id, customer_id, amount, status) with SELECT customer_id, SUM(DISTINCT amount) ... and gets lower totals for some customers; another version filters status in HAVING and fails. Explain what SUM(DISTINCT) does, why two equal-amount orders vanish, when DISTINCT in an aggregate is legitimate, and give the corrected query plus a pandas check that exposes the bug.
+### Q17 ⭐⭐ 🟡 Debugging: 'This query returns the wrong totals.' A teammate computes revenue per customer from orders(order_id, customer_id, amount, status) with SELECT customer_id, SUM(DISTINCT amount) ... and gets lower totals for some customers; another version filters status in HAVING and fails. Explain what SUM(DISTINCT) does, why two equal-amount orders vanish, when DISTINCT in an aggregate is legitimate, and give the corrected query plus a pandas check that exposes the bug.
 **Asked at:** interview-prep guide, not a candidate report; SQL screens and rounds for data analyst and data scientist roles at product companies, GCCs, IT services and startups
 **Say this first (1 line):** `SUM(DISTINCT amount)` adds each distinct amount once, so two orders of the same value count once and revenue is understated; the fix is plain `SUM(amount)` with the status filter in `WHERE`, and the status test belongs in `WHERE` (or inside a `CASE`), not `HAVING`.
 
@@ -2720,7 +2720,7 @@ pandas explicit first(): [{'customer_id': 1, 'status': 'completed', 'total': 220
 ```
 
 **Edge cases:**
-- SQLite's documented special case (confirmed by my run): with a single `MAX()` or `MIN()` in the query, bare columns come from the row that holds the max or min (customer 1 gave `completed` with 100, customer 2 `refunded` with 200). With both `MAX` and `MIN` it falls back to an arbitrary row (customer 1 gave `cancelled`). Do not rely on it.
+- SQLite's documented special case (confirmed by my run): with a single `MAX()` or `MIN()` in the query, bare columns come from the row that holds the max or min (customer 1 gave `completed` with 100, customer 2 `refunded` with 200). With both `MAX` and `MIN` the bare column comes from the row of one of those aggregates and which one is not guaranteed (in this run both customers gave the MIN row: `cancelled` for customer 1, `completed` for customer 2). Do not rely on it.
 - Functional dependence: grouping by a primary key lets PostgreSQL (and MySQL 5.7+, from memory) accept other columns of that table.
 - `GROUP BY customer_id` with a `name` column from the same customers table is fine only under that rule.
 
@@ -2954,7 +2954,7 @@ pandas Series([2.5, 3.5]).round(): [2.0, 4.0]
 
 **Edge cases:**
 - Alias scope: you can use an alias in `ORDER BY`; standard SQL evaluates `WHERE` before the SELECT list, so aliases are not visible there. SQLite accepted `WHERE gross > 100` anyway (shown in the run); PostgreSQL and SQL Server reject it (from memory, not executed). Repeat the expression or use a subquery or CTE.
-- NULL: `'Item ' || NULL` is NULL in SQLite (shown in the run). `CONCAT` ignores NULLs in MySQL and PostgreSQL (from memory, not executed).
+- NULL: `'Item ' || NULL` is NULL in SQLite (shown in the run). `CONCAT` is not portable here: PostgreSQL and SQL Server's `CONCAT` skip NULL arguments, while MySQL's `CONCAT` returns NULL if any argument is NULL (use `CONCAT_WS` or `COALESCE` there; not executed here).
 - Rounding of exact halves differs: SQLite `ROUND(2.5)` is 3.0, pandas `Series([2.5, 3.5]).round()` gave `[2.0, 4.0]` (round half to even). In this data the 22.875 case agreed (22.88 in both) and I did not hit a conflict in the two-decimal results, but a half at the rounding digit can differ between engines; a decimal type or integer cents is safer for money.
 - Implicit casting: in SQLite `'5' + 3` gave the integer 8; other engines are stricter or differ (from memory, not executed).
 
@@ -3329,7 +3329,8 @@ asserts passed (n DESC, status ASC tie-break; NULL status sorts first inside the
 **Edge cases:**
 - Fragility, run: if you reorder the SELECT list to `COUNT(*), status` and leave `GROUP BY 1`, SQLite raises `aggregate functions are not allowed in the GROUP BY clause`. If a column is inserted before `COUNT(*)` and `ORDER BY 2` stays, there is no error: my run silently sorted by `MIN(order_id)` instead of the count.
 - An ordinal beyond the SELECT list is an error (`1st ORDER BY term out of range`).
-- Alias of an expression in GROUP BY: SQLite accepted `GROUP BY len`. Support elsewhere, from memory and not executed: PostgreSQL, MySQL, BigQuery and Snowflake accept aliases (and ordinals) in GROUP BY; SQL Server does not accept an alias or ordinal in GROUP BY (it does in ORDER BY); Oracle's support varies by version. Treat this as a list to verify.
+- Alias of an expression in GROUP BY: SQLite accepted `GROUP BY len`. Support elsewhere, not executed here: PostgreSQL, MySQL, BigQuery and Snowflake accept aliases (and ordinals) in GROUP BY; SQL Server does not (it does in ORDER BY); Oracle 23ai (now 26ai) accepts aliases, and positions only when `group_by_position_enabled` is on. Treat this as a list to verify.
+- **`GROUP BY ALL`:** Snowflake, Databricks, DuckDB and BigQuery (check your version) can infer the grouping columns from the non-aggregated SELECT items. It avoids stale ordinals, but a column added to SELECT then changes the grain without any error. SQLite does not have it. It was also reverted from PostgreSQL 19 before release, so do not assume it there.
 - Ties in `n`: `value_counts` and `sort_values` order of ties is not something to depend on; add the key as a second sort column in both.
 - NULLs: SQL keeps the NULL group; `value_counts()` and `groupby().size()` drop NaN by default (the default `value_counts()` printed no NaN entry). I used `dropna=False` to match.
 
@@ -3513,10 +3514,10 @@ asserts passed
 - **pd.cut lower edge:** if the first bin edge is 0, a negative amount becomes NaN and lands in 'unknown'. I use `-np.inf`.
 
 **Then explain:**
-- **Alias in GROUP BY:** it ran on SQLite 3.45 here. From memory (not executed here), PostgreSQL and MySQL also accept a select alias in GROUP BY, while SQL Server and Oracle do not. Standard SQL evaluates GROUP BY before SELECT, so the portable forms are the subquery or the repeated CASE. Do not use `GROUP BY 1` in production for the same fragility reason: it breaks when columns are reordered.
+- **Alias in GROUP BY:** it ran on SQLite 3.45 here. From memory (not executed here), PostgreSQL and MySQL also accept a select alias in GROUP BY, SQL Server does not, and Oracle does only from 23ai. Standard SQL evaluates GROUP BY before SELECT, so the portable forms are the subquery or the repeated CASE. Do not use `GROUP BY 1` in production for the same fragility reason: it breaks when columns are reordered.
 - **Why wrapping is nicer:** one copy of the business rule, so the bucket edges cannot drift between SELECT and GROUP BY.
 - **Showing empty buckets:** keep the bucket names in a small lookup table (or a `VALUES` or `UNION ALL` list), LEFT JOIN the data to it, and `COUNT(o.order_id)` (not `COUNT(*)`, which would give 1 for the unmatched row).
-- **pandas:** `right=False` makes intervals left-closed, matching `< 500`. The default `right=True` would put 500 in small. `observed` only matters for categorical keys; pandas 3 changed its default to True (from the pandas docs, not re-checked by a run of the default), so pass it explicitly.
+- **pandas:** `right=False` makes intervals left-closed, matching `< 500`. The default `right=True` would put 500 in small. `observed` only matters for categorical keys; pandas 3 changed its default to True (Q43 shows the default in a run), so pass it explicitly.
 
 **Follow-ups:**
 - *Why not just `GROUP BY amount`?* That groups by each distinct amount, not by range.
@@ -4799,7 +4800,7 @@ asserts passed
 - **Why SUM(CASE ... ELSE 0) works:** it adds 1 for matches and 0 otherwise; with no ELSE the sum of nothing is NULL.
 - **Which ignores NULL status:** all three ignore it for the equality test. The difference is in the result of an all-miss group (0 for COUNT and SUM with ELSE 0, NULL for SUM without ELSE).
 - **Style:** FILTER is the most readable; CASE is the most portable.
-- **pandas:** comparing gives a boolean Series, and `sum` counts the True values. `groupby().apply` works but is slower and, is slower than the boolean-sum form. I pass `include_groups=False` in pandas 3 and did not test what happens without it.
+- **pandas:** comparing gives a boolean Series, and `sum` counts the True values. `groupby().apply` works but is slower than the boolean-sum form. In pandas 3 `apply` always leaves the grouping column out of the function's input, so `include_groups=False` is only needed to silence the warning on pandas 2.2 (`include_groups=True` now raises).
 
 **Follow-ups:**
 - *How do you compute the cancellation rate per day?* `AVG(CASE WHEN status = 'cancelled' THEN 1.0 ELSE 0 END)`; note that NULL status counts in the denominator.
@@ -4839,7 +4840,7 @@ ORDER BY n DESC, status
 `COUNT(*)` counts rows, so the NULL-status group is counted. The `100.0` forces decimal division (`100 * 4 / 9` with integers would truncate). The denominator is a scalar subquery; a window version (`SUM(COUNT(*)) OVER ()`) exists but belongs to Parts 4 and 5, so I did not run it here.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 freq = (orders["status"].value_counts(dropna=False)
         .rename_axis("status").reset_index(name="n"))
 freq["pct"] = (100.0 * freq["n"] / freq["n"].sum()).round(2)
@@ -5052,7 +5053,7 @@ GROUP BY ROLLUP (region, product);
 Dialect support from memory, **not executed here**: PostgreSQL, SQL Server, Oracle, Snowflake and BigQuery accept `GROUP BY ROLLUP(...)`, `CUBE(...)` and `GROUPING SETS(...)` with `GROUPING()`; MySQL uses `GROUP BY a, b WITH ROLLUP` and, to my knowledge, has no CUBE or GROUPING SETS. Check the engine's manual before relying on any of this.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 detail = (sales.groupby(["region", "product"], dropna=False, as_index=False)
           .agg(total=("amount", "sum")).assign(g_region=0, g_product=0))
 by_region = (sales.groupby("region", as_index=False).agg(total=("amount", "sum"))
@@ -5264,7 +5265,7 @@ ORDER BY e.dept, e.emp_id
 The first query is the trap (SQLite only). The three after it are portable rewrites: one deterministic row (tie-break on `emp_id`), all tied rows, and the top earner(s) per department via a join to the grouped maximum. The Code block also runs the variants `SQL_BARE_TIE`, `SQL_BARE_TWO`, `SQL_BARE_SUM` and `SQL_BARE_DEPT`.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 one = emp.sort_values(["salary", "emp_id"], ascending=[False, True]).head(1)[["emp_id", "name", "salary"]]
 all_ties = emp[emp["salary"] == emp["salary"].max()].sort_values("emp_id")[["emp_id", "name", "salary"]]
 per_dept = (emp[emp["salary"] == emp.groupby("dept")["salary"].transform("max")]
@@ -5416,7 +5417,7 @@ bare name + MAX(salary) on an empty table: [(None, None)]
 - Group-wise: the bare-column trick also works per group in SQLite (Eng Ben, Ops Esha in the output), with the same tie caveat.
 
 **Then explain:**
-- **SQLite special case (verified by running, behaviour only):** with exactly one MIN or MAX in the query, bare columns come from the row that supplied the min or max. I observed that; I did not re-open the SQLite documentation page in this session, so the 'documented' part is from the question's premise and my memory.
+- **SQLite special case (verified by running, behaviour only):** with exactly one MIN or MAX in the query, bare columns come from the row that supplied the min or max. I observed that in the run; SQLite's documentation describes the rule, and it gives no guarantee about which row is used on ties or when a query has more than one MIN or MAX.
 - **Other engines (hedged, not executed here):** PostgreSQL rejects a non-grouped, non-aggregated column unless it is functionally dependent on the grouping key (see Q18); MySQL with ONLY_FULL_GROUP_BY off (the setting depends on version and configuration) may return a value from an arbitrary row, and newer versions have it on by default.
 - **Why not rely on it:** it is SQLite-only, it silently breaks when someone adds a second aggregate, and ties are resolved by scan order.
 - **Portable rewrite:** `ORDER BY ... LIMIT 1` for one row, `WHERE salary = (SELECT MAX(salary) ...)` for all ties, a join to the grouped max for per group. Window functions (`ROW_NUMBER`) do the per-group case more cleanly: Part 4, not run here.
@@ -5464,7 +5465,7 @@ SELECT AVG(salary) AS median_salary FROM (
 Native functions, **not executed here** (from memory; check the manuals): PostgreSQL `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)` and `PERCENTILE_DISC`; Oracle `MEDIAN(salary)` and `PERCENTILE_CONT`; Snowflake `MEDIAN` and `PERCENTILE_CONT`; SQL Server `PERCENTILE_CONT ... OVER (...)` only as a window function; BigQuery `PERCENTILE_CONT` as an analytic function; MySQL has no median function. `PERCENTILE_CONT` interpolates between the two middle values; `PERCENTILE_DISC` returns an actual value from the data.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 s = emp.loc[emp["dept"] == dept, "salary"]          # median() skips NaN by default
 pd_med = s.median()
 ```
@@ -5610,10 +5611,10 @@ ORDER BY n DESC, status_clean
 ```
 `SQL_RAW` shows the problem; `SQL_CLEAN` fixes it by grouping on the cleaned expression (SQLite allows the alias in GROUP BY; other engines, see Q23, may not, so repeat the expression there). The Code block also runs the collation comparisons.
 
-Dialect notes, **not executed here** (from memory): PostgreSQL string comparison is case-sensitive by default (depends on the collation chosen for the database; case-insensitive options are `citext`, `ILIKE` or `LOWER`); MySQL's default collations are usually case-insensitive and, for most `PAD SPACE` collations, ignore trailing spaces in comparisons; SQL Server's default collation depends on the install and is often case-insensitive. Verify the collation of the actual column.
+Dialect notes, **not executed here** (from memory): PostgreSQL string comparison is case-sensitive by default (depends on the collation chosen for the database; case-insensitive options are `citext`, `ILIKE` or `LOWER`); MySQL's default collations are usually case-insensitive; trailing spaces depend on the collation's pad attribute (the 8.0+ default `utf8mb4_0900_ai_ci` is `NO PAD`, so they count, while older `PAD SPACE` collations ignore them); SQL Server's default collation depends on the install and is often case-insensitive. Verify the collation of the actual column.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 clean_counts = (orders["status"].str.strip().str.lower()
                 .value_counts().rename_axis("status_clean").reset_index(name="n")
                 .sort_values(["n", "status_clean"], ascending=[False, True]).reset_index(drop=True))
@@ -5788,7 +5789,7 @@ SELECT SUM(amount) AS total_real, SUM(paise) AS total_paise, SUM(paise) / 100.0 
 Dialect notes, **not executed here** (from memory): PostgreSQL has exact `NUMERIC`/`DECIMAL`; MySQL has `DECIMAL`; SQLite has no real DECIMAL type (a declared DECIMAL gets NUMERIC affinity and stores binary floats for fractional values), which is why integer paise is the safe SQLite pattern.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 pd_sum = pay["amount"].sum()                 # numpy pairwise summation
 pd_paise = pay["paise"].sum()                # exact in integers
 ```
@@ -5953,10 +5954,10 @@ ORDER BY id
 ```
 `SQL_IS` is SQLite's operator (`old_value IS NOT new_value` is true when the values differ, treating NULL as a value). `SQL_IDF` is the standard `IS DISTINCT FROM`, which SQLite accepted in 3.45.1 (I believe from 3.39; the run proves 3.45). `SQL_PORTABLE` spells out the changed condition without any special operator. `SQL_SAME` is the equality version from the question.
 
-Dialect notes, **not executed here** (from memory): PostgreSQL supports `IS [NOT] DISTINCT FROM`; MySQL spells null-safe equality `<=>` (and also supports `IS NOT DISTINCT FROM` in recent versions, I believe, check your version); SQL Server added `IS [NOT] DISTINCT FROM` only in recent releases (verify); Oracle has no direct operator and people use `DECODE` or the explicit form.
+Dialect notes, **not executed here** (from memory): PostgreSQL supports `IS [NOT] DISTINCT FROM`; MySQL spells null-safe equality `<=>` (its manual calls it the equivalent of `IS NOT DISTINCT FROM`, and it does not list that syntax); SQL Server has `IS [NOT] DISTINCT FROM` from SQL Server 2022; Oracle has no direct operator and people use `DECODE` or the explicit form.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 both_missing = a.isna() & b.isna()
 changed_mask = (a != b) & ~both_missing          # NaN pairs are not changes; one-sided NaN still is
 same_mask = (a == b) | both_missing
@@ -6123,7 +6124,7 @@ FROM events GROUP BY month ORDER BY month
 `SQL_DAILY` is one row per day, `SQL_OVERALL` the distinct users over all events, `SQL_SUM_DAILY` the (wrong) sum of daily counts, and `SQL_MONTH` compares each month's true distinct count with the sum of its daily counts. The month is `substr(event_date, 1, 7)` because ISO date strings sort and slice cleanly in SQLite (date functions by engine are hedged in Part 6).
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 pd_daily = (ev.groupby("event_date", as_index=False)
             .agg(dau=("user_id", "nunique"), events=("event_id", "size")))
 pd_overall = ev["user_id"].nunique()
@@ -6291,7 +6292,7 @@ GROUP BY r.region ORDER BY r.region
 `SQL_PLAIN` is the plain GROUP BY (no West, and the NULL region is its own group). `SQL_REF` starts from a `regions` reference table and LEFT JOINs `orders`, counting `o.order_id` and `o.amount` (not `*`, which would count the NULL-extended row as 1).
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 # 'South' first on purpose: a categorical sorts by category order, not alphabetically
 cats = ["South", "North", "East", "West"]
 df = raw.assign(region=pd.Categorical(raw["region"], categories=cats))
@@ -6513,7 +6514,7 @@ FROM orders ORDER BY order_id
 `SQL_BUG` is the miscategorising status mapping. `SQL_FIX` handles NULL first and lists the statuses explicitly. `SQL_SIMPLE_NULL` shows `CASE status WHEN NULL`. `SQL_ORDER` shows first match wins.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 conds = [s.isna(), s.isin(["completed", "shipped"]), s.isin(["cancelled", "refunded"])]
 bucket_select = np.select(conds, ["unknown", "active", "inactive"], default="other")   # first True wins, like CASE
 bucket_map = s.map({"completed": "active", "shipped": "active",
@@ -6751,7 +6752,7 @@ FROM flagged GROUP BY reason ORDER BY reason
 Profile query, normalised status counts, duplicate-id check, a view that tags each row with a reason, and a bridge query by reason. The as-of date is a fixed string (`2026-10-24`) so the run is repeatable; in production use the load date or `date('now')` (SQLite). `SUM(amount IS NULL)` counts true values because SQLite booleans are 0 and 1; PostgreSQL would need `COUNT(*) FILTER (WHERE ...)` or a CASE (hedged, not executed). The view uses plain subqueries (Part 3) to keep the first of exact duplicates and to find order_ids with more than one distinct version.
 
 **pandas answer:** (same text as in the Code block)
-```python
+```py
 df = raw.copy()
 df["status_clean"] = df["status"].str.strip().str.lower()
 exact_dup = df.duplicated(subset=["order_id", "customer_id", "amount", "status", "created_at"], keep="first")
