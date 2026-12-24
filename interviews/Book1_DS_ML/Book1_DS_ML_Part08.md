@@ -1,12 +1,9 @@
-# Book 1 - Part 08: Deep Learning (Question List)
+# Book 1 - Part 08: Deep Learning
 
 - **Topic:** Neural net basics, backprop, activations, losses, optimizers (SGD/Adam/AdamW), initialization, norm layers, dropout, gradient problems, CNN/RNN/LSTM basics, training diagnostics, PyTorch from scratch
-- **Target:** 50 questions | **Actual:** 58 (⭐⭐⭐ 16, ⭐⭐ 30, ⭐ 12)
-- **Date:** 2026-10-20
+- **Target:** 50 questions | **Actual:** 59 (⭐⭐⭐ 18, ⭐⭐ 29, ⭐ 12)
+- **Date:** 2026-12-24
 - Scope: transformer-agnostic DL only; transformers/CV architectures in Part 9, LLM internals in Book 2.
-- Status: questions only; answers pending (Wave B).
-
-> Dedupe pass: removed 1 cross-part duplicate(s); renumbered Q1–Q58.
 
 ---
 
@@ -174,6 +171,7 @@ with torch.no_grad(): print(m(x).requires_grad)           # False
 **Follow-ups:**
 - *Where do you call zero_grad?* Anywhere before `backward()`; usually the start of the step. `set_to_none=True` (the default now) is slightly faster than filling zeros.
 - *`eval()` without `no_grad()`?* Correct predictions but wasted memory.
+- *`torch.inference_mode()`?* A stricter, slightly faster `no_grad()` for pure inference; its tensors cannot later be used in autograd.
 
 **Common mistakes:** Forgetting `zero_grad()` (loss behaves strangely). Thinking `eval()` disables gradients. Forgetting to switch back to `train()` after validation.
 
@@ -272,6 +270,7 @@ print(nn.LayerNorm(4)(x).mean(1))     # ~0 for every sample row
 **Follow-ups:**
 - *Memory cost?* Adam stores 2 extra tensors per parameter, so about 3x parameter memory plus gradients (before mixed-precision tricks).
 - *What is eps for?* Numerical stability when `v̂` is near 0.
+- *Anything newer?* **Muon** orthogonalises the momentum update for weight matrices and is reported to beat AdamW in some large-scale pretraining (it is in recent PyTorch as `torch.optim.Muon`). Tune its learning rate separately, and treat AdamW as the safe default.
 
 **Common mistakes:** Forgetting bias correction (see Q50). Saying Adam "always beats SGD". Using Adam with L2 `weight_decay` and expecting real weight decay (see Q15).
 
@@ -525,7 +524,7 @@ print("resume at epoch", ck["epoch"] + 1, torch.equal(m2.weight, mm.weight))  # 
 
 **Common mistakes:** Saving the whole model. Not saving optimizer state when resuming. Forgetting `model.eval()` after loading.
 
-### Q19 ⭐⭐ 🟡 What is the softmax function and why is it computed with the log-sum-exp trick? Why feed logits to CrossEntropyLoss?
+### Q19 ⭐⭐⭐ 🟡 What is the softmax function and why is it computed with the log-sum-exp trick? Why feed logits to CrossEntropyLoss?
 **Asked at:** Product cos, MLE loops
 **Say this first (1 line):** Softmax turns logits into probabilities that sum to 1: `exp(z_i) / Σ exp(z_j)`. The log-sum-exp trick subtracts the max logit first to avoid overflow, and CrossEntropyLoss takes raw logits because it fuses log-softmax with the loss in a numerically stable way.
 
@@ -1029,7 +1028,7 @@ print(torch.exp(torch.tensor(100.)))                # tensor(inf)
   - Online/incremental learning; differentiable pipelines; pretraining or transfer.
   - Smooth targets where extrapolation matters (trees cannot extrapolate beyond training range).
 - **Costs of NNs:** more preprocessing (scaling, encoding, imputation), more hyperparameters, seed sensitivity, slower, harder to explain.
-- Newer tabular models (TabNet, FT-Transformer, TabPFN) are competitive in some settings but are not a default replacement.
+- **Tabular foundation models** (TabPFN family, TabICL) predict in one forward pass with little tuning and now report top results on several small-to-medium benchmarks. Check the licence (TabPFN weights from 2.5 onwards are non-commercial without a paid agreement), supported data size, latency and hardware before proposing one. Trained-from-scratch nets such as TabNet or FT-Transformer are not a default replacement either. More in Part 4 Q33.
 
 **Example:** A bank's 200k-row credit table with 40 mixed features: LightGBM trains in minutes with little tuning and is a hard baseline to beat. If you add transaction text and a 90-day sequence of events, a NN (or a NN on top of GBM-style features, or stacking) becomes attractive.
 
@@ -1046,12 +1045,12 @@ print(torch.exp(torch.tensor(100.)))                # tensor(inf)
 **Then explain:**
 - `nn.Embedding(num_categories, dim)` holds a `(num_categories, dim)` weight matrix; input is integer IDs, output is the matching rows. It equals one-hot times a matrix, without building the one-hot.
 - Similar categories (similar users, items, zip codes) end up with nearby vectors, which the net can reuse. Embeddings can also be extracted and reused downstream.
-- **Size rule of thumb:** `dim = min(50, round(1.6 * cardinality**0.56))` (fastai heuristic); or `cardinality**0.25`. Tune it.
+- **Size rule of thumb:** `dim = min(600, round(1.6 * cardinality**0.56))` (fastai heuristic); an older rule is `min(50, (cardinality + 1) // 2)`. These are starting points, so tune.
 - **Rare and unseen categories:** reserve index 0 for "unknown", map rare categories (below a count threshold) to it, and apply dropout to categories during training so unknown behaves sensibly. Hashing is an alternative for huge vocabularies.
 - Concatenate the embeddings with the scaled numeric features, then feed an MLP.
 - Parameter cost: 10,000 x 16 = 160,000 weights for one feature, so very large vocabularies need hashing, smaller dims, or sparse updates.
 
-**Example:** (run) A `user_id` with 10,000 values and a `country` with 50 values, plus 3 numeric features, gives the model below; the 10,000-value feature gets a 50-dim embedding by the heuristic (160,000 params at dim 16).
+**Example:** (run) A `user_id` with 10,000 values and a `country` with 50 values, plus 3 numeric features, gives the model below; the fastai rule gives the 10,000-value feature 278 dims (2.78M weights) and `country` 14. That is often more than needed, so try smaller sizes too (dim 16 would be 160,000 weights).
 
 **Code:** (run)
 ```python
@@ -1060,12 +1059,13 @@ torch.manual_seed(0)
 class Tab(nn.Module):
     def __init__(s, cards, n_num):
         super().__init__()
-        s.embs = nn.ModuleList([nn.Embedding(c, min(50, round(1.6 * c ** 0.56))) for c in cards])
+        s.embs = nn.ModuleList([nn.Embedding(c, min(600, round(1.6 * c ** 0.56))) for c in cards])
         d = sum(e.embedding_dim for e in s.embs) + n_num
         s.mlp = nn.Sequential(nn.Linear(d, 64), nn.ReLU(), nn.Linear(64, 1))
     def forward(s, xc, xn):                       # xc: (N, n_cat) int64, xn: (N, n_num) float
         return s.mlp(torch.cat([e(xc[:, i]) for i, e in enumerate(s.embs)] + [xn], 1))
 m = Tab([10000, 50], 3)
+print([e.embedding_dim for e in m.embs])                           # [278, 14]
 print(m(torch.randint(0, 50, (4, 2)), torch.randn(4, 3)).shape)   # torch.Size([4, 1])
 print(sum(p.numel() for p in nn.Embedding(10000, 16).parameters()))  # 160000
 ```
@@ -1182,7 +1182,7 @@ opt = torch.optim.AdamW([{"params": net[0].parameters(), "lr": 1e-5},
 
 **Common mistakes:** Fine-tuning everything at a large default LR such as 1e-3. Freezing layers with `requires_grad=False` but then calling `model.train()`, which puts frozen BatchNorm layers back in train mode so their running statistics keep changing (put them in `eval()`). Unfreezing layers later without adding them to the optimizer (new parameter group). Wrong input normalization for the pretrained model.
 
-### Q40 ⭐⭐ 🟡 Explain mixed precision training and common reasons for GPU out-of-memory errors; how do you reduce memory?
+### Q40 ⭐⭐⭐ 🟡 Explain mixed precision training and common reasons for GPU out-of-memory errors; how do you reduce memory?
 **Asked at:** MLE loops, product cos
 **Say this first (1 line):** Mixed precision runs most math in 16-bit (fp16 or bf16) and keeps a few sensitive parts in fp32, which cuts memory and speeds training on modern GPUs; GPU out-of-memory errors come mostly from activations and batch size, and I fix them by shrinking the batch, accumulating gradients, using mixed precision, or checkpointing activations.
 
@@ -1276,7 +1276,7 @@ with torch.no_grad():
 
 **Common mistakes:** Trusting that code which runs is correct. Spotting only the obvious bug (softmax) and missing the leakage. Not checking where preprocessing is fitted.
 
-### Q42 ⭐⭐ 🟡 What does universal approximation say, and why do we still use deep rather than wide networks?
+### Q42 ⭐ 🟡 What does universal approximation say, and why do we still use deep rather than wide networks?
 **Asked at:** Product cos, GCCs
 **Say this first (1 line):** The universal approximation theorem says a network with one hidden layer and enough neurons can approximate any continuous function on a compact set to any accuracy, but it says nothing about how many neurons, whether training will find the weights, or whether it will generalize; in practice depth is far more efficient than width.
 
@@ -1289,7 +1289,7 @@ with torch.no_grad():
   - Deep nets of the same parameter count often generalize better and train well with residuals and normalization.
 - Width still matters (wide nets are easier to optimize; very wide nets approach kernel-like behavior), but real architectures balance both.
 
-**Example:** Parity of n bits: a shallow net needs about `2^n` hidden units, while a deep net with O(n) layers of constant width computes it by chaining XORs (standard textbook example).
+**Example:** A "tent" function takes 2 ReLU units. Composing it 10 times (20 units in 10 layers) gives a zigzag with 2^10 = 1,024 linear pieces. A one-hidden-layer ReLU net with m units on a 1-D input has at most m + 1 pieces, so it needs at least 1,023 units for the same function (the idea behind Telgarsky's result).
 
 **Follow-ups:**
 - *Does it justify using a huge single layer?* No; existence is not trainability.
@@ -1395,7 +1395,7 @@ with torch.no_grad(): print((x * 2).requires_grad)  # False
 
 - **How DDP works:** every process holds a full model copy and sees a different data shard (`DistributedSampler`). After backward, gradients are averaged with all-reduce (in buckets, overlapped with computation), so each replica applies the same update and stays identical.
 - **Effective batch** = per-GPU batch x number of GPUs; adjust LR (Q28).
-- **When you need multi-GPU:** the data or time is too large for one GPU (data parallelism speeds training), or the model does not fit in one GPU's memory (needs model/pipeline/tensor parallelism or sharding such as FSDP/DeepSpeed ZeRO; DDP alone does not solve this).
+- **When you need multi-GPU:** the data or time is too large for one GPU (data parallelism speeds training), or the model does not fit in one GPU's memory (needs model/pipeline/tensor parallelism or sharding such as PyTorch FSDP (`fully_shard` or `FullyShardedDataParallel`) or DeepSpeed ZeRO; DDP alone does not solve this).
 - Try cheaper first: mixed precision, gradient accumulation, a bigger single GPU.
 
 **Example:** 4 GPUs, per-GPU batch 64: effective batch 256; with near-linear scaling, an epoch takes about a quarter of the time (ideal case; communication overhead cuts this).
@@ -1707,7 +1707,7 @@ out.sum().backward(); print(x.grad.shape)       # torch.Size([8, 64])
 
 **Common mistakes:** Claiming bias-variance is "wrong". Ignoring that the effect depends on noise and optimisation. Stating that zero training error means overfitting automatically.
 
-### Q55 ⭐ 🔴 What are knowledge distillation, pruning and quantization, and when would you use each for serving?
+### Q55 ⭐⭐ 🔴 What are knowledge distillation, pruning and quantization, and when would you use each for serving?
 **Asked at:** MLE loops, Microsoft IDC-type teams
 **Say this first (1 line):** All three make a model cheaper to serve: distillation trains a small student to mimic a big teacher, pruning removes unimportant weights, and quantization stores weights (and sometimes activations) in fewer bits; I pick based on whether I can retrain, what hardware I serve on, and how much accuracy I can lose.
 
@@ -1833,3 +1833,52 @@ print(mu.grad.tolist(), lv.grad is not None)                               # [[1
 - *VAE vs GAN?* VAEs train stably and give a likelihood bound but tend to blur; GANs are sharper but unstable.
 
 **Common mistakes:** Sampling `z` without the reparameterization (no gradient). Predicting `σ` directly instead of `log σ²` (positivity issues). Mismatched scales between reconstruction and KL terms (sum vs mean). Saying the KL term is the "regularizer for the decoder" (it regularizes the encoder's posterior).
+
+### Q59 ⭐⭐ 🟡 Training is slow and GPU utilisation is low. How do you find the bottleneck and speed it up?
+**Asked at:** MLE loops, product cos, GCC platform teams
+**Say this first (1 line):** I measure where each step spends its time (waiting for data, moving data, computing, or logging and checkpointing) before changing anything, then fix the biggest part first.
+
+**Then explain:**
+- **Measure:** time the data wait and the compute separately, or use `torch.profiler`; watch utilisation with `nvidia-smi` or `dcgm`. Low, spiky utilisation usually means the GPU is waiting.
+- **Input pipeline:** more `num_workers`, `pin_memory=True`, `non_blocking=True` transfers, pre-tokenised or pre-resized data, better file formats, local cache instead of remote small files, augmentation on GPU.
+- **Hidden stalls:** `.item()` or printing on every step forces a sync; validation or checkpointing too often.
+- **Compute:** mixed precision (Q40), larger batch if memory allows (Q28), `torch.compile`, fused optimizer, less padding by bucketing lengths (Q56).
+- **Scale out last:** multi-GPU (Q45) only multiplies an efficient single-GPU loop.
+- **Verify:** compare throughput (samples per second) and time-to-target-metric, not only utilisation.
+
+**Example (code below, CPU, a dataset that sleeps 2 ms per item):** with `num_workers=0` about 99% of the loop is spent waiting for data. Four workers cut the wait from about 1.3 s to about 0.6 s, but data is still the bottleneck, so a faster model would not help at all. Timings vary by machine.
+
+**Code:**
+```python
+import time, torch, torch.nn as nn
+from torch.utils.data import DataLoader, Dataset
+
+class Slow(Dataset):                              # stands in for slow disk reads / heavy augmentation
+    def __len__(self): return 640
+    def __getitem__(self, i):
+        time.sleep(0.002)
+        return torch.randn(100), 0
+
+def profile(workers):
+    model = nn.Sequential(nn.Linear(100, 256), nn.ReLU(), nn.Linear(256, 2))
+    opt = torch.optim.AdamW(model.parameters())
+    dl = DataLoader(Slow(), batch_size=64, num_workers=workers)
+    wait = step = 0.0
+    t0 = time.perf_counter()
+    for x, y in dl:
+        t1 = time.perf_counter(); wait += t1 - t0          # time spent waiting for the batch
+        opt.zero_grad(); nn.functional.cross_entropy(model(x), y).backward(); opt.step()
+        t0 = time.perf_counter(); step += t0 - t1          # time spent computing
+    print(f"workers={workers}: waiting {wait:.2f}s, computing {step:.2f}s, data share {wait/(wait+step):.0%}")
+
+if __name__ == "__main__":
+    profile(0)
+    profile(4)
+```
+
+**Follow-ups:**
+- *Utilisation is 100% but still slow?* Utilisation only says a kernel was running. Check throughput against hardware expectations: precision, batch size, attention implementation, CPU-GPU syncs.
+- *Why does `torch.compile` sometimes not help?* Changing shapes cause recompiles and graph breaks; keep shapes bucketed and check the warnings.
+- *Timing GPU code correctly?* Kernels run asynchronously, so synchronise (or use the profiler) before reading the clock.
+
+**Common mistakes:** Buying more GPUs before profiling; timing only one warm-up step; setting `num_workers` very high on a small CPU; comparing runs with different batch sizes without comparing the metric reached.

@@ -1,13 +1,10 @@
 # Book 1 — Part 09: NLP & Computer Vision (classical → transformers)
 
 **Topic:** TF-IDF/BoW, embeddings, text classification, NER, BERT & fine-tuning basics, attention/transformers, NLP metrics; CNNs, transfer learning, augmentation, detection/segmentation metrics, ViT; light GenAI-in-classical-loop layer.
-**Target:** 45  |  **Actual:** 52 (⭐⭐⭐ 14, ⭐⭐ 21, ⭐ 17)  |  **Date:** 2026-10-20  |  **Status:** Answers written and reviewed (Wave C)
+**Target:** 45  |  **Actual:** 53 (⭐⭐⭐ 13, ⭐⭐ 26, ⭐ 14)  |  **Date:** 2026-12-24  |  **Status:** Answers written and reviewed
 
 Scope note: deep LLM/RAG/agents live in Book 2; classification metrics in Part 3; DL basics (backprop/optimizers) in Part 8.
 
----
-
-> Dedupe pass: removed 1 cross-part duplicate(s); renumbered Q1–Q52.
 ---
 
 ### Q1 ⭐⭐⭐ 🟢 How does TF-IDF work, and what are its limitations compared with embeddings?
@@ -73,7 +70,7 @@ print(np.round(cosine_similarity(X), 2))
 
 **Common mistakes:** jumping to BERT without a TF-IDF baseline; averaging word vectors and expecting it to handle negation; using GloVe on text full of domain jargon it never saw.
 
-### Q3 ⭐⭐⭐ 🟢 Word2Vec vs GloVe vs FastText: how do they differ, and how are they trained?
+### Q3 ⭐⭐ 🟢 Word2Vec vs GloVe vs FastText: how do they differ, and how are they trained?
 **Asked at:** all types
 **Say this first (1 line):** All three learn dense word vectors from co-occurrence; Word2Vec uses a local prediction task, GloVe factorises global co-occurrence counts, and FastText adds character n-grams so it can handle unseen words.
 
@@ -92,7 +89,7 @@ print(np.round(cosine_similarity(X), 2))
 
 **Common mistakes:** saying Word2Vec is "deep"; confusing skip-gram (centre predicts context) with CBOW; claiming GloVe is not trained (it is, by weighted least squares); forgetting negative sampling is why training is fast.
 
-### Q4 ⭐⭐⭐ 🟢 What is IoU, and how is it used in object detection?
+### Q4 ⭐⭐ 🟢 What is IoU, and how is it used in object detection?
 **Asked at:** all types
 **Say this first (1 line):** IoU (Intersection over Union) is the overlap area of two boxes divided by the area of their union; it runs from 0 (no overlap) to 1 (identical) and is how detectors judge whether a box is "correct".
 
@@ -276,7 +273,7 @@ print(np.round(A, 2)); print((A @ V).shape, A.sum(1))
 ```
 
 **Follow-ups:**
-- *Why multiple heads?* Different heads can learn different relations (syntax, coreference); see Q21.
+- *Why multiple heads?* Different heads can learn different relations (syntax, coreference); see Q21. To code multi-head attention from scratch, see Book 2 Part 1 Q13.
 - *Can RNNs still win?* For streaming, tiny-memory or very long sequences with constant state (and now state-space models like Mamba) they can.
 - *Encoder-only vs decoder-only?* Encoder (BERT) for understanding tasks, decoder (GPT) for generation.
 
@@ -291,21 +288,22 @@ print(np.round(A, 2)); print((A @ V).shape, A.sum(1))
 - **MLM (masked language model):** randomly pick 15% of tokens; of those, 80% become `[MASK]`, 10% a random token, 10% unchanged. Predict the original. This forces use of both left and right context (bidirectional) and the 80/10/10 split reduces the mismatch with fine-tuning, where `[MASK]` never appears.
 - **NSP (next sentence prediction):** predict if sentence B follows A. Later work (RoBERTa) showed NSP adds little and dropped it; ALBERT replaced it with sentence-order prediction.
 - **Fine-tuning for classification:** `[CLS]` final hidden state -> dropout -> linear -> softmax; train all weights with a small learning rate (2e-5 to 5e-5), 2-4 epochs, batch 16-32, warmup + linear decay, max length chosen from your data.
-- **Variants:** DistilBERT (smaller, faster), RoBERTa (better pretraining), DeBERTa, multilingual BERT / IndicBERT / MuRIL for Indian languages.
+- **Variants:** DistilBERT (smaller, faster), RoBERTa (better pretraining), DeBERTa, ModernBERT (2024: faster attention and inputs up to 8k tokens), multilingual BERT / IndicBERT / MuRIL for Indian languages.
 
 **Example:** Ticket intent classifier with 5k labelled tickets: fine-tune `distilbert-base-uncased`, max length 128, lr 3e-5, 3 epochs; macro-F1 beats TF-IDF + LR when messages depend on context or negation.
 
 **Code:**
 ```python
-# not executed: transformers not installed in this environment (API as of recent releases; the Trainer argument for the tokenizer is `processing_class` in newer versions, `tokenizer` in older ones)
+# not executed (needs a model download). Argument names follow transformers 5.x; older versions use tokenizer= and warmup_ratio=
 from transformers import AutoTokenizer, AutoModelForSequenceClassification, TrainingArguments, Trainer
 tok = AutoTokenizer.from_pretrained("distilbert-base-uncased")
 model = AutoModelForSequenceClassification.from_pretrained("distilbert-base-uncased", num_labels=3)
 enc = lambda batch: tok(batch["text"], truncation=True, max_length=128)   # dynamic padding via the data collator
 args = TrainingArguments("out", learning_rate=3e-5, num_train_epochs=3, per_device_train_batch_size=16,
-                         weight_decay=0.01, warmup_ratio=0.1, eval_strategy="epoch", load_best_model_at_end=True)
+                         weight_decay=0.01, warmup_steps=0.1,      # a float below 1 = share of all steps
+                         eval_strategy="epoch", save_strategy="epoch", load_best_model_at_end=True)
 # trainer = Trainer(model=model, args=args, train_dataset=train_ds.map(enc, batched=True),
-#                   eval_dataset=val_ds.map(enc, batched=True), tokenizer=tok); trainer.train()
+#                   eval_dataset=val_ds.map(enc, batched=True), processing_class=tok); trainer.train()
 ```
 
 **Follow-ups:**
@@ -389,7 +387,7 @@ print("RF of 3 stacked 3x3:", rf)  # 7
 
 **Common mistakes:** saying pooling gives full invariance; forgetting the bias and channel count when counting parameters; confusing the receptive field with the kernel size; mixing up equivariance (convolution) and invariance (pooling + global pooling).
 
-### Q12 ⭐⭐⭐ 🟡 What is mAP in object detection, and how is it computed (precision-recall curve, AP per class, IoU thresholds)?
+### Q12 ⭐⭐ 🟡 What is mAP in object detection, and how is it computed (precision-recall curve, AP per class, IoU thresholds)?
 **Asked at:** all types
 **Say this first (1 line):** mAP is the mean over classes of Average Precision, where AP is the area under that class's precision-recall curve built from detections ranked by confidence, with a detection counted correct only if its IoU with a ground-truth box passes a threshold.
 
@@ -605,7 +603,7 @@ print("uniform over 10k vocab PPL:", round(np.exp(-np.log(1/10000))))           
 **Say this first (1 line):** Run text through a sentence-embedding model to get one vector per document, normalise it, store the vectors in an index, and at query time embed the query and return the nearest vectors by cosine similarity, using an ANN index when the corpus is large.
 
 **Then explain:**
-- **Getting a vector:** (1) pretrained sentence-transformers (SBERT family, e5, bge), contrastively trained for similarity (Q45) - the default; (2) mean-pool the token outputs of a transformer, better than raw `[CLS]` for an un-tuned BERT; (3) average word vectors or TF-IDF-weighted average - cheap baseline; (4) doc2vec/TF-IDF + SVD (LSA) for classic setups. Chunk long documents (Q28).
+- **Getting a vector:** (1) pretrained embedding models (SBERT family, e5, bge and newer ones; shortlist from the MTEB leaderboard, then test on your own data), contrastively trained for similarity (Q45) - the default; (2) mean-pool the token outputs of a transformer, better than raw `[CLS]` for an un-tuned BERT; (3) average word vectors or TF-IDF-weighted average - cheap baseline; (4) doc2vec/TF-IDF + SVD (LSA) for classic setups. Chunk long documents (Q28).
 - **Cosine similarity:** `cos = (a . b) / (|a||b|)`. If vectors are L2-normalised, cosine = dot product, so one matrix multiply scores everything.
 - **Exact search:** brute force is O(N x d) per query; fine up to ~1M vectors on a good machine.
 - **ANN (approximate nearest neighbour):** trade a little recall for big speed. HNSW (graph, high recall, memory heavy), IVF (cluster then search nearby clusters), PQ (compress vectors). Libraries: FAISS, hnswlib, ScaNN, or a vector DB (pgvector, Milvus, etc.). Measure **recall@k versus exact search** and latency.
@@ -667,7 +665,7 @@ pr, rc = tp / len(p), tp / len(g); print("P", round(pr, 2), "R", round(rc, 2), "
 
 **Common mistakes:** reporting token accuracy; splitting sentences of one document across train/test; ignoring subword-label alignment; lowercasing text for a cased NER model; no per-type breakdown.
 
-### Q21 ⭐⭐ 🟡 Why does the transformer use positional encoding, and how does multi-head attention help?
+### Q21 ⭐⭐⭐ 🟡 Why does the transformer use positional encoding, and how does multi-head attention help?
 **Asked at:** all types
 **Say this first (1 line):** Self-attention has no sense of order, so we add positional information to the token embeddings; multi-head attention runs several attention operations in parallel so the model can look at different kinds of relationships at once.
 
@@ -699,7 +697,7 @@ perm = rng.permutation(5); print(np.allclose(attn(X)[perm], attn(X[perm])))   # 
 
 **Common mistakes:** saying heads are "different models" with extra compute (head dimension is d/h); forgetting the output projection that mixes the concatenated heads; thinking positional encoding is learned in the original paper (it was sinusoidal).
 
-### Q22 ⭐⭐ 🟡 Compare CNN architectures: LeNet, AlexNet, VGG, ResNet, Inception, EfficientNet. Why do skip connections help?
+### Q22 ⭐ 🟡 Compare CNN architectures: LeNet, AlexNet, VGG, ResNet, Inception, EfficientNet. Why do skip connections help?
 **Asked at:** all types
 **Say this first (1 line):** CNN architectures got deeper and more efficient over time, and ResNet's skip connections are what made very deep networks trainable by giving gradients a direct path back.
 
@@ -817,6 +815,7 @@ rep(f"thr={t:.2f}", m.predict_proba(Xte)[:, 1] >= t)                            
 - **Mask R-CNN** = Faster R-CNN + a mask branch and RoIAlign.
 - **U-Net:** encoder-decoder with skip connections between matching resolutions; very popular for medical and small-data segmentation.
 - **Metrics:** detection - mAP (Q12); segmentation - IoU/Dice (Q42).
+- **Current options:** promptable foundation models (SAM family; SAM 3 also takes a text phrase) segment from a click, box or prompt and are widely used to pre-label data. For real-time detection, transformer detectors (RT-DETR, RF-DETR) and NMS-free YOLO variants are alternatives to classic YOLO. Check each model's licence before commercial use.
 - **Pick by need:** count and locate objects -> detection; measure area/shape (tumour size, crop cover) -> semantic segmentation; count touching objects and outline each -> instance segmentation. Labelling cost rises in that order (boxes are cheaper than masks).
 
 **Example:** Self-driving: detection for cars/pedestrians, semantic segmentation for drivable road, instance/panoptic when you must track individual objects precisely.
@@ -922,7 +921,7 @@ print(encode("lowest"), encode("newer"))
 - **Sliding window with overlap:** chunks of 512 with a stride/overlap (e.g. 128) so sentences are not cut. Then aggregate: mean or max of chunk logits for classification (max for "does any part mention fraud"), or a small attention/LSTM over chunk embeddings. For QA/extraction, take the best-scoring span across chunks.
 - **Hierarchical:** embed sentences/paragraphs, pool, then classify.
 - **Retrieve first (RAG-style):** pick the top relevant passages with BM25 or embeddings, feed only those.
-- **Long-context models:** Longformer/BigBird (sparse attention, 4k-16k), or modern LLMs with 100k+ context, at higher cost and latency.
+- **Long-context models:** ModernBERT (8k), Longformer/BigBird (sparse attention, 4k-16k), or modern LLMs with 100k+ context, at higher cost and latency.
 - **Summarise first** (extractive or LLM), then classify.
 
 **Example:** A 1,300-token loan agreement with window 512 and overlap 128 gives chunks 0-511, 384-895, 768-1279, 1152-1299. Chunk logits are averaged (mean `[1.83, -0.17]`) or max-pooled (`[3.0, 0.4]`).
@@ -939,7 +938,7 @@ print([(c[0], c[-1], len(c)) for c in chunks(ids)])
 logits = np.array([[2.0, 0.1], [0.5, 0.4], [3.0, -1.0]])    # one row per chunk
 print(logits.mean(0), logits.max(0))
 ```
-(With Hugging Face tokenizers the same is done via `return_overflowing_tokens=True, stride=128`; not executed: transformers not installed.)
+(With Hugging Face tokenizers the same is done via `return_overflowing_tokens=True, stride=128`; not executed: needs a tokenizer download.)
 
 **Follow-ups:**
 - *Mean or max pooling?* Mean when the label is a document-wide property (sentiment), max when one chunk is enough (compliance flag). Validate on dev data.
@@ -971,14 +970,14 @@ print(logits.mean(0), logits.max(0))
 
 **Common mistakes:** no gold test set; tuning prompts on the test set; fine-tuning a big model on 30 examples (overfits); active learning with a biased seed; random sampling when classes are rare.
 
-### Q30 ⭐⭐ 🟡 How do you evaluate an LLM-based classifier or extractor in a classical DS workflow, and what can go wrong (non-determinism, leakage, prompt sensitivity)?
+### Q30 ⭐⭐⭐ 🟡 How do you evaluate an LLM-based classifier or extractor in a classical DS workflow, and what can go wrong (non-determinism, leakage, prompt sensitivity)?
 **Asked at:** all types
 **Say this first (1 line):** Treat the LLM like any classifier: a held-out, human-labelled test set, standard metrics with confidence intervals, plus extra checks for things classical models do not have: non-determinism, prompt sensitivity, output-format failures, and test-data leakage into the model's training data.
 
 **Then explain:**
 - **Gold set:** 300-1000 human-labelled examples (more for rare classes), labelled by two annotators with agreement measured (Cohen's kappa; Q43). Split a dev set (for prompt tuning) from a frozen test set (used once).
 - **Metrics:** classification: precision/recall/F1 per class, confusion matrix. Extraction: exact match and field-level F1, plus a "valid JSON/schema" rate. Report bootstrap confidence intervals; with 200 items the accuracy interval is about +/-5 points.
-- **Non-determinism:** set temperature 0 and a seed where available, but outputs can still vary across runs and model-version updates. Run 3-5 times and report run-to-run agreement; pin the model version.
+- **Non-determinism:** set temperature 0 and a seed where the API supports them (some reasoning models fix or reject temperature), but outputs can still vary across runs and model-version updates. Run 3-5 times and report run-to-run agreement; pin the model version.
 - **Prompt sensitivity:** re-word the prompt, reorder few-shot examples and labels; a robust system changes little. Large swings mean your score is partly prompt luck.
 - **Leakage:** public benchmarks may be in the model's training data; also do not tune the prompt on the test set, and do not include test examples as few-shot demos.
 - **LLM-as-judge:** biased toward longer answers and its own style; calibrate against human labels.
@@ -1044,7 +1043,7 @@ print(round(psi(np.array([50, 30, 20]), np.array([20, 30, 50])), 3))   # 0.55   
 - **Soft-NMS:** instead of deleting, lower the score of overlapping boxes. Helps crowded scenes where real objects overlap.
 - **Anchors:** at every feature-map location, place k boxes of different scales and aspect ratios (e.g. 9 in Faster R-CNN/RetinaNet). The network predicts, per anchor, an objectness/class score and offsets (dx, dy, dw, dh) from the anchor. An anchor is positive if IoU with a ground-truth box is above a threshold (e.g. 0.7), negative below (0.3).
 - **Anchor-based:** Faster R-CNN, SSD, RetinaNet, YOLOv3-v5. Pros: stable training, strong priors. Cons: extra hyperparameters (sizes, ratios), many easy negatives (RetinaNet uses focal loss), anchors need tuning per dataset (k-means on boxes).
-- **Anchor-free:** FCOS, CenterNet, YOLOX/YOLOv8 predict a centre point plus box distances. Fewer hyperparameters, simpler. DETR (transformer) is anchor-free and NMS-free: it uses set prediction with Hungarian matching.
+- **Anchor-free:** FCOS, CenterNet, YOLOX/YOLOv8 predict a centre point plus box distances. Fewer hyperparameters, simpler. DETR (transformer) is anchor-free and NMS-free: it uses set prediction with Hungarian matching. Some recent YOLO versions (YOLOv10, YOLO26) also offer NMS-free heads.
 
 **Example:** Three boxes around one dog at IoU 0.82, plus a separate cat box: NMS at 0.5 keeps the dog box with score 0.9 and the cat, and drops the other two overlapping dog boxes.
 
@@ -1261,7 +1260,7 @@ print(round(np.linalg.norm(an - cn) ** 2, 4), round(2 - 2 * cos(a, c), 4))   # 0
 
 **Common mistakes:** using Euclidean on unnormalised text embeddings; mixing metrics between index build and query; believing cosine and dot product differ even after normalisation; ignoring that norm can carry signal in recommenders.
 
-### Q39 ⭐ 🟡 Fine-tuning basics: full fine-tuning vs adapters/LoRA vs feature extraction. What goes wrong with catastrophic forgetting or a bad learning rate?
+### Q39 ⭐⭐ 🟡 Fine-tuning basics: full fine-tuning vs adapters/LoRA vs feature extraction. What goes wrong with catastrophic forgetting or a bad learning rate?
 **Asked at:** all types
 **Say this first (1 line):** Feature extraction trains only a new head on a frozen model (cheapest), adapters/LoRA train a small number of extra weights (cheap, near full quality), and full fine-tuning updates everything (best fit, most compute and most risk of forgetting).
 
@@ -1304,7 +1303,7 @@ x = torch.randn(2, 768); print(torch.allclose(lora(x), base(x)))   # True: B=0 s
 
 **Common mistakes:** using a pretraining-sized LR for full fine-tuning; no warmup; fine-tuning too many epochs on tiny data; saying LoRA changes the architecture at inference (it can be merged); forgetting to freeze the base.
 
-### Q40 ⭐ 🟡 How do you reduce hallucination and measure factuality when an LLM is part of a DS pipeline?
+### Q40 ⭐⭐ 🟡 How do you reduce hallucination and measure factuality when an LLM is part of a DS pipeline?
 **Asked at:** all types
 **Say this first (1 line):** Ground the model in retrieved, trusted sources, constrain and validate its outputs, and measure factuality with a labelled evaluation set (claims checked against sources) instead of trusting fluent answers.
 
@@ -1473,7 +1472,7 @@ print(greedy(), beam(2))    # ['a', 'x'] [(['b', 'x'], 0.36), (['a', 'x'], 0.25)
 
 **Common mistakes:** saying teacher forcing is used at inference; no mention of attention fixing the bottleneck; calling beam search optimal (it is still approximate); forgetting length normalisation.
 
-### Q45 ⭐ 🟡 Explain contrastive learning / sentence-transformers and how a bi-encoder differs from a cross-encoder (reranking).
+### Q45 ⭐⭐ 🟡 Explain contrastive learning / sentence-transformers and how a bi-encoder differs from a cross-encoder (reranking).
 **Asked at:** Europe product cos (Spotify/Zalando/Booking/Klarna-type)
 **Say this first (1 line):** Contrastive learning trains embeddings so matching pairs are close and non-matching pairs are far; sentence-transformers do this for text, and a bi-encoder embeds query and document separately (fast, indexable) while a cross-encoder reads them together (more accurate, slow), so you retrieve with the bi-encoder and rerank with the cross-encoder.
 
@@ -1498,7 +1497,7 @@ def info_nce(a, p, tau=0.05):
     logp = S - np.log(np.exp(S).sum(1, keepdims=True)); return -np.mean(np.diag(logp))
 print(round(info_nce(a, p), 4), round(info_nce(a, p[::-1]), 2))   # ~0.0 (matched)  vs ~25 (mismatched)
 ```
-(sentence-transformers usage: `SentenceTransformer(...).encode(texts)`, `CrossEncoder(...).predict(pairs)`; not executed: library not installed.)
+(sentence-transformers usage: `SentenceTransformer(...).encode(texts)`, `CrossEncoder(...).predict(pairs)`; not executed: needs model downloads.)
 
 **Follow-ups:**
 - *Why large batches help?* More in-batch negatives make the task harder and the embeddings better.
@@ -1564,7 +1563,7 @@ print(mb(m), mb(q))                                              # 2.37 0.6  (MB
 
 ### Q48 ⭐ 🟡 How do you check for bias and PII/privacy issues when training on text or image data?
 **Asked at:** Europe product cos (Spotify/Zalando/Booking/Klarna-type)
-**Say this first (1 line):** Audit the data and the model by subgroup for unequal performance and stereotyped outputs, detect and remove or mask personal data before training, and document a legal basis and retention policy (GDPR in Europe, DPDP Act in India).
+**Say this first (1 line):** Audit the data and the model by subgroup for unequal performance and stereotyped outputs, detect and remove or mask personal data before training, and document a legal basis and retention policy (GDPR in Europe; in India the DPDP Act, whose core duties under the 2025 Rules phase in by May 2027).
 
 **Then explain:**
 - **Bias checks:**
@@ -1573,7 +1572,7 @@ print(mb(m), mb(q))                                              # 2.37 0.6  (MB
   - **Fix:** rebalance/reweight, collect more data for weak groups, remove proxy features, threshold per group where lawful, human review for high-stakes use.
 - **PII detection:** regex for structured items (email, phone, PAN, Aadhaar, card numbers), NER models (e.g. Presidio/spaCy) for names and addresses; faces and licence plates in images (detect and blur). Redact/pseudonymise before training; never train on raw PII without need.
 - **Privacy risks in models:** memorisation and extraction of training text; membership inference. Mitigate with deduplication, minimal data, differential privacy (DP-SGD) where needed, access control, and testing for memorisation (canary strings).
-- **Governance:** consent/legal basis, purpose limitation, retention/deletion (right to erasure), data minimisation, data cards/model cards, DPIA for high-risk uses, and the EU AI Act risk categories where relevant.
+- **Governance:** consent/legal basis, purpose limitation, retention/deletion (right to erasure), data minimisation, data cards/model cards, DPIA for high-risk uses, and the EU AI Act risk categories where relevant (dates for high-risk duties have been postponed, so check the current timeline).
 
 **Example:** Before training a support-ticket classifier, a regex scrub replaces phone numbers, emails and PAN numbers with tags (verified below), and an NER pass catches names; recall is checked on a hand-labelled sample because regex misses free-form PII.
 
@@ -1593,7 +1592,7 @@ print(txt)   # Call Rahul on <PHONE> or mail <EMAIL>, PAN <PAN>   (note: the nam
 
 **Common mistakes:** only reporting overall accuracy; relying on regex alone; removing the sensitive column and calling it fair; ignoring memorisation in LLM fine-tuning; no retention/deletion plan.
 
-### Q49 ⭐ 🔴 Explain the O(n^2) attention cost problem and approaches to mitigate it (sparse, linear, Flash attention) at a high level.
+### Q49 ⭐⭐ 🔴 Explain the O(n^2) attention cost problem and approaches to mitigate it (sparse, linear, Flash attention) at a high level.
 **Asked at:** all types
 **Say this first (1 line):** Self-attention compares every token with every other, so compute and memory grow with the square of sequence length; fixes are sparse patterns, low-rank/linear approximations, and Flash attention, which computes exact attention without ever storing the full n x n matrix.
 
@@ -1636,8 +1635,8 @@ print(np.allclose(attn(Q, K, V), online(Q, K, V)))     # True
 
 **Then explain:**
 - **SimCLR (contrastive):** make two random augmentations (crop, colour jitter, blur) of each image; pull their embeddings together and push other images in the batch apart (InfoNCE loss, Q45). Needs large batches/many negatives.
-- **MAE (masked autoencoder):** mask about 75% of the patches, encode only the visible ones with a ViT, reconstruct the missing pixels with a light decoder; efficient and scales well. (Related: DINO/DINOv2 self-distillation, BYOL without negatives.)
-- **CLIP:** an image encoder and a text encoder trained on about 400M image-caption pairs with a contrastive loss: in a batch, each image should match its own caption and vice versa. Result: images and text live in the same vector space.
+- **MAE (masked autoencoder):** mask about 75% of the patches, encode only the visible ones with a ViT, reconstruct the missing pixels with a light decoder; efficient and scales well. (Related: DINO, DINOv2 and DINOv3 self-distillation, strong frozen features; BYOL without negatives.)
+- **CLIP:** an image encoder and a text encoder trained on about 400M image-caption pairs with a contrastive loss: in a batch, each image should match its own caption and vice versa. Result: images and text live in the same vector space. SigLIP and SigLIP 2 are later models of this family that use a sigmoid loss per pair.
 - **Why useful:** pretrained features transfer with few labels (linear probe or fine-tune); CLIP also transfers without labels.
 - **Zero-shot classification with CLIP:** embed text prompts ("a photo of a {class}"), embed the image, pick the class with highest cosine similarity (softmax with a temperature of about 100 over the similarities).
 - **Zero-shot image search:** embed all images once and store them in a vector index; embed the text query, retrieve nearest image vectors. Improve with prompt wording, a domain fine-tune, and reranking.
@@ -1654,7 +1653,7 @@ txt = rng.normal(size=(3, 32)); txt /= np.linalg.norm(txt, axis=1, keepdims=True
 img = txt[1] + 0.1 * rng.normal(size=32); img /= np.linalg.norm(img)                # stand-in for an image embedding
 z = 100 * img @ txt.T; p = np.exp(z - z.max()); p /= p.sum()
 print(dict(zip(labels, p.round(3).tolist())))   # {'cat': 0.0, 'dog': 1.0, 'car': 0.0}
-# Real CLIP: model.encode_image / encode_text then the same cosine + softmax (not executed: transformers not installed)
+# Real CLIP: model.encode_image / encode_text then the same cosine + softmax (not executed: needs a model download)
 ```
 
 **Follow-ups:**
@@ -1735,3 +1734,41 @@ print(round(edit(ref, hyp) / len(ref), 3), round(edit(ref.split(), hyp.split()) 
 - *LLM for extraction?* Good with few labels; add schema validation and compare against field-level gold labels, watch for hallucinated values.
 
 **Common mistakes:** only reporting CER while the business needs correct fields; no formatting normalisation before matching; random splits that leak templates into the test set; no validation rules or human fallback; ignoring confidence calibration.
+
+### Q53 ⭐⭐ 🟡 For an image or document task, would you use a multimodal LLM (vision-language model) or train your own vision model?
+**Asked at:** product cos, GCC AI teams
+**Say this first (1 line):** I prototype with a vision-language model (VLM) because it needs no labels, then train or distil a small model if the task is narrow and stable and volume, latency, cost or privacy demand it, and I decide on the same labelled test set.
+
+**Then explain:**
+
+| Factor | VLM (prompted) | Own model (fine-tuned CNN/ViT/detector) |
+|---|---|---|
+| Labels needed | none to start | hundreds to thousands per class |
+| Best at | varied documents, open-ended questions, changing classes, reading text in images | fixed classes, pixel-accurate boxes or masks, high volume |
+| Latency and hardware | hundreds of ms to seconds; large GPU or an API | milliseconds; can run on the edge (Q34) |
+| Weak spots | precise localisation, counting, made-up values, model version changes | new classes need new data; breaks under domain shift (Q35) |
+| Privacy | data leaves your infra unless self-hosted | stays with you |
+
+- **Always** build a gold set first (a few hundred images, including hard slices) and measure both options on it, field by field for documents (Q52).
+- **Middle paths:** fine-tune a small open VLM; use a frozen image embedding (CLIP, DINO) with a linear head; let the VLM pre-label data, have people check it, and train the small model.
+- **Cascade:** the small model handles confident cases and sends the rest to the VLM or a person.
+
+**Example (code below, placeholder cost units, not real prices):** if the API costs 0.002 per image and your own model has a fixed monthly cost of 1,500 plus 0.00005 per image, the break-even is about 770,000 images a month. Below that the API is cheaper even before counting the time saved.
+
+**Code:**
+```python
+def monthly_cost(n, api_per_image=0.002, own_fixed=1500, own_per_image=0.00005):
+    return n * api_per_image, own_fixed + n * own_per_image      # placeholder units, use your own quotes
+
+for n in (10_000, 100_000, 1_000_000, 10_000_000):
+    api, own = monthly_cost(n)
+    print(f"{n:>10,} images/month: VLM API {api:>7,.0f}   own model {own:>6,.0f}")
+print("break-even:", round(1500 / (0.002 - 0.00005)))             # 769231
+```
+
+**Follow-ups:**
+- *What goes into the fixed cost?* Labelling, training, hosting and the upkeep of retraining and monitoring.
+- *VLM reads an invoice total wrongly but confidently?* Add validation rules (sums, formats), a second check and human review for low confidence.
+- *How do images become tokens?* See Book 2 Part 1 Q31.
+
+**Common mistakes:** choosing by demo instead of a gold set; comparing price per call while ignoring labelling and maintenance; trusting VLM coordinates or counts without measuring them; forgetting data-residency rules.

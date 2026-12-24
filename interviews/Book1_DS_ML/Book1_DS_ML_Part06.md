@@ -1,8 +1,8 @@
 # Book 1 — Part 06: Time Series & Forecasting
 
 **Topic:** stationarity, ACF/PACF, ARIMA/SARIMA, exponential smoothing, Prophet, GBM with lag features, DL and foundation-model forecasting, backtesting, hierarchical/intermittent demand, forecast metrics
-**Target:** 45 | **Actual:** 54 | **Date:** 2026-10-20
-**Stars:** ⭐⭐⭐ 16, ⭐⭐ 26, ⭐ 12
+**Target:** 45 | **Actual:** 56 | **Date:** 2026-12-24
+**Stars:** ⭐⭐⭐ 14, ⭐⭐ 32, ⭐ 10
 
 ---
 
@@ -17,7 +17,7 @@
 - **Fixes:** first difference (removes stochastic trend), seasonal difference (removes seasonality), log (stabilises growing variance), detrend (for deterministic trend).
 - Tree/GBM models do not strictly need stationarity, but they cannot extrapolate a trend, so I still difference or model the ratio to a baseline.
 
-**Example:** Daily sales with a rising trend: ADF p = 0.84 (cannot reject unit root), KPSS p = 0.01 (reject stationarity) -> non-stationary. After one difference ADF p = 0.000, KPSS p = 0.10 -> stationary, so d = 1.
+**Example:** Daily sales with a rising trend: ADF p = 0.84 (cannot reject unit root), KPSS p = 0.01 (reject stationarity) -> non-stationary. After one difference ADF p = 0.000, KPSS p = 0.10 -> stationary, so d = 1. (statsmodels only reports KPSS p-values between 0.01 and 0.10, so 0.10 means "at least 0.10".)
 
 **Code:**
 ```python
@@ -90,7 +90,7 @@ print(a.seasonal.min().round(1), a.seasonal.max().round(1))                     
 
 **Common mistakes:** `train_test_split` with defaults; scaling on the full data; tuning on the test block repeatedly; ignoring gap when the target is a 7-day sum.
 
-### Q4 ⭐⭐⭐ 🟢 How would you explain time series forecasting to a non-technical stakeholder?
+### Q4 ⭐⭐ 🟢 How would you explain time series forecasting to a non-technical stakeholder?
 **Asked at:** Product cos, Europe (reported at Rovio, Disney, Novartis, Marqeta per Prepfully)
 **Say this first (1 line):** Forecasting is using what happened in the past, plus what we already know about the future (holidays, promotions), to give a best estimate and a likely range for the next few weeks, so the business can plan stock, staff or cash.
 
@@ -128,7 +128,7 @@ import numpy as np, pandas as pd
 rng = np.random.default_rng(0); t = np.arange(120)       # 10 years of monthly data: trend + seasonality + noise
 y = pd.Series(50 + 0.5*t + 10*np.sin(2*np.pi*t/12) + rng.normal(0, 1.5, 120),
               index=pd.date_range("2015-01", periods=120, freq="MS"))
-train, test = y[:-12], y[-12:]                            # reused as `train`, `test` in Q8, Q9, Q20, Q21, Q25
+train, test = y[:-12], y[-12:]
 naive   = np.repeat(train.iloc[-1], 12)
 snaive  = train.iloc[-12:].values                 # same month last year
 ma      = np.repeat(train.iloc[-12:].mean(), 12)
@@ -142,7 +142,7 @@ print(mae(test, naive), mae(test, snaive), mae(test, ma))   # 7.55 6.66 6.78
 
 **Common mistakes:** Comparing a model against nothing; using plain naive on strongly seasonal data; computing the baseline on a different window than the model.
 
-### Q6 ⭐⭐⭐ 🟡 What is differencing, how do you choose d, and what goes wrong with over-differencing?
+### Q6 ⭐⭐ 🟡 What is differencing, how do you choose d, and what goes wrong with over-differencing?
 **Asked at:** GCCs, consulting, product cos
 **Say this first (1 line):** Differencing replaces each value with its change from the previous one (y_t - y_{t-1}) to remove trend; I pick the smallest d that makes the series stationary, and over-differencing adds noise and negative autocorrelation.
 
@@ -220,15 +220,19 @@ print(acf(ma, nlags=4)[1:].round(2), pacf(ma, nlags=4)[1:].round(2))   # ACF cut
 - **Assumptions:** linear structure, stationarity after differencing, constant variance, residuals are white noise.
 - **Limits:** univariate by default, one series at a time (slow for thousands), weak on long/multiple seasonality, no easy handling of promotions (ARIMAX helps), poor at non-linear effects, intervals assume normal errors.
 
-**Example (the monthly synthetic series from Q5, trend + seasonality):** plain ARIMA(1,1,0) AIC 572.0, ARIMA(2,1,2) AIC 475.5 (it fakes the seasonal wave with complex roots), SARIMA(0,1,1)(0,1,1,12) AIC 371.9 and MAE 1.46 on the 12-month test: seasonal structure beats extra p/q.
+**Example (the monthly synthetic series from Q5, trend + seasonality):** among d = 1 models, ARIMA(1,1,0) has AIC 572.0 and ARIMA(2,1,2) 475.5 (it fakes the seasonal wave with complex roots). SARIMA(0,1,1)(0,1,1,12) also seasonally differences, so its AIC is **not comparable** with these; compare on the 12-month test instead: MAE 5.25 for ARIMA(1,1,0), 3.19 for ARIMA(2,1,2), 1.46 for SARIMA. Seasonal structure beats extra p/q.
 
 **Code:**
 ```python
-# continuation of Q5: uses `train` (108 monthly points) built there
+import numpy as np, pandas as pd
+rng = np.random.default_rng(0); t = np.arange(120)          # same synthetic monthly series as the baseline question
+y = pd.Series(50 + 0.5*t + 10*np.sin(2*np.pi*t/12) + rng.normal(0, 1.5, 120),
+              index=pd.date_range("2015-01", periods=120, freq="MS"))
+train, test = y[:-12], y[-12:]
 from statsmodels.tsa.arima.model import ARIMA
-for order in [(1,1,0), (0,1,1), (1,1,1), (2,1,2)]:
+for order in [(1,1,0), (0,1,1), (1,1,1), (2,1,2)]:          # same d, so AIC is comparable
     m = ARIMA(train, order=order).fit()
-    print(order, round(m.aic, 1), round(m.bic, 1))
+    print(order, round(m.aic, 1), round(m.bic, 1), round(abs(test - m.forecast(12)).mean(), 2))
 fc = ARIMA(train, order=(1,1,1)).fit().get_forecast(12)
 print(fc.summary_frame(alpha=0.2).head())    # forecast + 80% interval
 # AICs: 572.0, 588.0, 573.5, 475.5 (the (2,1,2) fit is the one that fakes seasonality)
@@ -238,7 +242,7 @@ print(fc.summary_frame(alpha=0.2).head())    # forecast + 80% interval
 - *AIC vs time-series CV?* AIC is in-sample; for forecasting I prefer out-of-sample backtests when time allows.
 - *ARIMA vs GBM?* ARIMA for a few clean series with little data; GBM/global model when many series and rich features (Q12).
 
-**Common mistakes:** Letting auto_arima run blindly on seasonal data without `seasonal=True, m=`; skipping residual checks; comparing AIC across different d; assuming ARIMA handles holidays.
+**Common mistakes:** Letting auto_arima run blindly on seasonal data without `seasonal=True, m=`; skipping residual checks; comparing AIC across different d or D; assuming ARIMA handles holidays.
 
 ### Q9 ⭐⭐⭐ 🟡 What is walk-forward validation / backtesting? Compare expanding vs rolling window and explain how you pick horizon and folds.
 **Asked at:** Product cos, Amazon-style forecasting teams, Europe retail
@@ -252,23 +256,25 @@ print(fc.summary_frame(alpha=0.2).head())    # forecast + 80% interval
 - Keep a final untouched holdout after tuning, and apply a gap if features/labels overlap (Q19).
 - Report mean plus spread across folds; a model that wins on average but is wild in one fold is risky.
 
-**Example:** Monthly data, first train 60 months, horizon 3, step 3 gave 20 folds. Seasonal naive MAE 6.01; Holt-Winters 1.30 expanding vs 1.36 rolling-48. Stable series, so expanding is slightly better.
+**Example:** Monthly data, first train 60 months, horizon 3, step 3 gave 20 folds. Seasonal naive MAE 6.01; Holt-Winters about 1.29 expanding vs 1.36 rolling-48. Stable series, so expanding is slightly better.
 
 **Code:**
 ```python
-# continuation of Q5: `y` is the 120-point monthly pd.Series built there
-import numpy as np
+import numpy as np, pandas as pd
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
+rng = np.random.default_rng(0); t = np.arange(120)          # same synthetic monthly series as the baseline question
+y = pd.Series(50 + 0.5*t + 10*np.sin(2*np.pi*t/12) + rng.normal(0, 1.5, 120),
+              index=pd.date_range("2015-01", periods=120, freq="MS"))
 def walk_forward(y, fit_forecast, horizon=3, first_train=60, step=3, window=None):
     errs = []
     for end in range(first_train, len(y) - horizon + 1, step):
         start = 0 if window is None else end - window      # expanding vs rolling
         train, test = y.iloc[start:end], y.iloc[end:end+horizon]
         errs.append(np.mean(np.abs(test.values - fit_forecast(train, horizon))))
-    return np.mean(errs), len(errs)
+    return round(float(np.mean(errs)), 2), len(errs)
 hw = lambda tr, h: ExponentialSmoothing(tr, trend="add", seasonal="add", seasonal_periods=12).fit().forecast(h).values
 sn = lambda tr, h: tr.values[-12:][:h]
-print(walk_forward(y, sn), walk_forward(y, hw), walk_forward(y, hw, window=48))   # 6.01, 1.30, 1.36 (20 folds each)
+print(walk_forward(y, sn), walk_forward(y, hw), walk_forward(y, hw, window=48))   # 6.01, about 1.29, 1.36 (20 folds each)
 ```
 
 **Follow-ups:**
@@ -378,7 +384,7 @@ print(np.mean(np.abs(y - f) / y), wape(y, f))      # MAPE 0.5375, WAPE 0.049
 
 **Follow-ups:**
 - *Why not LSTM by default?* Needs more data and tuning and usually does not beat GBM on tabular retail panels (Q31).
-- *Foundation models?* Good zero-shot baseline (Q49).
+- *Foundation models?* Good zero-shot candidate to put in the same backtest (Q49).
 
 **Common mistakes:** Picking by hype; no baseline; comparing on one fold; ignoring serving cost and maintenance.
 
@@ -610,14 +616,18 @@ for tr, te in TimeSeriesSplit(n_splits=3, test_size=3, gap=2).split(X):
 - **Limits:** one seasonal period only; large m (e.g. 365 or 168) is slow and unstable.
 - **Multiple seasonalities** (hourly with daily and weekly): Fourier terms as regressors (ARIMA errors + K harmonics), TBATS, MSTL decomposition + model, Prophet, or GBM with calendar features.
 
-**Example (Q5 monthly series):** plain ARIMA(1,1,0) AIC 572.0; SARIMA(0,1,1)(0,1,1,12) AIC 371.9, test MAE 1.46 on 12 months.
+**Example (Q5 monthly series):** on the 12-month test, plain ARIMA(1,1,0) has MAE 5.25 and SARIMA(0,1,1)(0,1,1,12) has MAE 1.46. (Do not compare their AICs: the differencing differs.)
 
 **Code:**
 ```python
-# continuation of Q5: uses `train` built there
+import numpy as np, pandas as pd
+rng = np.random.default_rng(0); t = np.arange(120)          # same synthetic monthly series as the baseline question
+y = pd.Series(50 + 0.5*t + 10*np.sin(2*np.pi*t/12) + rng.normal(0, 1.5, 120),
+              index=pd.date_range("2015-01", periods=120, freq="MS"))
+train, test = y[:-12], y[-12:]
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 m = SARIMAX(train, order=(0, 1, 1), seasonal_order=(0, 1, 1, 12)).fit(disp=False)
-print(m.aic, m.forecast(12).head(3))
+print(round(abs(test - m.forecast(12)).mean(), 2))          # 1.46
 ```
 
 **Follow-ups:**
@@ -642,17 +652,21 @@ print(m.aic, m.forecast(12).head(3))
 
 **Code:**
 ```python
-# continuation of Q5: uses `train`, `test` built there
+import numpy as np, pandas as pd
+rng = np.random.default_rng(0); t = np.arange(120)          # same synthetic monthly series as the baseline question
+y = pd.Series(50 + 0.5*t + 10*np.sin(2*np.pi*t/12) + rng.normal(0, 1.5, 120),
+              index=pd.date_range("2015-01", periods=120, freq="MS"))
+train, test = y[:-12], y[-12:]
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 for damped in (False, True):
     hw = ExponentialSmoothing(train, trend="add", damped_trend=damped,
                               seasonal="add", seasonal_periods=12).fit()
-    print(damped, abs(test.values - hw.forecast(12).values).mean())   # False 1.36, True 2.33
+    print(damped, round(abs(test.values - hw.forecast(12).values).mean(), 2))   # False 1.36, True 2.33
 ```
 
 **Follow-ups:**
 - *How to choose alpha?* Fit by minimising squared one-step error; do not hand-tune.
-- *Why damped?* Linear trends rarely continue forever; damped usually wins in M-competitions.
+- *Why damped?* Linear trends rarely continue forever; a damped trend has a strong record in the M-competitions, so it is a sensible default at long horizons.
 
 **Common mistakes:** Using additive seasonality on growing amplitude; SES on trending data; forgetting that ETS cannot use external regressors.
 
@@ -665,17 +679,27 @@ for damped in (False, True):
 - **Seasonality:** weekly, yearly (and custom) using Fourier series; `seasonality_mode` additive or multiplicative.
 - **Holidays:** a list of dates with lower/upper windows, each gets its own effect; extra regressors supported.
 - **Strengths:** handles missing data and outliers decently, interpretable components, multiple seasonalities, holidays, little tuning, uncertainty intervals.
-- **Weaknesses:** often beaten by tuned GBM/ETS on accuracy, weak at short-term autocorrelation, trend extrapolation can be risky, one model per series (slow for thousands), intervals only cover trend uncertainty by default.
+- **Project status:** the repository describes Prophet as being in maintenance mode (fixes and dependency updates, no new features); check the current README before choosing it for new work.
+- **Weaknesses:** often beaten by tuned GBM/ETS on accuracy, weak at short-term autocorrelation, trend extrapolation can be risky, one model per series (slow for thousands), by default intervals include trend and noise uncertainty but not seasonality uncertainty (that needs `mcmc_samples > 0`).
 
 **Example:** Daily orders for one product with weekly and festival peaks: Prophet gives a quick, explainable decomposition for stakeholders, then a global GBM is built if accuracy matters at scale.
 
-**Code (not executed: prophet not installed here):**
+**Code:**
 ```python
+import logging, numpy as np, pandas as pd
 from prophet import Prophet
+logging.getLogger("cmdstanpy").setLevel(logging.ERROR)
+rng = np.random.default_rng(0); n = 730; t = np.arange(n)
+ds = pd.date_range("2023-01-01", periods=n)
+y = (100 + 0.1*t) * (1 + 0.15*np.isin(ds.dayofweek, [5, 6])) + rng.normal(0, 4, n)
+df = pd.DataFrame({"ds": ds, "y": y})                        # Prophet expects columns ds and y
+train, test = df.iloc[:-28], df.iloc[-28:]
 m = Prophet(changepoint_prior_scale=0.05, seasonality_mode="multiplicative")
 m.add_country_holidays(country_name="IN")
-m.fit(df.rename(columns={"date": "ds", "y": "y"}))
-fc = m.predict(m.make_future_dataframe(periods=28))
+m.fit(train)
+fc = m.predict(m.make_future_dataframe(periods=28)).iloc[-28:]
+mae = lambda a: np.abs(test.y.values - a).mean()
+print(round(mae(fc.yhat.values), 1), round(mae(np.tile(train.y.values[-7:], 4)), 1))   # 2.8 vs seasonal naive 4.7
 ```
 
 **Follow-ups:**
@@ -759,12 +783,16 @@ b, lam = boxcox(y[:1000]); print(np.allclose(inv_boxcox(b, lam), y[:1000]))
 
 **Code:**
 ```python
-# continuation of Q5: uses `train` built there
+import numpy as np, pandas as pd
+rng = np.random.default_rng(0); t = np.arange(120)          # same synthetic monthly series as the baseline question
+y = pd.Series(50 + 0.5*t + 10*np.sin(2*np.pi*t/12) + rng.normal(0, 1.5, 120),
+              index=pd.date_range("2015-01", periods=120, freq="MS"))
+train, test = y[:-12], y[-12:]
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 from statsmodels.stats.diagnostic import acorr_ljungbox
 fit = SARIMAX(train, order=(0, 1, 1), seasonal_order=(0, 1, 1, 12)).fit(disp=False)
 print(acorr_ljungbox(fit.resid[13:], lags=[12], model_df=2))   # skip burn-in residuals; p = 0.50
-fit.plot_diagnostics()                                          # residuals, hist, QQ, correlogram
+# fit.plot_diagnostics() draws residuals, histogram, QQ and correlogram (needs matplotlib)
 ```
 
 **Follow-ups:**
@@ -785,12 +813,27 @@ fit.plot_diagnostics()                                          # residuals, his
 - **Coverage check:** the share of actuals inside an 80% interval should be about 80%.
 - **Too many misses:** intervals too narrow. Fix by using residuals from multi-step out-of-sample backtests per horizon, inflating by scaling factors, conformal recalibration, modelling heteroscedasticity, or checking for drift.
 
-**Example:** on the 20 synthetic series of Q10, LightGBM quantile models (0.1 and 0.9) gave 74% coverage on the last 45 days versus a nominal 80%, a typical under-coverage because the models are fitted on training noise levels that differ from the test block; I would recalibrate on backtest residuals.
+**Example:** on the 20 synthetic series of Q10, LightGBM quantile models (0.1 and 0.9) gave 74% coverage on the last 45 days versus a nominal 80%, a typical under-coverage: quantile GBMs fit the tails to the training rows, so the intervals tend to be too narrow out of sample. I would recalibrate on backtest residuals.
 
 **Code:**
 ```python
-# continuation of Q10: uses `train`, `test`, `feats` built there
-import lightgbm as lgb, numpy as np
+import numpy as np, pandas as pd, lightgbm as lgb
+rng = np.random.default_rng(0); dates = pd.date_range("2023-01-01", periods=400); rows = []
+for s in range(20):                                   # same 20 synthetic daily series as the lag-feature question
+    wk = rng.uniform(.1, .4); dow = np.array([1, 1, 1, 1, 1.1, 1 + wk, 1 - wk])
+    y = rng.uniform(20, 100) * dow[dates.dayofweek] * (1 + 0.0005*np.arange(400)) * np.exp(rng.normal(0, .08, 400))
+    rows.append(pd.DataFrame({"series": s, "date": dates, "y": y}))
+df = pd.concat(rows, ignore_index=True)
+g = df.groupby("series")["y"]
+for l in (1, 7, 14):
+    df[f"lag{l}"] = g.shift(l)
+df["roll7"] = g.transform(lambda x: x.shift(1).rolling(7).mean())
+df["dow"] = df.date.dt.dayofweek
+df = df.dropna(); cut = df.date.max() - pd.Timedelta(days=45)
+train, test = df[df.date <= cut].copy(), df[df.date > cut].copy()
+feats = ["series", "lag1", "lag7", "lag14", "roll7", "dow"]
+train["series"] = train["series"].astype("category")
+test["series"] = pd.Categorical(test["series"], categories=train["series"].cat.categories)
 Xtr, ytr, Xte, yte = train[feats], train.y, test[feats], test.y
 q = {a: lgb.LGBMRegressor(objective="quantile", alpha=a, n_estimators=200,
                           learning_rate=0.05, verbose=-1, random_state=0).fit(Xtr, ytr) for a in (0.1, 0.9)}
@@ -819,11 +862,26 @@ print("coverage", np.mean((yte >= lo) & (yte <= hi)))   # about 0.74 vs nominal 
 
 **Code:**
 ```python
-# continuation of Q10: uses `train`, `test`, `feats` built there (series already a category)
-import lightgbm as lgb
+import numpy as np, pandas as pd, lightgbm as lgb
+rng = np.random.default_rng(0); dates = pd.date_range("2023-01-01", periods=400); rows = []
+for s in range(20):                                   # same 20 synthetic daily series as the lag-feature question
+    wk = rng.uniform(.1, .4); dow = np.array([1, 1, 1, 1, 1.1, 1 + wk, 1 - wk])
+    y = rng.uniform(20, 100) * dow[dates.dayofweek] * (1 + 0.0005*np.arange(400)) * np.exp(rng.normal(0, .08, 400))
+    rows.append(pd.DataFrame({"series": s, "date": dates, "y": y}))
+df = pd.concat(rows, ignore_index=True)
+g = df.groupby("series")["y"]
+for l in (1, 7, 14):
+    df[f"lag{l}"] = g.shift(l)
+df["roll7"] = g.transform(lambda x: x.shift(1).rolling(7).mean())
+df["dow"] = df.date.dt.dayofweek
+df = df.dropna(); cut = df.date.max() - pd.Timedelta(days=45)
+train, test = df[df.date <= cut].copy(), df[df.date > cut].copy()
+feats = ["series", "lag1", "lag7", "lag14", "roll7", "dow"]
+train["series"] = train["series"].astype("category")
+test["series"] = pd.Categorical(test["series"], categories=train["series"].cat.categories)
 m = lgb.LGBMRegressor(n_estimators=300, learning_rate=0.05, verbose=-1, random_state=0)
-m.fit(train[feats], train.y)
-wape = abs(test.y - m.predict(test[feats])).sum() / test.y.sum()     # 0.072
+m.fit(train[feats], train.y)                                         # ONE model for all 20 series
+print(abs(test.y - m.predict(test[feats])).sum() / test.y.sum())     # 0.072
 ```
 
 **Follow-ups:**
@@ -848,7 +906,7 @@ wape = abs(test.y - m.predict(test[feats])).sum() / test.y.sum()     # 0.072
 - **Do not just drop stockout days.** Stockouts happen on high-demand days, so dropping them biases the mean downward.
 - **Business side:** forecast demand, then decide stock; keep a service-level target separate from the forecast.
 
-**Example:** Simulated Poisson demand with mean 20 and stock caps of 12 to 40: 54% of days stocked out. Mean sales was 17.0 against true 20.7. Dropping stockout days gave 19.9, still low. The censored MLE gave 20.8.
+**Example:** Simulated Poisson demand with mean 20 and stock caps of 12 to 40: 54% of days stocked out. Mean sales was 17.0 against a realised mean demand of 20.7. Dropping stockout days gave 19.9, still low. The censored MLE gave 20.8.
 
 **Code:**
 ```python
@@ -861,7 +919,7 @@ stock = rng.choice([12, 15, 18, 40], 200, p=[.2, .2, .2, .4])
 sales = np.minimum(demand, stock); so = sales >= stock
 nll = lambda l: -(poisson.logpmf(sales[~so], l).sum() + poisson.logsf(sales[so] - 1, l).sum())
 print(sales.mean(), sales[~so].mean(), minimize_scalar(nll, bounds=(1, 60), method="bounded").x)
-# 17.04 19.86 20.78  (true mean of demand: 20.7)
+# 17.04 19.86 20.78  (realised mean demand: 20.7)
 ```
 
 **Follow-ups:**
@@ -915,7 +973,7 @@ est = np.median(level[idx[0]])                          # 19.2 (true 21.2, all-i
 - **Metrics:** MAPE is undefined with zeros; use MASE or RMSSE, bias (ME), and for stock decisions quantile/pinball loss or service level, since the mean forecast is not the order-up-to level.
 - **Modern:** global GBM with count objective (Poisson/Tweedie), or probabilistic forecasts of the demand distribution.
 
-**Example (simulated, code below):** 104 weeks, about 25% non-zero demand, true mean 1.47: Croston 1.41, SBA 1.34, TSB 1.27 (all in the right range). After 24 further zero weeks (item gone obsolete), Croston still says 1.41 because it never updates on zeros, while TSB falls to 0.10.
+**Example (simulated, code below):** 104 weeks, about 25% non-zero demand, sample mean 1.47 per week: Croston 1.41, SBA 1.34, TSB 1.27 (all in the right range). After 24 further zero weeks (item gone obsolete), Croston still says 1.41 because it never updates on zeros, while TSB falls to 0.10.
 
 **Code:**
 ```python
@@ -1017,7 +1075,35 @@ print(alarm[alarm].index.tolist(), wape14[79].round(3), wape14[93].round(3))   #
 - **Evaluation:** one-step rolling backtests do not test long-horizon behaviour; evaluate per horizon with the real forecast origin.
 - **Drift, trend and seasonality** not modelled: errors grow with horizon naturally.
 
-**Example (simulated daily series with weekly seasonality and a drift, Ridge on 7 lags, 100 held-out days):** recursive MAE at horizons 1/6/12: 0.91 / 0.95 / 0.85. Direct models trained per horizon: 0.91 / 0.91 / 0.84. Identical at h=1 and only slightly better at longer horizons: on an easy periodic series the compounding is small. The gap is larger with weaker or non-linear models and noisier series, which is why I always measure per horizon. (Numbers from a throwaway simulation, not a benchmark.)
+**Example (simulated: weekly season plus persistent AR(1) noise, Ridge on 7 lags, code below):** MAE at horizons 1 / 6 / 12: recursive 0.97 / 1.54 / 1.56; direct 0.97 / 1.41 / 1.42; seasonal naive 1.86 / 1.81 / 2.02. At h=1 the model is about twice as good as seasonal naive; by h=12 the edge is much smaller, and direct holds up a little better than recursive.
+
+**Code:**
+```python
+import numpy as np
+from sklearn.linear_model import Ridge
+rng = np.random.default_rng(0); n = 800
+ar = np.zeros(n)
+for i in range(1, n):
+    ar[i] = 0.8*ar[i-1] + rng.normal()                        # persistent noise
+y = 50 + 5*np.sin(2*np.pi*np.arange(n)/7) + ar                # plus weekly season
+p, H, split = 7, 12, 600
+x = lambda o: y[o-p+1:o+1]                                    # last p values known at origin o
+def fit(h):                                                   # model that predicts h steps ahead
+    idx = range(p-1, split-h)
+    return Ridge().fit([x(o) for o in idx], [y[o+h] for o in idx])
+direct = {h: fit(h) for h in range(1, H+1)}
+rec, dr, sn = [], [], []
+for o in range(split, n-H):
+    hist = list(x(o))
+    for h in range(H):
+        hist.append(direct[1].predict([hist[-p:]])[0])        # recursive: feed predictions back
+    truth = y[o+1:o+H+1]
+    rec.append(np.abs(hist[p:] - truth))
+    dr.append([abs(direct[h].predict([x(o)])[0] - y[o+h]) for h in range(1, H+1)])
+    sn.append(np.abs(np.tile(y[o-6:o+1], 2)[:H] - truth))     # seasonal naive
+for name, e in [("snaive", sn), ("recursive", rec), ("direct", dr)]:
+    m = np.mean(e, axis=0); print(name, [round(float(m[h-1]), 2) for h in (1, 6, 12)])
+```
 
 **Follow-ups:**
 - *Recursive vs direct?* Recursive: one model, error compounds. Direct: one per horizon, no compounding, more models and no consistency across horizons. Hybrids and multi-output nets exist.
@@ -1039,11 +1125,16 @@ print(alarm[alarm].index.tolist(), wape14[79].round(3), wape14[93].round(3))   #
 
 **Example:** Using actual temperature of the forecast day improves backtest WAPE; in production only the day-ahead weather forecast exists, so the accuracy drops. Training on actual weather but serving forecast weather is a train/serve mismatch; train on archived forecasts instead.
 
-**Code:**
+**Code (synthetic columns):**
 ```python
-# features valid at origin t for horizon h   # not executed (illustrative)
-df["temp_lag_h"] = df.groupby("series")["temp"].shift(h)       # known at origin
-df["temp_fc_h"] = df["temp_forecast_issued_t"]                  # archived forecast, not the actual
+import numpy as np, pandas as pd
+df = pd.DataFrame({"day": np.arange(10), "temp_actual": np.arange(20, 30),
+                   "temp_forecast_day_before": np.arange(20, 30) + np.resize([1, -1], 10)})
+h = 3                                                        # we forecast 3 days ahead
+df["temp_lag_h"] = df.temp_actual.shift(h)                   # actual, known at the forecast origin
+df["temp_fc"] = df.temp_forecast_day_before                  # use only if the decision is taken 1 day ahead
+# for h = 3 you need the archived 3-day-ahead weather forecast here, never temp_actual
+print(df.tail(3))
 ```
 
 **Follow-ups:**
@@ -1064,7 +1155,18 @@ df["temp_fc_h"] = df["temp_forecast_issued_t"]                  # archived forec
 - **Use external knowledge:** the cause is often known to the business: include it as a feature; use scenarios and wider intervals.
 - **Validate:** backtest across the break to see how fast the method recovers; compare with naive.
 
-**Example:** A weekly series (level 100, noise sd 5) jumps by 12 at week 80. Ten weeks later, forecasting the next 2 weeks: the all-data mean (101.9) has expected MAE about 10.1, a 20-week window (107.0) about 5.7, an 8-week window (112.4) about 4.0 (simulated, averaged over 2,000 future weeks). Shorter windows adapt faster, at the cost of more noise when there is no break.
+**Example:** A weekly series (level 100, noise sd 5) jumps by 12 at week 80. Ten weeks later, forecasting the next 2 weeks: the all-data mean (101.9) has expected MAE about 10.1, a 20-week window (107.0) about 5.7, an 8-week window (112.4) about 4.0 (simulated, averaged over 2,000 future weeks, code below). Shorter windows adapt faster, at the cost of more noise when there is no break.
+
+**Code:**
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+hist = rng.normal(100, 5, 90); hist[80:] += 12            # level 100, shift of +12 from week 80
+future = rng.normal(112, 5, 2000)                         # possible future weeks at the new level
+for name, window in [("all data", 90), ("last 20", 20), ("last 8", 8)]:
+    fc = hist[-window:].mean()
+    print(name, round(fc, 1), round(np.abs(future - fc).mean(), 1))
+```
 
 **Follow-ups:**
 - *Remove COVID data?* Usually mark it and down-weight, not delete, so calendar alignment stays intact; for a new regime keep recent data only.
@@ -1081,7 +1183,7 @@ df["temp_fc_h"] = df["temp_forecast_issued_t"]                  # archived forec
 - **Overfitting:** high-capacity net on few windows; use smaller model, dropout, weight decay, early stopping on a time-based validation set, fewer features.
 - **Same protocol:** rolling-origin backtest with several origins, several seeds, and per-horizon metrics; one origin is noisy.
 - **Baselines:** seasonal naive, ETS and tuned LightGBM must be evaluated the same way.
-- **Data size:** more series (global model), augmentation, or pre-trained/foundation model (Q49) rather than a deeper net.
+- **Data size:** more series (global model), augmentation, or a pre-trained foundation model (Q49) rather than a deeper net.
 - **Decide:** if no consistent win after these checks, ship the simpler model.
 
 **Example (code below):** a 2x256 MLP on 14 lags of a noisy weekly-seasonal series (214 points, 70/30 time split). Training WAPE 4.4%, held-out WAPE 9.1%, seasonal naive 9.0% on the same held-out block. The training number says nothing; the net does no better than the baseline, so the extra complexity buys nothing.
@@ -1245,7 +1347,7 @@ f_3wk = np.tile(tr[-21:].reshape(3, 7).mean(0), 2) + 14*drift       # 3-week wee
 f_drift = f_snaive + drift*(7 + np.arange(H) // 7 * 7)              # seasonal naive plus drift
 f_combo = (f_snaive + f_3wk + f_drift) / 3
 mae = lambda f: np.abs(te - f).mean()
-print([round(mae(f), 2) for f in (f_snaive, f_3wk, f_drift, f_combo)])   # [2.72, 2.3, 2.01, 2.07]
+print([round(float(mae(f)), 2) for f in (f_snaive, f_3wk, f_drift, f_combo)])   # [2.72, 2.3, 2.01, 2.07]
 ```
 
 **Follow-ups:**
@@ -1280,7 +1382,7 @@ print(S @ P @ yhat)      # [99.   40.67 33.67 24.67]
 
 **Follow-ups:**
 - *Negative values after reconciliation?* Use non-negative reconciliation or constrain it.
-- *Libraries?* `hierarchicalforecast` (Nixtla), `scikit-hts`, R `fable`.
+- *Libraries?* `hierarchicalforecast` (Nixtla), the reconciliation tools in `darts` or `sktime`, R `fable`.
 
 **Common mistakes:** Publishing incoherent numbers; top-down by static shares; full covariance estimates on short history; ignoring that reconciliation can reduce but not remove model error.
 
@@ -1293,7 +1395,7 @@ print(S @ P @ yhat)      # [99.   40.67 33.67 24.67]
 - **Same as production:** test block length = real horizon; features built per origin with no future data.
 - **Avoid overfitting the backtest:** limit trials, use a coarse grid or Bayesian search (Optuna) with early stopping, and check that the top few settings give similar scores (flat optimum).
 - **Final holdout:** the latest period is touched only once, after tuning.
-- **Prophet:** `prophet.diagnostics.cross_validation(m, initial, period, horizon)` then `performance_metrics`; tune changepoint prior, seasonality prior and seasonality mode. # not executed (Prophet not installed here)
+- **Prophet:** `prophet.diagnostics.cross_validation(m, initial, period, horizon)` then `performance_metrics`; tune changepoint prior, seasonality prior and seasonality mode.
 - **Metric:** the business one (WAPE, pinball) averaged across origins and series, plus its spread across folds.
 
 **Example (simulated daily series, code below):** LightGBM, 6 settings (num_leaves 4/15/63, learning rate 0.02/0.1) over 4 rolling folds of 60 days. CV WAPE ranged only 3.50% to 3.81% across all settings; the best (4 leaves, lr 0.02) scored 3.43% on the untouched 120-day holdout. The flat range says that fine tuning matters little here.
@@ -1366,7 +1468,7 @@ Output: `[4. 5. 6.] 7.1741772874595995 [ 1. 0.196 0.179 -0.375] [3. 5. 4. 6. 8. 
 
 **Common mistakes:** Off-by-one in the window; using np.corrcoef per lag (different estimator); forgetting seasonal naive wraps around for h > m; initialising SES badly.
 
-### Q45 ⭐ 🟡 AI-era: review this LLM-generated forecasting code. Spot leakage (shuffled split, scaler fit on all data, future-rolling features) and other bugs.
+### Q45 ⭐⭐ 🟡 AI-era: review this LLM-generated forecasting code. Spot leakage (shuffled split, scaler fit on all data, future-rolling features) and other bugs.
 **Asked at:** Product cos, 2025-26 code-review rounds
 **Say this first (1 line):** The code leaks the future three ways (centered rolling feature, scaler fit on all data, shuffled split), so its error looks great and will not hold in production; I would fix the order, the feature shift and the fit scope, and compare to a seasonal naive baseline.
 
@@ -1472,14 +1574,20 @@ for s in (10, 5, 20):                                          # right, too narr
 ```python
 import numpy as np
 rng = np.random.default_rng(0); n = 2000
-sd = np.where((np.arange(n) // 500) % 2 == 0, 1, 3); err = rng.normal(0, sd)   # forecast error of a model that predicts 0
-alpha, g, a_t, hits = .1, .02, .1, []
-for i in range(1000, n):
-    q = np.quantile(np.abs(err[:i][-1000:]), min(max(1 - a_t, 0), 1))
+sd = np.where((np.arange(n) // 500) % 2 == 0, 1, 3); err = rng.normal(0, sd)   # errors of a model that predicts 0
+alpha, g = .1, .02
+def report(name, hits):
+    h = np.array(hits)
+    print(name, round(float(h.mean()), 2), [round(float(h[i:i+250].mean()), 2) for i in range(0, 1000, 250)])
+static_q = np.quantile(np.abs(err[:1000]), 1 - alpha)                            # calibrated once
+report("static", [abs(err[i]) <= static_q for i in range(1000, n)])
+report("rolling", [abs(err[i]) <= np.quantile(np.abs(err[i-250:i]), 1 - alpha) for i in range(1000, n)])
+a_t, hits = alpha, []
+for i in range(1000, n):                                                          # ACI
+    q = np.quantile(np.abs(err[i-1000:i]), min(max(1 - a_t, 0), 1))
     miss = abs(err[i]) > q
-    hits.append(not miss); a_t += g * (alpha - miss)   # ACI update
-h = np.array(hits); print(h.mean(), [h[i:i+250].mean().round(2) for i in range(0, 1000, 250)])   # 0.897 [0.94, 0.9, 0.85, 0.89]
-# static baseline: q = np.quantile(np.abs(err[:1000]), .9) held fixed; rolling: use err[i-250:i] and no alpha update
+    hits.append(not miss); a_t += g * (alpha - miss)
+report("ACI", hits)
 ```
 
 **Follow-ups:**
@@ -1513,33 +1621,38 @@ h = np.array(hits); print(h.mean(), [h[i:i+250].mean().round(2) for i in range(0
 
 **Common mistakes:** Picking the architecture by hype; no tuned GBM baseline; one seed; ignoring training and serving cost; claiming interpretability from attention weights alone.
 
-### Q49 ⭐ 🔴 AI-era: What are time-series foundation models (Chronos, TimesFM, Moirai)? When do you use zero-shot vs fine-tune vs a tuned LightGBM?
+### Q49 ⭐⭐ 🔴 AI-era: What are time-series foundation models (Chronos, TimesFM, Moirai)? When do you use zero-shot vs fine-tune vs a tuned LightGBM?
 **Asked at:** 2025-26 product cos, senior MLE
-**Say this first (1 line):** Time-series foundation models are big pre-trained forecasters that give a forecast out of the box with no per-series training; I benchmark them zero-shot against seasonal naive and a tuned LightGBM, and fine-tune only if the gap justifies the cost.
+**Say this first (1 line):** They are large pre-trained forecasters that give a forecast with no per-series training; I benchmark them zero-shot against seasonal naive and a tuned LightGBM on the same backtest, and fine-tune only if the gap justifies the cost.
 
 **Then explain:**
-- **What they are:** Chronos (Amazon; tokenises values and uses a language-model architecture, probabilistic output), TimesFM (Google; decoder-only transformer on patches), Moirai (Salesforce; masked encoder, handles multivariate and varying frequencies). All pre-trained on large collections of series.
-- **Zero-shot:** good when history is short, many series, no time to build a pipeline, or as a strong baseline; weak when covariates (price, promo, holidays) drive demand because most models use only the series.
+- **The main families** (versions move fast, so check the release pages):
+  - **Chronos (Amazon):** the first version tokenised values for a language-model architecture; Chronos-Bolt made it much faster; **Chronos-2** (Oct 2025) is zero-shot univariate, multivariate and covariate-aware (past-only and known-future covariates).
+  - **TimesFM (Google):** decoder-only model on patches; 2.5 added covariate support through a regression add-on (XReg); Google has since published **TimesFM 3.0** with native multivariate forecasting (also offered in BigQuery; check the weight licence).
+  - **Moirai (Salesforce):** probabilistic "universal" forecaster; Moirai 2.0 moved to a decoder-only design with quantile outputs.
+- **Zero-shot:** good when history is short, there are many series, there is no time to build a pipeline, or you need a strong baseline.
+- **Covariates:** newer models accept price, promo and calendar inputs, but do not assume they use them well; test on promo and holiday periods separately.
 - **Fine-tune:** when you have domain data and zero-shot is close but not good enough.
-- **Tuned LightGBM wins when:** rich covariates, lots of history, business-specific effects, cheap and fast inference needed, interpretability.
-- **Decision:** evaluate all three in the same rolling-origin backtest; consider cost, latency, privacy (self-hosted vs API), and benchmark-leakage risk (pre-training data may overlap test periods).
-- **Practical:** use as a candidate in an ensemble; foundation model + GBM on residuals or covariates is a common hybrid.
+- **Tuned LightGBM still wins often when:** rich business features, lots of history, cheap and fast inference, explainability.
+- **Fair evaluation:** same rolling-origin backtest; cost and latency; self-hosted vs API (data privacy); licence; and benchmark leakage (public series may be in the pre-training data).
 
-**Example:** New markets with 8 weeks of history and no promo calendar: a zero-shot foundation model likely beats a GBM trained on 8 points. A mature category with years of history, promos and price: tuned global LightGBM with covariates.
+**Example:** New markets with 8 weeks of history and no promo calendar: a zero-shot foundation model is a better first bet than a GBM trained on 8 points. A mature category with years of history, promos and price: start with a global LightGBM and make the foundation model beat it.
 
 **Code:**
 ```python
-# not executed: the chronos package (and its model download) is not available here; API per the chronos-forecasting docs
-from chronos import ChronosPipeline
-pipe = ChronosPipeline.from_pretrained("amazon/chronos-t5-small")
-samples = pipe.predict(context_tensor, prediction_length=12)   # (series, samples, horizon)
+# not executed: the model weights could not be downloaded here (API checked against chronos-forecasting 3.0.0)
+from chronos import Chronos2Pipeline
+pipe = Chronos2Pipeline.from_pretrained("amazon/chronos-2", device_map="cpu")
+fc = pipe.predict_df(history_df, future_df=future_covariates_df,   # columns: item_id, timestamp, target, covariates
+                     prediction_length=28, quantile_levels=[0.1, 0.5, 0.9])
 ```
 
 **Follow-ups:**
-- *Risks?* Pre-training leakage in benchmarks, no covariates, inference cost, drift handling.
-- *How to evaluate fairly?* Hold out recent periods after the model's data cut-off.
+- *Risks?* Benchmark leakage, weak use of your covariates, inference cost, licence terms, and silent changes when a hosted model is updated.
+- *How to evaluate fairly?* Hold out periods after the model's training cut-off, or use your own private data.
+- *How would you use one in production?* As one candidate in a per-segment champion/challenger setup, or in an ensemble (Q41).
 
-**Common mistakes:** Adopting without a baseline comparison; ignoring covariates; assuming zero-shot is magic; leakage through public benchmark datasets.
+**Common mistakes:** Adopting without a baseline; quoting leaderboard rank as proof for your data; saying these models cannot use covariates (newer ones can); ignoring licence and serving cost.
 
 ### Q50 ⭐ 🔴 AI-era: Can you prompt an LLM to forecast numbers? What works, what fails, and how would you evaluate it?
 **Asked at:** 2025-26 GenAI-flavoured DS loops
@@ -1582,11 +1695,12 @@ rng = np.random.default_rng(0); n = 500; x = np.zeros(n); y = np.zeros(n)
 for t in range(1, n):
     x[t] = 0.5*x[t-1] + rng.normal(); y[t] = 0.4*y[t-1] + 0.6*x[t-1] + rng.normal()   # x drives y
 df = pd.DataFrame({"y": y, "x": x})
-res = VAR(df[["y", "x"]]).fit(maxlags=4, ic="aic")          # picked 1 lag
-gc = grangercausalitytests(df[["y", "x"]], maxlag=2, verbose=False)   # does x help predict y
-print(gc[1][0]["ssr_ftest"][1])                              # about 6e-48 (reverse direction: 0.89)
+print(VAR(df[["y", "x"]]).fit(maxlags=4, ic="aic").k_ar)        # 1 lag
+for cols in (["y", "x"], ["x", "y"]):                            # does the 2nd column help predict the 1st?
+    print(grangercausalitytests(df[cols], maxlag=2)[1][0]["ssr_ftest"][1])   # about 6e-48, then 0.89
 w = np.cumsum(rng.normal(size=500)); a, b = w + rng.normal(size=500), 2*w + rng.normal(size=500)   # common random walk
-print(coint(a, b)[1])                                        # Engle-Granger p-value, about 0
+u, v = np.cumsum(rng.normal(size=500)), np.cumsum(rng.normal(size=500))               # independent walks
+print(coint(a, b)[1], coint(u, v)[1])                            # about 0, and 0.06
 ```
 
 **Follow-ups:**
@@ -1691,7 +1805,7 @@ X = sm.add_constant(controls)
 m = sm.OLS(y[:pre], X[:pre]).fit()
 effect = y[pre:] - m.predict(X[pre:])        # pointwise effect; avg = effect.mean() = 4.74
 placebo = sm.OLS(y[:70], X[:70]).fit(); print(effect.mean(), (y[70:100] - placebo.predict(X[70:100])).mean())   # 4.74, -0.24
-# CausalImpact (pycausalimpact / tfcausalimpact) adds the BSTS model and intervals  # not executed
+# For the real Bayesian model use Google's CausalImpact (R) or a Python port such as tfcausalimpact  # not executed
 ```
 
 **Follow-ups:**
@@ -1699,3 +1813,69 @@ placebo = sm.OLS(y[:70], X[:70]).fit(); print(effect.mean(), (y[70:100] - placeb
 - *Why not before/after?* Trend, seasonality and external events confound it.
 
 **Common mistakes:** Using controls that are affected by the intervention; short pre-period; no placebo test; reporting point estimates without intervals; confusing statistical with practical significance.
+
+### Q55 ⭐⭐ 🟡 A big sale event (festival sale, Black Friday) happens only once or twice a year. How do you forecast it?
+**Asked at:** E-commerce, quick commerce, retail GCCs
+**Say this first (1 line):** I do not fit the event as normal seasonality; I forecast a baseline, then an event uplift borrowed across past events, categories and similar items, give a range, and update it quickly once the event starts.
+
+**Then explain:**
+- **Split the problem:** forecast = baseline (no event) x uplift. Also model the days around it (pre-sale dip, pull-forward, post-sale hangover).
+- **Too few events per item:** pool information. Shrink each item's own uplift towards its category's uplift; the noisier the item, the more you shrink.
+- **Features that carry across events:** discount depth, days-to-event, event day number, marketing spend plan, app-traffic signals, price rank.
+- **This year differs:** more cities, bigger discounts, new categories. Take these as explicit inputs or agreed business overrides, and record them so you can score them later.
+- **During the event:** use pacing. If by 10 a.m. past events had done 20% of the day's volume, forecast total = sales so far / 0.20, blended with the prior. Watch stockouts, which censor the pace (Q28).
+- **Decide with a range:** stock to a quantile based on shortage vs leftover cost (Q37), and keep a reallocation plan.
+
+**Example (simulated, code below):** 200 items, two past sales each. Error in the predicted uplift multiplier for the third sale: item's own history 1.68, one category average 1.73, shrunk estimate 1.62. Own-history gets only 35% weight because two events are very noisy.
+
+**Code:**
+```python
+import numpy as np
+rng = np.random.default_rng(0); items, past = 200, 2
+true = rng.normal(np.log(3.0), 0.3, items)                    # each item's true log-uplift (about 3x)
+obs  = true[:, None] + rng.normal(0, 0.5, (items, past + 1))  # noisy observed log-uplift per event
+hist, nxt = obs[:, :past], obs[:, past]                       # two past sales, forecast the third
+own, pooled = hist.mean(1), hist.mean()
+noise = hist.var(1, ddof=1).mean()                            # event-to-event noise
+between = max(own.var(ddof=1) - noise/past, 0)                # real differences between items
+w = between / (between + noise/past)                          # weight on the item's own history
+shrunk = w*own + (1 - w)*pooled
+for name, f in [("own history", own), ("category mean", np.full(items, pooled)), ("shrunk", shrunk)]:
+    print(name, round(float(np.abs(np.exp(nxt) - np.exp(f)).mean()), 2))
+print("weight on own history:", round(float(w), 2))
+```
+
+**Follow-ups:**
+- *Keep event days in training for normal forecasts?* Keep the rows but flag them, so they do not inflate the baseline.
+- *How do you backtest?* Leave one past event out at a time, using only information available before it.
+
+**Common mistakes:** Treating the sale as ordinary yearly seasonality (dates and discounts move); using one global multiplier; ignoring capacity and stockouts; giving a single number.
+
+### Q56 ⭐⭐ 🟡 A stakeholder says, "Forecast accuracy is 70%, get it to 90%." How do you respond?
+**Asked at:** Retail, quick commerce, supply chain, GCC case rounds
+**Say this first (1 line):** First I pin down how accuracy is measured and what is achievable, because demand has a noise floor that no model can beat; then I improve what is controllable and tie it to the business cost.
+
+**Then explain:**
+- **Clarify:** accuracy = 1 - WAPE? At what level (SKU-store-day or city-week)? At what horizon? The same model can score very differently.
+- **Find the floor:** for count demand, even a perfect forecast of the mean misses because of randomness. Small volumes have a high floor.
+- **Compare with benchmarks:** seasonal naive, the current planner forecast, and whether manual overrides help or hurt (**forecast value add**).
+- **Levers, in order:** fix data (stockouts, returns, wrong dates); add known drivers (price, promo, events); forecast at the level where the decision is taken; shorten the horizon or lead time; only then change the model.
+- **Reframe:** the goal is fewer stockouts and less waste. A quantile forecast with a good stock policy can help more than a few points of accuracy.
+
+**Example (Poisson demand, code below):** the best possible WAPE is about 54% at 2 units per period, 25% at 10, 11% at 50 and 4% at 500. A "90% accuracy" target is impossible for a slow SKU-store-day, but realistic for a high-volume weekly total. Real demand is usually noisier than Poisson, so real floors are higher.
+
+**Code:**
+```python
+import numpy as np
+from scipy.stats import poisson
+k = np.arange(0, 1200)
+for mean in [2, 10, 50, 500]:                     # average units per period at the level you forecast
+    floor = (poisson.pmf(k, mean) * np.abs(k - mean)).sum() / mean
+    print(mean, f"best possible WAPE about {floor:.0%}")
+```
+
+**Follow-ups:**
+- *So will you just aggregate to look better?* No: report at the level where the decision is made; aggregate accuracy does not help if stock is placed per store.
+- *What do you promise?* A measured baseline, a list of levers with backtested gains, and a review date, not a number up front.
+
+**Common mistakes:** Accepting the target blindly; changing the metric or level to hit it; ignoring the noise floor; not asking which decision the forecast drives.

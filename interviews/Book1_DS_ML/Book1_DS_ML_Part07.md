@@ -1,8 +1,8 @@
 # Book 1 — Part 07: Recommender Systems, Ranking, Search & Learning-to-Rank
 
 **Topic:** collaborative filtering, matrix factorization, two-tower, cold start, candidate generation + ranking, ranking metrics, LambdaMART/LTR, position bias, bandits/exploration, embeddings/ANN, LLM reranking
-**Target:** >=40 questions | **Actual:** 49 (⭐⭐⭐ 15, ⭐⭐ 21, ⭐ 13)
-**Date:** 2026-10-20 | **Status:** Phase 1 (questions only)
+**Target:** >=40 questions | **Actual:** 51 (⭐⭐⭐ 17, ⭐⭐ 25, ⭐ 9)
+**Date:** 2026-12-24
 
 ### Q1 ⭐⭐⭐ 🟢 Explain collaborative filtering. User-based vs item-based: how do they differ, and which scales better and why?
 **Asked at:** Product / e-commerce / streaming recsys teams; GCC DS screens
@@ -37,7 +37,7 @@ print("item-based", round((w2[m2] @ R[u, m2]) / w2[m2].sum(), 2))  # 2.09
 - *How do you handle rating-scale differences?* Mean-centre per user (or use adjusted cosine / Pearson) before computing similarity.
 - *Why not just use CF at web scale?* Exact all-pairs similarity is O(items^2); use top-N neighbours, sparse matrices, or ANN over embeddings.
 
-**Common mistakes:** Zero-filling unrated cells for similarity on real data without mean-centring (fine for a toy); saying user-based scales better; forgetting to remove already-seen items from the output; not mean-centring.
+**Common mistakes:** Zero-filling unrated cells for similarity on real data without mean-centring (fine for a toy); saying user-based scales better; forgetting to remove already-seen items from the output.
 
 ### Q2 ⭐⭐⭐ 🟢 Explicit vs implicit feedback: what is the difference, and how does your modelling and loss function change for implicit data (clicks, views, purchases)?
 **Asked at:** E-commerce, food-delivery, media; ML breadth rounds
@@ -146,6 +146,7 @@ print("item-based", round((w2[m2] @ R[u, m2]) / w2[m2].sum(), 2))  # 2.09
 - **Why the log discount:** a smooth, slowly decaying position weight: rank 1 matters much more than rank 2, but rank 20 vs 21 barely differs. It mimics decreasing attention; it is a modelling choice, not a law. The 2^rel - 1 gain makes very relevant items count disproportionately (linear gain is also used).
 - **IDCG = 0:** define NDCG = 0 (or drop the query) and report how many such queries; do not divide by zero.
 - **Ties:** scores that tie have undefined order, so average over random permutations or break ties by a stable rule; scikit-learn's `ndcg_score(ignore_ties=False)` averages over ties.
+- **Library check:** scikit-learn's `ndcg_score` uses **linear** gain (the label itself), not 2^rel - 1, so its numbers differ from the formula above and from LightGBM's default. State which gain you report.
 
 **Example:** The hand calculation above is the example: a search result list whose labels are [3, 2, 3, 0, 1, 2] scores 0.949. The two slips are the 2 and 3 in ranks 2-3 being the wrong way round and a 0 at rank 4 ahead of a 1 and a 2. Moving the first item (the 3) to the last place would drop the score sharply, because its large gain lands at a heavily discounted position.
 
@@ -354,7 +355,7 @@ for p in (1, 5):
   - Duplicates or re-orders of the same order in train and test.
 - **Metrics:** recall@k, NDCG@k, MAP; plus coverage, diversity.
 
-**Example:** Three shoppers, cut-off 15 Jan. Everything before the cut is training history; after it, we keep only items the user had not already bought. User 1 bought a, b before the cut and c after, so (1, c) is a test pair; user 2 bought a before and d, e after, so (2, d) and (2, e) are test pairs. Had anyone re-bought an item already in their history, that pair would be dropped.
+**Example:** Three shoppers, cut-off 15 Jan. Everything before the cut is training history; after it, we keep only items the user had not already bought. User 1 bought a, b before the cut and c after, so (1, c) is a test pair; user 2 bought a before and d, e after, so (2, d) and (2, e) are test pairs; user 3 bought b before and c after, so (3, c) is one too. Had anyone re-bought an item already in their history, that pair would be dropped.
 
 **Code (time split, filter seen items):**
 ```python
@@ -502,12 +503,12 @@ for n, v in items.items():
 - **RankNet:** for pair (i more relevant than j), loss = log(1 + exp(-(s_i - s_j))). Gradient lambda_ij = -1 / (1 + exp(s_i - s_j)).
 - **LambdaRank:** multiply by |delta NDCG_ij| (the change if i and j swap positions). Pairs near the top, with a big gain difference, get big gradients; swaps deep in the list get small ones. No explicit loss, just these gradients (Q46).
 - **LambdaMART:** MART = gradient-boosted regression trees. Each tree fits the lambdas (per-item sum over its pairs), with Newton-style leaf values from second derivatives.
-- **In LightGBM/XGBoost:** `objective="lambdarank"` (LightGBM) or `rank:ndcg` / `rank:pairwise` (XGBoost). Provide **query groups**: rows must be contiguous per query and `group` lists the size of each query. Labels are non-negative ints (graded relevance). Eval metric `ndcg@k`; use a validation set of *whole queries* (split by query, never within one).
-- Useful knobs: `lambdarank_truncation_level`, `label_gain` (default 2^l - 1), `eval_at`.
+- **In LightGBM/XGBoost:** `objective="lambdarank"` (LightGBM) or `rank:ndcg` / `rank:pairwise` (XGBoost). Provide **query groups**: rows must be contiguous per query. LightGBM takes `group` (size of each query); XGBoost's `XGBRanker` takes `qid` (or `group`). Labels are non-negative ints (graded relevance). Eval metric `ndcg@k`; use a validation set of *whole queries* (split by query, never within one).
+- Useful knobs: `lambdarank_truncation_level`, `label_gain` (default 2^l - 1), `eval_at`. The check below uses scikit-learn's linear-gain `ndcg_score`, so it is not the same number as LightGBM's internal `ndcg@5`.
 
 **Example:** A product-search team has 300 queries, each with 20 candidate products graded 0-3. We train on the first 240 queries and validate on the other 60. The synthetic run below reaches NDCG@5 of about 0.90 against about 0.37 for a random ordering. Both numbers come from toy data, not a benchmark.
 
-**Code (LightGBM, synthetic 300 queries x 20 docs; takes about 40 s on a laptop, hence `n_jobs=1`):**
+**Code (LightGBM, synthetic 300 queries x 20 docs):**
 ```python
 import numpy as np, lightgbm as lgb
 from sklearn.metrics import ndcg_score
@@ -531,7 +532,7 @@ print(round(ndcg_score(y[va].reshape(60, per), rng.random((60, per)), k=5), 3)) 
 
 **Common mistakes:** Wrong or unsorted groups (silent garbage); random row split across queries; float labels; judging by AUC; queries with all-equal labels contribute nothing.
 
-### Q20 ⭐⭐ 🟡 How does approximate nearest neighbour search work? Compare HNSW, IVF-PQ and ScaNN/FAISS indexes on recall, latency, memory and updates.
+### Q20 ⭐⭐⭐ 🟡 How does approximate nearest neighbour search work? Compare HNSW, IVF-PQ and ScaNN/FAISS indexes on recall, latency, memory and updates.
 **Asked at:** MLE / retrieval teams; RAG-adjacent loops
 
 **Say this first (1 line):** Exact nearest-neighbour search compares the query with every vector (O(N d)), too slow at millions; ANN builds an index so it looks at only a small part of the data and returns neighbours that are almost always the true ones, trading a little recall for large speedups.
@@ -543,6 +544,7 @@ print(round(ndcg_score(y[va].reshape(60, per), rng.random((60, per)), k=5), 3)) 
 | **IVF** (inverted file) | k-means cells; search the `nprobe` nearest cells only | Good; recall rises with nprobe | Low-moderate | Add easy, retrain centroids as data drifts |
 | **IVF-PQ** | IVF + product quantisation: split vector into sub-vectors, store small codes | Lower recall (lossy), fast | Very low (10-100x smaller) | Good for billions; retrain for drift |
 | **ScaNN** | Partitioning + anisotropic quantisation tuned for inner product, then re-score | High recall for MIPS | Moderate | Rebuild-oriented |
+| **DiskANN (Vamana)** | Graph index kept mostly on SSD, compressed vectors in RAM | High recall, a bit slower than in-RAM HNSW | Low RAM | Offered by several vector databases |
 | **FAISS** | A library implementing IVF, PQ, HNSW, flat, GPU | Depends on index | - | - |
 - **Knobs:** HNSW `M`, `efSearch`; IVF `nlist`, `nprobe`; PQ code size. Higher = better recall, slower.
 - **Choose:** up to tens of millions and RAM available -> HNSW; hundreds of millions or billions / memory limited -> IVF-PQ (often with re-ranking by exact distance on the shortlist); frequently updated -> HNSW or periodic rebuild with a delta index.
@@ -701,7 +703,7 @@ print("MMR   : rel %.2f ILD %.2f" % (rel[m].mean(), ild(m)))       # rel 0.97 IL
 
 **Common mistakes:** Zero-filling missing and treating it as a rating; no biases; no regularisation; confusing SVD with funk-SVD; using NMF on mean-centred (negative) data.
 
-### Q26 ⭐⭐ 🟡 Search relevance: TF-IDF vs BM25 vs dense retrieval vs hybrid search. When does each fail?
+### Q26 ⭐⭐⭐ 🟡 Search relevance: TF-IDF vs BM25 vs dense retrieval vs hybrid search. When does each fail?
 **Asked at:** Search teams; e-commerce, Booking-style travel
 
 **Say this first (1 line):** TF-IDF and BM25 match exact words (fast, precise, explainable), dense retrieval matches meaning through embeddings (handles synonyms, misses exact tokens), and hybrid search combines both, which is what I would ship.
@@ -1024,7 +1026,7 @@ Output (epoch, train RMSE, val RMSE): `20 0.385 0.509`, `40 0.345 0.442`, `60 0.
 
 **Common mistakes:** Updating P[a] and Q[b] sequentially with stale values (use the old P[a] for the Q update, as above); regularising by the wrong amount; no bias terms; using RMSE for implicit data; random split when time matters.
 
-### Q37 ⭐ 🟡 Bi-encoder vs cross-encoder: how do they differ for retrieval vs reranking, and why is a cross-encoder only used on a shortlist?
+### Q37 ⭐⭐ 🟡 Bi-encoder vs cross-encoder: how do they differ for retrieval vs reranking, and why is a cross-encoder only used on a shortlist?
 **Asked at:** Search/RAG-adjacent MLE roles
 
 **Say this first (1 line):** A bi-encoder embeds query and document separately, so document vectors can be precomputed and searched fast; a cross-encoder reads query and document together through full attention, which is more accurate but needs one forward pass per pair, so it only runs on a shortlist.
@@ -1050,7 +1052,7 @@ Output (epoch, train RMSE, val RMSE): `20 0.385 0.509`, `40 0.345 0.442`, `60 0.
 
 **Common mistakes:** Proposing a cross-encoder for full-corpus retrieval; evaluating reranker without measuring stage-one recall; mismatched train/test shortlist distributions.
 
-### Q38 ⭐ 🟡 How can LLMs or pretrained text/image embeddings help cold start and item representation? What is generative retrieval with semantic IDs?
+### Q38 ⭐⭐ 🟡 How can LLMs or pretrained text/image embeddings help cold start and item representation? What is generative retrieval with semantic IDs?
 **Asked at:** AI-era recsys/search roles
 
 **Say this first (1 line):** Pretrained text/image models turn an item's content into a vector, so a brand-new item with zero interactions still gets a sensible representation; generative retrieval goes further and has a model generate the item's discrete "semantic ID" token by token instead of searching an index.
@@ -1058,7 +1060,8 @@ Output (epoch, train RMSE, val RMSE): `20 0.385 0.509`, `40 0.345 0.442`, `60 0.
 **Then explain:**
 - **Cold-start with content embeddings:** encode title/description/image with a text or CLIP-style model, feed as item-tower features or initialise the ID embedding from content. New items are retrievable on day one; as interactions arrive, the behavioural embedding takes over (blend by interaction count).
 - **LLM uses:** enrich/normalise messy catalogue text, generate attributes and queries, cold-start user profiles from a short description, synthetic training data, explanation text. Costly, so run offline in batch, not per request.
-- **Semantic IDs (TIGER-style, Rajput et al., 2023, a research result; production use is still limited and reported gains are on public benchmarks):** quantise the content embedding (e.g. RQ-VAE, residual quantisation) into a short code like (12, 87, 3). Similar items share code prefixes. A seq2seq Transformer takes the user history of semantic IDs and generates the next item's code. Benefits: shared structure helps cold items, no giant ID embedding table. Risks: invalid IDs, collisions, retraining costs, and it is still being matured in production, so describe it as emerging.
+- **Semantic IDs (introduced for recommendation by TIGER, Rajput et al., 2023):** quantise the content embedding (e.g. RQ-VAE, residual quantisation) into a short code like (12, 87, 3). Similar items share code prefixes. A seq2seq Transformer takes the user history of semantic IDs and generates the next item's code. Benefits: shared structure helps cold items, no giant ID embedding table. Risks: invalid IDs, collisions, retraining costs.
+- **Where it stands (end 2026):** large platforms (for example Kuaishou with OneRec, and YouTube and Spotify in parts of their stacks) have reported production use; those are the companies' own claims. Most teams still run two-tower retrieval plus a ranker, so present generative retrieval as an option, not the default.
 - **Cautions:** content embeddings capture "looks similar", not "gets clicked"; popularity and behaviour signals must still dominate for warm items. LLM hallucinations in generated metadata need validation.
 
 **Example:** A new phone case with no clicks: text+image embedding places it near other cases, so it is retrieved for case browsers; after 1,000 impressions its behavioural vector is blended in.
@@ -1067,9 +1070,9 @@ Output (epoch, train RMSE, val RMSE): `20 0.385 0.509`, `40 0.345 0.442`, `60 0.
 - *How do you evaluate cold start?* Slice offline metrics by item age/interaction count, and run an A/B on new-item exposure and downstream engagement.
 - *Why not LLM-only recommendation?* Latency, cost, grounding in catalogue/inventory, and weaker collaborative signal.
 
-**Common mistakes:** Replacing behavioural signals with content embeddings; calling LLM per request; not checking multilingual/low-quality text; presenting semantic IDs as standard practice.
+**Common mistakes:** Replacing behavioural signals with content embeddings; calling LLM per request; not checking multilingual/low-quality text; presenting semantic IDs as the default for every team.
 
-### Q39 ⭐ 🟡 Can you use an LLM as a judge to label search/recommendation relevance? What biases and validation steps do you need?
+### Q39 ⭐⭐ 🟡 Can you use an LLM as a judge to label search/recommendation relevance? What biases and validation steps do you need?
 **Asked at:** AI-era search/ranking roles
 
 **Say this first (1 line):** Yes, LLM judges can label relevance at a fraction of human cost and are widely used for offline evaluation, but only after I validate them against human labels, control their known biases, and keep humans for calibration and hard cases.
@@ -1127,7 +1130,7 @@ Output (epoch, train RMSE, val RMSE): `20 0.385 0.509`, `40 0.345 0.442`, `60 0.
 
 **Then explain:**
 - **Immediately:** suppress the category (health, pregnancy, sexuality, religion, finances in distress) in recommendations and ads, review the incident, check what data fed it.
-- **Data/feature level:** do not use sensitive attributes directly; also check **proxies** (items bought, search terms, location) that let the model infer them. Data minimisation, purpose limitation, retention limits; honour consent and opt-outs (GDPR: special-category data needs explicit consent or another legal basis).
+- **Data/feature level:** do not use sensitive attributes directly; also check **proxies** (items bought, search terms, location) that let the model infer them. Data minimisation, purpose limitation, retention limits; honour consent and opt-outs (GDPR: processing special-category data needs explicit consent or another listed exception; the EU Digital Services Act also requires very large platforms to offer a feed not based on profiling).
 - **Model/system guardrails:** a sensitive-topic classifier on candidates and a block-list/category filter at re-rank; no sensitive segments in targeting; audit by running probes ("does the model infer pregnancy from these purchases?"). Consider differential privacy or federated/on-device approaches for high-risk domains.
 - **Explainability and control:** "Why am I seeing this?" (e.g. "because you viewed X"), ability to remove an item from history, reset or turn off personalisation; avoid explanations that reveal the inference itself ("because you may be pregnant").
 - **Governance:** privacy impact assessment (DPIA), logging, regular audits, human escalation path, documentation (model cards).
@@ -1163,7 +1166,7 @@ Output (epoch, train RMSE, val RMSE): `20 0.385 0.509`, `40 0.345 0.442`, `60 0.
 
 **Common mistakes:** Reporting "revenue from recommendations"; clicker vs non-clicker comparison; ignoring cannibalisation; holdouts too short for retention effects; user-level interference.
 
-### Q43 ⭐ 🔴 Design LLM-based reranking for top-k candidates: pointwise vs listwise prompting, cost and latency, distillation into a small ranker, and failure modes (position bias, reward hacking by preserving order).
+### Q43 ⭐⭐ 🔴 Design LLM-based reranking for top-k candidates: pointwise vs listwise prompting, cost and latency, distillation into a small ranker, and failure modes (position bias, reward hacking by preserving order).
 **Asked at:** AI-era senior MLE/DS
 
 **Say this first (1 line):** I would use an LLM only as a second-stage reranker on the top 20-50 candidates, pointwise or listwise, with a strict cost/latency budget, then distil its judgements into a small, fast ranker for the bulk of traffic, and guard against position bias and order-copying.
@@ -1200,7 +1203,7 @@ Output (epoch, train RMSE, val RMSE): `20 0.385 0.509`, `40 0.345 0.442`, `60 0.
   - **Intervention harvesting:** use natural variation of the same item at different positions across logs.
   - **EM / regression-EM:** jointly fit examination and relevance from logs without swaps; needs enough overlap and assumes the model is right.
 - **IPS-weighted loss:** weight each clicked document by 1/p_k, so clicks at low positions (rarely examined) count more. Clip weights for variance (Q32).
-- **Unbiased LambdaMART (Hu et al. 2019):** keeps LambdaMART's pairwise lambdas but builds pairs from clicked vs unclicked documents and reweights each pair with two learned position-bias terms (one for clicked, one for unclicked documents). The ranker and the propensity terms are updated alternately until they stabilise. Open-source LTR toolkits (e.g. ULTRA) implement it.
+- **Unbiased LambdaMART (Hu et al. 2019):** keeps LambdaMART's pairwise lambdas but builds pairs from clicked vs unclicked documents and reweights each pair with two learned position-bias terms (one for clicked, one for unclicked documents). The ranker and the propensity terms are updated alternately until they stabilise. XGBoost ships it (`lambdarank_unbiased=True` with a `rank:*` objective; rows must be in presented order, so check the current tutorial), and research toolkits such as ULTRA implement related methods.
 - **Limitations:** needs correct propensities and overlap; trust bias (users click top items even if worse) requires extra terms; the propensity can depend on query and presentation.
 
 **Example:** (illustrative) If position 1 is examined 90% of the time and position 5 only 30%, a click at position 5 gets weight 3.3, one at position 1 gets 1.1. A relevant item hidden at rank 5 is thereby up-weighted.
@@ -1336,3 +1339,74 @@ Lambdas: `[0.215, -0.16, 0.015, -0.074, 0.004]`. The irrelevant item sitting at 
 - *Cost of full re-embedding?* Schedule it, use incremental updates between releases.
 
 **Common mistakes:** Deploying towers independently; replacing the model without rebuilding the index; deleting the old index right away; no ANN-vs-exact recall check; ignoring schema/feature version mismatches.
+
+### Q50 ⭐⭐ 🟢 What is market basket analysis? Explain support, confidence and lift, and how you would build "frequently bought together".
+**Asked at:** E-commerce, retail, quick commerce, DS generalist rounds
+**Say this first (1 line):** Association rules describe which items appear together: support is how common the pair is, confidence is P(B | A), and lift compares that with B's base rate, so lift above 1 means a real positive association.
+
+**Then explain:**
+- **Support(A, B):** share of baskets with both. A minimum support removes flukes.
+- **Confidence(A -> B):** baskets with both / baskets with A. It is directional.
+- **Lift:** confidence / P(B). Around 1 = independent; above 1 = bought together more than chance; below 1 = less than chance.
+- **Why confidence misleads:** if almost everyone buys milk, any rule "A -> milk" looks strong.
+- **At scale:** Apriori prunes using "every subset of a frequent itemset is frequent"; FP-Growth avoids candidate generation; for pairs, a SQL self-join on order id is often enough.
+- **Product version:** rank by lift (or confidence) with a minimum support, separate complements (phone -> case) from substitutes, respect order in time, filter out-of-stock and already-owned items, then A/B test on attach rate and basket value.
+
+**Example (code below, 100 baskets):** bread -> milk has confidence 0.85 but lift 0.94, so bread buyers are slightly *less* likely than average to buy milk. bread -> butter has confidence 0.58 and lift 1.54: that is the useful pair.
+
+**Code:**
+```python
+from itertools import combinations
+from collections import Counter
+baskets = [{"bread", "butter", "milk"}] * 30 + [{"bread", "milk"}] * 25 + [{"milk"}] * 35 + \
+          [{"bread", "butter"}] * 8 + [{"bread"}] * 2
+n = len(baskets)
+item = Counter(i for b in baskets for i in b)
+pair = Counter(p for b in baskets for p in combinations(sorted(b), 2))
+def rule(a, c):
+    both = pair[tuple(sorted((a, c)))]
+    support, conf = both / n, both / item[a]
+    return round(support, 2), round(conf, 2), round(conf / (item[c] / n), 2)   # support, confidence, lift
+for a, c in [("bread", "milk"), ("bread", "butter"), ("butter", "bread")]:
+    print(f"{a} -> {c}", rule(a, c))
+```
+
+**Follow-ups:**
+- *Lift for rare items?* Very noisy and often huge; require minimum counts or shrink towards 1.
+- *Is it causal?* No. Showing the butter suggestion may only capture sales that would have happened; measure incrementality (Q42).
+- *When to move beyond rules?* When you need personalisation or long-tail coverage: item embeddings (Q28) or a ranker.
+
+**Common mistakes:** Ranking by confidence alone; no minimum support; ignoring direction; recommending substitutes as add-ons; reading association as causation.
+
+### Q51 ⭐⭐ 🟡 How does a ranking model use a user's behaviour history? Explain target attention (DIN-style) versus average pooling.
+**Asked at:** Ads and e-commerce ranking MLE, feed ranking teams
+**Say this first (1 line):** Average pooling turns the history into one fixed user vector, while target attention weights each past item by how relevant it is to the candidate being scored, so the user representation changes per candidate.
+
+**Then explain:**
+- **Problem with pooling:** a user who bought phone accessories and running shoes gets a blurred average that matches neither well.
+- **DIN (Alibaba, 2018):** a small network scores each (history item, candidate) pair from both vectors and their interaction; the weighted sum is the user interest for this candidate. The paper does not softmax-normalise the weights, so more relevant history gives a stronger signal; many implementations use softmax attention.
+- **Extensions:** add position or time-gap features; transformer layers over the sequence (for order, see Q31); for very long histories, first select the most relevant items and then attend (search-then-attend, e.g. SIM).
+- **Cost:** it depends on the candidate, so it cannot be precomputed. Use it in ranking, not in two-tower retrieval (Q9).
+- **Serving care:** the history must be fresh and built the same way online and offline, cut at the request time (no future clicks).
+
+**Example (code below):** for a screen protector the attention puts 0.98 of its weight on the phone items; the match score is 0.94 against 0.47 with mean pooling.
+
+**Code:**
+```python
+import numpy as np
+# toy 3-d item vectors: [phone accessories, running, kitchen]
+history = {"phone case": [1.0, 0, 0], "charger": [0.9, 0.1, 0], "running shoes": [0, 1.0, 0], "pan": [0, 0, 1.0]}
+H = np.array(list(history.values()))
+for name, cand in [("screen protector", [1.0, 0, 0]), ("running socks", [0, 1.0, 0])]:
+    c = np.array(cand)
+    score = H @ c
+    w = np.exp(4 * score) / np.exp(4 * score).sum()      # weights depend on the candidate
+    user = w @ H
+    print(f"{name:16s} weights={np.round(w, 2)} match={user @ c:.2f} mean-pool match={H.mean(0) @ c:.2f}")
+```
+
+**Follow-ups:**
+- *Why not in retrieval?* The user vector would differ for every item, which breaks ANN search. Multi-interest retrieval (several user vectors) is the usual compromise.
+- *How do you handle new users?* Empty history: fall back to context and popularity features (Q3).
+
+**Common mistakes:** Leaking the clicked item into its own history; putting candidate-dependent attention in a two-tower; assuming longer history always helps without checking latency and lift.

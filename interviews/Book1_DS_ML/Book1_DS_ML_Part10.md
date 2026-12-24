@@ -1,11 +1,10 @@
-# Book 1 - Part 10: A/B Testing, Causal Inference & Experimentation (Question List)
+# Book 1 - Part 10: A/B Testing, Causal Inference & Experimentation
 
 **Topic:** experiment design, metrics, randomization units, SRM, novelty, interference, multiple testing, peeking, switchback, DiD, propensity scores, IV, RDD, uplift, observational vs experimental, ambiguous results, GenAI experimentation.
-**Target:** 50  |  **Actual:** 56  (3-star 19, 2-star 27, 1-star 10)  |  **Date:** 2026-10-20
+**Target:** 50  |  **Actual:** 57  (3-star 20, 2-star 28, 1-star 9)  |  **Date:** 2026-12-24
 **Scope note:** power/sample-size derivations, sequential testing, CUPED, variance reduction and Bayesian stats are owned by Parts 13-14; questions here are interview-use level only.
-**Status:** Phase 1 (questions only, answers pending).
+**Status:** Answers written and reviewed.
 
-> Dedupe pass: removed 2 cross-part duplicate(s); renumbered Q1–Q56.
 ---
 
 ### Q1 ⭐⭐⭐ 🟢 Walk me through how you would design an A/B test end to end (hypothesis, metrics, unit, sample size, duration, decision rule).
@@ -24,7 +23,7 @@
 **Example:** Baseline conversion 10%, MDE 5% relative (10% to 10.5%) needs about 58k users per arm. At 20k eligible users a day that is about 6 days, so I run 14 days (two full weekly cycles).
 
 **Follow-ups:**
-- *What if traffic is low?* Raise the MDE, use a more sensitive metric, use variance reduction (CUPED, Part 13), or run longer.
+- *What if traffic is low?* Raise the MDE, use a more sensitive metric, use variance reduction (CUPED, Part 14 Q15), or run longer.
 - *Why full weeks?* Behaviour differs by weekday; stopping mid-week biases the sample.
 
 **Common mistakes:** choosing metrics after seeing results, no MDE, stopping when p crosses 0.05, randomizing by session but analysing by user, skipping guardrails.
@@ -322,7 +321,7 @@ print(t.conv / t.users)     # A 0.140, B 0.247
 - **Trade-off:** clusters mean fewer independent units, less power, and need cluster-aware standard errors.
 - **Diagnose:** compare results at user level vs cluster level; if estimates differ a lot, interference is present.
 
-**Example:** Uber testing a new dispatch rule: 50% of riders in the same city get it. Treated riders get closer drivers, control riders get further ones, so the gap exaggerates the true effect. Switching the unit to city-hour switchback measures the real system-wide change.
+**Example (hypothetical):** a ride-hailing app tests a new dispatch rule: 50% of riders in the same city get it. Treated riders get closer drivers, control riders get further ones, so the gap exaggerates the true effect. Switching the unit to city-hour switchback measures the real system-wide change.
 
 **Follow-ups:**
 - *Is the user-level result biased up or down?* Depends; with competition for shared supply it usually overstates the benefit.
@@ -447,6 +446,7 @@ The CI runs from -0.4 pp to +0.8 pp, so a +0.8 pp gain (8% relative) is still po
 
 **Follow-ups:**
 - *Offline eval looks great but A/B flat?* See Q45.
+- *What changes if the feature is an agent that takes actions?* See Q57.
 - *Edit rate as success?* Ambiguous (could mean engagement or poor output); pair with acceptance and retention.
 
 **Common mistakes:** relying on LLM-judge alone, request-level randomization, ignoring cost and latency, not pinning model version.
@@ -493,7 +493,7 @@ The CI runs from -0.4 pp to +0.8 pp, so a +0.8 pp gain (8% relative) is still po
 - Also consider geo experiments or switchbacks if you can still randomize at a coarser level.
 - Always do placebo and robustness checks, and be honest about uncertainty.
 
-**Example:** Swiggy raises delivery fees in Pune only. Use similar cities (Nagpur, Surat) as controls; DiD on orders per user before/after, check pre-trends, and cluster standard errors by city.
+**Example (hypothetical):** a food-delivery app raises delivery fees in Pune only. Use many similar cities as controls; DiD or synthetic control on orders per user before/after, and check pre-trends. With one treated city the usual cluster-robust errors are unreliable, so use placebo (permutation) inference.
 
 **Follow-ups:**
 - *Only one treated city?* Synthetic control, with permutation-based inference.
@@ -942,7 +942,7 @@ def qini(score):
     nT, nC = np.cumsum(tt), np.cumsum(1-tt)
     return cT - cC*nT/np.maximum(nC, 1)
 q, qr = qini(s), qini(rng.normal(size=te.sum()))
-print(round(q.max(), 1), round(q[-1], 1), round(q.mean(), 1), round(qr.mean(), 1))  # 780.2 553.6 542.1 270.4
+print(round(q.max(), 1), round(q[-1], 1), round(q.mean(), 1), round(qr.mean(), 1))  # 779.4 553.6 542.1 270.4 (first value varies slightly by sklearn version)
 ```
 The model curve peaks at 780 incremental conversions (by treating about half the users) versus 554 when treating everyone, since the negative-uplift group is excluded; its mean height (AUUC-style) is 542 versus 270 for random.
 
@@ -1018,7 +1018,7 @@ True ATE = (1 + 0 + 0)/3 = 0.33, but nobody observes both columns.
 - **Analysis:** cluster-robust errors, few units so use permutation tests or CUPED-style variance reduction; check SRM per market.
 - **Trade-offs:** lower power vs lower bias. Accept longer, noisier tests.
 
-**Example:** new dispatch algorithm for Swiggy. Randomise 30-minute windows within each city; primary metric is delivery time and completed orders per rider-hour; guardrails are rider idle time and order cancellations.
+**Example (hypothetical):** a new dispatch algorithm at a food-delivery company. Randomise 30-minute windows within each city; primary metric is delivery time and completed orders per rider-hour; guardrails are rider idle time and order cancellations.
 
 **Follow-ups:**
 - *Why not just rider-level A/B?* Riders are shared, so control gets fewer of them; the effect is biased.
@@ -1041,7 +1041,7 @@ True ATE = (1 + 0 + 0)/3 = 0.33, but nobody observes both columns.
   - Clickbait: CTR rises while satisfaction falls; pair with long-term metrics.
   - Interference when shared inventory (limited stock) is competed for.
 
-**Example:** Flipkart tests a new search ranker. Interleave for 2 days, A/B for 2 weeks; primary is orders per search session, guardrails are cancellations and latency p95.
+**Example (hypothetical):** an e-commerce site tests a new search ranker. Interleave for 2 days, A/B for 2 weeks; primary is orders per search session, guardrails are cancellations and latency p95.
 
 **Follow-ups:**
 - *Offline NDCG up, online flat?* Training data bias, metric mismatch, or position bias in labels.
@@ -1067,7 +1067,7 @@ True ATE = (1 + 0 + 0)/3 = 0.33, but nobody observes both columns.
   - Long-term: brand perception, churn.
 - **Alternatives:** conjoint/survey, price elasticity models from observational data, or a holdout.
 
-**Example:** Swiggy tests a Rs 20 delivery fee reduction. Primary metric: contribution margin per user over 4 weeks; guardrails: order frequency after the test and fee-sensitive segment churn.
+**Example (hypothetical):** a food-delivery app tests a Rs 20 delivery fee reduction. Primary metric: contribution margin per user over 4 weeks; guardrails: order frequency after the test and fee-sensitive segment churn.
 
 **Follow-ups:**
 - *Elasticity estimate?* Log-log regression of quantity on price from randomised arms.
@@ -1195,7 +1195,7 @@ Thompson gives 2,294 conversions versus about 2,200 from a 50/50 split, and send
 
 **Common mistakes:** choosing "interesting" test cities (selection), no pre-period validation, ignoring spillover, treating daily rows within a city as independent.
 
-### Q45 ⭐⭐ 🟡 AI-era: Offline LLM evals look better but the online A/B shows no gain or a drop. How do you reconcile and decide?
+### Q45 ⭐⭐⭐ 🟡 AI-era: Offline LLM evals look better but the online A/B shows no gain or a drop. How do you reconcile and decide?
 **Asked at:** GenAI product teams, Microsoft IDC, product cos
 **Say this first (1 line):** I assume the offline eval is measuring the wrong thing or on the wrong data until proven otherwise, so I debug the gap between the eval and real usage, and let the online result win the decision.
 
@@ -1282,7 +1282,7 @@ In 62.6% of null experiments, some subgroup looks "significant".
 **Say this first (1 line):** Interaction effects happen when two concurrent experiments change each other's effect (the combined result is not the sum); mature platforms avoid them with layers/domains and independent hashing so overlapping tests stay balanced, and keep conflicting tests in the same layer so a user is in only one.
 
 **Then explain:**
-- **Orthogonal (independent) randomisation:** hash user id with a different salt per experiment, so assignment in experiment A is independent of B. Then each arm of A has the same share of B's arms, and B's effect averages out of A's estimate (only works if there is no interaction).
+- **Orthogonal (independent) randomisation:** hash user id with a different salt per experiment, so assignment in experiment A is independent of B. Then each arm of A has the same share of B's arms, so B does not bias A's estimate. If the two interact, A's estimate is its effect averaged over B's mix, which may not hold once B is fully launched or removed.
 - **Layers / mutually exclusive domains:** experiments that touch the same surface (same page, same ranking model) go in one layer; a user is in at most one of them. Different layers are independent.
 - **Detect interactions:** run the 2x2 analysis (A x B) for suspicious pairs; test the interaction term; monitor via platform alerts.
 - **Pitfalls:** same salt across tests (perfect correlation), reusing a salt from an old experiment (carryover), one experiment's bug breaking another's metrics.
@@ -1301,7 +1301,7 @@ print((a1 & a2).mean(), round((a1 & b).mean(), 3))               # 0.50142 0.249
 - *Why not just mutually exclusive for everything?* Traffic gets split thin, so each test has less power.
 - *When do interactions matter?* When both change the same UX or model (ranker and its UI).
 
-**Common mistakes:** reusing one hash salt, ignoring same-surface conflicts, assuming independence means no interaction (it only keeps estimates unbiased on average if the effects are additive).
+**Common mistakes:** reusing one hash salt, ignoring same-surface conflicts, assuming independent hashing removes interaction (it only balances the other experiment across your arms).
 
 ### Q49 ⭐ 🔴 Explain synthetic control. How is it different from difference-in-differences?
 **Asked at:** Booking, Spotify, Uber, research-leaning DS roles
@@ -1397,13 +1397,13 @@ print("A/B power", hit_ab / sims, "interleaving power", hit_il / sims)   # 0.26 
   - Large clusters: little spillover, but few units, high variance and imbalance.
   - Choose by simulation on the real graph.
 - **Alternatives:** ego-cluster designs, two-sided randomisation to estimate the spillover, exposure mappings (estimate effect by fraction of treated neighbours), switchback/geo for marketplaces.
-- **Fix variance:** CUPED/covariate adjustment, ratio of cluster sizes, stratify clusters on size and past activity.
+- **Fix variance:** CUPED/covariate adjustment, ratio (per-user) estimators that handle unequal cluster sizes, stratifying clusters on size and past activity.
 
 **Example:** a new sharing feature on a messaging app. Partition users into ~5,000 communities; randomise communities. The fraction of friend edges crossing clusters tells you remaining contamination.
 
 **Follow-ups:**
 - *How to know interference exists?* Compare outcomes of control users with many vs few treated neighbours under cluster design.
-- *Why not just user-level?* The estimate shows direct effect only, and the true launch effect with everyone treated will be higher or lower.
+- *Why not just user-level?* Spillover reaches control users, so the difference is not the effect of treating everyone versus no one; it can be too high or too low.
 
 **Common mistakes:** analysing at user level with unadjusted errors, clusters of wildly unequal size, ignoring edges cut between clusters.
 
@@ -1500,7 +1500,7 @@ Among the 36 "significant" winners, the average reported lift is 1.17 but the re
 - **Non-determinism:** the same prompt can give different answers; this adds variance. Fix temperature where possible, log seeds and the full prompt, and measure the metric over many users, not a few outputs.
 - **Mid-test model changes (silent provider updates):**
   - Pin the model version (snapshot) in the API; if the provider silently updates, treat it as a new treatment.
-  - Log model identifier, system fingerprint, prompt template version for every call.
+  - Log model identifier, any backend fingerprint the API returns, and prompt template version for every call.
   - Monitor for drift: run a fixed canary set daily and alert on score changes.
   - If treatment changed mid-test, split analysis into before/after segments, or restart; don't pool.
 - **Also fix:** control prompts should have the same infrastructure, latency and tooling so only the model or prompt differs.
@@ -1514,7 +1514,7 @@ Among the 36 "significant" winners, the average reported lift is 1.17 but the re
 
 **Common mistakes:** assuming model is stable, no version logging, mixing periods, sampling a few outputs and treating them as independent.
 
-### Q56 ⭐ 🔴 AI-era: How do you validate an LLM-as-judge metric before using it as an experiment outcome (bias, agreement with humans, variance)?
+### Q56 ⭐⭐ 🔴 AI-era: How do you validate an LLM-as-judge metric before using it as an experiment outcome (bias, agreement with humans, variance)?
 **Asked at:** GenAI teams, AI-era loops
 **Say this first (1 line):** Before an LLM judge becomes a metric, I check it against human labels (agreement and calibration), test it for known biases, measure its own variance, and keep a periodic human audit.
 
@@ -1545,3 +1545,50 @@ Kappa is 0.70, i.e. substantial agreement (humans would normally be compared the
 - *Why swap order?* To measure and cancel position bias.
 
 **Common mistakes:** using the judge without human validation, ignoring length bias, one judge call per item with no variance estimate, judge and generator from the same model family.
+
+### Q57 ⭐⭐ 🟡 AI-era: Define success and guardrail metrics for an AI agent feature that takes actions for users, including cost per successful task.
+**Asked at:** GenAI product teams
+**Say this first (1 line):** I define "successful task" from the user's outcome, not the agent's own claim, make cost per successful task (including human clean-up) the efficiency metric, and put hard guardrails on wrong or unsafe actions.
+
+**Then explain:**
+- **Success:** the task is completed and stays completed: no reopen, undo, repeat request or human takeover within a set window (say 7 days). Check a sample by hand.
+- **Primary:** successful tasks per user, or success rate over all attempted tasks. Count abandoned and failed runs in the denominator.
+- **Cost per successful task:** (model + tool + infrastructure cost + human review and fix-up) / successful tasks. Model cost alone can rank two versions the wrong way.
+- **Guardrails:** wrong or irreversible actions (near-zero tolerance, severity-weighted), permission or policy violations, escalation rate, p95 time to completion, steps per task (loops), complaints.
+- **Diagnostics:** tool-call error rate, approval accept/reject rate, retries, where in the trajectory it failed.
+- **Experiment:** randomise by user or account, analyse ratios with a user-level bootstrap or delta method (Q27), and stage the rollout with a kill switch for action errors. Rare bad events will not reach significance in an A/B test, so set absolute limits and review each one.
+
+**Example (code below, simulated, placeholder cost units):** version B costs more in model calls per success (0.27 against 0.14) but fails less, so total cost per success falls from about 1.01 to 0.75.
+
+**Code:**
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+
+def arm(p_success, run_cost, human_cost=2.0, users=4000):     # placeholder cost units
+    tasks = rng.poisson(4, users) + 1
+    ok = rng.binomial(tasks, rng.beta(20 * p_success, 20 * (1 - p_success), users))
+    model = tasks * run_cost
+    total = model + (tasks - ok) * human_cost                 # every failure goes to a person
+    return tasks, ok, model, total
+
+A, B = arm(0.70, run_cost=0.10), arm(0.80, run_cost=0.22)
+for name, (tasks, ok, model, total) in (("A", A), ("B", B)):
+    print(name, "success", round(ok.sum() / tasks.sum(), 3),
+          "| model cost per success", round(model.sum() / ok.sum(), 3),
+          "| total cost per success", round(total.sum() / ok.sum(), 3))
+
+boot = []                                                     # resample USERS, the randomisation unit
+for _ in range(2000):
+    i, j = rng.integers(0, 4000, (2, 4000))
+    boot.append(B[3][j].sum() / B[1][j].sum() - A[3][i].sum() / A[1][i].sum())
+print("B - A total cost per success, 95% CI:", np.percentile(boot, [2.5, 97.5]).round(3))
+# A success 0.699 | model 0.143 | total 1.006 ; B success 0.807 | model 0.273 | total 0.751 ; CI [-0.291 -0.219]
+```
+
+**Follow-ups:**
+- *Who decides a task succeeded?* A rule on system state where possible (refund issued, ticket not reopened); otherwise a validated judge plus human samples (Q56).
+- *How is this different from offline agent evals?* Offline evals use fixed tasks and graders before launch (Book 2 Part 8 Q14); the experiment measures real users.
+- *Success up but usage down?* Check success per user and retention: the agent may only be getting the easy tasks.
+
+**Common mistakes:** trusting the agent's "done"; dropping failed or abandoned runs from the denominator; reporting tokens per run as cost; averaging away rare severe errors.
