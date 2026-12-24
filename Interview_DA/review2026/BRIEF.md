@@ -11,6 +11,8 @@ Ignore `answers_chunks/`, `review/`, `guide_parts/`, `wave_a/` (working files).
 5. Re-rate stars to current frequency (3 = most loops, 2 = regular, 1 = niche).
 6. Match how interviewers ask NOW (formats section of the trends note): word questions as they are spoken, add the follow-up chains ("why this join?", "what if there are ties?"), live-task and case styles, and tool-allowed/banned variants, inside the existing template (Likely follow-ups, scenario questions). Do this where the evidence supports it; label it as typical, not as a company's actual question.
 
+Never remove an existing "unverified" or "from memory" hedge unless you checked that fact.
+
 Keep: the beginner reader, plain words, interview-ready simple code (style_guide sections 10-11). Do not add salary figures; existing sourced pay bands stay with source and date.
 
 ## Numbering and cross-references
