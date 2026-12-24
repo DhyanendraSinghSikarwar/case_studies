@@ -92,7 +92,7 @@
 **Alternative:** To mark only the repeats and not the first occurrence: `D2: =IF(COUNTIF($A$2:A2,A2)>1,"Repeat","First")` (expanding range). Total rows involved in duplicates: `=SUMPRODUCT((COUNTIF(A2:A8,A2:A8)>1)*1)`.
 **Result:** Run in LibreOffice: Times seen = 2, 3, 1, 3, 1, 2, 3. Flag shows "Duplicate" on rows 2, 3, 5, 7, 8. Repeat/First = First, First, First, Repeat, First, Repeat, Repeat. The SUMPRODUCT returns 5.
 **Version note:** Conditional Formatting and COUNTIF work in all versions and Google Sheets (from memory, unverified); in Sheets the colour rule is Format > Conditional formatting with a custom formula `=COUNTIF(A:A,A1)>1`.
-**Edge cases:** COUNTIF ignores case and treats `*` and `?` inside the criteria as wildcards (so an ID containing them can over-match; use `~*` to mean a real asterisk); IDs with trailing spaces will not match, so TRIM first. Criteria strings over 255 characters can fail in COUNTIF (from memory, unverified; the Excel specifications page I fetched does not mention it).
+**Edge cases:** COUNTIF ignores case and treats `*` and `?` inside the criteria as wildcards (so an ID containing them can over-match; use `~*` to mean a real asterisk); IDs with trailing spaces will not match, so TRIM first. Criteria strings over 255 characters can fail in COUNTIF (from memory, unverified; the Excel specifications page does not mention it).
 **Likely follow-ups:** 1) *How do you then remove them?* Filter on "Repeat" and delete those rows, or run Remove Duplicates. 2) *Why the dollar signs?* They lock the range while the formula is filled down. 3) *What if a duplicate is ID plus date?* Use COUNTIFS on both columns ({{Q40}}). 4) *No helper column allowed?* Use Conditional Formatting, or a PivotTable with the ID in Rows and count of ID in Values.
 **Common mistakes:** Forgetting `$` so the range slides down; checking only one column when a duplicate needs ID plus date; assuming the highlight marks only the extra copies.
 
@@ -347,7 +347,7 @@
 
 **Formula / Steps:** Data tab > Data Tools > Text to Columns > choose **Delimited** (tick Comma) or **Fixed width** (click in the preview to place break lines) > Next > set Destination > Finish.
 **Alternative:** Formulas: `=LEFT(A4,4)` and `=MID(A4,5,7)` for fixed positions.
-**Result:** Not run here (wizard). Expected: delimited rows split into `E101 | Asha | 42000`; fixed width on A4 gives `E101 | 0042000`. The Microsoft Support page we fetched covers only the delimited method, so fixed-width steps are from memory, unverified.
+**Result:** Not run here (wizard). Expected: delimited rows split into `E101 | Asha | 42000`; fixed width on A4 gives `E101 | 0042000`. The Microsoft Support page covers only the delimited method, so fixed-width steps are from memory, unverified.
 **Version note:** Available in Excel 2016 onward (Microsoft Support); Google Sheets only splits by separator (from memory, unverified).
 **Edge cases:** A delimiter inside the text (a comma in "Sharma, Priya") breaks delimited splits; fixed width fails if lengths vary.
 **Likely follow-ups:** 1) *How do you keep leading zeros?* Set the column data format to Text in step 3. 2) *Which for CSV?* Delimited.
@@ -567,7 +567,7 @@ Feature route: select A2:A6 > Data tab > Data Tools > Text to Columns > Delimite
 **Common mistakes:** Running Go To Special on the whole table and deleting rows that had a single gap; deleting without a backup.
 
 ### Q20 ⭐⭐ 🟢 How do you use Data Validation to stop bad data from entering a sheet in the first place?
-**Asked at:** commonly asked (no company-specific report found); Data Validation appears in a fetched Analytics Vidhya Excel question list.
+**Asked at:** commonly asked (no company-specific report found); Data Validation appears in an Analytics Vidhya Excel question list.
 **What the interviewer is checking:** Do you prevent dirty data, not just clean it later?
 **Say this in the interview:** "I use Data > Data Validation to set rules for a cell range: a drop-down list for department, whole numbers only for age, and a custom formula to block duplicate employee IDs. Excel then rejects or warns about wrong entries."
 **Explain simply:**
@@ -701,7 +701,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **What the interviewer is checking:** Do you know Flash Fill is a quick helper, not a repeatable process?
 **Say this in the interview:** "Flash Fill guesses a pattern from my example and fills values, which is great for quick one-offs. But the results are static, it can guess wrong on irregular rows, and it will not update when the data changes. For anything repeatable or refreshed monthly I use formulas or Power Query."
 **Explain simply:**
-- *Flash Fill* (Ctrl+E or Data > Flash Fill) spots a pattern from what you typed next to the data. The limits below come from tutorials and practice, not from a Microsoft page I fetched.
+- *Flash Fill* (Ctrl+E or Data > Flash Fill) spots a pattern from what you typed next to the data. The limits below come from tutorials and practice, not from a Microsoft page.
 - Limits: pasted values, not formulas; does not refresh; can guess wrong when rows differ; needs a clear example; often weaker on numbers and long mixed text; it must sit next to the source data.
 - Always check the filled column row by row.
 **Example:** Initials from names: one example "PS" works for "Priya Sharma", but "Meena" (no surname) and "Anil Kumar Reddy" (three words) may be guessed differently.
@@ -920,7 +920,7 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Say this in the interview:** "In Google Sheets I select the range and use Data > Data cleanup > Remove duplicates, choose the columns and tick the header option. It is nearly the same as Excel, but Sheets has the UNIQUE function in every version, so I can also build a live de-duplicated list."
 **Explain simply:**
 - Steps: select range > Data menu > Data cleanup > Remove duplicates > tick "Data has header row" > choose columns > Remove duplicates. A message reports how many rows were removed.
-- The Google Docs Editors Help page could not be fetched (404 on the URL tried; a search returned only third-party tutorials). The tutorials agree on the steps and that the checked columns together decide a duplicate, but this is not an official source, so the details below are from memory, unverified.
+- The steps come from third-party tutorials and memory; check the menu names in your own Sheets. The ticked columns together decide what counts as a duplicate.
 - Differences from Excel: menu location (Data cleanup, not Data Tools); UNIQUE and also QUERY available without a version problem; Excel has Advanced Filter and Power Query, Sheets does not.
 - Both tools keep the first occurrence and delete the rest (the Excel behaviour is from Microsoft Support; the Sheets one is from memory).
 **Example:** A shared candidate tracker with repeated entries.
@@ -928,13 +928,13 @@ Text to Columns route: select the column > Data > Data Tools > Text to Columns >
 **Formula / Steps:** Click-path above. Live version: `=UNIQUE(A2:C100)` in a new area.
 **Alternative:** `=UNIQUE(range)`; highlight duplicates first with conditional formatting (Format > Conditional formatting > Custom formula `=COUNTIF($A$2:$A$100,A2)>1`).
 **Result:** Not run here (no Sheets access).
-**Version note:** Google's help page on Remove duplicates says cells that differ only in letter case, formatting or formulas are treated as duplicates (search result text, Dec 2026; page not opened). So Sheets ignores case here, like Excel. For a case-sensitive match use the EXACT method in {{Q32}}.
+**Version note:** Google's help page on Remove duplicates says cells that differ only in letter case, formatting or formulas are treated as duplicates (search result, December 2026). So Sheets ignores case here, like Excel. For a case-sensitive match use the EXACT method in {{Q32}}.
 **Edge cases:** Trailing spaces and text/number mismatches block matching in both tools.
 **Likely follow-ups:** 1) *Does UNIQUE change the source?* No. 2) *Can you undo?* Yes, Ctrl+Z, and version history.
 **Common mistakes:** Forgetting the header checkbox so the header is treated as data.
 
 ### Q34 ⭐ 🟢 What is the difference between SUBSTITUTE and REPLACE when cleaning text?
-**Asked at:** commonly asked (no company-specific report found); SUBSTITUTE appears in a fetched Analytics Vidhya Excel question list.
+**Asked at:** commonly asked (no company-specific report found); SUBSTITUTE appears in an Analytics Vidhya Excel question list.
 **What the interviewer is checking:** Do you know one works by matching text and the other by position?
 **Say this in the interview:** "SUBSTITUTE replaces specific text wherever it appears, like swapping hyphens for nothing. REPLACE replaces characters at a fixed position and length, like changing the first three characters of a code. I use SUBSTITUTE when I know what to remove and REPLACE when I know where."
 **Explain simply:**

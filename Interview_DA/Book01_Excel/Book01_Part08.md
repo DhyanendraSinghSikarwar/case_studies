@@ -1,6 +1,6 @@
 # Book 1 — Excel | Part 8: Charts and Excel Dashboards 🟡
 
-**Target:** 50 questions | **Actual:** 54 questions
+**Target:** 50 questions | **Actual:** 55 questions
 **Scope:** Excel chart types and formatting, combo and special charts, dynamic charts, KPI cards, interactive dashboards with slicers, dashboard design and presentation (Google Sheets and version differences included).
 
 ### Q1 ⭐⭐⭐ 🟢 What types of charts are available in Excel, and how do you choose the right one for your data?
@@ -24,7 +24,7 @@
 **Formula / Steps:** 1. Select the data including headers. 2. Insert tab > Charts group > Recommended Charts (Microsoft Support, "Create a chart from start to finish"). 3. Preview each option, use the All Charts tab for the full list, click OK. Chart building is not run here (charts cannot run in this environment); only the numbers behind charts were checked.
 **Alternative:** Pick the chart by message type first, then check that Excel's Recommended Charts agrees.
 **Result:** Not run here (chart choice). The numbers in later answers behind each chart were recalculated.
-**Version note:** Column, bar, line, pie, scatter, bubble are in every version (from memory, unverified). Fetched Microsoft pages: waterfall, histogram, box and whisker and sunburst list Excel 2016 in their Applies To lists; the Pareto and treemap pages list only 365, 2024 and 2021 (2016 availability of those two is unconfirmed; see Q35 of this part). Funnel needs Office 2021 or Microsoft 365 on Windows per the current Microsoft page; map needs Microsoft 365 (Microsoft Support pages above).
+**Version note:** Column, bar, line, pie, scatter, bubble are in every version (from memory, unverified). Fetched Microsoft pages: waterfall, histogram, box and whisker and sunburst list Excel 2016 in their Applies To lists; the Pareto and treemap pages list only 365, 2024 and 2021 (2016 availability of those two is unconfirmed; see {{Q35}}). Funnel needs Office 2021 or Microsoft 365 on Windows per the current Microsoft page; map needs Microsoft 365 (Microsoft Support pages above).
 **Edge cases:** A chart type that does not fit the data (pie with negatives or 15 slices) is a red flag.
 **Likely follow-ups:** 1) *Pie or bar?* Bar when slices are close or many. 2) *Many series on a line chart?* Limit to about 4-5 lines or use small multiples.
 **Common mistakes:** Choosing the flashy chart first; 3D effects; too many categories; forgetting the title says what the chart shows.
@@ -32,40 +32,34 @@
 ### Q2 ⭐⭐⭐ 🟢 When would you use a column or bar chart, and when a line chart?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Can you tell comparison from trend?
-**Say this in the interview:** "Column or bar compares separate categories, like departments. Line shows how one thing moves through time, like monthly attrition. If the horizontal axis is time in order, I use a line; if names, a column or bar."
+**Say this in the interview:** "Column or bar compares separate categories, like departments. A line shows how one thing moves through time, like monthly joiners. If the axis is time in order, I use a line; if it is names, a column or bar."
 **Explain simply:**
 - Column (vertical bars): compare categories, or a few time periods (Microsoft Support, "Available chart types in Office").
-- Bar (horizontal bars): same job, better when category names are long, such as "Learning and Development".
+- Bar (horizontal bars): same job, better when names are long, such as "Learning and Development".
 - Line: best for trends over evenly spaced intervals and many points (same page).
-- A line joins points, which implies "in between" values exist, so it makes no sense for unrelated categories like departments.
-**Example:** Headcount by department (Sales 210, Operations 180, IT 120) is a bar chart. Monthly attrition (Jan 2.02%, Feb 1.63%, Mar 2.48%, ...) is a line chart.
-**Sample sheet (trend data, then a separate headcount table):**
+- A line joins the points, which suggests one value flows into the next. Departments do not flow into each other.
+**Example:** Headcount by department is a column or bar chart. Joiners for January to June is a line chart.
+**Sample sheet:**
 
 | | A | B | C | D | E |
 |---|---|---|---|---|---|
-| 1 | Month | Opening | Leavers | Closing | Attrition % |
-| 2 | Jan | 500 | 10 | 492 | 2.02% |
-| 3 | Feb | 492 | 8 | 488 | 1.63% |
-| 4 | Mar | 488 | 12 | 480 | 2.48% |
-| 5 | Apr | 480 | 9 | 474 | 1.89% |
-| 6 | May | 474 | 7 | 469 | 1.48% |
-| 7 | Jun | 469 | 11 | 462 | 2.36% |
-| 8 | Jul | 462 | 10 | 456 | 2.18% |
-| 9 | Aug | 456 | 6 | 452 | 1.32% |
-| 10 | Sep | 452 | 8 | 448 | 1.78% |
-| 11 | Oct | 448 | 12 | 440 | 2.70% |
-| 12 | Nov | 440 | 7 | 436 | 1.60% |
-| 13 | Dec | 436 | 9 | 431 | 2.08% |
+| 1 | Dept | Headcount | | Month | Joiners |
+| 2 | Sales | 210 | | Jan | 12 |
+| 3 | Operations | 180 | | Feb | 9 |
+| 4 | IT | 120 | | Mar | 15 |
+| 5 | | | | Apr | 11 |
+| 6 | | | | May | 8 |
+| 7 | | | | Jun | 14 |
 
-**Formula / Steps:** `E2: =C2/AVERAGE(B2,D2)`, fill down to row 13. Annual: `=SUM(C2:C13)/AVERAGE(B2:B13)`. Peak month: `=INDEX(A2:A13,MATCH(MAX(E2:E13),E2:E13,0))`. Chart (not run here): select A1:A13 and E1:E13 > Insert > Line with Markers > add title and axis titles.
-**Alternative:** Add a rolling 12-month line (leavers in last 12 months divided by average headcount) to smooth seasonality; or a column chart of leavers with attrition % line (Q8).
-**Result:** Re-run in LibreOffice on the full 12-row table above: monthly 2.02%, 1.63%, 2.48%, 1.89%, 1.48%, 2.36%, 2.18%, 1.32%, 1.78%, 2.70%, 1.60%, 2.08%; annual 109 / 466.42 = 23.37%; peak month Oct.
-**Version note:** Line charts in all versions.
-**Edge cases:** Months with zero leavers give 0%, not blank; a month with zero headcount would give #DIV/0!, wrap in IFERROR.
-**Likely follow-ups:** 1) *Monthly vs annualised?* Multiply monthly by 12 only as an approximation. 2) *Voluntary vs involuntary?* Show as two lines.
-**Common mistakes:** Dividing by closing headcount only; mixing counts and % on one axis; starting the axis above zero.
+**Formula / Steps:** Column: select A1:B4 > Insert > Clustered Column. Line: select D1:E7 > Insert > Line with Markers (not run here). Peak month for the title: `=INDEX(D2:D7,MATCH(MAX(E2:E7),E2:E7,0))`.
+**Alternative:** A bar chart for long department names; two lines to compare joiners and leavers over time.
+**Result:** Run in LibreOffice: peak month Mar (15 joiners), 69 joiners in total. The charts themselves are not run here.
+**Version note:** Column, bar and line charts exist in all versions.
+**Edge cases:** With only two or three periods, columns are fine. Text months can sort alphabetically (Apr before Jan); use real dates or keep the list in order.
+**Likely follow-ups:** 1) *Why not a pie for departments?* Slice sizes are harder to compare than bar lengths ({{Q11}}). 2) *Should the axis start at zero?* Yes for bars, because length shows the value; a line may start higher if the axis is clearly labelled ({{Q39}}). 3) *Show the count and the rate together?* A combo chart with a secondary axis ({{Q8}}). 4) *Make this chart now and tell me one insight.* Say the peak or the change, then what you would check next.
+**Common mistakes:** A line across departments; months in the wrong order; a bar axis that does not start at zero.
 
-### Q3 ⭐⭐⭐ 🟢 What is the fastest way to create a chart in Excel from a data range?
+### Q3 ⭐⭐ 🟢 What is the fastest way to create a chart in Excel from a data range?
 **Asked at:** commonly asked (no company-specific report found); "fastest way to create a chart" is on the ClimbTheLadder Excel charts list (undated).
 **What the interviewer is checking:** Do you know the shortcut and its limit?
 **Say this in the interview:** "I select the data with its headers and press Alt+F1, which drops a chart straight onto the sheet. If I want a better fit I use Insert > Recommended Charts instead."
@@ -86,9 +80,9 @@
 | 5 | Apr | 22 |
 
 **Formula / Steps:** 1. Click any cell in A1:B5 (Excel picks the block) or select it. 2. Press Alt+F1. 3. Or: Insert tab > Charts group > Recommended Charts > choose > OK. Not run here.
-**Alternative:** Convert the range to a Table (Ctrl+T) first so the chart grows with the data (see Q21 of this part).
+**Alternative:** Convert the range to a Table (Ctrl+T) first so the chart grows with the data (see {{Q21}}).
 **Result:** The chart itself is not run here (a chart cannot be created here). The numbers behind it were run in LibreOffice: `=SUM(B2:B5)` = 67 hires, `=AVERAGE(B2:B5)` = 16.75 per month.
-**Version note:** Alt+F1 and Recommended Charts exist in Excel 2013 onward (Recommended Charts from memory, unverified); the fetched page covers Microsoft 365.
+**Version note:** Alt+F1 and Recommended Charts exist in Excel 2013 onward (Recommended Charts from memory, unverified); the Microsoft page covers Microsoft 365.
 **Edge cases:** Blank rows or a numeric "Year" column in the data can be plotted as a series; Excel may treat the year as data.
 **Likely follow-ups:** 1) *Why is the chart wrong?* Probably the data block had a stray column. 2) *Chart on its own sheet?* F11 (unverified).
 **Common mistakes:** Selecting only numbers (no labels), then seeing "Series1"; trusting the default chart without a title.
@@ -121,10 +115,10 @@
 | 12 | E11 | IT | North | Active |
 | 13 | E12 | HR | South | Left |
 
-(All 12 employees are shown, rows 2 to 13; the same table is used in Q6 and Q7.)
+(All 12 employees are shown, rows 2 to 13; the same table is used in {{Q6}} and {{Q7}}.)
 
-**Formula / Steps:** KPI cards use formulas such as `=COUNTA(A2:A13)` and `=COUNTIFS(D2:D13,"Left")/COUNTA(A2:A13)`. Build click-path in Q6. Not run here (layout).
-**Alternative:** Power BI for bigger or shared dashboards (Q34 of this part).
+**Formula / Steps:** KPI cards use formulas such as `=COUNTA(A2:A13)` and `=COUNTIFS(D2:D13,"Left")/COUNTA(A2:A13)`. Build click-path in {{Q6}}. Not run here (layout).
+**Alternative:** Power BI for bigger or shared dashboards ({{Q34}}).
 **Result:** Run in LibreOffice on the full 12-row sample above: headcount 12, leavers 4, attrition 33.3%; Sales 5 people, 2 left (40%); IT 4; HR 3. The dashboard layout itself is not run here.
 **Version note:** Dashboard walkthrough applies to Excel 2016, 2019, 2021, 2024, 365 (Microsoft Support page above).
 **Edge cases:** Dashboard numbers should tie back to the source data total.
@@ -137,26 +131,26 @@
 **Say this in the interview:** "A clear purpose and audience, five to ten KPI cards at the top, two or three well-chosen charts, filters like slicers, consistent colours, and a note on data source and last refresh date."
 **Explain simply:**
 - Separate sheets: raw data, calculations (pivots), dashboard. This is common practice in tutorials (thebricks, myexcelonline, snippets only), not an official rule.
-- Headline KPIs first, with target and variance (Q25).
-- Charts matched to questions (Q1); titles say what the chart shows.
+- Headline KPIs first, with target and variance ({{Q25}}).
+- Charts matched to questions ({{Q1}}); titles say what the chart shows.
 - Slicers or a timeline to filter (Microsoft Support dashboard walkthrough); hide gridlines and headings for a clean look (same page).
 - Footer: data source, refresh date, definitions (e.g. how attrition is calculated).
-**Example:** HR dashboard: cards for Headcount 466 (average), Attrition 23.4% (109 leavers), line of monthly attrition, bar of headcount by department, Region slicer.
+**Example:** HR dashboard: cards for Headcount 464 (average), Attrition 23.5% (109 leavers), line of monthly attrition, bar of headcount by department, Region slicer.
 **Sample sheet:**
 
 | | A | B |
 |---|---|---|
 | 1 | KPI | Value |
 | 2 | Leavers (12 months) | 109 |
-| 3 | Average headcount | 466.4 |
-| 4 | Annual attrition | 23.4% |
+| 3 | Average headcount | 463.5 |
+| 4 | Annual attrition | 23.5% |
 
-**Formula / Steps:** Here `Data` is a second sheet holding the 12-month table of Q9 (Month, Opening, Leavers, Closing in columns A to D, rows 2 to 13). `B2: =SUM(Data!C2:C13)`, `B3: =AVERAGE(Data!B2:B13)`, `B4: =B2/B3`. Layout: View > untick Gridlines and Headings (layout not run here).
+**Formula / Steps:** Here `Data` is a second sheet holding the 12-month table of {{Q9}} (Month, Opening, Leavers, Closing in columns A to D, rows 2 to 13). `B2: =SUM(Data!C2:C13)`, `B3: =(SUM(Data!B2:B13)+SUM(Data!D2:D13))/24`, `B4: =B2/B3`. Layout: View > untick Gridlines and Headings (layout not run here).
 **Alternative:** Use a text box note with "Source: HRIS export, refreshed on <date>".
-**Result:** Run in LibreOffice with the Q9 table as the `Data` sheet: 109, 466.4167, 23.37%.
+**Result:** Run in LibreOffice with the {{Q9}} table as the `Data` sheet: 109, 463.5417, 23.51%.
 **Version note:** All versions; slicers on PivotTables from Excel 2010 (from memory, unverified).
 **Edge cases:** State whether attrition uses average or opening headcount; the two give different percentages.
-**Likely follow-ups:** 1) *How many KPIs?* Five to ten (tutorial guidance, snippets). 2) *Colour use?* Q18.
+**Likely follow-ups:** 1) *How many KPIs?* Five to ten (tutorial guidance, snippets). 2) *Colour use?* {{Q18}}.
 **Common mistakes:** Clutter, mixed colours, no definitions, numbers typed by hand instead of formulas.
 
 ### Q6 ⭐⭐⭐ 🟡 Walk me through how you would build an interactive dashboard in Excel from raw data.
@@ -166,7 +160,7 @@
 **Explain simply:**
 - *Table* = a named, expanding range (Ctrl+T) so new rows are included automatically.
 - *PivotTable* = summary table; *PivotChart* = a chart tied to a pivot.
-- *Slicer* = filter buttons; connect each slicer to every pivot (Q7).
+- *Slicer* = filter buttons; connect each slicer to every pivot ({{Q7}}).
 - Verify one number by hand before presenting.
 **Example:** 12-row HR sample. Pivot: Dept in Rows, Count of ID in Values. Check: Sales 5, IT 4, HR 3; leavers 4 of 12 = 33.3%.
 **Sample sheet:**
@@ -187,7 +181,7 @@
 | 12 | E11 | IT | North | Active |
 | 13 | E12 | HR | South | Left |
 
-(All 12 employees are shown, rows 2 to 13; the same table as Q4.)
+(All 12 employees are shown, rows 2 to 13; the same table as {{Q4}}.)
 
 **Formula / Steps:** (Microsoft Support dashboard walkthrough; not run here)
 1. Format data as a Table (Home > Format as Table, or Ctrl+T).
@@ -199,8 +193,8 @@
 **Alternative:** Build charts from formula-driven summary tables (`COUNTIFS`) rather than pivots, so layout is fully controllable.
 **Result:** Run in LibreOffice on the 12-row sample above: `=COUNTIFS(B2:B13,"Sales")` = 5; `=COUNTIFS(B2:B13,"Sales",D2:D13,"Left")` = 2; rate 40%; `=COUNTIFS(D2:D13,"Left")` = 4 of 12 = 33.3%; IT 4, HR 3. The pivot itself is not run here.
 **Version note:** Works in Excel 2016 to 365 (Microsoft Support page above). Excel for the web has limited pivot/slicer authoring (from memory, unverified).
-**Edge cases:** Pivots do not refresh themselves; use Data > Refresh All (Q32).
-**Likely follow-ups:** 1) *Why a Table?* Auto-expand. 2) *Why separate sheets?* Easier maintenance.
+**Edge cases:** Pivots do not refresh themselves; use Data > Refresh All ({{Q32}}).
+**Likely follow-ups:** 1) *Why a Table?* It expands when rows are added. 2) *Why separate sheets?* Easier to maintain. 3) *Your total does not match the source. What do you check?* Filters and slicers, the pivot's source range, whether it was refreshed, blank or misspelt categories, and duplicates. 4) *New data arrives next month. What do you do?* Add it to the Table (or refresh Power Query), Refresh All, and check the total again. 5) *Who is it for and what will they decide?* Ask this before choosing any chart.
 **Common mistakes:** Charts built from different copies of the data; forgetting Report Connections; hand-typed numbers.
 
 ### Q7 ⭐⭐⭐ 🟡 How do you make one slicer control several pivot tables and charts on a dashboard?
@@ -224,7 +218,7 @@
 
 **Formula / Steps:** (Microsoft Support dashboard walkthrough; not run here) 1. Click the slicer. 2. Slicer tab > Slicer group > Report Connections. 3. Tick each PivotTable. 4. OK. For a Timeline, use the Report Connections option on the Timeline tab (same page).
 **Alternative:** Insert one slicer for each pivot and keep them in sync with VBA (not recommended).
-**Result:** The sample is the South rows of the 12-row table in Q4. Run in LibreOffice with `COUNTIFS` on that table, and confirmed with pandas: South has 8 employees, 3 left, 37.5%; HR 2 of which 1 left (50%), IT 3 with 1 left (33.3%), Sales 3 with 1 left (33.3%). The slicer and Report Connections steps are not run here.
+**Result:** The sample is the South rows of the 12-row table in {{Q4}}. Run in LibreOffice with `COUNTIFS` on that table, and confirmed with pandas: South has 8 employees, 3 left, 37.5%; HR 2 of which 1 left (50%), IT 3 with 1 left (33.3%), Sales 3 with 1 left (33.3%). The slicer and Report Connections steps are not run here.
 **Version note:** Page applies to Excel 2016 to 365. Slicers need Excel 2010 or later (from memory, unverified).
 **Edge cases:** A pivot from a different data source will not appear in the list; pivots must be built from the same Table.
 **Likely follow-ups:** 1) *Slicer greyed out pivot?* Different source. 2) *Several slicers?* They combine with AND.
@@ -267,7 +261,7 @@
 - Average headcount = (opening + closing) / 2.
 - Monthly points show the pattern; the annual rate is a separate number.
 - Add a data label on the latest point and a flat target line.
-**Example:** 109 leavers across the year with average headcount about 466 gives about 23.4% annual attrition; the worst month is October at 2.70%, the best August at 1.32%.
+**Example:** 109 leavers across the year with average headcount about 464 gives about 23.5% annual attrition; the worst month is October at 2.70%, the best August at 1.32%.
 **Sample sheet:**
 
 | | A | B | C | D | E |
@@ -286,13 +280,13 @@
 | 12 | Nov | 440 | 7 | 436 | 1.60% |
 | 13 | Dec | 436 | 9 | 431 | 2.08% |
 
-(All 12 months, rows 2 to 13. Column E holds the formula result, shown rounded to 2 decimals. The figures are illustrative; each month's opening equals the previous month's closing. The same table is the `Data` sheet in Q5.)
-**Formula / Steps:** `E2: =C2/AVERAGE(B2,D2)`, fill down to row 13. Annual: `=SUM(C2:C13)/AVERAGE(B2:B13)`. Peak month: `=INDEX(A2:A13,MATCH(MAX(E2:E13),E2:E13,0))`. Chart (not run here): select A1:A13 and E1:E13 > Insert > Line with Markers > add title and axis titles.
-**Alternative:** Add a rolling 12-month line (leavers in last 12 months divided by average headcount) to smooth seasonality; or a column chart of leavers with attrition % line (Q8).
-**Result:** Run in LibreOffice on the full 12-month table above: monthly 2.02%, 1.63%, 2.48%, 1.89%, 1.48%, 2.36%, 2.18%, 1.32%, 1.78%, 2.70%, 1.60%, 2.08%; annual 109 / 466.42 = 23.37%; peak month Oct (2.70%, INDEX/MATCH with MAX); lowest month Aug (1.32%, same formula with MIN). The line chart itself is not run here.
+(All 12 months, rows 2 to 13. Column E holds the formula result, shown rounded to 2 decimals. The figures are illustrative; each month's opening equals the previous month's closing. The same table is the `Data` sheet in {{Q5}}.)
+**Formula / Steps:** `E2: =C2/AVERAGE(B2,D2)`, fill down to row 13. Annual: `=SUM(C2:C13)/((SUM(B2:B13)+SUM(D2:D13))/24)`. Peak month: `=INDEX(A2:A13,MATCH(MAX(E2:E13),E2:E13,0))`. Chart (not run here): select A1:A13 and E1:E13 > Insert > Line with Markers > add title and axis titles.
+**Alternative:** Add a rolling 12-month line (leavers in last 12 months divided by average headcount) to smooth seasonality; or a column chart of leavers with attrition % line ({{Q8}}).
+**Result:** Run in LibreOffice on the full 12-month table above: monthly 2.02%, 1.63%, 2.48%, 1.89%, 1.48%, 2.36%, 2.18%, 1.32%, 1.78%, 2.70%, 1.60%, 2.08%; annual 109 / 463.54 = 23.51%; peak month Oct (2.70%, INDEX/MATCH with MAX); lowest month Aug (1.32%, same formula with MIN). The line chart itself is not run here.
 **Version note:** Line charts in all versions.
 **Edge cases:** Months with zero leavers give 0%, not blank; a month with zero headcount would give #DIV/0!, wrap in IFERROR.
-**Likely follow-ups:** 1) *Monthly vs annualised?* Multiply monthly by 12 only as an approximation. 2) *Voluntary vs involuntary?* Show as two lines.
+**Likely follow-ups:** 1) *Why average headcount and not opening or closing?* Headcount moves during the period; say which definition your company uses. 2) *Monthly vs annualised?* Multiplying a month by 12 is only an approximation. 3) *Voluntary vs involuntary?* Show as two lines. 4) *How do you prove the chart is right?* Total leavers on the chart must match the exit list for the same dates. 5) *Attrition jumped in October. What next?* Split by department, tenure and exit reason before suggesting a cause.
 **Common mistakes:** Dividing by closing headcount only; mixing counts and % on one axis; starting the axis above zero.
 
 ### Q10 ⭐⭐ 🟢 What is the difference between a clustered column chart and a stacked column chart, and when do you use each?
@@ -349,7 +343,7 @@
 **Result:** Run in LibreOffice: shares 0.35, 0.30, 0.20, 0.075, 0.05, 0.025; total 600.
 **Version note:** All versions.
 **Edge cases:** Negative values cannot be plotted in a pie; zero slices clutter labels.
-**Likely follow-ups:** 1) *Doughnut?* Same, harder to read. 2) *3D pie?* Avoid (Q53).
+**Likely follow-ups:** 1) *Doughnut?* Same, harder to read. 2) *3D pie?* Avoid ({{Q53}}).
 **Common mistakes:** Pie with 12 months; exploded slices; legends instead of direct labels.
 
 ### Q12 ⭐⭐ 🟢 What are a data series, the category axis, the value axis and the legend in an Excel chart?
@@ -377,7 +371,7 @@
 **Result:** Not run here (concept). By hand: 2 series, 4 categories, max value 22 so the axis auto-scales to 0-25.
 **Version note:** Same in all versions.
 **Edge cases:** Header cells left blank may turn a text column into a series.
-**Likely follow-ups:** 1) *Primary vs secondary axis?* Q8. 2) *How to swap?* Q16.
+**Likely follow-ups:** 1) *Primary vs secondary axis?* {{Q8}}. 2) *How to swap?* {{Q16}}.
 **Common mistakes:** Mixing up category and value axis; keeping a legend for one series.
 
 ### Q13 ⭐⭐ 🟢 How do you add or edit a chart title, axis titles and data labels?
@@ -400,7 +394,7 @@
 | 4 | IT | 120 |
 
 **Formula / Steps:** (not run here) 1. Select the chart. 2. Chart Design tab > Add Chart Element > Chart Title > Above Chart (the page lists this menu path in its keyboard shortcuts). 3. Add Chart Element > Axis Titles > Primary Horizontal / Vertical. 4. Add Chart Element > Data Labels, or the green plus icon > tick Data Labels (Microsoft Support). 5. Click the text to edit.
-**Alternative:** Select the title, type `=` in the formula bar and click a cell to link it (from memory, unverified); a worked formula for a changing title is `="Attrition: "&TEXT(E14,"0.0%")`, which returned "Attrition: 23.4%" when the % is 0.2337 (calculated by hand, not run in LibreOffice).
+**Alternative:** Select the title, type `=` in the formula bar and click a cell to link it (from memory, unverified); a worked formula for a changing title is `="Attrition: "&TEXT(E14,"0.0%")`, which returns "Attrition: 23.5%" when the cell holds 0.2351.
 **Result:** Not run here (formatting).
 **Version note:** The label page lists Microsoft 365, 2024 and 2021; the same options exist in 2016/2019 (from memory, unverified).
 **Edge cases:** Removing and re-adding a title loses custom text.
@@ -456,7 +450,7 @@
 | 8 | 7 | 79 |
 | 9 | 8 | 83 |
 
-**Formula / Steps:** Chart (not run here): select chart > green plus (Chart Elements) > Trendline > pick type; Format Trendline pane > tick Display R-squared value on chart (the R-squared tick-box path is from memory, unverified: the fetched page gave no steps for it). Check with formulas: `=SLOPE(B2:B9,A2:A9)`, `=INTERCEPT(B2:B9,A2:A9)`, `=RSQ(B2:B9,A2:A9)`, `=FORECAST(9,B2:B9,A2:A9)`.
+**Formula / Steps:** Chart (not run here): select chart > green plus (Chart Elements) > Trendline > pick type; Format Trendline pane > tick Display R-squared value on chart (the R-squared tick-box path is from memory, unverified: the Microsoft page gave no steps for it). Check with formulas: `=SLOPE(B2:B9,A2:A9)`, `=INTERCEPT(B2:B9,A2:A9)`, `=RSQ(B2:B9,A2:A9)`, `=FORECAST(9,B2:B9,A2:A9)`.
 **Alternative:** Skip the chart and use `=RSQ()` / `LINEST` on the sheet.
 **Result:** Run in LibreOffice: slope 2.8452, intercept 58.8214, R-squared 0.9448, forecast(9) 84.4286. A scrambled series (62, 95, 40, 88, 50, 91, 45, 70) gave R-squared 0.011 (pandas).
 **Version note:** Microsoft page applies to Microsoft 365, 2024, 2021 versions; trendlines exist in 2016/2019 (from memory, unverified).
@@ -469,7 +463,7 @@
 **What the interviewer is checking:** Do you know Switch Row/Column and the rule behind it?
 **Say this in the interview:** "I click the chart, go to Chart Design and press Switch Row/Column. It swaps what is plotted as series and what is plotted as categories."
 **Explain simply:**
-- Excel decides automatically: it puts the larger number of rows or columns on the horizontal axis; if equal, rows are plotted on the vertical axis and columns on the horizontal (Microsoft Support, "Change how rows and columns of data are plotted in a chart", fetched: "Excel places the larger number on the horizontal axis"; for equal counts it "plots the rows of data on the vertical axis, and the columns of data on the horizontal axis").
+- Excel decides automatically: it puts the larger number of rows or columns on the horizontal axis; if equal, rows are plotted on the vertical axis and columns on the horizontal (Microsoft Support, "Change how rows and columns of data are plotted in a chart": "Excel places the larger number on the horizontal axis"; for equal counts it "plots the rows of data on the vertical axis, and the columns of data on the horizontal axis").
 - So a square block (4 months x 4 departments) can come out the wrong way round.
 - Switching changes what appears in the legend versus the axis labels.
 **Example:** Headcount for 4 months (rows) by 4 departments (columns). Equal counts, so months become the legend; Switch Row/Column puts months on the axis, 4 series (departments) x 4 categories (months) = 16 bars either way.
@@ -486,7 +480,7 @@
 **Formula / Steps:** 1. Click a point in the chart (Chart Design and Format tabs appear). 2. Chart Design tab > Data group > Switch Row/Column (Microsoft Support). Alternatively Chart Design > Select Data > Switch Row/Column. Not run here.
 **Alternative:** Re-lay out the table so the larger dimension runs along the axis you want, or select the data again.
 **Result:** Not run here (chart behaviour). By hand: 4 x 4 = 16 data points either way.
-**Version note:** The fetched page's Applies To list names only Microsoft 365, 2024 and 2021; the button also exists in Excel 2016 and 2019 (from memory, unverified; the page is silent on them).
+**Version note:** The Microsoft page's Applies To list names only Microsoft 365, 2024 and 2021; the button also exists in Excel 2016 and 2019 (from memory, unverified; the page is silent on them).
 **Edge cases:** Does not work if the chart is not selected or the data is a PivotChart (change the pivot layout instead, from memory, unverified).
 **Likely follow-ups:** 1) *Why did it happen?* Equal rows and columns. 2) *Fix for a PivotChart?* Move fields between Axis and Legend.
 **Common mistakes:** Retyping data instead of switching; selecting the entire sheet.
@@ -514,11 +508,11 @@
 | 7 | Legal | 15 | 2.5% |
 
 **Formula / Steps:** `C2: =B2/SUM($B$2:$B$7)`; top-two share `=SUMPRODUCT(LARGE(B2:B7,{1,2}))/SUM(B2:B7)`. Chart (not run here): Data > Sort Z to A on Headcount > Insert > Bar > Clustered Bar > Format Axis > Categories in reverse order (largest on top, from memory, unverified) > Add Data Labels > edit title.
-**Alternative:** A treemap (Microsoft's treemap page lists 365, 2024 and 2021; 2016 not confirmed, see Q35) or a pie for 3-4 departments.
+**Alternative:** A treemap (Microsoft's treemap page lists 365, 2024 and 2021; 2016 not confirmed, see {{Q35}}) or a pie for 3-4 departments.
 **Result:** Run in LibreOffice: shares 0.35, 0.30, 0.20, 0.075, 0.05, 0.025; top two = 0.65; bottom three = 0.15; total 600.
 **Version note:** Bar charts in all versions.
 **Edge cases:** Include a total in the title; mention the date of the snapshot.
-**Likely follow-ups:** 1) *Compare against last year?* Clustered bar or dot plot. 2) *Many departments?* Group small ones as Other (Q41).
+**Likely follow-ups:** 1) *Compare against last year?* Clustered bar or dot plot. 2) *Many departments?* Group small ones as Other ({{Q41}}).
 **Common mistakes:** Alphabetical order; 3D; no date or total.
 
 ### Q18 ⭐⭐ 🟢 What are good practices for choosing colours and formatting in Excel charts?
@@ -527,8 +521,8 @@
 **Say this in the interview:** "Use one neutral colour for most bars and one accent for what matters, keep consistent colours across the dashboard, avoid red-green only distinctions, make sure text contrasts with the background, and remove clutter like heavy gridlines."
 **Explain simply:**
 - Colour should carry meaning: grey for context, one accent for the message.
-- About 1 in 12 men have colour vision deficiency (US National Eye Institute, "Color Blindness", fetched), so do not rely on red versus green alone; add labels or icons.
-- Contrast ratio compares text and background brightness; the WCAG 2.1 Level AA rule asks at least 4.5:1 for normal text (W3C, "Understanding Success Criterion 1.4.3: Contrast (Minimum)", fetched).
+- About 1 in 12 men have colour vision deficiency (US National Eye Institute, "Color Blindness"), so do not rely on red versus green alone; add labels or icons.
+- Contrast ratio compares text and background brightness; the WCAG 2.1 Level AA rule asks at least 4.5:1 for normal text (W3C, "Understanding Success Criterion 1.4.3: Contrast (Minimum)").
 - Remove 3D, shadows, heavy borders; keep fonts consistent and at least 10-12 pt.
 **Example:** Contrast on white background (calculated with the WCAG formula in Python): dark blue #1F4E79 8.66, dark red #C00000 6.48, mid-grey #7F7F7F 4.00 (fails 4.5), light grey #BFBFBF 1.84, yellow #FFFF00 1.07.
 **Sample sheet:**
@@ -567,7 +561,7 @@
 **Alternative:** Page Layout tab > Sheet Options > Gridlines "View" and Headings "View" boxes (from memory, unverified). Ctrl+F1 collapses the ribbon for more room.
 **Version note:** The Microsoft page applies to Excel for Microsoft 365, 2024, 2021, 2019 and 2016 (Microsoft Support, same page). Google Sheets: View > Show > Gridlines; headings via View > Show (from memory, unverified).
 **Edge cases:** Printing is separate: gridlines do not print unless ticked under Page Layout > Sheet Options > Gridlines "Print". A white fill hides gridlines visually but the setting is still on.
-**Likely follow-ups:** 1) *Does hiding headings stop formulas?* No. 2) *How do you stop users scrolling away?* Hide unused rows/columns and protect the sheet (see Q33).
+**Likely follow-ups:** 1) *Does hiding headings stop formulas?* No. 2) *How do you stop users scrolling away?* Hide unused rows/columns and protect the sheet (see {{Q33}}).
 **Common mistakes:** Hiding gridlines on the data sheet too; using white cell fill everywhere (file gets heavy and hard to edit) instead of the View setting.
 
 ### Q20 ⭐⭐ 🟢 How do you copy an Excel chart into PowerPoint or Word, and what is the difference between pasting as a picture, embedding and linking?
@@ -617,7 +611,7 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 **Result:** Run in LibreOffice: with Jan to Apr, D1 = 4 and D2 = 2013; after adding May (515) in row 6, D1 = 5 and D2 = 2528. So the OFFSET range grew from 4 to 5 cells. The chart itself is not run here.
 **Version note:** Tables and OFFSET names work in Excel 2016 to 365 (Microsoft Learn page describes "Excel 2007 and later"). Google Sheets has no Table feature for this; a chart on a whole column range (B2:B) picks up new rows (from memory, unverified).
 **Edge cases:** Blank rows inside the data break COUNTA-based names. A table chart will not grow if you leave a blank row between the table and the new entry.
-**Likely follow-ups:** 1) *Why prefer Table over OFFSET?* Simpler and not volatile (OFFSET recalculates every time, so it can slow big files). 2) *Pivot charts?* Refresh the pivot (Q32).
+**Likely follow-ups:** 1) *Why prefer Table over OFFSET?* Simpler and not volatile (OFFSET recalculates every time, so it can slow big files). 2) *Pivot charts?* Refresh the pivot ({{Q32}}).
 **Common mistakes:** Selecting only part of a table for the chart; typing new data one row away from the table.
 
 ### Q22 ⭐⭐ 🟡 What is a waterfall chart, when would you use it, and how do you create one?
@@ -669,14 +663,14 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 | 5 | 31 | 50 | 60 | |
 | 6 | 34 | 60 | 100 | |
 
-(A7 to A16 hold the other nine salaries.)
+(A7 to A16 hold the other ten salaries.)
 
 **Formula / Steps:** E2 `=COUNTIFS($A$2:$A$16,">"&C2,$A$2:$A$16,"<="&D2)` filled to E6. Chart (not run here): select A1:A16 > Insert > Insert Statistic Chart > Histogram > right-click the horizontal axis > Format Axis > set Bin width 10.
 **Alternative:** `=FREQUENCY(A2:A16,D2:D6)` as an array formula, then a column chart with gap width 0; or the old Analysis ToolPak Histogram tool, which outputs a table and chart on a new sheet (Microsoft page describes this older tool without naming the ToolPak).
 **Result:** Run in LibreOffice: counts 3, 4, 3, 2, 3 (total 15). Mean 45.87, median 41, confirmed with pandas. The skew (mean above median) is the "long right tail" the histogram shows. The chart is not run here.
 **Version note:** Histogram chart is listed for Excel 2016, 2019, 2021, 2024 and 365 (Microsoft Support, "Create a histogram"); the mobile version needs Microsoft 365. Google Sheets has a histogram chart type (Google Docs Editors Help list, as above).
-**Edge cases:** Bin boundaries: Microsoft's histogram page (fetched) says a value falls in a bin if it is greater than the lower bound and "equal to or less than the greatest bound", so the upper bound is included; my COUNTIFS uses the same rule. The page does not use interval notation. Text or blank cells are ignored.
-**Likely follow-ups:** 1) *Mean vs median?* Median is safer when a 95 outlier is present. 2) *Pareto?* See Q24.
+**Edge cases:** Bin boundaries: Microsoft's histogram page says a value falls in a bin if it is greater than the lower bound and "equal to or less than the greatest bound", so the upper bound is included; my COUNTIFS uses the same rule. The page does not use interval notation. Text or blank cells are ignored.
+**Likely follow-ups:** 1) *Mean vs median?* Median is safer when a 95 outlier is present. 2) *Pareto?* See {{Q24}}.
 **Common mistakes:** Using a column chart with a gap between bars; choosing bins so narrow that every bar is 1.
 
 ### Q24 ⭐⭐ 🟡 What is the difference between a Pareto chart and a histogram?
@@ -701,7 +695,7 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 | 7 | Other | 3 | | |
 
 **Formula / Steps:** C2 `=B2/SUM($B$2:$B$7)`; D2 `=SUM($B$2:B2)/SUM($B$2:$B$7)`; fill down. Chart (not run here): select A1:B7 > Insert > Insert Statistic Chart > Histogram group > Pareto.
-**Alternative:** Manual Pareto: sort descending, column chart for Exits plus a line on a secondary axis for Cumulative % (the combo method from Q8).
+**Alternative:** Manual Pareto: sort descending, column chart for Exits plus a line on a secondary axis for Cumulative % (the combo method from {{Q8}}).
 **Result:** Run in LibreOffice: shares 38%, 27%, 18%, 9%, 5%, 3%; cumulative 38%, 65%, 83%, 92%, 97%, 100%. The chart is not run here.
 **Version note:** The current Microsoft page lists Microsoft 365, 2024 and 2021 in its Applies To list; Excel 2016 and 2019 are not listed. Pareto was added with the Excel 2016 statistic charts (from memory, unverified); in Excel 2016/2019 a manual combo chart is the safe route. Pareto charts cannot have their titles linked to cells (Microsoft Support link-title page).
 **Edge cases:** The built-in Pareto sorts and groups categories for you; the manual method needs sorted data. "Other" is conventionally last even if larger than some others.
@@ -728,7 +722,7 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 | 4 | Avg days to hire (lower is better) | 34 | 40 | | | |
 | 5 | Training hours per employee | 12.5 | 12 | | | |
 
-**Formula / Steps:** D2 `=B2-C2`; E2 `=IF(C2=0,"",D2/C2)`; F2 (lower is better) `=IF(B2<=C2,"▲ On track","▼ Off track")`; F3 (higher is better) `=IF(B3>=C3,"▲ On track","▼ Off track")`. Colour: Home > Conditional Formatting > New Rule > Format only cells that contain "Off track" > red font (not run here). Card look: merge cells, large font, thick border, gridlines off (Q19).
+**Formula / Steps:** D2 `=B2-C2`; E2 `=IF(C2=0,"",D2/C2)`; F2 (lower is better) `=IF(B2<=C2,"▲ On track","▼ Off track")`; F3 (higher is better) `=IF(B3>=C3,"▲ On track","▼ Off track")`. Colour: Home > Conditional Formatting > New Rule > Format only cells that contain "Off track" > red font (not run here). Card look: merge cells, large font, thick border, gridlines off ({{Q19}}).
 **Alternative:** Home > Conditional Formatting > Icon Sets > 3 Arrows, with the rule set to formula-based thresholds (from memory, unverified); or Custom number format `[Color10]▲ 0.0%;[Red]▼ 0.0%` on the variance cell (from memory, unverified, not run).
 **Result:** Run in LibreOffice: variance D2:D5 = 0.012, -0.02, -6, 0.5; variance % = 12%, -2.5%, -15%, 4.17%; status = Off track, Off track, On track, On track. The formatting is not run here.
 **Version note:** IF, conditional formatting and icon sets exist in Excel 2016 to 365 and in Google Sheets (conditional formatting rules there; icon sets are not built in, from memory, unverified).
@@ -761,19 +755,19 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 **Alternative:** Target as a thin horizontal marker series (dash markers, no line) for a "bullet" look; or two stacked bars (actual, remaining gap) for a progress bar.
 **Result:** Run in LibreOffice: variance -2, 2, -5, 5, -1, 4; achievement 90%, 110%, 75%, 125%, 95%, 120%; totals actual 123 vs target 120, variance +3, achievement 102.5%. The chart is not run here.
 **Version note:** Combo charts are in Excel 2013 and later, including 2016 to 365 (the Microsoft "Available chart types in Office" page lists Combo). Google Sheets: Chart type > Combo chart (from memory, unverified).
-**Edge cases:** A target that changes each month needs the line to follow a column, not a single constant. If units differ (hires vs percentage), put one on a secondary axis (Q8).
-**Likely follow-ups:** 1) *Year-to-date?* Use a cumulative column (running sum) for both. 2) *Colour misses red?* See Q47 approach (helper columns).
+**Edge cases:** A target that changes each month needs the line to follow a column, not a single constant. If units differ (hires vs percentage), put one on a secondary axis ({{Q8}}).
+**Likely follow-ups:** 1) *Year-to-date?* Use a cumulative column (running sum) for both. 2) *Colour misses red?* See {{Q47}} approach (helper columns).
 **Common mistakes:** Plotting target as another column of the same colour; mixing units without a secondary axis.
 
-### Q27 ⭐⭐ 🟡 You are asked for an HR attrition dashboard. Which KPIs, charts and filters would you include?
+### Q27 ⭐⭐⭐ 🟡 You are asked for an HR attrition dashboard. Which KPIs, charts and filters would you include?
 **Asked at:** commonly asked (no company-specific report found); HR-analytics scenario question.
 **What the interviewer is checking:** Do you think from the user's decision backwards, define attrition correctly, and keep the dashboard focused?
 **Say this in the interview:** "First I would ask who uses it and what decision it supports. Then headline KPIs: attrition rate, leavers, average headcount, early attrition. Charts: a 12-month trend line, attrition by department, by tenure band and by exit reason. Filters: date, department, location, grade."
 **Explain simply:**
 - **Attrition rate** = leavers in a period divided by **average headcount** (average of opening and closing headcount, or the monthly average) for that period. Always state the formula, because companies differ.
 - Keep 5 to 7 KPIs. Suggested: attrition % (monthly and year-to-date), voluntary vs involuntary, first-year (early) attrition, regretted attrition, headcount.
-- Charts: line for trend (Q9), bar for departments, Pareto for exit reasons (Q24), stacked column for tenure band.
-- Filters: slicers for Department, Location, Grade and a Timeline for date (Q28).
+- Charts: line for trend ({{Q9}}), bar for departments, Pareto for exit reasons ({{Q24}}), stacked column for tenure band.
+- Filters: slicers for Department, Location, Grade and a Timeline for date ({{Q28}}).
 **Example:** Year with opening headcount 476 and 12 month-end headcounts; 54 people left.
 **Sample sheet:**
 
@@ -794,12 +788,12 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 | 13 | Nov | 503 | 2 | 502.5 | 0.40% |
 | 14 | Dec | 500 | 4 | 501.5 | 0.80% |
 
-**Formula / Steps:** D3 `=AVERAGE(B2:B3)`; E3 `=C3/D3`; year row: C15 `=SUM(C3:C14)`, D15 `=AVERAGE(D3:D14)`, E15 `=C15/D15`. Dashboard build (not run here): PivotTable from an employee table (Join Date, Exit Date, Dept, Grade) > PivotCharts > Slicers (Q6, Q7).
+**Formula / Steps:** D3 `=AVERAGE(B2:B3)`; E3 `=C3/D3`; year row: C15 `=SUM(C3:C14)`, D15 `=AVERAGE(D3:D14)`, E15 `=C15/D15`. Dashboard build (not run here): PivotTable from an employee table (Join Date, Exit Date, Dept, Grade) > PivotCharts > Slicers ({{Q6}}, {{Q7}}).
 **Alternative:** Calculate attrition from the employee list with COUNTIFS on the exit date between month start and end, and headcount with COUNTIFS on join date <= month end and (exit date blank or > month end).
-**Result:** Re-run in LibreOffice on the full table above (closing headcounts for Apr to Dec were chosen so the year averages 494.25): January 4/478 = 0.84%, February 6/482 = 1.24%, March 5/487 = 1.03%; year: 54 leavers, average headcount 494.25, annual attrition 10.93%. Summing the twelve monthly rates gives 10.94%, nearly identical.
+**Result:** Run in LibreOffice on the full table above (illustrative figures): January 4/478 = 0.84%, February 6/482 = 1.24%, March 5/487 = 1.03%; year: 54 leavers, average headcount 494.25, annual attrition 10.93%. Summing the twelve monthly rates gives 10.94%, nearly identical.
 **Version note:** Everything above works in Excel 2016 to 365 (slicers and timelines on pivots are covered in Microsoft's dashboard walkthrough for 2016 to 365). Google Sheets has slicers but no Timeline (Google Docs Editors Help, "Filter charts and tables with Slicers"; Timeline absence from memory, unverified).
 **Edge cases:** Definition: some companies divide by opening headcount; say which you use. Mid-month joiners and leavers shift the average. Small departments give noisy percentages; show counts as well.
-**Likely follow-ups:** 1) *Annualising a monthly rate?* Multiply by 12 or use year-to-date leavers over average headcount. 2) *Voluntary vs involuntary?* A split bar.
+**Likely follow-ups:** 1) *Annualising a monthly rate?* Multiply by 12 or use year-to-date leavers over average headcount. 2) *Voluntary vs involuntary?* A split bar. 3) *Take-home version: why did you pick these KPIs?* Tie each one to a decision (where to hire, which team to speak to). 4) *The exit data arrives late. What do you show?* The last complete month, with the date stated.
 **Common mistakes:** Dividing by closing headcount without saying so; 15 KPIs; no clear definition on the page.
 
 ### Q28 ⭐⭐ 🟡 What is a Timeline in Excel, and how do you use it on a dashboard?
@@ -884,7 +878,7 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 | 5 | Apr | 7 | 3 | 1 | | | Apr | |
 
 **Formula / Steps:** G1: Data > Data Tools > Data Validation > Allow: List > Source `=$B$1:$D$1`. G2 `=MATCH(G1,B1:D1,0)`; J1 `=G1`; J2 `=INDEX($B2:$D2,$G$2)` filled to J5. Chart (not run here): select I1:J5 > Insert > Line chart; the series name J1 is the title.
-**Alternative:** `=INDEX($B$2:$D$5,ROW()-1,MATCH($G$1,$B$1:$D$1,0))`; or a pivot chart with a slicer (Q7); or a form control (Q50).
+**Alternative:** `=INDEX($B$2:$D$5,ROW()-1,MATCH($G$1,$B$1:$D$1,0))`; or a pivot chart with a slicer ({{Q7}}); or a form control ({{Q50}}).
 **Result:** Run in LibreOffice with Ops chosen: G2 = 2; J1 = "Ops"; J2:J5 = 3, 2, 4, 3. The dropdown and chart redraw are not run here.
 **Version note:** Data Validation, INDEX and MATCH work in Excel 2016 to 365. Google Sheets has Data > Data validation with the same idea (from memory, unverified).
 **Edge cases:** A misspelt item gives #N/A, which a line chart skips or errors on. Dropdown source from a Table column grows automatically.
@@ -897,7 +891,7 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 **Say this in the interview:** "By default blanks show as gaps. I can change that under Select Data > Hidden and Empty Cells to Gaps, Zero or Connect data points with line. If a formula produces the blank, I return NA() so the chart skips it instead of drawing a zero."
 **Explain simply:**
 - Microsoft's path: click the chart > Chart Design (Design) > Select Data > **Hidden and Empty Cells** > Show empty cells as Gaps, Zero or Connect data points with line; the line option is for line, scatter and radar charts (Microsoft Support, "Display empty cells, null (#N/A) values, and hidden worksheet data in a chart").
-- The same page offers "Show #N/A as an empty cell" but says it needs a Microsoft 365 subscription and described it as off by default; the page text I read also called it Insiders-only, so check your build.
+- The same page also offers "Show #N/A as an empty cell", which it says needs a Microsoft 365 subscription; check whether your build has it.
 - A formula returning "" is not blank; charts treat it as text, which usually plots as zero (from memory, unverified).
 - Hidden rows or columns are not plotted unless you tick "Show data in hidden rows and columns".
 **Example:** March headcount was not reported. Showing 0 would make a false dip; a gap or a connecting line is more honest.
@@ -927,8 +921,8 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 **Explain simply:**
 - A **PivotTable** (a summary built from data) keeps a snapshot until you refresh it. Charts based on formulas update immediately; pivots and pivot charts need Refresh.
 - Microsoft: select the PivotTable > PivotTable Analyze > Data > Refresh, or Alt+F5; **Refresh All** updates every PivotTable in the workbook (Microsoft Support, "Refresh PivotTable data", from a search snippet).
-- Auto refresh for PivotTables on local data exists but was described as limited to Microsoft 365 Insiders when that page was written (same page); do not rely on it.
-- If the source is a plain range, new rows below it may be missed; a Table avoids this (Q21).
+- PivotTable Auto Refresh has been rolling out in Microsoft 365, starting with Insider builds (Microsoft Support, search result). Check whether you have it, and do not assume a colleague does.
+- If the source is a plain range, new rows below it may be missed; a Table avoids this ({{Q21}}).
 **Example:** The leavers table lists Sales 4+3, Ops 2+5, HR 1. After two more rows (Sales 6, HR 2) are added, the pivot must be refreshed to show them.
 **Sample sheet (pandas, not Excel):**
 
@@ -941,9 +935,9 @@ Dynamic name route: Formulas > Define Name > Name `Sales`, Refers to `=OFFSET($B
 **Formula / Steps (not run here):**
 1. Add new rows directly under the Table (it expands).
 2. Data > Refresh All (Ctrl+Alt+F5).
-3. Check slicers and the "Last refreshed" cell: type `=NOW()` only if volatile is acceptable, or enter the date manually.
+3. Check the slicers, then update the "Last refreshed" cell: type it by hand (Ctrl+; for the date), or load the time in Power Query with `DateTime.LocalNow()`. Do not use `=NOW()`; it shows the current time, not the refresh time.
 Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the file" (from memory, unverified).
-**Alternative:** A short macro `ThisWorkbook.RefreshAll` on a button, or Power Query from a folder for new monthly files (Q52).
+**Alternative:** A short macro `ThisWorkbook.RefreshAll` on a button, or Power Query from a folder for new monthly files ({{Q52}}).
 **Result:** Pandas sums on the sample: before Sales 7, Ops 7, HR 1; after adding the two rows Sales 13, Ops 7, HR 3. The Excel refresh itself is not run here.
 **Version note:** Refresh/Refresh All exist in Excel 2016 to 365. Google Sheets pivot tables update automatically (from memory, unverified).
 **Edge cases:** Refresh fails or loses formatting if column widths autofit is on (an option: "Autofit column widths on update"); renamed source columns break pivot fields.
@@ -966,7 +960,7 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 3. Review > Protect Workbook (structure) to stop sheet deletion.
 4. Test as a user: click a slicer, then try typing in a cell.
 **Alternative:** Save as PDF or "Mark as Final"; distribute through a read-only SharePoint link; or a VBA `Protect ... UserInterfaceOnly:=True` (Microsoft Learn, same page) so macros can still change a protected sheet.
-**Result:** Not run here: protection and slicer behaviour cannot be exercised headlessly. The VBA argument and default come from the fetched Microsoft Learn page.
+**Result:** Not run here: protection and slicer behaviour cannot be exercised headlessly. The VBA argument and default come from the Microsoft Learn page.
 **Version note:** Sheet protection exists in all versions. Google Sheets: Data > Protect sheets and ranges (from memory, unverified).
 **Edge cases:** Refreshing a pivot on a protected sheet can fail (from memory, unverified); keep pivots on an unprotected back sheet or refresh by macro. A forgotten password cannot be recovered by Microsoft (Microsoft Learn, same page).
 **Likely follow-ups:** 1) *Is it secure?* No, only accident prevention. 2) *Hide formulas?* Format Cells > Protection > Hidden.
@@ -997,7 +991,7 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 **Explain simply:**
 - Classic types listed by Microsoft: column, line, pie and doughnut, bar, area, XY scatter and bubble, stock, surface, radar, combo (Microsoft Support, "Available chart types in Office").
 - Newer types on the same page: treemap, sunburst, histogram and Pareto, box and whisker, waterfall, funnel, map (same page).
-- Version facts from Microsoft pages I fetched are in the table below.
+- Version facts from Microsoft's pages are in the table below.
 
 | Chart | Version evidence |
 |---|---|
@@ -1011,14 +1005,14 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 | Map (filled) | "available if you have a Microsoft 365 subscription" (Microsoft Support, "Create a Map chart in Excel") |
 | Dynamic charts | introduced with Office 2024 and in Microsoft 365 (Microsoft Support, "Available chart types in Office") |
 
-- The Part 8 sources file marked funnel and map in Excel 2016 as uncertain. Resolved: per the fetched pages, neither is available in Excel 2016 or 2019 without a Microsoft 365 subscription (funnel arrives with 2021; map is 365 only). A search snippet that mentioned 2019 for funnel was an older copy; the fetched current page says 2021.
+- So funnel needs Excel 2021 or later (or Microsoft 365), and map needs Microsoft 365. Excel 2016 and 2019 (support ended October 2025) and 2021 (ended 13 October 2026) are out of support but still in use.
 **Example:** Your HR team uses Excel 2019 and you built a funnel chart for hiring. They see a blank box. Fix: build the funnel as a stacked bar with a hidden base series, or send a picture.
 **Formula / Steps:** Check version: File > Account > About Excel (from memory, unverified). Insert tab > Charts group shows what your version offers. Nothing to calculate; no formulas run.
 **Alternative:** Recommended Charts (Insert > Recommended Charts) only suggests chart types your version supports (from memory, unverified).
-**Result:** Not applicable (reference answer). Nothing was run; every availability line comes from the fetched pages cited above or is labelled unverified.
-**Version note:** Excel 2013 and older lack the 2016 chart group (from memory, unverified). Google Sheets has a different list: the fetched Google page names line, area, column, bar, scatter, pie, waterfall, histogram, radar, candlestick and treemap; geo and gauge are not named there (from memory, unverified).
+**Result:** Not applicable (reference answer). Nothing was run; availability comes from the Microsoft pages named above or is labelled unverified.
+**Version note:** Excel 2013 and older lack the 2016 chart group (from memory, unverified). Google Sheets has a different list: Google's help page names line, area, column, bar, scatter, pie, waterfall, histogram, radar, candlestick and treemap; geo and gauge are not named there (from memory, unverified).
 **Edge cases:** A file with a new chart opened in an older Excel shows an empty placeholder, losing the chart. "Excel 2019" is perpetual; Microsoft 365 receives features monthly, so 2019 gets none later.
-**Likely follow-ups:** 1) *How to share safely?* Paste as picture (Q20). 2) *Which new charts can't link titles?* Waterfall, funnel, histogram and similar (Q29).
+**Likely follow-ups:** 1) *How to share safely?* Paste as picture ({{Q20}}). 2) *Which new charts can't link titles?* Waterfall, funnel, histogram and similar ({{Q29}}).
 **Common mistakes:** Assuming everyone has 365; building with a map chart and emailing to a 2019 user.
 
 ### Q36 ⭐⭐ 🟡 How do you create charts and a simple dashboard in Google Sheets, and how does it differ from Excel?
@@ -1028,7 +1022,7 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 **Explain simply:**
 - Google's steps: select the cells, Insert > Chart; double-click to open the editor, where **Setup** has Chart type and Data range and **Customize** has titles, gridlines and fonts (Google Docs Editors Help, "Add & edit a chart or graph").
 - Slicers: click the chart or pivot table > Data > Add a slicer > pick a column > set a filter. One slicer per column; slicers affect all charts and pivots on the sheet that use the same data, but not formulas; selections stay private unless saved as default (Google Docs Editors Help, "Filter charts and tables with Slicers").
-- Pivot tables update automatically in Sheets; Excel needs Refresh (Q32; Sheets claim from memory, unverified).
+- Pivot tables update automatically in Sheets; Excel needs Refresh ({{Q32}}; Sheets claim from memory, unverified).
 - Sheets extras (from memory, unverified): `SPARKLINE`, `QUERY`, `IMPORTRANGE`. Excel strengths: richer chart types, Power Query, VBA, Timeline, more data.
 **Example:** HR attendance tracker in Sheets: Data tab, pivot of absences by department, a column chart and a slicer on Month, all on a "Dashboard" tab shared with team leads as view-only.
 **Formula / Steps (not run here: Google Sheets cannot run in this environment):**
@@ -1037,9 +1031,9 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 3. Select pivot > Insert > Chart; edit under Setup/Customize.
 4. Click the chart > Data > Add a slicer > Month.
 5. Move charts to a "Dashboard" tab; View > Show > Gridlines off (from memory, unverified).
-**Alternative:** Looker Studio (formerly Data Studio) connecting to the sheet for a fuller dashboard (from memory, unverified).
-**Result:** Not applicable. No Sheets action was run here; steps and slicer rules come from the fetched Google pages cited above.
-**Version note:** Google Sheets is web-based with no versions. Excel 2016 to 365 comparisons are covered in Q35. Excel formulas such as SUMIFS, INDEX and MATCH work the same way in Sheets; XLOOKUP, FILTER and UNIQUE exist in Sheets as well (from memory, unverified).
+**Alternative:** Data Studio connected to the sheet for a fuller dashboard. Google renamed it from Data Studio to Looker Studio and, in April 2026, back to Data Studio (Google Cloud blog), so you may hear either name; the paid tier is Data Studio Pro.
+**Result:** Not applicable. No Sheets action was run here; steps and slicer rules come from the Google help pages named above.
+**Version note:** Google Sheets is web-based with no versions. Excel 2016 to 365 comparisons are covered in {{Q35}}. Excel formulas such as SUMIFS, INDEX and MATCH work the same way in Sheets; XLOOKUP, FILTER and UNIQUE exist in Sheets as well (from memory, unverified).
 **Edge cases:** Large datasets slow down Sheets sooner than Excel; slicer rules require matching ranges when several slicers use the same data (Google Docs Editors Help, as above). Shared link permissions control who sees employee data.
 **Likely follow-ups:** 1) *Can Sheets charts link to Slides?* Yes (from memory, unverified). 2) *Offline?* Limited.
 **Common mistakes:** Assuming every Excel chart type exists in Sheets; sharing the link with edit rights when view-only is enough.
@@ -1097,7 +1091,7 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 1. Click the chart > Chart Elements (+) > tick Error Bars > arrow > Standard Deviation, or More Options > Custom > Specify Value and pick I2.
 2. Numbers: `=AVERAGE(B2:G2)`, `=STDEV.S(B2:G2)`, `=I2/SQRT(COUNT(B2:G2))`.
 **Alternative:** A fixed percentage bar, e.g. 10% (`=H2*0.1` = 2.28), when you only want a rough tolerance.
-**Result:** (Run.) 22.83, 2.64, 1.08, 2.28.
+**Result:** (Calculations run.) 22.83, 2.64, 1.08, 2.28.
 **Version note:** Page applies to 365, 2024, 2021, 2019 and 2016 (Microsoft Support). Google Sheets has error bars in the chart editor's Series section, from memory, unverified.
 **Edge cases:** Standard deviation of one value is an error; use STDEV.S (sample) not STDEV.P unless you hold the whole population.
 **Likely follow-ups:** 1) *SD vs SE?* Spread of data vs precision of the average. 2) *Horizontal bars?* Only scatter and bubble charts.
@@ -1122,7 +1116,7 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 
 **Formula / Steps:** Real change `=B2/B1-1`; apparent change with axis at 90 `=(B2-90)/(B1-90)-1`. Fix: click the value axis > Format Axis > Minimum = 0 (not run here).
 **Alternative:** Show the change as a number label ("+4.2%") or use a line chart with a clear axis note.
-**Result:** (Run.) 0.0417 (4.2%) vs 0.6667 (66.7%); ratio at zero base 1.0417.
+**Result:** (Calculations run.) 0.0417 (4.2%) vs 0.6667 (66.7%); ratio at zero base 1.0417.
 **Version note:** Axis page lists 365, 2024 and 2021; the Format Axis pane exists in earlier versions too, from memory, unverified.
 **Edge cases:** Data far from zero (e.g. temperatures, indexes) may justify a cut axis; say so on the chart.
 **Likely follow-ups:** 1) *Is it ever fine?* On line charts, labelled. 2) *Dual axes?* Also easy to mislead.
@@ -1170,7 +1164,7 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 
 **Formula / Steps:** C2: `=IF(B2/SUM($B$2:$B$9)<0.05,"Other",A2)`, copy down. Other total: `=SUMIF(C2:C9,"Other",B2:B9)`. Then Insert > PivotChart on column C (not run here).
 **Alternative:** Group items in the PivotTable by Ctrl+click and Group (steps above, not run here).
-**Result:** (Run.) Other = 80; total 1,000; Other share 8%. Chart slices: Sales 420, IT 310, Ops 190, Other 80.
+**Result:** (Calculations run.) Other = 80; total 1,000; Other share 8%. Chart slices: Sales 420, IT 310, Ops 190, Other 80.
 **Version note:** Grouping page applies to 365, 2024, 2021, 2019 and 2016 (Microsoft Support). Google Sheets pivot tables can group manually too, from memory, unverified.
 **Edge cases:** Do not hide a rare but important category (e.g. a compliance team); zero totals divide by zero.
 **Likely follow-ups:** 1) *Why not a pie?* With few categories a sorted bar is clearer. 2) *Threshold?* Decide by audience.
@@ -1186,13 +1180,13 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 - It does not store your data, only the look.
 - Applying it in another workbook uses the template's colours, not the new workbook's theme (Microsoft Support, per a search summary of the older page, not re-verified).
 **Example:** Your monthly attrition chart with navy bars, no gridlines and 10pt labels becomes "HR_Standard.crtx"; 12 dashboards now look identical.
-**Formula / Steps:** (Not run here; from the fetched page.)
+**Formula / Steps:** (Not run here; from the Microsoft page.)
 1. Right-click the chart > Save as Template.
 2. Type a name in File name > Save.
 3. New chart: select data > Insert > Chart (dialog) > Templates (All Charts tab), choose it.
 4. Existing chart: Chart Design > Change Chart Type > Templates.
 **Alternative:** Copy the formatted chart, paste, and use Select Data to point it at new data.
-**Version note:** The fetched page lists Microsoft 365, 2024 and 2021 (Windows and Mac). Chart templates also exist in 2016 and 2019, from memory, unverified.
+**Version note:** The Microsoft page lists Microsoft 365, 2024 and 2021 (Windows and Mac). Chart templates also exist in 2016 and 2019, from memory, unverified.
 **Edge cases:** Different chart types need different templates; a template made from a combo chart creates a combo chart.
 **Likely follow-ups:** 1) *Share it?* Send the .crtx file. 2) *Where is it?* Templates folder, shown under All Charts > Templates.
 **Common mistakes:** Expecting the data to come along; forgetting to tick the chart type before saving.
@@ -1219,9 +1213,9 @@ Tip: PivotTable Analyze > Options > Data > tick "Refresh data when opening the f
 
 **Formula / Steps:** C3: `=B3/B2` (copy to C6). D2: `=(MAX($B$2:$B$6)-B2)/2` (copy down). Overall: `=B6/B2`.
 Funnel: select A1:B6 > Insert > Waterfall, Funnel, Stock, Surface or Radar chart > Funnel (not run here).
-**Alternative:** Select A1:B6 plus D, Insert > Stacked Bar, Format the spacer series No Fill, set Categories in reverse order (not run here; same technique as the Gantt page).
-**Result:** (Run.) Conversions 50%, 40%, 25%, 75%; spacer 0, 300, 480, 570, 577.5; overall 3.75%.
-**Version note:** Fetched page: Windows requires 2021 or 365; Mac 2021, 2024 or 365. Excel 2016 and 2019 are not listed, so use the stacked bar. (An earlier search summary mentioned 2019; the fetched page governs.) Google Sheets has no native funnel chart, from memory, unverified.
+**Alternative:** Without Funnel: select A1:B6 and D1:D6 (hold Ctrl), Insert > Stacked Bar, then in Select Data move Spacer above Count so it is drawn first. Set the spacer to No Fill and tick Categories in reverse order (not run here).
+**Result:** (Calculations run.) Conversions 50%, 40%, 25%, 75%; spacer 0, 300, 480, 570, 577.5; overall 3.75%.
+**Version note:** Microsoft's funnel chart page: Windows needs Excel 2021 or later or Microsoft 365; Mac 2021, 2024 or 365. Excel 2016 and 2019 are not listed, so use the stacked bar. Google Sheets has no native funnel chart (from memory, unverified).
 **Edge cases:** Stages must be sorted largest to smallest; a stage with no data breaks the conversion (use IFERROR).
 **Likely follow-ups:** 1) *Where is the leak?* Lowest conversion, interview to offer. 2) *Time to fill?* Needs dates, a separate metric.
 **Common mistakes:** Dividing by applications at every stage and calling it conversion.
@@ -1253,7 +1247,7 @@ Funnel: select A1:B6 > Insert > Waterfall, Funnel, Stock, Surface or Radar chart
 Chart (not run here): select the data > Insert > Insert Statistic Chart > Box and Whisker; right-click a box > Format Data Series to show outliers and the mean.
 **Alternative:** Show median, Q1, Q3 in a PivotTable and a stacked-column "pseudo box" (not run here).
 **Result:** (Run; QUARTILE.EXC needs the _xlfn. prefix when written through openpyxl.) INC: 4.95, 5.8, 6.55, IQR 1.6, upper fence 8.95, lower fence 2.55, mean 6.75; EXC: 4.85, 5.8, 6.85. So 15.0 is above the fence (outlier); the top whisker ends at 7.0 and the bottom at 4.2 (read off the data). Chart's exact quartile maths: not run here.
-**Version note:** Page applies to 365, 2024, 2021, 2019 and 2016 (Microsoft Support). Google Sheets has no native box plot, only a candlestick workaround, from memory, unverified. Microsoft's box and whisker page (fetched) defines Inclusive/Exclusive median only as whether the median is included in the quartile calculation when N is odd; it does not say they equal QUARTILE.INC or QUARTILE.EXC, so which numbers the chart draws for N = 8 is unverified.
+**Version note:** Page applies to 365, 2024, 2021, 2019 and 2016 (Microsoft Support). Google Sheets has no native box plot, only a candlestick workaround, from memory, unverified. Microsoft's box and whisker page defines Inclusive/Exclusive median only as whether the median is included in the quartile calculation when N is odd; it does not say they equal QUARTILE.INC or QUARTILE.EXC, so which numbers the chart draws for N = 8 is unverified.
 **Edge cases:** Small groups (under 5 people) make meaningless boxes; blanks are ignored.
 **Likely follow-ups:** 1) *Why median over mean?* Outliers distort the mean. 2) *Pay compression?* Boxes of adjacent grades overlap.
 **Common mistakes:** Calling the whisker the min and max; confusing quartile methods.
@@ -1281,7 +1275,7 @@ Chart (not run here): select the data > Insert > Insert Statistic Chart > Box an
 **Formula / Steps:** D2: `=COUNTIF($A$2:$A$8,C2)`, copy down.
 Chart (not run here): select C2:C5 > Data > Data Types > Geography > click any cell in C1:D5 > Insert > Charts > Maps > Filled Map > OK.
 **Alternative:** A sorted bar chart of employees by state (safer and works in every version), or 3D Maps for multi-dimensional data (Microsoft's page).
-**Result:** (Run.) Telangana 3, Karnataka 2, Maharashtra 1, Tamil Nadu 1. Map rendering: not run here.
+**Result:** (Calculations run.) Telangana 3, Karnataka 2, Maharashtra 1, Tamil Nadu 1. Map rendering: not run here.
 **Version note:** Fetched page applies to Microsoft 365 (Windows, Mac, mobile) and requires a subscription; it does not list Excel 2016, 2019 or 2021. Google Sheets has a geo chart, from memory, unverified. Whether every Indian state name resolves cleanly is unverified.
 **Edge cases:** Misspelt states; mixing "Telangana" and "TS"; counts hide very small states.
 **Likely follow-ups:** 1) *Works offline?* Existing maps can be viewed, new ones need internet. 2) *Per city?* Yes if cities are supported; ambiguous ones need a state column.
@@ -1310,13 +1304,13 @@ Chart (not run here): select C2:C5 > Data > Data Types > Geography > click any c
 
 **Formula / Steps:** Name Manager name `HC_Range` refers to `=OFFSET($B$2,0,0,COUNTA($A:$A)-1,1)`. Table route: select A1:B5 > Insert > Table, then build the chart from the table.
 **Alternative:** `=SUM(OFFSET($B$2,0,0,COUNTA($A:$A)-1,1))` to test the range.
-**Result:** (Run.) With 4 rows the OFFSET sum is 412; after adding M5 it is 527 and COUNTA(A:A)-1 = 5. Chart growth itself: not run here.
+**Result:** (Calculations run.) With 4 rows the OFFSET sum is 412; after adding M5 it is 527 and COUNTA(A:A)-1 = 5. Chart growth itself: not run here.
 **Version note:** Tables and OFFSET work in all modern Excel versions, from memory, unverified. Google Sheets has no Tables for charts of this kind; open-ended ranges like B2:B work, from memory, unverified.
 **Edge cases:** Blanks inside the data; text in the label column; whole-column COUNTA also counts the header or notes.
 **Likely follow-ups:** 1) *Why avoid OFFSET?* Volatile, harder to audit. 2) *Pivot charts?* Refresh instead.
 **Common mistakes:** Forgetting the "-1" for the header; building the chart on A1:B5 instead of the table.
 
-### Q47 ⭐ 🟡 How do you colour bars red when they fall below target and green when they meet it?
+### Q47 ⭐⭐ 🟡 How do you colour bars red when they fall below target and green when they meet it?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Can you make conditional formatting for charts, which Excel has no direct switch for?
 **Say this in the interview:** "Charts do not support conditional formatting, so I split the values into two helper columns, Met and Missed, and plot both as one overlapped series each, coloured green and red."
@@ -1337,7 +1331,7 @@ Chart (not run here): select C2:C5 > Data > Data Types > Geography > click any c
 
 **Formula / Steps:** D2: `=IF(B2>=C2,B2,NA())`, E2: `=IF(B2<C2,B2,NA())`, copy down. Select A1:A5 and D1:E5 > Insert > Clustered Column; right-click a bar > Format Data Series > Series Overlap 100% (not run here).
 **Alternative:** Plot variance (Actual minus Target) as columns with "Invert if negative" and two fill colours (from memory, not run here); or colour single bars by hand (not dynamic).
-**Result:** (Run.) Met: 92, #N/A, 85, #N/A. Missed: #N/A, 78, #N/A, 60.
+**Result:** (Calculations run.) Met: 92, #N/A, 85, #N/A. Missed: #N/A, 78, #N/A, 60.
 **Version note:** Works in all versions, from memory, unverified. Google Sheets has conditional colour only via helper series, from memory, unverified.
 **Edge cases:** Exactly on target (C = 85) counts as met because of `>=`; #N/A in a line chart creates gaps or connects points depending on settings.
 **Likely follow-ups:** 1) *Why #N/A not 0?* Zero draws a zero-height bar and may show a label "0". 2) *Amber band?* Add a third column.
@@ -1362,14 +1356,14 @@ Chart (not run here): select C2:C5 > Data > Data Types > Geography > click any c
 | 4 | Test | 23-Nov | 04-Dec | 12 |
 | 5 | Launch | 07-Dec | 08-Dec | 2 |
 
-**Formula / Steps:** D2: `=C2-B2+1` (copy down). Chart (from the fetched page, not run here):
-1. Select the data > Insert > Recommended Charts > Stacked Bar.
+**Formula / Steps:** D2: `=C2-B2+1` (copy down). Chart (not run here):
+1. Select the Task, Start and Duration columns only (A1:B5, then hold Ctrl and select D1:D5) > Insert > Bar chart > Stacked Bar. Leave End out, or it is stacked too.
 2. Click the Start series > Format > Shape Fill > No Fill.
 3. Delete the legend and title if not needed.
 4. Format Axis on the task axis > Categories in reverse order.
 5. Set the date axis Minimum to the start serial 46328 (2 Nov 2026).
 **Alternative:** Use a free Gantt template (the page links to them) or conditional-formatting cells across a date grid.
-**Result:** (Run, LibreOffice date maths.) Durations 5, 19, 12, 2; project span 37 days; offsets from 2 Nov: Build 7, Test 21, Launch 35. Serial 46328 is date arithmetic from the 1899-12-30 base. Chart drawing: not run here.
+**Result:** (Date arithmetic checked.) Durations 5, 19, 12, 2; project span 37 days; offsets from 2 Nov: Build 7, Test 21, Launch 35. 2 Nov 2026 is Excel serial 46328. Chart drawing: not run here.
 **Version note:** Page applies to 365, 2024, 2021, 2019 and 2016 (Microsoft Support). Google Sheets needs a similar stacked-bar trick or a template, from memory, unverified.
 **Edge cases:** Overlapping tasks (Build and Test overlap 23-27 Nov) are fine; weekends are not excluded unless you use NETWORKDAYS.
 **Likely follow-ups:** 1) *Progress bar?* Add a third series for % complete. 2) *Today line?* Add a scatter series.
@@ -1397,7 +1391,7 @@ Chart (not run here): select C2:C5 > Data > Data Types > Geography > click any c
 
 **Formula / Steps:** D2 `=B1`, D3 2 (needle width), D4 `=2*B2-D2-D3`, D5 `=SUM(D2:D4)`. Chart: (not run here) Insert > Doughnut with F2:F4 plus a 100 slice; add the needle series as Pie on the secondary axis; First slice angle 270; hide the unused slices.
 **Alternative:** A bullet chart (bar plus target marker) or a single KPI card with a coloured arrow.
-**Result:** (Run.) Needle data sums to 200 = 2 x max; bands sum to 100 (50+30+20). Visual: not run here.
+**Result:** (Calculations run.) Needle data sums to 200 = 2 x max; bands sum to 100 (50+30+20). Visual: not run here.
 **Version note:** Works in all versions, from memory, unverified. Google Sheets has a built-in gauge chart, from memory, unverified.
 **Edge cases:** Needle width shifts the reading by half its width; values above max produce a negative remainder.
 **Likely follow-ups:** 1) *Better option?* Bullet chart or card. 2) *Dynamic?* Yes, formula-driven.
@@ -1505,8 +1499,8 @@ End Sub
 - Test the slicers and numbers before the meeting (the Microsoft dashboard page lists testing as a step: Microsoft Support, "Create and share a dashboard with Excel and Microsoft Groups").
 - Conflicts: ask what decision each person is making; have the business sponsor set the priority order; put the extra requests on secondary tabs.
 - Write down agreed definitions (for example, how attrition is calculated) so everyone reads the same numbers.
-**Example:** CHRO wants attrition, Finance wants cost per hire, Recruiting wants time to fill. Page 1: 5 shared KPIs. Three tabs, one per team. A 20-minute meeting: 5 minutes headline, 10 insights, 5 decisions.
-**Formula / Steps:** (Not run here.) Pin the dashboard sheet first; View > hide gridlines/headings; Review > Protect Sheet with slicers unlocked (see Q33); use Print Preview/PDF for leaders who do not open Excel (from memory).
+**Example:** CHRO wants attrition, Finance wants cost per hire, Recruiting wants time to fill. Page 1: 5 shared KPIs. Three tabs, one per team. A 20-minute meeting: 5 minutes on the headline, 10 minutes on insights, 5 minutes on decisions.
+**Formula / Steps:** (Not run here.) Pin the dashboard sheet first; View > hide gridlines/headings; Review > Protect Sheet with slicers unlocked (see {{Q33}}); use Print Preview/PDF for leaders who do not open Excel (from memory).
 **Alternative:** Share a PDF or a screenshot with the three key points.
 **Result:** None to compute; the 5/10/5 timing totals 20 minutes.
 **Version note:** Dashboard page applies to 365, 2024, 2021, 2019 and 2016 (Microsoft Support). Google Sheets share links for live viewing, from memory, unverified.
@@ -1514,3 +1508,20 @@ End Sub
 **Likely follow-ups:** 1) *What if they ask for more KPIs?* Ask which decision it supports, and move it to a detail tab. 2) *What if the numbers differ from Finance?* Reconcile definitions first.
 **Common mistakes:** Walking through every chart; saying yes to everyone; presenting numbers you have not checked.
 
+### Q55 ⭐ 🟡 Copilot (or another AI tool) built a dashboard for you in two minutes. How do you check it before sending it?
+**Asked at:** a newer style of follow-up (typical practice wording, not a company's actual question).
+**What the interviewer is checking:** Do you verify numbers and definitions, and stay responsible for the result?
+**Say this in the interview:** "I treat it as a first draft. I tie the totals back to the source, check each metric's definition and formula, check every chart's range and filters, and make sure no personal data is shown that should not be."
+**Explain simply:**
+- Excel's Agent Mode can create PivotTables, charts and dashboards from a typed request (Microsoft Excel blog; availability depends on your licence).
+- It can still pick the wrong column, a different definition or a range that misses rows.
+- Check in this order: totals, definitions, ranges, filters, chart type, labels, privacy.
+**Example:** The tool shows annual attrition of 23.4%. Your company's rule uses average headcount of opening and closing, which gives 23.5% on the same data, so the tool used a different base (opening headcount only).
+**Sample sheet:** The 12-month table in {{Q9}}.
+**Formula / Steps:** Leavers `=SUM(C2:C13)` = 109. Average headcount `=(SUM(B2:B13)+SUM(D2:D13))/24` = 463.5. Rate = 23.5%. With opening headcount only, `=AVERAGE(B2:B13)` = 466.4 and the rate = 23.4%.
+**Alternative:** Build one headline number yourself with a formula or PivotTable and compare it with the tool's.
+**Result:** Run in LibreOffice: 109 / 463.54 = 23.51%; 109 / 466.42 = 23.37%. No AI tool was run.
+**Version note:** Agent Mode became generally available in Excel in stages from December 2025 (web) and January 2026 (Windows and Mac) (Microsoft Excel blog). Licence and region limits apply.
+**Edge cases:** Numbers typed in as fixed values will not update on refresh; click the cells and check they hold formulas or pivot results.
+**Likely follow-ups:** 1) *What would you never paste into an AI tool?* Salary or personal employee data in a tool your company has not approved. 2) *Who is responsible if it is wrong?* You are; you sent it.
+**Common mistakes:** Trusting a neat layout; checking the charts but not the numbers behind them.
