@@ -1,6 +1,6 @@
 # Book 3 — Python & pandas for Analysts | Part 4: pandas: read, select, filter, sort 🟢
 
-**Target:** 70 questions | **Actual:** 75 questions
+**Target:** 70 questions | **Actual:** 76 questions
 **Scope:** loading data with pandas, inspecting it, selecting columns and rows (loc/iloc), filtering, sorting and basic column creation, plus common errors; groupby, merge, cleaning and dates are in other parts.
 
 ### Q1 ⭐⭐⭐ 🟢 What is pandas, and what is the difference between a Series and a DataFrame?
@@ -38,7 +38,7 @@ Name: salary, dtype: int64
 **What it means:** The whole table is a DataFrame; the single `salary` column is a Series with the row numbers (0, 1, 2) as its index.
 **Likely follow-ups:**
 - *Why use pandas instead of Excel?* It handles millions of rows, repeats the same steps on new files, and keeps your steps written down.
-- *Can a DataFrame have one column?* Yes, `df[["salary"]]` is still a DataFrame (see Q21 in this part).
+- *Can a DataFrame have one column?* Yes, `df[["salary"]]` is still a DataFrame (see {{Q21}} in this part).
 **Common mistakes:** Saying a Series is "a row" (it can be, but usually it is a column); forgetting that every column in a DataFrame is a Series.
 
 ### Q2 ⭐⭐⭐ 🟢 How do you read a CSV file into a pandas DataFrame, and how do you read an Excel sheet?
@@ -50,7 +50,7 @@ Name: salary, dtype: int64
 - `read_excel` needs a helper library called `openpyxl` installed for `.xlsx` files.
 - If you skip `sheet_name`, pandas reads the first sheet only.
 - Always look at the result with `head()` straight after loading.
-**Sample data:** `employees.csv` (same 8-row file as Q1), and an Excel file `employees.xlsx` with a sheet named `Jan` holding the same rows.
+**Sample data:** `employees.csv` (same 8-row file as {{Q1}}), and an Excel file `employees.xlsx` with a sheet named `Jan` holding the same rows.
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -163,7 +163,7 @@ print(len(employees))
 - Compare each count with the row count at the top ("8 entries"). A gap means missing data.
 - The Dtype column shows whether something that should be a number was read as text.
 - `info()` prints directly, so do not wrap it in `print()`.
-**Sample data:** The same 8-row file as Q1 (loaded with `pd.read_csv`), but Meena's department cell is blank.
+**Sample data:** The same 8-row file as {{Q1}} (loaded with `pd.read_csv`), but Meena's department cell is blank.
 **Code (what you write in the interview):**
 ```python
 employees.info()
@@ -196,7 +196,7 @@ memory usage: 388.0 bytes
 - Single brackets with one name return one column (a Series).
 - Double brackets: the inner brackets are a Python list of names, the outer brackets are the selection. Result stays a table.
 - The order in your list is the order of the columns in the result.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1.
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 # One column
@@ -232,9 +232,9 @@ Name: name, dtype: str
 **Explain simply:**
 - Label: the name written on the row or column. If employee_id is the index, label 103 is Meena's row.
 - Position: the order number, starting at 0, no matter what the label is.
-- `loc` slices include the end label; `iloc` slices exclude the end position (see Q37 in this part).
+- `loc` slices include the end label; `iloc` slices exclude the end position (see {{Q37}} in this part).
 - Both use `[rows, columns]`.
-**Sample data:** The 8-row `employees` table from Q1 (loaded with `pd.read_csv`); the code below sets `employee_id` as the index.
+**Sample data:** The 8-row `employees` table from {{Q1}} (loaded with `pd.read_csv`); the code below sets `employee_id` as the index.
 **Code (what you write in the interview):**
 ```python
 employees_by_id = employees.set_index("employee_id")
@@ -279,7 +279,7 @@ employee_id
 - Putting the mask in `employees[...]` keeps only the rows marked True.
 - `==` compares; a single `=` assigns, so do not mix them up.
 - Text must match exactly, including capital letters.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1 (3 Sales employees).
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}} (3 Sales employees).
 **Code (what you write in the interview):**
 ```python
 sales_employees = employees[employees["department"] == "Sales"]
@@ -308,7 +308,7 @@ print(sales_employees)
 - `ascending=False` means biggest first.
 - It returns a new sorted table; the original is unchanged unless you save the result.
 - Missing values go to the end by default.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1.
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 employees_by_salary = employees.sort_values("salary", ascending=False)
@@ -329,12 +329,12 @@ print(employees_by_salary)
 ```
 **What it means:** Sara earns the most (70,000) and Ravi the least (35,000).
 **Likely follow-ups:**
-- *How do you sort by two columns?* See Q15 in this part.
+- *How do you sort by two columns?* See {{Q15}} in this part.
 - *Just the top 5?* `nlargest(5, "salary")`.
 **Common mistakes:** Writing `df.sort_values("salary")` and expecting it to be high to low; not saving the result; the old `inplace=True` habit (avoid it, assign instead).
 
 ### Q10 ⭐⭐⭐ 🟢 How do you add a new column to a DataFrame, for example annual salary from monthly salary?
-**Asked at:** commonly asked (no company-specific report found); Adaface's pandas set lists creating a new column from conditions (see Q48); maths on existing columns is the simpler version of the same skill.
+**Asked at:** commonly asked (no company-specific report found); Adaface's pandas set lists creating a new column from conditions (see {{Q48}}); maths on existing columns is the simpler version of the same skill.
 **What the interviewer is checking:** That you know column maths works on the whole column at once.
 **Say this in the interview:** "I assign to a new column name: `df['annual_salary'] = df['monthly_salary'] * 12`. Pandas does the maths for every row at once."
 **Explain simply:**
@@ -366,7 +366,7 @@ print(payroll)
 **Likely follow-ups:**
 - *Add a column based on a condition?* `np.where(df["salary"] > 50000, "High", "Normal")`.
 - *Add it as a copy, not changing the original?* `df.assign(annual_salary=df["monthly_salary"] * 12)`.
-**Common mistakes:** Using a loop for something one line can do; misspelling the existing column; adding a column to a filtered slice (see Q16 in this part).
+**Common mistakes:** Using a loop for something one line can do; misspelling the existing column; adding a column to a filtered slice (see {{Q16}} in this part).
 
 ### Q11 ⭐⭐⭐ 🟢 How do you check the data type of each column, and what does the 'object' dtype mean?
 **Asked at:** commonly asked (no company-specific report found); a standard data-inspection question.
@@ -377,7 +377,7 @@ print(payroll)
 - `object` is a "container" type that can hold anything, mostly Python strings. A numeric column that shows `object` usually has stray text in it (like "N/A" or "40,000").
 - Wrong dtype breaks maths and sorting, so check it first.
 - Version note (verified by running on pandas 3.0.5): text columns display as `str`. On pandas 2.x and earlier the same columns display as `object`.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1.
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 print(employees.dtypes)
@@ -404,7 +404,7 @@ dtype: object
 - `isin` means "is this value in my list?". The list goes in square brackets.
 - It replaces writing `== "Sales" | == "HR" | == "Finance"`, which is long and bracket-heavy.
 - Spelling and capitalisation must match exactly.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1 (departments: Sales, HR, Finance, IT).
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}} (departments: Sales, HR, Finance, IT).
 **Code (what you write in the interview):**
 ```python
 selected_departments = ["Sales", "HR", "Finance"]
@@ -426,7 +426,7 @@ print(selected_employees)
 ```
 **What it means:** Seven rows remain; only Sara (IT, row 5) was dropped.
 **Likely follow-ups:**
-- *How to exclude those departments?* Put `~` before the condition (see Q39 in this part).
+- *How to exclude those departments?* Put `~` before the condition (see {{Q39}} in this part).
 - *Does isin handle missing values?* A missing value is never "in" the list, so that row is dropped.
 **Common mistakes:** Passing the values without a list (`isin("Sales", "HR")` is an error); using `in` instead of `isin`.
 
@@ -438,7 +438,7 @@ print(selected_employees)
 - `&` means "and" (both must be true), `|` means "or", `~` means "not".
 - Operator precedence is the order Python does things in. `&` ranks higher than `>` and `==`, so `salary > 50000 & dept == "Finance"` is read as `50000 & dept`, which makes no sense.
 - Brackets force each comparison to finish first.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1.
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 high_paid_finance = employees[(employees["salary"] > 50000) & (employees["department"] == "Finance")]
@@ -456,7 +456,7 @@ print(high_paid_finance)
 **Likely follow-ups:**
 - *How do you write "or"?* Use `|` with the same brackets.
 - *Is 50,000 itself included?* No, `>` is strictly above; use `>=` to include it.
-**Common mistakes:** Forgetting brackets; using `and` (see Q14); writing the department without quotes.
+**Common mistakes:** Forgetting brackets; using `and` (see {{Q14}}); writing the department without quotes.
 
 ### Q14 ⭐⭐⭐ 🟡 What is the difference between using 'and' and '&' when filtering a DataFrame, and what error do you get if you use 'and'?
 **Asked at:** commonly asked (no company-specific report found); a common follow-up to filtering with `&` (no specific source found).
@@ -467,7 +467,7 @@ print(high_paid_finance)
 - `&` is the element-wise "and": it checks row 1 with row 1, row 2 with row 2, and so on.
 - Same story: `or` fails, use `|`; `not` fails, use `~`.
 - The error message itself suggests `.any()` or `.all()`, but for a filter that is not what you want.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1.
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 # Wrong: raises an error
@@ -480,11 +480,11 @@ employees[(employees["salary"] > 50000) & (employees["department"] == "Finance")
 ```text
 ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
 ```
-(The correct line prints the two Finance rows shown in Q13.)
+(The correct line prints the two Finance rows shown in {{Q13}}.)
 **What it means:** The error is pandas refusing to guess; switching to `&` fixes it.
 **Likely follow-ups:**
 - *Why not `.all()`?* That collapses the whole column to one answer, losing the row-wise filter.
-- *Does `&` need brackets?* Yes (Q13).
+- *Does `&` need brackets?* Yes ({{Q13}}).
 **Common mistakes:** Using `and`/`or`/`not` in filters; forgetting brackets after switching to `&`.
 
 ### Q15 ⭐⭐⭐ 🟡 Write code to sort a DataFrame by department (A to Z) and then by salary (high to low) within each department.
@@ -495,7 +495,7 @@ ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.i
 - The first column is the main sort; the second only breaks ties within the same first value.
 - `ascending=[True, False]` lines up one-to-one with the column list.
 - Both lists must be the same length.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1.
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 sorted_employees = employees.sort_values(
@@ -524,7 +524,7 @@ print(sorted_employees)
 **Common mistakes:** Passing a single `ascending=False` (flips both columns); mismatched list lengths; swapping the column order, which changes the result.
 
 ### Q16 ⭐⭐⭐ 🟡 What does SettingWithCopyWarning mean, and how do you avoid it?
-**Asked at:** commonly asked (no company-specific report found); the pandas 3.0 Copy-on-Write change (see Q75) is covered in 2026 blog posts.
+**Asked at:** commonly asked (no company-specific report found); the pandas 3.0 Copy-on-Write change (see {{Q75}}) is covered in 2026 blog posts.
 **What the interviewer is checking:** That you understand views vs copies and know the safe habit.
 **Say this in the interview:** "It warns that I am changing a slice that may be a copy of my data, so the change might not reach the original table. I avoid it by taking an explicit `.copy()` of a filtered slice, or by using `.loc` to set values. In pandas 3 with Copy-on-Write, the warning is gone and a filtered result is always its own copy."
 **Explain simply:**
@@ -532,7 +532,7 @@ print(sorted_employees)
 - Safe habit 1: `sales = df[df["department"] == "Sales"].copy()`, then edit `sales` freely.
 - Safe habit 2: to change the original, use `df.loc[condition, "column"] = value` in one step.
 - Version note (verified by running on pandas 3.0.5): no warning appears and the original is untouched. On pandas 2.x and earlier, the same line printed the warning. From memory, unverified here.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1.
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 # Safe: make an independent copy of the slice, then edit it
@@ -568,7 +568,7 @@ print(employees.head(3))
 **Say this in the interview:** "First I print `df.columns` to see what pandas actually read. The usual causes are hidden spaces, different capital letters, a wrong header row, or a different delimiter. I clean the names and select again."
 **Explain simply:**
 - KeyError means pandas could not find that exact name. It compares characters, so `"salary "` (with a trailing space) is a different name from `"salary"`.
-- Common causes: trailing or leading spaces; upper vs lower case (`Salary`); hidden BOM character at the start of the first column (`﻿employee_id`, from Excel-saved files; fix with `encoding="utf-8-sig"`); header not on the first line (use `header=`/`skiprows=`); wrong separator so everything is in one column (use `sep=`); simple typo.
+- Common causes: trailing or leading spaces; upper vs lower case (`Salary`); hidden BOM character at the start of the first column (it shows as `\ufeffemployee_id`, from Excel-saved files; fix with `encoding="utf-8-sig"`); header not on the first line (use `header=`/`skiprows=`); wrong separator so everything is in one column (use `sep=`); simple typo.
 - Fix names once after loading, then use the cleaned names everywhere.
 **Sample data:** A CSV whose header line is `employee_id,name,department,salary ` (note the space after salary).
 **Code (what you write in the interview):**
@@ -637,7 +637,7 @@ print(employees.columns.tolist())
 - `drop('department', axis=1)` means the same as `drop(columns='department')`. The named versions are easier to read, so I prefer them.
 - `drop` returns a new table; save it in a variable or the original stays as it was.
 - Rows are dropped by index label, not by position, so after filtering check the labels first.
-**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in Q1.
+**Sample data:** The 8-row `employees` table, loaded with `employees = pd.read_csv("employees.csv")` as in {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 # Drop a column
@@ -702,7 +702,7 @@ print(employees["department"].nunique())
 Length: 4, dtype: str
 4
 ```
-**What it means:** There are 4 different departments: Sales, HR, Finance and IT.
+**What it means:** There are 4 different departments: Sales, HR, Finance and IT. (If the `pyarrow` package is installed, the first line reads `ArrowStringArray` instead of `StringArray`.)
 **Alternative:** `employees['department'].value_counts()` also shows each value and how many rows have it, which is handy when the interviewer asks "how many people in each?".
 **Likely follow-ups:** 1) *Does nunique count blanks?* No, not by default; add `dropna=False` (I checked: a column with 1 blank and 1 real value gives 1, or 2 with `dropna=False`). 2) *How do I list unique values for the whole table?* Loop over the columns, or call `employees.nunique()` to get the count for every column at once.
 **Common mistakes:** Writing `unique` without brackets; calling `unique()` on a DataFrame (it only works on a single column); forgetting that blanks are skipped by `nunique()`, so the count can look one short.
@@ -804,7 +804,7 @@ print(employees.loc[[0, 3], ["name", "salary"]])
 **Say this in the interview:** "I would use nlargest: it gives me the top 5 rows by salary in one step."
 **Explain simply:**
 - `nlargest(5, 'salary')` returns the 5 rows with the biggest salary, already sorted from highest to lowest.
-- The sort-then-head way (`sort_values(...).head(5)`) gives the same answer; see Q35 for when each is better.
+- The sort-then-head way (`sort_values(...).head(5)`) gives the same answer; see {{Q35}} for when each is better.
 - My sample has only 6 people, so the top 5 leaves out just one person.
 **Sample data:**
 ```python
@@ -885,7 +885,7 @@ print(first_block)
 ```
 **What it means:** You get 10 rows (positions 0 to 9) and the first three columns: employee_id, name, department.
 **Alternative:** `employees.head(10).iloc[:, :3]` does the same in two steps.
-**Likely follow-ups:** 1) *What if the table has fewer than 10 rows?* iloc slicing does not fail, it just returns what exists. 2) *How is this different from loc?* loc uses labels, iloc uses positions (see Q7 and Q37).
+**Likely follow-ups:** 1) *What if the table has fewer than 10 rows?* iloc slicing does not fail, it just returns what exists. 2) *How is this different from loc?* loc uses labels, iloc uses positions (see {{Q7}} and {{Q37}}).
 **Common mistakes:** Writing `iloc[10, 3]`, which gives one single cell, not a block; putting the columns first; forgetting the colon in `iloc[:10, :3]`.
 
 ### Q25 ⭐⭐ 🟢 Write code to filter employees whose name starts with 'A' using str.startswith().
@@ -1057,7 +1057,7 @@ employee_id,name,department,job_title,salary,left_company
 ```
 
 There is no extra number column in front. (I confirmed both files were created and the CSV starts as shown.)
-**Likely follow-ups:** 1) *How do you write two sheets in one file?* Use `with pd.ExcelWriter('file.xlsx') as writer:` and call `to_excel(writer, sheet_name=...)` for each table. 2) *How do you read it back?* `pd.read_csv(...)` or `pd.read_excel(...)` (see Q2).
+**Likely follow-ups:** 1) *How do you write two sheets in one file?* Use `with pd.ExcelWriter('file.xlsx') as writer:` and call `to_excel(writer, sheet_name=...)` for each table. 2) *How do you read it back?* `pd.read_csv(...)` or `pd.read_excel(...)` (see {{Q2}}).
 **Common mistakes:** Forgetting `index=False` and getting an unnamed extra column when the file is read again; forgetting the file extension; having the file open in Excel while saving (a permission error).
 
 ### Q29 ⭐⭐ 🟢 What is the difference between head(), sample() and tail(), and how do you pick 5 random rows?
@@ -1189,7 +1189,7 @@ employees_who_left = len(employees[employees["left_company"] == "Yes"])
 **Likely follow-ups:** 1) *How do I get the percentage?* `(employees['left_company'] == 'Yes').mean() * 100` gives 33.3 here, because the mean of True/False is the share of True. 2) *Does it count blank values?* A blank is not equal to "Yes", so it counts as False, not as left.
 **Common mistakes:** Using `count()` on the filtered column, which counts non-blank cells; using `.sum()` on the text column itself, which joins the words together instead of counting; mismatching capital letters (`'yes'` is not `'Yes'`).
 
-### Q32 ⭐⭐ 🟢 How do you check for duplicate column names or confirm the DataFrame shape after each filter?
+### Q32 ⭐ 🟢 How do you check for duplicate column names or confirm the DataFrame shape after each filter?
 **Asked at:** commonly asked (no company-specific report found); checking row counts after each filter is advised in pandas interview guides (GoLinuxCloud).
 **What the interviewer is checking:** Whether you have a habit of verifying your data: duplicated headers and row counts after each step.
 **Say this in the interview:** "I check columns.duplicated().any() for repeated column names, and I print shape after each filter to make sure I did not lose or keep rows by mistake."
@@ -1228,7 +1228,7 @@ True
 ```
 **What it means:** The first line says True: one column name appears twice. The table has 4 rows and 4 columns, and after keeping IDs above 102 there are 2 rows and still 4 columns. (I filtered on employee_id because filtering on the repeated name `department` raises an error.)
 **Alternative:** `employees.columns[employees.columns.duplicated()]` shows which names are repeated.
-**Likely follow-ups:** 1) *How do I fix duplicates?* Rename the columns (see Q18) or drop one; `employees.loc[:, ~employees.columns.duplicated()]` keeps the first of each name. 2) *Why check shape?* A merge or filter that silently adds or drops rows is a classic error.
+**Likely follow-ups:** 1) *How do I fix duplicates?* Rename the columns (see {{Q18}}) or drop one; `employees.loc[:, ~employees.columns.duplicated()]` keeps the first of each name. 2) *Why check shape?* A merge or filter that silently adds or drops rows is a classic error.
 **Common mistakes:** Using `df.columns.unique()` and not comparing its length; checking only the final shape and not each step; forgetting that `shape` has no brackets after it.
 
 ### Q33 ⭐⭐ 🟡 What is the index of a DataFrame, and how do you set a column such as employee ID as the index?
@@ -1273,7 +1273,7 @@ Anil
 ```
 **What it means:** The IDs now sit on the left as labels, and looking up 103 returns Anil.
 **Alternative:** `pd.read_csv('employees.csv', index_col='employee_id')` sets the index while reading.
-**Likely follow-ups:** 1) *Must the index be unique?* No, but a unique one makes lookups clean; duplicates return several rows. 2) *How do I undo it?* `reset_index()` (see Q34).
+**Likely follow-ups:** 1) *Must the index be unique?* No, but a unique one makes lookups clean; duplicates return several rows. 2) *How do I undo it?* `reset_index()` (see {{Q34}}).
 **Common mistakes:** Forgetting to save the result, so nothing changes; trying to select the index with `employees['employee_id']` afterwards (it is no longer a column, that is a KeyError); assuming the index must be a number.
 
 ### Q34 ⭐⭐ 🟡 How do you reset the index after filtering or sorting, and what does drop=True do?
@@ -1371,9 +1371,9 @@ print(top_three_again[["name", "salary"]])
 **Say this in the interview:** "With employee ID as the index, I write loc[101:105, ['name', 'salary']]. The part before the comma picks rows by label, the part after picks the columns."
 **Explain simply:**
 - **loc** selects by label: `loc[rows, columns]`.
-- `101:105` is a label slice, and unlike normal Python it **includes** 105 (see Q37).
+- `101:105` is a label slice, and unlike normal Python it **includes** 105 (see {{Q37}}).
 - A list of column names, `['name', 'salary']`, picks just those columns, in the order given.
-- This needs the ID as the index first (see Q33). If it is still a normal column, use a filter instead.
+- This needs the ID as the index first (see {{Q33}}). If it is still a normal column, use a filter instead.
 **Sample data:**
 ```python
 import pandas as pd
@@ -1387,7 +1387,7 @@ employees = pd.DataFrame({
     "left_company": ["No", "Yes", "No", "Yes", "No", "No"],
 })
 
-# employee_id is the row label (see Q33)
+# employee_id is the row label (see {{Q33}})
 employees = employees.set_index("employee_id")
 ```
 **Code (what you write in the interview):**
@@ -1409,7 +1409,7 @@ employee_id
 **What it means:** Five rows come back (101, 102, 103, 104, 105), each showing only name and salary. ID 106 is not included because it is outside the range.
 **Alternative:**
 ```python
-# works even when employee_id is a normal column
+# use this instead when employee_id is still a normal column (not the index)
 selected = employees[employees["employee_id"].between(101, 105)][["name", "salary"]]
 ```
 **Likely follow-ups:** 1) *Why do we get 5 rows and not 4?* loc includes the end label. 2) *What if a label does not exist?* A single missing label raises a KeyError; for a slice on a sorted index it just returns what lies in range.
@@ -1436,7 +1436,7 @@ employees = pd.DataFrame({
     "left_company": ["No", "Yes", "No", "Yes", "No", "No"],
 })
 
-# employee_id is the row label (see Q33)
+# employee_id is the row label (see {{Q33}})
 employees = employees.set_index("employee_id")
 ```
 **Code (what you write in the interview):**
@@ -1617,7 +1617,7 @@ print(result_two)
 3  John    Finance   70000
 ```
 **What it means:** Both give the same rows; `query()` just reads more like English.
-**Likely follow-ups:** 1) *How do I use a variable?* Put `@` before it (Q42). 2) *Does query change the original?* No, it returns a new DataFrame.
+**Likely follow-ups:** 1) *How do I use a variable?* Put `@` before it ({{Q42}}). 2) *Does query change the original?* No, it returns a new DataFrame.
 **Common mistakes:** Forgetting quotes around text values inside the query string; using a column name with spaces without backticks.
 
 ### Q42 ⭐⭐ 🟡 How do you use a Python variable inside query()?
@@ -1696,7 +1696,7 @@ print(preview.head(3))
 - `sep`: the character between columns. Default is a comma; use `";"` or `"\t"` (tab) when different.
 - `skiprows`: number of lines to ignore at the top (report titles, dates).
 - `header`: which line has the column names (0 is the first line after skipping); `header=None` if there are none.
-- `encoding`: how text was saved (Q46). `na_values`: extra markers to read as missing, like "NA" or "-".
+- `encoding`: how text was saved ({{Q46}}). `na_values`: extra markers to read as missing, like "NA" or "-".
 **Sample data:** `messy.csv` has 2 junk lines, then a semicolon-separated table where Ravi's salary is "NA" and Meena's is "-".
 **Code (what you write in the interview):**
 ```python
@@ -1858,7 +1858,7 @@ print(employees)
 **What the interviewer is checking:** Whether you separate "sort by content" from "sort by row label".
 **Say this in the interview:** "`sort_values` sorts by what is inside a column. `sort_index` sorts by the row labels, the index."
 **Explain simply:**
-- The index is the row label on the far left (Q33). Here the labels are employee IDs.
+- The index is the row label on the far left ({{Q33}}). Here the labels are employee IDs.
 - `sort_values("salary")` reorders rows by salary.
 - `sort_index()` reorders rows by their ID labels.
 - Both return a new DataFrame, and both accept `ascending=False`.
@@ -2045,7 +2045,7 @@ print(text_columns.columns.tolist())
 ```
 **What it means:** Salary and age are numeric; name and department are text.
 **Likely follow-ups:** 1) *Does an ID column count?* Yes, if stored as number; exclude it by name. 2) *Dates?* `include="datetime"`.
-**Common mistakes:** Forgetting that numbers stored as text (Q54) are not selected; including IDs in maths.
+**Common mistakes:** Forgetting that numbers stored as text ({{Q54}}) are not selected; including IDs in maths.
 
 ### Q54 ⭐⭐ 🟡 Why does a column of numbers read as object dtype from a CSV, and how do you spot it?
 **Asked at:** commonly asked (no company-specific report found).
@@ -2117,7 +2117,7 @@ print(employees)
 **Common mistakes:** Using single brackets (returns one column); forgetting a column, which silently drops it.
 
 ### Q56 ⭐⭐ 🟡 How do you filter a DataFrame using multiple conditions with OR, for example employees in Sales or with salary above 80,000?
-**Asked at:** commonly asked (no company-specific report found); the OR twin of the AND filter in Q13.
+**Asked at:** commonly asked (no company-specific report found); the OR twin of the AND filter in {{Q13}}.
 **What the interviewer is checking:** Whether you use `|` with brackets, not the word `or`.
 **Say this in the interview:** "I put each condition in its own brackets and join them with the pipe symbol `|`, which means OR. The word `or` fails on a column."
 **Explain simply:**
@@ -2157,7 +2157,7 @@ print(sales_or_high_paid)
 **Say this in the interview:** "Chained indexing means two selections in a row, like filter then pick a column, and then assigning to the result. The first selection returns a temporary copy, so I change the copy and the original is untouched. The fix is one `loc` step: `df.loc[condition, 'salary'] = 0`."
 **Explain simply:**
 - `df[df["dept"] == "Sales"]` makes a new filtered table; `["salary"] = 0` then writes into that temporary table, which is thrown away.
-- In older pandas this sometimes worked and sometimes did not (hence `SettingWithCopyWarning`, Q16), which made it risky.
+- In older pandas this sometimes worked and sometimes did not (hence `SettingWithCopyWarning`, {{Q16}}), which made it risky.
 - In pandas 3.0 (Copy-on-Write) it never works; I ran it and got a `ChainedAssignmentError` warning and no change to the data.
 - `loc[rows, column] = value` is a single operation on the original, so it always works.
 **Sample data:** 3 employees; Asha and Meena are in Sales.
@@ -2195,14 +2195,14 @@ print(employees)
 **Likely follow-ups:** 1) *What did older pandas do?* Often showed `SettingWithCopyWarning` and sometimes updated, sometimes not (from memory, not run here). 2) *What is Copy-on-Write?* Any result of an operation behaves as its own copy, so you cannot accidentally change another object.
 **Common mistakes:** Ignoring the warning; writing `df[mask]["col"] = value`; assuming it worked because no error stopped the code.
 
-### Q58 ⭐ 🟡 How do you update the values of selected rows, for example give a 10% raise to employees in the Sales department, using loc?
+### Q58 ⭐⭐ 🟡 How do you update the values of selected rows, for example give a 10% raise to employees in the Sales department, using loc?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know the safe pattern `df.loc[rows, column] = new_value` for changing data in place?
 **Say this in the interview:** "I build a True/False filter for Sales, then use loc with that filter and the salary column, and multiply by 1.10. loc changes the original table directly, with no warning."
 **Explain simply:**
 - `loc[rows, column]` means "these rows, this column". The first part is a True/False filter (a boolean mask); the second is the column to change.
 - `*=` means "multiply the current value and store it back".
-- Using one loc call (not two steps stacked together) is what makes the update land on the real DataFrame (see Q57).
+- Using one loc call (not two steps stacked together) is what makes the update land on the real DataFrame (see {{Q57}}).
 - In pandas 3.0, if the column holds whole numbers (int) and the raise gives decimals, pandas stops with a `TypeError` instead of quietly converting. I ran this and saw it. Fix: store salary as decimals first, with `astype(float)`.
 **Sample data:**
 
@@ -2238,7 +2238,7 @@ print(employees)
 ```
 **What it means:** Only the two Sales salaries went up by 10%; HR and Finance are untouched.
 **Likely follow-ups:**
-- *Why not `df[df.dept=="Sales"]["salary"] *= 1.1`?* That is chained indexing, which does not update the original (Q57).
+- *Why not `df[df.dept=="Sales"]["salary"] *= 1.1`?* That is chained indexing, which does not update the original ({{Q57}}).
 - *How to raise Sales by 10% and HR by 5%?* Run a second loc line with its own filter.
 **Common mistakes:** Forgetting that the filter must be a boolean mask of the same length; using `=` instead of `==` in the filter; trying to put decimals into an integer column.
 
@@ -2532,7 +2532,7 @@ emp_id
 ```
 **What it means:** The index now has a heading, and the first two IDs were changed while 103 stayed.
 **Likely follow-ups:**
-- *How do I rename columns?* `rename(columns={...})` (Q18).
+- *How do I rename columns?* `rename(columns={...})` ({{Q18}}).
 **Common mistakes:** Confusing `rename_axis` with `rename`; not assigning back.
 
 ### Q66 ⭐ 🟡 How do you filter columns by name pattern, for example all columns starting with 'Q1_' using filter() or str.startswith()?
@@ -2621,7 +2621,7 @@ print(employees)
 ```
 **What it means:** John's 120000 became 100000 in one column and 0 in the other; no row was lost.
 **Likely follow-ups:**
-- *Alternative?* `np.where(condition, a, b)` (Q48) or `clip(upper=100000)` for capping.
+- *Alternative?* `np.where(condition, a, b)` ({{Q48}}) or `clip(upper=100000)` for capping.
 **Common mistakes:** Mixing up where and mask; expecting rows to disappear.
 
 ### Q68 ⭐ 🟡 How do you transpose a DataFrame, and when is it useful?
@@ -2723,7 +2723,7 @@ department    100161
 salary        800000
 dtype: int64
 ```
-**What it means:** The department column shrank from about 5.4 MB to about 0.1 MB. Exact bytes depend on the pandas version.
+**What it means:** The department column shrank from about 5.4 MB to about 0.1 MB. Exact bytes depend on the pandas version and on whether the `pyarrow` package is installed (with it, the text column is much smaller, about 1.3 MB; these figures are without it).
 **Likely follow-ups:**
 - *Other ways to save memory?* Read only needed columns (`usecols`) and use smaller number types (`int32`).
 **Common mistakes:** Forgetting `deep=True` and underestimating text memory; converting high-variety columns to category.
@@ -2915,7 +2915,7 @@ print(pd.DataFrame(rows))
 - *Highest instead?* Sort with `ascending=False`.
 **Common mistakes:** Forgetting to sort before `drop_duplicates`; sorting only by department; ignoring ties.
 
-### Q75 ⭐ 🔴 What changed with Copy-on-Write in pandas 3.0, and what does it mean for SettingWithCopyWarning?
+### Q75 ⭐⭐ 🔴 What changed with Copy-on-Write in pandas 3.0, and what does it mean for SettingWithCopyWarning?
 **Asked at:** commonly asked (no company-specific report found); the pandas 3.0 change is described in the pandas Copy-on-Write proposal (PDEP-7) and 2026 blog posts.
 **What the interviewer is checking:** Do you know current pandas behaviour and not just old tutorials?
 **Say this in the interview:** "From pandas 3.0, Copy-on-Write is always on: any subset or derived DataFrame behaves as its own copy, so changing it never changes the original. SettingWithCopyWarning is gone, and chained assignment simply does not update the original."
@@ -2924,7 +2924,7 @@ print(pd.DataFrame(rows))
 - Before 3.0, `sales = df[df.dept == "Sales"]` might or might not be a view of `df`; that confusion caused SettingWithCopyWarning.
 - In 3.0 the answer is simple: it is never linked to `df`.
 - Chained assignment (`df[mask]["col"] = 0`) now does nothing to `df`; I ran it on pandas 3.0.5 and saw a `ChainedAssignmentError` warning.
-- To update the original, write `df.loc[mask, "col"] = value` (Q58). `inplace=True` is not needed.
+- To update the original, write `df.loc[mask, "col"] = value` ({{Q58}}). `inplace=True` is not needed.
 **Sample data:** 3 employees: Sales 40000, HR 35000, Sales 50000.
 **Code (what you write in the interview):**
 ```python
@@ -2958,5 +2958,49 @@ print(employees["salary"].tolist())
 **What it means:** Steps 1 and 2 left the original unchanged; only the single loc line in step 3 updated it.
 **Likely follow-ups:**
 - *Do I still need `.copy()`?* Not to protect the original, but it does no harm and keeps code readable for older pandas.
-- *What about pandas 2.x?* From memory (unverified here): the warning existed and Copy-on-Write was opt-in.
+- *What about pandas 2.x?* The warning existed, and Copy-on-Write was opt-in (`pd.options.mode.copy_on_write = True`).
 **Common mistakes:** Believing SettingWithCopyWarning still protects you; writing old-style chained assignment and wondering why nothing changes.
+
+### Q76 ⭐⭐ 🟡 Old code that checks `df["name"].dtype == object` stopped finding text columns after a pandas upgrade. Why, and how do you fix it?
+**Asked at:** commonly asked (no company-specific report found); a typical follow-up now that pandas 3.0 is out.
+**What the interviewer is checking:** Whether you know text columns are now the `str` dtype, and can write a test that works across versions.
+**Say this in the interview:** "Since pandas 3.0, text columns are read as `str`, not `object`, so a check for `object` returns False. I ask `pd.api.types.is_string_dtype` instead, or pick columns with `select_dtypes`."
+**Explain simply:**
+- **dtype** is the type of data in a column. Before pandas 3.0, text was stored under the general `object` type.
+- From pandas 3.0 (released January 2026), text gets its own `str` dtype, so code that compares with `object` silently skips those columns. No error appears, which is the risk.
+- `is_string_dtype(column)` asks "is this a text column?" without naming one type.
+- A column that mixes numbers and text is still `object`.
+**Sample data:** 3 employees with a name (text) and a salary (number).
+**Code (what you write in the interview):**
+```python
+import pandas as pd
+
+employees = pd.DataFrame({
+    "name": ["Asha", "Ravi", "Meena"],
+    "salary": [45000, 52000, 38000],
+})
+
+# The old test: False on pandas 3, because text is now "str"
+print(employees["name"].dtype == object)
+
+# Ask "is this text?" instead of comparing with one type name
+print(pd.api.types.is_string_dtype(employees["name"]))
+
+# Pick every non-number column (here: just the names) and clean it
+text_columns = employees.select_dtypes(exclude="number").columns
+for column in text_columns:
+    employees[column] = employees[column].str.upper()
+print(employees)
+```
+**Output:**
+```text
+False
+True
+    name  salary
+0   ASHA   45000
+1   RAVI   52000
+2  MEENA   38000
+```
+**What it means:** The old check misses the name column; the new test finds it.
+**Likely follow-ups:** 1) *Does `exclude="number"` return only text?* No, it also returns dates and True/False columns, so check `dtypes` first. 2) *What else changed in pandas 3.0?* Copy-on-Write: changing a subset no longer changes the original (see {{Q75}}). 3) *How do you protect a script from upgrades?* Pin the library versions and test before upgrading.
+**Common mistakes:** Assuming no error means the cleaning step ran; replacing `object` with `"str"` in one place and forgetting the others.

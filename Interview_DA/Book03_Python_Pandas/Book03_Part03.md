@@ -14,7 +14,7 @@
 - **Why you still care when you use pandas:** number columns in pandas are stored as NumPy arrays, so its rules (data types, NaN, axis) carry over.
 **What it means:** think of it as Excel-style whole-column maths, but for millions of rows in code.
 **Likely follow-ups:**
-- *Why not just use lists?* Lists are slow for maths and have no vector operations (see Q2).
+- *Why not just use lists?* Lists are slow for maths and have no vector operations (see {{Q2}}).
 - *Do you use NumPy directly at work?* Mostly through pandas; directly for quick calculations like `np.where` and `np.mean`.
 **Common mistakes:** saying NumPy is "for machine learning only", or forgetting the usual alias `np`.
 
@@ -87,7 +87,7 @@ int64
 **Likely follow-ups:**
 - *What dtype if the list has 1, 2.5, 3?* `float64`, because NumPy upgrades to fit the decimal.
 - *How many dimensions?* `.ndim`.
-**Common mistakes:** writing `salaries.shape()` with brackets (error); confusing `size` with `len` on 2D arrays (`len` gives rows only). The dtype `int64` is the default on Linux/Mac; on some Windows setups older NumPy gave `int32` (from memory, unverified).
+**Common mistakes:** writing `salaries.shape()` with brackets (error); confusing `size` with `len` on 2D arrays (`len` gives rows only). The default whole-number dtype is `int64` on 64-bit machines from NumPy 2.0; older NumPy on Windows gave `int32`.
 
 ### Q4 ⭐⭐⭐ 🟢 How do you select elements from a 1D and a 2D NumPy array using indexing and slicing?
 **Asked at:** commonly asked (no company-specific report found).
@@ -159,11 +159,11 @@ print(high_salaries)
 ```
 **What it means:** 50,000 itself is dropped because the rule is "above"; use `>=` to keep it.
 **Likely follow-ups:**
-- *Two conditions?* Use `&` with brackets (see Q23 of this part).
-- *How many matched?* `(salaries > 50000).sum()` (see Q12).
+- *Two conditions?* Use `&` with brackets (see {{Q23}} of this part).
+- *How many matched?* `(salaries > 50000).sum()` (see {{Q12}}).
 **Common mistakes:** using `>=` by accident; writing a Python `if` or `for` loop when one line is enough.
 
-### Q6 ⭐⭐⭐ 🟢 Write code to find the sum, mean, minimum and maximum of a NumPy array of daily attendance counts.
+### Q6 ⭐⭐ 🟢 Write code to find the sum, mean, minimum and maximum of a NumPy array of daily attendance counts.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Built-in aggregate methods on arrays.
 **Say this in the interview:** "Arrays have `.sum()`, `.mean()`, `.min()` and `.max()` built in, so no loop is needed."
@@ -171,7 +171,7 @@ print(high_salaries)
 - **Aggregate:** one number that summarises many values.
 - **Mean:** the average, total divided by count.
 - Each method returns a single number for a 1D array.
-- For a 2D array you can add `axis` (see Q8).
+- For a 2D array you can add `axis` (see {{Q8}}).
 **Sample data:** seven days of attendance: `[120, 118, 125, 110, 130, 95, 101]`
 **Code (what you write in the interview):**
 ```python
@@ -193,11 +193,11 @@ print(daily_attendance.max())
 ```
 **What it means:** 799 attendances in the week, about 114 per day, lowest day 95, highest 130.
 **Likely follow-ups:**
-- *Which day had the lowest?* `daily_attendance.argmin()` gives the position (Q22).
-- *What if there is a NaN?* `sum` and `mean` become `nan`; use `np.nanmean` (Q20).
+- *Which day had the lowest?* `daily_attendance.argmin()` gives the position ({{Q22}}).
+- *What if there is a NaN?* `sum` and `mean` become `nan`; use `np.nanmean` ({{Q20}}).
 **Common mistakes:** forgetting that `mean` of integers returns a decimal; using Python's `sum()` on large arrays (works but slower).
 
-### Q7 ⭐⭐⭐ 🟢 Write code to add a 10% hike to every value in a NumPy array of salaries without using a loop.
+### Q7 ⭐⭐ 🟢 Write code to add a 10% hike to every value in a NumPy array of salaries without using a loop.
 **Asked at:** commonly asked (no company-specific report found); an HR-flavoured version of the vectorization basics.
 **What the interviewer is checking:** Whether you use whole-array maths.
 **Say this in the interview:** "I multiply the whole array by 1.10. NumPy applies it to every salary, so no loop."
@@ -222,7 +222,7 @@ print(new_salaries)
 ```
 **What it means:** each salary rose by 10%; the original array is unchanged.
 **Likely follow-ups:**
-- *Whole rupees only?* `np.round(new_salaries)` or `.astype(int)` (Q14).
+- *Whole rupees only?* `np.round(new_salaries)` or `.astype(int)` ({{Q14}}).
 - *Hike only for salaries under 40,000?* `np.where(salaries < 40000, salaries * 1.10, salaries)`.
 **Common mistakes:** multiplying by 0.10 (that gives only the hike amount); adding 10 instead of 10%; tiny float noise (the second salary is stored as 49500.00000000001) shows up if you print with more precision, so round for reports.
 
@@ -391,7 +391,7 @@ print(more_than_five.mean())
 **What it means:** 4 of 7 employees (about 57%) have more than 5 years; the one with exactly 5 is not counted.
 **Alternative:** `np.count_nonzero(experience_years > 5)` gives the same 4.
 **Likely follow-ups:**
-- *Count with two conditions?* Combine with `&` first (Q23).
+- *Count with two conditions?* Combine with `&` first ({{Q23}}).
 - *How to see who they are?* `experience_years[experience_years > 5]`.
 **Common mistakes:** using `len(experience_years > 5)` (that returns 7, the total length); `>` vs `>=`.
 
@@ -424,7 +424,7 @@ print(type(salary_array))
 ```
 **What it means:** the pandas column converts straight to a NumPy array.
 **Likely follow-ups:**
-- *Is pandas always NumPy underneath?* For number columns, yes. Text is different: in pandas 3.0.5 a text column has the `str` dtype, which is not a NumPy array (it uses Arrow storage when the pyarrow package is installed, from memory, unverified). Also in pandas 3, `to_numpy()` on a column can return a read-only array, so call `.copy()` if you need to edit it.
+- *Is pandas always NumPy underneath?* For number columns, yes. Text is different: in pandas 3.0.5 a text column has the `str` dtype, which is not a NumPy array (pandas stores it with PyArrow if that package is installed, and as ordinary Python strings if not). Also in pandas 3, `to_numpy()` on a column can return a read-only array, so call `.copy()` if you need to edit it.
 - *Why not only NumPy?* No labels, no mixed types, awkward for missing data and grouping.
 **Common mistakes:** saying pandas replaces NumPy; forgetting that both must be imported separately.
 

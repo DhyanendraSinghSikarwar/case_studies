@@ -54,7 +54,7 @@ Name: salary, dtype: float64
 - `groupby("department")` makes the groups; `["salary"]` picks the column; `.mean()` is the calculation.
 - Missing values (NaN, meaning "no value") are skipped by default.
 - Add `.reset_index()` if you want department back as a normal column.
-**Sample data:** same `employees` table as Q1 (7 rows, Sana's salary is missing).
+**Sample data:** same `employees` table as {{Q1}} (7 rows, Sana's salary is missing).
 **Code (what you write in the interview):**
 ```python
 average_salary = employees.groupby("department")["salary"].mean().reset_index()
@@ -71,7 +71,7 @@ print(average_salary)
 **Alternative:** `employees.pivot_table(index="department", values="salary", aggfunc="mean")` gives the same numbers.
 **Likely follow-ups:**
 - *How do you round it?* Add `.round(0)` after `.mean()`.
-- *How do you rename the column?* Use named aggregation (Q12).
+- *How do you rename the column?* Use named aggregation ({{Q12}}).
 **Common mistakes:** Using `employees.mean()` on the whole table; forgetting the column name in brackets, which averages every numeric column.
 
 ### Q3 ⭐⭐⭐ 🟢 Write code to count the number of employees in each department using groupby.
@@ -80,9 +80,9 @@ print(average_salary)
 **Say this in the interview:** "I group by department and use size() to count rows, so every employee is counted, even if some columns are blank."
 **Explain simply:**
 - `size()` counts all rows in each group, including rows with missing values.
-- `count()` counts only non-missing values in the column you pick (see Q4).
+- `count()` counts only non-missing values in the column you pick (see {{Q4}}).
 - Counting a column that is always filled, such as `emp_id`, gives the same answer as size.
-**Sample data:** same `employees` table as Q1.
+**Sample data:** same `employees` table as {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 headcount = employees.groupby("department").size()
@@ -111,7 +111,7 @@ dtype: int64
 - `size()` returns one number per group: the number of rows.
 - `count()` returns one number per column per group: how many cells are filled.
 - If no column has blanks, both give the same number.
-**Sample data:** same `employees` table as Q1 (Sana's salary is blank).
+**Sample data:** same `employees` table as {{Q1}} (Sana's salary is blank).
 **Code (what you write in the interview):**
 ```python
 print(employees.groupby("department")["salary"].size())
@@ -144,7 +144,7 @@ Name: salary, dtype: int64
 - `join()` is a DataFrame method that matches on the index, and its default is a left join.
 - Both do the same work underneath; join is just shorter when the keys are already the index.
 - Join needs index set up first, which is an extra step.
-**Sample data:** the `employees` table from Q1 (it already has `dept_id`) and a small `departments` table.
+**Sample data:** the `employees` table from {{Q1}} (it already has `dept_id`) and a small `departments` table.
 ```python
 import pandas as pd
 
@@ -193,7 +193,7 @@ dept_id
 - In HR terms: "employees with their department name" is a left join from employees.
 **What it means:** The word after `how=` decides which unmatched rows survive. If you remember one thing: inner drops unmatched rows, left keeps every row of the first table.
 **Likely follow-ups:**
-- *Which one for an anti join?* left with `indicator=True` (Q17).
+- *Which one for an anti join?* left with `indicator=True` ({{Q17}}).
 **Common mistakes:** Forgetting that the default is inner and silently losing employees whose department is missing from the lookup.
 
 ### Q7 ⭐⭐⭐ 🟢 Write code to left-merge an employee DataFrame with a department DataFrame on the column dept_id.
@@ -204,7 +204,7 @@ dept_id
 - Left table (employees) is the one you keep in full.
 - Employee Sana has dept_id 40, which is not in the department table, so her dept_name is NaN (missing).
 - Department 50 (Legal) has no employees, so it does not appear.
-**Sample data:** the 7-row `employees` table from Q1 (it has `dept_id`) and `departments` from Q5.
+**Sample data:** the 7-row `employees` table from {{Q1}} (it has `dept_id`) and `departments` from {{Q5}}.
 **Code (what you write in the interview):**
 ```python
 employees_with_dept = employees.merge(departments, on="dept_id", how="left")
@@ -224,7 +224,7 @@ print(employees_with_dept[["name", "dept_id", "dept_name"]])
 **What it means:** All 7 employees are kept; Sana's department is unknown.
 **Likely follow-ups:**
 - *Check row count?* `len(employees_with_dept) == len(employees)` should be True if department ids are unique.
-**Common mistakes:** Writing `how="inner"` by accident and dropping Sana; not checking for duplicate dept_id in the department table (Q16).
+**Common mistakes:** Writing `how="inner"` by accident and dropping Sana; not checking for duplicate dept_id in the department table ({{Q16}}).
 
 ### Q8 ⭐⭐⭐ 🟢 What is the difference between merge() and concat() in pandas?
 **Asked at:** commonly asked; merge vs concat is on public question banks (snippet-level).
@@ -255,7 +255,7 @@ print(combined)
 0       3  Meena
 1       4  Karan
 ```
-**What it means:** 4 rows from 2 + 2; nothing was matched. Note the row labels (index) repeat 0, 1, 0, 1 because each small table started at 0 (Q33 shows the fix).
+**What it means:** 4 rows from 2 + 2; nothing was matched. Note the row labels (index) repeat 0, 1, 0, 1 because each small table started at 0 ({{Q33}} shows the fix).
 **Likely follow-ups:**
 - *Can concat go sideways?* Yes, `axis=1`, but it matches on index, so merge is safer.
 **Common mistakes:** Using concat when you need a lookup; using merge to stack files.
@@ -266,10 +266,10 @@ print(combined)
 **Say this in the interview:** "It is the Excel pivot table in code: pick what goes in rows, what goes in columns, which value to summarise and how."
 **Explain simply:**
 - `index` = row labels, `columns` = column labels, `values` = the number to summarise, `aggfunc` = how (mean, sum, count). Default aggfunc is mean.
-- It groups for you, so duplicates are fine (unlike `pivot`, see Q18).
+- It groups for you, so duplicates are fine (unlike `pivot`, see {{Q18}}).
 - Missing combinations show as NaN (use `fill_value=0` to show 0).
 - `margins=True` adds a Total row and column, like Excel's Grand Total.
-**Sample data:** `employees` table from Q1 (it includes `gender`).
+**Sample data:** `employees` table from {{Q1}} (it includes `gender`).
 **Code (what you write in the interview):**
 ```python
 headcount_table = employees.pivot_table(
@@ -301,7 +301,7 @@ IT          1  1
 **Explain simply:**
 - IT has no female employee with a salary (Sana's is blank), so that cell is NaN (missing).
 - This is a good place to mention the pay gap analysis HR often asks for.
-**Sample data:** `employees` table from Q1 (it includes `gender`).
+**Sample data:** `employees` table from {{Q1}} (it includes `gender`).
 **Code (what you write in the interview):**
 ```python
 salary_table = employees.pivot_table(
@@ -332,9 +332,9 @@ IT              NaN  65000.0
 **Explain simply:**
 - `Series.map(dict or function)`: one column, one value at a time; values not in the dictionary become NaN.
 - `Series.apply(function)`: similar on one column, and a `lambda` is just a one-line function with no name (`lambda salary: salary * 1.1` means "for each salary, multiply by 1.1"); `DataFrame.apply(function, axis=1)` passes a whole row.
-- `DataFrame.applymap`: every cell. It was renamed `DataFrame.map` in pandas 2.1 (from memory, unverified); in pandas 3.0.5 `applymap` no longer exists and `DataFrame.map` works.
-- All three are slow compared with vectorised maths (one operation on the whole column at once, such as `employees["salary"] * 1.1`; see Q20).
-**Sample data:** `employees` table from Q1.
+- `DataFrame.applymap`: every cell. It was renamed `DataFrame.map` in pandas 2.1; in pandas 3.0 `applymap` is gone and `DataFrame.map` does the job.
+- All three are slow compared with vectorised maths (one operation on the whole column at once, such as `employees["salary"] * 1.1`; see {{Q20}}).
+**Sample data:** `employees` table from {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 # map: swap a code for a label using a dictionary
@@ -373,7 +373,7 @@ dtype: str
 - Each argument is `output_name=("source_column", "function")`.
 - Count of `emp_id` gives headcount; `mean` and `max` ignore blank salaries.
 - Add `.reset_index()` so department becomes a normal column.
-**Sample data:** `employees` table from Q1.
+**Sample data:** `employees` table from {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 department_summary = employees.groupby("department").agg(
@@ -404,7 +404,7 @@ print(department_summary)
 - `agg` = summary table (3 departments gives 3 rows).
 - `transform` = the group calculation repeated on every row (7 employees gives 7 values, in the original order).
 - Use transform when you need the group number next to the individual (salary vs department average, share of total).
-**Sample data:** `employees` table from Q1.
+**Sample data:** `employees` table from {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 print(employees.groupby("department")["salary"].agg("mean"))
@@ -438,7 +438,7 @@ Name: salary, dtype: float64
 **Explain simply:**
 - Result lines up with the original rows, so a simple column assignment works.
 - You can then compare: `salary - dept_average_salary`.
-**Sample data:** `employees` table from Q1.
+**Sample data:** `employees` table from {{Q1}}.
 **Code (what you write in the interview):**
 ```python
 employees["dept_average_salary"] = employees.groupby("department")["salary"].transform("mean")
@@ -459,6 +459,7 @@ print(employees[["name", "department", "salary", "dept_average_salary"]])
 **Alternative:** Build the averages with `groupby().mean()`, then `merge` them back on department; longer but fine.
 **Likely follow-ups:**
 - *Median instead?* Replace `"mean"` with `"median"`.
+- *Fill a missing salary with the department average?* `employees["salary"] = employees["salary"].fillna(employees["dept_average_salary"])` (see {{Part 6 Q29}} for the median version).
 **Common mistakes:** Using `.mean()` instead of `.transform("mean")`, which gives a short table that does not fit as a column.
 
 ### Q15 ⭐⭐⭐ 🟡 Write code to find the top 3 highest-paid employees in each department.
@@ -470,7 +471,7 @@ print(employees[["name", "department", "salary", "dept_average_salary"]])
 - `head(3)` on a groupby returns up to 3 rows per group; groups with fewer people return what they have (IT has 2).
 - Blank salaries sort to the end, so Sana comes last; she is kept only because IT has fewer than three people.
 - Ties are broken by position, not shared. For ties use `rank(method="min")`.
-**Sample data:** `employees` table from Q1 (7 rows).
+**Sample data:** `employees` table from {{Q1}} (7 rows).
 **Code (what you write in the interview):**
 ```python
 top_paid = (
@@ -493,7 +494,7 @@ print(top_paid[["name", "department", "salary"]])
 6   Sana         IT      NaN
 ```
 **What it means:** Up to three best-paid people per department, still in overall salary order (rows from different departments are mixed; sort by department afterwards if you want them grouped). Finance has three people, so all three show; HR and IT have fewer than three, so everyone shows.
-**Alternative:** `employees.groupby("department")["salary"].rank(ascending=False) <= 3` keeps ties together.
+**Alternative:** `employees[employees.groupby("department")["salary"].rank(method="min", ascending=False) <= 3]` keeps everyone tied for third place (rows stay in their original order).
 **Likely follow-ups:**
 - *Only the single highest?* `head(1)` or `idxmax`.
 **Common mistakes:** Calling head(3) without sorting first (you get the first three rows, not the highest); not dropping blank salaries when they matter.
@@ -534,6 +535,7 @@ MergeError: Merge keys are not unique in right dataset; not a many-to-one merge
 **What it means:** 7 employees became 9 rows because dept 10 appears twice in the lookup; one duplicate key was found. The validate check gives a clear error (message shortened).
 **Likely follow-ups:**
 - *How do you fix it?* Drop duplicates in the lookup (`drop_duplicates("dept_id")`) or decide which manager to keep.
+- *How would you find the duplicate keys in SQL?* `SELECT dept_id, COUNT(*) FROM dept_managers GROUP BY dept_id HAVING COUNT(*) > 1;`
 **Common mistakes:** Not comparing row counts before and after; deduplicating the wrong table.
 
 ### Q17 ⭐⭐⭐ 🟡 How do you find the rows in one DataFrame that have no match in another (an anti join) in pandas?
@@ -544,7 +546,7 @@ MergeError: Merge keys are not unique in right dataset; not a many-to-one merge
 - Anti join means "rows in A that are not in B", like SQL's `LEFT JOIN ... WHERE b.key IS NULL`.
 - `indicator=True` adds a `_merge` column saying `both`, `left_only` or `right_only`.
 - HR use: employees whose department is not in the master list.
-**Sample data:** `employees` and `departments` from Q5 (Sana's dept_id 40 is not in departments).
+**Sample data:** `employees` and `departments` from {{Q5}} (Sana's dept_id 40 is not in departments).
 **Code (what you write in the interview):**
 ```python
 checked = employees.merge(departments, on="dept_id", how="left", indicator=True)
@@ -691,7 +693,7 @@ print(employees)
 - Chained assignment means two steps in a row such as `df[mask]["salary"] = 0`. The first step may create a temporary copy, so the assignment can silently go nowhere.
 - Fix 1: `hr_employees = df[mask].copy()`, then add columns freely.
 - Fix 2: to change the original, use one step: `df.loc[mask, "salary"] = 0`.
-- Version note (tested on pandas 3.0.5): pandas 3 uses Copy-on-Write, which means a filtered result is always its own copy. So assigning a new column to it gives no warning and never touches the original. Chained assignment on the original does not work, and pandas raises a `ChainedAssignmentError` warning. `SettingWithCopyWarning` itself is what you meet on pandas 2.x and older (from memory, unverified here). Writing `.copy()` and `.loc` is correct in all versions.
+- Version note (tested on pandas 3.0): pandas 3 uses Copy-on-Write, which means a filtered result is always its own copy. So assigning a new column to it gives no warning and never touches the original. Chained assignment on the original does not work, and pandas raises a `ChainedAssignmentError` warning. `SettingWithCopyWarning` itself is what you meet on pandas 2.x and older. Writing `.copy()` and `.loc` is correct in all versions.
 **Sample data:** four employees in HR and IT.
 **Code (what you write in the interview):**
 ```python
@@ -754,7 +756,7 @@ print(employees_with_dept)
 3   John       40       NaN
 ```
 **What it means:** Every employee is kept and gets a department name; John has no match, so his name is NaN, like #N/A in Excel.
-**Likely follow-ups:** 1) *Row count went up?* Duplicate keys in the lookup table. 2) *Different key names?* `left_on` and `right_on` (see Q31).
+**Likely follow-ups:** 1) *Row count went up?* Duplicate keys in the lookup table. 2) *Different key names?* `left_on` and `right_on` (see {{Q31}}).
 **Common mistakes:** Using the default `how="inner"`, which silently drops unmatched employees; keys with different data types (text "10" vs number 10); not checking the lookup table for duplicates.
 
 ### Q23 ⭐⭐ 🟢 How do you group by two columns, for example department and location, and get the average salary for each pair?
@@ -792,7 +794,7 @@ IT          Pune         70000.0
 Name: salary, dtype: float64
 ```
 **What it means:** HR in Hyderabad averages 42,000 (the mean of 40,000 and 44,000); HR in Pune is 45,000.
-**Alternative:** add `.unstack()` to turn locations into columns, or use `as_index=False` to get plain columns (Q25).
+**Alternative:** add `.unstack()` to turn locations into columns, or use `as_index=False` to get plain columns ({{Q25}}).
 **Likely follow-ups:** 1) *How to flatten to normal columns?* `.reset_index()`. 2) *More than one measure?* Named aggregation.
 **Common mistakes:** Writing `groupby("department", "location")` without the list (the second argument means something else and raises an error); expecting empty pairs to show up.
 
@@ -804,7 +806,7 @@ Name: salary, dtype: float64
 - By default groupby uses the group key as the index (the row labels), not as a column.
 - That is fine for lookups, but awkward for merging, exporting to Excel or plotting.
 - `reset_index()` turns the index into a column. It returns a new object, so assign it back.
-- The other route is to set `as_index=False` up front (Q25).
+- The other route is to set `as_index=False` up front ({{Q25}}).
 **Sample data:** five employees in three departments.
 **Code (what you write in the interview):**
 ```python
@@ -862,7 +864,7 @@ print(average_salary)
 1         HR  42000.0
 2         IT  70000.0
 ```
-**What it means:** Same table as the `reset_index()` version in Q24: the department is a column, not the index.
+**What it means:** Same table as the `reset_index()` version in {{Q24}}: the department is a column, not the index.
 **Likely follow-ups:** 1) *Which do you prefer?* `as_index=False` for a one-step flat result; `reset_index()` when chaining after other steps like `.size()` or `.sort_values()`.
 **Common mistakes:** Thinking they give different data (they give the same table here); forgetting to name the column in brackets, so every other column is averaged too.
 
@@ -1125,7 +1127,7 @@ print(attendance)
 0       1            23
 1       2            18
 ```
-**What it means:** Six rows, two per month. The index repeats 0, 1; adding `ignore_index=True` fixes that (Q33). Note that this stacked table does not say which month each row belongs to.
+**What it means:** Six rows, two per month. The index repeats 0, 1; adding `ignore_index=True` fixes that ({{Q33}}). Note that this stacked table does not say which month each row belongs to.
 **Alternative:** label each month while stacking:
 ```python
 attendance = pd.concat([january, february, march], keys=["Jan", "Feb", "Mar"], names=["month"]).reset_index(level="month")
@@ -1244,7 +1246,7 @@ print(salary_comparison)
 ```
 **What it means:** Each employee now shows both years' salary with clear column names, ready for a "pay change" calculation.
 **Likely follow-ups:**
-- *What if you pass the same suffix twice or an empty one?* The same suffix twice gives two columns with the same name (confusing, tested on pandas 3.0.5); an empty string on one side keeps that side's original name.
+- *What if you pass the same suffix twice or an empty one?* The same suffix twice gives two columns with the same name (confusing, tested on pandas 3.0); an empty string on one side keeps that side's original name.
 - *Alternative to suffixes?* Rename the columns before merging.
 
 **Common mistakes:** Expecting suffixes to rename the key column; forgetting to rename and then guessing which of `_x`/`_y` is which table.
@@ -1329,7 +1331,7 @@ print(employees)
 4  Priya       OPS                     NaN
 ```
 **What it means:** Known codes became full names; the unknown "OPS" shows NaN, flagging a code missing from the dictionary.
-**Alternative:** `replace(dept_names)` keeps unknown values unchanged instead of making them NaN (see Q67).
+**Alternative:** `replace(dept_names)` keeps unknown values unchanged instead of making them NaN (see {{Q67}}).
 **Likely follow-ups:**
 - *Keep the original when no match?* `employees["dept_code"].map(dept_names).fillna(employees["dept_code"])`.
 
@@ -1372,7 +1374,7 @@ Name: department, dtype: str
 **What it means:** After `reset_index()` the department is an ordinary column again and can be used in merges, filters and charts.
 **Alternative:** `employees.groupby("department", as_index=False)["salary"].mean()` does it in one step.
 **Likely follow-ups:**
-- *as_index=False vs reset_index()?* Same result here (Q25).
+- *as_index=False vs reset_index()?* Same result here ({{Q25}}).
 
 **Common mistakes:** Re-running `groupby` on the result by the same column name; assuming the column "disappeared".
 
@@ -1414,7 +1416,7 @@ Name: left, dtype: float64
 **Likely follow-ups:**
 - *Why not divide in two steps?* You can: leavers = sum, headcount = size, rate = leavers / headcount.
 
-**Common mistakes:** Forgetting to convert True/False to a number format when displaying; using a percentage of total leavers (a different question, see Q82) instead of within-department rate.
+**Common mistakes:** Forgetting to convert True/False to a number format when displaying; using a percentage of total leavers (a different question, see {{Q82}}) instead of within-department rate.
 
 ### Q40 ⭐⭐ 🟡 Write code to show each employee's salary as a percentage of their department's total payroll.
 **Asked at:** commonly asked (no company-specific report found)
@@ -1700,7 +1702,7 @@ print(combined)
 ```
 **What it means:** Each employee-month matched exactly one payroll row, so 4 rows stay 4 rows.
 **Likely follow-ups:**
-- *How do you check it did not multiply rows?* Compare row counts before and after, or use `validate="1:1"` (Q47).
+- *How do you check it did not multiply rows?* Compare row counts before and after, or use `validate="1:1"` ({{Q47}}).
 
 **Common mistakes:** Merging on emp_id alone; month stored differently in the two tables ("Jan" vs "2026-01").
 
@@ -1765,11 +1767,11 @@ print(merged[merged["_merge"] == "left_only"])
    emp_id   name   salary      _merge
 0       1   Asha      NaN   left_only
 1       2   Ravi  60000.0        both
-2       3  Meena   50000.0        both
+2       3  Meena  50000.0        both
 3       4   John  70000.0        both
 4       5    NaN  45000.0  right_only
    emp_id  name  salary     _merge
-0       1  Asha      NaN   left_only
+0       1  Asha     NaN  left_only
 ```
 **What it means:** Asha is in HRMS but not payroll; emp_id 5 is in payroll but not HRMS.
 **Likely follow-ups:**
@@ -1826,7 +1828,7 @@ dtype: object
 **Say this in the interview:** "I check the data types of both key columns, then print the raw values to look for hidden spaces, different case, or leading zeros, and clean both sides the same way before merging."
 **Explain simply:**
 - Values that look identical can differ invisibly: `"E101"` vs `"E101 "` (trailing space) vs `"e101"` (case).
-- Number vs text: if one side is a number and the other text, pandas raises a `ValueError` about merging int64 and str (tested on pandas 3.0.5); in older versions it could return no matches (from memory, unverified). Convert with `astype`.
+- Number vs text: if one side is a number and the other text, pandas raises a `ValueError` about merging int64 and str. A column that holds a mix of numbers and text can instead silently match only some rows. Convert both sides with `astype`.
 - Also check leading zeros (`007` vs `7`) and Excel-style IDs that became decimals (`101.0`).
 - `isin()` quickly counts how many keys match.
 
@@ -1873,7 +1875,7 @@ print(merged)
 - Left merge keeps every employee from the employees table.
 - Attendance % = days present / working days x 100.
 - John has no attendance record: his values are NaN, so the percentage is NaN (not 0%). That is a data gap to raise, not a real zero.
-- Note the columns turn into floats because of the NaN (see Q49).
+- Note the columns turn into floats because of the NaN (see {{Q49}}).
 
 **Sample data:**
 ```python
@@ -2079,7 +2081,7 @@ All      300  500  800
 **What it means:** East never sold product A, so that cell shows 0 (not NaN) because of `fill_value=0`. The All row and column are the totals.
 **Likely follow-ups:**
 - What if you leave out aggfunc? You get averages, which is wrong if you wanted totals.
-**Common mistakes:** Forgetting the default is mean; using `fill_value` and then being surprised the All totals still look right (they are computed from real data, not the filled zeros).
+**Common mistakes:** Forgetting the default is mean; assuming the All totals are worked out from the filled zeros (they are calculated from the original data, which matters when `aggfunc` is mean).
 
 ### Q56 ⭐⭐ 🟡 How do you apply more than one aggregation function (sum and mean) to a column in pivot_table()?
 **Asked at:** commonly asked (no company-specific report found)
@@ -2173,7 +2175,7 @@ print(attendance_long)
 - After `groupby` on two columns you get a result with a two-level index (department, then gender).
 - `unstack()` takes the last level (gender) and makes it columns: a pivot-style grid.
 - `stack()` squeezes columns back into an index level: long format again.
-- Note: missing combinations become NaN after unstack. In pandas 3.0.5 `stack()` keeps those NaN rows; older versions dropped them by default (from memory, unverified).
+- Note: missing combinations become NaN after unstack. In pandas 3.0 `stack()` keeps those NaN rows; older versions dropped them by default.
 **Sample data:**
 ```python
 import pandas as pd
@@ -2437,7 +2439,7 @@ print(students)
 **What it means:** 72 matches both conditions, but the first listed (>= 80) fails and the second passes, so B.
 **Likely follow-ups:**
 - Missing score? NaN fails every condition and gets the default "C"; set the default or handle NaN explicitly.
-**Common mistakes:** Wrong condition order; forgetting `default` with text choices (numpy 2.5 raises a dtype error; with numbers it fills 0); using `and` instead of `&` when combining conditions.
+**Common mistakes:** Wrong condition order; forgetting `default` with text choices (recent NumPy raises a `TypeError`; with number choices, unmatched rows silently get 0); using `and` instead of `&` when combining conditions.
 
 ### Q64 ⭐⭐ 🟡 Write code to bucket employees into tenure bands (0-1, 1-3, 3+ years) with pd.cut and count each band.
 **Asked at:** commonly asked (no company-specific report found)
@@ -2521,16 +2523,16 @@ print(summary)
 ```
            salary          age
             count     mean max
-department                     
+department
 HR              2  45000.0  35
 IT              3  80000.0  45
   department  salary_count  salary_mean  age_max
 0         HR             2      45000.0       35
 1         IT             3      80000.0       45
             headcount  avg_salary  oldest
-department                               
-HR              2     45000.0      35
-IT              3     80000.0      45
+department
+HR                  2     45000.0      35
+IT                  3     80000.0      45
 ```
 **What it means:** The same numbers, but now every column has one clear name you can use in later code.
 **Likely follow-ups:**
@@ -2700,7 +2702,7 @@ Sales         0    2    1
 **Likely follow-ups:** 1) *Months are in the wrong order (Feb, Jan, Mar).* Pandas sorts text alphabetically; reorder with `leavers_table[["Jan", "Feb", "Mar"]]`, or store months as real dates. 2) *How do I add totals?* `pd.crosstab(..., margins=True)`.
 **Common mistakes:** Forgetting `fill_value=0` in `pivot_table`; leaving month names as text so they sort alphabetically; counting with a column that has missing values (use `size`/`crosstab`, not `count` on a column).
 
-### Q70 ⭐ 🟡 How do you get the latest record per employee using groupby when an employee appears several times?
+### Q70 ⭐⭐ 🟡 How do you get the latest record per employee using groupby when an employee appears several times?
 **Asked at:** commonly asked (no company-specific report found); "latest row per ID" is a standard dedupe task in analyst prep lists.
 **What the interviewer is checking:** Whether you sort before you pick, and whether you know the date must be a real date and not text.
 **Say this in the interview:** "I sort by date so the newest record is last, then take the last row of each employee group with `groupby('emp_id').tail(1)`."
@@ -2745,7 +2747,7 @@ print(latest_records)
 1     101  2025-06-01   55000
 ```
 **What it means:** One row per employee, each being their most recent update. The rows come out in date order, not employee order.
-**Alternative:** `records.loc[records.groupby("emp_id")["update_date"].idxmax()]` picks the row with the biggest date per employee, and no sorting is needed. `sort_values("update_date").drop_duplicates("emp_id", keep="last")` also gives the same rows (both give the same rows).
+**Alternative:** `records.loc[records.groupby("emp_id")["update_date"].idxmax()]` picks the row with the biggest date per employee, and no sorting is needed. `sort_values("update_date").drop_duplicates("emp_id", keep="last")` gives the same rows.
 **Likely follow-ups:** 1) *What if two records share the same latest date?* `tail(1)` takes whichever sorted last; add a second sort column (like a record ID) to make it predictable. 2) *Why not `groupby().last()`?* It returns the last non-null value of each column separately, which can mix values from different rows.
 **Common mistakes:** Not sorting first; sorting dates stored as text; using `groupby().max()` on every column, which builds a row that never existed.
 
@@ -2879,10 +2881,10 @@ Sales    60000.0
 Name: salary, dtype: float64
 ```
 **What it means:** Both give the same answer here, so choose the faster, simpler `agg`.
-**Likely follow-ups:** 1) *When is apply the right tool?* When the output is not one value per group, for example the top 3 rows per group. 2) *Is there something between them?* `transform` keeps the original row count (Q13).
+**Likely follow-ups:** 1) *When is apply the right tool?* When the output is not one value per group, for example the top 3 rows per group. 2) *Is there something between them?* `transform` keeps the original row count ({{Q13}}).
 **Common mistakes:** Using `apply` for a plain mean or sum; writing a Python loop over groups; forgetting apply can return a different shape than agg.
 
-### Q74 ⭐ 🟡 Why is iterrows() slow, and what are faster alternatives for row-wise logic?
+### Q74 ⭐⭐ 🟡 Why is iterrows() slow, and what are faster alternatives for row-wise logic?
 **Asked at:** commonly asked (no company-specific report found); the apply vs vectorised theme is covered by Towards Data Science articles.
 **What the interviewer is checking:** That you think in whole columns, not one row at a time.
 **Say this in the interview:** "`iterrows` builds a new Series object for every row and runs Python on each, so it is slow. I use vectorised column maths first, then `np.where`, `map` or `apply` if I must."
@@ -2890,7 +2892,7 @@ Name: salary, dtype: float64
 - "Vectorised" means one operation on the whole column at once, run in fast compiled code.
 - `iterrows` loops one row at a time in plain Python and creates an object per row. On 200,000 rows a test took about 3.4 seconds against 0.001 seconds for one vectorised line (machine-specific).
 - `iterrows` also turns each row into one Series. Mixed columns (numbers and text) become one common type, so numbers can lose their original type.
-- Order of preference: column maths, `np.where` or `np.select` for if/else, `map` with a dictionary, `apply` (axis=1), `itertuples` last.
+- Order of preference: column maths, `np.where` or `np.select` for if/else, `map` with a dictionary, and only then a loop such as `itertuples` or `apply` (axis=1).
 
 **Sample data:**
 
@@ -2992,7 +2994,7 @@ IT          70000.0  80000.0
 **Explain simply:**
 - Joining inside the loop copies the growing table again at each step: 12 monthly files means 12 copies of bigger and bigger data.
 - Appending to a plain Python list is cheap; one `concat` at the end copies the data once.
-- The old `DataFrame.append` was removed in pandas 2.0 for the same reason (from memory, unverified here); `pd.concat` is the replacement.
+- The old `DataFrame.append` was removed in pandas 2.0 for the same reason; `pd.concat` is the replacement.
 
 **Sample data:** three small files, each with the columns `emp` and `days`:
 
@@ -3063,7 +3065,7 @@ print(trained_and_certified)
 ```
 **What it means:** Employees 3 and 4 are both trained and certified.
 **Alternative:** `trained[trained["emp_id"].isin(certified["emp_id"])]` keeps the trained rows whose ID is in the certified list. It never multiplies rows if the certified list has duplicates.
-**Likely follow-ups:** 1) *Trained but not certified?* Use `~isin(...)` (Q17). 2) *Using sets?* `set(a) & set(b)`.
+**Likely follow-ups:** 1) *Trained but not certified?* Use `~isin(...)` ({{Q17}}). 2) *Using sets?* `set(a) & set(b)`.
 **Common mistakes:** Duplicate IDs creating extra rows; IDs stored as text in one table and numbers in the other (no match).
 
 ### Q78 ⭐ 🟡 What does the observed argument do when grouping by a categorical column?
@@ -3073,7 +3075,7 @@ print(trained_and_certified)
 **Explain simply:**
 - A categorical column is one with a fixed set of labels, such as pay grades A, B, C.
 - If grade C exists in the list but nobody has it, `observed=False` still prints a C row (NaN for a mean, 0 for a count).
-- Version note (tested on pandas 3.0.5): the default is now `observed=True`, so empty categories are hidden unless you ask for them. In older pandas 2.x the default was `False` with a warning (from memory, unverified here). Write it explicitly so your code behaves the same everywhere.
+- Version note (pandas 3.0): the default is now `observed=True`, so empty categories are hidden unless you ask for them. In older pandas 2.x the default was `False`, with a warning in later 2.x versions. Write it explicitly so your code behaves the same everywhere.
 - Showing empty categories is useful for complete reports; hiding them gives a cleaner result.
 
 **Sample data:** Grade is categorical with allowed values A, B, C. Rows: A 50000, A 60000, B 70000. Nobody is in C.
@@ -3157,7 +3159,7 @@ print(headcount)
 3         IT   Apr         14            12.333333
 4         HR   Jan          5                  NaN
 5         HR   Feb          6                  NaN
-6         HR   Mar          7            6.000000
+6         HR   Mar          7             6.000000
 ```
 **What it means:** IT in March is (10 + 12 + 11) / 3 = 11. HR's first full window ends in March, and nothing from IT leaks into it.
 **Alternative:** `headcount.groupby("department")["headcount"].rolling(3, min_periods=1).mean().reset_index(level=0, drop=True)` gives partial averages for early months; the extra `reset_index` is needed to line the result up with the original rows.
@@ -3209,7 +3211,7 @@ print(result)
 **Likely follow-ups:** 1) *Date before any change?* The row gets NaN. 2) *Limit how far back?* Use `tolerance=pd.Timedelta("30D")`.
 **Common mistakes:** Not sorting both tables; forgetting `by=` and mixing employees; using an exact merge for date lookups.
 
-### Q81 ⭐ 🔴 Write code to find the second-highest salary in each department.
+### Q81 ⭐⭐ 🔴 Write code to find the second-highest salary in each department.
 **Asked at:** commonly asked (no company-specific report found); "second-highest salary" is a classic SQL question adapted to pandas.
 **What the interviewer is checking:** How you handle ties (two people with the same salary) and departments with fewer than two distinct salaries.
 **Say this in the interview:** "I rank salaries inside each department with `rank(method='dense')`, highest first, and keep rank 2. Dense rank means ties share a rank and the next rank is not skipped, so the second-highest salary is a real second value."
@@ -3296,14 +3298,14 @@ print(leavers_by_department)
   department  leavers  share_pct  above_25_pct
 0         HR        1       12.5         False
 1         IT        2       25.0         False
-2         Ops        2       25.0         False
-3       Sales        3       37.5          True
+2        Ops        2       25.0         False
+3      Sales        3       37.5          True
 ```
 **What it means:** Sales causes 37.5% of all exits, so only Sales is flagged. IT and Ops sit exactly at 25%, which is not "more than".
 **Likely follow-ups:** 1) *Is this the attrition rate?* No: the rate divides by each department's average headcount. 2) *Share without an extra column?* `value_counts(normalize=True) * 100`.
 **Common mistakes:** Dividing by department headcount instead of total leavers; using `>=` when asked "more than"; forgetting the share is of a total that must include every department.
 
-### Q83 ⭐ 🔴 How would you reconcile two employee lists (HRMS and payroll) to find missing, extra and mismatched records using merge?
+### Q83 ⭐⭐ 🔴 How would you reconcile two employee lists (HRMS and payroll) to find missing, extra and mismatched records using merge?
 **Asked at:** commonly asked (no company-specific report found); an HR reconciliation task, gap-fill without a direct source.
 **What the interviewer is checking:** That you use an outer merge with `indicator=True` to classify rows, then compare values on matched rows.
 **Say this in the interview:** "I outer-merge on employee ID with `indicator=True`. That adds a column telling me whether each row is in HRMS only, payroll only, or both. For the 'both' rows I compare the fields, like salary, to find mismatches."
@@ -3355,11 +3357,11 @@ print(salary_mismatch)
 ```text
    emp_id  salary_hrms  salary_payroll     _merge
 0       1      50000.0             NaN  left_only
-   emp_id  salary_hrms  salary_payroll     _merge
+   emp_id  salary_hrms  salary_payroll      _merge
 4       5          NaN         90000.0  right_only
-   emp_id  salary_hrms  salary_payroll     _merge
+   emp_id  salary_hrms  salary_payroll _merge
 2       3      70000.0         72000.0   both
 ```
 **What it means:** Employee 1 is missing from payroll, employee 5 is in payroll but not in HRMS, and employee 3 is in both but paid 72000 instead of 70000.
-**Likely follow-ups:** 1) *Duplicate IDs?* Check `duplicated("emp_id")` first or the merge multiplies rows (Q16). 2) *Does merge compare NaN fields well?* `NaN != NaN` is True, so blanks on both sides look like mismatches; fill or handle them first.
+**Likely follow-ups:** 1) *Duplicate IDs?* Check `duplicated("emp_id")` first or the merge multiplies rows ({{Q16}}). 2) *Does merge compare NaN fields well?* `NaN != NaN` is True, so blanks on both sides look like mismatches; fill or handle them first.
 **Common mistakes:** Using inner merge (hides missing records); not using `indicator=True`; comparing text with different spacing or case; IDs of different types.

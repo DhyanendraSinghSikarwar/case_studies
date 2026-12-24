@@ -109,13 +109,13 @@ print(employee["salary"])
 **Common mistakes:** Storing a record as a list and forgetting what each position means; expecting dict keys to be duplicated.
 
 ### Q4 ⭐⭐⭐ 🟢 What does mutable versus immutable mean in Python, and which common types are which?
-**Asked at:** commonly asked (no company-specific report found); it is the usual follow-up to list vs tuple (see Q1).
+**Asked at:** commonly asked (no company-specific report found); it is the usual follow-up to list vs tuple (see {{Q1}}).
 **What the interviewer is checking:** That you understand "changed in place" versus "a new object is made".
 **Say this in the interview:** "Mutable means the object can be changed after it is created: list, dict and set. Immutable means it cannot: int, float, str, bool and tuple. When you seem to change an immutable value, Python actually builds a new one."
 **Explain simply:**
 - Mutable: list, dict, set.
 - Immutable: int, float, str, bool, tuple.
-- Why it matters: if two names point to the same mutable list, changing one changes both (see Q17).
+- Why it matters: if two names point to the same mutable list, changing one changes both (see {{Q17}}).
 - Immutable types are safe as dictionary keys; mutable ones are not.
 **Code (what you write in the interview):**
 ```python
@@ -140,7 +140,7 @@ Asha ASHA
 TypeError: 'tuple' object does not support item assignment
 ```
 **What it means:** The list was edited in place; the string stayed the same and gave back a new one; the tuple refused the edit.
-**Likely follow-ups:** 1) *Is a tuple holding a list immutable?* The tuple's slots are fixed, but the inner list can still change. 2) *Mutable default argument trap?* See Q46.
+**Likely follow-ups:** 1) *Is a tuple holding a list immutable?* The tuple's slots are fixed, but the inner list can still change. 2) *Mutable default argument trap?* See {{Q46}}.
 **Common mistakes:** Thinking `name = name + "x"` changes the old string (it creates a new one); calling a tuple "completely unchangeable" when it holds a list.
 
 ### Q5 ⭐⭐⭐ 🟢 Write code to count how many times each department appears in a list of employee departments using a dictionary.
@@ -288,7 +288,7 @@ Hiring, openings left: 2
 Hiring, openings left: 1
 ```
 **What it means:** The for loop ran 3 times because 3 months were given; the while loop ran until openings hit 0.
-**Likely follow-ups:** 1) *What is an infinite loop?* A while loop whose condition never becomes false. 2) *How do you exit early?* `break` (see Q33).
+**Likely follow-ups:** 1) *What is an infinite loop?* A while loop whose condition never becomes false. 2) *How do you exit early?* `break` (see {{Q33}}).
 **Common mistakes:** Forgetting `openings -= 1` in the while loop (it runs forever); expecting `range(1, 4)` to include 4.
 
 ### Q10 ⭐⭐⭐ 🟢 How do you define a function in Python, and what is the difference between print and return?
@@ -613,7 +613,7 @@ print(len(employee_ids), len(unique_ids))
 5 3
 ```
 **What it means:** The 5 IDs had only 3 distinct employees. I used `sorted` only to print them in a steady order, because a set has no fixed order.
-**Likely follow-ups:** 1) *How do you remove duplicates and keep the order?* Loop and add only unseen items, or `list(dict.fromkeys(items))` (next question in this part). 2) *Can a set hold a list?* No, set items must be immutable (a tuple is fine).
+**Likely follow-ups:** 1) *How do you remove duplicates and keep the order?* Loop and add only unseen items, or `list(dict.fromkeys(items))` (see {{Q20}}). 2) *Can a set hold a list?* No, set items must be immutable (a tuple is fine).
 **Common mistakes:** Expecting the original order after `set()`; writing `{}` for an empty set (that makes a dict).
 
 ### Q20 ⭐⭐⭐ 🟢 How do you remove duplicates from a list while keeping the original order?
@@ -707,7 +707,7 @@ print(sorted_salaries)
 ```
 **What it means:** Salaries are ranked top to bottom. Note "asha" came last only because it starts with a small letter.
 **Alternative:** `sorted(employee_names, key=str.lower)` ignores capitals and would put "asha" first.
-**Likely follow-ups:** 1) *Can you sort in place?* Yes, `list.sort()` (see Q23). 2) *How do you sort names ignoring case?* Use `key=str.lower`.
+**Likely follow-ups:** 1) *Can you sort in place?* Yes, `list.sort()` (see {{Q23}}). 2) *How do you sort names ignoring case?* Use `key=str.lower`.
 **Common mistakes:** Forgetting `reverse=True`; expecting `sorted()` to change the original list; mixed-case names sorting unexpectedly.
 
 ### Q23 ⭐⭐⭐ 🟡 What is the difference between sort() and sorted() on a list?
@@ -848,7 +848,7 @@ print("45000" + "5") # text joins, numbers would add
 450005
 ```
 **What it means:** The same digits behave differently depending on the type, so convert first.
-**Likely follow-ups:** 1) *What if the text is not a number?* ValueError (see Q27). 2) *How do you round?* Use `round()`.
+**Likely follow-ups:** 1) *What if the text is not a number?* ValueError (see {{Q27}}). 2) *How do you round?* Use `round()`.
 **Common mistakes:** Adding numbers stored as text; expecting `int(7.9)` to give 8; `int("45.5")` fails (convert with `float` first).
 
 ### Q27 ⭐⭐ 🟢 What happens when you try to convert the string 'abc' to an integer, and how do you handle it safely?
@@ -1089,7 +1089,7 @@ for score in [5, 4, 3, 2]:
 2 Needs improvement
 ```
 **What it means:** Each score gets exactly one band.
-**Likely follow-ups:** 1) *What about a score of 4.5?* It lands in "Meets" with this code; ask the interviewer whether scores can be decimals and use `>= 5` if they can reach 5. 2) *How in pandas?* `df["score"].apply(rating_band)` or `pd.cut`.
+**Likely follow-ups:** 1) *What about a score of 4.5?* It lands in "Meets" with this code, because only exactly 5 is "Outstanding"; ask the interviewer whether decimal scores are possible and where each cut-off should be. 2) *How in pandas?* `df["score"].apply(rating_band)` or `pd.cut`.
 **Common mistakes:** Writing `elif score == 3 or 4` (always true); wrong order, such as testing `>= 3` first so 5 becomes "Meets"; missing colons or indentation.
 
 ### Q35 ⭐⭐ 🟢 What are the Python boolean operators and, or, not, and what values count as False (truthy and falsy)?
@@ -1163,10 +1163,10 @@ False
 True
 ```
 **What it means:** Employee 102 and the key "Ravi" exist; 45000 is a value, so you must look in `.values()`.
-**Likely follow-ups:** 1) *Does it work on strings?* Yes, `"av" in "Ravi"` is True (substring). 2) *Which is faster on big data?* Set or dictionary (see Q55).
+**Likely follow-ups:** 1) *Does it work on strings?* Yes, `"av" in "Ravi"` is True (substring). 2) *Which is faster on big data?* Set or dictionary (see {{Q55}}).
 **Common mistakes:** Expecting `in` on a dictionary to search values; confusing `in` (test) with the `for x in` loop.
 
-### Q37 ⭐⭐ 🟢 Write code to find the second highest salary in a list.
+### Q37 ⭐⭐⭐ 🟢 Write code to find the second highest salary in a list.
 **Asked at:** commonly asked (no company-specific report found); the SQL version (second highest salary) is reported at Tiger Analytics (single anecdote), and the Python version is a standard follow-up.
 **What the interviewer is checking:** Whether you handle duplicates in the top value.
 **Say this in the interview:** "I remove duplicates with a set, sort from highest to lowest, and take the item at index 1. Removing duplicates matters because two people could share the top salary."
@@ -1223,7 +1223,7 @@ print(merged_salaries)
 ```
 **What it means:** The lists are joined in order. In the dictionary, Asha's February salary replaced her January one.
 **Alternative:** `salaries_jan.update(salaries_feb)` merges into the first dictionary in place. `first_list.extend(second_list)` does the same for lists.
-**Likely follow-ups:** 1) *How do you keep both salaries for a repeated key?* Store a list of values per key. 2) *Does a list merge remove duplicates?* No, wrap with a set or use the order-keeping loop from Q20.
+**Likely follow-ups:** 1) *How do you keep both salaries for a repeated key?* Store a list of values per key. 2) *Does a list merge remove duplicates?* No, wrap with a set or use the order-keeping loop from {{Q20}}.
 **Common mistakes:** Trying `+` on dictionaries (TypeError); forgetting that the later dictionary overwrites; confusing `append` (adds one item) with `extend` (adds many).
 
 ### Q39 ⭐⭐ 🟢 What is a dictionary comprehension? Write one that maps each employee name to a bonus of 10 percent of salary.
@@ -1361,7 +1361,7 @@ print(final_salary(base=40000, bonus_percent=5))  # named arguments
 **What it means:** Without a second value the 10 percent default applies; passing one replaces it.
 **Likely follow-ups:**
 - Positional vs keyword arguments? Positional goes by order; keyword goes by name and order does not matter.
-- Any danger with defaults? Yes, mutable defaults (see Q46).
+- Any danger with defaults? Yes, mutable defaults (see {{Q46}}).
 **Common mistakes:** Using the two words as if they were identical; putting a default parameter before a non-default one (SyntaxError).
 
 ### Q43 ⭐⭐ 🟢 What are *args and **kwargs in a function definition?
@@ -1682,7 +1682,7 @@ for employee in employees:
 **What the interviewer is checking:** Do you know the built-in tool for counting?
 **Say this in the interview:** "`Counter` counts how many times each item appears and behaves like a dictionary. `most_common(3)` returns the top three as (item, count) pairs."
 **Explain simply:**
-- It replaces the manual loop with a counting dictionary (see Q5).
+- It replaces the manual loop with a counting dictionary (see {{Q5}}).
 - `most_common(n)` sorts by count, highest first.
 - Ties keep first-seen order.
 **Sample data:** ten department entries.
@@ -1904,7 +1904,7 @@ Ravi earns 45000
 Ravi earns 45,000 per month
 ```
 **What it means:** The program collected two values and built a readable sentence. Because `salary` was converted with `int`, we could also add or compare it.
-**Likely follow-ups:** 1) *What if the user types "abc" for salary?* `int("abc")` raises a ValueError; wrap it in try/except (see Q27). 2) *Older way?* `"{} earns {}".format(name, salary)` or `%` formatting; f-strings are the modern, shorter choice.
+**Likely follow-ups:** 1) *What if the user types "abc" for salary?* `int("abc")` raises a ValueError; wrap it in try/except (see {{Q27}}). 2) *Older way?* `"{} earns {}".format(name, salary)` or `%` formatting; f-strings are the modern, shorter choice.
 **Common mistakes:** Forgetting the `f` before the quote (the braces print literally); forgetting `int()` so `"45000" + 1000` fails; mixing quote types inside the f-string.
 
 ### Q59 ⭐ 🟢 How do you add comments and docstrings in Python, and why are they useful?
@@ -1943,7 +1943,7 @@ print(attrition_rate(12, 150))
 - `None` is Python's way of saying "nothing here / not known". Its type is `NoneType`.
 - `0` is a number (a bonus of zero rupees is a real fact). `""` is a text with no characters.
 - They are not equal: `None == 0` and `None == ""` are both False.
-- Check for it with `is None` (see Q68).
+- Check for it with `is None` (see {{Q68}}).
 - This is the same idea as a blank cell or NaN (missing) in pandas.
 **Code (what you write in the interview):**
 ```python
@@ -1970,7 +1970,7 @@ False False
 55000.0
 ```
 **What it means:** Only `manager` is truly "nothing". Ignoring the missing salary gives an average of 55,000; treating it as 0 would have given 36,667.
-**Likely follow-ups:** 1) *Is None truthy?* No, it is falsy like 0 and "" (see Q35). 2) *What does a function return if it has no return line?* None.
+**Likely follow-ups:** 1) *Is None truthy?* No, it is falsy like 0 and "" (see {{Q35}}). 2) *What does a function return if it has no return line?* None.
 **Common mistakes:** Filling missing values with 0 without thinking; using `== None` instead of `is None`; trying to add `None` to a number (TypeError).
 
 ### Q61 ⭐ 🟢 What is the difference between the pop(), remove() and del operations on a list?
@@ -2004,7 +2004,7 @@ Ravi ['Asha', 'Meena', 'Ravi', 'Kiran']
 ```
 **What it means:** `pop(1)` took out the first Ravi; `remove("Ravi")` took out the second one; `del` dropped Asha. (I checked: `employees.remove("Zoya")` raises `ValueError: list.remove(x): x not in list`.)
 **Likely follow-ups:** 1) *How to remove all matches?* Build a new list: `[n for n in employees if n != "Ravi"]`. 2) *pop on an empty list?* IndexError.
-**Common mistakes:** Expecting `remove` to delete every match; expecting `del` to return the item; removing items inside a loop over the same list (see Q53).
+**Common mistakes:** Expecting `remove` to delete every match; expecting `del` to return the item; removing items inside a loop over the same list (see {{Q53}}).
 
 ### Q62 ⭐ 🟢 How do you count the occurrences of an item in a list, and how do you find its position (count and index)?
 **Asked at:** commonly asked (no company-specific report found); frequency counting is a standard coding-round pattern.
@@ -2014,7 +2014,7 @@ Ravi ['Asha', 'Meena', 'Ravi', 'Kiran']
 - `count("HR")` scans the list and returns a number, 0 if there is none.
 - `index("IT")` returns the position of the **first** match only.
 - Positions start from 0, so the first item is position 0.
-- To count every item at once, use a dictionary or `Counter` (see Q5, Q51).
+- To count every item at once, use a dictionary or `Counter` (see {{Q5}}, {{Q51}}).
 **Sample data:** `departments = ["HR", "IT", "HR", "Sales", "HR", "IT"]`
 **Code (what you write in the interview):**
 ```python
@@ -2106,7 +2106,7 @@ print(len(employee_record))
 - **Function:** `len(x)`, `sum(x)`, `max(x)`, `sorted(x)`. Called by name, data goes inside brackets.
 - **Method:** a function that lives inside an object type (list, string, dict). Called as `object.method()`.
 - Methods act on the object they are attached to: `salaries.append(55000)` changes that very list.
-- `sorted(x)` is a function that returns a new list; `x.sort()` is a method that changes the list in place (see Q23).
+- `sorted(x)` is a function that returns a new list; `x.sort()` is a method that changes the list in place (see {{Q23}}).
 **Code (what you write in the interview):**
 ```python
 salaries = [50000, 42000, 61000]
@@ -2169,7 +2169,7 @@ print(result)   # 120
 ### Q67 ⭐ 🟡 What is a decorator in Python, in simple terms, and have you used one?
 **Asked at:** commonly asked (no company-specific report found); a differentiator more than a core DA topic.
 **What the interviewer is checking:** Whether you can explain it simply and are honest about real use.
-**Say this in the interview:** "A decorator is a wrapper that adds behaviour to a function without changing the function's own code; you put `@name` above the function. I have mostly used built-in ones like `@property` or `@st.cache_data`; writing my own is less common in analysis work." (Say only what is true for you.)
+**Say this in the interview:** "A decorator is a wrapper that adds behaviour to a function without changing the function's own code; you put `@name` above the function. I have mostly used ready-made ones like `@property` or Streamlit's `@st.cache_data`; writing my own is less common in analysis work." (Say only what is true for you.)
 **Explain simply:**
 - A function can be passed around like any value, so one function can take another and return an upgraded version.
 - `@show_progress` above `def total_payroll` is shorthand for `total_payroll = show_progress(total_payroll)`.
@@ -2198,7 +2198,7 @@ Done
 153000
 ```
 **What it means:** The payroll function itself only sums; the decorator printed messages around it.
-**Likely follow-ups:** 1) *What is `*args`?* It collects all positional arguments (see Q43). 2) *Common built-ins?* `@property`, `@staticmethod`, `functools.lru_cache`.
+**Likely follow-ups:** 1) *What is `*args`?* It collects all positional arguments (see {{Q43}}). 2) *Common built-ins?* `@property`, `@staticmethod`, `functools.lru_cache`.
 **Common mistakes:** Forgetting to `return result` inside the wrapper (function then returns None); claiming you use them daily when you do not.
 
 ### Q68 ⭐ 🟡 What is the difference between is None and == None, and why do analysts check for None before calculating?
@@ -2209,7 +2209,7 @@ Done
 - `None` is a single object in Python, so `is` is the exact test for it (PEP 8, Python's style guide, recommends `is None`).
 - `== None` gives the same answer for normal values, but a class can redefine `==`, and tools like NumPy or pandas can return something unexpected. `is None` cannot be redefined.
 - Why check before calculating: `50000 + None` raises `TypeError`. A missing salary in a loop stops the whole report.
-- Decide what to do: skip the value, fill it, or flag it, rather than silently treating it as 0 (see Q60).
+- Decide what to do: skip the value, fill it, or flag it, rather than silently treating it as 0 (see {{Q60}}).
 **Code (what you write in the interview):**
 ```python
 bonus = None
@@ -2243,7 +2243,7 @@ True
 **Explain simply:**
 - `if / elif / else` tests conditions top to bottom and stops at the first one that is true, so order matters.
 - The boundaries need a decision: "1-3" here means 1 to 3 inclusive, and "over 3" means above 3. Ask the interviewer.
-- A **list comprehension** builds a new list by running the function on each item (see Q7).
+- A **list comprehension** builds a new list by running the function on each item (see {{Q7}}).
 **Sample data:** `tenures = [0.5, 1, 2.5, 3, 3.5, 8]`
 **Code (what you write in the interview):**
 ```python
@@ -2278,8 +2278,8 @@ print(bands)
 **Explain simply:**
 - Codes: P = present, A = absent, L = leave.
 - The dictionary is a tally sheet: key = status, value = number of days.
-- Starting every count at 0 first avoids a KeyError when a status is never used (see Q14).
-- For an unknown set of statuses use `counts.get(status, 0) + 1` (see Q5).
+- Starting every count at 0 first avoids a KeyError when a status is never used (see {{Q14}}).
+- For an unknown set of statuses use `counts.get(status, 0) + 1` (see {{Q5}}).
 **Sample data:** 10 days: `P P A P L P P A P P`
 **Code (what you write in the interview):**
 ```python

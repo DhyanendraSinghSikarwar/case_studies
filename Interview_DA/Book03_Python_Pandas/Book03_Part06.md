@@ -37,11 +37,11 @@ dtype: int64
 **What it means:** Salary has 2 gaps, department has 1, name is complete. I would look at salary first.
 **Likely follow-ups:**
 - *How do you see this as a percentage?* `employees.isna().mean() * 100`.
-- *Does a blank text like "" count?* No, `isna()` ignores empty strings (see Q16).
+- *Does a blank text like "" count?* No, `isna()` ignores empty strings (see {{Q16}}).
 
 **Common mistakes:** Using `df.count()` and forgetting it counts the non-missing cells; looking only at `head()` and missing gaps further down.
 
-### Q2 ⭐⭐⭐ 🟢 What is the difference between isna() and isnull() in pandas?
+### Q2 ⭐⭐ 🟢 What is the difference between isna() and isnull() in pandas?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** A quick "do you know the library" trivia check.
 **Say this in the interview:** "There is no difference. `isnull()` is just another name for `isna()`. I use `isna()` because it matches `dropna()` and `fillna()`."
@@ -85,7 +85,7 @@ True
 **Explain simply:**
 - A **duplicate** is a row identical to an earlier one in every column.
 - The original table is not changed unless you assign the result back.
-- To judge duplicates on only some columns, use `subset` (see Q9).
+- To judge duplicates on only some columns, use `subset` (see {{Q9}}).
 
 **Sample data:** Ravi appears twice, exactly the same.
 **Code (what you write in the interview):**
@@ -125,7 +125,7 @@ print(employees_clean)
 - The first copy is marked False by default, so it is not shown.
 - `sum()` on the result counts the repeats.
 
-**Sample data:** Same 4 rows as Q3.
+**Sample data:** Same 4 rows as {{Q3}}.
 **Code (what you write in the interview):**
 ```python
 import pandas as pd
@@ -147,7 +147,7 @@ print("Number of duplicate rows:", is_repeat.sum())
 2          102  Ravi         IT
 Number of duplicate rows: 1
 ```
-**What it means:** One repeated row exists. To see both copies, use `keep=False` (Q31).
+**What it means:** One repeated row exists. To see both copies, use `keep=False` ({{Q31}}).
 **Likely follow-ups:**
 - *How do you check only some columns?* `duplicated(subset=["employee_id"])`.
 
@@ -189,7 +189,7 @@ Data columns (total 3 columns):
 dtypes: float64(1), str(2)
 memory usage: 228.0 bytes
 ```
-**What it means:** Salary and join_date each have one gap, and join_date is text, so I need `pd.to_datetime()`. (Output shown from pandas 3.0.5; older versions print `DataFrame` as `pandas.core.frame.DataFrame` and `object` for text.)
+**What it means:** Salary and join_date each have one gap, and join_date is text, so I need `pd.to_datetime()`. (Output shown from pandas 3.0; older versions print `DataFrame` as `pandas.core.frame.DataFrame` and `object` for text.)
 **Likely follow-ups:**
 - *What comes after info()?* `describe()` for number ranges, then `isna().sum()` and `duplicated().sum()`.
 
@@ -235,7 +235,7 @@ dtype: object
 ```
 **What it means:** employee_id is now a number. (Older pandas prints `object` where this shows `str`.)
 **Likely follow-ups:**
-- *What if one value is "N/A"?* `astype(int)` fails; use `pd.to_numeric(errors="coerce")` (Q10, Q24).
+- *What if one value is "N/A"?* `astype(int)` fails; use `pd.to_numeric(errors="coerce")` ({{Q10}}, {{Q24}}).
 
 **Common mistakes:** Forgetting to assign back; converting dirty text with `astype` and getting a ValueError.
 
@@ -278,7 +278,7 @@ print(employees.fillna({"rating": 0}))
 ```
 **What it means:** `dropna()` left only 1 of 4 rows, which shows how costly it can be. `fillna` kept all rows, but filling rating with 0 is questionable (a 0 looks like a real bad score).
 **Likely follow-ups:**
-- *Which columns does dropna check?* All, unless you pass `subset=` (Q17).
+- *Which columns does dropna check?* All, unless you pass `subset=` ({{Q17}}).
 
 **Common mistakes:** Running `dropna()` on a wide table and losing almost every row; filling with 0 when 0 has a real meaning.
 
@@ -290,7 +290,7 @@ print(employees.fillna({"rating": 0}))
 - **Mean** = average; one huge salary drags it up.
 - **Median** = middle value; barely moves for extreme values.
 - **Constant** = a fixed value you choose; good for categories ("Unknown"), risky for numbers.
-- Even better when possible: fill with the department median (Q29).
+- Even better when possible: fill with the department median ({{Q29}}).
 
 **Sample data:** Priya earns 400,000, far above the others; Ravi's salary is missing.
 **Code (what you write in the interview):**
@@ -360,7 +360,7 @@ print(employees.drop_duplicates(subset="employee_id", keep=False))
 ```
 **What it means:** With `keep="last"` the Finance row survives; with `keep=False` employee 102 vanishes entirely.
 **Likely follow-ups:**
-- *How do you keep the most recent record?* Sort by date, then `keep="last"` (Q12).
+- *How do you keep the most recent record?* Sort by date, then `keep="last"` ({{Q12}}).
 
 **Common mistakes:** Assuming pandas keeps the "best" or newest row; forgetting to sort first.
 
@@ -444,9 +444,9 @@ print(outliers)
     name  salary
 5  Kiran  400000
 ```
-**What it means:** Salaries outside 28,500 to 64,500 are flagged; only Kiran. Flagged does not mean wrong: he may be a real senior leader, so check before removing.
+**What it means:** Salaries outside 28,500 to 64,500 are flagged; only Kiran. Flagged does not mean wrong: the person may be a real senior leader, so check before removing.
 **Likely follow-ups:**
-- *When is IQR better than z-score?* On skewed data or small samples, since it does not depend on the mean (Q33).
+- *When is IQR better than z-score?* On skewed data or small samples, since it does not depend on the mean ({{Q33}}).
 
 **Common mistakes:** Deleting outliers automatically; forgetting `|` (or) and using `and`; missing parentheses around each condition.
 
@@ -550,7 +550,7 @@ print(employees)
 - Filtering (`df[df.salary > 40000]`) may return a **view** (a window on the original) or a **copy** (separate data); pandas could not always tell, so it warned.
 - **Chained assignment** = two steps in a row, like `df[mask]["col"] = x`. The change may land on a throwaway copy.
 - Fix 1: `.copy()` after the filter. Fix 2: `df.loc[mask, "col"] = x`.
-- Verified here with pandas 3.0.5: that warning no longer exists. Pandas 3 uses **Copy-on-Write** (every result behaves as its own copy), so filtered tables are always independent, and chained assignment on the original raises a `ChainedAssignmentError` warning and does nothing. Pandas 2.x and older still show `SettingWithCopyWarning`.
+- Verified here with pandas 3.0: that warning no longer exists. Pandas 3 uses **Copy-on-Write** (every result behaves as its own copy), so filtered tables are always independent, and chained assignment on the original raises a `ChainedAssignmentError` warning and does nothing. Pandas 2.x and older still show `SettingWithCopyWarning`.
 
 **Sample data:** 4 employees; we want a bonus column for those above 40,000.
 **Code (what you write in the interview):**
@@ -578,7 +578,7 @@ print(high_earners)
 2  Meena   52000   5000
 3   John   48000   5000
 ```
-**What it means:** The safe version is clear in every pandas version. (On pandas 2.x the "risky" lines print `SettingWithCopyWarning`; on 3.0.5 they ran silently, as checked.)
+**What it means:** The safe version is clear in every pandas version. (On pandas 2.x the "risky" lines print `SettingWithCopyWarning`; on pandas 3.0 they ran silently, as checked.)
 **Likely follow-ups:**
 - *How do you update the original?* `employees.loc[employees["salary"] > 40000, "bonus"] = 5000`.
 
@@ -815,7 +815,7 @@ print(employees["name"].tolist())
 - Computers treat 'hr', 'HR' and 'HR ' as three different values.
 - Chain `.str.strip()` then `.str.upper()` (or `.lower()`, or `.title()` for names).
 - Check with `value_counts()` afterwards.
-- Real spelling differences ('Human Resources' vs 'HR') need a replace or map (see Q23).
+- Real spelling differences ('Human Resources' vs 'HR') need a replace or map (see {{Q23}}).
 **Sample data:** Department column typed by different people.
 **Code (what you write in the interview):**
 ```python
@@ -849,7 +849,7 @@ Name: count, dtype: int64
 - `format="%d-%m-%Y"` says day-month-year (`%d` day, `%m` month, `%Y` four-digit year).
 - Without a format, '03-04-2025' can be read as 4 March or 3 April; Indian data is usually day first.
 - Once converted, `.dt.year`, `.dt.month`, `.dt.day_name()` work.
-- Bad values raise an error unless you use `errors="coerce"` (Q27).
+- Bad values raise an error unless you use `errors="coerce"` ({{Q27}}).
 **Sample data:** Joining dates stored as day-month-year text.
 **Code (what you write in the interview):**
 ```python
@@ -1034,7 +1034,7 @@ print(employees.columns.tolist())
 ```
 **What it means:** Only `employee_id` and `name` remain.
 **Likely follow-ups:**
-1. How do I drop columns with more than 30% missing? `df.loc[:, df.isna().mean() <= 0.3]` (see Q28).
+1. How do I drop columns with more than 30% missing? `df.loc[:, df.isna().mean() <= 0.3]` (see {{Q28}}).
 2. Does drop change the original? No, assign it back.
 **Common mistakes:** Forgetting `columns=` or `axis=1` (which drops rows instead). Dropping a column that looks empty but matters for the business.
 
@@ -1046,7 +1046,7 @@ print(employees.columns.tolist())
 - Default `errors="raise"` stops at the first bad value, which is useful when you want to know.
 - `errors="coerce"` turns bad values into NaN (numbers) or NaT (dates, 'not a time').
 - It is safe but can hide problems, so check `isna().sum()` after.
-- Pandas 3 note: the older `errors="ignore"` option no longer works; `to_numeric(..., errors="ignore")` raised a ValueError when I ran it on 3.0.5.
+- Pandas 3 note: the older `errors="ignore"` option no longer works; `to_numeric(..., errors="ignore")` raised a ValueError when I ran it on pandas 3.0.
 **Sample data:** A salary text column and a date column with one bad entry each.
 **Code (what you write in the interview):**
 ```python
@@ -1115,10 +1115,10 @@ dtype: float64
 **What it means:** Salary is 20% missing (keep and fill), manager is 80% missing, so it is the only column above the 30% line.
 **Likely follow-ups:**
 1. How do I count instead of percent? `df.isna().sum()`.
-2. What then? Drop, fill or flag the sparse columns depending on whether they matter (Q15).
-**Common mistakes:** Writing `isna().sum() / len(df)` wrongly or forgetting `.index` so you list numbers instead of names.
+2. What then? Drop, fill or flag the sparse columns depending on whether they matter ({{Q15}}).
+**Common mistakes:** Forgetting `* 100` (so 0.2 is read as 0.2%) or forgetting `.index`, so you list numbers instead of names.
 
-### Q29 ⭐⭐ 🟡 How do you fill missing values within each group, for example filling a missing salary with the department median using groupby and transform()?
+### Q29 ⭐⭐⭐ 🟡 How do you fill missing values within each group, for example filling a missing salary with the department median using groupby and transform()?
 **Asked at:** commonly asked; groupby fill listed in pandas interview lists (Flexiple)
 **What the interviewer is checking:** Whether you can fill gaps using group-level logic without losing the row shape.
 **Say this in the interview:** "transform('median') gives each row the median of its own department, with the same length as the table, so I can pass it straight into fillna. That fills a missing HR salary with the HR median, not the company-wide one."
@@ -1157,6 +1157,8 @@ print(employees)
 **Likely follow-ups:**
 1. Why not use groupby().median() directly? It returns one row per group, so it cannot be lined up with the employees.
 2. What if a whole group is missing? Fill the rest with the overall median afterwards.
+3. Use the group mean instead? Change `"median"` to `"mean"` inside `transform`.
+4. Can you do it in SQL? `COALESCE(salary, AVG(salary) OVER (PARTITION BY department))` fills with the department average.
 **Common mistakes:** Filling with the overall mean and ignoring departments, or using `apply` in a way that changes the shape.
 
 ### Q30 ⭐⭐ 🟡 How do you use the thresh and how arguments of dropna()?
@@ -1308,7 +1310,7 @@ print(outliers)
       name  salary   z_score
 11  Vikram  400000  3.173982
 ```
-**What it means:** Vikram's salary is about 3.2 standard deviations above average, so he is flagged.
+**What it means:** Vikram's salary is about 3.2 standard deviations above average, so the row is flagged.
 **Likely follow-ups:**
 - *Why not always z-score?* It assumes a roughly bell-shaped column and is distorted by the outliers it hunts.
 - *Is 3 a law?* No, it is a convention; some teams use 2.5 or 2.
@@ -1351,7 +1353,7 @@ print(salaries.loc[[0, 11], ["name", "salary", "salary_capped"]])
 **Likely follow-ups:**
 - *Why a new column?* So the raw data is never lost and the change is auditable.
 - *Is capping at 1 and 99 always right?* No; 5 and 95 is also used. It is a judgement call to state openly.
-**Common mistakes:** Capping before checking if the values are errors; overwriting the original column; capping the whole file when outliers differ by group (see Q56).
+**Common mistakes:** Capping before checking if the values are errors; overwriting the original column; capping the whole file when outliers differ by group (see {{Q56}}).
 
 ### Q35 ⭐⭐ 🟡 How do you split a 'Full Name' column into first and last name using str.split()?
 **Asked at:** commonly asked (no company-specific report found).
@@ -1482,7 +1484,7 @@ print(employees)
 **Explain simply:**
 - dtype = the data type of a column. Category is meant for text with few distinct values (department, grade, gender).
 - Pandas keeps a list of labels (`categories`) and just a number per row pointing to the label.
-- Benefits: smaller memory (in a quick test here, 200,000 department values went from about 10.6 MB to 0.2 MB), faster group-bys, and you can set a custom order (Junior, Mid, Senior).
+- Benefits: smaller memory (in a quick test here without PyArrow, 200,000 department values went from about 10.6 MB to 0.2 MB; with PyArrow installed the text column is already much smaller), faster group-bys, and you can set a custom order (Junior, Mid, Senior).
 - Not useful for columns where almost every value is different, such as names.
 **Sample data:** six employees across three departments.
 **Code (what you write in the interview):**
@@ -1901,7 +1903,7 @@ Length: 4, dtype: str
 3
 4
 ```
-**What it means:** There are 3 real departments; counting the missing value as its own entry gives 4. (In pandas 3.0 the unique list prints as a StringArray; in older versions it is a plain array.)
+**What it means:** There are 3 real departments; counting the missing value as its own entry gives 4. (In pandas 3.0 the unique list prints as a pandas string array; in older versions it is a plain array.)
 **Likely follow-ups:**
 - *How do you count employees per department?* `value_counts()`, which counts rows per value.
 **Common mistakes:** Expecting `nunique()` to count NaN; using `len(unique())` and getting a count that includes NaN.
@@ -2076,7 +2078,7 @@ print(employees)
 1   Ravi         It  60000.0  31.0
 2  Meena    Finance  70000.0  30.0
 ```
-**What it means:** Missing salary became 60000 (median of 50000 and 70000), missing age became 30, and all text is tidy. Note "HR" became "Hr"; acronyms need a separate fix (see the department-name question).
+**What it means:** Missing salary became 60000 (median of 50000 and 70000), missing age became 30, and all text is tidy. Note "HR" became "Hr"; acronyms need a separate fix (see {{Q41}}).
 **Likely follow-ups:**
 - *Why did you use exclude="number" instead of include="object"?* In pandas 3 text columns have the `str` type, not `object`. I verified `include="object"` still selects them but gives a deprecation warning, so `exclude="number"` is safer.
 **Common mistakes:** Using `include="object"` and silently missing text columns in newer pandas; running `.str` methods on a column with numbers; ID columns count as numeric, so do not fill or scale them.
@@ -2118,7 +2120,7 @@ print(bad_dates)
 - *Other cross-column checks?* Age versus join date (joined before age 18), bonus larger than salary, check-out before check-in.
 **Common mistakes:** Comparing columns still stored as text; mistaking day/month order when parsing; treating missing exit dates as errors.
 
-### Q54 ⭐ 🟡 What is Copy-on-Write in newer pandas versions, and how does it change the SettingWithCopyWarning problem?
+### Q54 ⭐⭐ 🟡 What is Copy-on-Write in newer pandas versions, and how does it change the SettingWithCopyWarning problem?
 **Asked at:** commonly asked (no company-specific report found); a niche, version-awareness question.
 **What the interviewer is checking:** Do you know that modern pandas made copies predictable?
 **Say this in the interview:** "With Copy-on-Write, every subset or derived object behaves like its own copy. Changing it never changes the original. So the old SettingWithCopyWarning confusion goes away, and chained assignment simply does nothing to the original."
@@ -2126,7 +2128,7 @@ print(bad_dates)
 - Old pandas sometimes returned a "view" (a window onto the original data) and sometimes a copy, and you could not tell which. That was the source of SettingWithCopyWarning.
 - **Copy-on-Write (CoW)** means data is only physically copied at the moment you modify it, and the change stays with the object you modified.
 - Result: a filtered table is safely independent. No more guessing.
-- Chained assignment (`df[mask]["col"] = value`) edits a temporary object, so the original never changes. In my run on pandas 3.0.5 it raised a `ChainedAssignmentError` warning and left the data unchanged.
+- Chained assignment (`df[mask]["col"] = value`) edits a temporary object, so the original never changes. In my run on pandas 3.0 it raised a `ChainedAssignmentError` warning and left the data unchanged.
 - The correct habit is unchanged: `df.loc[mask, "col"] = value`.
 **Sample data:** 3 employees, one with salary 0.
 **Code (what you write in the interview):**
@@ -2144,14 +2146,14 @@ paid = employees[employees["salary"] > 0]
 paid["bonus"] = 5000
 print(employees.columns.tolist())
 ```
-**Output:** (the first line also printed a `ChainedAssignmentError` warning on pandas 3.0.5)
+**Output:** (the first line also printed a `ChainedAssignmentError` warning on pandas 3.0)
 ```
 [50000, 0, 70000]
 ['name', 'salary']
 ```
 **What it means:** Neither step touched `employees`, and the second step raised no SettingWithCopyWarning. If I want to change the original, I use `.loc`.
 **Likely follow-ups:**
-- *Which version has it by default?* Pandas 3.0 (I ran 3.0.5). It was optional in 2.x; from memory, unverified: pandas 2.x had an opt-in switch.
+- *Which version has it by default?* Pandas 3.0. In 2.x it was optional, switched on with `pd.options.mode.copy_on_write = True`.
 - *Is `.copy()` still needed?* Not for safety, but harmless.
 **Common mistakes:** Believing chained assignment now works; assuming the subset updates the original; writing code that only works on one pandas version.
 
@@ -2358,7 +2360,7 @@ Name: age, dtype: Int64
 - *Why not fillna(0)?* An age of 0 would be a fake value that spoils averages.
 **Common mistakes:** Typing `"int64"` in lowercase (that is the normal type and fails the same way); filling with 0 just to make the error go away; values like 29.5 cannot convert to Int64 either.
 
-### Q60 ⭐ 🔴 You get a 5-lakh-row HR file with inconsistent columns, duplicates and blanks. Walk me through your cleaning plan and how you would document every change.
+### Q60 ⭐⭐ 🔴 You get a 5-lakh-row HR file with inconsistent columns, duplicates and blanks. Walk me through your cleaning plan and how you would document every change.
 **Asked at:** commonly asked (no company-specific report found); "diagnose before fix" is a theme in prep lists.
 **What the interviewer is checking:** Do you work in a disciplined order, keep the raw data safe, and leave an audit trail?
 **Say this in the interview:** "I keep the raw file untouched, inspect first, then clean in a fixed order: column names, types, duplicates, text, missing values, outliers. After each step I record what changed and how many rows it touched, so another person can repeat and trust it."
@@ -2417,7 +2419,7 @@ missing per column: {'employee_id': 0, 'dept_name': 1, 'salary': 1}
 ```
 **What it means:** 4 rows became 3, and the log says exactly why. In the real project the log would be saved to a file and shared with the business owner.
 **Likely follow-ups:**
-- *Five lakh rows: any speed concern?* Use vectorised methods, read only needed columns, convert repeated text to `category`; 5 lakh rows fits in memory comfortably on a normal laptop (from memory, unverified).
+- *Five lakh rows: any speed concern?* Use vectorised methods, read only needed columns, convert repeated text to `category`; 5 lakh rows normally fits in a laptop's memory; check with `memory_usage(deep=True)`.
 - *Who approves the fill/drop rules?* The data owner, for example HR operations.
 **Common mistakes:** Cleaning the original file in place; deleting rows silently; fixing in Excel by hand with no record; not checking row counts at the end.
 
@@ -2515,7 +2517,7 @@ max          103.0  72000.000000
 ```
 **What it means:** Every rule passed. When I tried a salary of -5, the assert stopped with `AssertionError: non-positive salaries` (verified), which is exactly the safety net we want.
 **Likely follow-ups:**
-- *Do asserts always run?* Not if Python is run with the `-O` option (from memory, unverified), so for production pipelines people often raise an explicit error instead.
+- *Do asserts always run?* No. Python skips them when run with the `-O` option, so for production pipelines people often raise an explicit error instead.
 - *Any library?* Tools such as pandera or Great Expectations exist (not run here).
 **Common mistakes:** Forgetting `.all()` (an assert on a whole column is an error); checking only the shape; assuming a missing salary slips through `salary > 0`: it does not, because `NaN > 0` is False, so that check fails too (the explicit `notna()` check just gives a clearer message).
 
@@ -2557,6 +2559,6 @@ skew before and after: 2.75 1.14
 ```
 **What it means:** On the raw scale, 350,000 is also flagged, even though it may be a normal senior salary. After the log, only 900,000 stands out. Skew (0 means symmetric) dropped from 2.75 to 1.14.
 **Likely follow-ups:**
-- *Other options?* Compare within job grade (see the per-group question), or use percentiles (top 1%).
+- *Other options?* Compare within job grade (see {{Q56}}), or use percentiles (top 1%).
 - *Do you delete the 900,000 row?* Not before checking whether it is a typo (extra zero) or a real executive pay.
 **Common mistakes:** Applying the log to zero or negative values (gives -inf or NaN); reporting log values to stakeholders instead of rupees; removing high earners that are legitimate.

@@ -31,7 +31,7 @@ E103,2024-08-01,P
 **Likely follow-ups:** 1) *Is the file closed after the block?* Yes, `f.closed` is True. 2) *Can you open two files in one `with`?* Yes, separate them with a comma.
 **Common mistakes:** Reading from `f` after the `with` block (error: I/O operation on closed file); forgetting `.strip()` so each line carries a hidden newline.
 
-### Q2 ⭐⭐⭐ 🟢 What is the difference between the file modes 'r', 'w', 'a' and 'r+', and which one can silently destroy existing data?
+### Q2 ⭐⭐ 🟢 What is the difference between the file modes 'r', 'w', 'a' and 'r+', and which one can silently destroy existing data?
 **Asked at:** commonly asked (no company-specific report found); modes are a standard item in file-handling question banks (AshokIT notes, ClimbTheLadder).
 **What the interviewer is checking:** That you know `'w'` wipes the file and that you are careful with it.
 **Say this in the interview:** "'r' reads, 'w' writes from scratch and erases whatever was there, 'a' adds to the end, 'r+' reads and writes without erasing. 'w' is the dangerous one because it destroys existing data with no warning."
@@ -91,7 +91,7 @@ Done
 **Likely follow-ups:** 1) *Can you have try without except?* Yes, with `finally` only. 2) *Can you have several except blocks?* Yes, one per error type; the first match wins.
 **Common mistakes:** Putting too much code inside `try`; thinking `else` runs after an error (it does the opposite).
 
-### Q4 ⭐⭐⭐ 🟢 Write code to open a CSV file in plain Python (no pandas) and print its first 5 lines.
+### Q4 ⭐⭐ 🟢 Write code to open a CSV file in plain Python (no pandas) and print its first 5 lines.
 **Asked at:** commonly asked (no company-specific report found); a basic live-coding task in file-handling banks.
 **What the interviewer is checking:** That you can read a file without pandas and stop after 5 lines.
 **Say this in the interview:** "I open the file with `with`, loop over the lines, count them, and stop at 5. A file object reads one line at a time, so this works even for a huge file."
@@ -254,7 +254,7 @@ except FileNotFoundError:
 File missing: attendance_2024_09.csv - skipping this month
 ```
 **What it means:** The script reported the problem and carried on instead of crashing.
-**Alternative:** Check first with `os.path.exists(file_name)` (see Q26), but try/except is safer because the file can vanish between the check and the open.
+**Alternative:** Check first with `os.path.exists(file_name)` (see {{Q26}}), but try/except is safer because the file can vanish between the check and the open.
 **Likely follow-ups:** 1) *What if the folder is wrong?* Same error; print the full path. 2) *Which other file errors exist?* PermissionError (file locked or no rights).
 **Common mistakes:** Using a bare `except:`; a wrong relative path (the working folder is not where you think).
 
@@ -351,7 +351,7 @@ Skipped: N/A
 **Likely follow-ups:** 1) *What if a value is `None` or NaN?* `None.replace` raises AttributeError, so check for missing values first. 2) *What if salaries have decimals?* Use `float()`.
 **Common mistakes:** Forgetting that `replace` returns a new string; skipping `strip()`, so an odd leftover space or symbol can make `int()` fail; checking the cleaned text before converting.
 
-### Q13 ⭐⭐⭐ 🟡 Read a CSV with csv.DictReader and compute the total salary per department using a dictionary.
+### Q13 ⭐⭐ 🟡 Read a CSV with csv.DictReader and compute the total salary per department using a dictionary.
 **Asked at:** commonly asked (no company-specific report found); dictionary and loop tasks are reported in Python rounds at analytics firms (Tiger Analytics, Glassdoor summaries, details not read).
 **What the interviewer is checking:** DictReader basics, converting text to numbers, and the `get(key, 0)` counting pattern.
 **Say this in the interview:** "`DictReader` turns each row into a dictionary keyed by the header. I convert salary to int and add it to a running total per department using `get(department, 0)`."
@@ -543,7 +543,7 @@ print(all_lines)
 **What the interviewer is checking:** That you know write mode and that `write()` does not add a new line for you.
 **Say this in the interview:** "I open the file in write mode with `with`, loop over the names, and write each name plus a newline character."
 **Explain simply:**
-- `"w"` mode creates the file, or erases it if it already exists (see Q2).
+- `"w"` mode creates the file, or erases it if it already exists (see {{Q2}}).
 - `write()` writes exactly what you give it, so you add `"\n"` yourself to end each line.
 - `with` closes the file automatically, which makes sure the data is saved.
 **Sample data:** `employee_names = ["Asha", "Ravi", "Meena"]`
@@ -604,7 +604,7 @@ False
 valid
 ```
 **What it means:** The first three checks pass; the space in "Ravi Kumar" fails; the mobile number passes both rules.
-**Likely follow-ups:** 1) *What about "-5" or "4.5"?* `isdigit()` returns False for both (the dash and dot are not digits). 2) *Does a leading +91 pass?* No; clean it first (see Q31).
+**Likely follow-ups:** 1) *What about "-5" or "4.5"?* `isdigit()` returns False for both (the dash and dot are not digits). 2) *Does a leading +91 pass?* No; clean it first (see {{Q31}}).
 **Common mistakes:** Checking only digits and not the length; forgetting the input has spaces or a trailing newline (call `.strip()` first).
 
 ### Q21 ⭐⭐ 🟢 What is the difference between f-strings, str.format() and the % operator for formatting text?
@@ -768,7 +768,7 @@ TypeError: unsupported operand type(s) for /: 'str' and 'int'
 **Common mistakes:** Thinking try/except fixes broken syntax; calling every error a "syntax error".
 
 ### Q26 ⭐⭐ 🟢 How do you check whether a file exists before opening it, using os.path or pathlib?
-**Asked at:** commonly asked (no company-specific report found); related to the missing-file handling in Q9.
+**Asked at:** commonly asked (no company-specific report found); related to the missing-file handling in {{Q9}}.
 **What the interviewer is checking:** That you know both tools and the trade-off with try/except.
 **Say this in the interview:** "`os.path.exists(path)` or `Path(path).exists()` returns True or False. pathlib is the modern way. I can also just try to open the file and catch FileNotFoundError, which avoids the file disappearing between the check and the open."
 **Explain simply:**
@@ -827,7 +827,7 @@ ew_hires.csv
 C:\data\new_hires.csv
 ```
 **What it means:** The normal string turned `\n` into a line break, so the path is split in two (Python also printed a SyntaxWarning about `\d`, not shown). The raw string is correct.
-**Likely follow-ups:** 1) *Are raw strings only for paths?* No, also for regex patterns (Q29). 2) *Easiest safe option?* `pathlib.Path("C:/data/new_hires.csv")` with forward slashes.
+**Likely follow-ups:** 1) *Are raw strings only for paths?* No, also for regex patterns ({{Q29}}). 2) *Easiest safe option?* `pathlib.Path("C:/data/new_hires.csv")` with forward slashes.
 **Common mistakes:** Copy-pasting a Windows path without the `r`; thinking the error is in the file when it is in the string.
 
 ### Q28 ⭐⭐ 🟢 How do you raise your own exception, for example rejecting a negative salary with raise ValueError?
@@ -858,7 +858,7 @@ except ValueError as error:
 Rejected: Salary cannot be negative
 ```
 **What it means:** The bad salary was stopped, and the message we wrote reached the user.
-**Likely follow-ups:** 1) *Raise vs assert?* raise is for validating data at run time; assert is for internal checks while developing (see Q49). 2) *Can you re-raise?* Yes, a bare `raise` inside `except` passes the error on.
+**Likely follow-ups:** 1) *Raise vs assert?* raise is for validating data at run time; assert is for internal checks while developing (see {{Q49}}). 2) *Can you re-raise?* Yes, a bare `raise` inside `except` passes the error on.
 **Common mistakes:** Raising a vague message like "error"; using `print` and carrying on with bad data; raising the base `Exception` instead of a specific type.
 
 ### Q29 ⭐⭐ 🟡 Write code to extract all email addresses from a block of text using re.findall.
@@ -867,7 +867,7 @@ Rejected: Salary cannot be negative
 **Say this in the interview:** "I import re and call `re.findall` with a pattern for 'some word characters, an at sign, a domain with a dot'. It returns a list of every match. It is a practical pattern, not a perfect one."
 **Explain simply:**
 - Regex (regular expression): a mini-language for describing text patterns.
-- `\w` means a letter, digit or underscore; `+` means "one or more"; `\.` means a literal dot. Put `r` before the pattern string (Q27).
+- `\w` means a letter, digit or underscore; `+` means "one or more"; `\.` means a literal dot. Put `r` before the pattern string ({{Q27}}).
 - `[\w.]+` means "word characters or dots, one or more".
 - `findall` returns all non-overlapping matches as a list of strings.
 **Sample data:** Text with two emails and a phone fragment.
@@ -951,7 +951,7 @@ print(last_10_digits)
 ```
 **What it means:** The messy number is now a clean 10-digit mobile number.
 **Alternative:** Without regex: `"".join(ch for ch in phone if ch.isdigit())[-10:]`.
-**Likely follow-ups:** 1) *What if only 8 digits remain?* Slicing will not complain, so validate the length (Q20). 2) *Same for a column?* `df["phone"].str.replace(r"\D", "", regex=True).str[-10:]`.
+**Likely follow-ups:** 1) *What if only 8 digits remain?* Slicing will not complain, so validate the length ({{Q20}}). 2) *Same for a column?* `df["phone"].str.replace(r"\D", "", regex=True).str[-10:]`.
 **Common mistakes:** Removing only spaces and dashes but leaving the `+`; using `[:10]` (first 10) instead of `[-10:]`.
 
 ### Q32 ⭐⭐ 🟡 Write code to read a pipe-delimited attendance log with lines like 'E101|2024-08-01|P' and count present days per employee.
@@ -1070,7 +1070,7 @@ Meena 52000
 ```
 **What it means:** `reader` even returns the header as a normal row, and all its values are text. pandas returns a table with `salary` already a number.
 **Likely follow-ups:** 1) *When is the csv module still better?* Tiny scripts, strict row-by-row processing of huge files, or limited environments. 2) *Can pandas read big files in pieces?* Yes, with `chunksize`.
-**Common mistakes:** Forgetting that csv values are strings (summing them gives text joined together); forgetting the header row appears in `csv.reader` output; opening the file without `newline=""` when writing (see Q38).
+**Common mistakes:** Forgetting that csv values are strings (summing them gives text joined together); forgetting the header row appears in `csv.reader` output; opening the file without `newline=""` when writing (see {{Q38}}).
 
 ### Q35 ⭐⭐ 🟡 Write a function that returns the attrition rate but returns None instead of crashing when headcount is 0 (ZeroDivisionError).
 **Asked at:** commonly asked (no company-specific report found)
@@ -1115,7 +1115,7 @@ None
 - The `try` goes inside the `for` loop. If it wrapped the loop, the first bad row would end everything.
 - `csv.DictReader` reads each row as a dictionary, so you use column names like `row["salary"]`.
 - Saving the error message next to the bad row lets HR or the data owner fix it later.
-- `newline=""` stops blank lines in CSV files on Windows (see Q38).
+- `newline=""` stops blank lines in CSV files on Windows (see {{Q38}}).
 **Sample data:** `employees.csv`
 ```
 emp_id,name,salary
@@ -1367,7 +1367,7 @@ Regards, HR
 ```
 **What it means:** `\t` made a gap, `\n` started a new line, and the triple-quoted text printed on three lines as typed.
 **Likely follow-ups:**
-- *Windows paths?* `\n` in 'C:\new' breaks it; use a raw string (Q27).
+- *Windows paths?* `\n` in 'C:\new' breaks it; use a raw string ({{Q27}}).
 **Common mistakes:** Writing a Windows path with single backslashes; leaving a triple-quoted string open; expecting `\n` to show literally when printing.
 
 ### Q43 ⭐ 🟢 How do you compare two strings ignoring case, and what is the difference between lower() and casefold()?
