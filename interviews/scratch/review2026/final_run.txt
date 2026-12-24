@@ -1,0 +1,300 @@
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q51 | 0 | TIMEOUT
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q27 | 0 | httpx2.ProxyError: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q49 | 0 | TIMEOUT
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q20 | 0 | NameError: name 'StandardScaler' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q30 | 0 | ValueError: Error initializing torch.distributed using env:// rendezvous: environment variable RANK expected, but not set
+RUN | Book1_DS_ML/Book1_DS_ML_Part09.md | Q6 | 0 | OSError: Can't load the configuration of 'distilbert-base-uncased'. If you were trying to load it from 'https://huggingface.co/models', make sure you 
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q34 | 0 | <sys>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffa62b6b970>
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q1 | 0 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q2 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q3 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q4 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q5 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q6 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q7 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q9 | 0 | NameError: name 'items' is not defined. Did you mean: 'iter'?
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q10 | 0 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q11 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q12 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q13 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q14 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q15 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q16 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q17 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q19 | 0 | NameError: name 'dim' is not defined. Did you mean: 'dir'?
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q20 | 0 | NameError: name 'prod' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q21 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q22 | 0 | NameError: name 'products' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q23 | 0 | NameError: name 'sales' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q24 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q25 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q26 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q29 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q32 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q37 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q39 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q40 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q41 | 0 | NameError: name 'events' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q9 | 0 | NameError: name 'logs' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q12 | 0 | NameError: name 'sales' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q13 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q14 | 0 | NameError: name 'txn' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q17 | 0 | NameError: name 'products' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q18 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q19 | 0 | NameError: name 'ev' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q20 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q21 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q22 | 0 | NameError: name 'sales' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q23 | 0 | NameError: name 'products' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q24 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q25 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q26 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q28 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q29 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q30 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q31 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q32 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q33 | 0 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q34 | 0 | NameError: name 'products' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q35 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q36 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q37 | 0 | NameError: name 'scores' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q38 | 0 | NameError: name 'cust' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q39 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q40 | 0 | NameError: name 'spend' is not defined. Did you mean: 'open'?
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q41 | 0 | NameError: name 'prod' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q42 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q43 | 0 | NameError: name 'pp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q44 | 0 | NameError: name 'cand' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q45 | 0 | NameError: name 'sc' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q46 | 0 | NameError: name 'users' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q47 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q48 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q49 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q50 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q51 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q52 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part10.md | Q9 | 0 | AssertionError
+RUN | Book3_SQL/Book3_SQL_Part10.md | Q39 | 0 | AssertionError
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q6 | 0 | ModuleNotFoundError: No module named 'features'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q7 | 0 | ModuleNotFoundError: No module named 'churn'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q9 | 0 | ModuleNotFoundError: No module named 'prep'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q14 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'C:/Users/me/Downloads/churn_final_v3.csv'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q17 | 0 | ModuleNotFoundError: No module named 'llm_train'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q19 | 0 | ModuleNotFoundError: No module named 'review_target'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q24 | 0 | rc
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q25 | 0 | x.py: error: the following arguments are required: --config
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q27 | 0 | ModuleNotFoundError: No module named 'modelio'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q28 | 0 | ModuleNotFoundError: No module named 'fitmod'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q29 | 0 | ModuleNotFoundError: No module named 'features'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q30 | 0 | ModuleNotFoundError: No module named 'scaling'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q39 | 0 | KeyError: 'IMPL'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q40 | 0 | ModuleNotFoundError: No module named 'teamlib'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q1 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q3 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'Dockerfile.bad'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q6 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q7 | 0 | TIMEOUT
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q9 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q10 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q11 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q12 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q13 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q17 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q19 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q20 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q24 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q25 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q27 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q32 | 0 | ModuleNotFoundError: No module named 'mlsvc'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q33 | 0 | subprocess.CalledProcessError: Command '['docker', 'compose', '-f', 'compose.yml', '-f', 'compose.override.yml', 'config']' returned non-zero exit sta
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q34 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/ckpt/state.json.tmp'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q36 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q38 | 0 | TIMEOUT
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q41 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q1 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q2 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q3 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q4 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q6 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q7 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q10 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q11 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q13 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q15 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q16 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q18 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'gpu_share.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q19 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'isvc.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q20 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'train.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q21 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'vpa.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q25 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q29 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpadv3jkmp/q38_metrics.txt'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q33 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'chart/values.schema.json'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q34 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'netpol.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q39 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp1ft0nsc1/q36_util_log.csv'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q40 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpd63mgd3m/q40_manifests/ok_deploy.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q41 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpaneszzyp/q33_statefulset.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q42 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpv9_4w6kc/q37_sa.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q2 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'params.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q4 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q5 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q6 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'params.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q6 | 1 | FileNotFoundError: [Errno 2] No such file or directory: 'params.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q6 | 2 | FileNotFoundError: [Errno 2] No such file or directory: 'params.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q14 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q28 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'params.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q30 | 2 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q31 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q32 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q32 | 1 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q39 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'sweep.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q41 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'params.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q1 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q2 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q4 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q5 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q6 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp8b9jrjm7/q14/af_pipe.py'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q7 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q8 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q8 | 1 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q9 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q11 | 1 | ModuleNotFoundError: No module named 'rag_sync'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q11 | 2 | ModuleNotFoundError: No module named 'rag_sync'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q12 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q13 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q15 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q16 | 1 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q18 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q19 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q19 | 1 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q20 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q21 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q22 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q23 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q24 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q27 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'states.json'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q28 | 0 | rc
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q29 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q31 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q32 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q33 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q34 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q35 | 0 | ModuleNotFoundError: No module named 'dagster'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q36 | 0 | 16:22:48.600 | INFO    | prefect - Stopping temporary server on http://127.0.0.1:8284
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q38 | 0 | ImportError: cannot import name 'kubernetes' from 'kfp' (/tmp/claude-0/s/276268338464/scratchpad/venv/lib/python3.13/site-packages/kfp/__init__.py)
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q1 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q1 | 1 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q2 | 0 | httpx.ConnectError: All connection attempts failed
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q3 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q4 | 0 | httpx.ConnectError: [Errno 111] Connection refused
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q6 | 0 | ModuleNotFoundError: No module named 'app'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q7 | 0 | ModuleNotFoundError: No module named 'q31_limiter'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q8 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q9 | 0 | ModuleNotFoundError: No module named 'pick_mode'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q10 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q11 | 0 | ModuleNotFoundError: No module named 'capacity'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q12 | 0 | ModuleNotFoundError: No module named 'app'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q13 | 0 | ModuleNotFoundError: No module named 'app'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q15 | 0 | ModuleNotFoundError: No module named 'serve_app'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q16 | 0 | httpx.ConnectError: All connection attempts failed
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q17 | 0 | ModuleNotFoundError: No module named 'q30_async_jobs'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q18 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q20 | 0 | ModuleNotFoundError: No module named 'holder'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q22 | 0 | ModuleNotFoundError: No module named 'q32_metrics_app'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q23 | 0 | ModuleNotFoundError: No module named 'q39_secure_api'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q24 | 0 | TIMEOUT
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q25 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q29 | 0 | ModuleNotFoundError: No module named 'iris_app'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q30 | 0 | x.py: error: the following arguments are required: model, work
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q31 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q32 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q33 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q34 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q35 | 0 | ModuleNotFoundError: No module named 'bentoml'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q36 | 0 | KeyError: 'STABLE_URL'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q37 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q38 | 0 | ModuleNotFoundError: No module named 'q43_cost'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q39 | 0 | ModuleNotFoundError: No module named 'q44_serverless'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q40 | 0 | ModuleNotFoundError: No module named 'q36_manager'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q43 | 0 | ModuleNotFoundError: No module named 'pbtxt'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q45 | 0 | ModuleNotFoundError: No module named 'tritonclient'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q46 | 0 | ModuleNotFoundError: No module named 'triton_python_backend_utils'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q1 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'q02_good.yml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q2 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'trust_policy.json'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q3 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q4 | 0 | x.py: error: the following arguments are required: --candidate, --champion
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q6 | 0 | ModuleNotFoundError: No module named 'router'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q7 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q8 | 0 | ModuleNotFoundError: No module named 'train_lib'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q10 | 0 | x.py: error: the following arguments are required: --event, --state
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q11 | 0 | x.py: error: the following arguments are required: --ledger, --reason
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q12 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'release.yml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q14 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q15 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q16 | 0 | ModuleNotFoundError: No module named 'release'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q17 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q20 | 0 | x.py: error: the following arguments are required: --uri, --name, --version
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q23 | 0 | ModuleNotFoundError: No module named 'data_checks'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q25 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q26 | 0 | ModuleNotFoundError: No module named 'rollout'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q28 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q30 | 0 | ValueError: not enough values to unpack (expected 6, got 0)
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q31 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q32 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q33 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q35 | 0 | ModuleNotFoundError: No module named 'oidc_diag'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q37 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q38 | 0 | ModuleNotFoundError: No module named 'envpromo'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q40 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q18 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q20 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'alertmanager.yml'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q32 | 0 | ModuleNotFoundError: No module named 'great_expectations'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q35 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'ml_rules.yml'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q1 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q2 | 0 | ModuleNotFoundError: No module named 'feast_common'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q2 | 1 | ModuleNotFoundError: No module named 'feast_common'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q3 | 0 | ModuleNotFoundError: No module named 'feast_common'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q9 | 0 | ModuleNotFoundError: No module named 'feast_common'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q11 | 0 | ModuleNotFoundError: No module named 'feast_common'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q12 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q13 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q14 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q15 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q18 | 0 | ModuleNotFoundError: No module named 'spark_common'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q19 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q25 | 0 | ModuleNotFoundError: No module named 'spark_common'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q28 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q29 | 0 | ModuleNotFoundError: No module named 'spark_common'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q31 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q34 | 0 | ModuleNotFoundError: No module named 'feature'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q35 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q36 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q4 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q5 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q6 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q19 | 0 | ModuleNotFoundError: No module named 'iam_eval_ext'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q27 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q29 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpjos8q9pu/q43_cluster_spec.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q30 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q36 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q45 | 0 | ModuleNotFoundError: No module named 'iam_eval_ext'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q46 | 0 | ModuleNotFoundError: No module named 'iam_eval_ext'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q49 | 0 | ModuleNotFoundError: No module named 'iam_eval_ext'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q50 | 1 | ModuleNotFoundError: No module named 'iam_eval_ext'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q2 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q12 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q19 | 0 | KeyError: 'MLFLOW_TRACKING_URI'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q21 | 0 | azure.ai.ml.exceptions.ValidationException: No such file or directory: q16/env.yml
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q22 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q23 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q28 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q30 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q32 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q34 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q10 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q15 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q16 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q20 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'q30_policy.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q25 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'q32_policy.yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q41 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'q33_raci.yaml'
+python blocks: 3313  failed: 298
+files checked: 86
