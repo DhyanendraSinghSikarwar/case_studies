@@ -13,7 +13,7 @@
 2. Together in one day = 1/12 + 1/15 = 5/60 + 4/60 = 9/60 = 3/20.
 3. Days for the whole job = 1 divided by 3/20 = 20/3 days = 6 2/3 days.
 **Fast method (30 seconds):** Product over sum: (12 x 15)/(12 + 15) = 180/27 = 20/3. It works because adding the fractions 1/12 + 1/15 always gives (12+15)/(12x15).
-**Check:** In 20/3 days A does (20/3)/12 = 5/9 and B does (20/3)/15 = 4/9; 5/9 + 4/9 = 1. Verified by script.
+**Check:** In 20/3 days A does (20/3)/12 = 5/9 and B does (20/3)/15 = 4/9; 5/9 + 4/9 = 1.
 **Explain simply:**
 - A "rate" is the share of the job done in one day. Rates add when people work at the same time.
 - Time for the whole job = 1 divided by the combined rate.
@@ -44,7 +44,7 @@
 2. 54 km/h = 54 x 1,000 / 3,600 m/s.
 3. = 54,000 / 3,600 = 15 m/s.
 **Fast method (30 seconds):** 1,000/3,600 simplifies to 5/18. Divide 54 by 18 = 3, then multiply by 5 = 15.
-**Check:** Reverse: 15 x 18/5 = 54 km/h. Verified by script.
+**Check:** Reverse: 15 x 18/5 = 54 km/h.
 **Explain simply:**
 - km/h to m/s: multiply by 5/18. m/s to km/h: multiply by 18/5.
 - Speed numbers divisible by 18 (36, 54, 72, 90) give clean answers, which is why exams love them.
@@ -61,7 +61,7 @@
 2. 30/40 = 3/4 hour.
 3. 3/4 x 60 = 45 minutes.
 **Fast method (30 seconds):** At 40 km/h you cover 2 km every 3 minutes (40/60 km per minute = 2/3 km). 30 km / (2/3) = 45 minutes.
-**Check:** 45 minutes = 0.75 h; 0.75 x 40 = 30 km. Verified by script.
+**Check:** 45 minutes = 0.75 h; 0.75 x 40 = 30 km.
 **Explain simply:**
 - The triangle: distance = speed x time; time = distance / speed; speed = distance / time.
 - The answer comes out in the unit of the speed (hours here); convert at the end.
@@ -78,7 +78,7 @@
 2. Together: 1/20 + 1/30 = 3/60 + 2/60 = 5/60 = 1/12.
 3. Time = 12 minutes.
 **Fast method (30 seconds):** (20 x 30)/(20 + 30) = 600/50 = 12. Or LCM method: take the tank as 60 units; A gives 3 units/min, B gives 2; together 5; 60/5 = 12.
-**Check:** In 12 minutes A fills 12/20 = 3/5 and B fills 12/30 = 2/5; total 1. Verified by script.
+**Check:** In 12 minutes A fills 12/20 = 3/5 and B fills 12/30 = 2/5; total 1.
 **Explain simply:**
 - A pipe filling a tank is the same maths as a worker doing a job.
 - Fill rates add; the tank is "1 whole job".
@@ -95,7 +95,7 @@
 2. Distance to cover = length of train = 150 m (the pole has no length).
 3. Time = 150 / 15 = 10 seconds.
 **Fast method (30 seconds):** 54 km/h = 15 m/s at once; 150/15 = 10.
-**Check:** 15 m/s x 10 s = 150 m. Verified by script.
+**Check:** 15 m/s x 10 s = 150 m.
 **Explain simply:**
 - "Crossing" means the whole train passes the object: from the engine reaching it to the last coach leaving it.
 - For a point object (pole, signal, man standing), distance = train length only.
@@ -112,7 +112,7 @@
 2. B is twice as efficient, so B's rate = 2 x 1/10 = 1/5 per day.
 3. Days = 1 / (1/5) = 5.
 **Fast method (30 seconds):** Efficiency ratio A:B = 1:2, so time ratio A:B = 2:1. A takes 10, so B takes 10/2 = 5.
-**Check:** B does 1/5 x 5 = 1 job. Verified by script.
+**Check:** B does 1/5 x 5 = 1 job.
 **Explain simply:**
 - More efficient = more work per day = fewer days for the same job.
 - For the same job: time is inversely proportional to efficiency.
@@ -129,7 +129,7 @@
 2. Time = total work / rate = 1,500 / 50.
 3. = 30 minutes.
 **Fast method (30 seconds):** 1,500/50 = 150/5 = 30.
-**Check:** 30 x 30 = 900 and 20 x 30 = 600; 900 + 600 = 1,500. Verified by script.
+**Check:** 30 x 30 = 900 and 20 x 30 = 600; 900 + 600 = 1,500.
 **Explain simply:**
 - When the work is a count (records) and rates are counts per minute, you do not need fractions: time = work / combined rate.
 **Likely follow-ups:** If B takes a 10-minute break? A alone does 300 in those 10 minutes; remaining 1,200 / 50 = 24 minutes, so 34 minutes in all.
@@ -145,7 +145,7 @@
 2. The same work with 20 clerks: days = 120 / 20.
 3. = 6 days.
 **Fast method (30 seconds):** Workers x days stays constant: 12 x 10 = 20 x d, d = 6.
-**Check:** 20 x 6 = 120 = 12 x 10. Verified by script.
+**Check:** 20 x 6 = 120 = 12 x 10.
 **Explain simply:**
 - A man-day (here clerk-day) is one person working one day. A job has a fixed number of them.
 - More people share the same fixed total, so each needs fewer days. This is "inverse proportion": when one quantity goes up, the other comes down by the same factor.
@@ -163,7 +163,7 @@
 2. Men needed = 120 / 10.
 3. = 12 men.
 **Fast method (30 seconds):** Days dropped from 15 to 10 (ratio 2/3), so men must rise by 3/2: 8 x 3/2 = 12.
-**Check:** 12 x 10 = 120. Verified by script.
+**Check:** 12 x 10 = 120.
 **Explain simply:**
 - Finishing in fewer days needs more workers, in exact inverse ratio.
 - Extra men needed here: 12 - 8 = 4, in case the question asks "how many more".
@@ -181,11 +181,11 @@
 3. Total distance = 240 km.
 4. Average speed = 240/5 = 48 km/h.
 **Fast method (30 seconds):** For equal distances: 2xy/(x + y) = 2 x 60 x 40/100 = 48. It works because average = total distance/total time, and the distance cancels out.
-**Check:** The car spends more time at the slow speed, so the answer must sit below the simple average of 50, pulled towards 40: 48 does. Verified by script.
+**Check:** The car spends more time at the slow speed, so the answer must sit below the simple average of 50, pulled towards 40: 48 does.
 **Explain simply:**
 - Average speed = total distance / total time, always.
 - You spend longer at the slower speed, so it counts for more in the average.
-- The "harmonic mean" is just the name for the average that weights slow speeds more; Q24 explains it in full.
+- The "harmonic mean" is just the name for the average that weights slow speeds more; {{Q24}} explains it in full.
 **Likely follow-ups:** 30 km/h up and 60 km/h back? 2 x 30 x 60/90 = 40 km/h.
 **Common mistakes / traps:** Picking 50 km/h (arithmetic mean). That is always listed as an option.
 
@@ -199,7 +199,7 @@
 2. B's rate = 1/8 - 1/12 = 3/24 - 2/24 = 1/24.
 3. B takes 24 days.
 **Fast method (30 seconds):** LCM method: job = 24 units. Together 3 units/day, A 2 units/day, so B 1 unit/day; 24/1 = 24 days.
-**Check:** 1/12 + 1/24 = 3/24 = 1/8 which is 8 days together. Verified by script.
+**Check:** 1/12 + 1/24 = 3/24 = 1/8 which is 8 days together.
 **Explain simply:**
 - Combined rate = A's rate + B's rate, so B's rate = combined minus A's.
 - Convert back to days by taking 1 over the rate.
@@ -217,7 +217,7 @@
 3. Together: 3 + 2 + 1 = 6 units/day.
 4. Days = 30/6 = 5.
 **Fast method (30 seconds):** The LCM trick above. Fraction form: 1/10 + 1/15 + 1/30 = (3 + 2 + 1)/30 = 6/30 = 1/5.
-**Check:** In 5 days: A 1/2, B 1/3, C 1/6; 1/2 + 1/3 + 1/6 = 1. Verified by script.
+**Check:** In 5 days: A 1/2, B 1/3, C 1/6; 1/2 + 1/3 + 1/6 = 1.
 **Explain simply:**
 - Choosing the job size as the LCM makes every daily rate a whole number.
 - The units are imaginary; only the ratio matters.
@@ -235,7 +235,7 @@
 3. Remaining = 60 - 20 = 40 units.
 4. B alone at 2 units/day: 40/2 = 20 days.
 5. Total = 4 + 20 = 24 days.
-**Check:** A works 4 days: 12 units; B works 24 days: 48 units; 12 + 48 = 60. Verified by script.
+**Check:** A works 4 days: 12 units; B works 24 days: 48 units; 12 + 48 = 60.
 **Explain simply:**
 - Phase 1 (both working) and phase 2 (B alone) each use their own rate.
 - Ask "from the start", so add the 4 days back; "after A leaves" would give 20.
@@ -252,7 +252,7 @@
 2. Distance to clear the platform = 120 + 280 = 400 m.
 3. Time = 400/20 = 20 seconds.
 **Fast method (30 seconds):** 72 km/h = 20 m/s at once (72/18 x 5). 400/20 = 20.
-**Check:** 20 m/s x 20 s = 400 m. Verified by script.
+**Check:** 20 m/s x 20 s = 400 m.
 **Explain simply:**
 - The train starts crossing when its front reaches the platform edge and finishes when its tail leaves the other edge. The front has travelled the platform plus the train's own length.
 **Likely follow-ups:** Speed if it took 25 s? 400/25 = 16 m/s = 57.6 km/h.
@@ -269,7 +269,7 @@
 3. Distance = 100 + 140 = 240 m.
 4. Time = 240/30 = 8 seconds.
 **Fast method (30 seconds):** 108 km/h is a neat 30 m/s; 240/30 = 8.
-**Check:** In 8 s the trains close 30 x 8 = 240 m, exactly the two lengths. Verified by script.
+**Check:** In 8 s the trains close 30 x 8 = 240 m, exactly the two lengths.
 **Explain simply:**
 - Relative speed (how fast the gap between two moving things changes) is the sum of the speeds when they move in opposite directions, so the gap closes at that rate.
 - "Cross completely" means front meets front until tail clears tail, i.e. both lengths.
@@ -286,7 +286,7 @@
 2. Upstream speed = 12 - 3 = 9 km/h; time = 45/9 = 5 h.
 3. Total = 3 + 5 = 8 hours.
 **Fast method (30 seconds):** Do each leg separately; no shortcut is needed. Equal distances, so the slower upstream leg takes the bigger share of time (5 h of 8).
-**Check:** Round-trip distance 90 km over 8 h means average speed 11.25 km/h, below 12 as expected (the slower upstream leg takes longer). Verified by script.
+**Check:** Round-trip distance 90 km over 8 h means average speed 11.25 km/h, below 12 as expected (the slower upstream leg takes longer).
 **Explain simply:**
 - Downstream means moving with the current; upstream means against it. The stream helps going downstream and hinders going upstream.
 - Still-water speed = (down + up)/2; stream speed = (down - up)/2.
@@ -303,7 +303,7 @@
 2. Net = 1/6 - 1/8 = 4/24 - 3/24 = 1/24 per hour.
 3. Time = 24 hours.
 **Fast method (30 seconds):** Take the tank as 24 litres: A adds 4 per hour, B removes 3, net +1 per hour, so 24 hours. Or ab/(b - a) = 48/2 = 24 (a = inlet hours, b = outlet hours, valid only when b > a).
-**Check:** In 24 h A fills 4 tanks, B empties 3, net 1 tank. Verified by script.
+**Check:** In 24 h A fills 4 tanks, B empties 3, net 1 tank.
 **Explain simply:**
 - An outlet is a worker who undoes work, so its rate is negative.
 - The tank only fills if the inlet is faster than the outlet; here 6 h is faster than 8 h.
@@ -319,7 +319,7 @@
 1. Towards each other: relative speed = 25 + 20 = 45 km/h.
 2. Time = gap / relative speed = 90/45 = 2 hours.
 **Fast method (30 seconds):** Time to meet = gap / (sum of speeds) = 90/45.
-**Check:** In 2 h they cover 50 km and 40 km; 50 + 40 = 90. Verified by script.
+**Check:** In 2 h they cover 50 km and 40 km; 50 + 40 = 90.
 **Explain simply:**
 - Facing each other, the gap shrinks by both speeds each hour.
 - Distances covered at the meeting point are in the ratio of their speeds (25:20 = 5:4).
@@ -336,7 +336,7 @@
 2. Gap to close = 20 km.
 3. Time = 20/10 = 2 hours.
 **Fast method (30 seconds):** Time to catch = gap / (difference of speeds) = 20/10.
-**Check:** In 2 h the officer runs 80 km and the thief 60 km; 60 + 20 head start = 80. Verified by script.
+**Check:** In 2 h the officer runs 80 km and the thief 60 km; 60 + 20 head start = 80.
 **Explain simply:**
 - Chasing: the faster one eats the gap at the difference of speeds.
 **Likely follow-ups:** Distance the officer covers? 40 x 2 = 80 km.
@@ -352,7 +352,7 @@
 2. Extra time = 6/5 T - T = T/5.
 3. T/5 = 12 minutes, so T = 60 minutes.
 **Fast method (30 seconds):** Speed ratio 5:6 means time ratio 6:5. The one-unit difference equals 12 minutes, so the usual time (5 units) = 5 x 12 = 60.
-**Check:** 60 x 6/5 = 72 minutes, which is 12 more. Verified by script.
+**Check:** 60 x 6/5 = 72 minutes, which is 12 more.
 **Explain simply:**
 - Slower speed = more time, in the exact flipped ratio.
 - The "difference of ratio parts = the delay" trick finds the unit.
@@ -370,7 +370,7 @@
 3. A alone does 3 parts a day: 48/3 = 16 days.
 4. B alone does 1 part a day: 48 days.
 **Fast method (30 seconds):** Together time x (total parts / A's parts) = 12 x 4/3 = 16.
-**Check:** 1/16 + 1/48 = 3/48 + 1/48 = 4/48 = 1/12, so 12 days together. Verified by script.
+**Check:** 1/16 + 1/48 = 3/48 + 1/48 = 4/48 = 1/12, so 12 days together.
 **Explain simply:**
 - "3 times as fast" means 3 times the rate, so a third of the time.
 - A does 3/4 of the combined work each day, so A alone needs the combined time divided by 3/4, that is 12 x 4/3 = 16 days.
@@ -388,7 +388,7 @@
 3. Total parts = 2 + 1 = 3.
 4. A's share = 2/3 x 9,000 = Rs 6,000.
 **Fast method (30 seconds):** Pay is shared in the inverse ratio of the days taken (6 : 12 flips to 12 : 6 = 2 : 1). The person who finishes faster does more of the work in any shared time, so earns more.
-**Check:** B = 1/3 x 9,000 = 3,000; 6,000 + 3,000 = 9,000. Verified by script.
+**Check:** B = 1/3 x 9,000 = 3,000; 6,000 + 3,000 = 9,000.
 **Explain simply:**
 - Efficiency (work per day) = 1 / days taken.
 - Both work the same number of days together, so the work each does is in the ratio of efficiencies.
@@ -422,7 +422,7 @@
 4. Together = 3 + 2 = 5 units per day.
 5. Days = 36 / 5 = 7.2.
 **Fast method (30 seconds):** Same as above; it replaces 1/12 + 1/18 = 5/36 with whole numbers. Any total works (36, 72, 360) because the answer is a ratio; the LCM just keeps numbers small.
-**Check:** Fraction method: 1/12 + 1/18 = 3/36 + 2/36 = 5/36 per day, so 36/5 = 7.2 days. Verified by script.
+**Check:** Fraction method: 1/12 + 1/18 = 3/36 + 2/36 = 5/36 per day, so 36/5 = 7.2 days.
 **Explain simply:**
 - The "units" are invented. We only need the total work to be a number both days divide into cleanly.
 - Units per day = efficiency; the faster worker has the larger number.
@@ -442,7 +442,7 @@
 4. 14 cycles = 28 days, 14 x 5 = 70 units done.
 5. 2 units remain. Day 29 is A's turn and A does 3 units, so A needs 2/3 of a day.
 6. Total = 28 + 2/3 days, counted as 29 days.
-**Check:** After day 28: 14 x 3 + 14 x 2 = 70; 70 + 2 = 72. Verified by script.
+**Check:** After day 28: 14 x 3 + 14 x 2 = 70; 70 + 2 = 72.
 **Explain simply:**
 - Alternate-day problems repeat in a pattern; find the work done in one full cycle first.
 - Divide total by cycle work to see how many full cycles fit (here 72 / 5 = 14.4, so 14 full cycles).
@@ -461,7 +461,7 @@
 3. Convert to km/h: multiply by 18/5 (= 3.6): 16.67 x 3.6 = 60 km/h.
 4. Opposite directions: train + man = 60, so train = 60 - 6 = 54 km/h.
 **Fast method (30 seconds):** m/s to km/h is x 3.6. 200/12 x 3.6 = 60. Subtract the man's 6.
-**Check:** Train 54 km/h = 15 m/s; man 6 km/h = 1.67 m/s; together 16.67 m/s; 200 / 16.67 = 12 s. Verified by script.
+**Check:** Train 54 km/h = 15 m/s; man 6 km/h = 1.67 m/s; together 16.67 m/s; 200 / 16.67 = 12 s.
 **Explain simply:**
 - Opposite directions: speeds add. Same direction: speeds subtract.
 - Passing a person or pole means covering only the train's own length.
@@ -481,7 +481,7 @@
 4. Subtract: 11/d = 1, so d = 11 km/h.
 5. Put back in Eq 1: 30/u + 44/11 = 10, so 30/u = 6, u = 5 km/h.
 6. Still water = (11 + 5)/2 = 8 km/h; stream = (11 - 5)/2 = 3 km/h.
-**Check:** 30/5 + 44/11 = 6 + 4 = 10; 40/5 + 55/11 = 8 + 5 = 13. Verified by script.
+**Check:** 30/5 + 44/11 = 6 + 4 = 10; 40/5 + 55/11 = 8 + 5 = 13.
 **Explain simply:**
 - Stream helps you downstream (add) and slows you upstream (subtract).
 - Still water speed = average of the two; stream = half the difference.
@@ -500,7 +500,7 @@
 3. Add: 2(A + B + C) = 6 + 4 + 5 = 15, so A + B + C = 7.5 units a day.
 4. Days = 60 / 7.5 = 8.
 **Fast method (30 seconds):** Add the three pair rates and halve: (1/10 + 1/15 + 1/12)/2 = (1/4)/2 = 1/8 per day, so 8 days.
-**Check:** A = 7.5 - 4 = 3.5, B = 7.5 - 5 = 2.5, C = 7.5 - 6 = 1.5; A + B = 6, B + C = 4, A + C = 5, all match. Verified by script.
+**Check:** A = 7.5 - 4 = 3.5, B = 7.5 - 5 = 2.5, C = 7.5 - 6 = 1.5; A + B = 6, B + C = 4, A + C = 5, all match.
 **Explain simply:**
 - Each person appears in two of the three pairs, so adding pairs doubles the total; halve it.
 - Once you have the three-person rate, subtract a pair to get the missing person alone.
@@ -517,7 +517,7 @@
 2. In one hour (3,600 s): 25 x 3,600 = 90,000 m.
 3. 90,000 m = 90 km, so 90 km/h.
 **Fast method (30 seconds):** x 3.6 (or x 18/5). To go back, km/h to m/s, x 5/18. Why: 3,600 seconds per hour divided by 1,000 metres per km.
-**Check:** 90 km/h x 5/18 = 25 m/s. Verified by script.
+**Check:** 90 km/h x 5/18 = 25 m/s.
 **Explain simply:**
 - Bigger unit (km/h) gives a bigger number from m/s, so multiply.
 - 18/5 is just 3,600/1,000 in lowest terms.
@@ -535,7 +535,7 @@
 3. Leak rate = 1/6 - 1/7 = 7/42 - 6/42 = 1/42 per hour.
 4. Time to empty a full tank = 42 hours.
 **Fast method (30 seconds):** Use the formula (6 x 7) / (7 - 6) = 42.
-**Check:** In 42 hours the tap adds 7 tanks and the net is 6 tanks, so the leak removed 1 tank. Verified by script.
+**Check:** In 42 hours the tap adds 7 tanks and the net is 6 tanks, so the leak removed 1 tank.
 **Explain simply:**
 - Fill rate minus drain rate equals the net rate.
 - Rate = 1 / time, so time = 1 / rate.
@@ -552,7 +552,7 @@
 2. Time = 2 + 1/3 = 7/3 hours.
 3. Distance = 45 x 7/3 = 15 x 7 = 105 km.
 **Fast method (30 seconds):** 45 km/h is 45 km in 60 minutes, so 15 km per 20 minutes. 2 hours = 90 km, plus 15 = 105.
-**Check:** 105 / 45 = 2.333 hours = 2 h 20 min. Verified by script.
+**Check:** 105 / 45 = 2.333 hours = 2 h 20 min.
 **Explain simply:**
 - Distance = speed x time, but time must be in the same unit as the speed (hours here).
 **Likely follow-ups:** At 36 km/h for 1 h 50 min: 36 x 11/6 = 66 km.
@@ -582,7 +582,7 @@
 1. 1/4 of the job = 5 days.
 2. Full job = 4 quarters = 4 x 5 = 20 days.
 **Fast method (30 seconds):** Days for the whole = days taken / fraction done = 5 / (1/4) = 20.
-**Check:** In 20 days at 1/20 per day, 5 days = 5/20 = 1/4. Verified by script.
+**Check:** In 20 days at 1/20 per day, 5 days = 5/20 = 1/4.
 **Explain simply:**
 - Work is proportional to time at a steady pace.
 - A's rate is (1/4) / 5 = 1/20 of the job per day.
@@ -600,7 +600,7 @@
 3. Boat = (10 + 5) / 2 = 7.5 km/h.
 4. Stream = (10 - 5) / 2 = 2.5 km/h.
 **Fast method (30 seconds):** Boat = average of the two speeds; stream = half their difference.
-**Check:** 7.5 + 2.5 = 10 and 7.5 - 2.5 = 5. Verified by script.
+**Check:** 7.5 + 2.5 = 10 and 7.5 - 2.5 = 5.
 **Explain simply:**
 - Downstream the stream pushes the boat; upstream it holds the boat back.
 - Add the two speeds: the stream cancels, leaving twice the boat speed.
@@ -615,7 +615,7 @@
 **Step-by-step working:**
 1. Net rate = 25 - 15 = 10 litres per minute.
 2. Time = capacity / net rate = 1,200 / 10 = 120 minutes.
-**Check:** 120 x 25 = 3,000 in; 120 x 15 = 1,800 out; 3,000 - 1,800 = 1,200. Verified by script.
+**Check:** 120 x 25 = 3,000 in; 120 x 15 = 1,800 out; 3,000 - 1,800 = 1,200.
 **Explain simply:**
 - Same as a bank balance: deposits minus withdrawals each minute.
 - Here rates are given in litres, so no fractions are needed.
@@ -632,7 +632,7 @@
 - The correct overall speed is a weighted average: the weights are the times.
 - If distances are equal, it matches the harmonic mean; if times are equal, it matches the simple average.
 **Worked mini-example:** Trip 1: 60 km in 2 h (30 km/h). Trip 2: 60 km in 1 h (60 km/h). AVERAGE of speeds = 45. Correct: 120 / 3 = 40 km/h.
-Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C2:C3)` for 40. Alternative: `=SUMPRODUCT(speed_range, time_range)/SUM(time_range)` gives the same. These Excel formulas were not run in Excel here; the arithmetic (40 km/h) was checked in code.
+Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C2:C3)` for 40. Alternative: `=SUMPRODUCT(speed_range, time_range)/SUM(time_range)` gives the same. 
 **Likely follow-ups:** If time is in minutes? Divide by 60 first, or multiply the result by 60 for km/h.
 **Common mistakes / traps:** Using AVERAGE on the speed column; mixing minutes with hours.
 
@@ -646,7 +646,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. A alone for 5 days = 15 units. Remaining = 60 - 15 = 45 units.
 3. Together = 5 units a day. 45 / 5 = 9 days.
 4. Total = 5 + 9 = 14 days.
-**Check:** 5 x 3 + 9 x 5 = 15 + 45 = 60. Verified by script.
+**Check:** 5 x 3 + 9 x 5 = 15 + 45 = 60.
 **Explain simply:**
 - Do the solo days first, subtract the work, then use the combined rate for the rest.
 - Remember the answer is counted from the start, so add the solo days back.
@@ -664,7 +664,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. Remaining = 180 - 60 = 120 worker-days.
 4. Workers left = 12 - 6 = 6. Days = 120 / 6 = 20.
 **Fast method (30 seconds):** Remaining 10 days at full strength; half the team means double the time: 10 x 2 = 20.
-**Check:** 60 + 6 x 20 = 180. Verified by script.
+**Check:** 60 + 6 x 20 = 180.
 **Explain simply:**
 - A worker-day (man-day) is one worker working one day. It is the total effort of the project.
 - More workers, fewer days: they are inversely linked.
@@ -681,7 +681,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. Total work = 4 x 20 = 80 units.
 3. A's time = 80 / 5 = 16 days.
 **Fast method (30 seconds):** Efficiency ratio A : B = 5 : 4, so time ratio A : B = 4 : 5. B = 20 days gives A = 16.
-**Check:** 20 / 1.25 = 16. Verified by script.
+**Check:** 20 / 1.25 = 16.
 **Explain simply:**
 - Time and efficiency are inverse: more efficient means less time.
 - 25% more efficient is 5/4 the speed, not a 25% saving in time.
@@ -699,7 +699,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. New daily effort = 8 x 10 = 80 analyst-hours.
 4. Days = 640 / 80 = 8.
 **Fast method (30 seconds):** Fewer analysts (10 to 8) but longer hours (8 to 10): 10 x 8 = 80 = 8 x 10, so the time stays at 8 days.
-**Check:** 8 x 10 x 8 = 640. Verified by script.
+**Check:** 8 x 10 x 8 = 640.
 **Explain simply:**
 - Same tickets means same total work, so workers x hours x days stays constant.
 - If the tickets changed, scale the effort in proportion.
@@ -715,7 +715,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 1. Head start = 4 km/h x 2 h = 8 km.
 2. Same direction: closing speed = 6 - 4 = 2 km/h.
 3. Time = 8 / 2 = 4 hours.
-**Check:** B walks 6 x 4 = 24 km; A walks 4 x 6 = 24 km (2 + 4 hours). Verified by script.
+**Check:** B walks 6 x 4 = 24 km; A walks 4 x 6 = 24 km (2 + 4 hours).
 **Explain simply:**
 - The faster person gains only the difference in speed each hour.
 - Time to catch up = gap / relative speed.
@@ -733,7 +733,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. Total distance = 3 x 60 = 180 km.
 4. Average speed = 180 / 6 = 30 km/h.
 **Fast method (30 seconds):** 3 / (1/20 + 1/30 + 1/60) = 3 / (6/60) = 30.
-**Check:** Simple mean (110/3 = 36.7) is higher, as expected, since slower legs take more time. Verified by script.
+**Check:** Simple mean (110/3 = 36.7) is higher, as expected, since slower legs take more time.
 **Explain simply:**
 - Average speed is total distance / total time; equal distances mean time is weighted towards the slow legs.
 - For n equal legs: harmonic mean = n / (sum of 1/speeds).
@@ -749,7 +749,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 1. Distance = 200 + 300 = 500 m (front of the train enters the bridge until the rear leaves it).
 2. Speed = 500 / 25 = 20 m/s.
 3. Convert: 20 x 3.6 = 72 km/h.
-**Check:** 72 km/h = 20 m/s; 500 / 20 = 25 s. Verified by script.
+**Check:** 72 km/h = 20 m/s; 500 / 20 = 25 s.
 **Explain simply:**
 - Crossing a pole or a person: only the train's length. Crossing a bridge or platform: train + bridge.
 - m/s to km/h: multiply by 3.6.
@@ -767,7 +767,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. To overtake "completely", the front of the fast train must go from the tail of the slow train to the front of it, then the tail must clear it too. Distance = 150 + 150 = 300 m.
 4. Time = 300 / 5 = 60 seconds.
 **Fast method (30 seconds):** km/h to m/s means multiply by 5/18. So 18 km/h is exactly 5 m/s, and 300 / 5 = 60.
-**Check:** In 60 s the fast train covers 15 x 60 = 900 m and the slow one 10 x 60 = 600 m; the gap gained is 300 m. Verified by script.
+**Check:** In 60 s the fast train covers 15 x 60 = 900 m and the slow one 10 x 60 = 600 m; the gap gained is 300 m.
 **Explain simply:**
 - Relative speed is how fast one thing closes the gap on another. Same direction: subtract. Opposite directions: add.
 - A train has length, so "crossing" a train means covering both lengths, not just one.
@@ -787,7 +787,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 4. d/8 - d/12 = (3d - 2d)/24 = d/24.
 5. d/24 = 3, so d = 72 km.
 **Fast method (30 seconds):** The difference between 1/8 and 1/12 is 1/24, so the distance is 3 x 24 = 72.
-**Check:** Upstream 72/8 = 9 h; downstream 72/12 = 6 h; difference 3 h. Verified by script.
+**Check:** Upstream 72/8 = 9 h; downstream 72/12 = 6 h; difference 3 h.
 **Explain simply:**
 - Still-water speed is the boat's own speed with no current. The stream adds to it going with the flow and subtracts going against it.
 - Time = distance / speed, so a time gap turns into a simple equation in d.
@@ -805,7 +805,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. Net rate = (4 + 3 - 2)/48 = 5/48 of the tank per hour.
 4. Time = 1 / (5/48) = 48/5 = 9.6 hours. 0.6 hour = 36 minutes.
 **Fast method (30 seconds):** Pick a tank size that all times divide into: 48 litres. A fills 4 L/h, B 3 L/h, C removes 2 L/h. Net 5 L/h, so 48 / 5 = 9.6 h.
-**Check:** In 9.6 h: A 9.6/12 = 0.8, B 9.6/16 = 0.6, C 9.6/24 = 0.4; 0.8 + 0.6 - 0.4 = 1.0. Verified by script.
+**Check:** In 9.6 h: A 9.6/12 = 0.8, B 9.6/16 = 0.6, C 9.6/24 = 0.4; 0.8 + 0.6 - 0.4 = 1.0.
 **Explain simply:**
 - A rate is "part of the job done in one hour". Rates of things working together add up.
 - An outlet works against you, so its rate is subtracted.
@@ -825,7 +825,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 4. Hour 11 is A's turn: adds 1/10 = 3/30. Filled = 25/30 + 3/30 = 28/30; left = 2/30 = 1/15.
 5. Hour 12 is B's turn: B adds exactly 1/15 in one hour. The tank is full at the end of hour 12.
 **Fast method (30 seconds):** Use 30 litres as the tank: A = 3 L/h, B = 2 L/h. A cycle gives 5 L. After 10 h it holds 25 L; hour 11 adds 3 (28 L); hour 12 adds 2 (30 L).
-**Check:** 6 A-hours x 3 + 6 B-hours x 2 = 18 + 12 = 30 L in 12 h. Verified by script.
+**Check:** 6 A-hours x 3 + 6 B-hours x 2 = 18 + 12 = 30 L in 12 h.
 **Explain simply:**
 - When pipes take turns you cannot just add rates; you add per cycle, then look at the leftover.
 - Do not simply divide 1 by the cycle rate: here it happens to give 12 h, but in general the tank can fill part-way through a cycle, so always check the leftover.
@@ -843,7 +843,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. d/40 - d/50 = (5d - 4d)/200 = d/200.
 4. d/200 = 0.35, so d = 70 km.
 **Fast method (30 seconds):** Distance = (speed1 x speed2 / speed difference) x time gap = (40 x 50 / 10) x 0.35 = 200 x 0.35 = 70. It works because d x (1/s1 - 1/s2) equals the gap.
-**Check:** 70/40 = 1.75 h; 70/50 = 1.4 h; difference 0.35 h = 21 min. Verified by script.
+**Check:** 70/40 = 1.75 h; 70/50 = 1.4 h; difference 0.35 h = 21 min.
 **Explain simply:**
 - Both trips cover the same distance against the same scheduled time, so the difference in actual times equals the total of the "late" and "early" gaps.
 - Always convert minutes to hours before dividing by km/h.
@@ -860,7 +860,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. New arrivals = 30 per day (they add to the pile).
 3. Net reduction = 150 - 30 = 120 tickets per day.
 4. Days = 1,200 / 120 = 10.
-**Check:** After 10 days: 1,500 cleared, 300 new arrived; 1,200 + 300 - 1,500 = 0. Verified by script.
+**Check:** After 10 days: 1,500 cleared, 300 new arrived; 1,200 + 300 - 1,500 = 0.
 **Explain simply:**
 - The incoming tickets act like a leak working against you, so subtract them from your clearing rate.
 - Assumption: the 1,200 is the backlog at the start and arrivals are steady.
@@ -877,7 +877,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. Crossing the platform: distance = L + 300, time 24 s.
 3. The extra time is 24 - 9 = 15 s, which covers exactly the extra 300 m. Speed = 300 / 15 = 20 m/s.
 4. L = 20 x 9 = 180 m.
-**Check:** (180 + 300) / 20 = 480 / 20 = 24 s. Verified by script.
+**Check:** (180 + 300) / 20 = 480 / 20 = 24 s.
 **Explain simply:**
 - A pole has no length, so the train only covers its own length to pass it.
 - A platform of length P means the distance becomes L + P.
@@ -896,7 +896,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. Six men and six women = 6 x 5/72 = 30/72 = 5/12 of the job per day.
 4. Days = 1 / (5/12) = 12/5 = 2.4.
 **Fast method (30 seconds):** Take the job as 72 units. A man does 3 units/day, a woman 2. Six of each do 18 + 12 = 30 units/day. 72 / 30 = 2.4 days.
-**Check:** 2.4 days x 30 units = 72 units. Verified by script.
+**Check:** 2.4 days x 30 units = 72 units.
 **Explain simply:**
 - Rates (job per day) add for people working together, and a group of identical workers multiplies the rate.
 - Picking a total of 72 units (a common multiple of 24 and 36) removes fractions.
@@ -913,7 +913,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. New speed = 125. New time = 100/125 = 0.8.
 3. Fall in time = 1 - 0.8 = 0.2, which is 20% of the original 1.
 **Fast method (30 seconds):** If speed rises by x/y, time falls by x/(x + y). Here 25% = 1/4, so the fall is 1/(1+4) = 1/5 = 20%.
-**Check:** 20% fall means 0.8 of the time; 1 / 0.8 = 1.25, which is 25% faster. Verified by script.
+**Check:** 20% fall means 0.8 of the time; 1 / 0.8 = 1.25, which is 25% faster.
 **Explain simply:**
 - Speed x time = distance. With the distance fixed, if speed goes up, time must come down in the same ratio (inverse proportion).
 - The base differs: the 25% rise is on the old speed, the fall is on the old time, so the two percentages are not equal.
@@ -930,7 +930,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. 2 x 50 x x / (50 + x) = 60, so 100x = 60(50 + x) = 3000 + 60x.
 3. 40x = 3000, so x = 75 km/h.
 **Fast method (30 seconds):** Take d = 150 km one way. Total distance 300 km at 60 km/h needs 5 h. Going took 150/50 = 3 h, so the return must take 2 h, i.e. 150/2 = 75 km/h.
-**Check:** 2 x 50 x 75 / 125 = 7500 / 125 = 60. Verified by script.
+**Check:** 2 x 50 x 75 / 125 = 7500 / 125 = 60.
 **Explain simply:**
 - Average speed = total distance / total time. Since you spend more time at the slow speed, the average is pulled below the simple mean (62.5 here would be wrong).
 - Choosing a convenient distance makes the time budget obvious.
@@ -947,7 +947,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. Remaining = 1 - 3/8 = 5/8.
 3. A does 5/8 in 15 days, so A's rate = (5/8) / 15 = 5/120 = 1/24 per day. A alone takes 24 days.
 4. B's rate = 1/8 - 1/24 = 3/24 - 1/24 = 2/24 = 1/12. B alone takes 12 days.
-**Check:** A + B = 1/24 + 1/12 = 3/24 = 1/8. And 3/8 + 15/24 = 3/8 + 5/8 = 1. Verified by script.
+**Check:** A + B = 1/24 + 1/12 = 3/24 = 1/8. And 3/8 + 15/24 = 3/8 + 5/8 = 1.
 **Explain simply:**
 - Split the job into "together" and "A alone" phases; the parts must add up to 1 whole job.
 - Once you know the combined rate and one person's rate, the other is the difference.
@@ -966,7 +966,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 4. Divide the first equation by the second: (b x 9)/(a x 4) = (a x t)/(b x t), so 9b / 4a = a / b.
 5. So 9b^2 = 4a^2, so (a/b)^2 = 9/4, so a/b = 3/2.
 **Fast method (30 seconds):** Speed of A : speed of B = square root of (time B takes after meeting) : square root of (time A takes after meeting) = root 9 : root 4 = 3 : 2. The train that takes longer after meeting (B, 9 h) is the slower one, which fits 3 : 2.
-**Check:** With a = 3, b = 2: meeting time t from 4a = bt gives t = 6. Distances: A covers 18 before meeting, B covers 12. After meeting A covers 12 at 3 km/h = 4 h; B covers 18 at 2 km/h = 9 h. Matches. Verified by script.
+**Check:** With a = 3, b = 2: meeting time t from 4a = bt gives t = 6. Distances: A covers 18 before meeting, B covers 12. After meeting A covers 12 at 3 km/h = 4 h; B covers 18 at 2 km/h = 9 h. Matches.
 **Explain simply:**
 - After the meeting each train covers the stretch the other one covered before the meeting, so the times and speeds are linked in a loop.
 - Both trains started together and met together, so each train's pre-meeting time is the same t.
@@ -985,7 +985,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 4. 60x = 8x^2 - 32, so 8x^2 - 60x - 32 = 0, which is 2x^2 - 15x - 8 = 0.
 5. Factor: (2x + 1)(x - 8) = 0. So x = 8 (the other root, -0.5, is impossible).
 **Fast method (30 seconds):** Guess and test. Try 8: downstream 10 km/h gives 3 h, upstream 6 km/h gives 5 h, total 8 h. Done.
-**Check:** 30/10 + 30/6 = 3 + 5 = 8 hours. Verified by script.
+**Check:** 30/10 + 30/6 = 3 + 5 = 8 hours.
 **Explain simply:**
 - A quadratic equation can have two roots; reject the one that makes no physical sense (a negative speed).
 - In an exam with options, plugging in a number is often faster than solving.
@@ -1003,7 +1003,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 - Inlets add; outlets and leaks subtract. If the net rate is negative, the tank is emptying, not filling.
 - A leak is simply an outlet nobody opened on purpose.
 **Worked mini-example:** Pipe A fills a tank in 6 h; a leak empties it in 12 h. Net rate = 1/6 - 1/12 = 1/12. The tank takes 12 hours to fill with the leak, instead of 6 h. (HR flavour: new hires per month versus attrition per month; net growth = hires minus leavers.)
-**Likely follow-ups:** 1) *Pipe takes 5 h to fill, but 6 h with a leak; how long does the leak take to empty a full tank?* 1/5 - 1/6 = 1/30, so 30 h. 2) *Two pipes alternate?* Add rates per cycle, then handle the leftover (see Q48).
+**Likely follow-ups:** 1) *Pipe takes 5 h to fill, but 6 h with a leak; how long does the leak take to empty a full tank?* 1/5 - 1/6 = 1/30, so 30 h. 2) *Two pipes alternate?* Add rates per cycle, then handle the leftover (see {{Q48}}).
 **Common mistakes / traps:** Adding the outlet's rate; adding times instead of rates; forgetting that the leak keeps working even when the pipe is shut.
 
 ### Q59 ⭐ 🟡 A, B and C can finish a job in 6, 8 and 12 days respectively. They work together and are paid Rs 5,400 in total in proportion to the work done. What is C's share?
@@ -1017,11 +1017,11 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. Total parts = 4 + 3 + 2 = 9. One part = 5,400 / 9 = Rs 600.
 4. C's share = 2 x 600 = Rs 1,200. (A gets 2,400, B gets 1,800.)
 **Fast method (30 seconds):** Share is inversely proportional to days taken. Use the LCM of 6, 8, 12, which is 24: 24/6 = 4, 24/8 = 3, 24/12 = 2.
-**Check:** 2,400 + 1,800 + 1,200 = 5,400. Verified by script.
+**Check:** 2,400 + 1,800 + 1,200 = 5,400.
 **Explain simply:**
 - All three work for the same number of days together, so work done is proportional to speed.
 - The faster worker (fewer days) earns more, so the share is the inverse of days.
-**Likely follow-ups:** 1) *A works 2 days only, B and C all days?* Needs the total job time; share by work done = rate x days worked. 2) *Total pay Rs 9,000?* One part = 1,000, so C gets Rs 2,000.
+**Likely follow-ups:** 1) *A works only 2 days, B and C until the end?* A does 2/6 = 1/3; B and C finish the other 2/3 at 5/24 a day in 3.2 days, so B does 0.4 and C does 4/15. Shares of 5,400: A 1,800, B 2,160, C 1,440. 2) *Total pay Rs 9,000?* One part = 1,000, so C gets Rs 2,000.
 **Common mistakes / traps:** Splitting in the ratio 6 : 8 : 12 (the wrong way round), which gives C the largest share.
 
 ### Q60 ⭐ 🟡 A boat has speed 8 km/h in still water and the stream flows at 2 km/h. What is its average speed for a round trip over the same distance?
@@ -1034,7 +1034,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. Pick a convenient distance each way, say 30 km: downstream time = 3 h, upstream time = 5 h.
 3. Total distance = 60 km; total time = 8 h. Average = 60 / 8 = 7.5 km/h.
 **Fast method (30 seconds):** 2 x 10 x 6 / (10 + 6) = 120 / 16 = 7.5.
-**Check:** The simple mean 8 is wrong because more time is spent going slowly upstream; 7.5 is below 8, as expected. Verified by script.
+**Check:** The simple mean 8 is wrong because more time is spent going slowly upstream; 7.5 is below 8, as expected.
 **Explain simply:**
 - Spending more time at the slow speed drags the average below the still-water speed. The stream always costs you on a round trip.
 **Likely follow-ups:** 1) *Stream 4 km/h?* Speeds 12 and 4; 2 x 12 x 4 / 16 = 6 km/h. 2) *Why is it less than 8?* Time lost upstream exceeds time saved downstream.
@@ -1050,7 +1050,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 2. Ride one way + walk one way = 6 hours, so ride one way = 6 - 4.5 = 1.5 hours.
 3. Ride both ways = 2 x 1.5 = 3 hours.
 **Fast method (30 seconds):** Ride both ways = 2 x (ride + walk) - (walk both ways) = 12 - 9 = 3 hours.
-**Check:** Walk twice 9 h; ride once + walk once = 1.5 + 4.5 = 6 h; ride twice 3 h. Consistent. Verified by script.
+**Check:** Walk twice 9 h; ride once + walk once = 1.5 + 4.5 = 6 h; ride twice 3 h. Consistent.
 **Explain simply:**
 - Each trip is two one-way legs. Treat "walk leg" and "ride leg" as two unknowns and use the two facts.
 **Likely follow-ups:** 1) *How many times faster is riding?* 4.5 / 1.5 = 3 times. 2) *Walk both ways 12 h, ride + walk 8 h?* Walk leg 6, ride leg 2, ride both 4 h.
@@ -1065,7 +1065,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 1. Same direction, so relative speed = 5 - 3 = 2 m/s.
 2. The faster runner must gain one full lap = 400 m to catch the slower one from behind.
 3. Time = 400 / 2 = 200 seconds.
-**Check:** In 200 s the faster runner runs 1,000 m (2.5 laps) and the slower runner 600 m (1.5 laps); the difference is 400 m, one lap. Verified by script.
+**Check:** In 200 s the faster runner runs 1,000 m (2.5 laps) and the slower runner 600 m (1.5 laps); the difference is 400 m, one lap.
 **Explain simply:**
 - On a circle, "catching up" means gaining a whole lap, because they started together.
 - Opposite directions: add the speeds; they would meet every 400 / 8 = 50 seconds.
@@ -1083,7 +1083,7 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. So when A finishes 100 m, C has run 72 m.
 4. A beats C by 100 - 72 = 28 m.
 **Fast method (30 seconds):** Multiply the fractions: C's distance = 100 x 0.8 x 0.9 = 72, so the margin is 28 (not 20 + 10 = 30).
-**Check:** Speed ratios A : B : C = 100 : 80 : 72 (in the same time). Verified by script.
+**Check:** Speed ratios A : B : C = 100 : 80 : 72 (in the same time).
 **Explain simply:**
 - "Beats by 20 m" means B is 20 m short when A finishes. B's speed is 80% of A's, C's speed is 90% of B's, so C's is 72% of A's.
 **Likely follow-ups:** 1) *In a 200 m race?* C is 56 m behind. 2) *How many metres does B beat C by in the A-race?* B has run 80, C 72; 8 m.
@@ -1115,10 +1115,10 @@ Excel: if distance is in B2:B3 and time (hours) in C2:C3, use `=SUM(B2:B3)/SUM(C
 3. Let the total time be T days. All three work for T - 3 days; A and B alone work for the last 3 days.
 4. Last 3 days: 3 x 10 = 30 units. The first part must supply the other 30 units: (T - 3) x 15 = 30, so T - 3 = 2.
 5. T = 5 days.
-**Check:** Days 1-2: 2 x 15 = 30 units. Days 3-5: 3 x 10 = 30 units. Total 60 = the full job. Verified by script.
+**Check:** Days 1-2: 2 x 15 = 30 units. Days 3-5: 3 x 10 = 30 units. Total 60 = the full job.
 **Explain simply:**
 - "C leaves 3 days before completion" means the last 3 days are done by A and B only; do not start counting from the beginning.
 - Using units (60) turns the fractions into whole numbers.
-**Likely follow-ups:** 1) *C leaves 2 days before the end?* Last 2 days 20 units; first part 40 units at 15/day gives 8/3 days, so T = 4 2/3 days. 2) *If C had left on day 1?* A and B alone take 6 days.
+**Likely follow-ups:** 1) *C leaves 2 days before the end?* Last 2 days 20 units; first part 40 units at 15/day gives 8/3 days, so T = 4 2/3 days. 2) *If C never worked at all?* A and B alone take 6 days.
 **Common mistakes / traps:** Treating the 3 days as the time C worked; dividing 60 by 15 and answering 4 days.
 

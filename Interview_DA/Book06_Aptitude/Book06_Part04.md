@@ -12,7 +12,7 @@
 - Principal (P) is the money lent or deposited at the start. Rate (R) is the percentage charged per year. Time (T) is in years.
 - "Simple" means the interest each year is the same, because it is always worked out on the original P, never on interest already earned.
 - Amount is what you get back in total: the principal plus the interest.
-- Mini-example: P = Rs 1,000, R = 5%, T = 2. SI = 1,000 x 5 x 2 / 100 = Rs 100. Amount = 1,000 + 100 = Rs 1,100. Check: 5% of 1,000 is 50 per year, 2 years gives 100. Verified.
+- Mini-example: P = Rs 1,000, R = 5%, T = 2. SI = 1,000 x 5 x 2 / 100 = Rs 100. Amount = 1,000 + 100 = Rs 1,100. Check: 5% of 1,000 is 50 per year, 2 years gives 100.
 **Likely follow-ups:** (1) Rate or time given in months? Convert to years first (8 months = 8/12 year). (2) Find P from SI? P = SI x 100 / (R x T).
 **Common mistakes / traps:** Forgetting to divide by 100; giving the interest when the question asks for the amount (or vice versa); using months directly in T while R is per year.
 
@@ -26,7 +26,7 @@
 2. 8,000 x 7.5 = 60,000; 60,000 x 4 = 2,40,000.
 3. 2,40,000 / 100 = 2,400.
 **Fast method (30 seconds):** 1% of 8,000 = 80, so 7.5% = 80 x 7.5 = 600 per year; 600 x 4 = 2,400. Works because simple interest is the same every year.
-**Check:** Reverse: 2,400 x 100 / (8,000 x 4) = 7.5%. Verified by script.
+**Check:** Reverse: 2,400 x 100 / (8,000 x 4) = 7.5%.
 **Explain simply:**
 - Find one year's interest, then multiply by the years; no compounding to worry about.
 **Likely follow-ups:** What is the amount? 8,000 + 2,400 = Rs 10,400. Same sum at 6 years? 600 x 6 = Rs 3,600.
@@ -42,11 +42,11 @@
 2. Year 2 interest = 10% of 11,000 = 1,100. Balance = 12,100.
 3. CI = final amount minus principal = 12,100 - 10,000 = 2,100.
 **Fast method (30 seconds):** Two 10% rises multiply by 1.1 x 1.1 = 1.21. So amount = 10,000 x 1.21 = 12,100; CI = 2,100.
-**Check:** Formula: 10,000 x (1.1)^2 - 10,000 = 2,100. Verified by script.
+**Check:** Formula: 10,000 x (1.1)^2 - 10,000 = 2,100.
 **Explain simply:**
 - Compound interest means you earn interest on the interest too: each year's interest is added to the principal before the next year is worked out.
 - CI is the total interest only; the amount includes the principal.
-**Likely follow-ups:** What would simple interest give? 2,000, so CI is Rs 100 more. And for 3 years? 10,000 x 1.331 - 10,000 = Rs 3,310.
+**Likely follow-ups:** What would simple interest give? 2,000, so CI is Rs 100 more. And for 3 years? 10,000 x 1.331 - 10,000 = Rs 3,310. In Excel? `=FV(10%,2,0,-10000)-10000` gives 2,100 (FV means future value; the minus sign shows money paid in).
 **Common mistakes / traps:** Answering 12,100 (the amount) when CI is asked; computing 2 x 10% x 10,000 = 2,000 (that is simple interest).
 
 ### Q4 ⭐⭐⭐ 🟢 What is the formula for the amount under compound interest, and why does compound interest exceed simple interest after the first year?
@@ -58,7 +58,7 @@
 - Each year the balance is multiplied by (1 + R/100). Doing that n times gives the power n.
 - In year 1 the base is the same P for both, so interest is equal. In year 2 compound interest is charged on P plus year 1 interest, simple interest still only on P.
 - Mini-example: Rs 1,000 at 10% for 2 years. Simple: 1,000 + 200 = 1,200. Compound: 1,000 x 1.21 = 1,210. The extra Rs 10 is 10% of the first year's Rs 100 interest.
-- Check: 1,000 x 1.1 = 1,100; 1,100 x 1.1 = 1,210. Verified.
+- Check: 1,000 x 1.1 = 1,100; 1,100 x 1.1 = 1,210.
 **Likely follow-ups:** Half-yearly compounding? Use rate R/2 and periods 2n. Does CI ever equal SI? Only for exactly 1 year (annual compounding).
 **Common mistakes / traps:** Writing (1 + R) instead of (1 + R/100); forgetting to subtract P to get CI; saying CI is bigger in year 1.
 
@@ -72,7 +72,7 @@
 2. Numerator = 3,60,000; denominator = 60,000.
 3. R = 3,60,000 / 60,000 = 6.
 **Fast method (30 seconds):** 3,600 / 12,000 = 30% total over 5 years; 30 / 5 = 6% a year.
-**Check:** 12,000 x 6 x 5 / 100 = 3,600. Verified by script.
+**Check:** 12,000 x 6 x 5 / 100 = 3,600.
 **Explain simply:**
 - Total interest as a percentage of principal, divided by years, gives the yearly rate.
 **Likely follow-ups:** Same sum, Rs 4,800 in 4 years? 4,800/12,000 = 40%; 40/4 = 10%.
@@ -88,7 +88,7 @@
 2. Interest per year = 5,000 x 6 / 100 = 300.
 3. T = 1,200 / 300 = 4.
 **Fast method (30 seconds):** 1,200 / 5,000 = 24% total; 24 / 6 = 4 years.
-**Check:** 5,000 x 6 x 4 / 100 = 1,200, and 5,000 + 1,200 = 6,200. Verified by script.
+**Check:** 5,000 x 6 x 4 / 100 = 1,200, and 5,000 + 1,200 = 6,200.
 **Explain simply:**
 - Always convert "amount" into "interest" first; the formula for time is T = SI x 100 / (P x R).
 **Likely follow-ups:** At 8% instead? 1,200 / 400 = 3 years.
@@ -104,11 +104,11 @@
 2. Numerator = 5,62,500; denominator = 37.5.
 3. P = 5,62,500 / 37.5 = 15,000.
 **Fast method (30 seconds):** Total rate = 7.5 x 5 = 37.5%, which is 3/8. So 3/8 of P = 5,625; one eighth = 1,875; P = 1,875 x 8 = 15,000.
-**Check:** 15,000 x 7.5 x 5 / 100 = 5,625. Verified by script.
+**Check:** 15,000 x 7.5 x 5 / 100 = 5,625.
 **Explain simply:**
 - Turning the total percentage into a fraction (37.5% = 3/8) makes the division easy.
 **Likely follow-ups:** Interest Rs 3,000 at 10% for 2 years? 20% total, so P = 15,000.
-**Common mistakes / traps:** Dividing by 7.5 only and forgetting the 5 years (gives 75,000 after scaling).
+**Common mistakes / traps:** Dividing by the rate only and forgetting the 5 years (gives Rs 75,000).
 
 ### Q8 ⭐⭐⭐ 🟢 A moneylender charges 2% per month simple interest. How much interest is due on Rs 25,000 after 6 months?
 **Asked at:** commonly asked (no company-specific report found).
@@ -120,7 +120,7 @@
 2. Monthly interest = 2% of 25,000 = 500.
 3. For 6 months: 500 x 6 = 3,000.
 **Fast method (30 seconds):** 2% x 6 = 12% of 25,000 = 3,000.
-**Check:** In yearly terms: 24% per year for half a year = 25,000 x 24 x 0.5 / 100 = 3,000. Verified by script.
+**Check:** In yearly terms: 24% per year for half a year = 25,000 x 24 x 0.5 / 100 = 3,000.
 **Explain simply:**
 - The unit of the rate and the unit of time must match. 2% per month is 24% per year.
 **Likely follow-ups:** After 1 year? 24% of 25,000 = Rs 6,000.
@@ -136,7 +136,7 @@
 2. SI = 18,000 x 10 x (2/3) / 100.
 3. 18,000 x 10 / 100 = 1,800 per year; 1,800 x 2/3 = 1,200.
 **Fast method (30 seconds):** 10% a year is 10/12 % a month; 18,000 / 100 = 180 per 1%; 180 x (10 x 8 / 12) = 180 x 6.67 = 1,200.
-**Check:** 1,200 x 12 / 8 = 1,800 a year, which is 10% of 18,000. Verified by script.
+**Check:** 1,200 x 12 / 8 = 1,800 a year, which is 10% of 18,000.
 **Explain simply:**
 - Rate is yearly, so time must be in years: months divided by 12.
 **Likely follow-ups:** 9 months? 1,800 x 0.75 = Rs 1,350.
@@ -152,7 +152,7 @@
 2. SI = P x R x T / 100, so 3P = P x R x 15 / 100.
 3. R = 3 x 100 / 15 = 20.
 **Fast method (30 seconds):** (n - 1) x 100 / T = 3 x 100 / 15 = 20.
-**Check:** Rs 100 earns 20 a year; 15 years gives 300; 100 + 300 = 400, which is 4 times. Verified by script.
+**Check:** Rs 100 earns 20 a year; 15 years gives 300; 100 + 300 = 400, which is 4 times.
 **Explain simply:**
 - The principal cancels out, so you can pretend it is Rs 100.
 **Likely follow-ups:** Becomes 3 times in 10 years? 2 x 100 / 10 = 20%.
@@ -167,7 +167,7 @@
 1. SI = 50,000 x 12 x 3 / 100 = 18,000.
 2. Amount = 50,000 + 18,000 = 68,000.
 **Fast method (30 seconds):** Amount = P x (1 + 0.36) = 50,000 x 1.36 = 68,000.
-**Check:** 68,000 / 50,000 = 1.36. Verified by script.
+**Check:** 68,000 / 50,000 = 1.36.
 **Explain simply:**
 - Total repaid is the amount, not just the interest.
 **Likely follow-ups:** Monthly instalment if repaid equally over 36 months? 68,000 / 36 = about Rs 1,889.
@@ -183,7 +183,7 @@
 2. Tripling: interest needed = 2P.
 3. T = 2P x 100 / (P x 12.5) = 16.
 **Fast method (30 seconds):** Each 8 years adds one P. For 2P of interest you need 2 x 8 = 16 years. (Rule: time for n times = (n - 1) x time for 2 times.)
-**Check:** 12.5% x 16 = 200%, so amount = P + 2P = 3P. Verified by script.
+**Check:** 12.5% x 16 = 200%, so amount = P + 2P = 3P.
 **Explain simply:**
 - Simple interest is a straight line: the same extra amount every year.
 **Likely follow-ups:** Time to become 5 times? 4 x 8 = 32 years.
@@ -197,7 +197,7 @@
 **Explain simply:**
 - Why 2 years: CI is P[(1+r)^2 - 1] = P(2r + r^2); SI is 2Pr. The difference is P r^2, where r = R/100. It is "interest on the first year's interest".
 - Why 3 years: (1+r)^3 - 1 - 3r = 3r^2 + r^3 = r^2(3 + r).
-- Mini-example (Rs 10,000 at 10%): 2 years: 10,000 x 0.01 = 100 (CI 2,100 minus SI 2,000). 3 years: 10,000 x 0.01 x 3.1 = 310 (CI 3,310 minus SI 3,000). Check: both agree with direct calculation. Verified by script.
+- Mini-example (Rs 10,000 at 10%): 2 years: 10,000 x 0.01 = 100 (CI 2,100 minus SI 2,000). 3 years: 10,000 x 0.01 x 3.1 = 310 (CI 3,310 minus SI 3,000). Check: both agree with direct calculation.
 **Likely follow-ups:** Difference on Rs 5,000 at 20% for 2 years? 5,000 x 0.04 = Rs 200.
 **Common mistakes / traps:** Using the 2-year formula for 3 years; using R instead of R/100.
 
@@ -211,7 +211,7 @@
 2. P x 64/10,000 = 96.
 3. P = 96 x 10,000 / 64 = 15,000.
 **Fast method (30 seconds):** 96 / 64 = 1.5; 1.5 x 10,000 = 15,000.
-**Check:** SI = 15,000 x 8 x 2 / 100 = 2,400. CI = 15,000 x 1.1664 - 15,000 = 2,496. Difference = 96. Verified by script.
+**Check:** SI = 15,000 x 8 x 2 / 100 = 2,400. CI = 15,000 x 1.1664 - 15,000 = 2,496. Difference = 96.
 **Explain simply:**
 - The difference is just the interest on the first year's interest: first year interest 1,200, and 8% of 1,200 = 96.
 **Likely follow-ups:** Difference Rs 150 at 10% for 2 years? P = 150 / 0.01 = Rs 15,000.
@@ -228,7 +228,7 @@
 3. After 12 months: 16,800 + 5% of 16,800 (840) = 17,640.
 4. CI = 17,640 - 16,000 = 1,640.
 **Fast method (30 seconds):** 5% then 5% on a growing amount: 5 + 5 + (5 x 5 / 100) = 10.25%. 10.25% of 16,000 = 1,640.
-**Check:** 16,000 x (1.05)^2 = 17,640. Verified by script.
+**Check:** 16,000 x (1.05)^2 = 17,640.
 **Explain simply:**
 - "Compounded half-yearly" means interest is added to the balance every 6 months, so you earn interest on interest within the year.
 - Annual compounding would give only 1,600; the extra 40 comes from the early interest.
@@ -245,7 +245,7 @@
 2. 9/25 = 36/100 = 36%.
 3. R = 36 / 3 = 12.
 **Fast method (30 seconds):** Multiply the fraction by 4 to get percent: 9/25 = 36/100.
-**Check:** P = 100: SI = 100 x 12 x 3 / 100 = 36 = 9/25 of 100. Verified by script.
+**Check:** P = 100: SI = 100 x 12 x 3 / 100 = 36 = 9/25 of 100.
 **Explain simply:**
 - Fractions with denominator 25 convert easily: multiply top and bottom by 4.
 **Likely follow-ups:** Interest = 4/5 of P in 8 years? 80% / 8 = 10%.
@@ -262,7 +262,7 @@
 3. 0.08x + 1,500 - 0.10x = 1,320, so 0.02x = 180.
 4. x = 9,000; the other part = 6,000.
 **Fast method (30 seconds):** Average rate = 1,320 / 15,000 = 8.8%. Distance from 8 is 0.8, from 10 is 1.2, so the ratio (8% part : 10% part) = 1.2 : 0.8 = 3 : 2. Split 15,000 in 3:2 gives 9,000 and 6,000 (alligation).
-**Check:** 9,000 x 8% = 720; 6,000 x 10% = 600; total 1,320. Verified by script.
+**Check:** 9,000 x 8% = 720; 6,000 x 10% = 600; total 1,320.
 **Explain simply:**
 - Alligation: the blended rate sits between the two rates; the amounts are in inverse proportion to the distances.
 **Likely follow-ups:** Total interest Rs 1,400? Average rate 9.33%; the 8% : 10% parts are in ratio 1 : 2, so Rs 5,000 at 8% and Rs 10,000 at 10% (400 + 1,000 = 1,400).
@@ -279,7 +279,7 @@
 3. Interest in 2 years = 600, so P = 6,600 - 600 = 6,000.
 4. R = 300 x 100 / 6,000 = 5%.
 **Fast method (30 seconds):** Per-year interest is the slope: (7,500 - 6,600) / 3 = 300. Subtract 2 slopes from the first amount to get P.
-**Check:** 6,000 x 5 x 5 / 100 = 1,500; 6,000 + 1,500 = 7,500. Verified by script.
+**Check:** 6,000 x 5 x 5 / 100 = 1,500; 6,000 + 1,500 = 7,500.
 **Explain simply:**
 - At simple interest, the amount rises by the same sum each year, so two data points give the line.
 **Likely follow-ups:** Rs 5,600 in 2 years and Rs 6,500 in 5 years? Slope 900 / 3 = 300; P = 5,600 - 600 = 5,000; rate 6%.
@@ -295,7 +295,7 @@
 2. Amount = 10,000 x (1.1)^3 = 10,000 x 1.331 = 13,310; CI = 3,310.
 3. Difference = 3,310 - 3,000 = 310.
 **Fast method (30 seconds):** P(r)^2 (3 + r) = 10,000 x 0.01 x 3.1 = 310.
-**Check:** Year-by-year: 11,000, 12,100, 13,310. Verified by script.
+**Check:** Year-by-year: 11,000, 12,100, 13,310.
 **Explain simply:**
 - Year 1 gives no difference. In year 2, compound interest is 1,100 against simple 1,000, so it is 100 ahead. In year 3, compound interest is 10% of 12,100 = 1,210 against simple 1,000, so it is 210 ahead. Total gap: 100 + 210 = 310.
 **Likely follow-ups:** Same for 2 years? Rs 100.
@@ -311,7 +311,7 @@
 2. Year 2: 2,200 x 1.1 = 2,420.
 3. Year 3: 2,420 x 1.1 = 2,662.
 **Fast method (30 seconds):** 1.1^3 = 1.331; 2,000 x 1.331 = 2,662.
-**Check:** Formula 2,000 x (1 + 10/100)^3 = 2,662, a whole number. Verified by script.
+**Check:** Formula 2,000 x (1 + 10/100)^3 = 2,662, a whole number.
 **Explain simply:**
 - "Grows by 10% every year" means 10% of the current headcount, so it compounds.
 **Likely follow-ups:** After 3 years if it grew by a flat 200 a year? 2,600.
@@ -326,7 +326,7 @@
 1. Year 1 loss = 10% of 80,000 = 8,000. Value = 72,000.
 2. Year 2 loss = 10% of 72,000 = 7,200. Value = 64,800.
 **Fast method (30 seconds):** 0.9 x 0.9 = 0.81; 80,000 x 0.81 = 64,800.
-**Check:** 80,000 x (1 - 10/100)^2 = 64,800. Verified by script.
+**Check:** 80,000 x (1 - 10/100)^2 = 64,800.
 **Explain simply:**
 - Reducing-balance (written-down value) depreciation charges the rate on what is left, so the yearly loss shrinks.
 **Likely follow-ups:** What if 10% of the original each year? 80,000 - 16,000 = 64,000 (straight-line).
@@ -341,7 +341,7 @@
 1. Depreciable amount = cost - salvage = 1,20,000 - 20,000 = 1,00,000.
 2. Annual depreciation = 1,00,000 / 5 = 20,000.
 **Fast method (30 seconds):** (Cost - salvage) / life.
-**Check:** 5 x 20,000 = 1,00,000, and 1,20,000 - 1,00,000 = 20,000 salvage left at the end. Verified by script.
+**Check:** 5 x 20,000 = 1,00,000, and 1,20,000 - 1,00,000 = 20,000 salvage left at the end.
 **Explain simply:**
 - Salvage value is what you can still sell the asset for at the end of its life, so only the rest is written off.
 - Straight-line means the same charge every year.
@@ -358,7 +358,7 @@
 2. Net gain = 3,25,000 - 2,50,000 = 75,000.
 3. ROI = net gain / cost x 100 = 75,000 / 2,50,000 x 100 = 30%.
 **Fast method (30 seconds):** 3.25 / 2.5 = 1.30, so ROI = 1.30 - 1 = 30%.
-**Check:** 2,50,000 x 1.30 = 3,25,000. Verified by script.
+**Check:** 2,50,000 x 1.30 = 3,25,000.
 **Explain simply:**
 - ROI (return on investment) = (gain - cost) / cost. It tells you how much extra you got per rupee spent.
 - Because the profit figure here is before the campaign cost, the cost must still be deducted.
@@ -374,11 +374,11 @@
 1. Contribution per unit = selling price - variable cost = 250 - 170 = 80.
 2. Break-even units = fixed costs / contribution = 4,80,000 / 80 = 6,000.
 **Fast method (30 seconds):** 4,80,000 / 80 = 48,000 / 8 = 6,000 (cancel a zero from both, then divide by 8).
-**Check:** Revenue 6,000 x 250 = 15,00,000; variable cost 6,000 x 170 = 10,20,000; plus fixed 4,80,000 = 15,00,000. Profit zero. Verified by script.
+**Check:** Revenue 6,000 x 250 = 15,00,000; variable cost 6,000 x 170 = 10,20,000; plus fixed 4,80,000 = 15,00,000. Profit zero.
 **Explain simply:**
 - Break-even is where total revenue equals total cost, so profit is zero.
 - Fixed costs (rent, salaries) do not change with volume; variable costs (materials) do.
-**Likely follow-ups:** Units to earn Rs 2,40,000 profit? (4,80,000 + 2,40,000) / 80 = 9,000.
+**Likely follow-ups:** 1) *Units to earn Rs 2,40,000 profit?* (4,80,000 + 2,40,000) / 80 = 9,000. 2) *(Typical what-if) The price drops to Rs 230. New break-even?* Contribution falls to Rs 60, so 4,80,000 / 60 = 8,000 units: an 8% price cut needs 33% more units.
 **Common mistakes / traps:** Dividing fixed cost by the selling price (1,920 units).
 
 ### Q25 ⭐⭐ 🟢 An investment of Rs 12 lakh returns a constant net cash inflow of Rs 3 lakh every year. What is the payback period?
@@ -390,7 +390,7 @@
 1. Payback period = initial investment / annual net cash inflow.
 2. = 12 lakh / 3 lakh = 4.
 **Fast method (30 seconds):** How many 3s make 12? Four.
-**Check:** 4 x 3 lakh = 12 lakh. Verified by script.
+**Check:** 4 x 3 lakh = 12 lakh.
 **Explain simply:**
 - Payback is the time taken to recover the money invested. It ignores what happens after, and ignores the time value of money.
 **Likely follow-ups:** Inflow Rs 2.5 lakh? 12 / 2.5 = 4.8 years (4 years 9.6 months).
@@ -407,7 +407,7 @@
 3. Operating profit = gross profit - operating expenses = 28 - 18 = 10 lakh.
 4. Operating margin % = 10 / 80 x 100 = 12.5%.
 **Fast method (30 seconds):** 28/80 = 7/20 = 35%. 10/80 = 1/8 = 12.5%.
-**Check:** 35% of 80 = 28; 12.5% of 80 = 10. Verified by script.
+**Check:** 35% of 80 = 28; 12.5% of 80 = 10.
 **Explain simply:**
 - COGS (cost of goods sold) is the direct cost of making what was sold. Operating expenses are running costs like salaries and rent.
 - Both margins use revenue as the base (the denominator).
@@ -424,7 +424,7 @@
 2. Simple interest (SI) = Principal x Rate x Time / 100 = 36,500 x 10 x 0.2 / 100.
 3. 36,500 x 10 = 3,65,000; x 0.2 = 73,000; divided by 100 = 730.
 **Fast method (30 seconds):** 10% of 36,500 is 3,650 for a full year. 73 is 365 divided by 5, so the interest is 3,650 / 5 = 730.
-**Check:** Reverse: 730 / 36,500 = 2%, and 10% a year for one-fifth of a year is 2%. Verified by script.
+**Check:** Reverse: 730 / 36,500 = 2%, and 10% a year for one-fifth of a year is 2%.
 **Explain simply:**
 - Simple interest means the interest is always charged on the original amount only.
 - When time is given in days, divide by 365 (the question tells us to use 365) to get years.
@@ -441,7 +441,7 @@
 2. Simple amount: interest = 5,00,000 x 7 x 2 / 100 = 70,000, so amount = Rs 5,70,000.
 3. Difference = 5,72,450 - 5,70,000 = Rs 2,450.
 **Fast method (30 seconds):** For 2 years the gap is P x (r/100)^2 = 5,00,000 x 0.07 x 0.07 = 5,00,000 x 0.0049 = 2,450. The gap is just interest earned on the first year's interest (35,000 x 7% = 2,450).
-**Check:** Both routes give 2,450; verified by script.
+**Check:** Both routes give 2,450.
 **Explain simply:**
 - Compound interest (CI) adds each year's interest to the principal, so next year's interest is charged on a bigger base.
 - Simple interest never grows its base. Over 2 years the only difference is interest on the first year's interest.
@@ -459,11 +459,11 @@
 3. Amount = 20,000 x (1.10)^3. 1.1 x 1.1 = 1.21; 1.21 x 1.1 = 1.331.
 4. 20,000 x 1.331 = Rs 26,620 (interest Rs 6,620).
 **Fast method (30 seconds):** Do it in steps: 20,000 -> 22,000 -> 24,200 -> 26,620 (add 10% each time).
-**Check:** Step by step: 20,000+2,000=22,000; +2,200=24,200; +2,420=26,620. Verified by script.
+**Check:** Step by step: 20,000+2,000=22,000; +2,200=24,200; +2,420=26,620.
 **Explain simply:**
 - Compounding frequency is how often interest is added to the balance. More frequent means slightly more money.
 - Formula: A = P(1 + R/(100n))^(nT), where n is the number of compounding periods per year and T is years.
-**Likely follow-ups:** 1) Same sum, same rate, compounded annually for 1.5 years? Use 20,000 x 1.2 = 24,000, then simple interest 10% on 24,000 for half a year = 1,200, total Rs 25,200 (the usual convention for a fractional year). 2) Quarterly? 5% per quarter, 6 quarters.
+**Likely follow-ups:** 1) Same sum, same rate, compounded annually for 1.5 years? One full year gives 20,000 x 1.2 = 24,000; the extra half year adds 10% (half of 20%) of 24,000 = 2,400, total Rs 26,400 (the usual convention for a part year). 2) Quarterly? 5% per quarter, 6 quarters.
 **Common mistakes / traps:** Using 20% and 1.5 periods, or forgetting to double the periods.
 
 ### Q30 ⭐⭐ 🟡 A sum at compound interest amounts to Rs 6,615 in 2 years at 5% per annum. Find the sum.
@@ -476,7 +476,7 @@
 2. 6,615 = P x 1.1025.
 3. P = 6,615 / 1.1025 = 6,000.
 **Fast method (30 seconds):** Use fractions: (21/20)^2 = 441/400. P = 6,615 x 400 / 441 = 15 x 400 = 6,000 (6,615 / 441 = 15).
-**Check:** Forward check: 6,000 x 1.05 = 6,300; 6,300 x 1.05 = 6,615. Verified by script.
+**Check:** Forward check: 6,000 x 1.05 = 6,300; 6,300 x 1.05 = 6,615.
 **Explain simply:**
 - Principal is the starting sum; amount is principal plus interest.
 - To find the principal from a compound amount, divide by the growth factor (1 + r)^n.
@@ -492,7 +492,7 @@
 1. The difference between the two amounts is one year's interest on the year-2 amount: 9,261 - 8,820 = 441.
 2. Rate = 441 / 8,820 x 100 = 5%.
 **Fast method (30 seconds):** Ratio of consecutive amounts = 1 + r. 9,261 / 8,820 = 1.05, so r = 5%. (Sum is 8,820 / 1.1025 = Rs 8,000.)
-**Check:** Forward: 8,000 x 1.05 = 8,400; x 1.05 = 8,820; x 1.05 = 9,261. Verified by script.
+**Check:** Forward: 8,000 x 1.05 = 8,400; x 1.05 = 8,820; x 1.05 = 9,261.
 **Explain simply:**
 - In compound interest, every year the amount is multiplied by the same factor (1 + r).
 - So dividing any amount by the previous year's amount gives that factor.
@@ -509,7 +509,7 @@
 2. The factor per year is 1 + 5/100 = 21/20.
 3. So the number of years n = 3.
 **Fast method (30 seconds):** Spot the cubes: 9,261 = 21 x 21 x 21, and 8,000 = 20 x 20 x 20. Their ratio is (21/20)^3, and 21/20 is the yearly 5% factor.
-**Check:** Forward: 8,000 -> 8,400 -> 8,820 -> 9,261. Verified by script.
+**Check:** Forward: 8,000 -> 8,400 -> 8,820 -> 9,261.
 **Explain simply:**
 - The number of years is the power to which the yearly factor is raised.
 - Examiners choose cubes and squares (like 9,261 and 8,000) so the answer is a whole number.
@@ -526,10 +526,10 @@
 2. We want x^n = 8 = 2^3.
 3. So x^n = (x^5)^3 = x^15, hence n = 15 years.
 **Fast method (30 seconds):** Doubling three times gives 2 x 2 x 2 = 8, so 3 x 5 = 15.
-**Check:** Reverse: 1 -> 2 (5 yrs) -> 4 (10 yrs) -> 8 (15 yrs). Verified by script (3 doublings).
+**Check:** Reverse: 1 -> 2 (5 yrs) -> 4 (10 yrs) -> 8 (15 yrs).
 **Explain simply:**
 - At compound interest the sum multiplies by the same factor in every equal period.
-- Compare with simple interest (Q12), where it would be a different answer: doubling in 5 years means 8 times in 35 years.
+- Compare with simple interest ({{Q12}}), where it would be a different answer: doubling in 5 years means 8 times in 35 years.
 **Likely follow-ups:** 1) Time to become 4 times? 10 years. 2) Simple interest: doubles in 5 years; how long to become 8 times? Interest 7 times principal needs 7 x 5 = 35 years.
 **Common mistakes / traps:** Multiplying 5 x 8 = 40 or 5 x 4 = 20 (using simple-interest thinking).
 
@@ -543,7 +543,7 @@
 2. Year 2: 22,000 x 1.20 = 26,400.
 3. Compound interest = amount - principal = 26,400 - 20,000 = Rs 6,400.
 **Fast method (30 seconds):** Combined growth = 1.10 x 1.20 = 1.32, so 32% of 20,000 = 6,400. Equivalent single rate is 10 + 20 + (10 x 20)/100 = 32%.
-**Check:** Interest year 1 = 2,000, year 2 = 22,000 x 20% = 4,400; sum 6,400. Verified by script.
+**Check:** Interest year 1 = 2,000, year 2 = 22,000 x 20% = 4,400; sum 6,400.
 **Explain simply:**
 - When the rate changes each year, multiply the growth factors one after the other.
 - The successive-percentage shortcut a + b + ab/100 gives the total percentage.
@@ -560,7 +560,7 @@
 2. Amount after year 2 = 8,800 x 1.1 = 9,680.
 3. Interest in year 3 = 10% of 9,680 = Rs 968.
 **Fast method (30 seconds):** Interest of year n is P x r x (1+r)^(n-1). Here 8,000 x 0.1 x 1.21 = 968. Each year's interest is 10% bigger than the last: 800, 880, 968.
-**Check:** Amount after 3 years = 8,000 x 1.331 = 10,648; minus 9,680 = 968. Verified by script.
+**Check:** Amount after 3 years = 8,000 x 1.331 = 10,648; minus 9,680 = 968.
 **Explain simply:**
 - Each year's interest is calculated on the balance at the start of that year.
 - Year-wise interest in compound interest grows by the factor (1 + r) each year.
@@ -577,10 +577,10 @@
 2. Compounded half-yearly: rate per half-year = 10%, two periods: 10,000 x 1.10 x 1.10 = Rs 12,100.
 3. Difference = 12,100 - 12,000 = Rs 100.
 **Fast method (30 seconds):** The extra 100 is simply 10% of the first half-year's interest of 1,000 (interest on interest).
-**Check:** Half-yearly steps: 10,000 -> 11,000 -> 12,100. Verified by script.
+**Check:** Half-yearly steps: 10,000 -> 11,000 -> 12,100.
 **Explain simply:**
 - Compounding half-yearly means interest is added every six months at half the yearly rate.
-- The more often you compound, the more you earn, but the gain is small (this is the idea behind effective annual rate, Q46).
+- The more often you compound, the more you earn, but the gain is small (this is the idea behind effective annual rate, {{Q46}}).
 **Likely follow-ups:** 1) Quarterly? 5% four times: 12,155.06, which is 155.06 more than yearly. 2) What if the yearly rate is 10%, compared with 5% half-yearly? Yearly gives 11,000; half-yearly gives 10,000 x 1.05 x 1.05 = 11,025; the difference is Rs 25.
 **Common mistakes / traps:** Using 20% for each half-year, or halving the amount.
 
@@ -595,7 +595,7 @@
 3. Interest B = 1,15,562.50 - 1,00,000 = Rs 15,562.50.
 4. Difference = 16,000 - 15,562.50 = Rs 437.50.
 **Fast method (30 seconds):** For 2 years, compare equivalent rates: B's total growth is 7.5 + 7.5 + 0.5625 = 15.5625%, A's is 16%. So A is higher by 0.4375% of 1,00,000 = 437.50.
-**Check:** A: 8% x 2 = 16% = 16,000; B: 15.5625% = 15,562.50. Verified by script.
+**Check:** A: 8% x 2 = 16% = 16,000; B: 15.5625% = 15,562.50.
 **Explain simply:**
 - A higher simple rate can beat a lower compound rate over short periods.
 - Compounding catches up as the years increase; over a long time B would win.
@@ -613,7 +613,7 @@
 3. First: 2k x 5 = 10k. Second: 3k x 4 = 12k.
 4. Ratio = 10 : 12 = 5 : 6.
 **Fast method (30 seconds):** Multiply across and cancel: (2 x 5) : (3 x 4) = 10 : 12 = 5 : 6. No actual money needed.
-**Check:** Try k = 1,000, 1 year: interest 100 and 120, ratio 5 : 6. Verified by script.
+**Check:** Try k = 1,000, 1 year: interest 100 and 120, ratio 5 : 6.
 **Explain simply:**
 - When one thing is the same for both (time), it drops out of the ratio.
 - This is the same trick used for mixed-rate problems: weight each rate by the amount.
@@ -630,12 +630,12 @@
 2. Annual factor = square root of 1.44 = 1.2 (because 1.2 x 1.2 = 1.44).
 3. Growth rate = 1.2 - 1 = 0.20 = 20% per annum.
 **Fast method (30 seconds):** 1.44 is 12 x 12 / 100, so the square root is 1.2 straight away.
-**Check:** Forward: 4,00,000 x 1.2 = 4,80,000; x 1.2 = 5,76,000. Verified by script.
+**Check:** Forward: 4,00,000 x 1.2 = 4,80,000; x 1.2 = 5,76,000.
 **Explain simply:**
 - CAGR (compound annual growth rate) is the single steady yearly rate that gets you from the start value to the end value.
 - It is not the simple average of yearly growths when growth varies; it smooths them in compounded terms.
 - Use it for salary, headcount, revenue or attrition trends.
-**Likely follow-ups:** 1) Salary 4,00,000 to 6,00,000 in 2 years: CAGR? (1.5)^0.5 - 1 = 22.47% approx. 2) Simple average would give 25%, which is wrong for compounding.
+**Likely follow-ups:** 1) Salary 4,00,000 to 6,00,000 in 2 years: CAGR? (1.5)^0.5 - 1 = 22.47% approx. 2) Simple average would give 25%, which is wrong for compounding. 3) *(Typical tool follow-up) In Excel, for the 4,00,000 to 5,76,000 case?* `=(576000/400000)^(1/2)-1` or `=RRI(2,400000,576000)`, both 20%.
 **Common mistakes / traps:** Dividing 44% by 2 and answering 22%.
 
 ### Q40 ⭐⭐ 🟡 How much must be deposited today at 8% per annum compound interest to receive Rs 1,16,640 after 2 years?
@@ -648,7 +648,7 @@
 2. Deposit x 1.1664 = 1,16,640.
 3. Deposit = 1,16,640 / 1.1664 = 1,00,000.
 **Fast method (30 seconds):** Notice 108 x 108 = 11,664, so 1,16,640 = 1.08 x 1.08 x 1,00,000.
-**Check:** Forward: 1,00,000 x 1.08 = 1,08,000; x 1.08 = 1,16,640. Verified by script.
+**Check:** Forward: 1,00,000 x 1.08 = 1,08,000; x 1.08 = 1,16,640.
 **Explain simply:**
 - Present value (PV) is what a future sum is worth today at a given rate: PV = FV / (1 + r)^n.
 - Discounting is the opposite of compounding.
@@ -665,7 +665,7 @@
 2. At 9%: 72 / 9 = 8 years.
 3. Exact: solve 1.09^n = 2, so n = ln 2 / ln 1.09, about 8.04 years (compound interest).
 **Fast method (30 seconds):** 72 has many divisors (2, 3, 4, 6, 8, 9, 12), so the division is easy. It works best for rates between about 6% and 12%.
-**Check:** Reverse: 1.09^8 = 1.9926, very close to 2. Verified by script (exact 8.04 years).
+**Check:** Reverse: 1.09^8 = 1.9926, very close to 2. The exact answer is 8.04 years.
 **Explain simply:**
 - The rule is an approximation that comes from natural logarithms (ln 2 is about 0.693, nudged up to 72 for easy division).
 - Mini-example: at 12% money doubles in about 72 / 12 = 6 years; 1.12^6 = 1.97.
@@ -683,7 +683,7 @@
 3. Months = 3 x 12 = 36.
 4. EMI = 2,54,000 / 36 = Rs 7,055.56 (rounded to paise).
 **Fast method (30 seconds):** Flat: 9% x 3 = 27% of the loan; add it, and divide by the number of months.
-**Check:** 7,055.56 x 36 = 2,54,000.16, matches after rounding. Verified by script.
+**Check:** 7,055.56 x 36 = 2,54,000.16, matches after rounding.
 **Explain simply:**
 - Flat-rate loan: interest is calculated on the original amount for the whole term, even though you keep repaying the principal.
 - Reducing-balance loan: interest is calculated each month only on the outstanding balance, so the same stated rate costs far less. Hence a 9% flat loan is equal to a much higher reducing-balance rate: for this loan the matching nominal reducing-balance rate (interest charged monthly on the balance) works out to about 16.2% a year, found by trial calculation.
@@ -701,7 +701,7 @@
 2. Present value of 2,420 = 2,420 / 1.21 = Rs 2,000.
 3. NPV = 2,000 - 1,800 = Rs 200.
 **Fast method (30 seconds):** 2,420 = 2,000 x 1.21 (11 x 11 = 121 pattern), so the discount is quick to see.
-**Check:** Forward: 2,000 x 1.21 = 2,420. Verified by script.
+**Check:** Forward: 2,000 x 1.21 = 2,420.
 **Explain simply:**
 - NPV (net present value) = present value of future cash inflows minus the initial investment.
 - Positive NPV means the project earns more than the required return (the discount rate), so it creates value. Negative means reject.
@@ -719,7 +719,7 @@
 3. Principal repaid = EMI - interest = 8,885 - 1,000 = Rs 7,885.
 4. New balance = 1,00,000 - 7,885 = Rs 92,115.
 **Fast method (30 seconds):** Move the decimal: 1% of 1,00,000 is 1,000.
-**Check:** 1,000 + 7,885 = 8,885. Verified by script (the EMI 8,885 matches a 12-month loan at 1% per month; the question gives no tenure, so I used the stated EMI only).
+**Check:** 1,000 + 7,885 = 8,885. (An EMI of 8,885 matches a 12-month loan at 1% a month, but the split of the first EMI does not depend on the tenure.)
 **Explain simply:**
 - On a reducing balance, interest each month = monthly rate x outstanding balance.
 - Early EMIs are mostly interest; later EMIs are mostly principal.
@@ -737,7 +737,7 @@
 3. Common denominator 1.21: (1.1x + x) / 1.21 = 2.1x / 1.21 = 10,500.
 4. x = 10,500 x 1.21 / 2.1 = 5,000 x 1.21 = 6,050.
 **Fast method (30 seconds):** Use fractions: 1/1.1 = 110/121 and 1/1.21 = 100/121, so together 210/121. Then x = 10,500 x 121 / 210 = 50 x 121 = 6,050.
-**Check:** Reverse: 6,050 / 1.1 = 5,500; 6,050 / 1.21 = 5,000; total 10,500. Verified by script.
+**Check:** Reverse: 6,050 / 1.1 = 5,500; 6,050 / 1.21 = 5,000; total 10,500.
 **Explain simply:**
 - Present value of an installment = installment divided by (1 + r)^(years until it is paid).
 - The loan equals the sum of those present values; this is the base for all installment problems.
@@ -754,7 +754,7 @@
 2. Growth in one year = (1.05)^4. 1.05 x 1.05 = 1.1025; 1.1025 x 1.1025 = 1.21550625.
 3. Effective annual rate (EAR) = 1.21550625 - 1 = 0.21550625, about 21.55%.
 **Fast method (30 seconds):** Square twice: 1.05^2 = 1.1025 and 1.1025^2 = 1.2155. Subtract 1.
-**Check:** On 100: 100 -> 105 -> 110.25 -> 115.7625 -> 121.550625. Verified by script.
+**Check:** On 100: 100 -> 105 -> 110.25 -> 115.7625 -> 121.550625.
 **Explain simply:**
 - Nominal rate is the headline rate quoted per year; effective annual rate is what you really earn in a year after counting interest-on-interest.
 - Formula: EAR = (1 + nominal/n)^n - 1, with n compounding periods a year.
@@ -771,7 +771,7 @@
 2. Over 12 months the factor is 1.03^12. 1.03^2 = 1.0609; ^4 = 1.12550881; ^8 = 1.26677008; ^12 = 1.26677008 x 1.12550881 = 1.42576089.
 3. EAR = 1.42576 - 1 = 0.42576, which is 42.58% (to 2 decimals).
 **Fast method (30 seconds):** Rough check: 3% x 12 = 36% is the floor; extra interest-on-interest pushes it to about 42-43%.
-**Check:** Using 36% nominal compounded monthly: (1 + 0.36/12)^12 - 1 = 42.58%. Verified by script.
+**Check:** Using 36% nominal compounded monthly: (1 + 0.36/12)^12 - 1 = 42.58%.
 **Explain simply:**
 - Effective annual rate (EAR) is the true yearly cost when interest is added every period.
 - Credit-card rates look small per month but are very large when annualised, which is the lesson to tell users.
@@ -789,7 +789,7 @@
 3. Exact (Fisher) formula: (1 + nominal) / (1 + inflation) - 1 = 1.10 / 1.05 - 1.
 4. 1.10 / 1.05 = 1.047619, so the real rate = 4.76%.
 **Fast method (30 seconds):** Say "about 5%, precisely 4.76%". The quick subtraction is fine when both rates are small.
-**Check:** Rs 100 earns 10 -> Rs 110; prices rise 5%, so Rs 105 is needed to buy what Rs 100 did. 110 / 105 = 1.0476. Verified by script.
+**Check:** Rs 100 earns 10 -> Rs 110; prices rise 5%, so Rs 105 is needed to buy what Rs 100 did. 110 / 105 = 1.0476.
 **Explain simply:**
 - Nominal rate is the rate in rupees. Real rate is the rate in buying power, after prices have risen.
 - If inflation is higher than the nominal rate, the real rate is negative: you are getting poorer.
@@ -801,8 +801,8 @@
 **What the interviewer is checking:** Whether you understand the link between IRR and NPV and their limits.
 **Say this in the interview:** "IRR is the discount rate at which a project's NPV is exactly zero, in effect its own yearly return. NPV gives the rupee value created at my required rate; IRR gives a percentage. They can disagree when ranking projects."
 **Answer:** **IRR (internal rate of return) is the discount rate that makes NPV equal to zero; NPV gives a value in rupees at a chosen discount rate, whereas IRR is a rate in percent. The project is acceptable if IRR is above the required return.**
-**Worked mini-example (from Q43):** Pay Rs 1,800 now and get Rs 2,420 in 2 years. Solve 1,800 x (1 + r)^2 = 2,420, so (1 + r)^2 = 1.3444 and r = about 15.95%. At a 10% required return, IRR 15.95% is higher, so accept, agreeing with NPV = +200.
-**Check:** At 15.95%, 2,420 / 1.1595^2 = 1,800.0 (verified by script).
+**Worked mini-example (from {{Q43}}):** Pay Rs 1,800 now and get Rs 2,420 in 2 years. Solve 1,800 x (1 + r)^2 = 2,420, so (1 + r)^2 = 1.3444 and r = about 15.95%. At a 10% required return, IRR 15.95% is higher, so accept, agreeing with NPV = +200.
+**Check:** At 15.95%, 2,420 / 1.1595^2 = 1,800.0.
 **Explain simply:**
 - NPV: choose a discount rate first, then it tells you the value added in rupees.
 - IRR: no rate is chosen; it solves for the rate that breaks even.
@@ -821,7 +821,7 @@
 2. PW = 1,320 / 1.20 = Rs 1,100.
 3. True discount (TD) = amount due - PW = 1,320 - 1,100 = Rs 220.
 **Fast method (30 seconds):** TD is the simple interest on PW: 20% of 1,100 = 220. Alternatively PW = 1,320 x 100 / (100 + 10 x 2) = 1,100.
-**Check:** Forward: 1,100 + 20% of 1,100 = 1,320. Verified by script.
+**Check:** Forward: 1,100 + 20% of 1,100 = 1,320.
 **Explain simply:**
 - Present worth is the value today of a sum due in the future (simple-interest version).
 - True discount is the difference between the sum due and its present worth: it is the interest on the present worth, not on the sum due.
@@ -840,7 +840,7 @@
 4. Total = 1.1x + x = 2.1x = 7,560.
 5. x = 7,560 / 2.1 = Rs 3,600.
 **Fast method (30 seconds):** Alternative: 2.1x = 7,560; 7,560 / 2.1 = 3,600 (7,560 / 21 = 360).
-**Check:** Reverse: 3,600 x 1.1 = 3,960; 3,960 + 3,600 = 7,560. Verified by script.
+**Check:** Reverse: 3,600 x 1.1 = 3,960; 3,960 + 3,600 = 7,560.
 **Explain simply:**
 - Under the convention stated in the question, each installment earns simple interest from the date paid to the end of year 2.
 - So both sides are compared at one date, the end of year 2.
@@ -858,10 +858,34 @@
 3. Rate for 20 days = 2 / 98 = 2.0408%.
 4. Annualised: 2.0408% x 365 / 20 = 2.0408 x 18.25 = 37.24%.
 **Fast method (30 seconds):** Fast: 2 / 98 x 365 / 20 is about 2% x 18 = 36%, nudged up to about 37%.
-**Check:** 365/20 = 18.25 periods; 18.25 x 2.0408 = 37.24. Verified by script.
+**Check:** 365/20 = 18.25 periods; 18.25 x 2.0408 = 37.24.
 **Explain simply:**
 - Forgoing a discount is like borrowing from the supplier at a high interest rate.
 - A rate of 37% is much higher than bank loan rates, so it is almost always better to pay within 10 days (even with a bank loan).
 **Likely follow-ups:** 1) 1/10 net 30? 1/99 x 365/20 = about 18.43%. 2) Effective compound rate? (1 + 2/98)^(18.25) - 1 = about 44.6%.
 **Common mistakes / traps:** Using 2 / 100 instead of 2 / 98 (giving 36.5%), or using 30 days instead of 20.
 
+### Q53 ⭐⭐ 🟡 How is the EMI on a reducing-balance loan calculated? Find it for Rs 1,00,000 at 12% per annum over 12 months, by formula and in Excel.
+**Asked at:** typical for finance-flavoured analyst rounds (no company-specific report found; not confirmed as a data-analyst gate item).
+**What the interviewer is checking:** Whether you use the monthly rate and can say what the Excel PMT function needs.
+**Say this in the interview:** "EMI is P x r x (1+r)^n divided by (1+r)^n minus 1, where r is the monthly rate and n the number of months. In Excel I use PMT. Here it is about Rs 8,884.88."
+**Answer:** **EMI = P x r x (1 + r)^n / ((1 + r)^n - 1) = about Rs 8,884.88 per month**
+**Step-by-step working:**
+1. P (loan) = 1,00,000; r (monthly rate) = 12% / 12 = 0.01; n = 12 months.
+2. (1.01)^12 = 1.126825.
+3. Top: 1,00,000 x 0.01 x 1.126825 = 1,126.825. Bottom: 1.126825 - 1 = 0.126825.
+4. EMI = 1,126.825 / 0.126825 = about Rs 8,884.88.
+5. Total paid = 8,884.88 x 12 = about Rs 1,06,618.55, so interest is about Rs 6,618.55.
+**Code / Excel:**
+```
+=PMT(12%/12, 12, -100000)
+```
+Monthly rate, number of months, then the loan as a negative number so the answer shows as positive: 8,884.88.
+**Fast method (30 seconds):** In an options question, a 1-year reducing loan costs a little over half the flat-rate interest (about 6,600 against 12,000 here), so the EMI is just under 8,900.
+**Check:** Flat rate would be 1,12,000 / 12 = 9,333.33; reducing balance must be lower, and it is.
+**Explain simply:**
+- EMI (equated monthly instalment) is the same payment every month.
+- Each month, interest is charged only on what is still owed; the rest of the EMI repays the loan.
+- Always divide the yearly rate by 12 and count time in months.
+**Likely follow-ups:** 1) *Same loan over 24 months?* About Rs 4,707.35 a month; lower EMI, but more total interest (about Rs 12,976). 2) *How much of the first EMI is interest?* Rs 1,000 (see {{Q44}}). 3) *Show EMI for many rates and tenures at once?* Use an Excel data table (see {{Book 1 Part 9 Q19}}).
+**Common mistakes / traps:** Using 12% as the monthly rate; using years instead of months; confusing it with a flat-rate loan (see {{Q42}}).

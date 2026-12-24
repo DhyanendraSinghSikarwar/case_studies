@@ -14,7 +14,7 @@
 3. Divide each term by 24: 48/24 = 2, 72/24 = 3, 120/24 = 5.
 4. Simplest form: 2:3:5.
 **Fast method (30 seconds):** Halve repeatedly while all terms are even: 48:72:120 gives 24:36:60, then 12:18:30, then 6:9:15, then divide by 3 to get 2:3:5. It works because dividing every term by the same number never changes the comparison.
-**Check:** 2 x 24 = 48, 3 x 24 = 72, 5 x 24 = 120 (verified by script).
+**Check:** 2 x 24 = 48, 3 x 24 = 72, 5 x 24 = 120.
 **Explain simply:**
 - A ratio has no units; it only shows relative size.
 - Simplest form means no number (other than 1) divides all terms.
@@ -34,7 +34,7 @@
 4. Second: 3 x 7,000 = Rs 21,000.
 5. Third: 4 x 7,000 = Rs 28,000.
 **Fast method (30 seconds):** Find one part first, then multiply. Each share is (its term / total terms) of the pool, for example 2/9 of 63,000.
-**Check:** 14,000 + 21,000 + 28,000 = 63,000 (verified by script).
+**Check:** 14,000 + 21,000 + 28,000 = 63,000.
 **Explain simply:**
 - A "part" is just one unit of the ratio; the pool is cut into equal parts.
 - Each person gets as many parts as their ratio number.
@@ -52,7 +52,7 @@
 3. Female = 5 parts = 5 x 5 = 25.
 4. Total = 35 + 25 = 60 (or 12 parts x 5 = 60).
 **Fast method (30 seconds):** Multiplier = 35 / 7 = 5; multiply every term by 5: 7:5 becomes 35:25.
-**Check:** 35:25 divided by 5 gives 7:5 (verified by script).
+**Check:** 35:25 divided by 5 gives 7:5.
 **Explain simply:**
 - The multiplier that turns the ratio number into the real number is the same for all terms.
 - Headcount is the sum of all parts, not just one group.
@@ -69,7 +69,7 @@
 2. Count the numbers: 5.
 3. Average = 95 / 5 = 19.
 **Fast method (30 seconds):** Guess 18 and note the gaps: -6, -3, 0, +4, +10 add to +5; 5/5 = 1, so the average is 18 + 1 = 19. This works because gaps from any guess average out to the true gap.
-**Check:** 19 x 5 = 95 (verified by script).
+**Check:** 19 x 5 = 95.
 **Explain simply:**
 - Average (also called mean) is the value each item would have if all were equal and the total stayed the same.
 - Rearranged: Sum = Average x Count. This version solves most average problems.
@@ -87,7 +87,7 @@
 3. New count = 9.
 4. New average = 3,33,000 / 9 = 37,000.
 **Fast method (30 seconds):** The newcomer earns 45,000 - 36,000 = 9,000 above the old average. Spread over 9 people that is 1,000 each, so the average rises by Rs 1,000 to 37,000.
-**Check:** 37,000 x 9 = 3,33,000 (verified by script).
+**Check:** 37,000 x 9 = 3,33,000.
 **Explain simply:**
 - You cannot average with the old average alone; you must go back to the total.
 - The excess over the old average, shared across the new headcount, is the rise.
@@ -109,7 +109,7 @@
 - Weight means "how much this group counts"; here it is the headcount.
 - An average hides the total; to combine groups you must rebuild totals (average x count).
 - With equal sizes the weights cancel, so the plain average works.
-**Likely follow-ups:** When is a simple average correct? When groups are the same size.
+**Likely follow-ups:** 1) *When is a simple average correct?* When groups are the same size. 2) *(Typical spoken follow-up) How would you do this in Excel?* With group sizes in B2:B3 and group averages in C2:C3: `=SUMPRODUCT(B2:B3,C2:C3)/SUM(B2:B3)`, which gives 58,000 here.
 **Common mistakes / traps:** Averaging the averages (the test setter expects Rs 50,000 as the tempting wrong option).
 
 ### Q7 ⭐⭐⭐ 🟢 If A:B = 2:3 and B:C = 4:5, find A:B:C.
@@ -123,7 +123,7 @@
 3. Scale B:C = 4:5 by 3: 12:15.
 4. Join them: A:B:C = 8:12:15.
 **Fast method (30 seconds):** Multiply A:B by B's number in the second ratio (4) and B:C by B's number in the first (3): A = 2 x 4 = 8, B = 3 x 4 = 12, C = 5 x 3 = 15 (valid here because 12 is the LCM of 3 and 4; in general, use the LCM).
-**Check:** 8/12 = 2/3 and 12/15 = 4/5 (verified by script).
+**Check:** 8/12 = 2/3 and 12/15 = 4/5.
 **Explain simply:**
 - B is the bridge between the two ratios, so it must show the same number in both.
 - Scaling a ratio by one number keeps its meaning.
@@ -176,7 +176,7 @@
 3. New worker-days: 10 x 24 = 240.
 4. Pay = 240 x 100 = Rs 24,000.
 **Fast method (30 seconds):** Pay grows with both workers and days: 12,000 x (10/8) x (24/15) = 12,000 x 1.25 x 1.6 = 24,000.
-**Check:** 240 worker-days is double 120, so pay doubles (verified by script).
+**Check:** 240 worker-days is double 120, so pay doubles.
 **Explain simply:**
 - A "worker-day" is one person working one day; pay is proportional to worker-days.
 - This is direct proportion on both factors (unlike work-done-in-days, which is inverse).
@@ -193,7 +193,7 @@
 2. Needed total for five tests = 5 x 75 = 375.
 3. Fifth score = 375 - 288 = 87.
 **Fast method (30 seconds):** Target 75 plus the 4 earlier tests each need to rise 3 points: 75 + 4 x 3 = 87. The new score must cover its own 75 and make up the shortfall of the old four.
-**Check:** (288 + 87) / 5 = 75 (verified by script).
+**Check:** (288 + 87) / 5 = 75.
 **Explain simply:**
 - Averages cannot be added; totals can.
 - Required last score = new total minus old total.
@@ -211,7 +211,7 @@
 3. Combined = 59,00,000.
 4. Average = 59,00,000 / 100 = Rs 59,000.
 **Fast method (30 seconds):** The gap is 15,000. B has 60% of staff, so the average is 50,000 + 0.6 x 15,000 = 50,000 + 9,000 = 59,000.
-**Check:** Alligation: 59,000 is 9,000 above A and 6,000 below B; ratio 6:9 = 2:3 = 40:60 (verified by script).
+**Check:** Alligation: 59,000 is 9,000 above A and 6,000 below B; ratio 6:9 = 2:3 = 40:60.
 **Explain simply:**
 - Combined average lies closer to the bigger department's average.
 - Weight each average by its headcount.
@@ -229,7 +229,7 @@
 3. Count = 40.
 4. New average = 1,240 / 40 = 31.
 **Fast method (30 seconds):** Manager is 70 - 30 = 40 years above the old average. Shared among 40 people that is 1 year each, so 30 + 1 = 31.
-**Check:** 31 x 40 = 1,240 (verified by script).
+**Check:** 31 x 40 = 1,240.
 **Explain simply:**
 - The newcomer's excess over the old average is spread across the new total headcount.
 **Likely follow-ups:** Manager aged 50? 20 above, spread over 40 gives 0.5, so 30.5.
@@ -245,7 +245,7 @@
 2. Rise in total = 8 x 2.5 = 20 kg.
 3. This rise came entirely from the swap, so new person = 65 + 20 = 85 kg.
 **Fast method (30 seconds):** New = old + (count x change in average). It works because only one value changed, so the whole shift in the total comes from it.
-**Check:** Total before is 8A; after it is 8A - 65 + 85 = 8A + 20, so the average rises 20/8 = 2.5 (verified by script).
+**Check:** Total before is 8A; after it is 8A - 65 + 85 = 8A + 20, so the average rises 20/8 = 2.5.
 **Explain simply:**
 - You do not need the original average.
 - If the average falls, subtract instead.
@@ -263,7 +263,7 @@
 3. 33x + 44,000 = 35x + 28,000.
 4. 16,000 = 2x, so x = 8,000.
 5. Salaries: 3 x 8,000 = 24,000 and 5 x 8,000 = 40,000.
-**Check:** 28,000 / 44,000 = 7/11 (verified by script).
+**Check:** 28,000 / 44,000 = 7/11.
 **Explain simply:**
 - "x" is the size of one ratio part.
 - The same amount added to both keeps the difference fixed (16,000 before = 16,000 after), which is another route: before, difference is 2 parts; after, 4 parts.
@@ -280,7 +280,7 @@
 2. Distance of dearer from mean = 55 - 48 = 7 (this becomes the quantity of the cheaper rice).
 3. Distance of cheaper from mean = 48 - 40 = 8 (this becomes the quantity of the dearer rice).
 4. Ratio = 7:8.
-**Check:** 7 kg at 40 = 280; 8 kg at 55 = 440; total 720 for 15 kg = Rs 48 per kg (verified by script).
+**Check:** 7 kg at 40 = 280; 8 kg at 55 = 440; total 720 for 15 kg = Rs 48 per kg.
 **Explain simply:**
 - 48 is 8 away from 40 and 7 away from 55, so it is slightly closer to the dearer rice; that is why the cheaper rice gets the smaller number (7).
 - Crossing: each ingredient's quantity is the other's distance.
@@ -297,7 +297,7 @@
 2. Milk = 2 x 20 = 40 L; water = 20 L.
 3. Milk stays at 40 L. For 1:1, water must be 40 L.
 4. Water to add = 40 - 20 = 20 L.
-**Check:** 40 : (20 + 20) = 1:1 (verified by script).
+**Check:** 40 : (20 + 20) = 1:1.
 **Explain simply:**
 - Adding water changes only the water, so milk is the anchor.
 **Likely follow-ups:** To reach 2:3 milk:water? Water = 60 L, add 40 L.
@@ -314,7 +314,7 @@
 3. 5x + 10 = 2(2x + 10) = 4x + 20.
 4. x = 10.
 5. Father = 50, son = 20.
-**Check:** After 10 years: 60 and 30, ratio 2:1 (verified by script).
+**Check:** After 10 years: 60 and 30, ratio 2:1.
 **Explain simply:**
 - The gap between two ages never changes (here 30 years).
 - Fast route: the gap is 3 parts now (5x - 2x = 3x). After 10 years the father is twice the son, so the gap equals the son's age then: 3x = 2x + 10, so x = 10 (son 20 now, 30 then).
@@ -332,7 +332,7 @@
 3. 28x + 56 = 30x + 48.
 4. 8 = 2x, so x = 4.
 5. A = 16, B = 20.
-**Check:** After 8 years: 24 and 28, ratio 6:7 (verified by script).
+**Check:** After 8 years: 24 and 28, ratio 6:7.
 **Explain simply:**
 - The difference between two ages never changes: it is 1 part now (5x - 4x = x). Later the ratio 6:7 also has a difference of 1 part, so the later ages are 6x and 7x.
 - Fast route: later A = 6x = 4x + 8 (A's age now plus 8 years), so x = 4. Later ages are 24 and 28; now they are 16 and 20.
@@ -351,7 +351,7 @@
 4. Correct total = 250 + 30 - 20 = 260.
 5. Correct average = 260 / 10 = 26.
 **Fast method (30 seconds):** Net correction is +10; spread over 10 entries it is +1, so 25 + 1 = 26.
-**Check:** 26 x 10 = 260 (verified by script).
+**Check:** 26 x 10 = 260.
 **Explain simply:**
 - Correct total = wrong total + (right value - wrong value) for each error.
 **Likely follow-ups:** If only the first error existed? Total 280, average 28.
@@ -368,7 +368,7 @@
 3. Ratio = 600:480 = 5:4.
 4. Total parts 9; one part = 90,000 / 9 = 10,000.
 5. A = 5 x 10,000 = 50,000; B = 4 x 10,000 = 40,000.
-**Check:** 50,000 + 40,000 = 90,000 (verified by script).
+**Check:** 50,000 + 40,000 = 90,000.
 **Explain simply:**
 - Money kept in the business longer earns more.
 - Capital x time is the fair measure of contribution.
@@ -385,7 +385,7 @@
 2. 1/3 x 12 = 4; 1/4 x 12 = 3; 1/6 x 12 = 2. Ratio 4:3:2.
 3. Total parts = 9; one part = 27,000 / 9 = 3,000.
 4. A = 12,000; B = 9,000; C = 6,000.
-**Check:** 12,000 + 9,000 + 6,000 = 27,000 (verified by script).
+**Check:** 12,000 + 9,000 + 6,000 = 27,000.
 **Explain simply:**
 - Multiplying all terms by the same number (here 12) leaves the ratio unchanged but removes the fractions.
 **Likely follow-ups:** Ratio 1/2 : 1/3 : 1/6? LCM 6 gives 3:2:1.
@@ -402,7 +402,7 @@
 3. Total of wife and child, 5 years ago = 2 x 20 = 40.
 4. Total of wife and child today = 40 + 2 x 5 = 50.
 5. Husband today = 90 - 50 = 40.
-**Check:** Husband was 37 three years ago, so 37 + (wife + child 3 years ago = 50 - 6 = 44) = 81 (verified by script).
+**Check:** Husband was 37 three years ago, so 37 + (wife + child 3 years ago = 50 - 6 = 44) = 81.
 **Explain simply:**
 - Each person ages by the same number of years, so a group of n people adds n x years to the total.
 - Subtracting a group total from the whole leaves the one missing person.
@@ -755,7 +755,7 @@
 - Each time you take out a portion, the same fraction of milk leaves with it, so what remains is multiplied by (1 - fraction removed).
 - The second removal takes out some milk too, because the mixture is no longer pure.
 **Likely follow-ups:** 1) *Litres of water in the container now?* 7.6 L. 2) *Three rounds?* 40 x 0.9 cubed = 29.16 L.
-**Common mistakes / traps:** Answering 40 - 4 - 4 = 32 litres (forgetting that the second removal takes out some milk too, because the mixture is no longer pure).
+**Common mistakes / traps:** Answering 40 - 4 - 4 = 32 litres, which forgets that the second 4 litres is a mixture, so less than 4 litres of milk leaves.
 
 ### Q43 ⭐⭐ 🟡 What is the formula for the quantity of pure liquid left after n replacements in a container (replacement problems)? When does it apply?
 **Asked at:** commonly asked (no company-specific report found); replacement problems are listed as a recurring pattern in prep sources (unverified).
@@ -773,7 +773,7 @@
 - Why it works: each removal takes out the fraction x/V of whatever is there, so the pure liquid is multiplied by (1 - x/V) every round.
 - The fraction (1 - x/V)^n is also the fraction of pure liquid left, so the ratio of pure to total after n rounds is (1 - x/V)^n.
 - If the container starts with a mixture (not pure), apply the formula to the quantity of the component you are tracking.
-**Likely follow-ups:** 1) *Q42 with the formula?* 40 x (1 - 4/40)^2 = 32.4 L. 2) *Does it work if the volume changes?* No; the denominator must stay the total volume.
+**Likely follow-ups:** 1) *{{Q42}} with the formula?* 40 x (1 - 4/40)^2 = 32.4 L. 2) *Does it work if the volume changes?* No; the denominator must stay the total volume.
 **Common mistakes / traps:** Using x/V of the original amount repeatedly (subtracting n times x), using the removed quantity instead of the container volume, or applying it to non-mixed or changing-volume containers.
 
 ### Q44 ⭐⭐ 🟡 A team of 40 employees has an average salary of Rs 45,000. After 8 employees with an average salary of Rs 30,000 resign, what is the average salary of the remaining team?
@@ -806,7 +806,7 @@
 3. New total = 26 x 15 = 390 years.
 4. Teacher's age = 390 - 350 = 40 years.
 **Fast method (30 seconds):** The teacher must lift all 25 students' average by 1 (25 extra years) and also cover the new average 15 for themselves: 15 + 25 x 1 = 40.
-**Check:** (350 + 40) / 26 = 390 / 26 = 15. Correct.
+**Check:** (350 + 40) / 26 = 390 / 26 = 15.
 **Explain simply:**
 - Adding one person at age A changes the total from 350 to 350 + A, and the head-count from 25 to 26.
 - The new member's value = new average + (old group size x rise in average).
@@ -823,7 +823,7 @@
 2. Here p = 7, q = 3, so x/y = (7+3)/(7-3) = 10/4.
 3. 10/4 reduces to 5/2, so x:y = 5:2.
 **Fast method (30 seconds):** Add the top and bottom of the given ratio for x, subtract them for y: 7+3 = 10, 7-3 = 4, then halve to 5:2.
-**Check:** Put x = 5, y = 2: (5+2)/(5-2) = 7/3. Correct (also verified by script).
+**Check:** Put x = 5, y = 2: (5+2)/(5-2) = 7/3. Correct.
 **Explain simply:**
 - Componendo: add 1 to both sides of a ratio (a/b = c/d gives (a+b)/b = (c+d)/d).
 - Dividendo: subtract 1 from both sides (gives (a-b)/b = (c-d)/d).
@@ -865,7 +865,7 @@
 5. One part = 1,40,000 / 35 = Rs 4,000.
 6. A = 8 x 4,000 = 32,000; B = 12 x 4,000 = 48,000; C = 15 x 4,000 = 60,000.
 **Fast method (30 seconds):** Make B equal using the LCM of 3 and 4 (which is 12), then share by parts.
-**Check:** 32,000 + 48,000 + 60,000 = 1,40,000; 32:48 = 2:3 and 48:60 = 4:5. Verified.
+**Check:** 32,000 + 48,000 + 60,000 = 1,40,000; 32:48 = 2:3 and 48:60 = 4:5.
 **Explain simply:**
 - Two ratios can be joined only through a term they share (B).
 - Scale each ratio so the shared term matches, then read off the three-way ratio.
@@ -885,7 +885,7 @@
 4. Copper = 2 x 3/5 + 3 x 1/5 = 6/5 + 3/5 = 9/5 kg.
 5. Zinc = 2 x 2/5 + 3 x 4/5 = 4/5 + 12/5 = 16/5 kg.
 6. Ratio = 9/5 : 16/5 = 9:16.
-**Check:** Total metal = 9/5 + 16/5 = 5 kg = 2 + 3 kg. Verified by script.
+**Check:** Total metal = 9/5 + 16/5 = 5 kg = 2 + 3 kg.
 **Explain simply:**
 - A ratio like 3:2 means 3 out of 5 parts are copper, so you must turn it into fractions before mixing.
 - You cannot add 3:2 and 1:4 directly, because the two alloys have different weights.
@@ -905,7 +905,7 @@
 4. Total = 240 + 360 + 550 = 1,150 lakh.
 5. Average = 1,150 / 12 = 95.83 lakh.
 **Fast method (30 seconds):** Estimate: the middle value of 90 gets pulled up by the five 110 months, so slightly above 90. 95.83 fits.
-**Check:** The plain mean of 80, 90, 110 is 93.33, which is wrong because the groups have different lengths; 95.83 x 12 = 1,150. Verified.
+**Check:** The plain mean of 80, 90, 110 is 93.33, which is wrong because the groups have different lengths; 95.83 x 12 = 1,150.
 **Explain simply:**
 - A weighted average gives each group an importance equal to its size.
 - Average x count = total, so always go back to totals.
@@ -925,7 +925,7 @@
 4. Cost per kg = 1,800 / 50 = Rs 36.
 5. Profit per kg = 42 - 36 = Rs 6.
 6. Profit % = 6 / 36 x 100 = 16.67%.
-**Check:** Revenue 50 x 42 = 2,100; profit 300; 300 / 1,800 = 16.67%. Verified.
+**Check:** Revenue 50 x 42 = 2,100; profit 300; 300 / 1,800 = 16.67%.
 **Explain simply:**
 - Profit % is always on cost price, not selling price.
 - A mixture's cost per kg is its total cost divided by total kg, which is a weighted average.
@@ -945,7 +945,7 @@
 4. Subtract: k = 2,000.
 5. Put back: 4 x 2,000 - 3m = 2,000, so 3m = 6,000 and m = 2,000.
 6. Incomes: A = 4 x 2,000 = 8,000; B = 5 x 2,000 = 10,000.
-**Check:** Expenditures 6,000 and 8,000 (ratio 3:4); savings 8,000 - 6,000 = 2,000 and 10,000 - 8,000 = 2,000. Verified by script.
+**Check:** Expenditures 6,000 and 8,000 (ratio 3:4); savings 8,000 - 6,000 = 2,000 and 10,000 - 8,000 = 2,000.
 **Explain simply:**
 - Income minus expenditure equals savings, so each person gives one equation.
 - Use different letters (k and m) because the "parts" of income and expenditure are different sizes.
@@ -965,7 +965,7 @@
 4. Employees now = 60 - 20 = 40.
 5. Days = 1,800 / 40 = 45.
 **Fast method (30 seconds):** 30 days were left for 60 people; fewer people means more days: 30 x 60/40 = 45.
-**Check:** 40 people x 45 days = 1,800 = what was left. Verified.
+**Check:** 40 people x 45 days = 1,800 = what was left.
 **Explain simply:**
 - Provisions are fixed, so people and days are inversely proportional (more people, fewer days).
 - Person-days turns the problem into plain subtraction and division.
@@ -984,7 +984,7 @@
 3. Quantities are in the opposite ratio: cheap : dear = 7 : 8.
 4. Dear = 20 kg is 8 parts, so one part = 2.5 kg.
 5. Cheap = 7 x 2.5 = 17.5 kg.
-**Check:** Cost = 17.5 x 30 + 20 x 45 = 525 + 900 = 1,425 for 37.5 kg; 1,425 / 37.5 = 38. Verified.
+**Check:** Cost = 17.5 x 30 + 20 x 45 = 525 + 900 = 1,425 for 37.5 kg; 1,425 / 37.5 = 38.
 **Explain simply:**
 - Alligation: the distance of each price from the mean, crossed over, gives the quantity ratio.
 - The cheap rice has a bigger gap (8), so you need less of it relative to the gap on the other side.
@@ -1004,7 +1004,7 @@
 4. Selling price total = 80 x 40 = Rs 3,200.
 5. Profit = 3,200 - 2,800 = Rs 400.
 6. Profit % = 400 / 2,800 x 100 = 14.29%.
-**Check:** Cost per kg = 2,800/80 = Rs 35; (40 - 35)/35 = 14.29%. Verified.
+**Check:** Cost per kg = 2,800/80 = Rs 35; (40 - 35)/35 = 14.29%.
 **Explain simply:**
 - Profit percentage is always on the total cost price.
 - For several lots, add costs and add weights, then work with totals.
@@ -1022,7 +1022,7 @@
 2. The 4th number is 30.
 3. The numbers go 24, 26, 28, 30, 32, 34, 36.
 4. Smallest = 30 - 3 x 2 = 24.
-**Check:** Sum = 24 + 26 + 28 + 30 + 32 + 34 + 36 = 210; 210 / 7 = 30. Verified.
+**Check:** Sum = 24 + 26 + 28 + 30 + 32 + 34 + 36 = 210; 210 / 7 = 30.
 **Explain simply:**
 - Numbers below the middle balance those above, so the mean sits in the centre.
 - Consecutive even numbers are 2 apart.
@@ -1040,7 +1040,7 @@
 2. 1 km = 1,000 m = 1,00,000 cm.
 3. 1,75,000 / 1,00,000 = 1.75 km.
 **Fast method (30 seconds):** 50,000 cm = 0.5 km, so 1 cm = 0.5 km on the map; 3.5 x 0.5 = 1.75.
-**Check:** 1.75 km / 3.5 cm = 0.5 km per cm, matching the scale. Verified.
+**Check:** 1.75 km / 3.5 cm = 0.5 km per cm, matching the scale.
 **Explain simply:**
 - A 1:50,000 scale means every unit on the map equals 50,000 of the same unit in real life.
 - Convert only at the end, from cm to km.
@@ -1058,7 +1058,7 @@
 3. 25-paise coins: 5k, worth 5k x 0.25 = Rs 1.25k.
 4. Total = 3k + 2k + 1.25k = 6.25k = 125, so k = 20.
 5. 50-paise coins = 4 x 20 = 80.
-**Check:** 60 Re 1 coins = 60; 80 x 0.50 = 40; 100 x 0.25 = 25; total = 125. Verified.
+**Check:** 60 Re 1 coins = 60; 80 x 0.50 = 40; 100 x 0.25 = 25; total = 125.
 **Explain simply:**
 - The ratio is by number of coins, not by value, so multiply each count by its coin value.
 - 100 paise = Re 1.
@@ -1076,7 +1076,7 @@
 2. A = 100 + 25% of 100 = 125.
 3. C = 125 - 20% of 125 = 125 - 25 = 100.
 4. A:B:C = 125:100:100; divide by 25 to get 5:4:4.
-**Check:** 5 is 25% more than 4; 4 is 20% less than 5. Verified.
+**Check:** 5 is 25% more than 4; 4 is 20% less than 5.
 **Explain simply:**
 - "25% more than B" means A = 1.25 x B; "20% less than A" means C = 0.8 x A.
 - 1.25 x 0.8 = 1, so C equals B exactly; the increase and decrease cancel here because 25% up and 20% down are exact reverses.
@@ -1093,7 +1093,7 @@
 2. New total = 576 + 100 = 676 lakh.
 3. New average = 676 / 13 = 52 lakh.
 **Fast method (30 seconds):** The new month is 100 - 48 = 52 above the old average; spread over 13 months that is 52 / 13 = 4 extra, so 48 + 4 = 52.
-**Check:** 52 x 13 = 676. Verified.
+**Check:** 52 x 13 = 676.
 **Explain simply:**
 - Average x count = total; always rebuild the total first.
 - A new value above the average lifts the average by (excess / new count).
@@ -1111,7 +1111,7 @@
 2. Total increase = 2 + 4 + 6 + 8 + 10 = 30.
 3. New total = 130.
 4. New average = 130 / 5 = 26.
-**Check:** 26 = 20 + 30/5. Verified.
+**Check:** 26 = 20 + 30/5.
 **Explain simply:**
 - New average = old average + (total change / count).
 - The individual numbers do not matter, only the total change does.
@@ -1130,7 +1130,7 @@
 3. 12k = 180, so k = 15.
 4. Numbers: 3 x 15 = 45 and 4 x 15 = 60.
 5. Sum = 45 + 60 = 105.
-**Check:** LCM of 45 and 60 is 180, and 45:60 = 3:4. Verified by script.
+**Check:** LCM of 45 and 60 is 180, and 45:60 = 3:4.
 **Explain simply:**
 - If two numbers are in ratio a:b (in lowest terms), their HCF is the multiplier k and the LCM is a x b x k.
 - Product of the two numbers = HCF x LCM: 45 x 60 = 2,700 = 15 x 180.
@@ -1148,7 +1148,7 @@
 2. B: 90,000 x 8 = 7,20,000.
 3. Ratio A:B = 1:1.
 4. B's share = 1,80,000 / 2 = Rs 90,000.
-**Check:** A also gets 90,000 and 90,000 + 90,000 = 1,80,000. Verified.
+**Check:** A also gets 90,000 and 90,000 + 90,000 = 1,80,000.
 **Explain simply:**
 - A rupee kept in the business for longer earns more, so use capital x time.
 - A larger investment for a shorter time can equal a smaller one for longer, as here.
@@ -1169,7 +1169,7 @@
 5. Water = 12 - 2.4 + 12 = 21.6 L.
 6. Ratio 38.4 : 21.6 = 384 : 216 = 16:9.
 **Fast method (30 seconds):** Milk left = 60 x (4/5) x (4/5) = 38.4 L; water is the remainder 60 - 38.4 = 21.6 L.
-**Check:** 38.4 + 21.6 = 60 L; 38.4 / 21.6 = 1.777..., which is 16/9. Verified by script.
+**Check:** 38.4 + 21.6 = 60 L; 38.4 / 21.6 = 1.777..., which is 16/9.
 **Explain simply:**
 - After the first swap the vessel is no longer pure milk, so the second 12 L carries some water out.
 - Each round multiplies the milk by (1 - removed/total).
@@ -1188,7 +1188,7 @@
 3. After round 2: 72 x 0.9 = 64.8 L.
 4. After round 3: 64.8 x 0.9 = 58.32 L.
 **Fast method (30 seconds):** Formula: remaining = original x (1 - removed/total)^n = 80 x 0.729 = 58.32.
-**Check:** 80 x 729 / 1000 = 58.32. Verified. Water = 80 - 58.32 = 21.68 L.
+**Check:** 80 x 729 / 1000 = 58.32. Water = 80 - 58.32 = 21.68 L.
 **Explain simply:**
 - Each round the well-mixed cask loses the same fraction of whatever is in it, so wine shrinks by a constant factor.
 - The formula works for any number of rounds n.
@@ -1208,7 +1208,7 @@
 4. B: 50,000 x 12 = 6,00,000.
 5. Ratio A:B = 3,00,000 : 6,00,000 = 1:2.
 6. A = 1,50,000 / 3 = 50,000; B = 2 x 50,000 = 1,00,000.
-**Check:** 50,000 + 1,00,000 = 1,50,000. Verified.
+**Check:** 50,000 + 1,00,000 = 1,50,000.
 **Explain simply:**
 - Each rupee earns in proportion to how long it stays; a withdrawal shortens the time for that part.
 - Add up capital x months for each period.
@@ -1227,7 +1227,7 @@
 3. Remaining total = 1,900 - 100 = 1,800.
 4. Remaining count = 50 - 2 = 48.
 5. New average = 1,800 / 48 = 37.5.
-**Check:** 37.5 x 48 = 1,800. Verified.
+**Check:** 37.5 x 48 = 1,800.
 **Explain simply:**
 - Rebuild the total from the average, change it, then divide by the new count.
 - The discarded numbers average 50, above 38, so removing them lowers the average a little.

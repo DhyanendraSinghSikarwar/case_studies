@@ -3,6 +3,7 @@
 **Target:** 70 questions | **Actual:** 82 questions
 **Method note:** Every answer was re-solved independently in review code (exact fractions or enumeration) and the follow-up figures were rechecked. The '30 seconds' labels are rule-of-thumb practice targets, not an official time limit. 'Asked at' lines only record what the research notes support; prep-site claims are unverified.
 **Scope:** percentages and percentage change, profit and loss, markup and margin, discounts (single, successive, buy-get-free), GST, false-weight traps, and HR/sales word problems in aptitude-test style.
+**Test formats now (prep-site and news reports seen in search results, Dec 2026; not verified):** expect timed multiple-choice questions online, often with anti-cheating checks. Prep sites say some firms (for example Accenture) use game-style thinking tests. In a live interview you may be asked to explain your approach aloud (typical practice, not a reported company question). Read your test invite for the rules on calculators, rough paper and tools.
 
 ### Q1 ⭐⭐⭐ 🟢 How do you calculate percentage increase and percentage decrease between two numbers, and which value goes in the denominator?
 **Asked at:** commonly asked (no company-specific report found); prep sites list percentages and profit-loss among the most frequent quant topics at service-company aptitude gates (unverified).
@@ -60,7 +61,7 @@
 - Profit % = profit / CP x 100; Loss % = loss / CP x 100. The cost price is what the seller started with, so it is the base for how well or badly the seller did.
 - Discount % = discount / MP x 100, because the discount is a cut from the printed (marked) price.
 - Worked example (SP = selling price, what the customer pays): CP Rs 200, MP Rs 300, SP Rs 240. Profit = 40, so 40/200 = 20% profit. Discount = 60, so 60/300 = 20% discount. Same 20%, different bases.
-**Likely follow-ups:** 1) *What if the question says "profit on selling price"?* Then divide by SP (that is margin, see Q25). 2) *Is a discount on CP ever used?* Only if the question states it.
+**Likely follow-ups:** 1) *What if the question says "profit on selling price"?* Then divide by SP (that is margin, see {{Q25}}). 2) *Is a discount on CP ever used?* Only if the question states it.
 **Common mistakes / traps:** Calculating discount on cost price, or profit on selling price, because the SP is the number in front of you.
 
 ### Q5 ⭐⭐⭐ 🟢 An article is bought for Rs 800 and sold for Rs 920. What is the profit percentage on cost price?
@@ -105,7 +106,7 @@
 **Check:** discount 300/1,200 = 25%.
 **Explain simply:**
 - SP = MP x (100 - discount%)/100.
-**Likely follow-ups:** 1) *30% discount?* 1,200 x 0.7 = Rs 840. 2) *A further 10% off the Rs 900?* Rs 810 (see Q12).
+**Likely follow-ups:** 1) *30% discount?* 1,200 x 0.7 = Rs 840. 2) *A further 10% off the Rs 900?* Rs 810 (see {{Q12}}).
 **Common mistakes / traps:** Giving the discount amount (Rs 300) as the selling price.
 
 ### Q8 ⭐⭐⭐ 🟢 What is the difference between cost price, marked price, selling price and discount, and how are they linked by formulas?
@@ -134,6 +135,8 @@
 **Fast method (30 seconds):** Multiply by 1.10 directly: 40,000 x 1.1 = 44,000. Why: 100% of old plus 10% = 110% of old.
 **Check:** 4,000/40,000 = 10%.
 **Explain simply:**
+- A 10% raise means 10 extra rupees on every 100 you already earn.
+- The raise is worked out on the old salary of Rs 40,000, then added to it.
 **Likely follow-ups:** 1) *A 7.5% raise?* 40,000 x 1.075 = Rs 43,000. 2) *Annual new salary?* 44,000 x 12 = Rs 5,28,000.
 **Common mistakes / traps:** Reporting only the raise (Rs 4,000).
 
@@ -148,6 +151,8 @@
 **Fast method (30 seconds):** 20% = 1/5, so multiply by 5: 45 x 5 = 225. Why: if one fifth is 45, the five fifths make 225.
 **Check:** 20% of 225 = 45.
 **Explain simply:**
+- You know the part (45) and its share (20%); you want the whole.
+- Going from part to whole means dividing by the percentage, not multiplying.
 **Likely follow-ups:** 1) *25% of a number is 45?* 45 x 4 = 180. 2) *12% of a number is 36?* 36/0.12 = 300.
 **Common mistakes / traps:** Multiplying 45 by 20% (gives 9) instead of dividing.
 
@@ -178,6 +183,8 @@
 **Fast method (30 seconds):** Multiply the factors: 0.85 x 0.90 = 0.765, and 1,200 x 0.765 = 918. The total discount is 23.5%, not 25%.
 **Check:** 1,200 - 918 = 282 = 23.5% of 1,200.
 **Explain simply:**
+- "Successive" means one after the other: the second discount is taken on the already reduced price.
+- So 10% of Rs 1,020 (Rs 102) comes off the second time, not 10% of Rs 1,200.
 **Likely follow-ups:** 1) *What if both were applied to 1,200 separately (25% total)?* That gives Rs 900, the wrong method. 2) *Order swapped (10% then 15%)?* Still Rs 918.
 **Common mistakes / traps:** Adding 15 + 10 = 25% and answering Rs 900.
 
@@ -194,6 +201,8 @@
 **Fast method (30 seconds):** Formula: x + y - xy/100 = 20 + 10 - (20 x 10)/100 = 30 - 2 = 28. Why: the second discount is on a smaller price, so it is worth less than 10% of the original.
 **Check:** 0.8 x 0.9 = 0.72, so 1 - 0.72 = 0.28.
 **Explain simply:**
+- An equivalent discount is the one single discount that gives the same final price.
+- Start from 100 so that every rupee is also a percentage point.
 **Likely follow-ups:** 1) *Three discounts of 10%, 20%, 30%?* 0.9 x 0.8 x 0.7 = 0.504, so 49.6%. 2) *Is a single 30% discount better for the customer?* Yes (30 > 28).
 **Common mistakes / traps:** Adding to 30%.
 
@@ -210,6 +219,8 @@
 **Fast method (30 seconds):** Formula: reduction = r/(100 + r) x 100 = 25/125 x 100 = 20%. Why: the base for the cut is the original consumption, but the change is measured against the new, higher price.
 **Check:** 80 units x 125 = 10,000.
 **Explain simply:**
+- Spending = price x quantity. If one goes up, the other must come down to keep the total fixed.
+- With numbers: 100 units at Rs 100 costs Rs 10,000; at Rs 125 the same money buys only 80.
 **Likely follow-ups:** 1) *Price falls 20%, by what % can consumption rise to keep spend same?* 20/80 = 25%. 2) *Price up 50%?* Cut 50/150 = 33.3%.
 **Common mistakes / traps:** Answering 25% (cutting the same percent as the price rise).
 
@@ -226,6 +237,8 @@
 **Fast method (30 seconds):** Formula: x - y - xy/100 gives 20 - 20 - 4 = -4%. In general, +x% then -x% is a fall of x squared over 100 percent.
 **Check:** 1.2 x 0.8 = 0.96.
 **Explain simply:**
+- The raise and the cut are both 20%, but the cut is taken on a bigger salary.
+- With Rs 10,000: up 20% is Rs 12,000, then down 20% of 12,000 (Rs 2,400) is Rs 9,600.
 **Likely follow-ups:** 1) *Fall 20% first, then rise 20%?* 0.8 x 1.2 = 0.96, still 4% down. 2) *+25% then -25%?* 1.25 x 0.75 = 0.9375, a 6.25% fall.
 **Common mistakes / traps:** Saying 0% because "+20 and -20 cancel"; the second change acts on a different base.
 
@@ -242,6 +255,8 @@
 **Fast method (30 seconds):** Multiply the factors: 1.40 x 0.80 = 1.12. Net = 40 - 20 - (40 x 20)/100 = 12.
 **Check:** for CP 500, MP 700, SP 560, profit 60 = 12% of 500.
 **Explain simply:**
+- Markup is added to the cost price; discount is taken off the marked price.
+- They sit on different bases, so chain them as multipliers: x 1.4, then x 0.8.
 **Likely follow-ups:** 1) *Markup 50%, discount 20%?* 1.5 x 0.8 = 1.2, 20% profit. 2) *What discount leaves exactly no profit on a 40% markup?* 28.57%.
 **Common mistakes / traps:** Subtracting 40 - 20 = 20% profit; the discount is on MP, not CP.
 
@@ -256,6 +271,8 @@
 **Fast method (30 seconds):** 120% corresponds to 6/5, so CP = 1,080 x 5/6 = 900.
 **Check:** 900 x 1.2 = 1,080.
 **Explain simply:**
+- The 20% profit was added to the cost, not to the selling price.
+- So divide by 1.2 to go back; do not take 20% off Rs 1,080.
 **Likely follow-ups:** 1) *SP 1,080 at 10% loss?* CP = 1,080/0.9 = Rs 1,200. 2) *SP 1,350 at 25% profit?* CP = Rs 1,080.
 **Common mistakes / traps:** Subtracting 20% of 1,080 (gives 864).
 
@@ -304,6 +321,8 @@
 **Fast method (30 seconds):** Formula: x/(100 + x) x 100 = 25/125 x 100 = 20%.
 **Check:** 125 x 0.8 = 100.
 **Explain simply:**
+- "25% more than B" uses B as the base; "less than A" uses A as the base.
+- The gap stays 25 in both, but it is a smaller share of the bigger number.
 **Likely follow-ups:** 1) *A is 20% less than B; by how much is B more than A?* 20/80 = 25%. 2) *A is 50% more than B; B is less than A by?* 33.3%.
 **Common mistakes / traps:** Answering 25% by reusing the same base.
 
@@ -320,6 +339,8 @@
 **Fast method (30 seconds):** Formula: x + y + xy/100 = 10 + 20 + 2 = 32%.
 **Check:** 1.1 x 1.2 = 1.32.
 **Explain simply:**
+- The second rise is charged on the new price (110), not the old one (100).
+- That extra 2 (20% of the first 10) is why the answer is 32 and not 30.
 **Likely follow-ups:** 1) *+20% then +20%?* 44%. 2) *+10% then -20%?* 1.1 x 0.8 = 0.88, a 12% fall.
 **Common mistakes / traps:** Adding 10 + 20 = 30%.
 
@@ -460,7 +481,8 @@
 **Explain simply:**
 - GST (Goods and Services Tax) is a sales tax added on top of the pre-tax price.
 - 'Add 18%' means multiply by 1.18.
-**Likely follow-ups:** 1) *Bill Rs 59,000 incl. GST; price before GST?* 59,000 / 1.18 = 50,000. 2) *Same laptop at 12% GST?* 56,000.
+- Real-life note: since 22 September 2025 India's main GST rates are 5% and 18% (plus 40% on some goods, and some items at nil); the old 12% and 28% slabs were removed. In a test, always use the rate the question gives.
+**Likely follow-ups:** 1) *Bill Rs 59,000 incl. GST; price before GST?* 59,000 / 1.18 = 50,000. 2) *Same laptop at 5% GST?* 50,000 x 1.05 = 52,500.
 **Common mistakes / traps:** Computing 18% of the final bill when going backwards, instead of dividing by 1.18.
 
 ### Q30 ⭐⭐ 🟢 A salesperson earns a fixed salary of Rs 15,000 per month plus a 4% commission on monthly sales. If sales are Rs 3,50,000 in a month, what is the total earning?
@@ -492,6 +514,7 @@
 **Explain simply:**
 - CTC (Cost To Company) is the total yearly package; HRA (House Rent Allowance) is one component.
 - HRA is a percentage of basic, not of CTC.
+- The 40% and 50% are only this sum's assumptions. Under India's labour codes (in force since late 2025), if allowances such as HRA go above 50% of total pay, the excess counts as "wages" for benefit calculations, so real pay structures may differ.
 **Likely follow-ups:** 1) *Monthly HRA?* 1,20,000 / 12 = Rs 10,000. 2) *HRA 40% of basic?* 96,000.
 **Common mistakes / traps:** Taking 50% of CTC (Rs 3,00,000).
 
@@ -1003,7 +1026,8 @@
 - Revenue is not profit: if cost per unit stays the same, margins shrink at the lower price.
 **Likely follow-ups:**
 - Price cut 20%, volume +20%? 0.8 x 1.2 = 0.96, revenue down 4%.
-- Volume rise needed to break even on a 10% cut? 1/0.9 = 11.11%.
+- Volume rise needed to keep revenue the same after a 10% cut? 1/0.9 - 1 = 11.11%.
+- (Typical spoken follow-up) "Revenue is up 17%, so is profit up?" Not always. If each unit costs Rs 60, profit per unit falls from 40 to 30. Total profit goes from 100 x 40 = 4,000 to 130 x 30 = 3,900, a 2.5% fall. Units would need to rise 33.33% just to keep profit the same.
 **Common mistakes / traps:** Answering 20% (30 - 10), forgetting the -3 interaction term.
 
 ### Q59 ⭐⭐ 🟡 In a test, 70% of students passed Maths, 65% passed English and 55% passed both. What percentage failed both subjects?
@@ -1042,7 +1066,7 @@
 - The bigger group pulls the average toward its own rate.
 **Likely follow-ups:**
 - Equal sections of 50 each: simple average, 75%.
-- If the overall had to be 76%, what B size with 40 in A? 80 x 40 + 70 x b = 76 (40 + b); b = 26.67.
+- If the overall had to be 75%, how big must B be with 40 in A? 80 x 40 + 70 x b = 75 x (40 + b), so b = 40.
 **Common mistakes / traps:** Using the simple average (80 + 70)/2 = 75%.
 
 ### Q61 ⭐⭐ 🟡 In a company 60% of employees are male. 25% of the males and 40% of the females work in analytics. What percentage of all employees work in analytics?
@@ -1271,13 +1295,13 @@
 3. Gain % = 100 / 900 x 100 = 11.11%.
 4. With markup: profit factor = (price factor after markup and discount) x (1,000 / 900). Example: price factor 1.2 gives 1.2 x 1.1111 = 1.3333, a 33.33% profit.
 **Fast method (30 seconds):** Remember: error over (true minus error), not error over true. Example: 800 g for 1 kg gives 200/800 = 25%.
-**Check:** Worked: 900 g for 1 kg gives 100/900 = 11.11%; marked-up example checked in Q77 (33.33%).
+**Check:** Worked: 900 g for 1 kg gives 100/900 = 11.11%; the same method with a marked-up price is in {{Q77}} (33.33%).
 **Explain simply:**
 - A dishonest dealer sells 'a kilo' that is really less, so cost is for what he actually hands over.
 - The price premium and the weight shortfall are two separate gains, and they multiply.
 **Likely follow-ups:**
 - 950 g for 1 kg at cost price? 50/950 = 5.26%.
-- Marked up 10% with 1,000 g for 900 g? 1.1 x 1.1111 = 1.2222, so 22.22%.
+- Marked up 10% and also gives only 900 g for each 1 kg billed? 1.1 x 1.1111 = 1.2222, so 22.22%.
 **Common mistakes / traps:** Dividing by the claimed weight (100/1,000 = 10%), and adding the two gains instead of multiplying the factors.
 
 ### Q73 ⭐ 🟡 A trader sells an article at a 20% loss. By what percentage of the selling price must he raise it to earn a 20% profit on cost price?
@@ -1340,7 +1364,7 @@
 - One single 20% discount? SP 104, profit 4%.
 **Common mistakes / traps:** Treating two 10% discounts as a single 20% (SP 104, profit 4%).
 
-### Q76 ⭐ 🟡 In one year, a population changes by +10%, then -10%, then +20%. What is the net percentage change over the three years?
+### Q76 ⭐ 🟡 A population changes by +10% in the first year, -10% in the second and +20% in the third. What is the net percentage change over the three years?
 **Asked at:** commonly asked (no company-specific report found); prep sites list percentages and profit-loss at TCS, Infosys, Wipro and Accenture-type gates (unverified)
 **What the interviewer is checking:** Chaining growth factors across several years.
 **Say this in the interview:** Multiply 1.1, 0.9 and 1.2 to get 1.188, a net rise of 18.8%.
@@ -1397,7 +1421,7 @@
 - SP rose less than cost, so the profit margin shrinks.
 **Likely follow-ups:**
 - If SP rises 30% instead? 156 - 125 = 31, which is 24.8%.
-- Break-even SP rise? 125/120 = 4.17% rise (about 4.17%).
+- How much must the SP rise just to break even? From 120 to 125, about 4.17%.
 **Common mistakes / traps:** Subtracting 25% - 10% = 15% or using the old cost as the base (7%).
 
 ### Q79 ⭐ 🔴 A 40% discount on the marked price still gives a 20% profit on cost price. What would the profit percentage be if the discount were 20%?
