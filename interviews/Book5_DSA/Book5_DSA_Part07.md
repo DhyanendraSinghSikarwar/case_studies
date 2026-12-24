@@ -2,15 +2,15 @@
 
 **Topic:** Python DSA for product-company interviews: the TreeNode class (with __slots__) and a builder from level-order arrays with null, tree traversals recursive and iterative (preorder, inorder, postorder, level order, zigzag, right side view, vertical order, boundary), depth, height, diameter and balance, same tree, symmetric tree and subtree of another tree, inverting, the path-sum family (root to leaf, all root-to-leaf paths, any downward path counted with prefix sums), lowest common ancestor in a binary tree and in a BST, BST validate, insert, delete, k-th smallest, inorder successor, range sum, recover a BST with two swapped values and two-sum in a BST, building trees from preorder plus inorder, inorder plus postorder and from a BST preorder, sorted array and sorted list to a balanced BST, serialize and deserialize (preorder and BFS formats), flatten to a linked list, counting the nodes of a complete tree in O(log^2 n), maximum path sum, house robber III and binary tree cameras at concept level, Morris traversal, the O(h)-space BST iterator, converting a BST to a circular doubly linked list, N-ary tree basics, a trie as a tree at concept level, recursion limit and deep skewed trees with iterative alternatives, tree identity versus value equality (cycle and shared-node validation), and the complexity of traversals (time O(n), space O(h) versus O(w) versus O(n))
 
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 18, ⭐⭐ 21, ⭐ 11)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 50  |  **Actual:** 53 (⭐⭐⭐ 17, ⭐⭐ 25, ⭐ 11)  |  **Date:** 2026-10-27, updated 2026-12-24  |  **Status:** Complete (reviewed 2026-12-24)
 
 Scope note: this part owns binary trees, BSTs and N-ary tree basics. Part 4 owns stacks and queues (the iterative-stack and level-order queue ideas are cross-referenced only as 'Part 4 Q25' and 'Part 4 Q30'), Part 6 owns linked lists (the middle-of-list technique, the node-identity conventions and the recursion limit on long lists are cross-referenced as 'Part 6 Q2', 'Part 6 Q17' and 'Part 6 Q26'), Part 1 owns the array prefix-sum counting idea ('Part 1 Q13', which the tree version extends) and Part 3 the trie-versus-sorted-list comparison ('Part 3 Q36'); each of these references was checked against its heading by build.py. Part 8 owns heaps and greedy, Part 9 graphs (BFS and DFS on general graphs; the distance-K question uses a parent map and a BFS on a tree only), Parts 10 and 11 dynamic programming (house robber III and binary tree cameras appear here only as the return-a-tuple and greedy-state patterns), Part 12 backtracking and tries (the trie question is concept level), and Part 14 design problems. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Conventions: every prompt states its tree as a level-order array in the examples (null for a missing child, the children of a null are not listed, trailing nulls omitted) and uses `class TreeNode: __slots__ = ('val', 'left', 'right')` with constructor `TreeNode(val, left, right)`; N-ary trees use the LeetCode-style array with null separating each node's children, and the identity-validation question gives nodes as [val, left_index, right_index] triples. Questions that say 'in place' require the result to consist of the same node objects, which the tests verify by node identity. Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example below is rendered from the same data that scratch/B5P07_wavea/check_examples.py executes (python3 -I) against node-based reference solutions, so no example can differ from what was run. Cross-checks: all 626 tree shapes with 0 to 7 nodes (label sets by preorder and by inorder) against independent brute force on tuple-encoded trees and on node-pair graphs for traversals in all orders (recursive against iterative), levels, zigzag, right view, vertical order, depth, minimum depth, balance, diameter (all-pairs distance), symmetry, invert, root-to-leaf and downward path sums (every target from -1 to 11), maximum width, serialization round trips in both formats, subtree, boundary (independent path-based definition), deepest-subtree, Morris traversal, flatten, binary tree cameras (smallest covering subset) and the lowest common ancestor and distance-K answers for every value pair; all BST shapes with 0 to 7 nodes against sorted-list brute force for validate, k-th smallest, LCA, range sum for every range, insert and delete of every present and absent key, successor, two-sum for every target, the BST iterator, BST from preorder and the doubly-linked-list conversion; plus seeded random cases: 1500 trees for maximum path sum (all node pairs), 600 for house robber III (all subsets), 3000 for validate BST (all ancestor constraints), 3000 random pointer graphs for identity validation, 400 N-ary trees and 500 tries. Claims tested exhaustively: preorder plus inorder and inorder plus postorder identify the tree for every shape up to 7 nodes, while preorder plus postorder does not (for n = 2 exactly one pair of trees collides, and the colliding trees are never full binary trees, while for full binary trees the pair is unique); the serialized string has exactly 2n + 1 tokens for n = 0..7 in both formats; the BST iterator never holds more than h nodes; the recover-BST pair to swap back is unique (for every BST shape up to 7 nodes and every swapped pair, exactly one value pair restores a BST); the three sorted-to-BST constructions (array, list with slow and fast pointers, list by inorder simulation) give the same height-balanced tree for every length 0 to 59; the Morris loop runs exactly n + L times (L = nodes with a left child) and restores every pointer; the level-order queue peaks at 2^(k-1) on a perfect tree of height k; the spine-step bound of the count-complete solution is at most 2h^2 for every n up to 2^11, exactly 2h for the perfect tree and exactly h(2h - 1) at n = 2^(h+1) - 2 for h >= 2, checked at the boundary cases n = 2^h, 2^(h+1) - 2 and 2^(h+1) - 1 for every h up to 13 (a first draft of the prompt said (h + 1)^2, which the run refuted at n = 22 where 26 steps exceed 25, and it was corrected before freezing); recursive depth on a skewed tree raises RecursionError at 2000 nodes under the default limit of 1000 while the iterative version handles 10^5; and the index-normalised width and the iterative deserializer both handle a 3000-node skewed tree. The prompts state their uniqueness rules (sorted-to-BST uses the lower middle, insert adds a leaf, delete uses the inorder successor, vertical-order ties take the smaller value, BFS serialization never trims markers). Questions are paraphrased from well-known problems and named by common names only.
 
-Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so no page was opened; every external source is a WebSearch snippet only (see research_notes/Book5_Part07_sources.md). Searches returned tree-pattern guides (techinterview.org), Naukri Code360 candidate-reported entries (Flipkart November 2021 online round with vertical order traversal, Amazon March 2022 SDE-2 with LCA of a binary tree), a Glassdoor Flipkart 2025 LCA report and a LeetCode discuss Facebook intern report (serialize and deserialize, LCA, smallest subtree with the deepest nodes), Morris traversal and count-complete-nodes explainers, tree-DP guides for house robber III and cameras, recover-BST write-ups and Python recursion-limit explainers; nothing was found tying construct-from-traversals, BST delete, flatten or boundary traversal to a named company, so 'Asked at' tags name source types (pattern guides, practice lists, candidate-reported snippets, editor knowledge of standard lists), not verified company reports. The pre/in/post-order uniqueness claims, the Morris iteration count and the count-complete step bounds were checked by running code (Python 3.13), not taken from a page. Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only.
+Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so no page was opened; every external source is a WebSearch snippet only (see research_notes/Book5_Part07_sources.md). Searches returned tree-pattern guides (techinterview.org), Naukri Code360 candidate-reported entries (Flipkart November 2021 online round with vertical order traversal, Amazon March 2022 SDE-2 with LCA of a binary tree), a Glassdoor Flipkart 2025 LCA report and a LeetCode discuss Facebook intern report (serialize and deserialize, LCA, smallest subtree with the deepest nodes), Morris traversal and count-complete-nodes explainers, tree-DP guides for house robber III and cameras, recover-BST write-ups and Python recursion-limit explainers; nothing was found tying construct-from-traversals, BST delete, flatten or boundary traversal to a named company, so 'Asked at' tags name source types (pattern guides, practice lists, candidate-reported snippets, editor knowledge of standard lists), not verified company reports. The pre/in/post-order uniqueness claims, the Morris iteration count and the count-complete step bounds were checked by running code (Python 3.13), not taken from a page. Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only. Q51, Q52 and Q53 were added on 2026-12-24.
 
 ---
 
-### Q1 ⭐⭐⭐ 🟢 Build a tree from a level-order array and print it back. Nodes are `TreeNode(val, left, right)`; examples write a tree as a level-order array with null for a missing child (the children of a null are not listed). Write `build_tree(arr)` that returns the root (None for an empty array) and `to_level_order(root)` that returns the canonical array: the root, then for every non-null node in queue order its left and right child (null when missing), with trailing nulls removed. Use a `deque` for the queue (not `list.pop(0)`), keep an index into the array, and make `build_tree` O(n). Input arrays are canonical except that they may carry trailing nulls, which are ignored. Also say what the class needs (`__slots__`, default `None` children) and why a tree test harness should compare with `to_level_order` and not with `==`. Constraint: 0 <= n <= 10^4, values are integers. Example: arr=[1, 2, 3, null, 4, null, null] -> [1, 2, 3, null, 4]; arr=[3, 9, 20, null, null, 15, 7] -> [3, 9, 20, null, null, 15, 7]; arr=[] -> []; arr=[1, null, 2, null, 3] -> [1, null, 2, null, 3].
+### Q1 ⭐⭐ 🟢 Build a tree from a level-order array and print it back. Nodes are `TreeNode(val, left, right)`; examples write a tree as a level-order array with null for a missing child (the children of a null are not listed). Write `build_tree(arr)` that returns the root (None for an empty array) and `to_level_order(root)` that returns the canonical array: the root, then for every non-null node in queue order its left and right child (null when missing), with trailing nulls removed. Use a `deque` for the queue (not `list.pop(0)`), keep an index into the array, and make `build_tree` O(n). Input arrays are canonical except that they may carry trailing nulls, which are ignored. Also say what the class needs (`__slots__`, default `None` children) and why a tree test harness should compare with `to_level_order` and not with `==`. Constraint: 0 <= n <= 10^4, values are integers. Example: arr=[1, 2, 3, null, 4, null, null] -> [1, 2, 3, null, 4]; arr=[3, 9, 20, null, null, 15, 7] -> [3, 9, 20, null, null, 15, 7]; arr=[] -> []; arr=[1, null, 2, null, 3] -> [1, null, 2, null, 3].
 **Asked at:** Tree interview-pattern guides on techinterview.org (binary-tree patterns, traversal patterns, advanced tree patterns, depth of a binary tree; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Queue-driven level-order construction. The array lists children in the same order a BFS would visit nodes, so a queue of "nodes waiting for children" plus one index into the array rebuilds the tree. (`null` in the prompt is `None` in Python.)
@@ -414,7 +414,7 @@ all asserts passed
 
 **Follow-ups:**
 - Min depth? Same idea, but a node with one child is NOT a leaf, so you cannot take `min(left, right)` blindly when one side is None; BFS can stop at the first leaf.
-- Could you raise `sys.setrecursionlimit`? You can, but very deep recursion can crash the interpreter (a C stack overflow). The explicit stack is the safe fix (see Part 4 Q25).
+- Could you raise `sys.setrecursionlimit`? You can, but what happens then depends on the Python version and call path, and it can still end in a crash or a `RecursionError` (Q35). The explicit stack is the safe fix (see Part 4 Q25).
 - Which of BFS and DFS uses less memory? It depends on the shape: DFS O(h) wins on bushy trees, BFS O(w) wins on skinny ones.
 
 **Common mistakes:**
@@ -600,11 +600,11 @@ all asserts passed
 - Same shape, one different value: False.
 - Same values and same multiset but different shape (`[1, 2]` vs `[1, null, 2]`): False.
 - Same object passed twice: True without special code.
-- A tree with 100 nodes is within the default recursion limit only if it is not a chain; a 100-node chain is still fine (depth 100).
+- At most 100 nodes, so even a chain needs only about 100 recursive calls, well within the default limit.
 
 **Follow-ups:**
 - Iterative version? A stack (or deque) of node pairs: pop a pair, apply the same three checks, push the two child pairs.
-- Is one tree a subtree of another? Reuse this function at every node of the big tree (O(m * n) worst case); see the subtree question later in this part.
+- Is one tree a subtree of another? Reuse this function at every node of the big tree (O(m * n) worst case); see Q19.
 - Compare as a set of values only? That is a different problem; shape and position would be ignored.
 
 **Common mistakes:**
@@ -613,7 +613,7 @@ all asserts passed
 - Comparing only the preorder (or only the inorder) values: different shapes can give the same list unless null markers are included.
 - Forgetting the case "both None", so a leaf pair returns False.
 
-### Q4 ⭐⭐⭐ 🟢 Invert a binary tree. Nodes are `TreeNode(val, left, right)`; examples write a tree as a level-order array with null for a missing child (the children of a null are not listed). Swap the left and right child of every node and return the root, in place: the result must consist of the same node objects, which the tests check by identity (0 <= n <= 10^5, so the iterative version matters; see Part 4 Q25 for the explicit-stack idea). Give the recursive version and an iterative version using a stack or a deque, and explain why the order in which you visit nodes does not matter here but the swap must happen once per node. Example: [4,2,7,1,3,6,9] -> [4,7,2,9,6,3,1]. Example: root=[4, 2, 7, 1, 3, 6, 9] -> [4, 7, 2, 9, 6, 3, 1]; root=[2, 1, 3] -> [2, 3, 1]; root=[] -> []; root=[1, 2] -> [1, null, 2].
+### Q4 ⭐⭐⭐ 🟢 Invert a binary tree. Nodes are `TreeNode(val, left, right)`; examples write a tree as a level-order array with null for a missing child (the children of a null are not listed). Swap the left and right child of every node and return the root, in place: the result must consist of the same node objects, which the tests check by identity (0 <= n <= 10^5, so the iterative version matters; see Part 4 Q25 for the explicit-stack idea). Give the recursive version and an iterative version using a stack or a deque, and explain why the order in which you visit nodes does not matter here but the swap must happen once per node. Example: root=[4, 2, 7, 1, 3, 6, 9] -> [4, 7, 2, 9, 6, 3, 1]; root=[2, 1, 3] -> [2, 3, 1]; root=[] -> []; root=[1, 2] -> [1, null, 2].
 **Asked at:** Tree interview-pattern guides on techinterview.org (binary-tree patterns, traversal patterns, advanced tree patterns, depth of a binary tree; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND) | Blind 75 / NeetCode 150 pattern lists and their GitHub copies (search snippets only, not opened; the snippets confirm a Trees category and Validate BST in Blind 75, the rest of the tree list is editor knowledge)
 
 **Pattern:** Tree recursion with a local rewrite: do one small operation (swap the two child pointers) at every node. Any traversal order works.
@@ -820,7 +820,7 @@ all asserts passed
 - Nodes reachable twice (a DAG or shared subtree) would be swapped twice and so restored; the tests build proper trees, and the harness aliasing guard catches shared nodes.
 
 **Follow-ups:**
-- Check "symmetric" using invert? You could invert a copy and compare with `same_tree`, but the direct mirror comparison (next questions) needs no copy.
+- Check "symmetric" using invert? You could invert a copy and compare with `same_tree`, but the direct mirror comparison (Q5) needs no copy.
 - In-place proof in a test? Collect `id(node)` before and after; the sets must be equal, and each node's children must be the old pair reversed. The run does exactly this on all 626 shapes up to 7 nodes.
 - Why return the root? Callers can write `root = invert(root)`; the root object itself never changes.
 
@@ -1237,9 +1237,9 @@ chain of 10^5 handled iteratively; all asserts passed
 - This relies on the BST property and distinct values. With duplicates the "go left or right" rule becomes ambiguous.
 
 **Follow-ups:**
-- LCA of a plain binary tree? Post-order DFS: return the node when it equals p or q, combine the two child results; O(n). See the binary-tree LCA question later in this part.
+- LCA of a plain binary tree? Post-order DFS: return the node when it equals p or q, combine the two child results; O(n). See Q13.
 - Return the node instead of the value? Same loop, return `cur`.
-- Many queries on one tree? For an offline set, binary lifting or Euler tour plus RMQ gives O(log n) or O(1) per query after preprocessing.
+- Many queries on one tree? Preprocess once: binary lifting answers each query in O(log n), Euler tour plus a sparse table in O(1). If all queries are known in advance (offline), Tarjan's union-find method also works.
 
 **Common mistakes:**
 - Using the plain binary-tree DFS and ignoring the BST order (still correct, but O(n) instead of O(h)).
@@ -1446,7 +1446,7 @@ all asserts passed
 - I checked both versions against the brute force on every shape up to 7 nodes, three value patterns and 43 targets (80,754 cases).
 
 **Follow-ups:**
-- Return the paths themselves? DFS with a path list and backtracking (pop after each child): the next question in the family.
+- Return the paths themselves? DFS with a path list and backtracking (pop after each child): see Q26.
 - Count downward paths with sum k that need not start at the root? Prefix sums with a hash map, as in Part 1 Q13.
 - Does the sum have to end at a leaf in the any-node version? No, that problem allows any downward path; the leaf rule here is what makes this one simpler.
 
@@ -1672,7 +1672,7 @@ all asserts passed
 - The traversals do not modify the tree (the run checks the tuple form is unchanged).
 
 **Follow-ups:**
-- Can inorder be done in O(1) extra space? Yes, Morris traversal temporarily threads the tree (see the Morris question in this part); it modifies the tree while running.
+- Can inorder be done in O(1) extra space? Yes, Morris traversal temporarily threads the tree (see Q48); it modifies the tree while running.
 - Which traversal gives a BST in sorted order? Inorder. Which one lets you delete or free children before the parent? Postorder.
 - Does a pair of traversals identify the tree? Preorder with inorder, or inorder with postorder, does (with distinct values); preorder with postorder does not.
 
@@ -1680,7 +1680,7 @@ all asserts passed
 - Pushing the left child before the right in iterative preorder (visits right first).
 - In postorder with `last`, forgetting the pointer, which loops forever or visits the right subtree twice.
 - Building results with list concatenation inside recursion (O(n * h)).
-- Raising `sys.setrecursionlimit` instead of using a stack; very deep recursion can crash the interpreter.
+- Raising `sys.setrecursionlimit` instead of using a stack; the result depends on the interpreter (Q35).
 
 ### Q9 ⭐⭐⭐ 🟡 Level-order traversal. Nodes are `TreeNode(val, left, right)`; examples write a tree as a level-order array with null for a missing child (the children of a null are not listed). Return the values level by level, top to bottom, left to right, as a list of lists (0 <= n <= 2000). Use a `collections.deque` and the level-size snapshot idiom (see Part 4 Q30 for the queue idiom), and say why `list.pop(0)` would make the traversal O(n^2) in the worst case. State the maximum queue length for a perfect tree with n = 2^k - 1 nodes. Example: root=[3, 9, 20, null, null, 15, 7] -> [[3], [9, 20], [15, 7]]; root=[1] -> [[1]]; root=[] -> []; root=[1, 2, null, 3] -> [[1], [2], [3]].
 **Asked at:** Tree interview-pattern guides on techinterview.org (binary-tree patterns, traversal patterns, advanced tree patterns, depth of a binary tree; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND) | Blind 75 / NeetCode 150 pattern lists and their GitHub copies (search snippets only, not opened; the snippets confirm a Trees category and Validate BST in Blind 75, the rest of the tree list is editor knowledge)
@@ -3595,7 +3595,7 @@ slicing copies on a chain of n=400: 159600 (about n^2 = 160000)
 
 **Edge cases:**
 - One node. A chain going right (`pre == ino`) and a chain going left (`ino` reversed).
-- Depth: a skewed tree of 3000 nodes is within the stated limit, but the recursive build needs depth 3000 and raises `RecursionError` at the default limit of 1000. Either raise the limit (`sys.setrecursionlimit`, and be aware the C stack can still overflow for big values) or use the iterative stack version in the code, which handles it.
+- Depth: a skewed tree of 3000 nodes is within the stated limit, but the recursive build needs depth 3000 and raises `RecursionError` at the default limit of 1000. Either raise the limit (`sys.setrecursionlimit`, and be aware that the effect depends on the Python version and call path, see Q35) or use the iterative stack version in the code, which handles it.
 - Duplicate values would break `pos`; the prompt rules them out.
 - Inputs that are not a valid pair (different sets of values) raise `KeyError` or `IndexError`. Say you would validate first if the input is untrusted.
 
@@ -5957,7 +5957,7 @@ perfect tree 31 nodes all zero, target 0: matches = 16 each of length 5
 
 **Follow-ups:**
 - Just return True or False (Path Sum I)? Drop the list and return `go(left) or go(right)` at the leaf test.
-- Paths that do not start at the root? That is Part 7 Q27 (prefix sums).
+- Paths that do not start at the root? That is Q27 (prefix sums).
 - Why not pass `path + [val]` down? It is simpler and cannot alias, at O(h) copying per node: O(n * h) always, not only for matches.
 
 **Common mistakes:**
@@ -6186,7 +6186,7 @@ iterative on the chain, target 3 -> 998 (starts 998 down the chain)
 
 **Follow-ups:**
 - Why `count[0] = 1`? Otherwise paths that begin at the root are missed.
-- What if you need the paths themselves? Use Part 7 Q26 style backtracking; the counter only gives a count.
+- What if you need the paths themselves? Use Q26 style backtracking; the counter only gives a count.
 - Why does the dictionary stay small? Undoing removes the prefixes of finished branches, so it holds at most h + 1 distinct keys at once.
 
 **Common mistakes:**
@@ -7379,7 +7379,7 @@ Output prints `None` where the prompt writes `null`.
 - Doing an inorder traversal when O(h) is required.
 - Forgetting that the answer may not be in p's subtree at all.
 
-### Q33 ⭐⭐ 🟡 Two sum in a BST. Nodes are `TreeNode(val, left, right)`; examples write a tree as a level-order array with null for a missing child (the children of a null are not listed). The tree is a BST with distinct values (1 <= n <= 10^4). Return True if two DIFFERENT nodes have values summing to k (a node cannot be used twice). Give the hash-set solution (O(n) time, O(n) space) and the two-pointer solution that runs an ascending BST iterator and a descending one, which needs only O(h) space (cross-reference the iterator idea in the BST iterator question of this part). Example: root=[5, 3, 6, 2, 4, null, 7], k=9 -> True; root=[5, 3, 6, 2, 4, null, 7], k=28 -> False; root=[1], k=2 -> False; root=[2, 1, 3], k=4 -> True.
+### Q33 ⭐⭐ 🟡 Two sum in a BST. Nodes are `TreeNode(val, left, right)`; examples write a tree as a level-order array with null for a missing child (the children of a null are not listed). The tree is a BST with distinct values (1 <= n <= 10^4). Return True if two DIFFERENT nodes have values summing to k (a node cannot be used twice). Give the hash-set solution (O(n) time, O(n) space) and the two-pointer solution that runs an ascending BST iterator and a descending one, which needs only O(h) space (the iterator idea is in Q30). Example: root=[5, 3, 6, 2, 4, null, 7], k=9 -> True; root=[5, 3, 6, 2, 4, null, 7], k=28 -> False; root=[1], k=2 -> False; root=[2, 1, 3], k=4 -> True.
 **Asked at:** Tree interview-pattern guides on techinterview.org (binary-tree patterns, traversal patterns, advanced tree patterns, depth of a binary tree; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND) | Blind 75 / NeetCode 150 pattern lists and their GitHub copies (search snippets only, not opened; the snippets confirm a Trees category and Validate BST in Blind 75, the rest of the tree list is editor knowledge)
 
 **Pattern:** Two sum, with the BST's sorted order available. Hash set for speed of writing; two pointers over an ascending and a descending iterator for O(h) space.
@@ -7390,7 +7390,7 @@ Output prints `None` where the prompt writes `null`.
 
 **Optimal:**
 - Hash set: walk the tree once; for each node look up `k - val` among the values already seen, then add the node's value. Looking before adding means a node can never pair with itself, so `k = 2 * val` with one such node correctly gives False.
-- Two pointers: inorder is sorted, so the smallest comes from an ascending iterator and the largest from a descending one (the same stack idea as the BST iterator question in this part, with left and right swapped for the descending one). If the sum is too small move the low pointer up, if too big move the high pointer down.
+- Two pointers: inorder is sorted, so the smallest comes from an ascending iterator and the largest from a descending one (the same stack idea as the BST iterator in Q30, with left and right swapped for the descending one). If the sum is too small move the low pointer up, if too big move the high pointer down.
 - Stop when the pointers meet: use `a < b` on values. Values are distinct, so `a == b` is the same node.
 - Each iterator holds only a stack of at most h nodes.
 
@@ -7867,13 +7867,13 @@ Output prints `None` where the prompt writes `null`. The builder turns the array
 
 **Complexity:** Both versions are O(n) time. Recursive: O(h) stack, which is O(n) in the worst case and fails at the limit. Iterative: O(h) heap memory for the stack, with no recursion limit to hit.
 
-**On `sys.setrecursionlimit`. The prompt's claim is only partly true.** I ran it. On this Python 3.13.17, raising the limit made plain pure-Python recursion succeed on 10^5 and even 10^6 nodes (rc 0, no crash; see the output). So "the C stack will overflow at 10^5" is NOT correct for pure-Python recursion on 3.13: since 3.12, Python-to-Python calls do not consume the C stack, and the cost is heap memory. It is still a bad habit, for these reasons:
-- Older interpreters (3.11 and earlier) use the C stack for Python calls and can segfault when the limit is raised too far.
-- Recursion that passes through C code (a `functools.lru_cache` wrapper, `sorted` with a key function, `__eq__`, `repr`, JSON) is held to a separate, fixed C recursion limit. I tried a recursive function wrapped in `lru_cache` with the limit raised to 10^7 and it passed at depth 1000 and raised `RecursionError` at depth 10^5 (both in the output).
-- You have to guess a safe number, and an interviewer will ask what happens at depth 10^6.
-- Memory still grows with the depth.
+**On `sys.setrecursionlimit`.** What it fixes depends on the version and the call path:
+- Pure-Python recursion: since CPython 3.11 most Python-to-Python calls do not use the C stack, so with the limit raised, depth 10^5 and even 10^6 succeeded in my runs (see the output). The cost is heap memory.
+- 3.10 and earlier use the C stack for every Python call and can segfault when the limit is raised too far (from the 3.11 release notes; not run here).
+- Recursion that passes through C code (a `functools.lru_cache` wrapper, `sorted` with a key function, `__eq__`, `repr`, JSON) is guarded differently. I ran a `lru_cache` recursion with the limit at 10^7: it passed at depth 1000. At depth 10^5 it segfaulted on 3.11 and raised `RecursionError` on 3.12, 3.13, 3.14 and a 3.15 beta (3.14 and the beta report a stack overflow with the stack size used).
+- You have to guess a safe number, and memory still grows with the depth.
 
-So the honest interview line: raising the limit can work on newer CPython for pure-Python code, but depends on version and call path; the explicit stack always works.
+So the honest interview line: raising the limit can work on current CPython for pure-Python code, but it depends on version and call path; the explicit stack does not have this problem.
 
 **Dry run:** chain `3 -> 2 -> 1` (left skewed, n = 3). Stack `[(3, 1)]`: pop, best = 1, push `(2, 2)`. Pop, best = 2, push `(1, 3)`. Pop, best = 3, no children. Stack empty, answer 3. The recursive version reaches 3 frames deep, and for n = 2000 it needs 2000.
 
@@ -8077,7 +8077,7 @@ The exact failing depth is not hard-coded: the examples use n = 500 and n = 2000
 **Follow-ups:**
 - Freeing a huge chain: CPython deallocates nested objects with a guard (the "trashcan"), so dropping the root does not blow the stack. Do not rely on that for your own recursive `__del__`.
 - Run the recursion in a thread with a bigger stack (`threading.stack_size`)? Possible, a hack. Use the explicit stack.
-- Post-order or inorder without recursion? Same idea with a pointer and a visited flag, see the traversal questions in this part.
+- Post-order or inorder without recursion? Same idea with a pointer and a visited flag, see Q8.
 
 **Common mistakes:**
 - Building the deep tree recursively, so the test fails before the algorithm runs.
@@ -8800,7 +8800,7 @@ Output prints `None` where the prompt writes `null` (that is the array input, no
 
 **Follow-ups:**
 - Why not preorder? It works and needs only one pass with a global index, but the recursion depth equals the tree height.
-- Can you shrink it? Yes: trim trailing markers, or for a BST use only the preorder values (no markers at all, see the "build a BST from preorder" question).
+- Can you shrink it? Yes: trim trailing markers, or for a BST use only the preorder values (no markers at all, see Q44).
 - Is it unique? Yes: a valid string decodes to exactly one tree, and a tree always produces the same string.
 
 **Common mistakes:**
@@ -9045,7 +9045,7 @@ Output prints `None` where the prompt writes `null`. The exhaustive test covers 
 
 **Follow-ups:**
 - More than two swapped values? The two-descent trick no longer works; sort the values back (the brute force).
-- Only validate, not fix? Check that inorder is increasing, as in the "validate a BST" question in this part.
+- Only validate, not fix? Check that inorder is increasing, as in Q12.
 - Why compare with the previous node and not with the parent? A violation can be between a node and a distant ancestor. The inorder predecessor is the right neighbour to compare.
 
 **Common mistakes:**
@@ -10003,7 +10003,7 @@ build_bound on 3000 ascending values: RecursionError (default limit 1000); build
 - Invalid input: not detected unless you add a lower bound.
 
 **Follow-ups:**
-- Preorder of a general binary tree? Not unique; you need the inorder as well (an earlier Part 7 question).
+- Preorder of a general binary tree? Not unique; you need the inorder as well (Q16).
 - Postorder of a BST? Same idea from the right end of the array with the mirrored rule.
 - Validate the preorder without building? Use the stack with a `lower` value: if a value is below `lower` it is invalid. O(n).
 
@@ -10450,7 +10450,7 @@ iterative version on the same chain: head = 1 , head.left = 10000 , n steps alon
 **Follow-ups:**
 - Non-circular, doubly linked? Skip the last two lines.
 - Singly linked sorted list from a BST? Use only `right` and set `left` to None (Part 6 covers lists).
-- Reverse conversion, sorted list to balanced BST? See the earlier Part 7 question.
+- Reverse conversion, sorted list to balanced BST? See Q21.
 
 **Common mistakes:**
 - Overwriting `cur.right` before reading it.
@@ -11307,3 +11307,413 @@ chain sizes 1..12 -> cameras: [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4] (= ceil(k/3))
 - Forgetting the extra camera for an unwatched root.
 - Recursing 1000 levels without thinking about the recursion limit.
 
+### Q51 ⭐⭐ 🟡 Lowest common ancestor when nodes have parent pointers. Each node has `val`, `parent`, `left` and `right`; you are given the two NODES p and q (not the root). Return their lowest common ancestor (a node may be its own ancestor), or None if they are in different trees. Use O(h) time and O(1) extra space. Trees can be up to 10^5 nodes deep, so do not recurse. Example (level-order array of the tree): root=[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p=5, q=1 -> 3; p=5, q=4 -> 5; p=7, q=8 -> 3.
+**Asked at:** Listed as a Meta question on question-aggregator pages (prachub, hellointerview community, a LeetCode discuss screening post; search snippets only, not opened; undated, self-reported or aggregator tags, unverified)
+
+**Pattern:** Two linked lists that merge. Following `parent` from each node gives a list that ends at the root, and the LCA is where the two lists first join.
+
+**Say this first (1 line):** "With parent pointers this is the linked-list intersection problem: two pointers walk up, and each jumps to the other starting node when it runs off the root, so both cover the same distance."
+
+**Brute force:** For every ancestor of q, scan p's ancestor list for the same node: O(h^2). Better but not O(1) space: put p's ancestors in a set, then climb from q until you hit one (`lca_set` below).
+
+**Optimal:**
+- Start `a = p`, `b = q`. Each step moves both one level up.
+- When a pointer becomes None, restart it at the OTHER starting node.
+- Let p be x steps below the LCA, q be y steps below it, and the LCA be c steps below None. After the switch both pointers have walked x + c + y steps when they arrive at the LCA, so they arrive together.
+- Different trees: after switching, both reach None at the same step, `a is b` is True, and the answer is None. The loop cannot run forever.
+- Compare nodes with `is`, not by value.
+
+**Complexity:** O(h) time (at most about two passes up each chain) and O(1) extra space. The set version is O(h) time and O(h) space.
+
+**Dry run:** p=6, q=4 in the example tree. Pairs (a, b): (6, 4), (5, 2), (3, 5), (None, 3), (4, None), (2, 6), (5, 5). They meet at 5.
+
+**Code:**
+```python
+import random
+
+class Node:
+    __slots__ = ('val', 'parent', 'left', 'right')
+    def __init__(self, val, parent=None):
+        self.val = val
+        self.parent = parent
+        self.left = None
+        self.right = None
+
+def lca_parent(p, q):
+    """Two pointers; each switches to the other start after the root. O(h) time, O(1) space."""
+    a, b = p, q
+    while a is not b:
+        a = a.parent if a is not None else q
+        b = b.parent if b is not None else p
+    return a                          # None if p and q are in different trees
+
+def lca_set(p, q):
+    """Store p's ancestor chain, then climb from q. O(h) time and space."""
+    seen = set()
+    while p is not None:
+        seen.add(p)
+        p = p.parent
+    while q is not None and q not in seen:
+        q = q.parent
+    return q
+
+def build(arr):
+    """Level-order array (None = missing) -> dict value -> node (values distinct)."""
+    if not arr:
+        return {}
+    root = Node(arr[0])
+    nodes, queue, i = {arr[0]: root}, [root], 1
+    for node in queue:                # the list grows while we walk it
+        for side in ('left', 'right'):
+            if i < len(arr) and arr[i] is not None:
+                child = Node(arr[i], node)
+                setattr(node, side, child)
+                nodes[arr[i]] = child
+                queue.append(child)
+            i += 1
+    return nodes
+
+T = [3, 5, 1, 6, 2, 0, 8, None, None, 7, 4]
+for x, y in ((5, 1), (5, 4), (7, 8), (6, 4), (0, 0)):
+    n = build(T)
+    print(f"p={x} q={y} -> {lca_parent(n[x], n[y]).val}")
+
+# two separate trees: the answer is None, and the loop still ends
+a, b = build([1, 2])[2], build([9])[9]
+print("different trees ->", lca_parent(a, b), lca_set(a, b))
+
+def brute(p, q):
+    up = []
+    while p is not None:
+        up.append(p); p = p.parent
+    while q is not None:
+        for x in up:
+            if x is q:
+                return q
+        q = q.parent
+    return None
+
+random.seed(1)
+cases = 0
+for _ in range(400):
+    nodes = [Node(0)]
+    for v in range(1, random.randint(1, 40)):
+        parent = random.choice([m for m in nodes if m.left is None or m.right is None])
+        child = Node(v, parent)
+        sides = [s for s in ('left', 'right') if getattr(parent, s) is None]
+        setattr(parent, random.choice(sides), child)
+        nodes.append(child)
+    for _ in range(20):
+        p, q = random.choice(nodes), random.choice(nodes)
+        assert lca_parent(p, q) is lca_set(p, q) is brute(p, q)
+        cases += 1
+print("random cases ok:", cases)
+
+# a 100,000-node chain: no recursion anywhere
+chain = [Node(0)]
+for v in range(1, 100_000):
+    chain.append(Node(v, chain[-1]))
+    chain[-2].left = chain[-1]
+print("chain ->", lca_parent(chain[-1], chain[50_000]).val)
+```
+
+**Output (my run):**
+```
+p=5 q=1 -> 3
+p=5 q=4 -> 5
+p=7 q=8 -> 3
+p=6 q=4 -> 5
+p=0 q=0 -> 0
+different trees -> None None
+random cases ok: 8000
+chain -> 50000
+```
+
+**Edge cases:**
+- p is q: return it at once.
+- One node is an ancestor of the other: the answer is the upper node.
+- Nodes from different trees: None.
+- A very deep chain: the loop is iterative.
+
+**Follow-ups:**
+- No parent pointers? Use the post-order recursion (Q13).
+- You may change the node class? Storing depth lets you lift the deeper node first and then move both up together.
+- Many queries on one static tree? Preprocess with binary lifting.
+
+**Common mistakes:**
+- Switching a pointer back to its own start instead of the other one, which never equalises the distances.
+- Testing `a.parent is None` and skipping the None state, which breaks the different-trees case.
+- Walking down from the root although the root is not given.
+
+### Q52 ⭐⭐ 🟡 Populating next right pointers. Each node has `val`, `left`, `right` and `next` (initially None). Set every node's `next` to the node immediately to its right on the same level, or None for the last node of a level. The tree is any binary tree (not necessarily perfect) with 0 <= n <= 10^5 nodes. Use O(n) time and O(1) extra space (no queue, no recursion). Example (level-order array): root=[1, 2, 3, 4, 5, null, 7] -> levels read by following next: [[1], [2, 3], [4, 5, 7]].
+**Asked at:** Listed as a Meta question on question-aggregator pages (prachub, hellointerview community, a LeetCode discuss screening post; search snippets only, not opened; undated, self-reported or aggregator tags, unverified)
+
+**Pattern:** Level by level, using the links already built. Level d is a linked list through `next`, so you can walk it and chain level d+1 without a queue.
+
+**Say this first (1 line):** "I link the next level while walking the current one, with a dummy node as the head of the new level's list."
+
+**Brute force:** BFS with a queue, linking neighbours inside each level (`connect_bfs`). It is O(n) time and O(w) space, and it is a fine first answer before you remove the queue.
+
+**Optimal:**
+- `head` is the leftmost node of the current level (start at the root).
+- Make a temporary `dummy`; `tail` starts there.
+- Walk the current level with `cur = cur.next`; append each existing child of `cur` to `tail`.
+- The next level starts at `dummy.next`. Repeat until it is None.
+- The dummy avoids the special case 'who is the first child of this level', which is where gaps in an imperfect tree cause bugs.
+
+**Complexity:** O(n) time: every node is visited once as `cur` and linked once as a child. O(1) extra space: a few references plus one short-lived dummy per level.
+
+**Dry run:** [1, 2, 3, 4, 5, null, 7]. Level head 1: link 2 -> 3. Level head 2: at node 2 link 4 -> 5, at node 3 (no left child) link 5 -> 7. Level head 4: no children, so `dummy.next` is None and we stop.
+
+**Code:**
+```python
+import random
+from collections import deque
+
+class Node:
+    __slots__ = ('val', 'left', 'right', 'next')
+    def __init__(self, val):
+        self.val = val
+        self.left = self.right = self.next = None
+
+def connect(root):
+    """Level d is already linked, so walk it and link level d+1. O(n) time, O(1) space."""
+    head = root                              # first node of the current level
+    while head:
+        dummy = tail = Node(0)               # one temporary node per level
+        cur = head
+        while cur:
+            for child in (cur.left, cur.right):
+                if child:
+                    tail.next = child
+                    tail = child
+            cur = cur.next
+        head = dummy.next
+    return root
+
+def connect_bfs(root):
+    """Queue version: simpler, O(w) space."""
+    q = deque([root] if root else [])
+    while q:
+        prev = None
+        for _ in range(len(q)):
+            node = q.popleft()
+            if prev:
+                prev.next = node
+            prev = node
+            q.extend(c for c in (node.left, node.right) if c)
+    return root
+
+def build(arr):
+    if not arr:
+        return None
+    root = Node(arr[0])
+    queue, i = [root], 1
+    for node in queue:
+        for side in ('left', 'right'):
+            if i < len(arr) and arr[i] is not None:
+                child = Node(arr[i])
+                setattr(node, side, child)
+                queue.append(child)
+            i += 1
+    return root
+
+def levels_by_next(root):
+    out, head = [], root
+    while head:
+        row, cur, nxt_head = [], head, None
+        while cur:
+            row.append(cur.val)
+            nxt_head = nxt_head or cur.left or cur.right
+            cur = cur.next
+        out.append(row)
+        head = nxt_head
+    return out
+
+for arr in ([1, 2, 3, 4, 5, None, 7], [1, 2, 3, 4, None, None, 5], [1], []):
+    print(arr, '->', levels_by_next(connect(build(arr))))
+
+def all_nodes(r):
+    st = [r] if r else []
+    while st:
+        n = st.pop()
+        yield n
+        st.extend(c for c in (n.left, n.right) if c)
+
+random.seed(2)
+for _ in range(1000):
+    n = random.randint(0, 40)
+    arr = [0] if n else []
+    slots, used = 2, 1
+    while used < n and slots:
+        slots -= 1
+        if random.random() < 0.7:
+            arr.append(used); used += 1; slots += 2
+        else:
+            arr.append(None)
+    a, b = connect(build(arr)), connect_bfs(build(arr))
+    key = lambda r: {x.val: (x.next.val if x.next else None) for x in all_nodes(r)}
+    assert key(a) == key(b)
+print("random cross-check ok: 1000 trees")
+
+# 100,000-node left chain: no recursion
+root = Node(0)
+cur = root
+for v in range(1, 100_000):
+    cur.left = Node(v)
+    cur = cur.left
+connect(root)
+print("chain ok:", all(x.next is None for x in all_nodes(root)))
+```
+
+**Output (my run):**
+```
+[1, 2, 3, 4, 5, None, 7] -> [[1], [2, 3], [4, 5, 7]]
+[1, 2, 3, 4, None, None, 5] -> [[1], [2, 3], [4, 5]]
+[1] -> [[1]]
+[] -> []
+random cross-check ok: 1000 trees
+chain ok: True
+```
+
+**Edge cases:**
+- Empty tree: return None.
+- Single node: its `next` stays None.
+- Missing children in the middle of a level (second example): the link jumps over the gap, from 4 to 5 across two parents.
+
+**Follow-ups:**
+- Perfect tree only? `node.left.next = node.right`, and `node.right.next = node.next.left` when `node.next` exists.
+- Recursive solution? It uses O(h) stack, and for an imperfect tree you must link the right subtree before the left.
+- Right side view from these pointers? The last node of each `next` chain (Q14).
+
+**Common mistakes:**
+- Assuming a perfect tree when the question allows gaps.
+- Looking for the next child only under the immediate neighbour (`cur.next`), which may have no children.
+- Forgetting to advance `head` to the first real child of the next level.
+
+### Q53 ⭐⭐ 🟢 Count good nodes. Nodes are `TreeNode(val, left, right)`. A node is good if no node on the path from the root to it has a value strictly greater than its own (the root is always good). Return the number of good nodes; 0 <= n <= 10^5, values may be negative. Do not recurse (the tree may be a chain). Example (level-order array): root=[3, 1, 4, 3, null, 1, 5] -> 4; root=[3, 3, null, 4, 2] -> 3; root=[1] -> 1; root=[-1, -2, -3] -> 1.
+**Asked at:** Standard pattern lists (NeetCode 150 trees) as known to the editor; not verified as company-reported
+
+**Pattern:** DFS that carries state down from the root (here the maximum so far). The mirror image of the problems that return state up from the leaves (depth, diameter).
+
+**Say this first (1 line):** "I pass the largest value seen on the path down to each child; a node is good when it is at least that maximum."
+
+**Brute force:** For every node, rebuild its root path and take the max: O(n * h) time, O(n^2) on a chain (`good_nodes_brute`).
+
+**Optimal:**
+- Push `(node, max_so_far)` on a stack; start with the root and its own value.
+- Pop: if `node.val >= best`, count it and raise `best`.
+- Push both children with the updated `best`. Each child gets its own copy of the number, so no undo step is needed.
+- Use `>=`: an equal value does not block the node.
+
+**Complexity:** O(n) time. O(h) space for the stack in a skewed or balanced tree (at most about one pending sibling per level).
+
+**Dry run:** [3, 1, 4, 3, null, 1, 5]: 3 is good (max 3). Child 1 is not; its child 3 is good (3 >= 3). Child 4 is good (max 4); its child 1 is not, its child 5 is. Good nodes 3, 3, 4, 5: answer 4.
+
+**Code:**
+```python
+import random
+
+class TreeNode:
+    __slots__ = ('val', 'left', 'right')
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def good_nodes(root):
+    """Carry the largest value seen on the path down. O(n) time, O(h) stack."""
+    if root is None:
+        return 0
+    count, stack = 0, [(root, root.val)]
+    while stack:
+        node, best = stack.pop()
+        if node.val >= best:
+            count += 1
+            best = node.val
+        for child in (node.left, node.right):
+            if child:
+                stack.append((child, best))
+    return count
+
+def good_nodes_brute(root):
+    count, stack = 0, [(root, [])] if root else []
+    while stack:
+        node, path = stack.pop()
+        path = path + [node.val]
+        count += node.val == max(path)
+        stack += [(c, path) for c in (node.left, node.right) if c]
+    return count
+
+def build(arr):
+    if not arr:
+        return None
+    root = TreeNode(arr[0])
+    queue, i = [root], 1
+    for node in queue:
+        for side in ('left', 'right'):
+            if i < len(arr) and arr[i] is not None:
+                child = TreeNode(arr[i])
+                setattr(node, side, child)
+                queue.append(child)
+            i += 1
+    return root
+
+for arr in ([3, 1, 4, 3, None, 1, 5], [3, 3, None, 4, 2], [1], [-1, -2, -3], []):
+    print(arr, '->', good_nodes(build(arr)))
+
+# a tempting bug: start the running maximum at 0
+def good_nodes_bug(root):
+    def go(n, best):
+        if not n:
+            return 0
+        here = n.val >= best
+        best = max(best, n.val)
+        return here + go(n.left, best) + go(n.right, best)
+    return go(root, 0)
+
+print("start at 0, [-1,-2,-3]:", good_nodes_bug(build([-1, -2, -3])), "(correct is 1)")
+
+random.seed(3)
+for _ in range(2000):
+    n = random.randint(0, 30)
+    arr = [random.randint(-5, 5) if random.random() < 0.8 else None for _ in range(n)]
+    if arr:
+        arr[0] = random.randint(-5, 5)
+    r = build(arr)
+    assert good_nodes(r) == good_nodes_brute(r)
+print("random cross-check ok: 2000 trees")
+
+root = TreeNode(0)
+cur = root
+for v in range(1, 100_000):
+    cur.left = TreeNode(v)
+    cur = cur.left
+print("increasing chain of 100000 ->", good_nodes(root))
+```
+
+**Output (my run):**
+```
+[3, 1, 4, 3, None, 1, 5] -> 4
+[3, 3, None, 4, 2] -> 3
+[1] -> 1
+[-1, -2, -3] -> 1
+[] -> 0
+start at 0, [-1,-2,-3]: 0 (correct is 1)
+random cross-check ok: 2000 trees
+increasing chain of 100000 -> 100000
+```
+
+**Edge cases:**
+- Empty tree: 0.
+- All negative values: the root is still good.
+- Equal values along a path: all good.
+- A 100,000-node chain: the explicit stack handles it.
+
+**Follow-ups:**
+- Return the good nodes themselves? Append `node` instead of counting.
+- Good means strictly greater than all ancestors? Change `>=` to `>` and count the root separately.
+- What must a child receive for other 'path so far' questions? The sum (Q7), a (low, high) window (Q12), or a prefix-count map with undo (Q27).
+
+**Common mistakes:**
+- Starting the maximum at 0, which fails for negative values.
+- Keeping one shared maximum for the whole tree, so a value from the left subtree blocks nodes on the right.
+- Using `>` and missing equal values.

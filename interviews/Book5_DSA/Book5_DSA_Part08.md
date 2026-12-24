@@ -2,11 +2,11 @@
 
 **Topic:** Python DSA for product-company interviews: heapq as a binary min-heap on a list and the max-heap negation trick, heap internals (parent and child indices, sift up and sift down, the O(n) build-heap argument), kth largest and smallest (sort versus a size-k heap versus quickselect), kth largest in a stream, top-k frequent words with tie-breaking, k closest points, merging k sorted arrays with a heap, task scheduler, reorganize string and its k-distance variant, last stone weight, minimum cost to connect sticks, median of a data stream (two heaps) and sliding-window median with lazy deletion, meeting rooms I, II and III, merge and insert intervals, non-overlapping intervals, minimum arrows to burst balloons, employee free time, interval list intersections, maximum events attended, smallest range covering k lists, furthest building and IPO as heap-greedy problems, k pairs with smallest sums, the greedy classics (jump game I and II, gas station, assign cookies, partition labels, candy, queue reconstruction by height, activity selection), exchange-argument proofs and the counter-examples for wrong greedy rules, when greedy fails (the coin counter-example and the hand-off to dynamic programming), the greedy feasibility check inside a binary search on the answer, Huffman coding at concept level, heapq with tuples and tie-breaking (entry counters, FIFO among equals), custom orderings and wrapper classes (a string cannot be negated), lazy deletion, and priority updates without decrease-key
 
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 17, ⭐⭐ 18, ⭐ 10)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 45  |  **Actual:** 48 (⭐⭐⭐ 17, ⭐⭐ 18, ⭐ 13)  |  **Date:** 2026-10-27, updated 2026-12-24  |  **Status:** Complete (reviewed 2026-12-24)
 
-Scope note: this part owns heaps, interval problems and greedy algorithms. Part 1 owns hashing and the counting-based top-k (cross-referenced as 'Part 1 Q10'), Part 2 owns sliding windows and two pointers (the sliding-window maximum and the boats two-pointer greedy are cross-referenced as 'Part 2 Q16' and 'Part 2 Q37'; boats is not repeated here), Part 4 owns stacks, queues and monotonic structures (the max stack, which uses the same lazy-deletion idea, as 'Part 4 Q38'), Part 5 owns binary search (the binary-search-on-answer wrapper and the monotone-predicate discussion are cross-referenced as 'Part 5 Q8' and 'Part 5 Q33', and the sorted-matrix kth smallest as 'Part 5 Q26'; this part writes only the greedy check inside them), Part 6 owns linked lists ('Part 6 Q12' merges k linked lists and uses the heap only as a merge tool, while here the heap is the subject and the data are arrays); each of these references was checked against its heading by build.py. Part 7 owns trees, Part 9 graphs (Dijkstra and minimum spanning trees; the indexed heap and lazy invalidation used for Dijkstra are only previewed here by the priority-update question), Parts 10 and 11 dynamic programming (the coin and the candy-style counter-examples hand off to them by part number only), Part 13 sorting internals and Part 14 design problems (rate limiters, schedulers as systems). Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Conventions: intervals are lists [start, end]; unless a prompt says otherwise they are half-open, so a meeting that ends at 5 does not clash with one starting at 5, and the merge, insert, intersection, balloon and employee-free-time questions say explicitly that they use closed intervals; a heap here is Python's heapq (a min-heap on a list), so every max-heap is written with negated values or a wrapper class; every solution is iterative, so no prompt depends on CPython's recursion limit of 1000, and the stated sizes (up to 10^5) were chosen for iterative heap and sorting solutions. Questions whose output is not unique say what the checker accepts: k closest points, reorganize string, k pairs with smallest sums, Huffman code lengths and the k-distance rearrangement are validated by property (same multiset, adjacency or distance rule, optimal sums or cost), and the examples show one accepted answer; the others state their tie rules (top-k words by count then alphabet, gas station smallest start, smallest range by width then start, meeting rooms III smallest room, FIFO among equal priorities, stable ties in nlargest). Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example below is rendered from the same data that scratch/B5P08_wavea/check_examples.py executes (python3 -I) against reference solutions, so no example can differ from what was run. Cross-checks: each reference against an independent brute force on thousands of random small inputs (sorted-list simulation, all subsets, all permutations, breadth-first search over schedules, exhaustive assignment, all contiguous splits, all subsets of a coordinate range) for kth largest and the stream, merge intervals (checked on a doubled-coordinate point set), insert, meeting rooms I and II (heap against sweep against point counting), non-overlapping intervals, intersections, maximum events (bipartite matching), balloons (hitting sets), employee free time (unit slots), top-k words, merge k arrays, median stream, last stone, cookies, sticks (all merge orders), furthest building (all brick and ladder choices), IPO (all project orders), smallest range, sliding median (including 3000 tie-heavy values and window sizes 1 to 3000), greedy days (all splits), meeting rooms III, candy (every rating array with values 0 to 2 up to length 4, plus random length 6), partition labels (all cut sets) and jump games (reachability dynamic programme). Claims tested exhaustively: the textbook bottom-up build-heap never exceeds n - popcount(n) swaps and reaches it, checked over every permutation of up to 8 distinct values, and the node heights of an n-node complete tree sum to n - popcount(n) for every n up to 2000, while CPython's own heapify layout differs from the textbook sift-down layout on about 14 percent of random lists (so the heap-internals prompt defines the textbook procedure exactly); the one-by-one build equals heappush layouts; the task-scheduler formula equals a heap simulation equals a breadth-first search over schedules for every sorted multiset of up to 7 tasks over three letters and cooldowns 0 to 3; reorganize string is possible exactly when the maximum letter count is at most (len + 1) // 2 for all 3^L strings up to length 7 over three letters (582 infeasible ones), and the k-distance rearrangement returns the empty string exactly when no permutation works (all those strings, k from 0 to 5); the gas-station answer equals the smallest valid start, and unique starts are not guaranteed (about a third of random small inputs have several valid starts, so the prompt asks for the smallest index); queue reconstruction recovers the original queue and the pairs of any queue are distinct and determine it uniquely for every queue of up to 6 people with heights 1 to 3; in activity selection earliest-finish matches brute force while shortest-first and earliest-start-first both first fail at exactly 3 activities and never with 1 or 2 (times 0 to 6); the largest-coin-first counter-example search needs only amounts below coins[-1] + coins[-2], checked for all 2047 coin systems with largest coin up to 12 (1854 non-canonical) against amounts up to 200, plus 300 random systems with a larger top coin; the day count of the greedy feasibility check is non-increasing in capacity; Huffman cost is the same for random tie-breaking, equals an exhaustive search over all full binary trees and equals the sticks answer; heapq.nlargest and nsmallest equal the stable sorted slices for every list of up to 6 scores with heavy ties; quickselect with first-element pivot and three-way partitions finishes in 1 round on all-equal input and needs len rounds on an ascending list with k = 1; lazy deletion never holds more heap entries than pushes and never pops more than pushes; pushing (priority, dict) tuples raises TypeError on ties while (priority, id) silently orders ties alphabetically instead of by arrival; a string cannot be negated. All solutions run at the stated limits (kth largest, sliding median and a 100-way merge over 10^5 values) without recursion. Questions are paraphrased from well-known problems and named by common names only.
+Scope note: this part owns heaps, interval problems and greedy algorithms. Part 1 owns hashing and the counting-based top-k (cross-referenced as 'Part 1 Q10'), Part 2 owns sliding windows and two pointers (the sliding-window maximum and the boats two-pointer greedy are cross-referenced as 'Part 2 Q16' and 'Part 2 Q37'; boats is not repeated here), Part 4 owns stacks, queues and monotonic structures (the max stack, which uses the same lazy-deletion idea, as 'Part 4 Q38'), Part 5 owns binary search (the binary-search-on-answer wrapper and the monotone-predicate discussion are cross-referenced as 'Part 5 Q8' and 'Part 5 Q33', and the sorted-matrix kth smallest as 'Part 5 Q26'; this part writes only the greedy check inside them), Part 6 owns linked lists ('Part 6 Q12' merges k linked lists and uses the heap only as a merge tool, while here the heap is the subject and the data are arrays); each of these references was checked against its heading by build.py. Part 7 owns trees, Part 9 graphs (Dijkstra and minimum spanning trees; the indexed heap and lazy invalidation used for Dijkstra are only previewed here by the priority-update question), Parts 10 and 11 dynamic programming (the coin and the candy-style counter-examples hand off to them by part number only), Part 13 sorting internals and Part 14 design problems (rate limiters, schedulers as systems). Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Conventions: intervals are lists [start, end]; unless a prompt says otherwise they are half-open, so a meeting that ends at 5 does not clash with one starting at 5, and the merge, insert, intersection, balloon and employee-free-time questions say explicitly that they use closed intervals; a heap here is Python's heapq (a min-heap on a list), so max-heaps are written with negated values or a wrapper class, which works on every version (Python 3.14 added `heapq` max-heap functions, see Q1); every solution is iterative, so no prompt depends on CPython's recursion limit of 1000, and the stated sizes (up to 10^5) were chosen for iterative heap and sorting solutions. Questions whose output is not unique say what the checker accepts: k closest points, reorganize string, k pairs with smallest sums, Huffman code lengths and the k-distance rearrangement are validated by property (same multiset, adjacency or distance rule, optimal sums or cost), and the examples show one accepted answer; the others state their tie rules (top-k words by count then alphabet, gas station smallest start, smallest range by width then start, meeting rooms III smallest room, FIFO among equal priorities, stable ties in nlargest). Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example below is rendered from the same data that scratch/B5P08_wavea/check_examples.py executes (python3 -I) against reference solutions, so no example can differ from what was run. Cross-checks: each reference against an independent brute force on thousands of random small inputs (sorted-list simulation, all subsets, all permutations, breadth-first search over schedules, exhaustive assignment, all contiguous splits, all subsets of a coordinate range) for kth largest and the stream, merge intervals (checked on a doubled-coordinate point set), insert, meeting rooms I and II (heap against sweep against point counting), non-overlapping intervals, intersections, maximum events (bipartite matching), balloons (hitting sets), employee free time (unit slots), top-k words, merge k arrays, median stream, last stone, cookies, sticks (all merge orders), furthest building (all brick and ladder choices), IPO (all project orders), smallest range, sliding median (including 3000 tie-heavy values and window sizes 1 to 3000), greedy days (all splits), meeting rooms III, candy (every rating array with values 0 to 2 up to length 4, plus random length 6), partition labels (all cut sets) and jump games (reachability dynamic programme). Claims tested exhaustively: the textbook bottom-up build-heap never exceeds n - popcount(n) swaps and reaches it, checked over every permutation of up to 8 distinct values, and the node heights of an n-node complete tree sum to n - popcount(n) for every n up to 2000, while CPython's own heapify layout differs from the textbook sift-down layout on about 14 percent of random lists (so the heap-internals prompt defines the textbook procedure exactly); the one-by-one build equals heappush layouts; the task-scheduler formula equals a heap simulation equals a breadth-first search over schedules for every sorted multiset of up to 7 tasks over three letters and cooldowns 0 to 3; reorganize string is possible exactly when the maximum letter count is at most (len + 1) // 2 for all 3^L strings up to length 7 over three letters (582 infeasible ones), and the k-distance rearrangement returns the empty string exactly when no permutation works (all those strings, k from 0 to 5); the gas-station answer equals the smallest valid start, and unique starts are not guaranteed (about a third of random small inputs have several valid starts, so the prompt asks for the smallest index); queue reconstruction recovers the original queue and the pairs of any queue are distinct and determine it uniquely for every queue of up to 6 people with heights 1 to 3; in activity selection earliest-finish matches brute force while shortest-first and earliest-start-first both first fail at exactly 3 activities and never with 1 or 2 (times 0 to 6); the largest-coin-first counter-example search needs only amounts below coins[-1] + coins[-2], checked for all 2047 coin systems with largest coin up to 12 (1854 non-canonical) against amounts up to 200, plus 300 random systems with a larger top coin; the day count of the greedy feasibility check is non-increasing in capacity; Huffman cost is the same for random tie-breaking, equals an exhaustive search over all full binary trees and equals the sticks answer; heapq.nlargest and nsmallest equal the stable sorted slices for every list of up to 6 scores with heavy ties; quickselect with first-element pivot and three-way partitions finishes in 1 round on all-equal input and needs len rounds on an ascending list with k = 1; lazy deletion never holds more heap entries than pushes and never pops more than pushes; pushing (priority, dict) tuples raises TypeError on ties while (priority, id) silently orders ties alphabetically instead of by arrival; a string cannot be negated. All solutions run at the stated limits (kth largest, sliding median and a 100-way merge over 10^5 values) without recursion. Questions are paraphrased from well-known problems and named by common names only.
 
-Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so no page was opened; every external source is a WebSearch snippet only (see research_notes/Book5_Part08_sources.md). Searches returned heap-pattern guides (igotanoffer, a LeetCode discuss post on four heap patterns, techinterview.org, DesignGurus), techinterview.org interval and greedy pattern pages, snippets of the heapq documentation recipe on entry counters and removed-task markers, Naukri Code360 candidate-reported entries (a Flipkart August 2022 write-up and an Amazon August 2021 online round with merge intervals, a Flipkart May 2021 online test with merge k sorted arrays) and canonical coin-system papers (Kozen and Zaks); nothing was found tying kth-largest, meeting rooms, task scheduler, median of a stream, candy, jump game or the other items to a named company beyond those entries, so 'Asked at' tags name source types (pattern guides, candidate-reported snippets, editor knowledge of standard lists), not verified company reports. The snippets did not cover partition labels, queue reconstruction, furthest building, IPO, smallest range or meeting rooms III, which come from editor knowledge. The bounds and uniqueness claims above were checked by running code (Python 3.13), not taken from a page. Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only.
+Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so no page was opened; every external source is a WebSearch snippet only (see research_notes/Book5_Part08_sources.md). Searches returned heap-pattern guides (igotanoffer, a LeetCode discuss post on four heap patterns, techinterview.org, DesignGurus), techinterview.org interval and greedy pattern pages, snippets of the heapq documentation recipe on entry counters and removed-task markers, Naukri Code360 candidate-reported entries (a Flipkart August 2022 write-up and an Amazon August 2021 online round with merge intervals, a Flipkart May 2021 online test with merge k sorted arrays) and canonical coin-system papers (Kozen and Zaks); nothing was found tying kth-largest, meeting rooms, task scheduler, median of a stream, candy, jump game or the other items to a named company beyond those entries, so 'Asked at' tags name source types (pattern guides, candidate-reported snippets, editor knowledge of standard lists), not verified company reports. The snippets did not cover partition labels, queue reconstruction, furthest building, IPO, smallest range or meeting rooms III, which come from editor knowledge. The bounds and uniqueness claims above were checked by running code (Python 3.13), not taken from a page. Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only. Q46, Q47 and Q48 were added on 2026-12-24.
 
 ---
 
@@ -15,7 +15,7 @@ Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so 
 
 **Pattern:** Binary heap on a list. `heapq` gives you a min-heap on a plain Python list; a max-heap is the same thing with negated values.
 
-**Say this first (1 line):** "heapq is a min-heap stored in a list. The root `h[0]` is the smallest, the list is only partly ordered, and for a max-heap I push negatives."
+**Say this first (1 line):** "heapq is a min-heap stored in a list: `h[0]` is the smallest and the list is only partly ordered. For a max-heap, Python 3.14 has `_max` functions; on older versions I push negatives."
 
 **Brute force:** Keep a sorted list. Insert with `bisect.insort` (O(n) shift) and take the min or max from the ends. Reading is O(1) but every insert is O(n), so n inserts are O(n^2) in the worst case.
 
@@ -28,7 +28,8 @@ Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for docs.python.org) so 
 - Peek `h[0]`: O(1).
 - Why the list is not sorted: the heap only orders along root-to-leaf paths. `[1, 3, 2, 5, 9, 8]` is a valid heap, but 3 sits before 2.
 - Pushing one by one and `heapify` can give different valid lists for the same input (see the last example). Both are heaps.
-- Max-heap: push `-v`, pop and negate. This works for numbers only; for strings use a wrapper class (see Q8).
+- Max-heap, any version: push `-v`, pop and negate. This works for numbers only; for strings use a wrapper class (see Q30).
+- Max-heap, Python 3.14+: `heapify_max`, `heappush_max`, `heappop_max`, `heapreplace_max` and `heappushpop_max` work on any orderable values, strings included (I checked on 3.14.6 and a 3.15 beta). The interview machine may be older, so ask, and know the negation trick.
 
 **Complexity:** Building by pushes is O(n log n); by `heapify` it is O(n). `k` pops cost O(k log n). Space O(n) for the list (heapify is in place).
 
@@ -717,13 +718,13 @@ buggy (< not <=) on [[6,7]] + [5,6]: [[5, 6], [6, 7]] (should be [[5, 7]])
 **Brute force:** For every start time, count meetings alive at that time (`s <= t < e`). The maximum overlap is always reached at some start. O(n^2).
 
 **Optimal:**
-- Heap version:
+Heap version:
 - Sort by start.
 - For each meeting: if `h[0] <= start`, `heapreplace(h, end)` (same room, new end time); else `heappush(h, end)`.
 - Half-open rule: `end == start` means the room is free, so the test is `<=`.
 - The heap only grows when every room is busy, and never shrinks, so `len(h)` at the end equals the peak.
 
-- Sweep version:
+Sweep version:
 - Make events `(start, +1)` and `(end, -1)`, sort, keep a running sum, take the maximum.
 - Tie order at the same time: the tuple sort puts `-1` before `+1`, so an ending meeting frees its room before the next one starts. Putting starts first would count `[1,5]` and `[5,8]` as 2 rooms (the code shows it).
 
@@ -823,7 +824,7 @@ heap with (end, name) tuples breaks the tie by name: (5, 'room-a')
 - `h[0] < start` instead of `<=`, which wastes a room on touching meetings.
 - Sorting events with starts before ends at equal time.
 - Not sorting by start before the heap loop.
-- Returning the maximum heap size seen but then popping the heap too (the heap never needs popping).
+- Changing the heap loop to pop every finished meeting and then returning the final heap size: in that variant you must track the maximum size.
 
 ### Q8 ⭐⭐⭐ 🟡 Top K frequent words. Given a list of lowercase `words` (1 <= len <= 10^5) and an integer k (1 <= k <= number of distinct words), return the k most frequent words ordered by frequency descending, and alphabetically ascending among words with equal frequency. The answer is unique under this rule. Use a Counter and a heap (not a full sort) and show the tie-breaking trick: push (-count, word) so the tuple ordering yields count descending and word ascending in one min-heap, which works because the word part is only compared when counts tie. Compare with the integer version in Part 1 Q10 (there any order is accepted and bucket counting gives O(n)); say why bucket counting does not remove the tie-break work here. Example: words=['i', 'love', 'leetcode', 'i', 'love', 'coding'], k=2 -> ['i', 'love']; words=['the', 'day', 'is', 'sunny', 'the', 'the', 'the', 'sunny', 'is', 'is'], k=4 -> ['the', 'is', 'sunny', 'day']; words=['a', 'b', 'c'], k=3 -> ['a', 'b', 'c'].
 **Asked at:** Heap pattern guides and lists (igotanoffer heap interview questions, the LeetCode discuss post 'Master HEAP' on four heap patterns, the techinterview.org heap and priority-queue patterns page, a DesignGurus heap guide; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
@@ -1472,14 +1473,14 @@ edge cases ok
 - Large `nums[i]` just saturates `far`; Python ints cannot overflow, so `i + nums[i]` is safe.
 
 **Follow-ups:**
-- Minimum number of jumps? Q13 in this part: same `far`, but count level ends.
+- Minimum number of jumps? Q13: same `far`, but count level ends.
 - Backward version? Keep `goal = n - 1`; for `i` from the end, if `i + nums[i] >= goal` then `goal = i`. True if `goal == 0`. Same O(n).
 - Return the path? Store the parent of each index when `far` improves, or use the DP version.
 
 **Common mistakes:**
-- Using `<` instead of `<=` for the stuck test: `i > far` is the stuck condition, `i == far` is still reachable.
+- Testing `i >= far` as the stuck condition: only `i > far` is stuck, `i == far` is still reachable.
 - Taking `nums[i]` as the exact jump length (it is the maximum).
-- Greedy "always jump the maximum": fails on `[2, 3, 1, 1, 4]`-style inputs where a shorter jump lands on a bigger number.
+- Greedy "always jump the maximum length": on `[2, 3, 0, 1, 4]` it jumps from index 0 to the 0 at index 2 and gets stuck, although the end is reachable through index 1.
 - Calling it DP-with-memoised-recursion on n = 10^4: recursion depth hits the limit.
 
 ### Q13 ⭐⭐⭐ 🟡 Jump game II (minimum jumps). Same moves as the reachability version: nums[i] is the maximum jump length from index i, 1 <= len <= 10^4, and the last index is guaranteed reachable. Return the minimum number of jumps from index 0 to the last index (0 when len is 1). Give the O(n) greedy that treats the reachable indices as BFS levels (current level end, farthest next reach, count a jump when the scan hits the level end), and say why this is BFS without a queue and why the scan stops before the last index. Example: nums=[2, 3, 1, 1, 4] -> 2; nums=[2, 3, 0, 1, 4] -> 2; nums=[0] -> 0; nums=[1, 1, 1, 1] -> 3.
@@ -1961,7 +1962,7 @@ edge cases ok
 - All distinct letters: any order works.
 
 **Follow-ups:**
-- Same letters must be at least k apart? Hold each used letter for k steps with a queue (the cooldown pattern from Q11 in this part, and k-distance rearrange).
+- Same letters must be at least k apart? Hold each used letter for k steps with a queue (the cooldown pattern from Q11; the k-distance version is Q45).
 - O(n) without a heap? Sort letters by frequency and fill even indices first, then odd indices.
 - Return the lexicographically smallest valid answer? The plain heap is not enough; you need a feasibility check at each step.
 
@@ -2106,9 +2107,9 @@ edge cases ok; big n = 99998
 - A chain of ~10^5 overlapping intervals: the answer is len minus ceil(len / 2), checked in the code.
 
 **Follow-ups:**
-- Minimum rooms needed instead? That is meeting rooms II (heap of end times or a sweep).
+- Minimum rooms needed instead? That is meeting rooms II, Q7 (heap of end times or a sweep).
 - Weighted intervals (maximise total value)? Greedy fails; sort by end and use DP with binary search (Parts 10-11).
-- Minimum arrows to burst balloons? Q21 in this part: same sort by end, closed intervals.
+- Minimum arrows to burst balloons? Q21: same sort by end, closed intervals.
 
 **Common mistakes:**
 - Sorting by start (the counter-example above) or by length.
@@ -2263,12 +2264,12 @@ edge cases ok; n = 10^5 done
 - Integer division for the even case (returns 1 for `[1, 2]`).
 - Breaking invariant 1 by rebalancing in the wrong direction (the extra element must sit in `lo`).
 
-### Q18 ⭐⭐ 🟢 Last stone weight. `stones` holds positive integers (1 <= len <= 30, each <= 1000). Repeatedly take the two heaviest stones; if they are equal both are destroyed, otherwise the lighter is destroyed and the heavier becomes the difference. Return the weight of the last stone, or 0 if none is left. Show the max-heap via negation (heapq has no max-heap), say what happens with a single stone, and state the cost (O(n log n)). Example: stones=[2, 7, 4, 1, 8, 1] -> 1; stones=[1] -> 1; stones=[3, 3] -> 0; stones=[10, 4, 2, 10] -> 2.
+### Q18 ⭐⭐ 🟢 Last stone weight. `stones` holds positive integers (1 <= len <= 30, each <= 1000). Repeatedly take the two heaviest stones; if they are equal both are destroyed, otherwise the lighter is destroyed and the heavier becomes the difference. Return the weight of the last stone, or 0 if none is left. Show the max-heap via negation (the portable way; before Python 3.14 heapq had no public max-heap), say what happens with a single stone, and state the cost (O(n log n)). Example: stones=[2, 7, 4, 1, 8, 1] -> 1; stones=[1] -> 1; stones=[3, 3] -> 0; stones=[10, 4, 2, 10] -> 2.
 **Asked at:** Heap pattern guides and lists (igotanoffer heap interview questions, the LeetCode discuss post 'Master HEAP' on four heap patterns, the techinterview.org heap and priority-queue patterns page, a DesignGurus heap guide; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Repeatedly take the largest items: a max-heap, which in Python means a min-heap of negated values.
 
-**Say this first (1 line):** "heapq only has a min-heap, so I store negatives. Pop twice, push back the difference if it is not zero, and stop when one or zero stones remain."
+**Say this first (1 line):** "Before Python 3.14 heapq only had a public min-heap, so I store negatives (on 3.14+ I could use `heapify_max` and `heappop_max`). Pop twice, push back the difference if it is not zero, and stop when one or zero stones remain."
 
 **Brute force:**
 - Sort, pop the two largest, put the difference back, sort again. Each re-sort is O(n log n), so O(n^2 log n) in total. Fine for n <= 30 and used here as the oracle.
@@ -2655,7 +2656,7 @@ edge cases ok; cost for n = 10^4 random sticks: 645453002
 
 **Common mistakes:**
 - Joining the largest sticks first.
-- Adding only the new stick length rather than `a + b` to the total (same value, but people sometimes add the wrong variable).
+- Returning the final stick's length (the sum of all sticks) instead of the sum of every merge cost.
 - Forgetting to push the merged stick back.
 - Not heapifying (popping from an unsorted list with `min`, O(n^2)).
 
@@ -2961,7 +2962,7 @@ edge cases ok
 **Follow-ups:**
 - Return the parts, not the lengths? Slice with the same cut positions.
 - Uppercase, digits, Unicode? Use a dict, not a 26-slot array.
-- Merge-intervals view? Each letter spans `[first, last]`; the parts are the merged intervals of those spans (Part 8 merge intervals).
+- Merge-intervals view? Each letter spans `[first, last]`; the parts are the merged intervals of those spans (Q5).
 - Fewest parts instead? Trivial: one part.
 
 **Common mistakes:**
@@ -2970,7 +2971,7 @@ edge cases ok
 - Starting a new part at `i` instead of `i + 1`.
 - Using `first` occurrences instead of `last`.
 
-### Q23 ⭐⭐ 🟡 Queue reconstruction by height. `people` is a shuffled list of [h, k]: a person of height h who has exactly k people of height >= h standing in front of them (1 <= len <= 2000, 1 <= h <= 10^6, 0 <= k < len). The input is guaranteed to come from at least one real queue, and then the queue is unique (the checker verifies the uniqueness claim exhaustively on small cases). Return the queue as a list of [h, k]. Sort by height descending and k ascending, then insert each person at index k of the result list; explain why inserting taller people first means later (shorter) people never change a taller person's k, and why list.insert makes this O(n^2) in the worst case. Example: people=[[7, 0], [4, 4], [7, 1], [5, 0], [6, 1], [5, 2]] -> [[5, 0], [7, 0], [5, 2], [6, 1], [4, 4], [7, 1]]; people=[[6, 0], [5, 0], [4, 0], [3, 2], [2, 2], [1, 4]] -> [[4, 0], [5, 0], [2, 2], [3, 2], [1, 4], [6, 0]]; people=[[3, 0]] -> [[3, 0]].
+### Q23 ⭐ 🟡 Queue reconstruction by height. `people` is a shuffled list of [h, k]: a person of height h who has exactly k people of height >= h standing in front of them (1 <= len <= 2000, 1 <= h <= 10^6, 0 <= k < len). The input is guaranteed to come from at least one real queue, and then the queue is unique (the checker verifies the uniqueness claim exhaustively on small cases). Return the queue as a list of [h, k]. Sort by height descending and k ascending, then insert each person at index k of the result list; explain why inserting taller people first means later (shorter) people never change a taller person's k, and why list.insert makes this O(n^2) in the worst case. Example: people=[[7, 0], [4, 4], [7, 1], [5, 0], [6, 1], [5, 2]] -> [[5, 0], [7, 0], [5, 2], [6, 1], [4, 4], [7, 1]]; people=[[6, 0], [5, 0], [4, 0], [3, 2], [2, 2], [1, 4]] -> [[4, 0], [5, 0], [2, 2], [3, 2], [1, 4], [6, 0]]; people=[[3, 0]] -> [[3, 0]].
 **Asked at:** Greedy pattern guides on techinterview.org (activity selection, jump game, gas station, candy, task scheduling, Huffman coding; search snippets only, not opened; the snippets did not cover partition labels or exchange arguments) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 **Pattern:** Greedy with an ordering trick: place people tallest first, so each later (shorter) person can be dropped at an exact index. Needs a sort plus positional `list.insert`.
 
@@ -2989,7 +2990,7 @@ edge cases ok
 **Complexity:**
 - Sort O(n log n). Each `list.insert(k, x)` shifts the tail, O(n). Total O(n^2) worst case, about n^2/2 element moves. For n <= 2000 that is about 2 million moves, fine.
 - Worst case: every person inserted at index 0 (heights ascending in the real queue, all k = 0). The code prints 1,999,000 shifts for n = 2000.
-- Space O(n). To get O(n log n) you place people into the k-th free slot using a Fenwick tree (Part 14 topic).
+- Space O(n). To get O(n log n) you place people into the k-th free slot using a Fenwick tree (Part 14 Q10).
 
 **Dry run:** people = [7,0] [4,4] [7,1] [5,0] [6,1] [5,2]. Sorted: [7,0] [7,1] [6,1] [5,0] [5,2] [4,4].
 | insert | at index | queue after |
@@ -3313,7 +3314,7 @@ n=100000 random events -> 98052 attended (<= 100000 days)
 **Follow-ups:**
 - Why not sort by end and take events greedily? Each event needs a specific free day, which a single "end of last pick" cannot track.
 - Free-day variant with a union-find: assign each event the earliest free day >= start, almost O(n).
-- Events with a minimum duration (meeting rooms III)? A different heap structure, see the meeting-rooms questions.
+- Meetings with durations and a limited number of rooms? A different two-heap simulation, meeting rooms III (Q42).
 
 **Common mistakes:**
 - Not popping expired events before attending.
@@ -3550,7 +3551,7 @@ n=100000, k=10000: last sum 537 first [0, -7]
 **Common mistakes:**
 - Seeding all n1 rows when n1 = 10^5 (wasteful but valid), or all cells (wrong complexity).
 - Pushing both (i + 1, j) and (i, j + 1) without a visited set: duplicates.
-- Stopping when the heap is empty before k pairs when k exceeds the pair count (k is guaranteed not to).
+- Forgetting that the heap can run empty if k exceeds the number of pairs (ruled out by the constraints here; keep the `while heap` guard if it is not).
 - Putting a payload that cannot be ordered after a sum that can tie.
 
 ---
@@ -3805,7 +3806,7 @@ payload ints decide ties silently: [(1, 3), (1, 7)]
 **Follow-ups:**
 - What does the counter buy over a stable sort? A sort needs all the data first. A heap serves an online stream: push and pop can interleave, and the counter keeps FIFO across the whole run. The code interleaves pushes and pops to show it.
 - LIFO among ties? Use a decreasing counter (`-next(counter)`).
-- Can you give `heappush` a `key=`? No, it has none. Wrap the item, as in the next question.
+- Can you give `heappush` a `key=`? No, it has none. Wrap the item (Q30) or push a `(key, index, item)` tuple.
 
 **Common mistakes:**
 - Testing only with distinct priorities and never seeing the TypeError.
@@ -3815,9 +3816,9 @@ payload ints decide ties silently: [(1, 3), (1, 7)]
 
 ---
 
-### Q30 ⭐⭐ 🟡 Custom orderings with a wrapper class. heapq has no key= argument and a string cannot be negated, so a max-heap of strings needs a wrapper. `words` is a list of lowercase strings (0 <= len <= 10^4, duplicates allowed) and `order` is either 'lex_desc' (pop in descending lexicographic order) or 'len_desc_lex_desc' (longer strings first, and among equal lengths descending lexicographic order). Return the words in the order a heap using that ordering pops them. Write a small wrapper class with __slots__ and a reversed __lt__ (heapq only ever uses <), say what functools.total_ordering adds and why it is not needed for heapq, and explain why (-len(w), w) works as a tuple key for 'longest first then alphabetical ascending' but cannot express descending alphabetical order. Example: words=['pear', 'apple', 'fig', 'apple', 'kiwi'], order='lex_desc' -> ['pear', 'kiwi', 'fig', 'apple', 'apple']; words=['pear', 'apple', 'fig', 'kiwi', 'plum', 'date'], order='len_desc_lex_desc' -> ['apple', 'plum', 'pear', 'kiwi', 'date', 'fig']; words=[], order='lex_desc' -> [].
+### Q30 ⭐ 🟡 Custom orderings with a wrapper class. heapq has no key= argument and a string cannot be negated, so before Python 3.14 a max-heap of strings needed a wrapper (write one here). `words` is a list of lowercase strings (0 <= len <= 10^4, duplicates allowed) and `order` is either 'lex_desc' (pop in descending lexicographic order) or 'len_desc_lex_desc' (longer strings first, and among equal lengths descending lexicographic order). Return the words in the order a heap using that ordering pops them. Write a small wrapper class with __slots__ and a reversed __lt__ (heapq only ever uses <), say what functools.total_ordering adds and why it is not needed for heapq, and explain why (-len(w), w) works as a tuple key for 'longest first then alphabetical ascending' but cannot express descending alphabetical order. Example: words=['pear', 'apple', 'fig', 'apple', 'kiwi'], order='lex_desc' -> ['pear', 'kiwi', 'fig', 'apple', 'apple']; words=['pear', 'apple', 'fig', 'kiwi', 'plum', 'date'], order='len_desc_lex_desc' -> ['apple', 'plum', 'pear', 'kiwi', 'date', 'fig']; words=[], order='lex_desc' -> [].
 **Asked at:** The Python heapq documentation recipe on entry counters, removed-task markers and wrapper classes (search snippets of docs.python.org pages; WebFetch of docs.python.org failed with getaddrinfo ENOTFOUND, so the page was not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
-**Pattern:** Custom ordering for `heapq` through a wrapper class with a reversed `__lt__`, since there is no `key=` and strings cannot be negated.
+**Pattern:** Custom ordering for `heapq` through a wrapper class with a reversed `__lt__`, since there is no `key=` and strings cannot be negated. On 3.14+ say first that `heapify_max` pops strings in descending order with no wrapper, and on `(len(w), w)` tuples gives the second order too; the wrapper is still needed on older versions and for mixed directions (one field ascending, a string field descending).
 
 **Say this first (1 line):** "heapq only calls `<`, so I wrap each word in a class whose `__lt__` is reversed, and the min-heap then pops the largest first."
 
@@ -3936,7 +3937,7 @@ dict payload with tied keys, no TypeError: {'id': 2}
 - Not defining `__eq__`: heapq does not need it.
 
 **Follow-ups:**
-- Max-heap of integers? Negate: push -x, pop and negate. Works for ints, floats, not strings.
+- Max-heap of integers? Negate: push -x, pop and negate. Works for ints, floats, not strings. On 3.14+ use `heappush_max` and `heappop_max` directly.
 - Reverse a string key without a class? For lowercase letters only, translate each letter to its mirror letter and append a sentinel; fragile, so prefer the class.
 - Speed? Tuples compare in C; a Python `__lt__` is several times slower. Use tuple keys when the order allows.
 
@@ -4093,7 +4094,7 @@ list.remove + heapify works but costs O(n) per remove: [1, 2, 9, 7]
 - Size counts live elements only, not `len(h)`.
 
 **Follow-ups:**
-- Update an element's priority? Same trick: mark the old entry dead, push the new one. The heapq docs recipe uses a removed-task marker for it. `heapq` has no decrease-key (Part 9 covers indexed heaps and Dijkstra).
+- Update an element's priority? Same trick: mark the old entry dead, push the new one. The heapq docs recipe uses a removed-task marker for it. `heapq` has no decrease-key (Part 9 Q25 shows lazy deletion in Dijkstra).
 - Part 4 Q38 (max stack) uses the same idea on a stack.
 - When is lazy deletion bad? Many removals of far-from-root values: memory stays high; compact by rebuilding.
 
@@ -4514,7 +4515,7 @@ max-size edge cases ok, rising total 200010000
 - Two ways to get the intervals in start order:
   - Flatten and sort: O(N log N), where N is the total number of intervals. Simple, and fine for N <= 2500 here.
   - Heap of `(next start, employee, index)` over k sorted lists: O(N log k). It uses the fact that each employee's list is already sorted.
-- I pick the heap version when asked, because it is this part's merge-k pattern and it scales when k is small and N is huge. I would say the sort is shorter to write and, with k <= 50 and N <= 2500 here, equally fast in practice.
+- I pick the heap version when asked, because it is this part's merge-k pattern and it scales when k is small and N is huge. I would say the sort is shorter to write and at k <= 50 and N <= 2500 I would expect little difference (not measured).
 - Fold: keep `end` = the furthest end so far. For the next interval `[s, e]`: if `s > end` there is a gap `[end, s]`. Then `end = max(end, e)`. Use `>`, not `>=`: closed intervals that touch at a point leave no gap of positive length.
 - The time before the first start and after the last end is not reported, so there is nothing to add at the ends.
 - Heap tie-breaking: when two employees start at the same time, the tuple compares the employee index next, which is an int and unique. Never put an unorderable object (a dict, a custom class) in the tuple without a unique int before it; the code shows the `TypeError`.
@@ -4671,7 +4672,7 @@ TypeError on tied start with dict payload: '<' not supported between instances o
 - Else: continue in `lt` with `k -= g + e`.
 - Loop, not recursion, so no recursion-limit issue at n = 10^5.
 - All-equal input: `gt` and `lt` are empty and `eq` is everything, so `k <= g + e` on the first round. One round for any n and k. A two-way partition has no `eq` list: with equals sent to one side, the pivot only gets rid of itself. The code measures this at n = 3000: with equals on the small side it takes 1, 1500, 3000 rounds for k = 1, n/2, n (and 3000, 1501, 1 with equals on the big side). So "n rounds" is the worst k, not every k.
-- Ascending list, k = 1, first-element pivot: the pivot is the minimum, so `gt` is everything else. Sizes go n, n-1, ..., 1 and the round count is n; each round scans its whole segment, so the total is about n(n+1)/2 element visits per scan, which is O(n^2). The prompt allows n = 10^5, so this input would be about 5 * 10^9 visits: too slow, which is the reason to randomise.
+- Ascending list, k = 1, first-element pivot: the pivot is the minimum, so `gt` is everything else. Sizes go n, n-1, ..., 1 and the round count is n; each round scans its whole segment, so the total is about n(n+1)/2 element visits for each pass the code makes over the segment, which is O(n^2). The prompt allows n = 10^5, so this input would be about 5 * 10^9 visits: too slow, which is the reason to randomise.
 - Random pivot: with probability at least 1/2 the pivot lands in the middle half of the ranks, so the next segment is at most 3/4 of the current one. Expected sizes shrink geometrically: n + 3n/4 + (3/4)^2 n ... = O(n) expected. Worst case stays O(n^2) with negligible probability; median-of-medians gives worst-case O(n) but is rarely worth writing in an interview.
 
 **Complexity:** Time: O(n) per round (three list scans). First-element pivot: O(n) expected on random data, O(n^2) worst (sorted input). Random pivot: expected O(n), worst O(n^2). Space O(n) for the three lists (an in-place version is O(1) extra).
@@ -4954,7 +4955,7 @@ size 10^4 checks ok; k == n result equals a stable descending sort
 - Hand-rolled heap with `(score, name)` tuples: the tie order comes from the names, not from position.
 - Using `nlargest` when k is about n, or for k = 1.
 
-### Q38 ⭐ 🟡 A priority queue with changing priorities and no decrease-key. `heapq` cannot lower an entry's priority in place; the standard fix is to push a new entry and ignore the stale one later (lazy invalidation; the indexed-heap variant used for Dijkstra belongs to Part 9). `ops` is a list of ['add', task, priority], ['update', task, priority] (same effect as add: it sets the task's current priority, creating the task if absent), ['remove', task], ['pop'] and ['size']; the priority is an integer, smaller is served first, and tasks with equal priority are served in order of the last time their priority was set (an update re-queues the task behind existing equals). Return the outputs of every non-add, non-update operation in order: remove gives True if the task was present else False, pop gives the served task name (and removes it) or None if empty, size gives the number of live tasks. 0 <= len(ops) <= 10^5. Show the entry (priority, stamp, task) with a current-version dict, and why the heap can hold at most one entry per add or update call. Example: ops=[['add', 'a', 5], ['add', 'b', 3], ['update', 'a', 1], ['pop'], ['size'], ['add', 'c', 3], ['update', 'b', 3], ['pop'], ['remove', 'z'], ['pop'], ['pop']] -> ['a', 1, 'c', False, 'b', null]; ops=[['pop'], ['add', 'x', 1], ['remove', 'x'], ['pop'], ['size']] -> [null, True, null, 0].
+### Q38 ⭐ 🟡 A priority queue with changing priorities and no decrease-key. `heapq` cannot lower an entry's priority in place; the standard fix is to push a new entry and ignore the stale one later (lazy invalidation; Dijkstra uses the same trick, Part 9 Q25). `ops` is a list of ['add', task, priority], ['update', task, priority] (same effect as add: it sets the task's current priority, creating the task if absent), ['remove', task], ['pop'] and ['size']; the priority is an integer, smaller is served first, and tasks with equal priority are served in order of the last time their priority was set (an update re-queues the task behind existing equals). Return the outputs of every non-add, non-update operation in order: remove gives True if the task was present else False, pop gives the served task name (and removes it) or None if empty, size gives the number of live tasks. 0 <= len(ops) <= 10^5. Show the entry (priority, stamp, task) with a current-version dict, and why the heap can hold at most one entry per add or update call. Example: ops=[['add', 'a', 5], ['add', 'b', 3], ['update', 'a', 1], ['pop'], ['size'], ['add', 'c', 3], ['update', 'b', 3], ['pop'], ['remove', 'z'], ['pop'], ['pop']] -> ['a', 1, 'c', False, 'b', null]; ops=[['pop'], ['add', 'x', 1], ['remove', 'x'], ['pop'], ['size']] -> [null, True, null, 0].
 **Asked at:** The Python heapq documentation recipe on entry counters, removed-task markers and wrapper classes (search snippets of docs.python.org pages; WebFetch of docs.python.org failed with getaddrinfo ENOTFOUND, so the page was not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
 **Pattern:** Lazy invalidation. The heap invariant forbids changing an entry in place, so push a new version and ignore the stale ones when they reach the top.
@@ -5116,7 +5117,7 @@ with a stamp, equal priorities pop in insertion order: ['p', 'q', 'r']
 
 **Follow-ups:**
 - *Why not remove from the middle of the list?* `list.remove` is O(n) and breaks the heap invariant; you would have to `heapify` again.
-- *Indexed heap with a real decrease-key?* It keeps a position map and sifts in place, O(log n) with no stale entries. That is the Dijkstra variant and belongs to Part 9.
+- *Indexed heap with a real decrease-key?* It keeps a position map and sifts in place, O(log n) with no stale entries. Dijkstra can use either; in Python the lazy version is the usual choice (Part 9 Q25).
 - *Memory growth?* Compact by rebuilding from `current` when stale entries outnumber live ones.
 
 **Common mistakes:**
@@ -5132,7 +5133,7 @@ with a stamp, equal priorities pop in insertion order: ['p', 'q', 'r']
 
 **Say this first (1 line):** "Load each day until the next package would overflow, then open a new day. Taking as much as possible each day never costs a day, so this count is the minimum for that capacity, and it only falls as the capacity grows."
 
-**Brute force:** DP over all contiguous splits: `d[i] = min(d[j] + 1)` over every `j < i` whose block `weights[j:i]` sums to at most `cap`. That is O(n^2) states and transitions (O(n^3) with naive block sums in the code), too slow for n = 5 * 10^4. It is the checker.
+**Brute force:** DP over all contiguous splits: `d[i] = min(d[j] + 1)` over every `j < i` whose block `weights[j:i]` sums to at most `cap`. That is O(n) states and O(n^2) transitions (O(n^3) with naive block sums in the code), too slow for n = 5 * 10^4. It is the checker.
 
 **Optimal:**
 - If `max(weights) > cap`, return -1: that package cannot be carried on any day.
@@ -5143,7 +5144,7 @@ with a stamp, equal priorities pop in insertion order: ['p', 'q', 'r']
   - The point: ending a day earlier than necessary can only push work to later days, never remove a day.
 - Monotone in `cap`: a schedule valid for capacity `c` is valid for `c + 1`, so the minimum number of days cannot go up. That is exactly the "monotone predicate" of Part 5 Q33: `days(cap) <= D` is false, false, ..., true, true. So the outer binary search over `cap` in `[max(weights), sum(weights)]` is legal. The code runs that search and compares it with exhaustive search.
 
-**Complexity:** One check: time O(n), space O(1). The whole search would add a factor of log(sum - max): about log2(2.5 * 10^7) = 25 checks here. The DP is O(n^2) states and transitions.
+**Complexity:** One check: time O(n), space O(1). The whole search would add a factor of log(sum - max): about log2(2.5 * 10^7) = 25 checks here. The DP has O(n) states and O(n^2) transitions.
 
 **Dry run:** `weights=[3, 2, 2, 4, 1, 4]`, cap = 6.
 - Day 1: 3, then 2 (5), then 2 would make 7 > 6: close. Day 1 = `[3, 2]`.
@@ -5263,7 +5264,7 @@ size 5*10^4 ok; days at cap 500 = 33273 , at sum(big) = 1
 ### Q40 ⭐ 🟡 Huffman coding at concept level. `freqs` is a list of positive integers (1 <= len <= 10^5), the frequency of each symbol. Return a list `lengths` with the code length of every symbol, in the same order, for an optimal prefix code. Build it by repeatedly merging the two smallest frequencies with a min-heap (each merge adds one bit to every symbol under the two nodes; for a single symbol return [0]). The codes themselves and even the length lists are NOT unique when frequencies tie; what is unique is the total cost sum(freqs[i] * lengths[i]). The checker accepts any list whose Kraft sum is exactly 1 (so a full prefix tree with those depths exists) and whose cost equals the true optimum found by an exhaustive search over all full binary trees. Say what the exchange argument is (the two rarest symbols can be assumed to be deepest siblings) and tie it to the sticks question above. Example: freqs=[5, 9, 12, 13, 16, 45] -> [4, 4, 3, 3, 3, 1]; freqs=[1, 1, 1, 1] -> [2, 2, 2, 2]; freqs=[7] -> [0]; freqs=[1, 2] -> [1, 1]; freqs=[3, 3, 3, 3, 3] -> [3, 3, 2, 2, 2].
 **Asked at:** Greedy pattern guides on techinterview.org (activity selection, jump game, gas station, candy, task scheduling, Huffman coding; search snippets only, not opened; the snippets did not cover partition labels or exchange arguments) | Heap pattern guides and lists (igotanoffer heap interview questions, the LeetCode discuss post 'Master HEAP' on four heap patterns, the techinterview.org heap and priority-queue patterns page, a DesignGurus heap guide; search snippets only, not opened) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
-**Pattern:** Greedy with a min-heap: always merge the two cheapest items. It is the same loop as Part 8 Q20 (connecting sticks), with the tree kept so each symbol gets a depth.
+**Pattern:** Greedy with a min-heap: always merge the two cheapest items. It is the same loop as Q20 (connecting sticks), with the tree kept so each symbol gets a depth.
 
 **Say this first (1 line):** "Repeatedly merge the two rarest symbols; each merge pushes everything below them one bit deeper. The result is an optimal prefix code; code lengths can tie, but the total cost cannot."
 
@@ -5378,7 +5379,7 @@ for _ in range(600):
     assert valid_code(fr, huffman_lengths(fr)), fr
 print('600 random frequency lists: Kraft sum == 1 and cost == exhaustive optimum')
 
-# ---- same number as "minimum cost to connect sticks" (Part 8 Q20): the merge costs add up to the weighted path length
+# ---- same number as "minimum cost to connect sticks" (Q20): the merge costs add up to the weighted path length
 def sticks_cost(sticks):
     h = list(sticks); heapq.heapify(h); tot = 0
     while len(h) > 1:
@@ -5579,7 +5580,7 @@ size 10^5 ok (ascending input, window 5000: first medians [2499.5, 2500.5] )
 **Follow-ups:**
 - *Can you avoid lazy deletion?* Yes with a sorted list and `bisect` (insert and delete by value, O(k) per step with a C-speed memmove, fine for moderate k) or `sortedcontainers.SortedList` for O(log k).
 - *Do you need `(value, index)`?* Alternatives are a dict of pending deletions by value. Index is simpler to reason about when duplicates exist.
-- *Streaming median without a window?* Part 8 Q17, the same two heaps without deletion.
+- *Streaming median without a window?* Q17, the same two heaps without deletion.
 
 **Common mistakes:**
 - Using `len(heap)` after lazy deletion for the balance.
@@ -6057,7 +6058,7 @@ n=10^5 ok; with w = 10^9 every project is affordable, final capital 1499726129
 ### Q45 ⭐ 🔴 Rearrange a string so equal letters are at least k apart. Given a lowercase string `s` (0 <= len <= 3*10^4) and an integer 0 <= k <= len(s), rearrange the letters so that any two equal letters are at index distance at least k, and return the result, or '' if impossible (k = 0 and k = 1 impose nothing, so return s itself). Several answers can be valid, and the checker accepts any permutation of `s` with the distance property (and requires '' exactly when none exists, tested exhaustively on short strings). Use a max-heap of remaining counts plus a queue that holds each used letter out for k steps; say why the heap pop order (largest count first) is the right greedy, and when the queue holds fewer than k items at the end. Example: s='aabbcc', k=3 -> 'abcabc'; s='aaabc', k=3 -> ''; s='aaadbbcc', k=2 -> 'abacabcd'; s='abc', k=0 -> 'abc'.
 **Asked at:** Heap pattern guides and lists (igotanoffer heap interview questions, the LeetCode discuss post 'Master HEAP' on four heap patterns, the techinterview.org heap and priority-queue patterns page, a DesignGurus heap guide; search snippets only, not opened) | Greedy pattern guides on techinterview.org (activity selection, jump game, gas station, candy, task scheduling, Huffman coding; search snippets only, not opened; the snippets did not cover partition labels or exchange arguments) | Standard-problem lists known to the editor (not found as an opened page; indicative only, no company attribution)
 
-**Pattern:** Greedy with a max-heap of remaining counts plus a cooldown queue (the same idea as Part 8 Q11, the task scheduler, and Q15, reorganize string, with a general distance k).
+**Pattern:** Greedy with a max-heap of remaining counts plus a cooldown queue (the same idea as Q11, the task scheduler, and Q15, reorganize string, with a general distance k).
 
 **Say this first (1 line):** "Always place the letter with the most remaining copies that is allowed right now; once placed, hold it out in a queue for k steps so it cannot be reused too soon. If the heap runs dry with letters still waiting, it is impossible."
 
@@ -6198,7 +6199,7 @@ size 3*10^4 ok; strings of two letters with k=2 feasible, k=3 impossible
 **Edge cases:**
 - `k = 0` or `k = 1`: return `s` unchanged (even if it has equal neighbours).
 - Empty string: `''` is the valid answer (so `''` can also mean "fine", not only "impossible"; the prompt's rule is for non-empty input).
-- One letter repeated more than once with `k >= 2`: impossible, `''`.
+- A string made of a single letter, length 2 or more, with `k >= 2`: impossible, `''`.
 - `k = len(s)`: possible only if all letters are distinct.
 - Many distinct letters: the queue holds at most k items, so memory stays small.
 - 3 * 10^4 characters: one pass, no recursion.
@@ -6206,7 +6207,7 @@ size 3*10^4 ok; strings of two letters with k=2 feasible, k=3 impossible
 **Follow-ups:**
 - *Why not the simple "interleave by sorted frequency" trick from reorganize string?* It works for k = 2 only. General k needs the cooldown queue.
 - *What if k can exceed len(s)?* The prompt bounds it at len(s). Larger k works the same way: only an all-distinct string can succeed and the queue simply never reaches k.
-- *Task scheduler (Part 8 Q11) is the counting version of this.* There you only need the length with idle slots, not the arrangement.
+- *Task scheduler (Q11) is the counting version of this.* There you only need the length with idle slots, not the arrangement.
 
 **Common mistakes:**
 - Putting the letter back on the heap immediately (distance becomes 1).
@@ -6215,3 +6216,286 @@ size 3*10^4 ok; strings of two letters with k=2 feasible, k=3 impossible
 - Forgetting the `k <= 1` shortcut: the prompt wants `s` itself back, while the heap path would return a regrouped permutation.
 - Returning the partial output instead of `''` when the heap runs dry.
 
+---
+
+### Q46 ⭐⭐ 🟡 Single-threaded CPU. `tasks[i] = [enqueue_time, processing_time]` (1 <= len <= 10^5, both values 1..10^9). A CPU runs one task at a time and never interrupts it. When it is free it picks, among the tasks that have already arrived, the one with the shortest processing time, breaking ties by the smaller index. If nothing has arrived it waits. Return the order of task indices. Example: [[1, 2], [2, 4], [3, 2], [4, 1]] -> [0, 2, 3, 1]; [[7, 10], [7, 12], [7, 5], [7, 4], [7, 2]] -> [4, 3, 2, 0, 1].
+**Asked at:** Standard heap, greedy and interval problem lists as known to the editor (not verified as company-reported)
+
+**Pattern:** Event simulation: sort the arrivals, keep the arrived-but-not-run tasks in a min-heap keyed by (processing_time, index).
+
+**Say this first (1 line):** "I sort tasks by arrival time, push everything that has arrived into a min-heap of (duration, index), run the top, move the clock, and jump the clock forward when the heap is empty."
+
+**Brute force:** At each step scan all unfinished tasks for the eligible one with the smallest (duration, index): O(n^2) (`brute`).
+
+**Optimal:**
+- Sort `(enqueue_time, processing_time, index)`, keeping the original index.
+- `time` is the CPU clock. If the ready heap is empty and `time` is before the next arrival, set `time` to that arrival. Never tick one unit at a time.
+- Push every task with `enqueue_time <= time`.
+- Pop the smallest `(processing_time, index)`, record the index, add its duration to `time`.
+- The tuple encodes both rules, so no wrapper class is needed.
+
+**Complexity:** O(n log n) time: one sort, n pushes and n pops. O(n) space.
+
+**Dry run:** [[1,2],[2,4],[3,2],[4,1]]. time 1: only task 0, run it to time 3. Arrived: task 1 (4) and task 2 (2): run 2, time 5. Arrived now: task 3 (1) with task 1 (4): run 3, time 6, then task 1. Order [0, 2, 3, 1].
+
+**Code:**
+```python
+import heapq
+import random
+
+def get_order(tasks):
+    """tasks[i] = [enqueue_time, processing_time] -> order of indices."""
+    pending = sorted((t, p, i) for i, (t, p) in enumerate(tasks))
+    ready, order, time, j = [], [], 0, 0
+    while len(order) < len(tasks):
+        if not ready and time < pending[j][0]:
+            time = pending[j][0]                 # CPU idle: jump to the next arrival
+        while j < len(pending) and pending[j][0] <= time:
+            _, p, i = pending[j]
+            heapq.heappush(ready, (p, i))        # shortest first, then smallest index
+            j += 1
+        p, i = heapq.heappop(ready)
+        order.append(i)
+        time += p                                # non-preemptive
+    return order
+
+def brute(tasks):
+    left, time, order = set(range(len(tasks))), 0, []
+    while left:
+        avail = [i for i in left if tasks[i][0] <= time]
+        if not avail:
+            time = min(tasks[i][0] for i in left)
+            continue
+        i = min(avail, key=lambda i: (tasks[i][1], i))
+        left.remove(i)
+        order.append(i)
+        time += tasks[i][1]
+    return order
+
+for tasks in ([[1, 2], [2, 4], [3, 2], [4, 1]],
+              [[7, 10], [7, 12], [7, 5], [7, 4], [7, 2]],
+              [[5, 1], [100, 1]]):
+    print(tasks, '->', get_order(tasks))
+
+random.seed(4)
+for _ in range(3000):
+    tasks = [[random.randint(1, 30), random.randint(1, 8)] for _ in range(random.randint(1, 8))]
+    assert get_order(tasks) == brute(tasks)
+print("random cross-check ok: 3000 task lists")
+
+big = [[random.randint(1, 10**9), random.randint(1, 10**9)] for _ in range(100_000)]
+print("n=100000 ok:", sorted(get_order(big)) == list(range(100_000)))
+```
+
+**Output (my run):**
+```
+[[1, 2], [2, 4], [3, 2], [4, 1]] -> [0, 2, 3, 1]
+[[7, 10], [7, 12], [7, 5], [7, 4], [7, 2]] -> [4, 3, 2, 0, 1]
+[[5, 1], [100, 1]] -> [0, 1]
+random cross-check ok: 3000 task lists
+n=100000 ok: True
+```
+
+**Edge cases:**
+- Long idle gap: jump to the next arrival, or the loop becomes proportional to the time values.
+- Equal durations: the smaller index wins.
+- Times up to 10^9 and long queues: the clock can reach about 10^14; Python ints are fine, a 32-bit int is not.
+
+**Follow-ups:**
+- Preemptive version (shortest remaining time)? Run the top only until the next arrival, then push the remainder back.
+- Several CPUs? Add a second heap of (free_at, cpu_id), as in meeting rooms III (Q42).
+- Starvation? Shortest-first can delay a long task for ever under a steady stream; real schedulers add ageing.
+
+**Common mistakes:**
+- Sorting by arrival and running in that order, ignoring the heap.
+- Losing the original index after sorting.
+- Forgetting the idle jump and popping an empty heap.
+
+---
+
+### Q47 ⭐⭐ 🟡 Hand of straights (divide into groups of consecutive values). Given integers `hand` (1 <= len <= 10^4, 0 <= value <= 10^9, duplicates allowed) and `size` >= 1, return True if the cards can be split into groups of exactly `size` consecutive values, using every card once. Example: hand=[1, 2, 3, 6, 2, 3, 4, 7, 8], size=3 -> True; hand=[1, 2, 3, 4, 5], size=4 -> False.
+**Asked at:** Standard greedy problem lists (NeetCode 150 greedy) as known to the editor; not verified as company-reported
+
+**Pattern:** Greedy from the smallest remaining value: it has only one possible role, the start of a group.
+
+**Say this first (1 line):** "If the length is not divisible by the group size it is False; otherwise I count the values, walk them in increasing order, and every copy of the smallest remaining value must start a run of `size` consecutive values."
+
+**Brute force:** Repeatedly find the smallest card and remove `v, v+1, ..., v+size-1` from a list: O(n^2) (`brute`).
+
+**Optimal:**
+- Count with `Counter`. Walk the distinct values in sorted order.
+- If `count[first] = need > 0`, those `need` cards can only be the start of groups (nothing smaller is left to start them).
+- So subtract `need` from each of `first .. first+size-1`; if any has fewer than `need`, return False.
+- Handling all `need` copies at once keeps it fast with many duplicates.
+- A min-heap of distinct values does the same job; sorting once is simpler here.
+
+**Complexity:** O(n log n) to sort the distinct values. The inner loop either removes at least `need >= 1` cards at each value it visits or stops, so it costs O(n) in total. O(n) space.
+
+**Dry run:** [1,2,3,6,2,3,4,7,8], size 3. Counts 1:1, 2:2, 3:2, 4:1, 6:1, 7:1, 8:1. Start 1 takes 1,2,3. Smallest left is 2 (one copy): takes 2,3,4. Then 6,7,8. All used: True.
+
+**Code:**
+```python
+import random
+from collections import Counter
+
+def can_group(hand, size):
+    """Can hand be split into groups of `size` consecutive values? O(n log n)."""
+    if len(hand) % size:
+        return False
+    count = Counter(hand)
+    for first in sorted(count):
+        need = count[first]                  # every copy of the smallest must start a group
+        if need == 0:
+            continue
+        for v in range(first, first + size):
+            if count[v] < need:
+                return False
+            count[v] -= need
+    return True
+
+def brute(hand, size):
+    if not hand:
+        return True
+    rest = sorted(hand)
+    first = rest[0]
+    for v in range(first, first + size):
+        if v not in rest:
+            return False
+        rest.remove(v)
+    return brute(rest, size)
+
+for hand, size in (([1, 2, 3, 6, 2, 3, 4, 7, 8], 3), ([1, 2, 3, 4, 5], 4),
+                   ([1, 1, 2, 2, 3, 3], 3), ([8, 10, 12], 3), ([5], 1)):
+    print(hand, size, '->', can_group(hand, size))
+
+random.seed(6)
+yes = 0
+for _ in range(5000):
+    size = random.randint(1, 4)
+    hand = []
+    for _ in range(random.randint(0, 3)):
+        s = random.randint(0, 6)
+        hand += range(s, s + size)
+    if hand and random.random() < 0.5:
+        hand[random.randrange(len(hand))] += random.choice([-1, 1])
+    assert can_group(hand, size) == brute(hand, size)
+    yes += can_group(hand, size)
+print("random cross-check ok: 5000 hands, True in", yes)
+print("values 10^9 apart are fine:", can_group([0, 10**9], 2))
+```
+
+**Output (my run):**
+```
+[1, 2, 3, 6, 2, 3, 4, 7, 8] 3 -> True
+[1, 2, 3, 4, 5] 4 -> False
+[1, 1, 2, 2, 3, 3] 3 -> True
+[8, 10, 12] 3 -> False
+[5] 1 -> True
+random cross-check ok: 5000 hands, True in 3573
+values 10^9 apart are fine: False
+```
+
+**Edge cases:**
+- `len(hand) % size != 0`: False at once.
+- `size = 1`: always True.
+- Large gaps between values: we only look at `first + k` for k < size, never at the whole range.
+
+**Follow-ups:**
+- Groups of at least `size` consecutive values? A different greedy: track the shortest open run ending at each value with heaps.
+- Online stream of cards? Keep counts and re-check, or maintain open runs.
+- Why is the greedy safe? The smallest card cannot be the middle or end of any group, so its group is forced.
+
+**Common mistakes:**
+- Starting groups from an arbitrary or the most frequent value.
+- Forgetting the divisibility check.
+- Using `list.remove` in a loop (quadratic).
+- Looping over every integer between the minimum and maximum (up to 10^9).
+
+---
+
+### Q48 ⭐ 🔴 Smallest interval containing each query. `intervals` (1 <= len <= 10^5) are CLOSED [left, right] with 1 <= left <= right <= 10^7, and `queries` (1 <= len <= 10^5) are points. For each query return the size (right - left + 1) of the smallest interval containing it, or -1. Answers are in the original query order. Example: intervals=[[1, 4], [2, 4], [3, 6], [4, 4]], queries=[2, 3, 4, 5] -> [3, 3, 1, 4].
+**Asked at:** Standard interval problem lists (NeetCode 150 intervals) as known to the editor; not verified as company-reported
+
+**Pattern:** Offline queries: sort them, sweep from left to right, and keep the open intervals in a min-heap keyed by size.
+
+**Say this first (1 line):** "I answer the queries in sorted order: add every interval that has started, throw away from the top those that already ended, and the top is the smallest interval covering the query."
+
+**Brute force:** For each query scan every interval: O(n*m), 10^10 at the limits (`brute`).
+
+**Optimal:**
+- Sort intervals by left end, and queries by value while remembering their positions.
+- For query q, push `(size, right)` for every interval with `left <= q`.
+- While the top has `right < q`, pop it. Queries only increase, so it can never be useful again.
+- Expired intervals deeper in the heap do not matter: they are removed only if they reach the top (lazy deletion, as in Q31).
+- The top, if any, is the answer; write it at the query's original index.
+
+**Complexity:** O((n + m) log(n + m)) time: two sorts, each interval pushed and popped at most once. O(n + m) space.
+
+**Dry run:** Example above. q=2: push [1,4] (size 4) and [2,4] (size 3), top 3. q=3: push [3,6] (size 4), top still 3. q=4: push [4,4] (size 1), answer 1. q=5: the tops [4,4] (size 1), [2,4] (3) and [1,4] (4) have all ended, pop them; [3,6] remains: 4.
+
+**Code:**
+```python
+import heapq
+import random
+
+def min_interval(intervals, queries):
+    """For each query q: size of the smallest closed interval containing q, else -1."""
+    intervals = sorted(intervals)
+    heap, answer, j = [], [-1] * len(queries), 0
+    for q, i in sorted((q, i) for i, q in enumerate(queries)):
+        while j < len(intervals) and intervals[j][0] <= q:
+            left, right = intervals[j]
+            heapq.heappush(heap, (right - left + 1, right))
+            j += 1
+        while heap and heap[0][1] < q:       # ended before q, so also before later queries
+            heapq.heappop(heap)
+        if heap:
+            answer[i] = heap[0][0]
+    return answer
+
+def brute(intervals, queries):
+    return [min((r - l + 1 for l, r in intervals if l <= q <= r), default=-1) for q in queries]
+
+for iv, qs in (([[1, 4], [2, 4], [3, 6], [4, 4]], [2, 3, 4, 5]),
+               ([[2, 3], [2, 5], [1, 8], [20, 25]], [2, 19, 5, 22]),
+               ([[5, 5]], [4, 5, 6])):
+    print(iv, qs, '->', min_interval(iv, qs))
+
+random.seed(8)
+for _ in range(3000):
+    iv = []
+    for _ in range(random.randint(1, 8)):
+        a = random.randint(0, 20)
+        iv.append([a, a + random.randint(0, 8)])
+    qs = [random.randint(-2, 30) for _ in range(random.randint(1, 8))]
+    assert min_interval(iv, qs) == brute(iv, qs)
+print("random cross-check ok: 3000 cases")
+
+iv = [[i, i + 1000] for i in range(100_000)]
+res = min_interval(iv, list(range(100_000)))
+print("n = m = 100000 ok:", res[0], res[-1], len(res))
+```
+
+**Output (my run):**
+```
+[[1, 4], [2, 4], [3, 6], [4, 4]] [2, 3, 4, 5] -> [3, 3, 1, 4]
+[[2, 3], [2, 5], [1, 8], [20, 25]] [2, 19, 5, 22] -> [2, -1, 4, 6]
+[[5, 5]] [4, 5, 6] -> [-1, 1, -1]
+random cross-check ok: 3000 cases
+n = m = 100000 ok: 1001 1001 100000
+```
+
+**Edge cases:**
+- A query outside every interval: -1.
+- Closed intervals: `right == q` still covers q, so pop only when `right < q`.
+- Repeated queries: each keeps its own index.
+
+**Follow-ups:**
+- Queries arriving online? Offline sorting no longer works; use a segment tree of minimum size over compressed coordinates (Part 14 Q23 is the basic structure).
+- Need which interval, not the size? Store its index in the tuple too.
+- Count how many intervals cover each point instead? A difference array or two sorted arrays with binary search.
+
+**Common mistakes:**
+- Sorting queries and losing the original order.
+- Keying the heap by right end; the question asks for the smallest size.
+- Popping all expired entries by rebuilding the heap for every query (O(n) each).
