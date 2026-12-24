@@ -120,7 +120,7 @@ counts.append(len(emp.merge(dept, how='cross')))
 result = pd.DataFrame({'join_type': ['INNER', 'LEFT', 'RIGHT', 'FULL', 'CROSS'], 'rows_returned': counts})
 ```
 
-**Edge cases:** Dialects: MySQL has no FULL OUTER JOIN (use LEFT UNION RIGHT, see Q41). SQLite supports RIGHT/FULL from 3.39. PostgreSQL and SQL Server support all.
+**Edge cases:** Dialects: MySQL has no FULL OUTER JOIN (use LEFT UNION RIGHT, see {{Q41}}). SQLite supports RIGHT/FULL from 3.39. PostgreSQL and SQL Server support all.
 **Likely follow-ups:** 1) Is the OUTER keyword required? No, LEFT JOIN = LEFT OUTER JOIN. 2) Is SELF JOIN a keyword? No.
 **Common mistakes:** Calling SELF JOIN a separate syntax, or thinking a CROSS JOIN needs ON.
 
@@ -293,8 +293,8 @@ ORDER BY c.customer_id, o.order_id;
 # cust, orders = the customers and orders tables as DataFrames
 result = cust.merge(orders, on='customer_id', how='left')[['customer_id','name','order_id','amount']].sort_values(['customer_id','order_id'])
 ```
-**Edge cases:** Order 105 has customer_id NULL, so it matches nobody and does not appear (it sits on the right side). Filtering on right-table columns in WHERE can cancel the outer behaviour (Q15, Q48).
-**Likely follow-ups:** 1) How to list only customers with no orders? WHERE o.order_id IS NULL (Q12). 2) How to count orders per customer? COUNT(o.order_id), not COUNT(*).
+**Edge cases:** Order 105 has customer_id NULL, so it matches nobody and does not appear (it sits on the right side). Filtering on right-table columns in WHERE can cancel the outer behaviour ({{Q15}}, {{Q48}}).
+**Likely follow-ups:** 1) How to list only customers with no orders? WHERE o.order_id IS NULL ({{Q12}}). 2) How to count orders per customer? COUNT(o.order_id), not COUNT(*).
 **Common mistakes:** Using COUNT(*), which counts the NULL-padded row as 1.
 
 ### Q6 ⭐⭐⭐ 🟢 What is the difference between INNER JOIN and LEFT JOIN?
@@ -304,7 +304,7 @@ result = cust.merge(orders, on='customer_id', how='left')[['customer_id','name',
 **Explain simply:**
 - INNER = only keys present in both; LEFT = everything on the left plus matches.
 - Choose by the business question: 'orders with customer details' (INNER) vs 'all customers, ordered or not' (LEFT).
-- A LEFT JOIN followed by a WHERE on a right-table column quietly becomes an INNER JOIN (Q48).
+- A LEFT JOIN followed by a WHERE on a right-table column quietly becomes an INNER JOIN ({{Q48}}).
 **Example:** Below: INNER sees 3 customers (4 rows); LEFT sees all 5 customers (6 rows).
 **Sample data:**
 
@@ -458,7 +458,7 @@ result = emp_demo.merge(dept_demo, on='dept_id')[['name', 'dept_name']].sort_val
 ```
 
 **Edge cases:** A join works without a declared FK. In SQLite, FK enforcement needs PRAGMA foreign_keys=ON. An FK column may be NULL (an employee with no department).
-**Likely follow-ups:** 1) Can a join key be composite? Yes, several columns (Q45). 2) Does a join need a FK constraint? No.
+**Likely follow-ups:** 1) Can a join key be composite? Yes, several columns ({{Q45}}). 2) Does a join need a FK constraint? No.
 **Common mistakes:** Joining on a column that is not unique on the 'one' side, which multiplies rows.
 
 ### Q9 ⭐⭐⭐ 🟢 Write a query to show each employee's name along with their department name from two tables.
@@ -560,8 +560,8 @@ ORDER BY e.emp_id;
 ```python
 result = emp.merge(emp, left_on='manager_id', right_on='emp_id', suffixes=('','_m'))[['name','name_m']].rename(columns={'name':'employee','name_m':'manager'})
 ```
-**Edge cases:** The top manager (NULL manager_id) is lost under INNER JOIN; use LEFT JOIN to keep them (Q13). NULL never matches.
-**Likely follow-ups:** 1) Self join vs recursive CTE? A self join goes one level; a recursive CTE walks all levels. 2) Can you self join more than twice? Yes (Q71).
+**Edge cases:** The top manager (NULL manager_id) is lost under INNER JOIN; use LEFT JOIN to keep them ({{Q13}}). NULL never matches.
+**Likely follow-ups:** 1) Self join vs recursive CTE? A self join goes one level; a recursive CTE walks all levels. 2) Can you self join more than twice? Yes ({{Q71}}).
 **Common mistakes:** Forgetting aliases, or joining on e.emp_id = m.emp_id, which just matches each row to itself.
 
 ### Q11 ⭐⭐⭐ 🟡 Table A has 10 rows and table B has 5 rows. What are the minimum and maximum rows a LEFT JOIN can return? What about an INNER JOIN?
@@ -609,7 +609,7 @@ counts(range(1, 11), range(101, 106)), counts(range(1, 11), range(1, 6)), counts
 **Explain simply:**
 - **Anti join** = rows from one table that have no match in another.
 - After a LEFT JOIN, unmatched rows have NULL in every right-table column; testing a column that can never be NULL in real data (the order id) isolates them.
-- Alternatives: NOT EXISTS (safest) or NOT IN (dangerous with NULLs, Q39).
+- Alternatives: NOT EXISTS (safest) or NOT IN (dangerous with NULLs, {{Q39}}).
 **Example:** HR version: employees who never took leave. Here: customers Dev and Esha never ordered.
 **Sample data:**
 
@@ -703,7 +703,7 @@ ORDER BY e.emp_id;
 result = emp.merge(emp, left_on='manager_id', right_on='emp_id', how='left', suffixes=('','_m'))[['name','name_m']]
 ```
 **Edge cases:** Top boss shows a NULL manager. Orphans (manager_id pointing to a missing emp_id) also show NULL; check data quality.
-**Likely follow-ups:** 1) Show 'No manager' text? COALESCE(m.name,'No manager'). 2) Manager's manager? Join a third copy (Q71).
+**Likely follow-ups:** 1) Show 'No manager' text? COALESCE(m.name,'No manager'). 2) Manager's manager? Join a third copy ({{Q71}}).
 **Common mistakes:** Using INNER JOIN, which silently drops the CEO.
 
 ### Q14 ⭐⭐⭐ 🟡 Write a query to find total sales per customer, including customers with zero sales.
@@ -907,7 +907,7 @@ j = orders.merge(items, on='order_id')
 result = pd.DataFrame({'joined_rows':[len(j)], 'orders_rows':[len(orders)], 'joined_sum':[j['amount'].sum()], 'true_sum':[orders['amount'].sum()]})
 ```
 **Edge cases:** Orders with no items vanish in an INNER JOIN (use LEFT JOIN to keep them). Exact duplicate rows in either table multiply rows further.
-**Likely follow-ups:** 1) How to detect? Compare COUNT(*) before and after, check key uniqueness with GROUP BY HAVING COUNT(*)>1. 2) Fix? Pre-aggregate (Q49).
+**Likely follow-ups:** 1) How to detect? Compare COUNT(*) before and after, check key uniqueness with GROUP BY HAVING COUNT(*)>1. 2) Fix? Pre-aggregate ({{Q49}}).
 **Common mistakes:** Summing a header-level amount (order amount) after joining to line items.
 
 ### Q17 ⭐⭐⭐ 🟡 How do you join three or more tables? Write an example (customers, orders, products).
@@ -991,8 +991,8 @@ result = (cust.merge(orders, on='customer_id', suffixes=('_c',''))
             .sort_values(['order_id','product_id'])
             [['name','order_id','product_name','qty','line_total']])
 ```
-**Edge cases:** Order 105 has no customer (NULL), so INNER JOIN drops it; use LEFT JOIN from orders to keep it. Mixing INNER and LEFT in a chain needs care (Q75).
-**Likely follow-ups:** 1) Is there a limit on joins? Practical, not syntactic; performance drops as it grows. 2) Does the order of joins matter? For INNER no; for OUTER yes (Q75).
+**Edge cases:** Order 105 has no customer (NULL), so INNER JOIN drops it; use LEFT JOIN from orders to keep it. Mixing INNER and LEFT in a chain needs care ({{Q75}}).
+**Likely follow-ups:** 1) Is there a limit on joins? Practical, not syntactic; performance drops as it grows. 2) Does the order of joins matter? For INNER no; for OUTER yes ({{Q75}}).
 **Common mistakes:** Missing one ON condition (creating a Cartesian product), or joining to the wrong key.
 
 ### Q18 ⭐⭐⭐ 🟡 What does a FULL OUTER JOIN return? When is it useful?
@@ -1001,7 +1001,7 @@ result = (cust.merge(orders, on='customer_id', suffixes=('_c',''))
 **Say this in the interview:** FULL OUTER JOIN returns all rows from both tables: matched pairs together, plus unmatched left rows and unmatched right rows, each padded with NULL on the missing side. I use it for reconciliation, to see what is missing on either side.
 **Explain simply:**
 - Think LEFT JOIN plus RIGHT JOIN combined, with matched rows shown once.
-- Useful for comparing two lists: HR roster vs payroll list, source vs warehouse (Q73).
+- Useful for comparing two lists: HR roster vs payroll list, source vs warehouse ({{Q73}}).
 - NULL on the left columns means 'only in the right table', and vice versa.
 **Example:** Employees vs departments: Sana has no department, Legal has no employees. Both show up.
 **Sample data:**
@@ -1050,7 +1050,7 @@ ORDER BY d.dept_id, e.emp_id;
 m = emp.merge(dept, on='dept_id', how='outer').sort_values(['dept_id','emp_id'], na_position='first')
 result = m[['name','dept_name']]
 ```
-**Edge cases:** MySQL does not support FULL OUTER JOIN: emulate with LEFT JOIN UNION RIGHT JOIN (Q41). NULL keys do not match each other, so they stay separate rows. Result rows = matched + left-only + right-only.
+**Edge cases:** MySQL does not support FULL OUTER JOIN: emulate with LEFT JOIN UNION RIGHT JOIN ({{Q41}}). NULL keys do not match each other, so they stay separate rows. Result rows = matched + left-only + right-only.
 **Likely follow-ups:** 1) How to find only the mismatches? WHERE e.emp_id IS NULL OR d.dept_id IS NULL. 2) Is it common in practice? Less than LEFT JOIN but valuable for audits.
 **Common mistakes:** Expecting it to work in MySQL, or assuming it returns the Cartesian product.
 
@@ -2297,7 +2297,7 @@ results = {
  "above_avg": employees[employees.salary > employees.salary.mean()][["name", "salary"]].sort_values("name"),
 }
 ```
-**Edge cases:** Join duplicates the left row if the right side has several matches; IN does not. NOT IN with NULLs in the subquery returns nothing (see Q39). Scalar subquery must return one row or it errors.
+**Edge cases:** Join duplicates the left row if the right side has several matches; IN does not. NOT IN with NULLs in the subquery returns nothing (see {{Q39}}). Scalar subquery must return one row or it errors.
 **Likely follow-ups:**
 - Which is faster? Usually the same after optimisation; test with EXPLAIN. Correlated subqueries can be slow on large data.
 - What is a CTE? A named subquery (WITH ...) for readability.
@@ -2511,7 +2511,7 @@ result = m[m["_merge"] == "left_only"][["emp_id", "name"]].sort_values("emp_id")
 ```
 **Edge cases:** Asha has two leave rows but is excluded anyway, so duplicates do not matter here. Do not put the IS NULL test on a column that can be legitimately NULL. A NULL emp_id on the employees side is unmatched, so it is returned.
 **Likely follow-ups:**
-- Other ways? NOT EXISTS or NOT IN (see Q39).
+- Other ways? NOT EXISTS or NOT IN (see {{Q39}}).
 - Which rows would an INNER JOIN return? The opposite: only employees with leave.
 **Common mistakes:** Checking `l.emp_id IS NULL` is fine, but checking a nullable data column is not; putting the right-table condition in WHERE when it belongs in ON; using INNER JOIN.
 
@@ -3081,7 +3081,7 @@ FROM leave_policy p JOIN leave_taken t ON p.emp_id = t.emp_id;
 **Explain simply:**
 - JOIN glues each order to its customer row using the shared column cust_id.
 - WHERE then keeps only rows meeting both conditions; the filters can reference columns from either table.
-- For an INNER JOIN, putting the filters in ON or in WHERE gives the same result; they only differ for LEFT JOINs (Q15).
+- For an INNER JOIN, putting the filters in ON or in WHERE gives the same result; they only differ for LEFT JOINs ({{Q15}}).
 - 'Above 5,000' means `> 5000`; Sana's order of exactly 5,000 is excluded.
 **Example:** Regional sales review: Hyderabad customers placing big orders.
 **Sample data:**
@@ -3197,7 +3197,7 @@ res = (m.groupby(['dept_id','dept_name'], as_index=False)['emp_id'].count()
        .rename(columns={'emp_id':'headcount'})[['dept_name','headcount']])
 ```
 
-**Edge cases:** Employees with a NULL or unknown dept_id are not shown at all, because they have no department row to attach to. Use a FULL JOIN to expose them (Q41). Never put an employee filter in WHERE (Q48).
+**Edge cases:** Employees with a NULL or unknown dept_id are not shown at all, because they have no department row to attach to. Use a FULL JOIN to expose them ({{Q41}}). Never put an employee filter in WHERE ({{Q48}}).
 **Likely follow-ups:**
 - How to show only empty departments? Add `HAVING COUNT(e.emp_id) = 0`.
 - Why GROUP BY both id and name? Standard SQL needs every non-aggregated column listed.
@@ -3279,7 +3279,7 @@ res = (m.groupby('dept_name', as_index=False)['emp_id'].count()
        .rename(columns={'emp_id':'high_earners'}).sort_values('dept_name'))
 ```
 
-**Edge cases:** Filters on the LEFT table's columns are safe in WHERE. A deliberate `WHERE e.emp_id IS NULL` is the anti-join pattern (Q38), not a bug.
+**Edge cases:** Filters on the LEFT table's columns are safe in WHERE. A deliberate `WHERE e.emp_id IS NULL` is the anti-join pattern ({{Q38}}), not a bug.
 **Likely follow-ups:**
 - Is it a bug when I want only matches? No, then use INNER JOIN and say so for clarity.
 - Does the same happen with RIGHT JOIN? Yes, mirrored: filter on the left table's column.
@@ -3780,7 +3780,7 @@ res = (m.groupby(['city','category'], as_index=False)['amount'].sum()
 **Likely follow-ups:**
 - Star vs snowflake? In a snowflake, dimensions are split further (product to category table), so more joins.
 - Why not store everything in one wide table? Redundancy, update errors, and larger storage.
-**Common mistakes:** Joining two fact tables directly (fan-out); aggregate each to the same grain first (see Q49).
+**Common mistakes:** Joining two fact tables directly (fan-out); aggregate each to the same grain first (see {{Q49}}).
 
 ### Q55 ⭐⭐ 🟡 Which table should go on the left in a LEFT JOIN? What changes if you swap them?
 **Asked at:** commonly asked (no company-specific report found)
@@ -3861,7 +3861,7 @@ res = (orders.merge(customers, on='cust_id', how='left')
        .sort_values('order_id')[['name','order_id']]).reset_index(drop=True)
 ```
 
-**Edge cases:** Two-to-one: Anita's two orders make the first query longer than the customer table (5 rows for 4 customers). The second query exposes the orphan order 104 (name NULL), a data-quality flag. If both tables have unmatched rows, you need a FULL JOIN (Q41).
+**Edge cases:** Two-to-one: Anita's two orders make the first query longer than the customer table (5 rows for 4 customers). The second query exposes the orphan order 104 (name NULL), a data-quality flag. If both tables have unmatched rows, you need a FULL JOIN ({{Q41}}).
 **Likely follow-ups:**
 - Which is better for finding customers with no orders? Customers on the left, then `WHERE o.order_id IS NULL`.
 - Does order of tables matter for INNER JOIN? No for results; only the optimiser's strategy may differ.
@@ -3875,7 +3875,7 @@ res = (orders.merge(customers, on='cust_id', how='left')
 - 1 FROM + JOIN: build the combined rows (ON is applied here). 2 WHERE: filter rows. 3 GROUP BY: make groups. 4 HAVING: filter groups. 5 SELECT: compute columns and aliases. 6 DISTINCT. 7 ORDER BY. 8 LIMIT/TOP.
 - Because WHERE runs before SELECT, an alias defined in SELECT is unknown in WHERE (PostgreSQL, MySQL, SQL Server raise an error; SQLite and DuckDB are lenient).
 - Because WHERE runs before GROUP BY, you cannot use SUM() in WHERE; use HAVING.
-- Because ON runs during the join and WHERE after it, a right-table filter in WHERE wipes out the NULL rows of a LEFT JOIN (Q48).
+- Because ON runs during the join and WHERE after it, a right-table filter in WHERE wipes out the NULL rows of a LEFT JOIN ({{Q48}}).
 - ORDER BY runs after SELECT, so it can use aliases.
 **Example:** Departments (except Legal, id 40) with at least one employee, ranked by average salary, top two.
 **Sample data:**
@@ -4054,7 +4054,7 @@ ORDER BY c.name;
 | 7 | Oct |
 | 8 | Oct |
 
-**SQL:** counts by status (FULL JOIN: PostgreSQL, SQL Server, SQLite 3.39+; MySQL see Q41)
+**SQL:** counts by status (FULL JOIN: PostgreSQL, SQL Server, SQLite 3.39+; MySQL see {{Q41}})
 
 ```sql
 WITH a AS (SELECT DISTINCT emp_id FROM hrms),
@@ -4107,7 +4107,7 @@ ORDER BY 1, 2;
 | only in payroll | 7 |
 | only in payroll | 8 |
 
-**Edge cases:** NULL keys cannot match; count them separately. Compare key formats first (Q52). Matching keys does not mean matching values: also compare amounts for matched keys. `UNION` also removes repeated rows (an unmatched id that appears twice is listed once); use UNION ALL if you want every raw row.
+**Edge cases:** NULL keys cannot match; count them separately. Compare key formats first ({{Q52}}). Matching keys does not mean matching values: also compare amounts for matched keys. `UNION` also removes repeated rows (an unmatched id that appears twice is listed once); use UNION ALL if you want every raw row.
 **Likely follow-ups:**
 - How do I also compare values? Join on the key and filter `WHERE a.salary <> b.salary`.
 - Why check row counts and key counts separately? Duplicates make rows exceed keys.
@@ -4120,7 +4120,7 @@ ORDER BY 1, 2;
 **Explain simply:**
 - Anti join: LEFT JOIN then `WHERE right_key IS NULL` keeps left rows with no match.
 - A leave overlaps October 2026 when `start_date <= '2026-10-31' AND end_date >= '2026-10-01'`; that also catches Asha, whose leave began in September.
-- Keep the date test in ON, not WHERE, or the NULL rows are removed (Q48).
+- Keep the date test in ON, not WHERE, or the NULL rows are removed ({{Q48}}).
 - Hard-coded dates keep the example reproducible; in practice use the current month (see edge cases).
 **Example:** HR wants to remind employees who took no leave in October to plan some rest (burnout prevention).
 **Sample data:**
@@ -4593,7 +4593,7 @@ SEARCH e USING INDEX ix_emp_dept (dept_id=?)
 - Index the join keys (and foreign keys). Make the types match (int to int, not int to text), otherwise the index cannot be used.
 - Filter early: push WHERE conditions down, or pre-filter in a CTE (a named temporary result), so fewer rows enter the join.
 - Select only needed columns, not SELECT *: less data to move and sort.
-- Avoid row explosion: aggregate the many-side before joining, and avoid functions on join columns (see Q70).
+- Avoid row explosion: aggregate the many-side before joining, and avoid functions on join columns (see {{Q70}}).
 **Example:** Joining 5 million attendance rows to 50,000 employees to report one department: index `dept_id`, filter that department first, and return only name and days present.
 **SQL (tuned version, plus the plan before and after indexing; SQLite):**
 ```sql
@@ -4751,7 +4751,7 @@ result = m[['name','month','leave_days']].sort_values(['name','month'])
 
 **Edge cases:** If leave_taken has several rows per employee-month, the join repeats the grid row and SUMs would double count; aggregate to one row per employee-month first. Output size = employees x months, which can get big.
 **Likely follow-ups:**
-- How do you get the month list? From a VALUES list, a calendar table, or a recursive CTE (Q69).
+- How do you get the month list? From a VALUES list, a calendar table, or a recursive CTE ({{Q69}}).
 - What if you have thousands of employees and 12 months? 12,000 grid rows is fine; watch out for a day-level grid.
 **Common mistakes:** Putting the month condition in WHERE (turns the LEFT JOIN into an INNER JOIN); forgetting COALESCE; building the grid from the fact table itself, which can only contain existing combinations.
 
@@ -4867,7 +4867,7 @@ The function-wrapped join matches 200 of 200 rows here (the emails differ only i
 - A self join is just a normal join where both sides are the same table. Aliases (`e`, `m`, `g`) are mandatory so SQL knows which copy you mean.
 - Each extra level of the chain needs one more self join: manager = 1, manager's manager = 2.
 - LEFT JOIN, because the CEO has NULL manager and level-2 people have no grand-manager.
-- For an unknown depth of levels, use a recursive CTE instead (see Q60).
+- For an unknown depth of levels, use a recursive CTE instead (see {{Q60}}).
 **Example:** Org chart with 6 people: Chitra reports to Asha, Asha to Ravi, so Chitra's manager's manager is Ravi.
 **Sample data:**
 `employees` (manager_id points to another row's emp_id)

@@ -399,7 +399,7 @@
 | E7 | 4 | 0 | 2 | Yes |
 | E8 | 3 | 2 | 1 | No |
 
-**Asked at:** commonly asked (no company-specific report found); same family as the "only if" table item above (unverified).
+**Asked at:** commonly asked (no company-specific report found); same family as the "only if" table item {{Q21}} (unverified).
 **What the interviewer is checking:** That you test the rule exactly where its "if" part is satisfied and the "then" part fails.
 **Say this in the interview:** "A violation needs tenure over 2, rating at least 4, and no bonus. Only E6 fits: 3 years, rating 5, bonus not paid."
 **Answer:** **E6 is the only violation.**

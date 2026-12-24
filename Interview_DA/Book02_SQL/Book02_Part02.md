@@ -67,7 +67,7 @@ res = pd.DataFrame([{
 **Edge cases:** Esha has no salary (NULL), so headcount is 16 but salary_recorded is 15 and AVG is over 15 values. On an empty table SUM/AVG/MIN/MAX return NULL and COUNT returns 0.
 **Likely follow-ups:**
 - Which one does not ignore NULLs? COUNT(*), because it counts rows, not values.
-- Can I mix an aggregate with a normal column? Only if that column is in GROUP BY (see Q10).
+- Can I mix an aggregate with a normal column? Only if that column is in GROUP BY (see {{Q10}}).
 **Common mistakes:** Thinking AVG treats NULL as zero. It does not; it skips the row.
 
 ### Q2 ⭐⭐⭐ 🟢 What does GROUP BY do? Explain with a simple example of counting employees in each department.
@@ -129,10 +129,10 @@ res = emp.groupby('dept').size().reset_index(name='headcount').sort_values('dept
 #      IT          5
 #   Sales          3
 ```
-**Edge cases:** A NULL dept would form its own group (shown as NULL). Departments with no employees do not appear at all (see Q31 for the fix).
+**Edge cases:** A NULL dept would form its own group (shown as NULL). Departments with no employees do not appear at all (see {{Q31}} for the fix).
 **Likely follow-ups:**
-- Does GROUP BY sort? Not guaranteed; add ORDER BY (Q16).
-- Can I group by two columns? Yes, you get one row per unique combination (Q12).
+- Does GROUP BY sort? Not guaranteed; add ORDER BY ({{Q16}}).
+- Can I group by two columns? Yes, you get one row per unique combination ({{Q12}}).
 **Common mistakes:** Selecting name along with COUNT(*) and no GROUP BY name; the database does not know which name to show.
 
 ### Q3 ⭐⭐⭐ 🟢 What is the difference between WHERE and HAVING?
@@ -261,8 +261,8 @@ res = (emp.groupby('dept').size().reset_index(name='employee_count')
 ```
 **Edge cases:** To count only current staff add WHERE status = 'Active'. Employees with NULL dept form a separate NULL group. Ties are broken by the second ORDER BY column.
 **Likely follow-ups:**
-- How to include departments with zero staff? LEFT JOIN from a departments table (Q31).
-- How to show percent of total? Divide by a total (Q36).
+- How to include departments with zero staff? LEFT JOIN from a departments table ({{Q31}}).
+- How to show percent of total? Divide by a total ({{Q36}}).
 **Common mistakes:** Using COUNT(dept): it skips NULL departments and silently undercounts.
 
 ### Q5 ⭐⭐⭐ 🟢 What is the difference between COUNT(*), COUNT(column) and COUNT(DISTINCT column)?
@@ -321,7 +321,7 @@ res = pd.DataFrame([{'all_rows': len(emp), 'salary_filled': emp['salary'].count(
 ```
 **Edge cases:** NULLs: ignored by the last two. Duplicates: only DISTINCT removes them. Empty table: all three return 0.
 **Likely follow-ups:**
-- Is COUNT(1) different from COUNT(*)? No, same result (Q42).
+- Is COUNT(1) different from COUNT(*)? No, same result ({{Q42}}).
 - How to count distinct including NULL as a value? Rare; use CASE or add 1 if any NULL exists.
 **Common mistakes:** Using COUNT(email) to count people and missing the ones with a blank email.
 
@@ -449,7 +449,7 @@ res = c[c['times_seen'] > 1].sort_values('times_seen', ascending=False)
 **Edge cases:** Two NULL emails exist; without the IS NOT NULL filter they would show as a duplicate group of 2. Different case or trailing spaces ('Asha@Co.com') escape the check; use LOWER(TRIM(email)) first.
 **Likely follow-ups:**
 - How to delete the extra rows but keep one? Use ROW_NUMBER() or keep MIN(emp_id) per email (later parts).
-- How to list the IDs together? STRING_AGG or GROUP_CONCAT (Q28).
+- How to list the IDs together? STRING_AGG or GROUP_CONCAT ({{Q28}}).
 - "Show me the full duplicate rows, not just the email." `SELECT * FROM staff WHERE email IN (SELECT email FROM staff GROUP BY email HAVING COUNT(*) > 1);`
 - "Which one would you keep?" Ask for the business rule first (earliest or latest record), then rank inside each email with ROW_NUMBER().
 **Common mistakes:** Using WHERE COUNT(*) > 1, or grouping by several columns and then wondering why no duplicates show.
@@ -510,7 +510,7 @@ res = c[c['employee_count'] > 5]
 **Edge cases:** IT has exactly 5, so it is excluded by > 5 but included by >= 5; read the wording carefully. If no department qualifies the result is an empty table, not an error.
 **Likely follow-ups:**
 - How to add a status filter? WHERE status = 'Active' before GROUP BY.
-- Can I use the alias in HAVING? MySQL and SQLite yes, PostgreSQL and SQL Server no (Q15).
+- Can I use the alias in HAVING? MySQL and SQLite yes, PostgreSQL and SQL Server no ({{Q15}}).
 **Common mistakes:** Writing WHERE COUNT(*) > 5.
 
 ### Q9 ⭐⭐⭐ 🟢 How do aggregate functions and GROUP BY treat NULL values?
@@ -568,7 +568,7 @@ res = res.sort_values('dept', na_position='first')
 ```
 **Edge cases:** In pandas groupby drops NULL keys by default; pass dropna=False to match SQL. IT has only a NULL salary so SUM and AVG are NULL. ORDER BY places NULL first in SQLite and MySQL but last in PostgreSQL (use NULLS LAST/FIRST there).
 **Likely follow-ups:**
-- How to show 0 instead of NULL for the sum? COALESCE(SUM(salary), 0) (Q21).
+- How to show 0 instead of NULL for the sum? COALESCE(SUM(salary), 0) ({{Q21}}).
 - How to treat missing dept as 'Unassigned'? COALESCE(dept, 'Unassigned') in SELECT and GROUP BY.
 **Common mistakes:** Assuming NULL salary counts as 0 in the average, or that NULL-dept rows vanish from the report.
 
@@ -640,7 +640,7 @@ ORDER BY dept;
 | IT | 2018-05-01 | 5 |
 | Sales | 2020-10-10 | 3 |
 
-**Edge cases:** The faulty query is `SELECT dept, name, COUNT(*) FROM employees GROUP BY dept;`. PostgreSQL, SQL Server, Oracle, DuckDB reject it. DuckDB words it as `Binder Error: column "name" must appear in the GROUP BY clause or must be part of an aggregate function.` (checked in DuckDB). PostgreSQL's wording is similar (from memory, not run here). MySQL with ONLY_FULL_GROUP_BY (default since 5.7) also rejects it; older MySQL and SQLite accept it and return an arbitrary name, which is dangerous (Q50).
+**Edge cases:** The faulty query is `SELECT dept, name, COUNT(*) FROM employees GROUP BY dept;`. PostgreSQL, SQL Server, Oracle, DuckDB reject it. DuckDB words it as `Binder Error: column "name" must appear in the GROUP BY clause or must be part of an aggregate function.` (checked in DuckDB). PostgreSQL's wording is similar (from memory, not run here). MySQL with ONLY_FULL_GROUP_BY (default since 5.7) also rejects it; older MySQL and SQLite accept it and return an arbitrary name, which is dangerous ({{Q50}}).
 **Likely follow-ups:**
 - What if I want each dept's top earner's name? Use a window function or a join to a grouped subquery (later parts).
 - Is SQLite's silence safe? No; the shown name is arbitrary.
@@ -782,7 +782,7 @@ res = (o.groupby(['category', 'month'])['amount'].sum().reset_index(name='total_
 ```
 **Edge cases:** Months with no orders for a category do not appear (no zero rows). A NULL amount is skipped by SUM; a NULL date forms a NULL month group.
 **Likely follow-ups:**
-- How to make the months columns? Conditional aggregation (Q27).
+- How to make the months columns? Conditional aggregation ({{Q27}}).
 - Why not group by the month number only? Jan 2025 and Jan 2026 would merge.
 **Common mistakes:** Grouping by MONTH(order_date) only and merging different years.
 
@@ -981,7 +981,7 @@ ORDER BY total_sales DESC;
 **Edge cases:** Both queries returned the same rows here because SQLite accepts the alias in HAVING. PostgreSQL would raise 'column total_sales does not exist' for the second; I did not run PostgreSQL or SQL Server here. An alias can clash with a real column of the same name; the column usually wins in WHERE/GROUP BY.
 **Likely follow-ups:**
 - Can I use alias in WHERE? No in any major database, since WHERE runs before SELECT.
-- What about GROUP BY 1? Position numbers work (Q41).
+- What about GROUP BY 1? Position numbers work ({{Q41}}).
 **Common mistakes:** Assuming that if it works in MySQL it works everywhere.
 
 ### Q16 ⭐⭐ 🟢 Does GROUP BY sort the result? How do you list groups from highest to lowest total?
@@ -1045,7 +1045,7 @@ res = (emp.groupby('dept')['salary'].sum().reset_index(name='total_salary')
 ```
 **Edge cases:** Ties: two departments with the same total are ordered by the second key. NULLs in the sort column come first or last depending on the database.
 **Likely follow-ups:**
-- How to list only the top 3? Add LIMIT 3 (Q17).
+- How to list only the top 3? Add LIMIT 3 ({{Q17}}).
 - How to sort ascending? Default; ASC.
 **Common mistakes:** Trusting the order that came out in testing.
 
@@ -1616,7 +1616,7 @@ g = emp.groupby('dept').agg(headcount=('emp_id', 'count'), left_cnt=('status', l
 g['attrition_pct'] = (100.0 * g['left_cnt'] / g['headcount']).round(2)
 res = g.reset_index().sort_values('dept').reset_index(drop=True)
 ```
-**Edge cases:** COUNT(*) is never 0 inside a group, so no divide-by-zero here; with a LEFT JOIN from a department list (Q31) use NULLIF(COUNT(e.emp_id), 0). Employees with NULL status count in the denominator but not as leavers.
+**Edge cases:** COUNT(*) is never 0 inside a group, so no divide-by-zero here; with a LEFT JOIN from a department list ({{Q31}}) use NULLIF(COUNT(e.emp_id), 0). Employees with NULL status count in the denominator but not as leavers.
 **Likely follow-ups:** Q: Rank worst departments? A: ORDER BY attrition_pct DESC. Q: Only departments above 40%? A: Put the same expression in HAVING.
 - A typical chain: "What is your denominator?" Say it out loud: everyone in the table here; average headcount over the period in formal HR reporting. "IT shows 50%. Is that bad?" It is 1 person out of 2, so always show the headcount beside the percentage.
 **Common mistakes:** Writing `SUM(...)/COUNT(*)*100` with integers and getting 0; dividing by the Active count instead of total headcount.
@@ -1771,7 +1771,7 @@ overall = orders['amount'].mean()
 g = orders.groupby('category', as_index=False).agg(avg_order_value=('amount', 'mean'))
 res = g[g['avg_order_value'] > overall].sort_values('category').reset_index(drop=True)
 ```
-**Edge cases:** If no category is above the average (all equal) the result is empty. NULL amounts are ignored by AVG. The overall average is the average of orders, not of category averages (see Q35).
+**Edge cases:** If no category is above the average (all equal) the result is empty. NULL amounts are ignored by AVG. The overall average is the average of orders, not of category averages (see {{Q35}}).
 **Likely follow-ups:** Q: Show the overall average beside each row? A: Put the subquery in SELECT or CROSS JOIN a one-row CTE. Q: Window version? A: AVG(amount) OVER () before grouping.
 **Common mistakes:** Comparing to the average of the category averages; using WHERE instead of HAVING.
 

@@ -1144,7 +1144,7 @@
 | 11 | Arjun | Finance | |
 
 **Formula / Steps:** Put the department wanted in G1 (here "HR", not shown in the grid above). Helper I2 (copy down): `=IF(B2=$G$1,COUNTIF($B$2:B2,$G$1),"")` with G1 = HR. Output (copy down): `=IFERROR(INDEX($A$2:$A$11,MATCH(ROWS($1:1),$I$2:$I$11,0)),"")`.
-**Alternative:** No helper column: `=IFERROR(INDEX($A$2:$A$11,AGGREGATE(15,6,(ROW($A$2:$A$11)-ROW($A$2)+1)/($B$2:$B$11=$G$1),ROWS($1:1))),"")`, copied down. It finds the 1st, 2nd, 3rd matching position and ignores the divide-by-zero errors from non-matching rows. Not confirmed here (LibreOffice returned an error), so test it in Excel.
+**Alternative:** No helper column: `=IFERROR(INDEX($A$2:$A$11,AGGREGATE(15,6,(ROW($A$2:$A$11)-ROW($A$2)+1)/($B$2:$B$11=$G$1),ROWS($1:1))),"")`, copied down. It finds the 1st, 2nd, 3rd matching position and ignores the divide-by-zero errors from non-matching rows. Run in LibreOffice 24.2: Asha, Meena, Imran, Pooja, then blank.
 **Result:** Run in LibreOffice 24.2: helper column gave 1,"",2,"","",3,"","",4,"" and INDEX/MATCH gave Asha, Meena, Imran, Pooja, then blank. Matches pandas.
 **Version note:** INDEX/MATCH works in all versions.
 **Edge cases:** Copy the output formula down further than the maximum matches; blanks hide extras.

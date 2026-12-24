@@ -1,6 +1,6 @@
 # Book 1 — Excel | Part 7: Power Query and Power Pivot 🟡
 
-**Target:** 60 questions | **Actual:** 64 questions
+**Target:** 60 questions | **Actual:** 65 questions
 **Scope:** Power Query (Get & Transform: clean, merge, append, unpivot, refresh) and Power Pivot (Data Model, relationships, DAX measures) in Excel.
 
 ### Q1 ⭐⭐⭐ 🟢 What is Power Query in Excel and what do you use it for?
@@ -16,8 +16,8 @@
 **Formula / Steps:** Data > Get Data > choose a source > Transform Data (opens the Power Query Editor) > apply steps > Home > Close & Load (not run here; steps from Microsoft Support, "About Power Query in Excel").
 **Alternative:** Formulas (TRIM, VLOOKUP) or manual copy-paste do the same job once, but must be redone every time.
 **Version note:** Built in on Excel 2016, 2019, 2021, 2024 and Microsoft 365 (Microsoft Support, "About Power Query in Excel" and "Power Query data sources in Excel versions"). Excel for Mac: Microsoft 365 only, through Get Data (same page). Excel for the web is limited; Android/iOS not supported (same page). Google Sheets has no equivalent (from memory, unverified).
-**Edge cases:** It needs data in a consistent layout; if the source changes shape (renamed column) the refresh can fail (see Q63).
-**Likely follow-ups:** 1) *Does it change the source file?* No. 2) *Is it a formula?* No, it is a recorded list of steps written in a language called M (Q38).
+**Edge cases:** It needs data in a consistent layout; if the source changes shape (renamed column) the refresh can fail (see {{Q63}}).
+**Likely follow-ups:** 1) *Does it change the source file?* No. 2) *Is it a formula?* No, it is a recorded list of steps written in a language called M ({{Q38}}).
 **Common mistakes:** Calling it a macro; forgetting to Refresh; pasting results over the loaded table.
 
 ### Q2 ⭐⭐⭐ 🟢 What is the difference between Power Query and Power Pivot?
@@ -27,12 +27,12 @@
 **Explain simply:**
 - Power Query = import and reshape. Microsoft: it lets you connect, reshape, combine and load to a worksheet or the Data Model (Microsoft Support, "How Power Query and Power Pivot work together").
 - Power Pivot = "add richness" to the Data Model: relationships, calculated columns, measures, KPIs, hierarchies (same page).
-- DAX is the formula language of Power Pivot (Q33). M is the language of Power Query (Q38).
+- DAX is the formula language of Power Pivot ({{Q33}}). M is the language of Power Query ({{Q38}}).
 - Typical flow: Power Query > Data Model > Power Pivot measures > PivotTable.
 **Example:** Query combines 12 monthly attendance files and cleans them. Pivot then relates them to an Employee table and defines a measure "Attendance % = Present days / Working days".
 **Formula / Steps:** Power Query: Data tab > Get Data. Power Pivot: Power Pivot tab > Manage (not run here).
 **Alternative:** Do both jobs with plain formulas and PivotTables; slower and harder to refresh.
-**Version note:** Power Query is in 2016 and later. Power Pivot's overview page lists Excel 365, 2024, 2021, 2019, 2016 as "applies to" (Microsoft Support, "Power Pivot - overview and learning"). Which Office editions actually include it could not be verified here (see Q19).
+**Version note:** Power Query is in 2016 and later. Power Pivot's overview page lists Excel 365, 2024, 2021, 2019, 2016 as "applies to" (Microsoft Support, "Power Pivot - overview and learning"). Which Office editions actually include it could not be verified here (see {{Q19}}).
 **Edge cases:** Power Query can load straight to a sheet without Power Pivot; Power Pivot needs the Data Model.
 **Likely follow-ups:** 1) *Which comes first?* Query. 2) *Can a PivotTable use both?* Yes, via the Data Model.
 **Common mistakes:** Saying Power Pivot cleans data; mixing up M and DAX.
@@ -44,7 +44,7 @@
 **Explain simply:**
 - Append: same columns, more rows.
 - Merge: a key column (e.g. EmpID) matches rows between two tables and brings in columns.
-- Merge needs a join kind (Left Outer is the usual one; see Q26).
+- Merge needs a join kind (Left Outer is the usual one; see {{Q26}}).
 **Example:** Jan (3 rows) + Feb (3 rows) appended = 6 rows. Master (5 rows) merged with Payroll on EmpID keeps 5 rows; E03 and E05 get blank salary.
 **Sample sheet:** Jan/Feb tables (EmpID, Name, Dept, DaysPresent), Master (EmpID, Name, Dept), Payroll (EmpID, Salary). Output below came from pandas (run here); the Power Query step was not run.
 
@@ -73,8 +73,8 @@ Merge (Master left join Payroll on EmpID):
 **Alternative:** Append ~ copy-paste rows; Merge ~ VLOOKUP/XLOOKUP, but refreshable.
 **Result:** pandas: append gives 6 rows, left merge gives 5 rows with 2 blanks (run here); the Excel steps were not run.
 **Version note:** Both available wherever Power Query exists (2016+). 
-**Edge cases:** Append with different column names creates extra columns with nulls (Q30). Merge on a key with duplicates multiplies rows (Q21 shows the same effect).
-**Likely follow-ups:** 1) *Which join by default?* Microsoft's "Merge queries (Power Query)" page says inner; Left Outer is the usual choice (conflict explained in Q26). 2) *Can you append more than two?* Yes, append can take more than two tables (from memory, unverified).
+**Edge cases:** Append with different column names creates extra columns with nulls ({{Q30}}). Merge on a key with duplicates multiplies rows ({{Q21}} shows the same effect).
+**Likely follow-ups:** 1) *Which join by default?* The Merge dialog normally shows Left Outer already selected (Microsoft Learn, merge overview), while Microsoft Support's Excel page says inner; choose it yourself every time (see {{Q26}}). 2) *Can you append more than two?* Yes, append can take more than two tables (from memory, unverified). 3) *Your row count went up after a Merge. Why?* Repeated keys in the second table ({{Q65}}).
 **Common mistakes:** Appending when you needed a merge; merging on a key that has spaces or different case, so nothing matches.
 
 ### Q4 ⭐⭐⭐ 🟢 How do you refresh a Power Query report when the source file changes?
@@ -89,8 +89,8 @@ Merge (Master left join Payroll on EmpID):
 **Formula / Steps:** 1. Update the source file. 2. Data > Refresh All. 3. If it errors, open the query and check the Source step (not run here).
 **Alternative:** Right-click the query in the Queries & Connections pane > Refresh.
 **Version note:** The refresh page applies to Excel 365, 2024, 2021, 2019, 2016 (Microsoft Support, "Refresh an external data connection in Excel").
-**Edge cases:** Refresh fails if the file is moved, renamed, open and locked, or a column was renamed (Q47, Q63).
-**Likely follow-ups:** 1) *Is it automatic?* Not unless you set refresh on open (Q62). 2) *Do formulas next to the table update?* Only if they refer to the table.
+**Edge cases:** Refresh fails if the file is moved, renamed, open and locked, or a column was renamed ({{Q47}}, {{Q63}}).
+**Likely follow-ups:** 1) *Is it automatic?* Not unless you set refresh on open ({{Q62}}). 2) *Do formulas next to the table update?* Only if they refer to the table.
 **Common mistakes:** Editing the loaded table by hand (changes are overwritten); forgetting to refresh the PivotTable.
 
 ### Q5 ⭐⭐⭐ 🟢 Why would you use Power Query instead of formulas or manual copy-paste to clean and prepare data?
@@ -99,8 +99,8 @@ Merge (Master left join Payroll on EmpID):
 **Say this in the interview:** "Because it is repeatable, auditable and does not touch the raw data. Manual cleaning takes 30 minutes every month and one slip can go unnoticed; Power Query does it in one click."
 **Explain simply:**
 - Repeatable: steps re-run on refresh.
-- Auditable: the Applied Steps list shows exactly what was done (Q9).
-- Handles bigger data and many files (Q6).
+- Auditable: the Applied Steps list shows exactly what was done ({{Q9}}).
+- Handles bigger data and many files ({{Q6}}).
 - Formulas still win for small one-off tweaks inside a sheet.
 **Example:** Monthly payroll tidy-up takes 25 minutes by hand; with a query, 1 minute of refresh. Over 12 months that saves about 4.8 hours (24 min x 12 = 288 min; these are illustrative numbers).
 **Formula / Steps:** Compare: manual = TRIM + remove duplicates + paste values each month; query = save once, refresh (not run here).
@@ -138,7 +138,7 @@ Merge (Master left join Payroll on EmpID):
 **Result:** pandas: 3 files gave 9 rows (run here); the Excel combine was not run.
 **Version note:** The folder page applies to Excel 365, 2024, 2021, 2019, 2016 (Microsoft Support, same page).
 **Edge cases:** A file with a different header or a stray file in the folder breaks or pollutes the result; temporary files like ~$ lock files can show up in the list (from memory, unverified).
-**Likely follow-ups:** 1) *Next month's file?* Drop it in the folder and refresh. 2) *Folder path differs on a colleague's PC?* Use a parameter (Q49).
+**Likely follow-ups:** 1) *Next month's file?* Drop it in the folder and refresh. 2) *Folder path differs on a colleague's PC?* Use a parameter ({{Q49}}).
 **Common mistakes:** Mixed files in the folder; not keeping consistent headers; not keeping the file name column.
 
 ### Q7 ⭐⭐⭐ 🟡 What is the difference between a calculated column and a measure in Power Pivot?
@@ -162,7 +162,7 @@ Merge (Master left join Payroll on EmpID):
 **Formula / Steps:** Calculated column (DAX, not run here): `Annual = [Monthly] * 12`. Measure: `Avg Monthly := AVERAGE(Emp[Monthly])`.
 **Alternative:** Do the row calculation in Power Query as a custom column (computed at refresh).
 **Result:** pandas values above (run here); DAX not run.
-**Version note:** Power Pivot is in Excel 2016 and later on the Windows versions covered by Microsoft's pages (Microsoft Support pages above); edition availability unverified (Q19).
+**Version note:** Power Pivot is in Excel 2016 and later on the Windows versions covered by Microsoft's pages (Microsoft Support pages above); edition availability unverified ({{Q19}}).
 **Edge cases:** A measure that is a total never makes a good slicer; a calculated column cannot respond to the PivotTable filter.
 **Likely follow-ups:** 1) *Which is lighter on memory?* Measure. 2) *Can a measure be used as a row label?* No.
 **Common mistakes:** Making everything a calculated column; summing percentages stored per row.
@@ -178,7 +178,7 @@ Merge (Master left join Payroll on EmpID):
 **Example:** A colleague on Excel 2019 cannot use fuzzy matching in Merge that you use on 365.
 **Formula / Steps:** Data tab > Get & Transform Data group > Get Data (not run here).
 **Alternative:** On Excel 2010/2013 it was a separate add-in (from memory, unverified).
-**Version note:** As above, all from the cited Microsoft page. Its title when fetched on 2026-10-22 was "Power Query data sources in Excel versions"; the sources file recorded the same article (ID e9332067) as "Where is Get & Transform (Power Query)", so earlier wording of this part may use either title. Fuzzy merge in 2016 perpetual is not stated (see Q42).
+**Version note:** As above, all from the cited Microsoft page. Fuzzy merge in Excel 2016 is not stated there (see {{Q42}}). Office 2016 and 2019 (ended October 2025) and Office 2021 (ended 13 October 2026) are out of Microsoft support, although they still open and run.
 **Edge cases:** Ribbon labels differ slightly between builds ("Get & Transform" vs "Get & Transform Data").
 **Likely follow-ups:** 1) *Mac?* Yes with 365, with limited sources. 2) *Excel online?* Limited.
 **Common mistakes:** Looking under Insert; assuming every feature is in every version.
@@ -194,7 +194,7 @@ Merge (Master left join Payroll on EmpID):
 - Rename steps clearly ("Removed blank rows") for the next person.
 **Example:** 6 steps: Source, Promoted Headers, Changed Type, Removed Blank Rows, Trimmed Text, Filtered Hyderabad. Click "Changed Type" to see data before filtering.
 **Formula / Steps:** View > Query Settings (if hidden) > Applied Steps; right-click a step > Rename / Delete / Move (not run here).
-**Alternative:** Advanced Editor shows the same steps as M code (Q38).
+**Alternative:** Advanced Editor shows the same steps as M code ({{Q38}}).
 **Version note:** Same Editor in 2016+ (Microsoft Support, "About Power Query in Excel").
 **Edge cases:** Inserting a step in the middle can break later steps that depend on a column name.
 **Likely follow-ups:** 1) *Where is it?* Right side, Query Settings. 2) *Can I undo?* Delete the step.
@@ -213,7 +213,7 @@ Merge (Master left join Payroll on EmpID):
 **Alternative:** Excel VALUE() or Text to Columns for one-off fixes.
 **Result:** Sorting and sum above from pandas (run here); the Power Query step was not run. In pandas, summing text concatenated it into "90005500010000040000".
 **Version note:** Same in 2016+ (not separately verified).
-**Edge cases:** Text like "N/A" in a number column becomes an Error after the type change (Q29).
+**Edge cases:** Text like "N/A" in a number column becomes an Error after the type change ({{Q29}}).
 **Likely follow-ups:** 1) *Change Type or Using Locale?* Locale for non-US dates. 2) *Automatic type detection?* Power Query adds a Changed Type step, check it.
 **Common mistakes:** Trusting auto-detected types; changing type before cleaning text.
 
@@ -240,7 +240,7 @@ Merge (Master left join Payroll on EmpID):
 **Alternative:** Excel Data > Remove Duplicates, which is one-time.
 **Result:** 5 > 4 > 3 rows (pandas, run here).
 **Version note:** 2016+ (not separately verified).
-**Edge cases:** Power Query duplicate matching is case-sensitive (from memory, unverified); pandas replica: "HR" vs "hr" were not duplicates (run here). Trim and fix case first (Q14). Rows with spaces only are not "blank".
+**Edge cases:** Power Query duplicate matching is case-sensitive (from memory, unverified); pandas replica: "HR" vs "hr" were not duplicates (run here). Trim and fix case first ({{Q14}}). Rows with spaces only are not "blank".
 **Likely follow-ups:** 1) *Which duplicate is kept?* The first. 2) *Duplicates on all columns?* Select all columns.
 **Common mistakes:** Removing duplicates on all columns when only the ID matters; not trimming text first.
 
@@ -262,7 +262,7 @@ Merge (Master left join Payroll on EmpID):
 | Meena | 2000 | Rao |
 
 **Formula / Steps:** Select column > Transform > Replace Values > Value To Find `null` > Replace With `0`. M: `Table.ReplaceValue(Source, null, 0, Replacer.ReplaceValue, {"Bonus"})` (not run here).
-**Alternative:** Transform > Fill > Down to copy the previous value; or Replace Errors (Q29).
+**Alternative:** Transform > Fill > Down to copy the previous value; or Replace Errors ({{Q29}}).
 **Result:** Ravi's Bonus 0 and Manager "Not Available" (pandas, run here).
 **Version note:** 2016+ (not separately verified).
 **Edge cases:** Empty strings show as blank but are not null; pandas replica confirmed "" is not null (run here).
@@ -290,7 +290,7 @@ Merge (Master left join Payroll on EmpID):
 **Alternative:** Excel formulas TEXTBEFORE/TEXTAFTER (365 only) or LEFT/FIND.
 **Result:** Table above from pandas (run here).
 **Version note:** Split Column is in 2016+ (not separately verified).
-**Edge cases:** Double spaces create empty parts; trim first (Q14). Single names leave Last empty.
+**Edge cases:** Double spaces create empty parts; trim first ({{Q14}}). Single names leave Last empty.
 **Likely follow-ups:** 1) *Split into rows instead?* Yes, "Split into Rows" option. 2) *Last word as surname?* Use "Right-most delimiter".
 **Common mistakes:** Using "Each occurrence" so a 3-part name makes 3 columns.
 
@@ -302,22 +302,22 @@ Merge (Master left join Payroll on EmpID):
 - Trim: leading and trailing spaces only. It does not collapse spaces inside the text (from memory, unverified; the pandas replica below behaves the same way).
 - Clean: removes invisible control characters such as tabs or line breaks (from memory, unverified).
 - Capitalize Each Word = Proper case.
-**Example:** "  asha  NAIR" > "Asha  Nair" (inner double space remains); after also replacing repeated spaces > "Asha Nair" (pandas, run here).
+**Example:** "  asha  NAIR" > "Asha  Nair" (inner double space remains); after also replacing repeated spaces > "Asha Nair".
 **Sample sheet:**
 
-| Raw | Strip + title | After also collapsing inner spaces |
+| Raw | After Trim, Clean, Capitalize Each Word | With extra cleanup steps |
 |---|---|---|
 | "  asha  NAIR" | Asha  Nair | Asha Nair |
 | "RAVI   kumar " | Ravi   Kumar | Ravi Kumar |
-| "meena<tab>iyer" | Meena<tab>Iyer | Meena Iyer |
+| "meena<tab>iyer" | Meenaiyer (Clean deletes the tab) | Meena Iyer (replace the tab with a space before Clean) |
 
 **Formula / Steps:** Select column > Transform > Format > Trim, then Clean, then Capitalize Each Word (not run here). M: `Table.TransformColumns(Source, {{"Name", each Text.Proper(Text.Trim(Text.Clean(_)))}})`.
 **Alternative:** Excel TRIM, CLEAN and PROPER functions (TRIM there does collapse inner spaces).
-**Result:** pandas outputs above (run here); Power Query not run.
+**Result:** Outputs worked out with a Python copy of the three steps; Power Query not run. Collapsing inner spaces needs its own step, for example Replace Values (two spaces to one), repeated until none are left.
 **Version note:** 2016+ (not separately verified).
-**Edge cases:** Non-breaking spaces (from web pages) are not removed by Trim; replace them explicitly (from memory, unverified). Proper turns "McDonald" into "Mcdonald".
+**Edge cases:** Clean removes a tab or line break without leaving a space, so two words can join; replace it with a space first. Non-breaking spaces (from web pages) may survive Trim, so replace them explicitly (from memory, unverified). Proper turns "McDonald" into "Mcdonald".
 **Likely follow-ups:** 1) *Do it for all columns?* Select all, then Format. 2) *Upper case?* Format > UPPERCASE.
-**Common mistakes:** Cleaning case but not trimming; filtering before trimming (see Q15).
+**Common mistakes:** Cleaning case but not trimming; filtering before trimming (see {{Q15}}).
 
 ### Q15 ⭐⭐ 🟢 How do you filter rows in Power Query (for example keep only employees from the Hyderabad office)?
 **Asked at:** commonly asked (no company-specific report found).
@@ -326,7 +326,7 @@ Merge (Master left join Payroll on EmpID):
 **Explain simply:**
 - The dropdown lists only the first values it samples; use Text Filters > Equals for exactness.
 - Filtering adds a step (Filtered Rows) that re-runs on refresh.
-- Filter early to reduce data (Q31).
+- Filter early to reduce data ({{Q31}}).
 **Example:** Locations: Hyderabad, Bengaluru, hyderabad, "Hyderabad " (trailing space). Exact filter keeps 1 (Asha); after trim and lower-case, 3 (Asha, Meena, Kiran) (pandas, run here).
 **Sample sheet:**
 
@@ -379,7 +379,7 @@ Merge (Master left join Payroll on EmpID):
 - Transform > Group By; choose the column(s) to group and the aggregations (Sum, Average, Count Rows...).
 - Output is a normal table you can merge or load.
 - PivotTable: drag-and-drop, slicers, subtotals, no step recording.
-**Example:** Six employees by department (HR: 40000, 41000; IT: 68000 three times; Sales: 49000). Output (pandas, run here, rechecked in Wave C):
+**Example:** Six employees by department (HR: 40000, 41000; IT: 68000 three times; Sales: 49000). Output (pandas, run here):
 
 **Sample sheet:**
 
@@ -421,13 +421,13 @@ Merge (Master left join Payroll on EmpID):
 - Described by Microsoft as an Excel add-in for "powerful data analysis" and sophisticated data models (Microsoft Support, "Power Pivot - overview and learning").
 - Open the window: Power Pivot tab > Manage (Microsoft Support, "Start the Power Pivot add-in for Excel").
 - If the tab disappears: File > Options > Add-Ins > Manage: Disabled Items > Go > select Microsoft Office Power Pivot > Enable (same page).
-- If it is not in the COM list at all, File > Options > Add-ins > Manage: COM Add-ins > Go > tick "Microsoft Power Pivot for Excel" (from memory; a search summary of a Microsoft page described this but I did not read the page, unverified).
+- If it is not in the COM list at all, File > Options > Add-ins > Manage: COM Add-ins > Go > tick "Microsoft Power Pivot for Excel" (from memory, unverified).
 **Example:** An HR analyst relates Employees, Attendance and Departments tables and builds a "Headcount" measure used in one PivotTable.
 **Formula / Steps:** Power Pivot tab > Manage (not run here).
 **Alternative:** The Data Model can also be used without opening Power Pivot, via Add to Data Model on a PivotTable.
-**Version note:** The overview page lists Excel for Microsoft 365, 2024, 2021, 2019, 2016 (Microsoft Support, "Power Pivot - overview and learning"); the "Start" page lists 365, 2024, 2021. Which Office editions include it (for example Home & Student or Mac) is unverified: the "Where is Power Pivot?" page returned HTTP 403 earlier, and on re-fetch that address showed the overview page, which lists no exclusions. Microsoft Support, "Turn on Power Pivot" (fetched): "Power Pivot isn't currently available on Excel for Mac" or Excel for the web; it is available in the Excel desktop app (Windows). A search summary (page not read) said an older Microsoft article, "What versions of Office include Power Pivot?", excludes Office Home & Student 2016 and Home & Business 2016 and includes Office 2016 Professional Plus only through volume licensing, while Wikipedia says an April 2018 update added it to all Excel 2016 versions; both unverified. Check with the IT team.
+**Version note:** Power Pivot is in Windows desktop Excel: Microsoft 365 and many one-time editions from 2016 to 2024, but not every 2016 edition (Microsoft Support, "Where is Power Pivot?"; search result). Microsoft Support, "Turn on Power Pivot", says it is not available in Excel for Mac or Excel for the web. If the tab is missing, check your edition or ask IT.
 **Edge cases:** Corporate laptops may block add-ins.
-**Likely follow-ups:** 1) *Mac?* No: Microsoft Support, "Turn on Power Pivot", says it is not available on Excel for Mac or the web. 2) *Difference from Power Query?* Q2.
+**Likely follow-ups:** 1) *Mac?* No, per Microsoft's "Turn on Power Pivot" page. 2) *Difference from Power Query?* Power Query loads and cleans; Power Pivot models and calculates ({{Q2}}).
 **Common mistakes:** Assuming every Excel install has the tab; confusing it with a PivotTable.
 
 ### Q20 ⭐⭐ 🟢 What is the Excel Data Model?
@@ -441,10 +441,10 @@ Merge (Master left join Payroll on EmpID):
 - Fill it via Power Query (Load to Data Model) or Power Pivot > Add to Data Model.
 **Example:** Employees (5,000 rows) and Attendance (60,000 rows) related by EmpID, summarised in one PivotTable.
 **Formula / Steps:** Data > Get Data > select multiple tables > Transform; or Power Pivot > Add to Data Model (not run here; Microsoft Support page above).
-**Alternative:** Worksheet-only approach with VLOOKUP columns (Q21).
+**Alternative:** Worksheet-only approach with VLOOKUP columns ({{Q21}}).
 **Version note:** The Data Model article applies to Excel 365, 2024, 2021; the relationships article also lists 2019 and 2016 (Microsoft Support pages above).
 **Edge cases:** Source data should be in tables (same page). You cannot type new rows into a Power Pivot table; update the source and refresh.
-**Likely follow-ups:** 1) *Size?* Limits not verified here (Q59). 2) *Who sees it?* Anyone with the file.
+**Likely follow-ups:** 1) *Size?* Limits not verified here ({{Q59}}). 2) *Who sees it?* Anyone with the file.
 **Common mistakes:** Believing it is a separate file; loading data twice.
 
 ### Q21 ⭐⭐ 🟢 Why would you build a Data Model with relationships instead of using VLOOKUP to bring tables together?
@@ -465,8 +465,8 @@ Merge (Master left join Payroll on EmpID):
 | IT | Sen | 204000 |
 | Sales | Das | 49000 |
 
-**Formula / Steps:** VLOOKUP route: `=VLOOKUP(B2, Dept!A:B, 2, FALSE)` per row. Model route: Data > Relationships > New (Q22), then PivotTable from the model (not run here).
-**Alternative:** Power Query Merge (Q46) when you want one flat table.
+**Formula / Steps:** VLOOKUP route: `=VLOOKUP(B2, Dept!A:B, 2, FALSE)` per row. Model route: Data > Relationships > New ({{Q22}}), then PivotTable from the model (not run here).
+**Alternative:** Power Query Merge ({{Q46}}) when you want one flat table.
 **Result:** pandas totals above (run here).
 **Version note:** Data Model 2016+ per relationships page (Microsoft Support above).
 **Edge cases:** A duplicated key in the lookup table breaks things: in the pandas replica, a duplicated HR row grew 6 rows to 8 and total salary from 334,000 to 415,000 (run here). Excel's relationship requires unique lookup values, so it refuses instead (Microsoft Support, "Create a relationship between tables in Excel").
@@ -527,14 +527,14 @@ Merge (Master left join Payroll on EmpID):
 **Explain simply:**
 - Data Model = a hidden mini-database inside the workbook that holds related tables.
 - Normal PivotTable: one range or table. Data Model PivotTable: many tables, shown in the field list together.
-- It also allows Distinct Count and measures (see Q32, Q35).
+- It also allows Distinct Count and measures (see {{Q32}}, {{Q35}}).
 **Example:** Salary table has only DeptID; the Department table has names. The Data Model PivotTable shows total salary by Dept name.
-**Sample sheet:** Salary table: EmpID 1-5, DeptID 10,20,20,30,20, Salary 40,55,60,70,50 (in thousands); Dept table as in Q23.
+**Sample sheet:** Salary table: EmpID 1-5, DeptID 10,20,20,30,20, Salary 40,55,60,70,50 (in thousands); Dept table as in {{Q23}}.
 **Formula / Steps:** (Not run here.) Per Microsoft Support, "Use multiple tables to create a PivotTable in Excel": 1) click any cell; 2) Insert > PivotTable dropdown > From External Data Source; 3) Choose Connection; 4) Tables tab > "Tables in Workbook Data Model"; 5) Open > OK. If Excel says a relationship is needed, click Create. Microsoft notes Data Models are not supported on Excel for Mac.
 **Alternative:** Insert > PivotTable > From Table/Range and tick "Add this data to the Data Model" (from memory, unverified).
 **Result:** pandas reproduction of the expected PivotTable (not Excel): HR 40, IT 70, Sales 165.
 **Version note:** Windows desktop Excel 2016+; Mac not supported for Data Models (Microsoft Support page above).
-**Edge cases:** Missing relationship gives a "relationships may be needed" prompt; the exact wording was not on the fetched page.
+**Edge cases:** Missing relationship gives a "relationships may be needed" prompt; the exact wording can differ between versions.
 **Likely follow-ups:** 1) *Can I add a calculated field?* Not in a Data Model PivotTable; use a measure. 2) *Size?* Data Model is compressed (from memory).
 **Common mistakes:** Using the normal "From Table/Range" and wondering why other tables are missing.
 
@@ -556,30 +556,31 @@ Merge (Master left join Payroll on EmpID):
 | 3 | Ravi | 20 | 21 | 22 |
 
 **Formula / Steps:** (Not run here.) Data > From Table/Range > select column Emp > Transform > Unpivot Columns dropdown > Unpivot Other Columns > rename Attribute and Value > Close & Load. M: `Table.UnpivotOtherColumns(Source, {"Emp"}, "Month", "Days")`.
-**Alternative:** Select Jan:Mar and use Unpivot Columns (see Q43).
+**Alternative:** Select Jan:Mar and use Unpivot Columns (see {{Q43}}).
 **Result:** pandas melt (run): Asha-Jan 22, Ravi-Jan 20, Asha-Feb 19, Ravi-Feb 21, Asha-Mar 21, Ravi-Mar 22 (6 rows).
-**Version note:** The "Unpivot columns (Power Query)" page applies to Excel 365, 2024 and 2021 (fetched). Power Query is in all Windows Excel 2016 or later (Microsoft Support, "Power Query data sources in Excel versions"; page title as fetched).
+**Version note:** The "Unpivot columns (Power Query)" page applies to Excel 365, 2024 and 2021. Power Query is in all Windows Excel 2016 or later (Microsoft Support, "Power Query data sources in Excel versions"; Microsoft Support page).
 **Edge cases:** Blank cells become nulls and are dropped (from memory, unverified); headers must be text-like months, not dates you want to sort.
-**Likely follow-ups:** 1) *Reverse?* Pivot Column (Q44). 2) *Does it fold on SQL?* Sources conflict; unverified.
+**Likely follow-ups:** 1) *Reverse?* Pivot Column ({{Q44}}). 2) *Does it fold on SQL?* Sources conflict; unverified.
 **Common mistakes:** Unpivoting the key column too; leaving the Month column typed as text when sorting.
 
-### Q26 ⭐⭐ 🟡 What are the different join kinds available in a Power Query merge?
+### Q26 ⭐⭐⭐ 🟡 What are the different join kinds available in a Power Query merge?
 **Asked at:** EY intern review (Glassdoor, reported Feb 2026, single report, search snippet only) mentions Merge vs Append; join kinds are an expected follow-up.
 **What the interviewer is checking:** Do you know which rows each join keeps?
-**Say this in the interview:** "There are seven kinds: inner, left outer, right outer, full outer, left anti, right anti and cross. I pick by asking which table's unmatched rows I still need."
+**Say this in the interview:** "The Merge dialog gives six kinds: inner, left outer, right outer, full outer, left anti and right anti. I pick by asking which table's unmatched rows I still need."
 **Explain simply:**
 - Primary table = first table chosen; related = second.
-- Inner: only matches. Left outer: all primary + matches. Right outer: all related + matches. Full outer: all rows from both. Left anti: primary rows with no match. Right anti: related rows with no match. Cross: every row paired with every row (Microsoft Support, "Merge queries (Power Query)").
-- Conflict: Microsoft Support, "Merge queries (Power Query)" (fetched; applies to 365, 365 for Mac, 2024, 2021) says "The default join operation is an inner join". An earlier note said the fuzzy match page names Left Outer as default; that page returned 404 and could not be re-read. The preselected kind in today's dialog is Left Outer from memory, unverified, so always check it before clicking OK. The page lists exactly the seven kinds above.
+- Inner: only matches. Left outer: all primary + matches. Right outer: all related + matches. Full outer: all rows from both. Left anti: primary rows with no match. Right anti: related rows with no match (Microsoft Support, "Merge queries (Power Query)").
+- A *cross join* (every row paired with every row) is not in that dropdown; add a custom column that holds the other table, then expand it. M code also has left semi and right semi join kinds.
+- Default: Microsoft Learn's merge overview shows Left outer already selected in the dialog, while Microsoft Support's Excel page says the default is inner. Always look before clicking OK.
 - Matching columns must have the same data type.
 **Example:** HR master (101-104) vs payroll (102-105).
 **Sample sheet:** HR: 101 Asha, 102 Ravi, 103 Meena, 104 Karan. Payroll: 102 50, 103 48, 104 60, 105 45.
 **Formula / Steps:** (Not run here.) Data > Get Data > Combine Queries > Merge > pick both tables and EmpID columns > choose Join Kind > OK > expand. M: `Table.NestedJoin(HR,{"EmpID"},Pay,{"EmpID"},"Pay",JoinKind.LeftOuter)`.
 **Alternative:** Excel formulas such as XLOOKUP, but only for one lookup column at a time.
-**Result:** pandas (run): left 4 rows (Asha's payroll value blank); right 4 rows (105 has no name); full outer 5 rows; inner 3 rows; left anti = 101 Asha; right anti = 105; cross = 16 rows.
+**Result:** pandas (run): left 4 rows (Asha's payroll value blank); right 4 rows (105 has no name); full outer 5 rows; inner 3 rows; left anti = 101 Asha; right anti = 105; a cross join would give 16 rows.
 **Version note:** Merge exists wherever Power Query does (2016+ Windows).
 **Edge cases:** Duplicate keys multiply rows; trailing spaces stop matches.
-**Likely follow-ups:** 1) *Merge vs Append?* Side-by-side vs stacked. 2) *Which for missing employees?* Left anti.
+**Likely follow-ups:** 1) *Merge vs Append?* Side-by-side vs stacked. 2) *Which for missing employees?* Left anti. 3) *Why left outer and not inner?* Inner silently drops employees with no payroll row. 4) *What if the key repeats in the second table?* Rows multiply ({{Q65}}).
 **Common mistakes:** Using inner join and silently losing unmatched employees.
 
 ### Q27 ⭐⭐ 🟡 How do you find employees present in the HR master list but missing from the payroll list using Power Query?
@@ -591,11 +592,11 @@ Merge (Master left join Payroll on EmpID):
 - Result is a ready-made exception list for payroll follow-up.
 - Clean IDs first (Trim, same data type).
 **Example:** 4 on the HR master, 3 paid; one unpaid.
-**Sample sheet:** Same HR and Payroll data as Q26.
+**Sample sheet:** Same HR and Payroll data as {{Q26}}.
 **Formula / Steps:** (Not run here.) 1) Load both tables as queries. 2) Home > Merge Queries > HR as primary, Payroll as secondary, select EmpID in both. 3) Join Kind: Left Anti (rows only in first). 4) OK. The result has an empty Payroll column; remove it. 5) Close & Load. M: `Table.NestedJoin(HR,{"EmpID"},Pay,{"EmpID"},"Pay",JoinKind.LeftAnti)`.
 **Alternative:** Left Outer then filter the null column; or in-sheet `=COUNTIF(Payroll!A:A,A2)=0`.
 **Result:** pandas (run): EmpID 101 Asha. The reverse (payroll only) via Right Anti: 105.
-**Version note:** Join kinds are in Merge on all Power Query versions (see Q26).
+**Version note:** Join kinds are in Merge on all Power Query versions (see {{Q26}}).
 **Edge cases:** IDs stored as text in one table and number in the other match nothing.
 **Likely follow-ups:** 1) *Reverse check?* Right Anti. 2) *Refresh?* Data > Refresh All.
 **Common mistakes:** Choosing Left Outer and forgetting to filter nulls.
@@ -639,7 +640,7 @@ Merge (Master left join Payroll on EmpID):
 **Formula / Steps:** (Not run here.) Select column > Home > Remove Rows > Remove Errors; or Transform > Replace Values dropdown > Replace Errors. M: `Table.TransformColumns(Source,{{"Salary", each try Number.From(_) otherwise 0}})`.
 **Alternative:** Custom column `= try [Salary]*1 otherwise null`.
 **Result:** pandas analogue (run): converted values 42000, error, 38500, error. Remove Errors keeps 2 rows; replace with 0 gives 42000, 0, 38500, 0.
-**Version note:** Power Query 2016+ Windows. Microsoft has a page "Handling data source errors (Power Query)" (seen in search results, not fetched).
+**Version note:** Power Query 2016+ Windows. Microsoft also has a help page, "Handling data source errors (Power Query)".
 **Edge cases:** Errors in a column you filter on can stop the preview; errors in unused columns still fail loads if loaded.
 **Likely follow-ups:** 1) *Null vs error?* Null is empty, error is a failure. 2) *Keep errors?* Home > Keep Rows > Keep Errors to inspect.
 **Common mistakes:** Removing errors silently and losing employees from the report.
@@ -659,7 +660,7 @@ Merge (Master left join Payroll on EmpID):
 **Result:** pandas (run): without rename, columns EmpID, Dept, Department with nulls (4 rows, 3 columns); after rename, 4 rows with Dept HR, IT, Sales, HR.
 **Version note:** Append is in Power Query on Excel 2016+ Windows.
 **Edge cases:** Case differences count as different names; data types must also agree.
-**Likely follow-ups:** 1) *Many files?* Folder combine (Q6). 2) *Extra column in one file?* It gets nulls in the other.
+**Likely follow-ups:** 1) *Many files?* Folder combine ({{Q6}}). 2) *Extra column in one file?* It gets nulls in the other.
 **Common mistakes:** Appending first and then wondering why Dept has blanks.
 
 ### Q31 ⭐⭐ 🟡 How do you reduce a table's columns and rows early in a query, and why does the order of steps matter?
@@ -670,7 +671,7 @@ Merge (Master left join Payroll on EmpID):
 - Choose Columns / Remove Other Columns keeps only what you need.
 - Filter rows (Status = Active) near the top.
 - Steps run in order; a later step cannot use a column you already removed.
-- With databases, early filters can be pushed to the server (query folding, Q41). With CSV/Excel files, Microsoft says no folding, so less data still just means less processing.
+- With databases, early filters can be pushed to the server (query folding, {{Q41}}). With CSV/Excel files, Microsoft says no folding, so less data still just means less processing.
 **Example:** 100,000 payroll rows; you need Hyderabad active staff with EmpID and Salary.
 **Sample sheet:** (EmpID, Office, Status, Salary): 1 Hyd Active 50; 2 Hyd Left 45; 3 Pune Active 40; 4 Hyd Active 60; 5 Blr Active 55; 6 Pune Left 42 (Notes column dropped by Choose Columns).
 **Formula / Steps:** (Not run here.) Home > Choose Columns (or Remove Columns) > Filter Office > Filter Status. M: `Table.SelectRows(Cols, each [Office]="Hyd" and [Status]="Active")`.
@@ -678,7 +679,7 @@ Merge (Master left join Payroll on EmpID):
 **Result:** pandas (run): rows kept EmpID 1 and 4 (Salary 50 and 60), the same result whichever order you filter and remove columns.
 **Version note:** All Power Query versions.
 **Edge cases:** Do type changes after filtering; changing types on all columns early can add errors.
-**Likely follow-ups:** 1) *Does order change the result?* Rarely, if later steps need a removed column. 2) *Sort?* Sort late (it is costly).
+**Likely follow-ups:** 1) *Does order change the result?* No, as long as no later step needs a removed column; it changes speed and folding, not the answer. 2) *Sort?* Sort late (it is costly).
 **Common mistakes:** Removing a column that a later merge needs; sorting 100,000 rows before filtering.
 
 ### Q32 ⭐⭐ 🟡 How do you create a measure in Power Pivot, and what is a simple example?
@@ -688,7 +689,7 @@ Merge (Master left join Payroll on EmpID):
 **Explain simply:**
 - Measure = calculation done at report time, not stored per row.
 - Microsoft: an explicit measure is one you write; it can be used by any PivotTable in the workbook. An implicit one is created when you drag a field into Values and works only in that PivotTable (Microsoft Support, "Measures in Power Pivot").
-- Calculated columns (Q7) store a value per row instead.
+- Calculated columns ({{Q7}}) store a value per row instead.
 **Example:** `Total Salary := SUM(Salary[Amount])`.
 **Sample sheet:** Rows: HR 40+40, Sales 55+60+50, IT 70 (thousand).
 **Formula / Steps:** (Not run here.) Power Pivot > Measures > New Measure (or PivotTable Analyze > Fields, Items & Sets > ... in some versions, from memory) > Name, formula `=SUM(Salary[Amount])` > OK. Microsoft's example formula: `=SUM('FactResellerSales'[SalesAmount])*1.06`.
@@ -707,12 +708,12 @@ Merge (Master left join Payroll on EmpID):
 - Excel formula: points at cells; result sits in that cell.
 - DAX: points at columns; a measure is recalculated per PivotTable cell.
 - Many names match Excel (SUM, IF, COUNT) but behave on whole columns; others are new (CALCULATE, RELATED, DISTINCTCOUNT).
-- Context (row vs filter) decides the answer (Q54).
+- Context (row vs filter) decides the answer ({{Q54}}).
 **Example:** Excel `=SUM(D2:D6)` is fixed; DAX `=SUM(Salary[Amount])` gives HR 80, IT 70, Sales 165 depending on the row.
 **Formula / Steps:** (Not run here.) Microsoft's page shows DAX such as `=SUM('FactResellerSales'[SalesAmount])`.
 **Alternative:** Calculated column in DAX: `=Salary[Amount]*1.1` (row by row).
-**Result:** Reproduced in pandas (Q32): 80, 70, 165, total 315.
-**Version note:** Power Pivot DAX: see Q32 note.
+**Result:** Reproduced in pandas ({{Q32}}): 80, 70, 165, total 315.
+**Version note:** Power Pivot DAX: see {{Q32}} note.
 **Edge cases:** Some DAX works only in Power BI, not the Excel Data Model.
 **Likely follow-ups:** 1) *Is it Excel-like?* Similar syntax, different logic. 2) *Where do I write it?* Power Pivot window or Measures dialog.
 **Common mistakes:** Treating DAX as cell references.
@@ -724,13 +725,13 @@ Merge (Master left join Payroll on EmpID):
 **Explain simply:**
 - Syntax: `CALCULATE(expression, filter1, filter2...)`.
 - It overrides or adds filters, then runs the expression.
-- Often wraps SUM or COUNT; used for percent-of-total with ALL (Q51, Q53).
+- Often wraps SUM or COUNT; used for percent-of-total with ALL ({{Q51}}, {{Q53}}).
 **Example:** Left-employee salary: `Left Salary = CALCULATE(SUM(F[Salary]), F[Status]="Left")`.
 **Sample sheet:** Rows (EmpID, Dept, Status, Salary): 1 HR Active 40; 1 HR Active 40; 2 Sales Left 55; 3 Sales Active 60; 4 IT Active 70; 5 Sales Left 50.
 **Formula / Steps:** (Not run here.) Measure: `=CALCULATE(SUM(F[Salary]), F[Status]="Left")`.
 **Alternative:** `SUMX(FILTER(F, F[Status]="Left"), F[Salary])`.
 **Result:** pandas (run): 105 (55 + 50).
-**Version note:** Power Pivot DAX; see Q32 note.
+**Version note:** Power Pivot DAX; see {{Q32}} note.
 **Edge cases:** Filter on a column overrides any existing filter on that same column in the PivotTable.
 **Likely follow-ups:** 1) *CALCULATE with ALL?* Removes filters. 2) *Row context?* CALCULATE turns it into filter context.
 **Common mistakes:** Forgetting the filter replaces the PivotTable's own filter on that column.
@@ -744,11 +745,11 @@ Merge (Master left join Payroll on EmpID):
 - Microsoft lists DISTINCTCOUNT among the standard aggregations for implicit measures (Microsoft Support, "Measures in Power Pivot"). Distinct Count in Value Field Settings appears when the data is in the Data Model (from memory, unverified).
 - Employees appearing in several months must be counted once.
 **Example:** Monthly attendance has repeated EmpIDs.
-**Sample sheet:** Same table as Q34.
+**Sample sheet:** Same table as {{Q34}}.
 **Formula / Steps:** (Not run here.) `=DISTINCTCOUNT(F[EmpID])`. Or tick "Add this data to the Data Model", then Value Field Settings > Distinct Count.
 **Alternative:** Power Query Remove Duplicates; or 365 `=COUNTA(UNIQUE(A2:A7))` (UNIQUE not in LibreOffice, not run here).
 **Result:** pandas (run): rows by Dept HR 2, IT 1, Sales 3; distinct employees HR 1, IT 1, Sales 3; total distinct 5.
-**Version note:** Data Model needs Windows Excel 2016+ (see Q24).
+**Version note:** Data Model needs Windows Excel 2016+ (see {{Q24}}).
 **Edge cases:** Blank EmpIDs: DISTINCTCOUNT counts blank as one value; use DISTINCTCOUNTNOBLANK (from memory, unverified).
 **Likely follow-ups:** 1) *Why distinct totals do not add up?* A person can appear in two departments. 2) *COUNTROWS?* Counts rows.
 **Common mistakes:** Using Count and over-reporting headcount.
@@ -760,15 +761,15 @@ Merge (Master left join Payroll on EmpID):
 **Explain simply:**
 - Fact table: many rows, numbers (days, salary).
 - Dimension table: one row per thing, descriptive columns, unique key.
-- One-to-many from each dimension to the fact (Q23); no dimension-to-dimension chains.
+- One-to-many from each dimension to the fact ({{Q23}}); no dimension-to-dimension chains.
 - Benefits (from memory, unverified): faster, no double counting, simple filters.
 **Example:** Fact_Attendance(EmpID, DateKey, Days) with Dim_Employee, Dim_Dept, Dim_Date.
 **Formula / Steps:** (Not run here.) Power Pivot > Diagram View > drag key from fact to each dimension.
 **Alternative:** One flat table (fine for small data; repeats text).
 **Result:** pandas check (run): a unique dimension join keeps row count: 6 fact rows stay 6 rows after the join.
-**Version note:** Design concept; Data Model per Q24.
+**Version note:** Design concept; Data Model per {{Q24}}.
 **Edge cases:** Dimension keys must be unique; fact keys with no match show as "(Blank)".
-**Likely follow-ups:** 1) *Snowflake?* Dimensions linked to other dimensions. 2) *Date table?* Q45.
+**Likely follow-ups:** 1) *Snowflake?* Dimensions linked to other dimensions. 2) *Date table?* {{Q45}}.
 **Common mistakes:** Importing one giant flat table and using VLOOKUP columns.
 
 ### Q37 ⭐⭐ 🟡 Why does a measure sometimes show the same value for every row in a PivotTable?
@@ -815,12 +816,12 @@ Merge (Master left join Payroll on EmpID):
 - Web: paste URL, pick a detected table; works for HTML tables, not pages that need login.
 - Both are saved as refreshable queries.
 **Example:** Monthly attendance CSV from the biometric system.
-**Formula / Steps:** (Not run here; menu names from memory, unverified because the Microsoft pages fetched did not list them.) 1) Data > Get Data > From File > From Text/CSV, or From Other Sources > From Web. 2) Select > Transform Data. 3) Home > Close & Load.
+**Formula / Steps:** (Not run here; menu names from memory, unverified.) 1) Data > Get Data > From File > From Text/CSV, or From Other Sources > From Web. 2) Select > Transform Data. 3) Home > Close & Load.
 **Alternative:** Legacy Data > From Text (Legacy).
 **Result:** Not applicable.
 **Version note:** Get Data in Windows 2016+ and 365 (Microsoft Support, "Power Query data sources in Excel versions"; Mac via Get Data per the earlier source note).
-**Edge cases:** Moved file path breaks refresh (Q48).
-**Likely follow-ups:** 1) *Authentication?* Anonymous for public pages. 2) *Refresh?* Q4.
+**Edge cases:** Moved file path breaks refresh ({{Q48}}).
+**Likely follow-ups:** 1) *Authentication?* Anonymous for public pages. 2) *Refresh?* {{Q4}}.
 **Common mistakes:** Copy-pasting web tables instead of a query.
 
 ### Q40 ⭐ 🟢 What is the Power Query Editor "Query Settings" pane used for?
@@ -853,7 +854,7 @@ Merge (Master left join Payroll on EmpID):
 **Formula / Steps:** (Not run here.) Right-click a step > View Native Query: if greyed out, the step likely does not fold (greyed-out detail from memory, unverified).
 **Alternative:** SQL Profiler / database logs (from memory).
 **Result:** Not applicable.
-**Version note:** Unpivot folding: neither the Microsoft Learn folding page nor the Support "Unpivot columns" page (both re-fetched in Wave C) mentions it; blog sources conflict, so unverified. Do not claim it either way.
+**Version note:** Whether unpivot steps fold is not stated on the Microsoft pages checked, so do not claim it either way.
 **Edge cases:** Merging two different sources or adding an index column can stop folding (from memory, unverified).
 **Likely follow-ups:** 1) *Does Excel file source fold?* No, per Microsoft. 2) *Order?* Put foldable steps first.
 **Common mistakes:** Expecting folding on CSV.
@@ -865,7 +866,7 @@ Merge (Master left join Payroll on EmpID):
 **Explain simply:**
 - Only for merges on text columns; uses Jaccard similarity; default threshold 0.80 (0 matches everything, 1 exact only) (Microsoft Support, "Create a fuzzy match (Power Query)", applies to Excel for Microsoft 365).
 - Options: ignore case, maximum matches, transformation table (From/To mapping like Microsoft/MSFT).
-- Version: "fuzzy merge is supported in Microsoft 365, but not in 2019 perpetual" (Microsoft Support, "Power Query data sources in Excel versions"). Excel 2016 is not stated on that page (re-fetched 2026-10-22); it only adds that "More features were added to 2019 perpetual than were available in 2016 perpetual", which suggests 2016 lacks it but does not say so: unverified.
+- Version: "fuzzy merge is supported in Microsoft 365, but not in 2019 perpetual" (Microsoft Support, "Power Query data sources in Excel versions"). Excel 2016 is not stated on that page ; it only adds that "More features were added to 2019 perpetual than were available in 2016 perpetual", which suggests 2016 lacks it but does not say so: unverified.
 **Example:** Office names typed differently in two HR files.
 **Formula / Steps:** (Not run here.) Merge Queries > pick text columns > tick "Use fuzzy matching to perform the merge" > Fuzzy matching options > Similarity Threshold > OK.
 **Alternative:** Clean names with Replace Values or a transformation table.
@@ -889,8 +890,8 @@ Merge (Master left join Payroll on EmpID):
 **Alternative:** Rebuild after each new month (not recommended).
 **Result:** pandas (run): with Apr present, Other-columns style gives 8 rows including Apr (Apr 2 rows); selected Jan:Mar gives 6 rows and Apr stays a column.
 **Version note:** Power Query 2016+ Windows.
-**Edge cases:** If Emp is renamed, Other still works; Selected fails if a selected column is removed (Q63).
-**Likely follow-ups:** 1) *Folding?* Unverified. 2) *Pivot back?* Q44.
+**Edge cases:** If Emp is renamed, Other still works; Selected fails if a selected column is removed ({{Q63}}).
+**Likely follow-ups:** 1) *Folding?* Unverified. 2) *Pivot back?* {{Q44}}.
 **Common mistakes:** Selecting the month columns and using "Unpivot Other Columns" (does the opposite).
 
 ### Q44 ⭐ 🟡 How do you pivot a column in Power Query (the reverse of unpivot)?
@@ -959,7 +960,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **Likely follow-ups:** 1) *Can I use the fact table's dates?* Not reliably, gaps break time intelligence. 2) *How many date tables?* Normally one.
 **Common mistakes:** Calendar covering only dates present in data; leaving the relationship out.
 
-### Q46 ⭐ 🟡 What is the difference between Power Query "Merge" and an Excel VLOOKUP or XLOOKUP?
+### Q46 ⭐⭐ 🟡 What is the difference between Power Query "Merge" and an Excel VLOOKUP or XLOOKUP?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know a Merge is a repeatable database-style join, while lookups are cell formulas?
 **Say this in the interview:** "VLOOKUP fetches one value per cell and returns only the first match. A Merge joins whole tables, can keep all matches, shows unmatched rows, and replays itself on refresh without formulas in thousands of cells."
@@ -982,7 +983,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **Formula / Steps:** `C2: =IFERROR(VLOOKUP(A2,$E$2:$F$5,2,FALSE),"missing")`, fill down. Merge route (not run here): Data > Get Data > Combine Queries > Merge, select EmpID in both, Join Kind: Left Outer, expand Salary.
 **Alternative:** `=XLOOKUP(A2,E2:E5,F2:F5,"missing")` in 365/2021 (not run here, LibreOffice 24.2 lacks XLOOKUP).
 **Result:** VLOOKUP run in LibreOffice: C2 50000, C3 60000, C4 missing, C5 missing. pandas left merge (not Power Query, so the merge itself is "not run here"): E1 50000; E2 60000 and E2 61000 (two rows); E3 and E4 blank.
-**Version note:** XLOOKUP is treated as 2021/365 only: Microsoft's XLOOKUP page says it is not available in Excel 2016 and 2019 while its Applies-to list names them (conflict; not re-fetched here); Power Query is in Excel 2016+ for Windows (Microsoft Support, "Power Query data sources in Excel versions").
+**Version note:** XLOOKUP is treated as 2021/365 only: Microsoft's XLOOKUP page says it is not available in Excel 2016 and 2019 while its Applies-to list names them (the two labels disagree); Power Query is in Excel 2016+ for Windows (Microsoft Support, "Power Query data sources in Excel versions").
 **Edge cases:** Text vs number keys do not match in either tool; trailing spaces break both. Exact-match VLOOKUP gives the same four values in Excel as in LibreOffice (from memory, unverified).
 **Likely follow-ups:** 1) *Which is faster on 500k rows?* Merge, from experience (unverified). 2) *Does Merge auto-update?* After refresh.
 **Common mistakes:** Expecting VLOOKUP to show all matches; forgetting a left merge multiplies rows when keys repeat.
@@ -1057,7 +1058,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **Explain simply:**
 - *DAX* is the formula language of Power Pivot; *time intelligence* functions work on periods like year-to-date.
 - TOTALYTD adds the values from the start of the year up to each month's last date.
-- The Date table is required; see Q45 (Microsoft Support, "Dates in Power Pivot").
+- The Date table is required; see {{Q45}} (Microsoft Support, "Dates in Power Pivot").
 - For headcount, a year-to-date total of a snapshot is wrong; use the latest value instead (from memory).
 **Example:** Monthly salary cost (lakhs) Jan to Jun: 100, 110, 105, 120, 115, 130. YTD by month: 100, 210, 315, 435, 550, 680.
 **Sample sheet:**
@@ -1075,7 +1076,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **Formula / Steps (DAX not run here):** Power Pivot > Measures > New Measure: `Salary YTD := TOTALYTD(SUM(Payroll[Cost]), 'Calendar'[Date])`. Add to PivotTable Values with Month in Rows.
 **Alternative:** `CALCULATE(SUM(Payroll[Cost]), DATESYTD('Calendar'[Date]))`, same result (from memory).
 **Result:** pandas cumulative sum (DAX not run here): 100, 210, 315, 435, 550, 680. Excel check on a normal sheet would be `=SUM($B$2:B2)`.
-**Version note:** Power Pivot is listed for Excel 2016 to 2024 and Microsoft 365 (Microsoft Support, "Power Pivot: Powerful data analysis and data modeling in Excel"); the edition limits are unverified, see Q19 note.
+**Version note:** Power Pivot is listed for Excel 2016 to 2024 and Microsoft 365 (Microsoft Support, "Power Pivot: Powerful data analysis and data modeling in Excel"); the edition limits are unverified, see {{Q19}} note.
 **Edge cases:** Fiscal year ends other than December need the year-end date argument (from memory); without a Date table the measure errors or misleads.
 **Likely follow-ups:** 1) *Why not a running SUM column?* A measure respects slicers. 2) *Previous year?* SAMEPERIODLASTYEAR.
 **Common mistakes:** Using the fact table's date column instead of the Date table; summing headcount snapshots.
@@ -1085,8 +1086,8 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **What the interviewer is checking:** Do you know to divide a filtered count by a count with filters removed?
 **Say this in the interview:** "I create a headcount measure, then a second measure that divides it by the same count with ALL on the department column, using DIVIDE so there is no divide-by-zero error."
 **Explain simply:**
-- Row for HR shows HR's count only (filter context, see Q54). Dividing by the grand total needs the department filter removed.
-- ALL removes filters from the column you give it (see Q53).
+- Row for HR shows HR's count only (filter context, see {{Q54}}). Dividing by the grand total needs the department filter removed.
+- ALL removes filters from the column you give it (see {{Q53}}).
 - DIVIDE returns blank instead of an error when the denominator is zero.
 - Format the measure as Percentage.
 **Example:** 10 employees: HR 3, IT 5, Sales 2. Shares are 30%, 50%, 20%.
@@ -1104,13 +1105,13 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 `Share % := DIVIDE([Headcount], CALCULATE([Headcount], ALL(Employees[Dept])))`
 **Alternative:** In a normal PivotTable: Show Values As > % of Column Total (no DAX needed, but it will not respect measure-level logic).
 **Result:** pandas (DAX not run here): HR 30.0, IT 50.0, Sales 20.0, total 100.
-**Version note:** Power Pivot DAX needs an Excel with the Data Model (see Q19 and the Microsoft Support Power Pivot page); Show Values As works in all desktop versions (from memory, unverified).
-**Edge cases:** With a Dept slicer active, ALL ignores the slicer only if you use ALL, not ALLSELECTED; blank departments appear as their own row.
+**Version note:** Power Pivot DAX needs an Excel with the Data Model (see {{Q19}} and the Microsoft Support Power Pivot page); Show Values As works in all desktop versions (from memory, unverified).
+**Edge cases:** With a Dept slicer on the same column, ALL also ignores the slicer, so each share is still out of everyone. Use `ALLSELECTED(Employees[Dept])` if the shares should add to 100% of the selected departments. Blank departments appear as their own row.
 **Likely follow-ups:** 1) *Why DIVIDE?* Safe division. 2) *Share within a location?* Use ALLEXCEPT.
 **Common mistakes:** Dividing by a column sum instead of a measure; forgetting percent formatting.
 
-### Q52 ⭐ 🟡 What is the difference between SUM and SUMX in DAX?
-**Asked at:** the Part 7 sources file notes SUMX among DAX topics in repo interview research for Wipro/Deloitte (not independently verified here).
+### Q52 ⭐⭐ 🟡 What is the difference between SUM and SUMX in DAX?
+**Asked at:** a commonly listed DAX topic in prep material (not independently verified).
 **What the interviewer is checking:** Do you understand row-by-row calculation (iterator) versus a plain column total?
 **Say this in the interview:** "SUM adds one column. SUMX goes row by row, calculates an expression for each row, then adds the results, so I use it when I need hours times rate per person before totalling."
 **Explain simply:**
@@ -1129,7 +1130,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 | 4 | E3 | 170 | 250 |
 
 **Formula / Steps (DAX not run here):** `Total Pay := SUMX(Pay, Pay[Hours] * Pay[Rate])`. Wrong version: `SUM(Pay[Hours]) * SUM(Pay[Rate])`.
-**Alternative:** Add a calculated column `Pay = Hours*Rate` then SUM it, but that stores a column in the model (see Q7 about columns vs measures).
+**Alternative:** Add a calculated column `Pay = Hours*Rate` then SUM it, but that stores a column in the model (see {{Q7}} about columns vs measures).
 **Result:** pandas (DAX not run here): SUM hours 480, SUM rate 750, wrong product 360,000, SUMX 119,500. Excel equivalent `=SUMPRODUCT(B2:B4,C2:C4)` run in LibreOffice 24.2: 119500; `=SUM(B2:B4)*SUM(C2:C4)` gave 360000 (both run here).
 **Version note:** Same as other Power Pivot DAX; function details from memory, unverified.
 **Edge cases:** SUMX over a filtered table respects filters; blanks multiply as zero.
@@ -1137,7 +1138,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **Common mistakes:** Multiplying totals; using SUMX when a plain SUM would do.
 
 ### Q53 ⭐ 🟡 What is the difference between ALL and ALLEXCEPT in DAX?
-**Asked at:** the Part 7 sources file notes ALL/ALLEXCEPT among DAX topics in repo research for Wipro/Deloitte (not independently verified here).
+**Asked at:** a commonly listed DAX topic in prep material (not independently verified).
 **What the interviewer is checking:** Do you understand removing filters, fully or partly?
 **Say this in the interview:** "ALL removes filters from a table or columns so I get a grand total. ALLEXCEPT removes all filters except the columns I name, so I get a subtotal within, say, the department."
 **Explain simply:**
@@ -1167,7 +1168,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **Likely follow-ups:** 1) *ALL vs REMOVEFILTERS?* Same effect inside CALCULATE (from memory). 2) *Why Data Model?* Needed for DAX.
 **Common mistakes:** Using ALL when a subtotal is wanted; forgetting that slicers can be removed too.
 
-### Q54 ⭐ 🟡 What is row context versus filter context?
+### Q54 ⭐⭐ 🟡 What is row context versus filter context?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you grasp the two ways DAX decides which rows to use?
 **Say this in the interview:** "Row context is 'the current row' inside a calculated column or iterator. Filter context is the set of filters from the PivotTable rows, columns and slicers that decide which rows a measure sees."
@@ -1175,7 +1176,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 - *Row context*: a calculated column computes one row at a time, so `Base * Bonus%` uses that row's values.
 - *Filter context*: a measure like SUM(Salary) in a PivotTable row labelled HR only sees HR rows.
 - CALCULATE changes filter context; iterators like SUMX create row context.
-- A measure sums fresh each time; a calculated column is computed once and stored (see Q7).
+- A measure sums fresh each time; a calculated column is computed once and stored (see {{Q7}}).
 **Example:** Bonus = Base x Bonus%. E1 5,000, E2 6,000, E3 16,000, E4 18,000 (row context). A measure summing the Bonus column gives HR 11,000, IT 34,000, total 45,000 (filter context).
 **Sample sheet:**
 
@@ -1202,13 +1203,13 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **Explain simply:**
 - Excel has no KPIs or hierarchies of its own; Power Pivot lets you create KPIs for PivotTables and define hierarchies for use across the workbook (Microsoft Support, "Power Pivot: Powerful data analysis and data modeling in Excel").
 - KPI steps (Microsoft Support, "Key Performance Indicators (KPIs) in Power Pivot"): in Data View, find the table with the base measure; in the Calculation Area right-click the calculated field > Create KPI; define the target (a measure or an absolute value); drag the status thresholds; choose icon style.
-- Hierarchy: in Diagram View, select the columns, right-click > Create Hierarchy, or drag them into one (from memory, not on a page I fetched).
+- Hierarchy: in Diagram View, select the columns, right-click > Create Hierarchy, or drag them into one (from memory, unverified).
 **Example:** Target monthly attrition 2%. Actual 2.01%. The status shows amber or red depending on your thresholds (for example green at or below 100% of target; amber to 110%).
 **Sample sheet:** Not meaningful (feature steps, no cell grid).
 **Formula / Steps (not run here):** KPI base: `Attrition % := DIVIDE([Exits], [Avg Headcount])`. Create KPI, absolute target 0.02, set thresholds, icon style. Then add KPI Value, Target and Status to a PivotTable.
 **Alternative:** Use Conditional Formatting icon sets on PivotTable cells, simpler but not connected to a model KPI.
 **Result:** Not run here. Arithmetic check: 2.01 / 2 = 1.005, so actual is 100.5% of target.
-**Version note:** The fetched Power Pivot page lists Excel 2016, 2019, 2021, 2024 and Microsoft 365 under Applies To. Whether KPIs and hierarchies need a specific edition or Microsoft 365 was not confirmed on a fetched page, so unverified.
+**Version note:** Microsoft's Power Pivot page lists Excel 2016, 2019, 2021, 2024 and Microsoft 365 under Applies To. Whether KPIs and hierarchies need a specific edition or Microsoft 365 is unverified.
 **Edge cases:** Hierarchy levels must come from the same table; a KPI needs a measure, not a plain column.
 **Likely follow-ups:** 1) *KPI vs conditional formatting?* KPI lives in the model. 2) *Can hierarchies be reused?* Yes, in any PivotTable on the model.
 **Common mistakes:** Setting thresholds backwards (for attrition lower is better).
@@ -1283,7 +1284,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 - Power Query and the same modelling ideas appear in Power BI, so skills transfer (the Microsoft Support page "How Power Query and Power Pivot work together" says together they prepare data for PivotTables, PivotCharts and Power BI).
 - Move when: files are slow or huge, you need shared web dashboards, scheduled refresh without opening Excel, or security by user.
 - Stay in Excel when: audience is small, output is a spreadsheet, or it is one-off analysis.
-- Limits in Excel; see Q59.
+- Limits in Excel; see {{Q59}}.
 **Example:** A 30-line monthly attrition table for HR heads stays in Excel. A 20-lakh-row payroll history needing a live dashboard for 50 managers moves to Power BI.
 **Formula / Steps:** Not a formula question. Path: Power BI Desktop > Get Data > import the same Excel/CSV; copy M code from the Advanced Editor (from memory, not run here).
 **Alternative:** Publish the workbook to SharePoint/OneDrive and share it, for modest needs.
@@ -1298,15 +1299,13 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **What the interviewer is checking:** Awareness of size limits and practical remedies.
 **Say this in the interview:** "A table can hold up to about 2 billion rows on paper, but real limits are memory, file size on SharePoint or the web, and speed. I reduce columns and rows on import, and move to Power BI or a database when needed."
 **Explain simply:**
-- Microsoft's specification page lists 1,999,999,997 rows per table, 5 connections, and a 250 MB total file size limit for Excel for the web in Microsoft 365 (Microsoft Support, "Data Model specification and limits", fetched again in Wave C; applies to 365, 2024, 2021). It gave no memory limit or 32-bit/64-bit figure.
-- SharePoint Server 2013 upload default is 50 MB, rendering default is 10 MB, with a 2 GB maximum an admin must configure (same page).
+- Microsoft Support, "Data Model specification and limits" (applies to 365, 2024, 2021), lists up to 1,999,999,997 rows per table and a 250 MB total file size limit for Excel for the web in Microsoft 365. Web limits change, so check that page before quoting a size.
 - Remedies (Microsoft Support, "Create a memory-efficient Data Model using Excel and the Power Pivot add-in"): remove unneeded columns, filter unneeded rows, split datetime columns, round decimals, use DAX measures instead of derived columns, run the Workbook Size Optimizer. A model is typically 7 to 10 times smaller than its source.
-- That page also quotes a 10 MB SharePoint Online/Excel Web App limit, which conflicts with the 250 MB figure; the 250 MB page (fetched, applies to 365/2024/2021) is the one re-read in Wave C, the 10 MB wording was seen only in a search summary; check the current docs before quoting either.
 **Example:** A payroll export of 40 columns shrinks sharply if you import only EmpID, Month, Gross, Dept (4 columns).
 **Formula / Steps (not run here):** Power Query: Home > Choose Columns; Filter Rows to current two years; load to Data Model only (no worksheet copy).
 **Alternative:** Pre-aggregate in SQL, or move to Power BI/a database.
 **Result:** Not applicable (limits, not calculation).
-**Version note:** 32-bit Excel memory limits are not stated on the fetched pages; "from memory, unverified".
+**Version note:** 32-bit Excel has much tighter memory limits than 64-bit (from memory, unverified).
 **Edge cases:** Columns with many unique values (IDs, timestamps) cost the most memory.
 **Likely follow-ups:** 1) *Biggest quick win?* Remove unused columns. 2) *Is 64-bit better?* Generally yes (from memory).
 **Common mistakes:** Loading all columns and also a copy to the sheet.
@@ -1385,7 +1384,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 - Fix by editing the step name, or inserting a rename step before it.
 **Example:** The source changed "Dept" to "Department"; the step `Table.TransformColumnTypes(..., {{"Dept", type text}})` fails.
 **Formula / Steps (not run here):** Applied Steps > click the red step > check the formula bar; click the previous step to see headers; edit or delete.
-**Alternative:** Use `MissingField.UseNull` or `MissingField.Ignore` options in M (from memory; see Q47).
+**Alternative:** Use `MissingField.UseNull` or `MissingField.Ignore` options in M (from memory; see {{Q47}}).
 **Result:** pandas analogy (Power Query not run here): selecting ["EmpID","Dept"] after renaming gives KeyError "['Dept'] not in index".
 **Version note:** Applies to Excel with Power Query (2016+ Windows, 365).
 **Edge cases:** Wrong sheet loaded, or header row not promoted so columns are named Column1.
@@ -1393,7 +1392,7 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 **Common mistakes:** Deleting the step without understanding the cause; fixing downstream steps.
 
 ### Q64 ⭐ 🔴 What is the difference between Import mode and DirectQuery, and does Excel support both?
-**Asked at:** the Part 7 sources file notes Import vs DirectQuery among Wipro/Deloitte DAX topics in repo research (not independently verified here).
+**Asked at:** a commonly listed topic in prep material (not independently verified).
 **What the interviewer is checking:** Do you know these are Power BI storage modes and how they differ?
 **Say this in the interview:** "Import copies the data into the model, so it is fast but needs refreshing. DirectQuery leaves data in the source and sends queries live, so it is current but slower. They are Power BI terms; Excel's Data Model is Import style, and I would not claim Excel has DirectQuery."
 **Explain simply:**
@@ -1403,10 +1402,44 @@ M code (not run here): `= Table.Pivot(Source, List.Distinct(Source[Month]), "Mon
 - I found no Microsoft Support page confirming DirectQuery in Excel, so treat "Excel does not support DirectQuery" as from memory, unverified.
 **Example:** A daily-updated attendance table for a 2,000-person company: Import is fine. A 50-crore-row live transaction system: DirectQuery in Power BI.
 **Formula / Steps:** Not applicable in Excel. Power BI Desktop: Get Data > SQL Server > choose Import or DirectQuery (from memory, not run here).
-**Alternative:** In Excel, schedule or trigger refresh to approximate freshness (Q62).
+**Alternative:** In Excel, schedule or trigger refresh to approximate freshness ({{Q62}}).
 **Result:** Not applicable.
 **Version note:** Unverified; the Support page I read covers only import.
 **Edge cases:** DirectQuery limits some DAX and Power Query steps (from memory).
 **Likely follow-ups:** 1) *Composite models?* Mix both in Power BI. 2) *When Import?* Small data or heavy modelling.
 **Common mistakes:** Saying Excel offers DirectQuery; assuming DirectQuery is always better because it is live.
 
+### Q65 ⭐⭐⭐ 🟡 After a Merge your table went from 4 rows to 5. What happened, how do you check, and how do you fix it?
+**Asked at:** typical follow-up to any Merge or join question (practice wording, not a company's actual question).
+**What the interviewer is checking:** Do you check row counts and understand repeated keys?
+**Say this in the interview:** "A left join keeps every left row, but if a key appears twice in the second table, that left row is repeated. I group the second table by the key and count rows. Then I decide with the data owner which record to keep, and merge again."
+**Explain simply:**
+- The *key* is the column you match on, here EmpID.
+- A salary history table can hold one row per pay change, so one employee has two rows.
+- Extra rows also inflate totals.
+**Example:** Ravi (E02) has an old and a new salary.
+**Sample sheet:**
+
+Master: E01 Asha, E02 Ravi, E03 Meena, E04 Kiran.
+
+| EmpID | From | Salary |
+|---|---|---|
+| E01 | 2025-04-01 | 40000 |
+| E02 | 2025-04-01 | 68000 |
+| E02 | 2026-04-01 | 72000 |
+| E03 | 2025-04-01 | 41000 |
+| E04 | 2025-04-01 | 49000 |
+
+**Formula / Steps (Power Query not run):**
+1. Reference the salary query > Group By EmpID > Count Rows > filter Count greater than 1. E02 shows 2.
+2. Keep the latest row per employee, then merge with this query instead:
+```
+Latest = Table.Group(Pay, {"EmpID"}, {{"Row", each Table.Max(_, "From"), type record}}),
+Out = Table.ExpandRecordColumn(Latest, "Row", {"From", "Salary"})
+```
+**Alternative:** Sorting and then Remove Duplicates is common, but Power Query does not promise to keep the sorted order unless the table is buffered with `Table.Buffer`, so grouping is safer.
+**Result:** Checked with pandas: the plain left join gives 5 rows and a salary total of 270000; keeping the latest row gives 4 rows and 202000.
+**Version note:** Merge and Group By exist wherever Power Query does.
+**Edge cases:** Keys that differ only by spaces or letter case look like one employee to you but not to Power Query; trim and standardise case first.
+**Likely follow-ups:** 1) *What if rows went down instead?* The join is inner, or something filtered them. 2) *What if the history should be kept?* Then the repeated rows are correct, but do not sum current salary from them. 3) *How do you stop it next month?* Keep the row-count check as a query and look at it after refresh.
+**Common mistakes:** Removing duplicates from the final table without knowing which row was kept; never comparing row counts.

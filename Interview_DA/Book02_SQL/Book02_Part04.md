@@ -18,6 +18,8 @@
 **Example:** Average salary across 8 employees is 75,000. Four people earn more: Chitra 80k, Esha 90k, Farhan 120k, Gita 90k.
 **Sample data:**
 
+*employees*
+
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
 | 1 | Asha | 1 | 50000 |
@@ -63,9 +65,11 @@ result = employees[employees.salary > employees.salary.mean()][['emp_id','name',
 - CTE = a named mini-result that lives only while the one query runs. Nothing is saved in the database.
 - Syntax: `WITH name AS ( SELECT ... ) SELECT ... FROM name`.
 - Use it when the same logic is needed twice, when nesting makes the query hard to read, or when you want to build a result in steps (count headcount first, then filter it).
-- SQL Server needs the statement before WITH to end with a semicolon. MySQL supports it from version 8.0; PostgreSQL, SQLite, Oracle and SQL Server support it for years.
+- SQL Server needs the statement before WITH to end with a semicolon. MySQL has supported CTEs from version 8.0; PostgreSQL, SQLite, Oracle and SQL Server have supported them for years.
 **Example:** HR asks 'which departments have at least 2 people?'. Step 1 is the CTE that counts people per department. Step 2 joins to names and filters.
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -77,6 +81,8 @@ result = employees[employees.salary > employees.salary.mean()][['emp_id','name',
 | 6 | Farhan | 3 | 120000 |
 | 7 | Gita | 3 | 90000 |
 | 8 | Hari | 4 | 40000 |
+
+*departments*
 
 | dept_id | dept_name |
 |---|---|
@@ -127,9 +133,11 @@ result = hc.merge(departments, on='dept_id')[['dept_name','headcount']].sort_val
 - Both return the same result here. The database often treats them the same internally.
 - Subquery: sits inside WHERE / FROM / SELECT. Good for one-off, short logic.
 - CTE: named, defined first, can be referenced many times, can be chained (CTE 2 uses CTE 1), and supports recursion (org charts).
-- A CTE is not automatically faster, it is mostly about clarity (see Q28).
+- A CTE is not automatically faster, it is mostly about clarity (see {{Q28}}).
 **Example:** HR wants staff in departments with 3 or more people (only IT, with Esha, Farhan, Gita). Same answer from both versions below.
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -176,7 +184,7 @@ result = employees[employees.dept_id.isin(big)][['name','salary']]
 ```
 **Edge cases:** Same results, including NULL handling, because the logic is identical. Only recursive logic cannot be done with a plain subquery.
 **Likely follow-ups:**
-- Which is faster? Usually the same; check EXPLAIN (Q53).
+- Which is faster? Usually the same; check EXPLAIN ({{Q53}}).
 - When is a subquery better? Tiny one-liners, or when a team prefers traditional style.
 **Common mistakes:** Saying a CTE is always faster or always stores its result. Using a CTE only once for a trivial condition and making the query longer for no gain.
 
@@ -191,6 +199,8 @@ result = employees[employees.dept_id.isin(big)][['name','salary']]
 - Total payroll is 600,000 over 8 people, so the average is 75,000.
 **Example:** Farhan (120k) is the highest earner; Hari (40k) is lowest. Four people are above average.
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -226,8 +236,8 @@ result = employees[employees.salary > avg].sort_values(['salary','emp_id'], asce
 ```
 **Edge cases:** Equal-to-average rows are excluded by `>` (use `>=` if the policy says so). NULL salaries are ignored by AVG and never returned. Ties: Esha and Gita both earn 90k, so ORDER BY adds emp_id as a tiebreaker.
 **Likely follow-ups:**
-- How would you include the average as a column? Subquery in SELECT (Q19).
-- Above average per department? Correlated subquery (Q5).
+- How would you include the average as a column? Subquery in SELECT ({{Q19}}).
+- Above average per department? Correlated subquery ({{Q5}}).
 **Common mistakes:** Using WHERE salary > AVG(salary). Comparing to the average of the wrong group. Forgetting that AVG skips NULLs.
 
 ### Q5 ⭐⭐⭐ 🟡 Find employees who earn more than the average salary of their own department (correlated subquery).
@@ -241,6 +251,8 @@ result = employees[employees.salary > avg].sort_values(['salary','emp_id'], asce
 - Result: Bala (60k>55k), Chitra (80k>75k), Farhan (120k>100k). Hari is alone in Sales, so he equals his average and is excluded.
 **Example:** Bala earns 60k in HR where the average is 55k, so he is above his team average, even though 60k is below the company average of 75k.
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -277,8 +289,12 @@ result = employees[employees.salary > employees.dept_avg][['emp_id','name','dept
 ```
 **Edge cases:** A one-person department never beats its own average. NULL dept_id: `x.dept_id = e.dept_id` is never true, the subquery returns NULL and the employee is dropped. Ties at the average are excluded.
 **Likely follow-ups:**
-- Is there a faster way? Join to a pre-grouped table or use AVG() OVER (PARTITION BY dept_id) (Q36).
+- Is there a faster way? Join to a pre-grouped table or use AVG() OVER (PARTITION BY dept_id) ({{Q36}}).
 - Why alias the same table twice? So the inner and outer copies can be told apart.
+- "What if a salary equals the department average?" `>` leaves it out; ask whether "above" should include equal.
+- "What about an employee with no department?" `NULL = NULL` is not true, so they drop out; say so before the interviewer finds it.
+- "Read your query aloud." "For each employee, compare their salary with the average salary of their own department."
+
 **Common mistakes:** Forgetting the aliases so both sides refer to the inner table (comparison always false for the whole department). Using the company average instead.
 
 ### Q6 ⭐⭐⭐ 🟡 What is the difference between a correlated and a non-correlated subquery?
@@ -292,6 +308,8 @@ result = employees[employees.salary > employees.dept_avg][['emp_id','name','dept
 - EXISTS and NOT EXISTS are almost always correlated.
 **Example:** Company average (75,000) is one fixed number. A department average changes with each employee's department (55k, 75k, 100k, 40k).
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -354,6 +372,8 @@ corr = employees[employees.salary > employees.groupby('dept_id').salary.transfor
 **Example:** Task: staff in departments whose total salary is above the average department total. Department totals are HR 110k, Finance 150k, IT 300k, Sales 40k; average 150k, so only IT qualifies.
 **Sample data:**
 
+*employees*
+
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
 | 1 | Asha | 1 | 50000 |
@@ -413,6 +433,8 @@ result = employees[employees.dept_id.isin(rich)][['name','salary']].reset_index(
 **Likely follow-ups:**
 - Does the CTE change the result? No, same rows.
 - How would you check? Run both and compare with EXCEPT, or compare row counts.
+- "Your CTE version gives a wrong total. How do you debug it?" Run each CTE alone with `SELECT *`, say what one row means in it, check the row count, then compare totals with the source table.
+
 **Common mistakes:** Renaming columns inconsistently between steps. Giving CTEs vague names like `a`, `b`. Changing logic during the rewrite.
 
 ### Q8 ⭐⭐⭐ 🟡 Use a CTE to calculate each department's total salary, then list only departments above the average of those totals.
@@ -427,6 +449,8 @@ result = employees[employees.dept_id.isin(rich)][['name','salary']].reset_index(
 **Example:** Payroll cost per department: IT costs 300k, double the typical department.
 **Sample data:**
 
+*employees*
+
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
 | 1 | Asha | 1 | 50000 |
@@ -437,6 +461,8 @@ result = employees[employees.dept_id.isin(rich)][['name','salary']].reset_index(
 | 6 | Farhan | 3 | 120000 |
 | 7 | Gita | 3 | 90000 |
 | 8 | Hari | 4 | 40000 |
+
+*departments*
 
 | dept_id | dept_name |
 |---|---|
@@ -480,7 +506,7 @@ tot = employees.groupby('dept_id', as_index=False).agg(total_salary=('salary','s
 tot = tot[tot.total_salary > tot.total_salary.mean()]
 result = tot.merge(departments, on='dept_id')[['dept_name','total_salary']].sort_values('total_salary', ascending=False).reset_index(drop=True)
 ```
-**Edge cases:** Finance equals the average and is excluded by `>`. Departments with no employees (Legal) are not in the CTE, so they are not counted in the average; with a LEFT JOIN they would count as 0 and pull the average down (see Q55).
+**Edge cases:** Finance equals the average and is excluded by `>`. Departments with no employees (Legal) are not in the CTE, so they are not counted in the average; with a LEFT JOIN they would count as 0 and pull the average down (see {{Q55}}).
 **Likely follow-ups:**
 - Include equal-to-average? Change `>` to `>=`, which adds Finance.
 - Without a CTE? Repeat the grouped subquery inside the WHERE.
@@ -492,11 +518,13 @@ result = tot.merge(departments, on='dept_id')[['dept_name','total_salary']].sort
 **Say this in the interview:** A subquery can go in WHERE to filter, in FROM as a derived table, in SELECT as a one-value column, and in HAVING to filter groups. Also inside UPDATE, DELETE and INSERT.
 **Explain simply:**
 - WHERE / HAVING: usually a single value (with =, >) or a list (with IN, ANY, EXISTS).
-- FROM: a full table in brackets; it needs an alias in most databases (Q12).
-- SELECT: must return exactly one value per row (scalar, Q10).
-- Also allowed in JOIN ... ON conditions and in INSERT/UPDATE/DELETE (Q29).
+- FROM: a full table in brackets; it needs an alias in most databases ({{Q12}}).
+- SELECT: must return exactly one value per row (scalar, {{Q10}}).
+- Also allowed in JOIN ... ON conditions and in INSERT/UPDATE/DELETE ({{Q29}}).
 **Example:** HR examples: staff in HR or IT (WHERE); departments with average pay above 70k (FROM); show each person next to the company maximum (SELECT); departments bigger than average (IT has 3 people; the average is 8 people / 4 departments = 2, so HR and Finance with 2 do not qualify).
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -508,6 +536,8 @@ result = tot.merge(departments, on='dept_id')[['dept_name','total_salary']].sort
 | 6 | Farhan | 3 | 120000 |
 | 7 | Gita | 3 | 90000 |
 | 8 | Hari | 4 | 40000 |
+
+*departments*
 
 | dept_id | dept_name |
 |---|---|
@@ -581,7 +611,7 @@ where_res = employees[employees.dept_id.isin(ids)][['name']]
 hc = employees.groupby('dept_id', as_index=False).agg(headcount=('emp_id','count'))
 having_res = hc[hc.headcount > hc.headcount.mean()]          # mean of 4 headcounts = 2
 ```
-**Edge cases:** Subquery in SELECT returning more than one row errors in most databases. In HAVING the subquery sees the whole table, not the group (see Q54). NULLs inside IN lists cause surprises (Q18).
+**Edge cases:** Subquery in SELECT returning more than one row errors in most databases. In HAVING the subquery sees the whole table, not the group (see {{Q54}}). NULLs inside IN lists cause surprises ({{Q18}}).
 **Likely follow-ups:**
 - Which clause is most common? WHERE, then FROM.
 - Can a subquery be in ORDER BY? Yes, but rare.
@@ -598,6 +628,8 @@ having_res = hc[hc.headcount > hc.headcount.mean()]          # mean of 4 headcou
 - Fix: guarantee one row with an aggregate (MAX/MIN/AVG), a primary-key filter, or use IN / ANY for lists.
 **Example:** IT has three people (90k, 120k, 90k). `salary = (SELECT salary ... WHERE dept_id = 3)` asks to compare with three values at once, which is ambiguous.
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -646,7 +678,7 @@ result = employees[employees.salary == it_max][['name']]
 - What about no rows? The scalar subquery evaluates to NULL; wrap with COALESCE if needed.
 **Common mistakes:** Assuming SQLite's silent behaviour is correct, then moving to PostgreSQL where the query crashes. Using = with a list.
 
-### Q11 ⭐⭐ 🟢 What is the difference between IN and EXISTS? When is each better?
+### Q11 ⭐⭐⭐ 🟢 What is the difference between IN and EXISTS? When is each better?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know both do a membership check but EXISTS stops at the first match and handles NULLs safely?
 **Say this in the interview:** IN compares a value against a list the subquery builds. EXISTS just asks whether the subquery finds at least one row and stops at the first. For positive checks they give the same answer; for NOT IN versus NOT EXISTS, NULLs make NOT IN risky, so I use NOT EXISTS.
@@ -654,9 +686,11 @@ result = employees[employees.salary == it_max][['name']]
 - IN: 'is this dept_id in this list?'. The list is built first (conceptually).
 - EXISTS: 'is there at least one matching row?' returns true/false and ignores the selected columns.
 - Modern optimisers (PostgreSQL, SQL Server, MySQL 8) often plan them identically; EXISTS can be better for large correlated checks, IN is shorter for small lists.
-- Big difference with negation: `NOT IN` returns nothing if the list contains a NULL; `NOT EXISTS` does not (Q18).
+- Big difference with negation: `NOT IN` returns nothing if the list contains a NULL; `NOT EXISTS` does not ({{Q18}}).
 **Example:** Which departments have at least one employee? HR, Finance, IT, Sales; Legal has none.
 **Sample data:**
+
+*departments*
 
 | dept_id | dept_name |
 |---|---|
@@ -665,6 +699,8 @@ result = employees[employees.salary == it_max][['name']]
 | 3 | IT |
 | 4 | Sales |
 | 5 | Legal |
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -707,7 +743,7 @@ result = departments[departments.dept_id.isin(employees.dept_id)][['dept_name']]
 **Edge cases:** NULLs: a NULL dept_id in the employee list is harmless for IN and EXISTS but breaks NOT IN. Duplicates in the subquery do not duplicate output rows (unlike a plain JOIN).
 **Likely follow-ups:**
 - Which is faster? Often same; test with EXPLAIN.
-- Why SELECT 1? EXISTS ignores columns (Q43).
+- Why SELECT 1? EXISTS ignores columns ({{Q43}}).
 **Common mistakes:** Using NOT IN on a nullable column. Writing EXISTS without a correlation, which returns all or no rows.
 
 ### Q12 ⭐⭐ 🟢 What is a derived table (subquery in the FROM clause)? Why must it have an alias?
@@ -722,6 +758,8 @@ result = departments[departments.dept_id.isin(employees.dept_id)][['dept_name']]
 **Example:** Average pay per department first, then join to the department names and keep only departments averaging above 70,000: Finance (75k) and IT (100k).
 **Sample data:**
 
+*employees*
+
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
 | 1 | Asha | 1 | 50000 |
@@ -732,6 +770,8 @@ result = departments[departments.dept_id.isin(employees.dept_id)][['dept_name']]
 | 6 | Farhan | 3 | 120000 |
 | 7 | Gita | 3 | 90000 |
 | 8 | Hari | 4 | 40000 |
+
+*departments*
 
 | dept_id | dept_name |
 |---|---|
@@ -767,8 +807,8 @@ result = departments.merge(s, on='dept_id')[['dept_name','headcount','avg_sal']]
 ```
 **Edge cases:** Departments with no employees are missing from the derived table, so the inner join drops Legal. Use LEFT JOIN to keep it (with NULL stats).
 **Likely follow-ups:**
-- Derived table vs CTE? Same idea, the CTE has a name up front and is reusable (Q3).
-- Can I reference another FROM table inside it? Not without LATERAL (Q46).
+- Derived table vs CTE? Same idea, the CTE has a name up front and is reusable ({{Q3}}).
+- Can I reference another FROM table inside it? Not without LATERAL ({{Q46}}).
 **Common mistakes:** Leaving off the alias (error: 'Every derived table must have its own alias' in MySQL). Not aliasing computed columns.
 
 ### Q13 ⭐⭐ 🟢 What is the scope of a CTE? Can you use it in a second, separate query?
@@ -779,9 +819,11 @@ result = departments.merge(s, on='dept_id')[['dept_name','headcount','avg_sal']]
 - Scope = the one SELECT/INSERT/UPDATE/DELETE right after the WITH block.
 - Inside that statement, later CTEs can use earlier ones, and the main query can use any of them.
 - A CTE cannot see a CTE defined after it (except in recursive CTEs, where it can see itself).
-- If you need reuse across several statements, use a temp table or a view (Q15, Q45).
+- If you need reuse across several statements, use a temp table or a view ({{Q15}}, {{Q45}}).
 **Example:** Counting headcount per department in a CTE works for one query. A separate query on the next line cannot see the name `dept_hc`.
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -817,7 +859,7 @@ Running Query 2 gives an error (SQLite wording): `no such table: dept_hc`
 **Edge cases:** In SQL Server, a statement before WITH needs a semicolon. In some tools, running two statements in one batch still counts as two separate scopes.
 **Likely follow-ups:**
 - How do I reuse it? Create a view or a temp table.
-- Can one CTE use another? Yes, if defined earlier in the same WITH (Q16).
+- Can one CTE use another? Yes, if defined earlier in the same WITH ({{Q16}}).
 **Common mistakes:** Defining a CTE, running a second query and expecting the name to still exist. Referencing a later CTE from an earlier one.
 
 ### Q14 ⭐⭐ 🟢 Can a subquery return multiple columns? Where is that allowed?
@@ -831,6 +873,8 @@ Running Query 2 gives an error (SQLite wording): `no such table: dept_hc`
 - Here it finds the top earner of each department.
 **Example:** Pair (dept, max salary) then find who matches the pair: Bala in HR (60k), Chitra in Finance (80k), Farhan in IT (120k), Hari in Sales (40k).
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -889,6 +933,8 @@ result = employees.merge(top, on=['dept_id','salary'])[['name','dept_id','salary
 **Example:** HR analytics team keeps a view `v_active_employees` for everyone, uses a temp table while building a heavy monthly attrition run, and a CTE for a quick one-off query.
 **Sample data:**
 
+*employees*
+
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
 | 1 | Asha | 1 | 50000 |
@@ -899,6 +945,8 @@ result = employees.merge(top, on=['dept_id','salary'])[['name','dept_id','salary
 | 6 | Farhan | 3 | 120000 |
 | 7 | Gita | 3 | 90000 |
 | 8 | Hari | 4 | 40000 |
+
+**CTE, temp table and view compared:**
 
 | | CTE | Temp table | View |
 |---|---|---|---|
@@ -952,6 +1000,8 @@ SELECT * FROM v_hc ORDER BY dept_id;
 **Example:** Bala is 5,000 above HR's average, Chitra 5,000 above Finance's, Farhan 20,000 above IT's.
 **Sample data:**
 
+*employees*
+
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
 | 1 | Asha | 1 | 50000 |
@@ -962,6 +1012,8 @@ SELECT * FROM v_hc ORDER BY dept_id;
 | 6 | Farhan | 3 | 120000 |
 | 7 | Gita | 3 | 90000 |
 | 8 | Hari | 4 | 40000 |
+
+*departments*
 
 | dept_id | dept_name |
 |---|---|
@@ -1008,6 +1060,8 @@ result = a.merge(departments, on='dept_id').assign(gap=lambda d: d.salary - d.av
 **Likely follow-ups:**
 - Can I use the same CTE twice? Yes, within the same statement.
 - What if CTE 1 uses CTE 2? Error: relation does not exist, unless recursive.
+- "An AI tool wrote this chain of CTEs. How do you check it before using it?" Run each step alone, check one row per what, check that no join multiplies or drops rows, and compare the final total with a simple direct query.
+
 **Common mistakes:** Writing WITH again before the second CTE. Adding a trailing comma before the final SELECT.
 
 ### Q17 ⭐⭐ 🟡 Find products that have never been sold (subquery vs join approach).
@@ -1022,6 +1076,8 @@ result = a.merge(departments, on='dept_id').assign(gap=lambda d: d.salary - d.av
 **Example:** Think of it as employees who never took leave, or candidates who never got an interview call.
 **Sample data:**
 
+*products*
+
 | product_id | product_name |
 |---|---|
 | 1 | Laptop |
@@ -1029,6 +1085,8 @@ result = a.merge(departments, on='dept_id').assign(gap=lambda d: d.salary - d.av
 | 3 | Keyboard |
 | 4 | Monitor |
 | 5 | Webcam |
+
+*order_items*
 
 | order_id | product_id | qty |
 |---|---|---|
@@ -1071,7 +1129,7 @@ ORDER BY product_id;
 ```python
 result = products[~products.product_id.isin(order_items.product_id)][['product_id','product_name']].reset_index(drop=True)
 ```
-**Edge cases:** NULL in order_items.product_id makes NOT IN return no rows at all (Q18). Duplicate sales rows do not matter for the anti-join. If every product sold, the result is empty.
+**Edge cases:** NULL in order_items.product_id makes NOT IN return no rows at all ({{Q18}}). Duplicate sales rows do not matter for the anti-join. If every product sold, the result is empty.
 **Likely follow-ups:**
 - Which is fastest? Often similar; NOT EXISTS and LEFT JOIN are usually safe choices.
 - How to count them? Wrap in COUNT(*).
@@ -1089,6 +1147,8 @@ result = products[~products.product_id.isin(order_items.product_id)][['product_i
 **Example:** Departments: HR, Finance, IT, Sales all have staff. Legal has none. If we add Ishaan with NULL department, NOT IN returns an empty table while NOT EXISTS still returns Legal.
 **Sample data:**
 
+*departments*
+
 | dept_id | dept_name |
 |---|---|
 | 1 | HR |
@@ -1096,6 +1156,8 @@ result = products[~products.product_id.isin(order_items.product_id)][['product_i
 | 3 | IT |
 | 4 | Sales |
 | 5 | Legal |
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -1160,12 +1222,14 @@ result = departments[~departments.dept_id.isin(employees.dept_id)][['dept_id','d
 **What the interviewer is checking:** Can you use a scalar subquery as a column?
 **Say this in the interview:** I put a scalar subquery in the SELECT list. It returns the same single number, the company average, which the database attaches to every row. Then salary minus that column gives the difference.
 **Explain simply:**
-- The subquery must return exactly one value (Q10). It is evaluated once because it does not depend on the row.
+- The subquery must return exactly one value ({{Q10}}). It is evaluated once because it does not depend on the row.
 - I repeat the subquery to compute the difference. Alternatively compute it once in a CTE or derived table and reuse it.
 - Window function alternative: `AVG(salary) OVER ()`, which gives the same column (Part 5).
 - Result: positive diff means above average (Farhan +45,000), negative means below (Hari -35,000).
 **Example:** An HR pay-equity sheet: each person's salary beside the company average and how far above or below they are.
 **Sample data:**
+
+*employees*
 
 | emp_id | name | dept_id | salary |
 |---|---|---|---|
@@ -1210,7 +1274,7 @@ result = employees.assign(company_avg=avg, diff=employees.salary - avg)[['name',
 - Better way? `AVG(salary) OVER ()` or a CROSS JOIN to a one-row CTE.
 **Common mistakes:** Repeating a correlated subquery for each row (slow). Trying to use the alias in the same SELECT. Returning more than one row from the subquery.
 
-### Q20 ⭐⭐ 🟡 Show each department's highest-paid employee using a subquery (and compare with the window-function way).
+### Q20 ⭐⭐⭐ 🟡 Show each department's highest-paid employee using a subquery (and compare with the window-function way).
 **Asked at:** service MNC and GCC (candidate reports of a department-highest-salary query at Wipro, Noida 2025, and a per-department salary-rank question at Amazon, Bengaluru 2025; anonymous, not fully verified)
 **What the interviewer is checking:** Can you pair a row with a group-level number (the department maximum) without losing the employee's name?
 **Say this in the interview:** "A plain GROUP BY would give me the maximum but lose the name. So I use a correlated subquery: for each employee, find the highest salary in their own department and keep the rows that match. The window-function way uses RANK and keeps rank 1."
@@ -1288,7 +1352,7 @@ res = (m[m.salary == m.groupby('dept_id').salary.transform('max')]
 **Edge cases:** Ties return several rows per department (shown for Sales and IT). A department with no employees (Finance) does not appear. A NULL salary is ignored by MAX and never equals anything.
 **Likely follow-ups:**
 - How do you return only one person per department? Use `ROW_NUMBER()` with a tie-breaker such as `emp_id`.
-- Which is faster? On large tables the window version scans once; the correlated version may run the inner query many times (see Q36).
+- Which is faster? On large tables the window version scans once; the correlated version may run the inner query many times (see {{Q36}}).
 **Common mistakes:** Using `SELECT dept_id, MAX(salary), name ... GROUP BY dept_id` (name is not grouped, so the result is wrong or an error), or forgetting the `e2.dept_id = e.dept_id` link, which gives the company-wide top earner only.
 
 ### Q21 ⭐⭐ 🟡 Find customers whose total order value is above the average customer's total order value (nested aggregation).
@@ -1427,7 +1491,7 @@ res = monthly[monthly.total == monthly.total.max()].reset_index(drop=True)
 **Edge cases:** Two months with the same top total are both returned (that is the advantage over LIMIT 1). Months with no orders do not exist in the data, so they cannot win. NULL amounts are skipped by SUM. Group by year too, or the same month in two years gets merged (the `%Y-%m` label already includes the year).
 **Likely follow-ups:**
 - How to get only one month? Add `ORDER BY total DESC LIMIT 1` (TOP 1 in SQL Server).
-- How to see growth between months? That is Q34 (LAG).
+- How to see growth between months? That is {{Q34}} (LAG).
 **Common mistakes:** Grouping by month name or month number only, which merges January 2025 and January 2026.
 
 ### Q23 ⭐⭐ 🟡 Use a subquery with HAVING: find departments whose headcount is above the average headcount per department.
@@ -1491,7 +1555,7 @@ res = (cnt[cnt.headcount > cnt.headcount.mean()].merge(departments, on='dept_id'
 #        IT          3
 #     Sales          3
 ```
-**Edge cases:** Finance has zero employees and appears in no group, so it is not in the average (average would be 2.0 if Finance counted as 0: then Sales and IT still qualify but the logic changes; see Q55). NULL dept_id forms its own group.
+**Edge cases:** Finance has zero employees and appears in no group, so it is not in the average (average would be 2.0 if Finance counted as 0: then Sales and IT still qualify but the logic changes; see {{Q55}}). NULL dept_id forms its own group.
 **Likely follow-ups:**
 - Why not WHERE? Because the count does not exist until after GROUP BY.
 - What if zero-employee departments must count? Start from `departments` with a LEFT JOIN and `COUNT(e.emp_id)`.
@@ -1557,9 +1621,9 @@ tot = employees.groupby('dept_id').salary.sum()
 big = tot[tot > tot.mean()].index
 result = employees[employees.dept_id.isin(big)][['name']].sort_values('name').reset_index(drop=True)
 ```
-**Edge cases:** NOT IN at any level breaks if the inner list has a NULL (see Q18). Every derived table needs an alias in MySQL/PostgreSQL. SQL Server does not allow an ORDER BY inside a subquery without TOP.
+**Edge cases:** NOT IN at any level breaks if the inner list has a NULL (see {{Q18}}). Every derived table needs an alias in MySQL/PostgreSQL. SQL Server does not allow an ORDER BY inside a subquery without TOP.
 **Likely follow-ups:**
-- Do CTEs make it faster? Usually no, same plan (see Q28).
+- Do CTEs make it faster? Usually no, same plan (see {{Q28}}).
 - Is there a hard limit on depth? Databases have large limits; the practical limit is human.
 **Common mistakes:** Nesting because it 'works', then being unable to explain or debug it in the interview. Name CTEs after the business meaning (`dept_cost`), not `cte1`.
 
@@ -1613,7 +1677,8 @@ res = employees[employees.salary == employees.salary.max()][['name','salary']].s
 **Edge cases:** Ties give several rows. Empty table: MAX is NULL, `salary = NULL` is never true, so you get no rows. NULL salaries are ignored by MAX.
 **Likely follow-ups:**
 - Alternative? `ORDER BY salary DESC LIMIT 1` (TOP 1 / FETCH FIRST) gives one row only; `FETCH FIRST 1 ROWS WITH TIES` (PostgreSQL 13+, Oracle, SQL Server TOP 1 WITH TIES) keeps ties.
-- Second highest? Part 10 covers nth-highest.
+- "Now give the second highest salary." `SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);` returns 90000 here, and NULL if there is no second value. For ties, per department or Nth, use `DENSE_RANK()` ({{Book 2 Part 1 Q15}} and Part 10).
+
 **Common mistakes:** Writing `WHERE salary = MAX(salary)` (error), or using `salary > ...` and getting an empty answer.
 
 ### Q26 ⭐⭐ 🟡 What do ANY, ALL and SOME do with a subquery? Give an example.
@@ -1624,7 +1689,7 @@ res = employees[employees.salary == employees.salary.max()][['name','salary']].s
 - `= ANY (subquery)` is the same as `IN`. `<> ALL (subquery)` is the same as `NOT IN`.
 - `salary > ALL (HR salaries)` means higher than the best-paid HR person.
 - `salary > ANY (Sales salaries)` means higher than the lowest-paid Sales person.
-- Supported in PostgreSQL, MySQL, SQL Server, Oracle. **SQLite does not support ANY/ALL**, so the queries below with ANY/ALL were not run here; I ran the MAX/MIN equivalents.
+- Supported in PostgreSQL, MySQL, SQL Server, Oracle and DuckDB. **SQLite does not support ANY/ALL**, so I ran the ANY/ALL queries in DuckDB and the MAX/MIN equivalents in SQLite; the results match.
 **Example:** HR salaries are 50,000 and 60,000. Earning more than ALL of them means above 60,000.
 **Sample data:**
 
@@ -1643,7 +1708,7 @@ res = employees[employees.salary == employees.salary.max()][['name','salary']].s
 
 **SQL:**
 ```sql
--- PostgreSQL / MySQL / SQL Server / Oracle (not run here: SQLite lacks ANY/ALL)
+-- PostgreSQL / MySQL / SQL Server / Oracle (run in DuckDB; SQLite lacks ANY/ALL)
 SELECT name, salary FROM employees
 WHERE salary > ALL (SELECT salary FROM employees WHERE dept_id = 1);   -- HR
 
@@ -1693,7 +1758,7 @@ any_res = employees[employees.salary > employees.loc[employees.dept_id == 2, 'sa
 
 ### Q27 ⭐⭐ 🟡 Find the cities that have more customers than the average city (subquery on grouped data).
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Can you filter groups against an average of groups (same pattern as Q23)?
+**What the interviewer is checking:** Can you filter groups against an average of groups (same pattern as {{Q23}})?
 **Say this in the interview:** "Count customers per city, average those counts, and keep the cities above the average. The average is computed in a subquery over the grouped counts."
 **Explain simply:**
 - Inner query: customers per city (3, 2, 1, 1). Average = 7/4 = 1.75.
@@ -1753,7 +1818,7 @@ res = c[c.customers > c.customers.mean()].sort_values(['customers','city'], asce
 - A CTE exists only for the one statement that follows it; nothing is saved afterwards.
 - PostgreSQL 12+ inlines a non-recursive CTE used once (like a subquery) and computes a CTE used two or more times once and reuses it (you can force either way with MATERIALIZED / NOT MATERIALIZED); before version 12 it always computed it separately (from memory / not run here). SQL Server and MySQL 8 generally treat it like a subquery or derived table (SQL Server may re-evaluate a CTE referenced twice). Oracle may materialise it, or inline it.
 - So: same result always; speed differs only by engine and version. Check with `EXPLAIN`.
-- A temp table, by contrast, really stores data (Q15).
+- A temp table, by contrast, really stores data ({{Q15}}).
 **Example:** Averaging salaries and listing people above average: both forms below give the same answer. In SQLite the plans for both are listed under Output.
 **Sample data:**
 
@@ -2444,7 +2509,7 @@ result = employees[employees.salary > employees.avg_sal].sort_values(['dept_id',
 **Say this in the interview:** "Yes. Most databases let you put WITH in front of INSERT, UPDATE or DELETE, or use a CTE inside INSERT ... SELECT. PostgreSQL even lets the CTE itself contain the DELETE or UPDATE with RETURNING."
 **Explain simply:**
 - The CTE just prepares the list of rows; the INSERT/UPDATE/DELETE then uses it like any table.
-- **SQLite / PostgreSQL / SQL Server / MySQL 8**: `WITH ... UPDATE` and `WITH ... DELETE` work (SQL Server needs the previous statement to end with `;`). `INSERT ... WITH ... SELECT` works everywhere that supports CTEs; the position of WITH differs (PostgreSQL and SQLite also allow it before INSERT).
+- **SQLite / PostgreSQL / SQL Server / MySQL 8**: `WITH ... UPDATE` and `WITH ... DELETE` work (SQL Server needs the previous statement to end with `;`). For INSERT the position of WITH differs: PostgreSQL, SQL Server and SQLite put it first (`WITH ... INSERT INTO ... SELECT`); MySQL 8 and Oracle put it after (`INSERT INTO ... WITH ... SELECT`).
 - **SQL Server** can also update or delete through the CTE directly: `WITH c AS (...) DELETE FROM c;` changes the underlying table (not run here).
 - **PostgreSQL** allows data-modifying CTEs: `WITH d AS (DELETE FROM t WHERE ... RETURNING *) INSERT INTO archive SELECT * FROM d;` (not run here). Oracle: do not put WITH in front of UPDATE/DELETE; put it inside a subquery (not run here).
 **Example:** HR housekeeping: give HR staff +5,000, copy leavers to an archive table, then remove them from the live table.
@@ -2531,14 +2596,14 @@ employees = employees[~employees.emp_id.isin(leavers.emp_id)]                   
 - Version dates in the table are from my knowledge of the vendors' release notes (I did not re-check them here); verify for your exact version.
 - Ask which database and version the team uses; interviews often do not care, but job tasks do.
 **Example:** A company still on MySQL 5.7 cannot run `WITH`; the same logic goes into a subquery in FROM.
-**Sample data:** the 8-row `employees` table from Q1 (department totals: 1 = 110,000; 2 = 150,000; 3 = 300,000; 4 = 40,000).
+**Sample data:** the 8-row `employees` table from {{Q1}} (department totals: 1 = 110,000; 2 = 150,000; 3 = 300,000; 4 = 40,000).
 **SQL:**
 ```sql
 -- Portable basic CTE (same text in PostgreSQL, SQL Server, MySQL 8+, Oracle, SQLite)
 WITH dept_cost AS (SELECT dept_id, SUM(salary) AS cost FROM employees GROUP BY dept_id)
 SELECT dept_id, cost FROM dept_cost WHERE cost > 100000;
 
--- Recursive: PostgreSQL / MySQL / SQLite need the word RECURSIVE (run here in SQLite)
+-- Recursive: PostgreSQL and MySQL need the word RECURSIVE; SQLite accepts it but does not require it
 WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 3)
 SELECT i FROM n;
 -- SQL Server and Oracle: same but write 'WITH n(i) AS ...' without RECURSIVE (not run here)
@@ -2570,10 +2635,10 @@ Recursive demo result (SQLite):
 |---|---|---|
 | PostgreSQL | Yes, since 8.4 (2009) | Needs `RECURSIVE` keyword for recursive CTEs; supports data-modifying CTEs; `MATERIALIZED` hints from 12 |
 | SQL Server | Yes, since 2005 | No `RECURSIVE` keyword; previous statement must end with `;`; `OPTION (MAXRECURSION n)` limits depth (default 100) |
-| MySQL | Yes, only from 8.0 | 5.7 and older: **no CTEs**, use derived tables, temp tables or views; `RECURSIVE` keyword needed |
+| MySQL | Yes, only from 8.0 | 5.7 and older: **no CTEs**, use derived tables, temp tables or views; `RECURSIVE` keyword needed. 8.0 reached end of life in April 2026; 8.4 is a supported LTS line |
 | MariaDB | Yes, since 10.2 | Similar to MySQL |
-| Oracle | Yes, 'subquery factoring', since 9i R2; recursive since 11gR2 | No `RECURSIVE` keyword; recursive CTE needs a column alias list; scalar SELECT needs `FROM dual` |
-| SQLite | Yes, since 3.8.3 | Needs `RECURSIVE` |
+| Oracle | Yes, 'subquery factoring', since 9i R2; recursive since 11gR2 | No `RECURSIVE` keyword; recursive CTE needs a column alias list; before release 23, a SELECT without a table needs `FROM dual` |
+| SQLite | Yes, since 3.8.3 | `RECURSIVE` is accepted but optional |
 
 **pandas equivalent:** (pandas has no CTE syntax; a named variable plays the same role)
 ```python
@@ -2595,7 +2660,7 @@ result = dept_cost[dept_cost.cost > 100000]
 - PostgreSQL 11 and older always materialized a CTE (it acted as a wall the optimizer could not see through). From PostgreSQL 12, a CTE is inlined by default if it is not recursive, has no side effects and is used only once. If you use it two or more times, it is materialized by default.
 - Use `MATERIALIZED` when the CTE is expensive and used many times, or when you want a guaranteed single computation. Use `NOT MATERIALIZED` when you want a filter in the outer query to be pushed inside the CTE.
 - Other databases: SQL Server has no such keyword (CTEs are inlined, so a CTE used twice is calculated twice). Oracle uses hints `/*+ MATERIALIZE */` and `/*+ INLINE */`. MySQL 8 decides on its own. Check your version's docs (not run here).
-**Example:** HR report: 'average salary per department' is needed twice in one query (once to filter employees, once to show on the report). Materializing it means the 8 employee rows are grouped once instead of twice. On 8 rows nobody notices; on 80 million payroll rows it matters.
+**Example:** HR report: 'average salary per department' is needed twice in one query (once to filter employees, once to show on the report). Materializing it means the 8 employee rows are grouped once instead of twice. On 8 rows nobody notices; on 80 million payroll rows it matters. (The query below uses the CTE only once, just to show the keyword.)
 **Sample data:**
 `employees`
 
@@ -3039,7 +3104,7 @@ result = m[['name','salary','dept_avg']].sort_values('name')
 | 8 | Hari | 4 | 65000 |
 
 **SQL:**
-(PostgreSQL / DuckDB-style syntax; not run here, because SQLite has no LATERAL and DuckDB is not installed. The output below is worked out by hand and matches the pandas version, which was run.)
+(PostgreSQL / DuckDB-style syntax, run in DuckDB because SQLite has no LATERAL.)
 ```sql
 SELECT d.dept_name, t.name, t.salary
 FROM departments d
@@ -3434,7 +3499,7 @@ result = m[['emp_id','name']].drop_duplicates().sort_values('emp_id')
 - **Recursive CTE** = `WITH RECURSIVE name AS (starting rows UNION ALL rows built from name itself)`.
 - **Anchor** (first SELECT) gives the start, the **recursive part** (second SELECT) joins the CTE to the table to take one more step. It stops when the second part returns no rows.
 - Analyst uses: reporting lines and team size under a manager, product category trees, date or number series, bill of materials.
-- Dialects: PostgreSQL, MySQL 8, SQLite need `RECURSIVE`; SQL Server and Oracle write plain `WITH` (not run here).
+- Dialects: PostgreSQL and MySQL 8 need `RECURSIVE`; SQLite accepts it but does not require it; SQL Server and Oracle write plain `WITH` (not run here).
 **Example:** Meera (CEO) has Raj and Sita; Raj has Tom; Tom has Uma. Output shows each person's level in the hierarchy.
 **Sample data:**
 `org`
@@ -3494,7 +3559,7 @@ result = pd.DataFrame(rows, columns=['emp_id','name','level']).sort_values(['lev
 - Commands: PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)`; MySQL 8 `EXPLAIN ANALYZE` (8.0.18+); SQL Server 'Include Actual Execution Plan' or `SET STATISTICS IO, TIME ON`; Oracle `EXPLAIN PLAN FOR` then `DBMS_XPLAN.DISPLAY`; SQLite `EXPLAIN QUERY PLAN` (the only one run here).
 - Fair test: same data, warm cache, repeat 3 to 5 runs, ignore the first.
 **Example:** 'Employees above the company average' as a subquery vs as a CTE. SQLite produced the plans below; both scan `employees` and compute the average once.
-**Sample data:** same `employees` table as in Q40.
+**Sample data:** same `employees` table as in {{Q40}}.
 **SQL:**
 *subquery version*
 ```sql

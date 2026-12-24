@@ -26,7 +26,7 @@
 **Result (run in LibreOffice 24.2, both formulas):** C2 = Done, C3 = Pending.
 **Version note:** IF works in every version and in Google Sheets. Microsoft Support "IF function" lists Excel 2016 through 365/2024. You can nest up to 64 IFs.
 **Edge cases:** A blank cell counts as 0, so `B2>=12` is FALSE. Text such as "14" typed as text can behave differently from the number 14.
-**Likely follow-ups:** (1) "Can IF return another formula?" Yes, any value or formula. (2) "How do you test two things?" Wrap them in AND/OR (Q4).
+**Likely follow-ups:** (1) "Can IF return another formula?" Yes, any value or formula. (2) "How do you test two things?" Wrap them in AND/OR ({{Q4}}).
 **Common mistakes:** Forgetting quotes around text results; mixing up the true/false order; typing `=IF(B2>=12)` and getting FALSE.
 
 ### Q2 ⭐⭐⭐ 🟢 Write a formula that returns "Pass" if the marks in B2 are 40 or more, otherwise "Fail".
@@ -52,7 +52,7 @@
 **Result (run in LibreOffice 24.2):** C2 = Fail, C3 = Pass, C4 = Pass.
 **Version note:** Works in all versions and Google Sheets.
 **Edge cases:** Empty B cell counts as 0, so it shows Fail; use `=IF(B2="","",IF(B2>=40,"Pass","Fail"))` to leave it blank. Marks stored as text ("72") may misbehave: convert with VALUE.
-**Likely follow-ups:** (1) "Show Absent if blank?" Add an outer `IF(B2="","Absent",...)`. (2) "More than two outcomes?" Nested IF (Q3).
+**Likely follow-ups:** (1) "Show Absent if blank?" Add an outer `IF(B2="","Absent",...)`. (2) "More than two outcomes?" Nested IF ({{Q3}}).
 **Common mistakes:** Using `=>` instead of `>=`; using `>40`; forgetting quotes.
 
 ### Q3 ⭐⭐⭐ 🟢 How do you write a nested IF to give grades A, B, C and D based on marks?
@@ -137,8 +137,8 @@
 **Alternative:** `=SUMPRODUCT(--(B2:B9="Sales"))`, or a PivotTable (Insert > PivotTable, Dept in Rows, Emp ID in Values as Count).
 **Result (run in LibreOffice 24.2):** 5.
 **Version note:** All versions and Google Sheets.
-**Edge cases:** Trailing spaces ("Sales ") do not match; clean with TRIM. Wildcards `*` and `?` work in criteria (Q31 covers them).
-**Likely follow-ups:** (1) "Count Sales in Hyderabad only?" COUNTIFS (Q10). (2) "Count everything except Sales?" `=COUNTIF(B2:B9,"<>Sales")`.
+**Edge cases:** Trailing spaces ("Sales ") do not match; clean with TRIM. Wildcards `*` and `?` work in criteria ({{Q31}} covers them).
+**Likely follow-ups:** (1) "Count Sales in Hyderabad only?" COUNTIFS ({{Q10}}). (2) "Count everything except Sales?" `=COUNTIF(B2:B9,"<>Sales")`.
 **Common mistakes:** Forgetting quotes around Sales; selecting different-sized ranges; counting hidden duplicates of the same employee.
 
 ### Q6 ⭐⭐⭐ 🟢 What is the difference between COUNT, COUNTA, COUNTBLANK and COUNTIF?
@@ -149,7 +149,7 @@
 - COUNT: only numeric cells (dates are numbers too). Text and blanks are skipped.
 - COUNTA: every non-empty cell, including text and even `""` returned by a formula.
 - COUNTBLANK: truly empty cells and cells holding `""`.
-- COUNTIF: conditional count (Q5).
+- COUNTIF: conditional count ({{Q5}}).
 **Example:** A column of employee IDs, some missing, one number stored as text.
 **Sample sheet:**
 
@@ -169,7 +169,7 @@
 **Result (run in LibreOffice 24.2):** COUNT 3; COUNTA 6; COUNTBLANK 3; COUNTIF >200 = 2.
 **Version note:** All versions and Google Sheets. The `=""` handling was run in LibreOffice;
 **Edge cases:** Text-numbers are skipped by COUNT but counted by COUNTA. COUNTA counts `=""` but COUNTBLANK also counts it, so the two overlap.
-**Likely follow-ups:** (1) "Which counts only truly empty cells?" `ISBLANK` on each cell: it is FALSE for `""` (Q36 covers this). (2) "How do you count text cells?" `=COUNTIF(A2:A9,"*")`. In Excel this counts only text cells (3 here: Asha, the `=""` cell and the text 7). LibreOffice returned 6 on this sheet because it also matches numbers, so do not trust the LibreOffice number for this one.
+**Likely follow-ups:** (1) "Which counts only truly empty cells?" `ISBLANK` on each cell: it is FALSE for `""` ({{Q36}} covers this). (2) "How do you count text cells?" `=COUNTIF(A2:A9,"*")`. In Excel this counts only text cells (3 here: Asha, the `=""` cell and the text 7). LibreOffice returned 6 on this sheet because it also matches numbers, so do not trust the LibreOffice number for this one.
 **Common mistakes:** Using COUNT on a text column and getting 0; assuming COUNTA ignores formula blanks.
 
 ### Q7 ⭐⭐⭐ 🟢 How do you use SUMIF to total the salary of one department?
@@ -180,14 +180,14 @@
 - `SUMIF(range, criteria, sum_range)`: the range to test, the rule, then the numbers to add.
 - The two ranges must line up row for row.
 - If the range to test and the range to add are the same, you may leave out the third argument.
-**Example:** Monthly payroll cost of Sales (sample sheet from Q5).
-**Sample sheet:** Same table as Q5 (Dept in B2:B9, Salary in D2:D9).
+**Example:** Monthly payroll cost of Sales (sample sheet from {{Q5}}).
+**Sample sheet:** Same table as {{Q5}} (Dept in B2:B9, Salary in D2:D9).
 **Formula / Steps:** `=SUMIF(B2:B9,"Sales",D2:D9)`
 **Alternative:** `=SUMIFS(D2:D9,B2:B9,"Sales")` or `=SUMPRODUCT((B2:B9="Sales")*D2:D9)`.
 **Result (run in LibreOffice 24.2):** All three return 293000 (55000+62000+45000+80000+51000).
 **Version note:** All versions and Google Sheets.
 **Edge cases:** Text in the sum column is ignored. Salaries stored as text give 0; convert them first.
-**Likely follow-ups:** (1) "More than one condition?" SUMIFS (Q9). (2) "Sum for departments starting with S?" `"S*"`.
+**Likely follow-ups:** (1) "More than one condition?" SUMIFS ({{Q9}}). (2) "Sum for departments starting with S?" `"S*"`.
 **Common mistakes:** Giving ranges of different size; swapping the criteria and sum range; leaving out quotes.
 
 ### Q8 ⭐⭐⭐ 🟢 What is the difference between COUNTIF and COUNTIFS? Give an example.
@@ -199,7 +199,7 @@
 - COUNTIFS: `(range1, criteria1, range2, criteria2, ...)`, up to 127 pairs (Microsoft Support, "COUNTIFS function"). All ranges must be the same size.
 - COUNTIFS joins conditions with AND only; for OR add two COUNTIFs.
 **Example:** Sales staff versus Sales staff in Hyderabad.
-**Sample sheet:** Same as Q5.
+**Sample sheet:** Same as {{Q5}}.
 **Formula / Steps:** `=COUNTIF(B2:B9,"Sales")`; `=COUNTIFS(B2:B9,"Sales",C2:C9,"Hyderabad")`
 **Alternative:** `=SUMPRODUCT((B2:B9="Sales")*(C2:C9="Hyderabad"))`.
 **Result (run in LibreOffice 24.2):** 5 and 3 (E01, E04, E06).
@@ -217,7 +217,7 @@
 - `SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)` (Microsoft Support, "SUMIFS function": SUMIF's sum_range is third, SUMIFS' is first).
 - SUMIFS applies AND logic across all conditions.
 **Example:** Sales salary total versus Sales-in-Hyderabad salary total.
-**Sample sheet:** Same as Q5.
+**Sample sheet:** Same as {{Q5}}.
 **Formula / Steps:** `=SUMIF(B2:B9,"Sales",D2:D9)` and `=SUMIFS(D2:D9,B2:B9,"Sales",C2:C9,"Hyderabad")`
 **Alternative:** `=SUMPRODUCT((B2:B9="Sales")*(C2:C9="Hyderabad")*D2:D9)`.
 **Result (run in LibreOffice 24.2):** 293000 and 180000 (55000+45000+80000).
@@ -235,7 +235,7 @@
 - The comparison `">50000"` goes in quotes, with the operator inside.
 - All three must be true on the same row.
 **Example:** Well-paid Sales staff in Hyderabad.
-**Sample sheet:** Same as Q5 (B Dept, C City, D Salary).
+**Sample sheet:** Same as {{Q5}} (B Dept, C City, D Salary).
 **Formula / Steps:** `=COUNTIFS(B2:B9,"Sales",C2:C9,"Hyderabad",D2:D9,">50000")`
 **Alternative:** `=SUMPRODUCT((B2:B9="Sales")*(C2:C9="Hyderabad")*(D2:D9>50000))`.
 **Result (run in LibreOffice 24.2):** 2 (E01 at 55000 and E06 at 80000). E04 earns 45000, so is excluded.
@@ -304,7 +304,7 @@
 **Explain simply:**
 - `&` is the "join" operator.
 - You must add the space yourself, as `" "`.
-- CONCATENATE, CONCAT and TEXTJOIN do the same job (compared in Q35).
+- CONCATENATE, CONCAT and TEXTJOIN do the same job (compared in {{Q35}}).
 **Example:** Build full names for an offer-letter mail merge.
 **Sample sheet:**
 
@@ -320,7 +320,7 @@
 **Result (run in LibreOffice 24.2):** `&`: "Asha Rao", "Imran  Khan" (double space), "Meena " (stray space). TRIM: "Asha Rao", "Imran Khan", "Meena". TEXTJOIN (ignore empty TRUE): "Asha Rao", "Imran  Khan" (still a double space, because it only skips empty cells, not the space inside A3), "Meena". So TRIM is the safer cleaner when names carry stray spaces.
 **Version note:** `&` and CONCATENATE work everywhere. CONCAT: Microsoft Support page "CONCAT function" lists Excel 2016 to 365 and says it replaces CONCATENATE. TEXTJOIN: Excel 2019 and later.
 **Edge cases:** Blank last name leaves a trailing space; TRIM or TEXTJOIN fixes it. Dates join as serial numbers unless wrapped in TEXT.
-**Likely follow-ups:** (1) "Last name first?" `=B2&", "&A2`. (2) "Proper case?" `PROPER` (Q24).
+**Likely follow-ups:** (1) "Last name first?" `=B2&", "&A2`. (2) "Proper case?" `PROPER` ({{Q24}}).
 **Common mistakes:** Forgetting the space; joining numbers/dates without TEXT.
 
 ### Q14 ⭐⭐⭐ 🟢 What does the TODAY function do, and does its value change?
@@ -377,7 +377,7 @@
 - Equivalent logic: total of Sales / count of Sales.
 - If no row matches, you get #DIV/0!.
 **Example:** Compare average pay by department to spot pay gaps.
-**Sample sheet:** Same as Q5 (Dept in B2:B9, Salary in D2:D9).
+**Sample sheet:** Same as {{Q5}} (Dept in B2:B9, Salary in D2:D9).
 **Formula / Steps:** In a summary table with department names in H2:H4, use `=AVERAGEIF($B$2:$B$9,H2,$D$2:$D$9)`. Or PivotTable: Insert > PivotTable > Dept to Rows, Salary to Values > Value Field Settings > Average.
 **Alternative:** `=SUMIF(B2:B9,"Sales",D2:D9)/COUNTIF(B2:B9,"Sales")`.
 **Result (run in LibreOffice 24.2):** Sales 58600; HR 50000; Finance 70000. The SUMIF/COUNTIF version also gives 58600. A department with no staff ("Legal") gives #DIV/0!; wrapped in IFERROR it shows "No staff".
@@ -460,7 +460,7 @@
 **Alternative:** `=D2*10%*(B2>=4)*(C2>2)` (TRUE/FALSE become 1/0).
 **Result (run in LibreOffice 24.2):** 5000, 0, 0, 8000. Ravi has 2 years exactly, which is not "above 2", so no bonus.
 **Version note:** All versions and Google Sheets.
-**Edge cases:** Blank rating or tenure means no bonus. Tenure should be a number of years (see Q17), not a text label.
+**Edge cases:** Blank rating or tenure means no bonus. Tenure should be a number of years (see {{Q17}}), not a text label.
 **Likely follow-ups:** (1) "Different bonus by rating?" Nested IF or lookup. (2) "Rating 4 or tenure above 2?" Swap AND for OR.
 **Common mistakes:** Using `>` for rating (excludes 4); using `>=` for tenure; returning "" instead of 0, which breaks totals.
 
@@ -623,7 +623,7 @@
 **Alternative:** `=TEXT(A2,"mmmm")` gives the month name; `=TEXT(A2,"yyyy")` gives the year as text.
 **Result (run in LibreOffice):** Row 2: 2026, 3, 15, "March". Row 3: 2025, 12, 1, "December". Row 4: 2024, 7, 28, "July". `TEXT(A2,"yyyy")` returns text "2026" (ISNUMBER = FALSE), whereas YEAR returns a number.
 **Version note:** All versions and Google Sheets.
-**Edge cases:** If the cell holds text that looks like a date, the functions may error or misread (see Q29). A blank cell is treated as date 0: Excel returns year 1900 / month 1 / day 0; LibreOffice returned 1899 / 12 / 30 because its day 0 is 30-Dec-1899, so the two programs differ here.
+**Edge cases:** If the cell holds text that looks like a date, the functions may error or misread (see {{Q29}}). A blank cell is treated as date 0: Excel returns year 1900 / month 1 / day 0; LibreOffice returned 1899 / 12 / 30 because its day 0 is 30-Dec-1899, so the two programs differ here.
 **Likely follow-ups:** 1) First of the month? `=DATE(YEAR(A2),MONTH(A2),1)` (gives 01-Mar-2026). 2) Financial year? Use IF(MONTH>=4,...).
 **Common mistakes:** Using TEXT and then doing maths on the text result; typing dates as text.
 
@@ -674,7 +674,7 @@
 **Result (run in LibreOffice):** Without holidays 22; with the two holidays 20. INTL with Sunday-only weekend: 25.
 **Version note:** NETWORKDAYS exists in all modern Excel versions; NETWORKDAYS.INTL from Excel 2010. Google Sheets has both.
 **Edge cases:** Start and end are both counted if they are working days. If a holiday falls on a weekend it is not subtracted twice. A holiday typed as text gives `#VALUE!`. If the end date is earlier than the start you get a negative number.
-**Likely follow-ups:** 1) Many holidays? Keep a named holiday list. 2) Date after N working days? WORKDAY (see Q48).
+**Likely follow-ups:** 1) Many holidays? Keep a named holiday list. 2) Date after N working days? WORKDAY (see {{Q48}}).
 **Common mistakes:** Forgetting to lock the holiday range with `$`; using `end - start` (30 calendar days apart here, 31 if you count both ends, not 22).
 
 ### Q28 ⭐⭐ 🟢 How do you find the day of the week for a date?
@@ -1867,7 +1867,7 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Example:** Count of employees in "HR" who joined after 1-Jan-2025: `=COUNTIFS(A:A,"HR",B:B,">"&DATE(2025,1,1))` in either tool.
 **Formula / Steps:** Same formula in both. Google: `=ARRAYFORMULA(COUNTIFS(A2:A,E2:E4))` for several criteria (**not run here**).
 **Alternative:** Google Sheets QUERY function, Excel PivotTable.
-**Result:** Excel side: the COUNTIFS pattern is the same one run in Q8 and Q10 (LibreOffice 24.2). The Google Sheets formulas were not run here (no Sheets available); no sample sheet is given because both tools use identical syntax.
+**Result:** Excel side: the COUNTIFS pattern is the same one run in {{Q8}} and {{Q10}} (LibreOffice 24.2). The Google Sheets formulas were not run here (no Sheets available); no sample sheet is given because both tools use identical syntax.
 **Version note:** COUNTIFS/SUMIFS exist from Excel 2007; Sheets always has them.
 **Edge cases:** Dates as text, trailing spaces, and criteria like ">"&cell work the same way.
 **Likely follow-ups:** *Does COUNTIFS accept OR?* No; add two COUNTIFS or use SUMPRODUCT.

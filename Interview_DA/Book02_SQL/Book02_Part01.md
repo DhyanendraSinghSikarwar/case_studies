@@ -38,7 +38,7 @@ SELECT emp_name, department FROM Employees ORDER BY emp_id LIMIT 3;
 **Say this in the interview:** I list only the two columns after SELECT and name the table after FROM.
 **Explain simply:**
 - Columns are separated by commas; no comma after the last one.
-- Rows come back in no guaranteed order (see Q33).
+- Rows come back in no guaranteed order (see {{Q33}}).
 **Example:** For a headcount-by-name list, the HR team just needs name and department: 8 employees, 2 columns.
 **Sample data:** `Employees` (8 rows; manager_id blank = NULL, i.e. no manager):
 
@@ -79,7 +79,7 @@ res = emp[['emp_name', 'department']]
 Same result as the SQL (checked by running both).
 **Edge cases:** Duplicate rows are kept (use DISTINCT to remove). NULL departments would show as NULL.
 **Likely follow-ups:**
-- How do I rename a column? Use an alias (Q21).
+- How do I rename a column? Use an alias ({{Q21}}).
 - How to remove repeats? DISTINCT.
 **Common mistakes:** Trailing comma before FROM, or misspelling the column name.
 
@@ -130,7 +130,7 @@ Same result as the SQL (checked by running both).
 **Edge cases:** NULL salary rows never pass `> 50000` (unknown is not true). Empty result is valid, not an error.
 **Likely follow-ups:**
 - How to include 50,000? Use `>=`.
-- Can WHERE use aggregates like AVG? No, use HAVING (Q26).
+- Can WHERE use aggregates like AVG? No, use HAVING ({{Q26}}).
 **Common mistakes:** Writing `salary > '50,000'` with a comma or quotes, or using `=>` instead of `>=`.
 
 ### Q4 ⭐⭐⭐ 🟢 Write a query to find employees who work in 'Sales' or 'HR' and earn more than 50,000. Why do you need brackets when mixing AND with OR?
@@ -204,7 +204,7 @@ Same result as the SQL (checked by running both).
 - Default is **ASC** (ascending: A to Z, small to large, oldest to newest).
 - **DESC** reverses it.
 - Without ORDER BY the row order is not guaranteed.
-- Add a second column to break ties (Q34): here two people earn 90,000.
+- Add a second column to break ties ({{Q34}}): here two people earn 90,000.
 **Example:** Payroll wants the salary list top to bottom: 90,000 first, 38,000 last.
 **Sample data:** `Employees` (8 rows; manager_id blank = NULL, i.e. no manager):
 
@@ -244,10 +244,10 @@ emp = pd.read_sql('SELECT * FROM Employees', conn)  # or pd.read_csv(...)
 res = emp.sort_values(['salary', 'emp_id'], ascending=[False, True])[['emp_name', 'salary']]
 ```
 Same result as the SQL (checked by running both).
-**Edge cases:** Tied salaries (Anita and Priya) appear in unpredictable order unless you add emp_id. NULL salaries sort first in SQLite/MySQL/SQL Server ascending, last in PostgreSQL/Oracle (Q35).
+**Edge cases:** Tied salaries (Anita and Priya) appear in unpredictable order unless you add emp_id. NULL salaries sort first in SQLite/MySQL/SQL Server ascending, last in PostgreSQL/Oracle ({{Q35}}).
 **Likely follow-ups:**
 - Is ASC needed? No, optional.
-- Sort by two columns? Comma-separate them (Q18).
+- Sort by two columns? Comma-separate them ({{Q18}}).
 **Common mistakes:** Writing `DESC` before the column name, or assuming the table is already stored in sorted order.
 
 ### Q6 ⭐⭐⭐ 🟢 What does DISTINCT do? Write a query to list each department name only once from the Employees table.
@@ -256,7 +256,7 @@ Same result as the SQL (checked by running both).
 **Say this in the interview:** DISTINCT returns each unique value once. For department it gives HR, Sales, IT and Finance one time each.
 **Explain simply:**
 - Eight rows but only four departments, so repeats get collapsed.
-- DISTINCT looks at the whole selected row, not just one column (Q19).
+- DISTINCT looks at the whole selected row, not just one column ({{Q19}}).
 - It sorts or hashes internally, so it costs time on big tables.
 **Example:** A manager asks which departments exist: 8 employees, 4 departments.
 **Sample data:** `Employees` (8 rows; manager_id blank = NULL, i.e. no manager):
@@ -294,9 +294,9 @@ res = emp[['department']].drop_duplicates()
 Same result as the SQL (checked by running both).
 **Edge cases:** NULL counts as one distinct value (all NULLs are grouped). Output order is not guaranteed; add ORDER BY if you need it. Case differences ('hr' vs 'HR') count as different in most databases.
 **Likely follow-ups:**
-- Count the distinct ones? `COUNT(DISTINCT department)` (Q43).
-- Alternative? GROUP BY department (Q44).
-**Common mistakes:** Using DISTINCT to hide duplicates caused by a wrong join (Q56).
+- Count the distinct ones? `COUNT(DISTINCT department)` ({{Q43}}).
+- Alternative? GROUP BY department ({{Q44}}).
+**Common mistakes:** Using DISTINCT to hide duplicates caused by a wrong join ({{Q56}}).
 
 ### Q7 ⭐⭐⭐ 🟢 Write a query to show the 5 highest-paid employees. How does this differ across databases (LIMIT, TOP, FETCH FIRST)?
 **Asked at:** commonly asked (no company-specific report found)
@@ -349,7 +349,7 @@ emp = pd.read_sql('SELECT * FROM Employees', conn)  # or pd.read_csv(...)
 res = emp.sort_values(['salary', 'emp_id'], ascending=[False, True]).head(5)[['emp_name', 'salary']]
 ```
 Same result as the SQL (checked by running both).
-**Edge cases:** Fewer than 5 rows in the table just returns what exists. Ties at the cutoff are cut arbitrarily unless you use WITH TIES (Q59).
+**Edge cases:** Fewer than 5 rows in the table just returns what exists. Ties at the cutoff are cut arbitrarily unless you use WITH TIES ({{Q59}}).
 **Likely follow-ups:**
 - Older Oracle? Use `WHERE ROWNUM <= 5` on a sorted subquery.
 - Keep ties? `FETCH FIRST 5 ROWS WITH TIES` or RANK().
@@ -404,7 +404,7 @@ emp = pd.read_sql('SELECT * FROM Employees', conn)  # or pd.read_csv(...)
 res = emp.loc[emp['manager_id'].isna(), ['emp_id', 'emp_name']]
 ```
 Same result as the SQL (checked by running both).
-**Edge cases:** If the 'blank' is an empty string rather than NULL (common in CSV imports), IS NULL misses it (Q48).
+**Edge cases:** If the 'blank' is an empty string rather than NULL (common in CSV imports), IS NULL misses it ({{Q48}}).
 **Likely follow-ups:**
 - Not null? `IS NOT NULL`.
 - Replace NULL with a value? COALESCE(manager_id, 0).
@@ -435,7 +435,7 @@ SELECT NULL = NULL AS null_eq_null,
 **Edge cases:** SQLite shows true as 1 and false as 0; NULL stays NULL (unknown). Oracle treats '' as NULL, other databases do not. NULL + 5 is NULL.
 **Likely follow-ups:**
 - COUNT(*) vs COUNT(col)? The latter skips NULLs.
-- NULL in ORDER BY / DISTINCT? Q35 and Q6.
+- NULL in ORDER BY / DISTINCT? {{Q35}} and {{Q6}}.
 **Common mistakes:** Treating NULL as zero in calculations, or filtering with `= NULL`.
 
 ### Q10 ⭐⭐⭐ 🟢 Write a query to find employees whose name starts with 'A'. What do the `%` and `_` wildcards in LIKE mean?
@@ -446,7 +446,7 @@ SELECT NULL = NULL AS null_eq_null,
 - `%` = any text of any length (even empty).
 - `_` = exactly one character.
 - `'A%'` starts with A; `'%A'` ends with A; `'%A%'` contains A.
-- Case sensitivity depends on the database (Q29).
+- Case sensitivity depends on the database ({{Q29}}).
 **Example:** Find employees whose name starts with A: Anita, Arjun, Amit.
 **Sample data:** `Employees` (8 rows; manager_id blank = NULL, i.e. no manager):
 
@@ -494,13 +494,13 @@ Same result as the SQL (checked by running both).
 **Edge cases:** SQLite and MySQL LIKE ignore case by default; PostgreSQL LIKE is case-sensitive (use ILIKE). Leading `%` cannot use an ordinary index. NULL names are never matched.
 **Likely follow-ups:**
 - Ends with 'a'? `LIKE '%a'`.
-- Search for a literal %? ESCAPE (Q58).
+- Search for a literal %? ESCAPE ({{Q58}}).
 **Common mistakes:** Using `=` with a wildcard (`= 'A%'`) which matches the literal text only.
 
 ### Q11 ⭐⭐⭐ 🟢 Write a query to find employees hired between 1 Jan 2023 and 31 Dec 2023. Is BETWEEN inclusive of both ends?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Date filtering and inclusive BETWEEN.
-**Say this in the interview:** Yes, BETWEEN includes both ends, so employees hired on 1 Jan or 31 Dec are included. Watch out if the column also stores time of day (Q42).
+**Say this in the interview:** Yes, BETWEEN includes both ends, so employees hired on 1 Jan or 31 Dec are included. Watch out if the column also stores time of day ({{Q42}}).
 **Explain simply:**
 - `BETWEEN a AND b` is the same as `>= a AND <= b`.
 - Order matters: low value first, otherwise nothing is returned.
@@ -554,7 +554,7 @@ Same result as the SQL (checked by running both).
 **Explain simply:**
 - `city IN ('A','B','C')` = `city = 'A' OR city = 'B' OR city = 'C'`.
 - The list can also come from a subquery.
-- NOT IN is the opposite (careful with NULLs, Q37).
+- NOT IN is the opposite (careful with NULLs, {{Q37}}).
 **Example:** Hiring in three metro offices: Hyderabad, Bengaluru, Pune. Vikram in Chennai is out.
 **Sample data:** `Employees` (8 rows; manager_id blank = NULL, i.e. no manager):
 
@@ -596,7 +596,7 @@ Same result as the SQL (checked by running both).
 **Edge cases:** NULL city never matches IN. Text values are case-sensitive in some databases. Huge lists are better placed in a table and joined.
 **Likely follow-ups:**
 - Same result as OR? Yes.
-- IN vs BETWEEN? IN is a list, BETWEEN is a range (Q25).
+- IN vs BETWEEN? IN is a list, BETWEEN is a range ({{Q25}}).
 **Common mistakes:** Forgetting quotes around text or mixing AND with city names (`city = 'A' AND city = 'B'` returns nothing).
 
 ### Q13 ⭐⭐⭐ 🟡 In what order does SQL actually run the clauses FROM, WHERE, SELECT, ORDER BY and LIMIT? Why does the order matter?
@@ -626,7 +626,7 @@ LIMIT 2;                  -- 5. LIMIT (SELECT is step 3)
 **Edge cases:** Real optimisers may reorder internally, but results behave as if this order holds. Window functions run after WHERE/GROUP BY/HAVING, before ORDER BY.
 **Likely follow-ups:**
 - Where do aggregates filter? HAVING runs after GROUP BY.
-- Why alias fails in WHERE? Q14.
+- Why alias fails in WHERE? {{Q14}}.
 **Common mistakes:** Assuming SELECT runs first, or putting LIMIT before ORDER BY mentally.
 
 ### Q14 ⭐⭐⭐ 🟡 Why can you use a column alias in ORDER BY but not in WHERE?
@@ -733,7 +733,7 @@ A typical follow-up chain, in the words an interviewer would use:
 - "What if there is no second salary?" No row; wrap it in `SELECT (...)` to get NULL.
 - "Do it without LIMIT." `SELECT MAX(salary) FROM Employees WHERE salary < (SELECT MAX(salary) FROM Employees);` or DENSE_RANK() (Part 5).
 - "Now per department." Use DENSE_RANK() with PARTITION BY department (Part 5).
-**Common mistakes:** Leaving out DISTINCT (Q20) or returning an empty set instead of NULL.
+**Common mistakes:** Leaving out DISTINCT ({{Q20}}) or returning an empty set instead of NULL.
 
 ### Q16 ⭐⭐⭐ 🟡 Write a query to find the 3rd highest (Nth highest) salary using ORDER BY with LIMIT/OFFSET. What goes wrong when two people share the same salary?
 **Asked at:** Service MNCs (Dataquest-style 3rd highest salary question); no company-specific report found.
@@ -892,9 +892,9 @@ emp = pd.read_sql('SELECT * FROM Employees', conn)  # or pd.read_csv(...)
 res = emp.sort_values(['department', 'salary'], ascending=[True, False], kind='stable')[['department', 'emp_name', 'salary']]
 ```
 Same result as the SQL (checked by running both).
-**Edge cases:** Ties on both columns have no guaranteed order; add emp_id. NULL departments cluster at one end (Q35).
+**Edge cases:** Ties on both columns have no guaranteed order; add emp_id. NULL departments cluster at one end ({{Q35}}).
 **Likely follow-ups:**
-- Sort by column position? Possible but not recommended (Q40).
+- Sort by column position? Possible but not recommended ({{Q40}}).
 - Mixed sort in pandas? Pass a list to `ascending`.
 **Common mistakes:** Thinking `ORDER BY department, salary DESC` applies DESC to both columns; DESC only affects the column it follows.
 
@@ -1047,7 +1047,7 @@ emp = pd.read_sql('SELECT * FROM Employees', conn)  # or pd.read_csv(...)
 res = emp.assign(**{'Annual Pay': emp['salary'] * 12}).rename(columns={'emp_name': 'Employee Name'})[['Employee Name', 'Annual Pay']].head(4)
 ```
 Same result as the SQL (checked by running both).
-**Edge cases:** Assumes salary is monthly, as the question says. A NULL salary gives NULL annual pay. Aliases cannot be used in WHERE (Q14).
+**Edge cases:** Assumes salary is monthly, as the question says. A NULL salary gives NULL annual pay. Aliases cannot be used in WHERE ({{Q14}}).
 **Likely follow-ups:**
 - Alias for a table? `FROM Employees e`, used in joins.
 - Same alias twice? Avoid, it confuses ORDER BY.
@@ -1061,7 +1061,7 @@ Same result as the SQL (checked by running both).
 - **Comparison operator** = a symbol that compares two values and answers true or false for each row.
 - `=` equal, `<>` not equal (the official SQL standard), `!=` not equal (works in almost every database, including MySQL, PostgreSQL, SQL Server, SQLite), `>=` greater than or equal, `<=` less than or equal.
 - Text goes in single quotes (`'HR'`); numbers do not.
-- Catch: rows where department is **NULL** (unknown) are also dropped by `<>` - see Q36.
+- Catch: rows where department is **NULL** (unknown) are also dropped by `<>` - see {{Q36}}.
 **Example:** In an 8-person company, "everyone outside HR" should be 6 people if 2 are in HR. Here Sam has no department recorded, so the query returns 5, not 6.
 **Sample data:** `employees`
 
@@ -1185,7 +1185,7 @@ result = employees.loc[~employees.salary.between(50000, 70000), ['emp_name', 'sa
 result = employees.loc[~employees.emp_name.str.startswith('A'), ['emp_name']]
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** Sam (NULL department) is excluded from the NOT IN result; 50,000 and 70,000 themselves are excluded from NOT BETWEEN because the range ends are inclusive. If the NOT IN list contains a NULL, you get zero rows (Q37).
+**Edge cases:** Sam (NULL department) is excluded from the NOT IN result; 50,000 and 70,000 themselves are excluded from NOT BETWEEN because the range ends are inclusive. If the NOT IN list contains a NULL, you get zero rows ({{Q37}}).
 **Likely follow-ups:**
 - Is `NOT BETWEEN` inclusive? The inner range is inclusive, so the boundary values are NOT returned.
 - Is `NOT x = 5` valid? Yes, same as `x <> 5`.
@@ -1304,7 +1304,7 @@ result = employees.loc[employees.department.isin(['IT', 'Sales'])
                       ['emp_name', 'department', 'salary']]
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** `BETWEEN` with dates and timestamps can miss the last day (Q42). `IN` with a NULL in the list never matches NULL rows. Lists in `IN` can be a subquery.
+**Edge cases:** `BETWEEN` with dates and timestamps can miss the last day ({{Q42}}). `IN` with a NULL in the list never matches NULL rows. Lists in `IN` can be a subquery.
 **Likely follow-ups:**
 - IN vs OR? Same result; IN is shorter and easier to read.
 - Is BETWEEN inclusive in every database? Yes, in all the major ones.
@@ -1409,7 +1409,7 @@ WHERE salary = 80000
 result = employees.loc[(employees.salary == 80000) & (employees.city == 'Bengaluru') & (employees.hire_date == '2024-04-01'), ['emp_name']]
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** A text value with an apostrophe needs doubling: `'O''Brien'`. Dates with a time part (`2024-04-01 09:30:00`) will not equal a plain date - compare with a range (Q42). Dates stored as text compare alphabetically; ISO format makes that correct.
+**Edge cases:** A text value with an apostrophe needs doubling: `'O''Brien'`. Dates with a time part (`2024-04-01 09:30:00`) will not equal a plain date - compare with a range ({{Q42}}). Dates stored as text compare alphabetically; ISO format makes that correct.
 **Likely follow-ups:**
 - Why not use double quotes for text? In standard SQL they quote identifiers (names).
 - How to filter between two dates? `>= '2024-01-01' AND < '2025-01-01'`.
@@ -1577,7 +1577,7 @@ result = employees.sort_values(['hire_date', 'emp_id'], ascending=False).head(1)
 result = employees.sort_values(['hire_date', 'emp_id'], ascending=False).head(5)[['emp_id', 'emp_name', 'hire_date']]
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** Ties on the cut-off date (use `FETCH FIRST ... WITH TIES` in PostgreSQL 13+/Oracle to return all tied rows; or a window function `RANK()`). NULL hire dates: sort position depends on the database (Q35). Dates stored as text must be ISO `YYYY-MM-DD` to sort correctly.
+**Edge cases:** Ties on the cut-off date (use `FETCH FIRST ... WITH TIES` in PostgreSQL 13+/Oracle to return all tied rows; or a window function `RANK()`). NULL hire dates: sort position depends on the database ({{Q35}}). Dates stored as text must be ISO `YYYY-MM-DD` to sort correctly.
 **Likely follow-ups:**
 - Latest hire per department? Use `ROW_NUMBER() OVER (PARTITION BY department ORDER BY hire_date DESC)`.
 - Oldest hire? Use `ASC`.
@@ -1643,9 +1643,9 @@ result = employees.sort_values('salary', ascending=False).head(1)[['emp_id', 'em
 result = employees.loc[employees.salary == employees.salary.max(), ['emp_id', 'emp_name', 'salary']]
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** Ties (above). NULL salaries: `MAX` ignores them; `ORDER BY salary DESC` may put NULLs first in PostgreSQL (Q35), so `LIMIT 1` could return a NULL row. Empty table returns no rows.
+**Edge cases:** Ties (above). NULL salaries: `MAX` ignores them; `ORDER BY salary DESC` may put NULLs first in PostgreSQL ({{Q35}}), so `LIMIT 1` could return a NULL row. Empty table returns no rows.
 **Likely follow-ups:**
-- Make LIMIT 1 deterministic? Add a tie-breaker: `ORDER BY salary DESC, emp_id` (Q34).
+- Make LIMIT 1 deterministic? Add a tie-breaker: `ORDER BY salary DESC, emp_id` ({{Q34}}).
 - Return all tied rows with LIMIT? `FETCH FIRST 1 ROW WITH TIES` (PostgreSQL 13+, Oracle; not run here), or `RANK()`.
 **Common mistakes:** Assuming LIMIT 1 is always the full answer; forgetting DESC; not handling NULL salaries.
 
@@ -1698,7 +1698,7 @@ result = (candidates[(candidates.city == 'Hyderabad') & (candidates.status == 'S
           .head(10)[['candidate_name', 'interview_score']])
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** NULL score is kept but placed last. Kavya (Pune) and Imran (Rejected) are filtered out. Text values must match exactly - `'shortlisted'` vs `'Shortlisted'` may behave differently by database (Q29).
+**Edge cases:** NULL score is kept but placed last. Kavya (Pune) and Imran (Rejected) are filtered out. Text values must match exactly - `'shortlisted'` vs `'Shortlisted'` may behave differently by database ({{Q29}}).
 **Likely follow-ups:**
 - Top 10 per city? `ROW_NUMBER() OVER (PARTITION BY city ORDER BY interview_score DESC)`.
 - Exclude unscored candidates? Add `AND interview_score IS NOT NULL`.
@@ -1789,7 +1789,7 @@ result = employees.sort_values(['salary', 'emp_id'], ascending=[False, True]).he
 - A **tie** = two rows with the same sort value. The database may order tied rows either way.
 - Ravi and Karan earn 80,000; Divya and Omar earn 70,000. For the top 3, the third place is a tie between Divya (id 5) and Omar (id 8), so plain `salary DESC LIMIT 3` could return either.
 - Add a unique tie-breaker (`emp_id`) so the full sort order is fixed: here Divya wins because her id is lower.
-- Also important for paging (Q39): without a stable order, rows can repeat or vanish between pages.
+- Also important for paging ({{Q39}}): without a stable order, rows can repeat or vanish between pages.
 **Example:** Payroll wants the top 3 earners for a bonus. With ties at 70,000, an unstable query could pick Omar one day and Divya the next.
 **Sample data:** `employees`
 
@@ -2152,7 +2152,7 @@ result = employees.loc[(employees.department == 'HR') | ((employees.department =
 result = employees.loc[employees.department.isin(['HR', 'IT']) & (employees.salary > 60000), ['emp_name', 'department', 'salary']]
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** NULL conditions follow three-valued logic (Q36): `UNKNOWN OR TRUE` is TRUE. In pandas you must bracket every comparison yourself because `&` and `|` bind tighter than `==`, a different trap.
+**Edge cases:** NULL conditions follow three-valued logic ({{Q36}}): `UNKNOWN OR TRUE` is TRUE. In pandas you must bracket every comparison yourself because `&` and `|` bind tighter than `==`, a different trap.
 **Likely follow-ups:**
 - Rewrite `OR` of the same column? Use `IN`.
 - How would you debug it? Count rows with and without brackets and inspect the extras.
@@ -2166,7 +2166,7 @@ result = employees.loc[employees.department.isin(['HR', 'IT']) & (employees.sala
 - **LIMIT** = how many rows to return; **OFFSET** = how many rows to skip first.
 - Page 3 of size 10: skip (3 - 1) x 10 = 20 rows, return 10 (rows 21-30).
 - Dialects: MySQL `LIMIT 20, 10` or `LIMIT 10 OFFSET 20`; PostgreSQL/SQLite `LIMIT 10 OFFSET 20`; SQL Server and Oracle 12c+ `OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY` (SQL Server requires `ORDER BY`); neither run here.
-- Always include `ORDER BY` with a unique tie-breaker, otherwise pages can overlap or skip rows (Q33, Q34).
+- Always include `ORDER BY` with a unique tie-breaker, otherwise pages can overlap or skip rows ({{Q33}}, {{Q34}}).
 - Large offsets are slow because the database still reads the skipped rows; **keyset pagination** (`WHERE emp_id > last_seen_id ORDER BY emp_id LIMIT 10`) scales better.
 **Example:** An HR portal lists 8 employees. Page 3 at 10 per page is empty (only 8 rows exist). Using page size 3 shows page 3 as rows 7 and 8.
 **Sample data:** `employees`
@@ -2362,7 +2362,7 @@ result = (orders[(orders.status == 'Completed') & (od >= '2023-01-01') & (od < '
           .sort_values(['total_amount', 'order_id'], ascending=[False, True])[['order_id', 'total_amount', 'order_date']])
 ```
 (Checked: the pandas result is identical to the SQL output.)
-**Edge cases:** Status spelling or case (`'completed'` vs `'Completed'`, Q29); NULL `order_date` rows never match; no matching rows returns an empty table, not an error; the 2022 and 2024 orders are correctly excluded.
+**Edge cases:** Status spelling or case (`'completed'` vs `'Completed'`, {{Q29}}); NULL `order_date` rows never match; no matching rows returns an empty table, not an error; the 2022 and 2024 orders are correctly excluded.
 **Likely follow-ups:**
 - Total revenue for those orders? Replace the SELECT with `SUM(total_amount)`.
 - Top 3 only? Add `LIMIT 3` (`TOP 3` in SQL Server).
