@@ -138,7 +138,7 @@
 **Result (run in LibreOffice 24.2):** 5.
 **Version note:** All versions and Google Sheets.
 **Edge cases:** Trailing spaces ("Sales ") do not match; clean with TRIM. Wildcards `*` and `?` work in criteria ({{Q31}} covers them).
-**Likely follow-ups:** (1) "Count Sales in Hyderabad only?" COUNTIFS ({{Q10}}). (2) "Count everything except Sales?" `=COUNTIF(B2:B9,"<>Sales")`.
+**Likely follow-ups:** (1) "Count Sales in Hyderabad only?" COUNTIFS ({{Q10}}). (2) "Count everything except Sales?" `=COUNTIF(B2:B9,"<>Sales")`. (3) "Your count is one short. Why?" A cell reads "Sales " with a space; clean it with TRIM in a helper column.
 **Common mistakes:** Forgetting quotes around Sales; selecting different-sized ranges; counting hidden duplicates of the same employee.
 
 ### Q6 ⭐⭐⭐ 🟢 What is the difference between COUNT, COUNTA, COUNTBLANK and COUNTIF?
@@ -187,7 +187,7 @@
 **Result (run in LibreOffice 24.2):** All three return 293000 (55000+62000+45000+80000+51000).
 **Version note:** All versions and Google Sheets.
 **Edge cases:** Text in the sum column is ignored. Salaries stored as text give 0; convert them first.
-**Likely follow-ups:** (1) "More than one condition?" SUMIFS ({{Q9}}). (2) "Sum for departments starting with S?" `"S*"`.
+**Likely follow-ups:** (1) "More than one condition?" SUMIFS ({{Q9}}). (2) "Sum for departments starting with S?" `"S*"`. (3) "Your total does not match payroll. What do you check?" Salaries stored as text, spaces in department names, a range that stops too early, and hidden rows (SUMIF includes them).
 **Common mistakes:** Giving ranges of different size; swapping the criteria and sum range; leaving out quotes.
 
 ### Q8 ⭐⭐⭐ 🟢 What is the difference between COUNTIF and COUNTIFS? Give an example.
@@ -241,7 +241,7 @@
 **Result (run in LibreOffice 24.2):** 2 (E01 at 55000 and E06 at 80000). E04 earns 45000, so is excluded.
 **Version note:** COUNTIFS in Excel 2016 through 365 (Microsoft Support, "COUNTIFS function").
 **Edge cases:** "Above" means strictly greater; 50000 itself is excluded (use `">=50000"` otherwise). Put limits in cells with `">"&F1`.
-**Likely follow-ups:** (1) "Make threshold changeable?" `">"&F1`. (2) "Hyderabad or Bengaluru?" Add two COUNTIFS.
+**Likely follow-ups:** (1) "Make threshold changeable?" `">"&F1`. (2) "Hyderabad or Bengaluru?" Add two COUNTIFS. (3) Typical live chain: "Now the salary total for the same people" (SUMIFS with the same conditions), then "Show it without a formula" (filter or PivotTable).
 **Common mistakes:** Writing `>50000` unquoted; using different-sized ranges; typing `,` between criteria inside one string.
 
 ### Q11 ⭐⭐⭐ 🟢 What does IFERROR do, and when would you use it?
@@ -323,7 +323,7 @@
 **Likely follow-ups:** (1) "Last name first?" `=B2&", "&A2`. (2) "Proper case?" `PROPER` ({{Q24}}).
 **Common mistakes:** Forgetting the space; joining numbers/dates without TEXT.
 
-### Q14 ⭐⭐⭐ 🟢 What does the TODAY function do, and does its value change?
+### Q14 ⭐⭐ 🟢 What does the TODAY function do, and does its value change?
 **Asked at:** Commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you know TODAY is "volatile", meaning live, not fixed.
 **Say this in the interview:** "TODAY returns the current date from the computer clock. Yes, it changes: it recalculates every time the workbook recalculates or opens, so tomorrow it shows tomorrow's date."
@@ -434,7 +434,7 @@
 **Result (run in LibreOffice 24.2):** 0.1333 which is 13.3% (average headcount 135). Opening-headcount method gives 0.15 (15%).
 **Version note:** Plain arithmetic; works in every version and Google Sheets.
 **Edge cases:** A monthly rate must be annualised (monthly x 12, approximate) to compare with annual. Separate voluntary from involuntary exits; new joiners who leave within the period still count.
-**Likely follow-ups:** (1) "Voluntary attrition?" Count only resignations in the numerator. (2) "How to show by department?" COUNTIFS on department plus a PivotTable.
+**Likely follow-ups:** (1) "Voluntary attrition?" Count only resignations in the numerator. (2) "How to show by department?" COUNTIFS on department plus a PivotTable. (3) "Why average headcount and not opening?" Headcount changes during the period; opening alone overstates the rate in a growing team (15% against 13.3% here).
 **Common mistakes:** Dividing by closing headcount; mixing monthly leavers with annual headcount; counting transfers as exits.
 
 ### Q19 ⭐⭐⭐ 🟡 Write an IF formula that pays a 10% bonus only if the rating is 4 or more and tenure is above 2 years.
@@ -1311,7 +1311,7 @@
 2. Many cities? Put them in a list range.
 **Common mistakes:** Stacking two conditions on the same column; double counting rows that satisfy both ORs across columns.
 
-### Q50 ⭐⭐ 🟡 How do you flag duplicate employee IDs with COUNTIF?
+### Q50 ⭐⭐⭐ 🟡 How do you flag duplicate employee IDs with COUNTIF?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Anchored ranges and a practical data-cleaning formula.
 **Say this in the interview:** "I count how many times each ID appears in the full list with COUNTIF; if the count is above 1, it is a duplicate. To keep the first and flag only repeats, I use an expanding range."
@@ -1345,6 +1345,8 @@
 **Likely follow-ups:**
 1. Duplicates on two columns? COUNTIFS.
 2. Very large data? COUNTIF gets slow; use a pivot table or Remove Duplicates.
+3. Typical: "Which row would you keep, and why?" Ask what makes a row correct (latest date, filled fields) before deleting anything.
+4. "Find them without changing the data." Flag with a helper column, or use conditional formatting.
 **Common mistakes:** Forgetting $ so the range slides; deleting duplicates without checking which is the right record.
 
 ### Q51 ⭐⭐ 🟡 How do you count rows between two values (for example salary from 30,000 to 50,000) with COUNTIFS?
@@ -1832,8 +1834,10 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 ### Q66 ⭐ 🟢 Which functions in this part are available only in Excel 2019 or 365, and what do you use in Excel 2016?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Version awareness: will your file break on a colleague's older Excel?
-**Say this in the interview:** "IFS, SWITCH, MAXIFS, TEXTJOIN and CONCAT need Excel 2019 or 365. UNIQUE, FILTER and XLOOKUP need 2021 or 365. TEXTSPLIT needs 365 or 2024. For 2016 I use nested IF, INDEX/MATCH, SUMPRODUCT and the & sign."
-**Explain simply:** From Microsoft Support: IFS, SWITCH, MAXIFS, CONCAT and TEXTJOIN need Excel 2019 or later (or 365); UNIQUE, FILTER and XLOOKUP need 2021 or later; TEXTSPLIT, TEXTBEFORE and TEXTAFTER need 2024 or 365; GROUPBY, PIVOTBY and the REGEX functions need Microsoft 365.
+**Say this in the interview:** "IFS, SWITCH, MAXIFS, TEXTJOIN and CONCAT need Excel 2019 or 365. UNIQUE, FILTER and XLOOKUP need 2021 or 365. TEXTSPLIT needs 365 or 2024, and the REGEX functions need 365. For 2016 I use nested IF, INDEX/MATCH, SUMPRODUCT and the & sign."
+**Explain simply:**
+- A newer function typed in 365 does not exist in an older Excel, so the file shows #NAME? there.
+- The table shows the oldest Excel that has each function and what to type instead.
 **Example:** You send a 365 workbook with IFS to a manager on Excel 2016: the cell shows #NAME?.
 **Sample sheet / table:**
 
@@ -1845,7 +1849,8 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 | TEXTJOIN, CONCAT | 2019+ | `&` |
 | UNIQUE | 2021/365 | `SUMPRODUCT(1/COUNTIF())`, Remove Duplicates |
 | XLOOKUP | 365/2021 | INDEX/MATCH |
-| TEXTBEFORE/AFTER/SPLIT | 365 | LEFT/MID/FIND, Text to Columns |
+| TEXTBEFORE/AFTER/SPLIT | 2024/365 | LEFT/MID/FIND, Text to Columns |
+| REGEXTEST/EXTRACT/REPLACE | 365 | LEFT/MID/FIND, Power Query |
 
 **Formula / Steps:** `=MAXIFS(B2:B5,A2:A5,"HR")` becomes `=SUMPRODUCT(MAX((A2:A5="HR")*B2:B5))`
 **Alternative:** Check File > Account > About Excel to see your version.
@@ -2061,3 +2066,49 @@ Pivot route (not run here): select data > Insert > PivotTable > put Joined in Ro
 **Likely follow-ups:** *Annual rate?* Leavers in year / average headcount.
 **Common mistakes:** Using "<="&month end date with times; counting blanks as exits; dividing by closing headcount only.
 
+### Q75 ⭐⭐ 🟡 Live task: here is a raw employee list. Give me headcount, total and average salary by department, using formulas only. How do you make sure the numbers are right?
+**Asked at:** typical of a timed Excel or MIS test (not tied to a named company).
+**What the interviewer is checking:** Whether you look at the data before writing formulas, then check your result.
+**Say this in the interview:** "First I check for repeated IDs and untidy text. Then I count and add only the clean, first-time rows, and I tie the total back to the raw data."
+**Explain simply:**
+- Two traps are usually planted: a repeated employee row and a space after a department name.
+- `TRIM` removes the extra space.
+- A running `COUNTIF` numbers each ID: 1 = first time, 2 = repeat.
+- Say your checks aloud; the interviewer is listening for them.
+**Example:** Six rows: one ID appears twice and one department is typed as "Sales " with a space.
+**Sample sheet:**
+
+| | A (EmpID) | B (Dept) | C (Salary) |
+|---|---|---|---|
+| 2 | E101 | Sales | 50000 |
+| 3 | E102 | HR | 42000 |
+| 4 | E103 | IT | 60000 |
+| 5 | E104 | "Sales " | 55000 |
+| 6 | E102 | HR | 42000 |
+| 7 | E105 | IT | 65000 |
+
+**Formula / Steps:**
+1. D2, copied down (clean department): `=TRIM(B2)`
+2. E2, copied down (1 = first time this ID appears): `=COUNTIF($A$2:A2,A2)`
+3. Type Sales, HR, IT in G2:G4.
+4. H2 headcount: `=COUNTIFS($D$2:$D$7,G2,$E$2:$E$7,1)`
+5. I2 total: `=SUMIFS($C$2:$C$7,$D$2:$D$7,G2,$E$2:$E$7,1)`
+6. J2 average: `=I2/H2`
+
+**Alternative:** Remove Duplicates on a copy of the data, then a PivotTable; faster, but say what you removed.
+**Result (run in LibreOffice 24.2):**
+
+| Dept | Headcount | Total | Average |
+|---|---|---|---|
+| Sales | 2 | 105000 | 52500 |
+| HR | 1 | 42000 | 42000 |
+| IT | 2 | 125000 | 62500 |
+
+Check: 105000 + 42000 + 125000 = 272000, and the raw total 314000 minus the repeated 42000 is also 272000. Without `TRIM`, Sales would show only 1 person.
+**Version note:** All versions. In Microsoft 365, `UNIQUE` can list the departments for you.
+**Edge cases:** Same ID with different salaries is not a simple duplicate; ask which row is current.
+**Likely follow-ups:**
+1. "Now do it with a pivot table. Do the totals match?" Compare the grand total with 272000.
+2. "What would you automate if this came every month?" Power Query to trim and remove duplicates, then refresh.
+3. "Did you use AI for this? How would you check its formula?" Test it on a few rows you can add by hand.
+**Common mistakes:** Jumping to formulas without looking at the data; deleting rows in the original file; never checking the total.

@@ -30,7 +30,7 @@ Sheet `S`: G1 = 102.
 **Result:** Run in LibreOffice: column 3 returns `Finance`; `=VLOOKUP(G1,Master!A2:C6,2,FALSE)` returns `Ravi`.
 **Version note:** Works in every Excel version and Google Sheets.
 **Edge cases:** Key not found returns #N/A. Leaving out the 4th argument defaults to approximate match (Microsoft Support: "VLOOKUP function"). Duplicate keys: the first match wins.
-**Likely follow-ups:** 1) *Can it look left?* No, use INDEX-MATCH or XLOOKUP. 2) *What if you skip the 4th argument?* Approximate match, risky.
+**Likely follow-ups:** 1) *Can it look left?* No, use INDEX-MATCH or XLOOKUP. 2) *What if you skip the 4th argument?* Approximate match, risky. 3) A typical chain, one question after another: *write it* ({{Q3}}), *why does this row show #N/A?* ({{Q5}}), *do it with XLOOKUP or INDEX-MATCH* ({{Q8}}), *what if my Excel is old?* ({{Q11}}), *prove your totals are still right* (compare the count and sum of salaries before and after the lookup).
 **Common mistakes:** Forgetting FALSE; counting the column from the sheet instead of from the table's first column; leaving the key column not first in the table.
 
 ### Q2 ⭐⭐⭐ 🟢 What is the difference between exact match and approximate match in VLOOKUP, and which one do you use most often?
@@ -85,7 +85,7 @@ Sheet `S`: G1 = 102.
 **Result:** Run: IT, HR, Sales, Finance, HR.
 **Version note:** VLOOKUP and INDEX-MATCH work everywhere; XLOOKUP needs 2021/365.
 **Edge cases:** New joiners missing in Master give #N/A (see {{Q6}}). Use whole-column refs (`Master!$A:$C`) if the master grows.
-**Likely follow-ups:** 1) *Master grows?* Use an Excel Table or full columns. 2) *Two departments for one ID?* First match only.
+**Likely follow-ups:** 1) *Master grows?* Use an Excel Table or full columns. 2) *Two departments for one ID?* First match only. 3) Typical: *"How do you know all rows matched?"* `=COUNTIF(B2:B6,"#N/A")` should give 0, and spot-check two IDs against the master.
 **Common mistakes:** No `$`; table starting at the header but key not in first column; forgetting FALSE.
 
 ### Q4 ⭐⭐⭐ 🟢 What are the limitations of VLOOKUP?
@@ -133,7 +133,7 @@ Sheet `S`: G1 = 102.
 **Result:** Run: B2 `HR`, B3 `#N/A` (999 truly absent), B5 `#N/A` (space), B6 `Sales`; the fixed formula on A5 returns `IT`. Caution: LibreOffice returned `Finance` for the text "102" in A4 because it silently converts text to numbers; Excel returns #N/A there (from Microsoft documentation / memory: Excel treats text "102" and number 102 as different).
 **Version note:** All versions.
 **Edge cases:** Non-breaking spaces (CHAR(160), from web copy) are not removed by TRIM (see {{Q14}}).
-**Likely follow-ups:** 1) *How to tell missing vs mismatch?* Test with COUNTIF or LEN. 2) *Can you hide it?* {{Q6}}.
+**Likely follow-ups:** 1) *How to tell missing vs mismatch?* Test with COUNTIF or LEN. 2) *Can you hide it?* {{Q6}}. 3) Typical in a live test: *"Here is a failing row. Debug it while I watch."* Check in this order, aloud: is the ID in the master, is it text or number, are there spaces, is the range locked, is the 4th argument FALSE.
 **Common mistakes:** Hiding the error without finding the cause; fixing only one side of the mismatch.
 
 ### Q6 ⭐⭐⭐ 🟢 How do you hide or replace the #N/A error that VLOOKUP returns, for example with "Not found"?
@@ -232,16 +232,16 @@ Sheet `S`: G1 = 102.
 **What the interviewer is checking:** Real-world awareness that office files get shared across versions.
 **Say this in the interview:** "XLOOKUP is in Microsoft 365 and Excel 2021 and later. 2016 and 2019 do not have it, so for shared files I use INDEX-MATCH, which works everywhere."
 **Explain simply:**
-- Microsoft Support, "XLOOKUP function": "XLOOKUP is not available in Excel 2016 and Excel 2019." Its "Applies to" list names 365, 2024, 2021, 2019 and 2016, which contradicts that note; the note is the reliable statement. It also says you may still see XLOOKUP in workbooks made in newer versions.
+- Microsoft Support ("XLOOKUP function") says XLOOKUP is not available in Excel 2016 and 2019. A file made in a newer version may still open there, but the formula cannot recalculate.
 - Options for 2016/2019 colleagues: INDEX-MATCH; VLOOKUP; or send values only (Copy > Paste Special > Values) so no formula needs to run.
-- Excel for the web: not confirmed on the page I read.
+- Excel for the web and Microsoft 365 have it.
 **Example:** Your HR dashboard goes to a regional manager on Excel 2016.
 **Formula / Steps:** Replace `=XLOOKUP(A2,Master!A:A,Master!C:C)` with `=INDEX(Master!C:C,MATCH(A2,Master!A:A,0))`.
 **Alternative:** Paste as values; or share a PDF.
 **Result:** Not applicable to a version question. The INDEX-MATCH replacement was run on the {{Q1}} Master sheet with `103` in A2: it returns `IT`, the same as `VLOOKUP(A2,Master!A:C,3,FALSE)`; the XLOOKUP original is not run here.
 **Version note:** Google Sheets supports XLOOKUP (Google Docs Editors Help, "XLOOKUP function").
 **Edge cases:** In an old version, XLOOKUP cells show #NAME? after recalculation; cached values may display until then.
-**Likely follow-ups:** 1) *Find out the version?* File > Account > About Excel. 2) *Which do you default to?* INDEX-MATCH in mixed teams.
+**Likely follow-ups:** 1) *Find out the version?* File > Account > About Excel. 2) *Which do you default to?* INDEX-MATCH in mixed teams. 3) Typical: *"Are those old versions still supported?"* No: support for 2016 and 2019 ended in October 2025 and for 2021 in October 2026, but many offices still use them.
 **Common mistakes:** Sending an XLOOKUP workbook without checking recipients.
 
 ### Q12 ⭐⭐⭐ 🟡 Your VLOOKUP gave correct values yesterday, but after someone inserted a column in the lookup table it returns wrong values. Why, and how do you prevent it?
@@ -324,7 +324,7 @@ Sheet `S`: G1 = 102.
 **Likely follow-ups:** 1) *Why not rearrange columns?* Often the source is not yours. 2) *Names not unique?* Use two criteria ({{Q31}}).
 **Common mistakes:** Using VLOOKUP with a name in the wrong column and getting an unrelated value.
 
-### Q16 ⭐⭐⭐ 🟡 How do you pull data with VLOOKUP from a different sheet or a different workbook?
+### Q16 ⭐⭐ 🟡 How do you pull data with VLOOKUP from a different sheet or a different workbook?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Can you use sheet and external references?
 **Say this in the interview:** "I click the other sheet while building the table_array, which adds `Sheet name!`; for another workbook, I open it and select the range so Excel writes the file name in square brackets."
@@ -401,7 +401,7 @@ F1 = Feb.
 **Explain simply:**
 - 1 = the key column itself; 2 = next column; and so on.
 - Table A2:C6 has 3 columns, so 4 is out of range.
-- Microsoft Support ("VLOOKUP function"): "If col_index_num is greater than the number of columns in table-array, you'll get the #REF! error value." The same page's #VALUE! line is worded as "If the table_array is less than 1", which looks like a typo for col_index_num.
+- Microsoft Support ("VLOOKUP function"): "If col_index_num is greater than the number of columns in table-array, you'll get the #REF! error value."
 **Example:** Asking for column 4 in a three-column table.
 **Sample sheet:** Master as in {{Q1}}.
 **Formula / Steps:** `=VLOOKUP(103,Master!A2:C6,3,FALSE)`; too big: `=VLOOKUP(103,Master!A2:C6,4,FALSE)`; safe: `=VLOOKUP(103,Master!A2:E6,COLUMNS(Master!A2:E6),FALSE)` returns the last column.
@@ -800,7 +800,7 @@ F1 = Feb.
 ### Q35 ⭐⭐ 🟡 Which is faster on a large dataset: VLOOKUP, INDEX-MATCH or XLOOKUP, and what can you do to speed up lookups?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Practical sense of performance, not just function names.
-**Say this in the interview:** "On normal HR-sized data (tens of thousands of rows) the difference is not noticeable. What matters more is how I use them: exact match scans row by row, so I limit the range, avoid repeating the same lookup many times, and for very large sorted data use a binary search. I have not benchmarked them myself; the general view is that the three are close, with XLOOKUP and INDEX-MATCH tending to be at least as fast as VLOOKUP."
+**Say this in the interview:** "On normal HR-sized data (tens of thousands of rows) the difference is not noticeable. What matters more is how I use them: exact match scans row by row, so I limit the range, avoid repeating the same lookup many times, and for very large sorted data use a binary search. I would time it on the real file rather than promise that one function is faster."
 **Explain simply:**
 - Exact match = Excel checks rows from the top until it finds the key. Binary search = Excel jumps to the middle and halves the list each time, much faster, but the data must be sorted.
 - XLOOKUP supports binary search via search_mode 2 (ascending) or -2 (descending); unsorted data gives invalid results (Microsoft Support, "XLOOKUP function").
@@ -815,7 +815,7 @@ F1 = Feb.
 **Likely follow-ups:** 1) *Does sorting help exact match?* Not unless you use binary mode. 2) *Volatile functions?* OFFSET and INDIRECT recalculate constantly; avoid them.
 **Common mistakes:** Claiming a fixed "X is 10 times faster"; thousands of lookups each returning one column.
 
-### Q36 ⭐⭐ 🟡 You have two lists, active employees and payroll records. How do you find which employees are missing from payroll using a lookup?
+### Q36 ⭐⭐⭐ 🟡 You have two lists, active employees and payroll records. How do you find which employees are missing from payroll using a lookup?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Reconciliation skill: can you test "is it present in the other list?" and read the result.
 **Say this in the interview:** "I check each active employee's ID against the payroll list. `=IF(ISNA(MATCH(A2,$D$2:$D$5,0)),"Missing","OK")`. MATCH returns #N/A if the ID is not in payroll, ISNA turns that into TRUE. Then I filter on Missing. I also run it the other way round to catch payroll records for people who are not active."
@@ -1244,7 +1244,7 @@ E1 = HR; F1:F4 = 1, 2, 3, 4.
 - Each card field is one lookup using the selected name.
 - Wrap in IFERROR so an empty selection shows blank, not #N/A.
 **Example:** HR helpdesk picks "Meena" and sees IT, Sam, 68000.
-**Sample sheet:** Sheet `Data` A1:E5; card on another sheet with the selected name in G1:
+**Sample sheet:** Data in A1:E5; the card sits on the same sheet, with the selected name in G1:
 
 | | A | B | C | D | E |
 |---|---|---|---|---|---|

@@ -50,7 +50,7 @@
 **Result:** An empty pivot on a new sheet that fills as you add fields. Not run here.
 **Version note:** Excel 2016 to 365 (Microsoft Support).
 **Edge cases:** If you select just one cell, Excel guesses the range; a blank row inside the data makes it stop early.
-**Likely follow-ups:** 1) *New sheet or existing?* New sheet keeps things tidy. 2) *Can you use an Excel Table as the source?* Yes, and new rows are then picked up on refresh (Microsoft Support).
+**Likely follow-ups:** 1) *New sheet or existing?* New sheet keeps things tidy. 2) *Can you use an Excel Table as the source?* Yes, and new rows are then picked up on refresh (Microsoft Support). Typical live chain after you build it: *"Now show each row as a percent of the total"* ({{Q18}}), *"now by month"* ({{Q13}}), *"prove the total is right"* ({{Q75}}).
 **Common mistakes:** Selecting data with a blank column; having duplicate or blank headings; forgetting to refresh later.
 
 ### Q3 ⭐⭐⭐ 🟢 What are the four areas of the PivotTable Fields pane (Filters, Columns, Rows, Values), and what does each do?
@@ -247,7 +247,7 @@
 **Likely follow-ups:** 1) *Link to several pivots?* {{Q32}}. 2) *Slicer vs filter?* {{Q14}}.
 **Common mistakes:** Inserting a slicer without selecting a pivot cell; leaving a slicer on a filter and forgetting.
 
-### Q10 ⭐⭐⭐ 🟢 What is a pivot chart, and how do you create one?
+### Q10 ⭐⭐ 🟢 What is a pivot chart, and how do you create one?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know it is a chart linked to a pivot?
 **Say this in the interview:** "A pivot chart is a chart tied to a pivot table; when the pivot changes or is filtered, the chart changes with it. I click in the pivot and choose Insert > PivotChart."
@@ -300,7 +300,7 @@
 **Result:** pandas: total 2600 before, 3200 after (run here).
 **Version note:** Same in all recent versions.
 **Edge cases:** New text value "West" may stay hidden if a filter on Region excludes new items; new rows with dates as text will not group.
-**Likely follow-ups:** 1) *Refresh did nothing?* Check the range. 2) *Prevent it?* Table source.
+**Likely follow-ups:** 1) *Refresh did nothing?* Check the range. 2) *Prevent it?* Table source. 3) Typical: *"It refreshed, but the total still looks low. What next?"* Check the source range, text stored as numbers, and filters left on the pivot ({{Q75}}).
 **Common mistakes:** Adding data and not refreshing; typing outside the range; ignoring active filters.
 
 ### Q13 ⭐⭐⭐ 🟡 How do you group dates in a pivot table into months, quarters or years?
@@ -321,7 +321,7 @@
 **Likely follow-ups:** 1) *Group by weeks?* Choose Days and set 7 days. 2) *Fiscal year?* Use a helper column.
 **Common mistakes:** Grouping only by Months across years; blank dates.
 
-### Q14 ⭐⭐⭐ 🟡 What is the difference between a slicer and a report filter in a pivot table?
+### Q14 ⭐⭐ 🟡 What is the difference between a slicer and a report filter in a pivot table?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know when each is appropriate?
 **Say this in the interview:** "Both filter the pivot. A report filter is a dropdown above the pivot and takes little space; a slicer is a button panel that shows the current selection and can be connected to several pivots. I use slicers for dashboards, report filters for quick analysis."
@@ -368,7 +368,7 @@
 Without removing blanks the data has 10 rows, so only 8 are leavers. The COUNTIFS in Alternative was run in LibreOffice on this sheet: IT gives Jan 1, Feb 2, Mar 1 (matches the IT row), and COUNT of the exit-date column gives 8 leavers.
 **Version note:** Excel 2016 to 365.
 **Edge cases:** Blank exit dates must be excluded; text dates won't group; rate = leavers / average headcount (needs separate data).
-**Likely follow-ups:** 1) *Rate?* Divide by average headcount, calculated outside the pivot. 2) *Voluntary vs involuntary?* Add the reason to Columns or Filters.
+**Likely follow-ups:** 1) *Rate?* Divide by average headcount, calculated outside the pivot. 2) *Voluntary vs involuntary?* Add the reason to Columns or Filters. 3) Typical: *"How is that different from attrition rate?"* This counts leavers; a rate also divides by average headcount.
 **Common mistakes:** Counting everyone including active staff; no years in the grouping so Januaries merge.
 
 ### Q16 ⭐⭐⭐ 🟡 What is the difference between a pivot table and formulas such as SUMIFS or COUNTIFS? When would you use each?
@@ -1373,19 +1373,18 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Say this in the interview:** "The cache remembers items even after they are deleted from the source. I set Retain items deleted from the data source to None in PivotTable Options, then refresh."
 **Explain simply:**
 - Old items show in filters and slicers although no rows remain.
-- Exceljet "pivot table remove deleted items" (Excel 2019 and 365): right-click pivot > PivotTable Options > Data tab > Retain items deleted from the data source = None > OK > Refresh.
-- Older Excel lacked this setting and needed a macro (same Exceljet page).
+- Fix: right-click the pivot > PivotTable Options > Data tab > Number of items to retain per field = None > OK > Refresh ({{Q57}} explains the setting).
 **Example:** Department "Temp" was removed from the HR sheet but still appears in the filter.
 **Sample sheet:** Source rows: HR 3, IT 4, Sales 2 (Temp row deleted).
-**Formula / Steps:** (not run here, steps from Exceljet)
+**Formula / Steps:** (not run here)
 1. Right-click the pivot > PivotTable Options.
-2. Data tab > Retain items deleted from the data source > None.
+2. Data tab > Retain items deleted from the data source > Number of items to retain per field: None.
 3. OK, then Refresh.
-**Alternative:** Recreate the pivot; or in older Excel change the source and refresh twice.
+**Alternative:** Recreate the pivot, which starts with a fresh cache.
 **Result:** pandas (run): data after deleting Temp: HR 3, IT 4, Sales 2. With the stale category list kept (what the cache does), Temp shows with 0. The pivot behaviour itself was not run here.
-**Version note:** The setting is in all current desktop versions.
+**Version note:** The setting is in Excel 2007 and later.
 **Edge cases:** Applies to every pivot sharing that cache; slicers keep ghosts until refreshed.
-**Likely follow-ups:** 1) *Default for new pivots?* File > Options > Data > Edit Default Layout (Exceljet).
+**Likely follow-ups:** 1) *Default for new pivots?* File > Options > Data > Edit Default Layout.
 **Common mistakes:** Refreshing without changing the setting; forgetting the deleted rows are still in the source.
 
 ### Q57 ⭐ 🟡 What does "Retain items deleted from the data source" do in PivotTable Options?
@@ -1412,9 +1411,9 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 1. Right-click the pivot > PivotTable Options > Data tab.
 2. Under "Retain items deleted from the data source", choose **None**.
 3. OK, then right-click the pivot > Refresh.
-**Alternative:** Create a new pivot from the same source (a fresh cache has no ghost items), or use a macro in older Excel (per Exceljet).
+**Alternative:** Create a new pivot from the raw data with its own cache, which has no ghost items.
 **Result:** pandas (run) of the source gives Admin 30, HR 90, IT 70. Items still remembered by the old cache under Automatic: Admin, HR, IT, Legal. This is a simulation of the behaviour, not a pivot run here.
-**Version note:** The setting has been in Excel for many versions (2007 onward).
+**Version note:** The setting is in Excel 2007 and later.
 **Edge cases:** The option is greyed out for pivots built on the Data Model (the Data Model handles its own items). Changing it affects only that pivot.
 **Likely follow-ups:** 1) *Where do ghost items show?* In filter and slicer lists. 2) *Do totals change?* No.
 **Common mistakes:** Changing the setting but forgetting to refresh; assuming ghost items mean the source still has the data.
@@ -1729,11 +1728,11 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 | 7 | E | B | 20 | | | | |
 
 **Formula / Steps:** F2: `=SUMIFS($C$2:$C$7,$A$2:$A$7,$E2,$B$2:$B$7,F$1)`, G2 is the same with G$1; H2: `=SUM(F2:G2)`; fill down.
-**Alternative:** In 365: `=UNIQUE(A2:A7)` for the row labels and `=UNIQUE(B2:B7)` transposed for the column labels (not run here), then the same SUMIFS formula filled across the grid.
+**Alternative:** In Microsoft 365 one formula builds the whole grid with totals: `=PIVOTBY(A2:A7,B2:B7,C2:C7,SUM)`; for one label column use `=GROUPBY(A2:A7,C2:C7,SUM)`. In 2021 or later, `=UNIQUE(A2:A7)` and a transposed `=UNIQUE(B2:B7)` give the labels for the SUMIFS grid. (None of these were run here.)
 **Result:** Run in LibreOffice: E row 0, 20, total 20; N row 100, 50, 150; S row 100, 80, 180. pandas pivot (run) matches: A 200, B 150, grand total 350.
-**Version note:** SUMIFS Excel 2007+. UNIQUE: Excel 365, 2024 and 2021 only, per Microsoft Support "UNIQUE function".
+**Version note:** SUMIFS Excel 2007+. UNIQUE: Excel 2021, 2024 and 365. GROUPBY and PIVOTBY: Microsoft 365.
 **Edge cases:** Text-numbers are ignored by SUMIFS; a new region needs a new label row unless using UNIQUE.
-**Likely follow-ups:** 1) *Why still use pivots?* Speed and drag-and-drop. 2) *Averages?* AVERAGEIFS.
+**Likely follow-ups:** 1) *Why still use pivots?* Speed and drag-and-drop. 2) *Averages?* AVERAGEIFS. 3) *Have you used GROUPBY or PIVOTBY?* Answer honestly; say they recalculate by themselves, unlike a pivot, but need Microsoft 365.
 **Common mistakes:** Missing `$` anchors; mismatched range sizes.
 
 ### Q69 ⭐ 🔴 How do you show a text field (such as employee names) in the Values area of a pivot table?
@@ -1915,3 +1914,39 @@ Compact shows one "Row Labels" column with HR, then indented Hyderabad, then IT 
 **Likely follow-ups:** 1) *Months?* Use "ym" for months left over after whole years (run in LibreOffice: E2 gives 1 year and 7 months). 2) *Why not TODAY()?* The as-of date keeps last month's report from changing.
 **Common mistakes:** Using TODAY so history changes; band edges overlapping.
 
+### Q75 ⭐⭐ 🟡 Before you send a pivot report, how do you prove that its Grand Total is right?
+**Asked at:** typical follow-up after a pivot task in an Excel or MIS test (not tied to a named company).
+**What the interviewer is checking:** Whether you trust a number only after tying it back to the source.
+**Say this in the interview:** "I compare the pivot's Grand Total with the total of the raw column. If they differ, I check the source range, text stored as numbers, filters and whether the pivot was refreshed."
+**Explain simply:**
+- "Tie out" means two totals worked out separately should match.
+- `SUM` skips numbers stored as text, so it can be wrong in the same way as the pivot.
+- `COUNTA` counts all filled cells and `COUNT` counts only real numbers, so the gap between them is the number of text cells.
+**Example:** A manager says the sales total looks low. One amount was typed as text and one new row was added after the pivot was built.
+**Sample sheet:** The pivot's source is A1:B6 (row 7 was added later). "(text)" means the amount is stored as text.
+
+| | A (Region) | B (Amount) |
+|---|---|---|
+| 1 | Region | Amount |
+| 2 | N | 100 |
+| 3 | S | 200 |
+| 4 | N | 150 (text) |
+| 5 | (blank) | 50 |
+| 6 | S | 300 |
+| 7 | E | 120 |
+
+**Formula / Steps:**
+1. Text cells: `=COUNTA(B2:B7)-COUNT(B2:B7)`
+2. True total, converting text: `=SUMPRODUCT(--B2:B7)`
+3. Missing labels: `=COUNTBLANK(A2:A7)`
+4. Fix the text cell (Convert to Number), make the source an Excel Table (Ctrl+T), point the pivot at it, then Refresh.
+
+**Alternative:** `=SUMIFS` by region next to the pivot, then a difference column that should be all zeros.
+**Result (formulas run in LibreOffice 24.2; pivot total worked out with pandas, not an Excel pivot):** pivot Sum of Amount = 650. `SUM(B2:B7)` = 770. Text cells = 1, blank regions = 1, true total = 920. The gap of 270 is the text amount (150) plus the row outside the range (120).
+**Version note:** All versions.
+**Edge cases:** A blank region still counts in the total, under "(blank)". A filtered pivot, or one showing only the Top 5, will not match the full total. If the pivot was already set to Count, fix that first ({{Q8}}).
+**Likely follow-ups:**
+1. "The totals match. Is the report correct now?" Not yet: check the row count, duplicates and the date range too.
+2. "Copilot built this pivot for you. What do you check?" The same things: source range, field settings, filters and totals.
+3. "How would you stop this next month?" Table as source, and a check cell that compares the two totals.
+**Common mistakes:** Comparing the pivot with a `SUM` of the same short range; hard-typing the missing amount into the total.
