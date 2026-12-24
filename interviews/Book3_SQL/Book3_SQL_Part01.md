@@ -5001,7 +5001,7 @@ integer division in SQLite: 100 * 4 / 9 = 44 | 100.0 * 4 / 9 = 44.44444444444444
 **Follow-ups:**
 - *Add a cumulative percentage?* Running total over the sorted rows: window function (Part 5).
 - *Percentage within each group instead of overall?* Join to a per-group total or use `SUM(COUNT(*)) OVER (PARTITION BY ...)` (not run here).
-- *Show only the top 5 and lump the rest as Other?* A CASE bucket over a ranked list (Parts 3 and 4).
+- *Show only the top 5 and lump the rest as Other?* A CASE bucket over a ranked list (see Part 4 Q51).
 
 **Common mistakes:**
 - Using `COUNT(status)` so the NULL row shows 0, or a denominator of `COUNT(status)` so the percentages are over non-null rows only while the NULL row is also shown.
