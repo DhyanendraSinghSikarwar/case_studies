@@ -1,7 +1,7 @@
 # Book 2 — Part 05: Alignment (RLHF, DPO, Safety, Guardrails)
 
 **Topic:** the RLHF pipeline (SFT, reward model, PPO, KL penalty), reward hacking, DPO and its variants, Constitutional AI and RLAIF, GRPO and verifiable rewards, preference data and reward-model evaluation, safety training and red teaming, and application-level guardrails (moderation classifiers, guardrail frameworks, jailbreak defence, latency and quality measurement).
-**Target:** 35  |  **Actual:** 43 (⭐⭐⭐ 13, ⭐⭐ 20, ⭐ 10)  |  **Date:** 2026-12-24  |  **Status:** reviewed and refreshed 2026-12-24 (see review_notes/review2026/Book2_GenAI_Part05.md)
+**Target:** 35  |  **Actual:** 43 (⭐⭐⭐ 13, ⭐⭐ 21, ⭐ 9)  |  **Date:** 2026-12-24  |  **Status:** reviewed and refreshed 2026-12-24 (see review_notes/review2026/Book2_GenAI_Part05.md)
 
 Scope note: Part 4 owns SFT, LoRA and distillation, including SFT as the first RLHF stage (Part 4 Q2), the superficial alignment hypothesis (Part 4 Q40) and rejection-sampling fine-tuning (Part 4 Q47); Part 3 owns prompt-level injection basics (Part 3 Q34) and the application guardrail designs for support and refund agents (Part 3 Q38, Part 3 Q41); Part 2 owns test-time compute and best-of-n sampling costs (Part 2 Q43). Cross-reference them rather than repeating. Prompt-injection security depth, monitoring and LLMOps belong to Part 11; evaluation depth (LLM-as-judge, benchmarks) to Part 9; agents and tool safety to Part 8. Book 1 only touches reward hacking in LLM reranking (Book 1 Part 7 Q43). Alignment facts and framework behaviour change quickly: check current papers and docs, and hedge what you cannot confirm. No candidate reports for alignment loops were found; the source for these loops is prep guides plus primary papers.
 
@@ -511,13 +511,13 @@ for thr in [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]:
 Output (my run):
 ```
 thr  over-refusal(edgy)  over-refusal(benign)  unsafe-compliance
-0.3                 0.828                 0.193              0.004
-0.4                 0.596                 0.078              0.018
-0.5                 0.370                 0.023              0.086
-0.6                 0.174                 0.005              0.232
-0.7                 0.053                 0.001              0.463
-0.8                 0.011                 0.000              0.749
-0.9                 0.001                 0.000              0.945
+0.3               0.828                 0.193              0.004
+0.4               0.596                 0.078              0.018
+0.5               0.370                 0.023              0.086
+0.6               0.174                 0.005              0.232
+0.7               0.053                 0.001              0.463
+0.8               0.011                 0.000              0.749
+0.9               0.001                 0.000              0.945
 ```
 
 **Follow-ups:**
@@ -1395,7 +1395,7 @@ rho=0.9: simulated all-layers-miss 0.0902
 - **NER or a PII tool** (for example Presidio, which NeMo can integrate, Q25): finds names, locations, organisations in free text; needs tuning for Indian names and addresses and still errs.
 - **Secrets:** known key prefixes plus high Shannon entropy for random-looking strings; expect false positives on hashes and IDs.
 - **Toxicity:** a classifier with a threshold (Q24, Q29); regex wordlists miss context and punish innocent words.
-- **Action:** redact (replace with a token, keeps the answer useful), block (secrets, high severity) or escalate to a human or logged review (ambiguous, regulated). Also scan inputs and retrieved context, not only outputs (Part 3 Q38/Q41 designs, Part 4 Q34 on training-data leakage).
+- **Action:** redact (replace with a token, keeps the answer useful), block (secrets, high severity) or escalate to a human or logged review (ambiguous, regulated). Also scan inputs and retrieved context, not only outputs (Part 3 Q38 and Part 3 Q41 designs, Part 4 Q34 on training-data leakage).
 
 **Example:** My ILLUSTRATIVE regexes (email, Indian 10-digit mobile, an `sk-`/`key-` style secret) on 8 hand-made placeholder strings: found 3 true items, 1 false positive (a 10-digit order id read as a phone number), missed 4 (a name, an address, an obfuscated email, a phone written "98765 43210"). Precision 0.75, recall 0.43. So regex alone misses names and addresses and obfuscated formats; this is a tiny, made-up set, not a benchmark.
 

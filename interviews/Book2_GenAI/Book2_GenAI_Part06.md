@@ -3155,7 +3155,7 @@ Sharded IVF-PQ(96) over 4 machines: 21.6 GB per machine for codes+ids+centroids
 - **Diminishing returns:** going from 0.80 to 0.95 usually costs modestly while 0.95 to 0.99 can cost several times the latency (illustrative, not a law). My synthetic sweep shows the same shape.
 - **Order of work:** measure the baseline curve, pick the smallest efSearch/nprobe that reaches 0.97 at the p95 latency budget, and only if the latency is too high change the index build.
 
-**Example:** my synthetic IVF (50,000 vectors, 128 cells, run on one machine) gave recall@10 of 0.915 at nprobe 8, 0.963 at nprobe 16, 0.986 at nprobe 32 and 1.000 at nprobe 64. So 0.97 sits between nprobe 16 and 32, at roughly 2 to 5 times the latency of the 0.915 setting (timings in the output block are machine-specific). In a real system I would run the same sweep on my own data and queries and choose the point that fits the latency budget.
+**Example:** my synthetic IVF (50,000 vectors, 128 cells, run on one machine) gave recall@10 of 0.915 at nprobe 8, 0.963 at nprobe 16, 0.986 at nprobe 32 and 1.000 at nprobe 64. So 0.97 sits between nprobe 16 and 32, at a few times the latency of the 0.915 setting (timings in the output block are machine-specific and vary between runs). In a real system I would run the same sweep on my own data and queries and choose the point that fits the latency budget.
 
 **Code:** (executed, standalone, numpy; SYNTHETIC clustered vectors, a toy IVF built from scratch; timings are machine-specific and only the shape of the curve matters)
 ```python

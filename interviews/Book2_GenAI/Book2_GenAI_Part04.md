@@ -905,12 +905,12 @@ for k, v in rows.items(): print(f"{k:68s} {v:>11,d}  {v/layer:8.4%} of the layer
 Output from my run:
 ```
 full fine-tune of this layer                                          16,777,216  100.0000% of the layer
-LoRA (r=16): A (r x d) + B (d x r)                                       131,072    0.7812% of the layer
-DoRA (r=16): LoRA + magnitude vector (d)                                 135,168    0.8057% of the layer
-IA3: one learned scale vector (d)                                          4,096    0.0244% of the layer
-Bottleneck adapter (64): down d*64 + up 64*d (+biases)                   528,448    3.1498% of the layer
-Prompt tuning: 20 soft tokens x d (once per MODEL, not per layer)         81,920    0.4883% of the layer
-Prefix tuning: 20 x d for K and V (per layer, before any reparam.)       163,840    0.9766% of the layer
+LoRA (r=16): A (r x d) + B (d x r)                                       131,072   0.7812% of the layer
+DoRA (r=16): LoRA + magnitude vector (d)                                 135,168   0.8057% of the layer
+IA3: one learned scale vector (d)                                          4,096   0.0244% of the layer
+Bottleneck adapter (64): down d*64 + up 64*d (+biases)                   528,448   3.1498% of the layer
+Prompt tuning: 20 soft tokens x d (once per MODEL, not per layer)         81,920   0.4883% of the layer
+Prefix tuning: 20 x d for K and V (per layer, before any reparam.)       163,840   0.9766% of the layer
 ```
 Parameter count is not memory: with Adam, activations and the frozen base dominate (Q7).
 
@@ -1018,7 +1018,7 @@ Output from my run:
    32 |          0.4417 |                    0.3893 |  16384
    64 |          0.3419 |                    0.5134 |  32768
   128 |          0.1807 |                    0.6199 |  65536
-top-12 singular values: [10.08  9.04  8.09  7.1   6.1   5.18  4.25  3.2   1.57  1.52  1.52  1.5]
+top-12 singular values: [10.08  9.04  8.09  7.1   6.1   5.18  4.25  3.2   1.57  1.52  1.52  1.5 ]
 ```
 This is an SVD (best rank-r approximation) of a given matrix, not LoRA training; LoRA's training dynamics differ, so it shows the capacity argument only.
 
@@ -1557,7 +1557,7 @@ The order id and message text are made up.
 - **Defences:** hold out a validation set and checkpoint on it; early stopping (stop when val loss has not improved for N evals); 1-3 epochs is a common starting point, not a rule; lower LR; smaller LoRA rank or fewer target modules (Q4, Q5); weight decay and LoRA dropout; dedupe; add data diversity and replay. Do not trust val loss alone: check task metrics too (Q9), as lower loss does not always mean a better answer.
 - **Analogy demo below:** it is NOT an LLM. An over-sized MLP fits 40 noisy points; it shows the same *shape* of curves that you look for in SFT.
 
-**Example (from my run, analogy only):** without regularisation, train loss falls to 0.008 by epoch 2000 while val loss climbs from a best of 0.107 (epoch 355) to 0.160; the noise floor is 0.09. Early stopping with patience 100 stops at epoch 455 and keeps the epoch-355 checkpoint (0.107). AdamW with weight_decay 1.0 stays near 0.107 for all 2000 epochs (train 0.059). Seeds and settings matter; this is one run.
+**Example (from my run, analogy only):** without regularisation, train loss falls to 0.008 by epoch 2000 while val loss climbs from a best of 0.107 (epoch 354) to 0.159; the noise floor is 0.09. Early stopping with patience 100 stops at epoch 454 and keeps the epoch-354 checkpoint (0.107). AdamW with weight_decay 1.0 stays near 0.107 for all 2000 epochs (train 0.059). Seeds and settings matter; this is one run.
 
 **Code:** (executed, torch CPU, synthetic)
 ```python
@@ -1604,14 +1604,14 @@ no regularisation (epoch: train, val):
      50: train 0.0738  val 0.1203
     200: train 0.0617  val 0.1085
     500: train 0.0529  val 0.1078
-   2000: train 0.0080  val 0.1598
-  best val 0.1069 at epoch 355
-early stopping (patience 100): stopped at epoch 455, best val 0.1069 at epoch 355
+   2000: train 0.0078  val 0.1594
+  best val 0.1069 at epoch 354
+early stopping (patience 100): stopped at epoch 454, best val 0.1069 at epoch 354
 AdamW weight_decay=1.0 (epoch: train, val):
      50: train 0.0818  val 0.1230
     200: train 0.0635  val 0.1113
     500: train 0.0600  val 0.1084
-   2000: train 0.0586  val 0.1074
+   2000: train 0.0587  val 0.1074
   best val 0.1074 at epoch 2000
 noise floor of the data (0.3^2) = 0.09
 ```
