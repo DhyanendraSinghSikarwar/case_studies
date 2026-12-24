@@ -5875,7 +5875,7 @@ SQL with EXCLUSIVE end_date (only active_at_end and mrr change):
 
 **Then explain:**
 - A range join matches a point (month end) to an interval (start to end); open-ended intervals use NULL, so the predicate must handle NULL on purpose.
-- The spine is what makes empty months appear; without it a month with zero active subscriptions vanishes and any later LAG compares the wrong months (Part 5 and Q45).
+- The spine is what makes empty months appear; without it a month with zero active subscriptions vanishes and any later LAG compares the wrong months (Part 5 and this part's Q45).
 - MRR here is the sum of the plan price of subscriptions active at month end; it ignores proration and mid-month changes, which is a modelling choice to state.
 - pandas does the same with a cross merge (6 months x 6 subs = 36 rows here), which is fine for a toy but grows as months x subscriptions; at scale push the range join into the database or use sort-based counting (start counts minus end counts, cumulated).
 

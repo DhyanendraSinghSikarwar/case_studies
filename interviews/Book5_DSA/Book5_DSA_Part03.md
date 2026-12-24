@@ -4186,7 +4186,7 @@ All six prompt examples are correct, including the `('','')` -> False and `('ab'
 
 **Follow-ups:**
 - *What if you need "at most one edit"?* Return True when the strings are equal as well.
-- *Distance k in general?* Then it is the edit-distance DP, Part 11; the concept is in Q35.
+- *Distance k in general?* Then it is the edit-distance DP, Part 11; the concept is in this part's Q35.
 - *Transposition counts as one edit?* Different problem (Damerau-Levenshtein); a swap of two adjacent letters needs an extra branch.
 
 **Common mistakes:**

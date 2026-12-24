@@ -1875,7 +1875,7 @@ LRU hit rate, 1000 adapters, Zipf s=1.1 (SYNTHETIC traffic):
 
 **Common mistakes:** Saying the delta is free because it is small; ignoring that adapter memory competes with KV cache; promising thousands of adapters with no hit-rate or load-latency analysis; assuming adapters share prefix-cache hits; treating Punica and S-LoRA headline speedups as expected results.
 
-### Q26 ⭐⭐ 🟡 What does structured or constrained decoding cost at serving time (grammar compilation, per-token masking, batch interaction, first-request latency), and how do engines such as vLLM and SGLang reduce it? (Part 3 Q22 covers the mechanism; Q40 the p99 problem.)
+### Q26 ⭐⭐ 🟡 What does structured or constrained decoding cost at serving time (grammar compilation, per-token masking, batch interaction, first-request latency), and how do engines such as vLLM and SGLang reduce it? (Part 3 Q22 covers the mechanism; this part's Q40 the p99 problem.)
 **Asked at:** product companies, GenAI startups; interview-prep guide, not a candidate report lists guided decoding and slow first requests
 **Say this first (1 line):** Constrained decoding costs three things: a one-off grammar-to-automaton compile, a mask over the vocabulary at every token, and a batch where every request has its own mask. Engines cut it by caching compiled grammars, building masks per automaton state and doing the work off the critical path, but a new schema still makes its first request slow.
 
@@ -2109,7 +2109,7 @@ Cold start, weights only (ASSUMED sizes and bandwidths): seconds = bytes / bandw
 - **Cascades:** try the small model, escalate when a confidence or verifier score is low. Escalated requests pay both calls and extra latency, and everything depends on the scorer: a scorer that cannot tell right from wrong keeps wrong answers.
 - **Exact-match cache:** key on the full prompt plus model, template, parameters and tenant; safe for deterministic requests. Risks: cross-tenant leaks if the key omits the tenant, stale answers, and caching non-deterministic or personalised outputs.
 - **Semantic cache:** returns a stored answer for a similar query. Risks: false hits (one changed number or negation flips the correct answer), cross-tenant leakage, poisoning by a stored bad answer, bypassing newer guardrails, and stale facts. Use per-tenant namespaces, TTLs, a high threshold, and restrict it to low-stakes FAQ-like traffic.
-- **Related levers:** provider prompt caching saves input cost on repeated prefixes and is not a response cache (Part 1 Q24; engine side in Q14). Agent cost levers are Part 8 Q37 and prompt-level cuts Part 3 Q36.
+- **Related levers:** provider prompt caching saves input cost on repeated prefixes and is not a response cache (Part 1 Q24; engine side in this part's Q14). Agent cost levers are Part 8 Q37 and prompt-level cuts Part 3 Q36.
 
 **Example:** Synthetic toy (cost units hypothetical: small = 1, large = 10; accuracies assumed): always small 0.620 at 1.00; always large 0.852 at 10.00; a classifier router 0.755 at 4.61 (estimate noise 0.1). A cascade with a decent scorer reaches 0.871 at 5.17, but that scorer is simulated from true correctness, so it is optimistic and its accuracy beating always-large is an artifact of the toy. A weak scorer kept wrong small answers on 12.9% of requests at 0.798 accuracy and 5.65 cost. For the semantic cache, "refund policy within 30 days" and "within 90 days" scored the same cosine (0.875) against a stored 30-day query as the true paraphrase "return policy within 30 days", so no threshold separates them.
 

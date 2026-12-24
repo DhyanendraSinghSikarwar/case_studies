@@ -1,13 +1,69 @@
-ambiguous Book2_GenAI_Part07: Q26 | Scope note: Part 6 already covers RAG basics, including hybrid search basics (Part 6 Q29),
-ambiguous Book2_GenAI_Part07: Q37 | Scope note: Part 6 already covers RAG basics, including hybrid search basics (Part 6 Q29),
-ambiguous Book2_GenAI_Part07: Q43 | Scope note: Part 6 already covers RAG basics, including hybrid search basics (Part 6 Q29),
-ambiguous Book2_GenAI_Part07:Q5: Q37 | - **Why it is more accurate:** joint encoding lets every query token attend to every docum
+carried Book2_GenAI_Part03:Q3: Q43 -> B2P2 | ple several CoTs and vote) trades more cost for accuracy, see Part 2 Q42; more test-time compute generally is Q43.
 skipped-data Book2_GenAI_Part07:Q11: Q2 | **Example:** Toy corpus of 6 invented companies x 2 quarters, 36 chunks. Context-free BM25
-ambiguous Book2_GenAI_Part07:Q19: Q43 | - **Versus a cross-encoder:** a cross-encoder scores pairs in one fast forward pass, is de
-dangling Book2_GenAI_Part10:Q44: B2P11 Q47
-dangling Book2_GenAI_Part10:Q44: B2P11 Q49
-dangling Book3_SQL_Part04:Q5: B3P3 Q46
-dangling Book5_DSA_Part10: B5P11 Q39
-skipped-data Book6_Scenarios_Part10:Q7: Q7 | # Q7 forecasting batch: illustrative numbers from the prompt
+carried Book2_GenAI_Part12:Q33: Q40 -> B2P9 | uestions (synonyms the document does not contain) and 20 identifier questions (a ticket code). Parts 9 Q2 and Q40 cover how to build 
+carried Book2_GenAI_Part12:Q33: Q38 -> B2P9 | ) and 20 identifier questions (a ticket code). Parts 9 Q2 and Q40 cover how to build the set and the harness; Q38 covers the bootstra
+carried Book2_GenAI_Part12:Q34: Q8 -> B2P10 |  heads x head dim x bytes x tokens x concurrent sequences; add a runtime margin. Parts 10 Q3 (memory budget), Q8 (quantisation) and 
+carried Book2_GenAI_Part12:Q34: Q35 -> B2P10 | tes x tokens x concurrent sequences; add a runtime margin. Parts 10 Q3 (memory budget), Q8 (quantisation) and Q35 (hardware) give the
+carried Book3_SQL_Part08:Q12: Q13 -> B3P6 | - Retention versions of this idea are in Part 6 Q12 and Q13; this question is o
+carried Book3_SQL_Part08:Q34: Q10 -> B3P6 | w signups, healthy returning use or reactivation campaigns. Retention tables and cohort curves are in Part 6 (Q10, Q11, Q13), not rep
+carried Book3_SQL_Part08:Q34: Q11 -> B3P6 | nups, healthy returning use or reactivation campaigns. Retention tables and cohort curves are in Part 6 (Q10, Q11, Q13), not repeated
+carried Book3_SQL_Part08:Q34: Q13 -> B3P6 |  healthy returning use or reactivation campaigns. Retention tables and cohort curves are in Part 6 (Q10, Q11, Q13), not repeated here
+carried Book3_SQL_Part08:Q29: Q12 -> B3P4 | eed 2 rows per category; `ROW_NUMBER` would pick one arbitrarily unless a tie-breaker is added (Part 4 Q2 and Q12).
+carried Book3_SQL_Part10: Q4 -> B3P1 | Scope note: this part covers reshaping, text handling and new NULL angles. Part 1 owns NULL basics (Q4 COUNT and aggregate
+carried Book3_SQL_Part10: Q5 -> B3P1 | rs reshaping, text handling and new NULL angles. Part 1 owns NULL basics (Q4 COUNT and aggregates with NULLs, Q5 three-valued logic,
+carried Book3_SQL_Part10: Q6 -> B3P1 | ling and new NULL angles. Part 1 owns NULL basics (Q4 COUNT and aggregates with NULLs, Q5 three-valued logic, Q6 COALESCE and NULLIF
+carried Book3_SQL_Part10: Q10 -> B3P1 | . Part 1 owns NULL basics (Q4 COUNT and aggregates with NULLs, Q5 three-valued logic, Q6 COALESCE and NULLIF, Q10 plain conditional a
+carried Book3_SQL_Part10: Q13 -> B3P1 |  and aggregates with NULLs, Q5 three-valued logic, Q6 COALESCE and NULLIF, Q10 plain conditional aggregation, Q13 NOT IN with NULL, Q
+carried Book3_SQL_Part10: Q14 -> B3P1 | ULLs, Q5 three-valued logic, Q6 COALESCE and NULLIF, Q10 plain conditional aggregation, Q13 NOT IN with NULL, Q14 ORDER BY with NULLs
+carried Book3_SQL_Part10: Q16 -> B3P1 | ic, Q6 COALESCE and NULLIF, Q10 plain conditional aggregation, Q13 NOT IN with NULL, Q14 ORDER BY with NULLs, Q16 SQL versus pandas N
+carried Book3_SQL_Part10: Q36 -> B3P1 | nditional aggregation, Q13 NOT IN with NULL, Q14 ORDER BY with NULLs, Q16 SQL versus pandas NULL in grouping, Q36 ROLLUP concepts, Q3
+carried Book3_SQL_Part10: Q39 -> B3P1 | , Q13 NOT IN with NULL, Q14 ORDER BY with NULLs, Q16 SQL versus pandas NULL in grouping, Q36 ROLLUP concepts, Q39 case, whitespace an
+carried Book3_SQL_Part10: Q41 -> B3P1 | , Q16 SQL versus pandas NULL in grouping, Q36 ROLLUP concepts, Q39 case, whitespace and collation in filters, Q41 null-safe equality,
+carried Book3_SQL_Part10: Q44 -> B3P1 | NULL in grouping, Q36 ROLLUP concepts, Q39 case, whitespace and collation in filters, Q41 null-safe equality, Q44 CASE subtleties), P
+carried Book3_SQL_Part10: Q6 -> B3P2 | hitespace and collation in filters, Q41 null-safe equality, Q44 CASE subtleties), Part 2 owns join NULL keys (Q6) and the pandas mer
+carried Book3_SQL_Part10: Q35 -> B3P2 | ull-safe equality, Q44 CASE subtleties), Part 2 owns join NULL keys (Q6) and the pandas merge dtype mismatch (Q35), Part 3 owns the N
+carried Book3_SQL_Part10: Q3 -> B3P3 |  Part 2 owns join NULL keys (Q6) and the pandas merge dtype mismatch (Q35), Part 3 owns the NOT IN NULL trap (Q3), ANY/ALL emulation
+carried Book3_SQL_Part10: Q22 -> B3P3 | eys (Q6) and the pandas merge dtype mismatch (Q35), Part 3 owns the NOT IN NULL trap (Q3), ANY/ALL emulation (Q22) and deleting dupli
+carried Book3_SQL_Part10: Q25 -> B3P3 | dtype mismatch (Q35), Part 3 owns the NOT IN NULL trap (Q3), ANY/ALL emulation (Q22) and deleting duplicates (Q25), Part 4 owns exact
+carried Book3_SQL_Part10: Q10 -> B3P4 | NULL trap (Q3), ANY/ALL emulation (Q22) and deleting duplicates (Q25), Part 4 owns exact-duplicate detection (Q10), Part 6 owns date 
+carried Book3_SQL_Part10: Q1 -> B3P6 | n (Q22) and deleting duplicates (Q25), Part 4 owns exact-duplicate detection (Q10), Part 6 owns date storage (Q1), and Part 9 owns r
+carried Book3_SQL_Part10: Q1 -> B3P9 | t 4 owns exact-duplicate detection (Q10), Part 6 owns date storage (Q1), and Part 9 owns recursion mechanics (Q1) that the split, pa
+carried Book3_SQL_Part10:Q13: Q5 -> B3P1 | and '' pandas treats as missing by default when reading CSV (check by running). Cross-reference Part 1 Q4 and Q5 for basics.
+carried Book3_SQL_Part10:Q13: Q44 -> B3P1 | .)` because you can add a token without nesting. Both are the standard `NULLIF` and `CASE` (see Part 1 Q6 and Q44 for those functions
+carried Book3_SQL_Part10:Q12: Q5 -> B3P1 | - Cross-reference: aggregate and NULL basics are in Part 1 Q4 and Q5; this question is a
+carried Book3_SQL_Part10:Q36: Q6 -> B3P1 | s blanks:** `COUNT(col)` counts non-NULL values, and `''`, whitespace and `'N/A'` are non-NULL. Part 1 Q4 and Q6 cover the basics.
+carried Book3_SQL_Part11: Q8 -> B3P2 | d physical design. Part 1 to Part 3 own the query logic that these questions optimise: Part 2 Q2 (anti-join), Q8 (semi-join), Q12 (f
+carried Book3_SQL_Part11: Q12 -> B3P2 | n. Part 1 to Part 3 own the query logic that these questions optimise: Part 2 Q2 (anti-join), Q8 (semi-join), Q12 (fan-out inflates S
+carried Book3_SQL_Part11: Q13 -> B3P2 | query logic that these questions optimise: Part 2 Q2 (anti-join), Q8 (semi-join), Q12 (fan-out inflates SUM), Q13 (the chasm trap), Q
+carried Book3_SQL_Part11: Q17 -> B3P2 |  questions optimise: Part 2 Q2 (anti-join), Q8 (semi-join), Q12 (fan-out inflates SUM), Q13 (the chasm trap), Q17 (join order) and Q1
+carried Book3_SQL_Part11: Q18 -> B3P2 | Part 2 Q2 (anti-join), Q8 (semi-join), Q12 (fan-out inflates SUM), Q13 (the chasm trap), Q17 (join order) and Q18 (join to an aggrega
+carried Book3_SQL_Part11: Q4 -> B3P3 | he chasm trap), Q17 (join order) and Q18 (join to an aggregated derived table); Part 3 Q3 (NOT IN NULL trap), Q4 (EXISTS versus IN),
+carried Book3_SQL_Part11: Q32 -> B3P3 | in order) and Q18 (join to an aggregated derived table); Part 3 Q3 (NOT IN NULL trap), Q4 (EXISTS versus IN), Q32 (reusing one CTE tw
+carried Book3_SQL_Part11: Q39 -> B3P3 | gregated derived table); Part 3 Q3 (NOT IN NULL trap), Q4 (EXISTS versus IN), Q32 (reusing one CTE twice) and Q39 (correlated subquer
+carried Book3_SQL_Part11: Q40 -> B3P4 | e CTE twice) and Q39 (correlated subquery performance); Part 4 Q39 (top N and pagination with ROW_NUMBER) and Q40 (window function pe
+carried Book3_SQL_Part11:Q19: Q13 -> B3P2 | s the join input, and how to check the grain of each side. Cross-reference Part 2 Q12 (fan-out inflates SUM), Q13 (the chasm trap) an
+carried Book3_SQL_Part11:Q19: Q18 -> B3P2 |  to check the grain of each side. Cross-reference Part 2 Q12 (fan-out inflates SUM), Q13 (the chasm trap) and Q18 (join to an aggrega
+carried Book3_SQL_Part12:Q11: Q9 -> B3P8 |  strict order (a later step counts only if it happens after the earlier step for the same user, Part 8 Q7 and Q9), plus step-to-step
+carried Book3_SQL_Part12:Q18: Q13 -> B3P6 | ### Q18 ⭐⭐⭐ 🟡 [Set F1, Q2 of 5, 8 min, 20 pts] Day-1 retention by signup date (Part 6 Q12, Q13). users(user_id, si
+carried Book3_SQL_Part12:Q19: Q12 -> B3P7 | , event_ts) and a 30-minute inactivity timeout; a gap of exactly 30 minutes starts a new session (Part 7 Q11, Q12). Return per user t
+carried Book3_SQL_Part12:Q17: Q45 -> B3P4 |  in March 2025 is within the top 2 distinct counts of their country (dense rank, ties all kept, Part 4 Q4 and Q45). Seed 8 users in 3
+carried Book3_SQL_Part12:Q16: Q7 -> B3P7 | ndar days with at least one search, with the run start and end, ties broken by the earlier run (Part 7 Q6 and Q7, and the duplicate-
+carried Book3_SQL_Part12:Q6: Q32 -> B3P2 | . Seed 8 ledger rows and 9 bank rows covering every status. Emulate FULL OUTER JOIN in SQLite (Part 2 Q16 and Q32, compare Part 2 Q44
+carried Book3_SQL_Part12:Q6: Q32 -> B3P2 | om memory). `emul_sql` is the portable fallback and my run asserted it equals the real FULL JOIN (Part 2 Q16, Q32; compare Q44).
+carried Book3_SQL_Part12:Q6: Q44 -> B3P2 | emul_sql` is the portable fallback and my run asserted it equals the real FULL JOIN (Part 2 Q16, Q32; compare Q44).
+carried Book3_SQL_Part12:Q9: Q14 -> B3P4 | 2025-06-30, the share of that city's 30-day total, and the rank within city (ties share a rank, Part 4 Q2 and Q14, pandas Part 4 Q31)
+carried Book3_SQL_Part12:Q9: Q14 -> B3P4 | () OVER (PARTITION BY city ORDER BY amount DESC)` equals `rank(method="min", ascending=False)` (Part 4 Q2 and Q14; pandas Part 4 Q31)
+carried Book3_SQL_Part12:Q10: Q18 -> B3P6 | - Part 6 Q33 and Q18 cover the building 
+carried Book3_SQL_Part12:Q27: Q11 -> B3P6 | ### Q27 ⭐⭐ 🟡 [Set T3, Q3 of 5, 8 min, 20 pts] Cohort retention counts, months 0 to 2 (Part 6 Q10, Q11). wallet_topups(cus
+carried Book3_SQL_Part12:Q28: Q11 -> B3P8 | # Q28 ⭐⭐ 🟡 [Set T3, Q2 of 5, 8 min, 20 pts] Chargeback rate by merchant category without fan-out (Part 8 Q10, Q11). merchants(merchan
+carried Book3_SQL_Part12:Q4: Q35 -> B3P3 | 2 min, 25 pts] Customers who bought every product on a list (Amazon-style relational division, Part 3 Q14 and Q35). orders(order_id, 
+carried Book3_SQL_Part12:Q4: Q35 -> B3P3 | - Part 3 Q14 and Q35 cover division in g
+carried Book3_SQL_Part12:Q3: Q9 -> B3P9 | of all reports below them (any depth), and list the orphan row separately. Use a recursive CTE (Part 9 Q4 and Q9) and a pandas versi
+carried Book3_SQL_Part12:Q8: Q12 -> B3P5 | became negative, if ever, resolving two lines posted at the same second by (entry_id, line_no) (Part 5 Q6 and Q12). Seed 6 entries, o
+carried Book3_SQL_Part12:Q20: Q46 -> B3P4 | ### Q20 ⭐⭐ 🟡 [Set F2, Q2 of 5, 8 min, 20 pts] Second most searched term per category (Part 4 Q5, Q46). searches(search_i
+carried Book3_SQL_Part12:Q20: Q46 -> B3P4 | ense vs plain rank for "second highest":** the same idea as the second highest salary question (Part 4 Q5 and Q46, the per-department
+carried Book3_SQL_Part12:Q33: Q33 -> B3P8 | - *How would you do MAU?* Same shape on a month key, or a rolling 30-day distinct count (Part 8 Q1 and Q33; windows with DISTI
+carried Book5_DSA_Part04: Q16 -> B5P2 | k (deque over prefix sums) and the two-deque max-minus-min window (cross-referenced here only as 'Part 2 Q14, Q16, Q43', each checked
+carried Book5_DSA_Part04: Q43 -> B5P2 | que over prefix sums) and the two-deque max-minus-min window (cross-referenced here only as 'Part 2 Q14, Q16, Q43', each checked agai
 dangling Book8_Regions_Part03:R5: B8P3 Q2
 dangling Book8_Regions_Part03:R5: B8P3 Q2

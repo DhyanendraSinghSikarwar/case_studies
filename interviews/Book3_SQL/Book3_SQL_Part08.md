@@ -9609,7 +9609,7 @@ asserts passed
 - `merge_asof` does not fit directly because it finds one nearest row, not all rows in a window; a per-day set union is simple but loops in Python.
 - First-active-date flags for trailing new actives: if the question were "how many users were first active in the last 30 days", compute each user's first active day (`groupby().min()`), then a trailing 30-day sum of daily new-user counts (`rolling(30).sum()` over a gap-free daily series); that works because each user counts once, whereas rolling distinct actives needs the interval logic above.
 - A cumulative or windowed `COUNT(DISTINCT ...) OVER` is not allowed in SQLite (DISTINCT is not supported in window functions); the range join is the portable way. Other engines (not executed here) have approximate distinct counts for large data.
-- Related: Part 5 Q45 (rolling 7-day active customers) and Q33.
+- Related: Part 5 Q45 (rolling 7-day active customers) and this part's Q33.
 
 **Follow-ups:**
 - Rolling 7-day or calendar-month active users? Change 29 to 6, or group by month (Part 6 Q15); state calendar versus rolling.

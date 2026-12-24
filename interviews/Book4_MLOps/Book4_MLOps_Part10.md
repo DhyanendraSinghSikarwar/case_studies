@@ -901,7 +901,7 @@ Important: moto did not check the trust policy at all. The role trusted a differ
 **Follow-ups:**
 - *Who can assume a role in the same account?* Only principals the trust policy allows (an account root principal then needs an identity policy too). Check docs.
 - *Session policy?* Passed on AssumeRole, can only shrink permissions.
-- *AssumeRoleWithWebIdentity?* For OIDC (EKS, GitHub); Part 7 and Q31.
+- *AssumeRoleWithWebIdentity?* For OIDC (EKS, GitHub); Part 7 and this part's Q31.
 
 **Common mistakes:**
 - Saying moto proves the trust works.
@@ -1802,7 +1802,7 @@ Commands run: `python3 -I q18_secrets.py` style (venv python) and `python3 -I se
 - **CloudTrail:** records management API events (and optionally data events) with caller identity, time, source IP and error message. 'Who deleted the model bucket' is a CloudTrail question: look up `DeleteBucket`. Retention and lookup window: check current docs; for long retention, deliver a trail to S3.
 - **AWS Config:** tracks configuration items and compliance rules. 'Was this bucket public last week' is a Config history question.
 - **Failure modes:** no trail set up before the incident, no Config recorder enabled, logs not retained, alarms with missing-data treatment hiding outages.
-- Drift monitoring is Part 8; endpoint metrics in depth is Q37.
+- Drift monitoring is Part 8; endpoint metrics in depth is this part's Q37.
 
 **Example:** Custom metric `FraudScoreLatencyMs`; alarm: Average over 60 s period, 3 evaluation periods, 2 datapoints needed, threshold 100, GreaterThanThreshold. A log line `ERROR AccessDenied ...` found with filter `ERROR`.
 

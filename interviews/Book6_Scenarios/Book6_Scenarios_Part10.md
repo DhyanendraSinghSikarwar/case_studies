@@ -629,7 +629,7 @@ Pacing for a 45-minute round (indicative): clarify 5, metrics 6, data 4, baselin
 **Code:**
 ```python
 import math
-# Q7 forecasting batch: illustrative numbers from the prompt
+# Forecasting batch: illustrative numbers from the prompt
 stores, per_store, window_h, worker_rate = 300, 4_000, 3, 10
 series = stores * per_store
 window_s = window_h * 3600

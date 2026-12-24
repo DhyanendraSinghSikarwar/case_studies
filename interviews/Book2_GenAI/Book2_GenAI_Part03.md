@@ -1531,7 +1531,7 @@ My run: without a key the ledger shows two refunds, total 1000; with the key it 
 - **Results:** drop internal fields, ids the model never uses and debug noise. Fewer tokens means lower cost and less distraction. Keep units and names clear (`amount_inr`, not `amt`).
 - **Errors:** a stack trace is useless to the model. Return a code, a short message, `retryable: true/false`, and a hint ("check the id with get_orders"). This lets the model fix arguments, wait, or give up, instead of retrying blindly (Q27).
 - **Truncation:** cap the size. Say that truncation happened, how big the full result was, and how to narrow the query (filters, paging). A silent cut makes the model believe it saw everything.
-- **Untrusted content:** web pages, emails and documents can contain instructions ("ignore previous instructions..."). Label them as data, keep them out of the system prompt, limit what tools the next step can use, and never let tool output grant new permissions. Labelling alone is not a defence: depth is in Part 11 (see also Q34).
+- **Untrusted content:** web pages, emails and documents can contain instructions ("ignore previous instructions..."). Label them as data, keep them out of the system prompt, limit what tools the next step can use, and never let tool output grant new permissions. Labelling alone is not a defence: depth is in Part 11 (see also this part's Q34).
 - **Format:** consistent shape across tools (`ok`, `data` or `error`) so the model learns it once.
 
 **Example:** a catalogue tool returns 60 rows with cost and debug fields (4740 characters raw). Sending only `id` and `name` gives 1601 characters, truncated at 400 with a note.

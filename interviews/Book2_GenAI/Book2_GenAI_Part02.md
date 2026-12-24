@@ -962,7 +962,7 @@ for s in (0.3, 0.5, 0.8, 0.9):
 - **Decay:** cosine goes smoothly from peak to about 10% of peak, but you must know the total steps in advance. **WSD** (warmup, long stable plateau, short final decay) lets you stop or branch from the plateau and decay later, which suits continued training and scaling experiments. Both reach similar final loss in reports I have seen; treat that as reported, not guaranteed.
 - **Gradient clipping** at global norm 1.0 caps the update when a bad batch produces a huge gradient. It is a safety net against spikes (Q29, Part 1 Q44).
 - **No decay on** RMSNorm/LayerNorm gains, biases and often embeddings: they are scale parameters, and shrinking them hurts rather than regularises.
-- General LR schedule background is in Book 1 Part 8 Q14; mixed precision in Q27.
+- General LR schedule background is in Book 1 Part 8 Q14; mixed precision in this part's Q27.
 
 **Example:** 1,000-step toy run, peak 3e-4, 2% warmup, floor 10% of peak. Cosine is already 1.69e-4 at the midpoint, while WSD stays at 3e-4 until step 900 and then drops linearly to 3e-5.
 

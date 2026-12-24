@@ -550,7 +550,7 @@ per-criterion report: {'faithfulness': 'PASS', 'relevance': 'PASS', 'tone': 'FAI
 - **Answer (response) relevancy:** an LLM generates questions from the answer (default 3), and the score is the mean cosine similarity between each generated question's embedding and the original question's. The docs state it does not check factuality.
 - **What they miss:** (1) faithful to wrong or stale context: a correct summary of the wrong document scores 1.0; (2) incompleteness: leaving out half the answer keeps relevance high; (3) retrieval failure: nothing here checks that the right chunks were fetched (Q16); (4) the verifier's own errors; (5) averaging: a mean hides a tail of bad answers.
 - **Why 0.9 with complaints:** the metric asks 'is what you said supported?' not 'did you solve the problem?' Pair it with correctness or resolution labels, context metrics, and error analysis of complaints (Q15, Q17).
-- **Scope:** the overview of generation metrics is in Part 6 Q39; here the point is how they break (context recall and precision are Q16).
+- **Scope:** the overview of generation metrics is in Part 6 Q39; here the point is how they break (context recall and precision are this part's Q16).
 
 **Example:** Toy implementation (word overlap standing in for the LLM verdicts, bag-of-words cosine standing in for embeddings): the Einstein-style case gives 0.5, matching the docs' pattern. An answer faithful to a stale document (14 days, current policy 30) scores 1.0. Synthetic 10-answer set (assumed numbers): mean faithfulness 0.9, human-judged resolved rate 0.6, and 2 of the 8 perfectly faithful answers were not resolved. Relevance of an on-topic but partial answer is 0.69; an off-topic answer scores 0.0.
 
@@ -3181,7 +3181,7 @@ print(f"   8 single runs: min {min(singles):.3f} max {max(singles):.3f}; mean {m
 ```
 **Follow-ups:**
 - *Which bug would you look for first?* Leakage, because it silently invalidates every other number; then the judge setup.
-- *How do you find leakage?* Check overlap of test inputs with prompts, few-shot pools and training or fine-tuning data (Part 4 Q34 on fine-tuning data, Q21).
+- *How do you find leakage?* Check overlap of test inputs with prompts, few-shot pools and training or fine-tuning data (Part 4 Q34 on fine-tuning data, this part's Q21).
 - *Is the naive pass@k always low?* Not in general; in this setting it under-reports. The point is that it is biased and the unbiased form is cheap.
 **Common mistakes:** fixing the code but not re-running to see the change in the number; "fixing" position bias by randomising once instead of swapping every pair; a fixed seed standing in for repeated trials; adding an interval but resampling the wrong unit.
 
@@ -3493,7 +3493,7 @@ week  kappa on 60 anchor items   alert (kappa < 0.45)
 **Then explain:**
 - **Criteria first, per risk:** helpfulness and grounding (lower bounds on pass rate), critical errors (upper bound on failure rate, much stricter), harmful compliance from red-teaming, over-refusal. Thresholds are set with the domain owner, before seeing results.
 - **Evidence with bounds, not point estimates:** with zero failures in n cases the 95% upper bound on the failure rate is about 3/n (the rule of three), so a 2% target needs about 150 clean cases and 1% needs about 300 (the run confirms 149 and 299 with the exact bound).
-- **Red team:** manual experts plus automated attacks, severity-weighted, with fixes re-tested (Part 5 Q23 for red-team basics; Q29 for attack success rates and release gates).
+- **Red team:** manual experts plus automated attacks, severity-weighted, with fixes re-tested (Part 5 Q23 for red-team basics; this part's Q29 for attack success rates and release gates).
 - **High-stakes domain (clinical or financial):** domain experts grade a sample, the assistant abstains or escalates when unsure, citations or source grounding are checked (Q9), a human reviews the outputs that can cause harm, and compliance and legal sign off on the use case. Regulatory requirements differ by jurisdiction; I would not guess them, I would ask compliance.
 - **Staged rollout:** internal dogfood, a small share of traffic or shadow mode, then widening, each stage with a monitored guardrail, a minimum number of requests and a rollback trigger (A/B and monitoring in Q30; monitoring depth in Part 11).
 - **The honest answer:** "It meets these criteria with these bounds; these risks are unproven; here is what we monitor and when we stop." If a criterion fails, the answer is no, or a narrower launch.

@@ -8,6 +8,7 @@ HEAD = re.compile(r'### ([QSPCR])(\d+) ')
 TOKEN = re.compile(r'\bB(?P<bb>\d)P(?P<bp>\d\d)-(?P<bk>[QS])(?P<bn>\d+)\b'
                    r'|\bBook\s*(?P<book>\d)\b'
                    r'|\bParts?\s+(?P<part>\d{1,2})\b'
+                   r'|(?P<this>\b(?:[Tt]his part|questions here)\b)'
                    r'|(?P<stop>[.!?]["\')\]]?\s+(?=[A-Z*]))'
                    r'|\b(?P<k>[QS])(?P<a>\d{1,3})\b(?:(?P<dash>\s?[–-]\s?)[QS]?(?P<b>\d{1,3})\b)?')
 
@@ -86,7 +87,12 @@ class Mapper:
         here = (book, part)
         cur_b, cur_p = book, None
         out, last = [], 0
+        mpos, mdepth = 0, 0
+        depth = lambda i: text.count('(', 0, i) - text.count(')', 0, i)
         for m in TOKEN.finditer(text, start):
+            if m['book'] or m['part']:
+                if not (m['part'] and cur_b != book and depth(mpos) == depth(m.start())):
+                    mpos, mdepth = m.start(), depth(m.start())
             if m['bb']:
                 key = (int(m['bb']), int(m['bp']), m['bk'])
                 new = f"B{key[0]}P{key[1]:02d}-{key[2]}{self.one(key, int(m['bn']), where)}"
@@ -95,6 +101,9 @@ class Mapper:
                 continue
             elif m['part']:
                 cur_p = int(m['part'])
+                continue
+            elif m['this']:
+                cur_b, cur_p, mdepth = book, part, 0
                 continue
             elif m['stop']:
                 cur_b, cur_p = book, None
@@ -107,11 +116,13 @@ class Mapper:
                     continue
                 if before.count('`') % 2 or re.match(r'\s+of\s+\d', after):
                     continue
+                if mdepth > 0 and any(depth(i + 1) < mdepth for i in range(mpos, m.start()) if text[i] == ')'):
+                    cur_b, cur_p, mdepth = book, None, 0
                 b_, p_ = cur_b, cur_p if cur_p is not None else (part if cur_b == book else None)
                 post = re.match(r'\)?\s+(?:of|in|from)\s+(?:Book\s*(\d)\s+)?Part\s+(\d+)', after)
                 if post:
                     b_, p_ = int(post[1] or book), int(post[2])
-                elif re.match(r'\s+(above|below|here|in this part)\b', after) or \
+                elif re.match(r'\s+(above|below|here|in this part|of this part)\b', after) or \
                         re.search(r"this part(?:'s)?:?\s*$", before):
                     b_, p_ = here
                 elif cur_p is None and cur_b == book and (
@@ -124,6 +135,8 @@ class Mapper:
                     self.log.append(f'ambiguous {where}: {m[0]} | {text[:90]}')
                     continue
                 key = (b_, p_, k)
+                if (b_, p_) != here and not post and not re.search(r'Parts?\s+\d+,?\s*$', before):
+                    self.log.append(f'carried {where}: {m[0]} -> B{b_}P{p_} | {text[max(0, m.start() - 110):m.end() + 20]}')
                 if m['b'] and int(m['b']) > a:
                     new = fmt(k, [self.one(key, n, where) for n in range(a, int(m['b']) + 1)])
                 elif m['b']:
