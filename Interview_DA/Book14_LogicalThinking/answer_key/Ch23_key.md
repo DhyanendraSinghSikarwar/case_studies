@@ -38,7 +38,7 @@ Method for every question: find the conclusion, list the reasons, check whether 
 
 **Q12 Red herring (11).** The safety award has nothing to do with the payroll delays; it changes the subject.
 
-**Q13 Tu quoque (15).** The rule is dismissed because the speaker also broke it. The rule is still valid whoever says it. (Not ad hominem, because the specific attack is hypocrisy.)
+**Q13 Tu quoque (15).** The rule is dismissed because the speaker also broke it. The rule is still valid whoever says it. (It is a special kind of personal attack, so some books file it under ad hominem. In this chapter use the more specific name, because the attack is about hypocrisy.)
 
 **Q14 Slippery slope (7).** One person on Fridays leads, with no evidence, through "everyone" and "nobody" to "collapse". Each step is just asserted.
 

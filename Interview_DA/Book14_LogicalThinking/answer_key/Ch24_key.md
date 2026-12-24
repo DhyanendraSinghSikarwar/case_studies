@@ -36,7 +36,7 @@ Labels: P plausible cause, R reverse, T third factor, C coincidence.
 
 **Q11 T.** Population: more people, more shops and more bicycles to steal. Compare per 1,000 people.
 
-**Q12 R.** Output (last year) decided who could choose remote work, so high output came first.
+**Q12 R.** By the rule, high output comes first and decides who goes remote. So output leads to remote work, and the data cannot show that remote work raises output.
 
 **Q13 T.** Seasonality (year-end shopping) explains the rise: the same rise occurred last year without the offer. The offer may add nothing.
 

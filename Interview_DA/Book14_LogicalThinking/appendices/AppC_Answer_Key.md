@@ -3450,7 +3450,7 @@ Method for every question: find the conclusion, list the reasons, check whether 
 
 **Q12 Red herring (11).** The safety award has nothing to do with the payroll delays; it changes the subject.
 
-**Q13 Tu quoque (15).** The rule is dismissed because the speaker also broke it. The rule is still valid whoever says it. (Not ad hominem, because the specific attack is hypocrisy.)
+**Q13 Tu quoque (15).** The rule is dismissed because the speaker also broke it. The rule is still valid whoever says it. (It is a special kind of personal attack, so some books file it under ad hominem. In this chapter use the more specific name, because the attack is about hypocrisy.)
 
 **Q14 Slippery slope (7).** One person on Fridays leads, with no evidence, through "everyone" and "nobody" to "collapse". Each step is just asserted.
 
@@ -3530,7 +3530,7 @@ Labels: P plausible cause, R reverse, T third factor, C coincidence.
 
 **Q11 T.** Population: more people, more shops and more bicycles to steal. Compare per 1,000 people.
 
-**Q12 R.** Output (last year) decided who could choose remote work, so high output came first.
+**Q12 R.** By the rule, high output comes first and decides who goes remote. So output leads to remote work, and the data cannot show that remote work raises output.
 
 **Q13 T.** Seasonality (year-end shopping) explains the rise: the same rise occurred last year without the offer. The offer may add nothing.
 
@@ -4702,7 +4702,7 @@ All inputs are illustrative assumptions given in the questions. Results were rec
 
 **Q9.** Users in the rush: 600 / 2 = 300. One lift in 30 minutes does 30 / 2 = 15 round trips x 8 = 120 people. Lifts: 300 / 120 = 2.5, round up to 3 (you cannot have half a lift). Sanity: 3 lifts move 360, which is more than 300.
 
-**Q10.** Cells: 3,000,000 x 15 = 45,000,000. Bytes: 45,000,000 x 10 = 450,000,000, which is 450 MB. Files: 3,000,000 / 1,048,576 = 2.86, round up to 3 files. Sanity: 3 files x 1,048,576 = 3,145,728, which covers 3,000,000.
+**Q10.** Cells: 3,000,000 x 15 = 45,000,000. Bytes: 45,000,000 x 10 = 450,000,000, which is 450 MB. Sheets: 3,000,000 / 1,048,576 = 2.86, round up to 3 sheets. (A header row on each sheet does not change the answer.) Sanity: 3 sheets x 1,048,576 = 3,145,728, which covers 3,000,000.
 
 **Q11.** Ordinary: 60 / 4 = 15 per hour x 8 = 120. Peak: 60 / 2 = 30 per hour x 2 = 60. Total 180 customers. Revenue 180 x 340 = 61,200. Sanity: 61,200 / 10 hours = 6,120 an hour.
 
@@ -4813,7 +4813,7 @@ Inclusion-exclusion: union = 120 + 90 + 70 - 40 - 30 - 25 + 10 = **195**.
 
 **2c.** App users who also use the web: 40 out of 120 = **33.3%**. "Mostly" would need more than 50%. **Not supported.**
 
-**2d.** **False.** A store customer who uses neither app nor website is a counterexample. Store-only customers number 25, so the "every" claim fails. (Check: 70 store users = 25 only + 20 with app only extra [30 - 10] + 15 with web only extra [25 - 10] + 10 all three = 70.)
+**2d.** **False.** A store customer who uses neither app nor website is a counterexample. Store-only customers number 25, so the "every" claim fails. (Check the 70 store users: 25 store only + 20 store and app only [30 - 10] + 15 store and website only [25 - 10] + 10 all three = 70.)
 
 **2e.** App or website: 120 + 90 - 40 = **170** customers = 85% of 200. Not "almost every": 30 customers (15%) use neither. Also, the survey sample may not represent all customers (a limit worth stating).
 
@@ -5132,7 +5132,7 @@ Every puzzle (except the family tree M3-Q13) was brute-forced for a unique answe
 
 **M6-Q10** 🟡 Any three of: (1) "experts" are not named, so the claim cannot be checked; (2) "cures every illness" is far too broad to be believable; (3) there is no link to the evidence (a study or a source); (4) pressure to share quickly, which stops you checking; (5) the sender gains from it being spread, not from it being true. Acceptance criteria (open-ended item): any three distinct warning signs from the list, each tied to something in the message (an unnamed source, a claim too broad to be true, no link to evidence, pressure to share quickly, or a sender who gains from the spreading). Answer: unnamed source, over-broad claim, no evidence and urgency pressure.
 
-**M6-Q11** 🔴 (a) Reverse direction: high performers are already more motivated, so they choose to attend more training. (b) Third factor: staff with a supportive manager get both more time for training and more help with their work, which raises ratings. (c) A fairer test: randomly pick which staff are offered the training (with a comparison group that is not offered it) and compare the changes in ratings, or compare each person's ratings before and after. Acceptance criteria (open-ended item): (a) must reverse the direction (performance leads to training); (b) must name a different factor that could drive both; (c) must describe a comparison that controls for who attends, such as random assignment, a comparison group, or before-and-after ratings for the same people. Any reasonable equivalent is accepted. Answer: reverse causation, a common cause, and a controlled before-and-after or random-assignment comparison.
+**M6-Q11** 🔴 (a) Reverse direction: high performers are already more motivated, so they choose to attend more training. (b) Third factor: staff with a supportive manager get both more time for training and more help with their work, which raises ratings. (c) A fairer test: randomly pick which staff are offered the training, and compare how ratings change in the offered group and the not-offered group. (Comparing each person's ratings before and after with no comparison group is weak, because something else could move everyone's ratings: see Chapter 24.) Acceptance criteria (open-ended item): (a) must reverse the direction (performance leads to training); (b) must name a different factor that could drive both; (c) must compare against a similar group that did not get the training, ideally chosen by random assignment (before-and-after ratings alone are not enough). Any reasonable equivalent is accepted. Answer: reverse causation, a common cause, and a comparison with a similar untrained group, ideally assigned at random.
 
 **M6-Q12** 🔴 Late arrivals per 100 staff last month = 5 / 50 x 100 = 10. This month = 10 / 400 x 100 = 2.5. The raw count rose 100%, but headcount grew 8 times, so the rate per 100 staff fell to a quarter. The headline compares counts without accounting for the size of the group. Answer: 10 then 2.5 per 100 staff, so the rate fell to a quarter; the headline misleads.
 
@@ -5222,7 +5222,7 @@ Root causes and fix rules below are model answers. Yours will be worded differen
 
 ### Self-check answers
 
-1. Any two of: the correct answer, the error type, the root cause in one sentence, the fix rule, the re-test date. Without the correct answer and a type you cannot see what went wrong; without a fix rule nothing changes next time.
+1. Any two of: what you answered, the correct answer, the error type, the root cause in one sentence, the fix rule, the re-test date. Without the correct answer and a type you cannot see what went wrong; without a fix rule nothing changes next time.
 2. Unit or convention mistake. The method may be fine; the quantity was in the wrong unit (grams instead of kilograms).
 3. A fix rule is only a plan. The re-test date makes you solve a similar question again without help, so you find out whether the rule works; a Fail tells you to rewrite the rule.
 
@@ -5256,7 +5256,7 @@ Root causes and fix rules below are model answers. Yours will be worded differen
 
 **Q14.** (a) Step 3: 747 + 350 is 1,097, not 1,087. (b) **Arithmetic slip** (rule 3: the method and the other steps are right; the later steps are right too, given Step 3). (c) Root cause: I added 747 and 350 quickly and wrote 1,087. (d) Fix rule: add large numbers in parts (700 + 300, 47 + 50) and re-add in the other order. Correct: subtotal 1,097; tax = 1,097 x 0.08 = 87.76; total 1,097 + 87.76 = 1,184.76. (The learner's total 1,087 x 1.08 = 1,173.96 is the right method with a bad input.) *Why not another type:* the question was read right, units are fine, nothing assumed or skipped.
 
-**Q15.** (a) The final step: treating "90% of frauds are flagged" as "90% of flagged claims are fraud". (b) **Fallacy missed** (rule 7: a conclusion from given facts that confuses the two directions of a conditional probability, often called base rate neglect). (c) Root cause: I mixed up "the chance of a flag given fraud" with "the chance of fraud given a flag" and ignored how rare fraud is. (d) Fix rule: for tests and flags, count out a table with 1,000 cases: how many are really positive, how many are flagged from each group. Correct: fraud flagged = 90% of 10 = 9; honest flagged = 10% of 990 = 99; total flagged = 108; fraud share = 9 / 108 = about 8.3%. *Why not wrong assumption:* every needed fact was given; the error is in the inference. *Why not arithmetic slip:* no calculation was done.
+**Q15.** (a) The final step: treating "90% of frauds are flagged" as "90% of flagged claims are fraud". (b) **Fallacy missed** (rule 7: a conclusion from given facts that confuses the two directions of a conditional probability, often called base rate neglect). (c) Root cause: I mixed up "the chance of a flag given fraud" with "the chance of fraud given a flag" and ignored how rare fraud is. (d) Fix rule: for tests and flags, count out a table with 1,000 cases: how many are really positive, how many are flagged from each group. Correct: fraud flagged = 90% of 10 = 9; honest flagged = 10% of 990 = 99; total flagged = 108; fraud share = 9 / 108 = about 8.3%. *Why not wrong assumption:* every needed fact was given; the error is in the inference. *Why not arithmetic slip:* no calculation was done. *Why not misread the question:* the learner was trying to answer the question asked; the fault is the reasoning that turned one probability into the other.
 
 ### Notes on Chapter examples
 

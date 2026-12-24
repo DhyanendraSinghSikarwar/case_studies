@@ -307,7 +307,7 @@ Blank (3 people, 3 items):
 | Person 2 | | | |
 | Person 3 | | | |
 
-Blank (3 people, two other categories; also fill the link between the two other categories):
+Blank (3 people, two other categories; also fill the link between the two other categories). Leave the nine cells where a Dept row meets a Dept column empty, because a category is not matched with itself:
 
 | | Dept 1 | Dept 2 | Dept 3 | City 1 | City 2 | City 3 |
 |---|---|---|---|---|---|---|

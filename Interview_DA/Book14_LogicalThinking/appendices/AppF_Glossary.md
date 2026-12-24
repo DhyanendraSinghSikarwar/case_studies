@@ -86,7 +86,6 @@ Note: the entries are drawn from all 37 chapters. Ch 16 (seating) and Ch 19 (tru
 - **Clockwise** (Ch 13): Turning the way clock hands move, for example north to east to south to west. Example: Facing north and a quarter turn clockwise, you face east.
 - **Clue** (Ch 18): A true fact in a puzzle; together all clues point to one arrangement. Example: "Omar is not on floor 3."
 - **Clue words** (Ch 1): Words that often signal a conclusion (therefore, so, hence) or a premise (because, since, given that). Example: "Rohan is late because the train was delayed" has the conclusion first.
-- **Code** (Ch 17): A rule that changes information (the plain word) into another form (the coded word). Example: Moving every letter forward 2 places.
 - **Code and coded word** (Ch 17): A code is a rule (the key) that changes information, the plain word, into another form, the coded word, and decoding runs the rule backwards. Example: Shift every letter forward 2 places: CAT becomes ECV.
 - **Cognitive bias** (Ch 25): A predictable, repeating tilt in thinking caused by a mental shortcut; it is not stupidity and not lying. Example: Rating a whole year on the last two weeks.
 - **Coincidence** (Ch 24): A no-real-link explanation for two things moving together, by chance or because both drift upward over time. Example: Two unrelated numbers rose over the same years.
@@ -233,7 +232,7 @@ Note: the entries are drawn from all 37 chapters. Ch 16 (seating) and Ch 19 (tru
 - **Linear seating** (Ch 16): People side by side in a straight row, all facing north, with seat 1 at the west end. Example: In a row of four, seat 4 is on the east side.
 - **Linear versus area** (Ch 27): If every side of a picture is multiplied by 2, the area is multiplied by 4, so doubling an icon's height and width looks like four times. Example: A twice-as-tall, twice-as-wide icon.
 - **Loaded question** (Ch 23): A fallacy using a question with an unfair assumption built in. Example: "Have you stopped cheating on timesheets?"
-- **Logic** (Ch 1): The study of good reasoning: do the reasons given really support the claim?. Example: "The road is jammed, so I will take the metro."
+- **Logic** (Ch 1): The study of good reasoning: do the reasons given really support the claim? Example: "The road is jammed, so I will take the metro."
 - **Logic grid** (Ch 10): A table of yes and no cells (ticks and crosses) used to solve who-goes-with-what puzzles. Example: People as rows, teams as columns.
 - **Log scale** (Ch 27): An axis where equal steps mean multiplying, not adding; it must be stated. Example: Steps of 1, 10, 100, 1,000.
 - **Loop** (Ch 11): A flow that goes back to an earlier step; in pseudocode, steps repeated for each item or while a test holds. Example: "Ask for the password again."
@@ -279,7 +278,7 @@ Note: the entries are drawn from all 37 chapters. Ch 16 (seating) and Ch 19 (tru
 - **Original (if-then)** (Ch 4): The starting rule "If p then q" from which converse, inverse and contrapositive are built. Example: If delayed, then apology email.
 - **Output** (Ch 32): What a procedure must end with. Example: The largest sale.
 - **Overconfidence** (Ch 25): A bias where you feel surer than your record justifies. Example: Saying "I am certain" and being right 6 times in 10.
-- **Overlap (clock hands)** (Ch 20): When both hands point the same way, so the angle is 0. Example: Just after 12:00 and again about 1:05.
+- **Overlap (clock hands)** (Ch 20): When both hands point the same way, so the angle is 0. Example: At 12:00 and again at about 1:05.
 
 ## P
 
@@ -306,7 +305,7 @@ Note: the entries are drawn from all 37 chapters. Ch 16 (seating) and Ch 19 (tru
 
 ## R
 
-- **Random assignment** (Ch 24): Splitting people into groups by chance so the groups are alike in everything else. Example: Draw names from a bowl.
+- **Random assignment** (Ch 24): Splitting people into groups by chance so the groups are alike, on average, in everything else. Example: Draw names from a bowl.
 - **Rank** (Ch 15): A place number in a list sorted by something; it tells order, not the gap. Example: Rank 3 of 10 by sales.
 - **Rank from top plus rank from bottom** (Ch 15): The fact that rank from top + rank from bottom = total people + 1, because the person is counted in both. Example: 4th from top among 10 is 7th from bottom.
 - **Rate** (Ch 27): A count divided by the size of the group, time or hours; compare rates, not raw counts, across groups of different size. Example: Complaints per 1,000 customers.

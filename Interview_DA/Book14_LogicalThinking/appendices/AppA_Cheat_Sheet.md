@@ -172,9 +172,9 @@ Two statements (X and Z are the outer groups):
 |---|---|---|
 | All X are Y | All Y are Z | All X are Z; Some X are Z; Some Z are X |
 | Some X are Y | All Y are Z | Some X are Z; Some Z are X |
-| All X are Y | No Y are Z | No X are Z; Some X are not Z |
+| All X are Y | No Y are Z | No X are Z; Some X are not Z; Some Z are not X |
 | Some X are Y | No Y are Z | Some X are not Z |
-| No X are Y | All Z are Y | No X are Z; Some X are not Z |
+| No X are Y | All Z are Y | No X are Z; Some X are not Z; Some Z are not X |
 | All X are Y | Some Y are Z | Nothing |
 | Some X are Y | Some Y are Z | Nothing |
 | No X are Y | No Y are Z | Nothing |

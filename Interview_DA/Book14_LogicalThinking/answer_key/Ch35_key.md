@@ -37,7 +37,7 @@ Inclusion-exclusion: union = 120 + 90 + 70 - 40 - 30 - 25 + 10 = **195**.
 
 **2c.** App users who also use the web: 40 out of 120 = **33.3%**. "Mostly" would need more than 50%. **Not supported.**
 
-**2d.** **False.** A store customer who uses neither app nor website is a counterexample. Store-only customers number 25, so the "every" claim fails. (Check: 70 store users = 25 only + 20 with app only extra [30 - 10] + 15 with web only extra [25 - 10] + 10 all three = 70.)
+**2d.** **False.** A store customer who uses neither app nor website is a counterexample. Store-only customers number 25, so the "every" claim fails. (Check the 70 store users: 25 store only + 20 store and app only [30 - 10] + 15 store and website only [25 - 10] + 10 all three = 70.)
 
 **2e.** App or website: 120 + 90 - 40 = **170** customers = 85% of 200. Not "almost every": 30 customers (15%) use neither. Also, the survey sample may not represent all customers (a limit worth stating).
 

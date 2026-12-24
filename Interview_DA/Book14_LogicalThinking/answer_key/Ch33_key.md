@@ -28,7 +28,7 @@ All inputs are illustrative assumptions given in the questions. Results were rec
 
 **Q9.** Users in the rush: 600 / 2 = 300. One lift in 30 minutes does 30 / 2 = 15 round trips x 8 = 120 people. Lifts: 300 / 120 = 2.5, round up to 3 (you cannot have half a lift). Sanity: 3 lifts move 360, which is more than 300.
 
-**Q10.** Cells: 3,000,000 x 15 = 45,000,000. Bytes: 45,000,000 x 10 = 450,000,000, which is 450 MB. Files: 3,000,000 / 1,048,576 = 2.86, round up to 3 files. Sanity: 3 files x 1,048,576 = 3,145,728, which covers 3,000,000.
+**Q10.** Cells: 3,000,000 x 15 = 45,000,000. Bytes: 45,000,000 x 10 = 450,000,000, which is 450 MB. Sheets: 3,000,000 / 1,048,576 = 2.86, round up to 3 sheets. (A header row on each sheet does not change the answer.) Sanity: 3 sheets x 1,048,576 = 3,145,728, which covers 3,000,000.
 
 **Q11.** Ordinary: 60 / 4 = 15 per hour x 8 = 120. Peak: 60 / 2 = 30 per hour x 2 = 60. Total 180 customers. Revenue 180 x 340 = 61,200. Sanity: 61,200 / 10 hours = 6,120 an hour.
 

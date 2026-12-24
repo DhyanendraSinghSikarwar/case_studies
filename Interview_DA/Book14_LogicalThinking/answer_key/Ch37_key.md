@@ -4,7 +4,7 @@ Root causes and fix rules below are model answers. Yours will be worded differen
 
 ## Self-check answers
 
-1. Any two of: the correct answer, the error type, the root cause in one sentence, the fix rule, the re-test date. Without the correct answer and a type you cannot see what went wrong; without a fix rule nothing changes next time.
+1. Any two of: what you answered, the correct answer, the error type, the root cause in one sentence, the fix rule, the re-test date. Without the correct answer and a type you cannot see what went wrong; without a fix rule nothing changes next time.
 2. Unit or convention mistake. The method may be fine; the quantity was in the wrong unit (grams instead of kilograms).
 3. A fix rule is only a plan. The re-test date makes you solve a similar question again without help, so you find out whether the rule works; a Fail tells you to rewrite the rule.
 
@@ -38,7 +38,7 @@ Root causes and fix rules below are model answers. Yours will be worded differen
 
 **Q14.** (a) Step 3: 747 + 350 is 1,097, not 1,087. (b) **Arithmetic slip** (rule 3: the method and the other steps are right; the later steps are right too, given Step 3). (c) Root cause: I added 747 and 350 quickly and wrote 1,087. (d) Fix rule: add large numbers in parts (700 + 300, 47 + 50) and re-add in the other order. Correct: subtotal 1,097; tax = 1,097 x 0.08 = 87.76; total 1,097 + 87.76 = 1,184.76. (The learner's total 1,087 x 1.08 = 1,173.96 is the right method with a bad input.) *Why not another type:* the question was read right, units are fine, nothing assumed or skipped.
 
-**Q15.** (a) The final step: treating "90% of frauds are flagged" as "90% of flagged claims are fraud". (b) **Fallacy missed** (rule 7: a conclusion from given facts that confuses the two directions of a conditional probability, often called base rate neglect). (c) Root cause: I mixed up "the chance of a flag given fraud" with "the chance of fraud given a flag" and ignored how rare fraud is. (d) Fix rule: for tests and flags, count out a table with 1,000 cases: how many are really positive, how many are flagged from each group. Correct: fraud flagged = 90% of 10 = 9; honest flagged = 10% of 990 = 99; total flagged = 108; fraud share = 9 / 108 = about 8.3%. *Why not wrong assumption:* every needed fact was given; the error is in the inference. *Why not arithmetic slip:* no calculation was done.
+**Q15.** (a) The final step: treating "90% of frauds are flagged" as "90% of flagged claims are fraud". (b) **Fallacy missed** (rule 7: a conclusion from given facts that confuses the two directions of a conditional probability, often called base rate neglect). (c) Root cause: I mixed up "the chance of a flag given fraud" with "the chance of fraud given a flag" and ignored how rare fraud is. (d) Fix rule: for tests and flags, count out a table with 1,000 cases: how many are really positive, how many are flagged from each group. Correct: fraud flagged = 90% of 10 = 9; honest flagged = 10% of 990 = 99; total flagged = 108; fraud share = 9 / 108 = about 8.3%. *Why not wrong assumption:* every needed fact was given; the error is in the inference. *Why not arithmetic slip:* no calculation was done. *Why not misread the question:* the learner was trying to answer the question asked; the fault is the reasoning that turned one probability into the other.
 
 ## Notes on Chapter examples
 
