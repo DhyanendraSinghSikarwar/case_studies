@@ -2,9 +2,9 @@
 
 **Topic:** Scenario-based "you and a stakeholder disagree, or two good options conflict; what do you do" questions for Data Scientist, Product Analyst and ML Engineer loops: a launch date the model cannot meet, business distrust of findings, accuracy versus latency versus cost versus interpretability, speed versus rigour under a deadline, ethics, fairness and privacy pushback, pressure to inflate or cherry-pick metrics, vague or shifting requirements, disagreeing with a senior person or an executive, saying no with data, backlog prioritisation, build versus buy politics, explaining a model to executives or regulators, owning a failed model or a wrong analysis, cross-team dependencies, resourcing disagreements, engineering versus data-science tension on productionising, ML versus rules baselines, dashboard versus model requests, black-box explanation demands, and AI-era twists (an LLM for everything, hallucination-risk acceptance, vendor API versus self-hosting, reviewing AI-written analysis).
 
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 15, ⭐⭐ 20, ⭐ 10)  |  **Date:** 2026-10-30  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 45  |  **Actual:** 47 (⭐⭐⭐ 15, ⭐⭐ 23, ⭐ 9)  |  **Date:** 2026-10-30, reviewed 2026-12-24  |  **Status:** Complete
 
-**Scope note:** this part keeps to trade-off decisions and stakeholder conflicts inside data-science and ML work, with numbers where a cost of delay, a threshold or an expected value can be computed. Generic behavioural scripts (conflict with a coworker, a time you failed, leadership stories) belong to Book 9 and are not repeated here; experiment theory belongs to Book 1 Part 10 and Book 6 Part 4, business case maths to Book 6 Part 5, and model degradation to Book 6 Part 2. Wave B answers should cross-reference those only by checked headings. All numbers in the prompts are invented illustrative numbers in one unnamed currency unit, not data from any company; every percentage names its base in the prompt, and every arithmetic claim in a prompt is checked in scratch/B6P06_wavea/qs.py. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part keeps to trade-off decisions and stakeholder conflicts inside data-science and ML work, with numbers where a cost of delay, a threshold or an expected value can be computed. Generic behavioural scripts (conflict with a coworker, a time you failed, leadership stories) belong to Book 9 and are not repeated here; experiment theory belongs to Book 1 Part 10 and Book 6 Part 4, business case maths to Book 6 Part 5, and model degradation to Book 6 Part 2. All numbers in the prompts are invented illustrative numbers in one unnamed currency unit, not data from any company; every percentage names its base in the prompt. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch snippet or result summary only (see research_notes/Book6_Part06_sources.md). Searches returned Dataford, PracHub, codemia and Yardstick stakeholder-conflict and pushback prompt pages, trade-off guides, prioritisation and saying-no pages, ethics and explainability material, productionising pages and 2026 vendor and CTO posts on LLM build versus buy. Most results were user-contributed prompt pages or general guidance with few model answers; none tied a scenario to a verified employer round, so 'Asked at' lines name guide families only ('commonly reported in public guides'); scenarios marked editor-designed have no located public page. Star counts and difficulty tags are editorial. No salary figures appear anywhere in this part.
 
@@ -575,7 +575,7 @@ precision 40.0%: net per week 1,920
 **Approach:**
 1. Agree the facts: 12,000 - 1,500 = 10,500 a month; x 12 = 126,000 a year.
 2. Convert AUC to the business metric at the operating threshold, not overall: how many misroutes does 0.86 avoid compared with 0.84?
-3. Break-even: at 4 per misroute (illustrative) and 1,000,000 tasks a month, the deep model must avoid 2,625 misroutes, a 0.26% reduction in error rate.
+3. Break-even: at 4 per misroute (illustrative) and 1,000,000 tasks a month, the deep model must avoid 2,625 misroutes, an error rate 0.26 percentage points lower.
 4. Compare it with the measured reduction on a holdout, with a paired bootstrap interval on the difference.
 5. Say what would change my mind: a measured gain above break-even, with a confidence interval that stays above it, plus acceptable latency and monitoring.
 6. Propose a cheap next step: a shadow run of both models for 2 weeks.
@@ -709,7 +709,7 @@ per arm needed: 31,231; weeks at 400 per arm per week: 78
 ```
 
 **Follow-ups:**
-- What if the segment grew to 8,000 a week? Then 4,000 per arm gives about 8 weeks, which is plausible. (see Book 6 Part 4, Q12 for a worked sample-size answer; its heading starts "Baseline conversion is 5.0%")
+- What if the segment grew to 8,000 a week? Then 4,000 per arm gives about 8 weeks, which is plausible. (see Part 4 Q12 for a worked sample-size answer)
 - Can sequential testing help? It lets us stop early for large effects but does not change the sample needed for a small one.
 
 **Common mistakes:**
@@ -717,7 +717,7 @@ per arm needed: 31,231; weeks at 400 per arm per week: 78
 - Using the wrong variance (one arm instead of the difference).
 - Running a weekly test and peeking.
 
-### Q10 ⭐⭐⭐ 🟡 The head of engineering wants to build a forecasting system in house, while finance wants to buy a vendor tool, and each side says the other is hiding costs. The build costs 900 up front plus 150 a year to maintain, and the vendor charges 400 a year, in thousands of one unit. Compute the 3-year cost of each, the break-even horizon, and the non-cost questions you would raise before recommending.
+### Q10 ⭐⭐ 🟡 The head of engineering wants to build a forecasting system in house, while finance wants to buy a vendor tool, and each side says the other is hiding costs. The build costs 900 up front plus 150 a year to maintain, and the vendor charges 400 a year, in thousands of one unit. Compute the 3-year cost of each, the break-even horizon, and the non-cost questions you would raise before recommending.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to stakeholder-management and trade-off prompt pages (Dataford and PracHub families) but no located page for this specific framing
 **Say this first (1 line):** Over 3 years build costs 1,350 and the vendor 1,200, so the vendor is cheaper by 150 and break-even is 3.6 years; but both sides' hidden-cost claims move that number, so I would price the hidden costs before recommending.
 
@@ -821,6 +821,7 @@ PV build 1273.0 PV vendor 994.7
 - Does he want a rule, or a reason he can check? A rule is a different model class (a scorecard or tree), so ask what he really needs.
 - Are the three features ones he understands and can verify? An explanation in unreadable feature names is no explanation.
 - Is there a regulator or customer who will see the reason? That raises the bar for stability and wording.
+- Are the contributions in probability or log-odds? Tree explainers often return log-odds, which do not add up in percentage points; the prompt's figures are assumed to be in points.
 - How accurate is the score, calibrated or not? 17% is only meaningful if it is calibrated.
 
 **Approach:**
@@ -921,7 +922,7 @@ but setting a to 0 changes p by 0.25 not 0.15
 - Guardrails: confidence in each estimate, slack (weeks spare), dependencies.
 
 **Risks:**
-- Value and effort are estimates; a 20% overrun on A (7.2 weeks) leaves B still fitting but the 2-week slack gone.
+- Value and effort are estimates; a 20% overrun on A (7.2 weeks) still fits with B (9.2 weeks), but the slack falls from 2 weeks to 0.8.
 - Ratio ranking is only a heuristic, as the 470 versus 480 shows.
 - Whoever shouts loudest tends to win unless the scoring is shared.
 - Telling losers late damages trust more than telling them "no".
@@ -990,12 +991,12 @@ spare weeks with best: 2 -> C (3 weeks) does not fit; value lost to greedy: 10
 - Forgetting support and meeting time.
 - Saying "later" with no date.
 
-### Q13 ⭐⭐⭐ 🔴 A loan model approves 60% of applicants in group A and 42% in group B, a ratio of 0.7 against a four-fifths style screening heuristic of 0.8. The business head says the gap simply reflects different repayment risk and wants to ship this week. How do you test his claim, what options do you put on the table, and when do you escalate?
+### Q13 ⭐⭐ 🔴 A loan model approves 60% of applicants in group A and 42% in group B, a ratio of 0.7 against a four-fifths style screening heuristic of 0.8. The business head says the gap simply reflects different repayment risk and wants to ship this week. How do you test his claim, what options do you put on the table, and when do you escalate?
 **Asked at:** Ethics and fairness material (Yardstick data-ethics question page asking how bias was handled without disrupting the business, a University of Virginia online-ethics case on whether to keep a sensitive attribute in a model, a Data Science Newsletter ethics page, pre-screening pages on unethical data requests); practitioner pages rather than a confirmed interview bank; commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** The ratio is 42 / 60 = 0.70, below the 0.8 guideline, so I would not ship this week on assertion; I would test his claim by comparing approvals and defaults within risk bands, and escalate if the gap is not explained.
 
 **Clarifying questions:**
-- Which law and policy govern this product, and who owns fair-lending review? The 0.8 four-fifths figure is a screening heuristic borrowed from employment selection, not a lending test; the compliance team decides which test applies (check with legal).
+- Which law and policy govern this product, and who owns fair-lending review? The 0.8 four-fifths figure is a screening heuristic borrowed from employment selection, not a lending test; the compliance team decides which test applies (check with legal). In the US, a 2026 CFPB amendment to Regulation B, effective 21 July 2026, says the Equal Credit Opportunity Act does not cover disparate impact; it is being challenged in court, and other laws may still apply (from search snippets, check the current position). In the EU, AI credit scoring of individuals is high-risk under the AI Act, with obligations from 2 December 2027.
 - What defines groups A and B, and is the attribute used by the model or only known later? It decides whether you can measure at all.
 - How many applicants per group, and what is the repayment history? Small samples make the ratio noisy.
 - Which features drive the score, and are any proxies for the group (location, device, surname-based)? Proxies can hide the problem.
@@ -1175,7 +1176,7 @@ order at demand quantile 0.615
 
 ### Q15 ⭐⭐⭐ 🔴 Leadership wants an LLM agent to answer every internal analytics question, and a pilot sample was 94% correct, which at 500,000 monthly questions projects 30,000 wrong answers. A wrong answer costs about 20 in rework or bad decisions, so that projects to 600,000 a month. How do you push back constructively, and where would you accept the risk versus add review?
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to AI-era build-versus-buy and hallucination-risk material (2026 vendor and CTO-guide pages such as ThirstySprout and TKMX AI on API versus self-host and LLM cost, an InfoQ LLM-adoption article); no interview page for the leadership-pressure framing was found
-**Say this first (1 line):** 94% of 500,000 questions is 30,000 wrong answers, about 600,000 a month at 20 each, so I would not say no to the agent; I would say yes by tier: accept the risk where wrong answers are cheap and add review where they are costly.
+**Say this first (1 line):** A 94% pass rate on 500,000 questions still means 30,000 wrong answers, about 600,000 a month at 20 each, so I would not say no to the agent; I would say yes by tier: accept the risk where wrong answers are cheap and add review where they are costly.
 
 **Clarifying questions:**
 - How was the 94% measured: on how many questions, who judged "correct", and were they a typical mix? A 94% on easy questions says little about hard ones.
@@ -1309,7 +1310,7 @@ review cost 150000 saved 328000.0 net 178000.0 | residual monthly cost 422000.0
 - Strong: keeps the relationship: quick delivery, a path to the model. Weak: lectures her on the difference.
 - Strong: notes the 5x effort difference. Weak: ignores cost of delay.
 
-**Example:** (illustrative) Weak: "A model takes 10 weeks, I will start it." Or: "That is not a model request, please re-submit." Strong: "I can give you weekly churn by plan and region in two weeks. Once you see it, if there's an offer you could target at a small group, I will build the model, which takes ten weeks, and in my estimate it nets about 28,000 a month if the offer saves one in five customers. Does that sound right?"
+**Example:** (illustrative) Weak: "A model takes 10 weeks, I will start it." Or: "That is not a model request, please re-submit." Strong: "I can give you weekly churn by plan and region in two weeks. Once you see it, if there's an offer you could target at a small group, I will build the model, which takes ten weeks, and in my estimate it nets about 28,000 a month if the offer saves one in five of the leavers it reaches. Does that sound right?"
 
 **Code:**
 ```python
@@ -1450,7 +1451,7 @@ discordant-pair chi-square 128.6
 
 ### Q18 ⭐⭐ 🟢 Your launch is in 4 weeks, but the one feature your model needs is owned by a data-engineering team whose backlog is 6 weeks long. A proxy feature gives an AUC of 0.77 against 0.80 with the real feature and 0.74 without either. What do you ask the other team, and which launch plan do you propose?
 **Asked at:** Project-conflict prompts (PracHub pages on ML project milestones, scope and conflict, on stakeholder conflict under a compressed delivery timeline and on cross-functional pushback on an analysis; one is tagged to a large marketplace and one to a social platform on the page, unverified); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
-**Say this first (1 line):** I would launch in week 4 with the proxy feature (AUC 0.77, half of the possible lift) and ask the data-engineering team for a minimal version of the real feature, so we swap it in around week 7 and lose nothing if they slip.
+**Say this first (1 line):** I would launch in week 4 with the proxy feature (AUC 0.77, half of the possible lift) and ask the data-engineering team for a minimal version of the real feature, so we swap it in around week 7 and are still live if they slip.
 
 **Clarifying questions to the other team:**
 - What is the smallest useful version of the feature, for example a daily batch extract or a table with only our key, rather than the full pipeline? A reduced scope may fit before week 4 or in week 5 to 6.
@@ -1468,7 +1469,7 @@ discordant-pair chi-square 128.6
 6. Define a go/no-go rule: launch only if the proxy model meets the agreed minimum (a guardrail metric, not AUC alone) on a recent holdout.
 
 **Metrics:**
-- AUC for each variant on the same recent holdout; the difference with its interval (an AUC of 0.77 on 5,000 positives and 5,000 negatives has a standard error of about 0.005, so 0.77 versus 0.80 is a real gap, but 0.77 versus 0.74 depends on the same sample and pairing).
+- AUC for each variant on the same recent holdout; the difference with its interval (an AUC of 0.77 on 5,000 positives and 5,000 negatives has a standard error of about 0.005, so gaps of 0.03 are well above the noise; compare variants paired on the same rows, which is tighter still).
 - Business metric at the decision threshold (precision at the review capacity, or cost saved), because AUC is not money.
 - Weeks live x weekly value, as in the 12-week comparison.
 - Guardrails: proxy feature coverage and freshness, drift, and the date the real feature lands.
@@ -1511,7 +1512,7 @@ B = (backlog_w + integ_w - launch_w) * v(auc["proxy"]) + (H - (backlog_w + integ
 C = (backlog_w + integ_w - launch_w) * v(auc["none"]) + (H - (backlog_w + integ_w)) * v(auc["real"])
 print("12-week value: A wait", round(A), "| B proxy then real", round(B), "| C no feature then real", round(C))
 assert round(A) == 500 and round(B) == 770 and round(C) == 740
-# AUC differences are noisy: if two AUCs are from 5,000 positives and negatives each, SE about 0.004
+# how noisy is one AUC from 5,000 positives and 5,000 negatives? SE about 0.005
 import math
 n1 = n0 = 5000; a = 0.77
 q1, q2 = a / (2 - a), 2 * a * a / (1 + a)
@@ -1568,7 +1569,7 @@ approx SE of one AUC at 0.77, 5,000+5,000: 0.0047
 
 **Risks:**
 - A rewrite silently changes the model (a different fill value, a different rounding). Scores drift and nobody notices. The parity test is the guard.
-- Rewriting without profiling can fix the wrong 30% of the time.
+- Rewriting without profiling can spend the effort on a part that takes only 30% of the runtime.
 - Two owners means no owner: unclear who gets the page at 3 a.m.
 - Launch slips while the argument continues.
 
@@ -1645,7 +1646,7 @@ faithful rewrite max diff 4.5e-09 | buggy rewrite rows off: 500
 - Is 4 people final, or is it negotiable if I show lost value? It tells me whether I am making a case or planning.
 - Who decides priorities across requesters (a steering group or the manager)? The defer list needs an owner.
 - Which requests have hard deadlines (regulatory, launch)? Those stay regardless of value score.
-- Is the 20% meeting and support overhead fixed, or can it be cut? It is a lever worth 2 person-weeks per person.
+- Is the 20% meeting and support overhead fixed, or can it be cut? The whole overhead is 2 person-weeks each; getting it to 15% wins back 0.5 each.
 - How is value measured (revenue, cost saved, risk)? I need one common scale to rank.
 
 **Approach:**
@@ -1757,7 +1758,7 @@ defer: ['ad-hoc asks (bundle)', 'self-serve dashboard', 'new forecasting model',
 1. State the point estimate: 12 / 400 = 3.0%.
 2. Give the uncertainty: Wilson 95% interval 1.72% to 5.17% (the exact method gives 1.56% to 5.18%).
 3. Turn it into counts: at an illustrative 100,000 summaries a month, about 3,000 bad, plausible range 1,700 to 5,200.
-4. Say what the sample cannot show: it cannot prove the rate is under 4%. About 1,440 summaries would be needed if the true rate is 3%.
+4. Say what the sample cannot show: it cannot prove the rate is under 4%. About 1,440 summaries would be needed for that if the observed rate stays at 3%.
 5. Break it down by severity and by document type; a 3% mix of trivial and harmful errors is not one number.
 6. Name the decision owner: product owns the benefit, legal and risk own the exposure. Write a one-page memo with rate, interval, example failures, mitigations and a clear ask: approve, approve with conditions, or decline.
 7. Offer conditions: citations next to claims, human review for high-risk content, a monitored sample each week, a rollback trigger.
@@ -1808,7 +1809,7 @@ def upper(k, n):
     return (pp + z*z/(2*n))/d + z*math.sqrt(pp*(1-pp)/n + z*z/(4*n*n))/d
 nn = 400
 while upper(round(0.03*nn), nn) >= 0.04: nn += 10
-print(f"if the true rate stays 3%, about {nn} summaries are needed for an upper bound below 4%")
+print(f"if the observed rate stays 3%, about {nn} summaries are needed for an upper bound below 4%")
 assert upper(round(0.03*nn), nn) < 0.04 and nn > 1000
 ```
 
@@ -1817,13 +1818,13 @@ assert upper(round(0.03*nn), nn) < 0.04 and nn > 1000
 observed 3.0%; Wilson 95% 1.72% to 5.17%; exact (Clopper-Pearson) 1.56% to 5.18%
 at 100,000 summaries a month: expected 3,000 bad, plausible range 1,724 to 5,170
 upper bound under 4%? False
-if the true rate stays 3%, about 1440 summaries are needed for an upper bound below 4%
+if the observed rate stays 3%, about 1440 summaries are needed for an upper bound below 4%
 ```
 
 **Follow-ups:**
 - Would more samples shrink the interval? Yes, roughly with the square root of n; 4x the sample halves the width.
 - What if they only agree to launch for low-risk content? Good; define low-risk in writing and route the rest to review.
-- Is zero errors achievable? Not by evaluation: even 0 of 400 leaves an Wilson upper bound of about 0.95% (the rule of three gives 3 / 400 = 0.75%).
+- Is zero errors achievable? Not by evaluation: even 0 of 400 leaves a Wilson upper bound of about 0.95% (the rule of three gives 3 / 400 = 0.75%).
 
 **Common mistakes:**
 - Treating the observed rate as the true rate.
@@ -1858,7 +1859,8 @@ if the true rate stays 3%, about 1440 summaries are needed for an upper bound be
 
 **Risks:**
 - The 6,000 is probably an underestimate once staff time is included.
-- API prices have fallen over time; a trend reverses break-even assumptions (illustrative).
+- A lower API price pushes the break-even further out; a price rise pulls it closer.
+- The fixed bill covers only a certain throughput. 10,000 million tokens a month is about 3,900 tokens a second on average, more at peak; check the hardware can serve it.
 - Self-host utilisation is rarely 100%; idle capacity wastes the fixed cost.
 - Locking into one vendor makes later switching costly.
 
@@ -1908,7 +1910,7 @@ months to reach break-even at 10% monthly growth: 12.6 -> 13
 ```
 
 **Follow-ups:**
-- What if volume doubles every quarter? Then we reach break-even in under a year; plan the pilot now.
+- What if volume doubles every quarter? Then we reach break-even in about five months; plan the pilot now.
 - What if input and output tokens are priced differently? Use the blended price from the real traffic mix.
 - Would a smaller vendor model change it? Possibly; re-run the quality test, since a cheaper model shifts the break-even.
 
@@ -1931,7 +1933,7 @@ months to reach break-even at 10% monthly growth: 12.6 -> 13
 **Approach:**
 1. Recompute: 1,120,000 / 1,000,000 = +12.0%; 56,000 / 50,000 = +12.0%.
 2. Decompose: revenue per user is 20.00 in both periods. Change of 120,000 = 6,000 extra users x 20.00 = 120,000 from users, 0 from price or mix.
-3. Say what the headline does not show: it hides segment mix. Totals can move the same while new users spend less and old users spend more (illustrative: 1,112,000 from a different mix).
+3. Say what the headline does not show: it hides segment mix. Totals can move the same while new users spend less and old users spend more (illustrative: the same 1,120,000 with old users up from 22 to 24 and new users down from 12 to 10).
 4. Check the source: rerun the query, compare to the dashboard, look at the trend and not just two points.
 5. Give process feedback in private, kindly: ask them to paste the query, to list definitions, to recompute numbers independently of the LLM, and to add "what could make this wrong".
 6. Praise what was good (it is correct, it is clear) so the feedback is about method.
@@ -1969,19 +1971,19 @@ users_effect = (u1 - u0) * a0
 arpu_effect = (a1 - a0) * u1
 print(f"change {rev1-rev0:,}: from more users {users_effect:,.0f}, from higher revenue per user {arpu_effect:,.0f}")
 assert users_effect + arpu_effect == rev1 - rev0 == 120_000 and arpu_effect == 0
-# what if rounding hid a mix change? same totals can hide two segments moving opposite ways (illustrative)
+# the same totals can hide two segments moving opposite ways (illustrative)
 seg0 = {"old users": (40_000, 22.0), "new users": (10_000, 12.0)}
-seg1 = {"old users": (40_000, 22.0), "new users": (16_000, 14.5)}
+seg1 = {"old users": (40_000, 24.0), "new users": (16_000, 10.0)}
 r0 = sum(u*a for u, a in seg0.values()); r1 = sum(u*a for u, a in seg1.values())
-print(f"segment illustration: revenue {r0:,.0f} -> {r1:,.0f} ({r1/r0-1:+.1%}), users {50000} -> {56000}")
-assert r0 == 1_000_000 and r1 == 1_112_000
+print(f"segment illustration: revenue {r0:,.0f} -> {r1:,.0f}; per old user 22 -> 24, per new user 12 -> 10")
+assert r0 == rev0 and r1 == rev1
 ```
 
 **Output (my run):**
 ```text
 revenue +12.0%, users +12.0%, revenue per user 20.00 -> 20.00 (+0.0%)
 change 120,000: from more users 120,000, from higher revenue per user 0
-segment illustration: revenue 1,000,000 -> 1,112,000 (+11.2%), users 50000 -> 56000
+segment illustration: revenue 1,000,000 -> 1,120,000; per old user 22 -> 24, per new user 12 -> 10
 ```
 
 **Follow-ups:**
@@ -2159,7 +2161,7 @@ max recall with 1,000 contacts: 20%
 
 **Follow-ups:**
 - How do we raise recall? Flag more customers; precision falls, so check the marginal break-even.
-- Is the prompt's 6% recall correct? Yes: 300 / 5,000 = 6%.
+- Can precision and recall both rise? Only with a better model or better inputs; moving the cut-off trades one for the other.
 - Should we use AUC with him? Not first; money and lift are easier to explain.
 
 **Common mistakes:**
@@ -2323,7 +2325,7 @@ opt-in route at 25% consent: 20,000; coarse region-level feature at half the lif
 
 **Follow-ups:**
 - What if legal says it is fine? Then use it with data minimisation, retention limits and a monitored guardrail.
-- What if the lift is only half of 0.4? The case shrinks to 40,000, and the break-even loss falls to 40,000 / probability.
+- What if the lift is only half of 0.4? The case shrinks to 40,000, and every break-even probability halves.
 - Should I still build the model? Yes, on consented data first.
 
 **Common mistakes:**
@@ -2349,7 +2351,7 @@ opt-in route at 25% consent: 20,000; coarse region-level feature at half the lif
 3. Offer a repair that costs little: Bonferroni at 0.05/5 = 0.01 per metric, or Holm, which is never worse. Check the winner against 0.01 now.
 4. Agree before the next test, in writing: one primary metric, two or three guardrails, the alpha, the sample size, the stop date, and that other metrics are labelled exploratory.
 5. Offer a confirmation run on the winning metric alone. One pre-registered test has a 5% false-alarm rate again.
-6. Pointer: Book 1 Part 10, Q9 covers Bonferroni and BH in detail.
+6. Pointer: Book 1 Part 10 Q9 covers Bonferroni and BH in detail.
 
 **Metrics:**
 - Family-wise error rate = P(at least one false positive among the m tests) = 1 - (1 - alpha)^m.
@@ -2607,7 +2609,7 @@ business KPI off                 -> product owner
 
 **Clarifying questions:**
 - Is the group gap in approvals, or after controlling for risk? A raw gap is a flag, not proof of unfairness.
-- Does the postal code stand in for a protected attribute here? That is a legal question, so ask compliance.
+- Does the postal code stand in for a protected attribute here? That is a legal question, so ask compliance (Q13 notes recent rule changes).
 - Are there other proxies left? Removing one feature may not fix the cause.
 - What is the real cost of 0.02 AUC at the approval rate the bank uses? AUC is not money.
 - What do regulators and internal policy require on fairness?
@@ -2615,7 +2617,7 @@ business KPI off                 -> product owner
 **Approach:**
 1. Check the numbers: the gap drops 18 to 6 points, 12 points, two-thirds. AUC drops 0.02, 2.5% relative. Both are right.
 2. Convert AUC to money. At a 60% approval rate with a 10% base default rate (illustrative, binormal), bad rate among approved goes from 3.43% to 3.87%, 0.44 points, about 266 extra defaults on 60,000 approvals.
-3. Put both on one slide: cost of the AUC loss in rupees versus what the gap reduction means in legal and reputation risk.
+3. Put both on one slide: cost of the AUC loss in money versus what the gap reduction means in legal and reputation risk.
 4. Offer more options than yes/no: keep the feature but use a fairness constraint; replace it with a cleaner variable; adjust thresholds by policy only if the law allows.
 5. Name the decision-makers: credit-risk head decides risk appetite, compliance and legal decide what is allowed, a senior committee signs off. I give recommendation and evidence.
 6. Plan a follow-up: monitor the gap and the bad rate monthly.
@@ -2776,7 +2778,7 @@ clicks lost per 1M impressions: 320
 - Measuring diversity only by the model's own definition.
 - Declaring a winner after one week.
 
-### Q33 ⭐⭐ 🟡 Finance reports 4.2 million active users and the product team reports 3.6 million, a gap of 0.6 million or 14.3% of the finance figure, and each insists its number is right. The definitions differ on what counts as active and on how bots are treated. How do you resolve it in the room, and what do you change so it does not recur?
+### Q33 ⭐⭐⭐ 🟡 Finance reports 4.2 million active users and the product team reports 3.6 million, a gap of 0.6 million or 14.3% of the finance figure, and each insists its number is right. The definitions differ on what counts as active and on how bots are treated. How do you resolve it in the room, and what do you change so it does not recur?
 **Asked at:** Metric-definition and persuasion prompt pages (a 2026 data-analyst hiring guide naming a defended metric definition as a standard question, Yardstick persuasion and courage question pages for data scientists, Dataford pages on stakeholders disputing your findings); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Both numbers may be right for different definitions, so I would build a bridge from 4.2 to 3.6 in the room and then publish one named definition per use.
 
@@ -2872,7 +2874,7 @@ billing/seats -> finance definition; engagement -> product definition; both labe
 2. Check the numbers: 12 - 10.5 = 1.5, which is 14.3% of the model figure.
 3. Quantify risk: with an illustrative backtest error of sd 0.8, P10 to P90 is 9.47 to 11.53, so 12 is 1.88 sd above, about a 3% chance by the model alone.
 4. Ask what must be true: how many extra deals or what conversion lift gives 1.5 million. Get sales to name them.
-5. Deck design: three clearly labelled items: "Model forecast 10.5 (80% range 9.5-11.5)", "Target 12", "Gap 1.5, needs these actions". Add a commit level, for example P20 of 9.8.
+5. Deck design: three clearly labelled items: "Model forecast 10.5 (80% range 9.5-11.5)", "Target 12", "Gap 1.5, needs these actions". Add a commit level, for example P20 of 9.8 (an 80% chance of beating it).
 6. Offer a scenario "model plus named initiatives" if he can show evidence for them, and a weekly tracker against both lines.
 
 **Metrics:**
@@ -2884,7 +2886,7 @@ billing/seats -> finance definition; engagement -> product definition; both labe
 **Risks:**
 - Inflated forecast drives over-hiring or inventory, and the miss comes back to you.
 - If you refuse flatly, he goes round you.
-- The backtest error may be too optimistic, so the 3% is a floor on risk, not an exact number.
+- The backtest error may be too small. With a wider error both the chance of 12 and the downside grow, so treat 3% as rough.
 - Naming "sandbagging" in a deck sours the relationship; say "risk gap."
 
 **What the interviewer scores:**
@@ -2941,7 +2943,7 @@ model +5% -> 11.03; P(>=12) = 11.1%
 - Treating the 1.5 as only "effort".
 - Presenting target and forecast as one line.
 
-### Q35 ⭐⭐ 🔴 Your new model shows an AUC gain of 0.03 offline, but the online A/B test is flat after 3 weeks with a confidence interval that includes zero. The PM wants to ship anyway because of the roadmap, and you would rather stop. How do you handle the disagreement, and what do you check before you decide?
+### Q35 ⭐⭐⭐ 🔴 Your new model shows an AUC gain of 0.03 offline, but the online A/B test is flat after 3 weeks with a confidence interval that includes zero. The PM wants to ship anyway because of the roadmap, and you would rather stop. How do you handle the disagreement, and what do you check before you decide?
 **Asked at:** Stakeholder-conflict prompt pages (Dataford pages on a PM or business expert requesting something that conflicts with model limitations, on stakeholders disagreeing with your findings, on conflicting stakeholder feedback and on cross-functional conflict, plus codemia and Yardstick pushback and persuasion question pages); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** A flat test with an interval around zero says we cannot prove the gain, so I would check whether the test could have seen it and what shipping costs, then decide with the PM on numbers.
 
@@ -3032,7 +3034,7 @@ gain if real 400,000/month; EV 120,000/month vs maintenance 20,000
 - Using offline AUC as proof of business value.
 - Making it a contest of opinion.
 
-### Q36 ⭐ 🟢 A stakeholder sets a target of 99% accuracy for a model on an event with a 1% base rate. A model that predicts no event for everyone already scores 99%. How do you reset the target without making the stakeholder feel foolish?
+### Q36 ⭐⭐ 🟢 A stakeholder sets a target of 99% accuracy for a model on an event with a 1% base rate. A model that predicts no event for everyone already scores 99%. How do you reset the target without making the stakeholder feel foolish?
 **Asked at:** Metric-definition and persuasion prompt pages (a 2026 data-analyst hiring guide naming a defended metric definition as a standard question, Yardstick persuasion and courage question pages for data scientists, Dataford pages on stakeholders disputing your findings); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Accuracy at a 1% event rate can be 99% for a model that catches nothing, so I would help set a target on how many events we catch and how clean the alerts are.
 
@@ -3050,7 +3052,7 @@ gain if real 400,000/month; EV 120,000/month vs maintenance 20,000
 4. Convert to targets: recall (share of events caught) and precision (share of alerts that are real), or precision at the number of alerts the team can review.
 5. Anchor on a baseline: compare with the rules or manual flag rate; and lift over the 1% base rate.
 6. Write the target: for example "catch at least 70% of events with at least 50% of alerts real" (illustrative), and keep accuracy as a sanity check.
-7. Pointer: Book 1 Part 3, Q1 explains why accuracy misleads on imbalanced data.
+7. Pointer: Book 1 Part 3 Q1 explains why accuracy misleads on imbalanced data.
 
 **Metrics:**
 - Recall = TP / (TP + FN). Precision = TP / (TP + FP). Accuracy = (TP + TN) / total, reported but not targeted.
@@ -3091,10 +3093,10 @@ assert a0 == 0.99 and r0 == 0 and a1 == 0.99 and r1 == 0.70 and p1 == 0.50
 # lift over base rate
 print("precision lift over base rate:", p1 / base)
 assert round(p1 / base) == 50
-# Cost-based view: review costs 5 per flag, a caught event saves 200, a missed one costs 200 (illustrative)
+# Cost-based view: review costs 5 per flag, a caught event saves 200 compared with missing it (illustrative)
 def value(tp, fp, review=5, save=200):
     return tp * save - (tp + fp) * review
-print("value none:", value(0, 0), " value model:", value(700, 700), " 'perfect 99% acc' that flags 100 only:", value(100, 0))
+print("value none:", value(0, 0), " value model:", value(700, 700), " flags 100, all real:", value(100, 0))
 assert value(700, 700) == 700 * 200 - 1400 * 5 == 133_000
 ```
 
@@ -3103,7 +3105,7 @@ assert value(700, 700) == 700 * 200 - 1400 * 5 == 133_000
 predict none           TP    0 FP     0 FN 1000 acc 0.990 recall 0.00 precision nan
 model (700 TP, 700 FP) TP  700 FP   700 FN  300 acc 0.990 recall 0.70 precision 0.50
 precision lift over base rate: 50.0
-value none: 0  value model: 133000  'perfect 99% acc' that flags 100 only: 19500
+value none: 0  value model: 133000  flags 100, all real: 19500
 ```
 
 **Follow-ups:**
@@ -3352,7 +3354,7 @@ credit needed from shared pool for 25% ROI = 450,000 of 1,200,000 (38%)
 
 **Common mistakes:** Double counting. Hiding the shared pool. Presenting cost per head without outcomes. Quantifying everything by guesswork.
 
-### Q40 ⭐ 🟡 Leadership proposes replacing the analytics team's routine requests with an LLM text-to-SQL tool. On a test of 200 representative questions it answered 148 correctly (74%), and the business says it needs 95% for unsupervised use. How do you present the result, and what hybrid arrangement would you suggest?
+### Q40 ⭐⭐ 🟡 Leadership proposes replacing the analytics team's routine requests with an LLM text-to-SQL tool. On a test of 200 representative questions it answered 148 correctly (74%), and the business says it needs 95% for unsupervised use. How do you present the result, and what hybrid arrangement would you suggest?
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to AI-era build-versus-buy and hallucination-risk material (2026 vendor and CTO-guide pages such as ThirstySprout and TKMX AI on API versus self-host and LLM cost, an InfoQ LLM-adoption article); no interview page for the leadership-pressure framing was found
 **Say this first (1 line):** 148 of 200 is 74%, with a 95% interval of roughly 67% to 80%, so it is clearly below the 95% bar for unsupervised use, but it may be good enough for a hybrid where the tool drafts and a human checks.
 
@@ -3427,7 +3429,7 @@ smallest all-correct run whose lower bound reaches 95% = 73
 
 **Follow-ups:**
 - Would more prompt work fix it? Maybe, but re-test on fresh questions, not the same 200.
-- What does the analytics team do afterwards? See Q45 of this part.
+- What does the analytics team do afterwards? See Q45.
 
 **Common mistakes:** Quoting 74% without an interval. Averaging over question types. Testing on the questions used to tune prompts. Skipping an audit after launch.
 
@@ -3450,7 +3452,7 @@ smallest all-correct run whose lower bound reaches 95% = 73
 5. Deliver the estimate with a range and the assumptions that would move it.
 6. Put the agreed target, and the conditions for revisiting it, in writing.
 
-**Metrics:** Baseline accuracy = max(p, 1-p) for positive rate p. Lift over baseline. Label noise ceiling: with 8% wrong labels a perfect model measures about 92%. Guardrail: report the metric on a time-split holdout.
+**Metrics:** Baseline accuracy = max(p, 1-p) for positive rate p. Lift over baseline. Label noise ceiling: with 8% of labels wrong at random, a perfect model measures about 92%. Guardrail: report the metric on a time-split holdout.
 
 **Risks:**
 - Saying "no" with no alternative sounds obstructive.
@@ -3534,7 +3536,7 @@ perfect model vs labels with 8% noise: measured accuracy = 0.919
 - Strong: verifies first, goes to the sponsor first with a plan, corrects the record, escalates if needed, fixes the process.
 - Weak: stays quiet, or goes straight to leadership over the sponsor.
 
-**Example:** Illustrative binormal model with 10% positives. At AUC 0.91 reviewing the top 10% of customers catches about 58%; at 0.78 about 36%. Per 100,000 customers that is 5,844 promised versus 3,551 real, a shortfall of 2,292.
+**Example:** Illustrative binormal model with 10% positives. At AUC 0.91 reviewing the top 10% of customers catches about 58%; at 0.78 about 36%. Per 100,000 customers that is 5,844 promised versus 3,551 real, a shortfall of about 2,300.
 - Weak: "It is only a few points, it is probably fine."
 - Strong: "I found a leakage bug. The real AUC is 0.78, not 0.91, and it changes how many customers we catch. I want us to tell leadership this week and I have a plan."
 
@@ -3577,7 +3579,7 @@ shortfall = 2292 positives
 
 **Follow-ups:**
 - What if the sponsor threatens you? Keep a written record, use the governance route.
-- How do you prevent it? Temporal splits, a leakage review, a second reviewer. Book 1 Part 03 has the thresholding material, and Book 1 Part 01 has the leakage question: "What is data leakage? Give 4 real examples (target, preprocessing, temporal, group) and how you would detect it."
+- How do you prevent it? Temporal splits, a leakage review, a second reviewer. Book 1 Part 1 Q7 covers data leakage and how to detect it.
 
 **Common mistakes:** Waiting for a better moment. Going public before the sponsor. Hiding the impact. Fixing silently and swapping the number.
 
@@ -3663,7 +3665,7 @@ positives total 1999; caught in top 10%: old 683, new 737, extra 54
 **Say this first (1 line):** At the stated 50-to-5 costs, threshold Y costs 27,500 and threshold X 41,500, so Y wins unless a miss costs less than two thirds of a false flag, and I would get the three groups to agree on the cost matrix first.
 
 **Clarifying questions:**
-- Where do the 50 and 5 come from, and does Legal see harm in wrongful flags that 5 understates? Why: if a false flag costs more than a miss, the choice flips.
+- Where do the 50 and 5 come from, and does Legal see harm in wrongful flags that 5 understates? Why: if a false flag costs more than 1.5 times a miss, the choice flips.
 - What is the human review capacity? Why: Y flags 2,000 items versus 1,500 for X.
 - Can action be tiered (auto remove, review, leave)? Why: tiers beat one threshold.
 - Are precision and recall measured on a fresh labelled sample, and how big? Why: errors in them move the cost.
@@ -3735,7 +3737,7 @@ false flag 100, miss 50: X 70000 Y 75000
 
 **Follow-ups:**
 - What if Legal says a false flag costs 100 against a miss of 50? Then X costs 70,000 and Y 75,000, so X wins.
-- Could a third threshold be better? Possibly. Sweep the curve, and see Book 1 Part 03, Q41: "Derive the Bayes-optimal threshold for a given cost matrix and explain why it needs calibrated probabilities."
+- Could a third threshold be better? Possibly. Sweep the curve, and see Book 1 Part 3 Q41 on the Bayes-optimal threshold.
 
 **Common mistakes:** Using the 100,000 in the cost. Ignoring review capacity. Using one cost for all groups. Presenting a winner without sensitivity.
 
@@ -3747,7 +3749,7 @@ false flag 100, miss 50: X 70000 Y 75000
 - What outcome does leadership want: cost, speed, or fewer requests queued? Why: automation can serve each differently.
 - What share of team time is routine versus judgement? Why: sizes the real saving.
 - What does a wrong answer cost in these workflows? Why: it sets how much review is needed.
-- What accuracy have the tools shown on our tasks? Why: Q40 of this part shows a 74% text-to-SQL result, well below a 95% bar.
+- What accuracy have the tools shown on our tasks? Why: Q40 shows a 74% text-to-SQL result, well below a 95% bar.
 - Who is accountable when an automated answer is wrong? Why: accountability is the part that stays human.
 
 **Approach:**
@@ -3769,7 +3771,7 @@ false flag 100, miss 50: X 70000 Y 75000
 - Strong: concedes what is true, offers a concrete automation list with numbers, defends specific tasks with reasons, uses evidence.
 - Weak: "AI cannot do what we do", or giving up the whole scope.
 
-**Example:** Illustrative mix of 1,000 hours: routine queries 350, boilerplate 150, design and causal work 250, modelling and validation 200, advice 50. Automate 60% of routine and 50% of boilerplate with a 25% review overhead: net saved 157.5 + 56.25 = 213.75 hours, 21.4%. Half the work remains: judgement and accountability.
+**Example:** Illustrative mix of 1,000 hours: routine queries 350, boilerplate 150, design and causal work 250, modelling and validation 200, advice 50. Automate 60% of routine and 50% of boilerplate with a 25% review overhead: net saved 157.5 + 56.25 = 213.75 hours, 21.4%. Half of the mix is untouched and only about a fifth of the hours are freed.
 - Weak: "Agents cannot replace data scientists."
 - Strong: "I would automate the routine query and boilerplate work, which frees about a fifth of our time after review. I would keep metric design, experiments and validation, because the tool is wrong 26 times in 100 on our test."
 
@@ -3791,9 +3793,9 @@ for k, s in auto_share.items():
     freed += saved
 print(f"net hours freed = {freed:.1f} of {team_hours} = {freed/team_hours:.1%}")
 assert abs(freed - (210*0.75 + 75*0.75)) < 1e-9 and abs(freed - 213.75) < 1e-9
-# not 'team unnecessary': the defended work is the share that stays
+# not 'team unnecessary': these categories are not targeted at all
 defended = sum(v for k, v in mix.items() if k not in auto_share)
-print(f"work not automated away: {defended:.0%} of the mix")
+print(f"categories not targeted: {defended:.0%} of the mix")
 assert abs(defended - 0.50) < 1e-9
 # reality check on unsupervised accuracy (see Q40): 74% right means 26 wrong in 100
 print("wrong answers per 100 at 74% accuracy:", 100 - 74)
@@ -3804,7 +3806,7 @@ print("wrong answers per 100 at 74% accuracy:", 100 - 74)
 routine queries and refreshes        350 h, automate 60%, net saved  157.5 h
 boilerplate code, EDA, docs          150 h, automate 50%, net saved   56.2 h
 net hours freed = 213.8 of 1000 = 21.4%
-work not automated away: 50% of the mix
+categories not targeted: 50% of the mix
 wrong answers per 100 at 74% accuracy: 26
 ```
 
@@ -3814,3 +3816,191 @@ wrong answers per 100 at 74% accuracy: 26
 
 **Common mistakes:** Denying the change. Offering to cut without a plan. Citing no numbers. Treating review as free.
 
+### Q46 ⭐⭐ 🟡 An AI assistant wrote the SQL behind a revenue slide: 150,000 last month and 180,000 this month, up 20%. Leadership has already seen it and is discussing more marketing spend. Finance's ledger says 100,000 and 104,000. What do you check, what do you say, and what do you change?
+**Asked at:** No candidate report located; editor-designed from a 2026 theme (checking AI-generated analysis); search snippets only, not opened
+**Say this first (1 line):** I would tell the slide's audience today that the figure is under review and use the ledger in the meantime, then prove the cause, which here is a join to order items that counts each order once per item line.
+
+**Clarifying questions:**
+- Who has seen the number, and what decision is waiting on it? It sets how fast and how widely to correct.
+- Is the ledger on the same definition (gross or net, tax, refunds, time zone, booking date)? A gap can be a definition and not a bug.
+- Can I get the exact query that ran, not a description of it? The text of an AI answer may not match the SQL.
+- Has the same query fed other reports or earlier months? The error may be older than this slide.
+
+**Approach:**
+1. Contain first: send a short note that the figure is being checked and must not drive the spend decision yet.
+2. Reproduce both numbers from the raw tables.
+3. Check the grain: count joined rows against distinct orders. Here 1,800 rows stand for 1,040 orders.
+4. Explain the growth: items per order rose from 1.50 to 1.73, so the fan-out grew and created most of the 20%. True growth is 4%.
+5. Fix the query at one row per order. Do not patch it with SUM(DISTINCT total), which adds each distinct amount once and gives 100.
+6. Correct the record in one message: old figure, new figure, cause, what decisions it touches. Own it, whoever typed the prompt.
+7. Change the process: a reconciliation gate against the ledger, a grain test on joins, a governed revenue metric the assistant must use, and a named reviewer for numbers that go to leadership.
+
+**Metrics:**
+- Overstatement = reported / true - 1 (73% for this month).
+- Items per order = joined rows / distinct orders, the fan-out factor.
+- Reconciliation gap = |report - ledger| / ledger, with an agreed tolerance (0.5% here, illustrative).
+- Guardrail: share of leadership figures that pass reconciliation before release, and time from discovery to correction.
+
+**Risks:**
+- Waiting for a perfect root cause while the spend decision goes ahead.
+- Blaming the tool: the missing control is a check before release.
+- A gate against the ledger catches totals, not a wrong segment split.
+- The growth claim may have been repeated elsewhere.
+
+**What the interviewer scores:**
+- Strong: contains, reproduces, finds the grain, corrects, then adds controls. Weak: "the AI hallucinated, we will be careful."
+- Strong: notices that the growth rate was wrong too, not only the level. Weak: scales both months by one factor.
+- Strong: tests the join with row counts. Weak: rewrites the prompt and reruns until it matches.
+- Strong: communicates early and plainly. Weak: swaps the number silently.
+
+**Example:** (illustrative numbers) Weak answer: "I will ask the assistant to redo it." Strong answer: "Please hold the spend decision. The ledger shows 104,000 and growth of 4%, not 180,000 and 20%. The query counted an order once for every item line. I will send the confirmed figures and the check we are adding by tomorrow."
+
+**Code:**
+```python
+# Q46: a join at the wrong grain inflates revenue (illustrative data)
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE orders(order_id INTEGER PRIMARY KEY, month TEXT, total INTEGER)")
+db.execute("CREATE TABLE items(order_id INTEGER, line INTEGER)")
+oid = 0
+# month, orders with one item, orders with two items; every order is worth 100
+for month, one, two in (("1_last", 500, 500), ("2_this", 280, 760)):
+    for n_items in [1] * one + [2] * two:
+        oid += 1
+        db.execute("INSERT INTO orders VALUES (?,?,100)", (oid, month))
+        db.executemany("INSERT INTO items VALUES (?,?)", [(oid, i) for i in range(n_items)])
+
+def q(sql):
+    return db.execute(sql).fetchall()
+
+joined = "FROM orders o JOIN items i ON i.order_id = o.order_id GROUP BY o.month ORDER BY o.month"
+ai_sql = [v for (v,) in q("SELECT SUM(o.total) " + joined)]
+right = [v for (v,) in q("SELECT SUM(total) FROM orders GROUP BY month ORDER BY month")]
+tempting = [v for (v,) in q("SELECT SUM(DISTINCT o.total) " + joined)]
+for name, (a, b) in (("AI-written SQL", ai_sql), ("one row per order", right),
+                     ("SUM(DISTINCT) 'fix'", tempting)):
+    print(f"{name:22} last {a:>7,}  this {b:>7,}  growth {b/a-1:+.1%}")
+assert ai_sql == [150_000, 180_000] and right == [100_000, 104_000]
+assert tempting == [100, 100]
+
+print("check the grain: month, joined rows, distinct orders")
+for month, rows, orders in q("SELECT o.month, COUNT(*), COUNT(DISTINCT o.order_id) " + joined):
+    print(f"  {month}: {rows:,} rows for {orders:,} orders = {rows/orders:.2f} items per order")
+print(f"overstatement this month: {ai_sql[1]/right[1]-1:.1%}")
+assert round(ai_sql[1] / right[1] - 1, 3) == 0.731
+
+ledger = {"1_last": 100_000, "2_this": 104_000}       # from finance, illustrative
+gate = lambda values: all(abs(v - l) <= 0.005 * l for v, l in zip(values, ledger.values()))
+print("reconciliation gate (0.5% of ledger): AI SQL", gate(ai_sql), "| fixed SQL", gate(right))
+assert not gate(ai_sql) and gate(right)
+```
+
+**Output (my run):**
+```text
+AI-written SQL         last 150,000  this 180,000  growth +20.0%
+one row per order      last 100,000  this 104,000  growth +4.0%
+SUM(DISTINCT) 'fix'    last     100  this     100  growth +0.0%
+check the grain: month, joined rows, distinct orders
+  1_last: 1,500 rows for 1,000 orders = 1.50 items per order
+  2_this: 1,800 rows for 1,040 orders = 1.73 items per order
+overstatement this month: 73.1%
+reconciliation gate (0.5% of ledger): AI SQL False | fixed SQL True
+```
+
+**Follow-ups:**
+- *How would you have caught it without a ledger?* Row counts before and after the join, an independent query at order grain, and a comparison with the existing dashboard.
+- *Should the team stop using the assistant?* No. Restrict leadership figures to certified metrics, and keep free-form SQL for exploration, clearly marked.
+- *The spend was already approved.* Say so, show the decision under the right numbers, and let the owner choose whether to change it.
+
+**Common mistakes:**
+- Trusting a query because it runs without errors.
+- Using DISTINCT to hide duplicated rows.
+- Correcting the total and leaving the growth rate on the slide.
+- Sending the correction only to the person who found it.
+
+### Q47 ⭐ 🟡 A PM wants to replace a two-week user test of a new checkout page with 5,000 LLM-simulated users, who prefer the new page 70% to 30%. What do you say, and what would you use simulated users for?
+**Asked at:** No candidate report located; editor-designed from a 2026 theme (simulated users in place of experiments)
+**Say this first (1 line):** The 70% is very precise about what the model says and tells us nothing certain about what customers do, so I would not ship on it until simulations have been checked against real past tests.
+
+**Clarifying questions:**
+- What outcome matters: stated preference, or completed checkouts? A model can give an opinion, not a purchase with real money.
+- Has this simulator been compared with real experiments here? Without that it has no track record.
+- Why skip the test: traffic, time or cost? The answer may be a smaller or staged test.
+- How bad and how reversible is a wrong choice? A checkout change touches revenue directly.
+
+**Approach:**
+1. Separate precision from validity: more simulated users shrink the interval around the model's own behaviour, not the bias.
+2. Note that the 5,000 answers come from the same model, so they are not 5,000 independent people.
+3. Ask for calibration: replay past A/B tests through the simulator and count how often it gets the direction right. Here, assumed: 12 of 20.
+4. Compare with chance: 12 of 20 is what a coin does a quarter of the time; 15 of 20 would be needed at the 5% level.
+5. Offer uses that fit: finding confusing wording, generating hypotheses and edge cases, pre-screening many variants before a real test.
+6. Keep the real test for the decision, possibly shorter for large effects with a sequential design.
+
+**Metrics:**
+- Direction agreement = past tests where simulation and experiment agree / past tests replayed, with an interval.
+- Real test: checkout completion per user who starts checkout, difference between arms.
+- Guardrails: payment errors, refunds, support contacts, key customer segments.
+
+**Risks:**
+- A confident number gets quoted as user research.
+- The model may favour newer or wordier pages, or miss users on slow phones and unusual paths.
+- Past test descriptions may have leaked into what the model knows, which flatters calibration.
+- Saying only "no" loses a tool that can save test slots.
+
+**What the interviewer scores:**
+- Strong: says sample size cannot fix bias. Weak: "5,000 is a big sample, so it is significant."
+- Strong: proposes calibration against real outcomes, with a bar set in advance. Weak: argues from taste.
+- Strong: names useful jobs for simulation. Weak: dismisses it entirely.
+
+**Example:** (illustrative numbers) Weak answer: "70% to 30% with 5,000 users, ship it." Strong answer: "That interval is about the model, not our customers. On 20 past tests, assume it matched 12, which a coin could do. Let us use it to shortlist ideas and still test the checkout with real users."
+
+**Code:**
+```python
+# Q47: what 5,000 LLM-simulated users can and cannot tell you (illustrative numbers)
+from math import comb, sqrt
+
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+lo, hi = wilson(3_500, 5_000)
+print(f"simulated preference 70%: 95% interval {lo:.1%} to {hi:.1%} (the model's answers, not users)")
+assert hi - lo < 0.03
+
+# Calibration: replay past experiments through the simulator and compare the direction
+past, agree = 20, 12
+lo, hi = wilson(agree, past)
+p_value = sum(comb(past, k) for k in range(agree, past + 1)) / 2 ** past
+print(f"direction matched in {agree} of {past} past tests: {agree/past:.0%}, interval {lo:.0%} to {hi:.0%}")
+print(f"chance a coin flip does at least this well: {p_value:.2f}")
+assert lo < 0.5 < hi and round(p_value, 2) == 0.25
+
+# How many of 20 would be needed to beat a coin flip (one-sided 5%)?
+need = next(k for k in range(past + 1)
+            if sum(comb(past, j) for j in range(k, past + 1)) / 2 ** past < 0.05)
+print(f"needed to beat a coin at 5%: {need} of {past}")
+assert need == 15
+```
+
+**Output (my run):**
+```text
+simulated preference 70%: 95% interval 68.7% to 71.3% (the model's answers, not users)
+direction matched in 12 of 20 past tests: 60%, interval 39% to 78%
+chance a coin flip does at least this well: 0.25
+needed to beat a coin at 5%: 15 of 20
+```
+
+**Follow-ups:**
+- *What would make you trust it more?* A high agreement rate on many past tests it could not have seen, checked again after every model change.
+- *We have too little traffic to test.* Use larger changes, a metric higher in the funnel, moderated sessions with real users, or a staged rollout with monitoring.
+- *Is it like an LLM judge?* Similar: see Q40 for why a measured accuracy with an interval comes before unsupervised use.
+
+**Common mistakes:**
+- Reading a narrow interval as proof.
+- Treating stated preference as behaviour.
+- Calibrating on the same examples used to write the simulator's prompt.
+- Replacing the experiment and then having no way to learn that it was wrong.

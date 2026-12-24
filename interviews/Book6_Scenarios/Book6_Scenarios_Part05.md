@@ -2,9 +2,9 @@
 
 **Topic:** Scenario-based "a business has this problem; use data and models to decide" questions for Data Scientist, Product Analyst and ML Engineer loops: pricing and price changes, elasticity and demand curves, discount, coupon and promotion ROI and cannibalisation, dynamic pricing and surge, subscription pricing tiers, churn prediction and retention economics (propensity versus uplift), customer lifetime value and CAC payback, fraud-detection economics (false-positive cost, review capacity, chargebacks), credit and lending approval thresholds, demand forecasting and inventory or stock-outs, delivery ETA and routing, marketplace supply-demand balance and take rate, marketing mix and attribution, recommender, search and personalisation impact, build versus buy for a model, market sizing with data, unit economics and break-even, and AI-era twists (LLM support-agent ROI, GenAI feature cost-benefit).
 
-**Target:** 55  |  **Actual:** 55 (⭐⭐⭐ 18, ⭐⭐ 25, ⭐ 12)  |  **Date:** 2026-10-30  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 55  |  **Actual:** 57 (⭐⭐⭐ 13, ⭐⭐ 30, ⭐ 14)  |  **Date:** 2026-10-30, reviewed 2026-12-24  |  **Status:** Complete
 
-**Scope note:** this part owns the business-case and decision-maths angle: unit economics, expected value, break-even, ROI and what to do given the numbers. It does not repeat Book 6 Part 1 (product metrics), Part 2 (models degrading after launch), Part 3 (imbalanced and noisy data) or Part 4 (experiment design and ambiguous A/B results); Wave B answers should cross-reference those parts and the relevant Book 1 parts only by checked headings. All numbers in the prompts are invented illustrative numbers in one unnamed currency unit, not data from any company; every percentage names its base in the prompt and says whether it is a relative or absolute change where that could be ambiguous, and every arithmetic claim in a prompt is checked in scratch/B6P05_wavea/qs.py. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part owns the business-case and decision-maths angle: unit economics, expected value, break-even, ROI and what to do given the numbers. It does not repeat Book 6 Part 1 (product metrics), Part 2 (models degrading after launch), Part 3 (imbalanced and noisy data) or Part 4 (experiment design and ambiguous A/B results). All numbers in the prompts are invented illustrative numbers in one unnamed currency unit, not data from any company; every percentage names its base in the prompt and says whether it is a relative or absolute change where that could be ambiguous. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch snippet or result summary only (see research_notes/Book6_Part05_sources.md). Searches returned pricing case-study guides (Interview Query, Dataford), churn and uplift articles, fraud-threshold and review-capacity pages, CLV and CAC guides, retail forecasting and stock-out pages, marketplace and take-rate guides, credit cut-off pages, promotion-incrementality and marketing-measurement pages, ETA and surge-pricing pages and 2026 vendor and practitioner posts on LLM support ROI and GenAI unit economics. Many results were general guidance or vendor marketing rather than interview pages, and none tied a scenario to a verified employer round, so 'Asked at' lines name guide families only ('commonly reported in public guides'); scenarios marked editor-designed have no located public page. Star counts and difficulty tags are editorial. No salary figures appear anywhere in this part.
 
@@ -92,7 +92,7 @@ if units had fallen 20% (profit-neutral): gross profit 20,000 vs 20,000 before
 
 **Follow-ups:**
 - What if the drop were 25%? Elasticity is -2.5, units 3,750, profit (5 x 3,750) = 18,750, which is less than 20,000. The rise stops paying.
-- Which price is profit-maximising? With a constant-elasticity demand curve the optimum rises with margin; with only two points I cannot find it, so I test a second step.
+- Which price is profit-maximising? I cannot find it from two points. A constant-elasticity curve with -0.8 would even say "keep raising the price for ever", which shows the curve cannot be trusted far outside the tested range. So I test a second step.
 - Elasticity is -0.8 so is it safe to raise again? Not automatically. The curve gets steeper, and competitors may react.
 
 **Common mistakes:**
@@ -138,7 +138,7 @@ if units had fallen 20% (profit-neutral): gross profit 20,000 vs 20,000 before
 - Strong: gives the break-even order rate. Weak: only says "it seems unprofitable."
 - Strong: raises repeat value and targeting as the next step. Weak: kills coupons forever.
 
-**Example:** (illustrative numbers) 10,000 customers per group. Treated: 3,000 orders, margin per order 20 - 10 = 10, total 30,000. Control: 2,000 orders at 20, total 40,000. Net -10,000, which is -1.00 per customer. The 1,000 extra orders each lose 10 on the first order, so each needs about 10 of later margin to break even. Weak answer: "The coupon got 3,000 orders." Strong answer: "Only 1,000 were extra, and they cost 30 each; we lose 10,000."
+**Example:** (illustrative numbers) 10,000 customers per group. Treated: 3,000 orders, margin per order 20 - 10 = 10, total 30,000. Control: 2,000 orders at 20, total 40,000. Net -10,000, which is -1.00 per customer. The 1,000 extra orders earn 10,000, but 20,000 of discount went to people who would have ordered anyway. So the loss is 10 per extra order, and each extra customer needs about 10 of later margin to break even. Weak answer: "The coupon got 3,000 orders." Strong answer: "Only 1,000 were extra, and they cost 30 each; we lose 10,000."
 
 **Code:**
 ```python
@@ -366,6 +366,7 @@ if loss is 900, break-even PD = 14.3%
 - What if the loss given default is 900? Break-even PD falls to 14.3%.
 - Can you approve above 20% PD? Yes, if you raise the price enough so that gain per good loan covers the extra risk.
 - How do you learn about declined applicants? Reject inference or a small controlled approval band; both have costs.
+- Does regulation apply? In the EU, AI used to assess the creditworthiness of individuals is a high-risk use under the AI Act. After the 2026 Digital Omnibus, the obligations for these listed uses apply from 2 December 2027 (from search snippets; check the official text). Explainability, human oversight and bias testing should be planned now.
 
 **Common mistakes:**
 - Using (gain / loss) instead of gain / (gain + loss).
@@ -373,7 +374,7 @@ if loss is 900, break-even PD = 14.3%
 - Treating model scores as calibrated probabilities.
 - Ignoring that the approved population is not the applicant population.
 
-### Q5 ⭐⭐⭐ 🟢 A marketplace has 200 million of annual GMV (gross merchandise value) and a take rate of 10% of GMV, so revenue is 20 million. Product wants a 12% take rate and expects GMV to fall by 8% relative to today's 200 million as sellers move some sales off the platform. Compute the new revenue and the relative GMV drop at which the increase stops paying, and say what you would measure to estimate the real drop.
+### Q5 ⭐⭐ 🟢 A marketplace has 200 million of annual GMV (gross merchandise value) and a take rate of 10% of GMV, so revenue is 20 million. Product wants a 12% take rate and expects GMV to fall by 8% relative to today's 200 million as sellers move some sales off the platform. Compute the new revenue and the relative GMV drop at which the increase stops paying, and say what you would measure to estimate the real drop.
 **Asked at:** Marketplace and take-rate material (an inpractise take-rate course page, a Codemia Thumbtack data scientist guide describing a marketplace case round, ibinterviewquestions and hackingthecaseinterview marketplace and supply-demand pages); general marketplace guides, nothing specific to Uber, DoorDash or Swiggy loops; commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** New revenue is 22.08 million (+2.08 million), and the increase stops paying at a relative GMV drop of 16.7%; the real drop is what I would measure with a controlled test.
 
@@ -560,7 +561,7 @@ if only 2,500 caught: cost 327,500 vs 400,000 without
 - Counting the false-alarm cost only on blocked customers rather than all flagged genuine ones.
 - Treating the saving as certain when one cost input is a guess.
 
-### Q7 ⭐⭐⭐ 🟡 A bakery item costs 4 to make and sells at 10, and unsold items at close of day are sold off at 2. Daily demand is roughly normal with mean 100 and standard deviation 20. Compute the critical ratio and the number to bake, and say how the answer changes if the sell-off price is 0 and if sales data hide demand on days the item sells out.
+### Q7 ⭐⭐ 🟡 A bakery item costs 4 to make and sells at 10, and unsold items at close of day are sold off at 2. Daily demand is roughly normal with mean 100 and standard deviation 20. Compute the critical ratio and the number to bake, and say how the answer changes if the sell-off price is 0 and if sales data hide demand on days the item sells out.
 **Asked at:** Forecasting and inventory material (PracHub retail demand-forecasting and inventory-and-stockout concept pages, a Dataford supermarket demand-forecasting page attributed in its title to a BCG data scientist interview but unverified, a PyCon DE 2025 talk on stockouts in retail forecasting); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Critical ratio is 0.75, so bake about 113 to 114 loaves (mean 100 plus 0.67 standard deviations); with zero sell-off it falls to 0.60 and about 105, and hidden demand on sell-out days makes a naive forecast stay stuck near 100.
 
@@ -775,7 +776,7 @@ net reaches zero if 2.22% of would-be stayers are pushed to leave
 - Paying the cost only for churners rather than everyone contacted.
 - Adding the group values and calling the second group positive.
 - Treating the save rate as a fact.
-- Forgetting the cost of saved subscribers who would have stayed anyway.
+- Forgetting that the offer is also paid to (and may discount) people who would have stayed anyway.
 
 ### Q9 ⭐⭐⭐ 🟡 A product team tests two monthly prices on 20,000 visitors each. The price of 99 converts 5.0% of visitors (1,000 subscribers) and the price of 129 converts 3.8% (760 subscribers), and serving a subscriber costs 30 a month. Compute revenue and contribution per visitor in each arm, and say what else beyond the first month you need before choosing a price.
 **Asked at:** Subscription-tier and freemium material (a16z on optimising a free tier, a Frontiers in Psychology paper on a randomized freemium field experiment, getmonetizely and RevenueCat pricing-tier pages); mostly practitioner pages; commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
@@ -815,7 +816,7 @@ net reaches zero if 2.22% of would-be stayers are pushed to leave
 - Strong: asks for retention and lifetime. Weak: stops at month one.
 - Strong: proposes a next test. Weak: ships.
 
-**Example:** (illustrative numbers) 20,000 visitors per arm. 99: 1,000 subscribers, contribution 69,000 total, 3.45 per visitor. 129: 760 subscribers, 99 x 760 = 75,240 total, 3.762 per visitor. If churn at 129 is 9% against 6% at 99, lifetime contribution per visitor is 41.8 against 57.5, which reverses the winner. Weak answer: "129 earns 9% more, switch." Strong answer: "Within noise in month one, and the answer depends on churn; I want retention data."
+**Example:** (illustrative numbers) 20,000 visitors per arm. 99: 1,000 subscribers, contribution 69,000 total, 3.45 per visitor. 129: 760 subscribers, contribution (129 - 30) x 760 = 75,240 total, 3.762 per visitor. If churn at 129 is 9% against 6% at 99, lifetime contribution per visitor is 41.8 against 57.5, which reverses the winner. Weak answer: "129 earns 9% more, switch." Strong answer: "Within noise in month one, and the answer depends on churn; I want retention data."
 
 **Code:**
 ```python
@@ -1089,7 +1090,7 @@ even with +50% carry-over, iROAS 1.80 and profit -46,000
 - Ignoring margin and calling revenue profit.
 - Cutting on a single noisy test without an interval.
 
-### Q12 ⭐⭐⭐ 🟡 At peak in one zone, riders request 120 rides an hour and drivers can complete 80 at the base fare of 10, so revenue is 800 an hour. A 1.5x surge cuts requests by 20% relative to 120 (to 96) and raises driver supply by 10% relative to 80 (to 88), and the team concludes that revenue rises to 1,320 an hour (+65% relative to 800). Check the arithmetic, then say what could make the real gain smaller and what else you would track.
+### Q12 ⭐⭐ 🟡 At peak in one zone, riders request 120 rides an hour and drivers can complete 80 at the base fare of 10, so revenue is 800 an hour. A 1.5x surge cuts requests by 20% relative to 120 (to 96) and raises driver supply by 10% relative to 80 (to 88), and the team concludes that revenue rises to 1,320 an hour (+65% relative to 800). Check the arithmetic, then say what could make the real gain smaller and what else you would track.
 **Asked at:** Dynamic-pricing and surge material (a Dataford surge-pricing switchback question, Codemia and Final Round AI pages on designing surge pricing for Uber or Lyft, a Prepfully pricing-riders product case, a Glassdoor Uber entry as listed in snippets); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** The arithmetic is right, 88 rides at 15 is 1,320 and +65%, but it is gross fares in a perfect world, so I would check who gets the money, whether the demand and supply moves are real, and what surge does to riders over time.
 
@@ -1106,7 +1107,7 @@ even with +50% carry-over, iROAS 1.80 and profit -46,000
 3. Shrink it one assumption at a time. If riders drop 35%, requests are 78, below supply, so rides are 78 and revenue is 1,170 (+46%). If supply does not move, rides are 80 and revenue is 1,200 (+50%).
 4. Split gross fare from platform revenue. If the platform keeps 25% of the base fare only, 200 becomes 220, a +10% gain.
 5. Look past the hour. Track rider cancellations, app opens without a request, repeat rides next week, and driver hours.
-6. Test it. Use a switchback or geo test with a control zone (see Book 6 Part 4, Q28, the switchback test on dispatch logic) because zone neighbours interfere with each other.
+6. Test it. Use a switchback or geo test with a control zone (see Part 4 Q28, the switchback test on dispatch logic) because zone neighbours interfere with each other.
 
 **Metrics:**
 - Completed rides per hour = min(requests, supply). Fill rate = completed / requests.
@@ -1126,7 +1127,7 @@ even with +50% carry-over, iROAS 1.80 and profit -46,000
 - Strong: gives an experiment with interference handled. Weak: "run an A/B test" on riders in one zone.
 - Strong: names rider-retention guardrails. Weak: stares at hourly revenue.
 
-**Example:** (illustrative numbers) Base: 80 rides at 10 = 800. Team case: 88 rides at 15 = 1,320 (+65%). Riders drop 35% not 20%: 78 rides, 1,170 (+46%). Supply does not rise: 80 rides, 1,200 (+50%). Platform keeps 25% of the base fare only: 200 becomes 220 (+10%). Unfilled requests fall from 40 to 8, which is the real benefit to riders. Weak answer: "Surge raises price so revenue goes up 65%." Strong answer: "The 65% is right as gross fares under two friendly assumptions. With a slower supply response it is +50%, and for the platform it may be only +10%, so I would test it and watch repeat riders."
+**Example:** (illustrative numbers) Base: 80 rides at 10 = 800. Team case: 88 rides at 15 = 1,320 (+65%). Riders drop 35% not 20%: 78 rides, 1,170 (+46%). Supply does not rise: 80 rides, 1,200 (+50%). Platform keeps 25% of the base fare only: 200 becomes 220 (+10%). Unfilled requests fall from 40 to 8, but most of that is riders priced out (24 fewer requests); only 8 more rides actually happen. Weak answer: "Surge raises price so revenue goes up 65%." Strong answer: "The 65% is right as gross fares under two friendly assumptions. With a slower supply response it is +50%, and for the platform it may be only +10%, so I would test it and watch repeat riders."
 
 **Code:**
 ```python
@@ -1194,7 +1195,7 @@ unfilled requests at 1.5x 8 vs base 40
 - Counting gross fares as platform revenue.
 - Judging the result from the peak hour only.
 
-### Q13 ⭐⭐⭐ 🟡 Paid-search customers cost 80 each to acquire, earn 10 a month of margin and churn at 8% of the active cohort a month. Referral customers cost 30, earn 9 and churn at 5% a month. Using margin divided by monthly churn, compute LTV and the LTV-to-CAC ratio for each, and say how you would place the next budget given that each churn rate comes from three months of data.
+### Q13 ⭐⭐ 🟡 Paid-search customers cost 80 each to acquire, earn 10 a month of margin and churn at 8% of the active cohort a month. Referral customers cost 30, earn 9 and churn at 5% a month. Using margin divided by monthly churn, compute LTV and the LTV-to-CAC ratio for each, and say how you would place the next budget given that each churn rate comes from three months of data.
 **Asked at:** Lifetime-value and CAC material (a Dataford 'calculate customer lifetime value' product-growth-analyst page, Hacking the Case Interview, Road to Offer and MBB Prep pages on CLV and CAC, Count.co and FourWeekMBA CAC-payback pages); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Referral wins on both numbers, LTV 180 against 125 and LTV-to-CAC 6.0 against 1.56, but three months of churn data is thin and referral volume is limited, so I would shift budget in steps and keep measuring.
 
@@ -1374,7 +1375,7 @@ propensity picks first: high-risk | uplift picks first: mid-risk
 
 **Follow-ups:**
 - Can I conclude high-risk loses money? Not yet. Its interval includes break-even. I would test a cheaper offer or a larger sample there.
-- How do I evaluate an uplift model? An uplift or Qini curve on held-out randomized data, with the same break-even line of 2.5 points. Book 6 Part 4, Q55 covers why comparing treated top-scorers to untreated others does not validate it.
+- How do I evaluate an uplift model? An uplift or Qini curve on held-out randomized data, with the same break-even line of 2.5 points. Part 4 Q55 covers why comparing treated top-scorers to untreated others does not validate it.
 
 **Common mistakes:**
 - Using churn rate in the offered group as the effect.
@@ -1577,7 +1578,7 @@ pooled +0.38 | store+week FE -0.16 | FE + cost-shock IV -1.10 | truth -1.20
 
 **Follow-ups:**
 - My simulated fixed-effects result (-0.16) is far from the prompt's -1.2. Is that a contradiction? No. They are different data. The lesson is only that fixed effects can leave bias, not that its size is typical.
-- What is the cleanest design? A randomised price test across stores or weeks. Book 6 Part 4, Q13 covers reading a price change launched in one city.
+- What is the cleanest design? A randomised price test across stores or weeks. Part 4 Q13 covers reading a price change launched in one city.
 
 **Common mistakes:**
 - Taking +0.4 as a real elasticity.
@@ -1585,7 +1586,7 @@ pooled +0.38 | store+week FE -0.16 | FE + cost-shock IV -1.10 | truth -1.20
 - Quoting revenue change without the product of price and units.
 - Believing fixed effects remove all confounding.
 
-### Q17 ⭐⭐⭐ 🔴 A one-week promotion cut the price of Brand X by 1.00 a unit on every unit, from a full-price margin of 3.00. Units were 10,000 against a baseline of 6,000 (+67% relative to baseline). The two following weeks sold 5,000 and 5,400 against the same 6,000 baseline, and the sister Brand Y, with a margin of 2.50 a unit, lost 1,000 units in the promotion week. Compute the net margin impact over the three weeks and say what a promotion evaluation must include.
+### Q17 ⭐⭐ 🔴 A one-week promotion cut the price of Brand X by 1.00 a unit on every unit, from a full-price margin of 3.00. Units were 10,000 against a baseline of 6,000 (+67% relative to baseline). The two following weeks sold 5,000 and 5,400 against the same 6,000 baseline, and the sister Brand Y, with a margin of 2.50 a unit, lost 1,000 units in the promotion week. Compute the net margin impact over the three weeks and say what a promotion evaluation must include.
 **Asked at:** Promotion and incrementality material (Talon.One and Uniqodo pages on promotion ROI and incrementality, an INFORMS Management Science paper on whether coupons expand or cannibalise revenue, an incrmntal post on promos and ad spend); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** The promotion looks good in its own week, +2,000 of margin, but over three weeks Brand X nets -2,800 and Brand Y loses 2,500, so the promotion lost 5,300 of margin.
 
@@ -1681,7 +1682,7 @@ promo-week units needed to break even over 3 weeks incl. dips and Y: 12650.0
 - Leaving out sister brands.
 - Using revenue instead of margin.
 
-### Q18 ⭐⭐⭐ 🔴 A lender's default model was trained only on the 20,000 applicants it approved out of 50,000 (a 40% approval rate), where 6% defaulted. A pilot approved a random 2,000 of the 30,000 declined applicants and 18% of them (360) defaulted, although the model had predicted 8% for them. A repaid loan earns 150 and a default loses 600. Compute the expected profit per loan in the pilot group and a rough 95% interval for its default rate, and explain how you would fix the training data.
+### Q18 ⭐⭐ 🔴 A lender's default model was trained only on the 20,000 applicants it approved out of 50,000 (a 40% approval rate), where 6% defaulted. A pilot approved a random 2,000 of the 30,000 declined applicants and 18% of them (360) defaulted, although the model had predicted 8% for them. A repaid loan earns 150 and a default loses 600. Compute the expected profit per loan in the pilot group and a rough 95% interval for its default rate, and explain how you would fix the training data.
 **Asked at:** Credit-risk material (a Dataford 'optimal cut-off score to maximise profit' page, an Interview Query auto-lending data scientist guide, a quintedge credit-risk interview page, academic papers on profit-maximising cut-offs); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** The pilot shows the declined group defaults at 18%, not the 8% the model predicted, and expected profit is only +15 per loan (between +2.4 and +27.6 at the edges of the interval), so the model was trained on a biased sample and I would use the random pilot to correct it.
 
@@ -1918,7 +1919,7 @@ with 15,000/month upkeep: 2.00 months
 - Average basket hides orders that lose much more.
 - Discounts bring orders that also have value later, so cutting them can cost growth.
 - Fee increases affect conversion at checkout.
-- Batching lengthens delivery time (the idea of Q31 in this part).
+- Batching lengthens delivery time (the idea of Q31).
 
 **What the interviewer scores:**
 - Strong: gets -0.10 and says it is a loss. Weak: forgets one revenue or cost line.
@@ -2196,7 +2197,7 @@ in-stock days that still hit the 1,700 cap: 2.3%
 3. Explain the gap: unit margin fell from 8 to 6 (-25%), volume rose 15%. Profit change is roughly 0.75 x 1.15 = 0.8625, i.e. -13.7%.
 4. Give the break-even: at price 18 you need 8,000 / 6 = 1,333 units (+33%) just to keep profit. The cut got only +15%.
 5. Use elasticity: the point elasticity is +15% / -10% = -1.5. Revenue rises when |elasticity| is above 1. Profit rises only when |elasticity| is above p / (p - c) = 20 / 8 = 2.5.
-6. Recommend: revert, or test a smaller cut, unless the item pulls other purchases or the goal is share, not profit. Check the basket and repeat effects before deciding (Q1 in this part uses the same logic for a price rise).
+6. Recommend: revert, or test a smaller cut, unless the item pulls other purchases or the goal is share, not profit. Check the basket and repeat effects before deciding (Q1 uses the same logic for a price rise).
 
 **Metrics:**
 - Revenue = price x units. Gross profit = (price - unit cost) x units. Unit margin = price - unit cost.
@@ -2355,7 +2356,7 @@ assert abs(margin / blend - true_ltv) < 0.01
 assert margin / 0.12 < true_ltv < margin / 0.03
 assert abs(true_ltv - (margin * (1 + .88 + .88**2) + margin * .88**3 / 0.03)) < 1e-6
 
-# discounting at 1% a month (a monthly rate of about 12.7% a year) with the plain 5% churn
+# discounting at 1% a month (about 12.7% a year) with the plain 5% churn
 d = 0.01
 ltv_d = margin * (1 + d) / (churn + d)      # first month undiscounted
 print(f"with 1%/month discounting, constant 5% churn: LTV {ltv_d:.1f}")
@@ -2482,7 +2483,7 @@ revenue lift / click lift (both relative) = 0.043
 - Netting the cost of the team for 4 weeks but ignoring ongoing serving cost.
 - Reading a point estimate with no interval.
 
-### Q26 ⭐⭐ 🟢 An LLM feature uses 3,000 input tokens and 500 output tokens per query, priced at 2.00 per million input tokens and 10.00 per million output tokens, plus 0.001 of retrieval cost. Subscribers pay 3.00 a month with a 3% payment fee. Light users (95% of subscribers) send 100 queries a month and heavy users (5%) send 1,000. Compute cost per query, margin per light and heavy subscriber and the blended margin, then suggest two controls.
+### Q26 ⭐⭐⭐ 🟢 An LLM feature uses 3,000 input tokens and 500 output tokens per query, priced at 2.00 per million input tokens and 10.00 per million output tokens, plus 0.001 of retrieval cost. Subscribers pay 3.00 a month with a 3% payment fee. Light users (95% of subscribers) send 100 queries a month and heavy users (5%) send 1,000. Compute cost per query, margin per light and heavy subscriber and the blended margin, then suggest two controls.
 **Asked at:** AI-era support and GenAI cost material (2026 vendor and practitioner pages from Lorikeet, Twig, Voiceflow, aitimejournal, CloudZero, nOps, tianpan.co and a Gartner press-release headline on inference costs); mostly vendor-sourced, an emerging interview theme rather than a confirmed bank; commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** A query costs 0.012, so a light user (100 queries) earns 1.71 a month, a heavy user (1,000 queries) loses 9.09, and the blended margin is 1.17; the 5% heavy users drive 34% of the cost, so I would cap or price them and cut tokens per query.
 
@@ -2665,7 +2666,7 @@ assert cost_thr == 100 and extra_margin - cost_thr == 150
 for resp in (100, 50, 40):
     print(f"  extra orders {resp}: margin {resp*m:.0f}, cost {inc*resp:.0f}, net {resp*(m-inc):+.0f}")
 assert 100 * (m - inc) == 150 and 40 * (m - inc) == 60
-# the 1.00 is paid on 1,100 in the uniform case: what share of the spend is a windfall to riders who would have worked anyway?
+# the 1.00 is paid on 1,100 in the uniform case: what share of the spend is a windfall to couriers who would have delivered anyway?
 print(f"share of uniform spend paid on deliveries that would have happened anyway: {cap0/cap1:.1%}")
 assert abs(cap0 / cap1 - 0.909) < 1e-3
 ```
@@ -2695,7 +2696,7 @@ share of uniform spend paid on deliveries that would have happened anyway: 90.9%
 
 ### Q28 ⭐⭐ 🟡 A marketplace has 100 million of annual GMV, of which the top sellers contribute 40 million and all others 60 million, at a 12% take rate. A rise to 15% (3 points absolute) is projected to cut top-seller GMV by 25% relative to their 40 million and other sellers' GMV by 3% relative to their 60 million. Compute revenue before and after, and say what the projection leaves out about the top sellers.
 **Asked at:** Marketplace and take-rate material (an inpractise take-rate course page, a Codemia Thumbtack data scientist guide describing a marketplace case round, ibinterviewquestions and hackingthecaseinterview marketplace and supply-demand pages); general marketplace guides, nothing specific to Uber, DoorDash or Swiggy loops; commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
-**Say this first (1 line):** On the projection, revenue goes from 12.00 million to 13.23 million (+10.3%), but the projection says nothing about the top sellers' behaviour, which can turn it negative: a top-seller loss of 45% or a knock-on loss among other sellers would wipe the gain out.
+**Say this first (1 line):** On the projection, revenue goes from 12.00 million to 13.23 million (+10.3%), but the projection says nothing about the top sellers' behaviour, which can turn it negative: a top-seller loss of about 45%, or the projected 25% loss plus a knock-on fall of about 17% among other sellers, would wipe the gain out.
 
 **Clarifying questions:**
 - Where do the -25% and -3% come from: a test, a survey, a model? Top sellers are few, so their reaction is the least predictable number.
@@ -2732,7 +2733,7 @@ share of uniform spend paid on deliveries that would have happened anyway: 90.9%
 
 **Example:** illustrative numbers in millions.
 - Weak: "Revenue grows by 3 points of 100 million, so +3 million."
-- Strong: "After the response, GMV is 88.2, so revenue is 13.23, up 1.23. But 1.23 is only 3% of the top sellers' GMV; if they lose 45% instead of 25% the gain is gone. I would test a tiered rate with the top sellers separately."
+- Strong: "After the response, GMV is 88.2, so revenue is 13.23, up 1.23. But if the top sellers lose about 45% instead of 25% of their GMV, the gain is gone. I would test a tiered rate with the top sellers separately."
 - In my run (below): with a 60% top-seller loss, revenue falls to 11.13 (-7.3%).
 
 **Code:**
@@ -2799,7 +2800,7 @@ top sellers pay 4.80 of 12.00 now (40%) and 4.50 of 13.23 after (34%)
 **Say this first (1 line):** At a 12% default rate the band makes 240,000 a month, at 22% it loses 60,000, and the break-even default rate is 20%, so the plausible range straddles the line; I would not open the whole band, I would pilot it and watch early defaults.
 
 **Clarifying questions:**
-- What do 150 and 600 cover: interest, fees, funding cost, servicing, recoveries? The break-even rate depends on them (Q4 in this part builds the same break-even).
+- What do 150 and 600 cover: interest, fees, funding cost, servicing, recoveries? The break-even rate depends on them (Q4 builds the same break-even).
 - How was the 12% estimated, and in which economy? A model trained in another economy may be badly calibrated here.
 - How long until a default is visible (label delay)? That decides how quickly a pilot can answer.
 - Can we cap exposure (smaller limits, shorter tenor, higher price) for the marginal band? That reduces the loss side.
@@ -2810,7 +2811,7 @@ top sellers pay 4.80 of 12.00 now (40%) and 4.50 of 13.23 after (34%)
 2. At 22%: 0.78 x 150 - 0.22 x 600 = 117 - 132 = -15 per loan. Monthly: -60,000.
 3. Break-even default rate = 150 / (150 + 600) = 20%. The plausible range 12% to 22% crosses it, so the decision depends on which end is true.
 4. Do not decide on the point estimate. The number comes from a different economy, so treat 12% as optimistic until measured; calibrate the score on local outcomes.
-5. Decide in stages: approve a small random slice of the band (for example 1,000 loans) with tight limits; the worst-case loss of that pilot is 1,000 x 15 = 15,000 against 60,000 for the full band.
+5. Decide in stages: approve a small random slice of the band (for example 1,000 loans) with tight limits; the expected loss of that pilot at the 22% end is 1,000 x 15 = 15,000, against 60,000 a month for the full band.
 6. Monitor: early-delinquency and first-payment default by vintage, compare observed with predicted by score decile, and set a stop rule (for example pause if early default is running above the path implied by 20% lifetime default).
 7. Expand when the local default rate is credibly below 20% with room for funding and servicing cost; otherwise raise price or cut limits for the band instead of opening it.
 
@@ -2940,7 +2941,7 @@ expected monthly profit if 12% and 22% are equally likely: +90,000
 
 **Example:** illustrative numbers.
 - Weak: "Median is the most accurate; promise that."
-- Strong: "A median promise is late half the time. At 3.00 a late order that costs the whole 1.50 margin. The 80th percentile gives up 1% of orders and gains about 89,000 a day. The decision only flips if a late order costs under about 0.05, so I would measure the 3.00 and the order loss, then tune the percentile."
+- Strong: "A median promise is late half the time. At 3.00 per late order, that cost wipes out the whole 1.50 margin per order. The 80th percentile gives up 1% of orders and gains about 89,000 a day. The decision only flips if a late order costs under about 0.05, so I would measure the 3.00 and the order loss, then tune the percentile."
 - In my run (below): at a late cost of 1.00, B is still ahead by 28,700, but a 30% order loss would flip it (-9,000).
 
 **Code:**
@@ -3012,7 +3013,7 @@ order loss that wipes out the gain at c=1.00: 23.1%
 - Calling the 1% an input that is known.
 - Predicting the mean time and promising it.
 
-### Q31 ⭐⭐ 🟡 A dispatcher can send one courier per order at 3.50 a delivery, or batch two orders per courier at 2.40 a delivery. Batching raises the share of late deliveries from 8% to 14% of deliveries (6 points absolute), and a late delivery costs 4.00 in refunds. Compute the net saving per delivery and the break-even late rate, and say what the refund figure misses.
+### Q31 ⭐ 🟡 A dispatcher can send one courier per order at 3.50 a delivery, or batch two orders per courier at 2.40 a delivery. Batching raises the share of late deliveries from 8% to 14% of deliveries (6 points absolute), and a late delivery costs 4.00 in refunds. Compute the net saving per delivery and the break-even late rate, and say what the refund figure misses.
 **Asked at:** Delivery, ETA and routing material (an AlgoMaster ETA-prediction design walkthrough, a DoorDash careers post and an Uber Eats ETA write-up as described in snippets, an Appinventiv case study using an asymmetric loss, a quantile-regression delivery-time slide deck); commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Batching saves 1.10 on courier cost and adds 0.24 of expected refunds (6 points x 4.00), so the net saving is 0.86 per delivery; batching stays worthwhile until the late rate reaches 35.5%, but the refund is only part of what late deliveries cost.
 
@@ -3103,7 +3104,7 @@ break-even cost per late delivery at 14% vs 8% late: 18.33
 **Follow-ups:**
 - *How would you decide which orders to batch?* Predict the late probability for each pair (distance, prep time, courier location), and batch only when the expected saving exceeds the expected lateness cost.
 - *What is the long-run cost of a late order?* The lost future margin of the customers who stop ordering; estimate it from a holdout comparing repeat orders of late and on-time customers, adjusting for who gets late deliveries.
-- *Would you ever raise the promise instead?* Yes, a longer promise on batched orders lowers the late share (see Q30 in this part for the trade-off).
+- *Would you ever raise the promise instead?* Yes, a longer promise on batched orders lowers the late share (see Q30 for the trade-off).
 
 **Common mistakes:**
 - Using 6 percent instead of 6 points, or applying 14% to the wrong base.
@@ -3128,7 +3129,7 @@ break-even cost per late delivery at 14% vs 8% late: 18.33
 3. Safety stock = z x sd = 1.645 x 20 = 32.9 units.
 4. Reorder point = 200 + 32.9 = 232.9, so order when stock position reaches about 233.
 5. Check by simulation: with normal independent days the chance that lead-time demand stays under 232.9 is 95.0%.
-6. What breaks independence: (a) positive autocorrelation (a busy day follows a busy day: promotions, paydays, weather, trends); with correlation 0.3 between neighbouring days the sd becomes 24.9, the safety stock 41.0, and the same reorder point gives only about 90.6% service; (b) weekday and seasonal patterns; (c) lead-time variability: with a lead-time sd of 1 day, sd rises to 53.9 and safety stock to 88.6; (d) stockouts that censor the demand you observe (see Q22 in this part); (e) demand shared across stores or products.
+6. What breaks independence: (a) positive autocorrelation (a busy day follows a busy day: promotions, paydays, weather, trends); with correlation 0.3 between neighbouring days the sd becomes 24.9, the safety stock 41.0, and the same reorder point gives only about 90.6% service; (b) weekday and seasonal patterns; (c) lead-time variability: with a lead-time sd of 1 day, sd rises to 53.9 and safety stock to 88.6; (d) stockouts that censor the demand you observe (see Q22); (e) demand shared across stores or products.
 7. Fix: estimate the sd of the forecast error over the lead time directly from history (not daily sd x sqrt(L)), include lead-time variance, and review service levels by item class.
 
 **Metrics:**
@@ -3489,7 +3490,7 @@ total orders 280,000 -> 285,000; difference 5,000
 ```
 
 **Follow-ups:**
-- Why is the 0.5% not the right comparison either? Searches that stay no-result include dead-end queries that would never convert, so it can understate the base. The two biases push in different ways, which is why I use the experiment.
+- Why is the 0.5% not the right comparison either? It is an average over all no-result searches, including dead ends that would never convert. If the rescued queries were the easier, higher-intent ones, their old rate was above 0.5% and the gain is smaller still. The reverse is also possible, which is why I use the experiment.
 - What if the test shows less than the bound? That is normal; use the test number for the business case.
 
 **Common mistakes:**
@@ -3503,7 +3504,7 @@ total orders 280,000 -> 285,000; difference 5,000
 **Say this first (1 line):** The rule saves 1,200 x 85 = 102,000 and loses 5,000 x 3.00 = 15,000, so net +87,000 a month; a 1.0% network limit matters because the current 0.8% is close to it, so I would weight avoided chargebacks as more than their cash cost when the rate is near the line.
 
 **Clarifying questions:**
-- How is the network limit measured (count of chargebacks against transaction count, over what month, with what minimum count)? I hedge: check the network's actual rule.
+- How is the network limit measured? The 1.0% in the prompt is illustrative. Real programmes differ and change: Visa's monitoring programme (VAMP) counts fraud reports plus disputes over settled card-not-present transactions, with a minimum monthly count and a merchant line that was 1.5% in several regions from April 2026 (from search snippets). Check the current rule with the acquirer.
 - Do the 5,000 declines include customers who retry and succeed with another card? Then the lost margin is lower.
 - Are the 1,200 blocked chargebacks measured on a holdout, or estimated from past data? A rule's catch rate drops once fraudsters adapt.
 - Is 3.00 only the margin of the declined order, or does it include lost repeat purchases? The loss is understated if customers leave.
@@ -3585,7 +3586,7 @@ if the rate were 1.05% (5,250), blocking 30% gives 0.735%, below 1.0%
 - Computing the post-rule rate with the wrong denominator and not stating which.
 - Assuming the catch rate stays at 30%.
 
-### Q37 ⭐⭐ 🟡 A service sells Basic at 5, Standard at 8 and Premium at 12 a month, with a customer mix of 50%, 35% and 15% and cost-to-serve of 3.00, 4.50 and 8.00, so margins per customer are 2.00, 3.50 and 4.00. If Standard is removed and 60% of its customers move to Basic, 30% to Premium and 10% cancel, compute the blended margin per original customer before and after, and say what else the move changes.
+### Q37 ⭐ 🟡 A service sells Basic at 5, Standard at 8 and Premium at 12 a month, with a customer mix of 50%, 35% and 15% and cost-to-serve of 3.00, 4.50 and 8.00, so margins per customer are 2.00, 3.50 and 4.00. If Standard is removed and 60% of its customers move to Basic, 30% to Premium and 10% cancel, compute the blended margin per original customer before and after, and say what else the move changes.
 **Asked at:** Subscription-tier and freemium material (a16z on optimising a free tier, a Frontiers in Psychology paper on a randomized freemium field experiment, getmonetizely and RevenueCat pricing-tier pages); mostly practitioner pages; commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Blended margin per original customer falls from 2.825 to 2.440 (-13.6%) if Standard goes, because only 30% of Standard customers trade up to Premium; it would take 85% trading up to break even.
 
@@ -3785,6 +3786,7 @@ break-even revenue effect per joiner 20 a quarter; dashboard-style gap was 80
 - Is it one ticket per customer in the month? I assume so, to count 45,000 customers.
 - Is the 400 of future margin the same for those customers as for the average? Customers with simple tickets may be worth less.
 - Do human handoffs from the agent count in the 45,000? Escalated tickets cost both.
+- Do the other 55,000 tickets still cost 6.00, or more after a failed agent chat (as in Q10)? The prompt gives no figure, so I assume 6.00.
 
 **Approach:**
 1. Savings: 45,000 x (6.00 - 0.80) = 234,000.
@@ -3859,7 +3861,7 @@ holdout 20,000: z 3.66; gap CI 0.23..0.77 pts; net CI 35,814..132,186
 - Treating 0.5 points as significant without a holdout size.
 - Forgetting the platform cost.
 
-### Q40 ⭐⭐ 🔴 A subscription app tests a regional price of 3 against 5 on 100,000 visitors per arm in smaller cities. Conversion rises from 6% to 9% of visitors (3 points absolute, 50% relative to 6%), and cost to serve is 1 a month per subscriber. Compute monthly revenue and contribution in each arm, then subtract the loss from 1,000 existing subscribers elsewhere who would switch from 5 to 3 by using the cheaper regional plan, and say how you would stop that leakage.
+### Q40 ⭐ 🔴 A subscription app tests a regional price of 3 against 5 on 100,000 visitors per arm in smaller cities. Conversion rises from 6% to 9% of visitors (3 points absolute, 50% relative to 6%), and cost to serve is 1 a month per subscriber. Compute monthly revenue and contribution in each arm, then subtract the loss from 1,000 existing subscribers elsewhere who would switch from 5 to 3 by using the cheaper regional plan, and say how you would stop that leakage.
 **Asked at:** Subscription-tier and freemium material (a16z on optimising a free tier, a Frontiers in Psychology paper on a randomized freemium field experiment, getmonetizely and RevenueCat pricing-tier pages); mostly practitioner pages; commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 **Say this first (1 line):** Price 3 wins on subscribers (9,000 versus 6,000) but loses on money: revenue 27,000 versus 30,000 and contribution 18,000 versus 24,000, and after 2,000 of leakage it is -8,000 a month, so as stated the cheaper price loses.
 
@@ -3965,7 +3967,7 @@ gap before leakage is -6,000; negative already, so no leakage level rescues it
 4. Older cohorts show 40%, 1.67 times higher. So churn is not constant: it is high early and lower later, as the keeper customers stay.
 5. The two points imply churn of about 6.0% a month from month 3 to 12, against 11.2% in the first 3 months.
 6. Two-stage LTV (11.2% early, 6.0% later, tail to infinity) = 142.9. Capped at 12 months: 76.5, against 67.8 for constant churn.
-7. CAC budget: use the observed cohort curve to 12 months as the base, add a tail only with a cap and a discount, and keep the 89.2 as the conservative floor.
+7. CAC budget: use the observed cohort curve to 12 months (76.5 per sign-up) as the base, and add a tail only with a cap and a discount. The 89.2 is not a safe floor: it already includes a tail beyond month 12.
 
 **Metrics:**
 - Cohort retention = active customers at month t / sign-ups in the cohort.
@@ -3985,7 +3987,7 @@ gap before leakage is -6,000; negative already, so no leakage level rescues it
 - Strong: picks a budgeting LTV with a horizon cap and says so. Weak: picks the largest.
 - Strong: states the convention for 1/churn. Weak: silent.
 
-**Example:** (illustrative numbers) Of 1,000 sign-ups, 700 are active at month 3, 240 at month 12 under constant churn, but 400 in older cohorts. LTV 89.2 versus a two-stage 142.9 (about 60% higher). Weak answer: "LTV is 89, spend up to a third of it." Strong answer: "89 is a floor; I use the observed curve to month 12, and cap the tail."
+**Example:** (illustrative numbers) Of 1,000 sign-ups, 700 are active at month 3, 240 at month 12 under constant churn, but 400 in older cohorts. LTV 89.2 versus a two-stage 142.9 (about 60% higher). Weak answer: "LTV is 89, spend up to a third of it." Strong answer: "Within 12 months I can defend about 76; I add a capped, discounted tail only as older cohorts support it."
 
 **Code:**
 ```python
@@ -4255,7 +4257,7 @@ assert abs(c1 - 2.78) < 1e-9 and math.ceil(n1) == 32_375
 assert abs(c2 - 1.38) < 1e-9 and math.ceil(n2) == 65_218
 print(f"ratio {n2/n1:.2f}x; inference cost at which contribution is zero: {price-fee:.2f}")
 assert abs(n2 / n1 - 2.0144) < 1e-3
-# a mix: 80% light users at 0.90, 20% heavy at 6.20 gives mean 2.14
+# a mix: 80% light users at 1.00, 20% heavy at 8.50 gives mean 2.50
 mean = 0.8 * 1.00 + 0.2 * 8.50
 print(f"example mix (80% at 1.00, 20% at 8.50) has mean {mean:.2f}; a heavy user alone makes {price-8.50-fee:.2f} per month")
 assert abs(mean - 2.50) < 1e-9
@@ -4373,7 +4375,7 @@ One-at-a-time swing, each input at its own illustrative low/high
 
 **Follow-ups:**
 - *Which input would you validate if adoption were already known?* The price, through a willingness-to-pay test on real quotes.
-- *How do you turn the pool into our revenue?* Multiply by an achievable share and a ramp over the years. Part 5 Q19 shows break-even logic for the investment decision.
+- *How do you turn the pool into our revenue?* Multiply by an achievable share and a ramp over the years. Q19 shows break-even logic for the investment decision.
 - *Top-down check?* Compare 2,400 a year against what a firm of that size spends in total on similar tools.
 
 **Common mistakes:**
@@ -4691,7 +4693,7 @@ Revenue-only check: 7000 7440 440 plus saved variable cost 160
 
 **Follow-ups:**
 - *Why does revenue alone mislead?* 70 x 100 = 7,000 vs 62 x 120 = 7,440, a gap of 440 instead of 600, because it misses the 160 of variable cost saved on the 8 rooms not sold (440 + 160 = 600).
-- *How do you measure demand on sold-out nights?* Log turned-away requests, searches and abandoned bookings, or fit a censored model like Part 5 Q53.
+- *How do you measure demand on sold-out nights?* Log turned-away requests, searches and abandoned bookings, or fit a censored model like Q53.
 - *Could this be a bandit?* Yes, once you have a few price points and enough nights.
 
 **Common mistakes:**
@@ -4737,7 +4739,7 @@ Revenue-only check: 7000 7440 440 plus saved variable cost 160
 - Strong: proposes a randomised holdout and explains how to read it. Weak: "ask users in a survey".
 - Strong: mentions long-run value and abuse. Weak: stops at day 90.
 
-**Example:** Illustrative numbers. 20,000 x 9 = 180,000 margin, minus 150,000 cost, gives +30,000. At 40% non-incremental, 15,000 x 9 = 135,000, a loss of 15,000. Weak: "30% redemption... fine." Strong: "It pays only while at least two thirds of redeemers are truly new. I would randomise the next voucher wave to measure that."
+**Example:** Illustrative numbers. 20,000 x 9 = 180,000 margin, minus 150,000 cost, gives +30,000. At 40% non-incremental, 15,000 x 9 = 135,000, a loss of 15,000. Weak: "25% redemption, fine." Strong: "It pays only while at least two thirds of redeemers are truly new. I would randomise the next voucher wave to measure that."
 
 **Code:**
 ```python
@@ -4907,9 +4909,9 @@ orders at break-even (fee, no fee): 858377 915285
 ```
 
 **Follow-ups:**
-- *Why does the 4 point fall matter so much?* Each avoided return turns a cost of 8 into a kept order worth 15, a swing of 23 per order.
+- *Why does the 4 point fall matter so much?* Each avoided return turns a cost of 8 into a kept order worth 15, a swing of 23 per order (19 after the 4 of fee income that is no longer collected).
 - *What if only high-return categories are charged?* The fee hits the buyers who cost most, and order loss is probably smaller.
-- *Free returns elsewhere?* Part 5 Q20 shows per-order contribution in the same way.
+- *How does this link to unit economics?* It is the same per-order contribution sum as in Q20, with returns added.
 
 **Common mistakes:**
 - Ignoring the 8 handling cost on returned orders.
@@ -5130,7 +5132,7 @@ with 2% noise in each arm, the 'optimal' take rate ranges 0.16 to 0.91 (5th to 9
 ```
 
 **Follow-ups:**
-- *What if the effect is different by seller size?* Fit separate slopes. Large sellers can leave more easily (see Part 5 Q28).
+- *What if the effect is different by seller size?* Fit separate slopes. Large sellers can leave more easily (see Q28).
 - *How do you estimate off-platform leakage?* Look at repeat buyer-seller pairs that vanish from the platform after the rise.
 - *Is revenue maximisation the right goal?* Usually not alone. Add a floor on GMV or active sellers.
 
@@ -5249,7 +5251,7 @@ sd of sales (capped at 100): 21.8 vs true demand sd 33.0
 **Follow-ups:**
 - *Why is 70 biased?* It is the mean of D given D below 100, which is lower than the mean of D.
 - *What if stock varies day to day?* Then each day has its own cap, and the censored likelihood uses it directly.
-- *Related?* Part 5 Q22 treats the simpler case where demand on out-of-stock days is assumed equal to in-stock days, and Part 5 Q7 uses the critical ratio.
+- *Related?* Q22 treats the simpler case where demand on out-of-stock days is assumed equal to in-stock days, and Q7 uses the critical ratio.
 
 **Common mistakes:**
 - Using average sales as demand.
@@ -5257,7 +5259,7 @@ sd of sales (capped at 100): 21.8 vs true demand sd 33.0
 - Using sales variance as demand variance.
 - Assuming a normal without testing a second shape.
 
-### Q54 ⭐ 🔴 A support bot answers 1,000,000 queries a month. A large model costs 0.020 a query and is right 92% of the time, while a small model costs 0.002 and is right 80% of the time. A cascade tries the small model first and escalates 35% of queries to the large one, with the small model right 90% of the time on the 65% it keeps and the large model right 88% on the 35% it receives. A wrong answer costs 0.30. Compute total cost per query for large-only, small-only and the cascade, and say what you would validate.
+### Q54 ⭐⭐ 🔴 A support bot answers 1,000,000 queries a month. A large model costs 0.020 a query and is right 92% of the time, while a small model costs 0.002 and is right 80% of the time. A cascade tries the small model first and escalates 35% of queries to the large one, with the small model right 90% of the time on the 65% it keeps and the large model right 88% on the 35% it receives. A wrong answer costs 0.30. Compute total cost per query for large-only, small-only and the cascade, and say what you would validate.
 **Asked at:** AI-era support and GenAI cost material (2026 vendor and practitioner pages from Lorikeet, Twig, Voiceflow, aitimejournal, CloudZero, nOps, tianpan.co and a Gartner press-release headline on inference costs); mostly vendor-sourced, an emerging interview theme rather than a confirmed bank; commonly reported in public guides for data scientist, product analyst and ML engineer loops; search snippets only, not opened
 
 **Say this first (1 line):** Per query the large model costs 0.0440, the small one 0.0620 and the cascade 0.0411, so the cascade saves 2,900 a month on a million queries (6.6%), but it is less accurate than the large model (89.3% vs 92%) and loses its edge once a wrong answer costs more than about 0.41 (illustrative).
@@ -5387,7 +5389,7 @@ slice accuracy sum check: 0.585 0.308
    - Extrapolation: the 8/2 move takes A up 60% and B down 60%. If B was never run near 2 million, the curve there is a guess.
    - Shared audience and attribution overlap: the two curves are not independent.
    - Noise: if each fitted coefficient has 20% error, in my simulation about 19% of re-fitted "optimal" splits earn less than 5 and 5 on the true curves. If both channels truly had equal returns, moving to 8/2 would lose about 1.03 million.
-6. Plan: move a part of the way (for example 6.5 and 3.5), measure with a geo holdout or a switchback by region (see Part 5 Q11 and Part 4 Q29), refit the curves with the experimental points, and iterate.
+6. Plan: move a part of the way (for example 6.5 and 3.5), measure with a geo holdout or a switchback by region (see Q11 and Part 4 Q29), refit the curves with the experimental points, and iterate.
 
 **Metrics:**
 - Incremental revenue per channel = revenue with spend minus revenue without, from a holdout. Marginal ROAS = change in incremental revenue / change in spend.
@@ -5485,3 +5487,211 @@ spend ranges implied: A rises 60% (5 to 8), B falls 60% (5 to 2); the data may n
 - Ignoring that the new spend lies outside the observed range.
 - Forgetting the revenue-to-margin step.
 
+### Q56 ⭐⭐ 🟡 You are pricing an AI support agent add-on. Customers handle 1,000, 4,000 or 15,000 conversations a month (60%, 30% and 10% of customers), each has 10 seats, each conversation costs you 0.30 to serve, and the agent resolves 55% of them. Compare 150 per seat, 0.50 per conversation and 1.00 per resolved conversation a month, say what happens if customers can choose any of the three, and recommend a plan.
+**Asked at:** No candidate report located; editor-designed from a 2026 pricing theme (vendor and consultancy posts on per-seat, usage and per-resolution pricing of AI agents); search snippets only, not opened
+**Say this first (1 line):** On average margin per customer, outcome pricing (825) beats usage (660) and seats (510), but a free choice of all three loses 90 per customer because heavy users pick the flat seat price, so I would not offer that menu.
+
+**Clarifying questions:**
+- What counts as "resolved", and who decides? A reopened or abandoned chat billed as resolved will end in disputes.
+- How spread out is usage, and can one customer's volume jump? A flat price is only safe if the tail is bounded.
+- Does the 0.30 cover retries, tool calls and long chats? Agent runs can make many model calls per conversation.
+- Does the buyer need a predictable bill? Many budget owners will not sign an open-ended usage contract.
+- Does the agent reduce seats? If it does, seat revenue falls exactly when the product works.
+
+**Approach:**
+1. Cost to serve = conversations x 0.30, whatever the plan. It is paid for unresolved chats too.
+2. Seat plan: revenue 1,500 for everyone. Margins 1,200, 300 and -3,000 by size.
+3. Usage plan: revenue 0.50 a conversation. Margins 200, 800 and 3,000.
+4. Outcome plan: revenue 1.00 x 55% = 0.55 a conversation. Margins 250, 1,000 and 3,750.
+5. Weight by 60/30/10: 510, 660 and 825.
+6. Check self-selection: each customer picks the cheapest bill. Small picks usage (500), mid and large pick seats (1,500). The blend is -90.
+7. Recommend a hybrid test: a platform fee that includes some resolutions, then a price per resolution, with a spend cap or alert. Do not give an uncapped flat price for a cost that grows with use.
+
+**Metrics:**
+- Gross margin per customer = revenue - conversations x cost per conversation.
+- Resolution rate = resolved and not reopened within an agreed window / conversations the agent handled.
+- Break-even resolution rate = cost per conversation / price per resolution = 30%.
+- Guardrails: share of customers with negative margin, reopen rate, billing disputes, renewal.
+
+**Risks:**
+- Outcome pricing moves quality risk to the seller: at 35% resolution the blended margin is 165 instead of 825.
+- "Resolved" can be gamed by closing chats early.
+- Usage pricing moves volume risk to the buyer, who may then limit use.
+- The prices here are invented, so the ranking is not general. The method is: margin by segment, then self-selection, then who carries which risk.
+
+**What the interviewer scores:**
+- Strong: margin by segment, not one average customer. Weak: "seats are simple, use seats."
+- Strong: sees that customers choose the plan that is worst for the seller. Weak: compares the plans as if everyone must take each one.
+- Strong: defines "resolved" and names the risk each model moves. Weak: "outcome pricing is modern."
+- Strong: proposes a test with a cap and a margin floor. Weak: launches one price to all.
+
+**Example:** (illustrative numbers) A 15,000-conversation customer on seats pays 1,500 and costs 4,500, a loss of 3,000. The same customer on outcomes pays 8,250. Weak answer: "Charge 150 a seat like our other products." Strong answer: "Cost grows with use, so price must too: a base fee plus a price per real resolution, and I test it on new customers."
+
+**Code:**
+```python
+# Q56: three ways to price a support AI agent (all numbers illustrative)
+sizes = {"small": (1_000, 0.60), "mid": (4_000, 0.30), "large": (15_000, 0.10)}  # conversations/month, share
+cost, res_rate = 0.30, 0.55
+plans = {
+    "seat":    lambda n, r: 10 * 150.0,        # 10 seats at 150
+    "usage":   lambda n, r: 0.50 * n,          # per conversation
+    "outcome": lambda n, r: 1.00 * r * n,      # per resolved conversation
+}
+margin = lambda plan, n, r=res_rate: plans[plan](n, r) - cost * n
+
+blend = {}
+for p in plans:
+    row = {k: margin(p, n) for k, (n, s) in sizes.items()}
+    blend[p] = sum(row[k] * s for k, (n, s) in sizes.items())
+    rev = sum(plans[p](n, res_rate) * s for n, s in sizes.values())
+    print(f"{p:8} margin small {row['small']:>7,.0f}  mid {row['mid']:>7,.0f}  large {row['large']:>7,.0f}"
+          f"  | blended revenue {rev:,.0f}, margin {blend[p]:,.0f}")
+assert [round(blend[p]) for p in plans] == [510, 660, 825]
+
+# If all three are offered, each customer picks the cheapest bill (adverse selection)
+menu = 0.0
+for k, (n, s) in sizes.items():
+    pick = min(plans, key=lambda p: plans[p](n, res_rate))
+    print(f"{k:6} picks {pick:7} bill {plans[pick](n, res_rate):>7,.0f}  margin {margin(pick, n):>7,.0f}")
+    menu += s * margin(pick, n)
+print(f"blended margin with a free choice of plan: {menu:,.0f}")
+assert round(menu) == -90
+
+# Outcome pricing: the seller carries the quality risk
+print(f"break-even resolution rate at 1.00 per resolution: {cost/1.00:.0%}")
+for r in (0.35, 0.55, 0.70):
+    m = sum(margin("outcome", n, r) * s for n, s in sizes.values())
+    print(f"  resolution rate {r:.0%}: blended margin {m:,.0f}")
+assert abs(sum(margin("outcome", n, 0.30) * s for n, s in sizes.values())) < 1e-9
+# Seat plan: conversations at which one customer turns loss-making
+print(f"seat plan loses money above {10*150/cost:,.0f} conversations a month")
+assert round(10 * 150 / cost) == 5_000
+```
+
+**Output (my run):**
+```text
+seat     margin small   1,200  mid     300  large  -3,000  | blended revenue 1,500, margin 510
+usage    margin small     200  mid     800  large   3,000  | blended revenue 1,650, margin 660
+outcome  margin small     250  mid   1,000  large   3,750  | blended revenue 1,815, margin 825
+small  picks usage   bill     500  margin     200
+mid    picks seat    bill   1,500  margin     300
+large  picks seat    bill   1,500  margin  -3,000
+blended margin with a free choice of plan: -90
+break-even resolution rate at 1.00 per resolution: 30%
+  resolution rate 35%: blended margin 165
+  resolution rate 55%: blended margin 825
+  resolution rate 70%: blended margin 1,320
+seat plan loses money above 5,000 conversations a month
+```
+
+**Follow-ups:**
+- *A customer wants a fixed bill. What do you offer?* A committed volume of resolutions with a clear overage price, or a cap at which the service degrades in an agreed way.
+- *Model prices fall. Do you cut your price?* Not automatically. Price against the value of a resolution, and watch competitors.
+- *How would you test the price?* Randomise quotes across new, similar prospects where contracts and law allow, and compare margin per lead, not only the win rate.
+
+**Common mistakes:**
+- Using the average conversation count and hiding the heavy tail.
+- Charging for resolutions without defining them.
+- Forgetting that unresolved conversations still cost money.
+- Ignoring that buyers pick the plan that suits them.
+
+### Q57 ⭐⭐ 🟡 Leadership bought an AI assistant for 400 engineers at 30 a seat plus about 20 of usage cost a month. A survey says it saves 4 hours a week each. A randomized rollout (200 with, 200 without) shows tickets closed per engineer per week rising from 20.0 to 21.2 and the reopen rate rising from 8% to 9%. An hour is costed at 40. Compute the ROI both ways and say what you would report.
+**Asked at:** No candidate report located; editor-designed from a 2026 theme (measuring the value of AI tools and features); search snippets only, not opened
+**Say this first (1 line):** The survey implies 256,000 a month of value against 20,000 of spend, but the experiment shows about 4.85% more tickets that stay closed, worth about 124,000 of capacity, and it becomes money only if that capacity is used.
+
+**Clarifying questions:**
+- Was assignment random, and can the control group use similar tools anyway? Leakage shrinks the measured gap.
+- Are tickets comparable in size? People may close more small tickets when the count is the target.
+- How long did it run? Learning can raise the effect over time, and novelty can fade.
+- What happens to the freed hours: less backlog, more features, fewer hires, or nothing measured?
+- Do any quality costs show up later, such as defects, incidents or review load?
+
+**Approach:**
+1. Spend = 400 x (30 + 20) = 20,000 a month.
+2. Survey value = 400 x 4 hours x 4 weeks x 40 = 256,000, or 12.8 times spend. Self-reported time is not a measurement.
+3. Experiment: raw closes rise 6.0%. Closed and not reopened goes from 18.40 to 19.29, up 4.85%.
+4. Capacity value = 400 x 4.85% x 160 hours x 40 = about 124,000. This assumes output is proportional to working time.
+5. Realised value depends on use: at 100% use the net is +104,000 a month, at 50% +42,000, at 10% -7,600. Break-even use is about 16%.
+6. State the uncertainty: with an assumed standard deviation of 5 closes, the gain is 0.22 to 2.18 closes a week.
+7. Report: the measured effect with its range, the reopen cost, what the capacity was used for, and a date to measure again.
+
+**Metrics:**
+- Primary: tickets closed and not reopened per engineer per week, by assigned group (intention to treat).
+- ROI = (realised value - spend) / spend. Say which value you used.
+- Guardrails: reopen rate, escaped defects, review time, incidents, engineer satisfaction.
+
+**Risks:**
+- Ticket count is easy to game.
+- Only keen users adopting it makes a user-versus-non-user comparison biased.
+- The reopen gap may be the early sign of a larger quality cost.
+- Usage-based spend can grow quickly.
+
+**What the interviewer scores:**
+- Strong: does not treat survey hours as money. Weak: "4 hours x 400 people x salary."
+- Strong: counts quality (reopens) in the output metric. Weak: raw ticket count.
+- Strong: separates freed capacity from realised savings. Weak: assumes every saved hour is value.
+- Strong: proposes a follow-up with a longer window. Weak: one number, no range.
+
+**Example:** (illustrative numbers) Weak answer: "It saves 256,000 a month, a 12x return." Strong answer: "Measured, it adds about 5% good output. That is up to 124,000 of capacity; I will count what we actually do with it, and I need at least a sixth of it used to pay for the tool."
+
+**Code:**
+```python
+# Q57: survey ROI against measured ROI for an AI assistant (all numbers illustrative)
+import math
+engineers, seat_cost, usage_cost = 400, 30.0, 20.0     # per engineer per month
+hour_value, weeks, week_hours = 40.0, 4, 40
+spend = engineers * (seat_cost + usage_cost)
+
+survey = engineers * 4 * weeks * hour_value             # "4 hours saved a week"
+print(f"monthly spend {spend:,.0f}")
+print(f"survey claim: value {survey:,.0f}, value/spend {survey/spend:.1f}")
+assert spend == 20_000 and survey == 256_000
+
+c_closed, t_closed, c_re, t_re = 20.0, 21.2, 0.08, 0.09
+c_good, t_good = c_closed * (1 - c_re), t_closed * (1 - t_re)
+gain = t_good / c_good - 1
+print(f"closed per week {c_closed} -> {t_closed} (+{t_closed/c_closed-1:.1%}); "
+      f"closed and not reopened {c_good:.2f} -> {t_good:.3f} (+{gain:.2%})")
+assert abs(gain - 0.0485) < 5e-4
+value = engineers * gain * week_hours * weeks * hour_value
+print(f"measured capacity value {value:,.0f}, value/spend {value/spend:.1f}")
+for used in (1.0, 0.5, 0.1):
+    print(f"  if {used:.0%} of the capacity is put to use: net {used*value - spend:+,.0f} a month")
+print(f"share of capacity that must be used to break even: {spend/value:.0%}")
+
+# Noise. Assumed: sd of weekly closes between engineers = 5, 200 per arm, one value per engineer
+n, sd = 200, 5.0
+se = sd * math.sqrt(2 / n)
+d = t_closed - c_closed
+print(f"difference {d:.1f} closes, 95% interval {d-1.96*se:.2f} to {d+1.96*se:.2f}")
+assert d - 1.96 * se > 0
+# reopen rates over 4 weeks of tickets (treats tickets as independent, so too narrow)
+nc, nt = int(n * c_closed * weeks), int(n * t_closed * weeks)
+se_r = math.sqrt(c_re * (1 - c_re) / nc + t_re * (1 - t_re) / nt)
+print(f"reopen gap {100*(t_re-c_re):.1f} points, z about {(t_re-c_re)/se_r:.1f}")
+```
+
+**Output (my run):**
+```text
+monthly spend 20,000
+survey claim: value 256,000, value/spend 12.8
+closed per week 20.0 -> 21.2 (+6.0%); closed and not reopened 18.40 -> 19.292 (+4.85%)
+measured capacity value 124,104, value/spend 6.2
+  if 100% of the capacity is put to use: net +104,104 a month
+  if 50% of the capacity is put to use: net +42,052 a month
+  if 10% of the capacity is put to use: net -7,590 a month
+share of capacity that must be used to break even: 16%
+difference 1.2 closes, 95% interval 0.22 to 2.18
+reopen gap 1.0 points, z about 3.3
+```
+
+**Follow-ups:**
+- *Why not trust the engineers' own estimate?* In a 2025 METR randomised trial, experienced open-source developers took 19% longer with AI tools while believing they had been faster. METR's February 2026 update says its newer data is unreliable, mainly from selection, and that developers are likely sped up more now than then (from search snippets). So measure your own team, and do not reuse anyone's number.
+- *You cannot randomise. What then?* Roll out in waves and compare teams that have it with teams still waiting (difference-in-differences), after checking the earlier trends.
+- *Which number goes to leadership?* The range of realised value, with the assumption on use written next to it.
+
+**Common mistakes:**
+- Multiplying survey hours by cost per hour and calling it savings.
+- Comparing heavy users with non-users.
+- Ignoring usage fees, rework and review time.
+- Reporting a point estimate from a short pilot.
