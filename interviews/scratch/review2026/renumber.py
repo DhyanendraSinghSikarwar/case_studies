@@ -181,6 +181,12 @@ def main():
     moved = sum(o != n for m in maps.values() for o, n in m.items())
     index = collections.defaultdict(list)
     for p in parts:
+        if p.book in (7, 8):  # profile guides: remap references only, keep layout
+            src = open(p.path, encoding='utf-8').read()
+            text = '\n'.join(mp.block(src.split('\n'), p))
+            if write and text != src:
+                open(p.path, 'w', encoding='utf-8').write(text)
+            continue
         pre = mp.block(p.pre, p)
         stars = collections.Counter(it['lines'][0].count('⭐') for it in p.items)
         total = len(p.items)
@@ -205,7 +211,7 @@ def main():
         text = '\n'.join(pre).rstrip('\n') + '\n\n' + body + '\n'
         if any(x.strip() for x in post):
             text += '\n' + '\n'.join(post).strip('\n') + '\n'
-        if write and p.book not in (7, 8) or write and text != open(p.path, encoding='utf-8').read():
+        if write:
             open(p.path, 'w', encoding='utf-8').write(text)
     if write:
         titles = {1: 'DS / ML Technical', 2: 'GenAI / LLM / RAG / Agentic AI', 3: 'SQL and pandas',

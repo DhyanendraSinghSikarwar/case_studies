@@ -959,7 +959,7 @@ first outcomes on new loans arrive 4 months (~17 weeks) after launch, beyond the
 
 **Follow-ups:**
 - How would you handle unlabelled recent loans? Do not count them as good; use them for monitoring and add early-delinquency proxies only with a clear label.
-- How do you handle approval selection? See Part 2 Q13 (loan-approval model trained on past decisions), Book 4 Part 8 Q33 (retraining pitfalls and feedback loops) and Part 9 Q6 (thin-file lender scenario).
+- How do you handle approval selection? See Part 2 Q13 (loan-approval model trained on past decisions), Book 4 Part 8 Q33 (retraining pitfalls and feedback loops) and Book 6 Part 9 Q6 (thin-file lender scenario).
 
 **Common mistakes:** Treating unlabelled recent loans as non-defaults. Using all 36,000. A random split on time-ordered loans. Claiming regulatory requirements from memory. Reporting AUC without calibration.
 
