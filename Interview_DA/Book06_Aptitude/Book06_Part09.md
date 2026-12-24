@@ -465,8 +465,8 @@
 - Data sufficiency needs judgement, not full calculation. Often you only need to see that a value can be found, not find it.
 - Quick elimination: judge Statement I alone, then II alone. If I is enough and II is not, the answer is A. If neither alone works, test them together. This leaves two or three options even if you must guess.
 - Guess when the test has no negative marking, or when you can rule out at least two of A to E. Mark it and return if time remains.
-**Likely follow-ups:** 1) *Which answer is the safest guess when stuck?* None is safe, but C and E are the most frequent ending points after elimination. Prefer a reasoned guess. 2) *Should you check the instructions for negative marking?* Yes, before starting.
-**Common mistakes / traps:** Spending three minutes computing a value you only needed to show exists. Also, the claim "C and E are most common" is a prep-site rule of thumb, not an official statistic.
+**Likely follow-ups:** 1) *Which answer is the safest guess when stuck?* No letter is safe in itself; guess among the options you have not ruled out. 2) *Should you check the instructions for negative marking?* Yes, before starting.
+**Common mistakes / traps:** Spending three minutes computing a value you only needed to show exists.
 
 ### Q30 ⭐⭐ 🟢 What is the distance from home to the office? (Ravi walks at a constant speed.) Statement I: Walking at 5 km/h he takes 30 minutes. Statement II: Walking at 6 km/h he takes 25 minutes.
 **Asked at:** commonly asked (no company-specific report found); prep sites say data sufficiency items appear in AMCAT, TCS NQT and company aptitude rounds (unverified).
@@ -648,23 +648,23 @@
 **Likely follow-ups:** 1) *Is n divisible by 24 if divisible by 4 and 6?* Not necessarily (n = 12). 2) *Divisible by 8 and 12 means divisible by?* LCM = 24.
 **Common mistakes / traps:** Believing 4 and 6 can't combine because they share a factor. Common multiples still need to be multiples of 12.
 
-### Q40 ⭐⭐ 🟡 Is x squared greater than x? Statement I: x is greater than 1. Statement II: x is less than 0.
+### Q40 ⭐⭐ 🟡 Is x squared greater than x? Statement I: x squared is greater than 1. Statement II: x is less than 0.
 **Asked at:** commonly asked (no company-specific report found); prep sites say data sufficiency items appear in AMCAT, TCS NQT and company aptitude rounds (unverified).
 **What the interviewer is checking:** Yes/no logic: a definite yes (or definite no) is sufficient.
-**Say this in the interview:** "For x > 1, x squared is bigger than x: always yes. For x < 0, x squared is positive and x is negative: always yes. Each alone: D."
+**Say this in the interview:** "x squared above 1 means x is above 1 or below -1, and either way x squared is bigger than x. A negative x also gives a yes, because a square is never negative. Each alone: D."
 **Answer:** **D (each alone is sufficient): the answer is yes in both cases**
-**Verdict:** Statement I alone: sufficient: x > 1 gives x squared = x times x > x times 1 = x. Always yes (x = 2: 4 > 2). Statement II alone: sufficient: x < 0 makes x squared positive and x negative, so always yes (x = -3: 9 > -3). Together: not needed.
+**Verdict:** Statement I alone: sufficient: x squared > 1 means x > 1 (then x squared > x) or x < -1 (then x squared is positive and x is negative), so always yes. Statement II alone: sufficient: x < 0 makes x squared positive and x negative, so always yes (x = -3: 9 > -3). Together: not needed.
 **Step-by-step working:**
-1. Statement I: test x = 1.5 (2.25 > 1.5), 2 (4 > 2), 10 (100 > 10): always yes.
+1. Statement I: test x = 1.5 (2.25 > 1.5), 10 (100 > 10), -2 (4 > -2): always yes.
 2. Statement II: test -0.5 (0.25 > -0.5), -1 (1 > -1), -5 (25 > -5): always yes.
 3. Both give a definite yes, so each is sufficient.
-**Fast method (30 seconds):** The case where it would be no is 0 < x < 1 (x = 0.5 gives 0.25 < 0.5), and 0 and 1 give equality. Neither statement allows these.
+**Fast method (30 seconds):** The only places it is not a yes are 0 to 1 (x = 0.5 gives 0.25 < 0.5; 0 and 1 give equality). Neither statement allows these.
 **Check:** verified by code (enumerated a wide range of test values for the statements, alone and together).
 **Explain simply:**
 - For a yes/no question, one definite answer is enough, even if two statements are about different ranges of x.
 - Square of a fraction between 0 and 1 is smaller than the fraction.
-**Likely follow-ups:** 1) *If Statement II were 0 < x < 1?* Always no, still sufficient. 2) *If it were x > 0?* Mixed: x = 2 yes, x = 0.5 no.
-**Common mistakes / traps:** Thinking the statements must agree in sign or that they cannot both be sufficient.
+**Likely follow-ups:** 1) *If the only statement were 0 < x < 1?* Always no, still sufficient. 2) *If it were x > 0?* Mixed: x = 2 yes, x = 0.5 no. 3) *Can the two statements contradict each other?* Not in a well-set question; here x = -3 satisfies both.
+**Common mistakes / traps:** Reading "x squared > 1" as "x > 1" and forgetting x < -1; thinking two statements cannot both be sufficient.
 
 ### Q41 ⭐⭐ 🟡 What are the common traps in data sufficiency questions (squares and roots, assuming integers, assuming a figure is to scale, and similar)?
 **Asked at:** commonly asked (no company-specific report found); prep sites say data sufficiency items appear in AMCAT, TCS NQT and company aptitude rounds (unverified).
@@ -781,7 +781,7 @@
 - The standard rule: both statements are facts, and they describe the same situation.
 - If your working shows a clash (e.g. one says x = 3 and the other x = 5), reread the statements for units (hours vs minutes), signs and wording.
 - Example: "x + y = 3 and x + y = 5" is impossible. In a real test you would not see it.
-- Two statements can agree without being identical (Q30: both give 2.5 km).
+- Two statements can agree without being identical ({{Q30}}: both give 2.5 km).
 - In this book, if a question has a flawed premise, I state it and solve the sensible version.
 **Likely follow-ups:** 1) *Can a statement contradict the question stem?* Same rule: no. 2) *What if time is short and they seem to clash?* Pick E only if the statements, correctly read, leave multiple answers; a contradiction is not an option.
 **Common mistakes / traps:** Marking E because the numbers look inconsistent. Inconsistent usually means a misread.

@@ -113,7 +113,7 @@ SELECT dept, COUNT(*) FROM employees WHERE salary > 25 GROUP BY dept HAVING COUN
 **Explain simply:**
 - Think of WHERE as a gatekeeper for rows and HAVING as a gatekeeper for finished groups.
 - Both can appear in the same query; WHERE cuts the data down first.
-**Likely follow-ups:** "Departments with average salary above 50,000?" `GROUP BY dept HAVING AVG(salary) > 50000`.
+**Likely follow-ups:** "Departments with average salary above 50,000?" 1) `GROUP BY dept HAVING AVG(salary) > 50000`. 2) *Can WHERE and HAVING be in one query (typical)?* Yes: WHERE cuts rows first, HAVING then tests the groups (see the second query in the check). 3) *What does one row of your result mean?* One department (that is its "grain").
 **Common mistakes / traps:** Writing `WHERE COUNT(*) > 10` (error); forgetting GROUP BY.
 
 ### Q7 ⭐⭐⭐ 🟢 What is the difference between a PRIMARY KEY, a FOREIGN KEY and a UNIQUE key in a database table? Can a primary key contain NULL, and can a table have more than one UNIQUE key?
@@ -224,9 +224,9 @@ SELECT COUNT(*), COUNT(bonus), AVG(bonus), SUM(bonus) FROM e8;
 
 Dear Mr. Sharma,
 
-I am writing to request a two-day extension on the monthly headcount report, currently due on Friday, 13 November. The source file from the finance team reached me only on Thursday afternoon, so I could not begin validation earlier.
+I am writing to request a two-day extension on the monthly headcount report, currently due on Friday, 15 January. The source file from the finance team reached me only on Thursday afternoon, so I could not begin validation earlier.
 
-To avoid errors, I have already started checking the data and will complete the cleaning and formulas by Monday. I would like to submit the final report by end of day Tuesday, 17 November. I will also send you a preliminary summary on Monday for early review.
+To avoid errors, I have already started checking the data and will complete the cleaning and formulas by Monday. I would like to submit the final report by end of day Tuesday, 19 January. I will also send you a preliminary summary on Monday for early review.
 
 Please let me know if this revised date works. Thank you for your understanding.
 
@@ -241,7 +241,7 @@ HR Analytics Executive
 4. What you have done and the new date.
 5. Polite close and full signature.
 **Fast method (30 seconds):** Ask, reason, new date, interim step, thanks.
-**Check:** Body word count (100) verified by script, and 13 November 2026 is a Friday and 17 November a Tuesday; the extension is exactly two working days (Friday to Tuesday over a weekend; for a strict two calendar days, adjust the date).
+**Check:** Body word count (100) verified by script, and 15 January 2027 is a Friday and 19 January a Tuesday; the extension is exactly two working days (Friday to Tuesday over a weekend; for a strict two calendar days, adjust the date).
 **Explain simply:**
 - Managers want the problem, the cause and a solution, not an apology paragraph.
 **Likely follow-ups:** "Should you copy the finance team?" Only if the manager agrees; keep it factual, not accusatory.
@@ -266,7 +266,7 @@ SELECT A.id, B.id FROM A FULL OUTER JOIN B ON A.id=B.id; -- (1,None),(2,2),(3,3)
 (Old SQLite before 3.39 and MySQL lack FULL OUTER JOIN; emulate with LEFT JOIN UNION RIGHT JOIN.)
 **Explain simply:**
 - Think of two overlapping circles: inner = overlap; left = whole left circle; full = both circles.
-**Likely follow-ups:** "Right join?" (2,2),(3,3),(NULL,4).
+**Likely follow-ups:** 1) *Right join?* (2,2),(3,3),(NULL,4). 2) *Can a join return more rows than you expect (typical)?* Yes: if B holds id 2 twice, the inner join returns (2,2) twice, 3 rows in all. Check the key first with `GROUP BY id HAVING COUNT(*) > 1`.
 **Common mistakes / traps:** Counting 3 rows for inner; forgetting NULL fill.
 
 ### Q14 ⭐⭐⭐ 🟡 The table employees(emp_id, name, manager_id) has 4 rows with manager_id values 101, NULL, 102, NULL. What does SELECT * FROM employees WHERE manager_id = NULL return, and what is the correct query to find employees with no manager? Why does the first query behave that way?
@@ -456,7 +456,7 @@ Note: SQLite even lets DROP TABLE be rolled back inside a transaction, but the e
 **Explain simply:**
 - Accuracy: did you say the same words? Fluency: did it sound smooth? Pronunciation: could a listener understand each sound?
 - Practise by listening to a short business sentence, pausing, and repeating it aloud.
-**Likely follow-ups:** 1) *What if you forget a word?* Say the rest fluently; a smooth near-match scores better than a stalled perfect one. 2) *Should you add words?* No.
+**Likely follow-ups:** 1) *What if you forget a word?* Say the rest fluently; a smooth near-match scores better than a stalled perfect one. 2) *Should you add words?* No. 3) *Is a person listening?* Spoken tests are often scored by software, so speak clearly into the microphone. Prep sites disagree on whether this round eliminates you, so check your own invite.
 **Common mistakes / traps:** Speaking too fast, dropping endings (-ed, -s), restarting, or paraphrasing.
 
 ### Q23 ⭐⭐ 🟡 Is the phrase "Please revert back to me at the earliest" correct in professional English? Explain the problem and rewrite it in two better ways.

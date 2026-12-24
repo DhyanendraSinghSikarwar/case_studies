@@ -166,7 +166,7 @@
 **Explain simply:**
 - Fixed positions first (ends, "immediately next to"), negative clues last.
 - Facing north: left of the row is the speaker's left too, so no flipping.
-**Likely follow-ups:** 1) *Who sits next to A?* C. 2) *If B could sit next to A?* Two arrangements, so the middle would not be unique.
+**Likely follow-ups:** 1) *Who sits next to A?* C. 2) *If B could sit next to A?* Two arrangements, so the middle would not be unique. 3) *Now add a constraint (typical aloud-puzzle follow-up): drop "B does not sit next to A" and say instead "C sits immediately to the left of D".* C takes seat 3 and B seat 2 (A B C D E), so C is now in the middle.
 **Common mistakes / traps:** Ignoring the "does not sit next to" clue and picking C.
 
 ### Q11 ⭐⭐⭐ 🟢 How do you approach a seating-arrangement question: how do you handle linear versus circular tables, left and right, and which clues do you place first?
@@ -180,7 +180,7 @@
 - Place first: exact positions (ends, "third from the left"), then "opposite" pairs (in a table of 2n people, opposite means n seats apart), then "immediately" clues, then "second to the right" clues, and last the "not next to" clues.
 - If two cases remain after the sure clues, write both and let later clues kill one.
 - Mini-example: 6 people at a round table: if A is at seat 1, D opposite is seat 4. "B second to the right of A" is two steps anticlockwise.
-**Likely follow-ups:** 1) *What if the question gives no fixed seat?* Fix any one person; a circle has no starting point. 2) *When do you skip?* If it needs many cases and time is gone (see Q47).
+**Likely follow-ups:** 1) *What if the question gives no fixed seat?* Fix any one person; a circle has no starting point. 2) *When do you skip?* If it needs many cases and time is gone (see {{Q47}}). 3) *"Talk me through it" (typical interview follow-up).* Say the facing convention first, place one clue at a time aloud, and if the interviewer adds a new constraint, test it against your final arrangement before redrawing.
 **Common mistakes / traps:** Mixing up left and right in circles; placing a "not next to" clue too early.
 
 ### Q12 ⭐⭐⭐ 🟢 In a certain code, MANAGER is written as NBOBHFS. How is ANALYST written in that code?
@@ -325,7 +325,7 @@
 **Check:** Verified by script (sum of positions = 48).
 **Explain simply:**
 - This is a "position value" code: each letter becomes its number.
-**Likely follow-ups:** 1) *Value of DATA?* 4 + 1 + 20 + 1 = 26. 2) *Letter whose value is 26 minus the value of C?* 26 - 3 = 23, which is W. (X is 24, the mirror letter from the 27 rule in Q13, a different thing.)
+**Likely follow-ups:** 1) *Value of DATA?* 4 + 1 + 20 + 1 = 26. 2) *Letter whose value is 26 minus the value of C?* 26 - 3 = 23, which is W. (X is 24, the mirror letter from the 27 rule in {{Q13}}, a different thing.)
 **Common mistakes / traps:** Off-by-one counting near the middle of the alphabet.
 
 ### Q21 ⭐⭐⭐ 🟢 What is the 6th letter to the right of the 12th letter from the right end of the English alphabet?
@@ -380,7 +380,7 @@
 **Explain simply:**
 - Opposite in a table of 6 means 3 seats away.
 - If you sit facing the centre, your right hand points anticlockwise (the reverse of a clock). Mixing this up is the main source of wrong answers.
-**Likely follow-ups:** Who sits to the left of F? Clockwise next is A. Who sits opposite E? Seat 2 is opposite seat 5, which is B.
+**Likely follow-ups:** Who sits to the left of F? Clockwise next is A. Who sits opposite E? Seat 2 is opposite seat 5, which is B. *Now drop "E does not sit next to B" (typical "change a constraint" follow-up). Who is immediately right of F?* Cannot be determined: E and F can swap seats 2 and 6, so it is B or A. Adding "F sits next to B" makes it B again.
 **Common mistakes / traps:** Counting "right" as clockwise (this would give a different, wrong layout).
 
 ### Q24 ⭐⭐⭐ 🟡 Statements: All pens are books. Some books are bags. No bag is a box. Conclusions: I. Some books are not boxes. II. Some pens are bags. III. No pen is a box. Which conclusion(s) follow?
@@ -781,7 +781,7 @@
 - "All A are B" does not mean "All B are A". All HR managers are employees; not all employees are HR managers.
 - Use the "possible diagram" method: draw all the possible Venn diagrams. A conclusion follows only if it holds in every diagram.
 - Either-or: if neither conclusion follows alone, but they are contradictory (for example "All X are Y" and "Some X are not Y", or "Some X are Y" and "No X is Y"), then "either I or II follows". Both must involve the same subject and predicate.
-**Worked mini-example:** Statements: Some doctors are teachers; All teachers are writers. "All doctors are writers" may be true or false, and "Some doctors are not writers" may be true or false, yet exactly one of them must be true: either I or II follows (see Q55).
+**Worked mini-example:** Statements: Some doctors are teachers; All teachers are writers. "All doctors are writers" may be true or false, and "Some doctors are not writers" may be true or false, yet exactly one of them must be true: either I or II follows (see {{Q55}}).
 **Likely follow-ups:** 1) *Does "No A is B" imply "No B is A"?* Yes. 2) *Does "Some A are B" imply "Some B are A"?* Yes.
 **Common mistakes / traps:** Picking "neither" when the pair is complementary; accepting "some A are not B" from "some A are B".
 
@@ -980,7 +980,7 @@
 - Clockwise is the direction a clock hand moves (north to east to south to west).
 - Directions in between: NE, SE, SW, NW sit 45 degrees from the main four.
 **Likely follow-ups:** 1) *Facing south, turn 135 degrees anticlockwise?* Anticlockwise from south goes to east first (90), then 45 more to north-east: North-east. 2) *If the last turn were 45 anticlockwise?* -135 net, so South-west.
-**Common mistakes / traps:** Treating anticlockwise as clockwise (90 + 180 + 45 = 315 degrees happens to land on North-west here, but the method is wrong and fails on other numbers); or ending at South-west by turning the wrong way on the last step.
+**Common mistakes / traps:** Ignoring the direction of each turn and just adding 90 + 180 + 45 (it reaches North-west here only because a 180-degree turn is the same both ways, so do not rely on it); turning the wrong way on the last step and ending at South-west.
 
 ### Q59 ⭐⭐ 🟡 One morning after sunrise, Vikas stood facing a pole and the shadow of the pole fell to his right. Which direction was he facing?
 **Asked at:** commonly asked (no company-specific report found)
@@ -1054,7 +1054,7 @@
 **Explain simply:**
 - With jugs of 3 and 5, which share no common factor except 1, you can measure every whole number of litres up to 5. A 6 and 9 pair shares the factor 3, so it can only make multiples of 3.
 - Think of it as "5 minus 1": you want the 5-litre jug short of full by 1, and 3 minus 2 gives that 1.
-**Likely follow-ups:** 1) *How to measure 1 litre?* Carry on from step 6, where you hold (4, 3): empty the 3-litre jug (4, 0), pour the 4 into it (1, 3), and the 5-litre jug holds 1 litre (6 moves in all). 2) *Can you measure 4 with 6 and 9 litre jugs?* No, 4 is not a multiple of 3.
+**Likely follow-ups:** 1) *How to measure 1 litre?* Start again: fill the 3, pour it into the 5, fill the 3 again and top up the 5. The 3-litre jug keeps exactly 1 litre (4 moves). 2) *Can you measure 4 with 6 and 9 litre jugs?* No, 4 is not a multiple of 3.
 **Common mistakes / traps:** Wasting steps by emptying the wrong jug; forgetting that the leftover after a pour is the "difference" you are collecting.
 
 ### Q63 ⭐⭐ 🟡 You have 8 identical-looking balls and one is heavier. Using a balance scale, what is the minimum number of weighings needed to find the heavy ball, and how?
@@ -1104,7 +1104,7 @@
 2. Subtract the pairs: 30 + 25 + 20 = 75, giving 240 - 75 = 165. Now the all-three group has been subtracted three times, which removed it entirely.
 3. Add back the triple group once: 165 + 10 = 175.
 4. So 175 know at least one; the other 200 - 175 = 25 know none.
-**Check:** Count the exact groups: all three 10; only Excel+SQL 20, only SQL+Python 15, only Excel+Python 10; only Excel 100-20-10-10 = 60... check: Excel only = 100 - 30 - 20 + 10 = 60; SQL only = 80 - 30 - 25 + 10 = 35; Python only = 60 - 25 - 20 + 10 = 25. Total 10 + 20 + 15 + 10 + 60 + 35 + 25 = 175. Verified by script.
+**Check:** Count the exact groups: all three 10; only Excel+SQL 20, only SQL+Python 15, only Excel+Python 10; only Excel = 100 - 30 - 20 + 10 = 60; only SQL = 80 - 30 - 25 + 10 = 35; only Python = 60 - 25 - 20 + 10 = 25. Total 10 + 20 + 15 + 10 + 60 + 35 + 25 = 175. Verified by script.
 **Explain simply:**
 - Formula: |A or B or C| = A + B + C - (AB + BC + AC) + ABC.
 - The "30 know Excel and SQL" figures include the 10 who know all three.
@@ -1177,7 +1177,7 @@
 **Check:** verified by script (all 720 orders tested; exactly one satisfies every clue). Clue read as "the day right after F, and later than C"; if it were also "the day right after C", it would clash with C and F having to be the same day, so the sensible reading is the first.
 **Explain simply:**
 - Fix known days first, then use "consecutive" clues as a block (F then B) to cut the possibilities.
-**Likely follow-ups:** 1) *Who is on Friday?* F. 2) *Which day is E?* Tuesday.
+**Likely follow-ups:** 1) *Who is on Friday?* F. 2) *Which day is E?* Tuesday. 3) *Now remove "E is interviewed before D" (typical "change a constraint" follow-up). Is B still fixed?* No: three orders fit, with B on Friday or Saturday, so the clue is needed.
 **Common mistakes / traps:** Reading the B clue as "day after C" (impossible with F); forgetting E must be before D.
 
 ### Q70 ⭐⭐ 🔴 Statements: Some A are B. All B are C. No C is D. Some D are E. Conclusions: I. Some A are C. II. No B is D. III. Some E are not C. IV. Some A are D. Which conclusion(s) follow?
@@ -1208,7 +1208,7 @@
 - Spotting hidden patterns: series and coding-decoding are tiny pattern-finding exercises, like noticing a seasonal spike.
 - Cause vs correlation: weaken-the-argument questions resemble asking "did the pay hike actually cause the drop in attrition?"
 - Fresh graduates have little work history, so a standard test is an easy, cheap, comparable filter for thousands of applicants.
-**Worked mini-example (HR flavour):** Attrition fell after a pay hike. A reasoning-minded analyst asks, "Did it also fall in teams that got no hike?" That is the same move as Q57 above.
+**Worked mini-example (HR flavour):** Attrition fell after a pay hike. A reasoning-minded analyst asks, "Did it also fall in teams that got no hike?" That is the same move as {{Q57}}.
 **Likely follow-ups:** 1) *Do you think the test predicts job performance?* Partly: it checks accuracy and speed, not business knowledge, so interviews and cases cover the rest. 2) *How do you prepare?* Practise a few puzzle types daily, check answers, and note the method.
 **Common mistakes / traps:** Answering "to filter people out" without linking to real work; claiming company-specific facts you cannot support.
 
@@ -1233,6 +1233,7 @@
 **Say this in the interview:** "I turn switch 1 on for a few minutes, then off, turn switch 2 on, and walk in. The lit bulb is switch 2, the warm unlit bulb is switch 1, the cold unlit bulb is switch 3."
 **Answer:** **Use a bulb's warmth as the second clue (steps below).**
 **Step-by-step working:**
+Assume old-style bulbs, all switches off at the start, and that you may touch the bulbs.
 1. Turn switch 1 on and leave it on for about 10 minutes, so its bulb heats up.
 2. Turn switch 1 off and turn switch 2 on.
 3. Enter the room (the only time). The bulb that is on belongs to switch 2.
@@ -1240,7 +1241,7 @@
 **Explain simply:**
 - One look gives only two states (on or off), which cannot separate three bulbs. Warmth adds a third state (warm and off).
 - A modern LED may not get hot enough; the puzzle assumes old-style filament bulbs.
-**Likely follow-ups:** 1) *What if the bulbs are LEDs?* They barely warm up, so the heat trick becomes unreliable; state the old-style bulb assumption at the start. Assumption: all switches start off and you may touch the bulbs. 2) *Can you do it with two bulbs?* Yes: turn one on and enter.
+**Likely follow-ups:** 1) *What if the bulbs are LEDs?* They barely warm up, so the heat trick becomes unreliable; state the old-style bulb assumption at the start. 2) *Can you do it with two bulbs?* Yes: turn one on and enter.
 **Common mistakes / traps:** Trying only on/off combinations, which cannot separate three bulbs in one visit.
 
 ### Q74 ⭐ 🟡 You have two ropes that each burn for exactly 60 minutes but burn unevenly. How do you measure exactly 45 minutes?

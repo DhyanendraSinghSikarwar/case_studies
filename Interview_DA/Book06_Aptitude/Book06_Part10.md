@@ -1,6 +1,6 @@
 # Book 6 — Aptitude & Business Maths | Part 10: Speed Tricks & Mock Test Sets 🟢🟡🔴
 
-**Target:** 50 questions | **Actual:** 63 questions
+**Target:** 50 questions | **Actual:** 65 questions
 **Scope:** mental-maths shortcuts, time and guess strategy for online assessments, and three timed mock sets (A quant, B number/combinatorics, C reasoning and DI) that reference other parts' topics.
 
 ### Q1 ⭐⭐⭐ 🟢 Without a calculator, write the percentage equivalents of 1/8, 1/6, 1/12 and 1/16 (to two decimals where needed).
@@ -140,7 +140,7 @@
 **Explain simply:**
 - Every question is usually worth the same marks, so one stuck question costs you two or three easy ones.
 - Check whether wrong answers lose marks (negative marking) before deciding to guess.
-**Likely follow-ups:** 1) *What if there are 30 questions in 40 minutes?* 80 s each. 2) *When do you guess?* Only after eliminating options, and only if negative marking is small (see Q17).
+**Likely follow-ups:** 1) *What if there are 30 questions in 40 minutes?* 80 s each. 2) *When do you guess?* Only after eliminating options, and only if negative marking is small (see {{Q17}}).
 **Common mistakes / traps:** Spending 4-5 minutes to "win" one hard question; not checking the final minutes for unanswered items.
 
 ### Q9 ⭐⭐⭐ 🟢 Mock Set A, Q1 (target 60 s): An employee's salary of Rs 48,000 per month is raised by 12.5%. What is the new monthly salary?
@@ -438,7 +438,7 @@
 - Always ask "which quantity stays fixed?" Here it is milk.
 - The same fixed-quantity idea works for headcount ratios in HR questions.
 
-**Likely follow-ups:** (1) How much water to make the ratio 3:4? Milk 24 needs water 32, so add 16 L. (2) What if 8 L of the original mixture is first removed? Then milk and water both shrink in the ratio 3:2, so the fixed-quantity step changes.
+**Likely follow-ups:** (1) How much water to make the ratio 3:4? Milk 24 needs water 32, so add 16 L. (2) What if 8 L of the original mixture is first removed? 32 L is left in the same 3:2 ratio (19.2 milk, 12.8 water), so add 19.2 - 12.8 = 6.4 L of water.
 **Common mistakes / traps:** answering 20 (half of 40) or 4; adding to both liquids; keeping the total at 40 instead of recomputing.
 
 ### Q25 ⭐⭐ 🟢 What is the percentage increase when headcount rises from 80,000 employees to 92,000 employees? Show the quick method using 10% blocks.
@@ -654,8 +654,9 @@
 **Step-by-step working:**
 1. Round 2,013 to 2,000 and 487 to 500.
 2. 500 / 2,000 = 25%.
-3. Adjust: 487 is 13 below 500, which is 13 / 2,000 = 0.65%; so 25% - 0.65% is about 24.35%. Since 2,013 is slightly bigger than 2,000 (about 0.65% bigger), the percentage shrinks by about 0.65% of itself, roughly 0.16 points, giving about 24.2%.
-4. Nearest whole percent: 24%.
+3. Correct the top: 487 is 13 below 500, and 13 out of 2,000 is 0.65 points, so about 24.35%.
+4. Correct the bottom: 2,013 is about 0.65% bigger than 2,000, so the result shrinks by 0.65% of itself (about 0.16 points): about 24.2%.
+5. Nearest whole percent: 24%.
 
 **Fast method (30 seconds):** 10% of 2,013 is about 201. 487 is just over two blocks (402) plus 85; 85 is about 4%. So 20% + 4% = 24%.
 **Check:** 0.24 x 2,013 = 483.1, close to 487. Exact 487 / 2,013 = 24.19%. Verified by script.
@@ -826,7 +827,7 @@
 **Likely follow-ups:** At least one man in a committee of 3 from 5 men and 4 women? 84 - 4C3 = 84 - 4 = 80.
 **Common mistakes / traps:** Using permutations (9P3 = 504) although order does not matter here; or forgetting to subtract and answering 84.
 
-### Q44 ⭐⭐ 🟡 Mock Set C, Q2 (target 120 s): Five colleagues P, Q, R, S and T sit in a row, facing north. P sits at the extreme left and T at the extreme right. S sits immediately to the right of Q. R does not sit next to P. Who sits in the middle?
+### Q44 ⭐⭐ 🟡 Mock Set C, Q1 (target 120 s): Five colleagues P, Q, R, S and T sit in a row, facing north. P sits at the extreme left and T at the extreme right. S sits immediately to the right of Q. R does not sit next to P. Who sits in the middle?
 **Asked at:** commonly asked (no company-specific report found); original mock-set problem, not taken from any company paper
 **What the interviewer is checking:** Linear seating: fix the end seats, treat "immediately to the right" as a glued pair.
 **Say this in the interview:** "P is first and T is last. Q and S form a pair with S just after Q. R cannot be in seat 2, so the order is P, Q, S, R, T and S is in the middle."
@@ -846,7 +847,7 @@
 **Likely follow-ups:** Who sits between Q and T? S and R. Who is second from the right? R.
 **Common mistakes / traps:** Reading "right" backwards, or forgetting the "not next to P" clue and thinking there are two answers.
 
-### Q45 ⭐⭐ 🟡 Mock Set C, Q3 (target 60 s): Statements: All analysts are graduates. Some graduates are managers. Conclusions: I. Some analysts are managers. II. Some managers are graduates. Which conclusion(s) follow?
+### Q45 ⭐⭐ 🟡 Mock Set C, Q2 (target 60 s): Statements: All analysts are graduates. Some graduates are managers. Conclusions: I. Some analysts are managers. II. Some managers are graduates. Which conclusion(s) follow?
 **Asked at:** commonly asked (no company-specific report found); original mock-set problem, not taken from any company paper
 **What the interviewer is checking:** Syllogisms: accept only what holds in every possible Venn picture.
 **Say this in the interview:** "Only II follows. 'Some graduates are managers' reverses to 'some managers are graduates'. Analysts could sit entirely outside the managers, so I does not follow."
@@ -865,7 +866,7 @@
 **Likely follow-ups:** Does "Some graduates are not analysts" follow? Not certain: analysts could be all the graduates.
 **Common mistakes / traps:** Chaining All + Some into "Some analysts are managers" (the classic trap).
 
-### Q46 ⭐⭐ 🟡 Mock Set C, Q4 (target 90 s): Quarterly sales in Rs lakh were Q1 120, Q2 150, Q3 160, Q4 200. What is the percentage growth from Q3 to Q4, and what percent of the annual total is Q2 (to one decimal)?
+### Q46 ⭐⭐ 🟡 Mock Set C, Q3 (target 90 s): Quarterly sales in Rs lakh were Q1 120, Q2 150, Q3 160, Q4 200. What is the percentage growth from Q3 to Q4, and what percent of the annual total is Q2 (to one decimal)?
 **Asked at:** commonly asked (no company-specific report found); original mock-set problem, not taken from any company paper
 **What the interviewer is checking:** Percentage change and share of a total from a small table.
 **Say this in the interview:** "Q3 to Q4 is up 40 on 160, so 25%. The year total is 630, and Q2 is 150 of it, about 23.8%."
@@ -883,7 +884,7 @@
 **Likely follow-ups:** Growth from Q1 to Q4? 80/120 = 66.7%. Which quarter has the largest share? Q4, 200/630 = 31.7%.
 **Common mistakes / traps:** Dividing by 200 (the new value) and getting 20%; using 600 as the total.
 
-### Q47 ⭐⭐ 🟡 Mock Set C, Q5 (target 60 s): What is Ravi's salary? Statement 1: Ravi earns 20% more than Sita. Statement 2: Sita earns Rs 40,000 per month. Is statement 1 alone, statement 2 alone, both together, or neither sufficient?
+### Q47 ⭐⭐ 🟡 Mock Set C, Q4 (target 60 s): What is Ravi's salary? Statement 1: Ravi earns 20% more than Sita. Statement 2: Sita earns Rs 40,000 per month. Is statement 1 alone, statement 2 alone, both together, or neither sufficient?
 **Asked at:** commonly asked (no company-specific report found); original mock-set problem, not taken from any company paper
 **What the interviewer is checking:** Data sufficiency: seeing that one statement gives a relationship and the other gives a value.
 **Say this in the interview:** "Neither statement alone gives Ravi's salary, but together Sita earns 40,000 and Ravi 20% more, so 48,000. Both together are needed."
@@ -901,7 +902,7 @@
 **Likely follow-ups:** If Statement 2 instead said Sita earns 20% less than Ravi? Still not sufficient, since there is no actual number (and note it would clash with Statement 1: 20% more than Sita means Sita is only 16.67% less than Ravi).
 **Common mistakes / traps:** Choosing Statement 1 alone because it mentions Ravi; or computing 20% of 40,000 and answering 8,000.
 
-### Q48 ⭐⭐ 🟡 Mock Set C, Q6 (target 60 s): In a certain code each letter is replaced by its position in the alphabet and the values are added, so CAT = 3 + 1 + 20 = 24. What is the code for DOG?
+### Q48 ⭐⭐ 🟡 Mock Set C, Q5 (target 60 s): In a certain code each letter is replaced by its position in the alphabet and the values are added, so CAT = 3 + 1 + 20 = 24. What is the code for DOG?
 **Asked at:** commonly asked (no company-specific report found); original mock-set problem, not taken from any company paper
 **What the interviewer is checking:** Letter-position coding; speed with alphabet positions.
 **Say this in the interview:** "D is 4, O is 15, G is 7. Total 26."
@@ -919,7 +920,7 @@
 **Likely follow-ups:** Code for HR? 8 + 18 = 26. Code for DATA? 4 + 1 + 20 + 1 = 26.
 **Common mistakes / traps:** Miscounting O as 14 or 16; the five-letter anchors prevent this.
 
-### Q49 ⭐⭐ 🟡 Mock Set C, Q7 (target 45 s): Meena ranks 12th from the top in a class of 40 students. What is her rank from the bottom?
+### Q49 ⭐⭐ 🟡 Mock Set C, Q6 (target 45 s): Meena ranks 12th from the top in a class of 40 students. What is her rank from the bottom?
 **Asked at:** commonly asked (no company-specific report found); original mock-set problem, not taken from any company paper
 **What the interviewer is checking:** The rank-from-the-other-end rule (total + 1 - rank).
 **Say this in the interview:** "Rank from the bottom is 40 + 1 - 12 = 29."
@@ -1044,7 +1045,7 @@
 **Likely follow-ups:** Remainder of 7^101 mod 5? Last digit 7, so 2.
 **Common mistakes / traps:** Treating a multiple-of-4 exponent as the start of the cycle and answering 7 (remainder 2).
 
-### Q56 ⭐⭐ 🔴 Mock Set C, Q8 (target 90 s): A training budget of Rs 8,00,000 is split as Salaries 40%, Tools 25%, Training 15% and Others the remainder. In a pie chart, what is the central angle for Others and the rupee amount for Others?
+### Q56 ⭐⭐ 🔴 Mock Set C, Q7 (target 90 s): A training budget of Rs 8,00,000 is split as Salaries 40%, Tools 25%, Training 15% and Others the remainder. In a pie chart, what is the central angle for Others and the rupee amount for Others?
 **Asked at:** commonly asked (no company-specific report found); original mock-set problem, not taken from any company paper
 **What the interviewer is checking:** Pie chart: percent to angle (x 3.6) and percent to rupees.
 **Say this in the interview:** "Others is 100 - 40 - 25 - 15 = 20%. That is 20 x 3.6 = 72 degrees, and 20% of 8,00,000 is Rs 1,60,000."
@@ -1175,3 +1176,39 @@
 **Likely follow-ups:** How long daily? About 20 to 30 minutes of drills, plus a timed set (rule of thumb).
 **Common mistakes / traps:** Learning tricks without daily drilling; they fail under time pressure.
 
+
+### Q64 ⭐ 🟢 Some online tests now use short games in the reasoning or cognitive round. What do they test, and how do you prepare?
+**Asked at:** not an interview question; a preparation point. Game-based rounds are reported for Accenture (one 2026 campus candidate account and prep sites) and Capgemini (prep sites only), seen as search snippets in December 2026, unverified. Sources disagree on the stages, so check your own test invite.
+**What the interviewer is checking:** The games are reported to test working memory, pattern and rule spotting, and planning under a short time limit, not subject knowledge.
+**Say this in the interview:** "I read each game's rule carefully, use the practice round, and aim for accuracy first and speed second."
+**Answer:** **They are short timed puzzles (memory grids, rule-switching, shortest-path style). Prepare with timed practice on those three skills and keep your usual aptitude practice, because not every drive uses games.**
+**Step-by-step working:**
+1. Read the invite: which sections, how long, and whether games are included.
+2. Practise three skills in short sittings: remembering positions on a grid, spotting the rule that changes, and finding the shortest route around obstacles.
+3. On the day, use the practice level if one is offered; do not skip the instructions to save time.
+4. If one level goes badly, let it go and treat the next one as new.
+**Fast method (30 seconds):** Rule first, accuracy second, speed third.
+**Check:** Compare your plan with the invite or the company's official sample, if there is one; do not rely on a prep site's list of game names.
+**Explain simply:**
+- A game-based test measures how you think and react, using small puzzles in place of written questions.
+- You cannot memorise answers, but you can get used to the style and the clock.
+**Likely follow-ups:** *How was the game round?* (typical casual question in a later interview): say what you did to stay accurate under time pressure.
+**Common mistakes / traps:** Dropping normal aptitude practice; guessing fast before the rule is clear.
+
+### Q65 ⭐⭐ 🟢 What should you confirm before a proctored online test, and how does your method change if a calculator or Excel is allowed or banned?
+**Asked at:** not an interview question; a preparation point. Tiger Analytics' online assessment is reported as proctored (one campus post, year unknown, unverified).
+**What the interviewer is checking:** That you follow the test rules and can still work fast without tools.
+**Say this in the interview:** "Before the test I confirm whether a calculator, Excel, rough paper or any AI tool is allowed. If nothing is said, I ask the recruiter."
+**Answer:** **Confirm: allowed tools, rough paper, negative marking, whether you can go back, and the camera, full-screen and tab-switching rules. With no calculator, round and correct; with a calculator or Excel allowed, compute exactly but still estimate first to catch typing errors.**
+**Step-by-step working (example: 19.8% of 2,497):**
+1. Banned: 20% of 2,500 = 500. The true figure uses 19.8% and 2,497, both a little smaller, so it is a bit under 500: take off 1% (5) for the rate and about 0.1% (0.6) for the base, giving about 494.4.
+2. Allowed: `=19.8%*2497` in Excel gives 494.406.
+3. Sanity check either way: the result must be just under one fifth of 2,500.
+4. Before starting: close other tabs and apps, stay in full screen, and keep your ID, charger and internet backup ready.
+**Fast method (30 seconds):** Ask "tools, paper, penalty, navigation, camera and tabs".
+**Check:** 0.198 x 2,497 = 494.406 (verified by script).
+**Explain simply:**
+- A proctored test is watched by a person or by software. Switching tabs or leaving full screen may be flagged.
+- Using a banned tool can cancel your result, even if the answers are right.
+**Likely follow-ups:** 1) *What if your internet drops?* Note the time, reconnect, and tell the recruiter the same day with a screenshot. 2) *What if AI help is allowed?* Use it only as the rules say, and check its arithmetic yourself.
+**Common mistakes / traps:** Assuming rules are the same as in your last test; opening another window to use a calculator that was not allowed.

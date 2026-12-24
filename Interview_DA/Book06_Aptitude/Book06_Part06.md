@@ -66,7 +66,7 @@
 **Check:** Listing 3 shirts x 2 trousers gives 6 pairs; verified by script.
 **Likely follow-ups:**
 - "Outfits if there are also 4 ties?" 3 x 2 x 4 = 24.
-- "Multiples of 4 or 6 up to 50?" Overlap exists (multiples of 12), so add then subtract it (see Q26).
+- "Multiples of 4 or 6 up to 50?" Overlap exists (multiples of 12), so add then subtract it (see {{Q26}}).
 **Common mistakes / traps:** Adding when steps are sequential, or multiplying when options are alternatives. Key words: "and", "followed by" mean multiply; "or", "either" mean add.
 
 ### Q5 ⭐⭐⭐ 🟢 Why is the complement rule, P(at least one) = 1 - P(none), the standard shortcut for 'at least one' probability questions?
@@ -266,7 +266,7 @@
 3. At least one head = 1 - 1/8 = 7/8.
 **Check:** direct count: outcomes with 1, 2, 3 heads = 3 + 3 + 1 = 7 out of 8; verified by script.
 **Explain simply:**
-- Complement rule: P(at least one) = 1 - P(none) (see Q5).
+- Complement rule: P(at least one) = 1 - P(none) (see {{Q5}}).
 **Likely follow-ups:**
 - "At least one head in 5 tosses?" 1 - (1/2)^5 = 31/32.
 - "Exactly two heads in 3 tosses?" 3/8.
@@ -302,7 +302,7 @@
 3. Divide by 2! = 2 for the repeated A: 720 / 2 = 360.
 **Check:** verified by script (360 distinct permutations of the letters); also 6P6/2 = 360.
 **Explain simply:**
-- Same rule as Q12: divide by the factorial of each repeated letter's count.
+- Same rule as {{Q12}}: divide by the factorial of each repeated letter's count.
 **Likely follow-ups:**
 - "Arrangements of ASSESS?" 6!/(4! x 1! x 1!) = 30.
 - "SALARY starting with S?" Remaining 5 letters (A twice): 5!/2! = 60.
@@ -777,7 +777,7 @@
 
 ### Q46 ⭐⭐ 🟡 How many distinct arrangements are there of the letters of the word MISSISSIPPI?
 **Asked at:** commonly asked (no company-specific report found); named as a standard example in P&C prep guides (Toprankers, FACE Prep; unverified).
-**What the interviewer is checking:** Repeated-letter arrangements (this repeats the method of Q31 with the final number).
+**What the interviewer is checking:** Repeated-letter arrangements (this repeats the method of {{Q31}} with the final number).
 **Say this in the interview:** "11 letters: I four times, S four times, P twice, M once. 11!/(4! x 4! x 2!) = 34,650."
 **Answer:** **34,650 arrangements**
 **Step-by-step working:**
@@ -1013,7 +1013,7 @@
 2. The remaining 4 form the other team automatically.
 3. Teams are unlabelled, so choosing group X first and Y second is the same split as the reverse: divide by 2! = 2.
 4. 70 / 2 = 35.
-**Fast method (30 seconds):** Fix one person (say the first) in team 1; choose his 3 teammates from the other 7: 7C3 = 35. No halving needed.
+**Fast method (30 seconds):** Fix one person (say the first) in team 1; choose their 3 teammates from the other 7: 7C3 = 35. No halving needed.
 **Check:** 7C3 = 7 x 6 x 5 / 6 = 35, matches. Verified by script.
 **Explain simply:**
 - Labelled groups (Team A, Team B) give 70; unlabelled groups divide by the number of ways to shuffle equal-sized groups.

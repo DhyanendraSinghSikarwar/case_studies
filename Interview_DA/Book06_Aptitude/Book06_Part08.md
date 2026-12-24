@@ -65,7 +65,7 @@ Headcount by department (employees):
 **Explain simply:**
 - Use the total of the column as the base, because the question asks about the whole company.
 - Each department has its own percentage; they cannot just be averaged because departments differ in size.
-**Likely follow-ups:** What if the 2025 Operations figure were 100? Total 470, increase 17.5%.
+**Likely follow-ups:** 1) *What if the 2025 Operations figure were 100?* Total 470, increase 17.5%. 2) *Excel allowed (typical variant)?* With 2024 in B2:B6 and 2025 in C2:C6, `=SUM(C2:C6)/SUM(B2:B6)-1`, formatted as %, gives 16%.
 **Common mistakes / traps:** Averaging the five department percentages (25, 10, 25, 30, -6 gives 16.8%, a wrong answer that looks close).
 
 ### Q4 ⭐⭐⭐ 🟢 Which department shows the highest percentage growth in headcount from 2024 to 2025?
@@ -603,14 +603,14 @@ Monthly orders processed:
 4. May: (300 - 270) / 270 = 30 / 270 = 11.11%.
 5. Jun: (240 - 300) / 300 = -20% (a fall).
 6. The largest increase is 25% in February.
-**Fast method (30 seconds):** April has the largest rise in orders (+45) but only 20%, because its base (225) is bigger than January's base (200). Scan the small bases first: 200 to 250 is a clean quarter, 25%.
+**Fast method (30 seconds):** February's +50 on a base of 200 is a clean quarter, 25%. April's +45 sits on a bigger base (225), so it is only 20%. May's +30 on 270 is about 11%.
 **Check:** verified by script; going forward, 200 x 1.25 = 250.
 **Explain simply:**
 - Percent change = (this month - last month) / last month x 100. The base is the earlier month.
 - A bigger absolute jump is not always a bigger percentage jump, because the base differs.
 - Months with a fall (Mar, Jun) cannot win a question that asks for an increase.
-**Likely follow-ups:** 1) *Which month had the largest absolute increase?* April, +45 orders. 2) *Largest fall in percent?* June, -20%, versus March at -10%.
-**Common mistakes / traps:** Picking April because +45 is the biggest raw jump; dividing by the new month instead of the old (Feb would give 20%).
+**Likely follow-ups:** 1) *Which month had the largest absolute increase?* February again, +50 orders (April is next with +45). 2) *Largest fall in percent?* June, -20%, versus March at -10%. 3) *Case-style follow-up (typical): June orders fell 20%. What do you check first?* That June data is complete (a part month or a late load can look like a fall), then split by region or product to find where the drop sits, then test one hypothesis.
+**Common mistakes / traps:** Picking April because +45 looks almost as big as February's +50; dividing by the new month instead of the old (Feb would give 20%).
 
 ### Q26 ⭐⭐⭐ 🟡 What is the percentage decline in orders from February to March?
 
@@ -663,7 +663,7 @@ Payroll table (salary in Rs thousand per month):
 - A "weighted" average counts each department by how many people it has.
 - Payroll (Rs) = headcount x average salary, so any one of the three can be found from the other two.
 - Units: salary is in Rs thousand, so 62 means Rs 62,000 per person per month.
-**Likely follow-ups:** 1) *If Finance added 25 more people at 70?* Payroll 9,500, headcount 150, average 63.33. 2) *Which department has the largest payroll share?* IT, 4000 / 7750 = 51.6%.
+**Likely follow-ups:** 1) *If Finance added 25 more people at 70?* Payroll 9,500, headcount 150, average 63.33. 2) *Which department has the largest payroll share?* IT, 4000 / 7750 = 51.6%. 3) *Excel allowed (typical variant)?* With headcounts in B2:B4 (Operations as =D3/C3) and salaries in C2:C4: `=SUMPRODUCT(B2:B4,C2:C4)/SUM(B2:B4)` gives 62.
 **Common mistakes / traps:** Simple-averaging the three department salaries (63.33); forgetting the units (Rs thousand); leaving the Operations headcount as a guess.
 
 ### Q28 ⭐⭐⭐ 🟡 Why is the overall average salary not the simple average of the department averages? Compute both for this table, using Operations headcount from its payroll.
@@ -717,12 +717,12 @@ Online test results:
 5. Total qualified = 160 + 150 + 210 + 120 = 640.
 6. Total appeared = 400 + 500 + 600 + 250 = 1,750.
 7. Overall % = 640 / 1,750 x 100 = 36.571...%, which is 36.57% to 2 decimals.
-**Fast method (30 seconds):** Simple average of the four percentages is (40 + 30 + 35 + 48) / 4 = 38.25, which is wrong. The answer must lie near the big tests (B, C): about 36 to 37, so 36.57 fits.
+**Fast method (30 seconds):** Simple average of the four percentages is (40 + 30 + 35 + 48) / 4 = 38.25, which is wrong. The two biggest tests (B, C) have the lowest rates, so the true figure must be below 38.25; 36.57 fits.
 **Check:** verified by script; 1,750 x 0.3657 = 640.
 **Explain simply:**
 - Percentages from different-sized groups cannot be averaged directly; go back to counts.
 - Overall rate = total successes / total attempts.
-**Likely follow-ups:** 1) *Which test had the most qualified candidates?* C, 210. 2) *Overall percentage if Test D is dropped?* 490 / 1,500 = 32.67%.
+**Likely follow-ups:** 1) *Which test had the most qualified candidates?* C, 210. 2) *Overall percentage if Test D is dropped?* 520 / 1,500 = 34.67%.
 **Common mistakes / traps:** Taking the plain average of the four percentages (38.25%), the trap option.
 
 ### Q30 ⭐⭐⭐ 🟡 Product A's June sales are what percentage of its January to June total (to 2 decimals)?
@@ -1041,7 +1041,7 @@ Pie chart of annual expenses of Rs 8 crore: Salaries 45%, Rent 15%, Marketing 12
 - CAGR is the constant yearly rate that gives the same start-to-end result.
 - Simple division (44% / 2 = 22%) ignores compounding.
 - Count the number of intervals between years, not the number of years.
-**Likely follow-ups:** 1) *What if it were 100 to 169 over 2 years?* 13%. 2) *Year 4 revenue at the same rate?* 144 x 1.2 = 172.8 crore.
+**Likely follow-ups:** 1) *What if it were 100 to 169 over 2 years?* 30% (square root of 1.69 is 1.3). 2) *Year 4 revenue at the same rate?* 144 x 1.2 = 172.8 crore.
 **Common mistakes / traps:** Dividing 44% by 2 for 22%; using 3 years in the formula.
 
 ### Q43 ⭐⭐⭐ 🔴 Revenue grows 20% in the first year and 50% in the second year. Why is the average yearly growth not 35%, and what is the total two-year growth?
@@ -1316,7 +1316,7 @@ Hiring funnel for one drive:
 - A funnel (a chart whose stages narrow, like applied then screened then hired) shows drop-off at each step.
 - Each conversion rate uses the previous relevant stage as its base, not always the first stage.
 - Overall conversion (3.6%) is the product of the step rates: 40% x 37.5% x 30% x 80% = 3.6%.
-**Likely follow-ups:** What percentage of interviewed candidates received offers? 90/300 = 30%.
+**Likely follow-ups:** 1) *What percentage of interviewed candidates received offers?* 90/300 = 30%. 2) *Case-style follow-up (typical): which stage would you fix first?* Interview-to-offer has the lowest pass rate (30%) and screening drops the most people (1,200). Before calling either a problem, compare with past drives for the same role.
 **Common mistakes / traps:** Dividing joined by screened-in (72/800 = 9%) or by interviewed, instead of the two bases the question asks for.
 
 ### Q53 ⭐⭐ 🟢 What percentage of the screened-in candidates were interviewed, and what percentage of applicants was rejected at screening?
@@ -1718,7 +1718,7 @@ Product sales shares (pie charts):
 **Explain simply:**
 - Percent change = (new - old) / old x 100, with old as the base.
 - Round only at the last step; the 42.857 rounds up because the next digit is 7.
-**Likely follow-ups:** Which product grew fastest in rupees, P, Q or R? R at 50%, then Q at 42.86%, and P fell 6.25%.
+**Likely follow-ups:** 1) *Which product grew fastest in percent, P, Q or R?* R at 50%, then Q at 42.86%, and P fell 6.25%. 2) *And in rupees?* Q, +60 lakh (R +50 lakh, P -10 lakh).
 **Common mistakes / traps:** Dividing by 200 (the new value) and getting 30%, or using share points (40 - 35 = 5 points on 35, 14.29%).
 
 ### Q69 ⭐⭐ 🟡 A pie chart shows Tech at 40% of Company X and 30% of Company Y. Can you say Company X has more Tech employees than Company Y? Why or why not?
