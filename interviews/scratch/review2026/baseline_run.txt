@@ -1,0 +1,610 @@
+STRUCT Book3_SQL/Book3_SQL_Part04.md Q36: unbalanced fence
+STRUCT Book3_SQL/Book3_SQL_Part05.md Q38: unbalanced fence
+STRUCT Book3_SQL/Book3_SQL_Part05.md Q39: unbalanced fence
+STRUCT Book3_SQL/Book3_SQL_Part05.md Q40: unbalanced fence
+STRUCT Book3_SQL/Book3_SQL_Part05.md Q41: unbalanced fence
+STRUCT Book3_SQL/Book3_SQL_Part05.md Q42: unbalanced fence
+STRUCT Book3_SQL/Book3_SQL_Part05.md Q45: unbalanced fence
+RUN | Book1_DS_ML/Book1_DS_ML_Part01.md | Q18 | 0 | NameError: name 'df' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part01.md | Q30 | 0 | NameError: name 'StandardScaler' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part01.md | Q30 | 1 | NameError: name 'StandardScaler' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part02.md | Q9 | 0 | TypeError: LogisticRegression.__init__() got an unexpected keyword argument 'penalty'
+RUN | Book1_DS_ML/Book1_DS_ML_Part02.md | Q36 | 0 | NameError: name 'df' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part03.md | Q8 | 0 | ModuleNotFoundError: No module named 'imblearn'
+RUN | Book1_DS_ML/Book1_DS_ML_Part03.md | Q10 | 0 | ModuleNotFoundError: No module named 'imblearn'
+RUN | Book1_DS_ML/Book1_DS_ML_Part03.md | Q11 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part03.md | Q16 | 0 | NameError: name 'y_val' is not defined. Did you mean: 'eval'?
+RUN | Book1_DS_ML/Book1_DS_ML_Part03.md | Q28 | 0 | ModuleNotFoundError: No module named 'imblearn'
+RUN | Book1_DS_ML/Book1_DS_ML_Part03.md | Q34 | 0 | NameError: name 'df' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part03.md | Q45 | 0 | NameError: name 'SMOTE' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part03.md | Q45 | 1 | NameError: name 'SMOTE' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q9 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q11 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q13 | 0 | ModuleNotFoundError: No module named 'shap'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q14 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q19 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q24 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q25 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q26 | 0 | ModuleNotFoundError: No module named 'optuna'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q28 | 0 | ModuleNotFoundError: No module named 'shap'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q29 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q32 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q36 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q37 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q40 | 0 | ModuleNotFoundError: No module named 'catboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q41 | 0 | ModuleNotFoundError: No module named 'shap'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q43 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q44 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q45 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q46 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q49 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q50 | 0 | ModuleNotFoundError: No module named 'xgboost'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q51 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part04.md | Q52 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part05.md | Q23 | 1 | ModuleNotFoundError: No module named 'umap'
+RUN | Book1_DS_ML/Book1_DS_ML_Part05.md | Q37 | 0 | NameError: name 'StandardScaler' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part05.md | Q43 | 0 | ModuleNotFoundError: No module named 'shap'
+RUN | Book1_DS_ML/Book1_DS_ML_Part05.md | Q44 | 1 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q8 | 0 | NameError: name 'train' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q9 | 0 | NameError: name 'y' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q10 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q15 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q20 | 0 | NameError: name 'train' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q21 | 0 | NameError: name 'train' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q22 | 0 | ModuleNotFoundError: No module named 'prophet'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q25 | 0 | NameError: name 'train' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q26 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q27 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q34 | 0 | NameError: name 'df' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q43 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q45 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q45 | 1 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q49 | 0 | ModuleNotFoundError: No module named 'chronos'
+RUN | Book1_DS_ML/Book1_DS_ML_Part06.md | Q51 | 0 | TypeError: grangercausalitytests() got an unexpected keyword argument 'verbose'
+RUN | Book1_DS_ML/Book1_DS_ML_Part07.md | Q19 | 0 | ModuleNotFoundError: No module named 'lightgbm'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q6 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q9 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q11 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q14 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q15 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q17 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q18 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q19 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q20 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q21 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q23 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q26 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q27 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q29 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q30 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q31 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q32 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q33 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q34 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q36 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q38 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q39 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q40 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q41 | 0 | NameError: name 'StandardScaler' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q41 | 1 | NameError: name 'StandardScaler' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q44 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q45 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q47 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q52 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q53 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q56 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q57 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part08.md | Q58 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part09.md | Q5 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part09.md | Q9 | 0 | ModuleNotFoundError: No module named 'transformers'
+RUN | Book1_DS_ML/Book1_DS_ML_Part09.md | Q10 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part09.md | Q39 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part09.md | Q41 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part09.md | Q47 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q9 | 0 | ModuleNotFoundError: No module named 'imblearn'
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q20 | 0 | ValueError: idxmax with skipna=True encountered all NA values in a group.
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q23 | 0 | ModuleNotFoundError: No module named 'polars'
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q29 | 0 | ModuleNotFoundError: No module named 'imblearn'
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q35 | 0 | NameError: name 'df' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q44 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q48 | 0 | ModuleNotFoundError: No module named 'polars'
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q50 | 0 | NameError: name 'StandardScaler' is not defined
+RUN | Book1_DS_ML/Book1_DS_ML_Part12.md | Q50 | 1 | NameError: name 'StandardScaler' is not defined
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q3 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q5 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q6 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q10 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q12 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q13 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q14 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q20 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q21 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q22 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q25 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q29 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q34 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q35 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q39 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q41 | 1 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q42 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q44 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part01.md | Q46 | 0 | NameError: name 'MASK' is not defined
+RUN | Book2_GenAI/Book2_GenAI_Part02.md | Q3 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part02.md | Q7 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part02.md | Q16 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part02.md | Q23 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part02.md | Q27 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part02.md | Q28 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part02.md | Q35 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part02.md | Q36 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q7 | 0 | ModuleNotFoundError: No module named 'jsonschema'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q9 | 0 | ModuleNotFoundError: No module named 'jsonschema'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q10 | 0 | ModuleNotFoundError: No module named 'jsonschema'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q11 | 0 | ModuleNotFoundError: No module named 'jsonschema'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q12 | 0 | ModuleNotFoundError: No module named 'pydantic'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q22 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q23 | 0 | ModuleNotFoundError: No module named 'jsonschema'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q24 | 0 | ModuleNotFoundError: No module named 'jsonschema'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q27 | 0 | ModuleNotFoundError: No module named 'jsonschema'
+RUN | Book2_GenAI/Book2_GenAI_Part03.md | Q39 | 0 | ModuleNotFoundError: No module named 'pydantic'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q3 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q8 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q11 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q13 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q14 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q15 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q22 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q30 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q32 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q35 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q37 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q38 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q45 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part04.md | Q46 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part05.md | Q5 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part05.md | Q6 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part05.md | Q12 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part05.md | Q15 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part05.md | Q16 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part05.md | Q20 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part05.md | Q33 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part05.md | Q36 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part06.md | Q52 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part07.md | Q20 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part07.md | Q50 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book2_GenAI/Book2_GenAI_Part08.md | Q27 | 0 | ModuleNotFoundError: No module named 'jsonschema'
+RUN | Book2_GenAI/Book2_GenAI_Part10.md | Q22 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q35 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q36 | 0 | NameError: name 'sales' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q37 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q38 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q39 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q40 | 0 | NameError: name 'pay' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q41 | 0 | NameError: name 'a' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q42 | 0 | NameError: name 'ev' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q43 | 0 | NameError: name 'raw' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q44 | 0 | NameError: name 's' is not defined
+RUN | Book3_SQL/Book3_SQL_Part01.md | Q45 | 0 | NameError: name 'raw' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q13 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q14 | 0 | NameError: name 'students' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q15 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q16 | 0 | NameError: name 'payments' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q17 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q18 | 0 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q19 | 0 | NameError: name 'sales' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q20 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q21 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q22 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q23 | 0 | NameError: name 'left' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q24 | 0 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q24 | 1 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q24 | 2 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q25 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q25 | 1 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q25 | 2 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q25 | 3 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q26 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q26 | 1 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q27 | 0 | NameError: name 'bk' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q28 | 0 | NameError: name 'old' is not defined. Did you mean: 'ord'?
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q28 | 1 | NameError: name 'old' is not defined. Did you mean: 'ord'?
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q29 | 0 | NameError: name 'c24' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q29 | 1 | NameError: name 'c24' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q30 | 0 | NameError: name 'stores' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q30 | 1 | NameError: name 'stores' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q31 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q31 | 1 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q32 | 0 | NameError: name 'a' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q32 | 1 | NameError: name 'a' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q34 | 0 | NameError: name 'a' is not defined
+RUN | Book3_SQL/Book3_SQL_Part02.md | Q34 | 1 | NameError: name 'a' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q1 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q2 | 0 | NameError: name 'prod' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q3 | 0 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q4 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q5 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q6 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q7 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q8 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q9 | 0 | NameError: name 'sales' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q10 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q11 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q12 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q13 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q14 | 0 | NameError: name 'products' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q16 | 0 | NameError: name 'items' is not defined. Did you mean: 'iter'?
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q17 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q18 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q19 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q20 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q21 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q23 | 0 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q24 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q25 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q26 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q27 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q28 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q29 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part03.md | Q30 | 0 | NameError: name 'events' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q14 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q15 | 0 | NameError: name 'sales' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q16 | 0 | NameError: name 'txn' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q17 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q18 | 0 | NameError: name 'ev' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q19 | 0 | NameError: name 'products' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q20 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q21 | 0 | NameError: name 'customers' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q22 | 0 | NameError: name 'scores' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q23 | 0 | NameError: name 'products' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q24 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q25 | 0 | NameError: name 'employees' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q26 | 0 | NameError: name 'products' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q27 | 0 | NameError: name 'cand' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q28 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q29 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q30 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q31 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q32 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q33 | 0 | NameError: name 'spend' is not defined. Did you mean: 'open'?
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q34 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q35 | 0 | NameError: name 'logs' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q36 | 0 | NameError: name 'cust' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q37 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q38 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q39 | 0 | NameError: name 'prod' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q40 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q41 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q42 | 0 | NameError: name 'sc' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q43 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q44 | 0 | NameError: name 'pp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q45 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q46 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q47 | 0 | NameError: name 'users' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q48 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q49 | 0 | NameError: name 'orders' is not defined
+RUN | Book3_SQL/Book3_SQL_Part04.md | Q50 | 0 | NameError: name 'emp' is not defined
+RUN | Book3_SQL/Book3_SQL_Part09.md | Q16 | 0 | ModuleNotFoundError: No module named 'networkx'
+RUN | Book3_SQL/Book3_SQL_Part09.md | Q22 | 0 | ModuleNotFoundError: No module named 'networkx'
+RUN | Book3_SQL/Book3_SQL_Part09.md | Q23 | 0 | ModuleNotFoundError: No module named 'networkx'
+RUN | Book3_SQL/Book3_SQL_Part09.md | Q27 | 0 | ModuleNotFoundError: No module named 'networkx'
+RUN | Book3_SQL/Book3_SQL_Part09.md | Q30 | 0 | ModuleNotFoundError: No module named 'networkx'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q8 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q9 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q13 | 0 | ModuleNotFoundError: No module named 'pydantic'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q14 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q15 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'C:/Users/me/Downloads/churn_final_v3.csv'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q17 | 0 | ModuleNotFoundError: No module named 'review_target'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q19 | 0 | ModuleNotFoundError: No module named 'fitmod'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q20 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q21 | 0 | ModuleNotFoundError: No module named 'pandera'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q23 | 0 | ModuleNotFoundError: No module named 'hypothesis'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q24 | 0 | ModuleNotFoundError: No module named 'scaling'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q28 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q29 | 0 | rc
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q30 | 0 | ModuleNotFoundError: No module named 'features'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q38 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part01.md | Q40 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q2 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'Dockerfile.bad'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q3 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q5 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q7 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q10 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q11 | 0 | TIMEOUT
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q12 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q14 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q15 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q17 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q21 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q25 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q27 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/ckpt/state.json.tmp'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q29 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q31 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q32 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q33 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q34 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q35 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q38 | 0 | TIMEOUT
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q43 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part02.md | Q45 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q1 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q2 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q3 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q4 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q5 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q7 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q8 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q10 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q11 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q12 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q13 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q14 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q17 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q18 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q21 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q22 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q23 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q26 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q27 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q29 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q30 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q32 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q33 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q35 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q36 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp87hy_c4l/q36_util_log.csv'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q37 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q38 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpab_jp_k4/q38_metrics.txt'
+RUN | Book4_MLOps/Book4_MLOps_Part03.md | Q40 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q6 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q7 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q8 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q9 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q10 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q11 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q12 | 0 | ModuleNotFoundError: No module named 'wandb'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q14 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q15 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q17 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q21 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q22 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q23 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q24 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q25 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q26 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q27 | 0 | ModuleNotFoundError: No module named 'wandb'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q29 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q31 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q32 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q34 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q35 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q36 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q37 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q38 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part04.md | Q39 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q1 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q2 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q4 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q5 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q6 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q7 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q8 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q9 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q10 | 0 | ModuleNotFoundError: No module named 'kfp'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q11 | 0 | ModuleNotFoundError: No module named 'kfp'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q12 | 0 | ModuleNotFoundError: No module named 'kfp'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q13 | 0 | ModuleNotFoundError: No module named 'prefect'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q14 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp_tdfnh5c/q14/af_pipe.py'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q17 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q18 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q19 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q20 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q21 | 0 | ModuleNotFoundError: No module named 'airflow'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q22 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q23 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q24 | 0 | ModuleNotFoundError: No module named 'prefect'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q25 | 0 | ModuleNotFoundError: No module named 'prefect'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q26 | 0 | ModuleNotFoundError: No module named 'kfp'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q27 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q28 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q29 | 0 | ModuleNotFoundError: No module named 'kfp'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q30 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q32 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q33 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q34 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/b5p05_q31_40/q34home_08jlhek4'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q35 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q36 | 0 | ModuleNotFoundError: No module named 'dagster'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q37 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q38 | 0 | ModuleNotFoundError: No module named 'pendulum'
+RUN | Book4_MLOps/Book4_MLOps_Part05.md | Q40 | 0 | rc
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q1 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q2 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q3 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q4 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q5 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q6 | 0 | ModuleNotFoundError: No module named 'httpx'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q7 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q8 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q9 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q10 | 0 | ModuleNotFoundError: No module named 'onnx'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q11 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q12 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q14 | 0 | ModuleNotFoundError: No module named 'onnx'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q15 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q16 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q18 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q19 | 0 | ModuleNotFoundError: No module named 'pbtxt'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q20 | 0 | ModuleNotFoundError: No module named 'triton_python_backend_utils'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q21 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q22 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q23 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q24 | 0 | ModuleNotFoundError: No module named 'skl2onnx'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q26 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q27 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q29 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q30 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q31 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q32 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q33 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q34 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q35 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q36 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q37 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q38 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q39 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q40 | 0 | ModuleNotFoundError: No module named 'fastapi'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q41 | 0 | ModuleNotFoundError: No module named 'onnxruntime'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q42 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q43 | 0 | ModuleNotFoundError: No module named 'q43_cost'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q44 | 0 | ModuleNotFoundError: No module named 'q44_serverless'
+RUN | Book4_MLOps/Book4_MLOps_Part06.md | Q45 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q1 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q2 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q3 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q6 | 0 | FileNotFoundError: [Errno 2] No such file or directory: 'trust_policy.json'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q7 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q8 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/b7_q01_10/b7q08__af03oj_'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q9 | 0 | ModuleNotFoundError: No module named 'router'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q10 | 0 | x.py: error: the following arguments are required: --candidate, --champion
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q11 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q12 | 0 | x.py: error: the following arguments are required: --ledger, --reason
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q13 | 0 | x.py: error: the following arguments are required: --event, --state
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q15 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q17 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q19 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q20 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q21 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q22 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q23 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q24 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q25 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q26 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q27 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q31 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q32 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q33 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q34 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q35 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q36 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q39 | 0 | ModuleNotFoundError: No module named 'oidc_diag'
+RUN | Book4_MLOps/Book4_MLOps_Part07.md | Q40 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q2 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q6 | 0 | ModuleNotFoundError: No module named 'pandera'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q11 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q15 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q16 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q17 | 0 | ModuleNotFoundError: No module named 'pydantic'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q22 | 0 | ModuleNotFoundError: No module named 'great_expectations'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q27 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part08.md | Q30 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q1 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q2 | 0 | ModuleNotFoundError: No module named 'feast'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q5 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q6 | 0 | ModuleNotFoundError: No module named 'polars'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q8 | 0 | ModuleNotFoundError: No module named 'feast'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q9 | 0 | ModuleNotFoundError: No module named 'feast'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q13 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q14 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q15 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/b9_q10_18/q15_0000c0m5'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q18 | 0 | ModuleNotFoundError: No module named 'fastavro'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q21 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q22 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q23 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q24 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q27 | 0 |  - `Import fastparquet` failed. fastparquet is required for parquet support. Use pip, conda, or your preferred package management tool to install the 
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q28 | 0 | ModuleNotFoundError: No module named 'pyspark'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q29 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q30 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q33 | 0 | ModuleNotFoundError: No module named 'pytest'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q34 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part09.md | Q35 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q1 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q2 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q3 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q4 | 0 | ModuleNotFoundError: No module named 'iam_eval'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q5 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q6 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q7 | 0 | ModuleNotFoundError: No module named 'iam_eval'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q8 | 0 | ModuleNotFoundError: No module named 'iam_eval'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q9 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q10 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q11 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q12 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q13 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q14 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q15 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q16 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q17 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q18 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q19 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q20 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q21 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q22 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q23 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q24 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q25 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q26 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q27 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q28 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q29 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q30 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q31 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/b10_q31_40/tmpt4g4a8k8'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q32 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q33 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q34 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q35 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q36 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q37 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q38 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q39 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q40 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q42 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q43 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q44 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q45 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q46 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q47 | 0 | ModuleNotFoundError: No module named 'iam_eval_ext'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q48 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q49 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part10.md | Q50 | 0 | ModuleNotFoundError: No module named 'boto3'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q1 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q2 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q3 | 0 | ModuleNotFoundError: No module named 'google'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q4 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q5 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q6 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q7 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q8 | 0 | ModuleNotFoundError: No module named 'google'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q9 | 0 | ModuleNotFoundError: No module named 'kfp'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q10 | 0 | ModuleNotFoundError: No module named 'google'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q12 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q13 | 0 | ModuleNotFoundError: No module named 'mlflow'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q15 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q16 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q17 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q18 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q19 | 0 | ModuleNotFoundError: No module named 'google'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q20 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q21 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q22 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q23 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q25 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q26 | 0 | ModuleNotFoundError: No module named 'pydantic'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q28 | 0 | ModuleNotFoundError: No module named 'azure'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q30 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q31 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q32 | 0 | ModuleNotFoundError: No module named 'kfp'
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q33 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q34 | 0 | IndexError: list index out of range
+RUN | Book4_MLOps/Book4_MLOps_Part11.md | Q35 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q3 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q11 | 0 | FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/b12_q01_11/b12q11_j5uwymtz'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q12 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q16 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q19 | 0 | ModuleNotFoundError: No module named 'torch'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q30 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q32 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q33 | 0 | ModuleNotFoundError: No module named 'yaml'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q40 | 0 | ModuleNotFoundError: No module named 'cryptography'
+RUN | Book4_MLOps/Book4_MLOps_Part12.md | Q44 | 0 | ModuleNotFoundError: No module named 'iam_eval_sketch'
+RUN | Book5_DSA/Book5_DSA_Part01.md | Q48 | 0 | ModuleNotFoundError: No module named 'sortedcontainers'
+python blocks: 3240  failed: 601
+files checked: 86
