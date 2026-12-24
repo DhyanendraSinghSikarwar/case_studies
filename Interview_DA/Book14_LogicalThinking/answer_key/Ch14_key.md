@@ -226,7 +226,7 @@ Check: a daughter has 3 sisters and 5 brothers (2 more brothers); a son has 4 br
 1. Three generations with two people each. Pat's grandmother is Robin, so Robin is in the oldest generation and Pat in the youngest. Kim is Pat's sister, so Kim is also youngest, and female.
 2. Jo is Kim's mother and Sam is Jo's husband. Parents and spouses are in the same generation, so Jo and Sam are the middle generation. That leaves Alex and Robin as the oldest generation.
 3. Alex is Jo's father-in-law, so Alex is the father of Jo's husband Sam. Alex is male.
-4. Jo cannot be a child of Alex and Robin (she would then be Sam's sister, and no one is married to a sibling). So Jo is married in from outside, and Sam's mother is the other person in the oldest generation: Robin (female, by "grandmother").
+4. Alex and Robin are married (clue 7) and each person has one marriage, so Alex's son Sam is also Robin's son: Sam's mother is Robin (female, by "grandmother"). Jo cannot be their child (Jo would then be married to a sibling), so Jo married into the family. Clue 7 is needed: without it, Robin could instead be Jo's mother.
 5. The youngest generation (Kim, Pat) are Sam and Jo's two children. Sam has exactly one son and one daughter. Kim is a daughter, so Pat is the son.
 
 (a) **Robin** is Sam's mother.
@@ -245,6 +245,6 @@ A search over every possible family on these six people (genders and parent link
 (b) **Eden is Chris's daughter.**
 (c) **No.** Nothing says whether Gray is a boy or a girl. The search over all genders found four possibilities for Gray and Harper (boy/girl combinations), all consistent with the facts. So Gray could be Chris's grandson or granddaughter.
 
-**Q40.** From statements 1 and 3: Ned is Olly's brother, so Ned and Olly share parents. Pia is Ned's sister, so Pia shares those same parents. That makes **Pia Olly's sister**. But statement 2 says Olly is Pia's father. A person cannot be both a sister and a daughter of the same man (and a father cannot share his own parents with his child). So **statements 1 and 3 together clash with statement 2**. All three cannot be true.
+**Q40.** From statements 1 and 3: Ned is Olly's brother, so Ned and Olly share parents. Pia is Ned's sister, so Pia shares those same parents. That makes **Pia Olly's sister**. But statement 2 says Olly is Pia's father. A person cannot be both a sister and a daughter of the same man (and a father cannot share his own parents with his child). So **statements 1 and 3 together clash with statement 2**: all three cannot be true. Any two of them can be true together (with 2 and 3 alone, Ned is simply Olly's child), so it takes all three to make the contradiction.
 
 Repair: change one word in statement 3 so that Pia is Ned's **niece** (the daughter of his brother). Then: Ned is Olly's brother, Olly is Pia's father, Pia is Ned's niece. All three can be true: Olly is Pia's father and Ned is Pia's uncle.

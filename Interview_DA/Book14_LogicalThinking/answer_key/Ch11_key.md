@@ -222,7 +222,7 @@ S (Start) Start
 
 ### Q9: Bonus decision
 
-**How to build it.** This is a decision tree: no loops, six outcomes drawn as three end boxes reused by several arrows. Check warnings first because it overrides everything else. Then split on rating (4 or 5, exactly 3, other) and then on tenure inside each branch.
+**How to build it.** This is a decision tree: no loops, six paths that lead to only three end boxes, each reused by several arrows. Check warnings first because it overrides everything else. Then split on rating (4 or 5, exactly 3, other) and then on tenure inside each branch.
 
 **Flowchart (text outline):**
 

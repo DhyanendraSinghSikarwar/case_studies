@@ -36,7 +36,7 @@ Every verdict below was checked by computer: if-then shapes by full truth table;
 
 **Q13** **Invalid.** Counterexample: Raj is an intern with no admin access, but he can delete records because his team lead granted him a delete permission directly. Take also one admin holder, Lata, who can delete. Premise 1: no intern has admin access (Raj has none). Premise 2: all admin holders can delete (Lata can). Conclusion "no intern can delete records" is false (Raj can). The second premise says what admin holders can do, not that only they can.
 
-**Q14** Many answers work. One: A = dogs, B = pets, C = cats. Premise 1: all dogs are pets (true). Premise 2: some pets are cats (true). Conclusion: some dogs are cats (false). Another: A = cars, B = vehicles, C = bicycles. Computer check: this shape is invalid, so a counterexample always exists.
+**Q14** Many answers work. One: A = dogs, B = animals, C = cats. Premise 1: all dogs are animals (true). Premise 2: some animals are cats (true). Conclusion: some dogs are cats (false). Another: A = cars, B = vehicles, C = bicycles. Computer check: this shape is invalid, so a counterexample always exists.
 
 **Q15**
 - (a) **(1) valid and sound.** All multiples of 4 are even (true), 12 is a multiple of 4 (true).
@@ -46,7 +46,7 @@ Every verdict below was checked by computer: if-then shapes by full truth table;
 
 **Q16** **Valid** (All A are B; no B is C; so no A is C). Reason: a supervisor is a trained staff member; no trained staff member is on probation; so no supervisor can be on probation. Checked: no group makes both premises true and the conclusion false.
 
-**Q17** **Invalid.** Both premises true and R true but P false occurs in exactly **2** combinations (P, Q, R):
+**Q17** **Invalid.** All three premises are true and P is false in exactly **2** combinations (P, Q, R):
 - P false, Q false, R true: "if P then Q" is true (P false), "if Q then R" is true, R true, conclusion P false.
 - P false, Q true, R true: both ifs true, R true, P false.
 

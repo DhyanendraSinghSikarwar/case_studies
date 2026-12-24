@@ -138,7 +138,7 @@ Let p = "overloaded", q = "stopped at the check post". S1 is "if p then q".
 - S3: "not stopped, so not overloaded" is "if NOT q then NOT p": the **contrapositive**. Equivalent.
 - S4: "overloaded only if stopped" is "if p then q": the same as S1. Equivalent.
 
-**Answer:** **S3 and S4** say the same as S1; S2 does not. (Four-row check on the earlier trucks table: S1, S3, S4 all give T, F, T, T; S2 gives T, T, F, T.)
+**Answer:** **S3 and S4** say the same as S1; S2 does not. (Four-row check, taking (p, q) in the order TT, TF, FT, FF: S1, S3 and S4 all give T, F, T, T; S2 gives T, T, F, T.)
 
 ### Q19 🔴
 Let p = "the test passes", q = "we release".

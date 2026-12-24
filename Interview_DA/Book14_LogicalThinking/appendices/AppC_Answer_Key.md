@@ -553,7 +553,7 @@ Let p = "overloaded", q = "stopped at the check post". S1 is "if p then q".
 - S3: "not stopped, so not overloaded" is "if NOT q then NOT p": the **contrapositive**. Equivalent.
 - S4: "overloaded only if stopped" is "if p then q": the same as S1. Equivalent.
 
-**Answer:** **S3 and S4** say the same as S1; S2 does not. (Four-row check on the earlier trucks table: S1, S3, S4 all give T, F, T, T; S2 gives T, T, F, T.)
+**Answer:** **S3 and S4** say the same as S1; S2 does not. (Four-row check, taking (p, q) in the order TT, TF, FT, FF: S1, S3 and S4 all give T, F, T, T; S2 gives T, T, F, T.)
 
 #### Q19 🔴
 Let p = "the test passes", q = "we release".
@@ -701,7 +701,7 @@ Every verdict below was checked by computer: if-then shapes by full truth table;
 
 **Q13** **Invalid.** Counterexample: Raj is an intern with no admin access, but he can delete records because his team lead granted him a delete permission directly. Take also one admin holder, Lata, who can delete. Premise 1: no intern has admin access (Raj has none). Premise 2: all admin holders can delete (Lata can). Conclusion "no intern can delete records" is false (Raj can). The second premise says what admin holders can do, not that only they can.
 
-**Q14** Many answers work. One: A = dogs, B = pets, C = cats. Premise 1: all dogs are pets (true). Premise 2: some pets are cats (true). Conclusion: some dogs are cats (false). Another: A = cars, B = vehicles, C = bicycles. Computer check: this shape is invalid, so a counterexample always exists.
+**Q14** Many answers work. One: A = dogs, B = animals, C = cats. Premise 1: all dogs are animals (true). Premise 2: some animals are cats (true). Conclusion: some dogs are cats (false). Another: A = cars, B = vehicles, C = bicycles. Computer check: this shape is invalid, so a counterexample always exists.
 
 **Q15**
 - (a) **(1) valid and sound.** All multiples of 4 are even (true), 12 is a multiple of 4 (true).
@@ -711,7 +711,7 @@ Every verdict below was checked by computer: if-then shapes by full truth table;
 
 **Q16** **Valid** (All A are B; no B is C; so no A is C). Reason: a supervisor is a trained staff member; no trained staff member is on probation; so no supervisor can be on probation. Checked: no group makes both premises true and the conclusion false.
 
-**Q17** **Invalid.** Both premises true and R true but P false occurs in exactly **2** combinations (P, Q, R):
+**Q17** **Invalid.** All three premises are true and P is false in exactly **2** combinations (P, Q, R):
 - P false, Q false, R true: "if P then Q" is true (P false), "if Q then R" is true, R true, conclusion P false.
 - P false, Q true, R true: both ifs true, R true, P false.
 
@@ -1378,7 +1378,7 @@ S (Start) Start
 
 #### Q9: Bonus decision
 
-**How to build it.** This is a decision tree: no loops, six outcomes drawn as three end boxes reused by several arrows. Check warnings first because it overrides everything else. Then split on rating (4 or 5, exactly 3, other) and then on tenure inside each branch.
+**How to build it.** This is a decision tree: no loops, six paths that lead to only three end boxes, each reused by several arrows. Check warnings first because it overrides everything else. Then split on rating (4 or 5, exactly 3, other) and then on tenure inside each branch.
 
 **Flowchart (text outline):**
 
@@ -1448,6 +1448,8 @@ Each flowchart was coded as a small graph and run on many input combinations, co
 ## Chapter 12 answer key: Syllogisms
 
 Every answer below was checked by listing every possible Venn picture of the groups by computer (each group has at least one member; "some" means at least one). Hand-written reasoning is given alongside.
+
+**How to read the pictures below.** A line such as "the picture holds: a member of interns only; a member of interns and trainees only" lists everything that exists in that picture: one item for each "a member of", which is in the named group or groups and in no other. The number of "possible pictures" is a computer count; you do not need to work it out.
 
 ### Self-check answers
 
@@ -1756,7 +1758,7 @@ Every answer below was checked by listing every possible Venn picture of the gro
 5. (I checked all four sets against every possible picture by computer: only (b) has no picture that fits.)
 
 #### Q29 🔴
-**Answer: I and II and III follow.**
+**Answer: I, II and III follow.**
 1. Draw one circle per group and translate each statement:
    - Some buyers are members. means: circles buyers and members overlap (at least one member sits in both).
    - All members are subscribers. means: circle members lies inside circle subscribers.
@@ -2209,7 +2211,7 @@ Check: a daughter has 3 sisters and 5 brothers (2 more brothers); a son has 4 br
 1. Three generations with two people each. Pat's grandmother is Robin, so Robin is in the oldest generation and Pat in the youngest. Kim is Pat's sister, so Kim is also youngest, and female.
 2. Jo is Kim's mother and Sam is Jo's husband. Parents and spouses are in the same generation, so Jo and Sam are the middle generation. That leaves Alex and Robin as the oldest generation.
 3. Alex is Jo's father-in-law, so Alex is the father of Jo's husband Sam. Alex is male.
-4. Jo cannot be a child of Alex and Robin (she would then be Sam's sister, and no one is married to a sibling). So Jo is married in from outside, and Sam's mother is the other person in the oldest generation: Robin (female, by "grandmother").
+4. Alex and Robin are married (clue 7) and each person has one marriage, so Alex's son Sam is also Robin's son: Sam's mother is Robin (female, by "grandmother"). Jo cannot be their child (Jo would then be married to a sibling), so Jo married into the family. Clue 7 is needed: without it, Robin could instead be Jo's mother.
 5. The youngest generation (Kim, Pat) are Sam and Jo's two children. Sam has exactly one son and one daughter. Kim is a daughter, so Pat is the son.
 
 (a) **Robin** is Sam's mother.
@@ -2228,7 +2230,7 @@ A search over every possible family on these six people (genders and parent link
 (b) **Eden is Chris's daughter.**
 (c) **No.** Nothing says whether Gray is a boy or a girl. The search over all genders found four possibilities for Gray and Harper (boy/girl combinations), all consistent with the facts. So Gray could be Chris's grandson or granddaughter.
 
-**Q40.** From statements 1 and 3: Ned is Olly's brother, so Ned and Olly share parents. Pia is Ned's sister, so Pia shares those same parents. That makes **Pia Olly's sister**. But statement 2 says Olly is Pia's father. A person cannot be both a sister and a daughter of the same man (and a father cannot share his own parents with his child). So **statements 1 and 3 together clash with statement 2**. All three cannot be true.
+**Q40.** From statements 1 and 3: Ned is Olly's brother, so Ned and Olly share parents. Pia is Ned's sister, so Pia shares those same parents. That makes **Pia Olly's sister**. But statement 2 says Olly is Pia's father. A person cannot be both a sister and a daughter of the same man (and a father cannot share his own parents with his child). So **statements 1 and 3 together clash with statement 2**: all three cannot be true. Any two of them can be true together (with 2 and 3 alone, Ned is simply Olly's child), so it takes all three to make the contradiction.
 
 Repair: change one word in statement 3 so that Pia is Ned's **niece** (the daughter of his brother). Then: Ned is Olly's brother, Olly is Pia's father, Pia is Ned's niece. All three can be true: Olly is Pia's father and Ned is Pia's uncle.
 
@@ -2480,7 +2482,7 @@ Every seating puzzle in this chapter (examples 1 to 4, scenario 1 and questions 
 
 **Q11** Jonas is seat 6. Nadia, Marek and Ines sit three in a row with Marek in the middle. Kaito is 3 seats right of Nadia. Try the options: if the trio fills seats 1 to 3 with Nadia in seat 1, Kaito is seat 4 and Lucia is seat 5, but Lucia must be left of Marek, so that fails. If Nadia is seat 3 then Kaito is seat 6, which Jonas has. If the trio fills seats 2 to 4 with Nadia in seat 2, Kaito is seat 5, Marek 3, Ines 4, and Lucia takes seat 1 (left of Marek). That works; no other start fits. Order: Lucia, Nadia, Marek, Ines, Kaito, Jonas. Immediately left of Kaito is **Ines**.
 
-**Q12** Silas is seat 1. Exactly two between Silas and Oskar means Oskar is seat 4. Tessa is immediately right of Oskar, seat 5. Quentin is seat 7. Rhea is next to Silas, so seat 2. Paola is right of Tessa, so seat 6 (seat 7 is taken). Ugo takes seat 3. Order: Silas, Rhea, Ugo, Oskar, Tessa, Paola, Quentin. Between Ugo (3) and Paola (6): 6 - 3 - 1 = **2** people (Oskar and Tessa). (Clue 5 fixes Silas at the west end. Reading it the other way, with Silas at the east end, is not possible: clue 3 already puts Quentin there, and a script finds no arrangement at all.)
+**Q12** Silas is seat 1. Exactly two between Silas and Oskar means Oskar is seat 4. Tessa is immediately right of Oskar, seat 5. Quentin is seat 7. Rhea is next to Silas, so seat 2. Paola is right of Tessa, so seat 6 (seat 7 is taken). Ugo takes seat 3. Order: Silas, Rhea, Ugo, Oskar, Tessa, Paola, Quentin. Between Ugo (3) and Paola (6): 6 - 3 - 1 = **2** people (Oskar and Tessa).
 
 **Q13** Start at Gus and number the seats anticlockwise (right-hand direction): Gus 0, then 1, 2, 3, 4, 5. Dina is second right of Gus: seat 2. Emil is immediately left of Gus: seat 5. Bea is opposite Gus: seat 3. Cyrus and Freya take seats 1 and 4. Cyrus may not neighbour Gus, and seat 1 touches Gus, so Cyrus is seat 4 and Freya seat 1. Immediately right of Freya (seat 1) is seat 2, **Dina**.
 
@@ -2759,7 +2761,7 @@ Check: clue 5 is "if Ravi is on Morning": Ravi is not, so it asks for nothing. C
 Only one case works: HR 1, Sales 2, Stores 3, Legal 4, Accounts 5, IT 6. **Floor 1: HR. Floor 4: Legal.**
 
 **Q20** 🔴 The blue box holds the mugs (clue 6). The yellow box is next to the mugs box, so next to blue (clue 4). The badges box is next to yellow (clue 5) and cannot be the blue box (blue holds mugs), so the badges box is on the other side of yellow. So three in a row: either blue, yellow, badges-box, or badges-box, yellow, blue.
-- Order badges-box, yellow, blue: blue is somewhere left of red (clue 7), so red is right of blue, which means blue is at 3 and red at 4. Red is immediately left of the Delhi box (clue 2), but nothing is right of position 4. Also blue at 2 is not possible here. Fails.
+- Order badges-box, yellow, blue: blue is at position 3 or 4. Red must be to the right of blue (clue 7), so blue is at 3 and red at 4. But red is immediately left of the Delhi box (clue 2), and nothing is right of position 4. Fails.
 - Order blue, yellow, badges-box: blue at 1 gives yellow 2 and badges-box 3; blue at 2 gives yellow 3 and badges-box 4. In the second case red can only be at position 4 or 1, and blue must be left of red, so red is at 4, which again cannot be left of Delhi. Fails. So blue 1, yellow 2, badges-box 3.
 - Red is right of blue and must have a box to its right, so red is at 3 (the badges box) and green is at 4. Items: mugs 1, badges 3, so files and cables go to positions 2 and 4. Clue 3: the files box is immediately left of the Pune box, so files cannot be at 4; files are at 2 and cables at 4. Pune is position 3. Files go to Kochi (clue 1), so position 2 is Kochi. Red (3) is immediately left of Delhi, so Delhi is position 4. Goa is position 1.
 Final: 1 blue mugs Goa, 2 yellow files Kochi, 3 red badges Pune, 4 green cables Delhi. **The green box goes to Delhi, and it holds the cables.**
@@ -2767,7 +2769,7 @@ Final: 1 blue mugs Goa, 2 yellow files Kochi, 3 red badges Pune, 4 green cables 
 **Q21** 🔴 The year is not a leap year, so February has 28 days. A 31-day month moves the same date forward 3 weekdays, a 30-day month 2, and February (28 days) 0. Moving the 13th from month to month, with February's 13th as offset 0 (offset = how many weekdays after February's 13th):
 - February 0. March 0 (February has 28 days, shift 0). April 3 (March has 31 days). May 5 (April has 30 days, shift 2). June 1 (May has 31 days: 5 + 3 = 8, which is 1 after removing a full week). July 3 (June, shift 2). August 6 (July, shift 3). September 2 (August: 6 + 3 = 9, minus 7). October 4 (September, shift 2). November 0 (October: 4 + 3 = 7, which is 0). December 2 (November, shift 2).
 - January is the month before February and has 31 days, so January's 13th is 3 weekdays before February's: offset -3, the same as +4.
-Offsets by month: Jan 4, Feb 0, Mar 0, Apr 3, May 5, Jun 1, Jul 3, Aug 6, Sep 2, Oct 4, Nov 0, Dec 2. Months with the same offset share a weekday for their 13th. The offset 6 belongs to August alone. So "August is the only month with a Friday 13th" means August's 13th is a Friday and no other offset class is Friday, which fits: offset 6 is the only class with a single month.
+Offsets by month: Jan 4, Feb 0, Mar 0, Apr 3, May 5, Jun 1, Jul 3, Aug 6, Sep 2, Oct 4, Nov 0, Dec 2. Months with the same offset share a weekday for their 13th. The offset 6 belongs to August alone, so when August's 13th is a Friday, no other month's 13th is. (May, offset 5, and June, offset 1, are also alone in their offsets; they would give years where May or June is the only month, which is not this puzzle.)
 - February's 13th is 6 weekdays before August's Friday, which is Saturday. January's 13th (offset 4) is 4 weekdays after that Saturday: Sunday, Monday, Tuesday, Wednesday. So 13 January is a Wednesday. 1 January is 12 days earlier; 12 days is 1 week plus 5, so go back 5 weekdays from Wednesday: Tuesday, Monday, Sunday, Saturday, Friday. **1 January is a Friday.**
 - December's 13th has offset 2, so 2 weekdays after Saturday: Monday. 25 December is 12 days later, which is 1 week plus 5, so Monday plus 5: Tuesday, Wednesday, Thursday, Friday, Saturday. **25 December is a Saturday.**
 Cross-check: a date library confirms that every non-leap year whose only Friday 13th is in August starts on a Friday and has 25 December on a Saturday (and that such a year exists, for example 1909).

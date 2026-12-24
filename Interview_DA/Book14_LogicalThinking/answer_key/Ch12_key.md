@@ -2,6 +2,8 @@
 
 Every answer below was checked by listing every possible Venn picture of the groups by computer (each group has at least one member; "some" means at least one). Hand-written reasoning is given alongside.
 
+**How to read the pictures below.** A line such as "the picture holds: a member of interns only; a member of interns and trainees only" lists everything that exists in that picture: one item for each "a member of", which is in the named group or groups and in no other. The number of "possible pictures" is a computer count; you do not need to work it out.
+
 ## Self-check answers
 
 1. **No.** "All laptops are devices" puts laptops inside devices. Devices could include tablets or phones, so the reverse is not forced (a picture with a non-laptop device obeys the statement).
@@ -309,7 +311,7 @@ Every answer below was checked by listing every possible Venn picture of the gro
 5. (I checked all four sets against every possible picture by computer: only (b) has no picture that fits.)
 
 ### Q29 🔴
-**Answer: I and II and III follow.**
+**Answer: I, II and III follow.**
 1. Draw one circle per group and translate each statement:
    - Some buyers are members. means: circles buyers and members overlap (at least one member sits in both).
    - All members are subscribers. means: circle members lies inside circle subscribers.
