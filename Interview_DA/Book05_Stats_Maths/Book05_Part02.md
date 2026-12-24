@@ -38,7 +38,7 @@ Mode: 35
 ```
 The mean (42.86) sits above the median (35) because one high salary drags it up.
 Excel (not run in Excel here): put the salaries in A2:A8, then `=AVERAGE(A2:A8)` returns 42.86, `=MEDIAN(A2:A8)` returns 35, `=MODE.SNGL(A2:A8)` returns 35 (MODE.SNGL needs Excel 2010 or later).
-**Likely follow-ups:** 1) *Which is best?* Depends on shape; see Q2. 2) *Can there be two modes?* Yes (Q22).
+**Likely follow-ups:** 1) *Which is best?* Depends on shape; see {{Q2}}. 2) *Can there be two modes?* Yes ({{Q22}}).
 **Common mistakes:** Forgetting to sort before picking the median; calling the mode "the highest value" instead of "the most frequent value".
 
 ### Q2 ⭐⭐⭐ 🟢 When would you use the median instead of the mean? Give an example with salaries.
@@ -70,7 +70,7 @@ Mean: 68.125
 Median: 35.5
 ```
 Reporting 68 as "average salary" would mislead; 35.5 is the honest typical figure.
-**Likely follow-ups:** 1) *Would you ever prefer the mean?* Yes, for totals and budgets, since mean x count gives the total payroll. 2) *Why is the median robust?* See Q31.
+**Likely follow-ups:** 1) *Would you ever prefer the mean?* Yes, for totals and budgets, since mean x count gives the total payroll. 2) *Why is the median robust?* See {{Q31}}.
 **Common mistakes:** Reporting only the mean for salary data; saying the median is "always better".
 
 ### Q3 ⭐⭐⭐ 🟢 What is standard deviation, and what does it tell you about a dataset?
@@ -102,8 +102,8 @@ Team A mean: 10 SD: 1.58
 Team B mean: 10 SD: 0.0
 ```
 Same average, but Team A swings by about 1.6 days either way while Team B is perfectly steady. Excel: `=STDEV.S(A2:A6)` (Excel 2010+; not run in Excel here).
-**Likely follow-ups:** 1) *Can SD be negative?* No, it is a square root, so 0 or more. 2) *Why n-1?* See Q12.
-**Common mistakes:** Comparing SDs of columns with different units or scales (use Q26); treating SD as "the maximum deviation".
+**Likely follow-ups:** 1) *Can SD be negative?* No, it is a square root, so 0 or more. 2) *Why n-1?* See {{Q12}}.
+**Common mistakes:** Comparing SDs of columns with different units or scales (use {{Q26}}); treating SD as "the maximum deviation".
 
 ### Q4 ⭐⭐⭐ 🟢 What is the difference between variance and standard deviation, and why do we usually report standard deviation?
 **Asked at:** commonly asked (no company-specific report found).
@@ -113,7 +113,7 @@ Same average, but Team A swings by about 1.6 days either way while Team B is per
 - Squaring the gaps stops positives and negatives cancelling out, but it also squares the units.
 - Variance of salaries in Rs would be in "Rs squared", which nobody can picture.
 - Taking the square root brings it back to Rs.
-- Variance is still useful in maths because variances add up neatly (Q53).
+- Variance is still useful in maths because variances add up neatly ({{Q53}}).
 **Formula in plain words:** variance = average of squared gaps from the mean (n-1 for a sample); SD = square root of variance.
 **Worked example:** Salaries (Rs thousand): 30, 32, 35, 35, 38, 40. Mean = 35. Squared gaps: 25, 9, 0, 0, 9, 25 (sum 68). Sample variance = 68 / 5 = 13.6 (Rs thousand squared). SD = √13.6 = 3.69 Rs thousand.
 **Excel / Python:**
@@ -212,7 +212,7 @@ Without outlier mean: 35 median: 35 SD: 3.42
 With outlier mean: 68.12 median: 35.5 SD: 93.74
 ```
 One person doubled the mean and multiplied the SD by about 27, while the median moved by 0.5.
-**Likely follow-ups:** 1) *How do you detect outliers?* IQR rule (Q10) or z-score (Q30). 2) *Do you always remove them?* No (Q16).
+**Likely follow-ups:** 1) *How do you detect outliers?* IQR rule ({{Q10}}) or z-score ({{Q30}}). 2) *Do you always remove them?* No ({{Q16}}).
 **Common mistakes:** Deleting outliers automatically; forgetting that SD is also hurt, not only the mean.
 
 ### Q7 ⭐⭐⭐ 🟢 What is a percentile? What does it mean if your salary is at the 90th percentile?
@@ -246,8 +246,8 @@ Share at or below it: 0.9
 ```
 The 90th percentile salary is 123 thousand, and exactly 90% of the 20 people earn that or less.
 Excel (not run in Excel here): `=PERCENTILE.INC(A2:A21, 0.9)` (2010+) uses the same interpolation and gives 123.
-**Likely follow-ups:** 1) *Percentile vs percentage?* A percentage is a share of a total; a percentile is a rank position. 2) *Tools differ slightly?* Yes (Q42).
-**Common mistakes:** Saying "90th percentile means I scored 90%"; mixing percentile value and percentile rank (Q28).
+**Likely follow-ups:** 1) *Percentile vs percentage?* A percentage is a share of a total; a percentile is a rank position. 2) *Tools differ slightly?* Yes ({{Q42}}).
+**Common mistakes:** Saying "90th percentile means I scored 90%"; mixing percentile value and percentile rank ({{Q28}}).
 
 ### Q8 ⭐⭐⭐ 🟢 Calculate the mean, median and mode of this data: 4, 8, 6, 5, 3, 8, 9.
 **Asked at:** commonly asked (no company-specific report found); a standard warm-up calculation.
@@ -314,7 +314,7 @@ Total: 30 Fifth person: 14
 Median: 4
 ```
 The fifth person earns 14 lakh, and the typical salary is 4 lakh.
-**Likely follow-ups:** 1) *Would you ever quote the mean?* Yes, for budget totals. 2) *Is the data skewed?* Yes, to the right (Q24).
+**Likely follow-ups:** 1) *Would you ever quote the mean?* Yes, for budget totals. 2) *Is the data skewed?* Yes, to the right ({{Q24}}).
 **Common mistakes:** Saying "most of the team earns about 6 lakh"; not checking whether the numbers fit (the fifth salary must be 14).
 
 ### Q10 ⭐⭐⭐ 🟡 What is the IQR, and how do you use it to detect outliers?
@@ -322,7 +322,7 @@ The fifth person earns 14 lakh, and the typical salary is 4 lakh.
 **What the interviewer is checking:** Whether you can state the rule and apply it.
 **Say this in the interview:** "IQR is Q3 minus Q1, the spread of the middle 50% of data. I flag a value as an outlier if it is below Q1 minus 1.5 times IQR or above Q3 plus 1.5 times IQR."
 **Explain simply:**
-- Q1 (25th percentile) and Q3 (75th percentile) are the quartiles (Q11).
+- Q1 (25th percentile) and Q3 (75th percentile) are the quartiles ({{Q11}}).
 - IQR ignores the top and bottom 25%, so extremes cannot distort it.
 - The 1.5 multiplier gives "fences"; values outside are flagged for review, not automatically deleted.
 **Formula in plain words:** IQR = Q3 minus Q1. Lower fence = Q1 minus 1.5 x IQR; upper fence = Q3 plus 1.5 x IQR.
@@ -356,7 +356,7 @@ Outliers: [95]
 ```
 Only the 95 thousand salary falls outside the fences, so it is the one to check.
 Excel (not run in Excel here): `=QUARTILE.INC(A2:A11,1)` gives 32.25 and `=QUARTILE.INC(A2:A11,3)` gives 39.5, matching Python's default method (2010+).
-**Likely follow-ups:** 1) *Why 1.5?* See Q49. 2) *What if the data is not symmetric?* The rule still works but may flag many on the long tail side.
+**Likely follow-ups:** 1) *Why 1.5?* See {{Q49}}. 2) *What if the data is not symmetric?* The rule still works but may flag many on the long tail side.
 **Common mistakes:** Using IQR = max minus min; deleting flagged points without checking whether they are real.
 
 ### Q11 ⭐⭐⭐ 🟡 What are quartiles, and how do you read a box plot?
@@ -368,12 +368,12 @@ Excel (not run in Excel here): `=QUARTILE.INC(A2:A11,1)` gives 32.25 and `=QUART
 - A median line off-centre in the box, or one long whisker, signals skew.
 - Dots beyond the whiskers are the points outside the 1.5 x IQR fences.
 - Box plots let you compare several groups side by side (attrition by department).
-**Worked example:** Using the 10 salaries from Q10: Q1 = 32.25, median = 35.5, Q3 = 39.5; the box spans 32.25 to 39.5, the upper whisker stops at 42 (the largest value inside the fence), and 95 appears as a dot.
+**Worked example:** Using the 10 salaries from {{Q10}}: Q1 = 32.25, median = 35.5, Q3 = 39.5; the box spans 32.25 to 39.5, the upper whisker stops at 42 (the largest value inside the fence), and 95 appears as a dot.
 **Excel / Python:**
 ```python
 import numpy as np
 
-# Same ten salaries as Q10
+# Same ten salaries as {{Q10}}
 data = [28, 30, 32, 33, 35, 36, 38, 40, 42, 95]
 
 # The three quartile cut points
@@ -428,7 +428,7 @@ Average with n: 79.8
 Average with n-1: 99.7
 ```
 Dividing by n lands near 80% (4/5) of the truth; n-1 lands on it.
-**Likely follow-ups:** 1) *Which does Excel use?* `STDEV.S` uses n-1, `STDEV.P` uses n. 2) *Is the SD itself then unbiased?* Not exactly (Q55).
+**Likely follow-ups:** 1) *Which does Excel use?* `STDEV.S` uses n-1, `STDEV.P` uses n. 2) *Is the SD itself then unbiased?* Not exactly ({{Q55}}).
 **Common mistakes:** Saying "to make the number bigger" without the reason; using n-1 on a full population.
 
 ### Q13 ⭐⭐⭐ 🟡 What is the difference between population and sample, and between a parameter and a statistic?
@@ -603,7 +603,7 @@ The mean swings from 86.9 to 37.8 depending on the choice; the median barely mov
 **Say this in the interview:** "The team with the lower standard deviation is more consistent. Same average, but one hits it every month and the other swings between very good and very bad months, which matters for planning and forecasting."
 **Explain simply:**
 - Lower SD means predictable results; higher SD means volatile.
-- Compare using the coefficient of variation (SD / mean) if the averages differ (Q26).
+- Compare using the coefficient of variation (SD / mean) if the averages differ ({{Q26}}).
 - Recommend investigating why the volatile team swings (seasonality, one big client, staffing gaps).
 - Neither is automatically "better": consistency is good for planning, but a volatile team may have higher peaks.
 **Worked example:** Monthly sales (lakh), six months. Team A: 48, 50, 52, 49, 51, 50. Team B: 20, 80, 35, 65, 50, 50. Both average 50.
@@ -695,7 +695,7 @@ Mean: 43
 60 - 70 : ###########
 ```
 Mean 43 sits in an empty gap; the histogram shows two separate groups. In Excel, use Insert > Histogram chart (2016+; not run in Excel here).
-**Likely follow-ups:** 1) *What does bimodal suggest?* Two subgroups (Q59). 2) *How do you choose bins?* Try a few widths.
+**Likely follow-ups:** 1) *What does bimodal suggest?* Two subgroups ({{Q59}}). 2) *How do you choose bins?* Try a few widths.
 **Common mistakes:** Using a histogram for categories; ignoring bin width.
 
 ### Q20 ⭐⭐ 🟢 What are the types of data (nominal, ordinal, interval, ratio), and which averages apply to each?
@@ -774,7 +774,7 @@ print(bin_counts.to_string())
 (80000, 120000]    2
 ```
 Each row of the first table is one leave-day value: for example 3 days was taken by 5 employees (25%), and 14 of 20 took 3 days or fewer. In the second table, 6 of 14 employees earn between 20,000 and 40,000 (the bin includes its upper limit).
-**Likely follow-ups:** 1) *How many bins?* Usually 5 to 10; too few hides the shape, too many looks noisy. 2) *What chart shows it?* A bar chart for categories, a histogram for binned numbers (Q19).
+**Likely follow-ups:** 1) *How many bins?* Usually 5 to 10; too few hides the shape, too many looks noisy. 2) *What chart shows it?* A bar chart for categories, a histogram for binned numbers ({{Q19}}).
 **Common mistakes:** Overlapping or unequal bins; forgetting that bin edges belong to one bin only; reporting counts without percents when groups differ in size.
 
 ### Q22 ⭐⭐ 🟢 Can a dataset have more than one mode, or no mode? Give examples.
@@ -809,7 +809,7 @@ print(statistics.multimode(no_mode_data))
 [10, 20, 30, 40]
 ```
 The first two lists show one and two modes. For the last list Python returns every value because all tie at one occurrence; that means "no useful mode".
-**Likely follow-ups:** 1) *Is a bimodal dataset a problem?* It often means two groups are mixed (Q59). 2) *Mode of decimals?* Group into bins first (Q50).
+**Likely follow-ups:** 1) *Is a bimodal dataset a problem?* It often means two groups are mixed ({{Q59}}). 2) *Mode of decimals?* Group into bins first ({{Q50}}).
 **Common mistakes:** Saying the mode is 0 when there is none; reporting only one mode when two tie.
 
 ### Q23 ⭐⭐ 🟢 What are the 25th, 50th and 75th percentiles called, and how do they relate to the median?
@@ -821,7 +821,7 @@ The first two lists show one and two modes. For the last list Python returns eve
 - **Q1 (25th percentile):** a quarter of values are at or below it.
 - **Q2 (50th percentile):** the median, the middle value; half the values are below it.
 - **Q3 (75th percentile):** three quarters of values are at or below it.
-- Together the three cut the sorted data into four equal-sized groups. Q3 minus Q1 is the IQR (Q10).
+- Together the three cut the sorted data into four equal-sized groups. Q3 minus Q1 is the IQR ({{Q10}}).
 **Worked example:** Salaries (lakh per year) of 10 employees: 3, 4, 4, 5, 6, 7, 8, 9, 12, 30. Q1 is 4.25, median is 6.5, Q3 is 8.75, so the middle half of staff earns between 4.25 and 8.75 lakh.
 **Excel / Python:**
 Excel: salaries in A2:A11; `=QUARTILE.INC(A2:A11, 1)` for Q1, `2` for the median, `3` for Q3 (Excel 2010+; same as `PERCENTILE.INC` with 0.25, 0.5, 0.75; not run in Excel here).
@@ -848,8 +848,8 @@ Q2: 6.5
 Q3: 8.75
 Median: 6.5
 ```
-Q2 and the median are the same number, 6.5. Q1 and Q3 fall between data points, so they are interpolated (Q42).
-**Likely follow-ups:** 1) *What is the IQR?* Q3 minus Q1 = 4.5 here. 2) *Why do tools differ?* Different interpolation rules (Q42).
+Q2 and the median are the same number, 6.5. Q1 and Q3 fall between data points, so they are interpolated ({{Q42}}).
+**Likely follow-ups:** 1) *What is the IQR?* Q3 minus Q1 = 4.5 here. 2) *Why do tools differ?* Different interpolation rules ({{Q42}}).
 **Common mistakes:** Treating the quartile as a group of people instead of a cut-off value; saying the median is not a percentile.
 
 ### Q24 ⭐⭐ 🟢 What is skewness, and how does it affect the choice between mean and median?
@@ -887,7 +887,7 @@ salaries | mean: 8.25 | median: 6.0 | skew: 2.44
 exam scores | mean: 72.3 | median: 79.0 | skew: -1.72
 ```
 Positive skew value with mean above median means a right tail; negative skew with mean below median means a left tail.
-**Likely follow-ups:** 1) *What skew value counts as "high"?* Roughly beyond +1 or -1 is strongly skewed (rule of thumb). 2) *Does mean greater than median always mean right skew?* No (Q40).
+**Likely follow-ups:** 1) *What skew value counts as "high"?* Roughly beyond +1 or -1 is strongly skewed (rule of thumb). 2) *Does mean greater than median always mean right skew?* No ({{Q40}}).
 **Common mistakes:** Mixing up the direction (skew is named after the tail, not the hump); using the mean on salary data without checking skew.
 
 ### Q25 ⭐⭐ 🟢 What is the five-number summary?
@@ -896,7 +896,7 @@ Positive skew value with mean above median means a right tail; negative skew wit
 **Say this in the interview:** "It is the minimum, first quartile, median, third quartile and maximum. Together they show the centre, the spread and the extremes without being thrown off by outliers, and they are exactly what a box plot draws."
 **Explain simply:**
 - **Minimum / maximum:** the smallest and largest values.
-- **Q1, median, Q3:** the 25th, 50th and 75th percentiles (Q23).
+- **Q1, median, Q3:** the 25th, 50th and 75th percentiles ({{Q23}}).
 - The gap between Q1 and Q3 is the IQR; the gap between min and max is the range.
 - A median far from the middle of the box, or a max far above Q3, hints at skew or outliers.
 **Worked example:** Monthly salaries (thousand rupees) of 10 staff: 30, 32, 35, 36, 40, 42, 45, 50, 55, 90. The summary is 30, 35.25, 41, 48.75, 90. The top value 90 sits far above Q3, so it is worth checking.
@@ -925,7 +925,7 @@ Q3: 48.75
 Maximum: 90.0
 ```
 The middle half of staff earn between 35.25 and 48.75 thousand; the single 90 is a candidate outlier.
-**Likely follow-ups:** 1) *Which chart shows it?* The box plot (Q11). 2) *Does pandas `describe()` give it?* Yes, plus count, mean and standard deviation.
+**Likely follow-ups:** 1) *Which chart shows it?* The box plot ({{Q11}}). 2) *Does pandas `describe()` give it?* Yes, plus count, mean and standard deviation.
 **Common mistakes:** Listing mean instead of median; forgetting the minimum and maximum.
 
 ### Q26 ⭐⭐ 🟡 What is the coefficient of variation, and when is it better than standard deviation?
@@ -971,7 +971,7 @@ In relative terms tenure (52.7%) is much more spread out than salary (19.8%).
 **Explain simply:**
 - A simple mean treats every value as equally important.
 - A weight says how much a value should count; weights are often percentages adding to 100%.
-- Use it for appraisal scores, course grades, or averaging group averages of different sizes (Q41).
+- Use it for appraisal scores, course grades, or averaging group averages of different sizes ({{Q41}}).
 **Formula in plain words:** Multiply each value by its weight, add everything up, then divide by the sum of the weights. In symbols: sum(w x value) / sum(w).
 **Worked example:** An appraisal: Targets 80 (weight 50%), Teamwork 90 (30%), Learning 70 (20%). Weighted mean = 0.5 x 80 + 0.3 x 90 + 0.2 x 70 = 40 + 27 + 14 = 81. The simple mean would be 80, which ignores that targets matter more.
 **Excel / Python:**
@@ -999,7 +999,7 @@ Simple mean: 80.0
 Weighted mean: 81.0
 ```
 The weighted score (81) is higher because the weakest score, 70, carries only 20% of the weight while the two stronger scores carry 80%.
-**Likely follow-ups:** 1) *What if weights do not add to 1?* Dividing by the sum of weights handles it. 2) *Can weights be counts?* Yes, that is how you combine group means (Q43).
+**Likely follow-ups:** 1) *What if weights do not add to 1?* Dividing by the sum of weights handles it. 2) *Can weights be counts?* Yes, that is how you combine group means ({{Q43}}).
 **Common mistakes:** Dividing by the number of items instead of the sum of weights; weights that do not reflect real importance.
 
 ### Q28 ⭐⭐ 🟡 How do you calculate a percentile rank, and how is it different from a percentile value?
@@ -1040,7 +1040,7 @@ Rank (strictly below): 50.0
 90th percentile value: 85.5
 ```
 Rank answers "how many are below this score"; the 90th percentile value answers "which score is the cut-off". They are inverse operations.
-**Likely follow-ups:** 1) *Why do tools disagree on rank?* Different tie and counting rules (Q42). 2) *Which one would a hiring report show?* Rank, to tell a candidate where they stand.
+**Likely follow-ups:** 1) *Why do tools disagree on rank?* Different tie and counting rules ({{Q42}}). 2) *Which one would a hiring report show?* Rank, to tell a candidate where they stand.
 **Common mistakes:** Calling 72 "the 72nd percentile"; mixing up the two directions.
 
 ### Q29 ⭐⭐ 🟡 How do you find the median of grouped data, or of an even number of values?
@@ -1149,7 +1149,7 @@ Without CEO | mean: 35.0 | median: 35.0
 With CEO    | mean: 195.8 | median: 36.5
 ```
 One extreme value changed the mean by about 160 but the median by only 1.5.
-**Likely follow-ups:** 1) *Other robust measures?* IQR and MAD (Q54). 2) *Is robust always better?* No; it ignores information in the extremes, which may be real and important.
+**Likely follow-ups:** 1) *Other robust measures?* IQR and MAD ({{Q54}}). 2) *Is robust always better?* No; it ignores information in the extremes, which may be real and important.
 **Common mistakes:** Saying the median "ignores" outliers completely (it still counts them as one position); assuming outliers are always errors.
 
 ### Q32 ⭐⭐ 🟡 Attrition rates by month are 2%, 3%, 2%, 12%, 3%, 2%. Which summary statistic would you report to HR leadership, and why?
@@ -1188,7 +1188,7 @@ Mean: 4.0
 Mean without the 12% month: 2.4
 ```
 The median describes a normal month; the mean (4.0) is higher than five of the six months.
-**Likely follow-ups:** 1) *Would you remove the 12%?* Not without checking its cause (Q16). 2) *Is monthly the right unit?* For a true annual rate, compute exits over average headcount for the year instead of averaging months.
+**Likely follow-ups:** 1) *Would you remove the 12%?* Not without checking its cause ({{Q16}}). 2) *Is monthly the right unit?* For a true annual rate, compute exits over average headcount for the year instead of averaging months.
 **Common mistakes:** Quoting the mean without mentioning the spike; silently dropping the spike.
 
 ### Q33 ⭐⭐ 🟡 How do you choose between mean, median and mode for a given business column such as order value, age or shoe size?
@@ -1198,7 +1198,7 @@ The median describes a normal month; the mean (4.0) is higher than five of the s
 **Explain simply:**
 - **Shoe size** is a discrete label; the question is "which size sells most?", so use the mode. A mean of 8.3 is not a size you can stock.
 - **Order value** is usually right-skewed (many small orders, few huge ones). Median shows the typical order; mean is useful for total revenue planning (mean x number of orders = total).
-- **Age** is often fairly symmetric, so the mean works; check the histogram first (Q19), and use the median if there is skew.
+- **Age** is often fairly symmetric, so the mean works; check the histogram first ({{Q19}}), and use the median if there is skew.
 - If the purpose is a total or a forecast, the mean is the one that adds up; if it is "what is typical", the median is safer.
 **Worked example:** Orders of Rs 200, 250, 300, 300, 350, 400, 9,000: mean = 1,543, median = 300, mode = 300. The mean describes no real order; the median is the typical one.
 **Excel / Python:**
@@ -1234,7 +1234,7 @@ Median and mode (300) describe the typical order; the mean (1,542.9) is dragged 
 - Step 1: find the mean. Step 2: find each value's distance from the mean and drop the minus sign. Step 3: average those distances.
 - SD squares distances, averages, then takes the square root, so large deviations count extra.
 - Because of that, SD is more sensitive to outliers than mean absolute deviation, and SD is always at least as large.
-- Note: "MAD" is also used for median absolute deviation (Q54); say which one you mean.
+- Note: "MAD" is also used for median absolute deviation ({{Q54}}); say which one you mean.
 **Formula in plain words:** Add up the distances of each value from the mean (ignoring signs) and divide by the number of values. In symbols: sum(|x - mean|) / n.
 **Worked example:** Data 2, 4, 4, 4, 5, 5, 7, 9 (mean 5): distances are 3, 1, 1, 1, 0, 0, 2, 4, total 12, so mean absolute deviation is 1.5, while the population SD is 2.0. Replace 9 with 29 and the mean absolute deviation becomes 5.375 but SD jumps to 8.23.
 **Excel / Python:**
@@ -1262,7 +1262,7 @@ normal | mean abs dev: 1.5 | SD: 2.0
 with outlier | mean abs dev: 5.375 | SD: 8.231
 ```
 The outlier raised the SD from 2.0 to 8.23 (about 4 times) but the mean absolute deviation only from 1.5 to 5.375 (about 3.6 times).
-**Likely follow-ups:** 1) *Why is SD more popular?* Squares are easier to work with mathematically and variances add (Q53). 2) *Which is more robust?* Neither; median absolute deviation is (Q54).
+**Likely follow-ups:** 1) *Why is SD more popular?* Squares are easier to work with mathematically and variances add ({{Q53}}). 2) *Which is more robust?* Neither; median absolute deviation is ({{Q54}}).
 **Common mistakes:** Confusing mean and median absolute deviation; forgetting the absolute value (plain deviations sum to zero).
 
 ### Q35 ⭐⭐ 🟡 A manager says 'the average employee takes 6 sick days.' What follow-up questions would you ask before trusting that number?
@@ -1390,7 +1390,7 @@ Name: salary, dtype: float64
 Skewness: 2.09
 ```
 Mean (45.5) above median (41) and positive skew agree: a few high salaries pull the data right.
-**Likely follow-ups:** 1) *Excel equivalent?* Data Analysis ToolPak "Descriptive Statistics" or functions like AVERAGE, MEDIAN, STDEV.S. 2) *What next?* Investigate outliers and missing values (Q51).
+**Likely follow-ups:** 1) *Excel equivalent?* Data Analysis ToolPak "Descriptive Statistics" or functions like AVERAGE, MEDIAN, STDEV.S. 2) *What next?* Investigate outliers and missing values ({{Q51}}).
 **Common mistakes:** Jumping to modelling without checking missing values and range; trusting the mean alone.
 
 ### Q38 ⭐⭐ 🟡 If you add a constant to every value, or multiply every value by a constant, what happens to the mean and standard deviation?
@@ -1428,7 +1428,7 @@ original | mean: 45000.0 | SD: 12909.94
 x1.1 percent | mean: 49500.0 | SD: 14200.94
 ```
 The flat raise moved the mean but left the SD at 12,909.94; the percent raise changed both by 10%.
-**Likely follow-ups:** 1) *What happens to the coefficient of variation?* Unchanged by scaling (Q26). 2) *Converting Celsius to Fahrenheit?* That is multiply plus add: SD only gets the multiplier.
+**Likely follow-ups:** 1) *What happens to the coefficient of variation?* Unchanged by scaling ({{Q26}}). 2) *Converting Celsius to Fahrenheit?* That is multiply plus add: SD only gets the multiplier.
 **Common mistakes:** Saying SD rises when you add a constant; forgetting that a negative multiplier does not make SD negative.
 
 ### Q39 ⭐⭐ 🟡 The mean of 10 numbers is 50. If one number, 80, is replaced with 20, what is the new mean?
@@ -1465,7 +1465,7 @@ New total: 440
 New mean: 44.0
 ```
 The total dropped from 500 to 440, so the mean fell from 50 to 44.
-**Likely follow-ups:** 1) *What if the value were removed instead?* Divide the new total by 9 (Q43 for combined means). 2) *Does the median change?* Possibly, it depends on position.
+**Likely follow-ups:** 1) *What if the value were removed instead?* Divide the new total by 9 ({{Q43}} for combined means). 2) *Does the median change?* Possibly, it depends on position.
 **Common mistakes:** Computing 50 - 60 = -10 without dividing by 10; forgetting the count.
 
 ### Q40 ⭐⭐ 🔴 If the mean of a dataset is greater than its median, what does it say about the shape of the data, and is this always true?
@@ -1477,7 +1477,7 @@ The total dropped from 500 to 440, so the mean fell from 50 to 44.
 - The rule holds for many common single-peaked, smooth distributions, but it is not a theorem.
 - Counterexamples exist when the two tails are unbalanced in a mixed way (a long thin tail on one side and a heavy block on the other), or the data is discrete with ties at the median.
 - Skewness is defined by the third moment, which is a different calculation from mean minus median, so the two can disagree.
-- Practical rule: use the comparison as a hint, then confirm with a histogram and the skewness number (Q24).
+- Practical rule: use the comparison as a hint, then confirm with a histogram and the skewness number ({{Q24}}).
 **Worked example:** The data 1, 4, 6, 6, 8, 10, 10 has mean 6.43 and median 6, so mean is greater than median. Yet its skewness is -0.41 (slightly left-skewed, the longer tail is on the low side).
 **Excel / Python:**
 ```python
@@ -1539,7 +1539,7 @@ Average of averages: 50000.0
 Overall average    : 56000.0
 ```
 The weighted answer (56,000) leans towards the bigger team; the shortcut (50,000) understates pay by 6,000. In Excel use `=SUMPRODUCT(counts, averages)/SUM(counts)` (any version).
-**Likely follow-ups:** 1) *Does the same trap apply to percentages?* Yes (see Q57). 2) *Can you get the overall median from group medians?* No; you need the raw data.
+**Likely follow-ups:** 1) *Does the same trap apply to percentages?* Yes (see {{Q57}}). 2) *Can you get the overall median from group medians?* No; you need the raw data.
 **Common mistakes:** Averaging monthly or departmental averages directly; forgetting this also affects attrition rates by team.
 
 ### Q42 ⭐⭐ 🔴 How do different tools (Excel, SQL, Python) calculate percentiles differently, and why can answers differ slightly?
@@ -1978,7 +1978,7 @@ True mode of this gamma is (shape-1)*scale = 24
 ```
 Both estimates (23.5 and 24.1) land close to the true peak at 24, while the mean and median sit higher because of the right tail.
 In Excel, build the histogram with `FREQUENCY` or the Histogram chart, then read the tallest bin.
-**Likely follow-ups:** 1) *Why does bin width matter?* Wide bins blur, narrow bins are noisy. 2) *Can there be two modes?* Yes (Q59).
+**Likely follow-ups:** 1) *Why does bin width matter?* Wide bins blur, narrow bins are noisy. 2) *Can there be two modes?* Yes ({{Q59}}).
 **Common mistakes:** Using `MODE` on decimals and getting an error or a meaningless value.
 
 ### Q51 ⭐ 🟡 How do you handle missing values when calculating summary statistics, and how does it change the mean?
@@ -2258,7 +2258,7 @@ Each line shows the stats updated after one more value; the last line matches nu
 **Say this in the interview:** "The average of ratios gives every store equal weight, even a tiny one. The overall ratio, total orders over total visitors, weights each store by its volume. For one company-wide figure the overall ratio is normally right; the average of ratios is right only if I truly want 'the typical store'."
 **Explain simply:**
 - Each ratio has its own denominator; averaging ratios ignores them.
-- Same trap as averaging averages (Q41); it is also related to Simpson's paradox, where group sizes can flip a conclusion.
+- Same trap as averaging averages ({{Q41}}); it is also related to Simpson's paradox, where group sizes can flip a conclusion.
 - Pick by the question: "how does the business do?" (overall) or "how does a typical store do?" (average of ratios).
 **Worked example:** Three stores: 30/100, 80/400 and 500/5,000 orders per visitors. The average of the rates is 20.00%; the overall rate is 610/5,500 = 11.09%. Most visitors are at the large, weaker store.
 **Excel / Python:**

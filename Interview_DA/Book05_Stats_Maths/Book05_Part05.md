@@ -11,7 +11,7 @@
 - **Population:** every employee, customer or invoice you want to learn about. **Sample:** the part you actually measure.
 - A **parameter** is a true number about the population (average satisfaction of all staff); a **statistic** is the same number computed from the sample. We use the statistic to estimate the parameter.
 - Reasons: cost, time, some tests destroy the item (testing product lifetime), and a population may be unreachable (past candidates).
-- A sample is only trustworthy if it is chosen fairly (Q2) and big enough (Q12).
+- A sample is only trustworthy if it is chosen fairly ({{Q2}}) and big enough ({{Q12}}).
 **Worked example:** A company has 8,000 employees. Surveying all of them takes weeks. A random sample of 400 gives, at 95% confidence, a margin of error of about plus or minus 4.9 percentage points for a satisfaction percentage (worst case, 50%).
 **Excel / Python:**
 ```python
@@ -30,7 +30,7 @@ margin_of_error = 1.96 * standard_error
 print("Margin of error (percentage points):", round(margin_of_error * 100, 2))
 ```
 Output: `Margin of error (percentage points): 4.9`. Surveying 400 of 8,000 people already gives an answer within about 5 points.
-**Likely follow-ups:** 1) *When would you NOT sample?* When the population is small, or every record is already in the database (then just use all of it). 2) *Does a bigger sample always help?* Only if it is chosen fairly (Q36).
+**Likely follow-ups:** 1) *When would you NOT sample?* When the population is small, or every record is already in the database (then just use all of it). 2) *Does a bigger sample always help?* Only if it is chosen fairly ({{Q36}}).
 **Common mistakes:** Calling any small group a "sample" without asking how it was chosen; mixing up parameter and statistic.
 
 ### Q2 ⭐⭐⭐ 🟢 What is simple random sampling?
@@ -58,7 +58,7 @@ chosen_ids = random_generator.choice(employee_ids, size=5, replace=False)
 print(chosen_ids)
 ```
 Output: `[1014 1009 1012 1002 1020]`. Excel (2007+): put IDs in A2:A21, `=RAND()` in B2:B21, sort by column B and take the top 5 (not run in Excel here).
-**Likely follow-ups:** 1) *Why a seed?* So the same sample can be reproduced for audit. 2) *With or without replacement?* Without, unless the method needs it (bootstrapping, Q43).
+**Likely follow-ups:** 1) *Why a seed?* So the same sample can be reproduced for audit. 2) *With or without replacement?* Without, unless the method needs it (bootstrapping, {{Q43}}).
 **Common mistakes:** Calling "the first 50 rows" or "whoever answers" random; forgetting you need a full list first.
 
 ### Q3 ⭐⭐⭐ 🟢 What is sampling bias, and why is it dangerous?
@@ -67,7 +67,7 @@ Output: `[1014 1009 1012 1002 1020]`. Excel (2007+): put IDs in A2:A21, `=RAND()
 **Say this in the interview:** "Sampling bias happens when the way I picked the sample makes some people more likely to be included than others, so the sample no longer looks like the population. It is dangerous because the result is systematically wrong and gives a false sense of confidence."
 **Explain simply:**
 - Bias is a **systematic** push in one direction, unlike random error, which averages out.
-- A bigger sample does not cure it (Q36); it just makes you more sure of the wrong answer.
+- A bigger sample does not cure it ({{Q36}}); it just makes you more sure of the wrong answer.
 - Common causes: convenient groups, only volunteers, missing groups from the list, people who do not reply.
 **Worked example:** 1,000 employees: 600 office staff averaging about 7.5 out of 10 on engagement and 400 plant staff averaging about 5.5. If the survey is emailed only to office staff, HR sees about 7.45, while the true company average is about 6.64.
 **Excel / Python:**
@@ -88,7 +88,7 @@ print("True company average:", round(all_scores.mean(), 2))
 print("Office-only average:", round(office_scores.mean(), 2))
 ```
 Output: `True company average: 6.64` and `Office-only average: 7.45`. The office-only survey overstates engagement by almost one point.
-**Likely follow-ups:** 1) *How do you spot it?* Compare sample makeup (department, location) with the HR master data. 2) *How do you reduce it?* Random selection, stratification, weighting (Q46).
+**Likely follow-ups:** 1) *How do you spot it?* Compare sample makeup (department, location) with the HR master data. 2) *How do you reduce it?* Random selection, stratification, weighting ({{Q46}}).
 **Common mistakes:** Believing "n = 5,000 is big so it must be fine."
 
 ### Q4 ⭐⭐⭐ 🟢 What is selection bias? Give an example.
@@ -110,7 +110,7 @@ Output: `True company average: 6.64` and `Office-only average: 7.45`. The office
 **Explain simply:**
 - It is about the **average of samples**, not the raw data.
 - The spread of those sample averages is the **standard error**: population SD divided by the square root of the sample size.
-- Rule of thumb: 30 or more usually works for mildly skewed data (Q26).
+- Rule of thumb: 30 or more usually works for mildly skewed data ({{Q26}}).
 - This is what lets us build confidence intervals and tests using the normal curve.
 **Formula in plain words:** Standard error equals the data's standard deviation divided by the square root of the sample size: SE = σ / √n.
 **Worked example:** Monthly salaries are right-skewed (a few very high earners). Population mean about 3,617, SD about 2,366. Taking 5,000 samples of 30 people each, the sample averages centre near 3,610 with spread 439, matching 2,366 / √30 = 432.
@@ -140,7 +140,7 @@ for sample_size in (2, 30, 200):
           "skew:", round(stats.skew(sample_averages), 2))
 ```
 Output: `Population mean: 3617 SD: 2366`, `Skewness of the raw salaries: 2.17`, then `2 ... 3636 1668 1673 1.6`, `30 ... 3610 439 432 0.44`, `200 ... 3616 169 167 0.13`. Skewness (lopsidedness) falls from 2.17 in the raw data towards 0 for the averages: they become bell-shaped.
-**Likely follow-ups:** 1) *Does the data itself become normal?* No, only the sample average. 2) *Needs normal data?* No (Q8).
+**Likely follow-ups:** 1) *Does the data itself become normal?* No, only the sample average. 2) *Needs normal data?* No ({{Q8}}).
 **Common mistakes:** Saying "the data becomes normal with large samples."
 
 ### Q6 ⭐⭐⭐ 🟢 What is a confidence interval?
@@ -150,7 +150,7 @@ Output: `Population mean: 3617 SD: 2366`, `Skewness of the raw salaries: 2.17`, 
 **Explain simply:**
 - A sample gives one **point estimate** (a single number); the interval admits it is uncertain.
 - Structure: estimate plus or minus margin of error.
-- Wider interval means more caution, narrower means more precision (Q11, Q12).
+- Wider interval means more caution, narrower means more precision ({{Q11}}, {{Q12}}).
 **Formula in plain words:** Sample average, plus or minus (critical value times standard error): x̄ ± t × s/√n.
 **Worked example:** 20 employees' engagement scores average 7.105 (SD 0.719). SE = 0.719/√20 = 0.161. With 19 degrees of freedom the t value is 2.093, so the 95% interval is 6.77 to 7.44.
 **Excel / Python:**
@@ -178,7 +178,7 @@ print(round(sample_mean, 3), round(sample_sd, 3), round(standard_error, 3), roun
 print("95% CI:", round(lower_limit, 2), "to", round(upper_limit, 2))
 ```
 Output: `7.105 0.719 0.161 2.093` and `95% CI: 6.77 to 7.44`. Excel (2010+): `=CONFIDENCE.T(0.05, STDEV.S(A2:A21), 20)` returns the margin of error, about 0.34 (not run in Excel here).
-**Likely follow-ups:** 1) *Why t not z here?* Small sample, SD estimated (Q34). 2) *Is it a probability about the true mean?* No (Q30).
+**Likely follow-ups:** 1) *Why t not z here?* Small sample, SD estimated ({{Q34}}). 2) *Is it a probability about the true mean?* No ({{Q30}}).
 **Common mistakes:** Reading it as "95% of employees score in this range."
 
 ### Q7 ⭐⭐⭐ 🟢 What is the difference between standard deviation and standard error?
@@ -190,12 +190,12 @@ Output: `7.105 0.719 0.161 2.093` and `95% CI: 6.77 to 7.44`. Excel (2010+): `=C
 - Collecting more data does not change SD much, but SE keeps falling.
 - SE is what goes into confidence intervals; SD is what goes into describing the data.
 **Formula in plain words:** SE equals SD divided by the square root of n: SE = s / √n.
-**Worked example:** Using the 20 engagement scores from Q6: SD 0.719 means most people sit within about 0.7 points of the average; SE 0.161 means the average itself is pinned down to about 0.16. With 80 people and the same SD, SE would be 0.719/√80 = 0.080 (half), while SD stays 0.719.
+**Worked example:** Using the 20 engagement scores from {{Q6}}: SD 0.719 means most people sit within about 0.7 points of the average; SE 0.161 means the average itself is pinned down to about 0.16. With 80 people and the same SD, SE would be 0.719/√80 = 0.080 (half), while SD stays 0.719.
 **Excel / Python:**
 ```python
 import numpy as np
 
-# SD of the data and the sample size from the Q6 example
+# SD of the data and the sample size from the {{Q6}} example
 sample_sd = 0.719
 sample_size = 20
 
@@ -218,10 +218,10 @@ Output: `0.161 0.08`. Quadrupling the sample halves the SE. Excel: `=STDEV.S(A2:
 **Explain simply:**
 - Tools such as z and t intervals assume the sample average is roughly normal, not the data.
 - CLT supplies that: the skew fades as sample size grows.
-- It does not rescue tiny samples, extreme outliers, or biased sampling (Q26, Q48).
-**Worked example:** The skewed salaries in Q5 have skewness 2.17. Averages of 30 have skewness 0.44 and averages of 200 have 0.13, nearly symmetrical, so a normal-based interval is reasonable.
-**Excel / Python:** Same simulation as Q5; the lines to read are the skew values `1.6`, `0.44`, `0.13` for sample sizes 2, 30 and 200. The lopsidedness of the averages fades quickly as the sample grows.
-**Likely follow-ups:** 1) *What if the data is extremely skewed?* Need a larger n, or bootstrap (Q43). 2) *Is this about the median too?* The standard CLT is for averages and sums.
+- It does not rescue tiny samples, extreme outliers, or biased sampling ({{Q26}}, {{Q48}}).
+**Worked example:** The skewed salaries in {{Q5}} have skewness 2.17. Averages of 30 have skewness 0.44 and averages of 200 have 0.13, nearly symmetrical, so a normal-based interval is reasonable.
+**Excel / Python:** Same simulation as {{Q5}}; the lines to read are the skew values `1.6`, `0.44`, `0.13` for sample sizes 2, 30 and 200. The lopsidedness of the averages fades quickly as the sample grows.
+**Likely follow-ups:** 1) *What if the data is extremely skewed?* Need a larger n, or bootstrap ({{Q43}}). 2) *Is this about the median too?* The standard CLT is for averages and sums.
 **Common mistakes:** Claiming the data becomes normal; applying CLT to a sample of 8.
 
 ### Q9 ⭐⭐⭐ 🟡 How do you interpret a 95% confidence interval?
@@ -230,7 +230,7 @@ Output: `0.161 0.08`. Quadrupling the sample halves the SE. Excel: `=STDEV.S(A2:
 **Say this in the interview:** "If we repeated the sampling many times and built an interval each time, about 95% of those intervals would contain the true value. For my one interval, I say I am 95% confident the true value is in it, meaning the method is right 95% of the time."
 **Explain simply:**
 - The interval changes from sample to sample; the true value stays fixed.
-- "95%" describes the **method's** success rate, not a probability for one finished interval (Q30).
+- "95%" describes the **method's** success rate, not a probability for one finished interval ({{Q30}}).
 - Practical reading: the plausible values for the true average are in this range.
 **Worked example:** True average engagement is 7.0. We simulate 1,000 surveys of 50 people and build an interval each time. 947 of the 1,000 intervals contain 7.0, close to the promised 95%.
 **Excel / Python:**
@@ -261,8 +261,8 @@ for survey in range(number_of_surveys):
 print(intervals_containing_truth, "out of", number_of_surveys)
 ```
 Output: `947 out of 1000`. About 95% of intervals work; about 5% miss, and we never know which ones.
-**Likely follow-ups:** 1) *Does 95% mean 95% of employees are in it?* No. 2) *What changes if I want 99%?* Wider interval (Q29).
-**Common mistakes:** "There is a 95% chance the mean is between a and b" (Q30).
+**Likely follow-ups:** 1) *Does 95% mean 95% of employees are in it?* No. 2) *What changes if I want 99%?* Wider interval ({{Q29}}).
+**Common mistakes:** "There is a 95% chance the mean is between a and b" ({{Q30}}).
 
 ### Q10 ⭐⭐⭐ 🟡 Calculate a 95% confidence interval for the mean: sample mean 50, standard deviation 10, sample size 100.
 **Asked at:** commonly asked; PrachHub shows a similar worked 95% CI (snippet only).
@@ -298,7 +298,7 @@ print("t interval:", round(sample_mean - t_value * standard_error, 2),
       round(sample_mean + t_value * standard_error, 2))
 ```
 Output: `z interval: 48.04 51.96`, `t value: 1.984`, `t interval: 48.02 51.98`. Excel (2010+): `=CONFIDENCE.NORM(0.05, 10, 100)` returns 1.96 (not run in Excel here).
-**Likely follow-ups:** 1) *What if n were 400?* SE 0.5, interval 49.02 to 50.98. 2) *z or t?* t if SD is estimated (Q34).
+**Likely follow-ups:** 1) *What if n were 400?* SE 0.5, interval 49.02 to 50.98. 2) *z or t?* t if SD is estimated ({{Q34}}).
 **Common mistakes:** Forgetting to divide by √n; using SD as the margin.
 
 ### Q11 ⭐⭐⭐ 🟡 What is the margin of error, and what affects its size?
@@ -332,7 +332,7 @@ Output: `SD 5 margin 0.98`, `SD 10 margin 1.96`, `SD 20 margin 3.92`. Doubling t
 **Explain simply:**
 - Width = 2 × margin of error, and the margin falls with 1/√n.
 - 4x the sample halves the width; 100x the sample cuts it to a tenth.
-- A tight interval around a biased estimate is still wrong (Q36).
+- A tight interval around a biased estimate is still wrong ({{Q36}}).
 **Worked example:** SD 10, 95% confidence: n = 25 gives width 7.84; n = 100 gives 3.92; n = 400 gives 1.96; n = 1,600 gives 0.98.
 **Excel / Python:**
 ```python
@@ -383,8 +383,8 @@ stratified_sample = employees.groupby("dept", group_keys=False).sample(frac=0.2,
 print(stratified_sample["dept"].value_counts().to_dict(), len(stratified_sample))
 ```
 Output: `{'Sales': 12, 'IT': 6, 'HR': 2} 20`. Each department keeps its share.
-**Likely follow-ups:** 1) *Proportional or equal allocation?* Proportional keeps the mix; equal helps compare small groups (then weight). 2) *Versus quota?* Quota is non-random (Q42).
-**Common mistakes:** Mixing it up with cluster sampling (Q23).
+**Likely follow-ups:** 1) *Proportional or equal allocation?* Proportional keeps the mix; equal helps compare small groups (then weight). 2) *Versus quota?* Quota is non-random ({{Q42}}).
+**Common mistakes:** Mixing it up with cluster sampling ({{Q23}}).
 
 ### Q14 ⭐⭐ 🟢 What is cluster sampling, and when would you use it?
 **Asked at:** commonly asked; Statology and Statsig compare it with stratified (snippets only).
@@ -394,12 +394,18 @@ Output: `{'Sales': 12, 'IT': 6, 'HR': 2} 20`. Each department keeps its share.
 - Clusters should each look like a small version of the whole population.
 - Cheaper and simpler logistically, but less precise if clusters differ from each other.
 - Example: select 2 of 4 city offices and survey all staff there.
-**Worked example:** Using the same 100-employee table (25 per city): randomly choose 2 of 4 cities and survey all their employees, which gives 50 people from Delhi and Goa.
+**Worked example:** Take a table of 100 employees, 25 in each of 4 cities (the cities used in {{Q13}}): randomly choose 2 of 4 cities and survey all their employees, which gives 50 people from Delhi and Goa.
 **Excel / Python:**
 ```python
 import numpy as np
+import pandas as pd
 
-# employees table as built in Q13 (city column: Pune, Delhi, Goa, Kochi, 25 each)
+# 100 employees, 25 in each of 4 cities
+employees = pd.DataFrame({
+    "emp_id": range(1, 101),
+    "city": ["Pune"] * 25 + ["Delhi"] * 25 + ["Goa"] * 25 + ["Kochi"] * 25,
+})
+
 city_names = employees["city"].unique()
 
 # randomly choose 2 whole cities
@@ -422,12 +428,18 @@ Output: `['Delhi', 'Goa'] 50`. Everyone in two offices was surveyed, none in the
 - k = N / n. For 10,000 records and 200 wanted, k = 50.
 - Needs an ordered list; random start keeps it fair.
 - Danger: if the list repeats every 50 rows (say weekly cycles), the sample can be badly skewed.
-**Worked example:** From the 100-employee table, we want 20 people, so k = 5. A random start of 3 picks rows 3, 8, 13 ... which are IDs 4, 9, 14, 19, 24 (rows are counted from 0).
+**Worked example:** From a list of 100 employees (IDs 1 to 100), we want 20 people, so k = 5. A random start of 3 picks rows 3, 8, 13 ... which are IDs 4, 9, 14, 19, 24 (rows are counted from 0).
 **Excel / Python:**
 ```python
 import numpy as np
+import pandas as pd
 
-# employees table as built in Q13
+# 100 employees, 25 in each of 4 cities
+employees = pd.DataFrame({
+    "emp_id": range(1, 101),
+    "city": ["Pune"] * 25 + ["Delhi"] * 25 + ["Goa"] * 25 + ["Kochi"] * 25,
+})
+
 step_size = 5
 
 # random start between 0 and step_size - 1
@@ -451,7 +463,7 @@ Output: `3 20 [4, 9, 14, 19, 24]`. In Excel, helper column `=MOD(ROW()-ROW($A$2)
 - **Non-probability:** convenience, quota, snowball, voluntary response, judgement.
 - Non-probability is cheaper and fine for early exploration or hard-to-reach groups, but results should not be generalised with a confidence level.
 **Worked example:** Randomly picking 200 employee IDs from the HR master is probability sampling. Emailing a link and analysing whoever clicks is non-probability.
-**Likely follow-ups:** 1) *When would you still use non-probability?* Pilot work, rare populations (Q40). 2) *Can weighting fix it?* Partly (Q46).
+**Likely follow-ups:** 1) *When would you still use non-probability?* Pilot work, rare populations ({{Q40}}). 2) *Can weighting fix it?* Partly ({{Q46}}).
 **Common mistakes:** Quoting a "95% confidence" for a convenience sample as if it were random.
 
 ### Q17 ⭐⭐ 🟢 What is convenience sampling, and what is wrong with it?
@@ -463,7 +475,7 @@ Output: `3 20 [4, 9, 14, 19, 24]`. In Excel, helper column `=MOD(ROW()-ROW($A$2)
 - Problem: not everyone had a chance of being picked, so the sample may over-represent one type.
 - Acceptable for brainstorming or pilot testing a questionnaire, not for decisions.
 - Fix: draw a random sample from the HR master list.
-**Worked example:** An HR analyst checks policy awareness by asking 30 people in the head office. Remote and plant employees, who may know much less, are never asked, so awareness looks higher than it really is (see the office-only effect in Q3).
+**Worked example:** An HR analyst checks policy awareness by asking 30 people in the head office. Remote and plant employees, who may know much less, are never asked, so awareness looks higher than it really is (see the office-only effect in {{Q3}}).
 **Likely follow-ups:** 1) *Is it ever fine?* For pilots, with a clear warning. 2) *How to improve it?* Random selection or at least quotas and weighting.
 **Common mistakes:** Believing a large convenience sample becomes representative.
 
@@ -533,7 +545,7 @@ Reported: 0.8
 True: 0.59
 ```
 The survey reports 80% but the real figure is 59%, because silent employees are less satisfied.
-**Likely follow-ups:** 1) *How do you reduce it?* Reminders, short surveys, anonymity, follow-up with non-responders. 2) *Can you fix it afterwards?* Partly, by weighting (Q46).
+**Likely follow-ups:** 1) *How do you reduce it?* Reminders, short surveys, anonymity, follow-up with non-responders. 2) *Can you fix it afterwards?* Partly, by weighting ({{Q46}}).
 **Common mistakes:** Assuming "300 is a big sample, so it is fine"; ignoring who is missing.
 
 ### Q20 ⭐⭐ 🟢 What is voluntary response bias?
@@ -708,7 +720,7 @@ Stratified touches all 6 offices with 60 people; cluster surveys 200 people in o
 **Explain simply:**
 - One sample gives one mean; another sample gives a slightly different mean.
 - The **sampling distribution** is the pattern of those means (or any other statistic) across all possible samples.
-- It is centred on the population mean (for random samples) and its spread is the **standard error** (Q7).
+- It is centred on the population mean (for random samples) and its spread is the **standard error** ({{Q7}}).
 - In real life you take only one sample; theory (CLT) tells you what the pattern would look like.
 **Formula in plain words:** spread of the sample means = population standard deviation divided by the square root of the sample size. SE = sigma / sqrt(n).
 **Worked example:** For a company's salaries, draw 3,000 random samples of 50 people and record each mean. The means centre on the population mean and their spread matches sigma / sqrt(50).
@@ -741,7 +753,7 @@ SD of sample means: 3094
 Formula SD / sqrt(50): 3081
 ```
 The means cluster around the true mean, and their scatter (about 3,080) matches the formula even though salaries themselves are skewed.
-**Likely follow-ups:** 1) *Is it a real dataset?* No, it is the theoretical pattern across repeated samples. 2) *What shapes it?* The CLT (Q5).
+**Likely follow-ups:** 1) *Is it a real dataset?* No, it is the theoretical pattern across repeated samples. 2) *What shapes it?* The CLT ({{Q5}}).
 **Common mistakes:** Confusing it with the distribution of the raw data.
 
 ### Q25 ⭐⭐ 🟢 How would you explain a confidence interval to a non-technical manager?
@@ -752,7 +764,7 @@ The means cluster around the true mean, and their scatter (about 3,080) matches 
 - Start with the best estimate, then the range, then how sure we are.
 - Say "plausible range for the true value", not "the exact answer".
 - A narrow range means precise; a wide range means be careful with decisions.
-- Avoid the phrase "95% probability the truth is in this range" (see Q30).
+- Avoid the phrase "95% probability the truth is in this range" (see {{Q30}}).
 **Formula in plain words:** estimate plus or minus about 2 standard errors. For a proportion: p plus or minus 1.96 x sqrt(p x (1 - p) / n).
 **Worked example:** 400 employees surveyed, 62% satisfied: standard error 2.4 points, margin 4.8 points, range 57.2% to 66.8%.
 **Excel / Python:**
@@ -832,7 +844,7 @@ for sample_size in (30, 200, 1000):
 1000 exponential: 0.951 heavy-tailed: 0.92
 ```
 At n = 30 the heavy-tailed "95%" interval really works only about 80% of the time; even at n = 1,000 it is a little short.
-**Likely follow-ups:** 1) *What do you do for heavy tails?* Bigger n, median or log transform, or bootstrap (Q43, Q48). 2) *Where does 30 come from?* A textbook convention.
+**Likely follow-ups:** 1) *What do you do for heavy tails?* Bigger n, median or log transform, or bootstrap ({{Q43}}, {{Q48}}). 2) *Where does 30 come from?* A textbook convention.
 **Common mistakes:** Treating 30 as a magic number.
 
 ### Q27 ⭐⭐ 🟡 Calculate the standard error of the mean: standard deviation 12, sample size 36.
@@ -860,7 +872,7 @@ print("Standard error:", standard_error)
 Standard error: 2.0
 ```
 Excel (not run in Excel here): with the SD in B1 and n in B2, `=B1/SQRT(B2)` returns 2. For raw data in A2:A37, `=STDEV.S(A2:A37)/SQRT(COUNT(A2:A37))` (STDEV.S needs Excel 2010+).
-**Likely follow-ups:** 1) *SE vs SD?* Q7. 2) *Use SD or s?* The sample SD if the population SD is unknown.
+**Likely follow-ups:** 1) *SE vs SD?* {{Q7}}. 2) *Use SD or s?* The sample SD if the population SD is unknown.
 **Common mistakes:** Forgetting the square root; dividing by n.
 
 ### Q28 ⭐⭐ 🟡 Calculate a 95% confidence interval for a proportion: 200 of 500 surveyed employees are satisfied.
@@ -940,7 +952,7 @@ for confidence_level in (0.90, 0.95, 0.99):
 0.99 z = 2.576 CI: 47.42 to 52.58
 ```
 The more confident we want to be, the wider the range. Excel (2010+): `=CONFIDENCE.NORM(0.01, 10, 100)` returns the 99% margin, about 2.58 (not run in Excel here).
-**Likely follow-ups:** 1) *Why not 100%?* It would be infinitely wide. 2) *How to narrow without losing confidence?* Increase sample size (Q12).
+**Likely follow-ups:** 1) *Why not 100%?* It would be infinitely wide. 2) *How to narrow without losing confidence?* Increase sample size ({{Q12}}).
 **Common mistakes:** Thinking higher confidence means a more accurate estimate.
 
 ### Q30 ⭐⭐ 🟡 Is it correct to say there is a 95% probability that the true mean lies inside a given 95% confidence interval?
@@ -1020,7 +1032,7 @@ Alpha 5% corresponds to a 95% interval and a cut-off of 1.96 standard errors.
 **Explain simply:**
 - **Precision:** 300 answers still give a modest margin of error (about 5 points at 70%).
 - **Bias:** the real danger; respondents may be the very happy or very unhappy.
-- **Steps:** check respondent mix by department, grade and location; send reminders; follow up with a random sample of non-responders; weight to match the workforce (Q46); report the response rate and avoid over-claiming.
+- **Steps:** check respondent mix by department, grade and location; send reminders; follow up with a random sample of non-responders; weight to match the workforce ({{Q46}}); report the response rate and avoid over-claiming.
 - A best-case/worst-case range shows how much non-response could matter.
 **Worked example:** 70% of the 300 respondents are favourable (210 people). If non-responders were all unfavourable, true favourability would be 21%; if all favourable, 91%. The honest range without more information is huge, so understanding the non-responders matters.
 **Excel / Python:**
@@ -1067,7 +1079,7 @@ The sampling margin is only about 5 points, but non-response could swing the tru
 - Margin of error E = z x sqrt(p(1-p)/n); solve for n.
 - If you do not know p, use 0.5 because it needs the largest sample (conservative).
 - Always round **up**.
-- For a small population, you need fewer (finite population correction, Q51).
+- For a small population, you need fewer (finite population correction, {{Q51}}).
 **Formula in plain words:** n = (z squared x p x (1 - p)) divided by (margin of error squared).
 **Worked example:** z = 1.96, p = 0.5, E = 0.03 gives 1,067.1, so 1,068. If p is believed to be 0.8, 683 people.
 **Excel / Python:**
@@ -1183,7 +1195,7 @@ Pay cited, among interviewed: 65.0 %
 Pay cited, among all leavers (assumed): 41.0 %
 ```
 The exit interviews alone would suggest 65%, but under this assumption the real figure is about 41%. The 30 is made up; the point is that missing people can change the story.
-**Likely follow-ups:** 1) *How would you check the pay claim?* Compare salary vs market for leavers and stayers. 2) *Would a bigger sample help?* Not if the same people keep skipping (Q36).
+**Likely follow-ups:** 1) *How would you check the pay claim?* Compare salary vs market for leavers and stayers. 2) *Would a bigger sample help?* Not if the same people keep skipping ({{Q36}}).
 **Common mistakes:** Treating "reasons given" as "reasons real"; forgetting the people who stayed and the people who skipped.
 
 ### Q36 ⭐⭐ 🟡 Does a larger sample size remove bias?
@@ -1194,7 +1206,7 @@ The exit interviews alone would suggest 65%, but under this assumption the real 
 - **Random error** (luck of the draw) shrinks as the sample grows.
 - **Bias** (systematic error, for example only happy people answer) does not shrink; it stays the same size.
 - The famous case is a huge but unrepresentative poll that still gets the answer wrong.
-- Better fix: better selection (random sampling, follow-up of non-responders, weighting, Q46).
+- Better fix: better selection (random sampling, follow-up of non-responders, weighting, {{Q46}}).
 **Worked example:** 100,000 employees with a true average engagement of 5.99. When happier people are more likely to answer, the average stays near 6.3 to 6.4 whether we ask 100 or 10,000 people. Random samples hover around the truth.
 **Excel / Python:**
 ```python
@@ -1227,7 +1239,7 @@ n = 1000 | biased mean: 6.42 | random mean: 5.94
 n = 10000 | biased mean: 6.34 | random mean: 6.03
 ```
 The biased column stays about 0.4 points too high no matter how many people answer; the random column wanders near 6 and gets closer on average as n grows.
-**Likely follow-ups:** 1) *What does a larger sample fix?* Random error and the width of the confidence interval (Q12). 2) *How do you reduce bias?* Random selection, chasing non-responders, weighting.
+**Likely follow-ups:** 1) *What does a larger sample fix?* Random error and the width of the confidence interval ({{Q12}}). 2) *How do you reduce bias?* Random selection, chasing non-responders, weighting.
 **Common mistakes:** Saying "we surveyed 5,000 people so it must be right"; confusing precision with accuracy.
 
 ### Q37 ⭐⭐ 🟡 How would you pick a sample of 200 invoices from 10,000 for an audit?
@@ -1291,7 +1303,7 @@ Both samples have 200 invoices, but the stratified one examines more of the tota
 **Say this in the interview:** "The Law of Large Numbers says that as the sample grows, the sample average gets close to the true average. The Central Limit Theorem says that if you repeat sampling, the averages themselves follow a bell curve, with a spread that shrinks as the sample grows."
 **Explain simply:**
 - **LLN** is about where the average ends up (the true mean).
-- **CLT** is about the shape and spread of the sample averages around that mean (normal, with spread = standard deviation / square root of n, Q7).
+- **CLT** is about the shape and spread of the sample averages around that mean (normal, with spread = standard deviation / square root of n, {{Q7}}).
 - LLN tells you that more data is better; CLT lets you build confidence intervals and tests.
 **Formula in plain words:** spread of sample averages = population standard deviation divided by the square root of the sample size. SE = s / sqrt(n).
 **Worked example:** Time to hire is skewed with a true mean near 30 days. One sample of 5 gave 15.85, of 5,000 gave 30.3 (LLN). Averages of 50 hires, repeated 5,000 times, have spread 4.25, matching 30/sqrt(50) = 4.24, and the skewness falls from 2.0 (raw) to 0.25 (CLT).
@@ -1335,7 +1347,7 @@ Skewness of the 5,000 sample means: 0.25
 SD of sample means: 4.25 | theory 30/sqrt(50) = 4.24
 ```
 The first block shows averages closing in on 30 (LLN). The second shows the averages becoming nearly symmetric with the predicted spread (CLT).
-**Likely follow-ups:** 1) *Does LLN fix bias?* No (Q36). 2) *Does CLT make my raw data normal?* No, only the sampling distribution of the mean (Q8).
+**Likely follow-ups:** 1) *Does LLN fix bias?* No ({{Q36}}). 2) *Does CLT make my raw data normal?* No, only the sampling distribution of the mean ({{Q8}}).
 **Common mistakes:** Saying CLT makes the data normal; treating the two as the same idea.
 
 ### Q39 ⭐⭐ 🟡 A survey of 200 employees shows 58 percent satisfaction; what margin of error would you report, and what would you tell HR?
@@ -1344,7 +1356,7 @@ The first block shows averages closing in on 30 (LLN). The second shows the aver
 **Say this in the interview:** "The margin of error is about plus or minus 6.8 points, so the true satisfaction is probably between 51% and 65%. I would tell HR that more than half are satisfied, but we should not claim exactly 58%."
 **Explain simply:**
 - **Margin of error:** how far the survey result could plausibly be from the true value, due to sampling luck only.
-- It assumes the 200 are a fair random sample; bias would add extra error that this does not cover (Q36).
+- It assumes the 200 are a fair random sample; bias would add extra error that this does not cover ({{Q36}}).
 - Report it as "58% (95% CI 51 to 65%)".
 **Formula in plain words:** margin of error = 1.96 times the square root of (share x (1 minus share) / sample size). ME = 1.96 x sqrt(p(1-p)/n).
 **Worked example:** p = 0.58, n = 200: SE = sqrt(0.58 x 0.42 / 200) = 0.0349, ME = 1.96 x 0.0349 = 0.0684.
@@ -1374,7 +1386,7 @@ Margin of error: 0.0684
 Interval: 51.2 % to 64.8 %
 ```
 We are 95% confident the true satisfaction is between about 51% and 65%.
-**Likely follow-ups:** 1) *What if the response rate is low?* Check non-response bias (Q32). 2) *How would you tighten it?* Survey more people (Q12); to halve the margin you need about four times as many.
+**Likely follow-ups:** 1) *What if the response rate is low?* Check non-response bias ({{Q32}}). 2) *How would you tighten it?* Survey more people ({{Q12}}); to halve the margin you need about four times as many.
 **Common mistakes:** Reporting 58% with no range; treating the margin as covering bias; forgetting it is in percentage points, not percent.
 
 ### Q40 ⭐ 🟢 What is snowball sampling, and when is it used?
@@ -1383,7 +1395,7 @@ We are 95% confident the true satisfaction is between about 51% and 65%.
 **Say this in the interview:** "Snowball sampling means asking people who take part to refer others like them. It is used for hard-to-reach groups, but because it is not random, I would not generalise from it."
 **Explain simply:**
 - Start with a few people, each introduces more; the sample "rolls" bigger like a snowball.
-- It is a **non-probability** method (not everyone has a known chance of being picked, Q16).
+- It is a **non-probability** method (not everyone has a known chance of being picked, {{Q16}}).
 - Useful when there is no list of the group, for example former employees who left for competitors, or employees with a hidden concern.
 - Risk: friends refer friends, so the sample is similar and not representative.
 **Worked example:** To understand why night-shift contract workers feel disconnected, there is no HR list of them. You interview 5, each names 2 more, until you reach about 40. Good for ideas and themes; not for a company-wide percentage.
@@ -1399,7 +1411,7 @@ We are 95% confident the true satisfaction is between about 51% and 65%.
 - **Observer bias:** a manager rating an employee they already like or dislike, or an interviewer who hears answers through their own expectation. Fix: standard rubrics, blind scoring, multiple raters.
 - Both are **measurement** (information) bias: the data collection is distorted, not who is picked.
 **Worked example:** A survey asks leavers to rate their manager one year later; those who left on bad terms remember it as worse (recall). A hiring manager who thinks "referrals are better" scores referral candidates higher on the same answers (observer).
-**Likely follow-ups:** 1) *How is this different from selection bias?* Selection bias is about who is in the data (Q4); these are about how values are recorded. 2) *Can a larger sample fix them?* No (Q36).
+**Likely follow-ups:** 1) *How is this different from selection bias?* Selection bias is about who is in the data ({{Q4}}); these are about how values are recorded. 2) *Can a larger sample fix them?* No ({{Q36}}).
 **Common mistakes:** Mixing these with selection bias; thinking honesty alone removes them.
 
 ### Q42 ⭐ 🟡 What is quota sampling, and how does it differ from stratified sampling?
@@ -1590,8 +1602,8 @@ Head office was over-represented among respondents, so the raw figure looked bet
 **Say this in the interview:** "The observations should be independent, come from random sampling, and the data should have a finite variance. The sample must also be big enough for the shape; skewed data needs more than 30."
 **Explain simply:**
 - **Independent and random:** one person's answer should not tell you another's. Teams, families, repeated measures of the same person break this.
-- **Finite variance:** no extreme tails that make the spread explode (very heavy-tailed data, Q48).
-- **Large enough n:** the more skewed the data, the larger n must be (Q26).
+- **Finite variance:** no extreme tails that make the spread explode (very heavy-tailed data, {{Q48}}).
+- **Large enough n:** the more skewed the data, the larger n must be ({{Q26}}).
 - Sample must be drawn from the population you care about (random sampling), or the centre is biased.
 **Worked example:** Mood scores of 20 independent people have averages that vary by about 0.55; if all 20 come from one team (sharing a team mood), averages vary by about 2.0, so a normal-theory interval would be far too narrow.
 **Excel / Python:**
@@ -1623,7 +1635,7 @@ Spread of averages, 20 independent people: 0.55
 Spread of averages, 20 people from one team: 2.01
 ```
 The same number of people gives much more uncertainty when they are not independent, so the usual formula would give false confidence.
-**Likely follow-ups:** 1) *Is n = 30 enough?* Not always (Q26). 2) *What if data is clustered?* Use methods that account for clusters.
+**Likely follow-ups:** 1) *Is n = 30 enough?* Not always ({{Q26}}). 2) *What if data is clustered?* Use methods that account for clusters.
 **Common mistakes:** Citing only "n above 30"; forgetting independence.
 
 ### Q48 ⭐ 🔴 How do you handle the Central Limit Theorem for heavy-tailed data such as salaries or order values?
@@ -1633,7 +1645,7 @@ The same number of people gives much more uncertainty when they are not independ
 **Explain simply:**
 - Salaries have a long right tail; a few huge values pull the mean (here mean 74,505 against a median of 36,295).
 - CLT still holds when variance is finite, but may need hundreds or thousands of observations. If variance is infinite (extreme tails), it fails.
-- Options: **bigger n**; **bootstrap** (Q43); **log transform** (analyse the log, report the geometric mean); **median** or trimmed mean; check tail outliers.
+- Options: **bigger n**; **bootstrap** ({{Q43}}); **log transform** (analyse the log, report the geometric mean); **median** or trimmed mean; check tail outliers.
 - Always show the distribution before choosing a method.
 **Worked example:** Salaries (skewness 9.6). Skewness of sample means: 1.28 at n = 30, 0.52 at n = 300, 0.13 at n = 3,000. The 95% interval built the usual way at n = 30 captured the true mean only 84.2% of the time (not 95%); the same check on the log scale gave 94.0% (but that interval is for the typical, geometric-mean value, not the plain average, so it answers a slightly different question).
 **Excel / Python:**
@@ -1742,7 +1754,7 @@ The average is pinned down to about 5,000 wide, but one new person could be anyw
 **Explain simply:**
 - The standard error of a difference is about 1.41 times one group's standard error (square root of 2), not double; so the overlap rule is too strict.
 - Intervals can overlap by a modest amount and still have a difference interval that excludes zero.
-- Correct approach: build the CI for the difference, or run the test directly (Q45).
+- Correct approach: build the CI for the difference, or run the test directly ({{Q45}}).
 **Worked example:** Average engagement: Team A 70, Team B 76, each with standard error 2. CI A: 66.1 to 73.9; CI B: 72.1 to 79.9, they overlap. Difference 6, SE of difference 2.83, z = 2.12 (the gap measured in standard errors), p = 0.034 (the chance of a gap this big by luck alone if the teams were truly equal); CI for the difference 0.46 to 11.54, excludes 0, so it is significant at 5%.
 **Excel / Python:**
 ```python

@@ -81,7 +81,7 @@ print("Simulated:", share_as_extreme)
 print("Exact:", round(exact_probability, 4))
 ```
 Output: `Simulated: 0.03347`, `Exact: 0.0335`. Only about 3.4% of lucky teams show 40+ leavers (this is a one-sided p-value; a two-sided test also counts the low end and gives a larger p, about 0.059 with the exact method).
-**Likely follow-ups:** 1) *Is p the chance H0 is true?* No (Q10, Q47). 2) *One-sided or two-sided?* Depends on the question (Q16).
+**Likely follow-ups:** 1) *Is p the chance H0 is true?* No ({{Q10}}, {{Q47}}). 2) *One-sided or two-sided?* Depends on the question ({{Q16}}).
 **Common mistakes:** Saying "p is the probability the null is true"; forgetting the "if H0 is true" part.
 
 ### Q4 ⭐⭐⭐ 🟢 What is the significance level (alpha), and why is 0.05 commonly used?
@@ -90,11 +90,11 @@ Output: `Simulated: 0.03347`, `Exact: 0.0335`. Only about 3.4% of lucky teams sh
 **Say this in the interview:** "Alpha is the false-alarm rate I accept: the chance of rejecting a true null. I fix it before the test, usually 0.05, and reject H0 if the p-value is below it. 0.05 is a convention, not a magic number (commonly credited to R. A. Fisher; from memory, unverified)."
 **Explain simply:**
 - Alpha = 0.05 means: if there is truly no effect, I will wrongly claim one in about 1 test out of 20.
-- Pick it **before** looking at data (Q41).
+- Pick it **before** looking at data ({{Q41}}).
 - Stricter (0.01) when a false alarm is costly; looser (0.10) when missing a real effect is costly.
 - 0.05 is a compromise that stuck by habit; many fields use other values.
 **Worked example:** HR wants to roll out a costly new bonus scheme only if the evidence is strong, so it uses alpha = 0.01. For a cheap pilot reminder email, alpha = 0.10 is acceptable.
-**Likely follow-ups:** 1) *Is 0.049 very different from 0.051?* No, the evidence is nearly the same (Q40). 2) *Alpha vs p?* Alpha is your threshold; p comes from the data.
+**Likely follow-ups:** 1) *Is 0.049 very different from 0.051?* No, the evidence is nearly the same ({{Q40}}). 2) *Alpha vs p?* Alpha is your threshold; p comes from the data.
 **Common mistakes:** Thinking 0.05 is a rule of nature; changing alpha after seeing p.
 
 ### Q5 ⭐⭐⭐ 🟢 What are Type I and Type II errors?
@@ -111,7 +111,7 @@ Output: `Simulated: 0.03347`, `Exact: 0.0335`. Only about 3.4% of lucky teams sh
 **Worked example (HR):** H0: the new interview process does not change quality of hire.
 - Type I: we conclude it improves hiring, but it does not, so we spend money for nothing.
 - Type II: it truly helps, but our small sample is inconclusive and we drop a good process.
-**Likely follow-ups:** 1) *Can you shrink both?* Yes, with a larger sample. 2) *Which is worse?* Depends on cost (Q17).
+**Likely follow-ups:** 1) *Can you shrink both?* Yes, with a larger sample. 2) *Which is worse?* Depends on cost ({{Q17}}).
 **Common mistakes:** Mixing them up; forgetting that Type II depends on sample size and effect size.
 
 ### Q6 ⭐⭐⭐ 🟢 If the p-value is 0.03 and alpha is 0.05, what is your conclusion?
@@ -123,7 +123,11 @@ Output: `Simulated: 0.03347`, `Exact: 0.0335`. Only about 3.4% of lucky teams sh
 - 0.03 means about 3% chance of data this extreme if H0 were true.
 - It does not mean H1 is 97% likely true, and it does not say the effect is big.
 **Worked example:** Test of "average training hours equals 20" gives p = 0.03. Conclusion: evidence that average training hours differ from 20; then check by how much (e.g. 22 vs 20 hours) to judge if it matters.
-**Likely follow-ups:** 1) *What if alpha were 0.01?* Then fail to reject. 2) *Is the effect large?* The p-value cannot tell you (Q9).
+**Likely follow-ups:** 1) *What if alpha were 0.01?* Then fail to reject. 2) *Is the effect large?* The p-value cannot tell you ({{Q9}}).
+Interviewers often keep going from here, one question at a time (a typical chain):
+- *So would you ship it?* Not on p alone: weigh the size of the change and its interval against the cost ({{Part 8 Q9}}).
+- *You checked every day and stopped when p crossed 0.05?* Then 0.03 cannot be trusted; that is peeking ({{Part 8 Q11}}).
+- *You planned a 50/50 split but a large test came out 60/40?* That is a sample ratio mismatch; find the cause before reading any result ({{Part 8 Q29}}).
 **Common mistakes:** Saying "we proved H1"; ignoring the effect size.
 
 ### Q7 ⭐⭐⭐ 🟢 What is a t-test and when do you use it?
@@ -134,11 +138,11 @@ Output: `Simulated: 0.03347`, `Exact: 0.0335`. Only about 3.4% of lucky teams sh
 - It compares **means** of a numeric measure (salary, score, days).
 - t = (difference in means) divided by (typical sampling noise, the standard error). Big t means the gap is large compared with noise.
 - Used when the population standard deviation is unknown, which is almost always.
-- It needs roughly normal data or a decent sample (Q28).
+- It needs roughly normal data or a decent sample ({{Q28}}).
 **Formula in plain words:** one-sample t = (sample mean minus claimed mean) / (sample SD / square root of n).
-**Worked example:** Q1 data: mean 67.1, SD 4.79, n = 20, claimed 65. t = 2.1 / (4.79 / 4.472) = 1.961, p = 0.0647. At alpha 0.05, not significant.
-**Excel / Python:** Excel 2010+: `=T.TEST(range1, range2, 2, 3)` (two-tailed, unequal variance), not run in Excel here. Python code is in Q1.
-**Likely follow-ups:** 1) *Z vs t?* Q21. 2) *More than two groups?* ANOVA (Q18).
+**Worked example:** {{Q1}} data: mean 67.1, SD 4.79, n = 20, claimed 65. t = 2.1 / (4.79 / 4.472) = 1.961, p = 0.0647. At alpha 0.05, not significant.
+**Excel / Python:** Excel 2010+: `=T.TEST(range1, range2, 2, 3)` (two-tailed, unequal variance), not run in Excel here. Python code is in {{Q1}}.
+**Likely follow-ups:** 1) *Z vs t?* {{Q21}}. 2) *More than two groups?* ANOVA ({{Q18}}).
 **Common mistakes:** Using it for categories (use chi-square); using an independent test on paired data.
 
 ### Q8 ⭐⭐⭐ 🟢 What is the chi-square test and when do you use it?
@@ -150,7 +154,7 @@ Output: `Simulated: 0.03347`, `Exact: 0.0335`. Only about 3.4% of lucky teams sh
 - Build a table of counts. Work out **expected counts** assuming no relationship.
 - Chi-square adds up (observed minus expected) squared, divided by expected, over all cells. Big number means counts are far from "no link".
 **Formula in plain words:** chi-square = sum of (observed - expected)^2 / expected.
-**Worked example:** Sales: 30 left, 170 stayed. Support: 10 left, 190 stayed. Overall 20% left, so we would expect 20 leavers in each (of 200).
+**Worked example:** Sales: 30 left, 170 stayed. Support: 10 left, 190 stayed. Overall 10% left (40 of 400), so we would expect 20 leavers in each (of 200).
 **Excel / Python:**
 ```python
 import numpy as np
@@ -168,7 +172,7 @@ print("Chi-square:", round(result.statistic, 3))
 print("p-value:", round(result.pvalue, 5))
 ```
 Output: `Expected counts: [[20.0, 180.0], [20.0, 180.0]]`, `Chi-square: 11.111`, `p-value: 0.00086`. Attrition is clearly linked with department. (Excel: `=CHISQ.TEST(observed_range, expected_range)`, 2010+, not run in Excel here.)
-**Likely follow-ups:** 1) *Does it say which cell differs?* No; compare observed vs expected. 2) *Small counts?* Fisher's exact test (Q56).
+**Likely follow-ups:** 1) *Does it say which cell differs?* No; compare observed vs expected. 2) *Small counts?* Fisher's exact test ({{Q56}}).
 **Common mistakes:** Feeding percentages instead of counts; using it for numeric averages.
 
 ### Q9 ⭐⭐⭐ 🟢 What is the difference between statistical significance and practical significance?
@@ -201,7 +205,7 @@ print("p-value:", test_result.pvalue)
 print("Cohen's d:", round(average_gap / pooled_spread, 3))
 ```
 Output: `Average gap: 441.1`, `p-value: 9.075935740608802e-06`, `Cohen's d: 0.044`. Highly significant, yet the gap is under 5% of one standard deviation: almost no practical meaning.
-**Likely follow-ups:** 1) *How to judge practical?* Compare with cost, a pre-agreed minimum useful change, effect size (Q44). 2) *Opposite case?* Small sample, big effect, p above 0.05: not significant, but worth more data.
+**Likely follow-ups:** 1) *How to judge practical?* Compare with cost, a pre-agreed minimum useful change, effect size ({{Q44}}). 2) *Opposite case?* Small sample, big effect, p above 0.05: not significant, but worth more data.
 **Common mistakes:** Celebrating p less than 0.05 without checking size; dismissing a large but noisy effect.
 
 ### Q10 ⭐⭐⭐ 🟡 What does a p-value NOT tell you? What are the common misinterpretations?
@@ -213,9 +217,9 @@ Output: `Average gap: 441.1`, `p-value: 9.075935740608802e-06`, `Cohen's d: 0.04
 - Not effect size: tiny effects can have tiny p in big samples.
 - Not proof: p = 0.04 is not 96% certainty; p = 0.2 is not proof of no effect.
 - Not a pass/fail for truth: 0.049 and 0.051 are nearly the same evidence.
-- Not valid after cherry-picking tests (Q42).
+- Not valid after cherry-picking tests ({{Q42}}).
 **Worked example:** Attrition test gives p = 0.04. Wrong: "96% chance the new policy works." Right: "If the policy had no effect, results like ours would show up about 4% of the time."
-**Likely follow-ups:** 1) *What would give P(H0 true)?* A Bayesian analysis (Q67). 2) *Does a small p mean a large effect?* No.
+**Likely follow-ups:** 1) *What would give P(H0 true)?* A Bayesian analysis ({{Q67}}). 2) *Does a small p mean a large effect?* No.
 **Common mistakes:** All the above, especially "1 minus p is the chance I'm right".
 
 ### Q11 ⭐⭐⭐ 🟡 What does 'fail to reject the null hypothesis' mean, and why do we not say 'accept the null'?
@@ -224,10 +228,10 @@ Output: `Average gap: 441.1`, `p-value: 9.075935740608802e-06`, `Cohen's d: 0.04
 **Say this in the interview:** "Failing to reject means the data were not strong enough to rule out 'no effect'. It does not prove there is no effect; maybe my sample was too small or noisy. So I say 'insufficient evidence', not 'the null is true'."
 **Explain simply:**
 - Courtroom: "not guilty" does not mean "innocent", only "not proven".
-- A small sample has low power (Q26), so real effects can slip through.
+- A small sample has low power ({{Q26}}), so real effects can slip through.
 - Absence of evidence is not evidence of absence.
-**Worked example:** Q1's engagement test gave p = 0.065 with n = 20. We fail to reject "mean = 65". We do not claim the true mean is exactly 65; the 67.1 might be real, and a larger survey could settle it.
-**Likely follow-ups:** 1) *How to support "no difference"?* Equivalence tests or a narrow confidence interval around zero (Q65). 2) *What next?* More data.
+**Worked example:** {{Q1}}'s engagement test gave p = 0.065 with n = 20. We fail to reject "mean = 65". We do not claim the true mean is exactly 65; the 67.1 might be real, and a larger survey could settle it.
+**Likely follow-ups:** 1) *How to support "no difference"?* Equivalence tests or a narrow confidence interval around zero ({{Q65}}). 2) *What next?* More data.
 **Common mistakes:** Writing "the null is accepted/proven" in reports.
 
 ### Q12 ⭐⭐⭐ 🟡 What are the steps of a hypothesis test from start to finish?
@@ -238,10 +242,10 @@ Output: `Average gap: 441.1`, `p-value: 9.075935740608802e-06`, `Cohen's d: 0.04
 1. **Question and hypotheses:** H0: mean engagement = 65; H1: mean is different.
 2. **Alpha:** 0.05, set before looking at data.
 3. **Choose the test:** numeric average vs a target, so one-sample t-test; check data shape and independence.
-4. **Compute:** t = 1.961, p = 0.0647 (Q1 data).
+4. **Compute:** t = 1.961, p = 0.0647 ({{Q1}} data).
 5. **Decide:** p greater than 0.05, so fail to reject H0.
 6. **Communicate:** "Average is 67.1, about 2 points above target, but with 20 responses this could be chance; collect more data."
-**Likely follow-ups:** 1) *Where does the confidence interval fit?* Alongside step 6. 2) *Where does sample size planning fit?* Before step 1 (Q49).
+**Likely follow-ups:** 1) *Where does the confidence interval fit?* Alongside step 6. 2) *Where does sample size planning fit?* Before step 1 ({{Q49}}).
 **Common mistakes:** Picking the test or alpha after seeing the data; stopping at "significant" without a business conclusion.
 
 ### Q13 ⭐⭐⭐ 🟡 What is the difference between a one-sample, two-sample and paired t-test?
@@ -272,7 +276,7 @@ print("Paired p-value:", round(paired_result.pvalue, 6))
 print("Independent p-value:", round(independent_result.pvalue, 4))
 ```
 Output: `Average improvement: 4.2`, `Paired p-value: 5e-06`, `Independent p-value: 0.2488`. Everyone improved a little; the paired test sees that, while the independent test drowns it in person-to-person differences. (Excel: `=T.TEST(before, after, 2, 1)`; type 1 = paired, 2 = equal variance, 3 = unequal variance.)
-**Likely follow-ups:** 1) *Do paired groups need equal size?* Yes, pairs must match. 2) *Assumption for paired?* Differences roughly normal (Q28).
+**Likely follow-ups:** 1) *Do paired groups need equal size?* Yes, pairs must match. 2) *Assumption for paired?* Differences roughly normal ({{Q28}}).
 **Common mistakes:** Running an independent test on paired data (loses power, as above).
 
 ### Q14 ⭐⭐⭐ 🟡 Which test would you use to compare the average salary of two departments, and why?
@@ -282,7 +286,7 @@ Output: `Average improvement: 4.2`, `Paired p-value: 5e-06`, `Independent p-valu
 **Explain simply:**
 - Numeric outcome + two independent groups = two-sample t-test.
 - Welch's version does not require equal variances, so it is the safe default.
-- Check for outliers and skew first (Q63).
+- Check for outliers and skew first ({{Q63}}).
 **Worked example:** Monthly salary (thousand rupees) for 12 people in each department.
 **Excel / Python:**
 ```python
@@ -301,7 +305,7 @@ print("t:", round(test_result.statistic, 3))
 print("p-value:", test_result.pvalue)
 ```
 Output: `Sales mean: 53.0`, `Support mean: 41.75`, `t: 6.091`, `p-value: 8.661868427845476e-06`. Sales earns about 11,250 more on average; the gap is unlikely to be luck.
-**Likely follow-ups:** 1) *Three or more departments?* ANOVA (Q18). 2) *Skewed salaries?* Mann-Whitney (Q54).
+**Likely follow-ups:** 1) *Three or more departments?* ANOVA ({{Q18}}). 2) *Skewed salaries?* Mann-Whitney ({{Q54}}).
 **Common mistakes:** Using a paired test; using chi-square on salaries; ignoring outliers (a few executives can distort the mean).
 
 ### Q15 ⭐⭐⭐ 🟡 Which test would you use to check whether attrition is related to department, and why?
@@ -312,7 +316,7 @@ Output: `Sales mean: 53.0`, `Support mean: 41.75`, `t: 6.091`, `p-value: 8.66186
 - Build a department-by-outcome table of counts.
 - H0: attrition is independent of department; H1: they are related.
 - Significant result says "related", but not which department is the problem; compare observed vs expected per cell.
-**Worked example:** Q8 table: Sales 30 of 200 left (15%), Support 10 of 200 (5%). Chi-square = 11.11, p = 0.00086, so attrition is related to department. Excel: `=CHISQ.TEST(observed_range, expected_range)` (2010+, not run in Excel here); code in Q8.
+**Worked example:** {{Q8}} table: Sales 30 of 200 left (15%), Support 10 of 200 (5%). Chi-square = 11.11, p = 0.00086, so attrition is related to department. Excel: `=CHISQ.TEST(observed_range, expected_range)` (2010+, not run in Excel here); code in {{Q8}}.
 **Likely follow-ups:** 1) *Strength of link?* Cramer's V. 2) *Cause?* Association is not causation.
 **Common mistakes:** Using a t-test on 0/1 data; using percentages instead of counts; reading "related" as "department causes attrition".
 
@@ -325,7 +329,7 @@ Output: `Sales mean: 53.0`, `Support mean: 41.75`, `t: 6.091`, `p-value: 8.66186
 - One-tailed: H1 is "greater than" or "less than"; all the rejection area is on one end.
 - For the same data, the one-tailed p is half the two-tailed p, if the result lies in the predicted direction.
 - Switching to one-tailed to get under 0.05 is cheating.
-**Worked example:** Q1 data, H1: mean engagement is greater than 65.
+**Worked example:** {{Q1}} data, H1: mean engagement is greater than 65.
 **Excel / Python:**
 ```python
 import numpy as np
@@ -343,7 +347,7 @@ print("Two-tailed p:", round(two_sided.pvalue, 4))
 print("One-tailed p:", round(one_sided.pvalue, 4))
 ```
 Output: `Two-tailed p: 0.0647`, `One-tailed p: 0.0324`. Same data, different question; the one-tailed answer would be "significant", which is why the direction must be fixed in advance. (Excel `T.TEST` tails argument: 1 or 2.)
-**Likely follow-ups:** 1) *When is one-tailed fair?* Pre-registered direction with no interest in the other side. 2) *Link to CI?* Two-tailed matches a two-sided interval (Q64).
+**Likely follow-ups:** 1) *When is one-tailed fair?* Pre-registered direction with no interest in the other side. 2) *Link to CI?* Two-tailed matches a two-sided interval ({{Q64}}).
 **Common mistakes:** Choosing the tail after seeing the data.
 
 ### Q17 ⭐⭐⭐ 🟡 Which is worse, a Type I or a Type II error? Give a business example for each.
@@ -389,8 +393,8 @@ print("p-value:", anova_result.pvalue)
 print("3 tests:", round(false_alarm_three_tests, 3))
 print("10 tests:", round(false_alarm_ten_tests, 3))
 ```
-Output: `F: 32.98`, `p-value: 3.2287550303309574e-06`, `3 tests: 0.143`, `10 tests: 0.401`. At least one group differs; a post-hoc test (Q36) says which. (The 14.3% and 40% assume independent tests; pairwise tests overlap, so treat them as a guide.)
-**Likely follow-ups:** 1) *Significant ANOVA, then what?* Tukey post-hoc (Q36). 2) *Only two groups?* ANOVA equals a t-test.
+Output: `F: 32.98`, `p-value: 3.2287550303309574e-06`, `3 tests: 0.143`, `10 tests: 0.401`. At least one group differs; a post-hoc test ({{Q36}}) says which. (The 14.3% and 40% assume independent tests; pairwise tests overlap, so treat them as a guide.)
+**Likely follow-ups:** 1) *Significant ANOVA, then what?* Tukey post-hoc ({{Q36}}). 2) *Only two groups?* ANOVA equals a t-test.
 **Common mistakes:** Running repeated t-tests; thinking a significant F says which group differs.
 
 ### Q19 ⭐⭐⭐ 🟡 How does sample size affect the p-value and the conclusion of a test?
@@ -400,7 +404,7 @@ Output: `F: 32.98`, `p-value: 3.2287550303309574e-06`, `3 tests: 0.143`, `10 tes
 **Explain simply:**
 - Noise (standard error) shrinks with the square root of n.
 - Same average gap, more people: more convincing.
-- Small n: low power, risk of a Type II error. Huge n: significant but maybe meaningless (Q50).
+- Small n: low power, risk of a Type II error. Huge n: significant but maybe meaningless ({{Q50}}).
 **Worked example:** The same 0.5-point gap in engagement scores (SD 5), two groups of equal size:
 **Excel / Python:**
 ```python
@@ -418,7 +422,7 @@ for people_per_group in [20, 100, 500, 2000]:
     print(people_per_group, round(t_statistic, 2), round(p_value, 4))
 ```
 Output: `20 0.32 0.7536`, `100 0.71 0.4803`, `500 1.58 0.1142`, `2000 3.16 0.0016`. The gap never changed; only n did.
-**Likely follow-ups:** 1) *How to plan n?* Power analysis (Q49). 2) *Does a large n fix bias?* No.
+**Likely follow-ups:** 1) *How to plan n?* Power analysis ({{Q49}}). 2) *Does a large n fix bias?* No.
 **Common mistakes:** Thinking significance proves importance; running a tiny pilot and concluding "no effect".
 
 ### Q20 ⭐⭐ 🟢 What is a test statistic?
@@ -458,7 +462,7 @@ Test statistic (t): 2.5
 ```
 The sample average sits 2.5 standard errors above the claim, which is quite far.
 **Likely follow-ups:**
-- *What do you do with it next?* Convert it to a p-value, or compare it with a critical value (Q22).
+- *What do you do with it next?* Convert it to a p-value, or compare it with a critical value ({{Q22}}).
 - *Is a bigger statistic always better?* It means stronger evidence against the null, not a bigger real-world effect.
 **Common mistakes:** Treating the test statistic as the p-value; forgetting that it depends on sample size (the same gap gives a bigger statistic with more data).
 
@@ -468,7 +472,7 @@ The sample average sits 2.5 standard errors above the claim, which is quite far.
 **Say this in the interview:** "A z-test is used when the population standard deviation is known or the sample is very large. A t-test is used when I only have the sample's SD, which is almost always the case in real HR data. The t distribution has fatter tails to allow for that extra uncertainty, and it becomes the same as z as the sample grows."
 **Explain simply:**
 - **z-test:** uses the normal curve; needs a known population SD (rare), or is used as an approximation for proportions and very large samples.
-- **t-test:** uses the t distribution, which depends on **degrees of freedom** (Q23, roughly sample size minus 1).
+- **t-test:** uses the t distribution, which depends on **degrees of freedom** ({{Q23}}, roughly sample size minus 1).
 - With small samples the t cut-off is bigger, so you need stronger evidence before claiming a difference.
 - With around 100+ observations the two give nearly identical answers.
 **Formula in plain words:** Both are (sample mean minus claimed mean) divided by standard error. z uses the true population SD; t uses the sample SD.
@@ -497,7 +501,7 @@ n = 1000  t cut-off: 1.962
 ```
 With 5 people you need a gap of 2.78 standard errors; with 1000 people almost the same as z (1.96).
 **Likely follow-ups:**
-- *Which would you use for a proportion?* A z-test (Q30), because the SD is determined by the proportion itself.
+- *Which would you use for a proportion?* A z-test ({{Q30}}), because the SD is determined by the proportion itself.
 - *Does t need normal data?* Roughly normal data for small samples; the central limit theorem helps for large ones.
 **Common mistakes:** Saying "z for large samples, t for small" without mentioning the known-SD condition; using z just because n is above 30 when the SD is estimated (t is still technically correct).
 
@@ -509,10 +513,10 @@ With 5 people you need a gap of 2.78 standard errors; with 1000 people almost th
 - Pick **alpha** (for example 5%) first.
 - The critical value marks the edge of the extreme zone on the test statistic's curve.
 - Two-tailed test: alpha is split, 2.5% in each tail, so there are two cut-offs (plus and minus).
-- One-tailed test: all 5% sits in one tail, so the cut-off is closer to zero (Q16).
+- One-tailed test: all 5% sits in one tail, so the cut-off is closer to zero ({{Q16}}).
 - Decision: statistic inside the rejection region means reject the null; otherwise fail to reject. This gives the same decision as comparing p-value with alpha.
 **Formula in plain words:** The critical value is the point on the curve that leaves alpha of the area in the tail(s). Reject if |t| is greater than the critical value (two-tailed).
-**Worked example:** 36 employees means 35 degrees of freedom. The observed t from Q20 is 2.5.
+**Worked example:** 36 employees means 35 degrees of freedom. The observed t from {{Q20}} is 2.5.
 **Excel / Python:**
 ```python
 from scipy import stats
@@ -599,7 +603,7 @@ The gaps must sum to zero, so once four are known the fifth is fixed. Dividing b
 **What the interviewer is checking:** Whether you see alpha as a risk you choose, not a result you calculate.
 **Say this in the interview:** "Alpha is the Type I error rate I am willing to accept: the chance of rejecting a null hypothesis that is actually true. If I set alpha at 5% and the null is true, I will wrongly raise a false alarm in about 1 test out of 20."
 **Explain simply:**
-- **Type I error:** a false alarm, rejecting the null when it is true (Q5).
+- **Type I error:** a false alarm, rejecting the null when it is true ({{Q5}}).
 - Alpha is set **before** the test; it is the upper limit on that risk.
 - It only applies when the null is true; it says nothing about how often you are right when there really is an effect.
 - Lowering alpha means fewer false alarms but more missed real effects (Type II errors).
@@ -630,8 +634,8 @@ Share of false alarms: 0.0528
 ```
 About 5% of tests cried wolf even though nothing was going on, which is exactly what alpha = 0.05 promises (the small gap from 0.05 is simulation noise).
 **Likely follow-ups:**
-- *Is alpha the probability my result is wrong?* No; it is the false-alarm rate across tests when the null is true (Q47).
-- *What if I run many tests?* The overall false-alarm chance grows (Q45).
+- *Is alpha the probability my result is wrong?* No; it is the false-alarm rate across tests when the null is true ({{Q47}}).
+- *What if I run many tests?* The overall false-alarm chance grows ({{Q45}}).
 **Common mistakes:** Treating alpha as the p-value; picking alpha after seeing the data.
 
 ### Q25 ⭐⭐ 🟢 What is a confidence interval and how does it relate to a hypothesis test?
@@ -674,7 +678,7 @@ Output:
 95% CI: 2.78 to 4.02
 Claimed mean inside interval? True
 ```
-3.0 is inside the interval, so we cannot reject a true average of 3.0 at 5%, matching the t-test in Q29 (p = 0.195).
+3.0 is inside the interval, so we cannot reject a true average of 3.0 at 5%, matching the t-test in {{Q29}} (p = 0.195).
 **Likely follow-ups:**
 - *Does a 99% interval come out wider?* Yes; more confidence needs a wider net.
 - *Why prefer the interval?* It shows the plausible size of the difference, not just significant or not.
@@ -688,7 +692,7 @@ Claimed mean inside interval? True
 - Think of a smoke alarm: power is the chance it rings when there really is a fire.
 - Low power means real differences are often missed (Type II error).
 - Four levers: **sample size** (more data), **effect size** (bigger real gap is easier to see), **variability** (noisy data hides gaps), **alpha** (a looser alpha detects more but allows more false alarms).
-- You usually fix alpha at 0.05 and the target power at 0.80, then solve for the sample size you need (Q49).
+- You usually fix alpha at 0.05 and the target power at 0.80, then solve for the sample size you need ({{Q49}}).
 **Formula in plain words:** power = probability of rejecting the null when the alternative is true = 1 − beta.
 **Worked example:** Comparing two groups with a t-test at alpha 0.05, effect size Cohen's d (gap measured in SDs): small 0.2, medium 0.5, large 0.8.
 **Excel / Python:**
@@ -718,7 +722,7 @@ effect 0.8  n per group 200  power 1.0
 A medium effect (0.5) needs about 64 people per group to reach 80% power; with 20 per group you would catch it only 34% of the time.
 **Likely follow-ups:**
 - *Why does a small study often give "not significant"?* Low power, not necessarily no effect.
-- *Can power be too high?* With huge samples even trivial effects become significant (Q50).
+- *Can power be too high?* With huge samples even trivial effects become significant ({{Q50}}).
 **Common mistakes:** Calling power the probability the null is false; calculating power after the fact from the observed result.
 
 ### Q27 ⭐⭐ 🟡 What is the relationship between alpha, beta and power?
@@ -761,7 +765,7 @@ Going from alpha 0.10 to 0.01 cuts false alarms but drops power from 80% to 45%.
 **What the interviewer is checking:** Whether you know when the test can be trusted and how to check it.
 **Say this in the interview:** "The t-test assumes independent observations, data that is roughly normal (or a large enough sample), no extreme outliers, and for the classic two-sample version, similar spread in both groups. If the spreads differ I use Welch's t-test, and if the data is badly skewed with a small sample I use a rank-based test."
 **Explain simply:**
-- **Independence:** one employee's value must not influence another's (the same person counted twice breaks it; before/after on the same person needs the paired test, Q37).
+- **Independence:** one employee's value must not influence another's (the same person counted twice breaks it; before/after on the same person needs the paired test, {{Q37}}).
 - **Normality:** the sample averages should be roughly bell-shaped; matters mainly for small samples (under about 30) because of the central limit theorem.
 - **No extreme outliers:** one CEO salary can swamp an average.
 - **Equal variance** (two-sample only): Welch's t-test removes this need.
@@ -798,7 +802,7 @@ Welch t: -2.639  p: 0.0107
 ```
 Both checks pass (p above 0.05), so the test is trustworthy; the department averages differ significantly.
 **Likely follow-ups:**
-- *What if data is skewed?* Large samples are fine; small ones, use Mann-Whitney (Q54) or a transformation.
+- *What if data is skewed?* Large samples are fine; small ones, use Mann-Whitney ({{Q54}}) or a transformation.
 - *Do you test assumptions with p-values only?* No, also plot a histogram; formal tests are too sensitive with big samples.
 **Common mistakes:** Ignoring independence (the most damaging assumption); believing the raw data must be perfectly normal for any n.
 
@@ -852,7 +856,7 @@ t is below the cut-off and p is above 0.05, so not significant. Excel (2010+; no
 **Likely follow-ups:**
 - *Would a one-sided test change it?* p would be about 0.097, still above 0.05.
 - *What would make it significant?* More data or a bigger gap (about 0.62 years with the same SD and n).
-**Common mistakes:** Using 1.96 (z) instead of 2.064 (t); dividing by n instead of √n; saying "accept H0" instead of "fail to reject" (Q11).
+**Common mistakes:** Using 1.96 (z) instead of 2.064 (t); dividing by n instead of √n; saying "accept H0" instead of "fail to reject" ({{Q11}}).
 
 ### Q30 ⭐⭐ 🟡 Calculate a z-test for proportions: 120 of 400 employees say they would leave; the claimed rate is 25%. What is z and what do you conclude?
 **Asked at:** commonly asked (no company-specific report found)
@@ -946,7 +950,7 @@ Not significant either way. Excel (2010+; not run in Excel here): put observed c
 **Likely follow-ups:**
 - *What is the Yates correction?* A small adjustment for 2x2 tables that makes the test slightly more cautious.
 - *Which group drives the result?* Look at observed versus expected per cell.
-**Common mistakes:** Using percentages instead of counts; concluding "no discrimination" from a non-significant result (low power, Q26); mixing up row and column totals when computing expected counts.
+**Common mistakes:** Using percentages instead of counts; concluding "no discrimination" from a non-significant result (low power, {{Q26}}); mixing up row and column totals when computing expected counts.
 
 ### Q32 ⭐⭐ 🟡 What are the assumptions of the chi-square test of independence?
 **Asked at:** commonly asked (no company-specific report found)
@@ -986,10 +990,10 @@ Expected counts:
 Smallest expected count: 2.0
 Fisher exact p-value: 0.582
 ```
-Expected counts of 2 break the rule, so chi-square is unreliable here and Fisher's exact test is the right tool (Q56).
+Expected counts of 2 break the rule, so chi-square is unreliable here and Fisher's exact test is the right tool ({{Q56}}).
 **Likely follow-ups:**
 - *Does the test show causation?* No, only association.
-- *Large samples?* Then everything tiny becomes significant; check effect size (Q44).
+- *Large samples?* Then everything tiny becomes significant; check effect size ({{Q44}}).
 **Common mistakes:** Checking observed rather than expected counts; running it on percentages; counting the same employee in multiple rows.
 
 ### Q33 ⭐⭐ 🟡 What is the chi-square goodness-of-fit test? Give an example with attendance by weekday.
@@ -1031,7 +1035,7 @@ Chi-square: 8.846  df: 4  p: 0.0651
 The Monday spike looks big, but the test says it is within what chance could produce at the 5% level. Excel (2010+; not run in Excel here): `=CHISQ.TEST(observed_range, expected_range)` returns 0.0651.
 **Likely follow-ups:**
 - *Expected shares not equal?* Use your own shares, for example 25% Monday if five-day staffing differs.
-- *How does it differ from the independence test?* One variable versus a pattern, not two variables versus each other (Q57).
+- *How does it differ from the independence test?* One variable versus a pattern, not two variables versus each other ({{Q57}}).
 **Common mistakes:** Using percentages instead of counts; wrong degrees of freedom; assuming "equal" is the only possible null.
 
 ### Q34 ⭐⭐ 🟡 What are the null and alternative hypotheses in one-way ANOVA, and how do you read the F-statistic?
@@ -1043,7 +1047,7 @@ The Monday spike looks big, but the test says it is within what chance could pro
 - **Between-group variation:** how far the team averages sit from the overall average.
 - **Within-group variation:** how much people differ inside their own team (the noise).
 - F near 1 means the team differences are no bigger than noise; large F means real differences. The p-value comes from the F distribution.
-- ANOVA only says "somewhere there is a difference"; follow-up tests find where (Q36).
+- ANOVA only says "somewhere there is a difference"; follow-up tests find where ({{Q36}}).
 **Formula in plain words:** F = (between-group variance) / (within-group variance), each being a sum of squares divided by its degrees of freedom.
 **Worked example:** Engagement scores (out of 10), 6 employees in each of 3 teams.
 **Excel / Python:**
@@ -1087,7 +1091,7 @@ F from scipy: 11.14  p: 0.0011
 F = 11.1 with p = 0.001 means the team averages (6.7, 7.8, 5.7) differ by more than chance would explain. Excel: Data tab, Data Analysis (ToolPak), "Anova: Single Factor" (not run in Excel here).
 **Likely follow-ups:**
 - *Can F be negative?* No; it is a ratio of variances, so zero or higher.
-- *Which team differs?* Post-hoc test (Q36).
+- *Which team differs?* Post-hoc test ({{Q36}}).
 **Common mistakes:** Writing H1 as "all means differ"; reading a significant F as "every pair differs"; ignoring that it compares means, not spread.
 
 ### Q35 ⭐⭐ 🟡 What are the assumptions of ANOVA?
@@ -1101,7 +1105,7 @@ F = 11.1 with p = 0.001 means the team averages (6.7, 7.8, 5.7) differ by more t
 - Numeric outcome, categorical grouping.
 - Balanced group sizes make ANOVA more forgiving.
 **Formula in plain words:** Not a formula question; use Levene (spread), Shapiro-Wilk or a Q-Q plot (normality).
-**Worked example:** The engagement scores from Q34. Scores are whole numbers from a rating scale, so the Shapiro test is picky here.
+**Worked example:** The engagement scores from {{Q34}}. Scores are whole numbers from a rating scale, so the Shapiro test is picky here.
 **Excel / Python:**
 ```python
 import numpy as np
@@ -1145,7 +1149,7 @@ Spread is fine. The Shapiro test flags non-normality, which is common with whole
 - **Bonferroni:** divide alpha by the number of comparisons (0.05 / 3 = 0.0167 for three pairs); simple but conservative.
 - Report the differences and their confidence intervals, not just the p-values.
 **Formula in plain words:** Compare each pair of group means, but judge each pair against a stricter cut-off than 5% so the overall error stays at 5%.
-**Worked example:** The three teams from Q34.
+**Worked example:** The three teams from {{Q34}}.
 **Excel / Python:**
 ```python
 import numpy as np
@@ -1170,7 +1174,7 @@ Team B vs C  p: 0.0008
 ```
 Only Team B versus Team C is clearly different; the gap between B and A is borderline. Excel has no built-in Tukey; the ToolPak gives only the overall ANOVA.
 **Likely follow-ups:**
-- *Why not just run three t-tests?* The error rate inflates (Q18, Q39).
+- *Why not just run three t-tests?* The error rate inflates ({{Q18}}, {{Q39}}).
 - *Tukey versus Bonferroni?* Tukey is less conservative for all pairs.
 **Common mistakes:** Running post-hoc tests when ANOVA was not significant; ignoring the adjustment.
 
@@ -1243,7 +1247,7 @@ The paired test sees that nearly everyone improved (p = 0.0004). The wrong indep
 
 **Worked example:** "Does attrition differ across 4 departments?" The outcome is a category (left or stayed), the groups are independent, so chi-square test of independence. "Is the salary of men and women different?" Number, 2 independent groups: Welch t-test.
 **Likely follow-ups:**
-- *What if normality fails?* Non-parametric alternative (Q53).
+- *What if normality fails?* Non-parametric alternative ({{Q53}}).
 - *Two numeric variables?* That is correlation or regression, not these tests.
 **Common mistakes:** Picking a test by name recognition; running a t-test on categories or chi-square on averages; skipping the paired versus independent question.
 
@@ -1338,7 +1342,7 @@ Output: `rates: 0.2025 0.15`, `p-value: 0.0513`, `difference: 0.0525 95% CI: -0.
 **Explain simply:**
 - Each extra try is another lottery ticket for a false alarm.
 - Common forms: dropping "outliers" until the result works, testing many sub-groups, stopping data collection the moment p dips below 0.05, switching metrics.
-- Defences: pre-plan, correct for multiple tests (Q39), report effect size and interval, hold out data for confirmation, be open about everything tried.
+- Defences: pre-plan, correct for multiple tests ({{Q39}}), report effect size and interval, hold out data for confirmation, be open about everything tried.
 **Worked example:** Simulation: two groups with no real difference, and the analyst checks 20 metrics. The best-looking metric reaches p below 0.05 in about 65% of such experiments.
 **Excel / Python:**
 ```python
@@ -1415,7 +1419,7 @@ Output: `Population mean: 45.47  SD: 42.6`, `Mean of sample means: 45.47`, `SD o
 - The p-value depends on sample size; effect size does not.
 - Managers act on size, so effect size is the headline.
 **Formula in plain words:** Cohen's d = (mean of group 2 minus mean of group 1) divided by the pooled standard deviation.
-**Worked example:** Small study, 40 per group: engagement rises 6 points, d = 0.36, p = 0.115 (not significant, but not small). Huge study, 20,000 per group: gap is 0.5 points, d = 0.045, p = 8e-06 (significant, but trivial).
+**Worked example:** Small study, 40 per group: engagement rises about 4.7 points, d = 0.36, p = 0.115 (not significant, but not small). Huge study, 20,000 per group: gap is 0.5 points, d = 0.045, p = 8e-06 (significant, but trivial).
 **Excel / Python:**
 ```python
 import numpy as np
@@ -1489,7 +1493,7 @@ Output: `0.6415`, `1.0`, `0.0025`, `0.0488`. After the fix the combined risk is 
 **Explain simply:**
 - Proportion: share of "yes" outcomes (offers accepted out of offers made).
 - Under the null we pool both groups to get one overall rate, and measure how many standard errors apart the two observed rates are.
-- Conditions: independent offers, and enough expected yes and no counts (about 5 or more in each cell). Otherwise use Fisher's exact test (Q56).
+- Conditions: independent offers, and enough expected yes and no counts (about 5 or more in each cell). Otherwise use Fisher's exact test ({{Q56}}).
 - Report the difference and its interval, not just the p-value.
 **Formula in plain words:** z = (rate 1 minus rate 2) divided by sqrt(pooled rate x (1 - pooled rate) x (1/n1 + 1/n2)).
 **Worked example:** Recruiter A: 66 of 100 offers accepted. Recruiter B: 48 of 100. Gap is 18 points; z = 2.571; p = 0.0101, so the difference is unlikely to be luck.
@@ -1716,7 +1720,7 @@ Output: `standard error: 1.5  z: 2.0  p: 0.0455`, `single employee z: 1.5`. Samp
 - Non-parametric: ranks the values (1st, 2nd, 3rd) and works with the ranks, so extreme values have limited influence.
 - Trade-off: when assumptions hold, parametric tests are a little more powerful; when they fail, non-parametric tests are safer.
 - Pairs: t-test and Mann-Whitney (two groups); paired t-test and Wilcoxon signed-rank (before and after); ANOVA and Kruskal-Wallis (3+ groups).
-**Worked example:** Comparing time-to-hire for two teams with a couple of extreme delays: use Mann-Whitney (see Q54). Comparing average satisfaction across 300 employees in two branches with symmetric scores: a t-test is fine.
+**Worked example:** Comparing time-to-hire for two teams with a couple of extreme delays: use Mann-Whitney (see {{Q54}}). Comparing average satisfaction across 300 employees in two branches with symmetric scores: a t-test is fine.
 **Likely follow-ups:** 1) *Do non-parametric tests assume nothing?* They still need independent observations. 2) *Which compares medians?* Roughly, Mann-Whitney compares overall ranking, which is often read as a shift in medians.
 **Common mistakes:** Thinking non-parametric means "no assumptions"; using a t-test on heavy-tailed data by habit.
 
@@ -1844,7 +1848,7 @@ Output: `chi-square = 12.5  df = 2  p = 0.0019`, `Expected counts: [[20.0, 80.0]
 **What the interviewer is checking:** Do you know it studies two grouping factors at once, plus their interaction?
 **Say this in the interview:** "A two-way ANOVA compares average outcomes across two categorical factors together, for example salary by department and by gender, and also checks whether the two factors interact. It gives one F-test and p-value for each factor and one for the interaction."
 **Explain simply:**
-- **One-way ANOVA** (Q18) uses one factor; **two-way** uses two.
+- **One-way ANOVA** ({{Q18}}) uses one factor; **two-way** uses two.
 - Three questions are answered: does department matter, does gender matter, and does the effect of one depend on the other?
 - An **interaction** means the gap changes by group, for example a pay gap that exists in Tech but not in HR.
 - Same assumptions as ANOVA: independent observations, roughly normal residuals, similar spread in every cell.
@@ -1893,7 +1897,7 @@ Reading it: department has p near 0 (salaries really differ by department); gend
 - **Q-Q plot**: points should hug a straight line; curves mean skew.
 - **Skewness** near 0 is good; salaries are usually skewed to the right.
 - **Shapiro-Wilk test**: null hypothesis is "data is normal", so a small p-value is bad news for normality.
-- With about 30+ per group, the t-test usually holds up; with tiny or very skewed samples use a rank-based test (Q63).
+- With about 30+ per group, the t-test usually holds up; with tiny or very skewed samples use a rank-based test ({{Q54}}).
 **Worked example:** Two made-up samples of 40. Tenure looks normal; salary is right-skewed.
 **Excel / Python:**
 ```python
@@ -1989,10 +1993,10 @@ F = 38.2, p = 0.000008: team A's overtime is far more variable than team B's.
 **What the interviewer is checking:** Do you understand why many tests inflate false alarms, and the simplest fix?
 **Say this in the interview:** "Bonferroni divides the significance level by the number of tests. With 5 tests at 0.05, each must have p below 0.01. It keeps the chance of even one false alarm across all tests at about 5%, but it is conservative."
 **Explain simply:**
-- Each extra test gives another chance of a false positive (Q39, Q45).
+- Each extra test gives another chance of a false positive ({{Q39}}, {{Q45}}).
 - Bonferroni makes the bar stricter for every test: adjusted alpha = alpha / number of tests.
 - Equivalent: multiply each p-value by the number of tests and compare with 0.05.
-- Downside: it can miss real effects, especially with many tests (see FDR, Q68).
+- Downside: it can miss real effects, especially with many tests (see FDR, {{Q68}}).
 **Formula in plain words:** New alpha = original alpha divided by the number of tests. Symbols: α* = α / m.
 **Worked example:** Attrition compared across 5 departments with these p-values: 0.004, 0.020, 0.030, 0.200, 0.600. Unadjusted, three look significant. Adjusted alpha is 0.05/5 = 0.01, so only the first survives.
 **Excel / Python:**
@@ -2020,7 +2024,7 @@ Only p = 0.004 passes. The 0.02 and 0.03 results could easily be luck given five
 **Explain simply:**
 - An **outlier** is a value far from the rest (a typo like 250 instead of 50, or a real executive salary).
 - The mean and t-test are sensitive to outliers because they inflate the SD and shift the mean.
-- **Robust options**: Mann-Whitney (works on ranks), median-based comparison, trimmed mean, log transform, bootstrap (Q72).
+- **Robust options**: Mann-Whitney (works on ranks), median-based comparison, trimmed mean, log transform, bootstrap ({{Q72}}).
 - Always document what you did.
 **Worked example:** Overtime hours for two teams. Team B has a data-entry error of 250.
 **Excel / Python:**
@@ -2077,7 +2081,7 @@ print("95% CI", round(interval.low, 2), "to", round(interval.high, 2))
 print("p-value", round(result.pvalue, 4))
 ```
 The 95% interval (0.71 to 6.22) excludes zero and p = 0.0143, below 0.05. Consistent.
-**Likely follow-ups:** 1) *CI includes zero, so is there no effect?* No, only that the data cannot rule it out (Q65). 2) *Does it work for one-sided tests?* Only with a one-sided interval.
+**Likely follow-ups:** 1) *CI includes zero, so is there no effect?* No, only that the data cannot rule it out ({{Q65}}). 2) *Does it work for one-sided tests?* Only with a one-sided interval.
 **Common mistakes:** Saying a 95% CI means 95% chance the true value is inside this one interval; comparing two separate CIs for overlap instead of testing the difference.
 
 ### Q65 ⭐ 🟡 Does a high p-value prove the two groups are the same?
@@ -2085,8 +2089,8 @@ The 95% interval (0.71 to 6.22) excludes zero and p = 0.0143, below 0.05. Consis
 **What the interviewer is checking:** Do you know "no evidence of a difference" is not "evidence of no difference"?
 **Say this in the interview:** "No. A high p-value only says the data did not give strong enough evidence of a difference. It could be that the groups really are the same, or that the sample was too small to see a real difference. To claim similarity you need a confidence interval that is narrow around zero or an equivalence test."
 **Explain simply:**
-- We only "fail to reject" the null (Q11), we never prove it.
-- Low **power** (Q26) means a real gap often goes unnoticed.
+- We only "fail to reject" the null ({{Q11}}), we never prove it.
+- Low **power** ({{Q26}}) means a real gap often goes unnoticed.
 - The confidence interval shows what is still possible: a wide interval is a warning sign.
 - To show similarity on purpose, use an **equivalence test** (TOST) with a margin that you define as "close enough".
 **Worked example:** Six employees per group; the gap is 8.7 points, but p = 0.075.
@@ -2112,7 +2116,7 @@ power = TTestIndPower().power(effect_size=effect_size, nobs1=6, alpha=0.05)
 print("power", round(power, 2))
 ```
 The interval runs from -1.0 to 18.4, so a gap as large as 18 points is still possible. Power is only 0.44, so the test would miss a gap like this more than half the time. The groups are not shown to be the same.
-**Likely follow-ups:** 1) *What would you do?* Collect more data (Q49). 2) *How to prove equivalence?* TOST.
+**Likely follow-ups:** 1) *What would you do?* Collect more data ({{Q49}}). 2) *How to prove equivalence?* TOST.
 **Common mistakes:** Telling a manager "the training had no effect" from a p of 0.075 on six people.
 
 ### Q66 ⭐ 🟡 What is the difference between a Z-test and a t-test for proportions in practice, and which do analysts usually run?
@@ -2155,7 +2159,7 @@ z = 2.19, p = 0.0285, so the acceptance rates differ at 5%. z squared (4.8) equa
 **Explain simply:**
 - **Prior**: what we believed before the data. **Posterior**: belief after seeing it.
 - A **credible interval** really does mean "95% probability the value lies here", unlike a confidence interval.
-- The p-value never gives the probability that your hypothesis is true (Q47).
+- The p-value never gives the probability that your hypothesis is true ({{Q47}}).
 - Results can depend on the prior, especially with little data.
 **Formula in plain words:** Posterior belief is proportional to prior belief times how well the data fits. Symbols: P(H | data) is proportional to P(data | H) x P(H).
 **Worked example:** 45 of 100 offers accepted. Does the true acceptance rate beat 40%?
@@ -2229,7 +2233,7 @@ With no correction: 21 flagged, 3 of them false. Bonferroni flags 8 (all real, b
 **What the interviewer is checking:** Do you understand how small, underpowered studies mislead even when significant?
 **Say this in the interview:** "A Type S (sign) error is concluding the effect goes in the wrong direction. A Type M (magnitude) error is overstating its size. Both are worse in low-power studies: the only results that reach significance are the lucky exaggerated ones."
 **Explain simply:**
-- Type I/II (Q5) are about whether an effect exists; S and M are about what a **significant** result tells you.
+- Type I/II ({{Q5}}) are about whether an effect exists; S and M are about what a **significant** result tells you.
 - With a noisy small sample, only big estimates pass p < 0.05, so significant results overstate the truth.
 - Some significant results even point the wrong way.
 - Remedy: bigger samples, report intervals, and do not over-trust a surprising finding from a small study.
@@ -2255,7 +2259,7 @@ print("average gap among significant ones", round(np.abs(significant_gaps).mean(
 print("share with the wrong sign (Type S)", round((significant_gaps < 0).mean(), 2))
 ```
 Only 6% of studies were significant, and those reported an average gap of 7.3 points (7 times too big, Type M). About 22% of the significant ones had the wrong sign (Type S).
-**Likely follow-ups:** 1) *How to avoid?* Plan for adequate power (Q49, Q70). 2) *Does it affect large studies?* Much less.
+**Likely follow-ups:** 1) *How to avoid?* Plan for adequate power ({{Q49}}, {{Q70}}). 2) *Does it affect large studies?* Much less.
 **Common mistakes:** Treating a significant result from a tiny sample as the true effect size.
 
 ### Q70 ⭐ 🔴 What is the minimum detectable effect, and how does it connect to power?
@@ -2263,7 +2267,7 @@ Only 6% of studies were significant, and those reported an average gap of 7.3 po
 **What the interviewer is checking:** Can you link sample size, power and the smallest effect worth detecting?
 **Say this in the interview:** "The minimum detectable effect is the smallest true difference my test would reliably catch, usually with 80% power at alpha 0.05. A bigger sample lowers it. I choose it from the business side: the smallest change that would matter, then I compute the sample size needed."
 **Explain simply:**
-- **Power** (Q26) is the chance of detecting a real effect, commonly set at 80%.
+- **Power** ({{Q26}}) is the chance of detecting a real effect, commonly set at 80%.
 - Fix alpha, power and sample size, and the MDE follows; fix MDE and you get the needed sample size.
 - Halving the MDE needs about 4 times the sample, because precision grows with the square root of n.
 - Used in A/B test planning (Part 8).
@@ -2362,7 +2366,7 @@ print("observed gap", round(observed_gap, 3))
 print("95% bootstrap interval", round(low, 2), "to", round(high, 2))
 ```
 The bootstrap interval for the gap is 0.32 to 1.62 years. It excludes zero, so the gap is unlikely to be luck. (For comparison, the Welch t-test p-value on this data is 0.012.)
-**Likely follow-ups:** 1) *How many resamples?* Typically 1,000 to 10,000. 2) *Bootstrap versus permutation?* Bootstrap gives intervals; permutation gives a p-value under the null (Q73).
+**Likely follow-ups:** 1) *How many resamples?* Typically 1,000 to 10,000. 2) *Bootstrap versus permutation?* Bootstrap gives intervals; permutation gives a p-value under the null ({{Q73}}).
 **Common mistakes:** Resampling without replacement; bootstrapping a sample that is not representative.
 
 ### Q73 ⭐ 🔴 What is a permutation test and when would you use it?
@@ -2406,9 +2410,9 @@ Only about 0.9% of random shuffles gave a gap as big as the real one, so p is ab
 **What the interviewer is checking:** Do you separate "unlikely to be chance" from "big enough to matter"?
 **Say this in the interview:** "With a very large sample, even a tiny gap becomes statistically significant, because the test can detect almost any difference. But significance says the effect is probably not zero, not that it is useful. I check the effect size and the cost and benefit before recommending anything."
 **Explain simply:**
-- The p-value shrinks as the sample grows, even if the effect stays tiny (Q19, Q50).
+- The p-value shrinks as the sample grows, even if the effect stays tiny ({{Q19}}, {{Q50}}).
 - **Practical significance** asks if the change is big enough to justify the cost.
-- Report the effect size and the confidence interval, not only the p-value (Q44).
+- Report the effect size and the confidence interval, not only the p-value ({{Q44}}).
 - Agree beforehand what "meaningful" means, for example a 3-point rise.
 **Worked example:** A wellness app for a big company: 50,000 employees without it and 50,000 with it, engagement on a 0-100 scale (made up).
 **Excel / Python:**
@@ -2427,5 +2431,56 @@ print("gap in points", round(gap, 2), "p-value", round(result.pvalue, 5))
 print("effect size (gap / SD)", round(gap / 12, 3))
 ```
 The gain of 0.27 points is highly significant (p = 0.00045), but the effect size of 0.022 SD is negligible. If the app costs crores to run, it is not worth it for that.
-**Likely follow-ups:** 1) *What would you recommend?* Do not roll out on this evidence. 2) *What is the opposite case?* A big effect that is not significant because of small samples (Q65).
+**Likely follow-ups:** 1) *What would you recommend?* Do not roll out on this evidence. 2) *What is the opposite case?* A big effect that is not significant because of small samples ({{Q65}}).
 **Common mistakes:** Celebrating "p < 0.05" in a report with no effect size.
+
+### Q75 ⭐⭐ 🟡 An AI assistant ran a t-test on your data and says two teams differ, with a tiny p-value. How do you check it before telling your manager?
+**Asked at:** typical of the newer "check the AI's output" style (no company-specific report found).
+**What the interviewer is checking:** Whether you can audit a result instead of repeating it: what one row is, independence, choice of test, size of effect.
+**Say this in the interview:** "First I check what one row is. If one employee appears on many rows, those rows are not independent and the p-value can be far too small. Then I check that the test fits the question, rerun it myself, and look at the size of the gap and how many comparisons were tried."
+**Explain simply:**
+- **Rows are not people:** 30 daily scores from one person are not 30 people. Treating them that way is called **pseudo-replication**.
+- Count the unique employee IDs and compare with the row count.
+- Check the design: the same people before and after need a paired test ({{Q13}}); yes/no outcomes need a proportion test ({{Q46}}).
+- Check the effect size ({{Q44}}) and how many other tests were run ({{Q39}}).
+- Check the numbers yourself: group counts, group means, missing rows.
+**Formula in plain words:** The sample size in a test is the number of independent units, not the number of rows.
+**Worked example:** Two teams of 10 people, 30 daily scores each, with no real team difference. Over 1,000 simulated repeats, testing the daily rows raises a false alarm about 68% of the time; testing one average per employee does so 4% of the time (the target is 5%).
+**Excel / Python:** In Excel (not run in Excel here), first make one average per employee with a PivotTable, then `=T.TEST(team_a_averages, team_b_averages, 2, 3)` (2010+).
+```python
+import numpy as np
+from scipy import stats
+
+random_generator = np.random.default_rng(5)
+experiments = 1000
+rows_false_alarms = 0
+people_false_alarms = 0
+
+for experiment in range(experiments):
+    # 10 employees per team, 30 daily scores each. The two teams are truly the same.
+    usual_level_a = random_generator.normal(70, 8, size=(10, 1))
+    usual_level_b = random_generator.normal(70, 8, size=(10, 1))
+    daily_scores_a = usual_level_a + random_generator.normal(0, 5, size=(10, 30))
+    daily_scores_b = usual_level_b + random_generator.normal(0, 5, size=(10, 30))
+
+    # What a quick script often does: treat all 300 rows per team as 300 people
+    p_on_rows = stats.ttest_ind(daily_scores_a.ravel(), daily_scores_b.ravel()).pvalue
+
+    # Correct unit: one average per employee, so 10 values per team
+    p_on_people = stats.ttest_ind(daily_scores_a.mean(axis=1), daily_scores_b.mean(axis=1)).pvalue
+
+    if p_on_rows < 0.05:
+        rows_false_alarms += 1
+    if p_on_people < 0.05:
+        people_false_alarms += 1
+
+print("Test on daily rows, share of false alarms:", rows_false_alarms / experiments)
+print("Test on one average per employee, share of false alarms:", people_false_alarms / experiments)
+```
+```text
+Test on daily rows, share of false alarms: 0.682
+Test on one average per employee, share of false alarms: 0.04
+```
+Same data, same kind of test: choosing the wrong unit turns a 5% risk into about 68%.
+**Likely follow-ups:** 1) *What would you ask the AI tool to show?* The code, the number of rows and of unique people used, and the assumptions; then I verify them. 2) *Is averaging the only fix?* No, a mixed-effects model (one that allows for each person's own usual level) keeps all rows; averaging is the simple, safe choice. 3) *Can you paste company data into a public AI tool?* Not without permission; follow the company's data policy.
+**Common mistakes:** Trusting a tiny p-value; checking the arithmetic but not the unit of analysis.

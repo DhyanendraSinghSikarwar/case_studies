@@ -12,7 +12,7 @@
 - Symmetric: the left half is a mirror image of the right half.
 - Mean, median and mode are all the same value, at the peak.
 - The **standard deviation** (SD, the typical distance of a value from the mean) controls width: bigger SD, flatter and wider curve.
-- The tails never quite touch zero, and about 68%, 95% and 99.7% of values lie within 1, 2 and 3 SDs of the mean (the empirical rule, see Q2).
+- The tails never quite touch zero, and about 68%, 95% and 99.7% of values lie within 1, 2 and 3 SDs of the mean (the empirical rule, see {{Q2}}).
 **Formula in plain words:** The curve height at a value depends only on how many SDs it is from the mean: height is largest at the mean and falls smoothly on both sides. Symbols: X ~ N(μ, σ), where μ is the mean and σ the SD.
 **Worked example:** Salaries (monthly, in rupees) with mean 50,000 and SD 10,000. I simulated 100,000 salaries to check the properties.
 **Excel / Python:**
@@ -49,7 +49,7 @@ Output: `mean 49958 median 49910`, `share within 1 sd 68.2`, `skew 0.007`. Mean 
 - The **standard deviation (SD)** is the typical distance of a value from the average.
 - 1 SD either side of the mean: about 68%. 2 SDs: about 95%. 3 SDs: about 99.7%.
 - So only about 5% of values are beyond 2 SDs and about 0.3% beyond 3 SDs.
-- It only works for roughly normal data (see Q41 for skewed data).
+- It only works for roughly normal data (see {{Q41}} for skewed data).
 **Formula in plain words:** Range = mean minus k SDs, to mean plus k SDs, for k = 1, 2, 3. Symbols: μ ± kσ.
 **Worked example:** Salaries with mean 50,000 and SD 10,000: about 68% earn 40,000 to 60,000; about 95% earn 30,000 to 70,000; about 99.7% earn 20,000 to 80,000. Someone on 95,000 is 4.5 SDs away, extremely unusual.
 **Excel / Python:**
@@ -93,7 +93,7 @@ print("right skew", round(stats.skew(salaries_in_thousands, bias=False), 2))
 print("left skew", round(stats.skew(mirrored_values, bias=False), 2))
 ```
 Output: `right skew 2.29`, `left skew -2.29`. Positive means a right tail; the mirrored data has the same size but the opposite sign. Excel: `=SKEW(A2:A13)` (sample version, all versions, not run in Excel here).
-**Likely follow-ups:** 1) *Which is more common in HR data?* Right skew (salary, tenure). 2) *Does skew 0 prove normal?* No (Q28).
+**Likely follow-ups:** 1) *Which is more common in HR data?* Right skew (salary, tenure). 2) *Does skew 0 prove normal?* No ({{Q28}}).
 **Common mistakes:** Naming the skew by where the bulk of the data is; it is named by the tail.
 
 ### Q4 ⭐⭐⭐ 🟢 In a right-skewed distribution, what is the order of mean, median and mode, and which would you report for employee salaries?
@@ -167,7 +167,7 @@ Output: `1.5 0.9332`. About 93.3% of employees earn less. Excel: `=STANDARDIZE(6
 - Binomial: fixed number of trials (n), two outcomes each, same probability (p), independent. Counts run from 0 to n.
 - Poisson: events scattered over time at an average rate (λ, "lambda"), count has no fixed maximum.
 - Binomial mean = n·p, variance = n·p·(1 − p). Poisson mean = variance = λ.
-- If n is large and p is small, Poisson approximates binomial (Q49).
+- If n is large and p is small, Poisson approximates binomial ({{Q49}}).
 **Worked example:** 20 employees, each with a 5% chance of leaving: P(exactly 2 leave) binomial = 0.1887. Poisson with the same mean (λ = 1) gives 0.1839, close but not equal.
 **Excel / Python:**
 ```python
@@ -219,7 +219,7 @@ Output: `0.6827`. Excel: `=NORM.DIST(60000,50000,10000,TRUE)-NORM.DIST(40000,500
 **Explain simply:**
 - Normal-ish data usually comes from many small independent influences added together.
 - Money, waiting time and counts with a floor are typically right-skewed.
-- Tells: symmetric histogram, mean close to median, skewness near 0, points on a straight line in a Q-Q plot (Q25).
+- Tells: symmetric histogram, mean close to median, skewness near 0, points on a straight line in a Q-Q plot ({{Q25}}).
 **Worked example:** Simulated engagement scores (mean 3.2, SD 0.6) versus salaries: the salaries show mean well above median and skew above 2.
 **Excel / Python:**
 ```python
@@ -242,7 +242,7 @@ for name, values in (("scores", engagement_scores), ("salaries", salaries)):
     print(name, "mean", round(mean_value, 2), "median", round(median_value, 2), "skew", round(skewness, 2))
 ```
 Output: `scores mean 3.19 median 3.18 skew 0.06` and `salaries mean 47669.14 median 40233.52 skew 2.15`. Scores: mean is about median and skew near 0. Salaries: mean far above median and large skew, so not normal.
-**Likely follow-ups:** 1) *What would you do with skewed data?* Report median, or take logs (Q26). 2) *Do small samples show normality well?* No, plots are noisy.
+**Likely follow-ups:** 1) *What would you do with skewed data?* Report median, or take logs ({{Q36}}). 2) *Do small samples show normality well?* No, plots are noisy.
 **Common mistakes:** Assuming normal because the textbook says so; relying on one test or one chart.
 
 ### Q9 ⭐⭐ 🟢 What is a standard normal distribution?
@@ -254,7 +254,7 @@ Output: `scores mean 3.19 median 3.18 skew 0.06` and `salaries mean 47669.14 med
 - The x-axis is then in SD units; 0 is the average.
 - Key values: P(Z < 0) = 0.5, and 1.96 cuts off the top 2.5%.
 **Formula in plain words:** z = (value − mean) / SD; then look up the area under the standard curve.
-**Worked example:** Salary 65,000 (mean 50,000, SD 10,000) becomes z = 1.5 on the standard curve (Q5).
+**Worked example:** Salary 65,000 (mean 50,000, SD 10,000) becomes z = 1.5 on the standard curve ({{Q5}}).
 **Excel / Python:**
 ```python
 from scipy import stats
@@ -277,7 +277,7 @@ Output: `0.5` and `1.96`. Excel: `=NORM.S.INV(0.975)` returns 1.96 (2010+, not r
 - Discrete: 0, 1, 2, 3 resignations; binomial and Poisson are examples.
 - Continuous: any value in a range; normal and exponential are examples.
 - Probabilities always add up (or integrate) to 1.
-- For continuous data, a single exact value has probability 0 (Q45); ask about ranges instead.
+- For continuous data, a single exact value has probability 0 ({{Q45}}); ask about ranges instead.
 **Worked example:** 3 offers, each 80% likely to be accepted: P(0, 1, 2, 3 acceptances) = 0.008, 0.096, 0.384, 0.512, which sum to 1. For salary, P(45,000 to 55,000) = 0.3829.
 **Excel / Python:**
 ```python
@@ -292,7 +292,7 @@ probability_in_range = stats.norm.cdf(55000, 50000, 10000) - stats.norm.cdf(4500
 print(round(probability_in_range, 4))
 ```
 Output: `0 0.008`, `1 0.096`, `2 0.384`, `3 0.512`, then `0.3829`. The four discrete probabilities add to 1.
-**Likely follow-ups:** 1) *Is age discrete or continuous?* Measured exactly it is continuous; recorded in whole years it is treated as discrete. 2) *Which function gives the discrete probabilities?* The PMF (Q33).
+**Likely follow-ups:** 1) *Is age discrete or continuous?* Measured exactly it is continuous; recorded in whole years it is treated as discrete. 2) *Which function gives the discrete probabilities?* The PMF ({{Q33}}).
 **Common mistakes:** Asking for the probability of an exact continuous value; forgetting probabilities sum to 1.
 
 ### Q11 ⭐⭐ 🟢 What is kurtosis, and what does excess kurtosis tell you?
@@ -303,7 +303,7 @@ Output: `0 0.008`, `1 0.096`, `2 0.384`, `3 0.512`, then `0.3829`. The four disc
 - Kurtosis of a normal = 3, so most software reports **excess kurtosis** = kurtosis − 3, with normal = 0.
 - Positive excess ("leptokurtic"): more extreme values than normal.
 - Negative excess ("platykurtic"): fewer extremes, such as a flat uniform distribution (−1.2).
-- Many analysts say "peakedness", but tail weight is the correct reading (Q48).
+- Many analysts say "peakedness", but tail weight is the correct reading ({{Q48}}).
 **Formula in plain words:** Average of ((x − mean)/SD) raised to the fourth power, minus 3. Raising to the 4th makes extreme values dominate.
 **Worked example:** Theoretical excess kurtosis: normal 0, uniform −1.2, t-distribution with 5 degrees of freedom 6, Laplace 3. A simulated t(5) sample gave 5.19 (samples are noisy for heavy tails).
 **Excel / Python:**
@@ -364,7 +364,7 @@ Output: `0.4096` and `sim P(4 of 5) 0.4099`. Theory and simulation agree.
 - Constant p (every candidate has the same 70% chance).
 - Independent trials (one candidate's decision does not affect another's).
 - Where it breaks: candidates from one referral batch who talk to each other, or offers with different salaries, so p differs.
-**Worked example:** Ten candidates each 70% likely to join: P(exactly 7) = 0.2668 (Q18). If p really varied by candidate, this number would not be reliable.
+**Worked example:** Ten candidates each 70% likely to join: P(exactly 7) = 0.2668 ({{Q18}}). If p really varied by candidate, this number would not be reliable.
 **Excel / Python:**
 ```python
 from scipy import stats
@@ -383,7 +383,7 @@ Output: `0.2668`. About a 27% chance that exactly 7 of the 10 join, under the fo
 **Explain simply:**
 - Counts of events per month, per hour, per page: Poisson territory.
 - Needs a roughly constant average rate λ and independent events.
-- Caveat: resignations cluster (a bad appraisal cycle, a team leader leaving), which breaks independence. Then variance exceeds mean (Q22). A binomial (n = headcount, p = monthly attrition) is a fair alternative if headcount is small and fixed.
+- Caveat: resignations cluster (a bad appraisal cycle, a team leader leaving), which breaks independence. Then variance exceeds mean ({{Q22}}). A binomial (n = headcount, p = monthly attrition) is a fair alternative if headcount is small and fixed.
 **Worked example:** Average 3 resignations a month: P(0) = 0.0498, P(exactly 3) = 0.2240, P(6 or more) = 0.0839, so a month with 6 or more is a roughly 1-in-12 event.
 **Excel / Python:**
 ```python
@@ -648,7 +648,7 @@ Output:
 7.5 0.000553
 ```
 A silent half hour is extremely unlikely under this model. Excel (2010+; not run in Excel here): `=POISSON.DIST(0,15*30/60,FALSE)` returns 0.000553.
-**Likely follow-ups:** 1) *What if I used 15 for 30 minutes?* You get e^-15, wrong by a huge factor. 2) *Does the rate stay constant all day?* Often not (peak hours); see Q34.
+**Likely follow-ups:** 1) *What if I used 15 for 30 minutes?* You get e^-15, wrong by a huge factor. 2) *Does the rate stay constant all day?* Often not (peak hours); see {{Q34}}.
 **Common mistakes:** Not rescaling lambda; mixing hours and minutes.
 
 ### Q22 ⭐⭐ 🟡 For a Poisson distribution mean equals variance. What does it mean if your data's variance is much larger than its mean?
@@ -661,7 +661,7 @@ A silent half hour is extremely unlikely under this model. Excel (2010+; not run
 - Typical causes: bursts (events arriving in clusters), rates that change by day or team, or a mix of different groups.
 - Practical effect: Poisson-based probabilities understate the chance of extreme counts.
 **Formula in plain words:** ratio = variance / mean. About 1 fits Poisson; clearly above 1 means overdispersion.
-**Worked example:** A simulated true Poisson with mean 5 gave mean 4.94 and variance 5.04 (ratio about 1.02). A 30-day absence log (Q34) had mean 4.57 and variance 16.19 (ratio 3.5), so Poisson is a poor fit.
+**Worked example:** A simulated true Poisson with mean 5 gave mean 4.94 and variance 5.04 (ratio about 1.02). A 30-day absence log ({{Q34}}) had mean 4.57 and variance 16.19 (ratio 3.5), so Poisson is a poor fit.
 **Excel / Python:**
 ```python
 import numpy as np
@@ -720,7 +720,7 @@ The score beats about 93% of the group. Excel (2010+; not run in Excel here): `=
 **What the interviewer is checking:** Can you run the normal curve backwards: from a probability to a score?
 **Say this in the interview:** "Top 10% means the 90th percentile, where z is about 1.28. The cut-off is 60 + 1.28 x 12, about 75.4. So roughly anyone above 75 is in the top tenth."
 **Explain simply:**
-- Going from a score to a percentage uses the CDF (Q33); going from a percentage to a score uses its inverse (the "quantile" or "percent point" function).
+- Going from a score to a percentage uses the CDF ({{Q33}}); going from a percentage to a score uses its inverse (the "quantile" or "percent point" function).
 - Find the z for the 90th percentile (1.2816), then convert back to marks.
 **Formula in plain words:** cut-off = mean + z x standard deviation.
 **Worked example:** z = 1.2816; cut-off = 60 + 1.2816 x 12 = 75.38. Check: share above 75.38 is 10.0%.
@@ -757,7 +757,7 @@ About 75.4 marks and above is the top 10%. Excel (2010+; not run in Excel here):
 **Explain simply:**
 - **Histogram:** bars showing how values spread; a normal one is a symmetric bell.
 - **Q-Q plot:** plots your sorted data against what a normal would give; points on a straight line mean normal-like.
-- **Skewness near 0 and excess kurtosis near 0** support normality (Q11).
+- **Skewness near 0 and excess kurtosis near 0** support normality ({{Q11}}).
 - **Shapiro-Wilk test:** a p-value below 0.05 suggests the data is not normal. Needs care: large samples flag tiny, harmless differences.
 **Worked example:** 200 simulated scores (mean 60, SD 12) versus 200 simulated salaries (a right-skewed, lognormal type):
 **Excel / Python:**
@@ -798,7 +798,7 @@ Scores look normal (p well above 0.05, small skew). Salaries fail clearly (high 
 - The mean is the balance point; one huge value far out forces the balance point toward it.
 - The median ignores how big the extremes are; it only needs them to be above or below the middle.
 - Options: report median; trim or winsorise outliers (after checking they are real); log-transform; show the full distribution.
-**Worked example:** Salaries 25k to 100k (Q27): mean 45,000 and median 38,000. Drop the 100k person and the mean falls to 38,125 while the median only moves to 36,000. The mean was the sensitive one.
+**Worked example:** Salaries 25k to 100k ({{Q27}}): mean 45,000 and median 38,000. Drop the 100k person and the mean falls to 38,125 while the median only moves to 36,000. The mean was the sensitive one.
 **Excel / Python:**
 ```python
 import pandas as pd
@@ -842,8 +842,7 @@ print(average_salary, median_salary, round(skewness, 2), below_mean_count)
 ```
 Output:
 ```
-45000.0 38000.0 1.92
-6
+45000.0 38000.0 1.92 6
 ```
 Six of nine people earn below the "average", a clear sign of right skew. Excel: `=SKEW(range)` (all versions; not run in Excel here).
 **Likely follow-ups:** 1) *Which would you report?* Median, plus a range or percentiles. 2) *Does this prove skew?* It is a strong hint; confirm with a histogram.
@@ -972,7 +971,7 @@ Very rare under normality, so investigate. Excel (2010+; not run in Excel here):
 **Explain simply:**
 - Binomial counts are whole numbers; the normal is smooth. With enough tries and a probability not too close to 0 or 1, the steps blend into a bell.
 - **Continuity correction:** to find P(X <= 55), ask the normal for P(X <= 55.5), since 55 "occupies" 54.5 to 55.5.
-- If p is tiny (rare events) the Poisson is a better approximation (Q49).
+- If p is tiny (rare events) the Poisson is a better approximation ({{Q49}}).
 **Worked example:** 100 offers, 50% accept. P(55 or fewer accept) exactly = 0.8644. Normal (mean 50, SD 5): without correction 0.8413; with 55.5, 0.8643. Bad case: n = 10, p = 0.1 (np = 1): exact P(2 or fewer) = 0.9298 versus normal 0.9431.
 **Excel / Python:**
 ```python
@@ -1011,7 +1010,7 @@ The corrected normal is nearly exact when n x p and n x (1-p) are large; it is o
 **Say this in the interview:** "PMF is for discrete data and gives the probability of an exact value. PDF is for continuous data; its height is not a probability, but the area under it between two points is. CDF works for both and gives the probability of being at or below a value."
 **Explain simply:**
 - **PMF (probability mass function):** discrete counts like 0, 1, 2 resignations; each count has a probability, and they add to 1.
-- **PDF (probability density function):** continuous values like salary; the chance of one exact value is zero (Q45), so you read areas under the curve.
+- **PDF (probability density function):** continuous values like salary; the chance of one exact value is zero ({{Q45}}), so you read areas under the curve.
 - **CDF (cumulative distribution function):** running total of probability up to a value; always rises from 0 to 1.
 - Link: CDF = adding up the PMF (discrete) or area under the PDF (continuous).
 **Worked example:** 5 coin tosses (binomial, p = 0.5): PMF P(exactly 3 heads) = 0.3125; CDF P(3 or fewer) = 0.8125. For the standard normal: PDF at 0 = 0.3989 (a height, not a probability); CDF at 0 = 0.5; area between -1 and 1 = 0.6827.
@@ -1048,7 +1047,7 @@ Excel (2010+; not run in Excel here): `=BINOM.DIST(3,5,0.5,FALSE)` is the PMF, `
 - **Constant rate:** same average on every day. (Mondays and festival weeks differ.)
 - **Events one at a time:** two absences do not occur at exactly the same instant (usually fine for counts per day).
 - **Fixed window:** per day, per month, with a known length.
-- **Check:** compare variance with mean (Q22).
+- **Check:** compare variance with mean ({{Q22}}).
 **Worked example:** A 30-day absence log (illustrative, made-up numbers) has mean 4.57 and variance 16.19 (ratio 3.54). Five days had 12 or more absentees, yet a Poisson with mean 4.57 gives only a 0.27% chance (about 0.08 days in 30) of 12 or more. Not Poisson.
 **Excel / Python:**
 ```python
@@ -1245,7 +1244,7 @@ for count, start in zip(counts, edges[:-1]):
     print(f"{start:>2}-{start + 2:<2} years: {'#' * (count // 5)} {count}")
 ```
 Output: mean 4.5 years, median 1.9, only 7 of 500 people within 4.5 to 6.5 years; the bars show humps at 0-2 (258) and 8-10 (108) with a gap at 4-6 (3). The mean 4.5 describes almost no one.
-**Likely follow-ups:** 1) *What do you do next?* Segment by hire year, department or grade and describe each group. 2) *Could bin width hide it?* Yes (Q42).
+**Likely follow-ups:** 1) *What do you do next?* Segment by hire year, department or grade and describe each group. 2) *Could bin width hide it?* Yes ({{Q42}}).
 **Common mistakes:** Reporting one mean; assuming a fitted normal curve is fine.
 
 ### Q40 ⭐ 🟡 How do you use Pearson's skewness coefficient? If mean 52, median 48 and SD 8, calculate it.
@@ -1308,7 +1307,7 @@ print("share above mean + 2 SD:", round(share_above, 1), "%")
 print("share below mean - 2 SD:", round(share_below, 1), "%")
 ```
 Output: 85.8%, 95.0%, 98.2% (not 68, 95, 99.7); mean minus 1 SD is 0.2 days; 5.0% above mean + 2 SD but 0.0% below mean - 2 SD. The one-SD band is far off and the tails are completely one-sided.
-**Likely follow-ups:** 1) *What instead?* Percentiles, or Chebyshev (Q47). 2) *Can you transform?* Yes, take logs (Q36).
+**Likely follow-ups:** 1) *What instead?* Percentiles, or Chebyshev ({{Q47}}). 2) *Can you transform?* Yes, take logs ({{Q36}}).
 **Common mistakes:** Applying "mean plus or minus 2 SD" outlier rules to skewed data; thinking the 95% match proves the rule works.
 
 ### Q42 ⭐ 🟡 How does the choice of histogram bin width change the shape you see?
@@ -1578,7 +1577,8 @@ for leavers in range(0, 7):
 # Poor match with few trials
 print("n=10, p=0.3, k=3 binomial:", round(stats.binom.pmf(3, 10, 0.3), 4), "poisson:", round(stats.poisson.pmf(3, 3), 4))
 ```
-Output: the two columns agree to about 3 decimals (e.g. k=3: 0.2244 vs 0.2240). With only 10 trials the approximation is off (0.2668 vs 0.2240). Excel: `=BINOM.DIST(3,1000,0.003,FALSE)` and `=POISSON.DIST(3,3,FALSE)` (Excel 2010+, not run in Excel here).**Likely follow-ups:** 1) *Binomial mean and variance versus Poisson?* np and np(1-p) versus lambda and lambda; they match when p is tiny. 2) *Which to use in practice?* Binomial if you know n and p.
+Output: the two columns agree to about 3 decimals (e.g. k=3: 0.2244 vs 0.2240). With only 10 trials the approximation is off (0.2668 vs 0.2240). Excel: `=BINOM.DIST(3,1000,0.003,FALSE)` and `=POISSON.DIST(3,3,FALSE)` (Excel 2010+, not run in Excel here).
+**Likely follow-ups:** 1) *Binomial mean and variance versus Poisson?* np and np(1-p) versus lambda and lambda; they match when p is tiny. 2) *Which to use in practice?* Binomial if you know n and p.
 **Common mistakes:** Applying it with a large p; forgetting that lambda stays fixed while n grows.
 
 ### Q50 ⭐ 🔴 What are heavy-tailed distributions such as the Pareto (80/20), and why do they break the normal-based rules of thumb?

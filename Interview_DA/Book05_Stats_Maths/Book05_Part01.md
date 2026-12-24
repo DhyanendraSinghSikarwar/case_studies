@@ -35,7 +35,7 @@ Percentage change: 25.0
 ```
 The headcount rose by 50 people, which is 25% of where we started.
 Excel (all versions, not run in Excel here): old value in B2 (200), new value in C2 (250). In D2 type `=(C2-B2)/B2`, then format the cell as Percentage. It returns 25%.
-**Likely follow-ups:** 1) *What if the old value is zero?* The percentage is undefined; report the absolute change instead (see Q37). 2) *What if the result is negative?* It is a decrease, say "fell by".
+**Likely follow-ups:** 1) *What if the old value is zero?* The percentage is undefined; report the absolute change instead (see {{Q37}}). 2) *What if the result is negative?* It is a decrease, say "fell by".
 **Common mistakes:** Dividing by the new value; forgetting to format as a percentage in Excel; reporting a drop as a positive number.
 
 ### Q2 ⭐⭐⭐ 🟢 Sales went from 80,000 to 92,000. What is the percentage increase?
@@ -70,7 +70,7 @@ Percentage increase: 15.0
 ```
 Sales rose by 12,000, which is 15% of last year's sales.
 Excel (not run in Excel here): `=(92000-80000)/80000` returns 0.15, shown as 15% when formatted as a percentage.
-**Likely follow-ups:** 1) *What if it went from 92,000 down to 80,000?* The fall is 12,000 / 92,000 = 13.04%, not 15%, because the base changed (see Q12). 2) *How do you double-check?* Multiply the old value by 1.15.
+**Likely follow-ups:** 1) *What if it went from 92,000 down to 80,000?* The fall is 12,000 / 92,000 = 13.04%, not 15%, because the base changed (see {{Q12}}). 2) *How do you double-check?* Multiply the old value by 1.15.
 **Common mistakes:** Dividing by 92,000 (gives 13.04%); saying "12%" because the difference is 12 thousand.
 
 ### Q3 ⭐⭐⭐ 🟢 What is the difference between a percentage and a percentage point? Attrition moved from 10% to 12%: how do you report it?
@@ -105,7 +105,7 @@ Relative change (%): 20.0
 ```
 The rate moved by 2 percentage points, and that move equals 20% of the old rate.
 Excel (not run in Excel here): rates in B2 (10%) and C2 (12%). `=C2-B2` returns 2% (read it as 2 pp); `=(C2-B2)/B2` returns 20%.
-**Likely follow-ups:** 1) *Which is better to report?* Both, with labels; pp for the simple gap, relative for impact. 2) *What is a basis point?* 1 percentage point = 100 basis points (see Q43).
+**Likely follow-ups:** 1) *Which is better to report?* Both, with labels; pp for the simple gap, relative for impact. 2) *What is a basis point?* 1 percentage point = 100 basis points (see {{Q43}}).
 **Common mistakes:** Writing "attrition rose 2%" (ambiguous); saying "up 20 percentage points".
 
 ### Q4 ⭐⭐⭐ 🟢 How do you calculate the attrition rate of a company? Why do we use average headcount?
@@ -189,7 +189,7 @@ Weighted average: 38000.0
 ```
 The simple average (56,667) is much too high because it ignores that most people are in the lowest band; the weighted average (38,000) is the real average per employee.
 Excel (2007+, not run in Excel here): salaries in B2:B4, headcounts in C2:C4. `=SUMPRODUCT(B2:B4,C2:C4)/SUM(C2:C4)` returns 38000, while `=AVERAGE(B2:B4)` returns 56666.67.
-**Likely follow-ups:** 1) *When are they equal?* When all weights are equal. 2) *Give a weight other than headcount.* KPI importance in a scorecard (Q56).
+**Likely follow-ups:** 1) *When are they equal?* When all weights are equal. 2) *Give a weight other than headcount.* KPI importance in a scorecard ({{Q56}}).
 **Common mistakes:** Averaging the band averages; using AVERAGE on a column of group averages.
 
 ### Q6 ⭐⭐⭐ 🟢 Two branches have 90% and 80% pass rates with 100 and 400 candidates. What is the overall pass rate?
@@ -231,7 +231,7 @@ Wrong simple average: 0.85
 ```
 Of 500 candidates, 410 passed, so 82%. The simple average of 85% overstates it.
 Excel (2007+, not run in Excel here): rates in B2:B3, candidates in C2:C3. `=SUMPRODUCT(B2:B3,C2:C3)/SUM(C2:C3)` returns 0.82.
-**Likely follow-ups:** 1) *When would 85% be right?* Only if both branches had equal candidates. 2) *Name this effect.* Weighting by group size; the same trap underlies Simpson's paradox (Q41).
+**Likely follow-ups:** 1) *When would 85% be right?* Only if both branches had equal candidates. 2) *Name this effect.* Weighting by group size; the same trap underlies Simpson's paradox ({{Q41}}).
 **Common mistakes:** Averaging 90 and 80; forgetting to convert rates back into counts.
 
 ### Q7 ⭐⭐⭐ 🟢 Why can you not just average two percentages? When is it acceptable?
@@ -244,7 +244,7 @@ Excel (2007+, not run in Excel here): rates in B2:B3, candidates in C2:C3. `=SUM
 - Acceptable cases: equal group sizes; or a deliberate "each team counts once" metric, stated clearly.
 - Even then, say which average you used.
 **Formula in plain words:** Combined rate = sum of numerators divided by sum of denominators.
-**Worked example:** Equal groups: 90% of 250 and 80% of 250 gives (225 + 200) / 500 = 85%, the same as averaging the percentages. Unequal groups (100 and 400) gives 82% (Q6), not 85%.
+**Worked example:** Equal groups: 90% of 250 and 80% of 250 gives (225 + 200) / 500 = 85%, the same as averaging the percentages. Unequal groups (100 and 400) gives 82% ({{Q6}}), not 85%.
 **Excel / Python:**
 ```python
 # Equal group sizes: simple average and true combined rate agree
@@ -265,8 +265,8 @@ print("Simple average of rates:", round(average_of_rates, 4))
 Equal sizes, combined rate: 0.85
 Simple average of rates: 0.85
 ```
-With equal sizes both methods give 85%; with unequal sizes they differ (Q6).
-Excel (not run in Excel here): `=AVERAGE(B2:B3)` is only valid when C2 equals C3; otherwise use SUMPRODUCT as in Q6.
+With equal sizes both methods give 85%; with unequal sizes they differ ({{Q6}}).
+Excel (not run in Excel here): `=AVERAGE(B2:B3)` is only valid when C2 equals C3; otherwise use SUMPRODUCT as in {{Q6}}.
 **Likely follow-ups:** 1) *What is the safe default?* Pool the counts. 2) *What if I only have percentages and no counts?* Say the figure is an unweighted average and flag the limitation.
 **Common mistakes:** Using AVERAGE on a percentage column from a pivot table; not stating which average was used.
 
@@ -278,7 +278,7 @@ Excel (not run in Excel here): `=AVERAGE(B2:B3)` is only valid when C2 equals C3
 - YoY: same month (or quarter) a year ago is the base. Good for seasonal businesses such as hiring in March or festive-season sales.
 - MoM: last month is the base. Quick to react, but noisy and affected by seasons.
 - Both are percentage changes, so the base is the earlier period.
-- If the earlier period is zero, the growth is undefined (Q37).
+- If the earlier period is zero, the growth is undefined ({{Q37}}).
 **Formula in plain words:** Growth = (this period minus comparison period) divided by comparison period, times 100.
 **Worked example:** Applications received: Jan 2025 = 400, Jan 2026 = 460, Feb 2026 = 437. YoY for January = (460 - 400) / 400 = 15%. MoM for February = (437 - 460) / 460 = -5%. February applications are down 5% on January even though the year is growing.
 **Excel / Python:**
@@ -303,7 +303,7 @@ MoM growth (%): -5.0
 ```
 January is 15% above last January, while February is 5% below January.
 Excel (not run in Excel here): monthly values in column B, January 2025 in B2 and January 2026 in B14. YoY: `=(B14-B2)/B2`. MoM for a row: `=(B15-B14)/B14`.
-**Likely follow-ups:** 1) *Why prefer YoY for seasonal data?* It compares like with like. 2) *Does MoM compound?* Monthly rates do not add up to a yearly rate (see Q58, Q60).
+**Likely follow-ups:** 1) *Why prefer YoY for seasonal data?* It compares like with like. 2) *Does MoM compound?* Monthly rates do not add up to a yearly rate (see {{Q58}}, {{Q60}}).
 **Common mistakes:** Comparing a month with the previous month in a seasonal business and calling it a trend; dividing by the current period.
 
 ### Q9 ⭐⭐⭐ 🟢 What is a ratio, and how is it different from a percentage and a fraction?
@@ -342,7 +342,7 @@ Percentage women: 60.0
 ```
 There are 1.5 women for every man, and women are 0.6 (60%) of the team.
 Excel (not run in Excel here): women in B1, men in B2. `=B1/B2` returns 1.5; `=B1/(B1+B2)` returns 0.6.
-**Likely follow-ups:** 1) *Convert 3:2 to numbers?* See Q23. 2) *Is "1.5 to 1" the same as 3:2?* Yes, same ratio.
+**Likely follow-ups:** 1) *Convert 3:2 to numbers?* See {{Q23}}. 2) *Is "1.5 to 1" the same as 3:2?* Yes, same ratio.
 **Common mistakes:** Treating 3:2 as 3/2 of the whole instead of 3/5; mixing up the order (men:women vs women:men).
 
 ### Q10 ⭐⭐⭐ 🟢 What is CAGR, and what is the formula?
@@ -381,7 +381,7 @@ Check, should be 150: 150.0
 ```
 Growing 14.47% every year for 3 years turns 100 into 150.
 Excel (not run in Excel here): start in B1 (100), end in B2 (150), years in B3 (3). `=(B2/B1)^(1/B3)-1` returns 0.1447. `=RRI(B3,B1,B2)` gives the same (Excel 2013+).
-**Likely follow-ups:** 1) *Why not average the yearly growth rates?* Q16 and Q32. 2) *Limitations?* Hides ups and downs; depends on the chosen start and end years; needs positive values.
+**Likely follow-ups:** 1) *Why not average the yearly growth rates?* {{Q16}} and {{Q32}}. 2) *Limitations?* Hides ups and downs; depends on the chosen start and end years; needs positive values.
 **Common mistakes:** Using the number of data points (4) instead of years (3); forgetting to subtract 1.
 
 ### Q11 ⭐⭐⭐ 🟢 A price rises 20% and then falls 20%. Is it back to the original price?
@@ -416,7 +416,7 @@ Net change (%): -4.0
 ```
 The price ends at 96, a 4% net loss.
 Excel (not run in Excel here): `=100*1.2*0.8` returns 96.
-**Likely follow-ups:** 1) *What if it falls first, then rises 20%?* Same result: 0.8 x 1.2 = 0.96. 2) *What rise restores it?* Q12 style: 100/96 - 1 = 4.17%.
+**Likely follow-ups:** 1) *What if it falls first, then rises 20%?* Same result: 0.8 x 1.2 = 0.96. 2) *What rise restores it?* {{Q12}} style: 100/96 - 1 = 4.17%.
 **Common mistakes:** Assuming +20% and -20% cancel out.
 
 ### Q12 ⭐⭐⭐ 🟢 Revenue fell from 500 to 400. By what percentage must it grow to return to 500?
@@ -467,7 +467,7 @@ Excel (not run in Excel here): `=(500-400)/400` returns 0.25.
 - Compute the grand total first (the sum of all parts).
 - Each share = part / grand total, then format as a percentage.
 - In Excel lock the total cell with dollar signs so it stays fixed when copied down.
-- Rounded shares may not add to exactly 100%; that is a display issue, not an error (see Q46).
+- Rounded shares may not add to exactly 100%; that is a display issue, not an error (see {{Q46}}).
 **Formula in plain words:** Share = this part divided by the total of all parts, times 100.
 **Worked example:** Hires by region: North 120, South 80, East 50, West 50. Total 300. North = 40%, South = 26.7%, East = 16.7%, West = 16.7%. Rounded to one decimal they add to 100.1%.
 **Excel / Python:**
@@ -703,7 +703,7 @@ print(round(mean_salary), median_salary)
 ```
 The single large salary drags the mean far above what most people earn. Excel (layout: salaries in B2:B10): `=AVERAGE(B2:B10)` returns 79111.11 and `=MEDIAN(B2:B10)` returns 40000 (not run in Excel here; both work in every Excel version).
 **Likely follow-ups:** 1) *When is the mean fine?* When data is roughly symmetric, such as engagement scores. 2) *What is the mode?* The most common value.
-**Common mistakes:** Reporting the mean for skewed pay; averaging group averages without weights (Q25).
+**Common mistakes:** Reporting the mean for skewed pay; averaging group averages without weights ({{Q25}}).
 
 ### Q19 ⭐⭐ 🟢 How do you calculate conversion rate, and what is the denominator?
 **Asked at:** commonly asked (no company-specific report found).
@@ -916,7 +916,7 @@ print(round(salary_after_year_one), round(salary_after_year_two), round(total_in
 55000 59400 18.8
 ```
 Excel: `=50000*1.1*1.08` returns 59400.
-**Likely follow-ups:** 1) *10% rise then 10% cut?* 100 to 110 to 99, a net 1% fall. 2) *Average yearly rate?* Use the geometric mean (Q32).
+**Likely follow-ups:** 1) *10% rise then 10% cut?* 100 to 110 to 99, a net 1% fall. 2) *Average yearly rate?* Use the geometric mean ({{Q32}}).
 **Common mistakes:** Adding percentages; applying the second raise to the original salary.
 
 ### Q25 ⭐⭐ 🟢 How do you calculate average salary for a department with different headcounts per grade?
@@ -1025,7 +1025,7 @@ HR 7.5 0.0
 IT 12.5 25.0
 ```
 Read each row as: share of company, then growth. Excel: share `=B2/SUM($B$2:$B$5)`, change `=(B2-C2)/C2` (not run in Excel here).
-**Likely follow-ups:** 1) *Contribution to growth?* A department's change divided by last year's company total, in percentage points (see Q35). 2) *Can shares change with no one joining?* Yes, if others shrink.
+**Likely follow-ups:** 1) *Contribution to growth?* A department's change divided by last year's company total, in percentage points (see {{Q35}}). 2) *Can shares change with no one joining?* Yes, if others shrink.
 **Common mistakes:** Calling a share "growth"; forgetting the absolute reference on the total.
 
 ### Q28 ⭐⭐ 🟢 How do you calculate the rate of absenteeism and the average attendance for a team?
@@ -1393,7 +1393,7 @@ Absolute change: -18
 Percentage change: -22.5 %
 ```
 The cost dropped by 18, which is 22.5% of the old cost.
-**Likely follow-ups:** 1) *How much must it rise to come back to 80?* 18 / 62 = 29.0%, because the base is now smaller (Q12). 2) *Would you quote -22.5% or 18?* Both: relative and absolute.
+**Likely follow-ups:** 1) *How much must it rise to come back to 80?* 18 / 62 = 29.0%, because the base is now smaller ({{Q12}}). 2) *Would you quote -22.5% or 18?* Both: relative and absolute.
 **Common mistakes:** Dividing by 62 (gives 29%); dropping the minus sign; calling the fall "bad" without context.
 
 ### Q37 ⭐⭐ 🟡 How do you handle division by zero when calculating growth from a zero base?
@@ -1514,7 +1514,7 @@ Simple average  : 88.33
 Weighted average: 83.64
 ```
 The weighted figure is 4.7 points lower than the simple one.
-**Likely follow-ups:** 1) *When is simple average fine?* Equal-sized groups. 2) *Same as pooled?* Yes, if the weights are the true bases (Q30).
+**Likely follow-ups:** 1) *When is simple average fine?* Equal-sized groups. 2) *Same as pooled?* Yes, if the weights are the true bases ({{Q30}}).
 **Common mistakes:** Using AVERAGE on rates from unequal groups; mixing 0.95 and 95 formats.
 
 ### Q40 ⭐⭐ 🔴 What is a base effect, and how can it make growth look small or large?
@@ -1592,7 +1592,7 @@ Year 2 Senior : rate 25.0 % on 100 offers
 Year 2 OVERALL: 35.0 %
 ```
 Both groups improved by 5 points, yet the overall rate halved because of the mix change.
-**Likely follow-ups:** 1) *Which number do you report?* Both, and explain the mix. 2) *How do you quantify mix effect?* Decompose into rate effect and mix effect (Q59).
+**Likely follow-ups:** 1) *Which number do you report?* Both, and explain the mix. 2) *How do you quantify mix effect?* Decompose into rate effect and mix effect ({{Q59}}).
 **Common mistakes:** Reporting only the overall rate; assuming a falling overall rate means all groups got worse.
 
 ### Q42 ⭐⭐ 🔴 A metric rises 25%, then falls to a level 10% below the start. What was the second change?
@@ -1721,7 +1721,7 @@ Compared with the base year growth is simply index minus 100; year-on-year growt
 **Explain simply:**
 - Absolute: tells how big the change is (+4,000 rupees, +10 people).
 - Relative: tells how big compared with the starting point (+10%).
-- Absolute change alone cannot compare different-sized groups; relative alone hides the scale (see base effect, Q40).
+- Absolute change alone cannot compare different-sized groups; relative alone hides the scale (see base effect, {{Q40}}).
 - For rates, use percentage points as the absolute change.
 **Formula in plain words:** Absolute = new - old. Relative = (new - old) / old x 100.
 **Worked example:** Salary 40,000 to 44,000: +4,000 absolute, +10% relative. Going from 4 to 6 people is +50%, going from 400 to 402 is +0.5%, but both are +2 people.
@@ -1759,7 +1759,7 @@ The same +2 people is 50% on a base of 4 but only 0.5% on a base of 400.
 - Calculate the total from unrounded values, then round it.
 - If a visible total must tie, give the extra tenth to the item with the largest rounded-off remainder.
 **Formula in plain words:** Keep full values, round last; for a forced tie, round down everything and give the leftover units to the biggest remainders.
-**Worked example:** Three equal departments are each 33.333...%. Rounded to one decimal each is 33.3 and the total shows 99.9. After adjustment the shares are 33.4, 33.3 and 33.3, which total 100.0.
+**Worked example:** Three equal departments are each 33.333...%. Rounded to one decimal each is 33.3 and the total shows 99.9. After adjustment the shares are 33.3, 33.3 and 33.4, which total 100.0.
 **Excel / Python:** Excel: `=ROUND(B2,1)` rounds the value itself; formatting with one decimal changes only how it looks. Totals: `=ROUND(SUM(B2:B4),1)`.
 ```python
 # Three equal departments: each share is 33.333...% of the company
@@ -1856,7 +1856,7 @@ Averaging three months gives 72; one unusual month would give 120.
 **Explain simply:**
 - Bigger batches should influence the average more.
 - Plain average of prices treats a 10-unit and a 25-unit batch equally, which is wrong.
-- Same idea as weighted average in Q5, with quantity as the weight.
+- Same idea as weighted average in {{Q5}}, with quantity as the weight.
 **Formula in plain words:** Weighted average price = total cost / total quantity. Symbols: sum(q x p) / sum(q).
 **Worked example:** 10 laptops at 50,000, 25 at 48,000 and 15 at 52,000. Total spend 2,480,000 for 50 units, so 49,600 each. A plain average gives 50,000, which overstates it by 400.
 **Excel / Python:** Excel 2007+ (not run in Excel here): quantity in B2:B4, price in C2:C4: `=SUMPRODUCT(B2:B4,C2:C4)/SUM(B2:B4)` returns 49,600.
@@ -1892,7 +1892,7 @@ Weighted average price: 49600.0
 Simple average price: 50000.0
 ```
 The weighted price is lower because most units were bought at the cheaper 48,000 rate.
-**Likely follow-ups:** 1) *What about inventory valuation?* Weighted average cost is a standard method, with FIFO as an alternative (from memory). 2) *Same as harmonic mean?* Only when weights are amounts spent, not units (Q51).
+**Likely follow-ups:** 1) *What about inventory valuation?* Weighted average cost is a standard method, with FIFO as an alternative (from memory). 2) *Same as harmonic mean?* Only when weights are amounts spent, not units ({{Q51}}).
 **Common mistakes:** Averaging the prices; weighting by price instead of quantity.
 
 ### Q49 ⭐ 🟡 What is a geometric mean, and when do you use it instead of the arithmetic mean?
@@ -1930,7 +1930,7 @@ Geometric mean growth: -0.0202
 100 people after two years: 96.0
 ```
 The simple average claims zero growth, but headcount really falls from 100 to 96. The geometric mean (-2.02% a year) matches reality.
-**Likely follow-ups:** 1) *Is CAGR a geometric mean?* Yes, it is the geometric mean growth rate (Q10). 2) *Can the geometric mean handle zero or negative values?* No, all values must be positive.
+**Likely follow-ups:** 1) *Is CAGR a geometric mean?* Yes, it is the geometric mean growth rate ({{Q10}}). 2) *Can the geometric mean handle zero or negative values?* No, all values must be positive.
 **Common mistakes:** Averaging percentages like +20% and -20% directly; forgetting to convert to factors; using it on values that add up.
 
 ### Q50 ⭐ 🟡 How do you calculate a percentage change when the value is negative (e.g. profit from -10 to 5)?
@@ -1968,7 +1968,7 @@ Naive percentage change: -150.0
 Safe percentage change: 150.0
 ```
 The naive method gives -150% even though profit clearly improved; the absolute-value method gives +150%.
-**Likely follow-ups:** 1) *What if both are negative, -10 to -5?* The loss halved: +50% with the ABS formula (an improvement). 2) *What if the base is zero?* Percentage is undefined (Q37).
+**Likely follow-ups:** 1) *What if both are negative, -10 to -5?* The loss halved: +50% with the ABS formula (an improvement). 2) *What if the base is zero?* Percentage is undefined ({{Q37}}).
 **Common mistakes:** Quoting -150% for an improvement; reporting a big percentage when the sign flips, without the absolute change.
 
 ### Q51 ⭐ 🟡 What is the harmonic mean, and when does it apply (e.g. average speed or price per unit)?
@@ -2011,7 +2011,7 @@ Harmonic mean: 800.0
 Simple average (wrong here): 1250.0
 ```
 The harmonic mean matches the true Rs 800; the simple average of Rs 1,250 overstates it.
-**Likely follow-ups:** 1) *Speed example?* 60 km/h one way and 40 km/h back is 48 km/h, not 50. 2) *If quantities bought differ?* Use a weighted average (Q48).
+**Likely follow-ups:** 1) *Speed example?* 60 km/h one way and 40 km/h back is 48 km/h, not 50. 2) *If quantities bought differ?* Use a weighted average ({{Q48}}).
 **Common mistakes:** Using the simple average for rates; using the harmonic mean when the quantities (not the budgets) are equal.
 
 ### Q52 ⭐ 🟡 How do you adjust figures for inflation to compare salaries over years (real vs nominal)?
@@ -2025,7 +2025,7 @@ The harmonic mean matches the true Rs 800; the simple average of Rs 1,250 overst
 - A raise smaller than inflation is a real pay cut.
 **Formula in plain words:** Real salary = nominal salary x (base-year index / this-year index).
 **Worked example:** Salary Rs 6,00,000 in 2020 (CPI 100) and Rs 7,20,000 in 2024 (CPI 126). Nominal rise is 20%, but in 2020 rupees the 2024 salary is worth about Rs 5,71,429, a real fall of about 4.8%. The CPI numbers here are made up for illustration.
-**Excel / Python:** Excel: salary in B2, CPI in C2, base CPI in C$2, `=B3*C$2/C3` gives real salary.
+**Excel / Python:** Excel (not run in Excel here): put 2020 in row 2 and 2024 in row 3, salary in column B and CPI in column C. Then `=B3*C$2/C3` gives the 2024 salary in 2020 rupees.
 ```python
 # Salary and price index (CPI) for 2020 and 2024 (illustrative CPI values)
 salary_2020 = 600000
@@ -2050,7 +2050,7 @@ Nominal change %: 20.0
 Real change %: -4.8
 ```
 Pay went up 20% on paper but, after inflation, buys about 4.8% less than in 2020.
-**Likely follow-ups:** 1) *Quick approximation?* Real growth is roughly nominal growth minus inflation (20% - 26% = about -6%); the exact method gives -4.8%. 2) *Which base year?* Any, but state it.
+**Likely follow-ups:** 1) *Quick approximation?* Real growth is roughly nominal growth minus inflation (20% - 26% = about -6%); the exact method gives -4.8%. 2) *Which base year?* Any, but state it. 3) *Which base does India's official CPI use?* 2024 = 100: MoSPI moved to it from 2012 = 100 in February 2026 (as reported in the press). Do not mix index values from the two series without the official linking factor.
 **Common mistakes:** Comparing nominal salaries across years; multiplying instead of dividing by the index; not stating the base year.
 
 ### Q53 ⭐ 🟡 How do you combine two groups' averages into one when only averages and counts are given?
@@ -2136,7 +2136,7 @@ Above 10 hires a year the in-house team wins; at 16 expected hires we are comfor
 **What the interviewer is checking:** Can you work backwards from a target to the percentage, using the old salary as the base?
 **Say this in the interview:** "Hike % is target minus current, divided by current. For example, going from 48,000 to 60,000 needs a 25% hike."
 **Explain simply:**
-- It is just percentage change (Q1) with the target as the "new" value.
+- It is just percentage change ({{Q1}}) with the target as the "new" value.
 - The base is the *current* salary, not the target.
 - Check by multiplying: current x (1 + hike) should equal the target.
 **Formula in plain words:** Hike % = (target - current) / current.
@@ -2277,7 +2277,7 @@ Average monthly growth %: -13.4
 Simple average of rates %: 0.0
 ```
 The company ends 25% lower; averaging the rates to 0% would hide that loss.
-**Likely follow-ups:** 1) *What growth is needed to recover?* +33.3% (Q12). 2) *Why can't I just average?* Because each month builds on the previous one.
+**Likely follow-ups:** 1) *What growth is needed to recover?* +33.3% ({{Q12}}). 2) *Why can't I just average?* Because each month builds on the previous one.
 **Common mistakes:** Saying net change is 0%; stating the average growth as 0%.
 
 ### Q59 ⭐ 🔴 How do you decompose a change in an average (e.g. average salary) into effect of rate and effect of mix?
@@ -2330,7 +2330,7 @@ Mix effect: -3100.0
 Rate + mix: -800.0
 ```
 Pay rose inside both grades (+2,300 on average) but the share of well-paid seniors shrank (-3,100), so the overall average fell by 800.
-**Likely follow-ups:** 1) *Is this Simpson's paradox?* It is the same mechanism (Q41). 2) *Does the split depend on order?* Yes, there are other ways to attribute the interaction; state your convention.
+**Likely follow-ups:** 1) *Is this Simpson's paradox?* It is the same mechanism ({{Q41}}). 2) *Does the split depend on order?* Yes, there are other ways to attribute the interaction; state your convention.
 **Common mistakes:** Reporting only the overall average; double counting the interaction; forgetting the effects must add to the total.
 
 ### Q60 ⭐ 🔴 How do you calculate compounded monthly growth rate (CMGR) and convert it to an annual figure?
@@ -2417,3 +2417,41 @@ Headcount 800 -> leavers 96 change % -4.0
 The "20%" describes the rate; the change in actual leavers depends on how headcount moved.
 **Likely follow-ups:** 1) *How would you report it?* "Attrition rose 2 percentage points, from 10% to 12%." 2) *Why does it matter?* Mixing the two overstates or understates the problem.
 **Common mistakes:** Saying attrition rose 2%; assuming the number of leavers moves with the rate.
+
+### Q62 ⭐⭐ 🟢 Monthly attrition is 2%. What is the annual attrition rate?
+**Asked at:** typical HR-analytics maths question (no company-specific report found).
+**What the interviewer is checking:** Whether you see that "x 12" and compounding answer two different situations, and whether you ask which one is meant.
+**Say this in the interview:** "It depends on the setup. If leavers are replaced and headcount stays about the same, I add the months: 2% x 12 = 24% of average headcount. If I follow one group with no replacements, each month's 2% applies only to those still there, so it is 1 minus 0.98 to the power 12, about 21.5%. I would ask which one the report uses."
+**Explain simply:**
+- Yearly attrition in HR reports is usually leavers in 12 months divided by average headcount ({{Q4}}). With a steady headcount, that is the monthly rates added up: 24%.
+- For one joining batch (a **cohort**) with nobody added, the base shrinks each month, so the total is less than 24%.
+- With 100 people: month 1 loses 2, month 2 loses 2% of the remaining 98, and so on.
+- Multiplying one month by 12 is only a **run rate** ({{Q47}}). One unusual month, such as appraisal season, can give a silly annual figure.
+**Formula in plain words:** Steady headcount: annual = monthly x 12. One group with no replacements: annual = 1 minus (1 minus monthly) to the power 12.
+**Worked example:** 2% a month gives 24% (steady headcount) or 21.5% (one group). Working backwards, a group that lost 24% in a year lost about 2.26% a month.
+**Excel / Python:** Excel (not run in Excel here): `=2%*12` returns 24%; `=1-(1-2%)^12` returns about 21.5%.
+```python
+monthly_attrition_rate = 0.02
+
+# Way 1: headcount is kept full by hiring replacements, so just add the 12 months
+annual_with_backfill = monthly_attrition_rate * 12
+
+# Way 2: one starting group, nobody replaced, so each month 2% of the survivors leave
+share_still_here = (1 - monthly_attrition_rate) ** 12
+annual_for_one_group = 1 - share_still_here
+
+# Reverse direction: which monthly rate makes a starting group lose 24% in a year?
+monthly_rate_for_24_percent = 1 - (1 - 0.24) ** (1 / 12)
+
+print("12 x monthly (%):", round(annual_with_backfill * 100, 1))
+print("Starting group lost after 12 months (%):", round(annual_for_one_group * 100, 1))
+print("Monthly rate behind a 24% group loss (%):", round(monthly_rate_for_24_percent * 100, 2))
+```
+```text
+12 x monthly (%): 24.0
+Starting group lost after 12 months (%): 21.5
+Monthly rate behind a 24% group loss (%): 2.26
+```
+Same monthly rate, two honest annual figures; name the definition with the number.
+**Likely follow-ups:** 1) *So is 24% wrong?* No, it is right under the steady-headcount definition; say the definition. 2) *Can annual attrition be above 100%?* Yes with that definition: a 200-seat support team with 220 leavers in a year, all replaced, has 110%. 3) *Last month alone was 4%, so is annual 48%?* Only if every month looked like that; show a rolling 12-month figure instead.
+**Common mistakes:** Giving one number without saying which definition; annualising one unusual month.

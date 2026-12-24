@@ -10,7 +10,7 @@
 **Explain simply:**
 - An **event** is the thing you are asking about (drawing an ace). An **outcome** is one possible result (the ace of spades).
 - This simple counting method only works when every outcome is equally likely (a fair die, a well-shuffled deck).
-- When outcomes are not equally likely, we estimate probability from data instead (see Q24).
+- When outcomes are not equally likely, we estimate probability from data instead (see {{Q24}}).
 **Formula in plain words:** probability = outcomes you want divided by all possible outcomes. P(event) = favourable / total.
 **Worked example:** A deck has 52 cards, 4 of them aces, so P(ace) = 4/52. A fair die has 6 faces, 3 of them even (2, 4, 6), so P(even) = 3/6.
 **Excel / Python:**
@@ -33,7 +33,7 @@ P(ace) = 0.0769
 P(even) = 0.5
 ```
 About 7.7% of draws are aces, and exactly half of die rolls are even.
-**Likely follow-ups:** 1) *What if outcomes are not equally likely?* Use observed frequencies (Q24). 2) *Can probability be negative or above 1?* No (Q23).
+**Likely follow-ups:** 1) *What if outcomes are not equally likely?* Use observed frequencies ({{Q24}}). 2) *Can probability be negative or above 1?* No ({{Q23}}).
 **Common mistakes:** Dividing by the wrong total; using the counting method for unequal outcomes (for example, "50% chance I get the job: it either happens or it does not").
 
 ### Q2 ⭐⭐⭐ 🟢 What is the difference between independent events and mutually exclusive events?
@@ -65,7 +65,7 @@ Product of the two = 0.0278
 Independent: P(two sixes) = 0.0278
 ```
 For exclusive events the "both" chance (0) does not equal the product (0.0278), so they are not independent. For two rolls it equals the product, so they are.
-**Likely follow-ups:** 1) *Can events be both?* Only if one of them has probability 0. 2) *Why does it matter?* It decides whether you add or multiply (Q5).
+**Likely follow-ups:** 1) *Can events be both?* Only if one of them has probability 0. 2) *Why does it matter?* It decides whether you add or multiply ({{Q5}}).
 **Common mistakes:** Saying "mutually exclusive means independent"; assuming events are independent without checking.
 
 ### Q3 ⭐⭐⭐ 🟢 What is conditional probability? Explain it with a simple example.
@@ -101,7 +101,7 @@ Inside remote group: 0.08
 By formula: 0.08
 ```
 Both methods agree: 8% of remote employees left.
-**Likely follow-ups:** 1) *Is P(A|B) = P(B|A)?* No (Q11). 2) *When does P(A|B) = P(A)?* When the events are independent.
+**Likely follow-ups:** 1) *Is P(A|B) = P(B|A)?* No ({{Q11}}). 2) *When does P(A|B) = P(A)?* When the events are independent.
 **Common mistakes:** Dividing by the total headcount instead of the given group; forgetting the "given" changes the denominator.
 
 ### Q4 ⭐⭐⭐ 🟢 Explain Bayes' theorem in simple words and write its formula.
@@ -112,7 +112,7 @@ Both methods agree: 8% of remote employees left.
 - **Prior:** your belief before the evidence (for example, the overall attrition rate).
 - **Likelihood:** how likely the evidence is if the belief is true.
 - **Posterior:** the updated belief after the evidence.
-- The bottom of the fraction is the total chance of seeing the evidence at all (Q15).
+- The bottom of the fraction is the total chance of seeing the evidence at all ({{Q15}}).
 **Formula in plain words:** chance of A given B = (chance of B given A x chance of A) divided by chance of B. P(A|B) = P(B|A) x P(A) / P(B).
 **Worked example:** 20% of employees leave. Among leavers, 60% had a low engagement score; among stayers, 25% did. An employee has a low score. P(leave | low) = 0.6 x 0.2 / (0.6 x 0.2 + 0.25 x 0.8) = 0.12 / 0.32 = 37.5%.
 **Excel / Python:**
@@ -139,7 +139,7 @@ P(leave | low score) = 0.375
 ```
 A low score lifts the leaving chance from 20% to 37.5%, but it is still not certain.
 **Likely follow-ups:** 1) *What is the prior?* Starting probability. 2) *Why is the denominator needed?* To make the answer a proper share of all cases where the evidence appears.
-**Common mistakes:** Forgetting the prior (base rate); using P(B|A) as if it were P(A|B) (Q11).
+**Common mistakes:** Forgetting the prior (base rate); using P(B|A) as if it were P(A|B) ({{Q11}}).
 
 ### Q5 ⭐⭐⭐ 🟢 What are the addition rule (OR) and the multiplication rule (AND) of probability?
 **Asked at:** commonly asked (no company-specific report found).
@@ -171,7 +171,7 @@ P(two sixes) = 0.0278
 ```
 Without subtracting the overlap we would get 17/52 and count the king of hearts twice.
 **Likely follow-ups:** 1) *When can I skip the subtraction?* Mutually exclusive events. 2) *When can I skip the conditional?* Independent events.
-**Common mistakes:** Adding when the question means "and"; forgetting the overlap; multiplying for dependent events (Q16).
+**Common mistakes:** Adding when the question means "and"; forgetting the overlap; multiplying for dependent events ({{Q16}}).
 
 ### Q6 ⭐⭐⭐ 🟢 What is the complement rule, and when does it make a probability question easier?
 **Asked at:** commonly asked (no company-specific report found).
@@ -314,7 +314,7 @@ Chances add up to: 1.0
 Expected bonus = Rs 5000.0
 ```
 On average the recruiter gets Rs 5,000 per cycle, even though no single cycle pays exactly that. Excel: with amounts in A2:A4 and chances in B2:B4, `=SUMPRODUCT(A2:A4,B2:B4)` returns 5000 (works in all versions, not run in Excel here).
-**Likely follow-ups:** 1) *Does a higher expected value always win?* Not if risk matters. 2) *Expected value of a die?* 3.5 (Q30).
+**Likely follow-ups:** 1) *Does a higher expected value always win?* Not if risk matters. 2) *Expected value of a die?* 3.5 ({{Q30}}).
 **Common mistakes:** Using a plain average of the values and ignoring the probabilities; expecting the average to be an actual outcome.
 
 ### Q10 ⭐⭐⭐ 🟢 In a company of 200 employees, 40 left last year. What is the probability that a randomly chosen employee left, and what is the probability that a randomly chosen employee stayed?
@@ -377,7 +377,7 @@ P(Sales | left) = 0.6
 P(left | Sales) = 0.3
 ```
 60% of leavers were in Sales, but only 30% of Sales staff left. Mixing them up would double the apparent risk.
-**Likely follow-ups:** 1) *Name a real-life mix-up?* The prosecutor's fallacy (Q44).
+**Likely follow-ups:** 1) *Name a real-life mix-up?* The prosecutor's fallacy ({{Q44}}).
 **Common mistakes:** Reading "60% of leavers are in Sales" as "60% of Sales leave".
 
 ### Q12 ⭐⭐⭐ 🟡 A disease affects 1% of people and a test is 99% accurate in both directions (99% sensitivity and 99% specificity). If a person tests positive, what is the probability they have the disease?
@@ -417,7 +417,7 @@ False positives: 99.0
 P(disease | positive) = 0.5
 ```
 Half of all positive results are false alarms. Excel: `=0.99*0.01/(0.99*0.01+0.01*0.99)` returns 0.5 (not run in Excel here).
-**Likely follow-ups:** 1) *What if prevalence were 10%?* About 91.7% (0.099 / (0.099 + 0.009)). 2) *What would you do after one positive?* Repeat the test (Q49).
+**Likely follow-ups:** 1) *What if prevalence were 10%?* About 91.7% (0.099 / (0.099 + 0.009)). 2) *What would you do after one positive?* Repeat the test ({{Q49}}).
 **Common mistakes:** Answering 99%; forgetting that the false positives come from the large healthy group.
 
 ### Q13 ⭐⭐⭐ 🟡 A test is "99% accurate" and a patient tests positive. Does that mean there is a 99% chance the patient has the condition? Explain the base-rate idea.
@@ -454,7 +454,7 @@ Base rate 0.1 -> P(sick | positive) = 0.9167
 Base rate 0.5 -> P(sick | positive) = 0.99
 ```
 The same test gives 9% or 99% depending only on how common the condition is.
-**Likely follow-ups:** 1) *Where does this show up in HR?* A "flight risk" model flagging rare resignations, or a fraud flag (Q36).
+**Likely follow-ups:** 1) *Where does this show up in HR?* A "flight risk" model flagging rare resignations, or a fraud flag ({{Q36}}).
 **Common mistakes:** Treating accuracy as the answer; ignoring prevalence ("base-rate neglect").
 
 ### Q14 ⭐⭐⭐ 🟡 Of 200 employees, 80 are in Sales and 24 of the Sales employees left; 40 employees left overall. What is the probability that an employee left given that they are in Sales, and are "leaving" and "being in Sales" independent?
@@ -566,7 +566,7 @@ Exact fraction: 1/221
 As a decimal: 0.004525
 ```
 About 1 chance in 221. Excel: `=(4/52)*(3/51)` returns 0.004525 (not run in Excel here).
-**Likely follow-ups:** 1) *With replacement?* (4/52)^2 = 1/169 (Q17).
+**Likely follow-ups:** 1) *With replacement?* (4/52)^2 = 1/169 ({{Q17}}).
 **Common mistakes:** Using 4/52 x 4/52; or 4/52 x 3/52.
 
 ### Q17 ⭐⭐⭐ 🟡 A bag has 5 red and 3 blue balls. What is the probability of drawing two red balls with replacement and without replacement?
@@ -600,7 +600,7 @@ With replacement: 25/64 = 0.3906
 Without replacement: 5/14 = 0.3571
 ```
 Drawing without replacement makes two reds less likely (35.7% vs 39.1%).
-**Likely follow-ups:** 1) *When does it hardly matter?* When the population is huge compared with the sample (Q29).
+**Likely follow-ups:** 1) *When does it hardly matter?* When the population is huge compared with the sample ({{Q29}}).
 **Common mistakes:** Using 5/8 for both draws in the without-replacement case.
 
 ### Q18 ⭐⭐⭐ 🟡 Explain the Monty Hall problem. Should you switch doors, and why?
@@ -839,7 +839,7 @@ Probability 0.2 and odds 0.25 describe the same chance.
 - **Classical:** works when outcomes are equally likely (fair die, fair coin, shuffled deck).
 - **Empirical:** count what happened. "40 of 200 employees left" gives 0.20.
 - No fair-dice assumption exists for real HR data, so we estimate from history.
-- With more data, empirical moves towards the true value (law of large numbers, Q27).
+- With more data, empirical moves towards the true value (law of large numbers, {{Q27}}).
 **Formula in plain words:** Classical: favourable outcomes / all possible outcomes. Empirical: times it happened / times we looked.
 **Worked example:** Roll a die: classical P(six) = 1/6 = 0.1667. A simulation of 60, 600 and 60,000 rolls gives 0.1667, 0.1817, 0.1683.
 **Excel / Python:**
@@ -937,7 +937,7 @@ Marginal P(Sales)        = 0.4
 Conditional P(Left|Sales)= 0.3
 ```
 Sales employees leave at 30%, compared with 20% across the company.
-**Likely follow-ups:** 1) *Excel?* `=B2/SUM($B$2:$C$3)` for joint (layout: Sales/Other in A2:A3, Left in B, Stayed in C; not run in Excel here). 2) *Are they independent?* No, 30% is not 20% (Q37).
+**Likely follow-ups:** 1) *Excel?* `=B2/SUM($B$2:$C$3)` for joint (layout: Sales/Other in A2:A3, Left in B, Stayed in C; not run in Excel here). 2) *Are they independent?* No, 30% is not 20% ({{Q37}}).
 **Common mistakes:** Using the grand total as denominator for a conditional probability.
 
 ### Q27 ⭐⭐ 🟢 What is the law of large numbers, and why does a coin not "owe" you a tail after five heads in a row?
@@ -975,7 +975,7 @@ Output:
 100000 tosses -> share of heads: 0.5004
 ```
 The share of heads drifts towards 0.5 as tosses increase.
-**Likely follow-ups:** 1) *Is that the same as the gambler's fallacy?* The fallacy is misreading this law (Q28). 2) *Why use big samples?* Less noise.
+**Likely follow-ups:** 1) *Is that the same as the gambler's fallacy?* The fallacy is misreading this law ({{Q28}}). 2) *Why use big samples?* Less noise.
 **Common mistakes:** Believing the law means "things even out soon".
 
 ### Q28 ⭐⭐ 🟢 What is the gambler's fallacy?
@@ -1017,7 +1017,7 @@ Streaks of 5+ heads checked: 62855
 Share of heads on the next toss: 0.502
 ```
 Right after a streak, heads still appears about half the time, so no tail is "due".
-**Likely follow-ups:** 1) *Chance of 6 heads in a row from the start?* (1/2)^6 = 1.6%, but given 5 already, the 6th is still 50%. 2) *Link to the law of large numbers?* Q27.
+**Likely follow-ups:** 1) *Chance of 6 heads in a row from the start?* (1/2)^6 = 1.6%, but given 5 already, the 6th is still 50%. 2) *Link to the law of large numbers?* {{Q27}}.
 **Common mistakes:** Mixing "6 heads in a row is rare" (true before starting) with "the next toss after 5 is rare" (false).
 
 ### Q29 ⭐⭐ 🟢 What is the difference between sampling with replacement and without replacement, and how does it change the probability?
@@ -1083,7 +1083,7 @@ Output:
 Expected value of one roll: 3.5
 ```
 Over many rolls the average comes to 3.5. In Excel with faces in A1:A6: `=AVERAGE(A1:A6)` returns 3.5 (not run in Excel here).
-**Likely follow-ups:** 1) *Two dice?* 7, by adding. 2) *Variance?* 35/12 = 2.92 (Q57).
+**Likely follow-ups:** 1) *Two dice?* 7, by adding. 2) *Variance?* 35/12 = 2.92 ({{Q57}}).
 **Common mistakes:** Answering 3 or "any of 1 to 6"; forgetting it is an average.
 
 ### Q31 ⭐⭐ 🟡 If 5 shortlisted candidates each accept an offer independently with probability 20%, what is the probability that at least one accepts?
@@ -1095,7 +1095,7 @@ Over many rolls the average comes to 3.5. In Excel with faces in A1:A6: `=AVERAG
 - **Independent** means one person's choice does not affect another's, so we can multiply.
 - Nobody accepts: 0.8 x 0.8 x 0.8 x 0.8 x 0.8.
 **Formula in plain words:** P(at least one) = 1 - (chance of no success)^number of tries. 1 - (1-p)^n.
-**Worked example:** 0.8^5 = 0.32768, so 1 - 0.32768 = 0.67232. Note that 5 x 20% = 100% would be wrong (Q50).
+**Worked example:** 0.8^5 = 0.32768, so 1 - 0.32768 = 0.67232. Note that 5 x 20% = 100% would be wrong ({{Q50}}).
 **Excel / Python:**
 ```python
 # Each of 5 candidates accepts with probability 20%, independently
@@ -1385,7 +1385,7 @@ print("P(left)         =", probability_left)
 print("P(left | WFH)   =", probability_left_given_wfh)
 print("P(WFH and left) =", probability_wfh_and_left, "  P(WFH) x P(left) =", round(product_of_separate, 4))
 
-# Table 2 (Q14 data): Sales 80, Sales leavers 24
+# Table 2 ({{Q14}} data): Sales 80, Sales leavers 24
 sales_employees = 80
 sales_who_left = 24
 probability_left_given_sales = sales_who_left / sales_employees
@@ -1488,7 +1488,7 @@ P(at least one six in 4)   = 0.5177
 Simulated                  = 0.5165
 ```
 The simulation of 200,000 plays agrees with the exact answer. In Excel (any version): `=1-(5/6)^4` returns 0.5177 (not run in Excel here).
-**Likely follow-ups:** 1) *Why not 4 x 1/6?* That gives 0.667, which double counts (see Q50). 2) *How many rolls for 90%?* Solve 1 - (5/6)^n >= 0.9, so n = 13.
+**Likely follow-ups:** 1) *Why not 4 x 1/6?* That gives 0.667, which double counts (see {{Q50}}). 2) *How many rolls for 90%?* Solve 1 - (5/6)^n >= 0.9, so n = 13.
 **Common mistakes:** Multiplying n by p; computing only "exactly one six".
 
 ### Q40 ⭐⭐ 🟡 A game pays Rs 100 if a fair die shows 6 and costs Rs 20 to play. What is the expected profit, and should you play?
@@ -1539,7 +1539,7 @@ On average you lose Rs 3.33 each play; over many plays the loss becomes predicta
 **Explain simply:**
 - "Given the total is 8" shrinks the sample space to the pairs that add to 8.
 - Each of those 5 pairs was equally likely before, so they stay equally likely.
-- Then take an ordinary average of the first die over them. This is a conditional expectation (see Q62).
+- Then take an ordinary average of the first die over them. This is a conditional expectation (see {{Q62}}).
 **Formula in plain words:** Average of the first die across only the outcomes that satisfy the condition. E(first | total = 8).
 **Worked example:** (2+3+4+5+6) / 5 = 20 / 5 = 4. It is the symmetric middle; the unconditional average of one die is 3.5.
 **Excel / Python:**
@@ -1598,8 +1598,8 @@ All families: [('B', 'B'), ('B', 'G'), ('G', 'B'), ('G', 'G')]
 At least one girl: [('B', 'G'), ('G', 'B'), ('G', 'G')]
 P(both girls | at least one girl) = 1 / 3
 ```
-Three families survive and only one is two girls. See Q52 for how the answer changes if you meet one specific child.
-**Likely follow-ups:** 1) *What if the older child is a girl?* Then 1/2. 2) *What if you meet a girl at random?* Also 1/2 (Q52).
+Three families survive and only one is two girls. See {{Q52}} for how the answer changes if you meet one specific child.
+**Likely follow-ups:** 1) *What if the older child is a girl?* Then 1/2. 2) *What if you meet a girl at random?* Also 1/2 ({{Q52}}).
 **Common mistakes:** Treating BG and GB as one case; ignoring how the information was obtained.
 
 ### Q43 ⭐⭐ 🟡 A spam filter marks 20% of emails as spam; the word "offer" appears in 50% of spam and 5% of non-spam emails. What is the probability that an email containing "offer" is spam?
@@ -1643,7 +1643,7 @@ Spam with offer: 1000.0  Non-spam with offer: 400.0
 Share spam: 0.7143
 ```
 The counts match the head-count story above.
-**Likely follow-ups:** 1) *Why not 50%?* That is P(offer | spam), the reverse question (Q11). 2) *What if spam were rarer, 2%?* The answer falls to about 17%.
+**Likely follow-ups:** 1) *Why not 50%?* That is P(offer | spam), the reverse question ({{Q11}}). 2) *What if spam were rarer, 2%?* The answer falls to about 17%.
 **Common mistakes:** Answering 50%; leaving out the non-spam emails in the denominator.
 
 ### Q44 ⭐⭐ 🟡 What is the prosecutor's fallacy, and how does it connect to confusing P(A|B) with P(B|A)?
@@ -1686,7 +1686,7 @@ A one-in-10,000 false-match rate still leaves only about a 1% chance that a give
 **Common mistakes:** Quoting the false-positive rate as if it were the error rate among flagged cases.
 
 ### Q45 ⭐⭐ 🟡 How many people must be in a room before the chance of two sharing a birthday exceeds 50%, and why is the answer surprising?
-**Asked at:** commonly asked (no company-specific report found); a classic puzzle in prep lists (see Q68 for the step-by-step version).
+**Asked at:** commonly asked (no company-specific report found); a classic puzzle in prep lists (see {{Q68}} for the step-by-step version).
 **What the interviewer is checking:** Whether you use the complement and know the surprising result.
 **Say this in the interview:** "23 people. The chance of at least one shared birthday passes 50% at 23, giving 50.7%. It feels too small because we think of one person matching me, but with 23 people there are 253 pairs, and any pair can match."
 **Explain simply:**
@@ -1772,7 +1772,7 @@ Series sum = 2.0
 Simulated average = 2.002
 ```
 Both the exact sum and the simulation give 2.
-**Likely follow-ups:** 1) *For a die and a six?* 6 rolls on average. 2) *Two heads in a row?* 6 (Q65).
+**Likely follow-ups:** 1) *For a die and a six?* 6 rolls on average. 2) *Two heads in a row?* 6 ({{Q65}}).
 **Common mistakes:** Answering 1; forgetting that the number of tosses has no fixed maximum.
 
 ### Q47 ⭐⭐ 🟡 How do you calculate the expected value of a business decision, for example a discount offer with uncertain uptake?
@@ -1909,7 +1909,7 @@ Two independent positives move us from "unlikely" to "very likely".
 **What the interviewer is checking:** Whether you know why adding probabilities fails when events overlap.
 **Say this in the interview:** "No. n times p adds the chances as if the events could not overlap, so it double counts cases where several trials succeed. It can even exceed 1. The correct value is 1 - (1 - p)^n."
 **Explain simply:**
-- Adding works only for mutually exclusive events (Q38). Separate trials can all succeed together, so they overlap.
+- Adding works only for mutually exclusive events ({{Q38}}). Separate trials can all succeed together, so they overlap.
 - A probability can never be above 1, which proves n x p is wrong once n x p > 1.
 - n x p is a good rough approximation only when n x p is small (rare events).
 **Formula in plain words:** At least one success = 1 - chance every trial fails. P = 1 - (1 - p)^n.
@@ -1978,11 +1978,11 @@ P(Team 3 | left) = 0.3846
 P(Team 3) before knowing they left = 0.25
 ```
 Learning that the person left raises the chance they are from Team 3 from 25% to 38%.
-**Likely follow-ups:** 1) *What if Team 2 were smaller?* Team 3's share would rise. 2) *Link to Q19?* Same structure with two machines.
+**Likely follow-ups:** 1) *What if Team 2 were smaller?* Team 3's share would rise. 2) *Link to {{Q19}}?* Same structure with two machines.
 **Common mistakes:** Answering 25% (the headcount share) or 25/(10+15+25) using rates alone, which ignores team size.
 
 ### Q52 ⭐⭐ 🔴 A family has two children; you meet one child and it is a boy. Does the probability that the other is a boy change versus "at least one is a boy"? Explain.
-**Asked at:** commonly asked (no company-specific report found); a classic puzzle extending Q42.
+**Asked at:** commonly asked (no company-specific report found); a classic puzzle extending {{Q42}}.
 **What the interviewer is checking:** Whether you see that how the information arrives changes the answer.
 **Say this in the interview:** "Yes, it can. If I only learn 'at least one child is a boy', the answer is 1/3. If I meet one child chosen at random and it is a boy, the other child is independent, so the answer is 1/2. The two statements carry different information."
 **Explain simply:**
@@ -2112,7 +2112,7 @@ The Bayesian estimate sits between the prior (20%) and the data (30%); with more
 - **Prior:** your starting probability, for example the 10% of employees who leave in a year.
 - **Likelihood:** the chance of seeing the evidence if a given explanation is true, for example how often leavers had no promotion in 3 years.
 - **Posterior:** the new probability after the evidence. It becomes the prior for the next update.
-- The likelihood is *not* the posterior: it answers "how likely is this evidence if the employee leaves?", not "how likely is leaving given this evidence?" (Q11).
+- The likelihood is *not* the posterior: it answers "how likely is this evidence if the employee leaves?", not "how likely is leaving given this evidence?" ({{Q11}}).
 **Formula in plain words:** posterior = prior x likelihood, divided by the total chance of the evidence. P(H|E) = P(H) x P(E|H) / P(E).
 **Worked example:** 10% of employees leave. 60% of leavers had no promotion in 3 years, against 30% of stayers. For an employee with no promotion: leave share = 0.10 x 0.60 = 0.06; stay share = 0.90 x 0.30 = 0.27; posterior = 0.06 / (0.06 + 0.27) = 18.2%. The evidence nearly doubled the risk from 10%.
 **Excel / Python:**
@@ -2140,7 +2140,7 @@ Prior P(leave) = 0.1
 Posterior P(leave | no promotion) = 0.1818
 ```
 The 10% starting risk rises to about 18% once we know the employee has had no promotion.
-**Likely follow-ups:** 1) *Does the posterior ever become the next prior?* Yes, that is how repeated updating works (Q60). 2) *What if the prior is wrong?* The posterior inherits the error, so state it as an assumption.
+**Likely follow-ups:** 1) *Does the posterior ever become the next prior?* Yes, that is how repeated updating works ({{Q60}}). 2) *What if the prior is wrong?* The posterior inherits the error, so state it as an assumption.
 **Common mistakes:** Treating the likelihood as the posterior (confusing P(E|H) with P(H|E)); ignoring the prior when it is small.
 
 ### Q56 ⭐ 🟢 What does "at random" and "equally likely" mean in a probability question, and why do interviewers state it?
@@ -2187,7 +2187,7 @@ Wrong P(sum = 7) = 0.0909
 Right P(sum = 7) = 0.1667
 ```
 Sum 7 is the most likely total because it has 6 pairs; sums 2 and 12 have 1 pair each. Counting sums instead of pairs gives the wrong 9.1%.
-**Likely follow-ups:** 1) *How do you pick equally likely outcomes?* Break the event down until each piece is symmetric, such as ordered pairs. 2) *What if the die is loaded?* Use observed frequencies (Q24).
+**Likely follow-ups:** 1) *How do you pick equally likely outcomes?* Break the event down until each piece is symmetric, such as ordered pairs. 2) *What if the die is loaded?* Use observed frequencies ({{Q24}}).
 **Common mistakes:** Counting the 11 sums as equally likely; ignoring the 'random' wording and assuming bias or a hidden pattern.
 
 ### Q57 ⭐ 🟡 What is the variance of a random variable, and how do you calculate it for a die roll?
@@ -2287,7 +2287,7 @@ Both the formula and the 100,000-shuffle simulation give about 1 match, regardle
 - **P(A and B)** (joint): both things happen, measured against the whole population.
 - **P(A|B)** (conditional): given B has already happened, how likely is A? The population shrinks to the B group.
 - Same numerator (the overlap), different denominators. P(A|B) is always at least P(A and B).
-- Mixing them up is the root of many mistakes (Q11, Q44).
+- Mixing them up is the root of many mistakes ({{Q11}}, {{Q44}}).
 **Formula in plain words:** P(A and B) = P(B) x P(A|B), so P(A|B) = P(A and B) / P(B).
 **Worked example:** Of 200 employees, 80 are in Sales and 24 of those left. P(Sales and left) = 24/200 = 12%. P(left | Sales) = 24/80 = 30%. Same 24 people, different base.
 **Excel / Python:**
@@ -2522,7 +2522,7 @@ Overtime triples the risk but the odds ratio says 3.86; saying 'almost four time
 **Say this in the interview:** "I find the chance it never happens, 0.999 to the power 365, and subtract from 1. That gives about 30.6%, not 36.5%."
 **Explain simply:**
 - Days are assumed independent with the same 0.1% chance.
-- 'At least once' is the opposite of 'never', so use the complement (Q6).
+- 'At least once' is the opposite of 'never', so use the complement ({{Q6}}).
 - Multiplying 365 x 0.001 = 0.365 over-counts, because it adds up cases where the event happens on several days.
 - The shortcut is close for small totals only.
 **Formula in plain words:** P(at least once) = 1 minus (1 minus p) raised to the power n.
@@ -2563,7 +2563,7 @@ Roughly a 31% chance in a year; the naive 36.5% overstates it.
 - State **start**: toss; heads moves to the 'one head' state, tails stays at start.
 - State **one head**: toss; heads finishes, tails sends you back to start.
 - Solving the two equations gives 6.
-- It is more than the 2 tosses a beginner guesses because failures restart you (Q71 compares this with HT).
+- It is more than the 2 tosses a beginner guesses because failures restart you ({{Q71}} compares this with HT).
 **Formula in plain words:** a = 1 + 0.5 b + 0.5 a, b = 1 + 0.5 a, so a = 6.
 **Worked example:** Exact answer 6. A 200,000-run simulation gives 6.01.
 **Excel / Python:**
@@ -2601,7 +2601,7 @@ Exact expected tosses for HH = 6.0
 Simulated average tosses = 6.012
 ```
 The exact equation and the simulation agree on about 6 tosses.
-**Likely follow-ups:** 1) *Expected tosses for the first head?* 2 (Q46). 2) *For HHH?* 14.
+**Likely follow-ups:** 1) *Expected tosses for the first head?* 2 ({{Q46}}). 2) *For HHH?* 14.
 **Common mistakes:** Answering 4 (2 x 2) or ignoring the restart after a tail.
 
 ### Q66 ⭐ 🟡 You are given the probabilities of A, B and A or B. How do you find the probability that exactly one of A and B happens?
@@ -2788,7 +2788,7 @@ P(green and says blue) = 0.18
 P(blue | says blue) = 0.3077
 ```
 The witness is right 80% of the time, but a 'blue' report is correct only about 31% of the time.
-**Likely follow-ups:** 1) *If the split were 50/50?* 80%. 2) *Link to medical tests?* Same structure (Q12).
+**Likely follow-ups:** 1) *If the split were 50/50?* 80%. 2) *Link to medical tests?* Same structure ({{Q12}}).
 **Common mistakes:** Answering 80% (ignoring the base rate); treating 'reliable' as the posterior.
 
 ### Q70 ⭐ 🔴 What is the probability that a random chord of a circle is longer than the side of an inscribed equilateral triangle, and what does this show about defining "random"?
@@ -2844,11 +2844,11 @@ Three equally 'random' selection rules produce three different answers, 1/3, 1/2
 **What the interviewer is checking:** Can you reason about overlap in patterns and restarts?
 **Say this in the interview:** "HT is expected sooner: 4 tosses on average against 6 for HH. After a failed HH attempt (a tail) I restart; after a failed HT attempt (a head) I still hold a head and can continue."
 **Explain simply:**
-- Expected tosses: HT = 4, HH = 6 (Q65 derives 6).
+- Expected tosses: HT = 4, HH = 6 ({{Q65}} derives 6).
 - With HT, once you hold a head you only need a tail; if you get another head you still hold a head, so no progress is lost.
 - With HH, a tail destroys your head and you restart from scratch.
 - In a race, HT and HH are equally likely to appear first (50%): both need a head, then the next toss decides. Do not confuse 'appears first' with 'expected waiting time'.
-**Formula in plain words:** Expected tosses by states: HT needs 4 (head, then wait for a tail), HH needs 6 (see Q65).
+**Formula in plain words:** Expected tosses by states: HT needs 4 (head, then wait for a tail), HH needs 6 (see {{Q65}}).
 **Worked example:** Simulation of 200,000 runs: HT averages 4.00 tosses, HH averages 6.00; HT came first in 50% of races.
 **Excel / Python:**
 ```python
