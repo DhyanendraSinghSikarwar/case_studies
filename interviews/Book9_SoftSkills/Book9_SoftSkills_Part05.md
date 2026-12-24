@@ -93,10 +93,10 @@ AI note: you may paste your draft into an AI tool and ask for critique ("where d
 
 **How to show it in interviews:**
 It is demonstrated by how you answer, not by announcing it. Open each answer with the point, say "three reasons" and keep to time. For practice material, use these Book 9 items:
-- Part 2 Q5 (thirty-second answer to a senior leader) and Part 2 Q6 (opening a presentation).
-- Part 2 Q10 (executive summary: what order, how long).
+- Part 2 Q36 (thirty-second answer to a senior leader) and Part 2 Q37 (opening a presentation).
+- Part 2 Q9 (executive summary: what order, how long).
 - Part 1 Q1 (tell me about yourself in two minutes).
-- Part 4 S15 (a CXO asks why a metric dropped and you do not yet know), Part 4 S1 (your mind goes blank halfway through an answer) and Part 4 S6 (standup update when nothing is finished).
+- Part 4 S8 (a CXO asks why a metric dropped and you do not yet know), Part 4 S5 (your mind goes blank halfway through an answer) and Part 4 S14 (standup update when nothing is finished).
 For case-style rounds, see the case and trade-off material in Book 6 (Part 6, "Stakeholder Conflicts and Trade-off Decisions"). Make it yours: use real projects from your own work, never an invented one.
 
 **Common traps:**
@@ -191,9 +191,9 @@ AI note: use an AI tool to critique ("what is the main message of this summary, 
 
 **How to show it in interviews:**
 Use the story shape in every answer: audience, point, evidence, next step. Practise with:
-- Part 2 Q9 (structuring a churn story for leadership), Part 2 Q10 (executive summary), Part 2 Q30 (one slide for executives) and Part 2 Q18 (choosing a chart).
-- Part 2 Q13 (presenting a no-effect result) and Part 2 Q7 (A/B result for a shipping decision).
-- Part 4 S15 (a CXO asks why a metric dropped) for live pressure.
+- Part 2 Q10 (structuring a churn story for leadership), Part 2 Q9 (executive summary), Part 2 Q34 (one slide for executives) and Part 2 Q39 (choosing a chart).
+- Part 2 Q15 (presenting a no-effect result) and Part 2 Q4 (A/B result for a shipping decision).
+- Part 4 S8 (a CXO asks why a metric dropped) for live pressure.
 For take-home tasks, put the answer and ask on the first page, evidence after, method in an appendix. For the technical depth underneath (metrics, experiments), see the statistics and experiment material in Book 1 and Book 6. Make it yours: use a real project, never an invented result.
 
 **Common traps:**
@@ -282,7 +282,7 @@ AI note: use AI to critique tone or length of a message; do not let it speak for
 |---|---|---|---|
 | 1 | Map | List stakeholders for one project; place them on the grid; write needs and worries for one person a day. | A one-page map; ask your manager to correct it. |
 | 2 | Agree | Write the expectation note and RACI; share it; collect corrections. Practise saying no with an alternative aloud. | Written scope confirmed by at least one stakeholder. |
-| 3 | Cadence | Send a short update each week plus one on-demand message; pre-wire one decision. Practise delivering bad news with options (Part 2 Q14). | Did anyone say "I did not know"? Note what to change. |
+| 3 | Cadence | Send a short update each week plus one on-demand message; pre-wire one decision. Practise delivering bad news with options (Part 2 Q11). | Did anyone say "I did not know"? Note what to change. |
 | 4 | Conflict and review | Role-play a clash with a friend: two requests, one slot; a stakeholder who pushes back. Ask for feedback on your updates. | Re-score. Write one STAR story from your own real example. |
 
 **Resources:**
@@ -294,9 +294,9 @@ AI note: use AI to critique tone or length of a message; do not let it speak for
 
 **How to show it in interviews:**
 Tell a story where you mapped stakeholders, agreed scope, kept a cadence and handled one conflict. Use your own real example. Practice items:
-- Part 1 Q9 (disagreed with a stakeholder), Part 1 Q11 (worked with engineers and product), Part 1 Q14 (five requests and time for two), Part 1 Q28 (sceptical non-technical partner), Part 1 Q39 (giving bad news).
-- Part 2 Q11 (turning a vague request into a question), Part 2 Q12 (saying no), Part 2 Q14 (project slips), Part 2 Q15 (weekly status), Part 2 Q32 and Part 2 Q33 (competing priorities), Part 2 Q34 (decisions that keep being postponed).
-- Part 4 S10, Part 4 S11, Part 4 S21, Part 4 S29, Part 4 S57 and Part 4 S64 (stakeholder conflict scenarios).
+- Part 1 Q6 (disagreed with a stakeholder), Part 1 Q18 (worked with engineers and product), Part 1 Q15 (five requests and time for two), Part 1 Q34 (sceptical non-technical partner), Part 1 Q20 (giving bad news).
+- Part 2 Q6 (turning a vague request into a question), Part 2 Q5 (saying no), Part 2 Q11 (project slips), Part 2 Q31 (weekly status), Part 2 Q28 and Part 2 Q19 (competing priorities), Part 2 Q30 (decisions that keep being postponed).
+- Part 4 S3, Part 4 S17, Part 4 S42, Part 4 S28, Part 4 S49 and Part 4 S20 (stakeholder conflict scenarios).
 For data-science trade-off scenarios with numbers, see Book 6 Part 6, "Stakeholder Conflicts and Trade-off Decisions", rather than repeating them. For escalation or policy questions, say you would ask your manager, HR or compliance and check official sources.
 
 **Common traps:**
@@ -389,10 +389,10 @@ AI note: you can ask an AI tool to quiz you with business cases or critique your
 
 **How to show it in interviews:**
 Start with the business goal, then the metric, then the approach, then the measure. Ask clarifying questions about the goal and the cost of errors before proposing a model. Use your own real project and state your own contribution honestly. Practice items:
-- Part 1 Q4 (a project you are proud of: what changed because of it), Part 1 Q2 (why this role and team), Part 1 Q50 (defining a strategy and what not to work on).
-- Part 2 Q8 (how accurate is your model, how often will it be wrong), Part 2 Q48 (CFO wants one number), Part 2 Q35 (following up after launch).
-- Part 3 Q6 (why do you want to join our company): research the business first.
-- Part 4 S45 (a stakeholder expects a classifier in a month and you have no labels).
+- Part 1 Q2 (a project you are proud of: what changed because of it), Part 1 Q11 (why this role and team), Part 1 Q53 (defining a strategy and what not to work on).
+- Part 2 Q2 (how accurate is your model, how often will it be wrong), Part 2 Q47 (CFO wants one number), Part 2 Q45 (following up after launch).
+- Part 3 Q4 (why do you want to join our company): research the business first.
+- Part 4 S25 (a stakeholder expects a classifier in a month and you have no labels).
 For company facts, use the company profiles in Book 7 (by company and part) with their caveats; do not state business claims about a company that you have not verified. For data-science trade-offs, see Book 6 Part 6, "Stakeholder Conflicts and Trade-off Decisions".
 
 **Common traps:**
@@ -475,10 +475,10 @@ Editor knowledge, not checked for this edition; check titles and editions before
 
 **How to show it in interviews:**
 Use a real story where you changed an outcome without owning the decision. Name the other person's interest in one sentence, say what you did before the meeting, and say what happened. Close with what you would do again.
-- Book 9 Part 1 (Behavioural Interviews, Levels and the STAR/CARL Framework): Part 1 Q27 (got people to act on your recommendation with no authority), Part 1 Q9 (disagreed with a stakeholder), Part 1 Q37 (disagreed with your manager), Part 1 Q48 (staff level, influenced across teams), Part 1 Q43 (pushed back on a senior person).
-- Book 9 Part 2 (Communication, Data Storytelling and Stakeholder Management): Part 2 Q12 (saying no), Part 2 Q34 (getting a decision out of busy leaders).
-- Book 9 Part 3 (Leadership Principles, Negotiation Process and the HR Round): Part 3 Q9 (disagree and commit), Part 3 Q4 and Part 3 Q5 (expectations and the range question, no numbers), Part 3 Q13, Part 3 Q14, Part 3 Q31 and Part 3 Q32 (offer-stage process).
-- Book 9 Part 4 (Soft-Skill Scenarios): Part 4 S17, Part 4 S34, Part 4 S35, Part 4 S36, Part 4 S49 and Part 4 S59 (influence without authority), Part 4 S10 (stakeholder conflict).
+- Book 9 Part 1 (Behavioural Interviews, Levels and the STAR/CARL Framework): Part 1 Q23 (got people to act on your recommendation with no authority), Part 1 Q6 (disagreed with a stakeholder), Part 1 Q19 (disagreed with your manager), Part 1 Q51 (staff level, influenced across teams), Part 1 Q43 (pushed back on a senior person).
+- Book 9 Part 2 (Communication, Data Storytelling and Stakeholder Management): Part 2 Q5 (saying no), Part 2 Q30 (getting a decision out of busy leaders).
+- Book 9 Part 3 (Leadership Principles, Negotiation Process and the HR Round): Part 3 Q5 (disagree and commit), Part 3 Q3 and Part 3 Q12 (expectations and the range question, no numbers), Part 3 Q6, Part 3 Q13, Part 3 Q14 and Part 3 Q39 (offer-stage process).
+- Book 9 Part 4 (Soft-Skill Scenarios): Part 4 S12, Part 4 S33, Part 4 S41, Part 4 S22, Part 4 S55 and Part 4 S64 (influence without authority), Part 4 S3 (stakeholder conflict).
 - Book 6 Part 6 (Stakeholder Conflicts and Trade-off Decisions) has worked data-science trade-offs; use it rather than repeating them here.
 - Make it yours: pick one real example where you changed someone's mind or got a decision. Do not invent a win. If the result was partial, say so; that reads as honest.
 - AI-era note: interviewers follow up on details (who said what, what you tried first). A story you actually lived survives those follow-ups; a rehearsed or AI-written one does not.
@@ -558,9 +558,9 @@ Editor knowledge; check titles before use.
 
 **How to show it in interviews:**
 Presentation rounds, panels and executive Q&A reward a clear opening and calm questions handling. Practise these items.
-- Book 9 Part 2 (Communication, Data Storytelling and Stakeholder Management): Part 2 Q5 (thirty-second update to a leader), Part 2 Q6 (opening a presentation), Part 2 Q30 (one slide), Part 2 Q36 (interruptions and hostile questions), Part 2 Q40 (video calls), Part 2 Q42 (whiteboard explanation), Part 2 Q43 (live demo fails), Part 2 Q44 (slot cut to ten minutes), Part 2 Q17 (defending an analysis calmly).
+- Book 9 Part 2 (Communication, Data Storytelling and Stakeholder Management): Part 2 Q36 (thirty-second update to a leader), Part 2 Q37 (opening a presentation), Part 2 Q34 (one slide), Part 2 Q29 (interruptions and hostile questions), Part 2 Q52 (video calls), Part 2 Q50 (whiteboard explanation), Part 2 Q54 (live demo fails), Part 2 Q53 (slot cut to ten minutes), Part 2 Q12 (defending an analysis calmly).
 - Book 9 Part 1 (Behavioural Interviews, Levels and the STAR/CARL Framework): Part 1 Q1 (two-minute walk through your background is a speaking test in miniature).
-- Book 9 Part 4 (Soft-Skill Scenarios): Part 4 S1 (mind goes blank), Part 4 S3 (poor connection), Part 4 S15 (CXO question you cannot yet answer), Part 4 S28 (panel of four), Part 4 S54 (camera off).
+- Book 9 Part 4 (Soft-Skill Scenarios): Part 4 S5 (mind goes blank), Part 4 S34 (poor connection), Part 4 S8 (CXO question you cannot yet answer), Part 4 S60 (panel of four), Part 4 S61 (camera off).
 - Make it yours: record your actual project talk and pick the one or two moments where you were strongest. Do not memorise a script word for word; interviewers who interrupt will expose a recited answer, and an AI-written script will not help you answer follow-ups.
 - Other books: for what executives ask about a technical result, see Book 6 Part 6 (Stakeholder Conflicts and Trade-off Decisions).
 
@@ -649,11 +649,11 @@ Editor knowledge; check titles before use.
 
 **How to show it in interviews:**
 Bring a short writing sample you are allowed to share (nothing confidential), or describe your habits with one concrete example.
-- Book 9 Part 2 (Communication, Data Storytelling and Stakeholder Management): Part 2 Q10 (executive summary), Part 2 Q15 (weekly status update), Part 2 Q21 (email sharing a result and asking for a decision), Part 2 Q22 (documenting assumptions and caveats), Part 2 Q31 (README or handover note), Part 2 Q38 (incident report summary), Part 2 Q41 (Slack escalation), Part 2 Q45 (summarising a long design doc).
-- Book 9 Part 4 (Soft-Skill Scenarios): Part 4 S6 (standup when nothing is finished), Part 4 S41 (angry reply to a neutral message), Part 4 S42 (fourteen-reply thread), Part 4 S43 (written pre-reads).
-- Book 9 Part 1 (Behavioural Interviews, Levels and the STAR/CARL Framework): Part 1 Q39 (bad news to a manager) and Part 1 Q46 (senior level, setting direction).
+- Book 9 Part 2 (Communication, Data Storytelling and Stakeholder Management): Part 2 Q9 (executive summary), Part 2 Q31 (weekly status update), Part 2 Q35 (email sharing a result and asking for a decision), Part 2 Q43 (documenting assumptions and caveats), Part 2 Q44 (README or handover note), Part 2 Q33 (incident report summary), Part 2 Q49 (Slack escalation), Part 2 Q51 (summarising a long design doc).
+- Book 9 Part 4 (Soft-Skill Scenarios): Part 4 S14 (standup when nothing is finished), Part 4 S46 (angry reply to a neutral message), Part 4 S40 (fourteen-reply thread), Part 4 S47 (written pre-reads).
+- Book 9 Part 1 (Behavioural Interviews, Levels and the STAR/CARL Framework): Part 1 Q20 (bad news to a manager) and Part 1 Q49 (senior level, setting direction).
 - Make it yours: choose one real document, update or email where your writing changed a decision, and describe what you did in a sentence. Do not invent one.
-- AI-era note: interviewers may ask you to talk through your doc live. If an AI drafted it and you cannot explain the choices, the live follow-up shows it. Say honestly how you used AI tools (see Book 9 Part 2 Q46) and own the checking.
+- AI-era note: interviewers may ask you to talk through your doc live. If an AI drafted it and you cannot explain the choices, the live follow-up shows it. Say honestly how you used AI tools (see Book 9 Part 2 Q22) and own the checking.
 
 **Common traps:**
 - Burying the ask at the end of a long email.
@@ -742,10 +742,10 @@ Editor knowledge; check titles before use.
 
 **How to show it in interviews:**
 Pick one story where you owned something to the end and one where you chose between competing requests. Say what you did not do and why.
-- Book 9 Part 1 (Behavioural Interviews, Levels and the STAR/CARL Framework): Part 1 Q14 (five requests, time for two), Part 1 Q10 (vague or shifting problem), Part 1 Q31 (initiative to fix a recurring problem), Part 1 Q42 (mid level, owned a project end to end), Part 1 Q12 (deadline pressure), Part 1 Q15 (something you owned failed).
-- Book 9 Part 2 (Communication, Data Storytelling and Stakeholder Management): Part 2 Q11 (turning a vague request into a project), Part 2 Q33 (six teams, time for two), Part 2 Q15 (weekly status update), Part 2 Q35 (follow-up after launch).
-- Book 9 Part 3 (Leadership Principles, Negotiation Process and the HR Round): Part 3 Q1 (ownership beyond your job), Part 3 Q28 (long-term over quick win).
-- Book 9 Part 4 (Soft-Skill Scenarios): Part 4 S5 (Friday deliverable will slip), Part 4 S13 (requirements change three times), Part 4 S30 (manager away, vague ask), Part 4 S33 (overwrote a shared table).
+- Book 9 Part 1 (Behavioural Interviews, Levels and the STAR/CARL Framework): Part 1 Q15 (five requests, time for two), Part 1 Q8 (vague or shifting problem), Part 1 Q35 (initiative to fix a recurring problem), Part 1 Q42 (mid level, owned a project end to end), Part 1 Q14 (deadline pressure), Part 1 Q9 (something you owned failed).
+- Book 9 Part 2 (Communication, Data Storytelling and Stakeholder Management): Part 2 Q6 (turning a vague request into a project), Part 2 Q19 (six teams, time for two), Part 2 Q31 (weekly status update), Part 2 Q45 (follow-up after launch).
+- Book 9 Part 3 (Leadership Principles, Negotiation Process and the HR Round): Part 3 Q1 (ownership beyond your job), Part 3 Q31 (long-term over quick win).
+- Book 9 Part 4 (Soft-Skill Scenarios): Part 4 S1 (Friday deliverable will slip), Part 4 S9 (requirements change three times), Part 4 S32 (manager away, vague ask), Part 4 S38 (overwrote a shared table).
 - Book 6 Part 6 (Stakeholder Conflicts and Trade-off Decisions) has data-science trade-offs with numbers; refer to it instead of repeating them.
 - Make it yours: use one real piece of work and one real priority call. Say honestly what was slow or went wrong; do not claim a result you did not deliver.
 - AI-era note: ownership stories are checked with details (who agreed, what slipped, what you changed). Generic or AI-written stories fall apart under those follow-ups.
@@ -815,9 +815,9 @@ Total out of 50. Under 25: start with questions 1 to 5 only. 25 to 38: the gap i
 
 **How to show it in interviews:**
 - Lead with the loop: what you heard, what you changed, what the person later said or what the result was.
-- Practise the story against Book 9 Part 1 Q13 (critical feedback received), Part 1 Q25 (difficult feedback you gave), Part 1 Q7 (a mistake in an analysis or model); use Part 1 Q37 (disagreeing with your manager's decision) when you did not fully agree.
-- Part 4 S53 (blunt negative feedback in a team review) and Part 4 S32 (a mistake found in code review) show the live-moment version; Part 2 Q17 (a senior leader says your analysis is wrong) shows composure in public.
-- Part 3 Q29 (giving a peer hard feedback) pairs with it for the other direction.
+- Practise the story against Book 9 Part 1 Q13 (critical feedback received), Part 1 Q24 (difficult feedback you gave), Part 1 Q5 (a mistake in an analysis or model); use Part 1 Q19 (disagreeing with your manager's decision) when you did not fully agree.
+- Part 4 S51 (blunt negative feedback in a team review) and Part 4 S29 (a mistake found in code review) show the live-moment version; Part 2 Q12 (a senior leader says your analysis is wrong) shows composure in public.
+- Part 3 Q24 (giving a peer hard feedback) pairs with it for the other direction.
 - Use your own real feedback from your log. Never invent a criticism you did not receive; follow-ups will find it.
 - AI-era note: use an AI tool to practise tough follow-up questions or to critique your draft, and say so if asked. Do not let it write the story; a live "tell me more about that conversation" exposes a rehearsed or generated one quickly.
 - For data-science stakeholder trade-offs, see Book 6 Part 6 (Stakeholder Conflicts and Trade-off Decisions) instead of repeating them here.
@@ -885,9 +885,9 @@ Under 25: begin with questions 1, 2 and 8. 25 to 38: add agendas and notes (3, 4
 
 **How to show it in interviews:**
 - Tell a story about a real project across zones or backgrounds: the problem (a missed deadline, a misunderstanding), the process you introduced (pre-read, written decision, explicit owner), and the result.
-- Practise with Book 9 Part 1 Q29 (teammates in other time zones or cultures) and Part 1 Q36 (a very different working style); Part 3 Q38 (working in a remote or hybrid team) and Part 3 Q33 (raising remote or hybrid as part of an offer).
-- Part 4 scenarios: Part 4 S7 (the only team meeting is at 10pm your time), Part 4 S23 (a question unanswered in a chat channel), Part 4 S43 (a new manager expects written pre-reads), Part 4 S55 (a deadline at the start of another region's morning), Part 4 S56 (a handover across zones), Part 4 S54 (an interviewer's camera is off).
-- Part 2 Q40 (presenting over a video call) and Part 2 Q41 (an escalation message in Slack) train the written and remote formats.
+- Practise with Book 9 Part 1 Q41 (teammates in other time zones or cultures) and Part 1 Q40 (a very different working style); Part 3 Q35 (working in a remote or hybrid team) and Part 3 Q28 (raising remote or hybrid as part of an offer).
+- Part 4 scenarios: Part 4 S35 (the only team meeting is at 10pm your time), Part 4 S37 (a question unanswered in a chat channel), Part 4 S47 (a new manager expects written pre-reads), Part 4 S62 (a deadline at the start of another region's morning), Part 4 S63 (a handover across zones), Part 4 S61 (an interviewer's camera is off).
+- Part 2 Q52 (presenting over a video call) and Part 2 Q49 (an escalation message in Slack) train the written and remote formats.
 - If the role is in a different region, ask the recruiter or hiring manager how the team communicates (meeting norms, written versus spoken, response expectations) and see Book 8 (Regions) for regional hiring context, and confirm any regional point with the recruiter.
 - AI-era note: AI tools can help check clarity or tone of a draft, and translation tools can help, but do not send machine text you cannot defend. In a live round the interviewer will ask you to explain your choices.
 
@@ -955,10 +955,10 @@ Under 25: you may need more opportunities; use the volunteer routes below. 25 to
 
 **How to show it in interviews:**
 - Tell one story about one person with numbers you actually have: what they could not do, what you did, what they can do now. If you cannot honestly claim a result, say what you observed.
-- Practise with Book 9 Part 1 Q26 (mentoring or coaching someone more junior), Part 1 Q33 (a struggling teammate), Part 1 Q47 (senior level: growing other people's skills), Part 1 Q23 (helping a teammate succeed) and Part 1 Q46 (senior level: setting technical direction).
-- For leadership scope, Part 1 Q48 (staff level: influencing a decision across several teams) and Part 1 Q50 (staff level: defining a strategy or roadmap).
-- Part 4 S22 (a junior colleague asks the same questions every day) and Part 4 S51 (a teammate seems burned out and quality is slipping) are the live scenarios; for burnout route serious wellbeing concerns to the manager or HR rather than handling them alone.
-- Part 3 Q27 (raising the standard of work on your team) and Part 3 Q20 (helping a teammate when it did not benefit you) are good companions.
+- Practise with Book 9 Part 1 Q38 (mentoring or coaching someone more junior), Part 1 Q26 (a struggling teammate), Part 1 Q50 (senior level: growing other people's skills), Part 1 Q36 (helping a teammate succeed) and Part 1 Q49 (senior level: setting technical direction).
+- For leadership scope, Part 1 Q51 (staff level: influencing a decision across several teams) and Part 1 Q53 (staff level: defining a strategy or roadmap).
+- Part 4 S45 (a junior colleague asks the same questions every day) and Part 4 S52 (a teammate seems burned out and quality is slipping) are the live scenarios; for burnout route serious wellbeing concerns to the manager or HR rather than handling them alone.
+- Part 3 Q20 (raising the standard of work on your team) and Part 3 Q36 (helping a teammate when it did not benefit you) are good companions.
 - AI-era note: be ready for "How do you mentor someone who uses AI assistants heavily?" Explain you ask them to explain the code, check outputs and own the result. Do not claim AI generated your mentoring story.
 
 **Common traps:**
@@ -1031,9 +1031,9 @@ Under 25: start with the recovery lines and pause (1 to 3). 25 to 38: add think-
 
 **How to show it in interviews:**
 - You show composure by doing it live. If asked a story question ("Tell me about a time you were under pressure"), pick a real moment and describe what you did first in the moment, then how you communicated.
-- Train with Part 4: Part 4 S1 (your mind goes blank halfway through an answer), Part 4 S8 (you freeze on the first line of a live-coding problem), Part 4 S2 (a question about a method you have never used), Part 4 S9 (you think the interviewer's statement is wrong), Part 4 S27 (the interviewer pushes back hard on your solution), Part 4 S44 (you realise you gave a wrong answer an hour ago), Part 4 S28 (a one-to-one turns into a panel), Part 4 S3 (poor connection), Part 4 S61 (changing AI-drafted take-home code live), Part 4 S62 (tempted to use a tool in a no-AI round), Part 4 S63 (checking assistant code in an AI-assisted round).
-- Part 2 Q17 (a senior leader says your analysis is wrong), Part 2 Q43 (your live demo fails) and Part 2 Q44 (your slot is cut) train it in work settings.
-- Part 1 Q12 (delivering under a tight deadline) and Part 1 Q38 (pressure to ship or report something) give story material.
+- Train with Part 4: Part 4 S5 (your mind goes blank halfway through an answer), Part 4 S4 (you freeze on the first line of a live-coding problem), Part 4 S10 (a question about a method you have never used), Part 4 S13 (you think the interviewer's statement is wrong), Part 4 S24 (the interviewer pushes back hard on your solution), Part 4 S58 (you realise you gave a wrong answer an hour ago), Part 4 S60 (a one-to-one turns into a panel), Part 4 S34 (poor connection), Part 4 S2 (changing AI-drafted take-home code live), Part 4 S21 (tempted to use a tool in a no-AI round), Part 4 S19 (checking assistant code in an AI-assisted round).
+- Part 2 Q12 (a senior leader says your analysis is wrong), Part 2 Q54 (your live demo fails) and Part 2 Q53 (your slot is cut) train it in work settings.
+- Part 1 Q14 (delivering under a tight deadline) and Part 1 Q30 (pressure to ship or report something) give story material.
 - Other books: for coding rounds, practise with Book 5 (DSA) problem sets and say your thinking aloud.
 - AI-era note: live follow-ups and interrupts expose scripted answers. A rehearsed line is a safety net, not a script; use it only to buy time to think.
 
@@ -1052,4 +1052,3 @@ Under 25: start with the recovery lines and pause (1 to 3). 25 to 38: add think-
 - You complete at least three mock rounds with interruptions without abandoning a problem.
 - You can name your own warning signs (fast speech, shallow breathing) and the step you take.
 - After a deliberate mistake in a mock, you correct it within one minute and carry on.
-

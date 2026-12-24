@@ -65,5 +65,5 @@ carried Book3_SQL_Part12:Q20: Q46 -> B3P4 | ense vs plain rank for "second highe
 carried Book3_SQL_Part12:Q33: Q33 -> B3P8 | - *How would you do MAU?* Same shape on a month key, or a rolling 30-day distinct count (Part 8 Q1 and Q33; windows with DISTI
 carried Book5_DSA_Part04: Q16 -> B5P2 | k (deque over prefix sums) and the two-deque max-minus-min window (cross-referenced here only as 'Part 2 Q14, Q16, Q43', each checked
 carried Book5_DSA_Part04: Q43 -> B5P2 | que over prefix sums) and the two-deque max-minus-min window (cross-referenced here only as 'Part 2 Q14, Q16, Q43', each checked agai
-dangling Book8_Regions_Part03:R5: B8P3 Q2
-dangling Book8_Regions_Part03:R5: B8P3 Q2
+dangling Book8_Regions_Part03: B8P3 Q2
+dangling Book8_Regions_Part03: B8P3 Q2
