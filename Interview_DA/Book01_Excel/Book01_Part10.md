@@ -28,7 +28,7 @@
 **Result:** Using the raw column B in SUMIFS gave Sales 4, Ops 4, IT 7 = 15 (missing 2). With the clean column D: Sales 6, Ops 4, IT 7, total 17; check = 0; trailing-space rows found = 1.
 **Version note:** SUMIFS, TRIM, SUMPRODUCT work in all modern versions; pivot tables in all (from memory, unverified). Same in Google Sheets (from memory, unverified).
 **Edge cases:** Hidden rows still count in SUM; text-numbers are ignored by SUM; non-breaking spaces (from web exports) survive TRIM (from memory).
-**Likely follow-ups:** 1) *Formulas or pivot?* Formulas for fixed layouts, pivot for exploration. 2) *Why keep raw untouched?* So you can re-check and rerun.
+**Likely follow-ups:** 1) *Formulas or pivot?* Formulas for fixed layouts, pivot for exploration. 2) *Why keep raw untouched?* So you can re-check and rerun. 3) *How do you prove the total is right?* Summary total minus raw total is 0, and the row count matches the source. 4) *And if it is not 0?* Work through the checks in {{Q10}}.
 **Common mistakes:** Overwriting raw data; hard-typing totals; no check against the source; sending without a date and "as of" note.
 
 ### Q2 ⭐⭐⭐ 🟢 What is an MIS report, and what do daily, weekly and monthly MIS reports usually contain?
@@ -50,7 +50,7 @@
 | Weekly | Joiners, exits, pipeline by stage | HR manager |
 | Monthly | Attrition %, headcount, payroll, absenteeism, vs target | Leadership |
 
-**Formula / Steps:** Concept question; the formulas behind each line are in Q3, Q5, Q9, Q13 and Q19.
+**Formula / Steps:** Concept question; the formulas behind each line are in {{Q3}}, {{Q5}}, {{Q9}}, {{Q13}} and {{Q19}}.
 **Alternative:** Many teams automate the same layout in Power BI or Power Query (not run here; see later parts).
 **Result:** Not applicable (concept question).
 **Version note:** No version dependence.
@@ -169,7 +169,7 @@
 **Alternative:** Data > Remove Duplicates, conditional formatting (Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values), or Data > Data Validation to prevent bad entries (not run here).
 **Result:** Duplicate flagged on rows 3 and 4; row 3 salary "Text"; row 5 "Check" (exit before join); row 6 "Blank". COUNTA = 4, COUNT = 3, COUNTBLANK = 1, SUM = 130000 (the text 52000 is not in it).
 **Version note:** All functions are in every version in scope (from memory, unverified).
-**Edge cases:** A text-number in a cell compared with `=` can look equal but not sum; SUM adds typed numbers but ignores number-like text in cells.
+**Edge cases:** A text-number looks like a number on screen, but `=` says it is not equal to the real number 52000, and SUM skips it.
 **Likely follow-ups:** 1) *Who signs off?* A second person or a checklist. 2) *Automate checks?* Put them in a Checks sheet with a pass/fail cell.
 **Common mistakes:** Checking only the total; fixing data silently without telling the source owner; no record of what was checked.
 
@@ -208,7 +208,7 @@
 **Explain simply:**
 - #N/A: lookup value not found. #DIV/0!: divide by zero (empty headcount). #REF!: a referenced cell or column was deleted.
 - IFERROR(value, fallback) catches all seven error types, including #REF! (Microsoft Support, "IFERROR function"). That is the danger: it can hide real mistakes.
-- IFNA catches only #N/A, safer for lookups (page only links it; from memory, unverified).
+- IFNA catches only #N/A, so it is safer for lookups: other errors still show.
 - For division, test the denominator: `IF(G2=0,"n/a",H2/G2)`.
 **Example:** Looking up bonus % for E9, who is not in the table, returns #N/A. A department with zero headcount makes attrition #DIV/0!.
 **Sample sheet:**
@@ -280,7 +280,7 @@
 **Result:** Report total 4000; gap 1500; COUNT 5 vs COUNTA 6 (one text-number); trailing-space labels 1; SUM(B2:B7) 4700 (ignores the text); SUMPRODUCT(VALUE) 5500.
 **Version note:** All formulas in all versions in scope (from memory, unverified). Excel's text-to-number handling can differ slightly from LibreOffice; confirm in Excel.
 **Edge cases:** Two errors can cancel out; currency or date differences between sources; rounding differences (sum of rounded vs rounded sum).
-**Likely follow-ups:** 1) *Gap is exactly 2x a number?* Likely a double-count. 2) *Gap tiny?* Rounding.
+**Likely follow-ups:** 1) *Gap equals one row's value?* That row is missing or counted twice. 2) *Gap is exactly twice a value?* Likely a sign error (a minus entered as a plus). 3) *Gap tiny?* Rounding.
 **Common mistakes:** Plugging the difference; assuming the source is always right.
 
 ### Q11 ⭐⭐⭐ 🔴 Given a raw attendance log (Employee ID, Date, In-time, Out-time), how do you calculate hours worked per day and flag late arrivals?
@@ -308,7 +308,7 @@
 **Alternative:** `=TEXT(D2-C2,"h:mm")` for display (text, not summable); add a shift-start lookup per employee for multi-shift teams.
 **Result:** E2:E7 = 9.08, 8.2, 8.25, "Check", 8, 4.5. F2:F7 = blank, Late, blank (09:30 exactly is not late), Late, Late (night shift wrongly flagged), blank.
 **Version note:** All functions in every version in scope (from memory, unverified).
-**Edge cases:** The night-shift row is flagged late because the cutoff assumes a day shift; needs a shift roster. Times with dates attached, times stored as text, multiple punches per day, overtime beyond 24h not applicable.
+**Edge cases:** The night-shift row is flagged late because the cutoff assumes a day shift; needs a shift roster. Times with dates attached, times stored as text, multiple punches per day, shifts of 24 hours or more need full date-and-time values.
 **Likely follow-ups:** 1) *Sum weekly hours?* `=SUM(E2:E7)` after setting formats to number, or [h]:mm if kept as time. 2) *Grace period?* Use `>$I$1+TIME(0,10,0)`.
 **Common mistakes:** Forgetting x24; negative hours over midnight; treating a blank punch as zero; summing time cells above 24h without [h]:mm.
 
@@ -399,7 +399,7 @@
 **What the interviewer is checking:** The classic trap: removing GST from a gross price by dividing by (1 + rate), not by multiplying by the rate.
 **Say this in the interview:** "To add GST I multiply by 1 plus the rate. To remove it from a GST-inclusive amount I divide by 1 plus the rate; I never take 18% of the gross."
 **Explain simply:**
-- GST (Goods and Services Tax, India) is charged as a percent of the base price. Rates such as 5, 12, 18 are examples; check the current rate.
+- GST (Goods and Services Tax, India) is charged as a percent of the base price. From 22 September 2025 (GST 2.0) the main slabs are 5% and 18%, with 40% for some luxury and sin goods; the old 12% and 28% slabs were removed (government and news pages, seen in search summaries). The rates below are only practice figures: check the item's current rate.
 - Gross = Base x (1 + rate). Base = Gross / (1 + rate). GST part = Gross - Base.
 - Intra-state sales split GST equally into CGST and SGST (from memory, unverified): 9% + 9% for 18%.
 **Example:** Training fee 50,000 at 18%: GST 9,000, gross 59,000. Reverse: gross 59,000 gives base 50,000; wrong method 59,000 x 18% = 10,620 overstates GST.
@@ -409,12 +409,12 @@
 |---|---|---|---|---|---|
 | 2 | Training | 50000 | 18% | | |
 | 3 | Books | 2000 | 5% | | |
-| 4 | Laptop bag | 1500 | 12% | | |
+| 4 | Laptop bag | 1500 | 18% | | |
 | 5 | Software | 10000 | 18% | | |
 
 **Formula / Steps:** D2: `=B2*C2`; E2: `=B2*(1+C2)`; reverse H2: `=ROUND(G2/(1+C2),2)`; GST inside I2: `=G2-H2`; wrong J2: `=G2*C2`.
 **Alternative:** Put the rate in one input cell and reference it with `$C$1`.
-**Result:** GST 9000, 100, 180, 1800; gross 59000, 2100, 1680, 11800; reverse base 50000, 2000, 1500, 10000; GST inside 9000, 100, 180, 1800; wrong method 10620, 105, 201.6, 2124. CGST half of 9000 = 4500.
+**Result:** GST 9000, 100, 270, 1800; gross 59000, 2100, 1770, 11800; reverse base 50000, 2000, 1500, 10000; GST inside 9000, 100, 270, 1800; wrong method 10620, 105, 318.6, 2124. CGST half of 9000 = 4500.
 **Version note:** Basic arithmetic, any version.
 **Edge cases:** Rounding to 2 decimals per line vs on the total can differ by paise; mixed rates on one invoice; amounts with text.
 **Likely follow-ups:** 1) *Percent as 18 or 18%?* Enter 18% or divide by 100. 2) *Total GST by rate?* SUMIFS by rate.
@@ -468,7 +468,7 @@
 | 3 | Feb | 1.63% |
 | 4 | Mar | 2.48% |
 
-**Formula / Steps:** D1: `="Attrition in "&A4&" was "&TEXT(B4,"0.0%")&", up "&TEXT((B4-B3)*100,"0.0")&" points from "&A3&"."`
+**Formula / Steps:** D1: `="Attrition in "&A4&" was "&TEXT(B4,"0.0%")&", "&IF(B4>=B3,"up ","down ")&TEXT(ABS(B4-B3)*100,"0.0")&" points from "&A3&"."`
 **Alternative:** A single chart with one-line title stating the message (Insert > Charts, not run here), or a short dashboard.
 **Result:** "Attrition in Mar was 2.5%, up 0.9 points from Feb."
 **Version note:** TEXT works in all versions; format codes may be locale-dependent (from memory, unverified).
@@ -556,7 +556,7 @@
 | 9 | E108 | Ops | 12-Sep-22 | | |
 
 **Formula / Steps:** G2: `=IF(D2="","",DATEDIF(C2,D2,"m"))`. Leavers M1: `=COUNTIFS(D2:D9,">="&DATE(2024,1,1),D2:D9,"<="&DATE(2024,12,31))`; early M2: same plus `,G2:G9,"<12"`; A: `=M2/M1`. Cohort hires M4: `=COUNTIFS(C2:C9,">="&DATE(2023,1,1),C2:C9,"<="&DATE(2024,12,31))`; early leavers in cohort M5: same plus `,G2:G9,"<12"`; B: `=M5/M4`.
-**Alternative:** Tenure bands with COUNTIFS (Q21), or a pivot of leavers by tenure band (not run here).
+**Alternative:** Tenure bands with COUNTIFS ({{Q21}}), or a pivot of leavers by tenure band (not run here).
 **Result:** Tenure months 8, 27, 4, 44, 4. Leavers 5, early leavers 3, A = 60%. Cohort 4, early 3, B = 75%. Using "<=12" instead of "<12" gave the same count here.
 **Version note:** DATEDIF Excel 2016 to 365 (Microsoft Support); COUNTIFS also (Microsoft Support).
 **Edge cases:** Definition B only judges a cohort fairly once every member has had 12 months to leave: someone hired in 2024 and still active at 31-Dec-24 has not finished the window, so for a strict cohort measure use hires up to 12 months before the report date. The cohort must be old enough to have had 12 months (E106 joined Nov-23 and is still active, so counts as a non-leaver only because the as-of date is 31-Dec-24). Boundary at exactly 12 months, rehires, tiny cohorts, blank exit dates (G blank is ignored by "<12").
@@ -611,7 +611,7 @@
 - *Headcount* is the number of employees on the rolls on a given date.
 - Counting joiners and leavers separately avoids needing a row per day.
 - A blank exit date means the person is still working; COUNTIFS on the Exit column simply skips blanks when you ask for dates.
-- Decide a convention and state it: here a person whose exit date is 31-Jan is still counted on 31-Jan, and gone from 1-Feb.
+- Decide a convention and state it: here the exit date counts as "gone", so someone with exit date 31-Jan is a January leaver and is not in January's closing count.
 **Example:** Month is January 2026. 3 people are on the rolls on 1 Jan, 2 join, 2 leave: closing = 3 + 2 - 2 = 3.
 **Sample sheet:**
 
@@ -895,7 +895,7 @@
 - D2: `=COUNTIFS($A$2:$A$8,A2,$C$2:$C$8,">"&C2)+1`
 - E2 (dense): `=SUMPRODUCT(($A$2:$A$8=A2)*($C$2:$C$8>C2)/COUNTIFS($A$2:$A$8,$A$2:$A$8,$C$2:$C$8,$C$2:$C$8))+1`
 - F2 (unique): `=D2+COUNTIFS($A$2:A2,A2,$C$2:C2,C2)-1`
-**Alternative:** PivotTable with Rating, Show Values As > Rank Largest to Smallest, base field Dept (not run here). Plain `=RANK.EQ(C2,$C$2:$C$8)` ranks across all departments, not within.
+**Alternative:** PivotTable with Dept then Emp in Rows and Rating in Values, Show Values As > Rank Largest to Smallest, base field Emp (not run here). Plain `=RANK.EQ(C2,$C$2:$C$8)` ranks across all departments, not within.
 **Result:** Run in LibreOffice 24.2: rank 1,3,1,4,1,2,2; dense 1,2,1,3,1,2,2; unique 1,3,2,4,1,2,3.
 **Version note:** RANK.EQ is listed for Excel 2016 to 365 (Microsoft Support); the COUNTIFS method works in every version; Sheets from memory, unverified.
 **Edge cases:** Blank ratings count as lower in some layouts (filter them out); text ratings are ignored by ">"; tie-break rule must be agreed (employee ID, tenure).
@@ -917,9 +917,9 @@
 2. Replace `A:A` with exact ranges or a Table reference.
 3. Compute `MATCH` once in a helper column, then `INDEX` several columns from it.
 4. Copy > Paste Special > Values for finished history.
-5. Remove unused formatting (Home > Find & Select > Go To Special) and save as .xlsx or .xlsb.
+5. Press Ctrl+End to see where Excel thinks the data ends; delete unused formatted rows and columns, save, and consider .xlsb.
 6. Move merges and joins to Power Query; consider 64-bit Excel for big files.
-**Alternative:** Split data and report into separate files; or use the Data Model for millions of rows (see Q40).
+**Alternative:** Split data and report into separate files; or use the Data Model for millions of rows (see {{Q40}}).
 **Version note:** The steps are the same across 2016 to 365; XLOOKUP/XMATCH in 365 are said to be faster for lookups on the Microsoft performance page (only the page intro was seen, so unverified). Sheets differs: from memory, unverified.
 **Edge cases:** Manual mode can leave stale numbers (Excel shows strikethrough on stale cells in manual mode, per the Microsoft search summary); calculation mode is shared by all open workbooks.
 **Likely follow-ups:** 1) *What if it is still slow?* Profile by sheet; remove one block at a time. 2) *Is deleting formatting safe?* Yes for blank cells, check first.
@@ -967,15 +967,25 @@
 **Example:** E3 opens with 3 days, is credited 1.5, and takes 8 (4+3+1): balance -3.5, flagged.
 **Sample sheet:**
 
-| | A | B | C | D | E | F | | H | I |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Emp | Opening | Credited | Taken | Balance | Flag | | Month | Days |
-| 2 | E1 | 2 | 1.5 | 3 | 0.5 | | | Jan (E1) | 1 |
-| 3 | E2 | 0 | 1.5 | 1 | 0.5 | | | Mar (E1) | 2 |
-| 4 | E3 | 3 | 1.5 | 8 | -3.5 | Negative | | Feb (E2) | 1 |
-| 5 | E4 | 5 | 1.5 | 0 | 6.5 | | | (E3: Jan 4, Apr 3, May 1) | |
+| | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| 1 | Emp | Opening | Credited | Taken | Balance | Flag |
+| 2 | E1 | 2 | 1.5 | 3 | 0.5 | |
+| 3 | E2 | 0 | 1.5 | 1 | 0.5 | |
+| 4 | E3 | 3 | 1.5 | 8 | -3.5 | Negative |
+| 5 | E4 | 5 | 1.5 | 0 | 6.5 | |
 
-(The log lives in G2:I7 with columns Emp, Month, Days.)
+Leave log in G1:I7 of the same sheet:
+
+| | G Emp | H Month | I Days |
+|---|---|---|---|
+| 2 | E1 | Jan | 1 |
+| 3 | E1 | Mar | 2 |
+| 4 | E2 | Feb | 1 |
+| 5 | E3 | Jan | 4 |
+| 6 | E3 | Apr | 3 |
+| 7 | E3 | May | 1 |
+
 **Formula / Steps:**
 - D2: `=SUMIFS($I$2:$I$7,$G$2:$G$7,A2)`
 - E2: `=B2+C2-D2`
@@ -1097,7 +1107,7 @@
 **Formula / Steps:**
 - D14: `=SUM(C3:C14)/AVERAGE(B2,B14)`, then fill down each later month so the window slides
 **Alternative:** Average of all 13 month-end headcounts: `=SUM(C3:C14)/AVERAGE(B2:B14)`.
-**Result:** Run in LibreOffice 24.2: 0.2066 (20.7%) for the first method; 0.2063 for the 13-point average. The two agree to the first decimal.
+**Result:** Run in LibreOffice 24.2: 0.2066 (20.7%) for the first method; 0.2063 for the 13-point average. The two differ by only 0.03 points (20.66% vs 20.63%).
 **Version note:** Plain SUM/AVERAGE work in every version and Sheets (Sheets from memory, unverified); no dynamic arrays are used.
 **Edge cases:** Fewer than 12 months of history (do not annualise silently); rapid growth or shrinking; include or exclude involuntary exits and say which.
 **Likely follow-ups:** 1) *Why not use closing headcount only?* It understates attrition in a growing team. 2) *Annualised monthly rate?* Monthly rate x 12 is a rough approximation.
@@ -1133,7 +1143,7 @@
 **Result:** Formulas run in LibreOffice 24.2: totals 300, 110, 300 (710); shares 0.4225, 0.1549, 0.4225; ranks 1, 3, 1 (East and West tie, rank 2 is skipped). The PivotTable was not run here; reproduced with pandas: East Laptop 220 / Phone 80, North 70 / 40, West 150 / 150, totals Laptop 440, Phone 270, all 710.
 **Version note:** RANK.EQ listed for Excel 2016 to 365 (Microsoft Support, "RANK.EQ function"); pivots work in all versions. GROUPBY/SORTBY availability from memory, unverified.
 **Edge cases:** Ties in rank, text numbers, blank months, duplicate rows, a region typed two ways.
-**Likely follow-ups:** 1) *Month-wise trend?* Months in Columns of the pivot. 2) *Top product per region?* Pivot sorted by value, or INDEX/MATCH on the product totals.
+**Likely follow-ups:** 1) *Month-wise trend?* Months in Columns of the pivot. 2) *Top product per region?* Pivot sorted by value, or INDEX/MATCH on the product totals. 3) *How do you know the pivot is right?* Its grand total equals `=SUM(D2:D9)` (710) and the row count matches the source. 4) *Can you use AI in this test?* Ask first; if allowed, check its ranges, formulas and totals yourself ({{Part 11 Q6}}).
 **Common mistakes:** Pivot without checking totals; skipping the insight sentence; spending time formatting first.
 
 ### Q39 ⭐ 🟢 How do you share an Excel report with a team without people breaking it or creating conflicting versions?
@@ -1293,7 +1303,7 @@
 | 9 | E08 | IT | No |  |  |  |  |  |  |  |  |  |
 
 **Formula / Steps:** `F2 =COUNTIF($B$2:$B$9,E2)`, `G2 =COUNTIFS($B$2:$B$9,E2,$C$2:$C$9,"Yes")`, `H2 =G2/F2`, `I2 =IF(H2>=$L$1,"On target","Below target")`; total `H5 =G5/F5`.
-**Alternative:** A pivot table on Dept with Count of Completed set to 'Show Values As > % of Row Total' (not run here), plus conditional formatting on the % column.
+**Alternative:** A pivot table with Dept in Rows, Training done in Columns and Count of Emp in Values, set to 'Show Values As > % of Row Total' (not run here), plus conditional formatting on the % column.
 **Result:** Run: completion % Sales = 0.6667, HR = 1, IT = 0.3333; overall = 0.625; statuses: Below target, On target, Below target.
 **Version note:** COUNTIFS is in Excel 2007 and later (from memory, unverified); all versions fine.
 **Edge cases:** A dept with zero assigned gives #DIV/0!: wrap in IF(F2=0,"",...). 'yes ' with a trailing space or 'Y' will not match: standardise first. Employees who left during the year should be removed from the assigned count.
@@ -1353,7 +1363,7 @@
 | 5 | Ops | 80 | 76 | 6 | 0.0769 |
 | 6 | Total | 180 | 178 | 14 | 0.0782 |
 
-**Formula / Steps:** `E2 =ROUND(D2/AVERAGE(B2:C2),4)` (same cell syntax in Excel and Sheets). Sheets-only shortcut for the whole column: `=ARRAYFORMULA(D2:D5/((B2:B5+C2:C5)/2))` (not run here). Leavers count from a raw list works the same: `=COUNTIFS(Data!C:C,">="&A2,Data!C:C,"<="&B2)`.
+**Formula / Steps:** `E2 =ROUND(D2/AVERAGE(B2:C2),4)` (same cell syntax in Excel and Sheets). Sheets-only shortcut for the whole column: `=ARRAYFORMULA(D2:D5/((B2:B5+C2:C5)/2))` (not run here). Counting leavers from a raw list works the same, with Dept in Data!B, exit date in Data!D and the period start and end typed in H1 and I1: `=COUNTIFS(Data!B:B,A2,Data!D:D,">="&$H$1,Data!D:D,"<="&$I$1)`.
 **Alternative:** In Excel use a PivotTable or Power Query; in Sheets use a pivot table (Insert > Pivot table) or `=QUERY(...)` (not run here).
 **Result:** Run (LibreOffice): attrition % Sales = 0.0816, HR = 0.1, IT = 0.0714, Ops = 0.0769, total = 0.0782. Sheets results were not run here.
 **Version note:** Sheets function availability is confirmed only as far as the Google Docs Editors Help pages titled "FILTER function" and "XLOOKUP function" that were fetched; everything else about Sheets above is from memory, unverified.
@@ -1604,7 +1614,7 @@
 | 4 | 2026-05-01 | 1 | 1 | 1 | 0 | 0 | not yet |
 | 5 | 2026-06-01 | 1 | 0 | 0 | 0 | 0 | not yet |
 
-**Formula / Steps:** `D2 =DATE(YEAR(B2),MONTH(B2),1)`, `E2 =IF(EDATE(B2,3)>$H$1,"",IF(OR(C2="",C2>=EDATE(B2,3)),1,0))` (F2 with 6), cohort table: `K2 =COUNTIF($D$2:$D$9,J2)`, `L2 =SUMIFS($E$2:$E$9,$D$2:$D$9,J2)`, `M2 =ROUND(L2/SUMPRODUCT(($D$2:$D$9=J2)*ISNUMBER($E$2:$E$9)),3)`. For 12 months repeat with 12.
+**Formula / Steps:** `D2 =DATE(YEAR(B2),MONTH(B2),1)`, `E2 =IF(EDATE(B2,3)>$H$1,"",IF(OR(C2="",C2>=EDATE(B2,3)),1,0))` (F2 with 6), cohort table: `K2 =COUNTIF($D$2:$D$9,J2)`, `L2 =SUMIFS($E$2:$E$9,$D$2:$D$9,J2)`, `M2 =ROUND(L2/SUMPRODUCT(($D$2:$D$9=J2)*ISNUMBER($E$2:$E$9)),3)`. Six months: `N2 =SUMIFS($F$2:$F$9,$D$2:$D$9,J2)`, `O2 =SUMPRODUCT(($D$2:$D$9=J2)*ISNUMBER($F$2:$F$9))`, `P2 =IF(O2=0,"not yet",ROUND(N2/O2,3))`. For 12 months repeat with 12.
 **Alternative:** PivotTable with Cohort month in Rows, Flag in Columns and Average of flag as value (not run here); or Power Query with months-since-join (not run here).
 **Result:** Run: 3-month retention Jan = 0.667, Feb = 0.667, May = 1, Jun = 0; 6-month Jan = 0.333, Feb = 0.667, May = not yet, Jun = not yet.
 **Version note:** EDATE, SUMIFS, SUMPRODUCT: all versions (from memory, unverified). The as-of date H1 is fixed for reproducibility; use TODAY() or the report date in practice.
@@ -1737,7 +1747,7 @@
 **Alternative:** Review > Inquire add-in (Spreadsheet Compare, Workbook Analysis) on supported editions; or Formulas > Evaluate Formula to step through a calculation (not run here).
 **Result:** Run: D4 formula? False; others True; independent total 28700 vs sheet total 21050, difference 7650 (= Sep gap 500 plus Nov 7,150).
 **Version note:** ISFORMULA and FORMULATEXT: Excel 2013 and later (from memory, unverified). Inquire add-in: only some Office editions (from memory, unverified). Sheets also has ISFORMULA and FORMULATEXT (from memory, unverified).
-**Edge cases:** Hidden rows/columns and sheets, links to external workbooks (Data > Edit Links), manual calculation mode (Formulas > Calculation Options), number stored as text, rounding differences, and merged cells inside ranges.
+**Edge cases:** Hidden rows/columns and sheets, links to external workbooks (Data > Workbook Links; called Edit Links in older versions), manual calculation mode (Formulas > Calculation Options), number stored as text, rounding differences, and merged cells inside ranges.
 **Likely follow-ups:** 1) *First thing you check?* Calculation mode and external links. 2) *How record?* An audit log: cell, issue, fix, owner, date.
 **Common mistakes:** Fixing without documenting; trusting totals that 'look right'; checking only error cells.
 

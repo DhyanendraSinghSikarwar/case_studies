@@ -21,12 +21,12 @@
 | 4 | Chitra | 90% |
 | 5 | Dev | 72% |
 
-**Formula / Steps:** Select B2:B5 > Home tab > Styles group > Conditional Formatting > Highlight Cells Rules > Less Than > 90% > choose a fill > OK (not run here; steps from Microsoft Support). The test itself, `=B2<0.9`, returns FALSE, TRUE, FALSE, TRUE for B2:B5 (run with LibreOffice 24.2 in Q5).
+**Formula / Steps:** Select B2:B5 > Home tab > Styles group > Conditional Formatting > Highlight Cells Rules > Less Than > 90% > choose a fill > OK (not run here; steps from Microsoft Support). The test itself, `=B2<0.9`, returns FALSE, TRUE, FALSE, TRUE for B2:B5 (run with LibreOffice 24.2). {{Q5}} applies the same rule to a fuller attendance sheet.
 **Alternative:** A plain formula column (`=IF(B2<0.9,"Low","OK")`) gives a text flag you can filter; conditional formatting gives a visual flag.
 **Result:** Bala (86%) and Dev (72%) are flagged; Chitra at exactly 90% is not.
 **Version note:** Available in Excel 2016, 2019, 2021, 2024 and Microsoft 365; the web version has a narrower set of steps (Microsoft Support, same page).
 **Edge cases:** Formatting is not data: filtering or counting by colour needs a helper column. Copy-paste can duplicate rules and slow big files.
-**Likely follow-ups:** 1) *Can it use a formula?* Yes (Q7). 2) *Does it change the cell value?* No.
+**Likely follow-ups:** 1) *Can it use a formula?* Yes ({{Q7}}). 2) *Does it change the cell value?* No.
 **Common mistakes:** Colouring by hand and expecting it to update; stacking too many overlapping rules.
 
 ### Q2 ⭐⭐⭐ 🟢 What is data validation in Excel, and why is it important for data accuracy?
@@ -41,8 +41,8 @@
 **Formula / Steps:** Select cells > Data tab > Data Tools group > Data Validation > Settings tab > Allow: choose a type > set criteria > OK (not run here; steps from Microsoft Support). The "Data Validation command is unavailable if the sheet is protected or the workbook is shared" (same page).
 **Alternative:** Protect the sheet and unlock only entry cells; or use a form (Microsoft Forms) for collection. Validation is only one layer.
 **Version note:** Same page lists Excel 2016, 2019, 2021, 2024 and Microsoft 365 (also Excel for the web).
-**Edge cases:** Validation does not check existing values, and pasting can overwrite it (Q40).
-**Likely follow-ups:** 1) *How do you find existing bad data?* Circle Invalid Data (Q32). 2) *Can it be bypassed?* Yes, by pasting.
+**Edge cases:** Validation does not check existing values, and pasting can overwrite it ({{Q40}}).
+**Likely follow-ups:** 1) *How do you find existing bad data?* Circle Invalid Data ({{Q32}}). 2) *Can it be bypassed?* Yes, by pasting.
 **Common mistakes:** Assuming it cleans old data; forgetting that users can paste over it.
 
 ### Q3 ⭐⭐⭐ 🟢 How do you create a drop-down list in a cell using Data Validation?
@@ -65,10 +65,10 @@
 
 **Formula / Steps:** 1) Type the list in H2:H5. 2) Select the target cell(s). 3) Data > Data Tools > Data Validation > Settings > Allow: List. 4) Source: `=$H$2:$H$5` (or type `Sales,HR,Finance,IT`). 5) Keep In-cell dropdown ticked > OK. Not run here (steps from Microsoft Support).
 **Alternative:** Type items directly into Source (comma-separated), fine for 3 to 4 fixed items.
-**Result:** Entry check run in LibreOffice 24.2 with `=COUNTIF($H$2:$H$5,A2)>0` on rows 2-6 gives TRUE, TRUE, FALSE, FALSE, FALSE (HR and hr accepted since the match ignores case; Legal, "IT " with a space and blank fail). This simulates the list rule; it is not the dialog itself.
-**Version note:** Works in Excel 2016 through Microsoft 365 (Microsoft Support, "Create a drop-down list"). Google Sheets has its own dropdown (Q38).
-**Edge cases:** Typed entries are accepted case-insensitively; pasted values bypass the list.
-**Likely follow-ups:** 1) *Source on another sheet?* Yes, see Q34 and the Cities example on the Microsoft page. 2) *Auto-grow?* Q22.
+**Result:** Entry check run in LibreOffice 24.2 with `=COUNTIF($H$2:$H$5,A2)>0` on rows 2-6 gives TRUE, TRUE, FALSE, FALSE, FALSE (HR and hr pass because COUNTIF ignores case; Legal, "IT " with a space and blank fail the test, although with "Ignore blank" ticked the dialog allows an empty cell). This simulates the list rule; it is not the dialog itself.
+**Version note:** Works in Excel 2016 through Microsoft 365 (Microsoft Support, "Create a drop-down list"). Google Sheets has its own dropdown ({{Q38}}).
+**Edge cases:** A typed comma list (`Sales,HR`) is case-sensitive (Microsoft material, seen in a search summary); for a range source, reports differ, so test in your Excel whether `hr` is accepted. Pasted values bypass the list.
+**Likely follow-ups:** 1) *Source on another sheet?* Yes, see {{Q34}} and the Cities example on the Microsoft page. 2) *Auto-grow?* {{Q22}}.
 **Common mistakes:** Including the header in the source; typing a comma list with spaces.
 
 ### Q4 ⭐⭐⭐ 🟢 How do you highlight duplicate values in a column using conditional formatting?
@@ -92,7 +92,7 @@
 | 8 | E105 |
 
 **Formula / Steps:** Built-in: select A2:A8 > Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values > choose format (not run here; Microsoft Support). Formula rule: New Rule > Use a formula > `=COUNTIF($A$2:$A$8,A2)>1`. Second-and-later only: `=COUNTIF($A$2:A2,A2)>1`.
-**Alternative:** Data > Remove Duplicates deletes them; helper column `=COUNTIF(...)` for filtering.
+**Alternative:** Data > Remove Duplicates deletes them (it keeps the first copy, so sort newest first if you want the latest record, and work on a copy); helper column `=COUNTIF(...)` for filtering.
 **Result:** Run in LibreOffice 24.2, rows 2-8. All copies rule: TRUE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE. Second-and-later rule: FALSE, FALSE, FALSE, TRUE, FALSE, TRUE, FALSE.
 **Version note:** Duplicate Values rule exists in Excel 2016 to 365 (Microsoft Support, "Use conditional formatting to highlight information in Excel").
 **Edge cases:** Matching is case-insensitive; extra spaces make "E101 " different; very long numeric IDs (16+ digits) can be mis-matched by COUNTIF (from memory, unverified).
@@ -124,7 +124,7 @@
 **Result:** Run in LibreOffice 24.2. D2:D8 = 0.964, 0.857, 0.9, 0.72, 0, "" (text error caught), 0.867. The ISNUMBER rule flags: FALSE, TRUE, FALSE, TRUE, TRUE, FALSE, TRUE. Chitra at exactly 0.9 is not flagged. Esha (blank present days) shows 0 and is flagged, which is a data gap to chase; Farid's text gives "" and stays unflagged.
 **Version note:** Works in all versions Excel 2016 to 365 (Microsoft Support).
 **Edge cases:** Floating-point: a percentage computed like 0.9 from 27/30 equals 0.9 here, but results from long calculations may show 0.8999999; use ROUND if needed.
-**Likely follow-ups:** 1) *Between 90 and 95?* Use Between. 2) *Whole row?* Q7.
+**Likely follow-ups:** 1) *Between 90 and 95?* Use Between. 2) *Whole row?* {{Q7}}.
 **Common mistakes:** Typing 90 instead of 90% (or 0.9); forgetting blanks count as zero.
 
 ### Q6 ⭐⭐⭐ 🟢 What is Goal Seek in Excel, and when would you use it?
@@ -150,7 +150,7 @@
 **Result:** Goal Seek itself not run here. By algebra the answer is B3 = 0.10; I checked it by running the formula in LibreOffice 24.2: at 0.1, `=B1*B2*(1+C3)` returns 1,100,000; at 0 it returns 1,000,000.
 **Version note:** Excel 2016, 2019, 2021, 2024 and Microsoft 365 (Microsoft Support, "Use Goal Seek to find the result you want by adjusting an input value"). Google Sheets has a Goal Seek add-on (from memory, unverified).
 **Edge cases:** Result is a static number; it does not update if inputs later change.
-**Likely follow-ups:** 1) *Several inputs?* Solver. 2) *Does it always find a solution?* No (Q36).
+**Likely follow-ups:** 1) *Several inputs?* Solver. 2) *Does it always find a solution?* No ({{Q36}}).
 **Common mistakes:** Picking a changing cell that holds a formula; expecting live updates.
 
 ### Q7 ⭐⭐⭐ 🟡 How do you highlight an entire row based on the value in one cell (for example, every row where Status is "Resigned")?
@@ -174,10 +174,10 @@
 
 **Formula / Steps:** Select A2:C7 > Home > Conditional Formatting > New Rule > Use a formula to determine which cells to format > `=$C2="Resigned"` > Format > OK (not run here; Microsoft Support).
 **Alternative:** Tolerant of spaces: `=TRIM($C2)="Resigned"`.
-**Result:** Rule formula run per row in LibreOffice 24.2 (rows 2-7): `=$C2="Resigned"` gives FALSE, TRUE, FALSE, TRUE, FALSE, FALSE. `=TRIM($C2)="Resigned"` also flags Esha (row 6): FALSE, TRUE, FALSE, TRUE, TRUE, FALSE. With the wrong, unlocked `=C2="Resigned"` the test for column A or B in row 3 would look at A3/B3 and be FALSE, so only column C would colour.
+**Result:** Rule formula run per row in LibreOffice 24.2 (rows 2-7): `=$C2="Resigned"` gives FALSE, TRUE, FALSE, TRUE, FALSE, FALSE. `=TRIM($C2)="Resigned"` also flags Esha (row 6): FALSE, TRUE, FALSE, TRUE, TRUE, FALSE. With the wrong, unlocked `=C2="Resigned"`, cell A3 tests C3 (TRUE) but B3 tests D3 and C3 tests E3 (both empty), so only column A of the resigned rows would colour.
 **Version note:** Formula rules available in Excel 2016 to 365 (Microsoft Support).
 **Edge cases:** The text match ignores case in Excel; use EXACT for case-sensitive.
-**Likely follow-ups:** 1) *Several statuses?* `=OR($C2="Resigned",$C2="Terminated")`. 2) *Why mixed reference?* Q25.
+**Likely follow-ups:** 1) *Several statuses?* `=OR($C2="Resigned",$C2="Terminated")`. 2) *Why mixed reference?* {{Q25}}.
 **Common mistakes:** `=C2=...` without the dollar; selecting from row 1 headers but writing the formula for row 2.
 
 ### Q8 ⭐⭐⭐ 🟡 What is the difference between Goal Seek, Data Table and Scenario Manager?
@@ -194,7 +194,7 @@
 - Microsoft: scenarios "can only accommodate up to 32 values"; data tables don't support more than two variables; Goal Seek works with one input; scenario summary reports "are not automatically recalculated" (Microsoft Support, "Introduction to What-If Analysis").
 **Example:** HR budget: Goal Seek finds the hike % that fits a Rs 11 lakh budget; a Data Table shows total cost for hikes of 5% to 15%; scenarios compare a "hiring freeze" vs "aggressive hiring" plan.
 **Formula / Steps:** All three sit at Data > Forecast > What-If Analysis (Data Tools group in some builds). Not run here (steps from Microsoft Support).
-**Alternative:** Solver for many inputs with constraints (Q30).
+**Alternative:** Solver for many inputs with constraints ({{Q30}}).
 **Version note:** The Goal Seek and data-table pages list Excel 2016, 2019, 2021, 2024 and Microsoft 365; the scenarios page lists only 365, 2024 and 2021, so Scenario Manager in 2016/2019 is from memory, unverified (Microsoft Support, fetched). The command sits in the Forecast group on the Data tab.
 **Edge cases:** Data Table output is live; Goal Seek and scenario summary reports are static.
 **Likely follow-ups:** 1) *Which for 3 inputs at once?* Scenario Manager or Solver. 2) *Which stays live?* Data Table.
@@ -213,7 +213,7 @@
 **Alternative:** Plain manual testing: change an input and read the result.
 **Version note:** Excel 2016, 2019, 2021, 2024 and Microsoft 365 (Microsoft Support, data-table and Goal Seek pages).
 **Edge cases:** Solver must be switched on via File > Options > Add-ins (from memory, unverified).
-**Likely follow-ups:** 1) *Difference between them?* Q8. 2) *Is it forecasting?* No, it tests assumptions.
+**Likely follow-ups:** 1) *Difference between them?* {{Q8}}. 2) *Is it forecasting?* No, it tests assumptions.
 **Common mistakes:** Calling it "forecasting"; forgetting Solver is an add-in.
 
 ### Q10 ⭐⭐ 🟢 Walk me through using Goal Seek to find the units you must sell to reach a target profit.
@@ -298,7 +298,7 @@
 **Alternative:** Home > Conditional Formatting > Clear Rules > Clear Rules from Selected Cells / Entire Sheet.
 **Version note:** Dialog on desktop Excel 2016 to 365; Excel for the web shows a Manage Rules task pane (Microsoft Support, same page).
 **Edge cases:** Copy-pasting rows splits one rule into many fragments with small "Applies to" ranges.
-**Likely follow-ups:** 1) *What is Stop If True?* Q29. 2) *Which rule wins?* The higher one, if formats conflict.
+**Likely follow-ups:** 1) *What is Stop If True?* {{Q29}}. 2) *Which rule wins?* The higher one, if formats conflict.
 **Common mistakes:** Only looking at the current selection and missing other rules; deleting instead of editing "Applies to".
 
 ### Q14 ⭐⭐ 🟢 What are the three error alert styles in data validation (Stop, Warning, Information), and when would you use each?
@@ -311,7 +311,7 @@
 - Warning and Information can be overridden, so bad data can still get in.
 **Example:** Employee ID: Stop (must be unique). Joining date older than a year: Warning (could be a rehire). Phone number format hint: Information.
 **Formula / Steps:** Select cells > Data > Data Validation > Error Alert tab > tick "Show error alert after invalid data is entered" > Style: Stop / Warning / Information > Title and Error message > OK (not run here; steps from Microsoft Support).
-**Alternative:** Combine with an Input Message (Q16) so people know the rule before they type.
+**Alternative:** Combine with an Input Message ({{Q16}}) so people know the rule before they type.
 **Version note:** Excel 2016, 2019, 2021, 2024, 365 and Excel for the web (Microsoft Support).
 **Edge cases:** Default message if blank: "The value you entered is not valid. A user has restricted values that can be entered into this cell." (Microsoft Support, "Create a drop-down list").
 **Likely follow-ups:** 1) *Which is default?* Stop. 2) *Does Warning log anything?* No.
@@ -359,7 +359,7 @@
 **Alternative:** A visible note column beside the entry area, or cell comments.
 **Version note:** Excel 2016 to 365 (Microsoft Support).
 **Edge cases:** Titles and message have length limits (from memory, unverified: about 32 and 255 characters; the Microsoft page I fetched, "Apply data validation to cells", states no limits).
-**Likely follow-ups:** 1) *Error style?* Q14. 2) *Does the message show on paste?* No (Q40).
+**Likely follow-ups:** 1) *Error style?* {{Q14}}. 2) *Does the message show on paste?* No ({{Q40}}).
 **Common mistakes:** Setting the message but leaving the tick box off.
 
 ### Q17 ⭐⭐ 🟢 How do you highlight cells that contain specific text, for example every department that contains "Sales"?
@@ -414,7 +414,7 @@
 **Result:** The Data Table command is not run here. The equivalent PMT formula, run in LibreOffice 24.2: base EMI (9%) 20,758.36; for 8% to 12%: 20,276.39, 20,758.36, 21,247.04, 21,742.42, 22,244.45.
 **Version note:** Excel 2016 to 365; in Excel 2016 What-If Analysis sits in the Forecast group (Microsoft Support, same page).
 **Edge cases:** You cannot edit part of the result block; each formula in a one-variable table must refer to only one input cell (same page).
-**Likely follow-ups:** 1) *Row input vs column input?* Values down a column use Column input cell. 2) *Two inputs?* Q19.
+**Likely follow-ups:** 1) *Row input vs column input?* Values down a column use Column input cell. 2) *Two inputs?* {{Q19}}.
 **Common mistakes:** Entering the wrong input cell box; pointing at a cell the formula does not use.
 
 ### Q19 ⭐⭐ 🟡 How do you build a two-variable data table, for example loan EMI against interest rate and tenure?
@@ -441,7 +441,7 @@
 **Result:** Data Table not run here. The equivalent PMT grid, run in LibreOffice 24.2 (rows 8% to 12%; columns 36, 48, 60, 72 months): 8%: 31,336.37 / 24,412.92 / 20,276.39 / 17,533.24; 9%: 31,799.73 / 24,885.04 / 20,758.36 / 18,025.54; 10%: 32,267.19 / 25,362.58 / 21,247.04 / 18,525.84; 11%: 32,738.72 / 25,845.52 / 21,742.42 / 19,034.08; 12%: 33,214.31 / 26,333.84 / 22,244.45 / 19,550.19.
 **Version note:** Excel 2016 to 365 (Microsoft Support).
 **Edge cases:** Swapping row and column input cells gives wrong numbers with no error. Input cells must be on the same sheet as the table (from memory, unverified).
-**Likely follow-ups:** 1) *Why slow?* Data tables recalculate often (Q37). 2) *Three variables?* Scenario Manager or Solver.
+**Likely follow-ups:** 1) *Why slow?* Data tables recalculate often ({{Q37}}). 2) *Three variables?* Scenario Manager or Solver.
 **Common mistakes:** Swapping the two input boxes; putting hard-typed numbers in the corner.
 
 ### Q20 ⭐⭐ 🟡 How do you prevent duplicate entries in a column (for example, Employee ID) using data validation?
@@ -465,20 +465,20 @@
 | 8 | e101 (new entry) |
 
 **Formula / Steps:** Select A2:A8 > Data > Data Validation > Allow: Custom > Formula: `=COUNTIF($A$2:$A$8,A2)=1` > Error Alert: Stop > OK (not run here; steps from Microsoft Support).
-**Alternative:** Highlight duplicates with conditional formatting (Q4) instead of blocking; or `=COUNTIF(A:A,A2)=1` for the whole column.
+**Alternative:** Highlight duplicates with conditional formatting ({{Q4}}) instead of blocking; or `=COUNTIF(A:A,A2)=1` for the whole column.
 **Result:** Dialog not run here. The rule formula run in LibreOffice 24.2 on rows 2-8: FALSE, TRUE, FALSE, TRUE, TRUE, FALSE, FALSE. Because E101 (row 2, matched by e101) and E103 now each appear twice, both copies of each fail; E102, E104, E105 pass. In real entry, Excel evaluates only the cell being typed, so the typed E103 and e101 are the ones rejected.
 **Version note:** Excel 2016 to 365 (Microsoft Support).
 **Edge cases:** Trailing spaces make "E103 " unique; pasting bypasses the rule; very long numeric IDs can be miscounted (from memory, unverified).
-**Likely follow-ups:** 1) *Case-sensitive?* Use SUMPRODUCT with EXACT. 2) *Existing duplicates?* Circle Invalid Data (Q32).
+**Likely follow-ups:** 1) *Case-sensitive?* Use SUMPRODUCT with EXACT. 2) *Existing duplicates?* Circle Invalid Data ({{Q32}}).
 **Common mistakes:** Forgetting the dollar signs on the range; using `>0` instead of `=1`.
 
 ### Q21 ⭐⭐ 🟡 How do you create a dependent (cascading) drop-down list, for example State and then City?
 **Asked at:** commonly asked (no company-specific report found); dependent drop-down is a standard follow-up in prep sources (snippet level).
 **What the interviewer is checking:** Do you know the named-range plus INDIRECT technique?
-**Say this in the interview:** "I make a named range for each state's cities, with the name equal to the state. The City drop-down source is `=INDIRECT(A2)`, so it shows the cities for whatever State was chosen in A2."
+**Say this in the interview:** "I make a named range for each state's cities, with the name equal to the state. The City drop-down source is `=INDIRECT(E2)`, where E2 is the State cell, so it shows the cities for whatever State was chosen."
 **Explain simply:**
 - INDIRECT turns text ("Telangana") into a reference to the range of that name.
-- Named ranges can't contain spaces: "Tamil Nadu" must be named Tamil_Nadu, so use `=INDIRECT(SUBSTITUTE(A2," ","_"))`.
+- Named ranges can't contain spaces: "Tamil Nadu" must be named Tamil_Nadu, so use `=INDIRECT(SUBSTITUTE(E2," ","_"))`.
 - If the name doesn't match, the drop-down errors.
 **Example:** State list in A2; city lists under each state heading.
 **Sample sheet:**
@@ -491,9 +491,9 @@
 **Formula / Steps:** 1) Select A1:C4 > Formulas > Create from Selection > Top row (names Telangana, Tamil_Nadu, Kerala; then resize each name to its filled cells). 2) State cell: Data Validation > List > source `=$A$1:$C$1`. 3) City cell: Data Validation > List > Source `=INDIRECT(SUBSTITUTE(E2," ","_"))`. Not run here (dialog steps; from memory, unverified: Microsoft's pages I fetched do not cover this).
 **Alternative:** Without named ranges: Source `=OFFSET($A$1,1,MATCH(E2,$A$1:$C$1,0)-1,COUNTA(OFFSET($A$1,1,MATCH(E2,$A$1:$C$1,0)-1,10,1)),1)`.
 **Result:** Re-run in LibreOffice 24.2 with the three named ranges defined (headers typed as "Tamil Nadu" with a space): `=INDIRECT(SUBSTITUTE(E2," ","_"))` returns a 2-item range (second item Coimbatore); the OFFSET version also returns 2 rows (second item Coimbatore). The drop-down dialog is not run here.
-**Version note:** INDIRECT method works in all desktop versions Excel 2016 to 365 (from memory, unverified). Dynamic-array alternatives (Q22) need 365/2021.
+**Version note:** INDIRECT method works in all desktop versions Excel 2016 to 365 (from memory, unverified). Dynamic-array alternatives ({{Q22}}) need 365/2021.
 **Edge cases:** Blank city cells inside a named range show as blanks in the list; INDIRECT is volatile (recalculates every change).
-**Likely follow-ups:** 1) *Why #REF!?* Name doesn't match the state text. 2) *Without INDIRECT?* OFFSET/MATCH.
+**Likely follow-ups:** 1) *Why #REF!?* Name doesn't match the state text. 2) *Without INDIRECT?* OFFSET/MATCH. 3) *What if the State changes after a City was picked?* The old city stays in the cell; validation does not re-check it, so use Circle Invalid Data ({{Q32}}) or a check column.
 **Common mistakes:** Spaces in names; naming ranges with the header included.
 
 ### Q22 ⭐⭐ 🟡 How do you make a drop-down list update automatically when new items are added to the source list?
@@ -613,7 +613,7 @@ The dialog itself: not run here.
 - Excel evaluates your rule as if typed in the first (active) cell of the range, then adjusts it for every other cell.
 - For "colour the whole row when Status is Resigned", the Status column must stay fixed (column locked) while the row changes: `=$C2="Resigned"`.
 - Pitfall: the active cell when you open New Rule decides what "B2" means; if the active cell is not the top-left of the range, the rule is shifted wrong.
-**Example:** Applied to A2:C7, a correct rule colours the whole row of Ravi and Karan (2 rows x 3 columns = 6 cells). The no-$ version colours only the Status cells (2 cells). The fully locked `$C$2` colours nothing, because C2 is "Active".
+**Example:** Applied to A2:C7, a correct rule colours the whole row of Ravi and Karan (2 rows x 3 columns = 6 cells). The no-$ version `=C2="Resigned"` colours only the Employee cells in column A (2 cells), because each column looks two columns to the right of the one before it should. The fully locked `$C$2` colours nothing, because C2 is "Active".
 **Sample sheet:**
 
 Column A = Employee, B = Department, C = Status.
@@ -640,14 +640,14 @@ Column A = Employee, B = Department, C = Status.
 | 6 | FALSE | FALSE | FALSE |
 | 7 | FALSE | FALSE | FALSE |
 
-Wrong, no dollar `=A2="Resigned"` (shifts across columns):
+Wrong, no dollar `=C2="Resigned"` (the column shifts: A tests C, B tests D, C tests E):
 
 | Row | A | B | C |
 |---|---|---|---|
 | 2 | FALSE | FALSE | FALSE |
-| 3 | FALSE | FALSE | TRUE |
+| 3 | TRUE | FALSE | FALSE |
 | 4 | FALSE | FALSE | FALSE |
-| 5 | FALSE | FALSE | TRUE |
+| 5 | TRUE | FALSE | FALSE |
 | 6 | FALSE | FALSE | FALSE |
 | 7 | FALSE | FALSE | FALSE |
 
@@ -665,7 +665,7 @@ Wrong, fully locked `=$C$2="Resigned"`:
 The colouring itself: not run here.
 **Version note:** Same in all Excel versions and Google Sheets (Sheets: write the formula for the first cell of the range, using dollar signs, Google Docs Editors Help, "Use conditional formatting rules in Google Sheets").
 **Edge cases:** Text compare `="Resigned"` is not case-sensitive. Spaces in the data ("Resigned ") make the test FALSE. A rule formula that returns an error colours nothing (Microsoft Support page).
-**Likely follow-ups:** 1) *Locking the row too ($C$2)?* Every cell checks C2 only. 2) *Why does my rule colour the wrong rows?* The active cell was not the top-left cell, so references shifted. 3) *Mixed with the row locked?* `C$2` is for header-driven rules, e.g. weekends (Q28).
+**Likely follow-ups:** 1) *Locking the row too ($C$2)?* Every cell checks C2 only. 2) *Why does my rule colour the wrong rows?* The active cell was not the top-left cell, so references shifted. 3) *Mixed with the row locked?* `C$2` is for header-driven rules, e.g. weekends ({{Q28}}).
 **Common mistakes:** Typing `=C2="Resigned"` and wondering why only one column colours; clicking a cell with the mouse while the formula box is active (Excel inserts a fully locked address); applying the rule to the wrong "Applies to" range.
 
 ### Q26 ⭐⭐ 🟡 What is Scenario Manager, and how do you create best-case, base-case and worst-case scenarios?
@@ -691,7 +691,7 @@ Inputs in B1:B4, result in B6.
 | 6 | Profit | =B2*(B1-B3)-B4 |
 
 **Formula / Steps:** Scenario Manager dialog: not run here (steps from Microsoft Support). 1) Data tab > Forecast group > What-If Analysis > Scenario Manager > Add. 2) Scenario name "Best", Changing cells `B1:B2` > OK. 3) Type 500 and 1200 > OK. 4) Add again for "Base" (450, 1000) and "Worst" (400, 700). 5) Select a scenario > Show to load it. 6) Summary > Scenario summary > Result cells `B6` > OK.
-**Alternative:** Without the dialog: lay the three cases in columns and one profit formula under each (as run below), or use a two-variable Data Table (Q19).
+**Alternative:** Without the dialog: lay the three cases in columns and one profit formula under each (as run below), or use a two-variable Data Table ({{Q19}}).
 **Result:** Profit formula run in LibreOffice 24.2 for each scenario's inputs:
 
 | Row | A Case | B Price | C Units | D Unit cost | E Fixed cost | F Profit |
@@ -702,8 +702,8 @@ Inputs in B1:B4, result in B6.
 
 Scenario Manager itself: not run here.
 **Version note:** Scenario Manager is in all desktop Excel versions; Microsoft Support page "Introduction to What-If Analysis" lists Excel 365, 2024 and 2021 (older versions: from memory, available). Google Sheets has no Scenario Manager (from memory, unverified).
-**Edge cases:** The Summary report is a static snapshot (Q42). Changing cells must hold values, not formulas. More than 32 inputs cannot be in one scenario (Microsoft Support). Scenarios are stored in the sheet where they were created.
-**Likely follow-ups:** 1) *Limit?* 32 values per scenario. 2) *Can I merge scenarios?* Yes, from other workbooks via Merge (Microsoft Support). 3) *vs Data Table?* Data Table varies 1-2 inputs across many values; scenarios save named bundles (Q8).
+**Edge cases:** The Summary report is a static snapshot ({{Q42}}). Changing cells must hold values, not formulas. More than 32 inputs cannot be in one scenario (Microsoft Support). Scenarios are stored in the sheet where they were created.
+**Likely follow-ups:** 1) *Limit?* 32 values per scenario. 2) *Can I merge scenarios?* Yes, from other workbooks via Merge (Microsoft Support). 3) *vs Data Table?* Data Table varies 1-2 inputs across many values; scenarios save named bundles ({{Q8}}).
 **Common mistakes:** Naming scenarios vaguely; pointing the summary at an input cell instead of the profit cell; forgetting that the sheet shows the last scenario you clicked Show on.
 
 ### Q27 ⭐⭐ 🟡 How do you highlight names in List A that are missing from List B (for example, employees on the payroll but not on the attendance list)?
@@ -787,7 +787,7 @@ Colouring itself: not run here.
 ### Q29 ⭐⭐ 🟡 What happens when several conditional formatting rules apply to the same cell, and what does Stop If True do?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know rule precedence and that Stop If True is mainly a legacy switch?
-**Say this in the interview:** "Excel checks rules from the top of the Rules Manager list down. If two rules clash on the same property, such as fill colour, the higher rule wins. Stop If True tells Excel not to look at any rule below that one."
+**Say this in the interview:** "Excel checks rules from the top of the Rules Manager list down. If two rules clash on the same property, such as fill colour, the higher rule wins. If a rule with Stop If True ticked is true for a cell, Excel ignores the rules below it for that cell."
 **Explain simply:**
 - Rules are evaluated top to bottom; new rules are added at the top (Microsoft Support, Conditional Formatting page).
 - If rules do not conflict (one sets fill, another sets bold), both formats show (from memory, unverified on the page I read).
@@ -835,7 +835,7 @@ Attendance % in B2:B7.
 **Example:** Hiring budget Rs 7,00,000 (Rs 700 thousand). Referral costs Rs 20k per hire (max 15), job portal Rs 30k (max 12), agency Rs 50k (min 3, max 10). Maximise total hires within budget.
 **Sample sheet:**
 
-Changing cells B2:B4 = hires from Referral, Portal, Agency; cost B5.
+Changing cells B2:B4 = hires from Referral, Portal, Agency; total hires in B5, total cost (Rs 000) in B6.
 
 |  | A | B | C (Cost per hire, Rs 000) |
 |---|---|---|---|
@@ -848,7 +848,7 @@ Changing cells B2:B4 = hires from Referral, Portal, Agency; cost B5.
 
 **Formula / Steps:** Solver dialog: not run here (steps from Microsoft Support). 1) Data > Analysis > Solver. 2) Set Objective `B5`, To: Max. 3) By Changing `B2:B4`. 4) Add constraints: `B6<=700`, `B2<=15`, `B3<=12`, `B4>=3`, `B4<=10`, `B2:B4=integer`. 5) Method: Simplex LP / GRG, Solve.
 **Alternative:** Goal Seek (Data > What-If Analysis > Goal Seek) can only answer "what single number makes this cell equal X", e.g. the cost per hire that makes total cost exactly 700.
-**Result:** Solver: not run here. Reproduced with a Python brute-force over all integer plans: maximum is 26 hires, e.g. 14 referral + 9 portal + 3 agency, costing Rs 700k (Rs 7,00,000). There are 2 optimal plans: [[14, 9, 3], [15, 8, 3]]. Solver may return either one.
+**Result:** Solver: not run here. Reproduced with a Python brute-force over all integer plans: maximum is 26 hires. There are 2 best plans (referral, portal, agency): 14 + 9 + 3, costing Rs 700k (Rs 7,00,000), and 15 + 8 + 3, costing Rs 690k. Solver may return either one; the second is the one to pick if you also want the lowest cost.
 **Version note:** Goal Seek is built into all versions; Solver is an add-in in desktop Excel (Microsoft Support, "Define and solve a problem by using Solver", lists 365, 2024, 2021, 2019 and 2016). Google Sheets has a Solver add-on (from memory, unverified).
 **Edge cases:** Several plans can tie. Solver may stop at a local best with non-linear models. Without the "integer" constraint, Solver may give fractional hires. Constraints must be on cells, not typed into formulas.
 **Likely follow-ups:** 1) *Can Goal Seek do two inputs?* No (Microsoft Support). 2) *Which engine?* Simplex LP for linear, GRG Nonlinear for smooth curves, Evolutionary for rough ones (same Solver page, fetched). 3) *Is the answer saved?* Choose Keep Solver Solution; save a scenario if you want to reuse it.
@@ -877,7 +877,7 @@ Mandatory fields B:E.
 | 7 |  |  |  |  |  |
 
 **Formula / Steps:** Conditional-formatting dialog: not run here (steps from Microsoft Support, "Use conditional formatting to highlight information in Excel"): select A2:E500 > Home > Conditional Formatting > New Rule > "Use a formula to determine which cells to format" > `=AND($A2<>"",COUNTBLANK($B2:$E2)>0)` > Format > OK. Single mandatory cell: `=AND($A2<>"",C2="")`.
-**Alternative:** Highlight only the blank cells: Home > Conditional Formatting > New Rule > "Format only cells with" > Blanks. Or `=OR($B2="",$C2="",$D2="",$E2="")`.
+**Alternative:** Highlight only the blank cells: Home > Conditional Formatting > New Rule > "Format only cells with" > Blanks. Or `=AND($A2<>"",OR($B2="",$C2="",$D2="",$E2=""))`.
 **Result:** Rule formulas run in LibreOffice 24.2 (TRUE = coloured). Row 7 is empty; Divya's Source is a formula returning "":
 
 | Row | Candidate | Row rule (COUNTBLANK) | ISBLANK(C) | C="" |
@@ -892,7 +892,7 @@ Mandatory fields B:E.
 Note row 6: ISBLANK says FALSE but the cell looks empty; COUNTBLANK and `=""` catch it. Colouring itself: not run here.
 **Version note:** All versions and Google Sheets (custom formula; Sheets also has a built-in "Is empty" condition, from memory, unverified).
 **Edge cases:** Cells holding only spaces are not blank; use `LEN(TRIM(C2))=0`. A zero is not blank. Colour is only a visual cue; to force entry use data validation or a tracker status check column.
-**Likely follow-ups:** 1) *Count incomplete rows?* Put the rule formula in a helper column (G2 `=AND($A2<>"",COUNTBLANK($B2:$E2)>0)`) and count TRUE with COUNTIF. 2) *Make blank cells impossible?* Validation cannot force an entry; use a form. 3) *Highlight in a pivot?* Use "For empty cells show".
+**Likely follow-ups:** 1) *Count incomplete rows?* Put the rule formula in a helper column (G2 `=AND($A2<>"",COUNTBLANK($B2:$E2)>0)`) and count TRUE with COUNTIF. 2) *Make blank cells impossible?* Validation cannot force an entry; use a form. 3) *What about blanks in a PivotTable?* PivotTable Options > "For empty cells show" can display a word such as Missing in empty value cells.
 **Common mistakes:** Using ISBLANK on formula cells; colouring all empty rows below the data; forgetting the `$` before the column letters.
 
 ### Q32 ⭐ 🟢 How do you find and remove invalid data and clear data validation from a range (Circle Invalid Data, Clear All)?
@@ -977,7 +977,7 @@ Table 1 in A2:C5 with rule `=$B2<0.9`; table 2 in A12:B15.
 
 Wrong version that keeps the old row `=$B2<0.9` inside table 2:
 
-| Row | Name | Pct | Old row rule (reads row-10 value) |
+| Row | Name | Pct | Old row rule (reads the row 10 rows higher) |
 |---|---|---|---|
 | 12 | Divya | 0.88 | FALSE |
 | 13 | Imran | 0.97 | TRUE |
@@ -1027,7 +1027,7 @@ Sheet Lists, A2:A6; entry sheet column A (Department).
 The drop-down itself: not run here.
 **Version note:** Works in Excel 2016 to 365 (the drop-down page lists 365, 2024, 2021, 2019, 2016). Google Sheets: Data > Data validation > Dropdown (from a range) (Google Docs Editors Help).
 **Edge cases:** If the source range has blanks, users can type blanks unless "Ignore blank" is off. For a typed list (`Yes,No`) validation is case-sensitive, for a range source it is not (from memory, unverified): "sales" passes against the range test above. Trailing spaces ("HR ") fail. If the Lists sheet is deleted, the source becomes #REF!.
-**Likely follow-ups:** 1) *Source on another workbook?* Not reliable; use a named range with the workbook open. 2) *Auto-grow list?* Use an Excel Table (Q22). 3) *Hide the list?* Hide and protect the sheet.
+**Likely follow-ups:** 1) *Source on another workbook?* Not reliable; use a named range with the workbook open. 2) *Auto-grow list?* Use an Excel Table ({{Q22}}). 3) *Hide the list?* Hide and protect the sheet.
 **Common mistakes:** Typing the list without `=`; relative addresses (`Lists!A2:A6`) that shift when copied; deleting the list sheet.
 
 ### Q35 ⭐ 🟡 How do you restrict an entry to exactly 10 digits (for example, a mobile number) using data validation?
@@ -1037,7 +1037,7 @@ The drop-down itself: not run here.
 **Explain simply:**
 - Data Validation has a *Text Length* type for limits on characters (Microsoft Support, "Apply data validation to cells").
 - Text Length = 10 accepts "98765abc10" because it counts characters only.
-- The custom formula counts digit characters: it removes each digit 0-9 in turn and adds up what was removed.
+- The custom formula reads the entry one character at a time (MID) and counts how many of the 10 are digits. Excel does not accept array constants such as `{0,1,2}` inside Data Validation (it shows an error), so the positions come from `ROW(INDIRECT("1:10"))`.
 - Store mobile numbers as Text format (Home > Number Format > Text) if numbers may begin with 0; Excel drops leading zeros in numbers.
 **Example:** Mobile column for 7 entries. "9876543210" (twice) and "8123456789" pass; "98765 43210", "987654321", "98765abc10" and "09876543210" fail.
 **Sample sheet:**
@@ -1054,7 +1054,7 @@ Mobile numbers in A2:A8 (A2, A6, A8 stored as numbers; others as text).
 | 7 | 09876543210 |
 | 8 | 9876543210 |
 
-**Formula / Steps:** Dialog: not run here (steps from Microsoft Support). Select A2:A8 > Data > Data Validation > Settings > Allow: Custom > Formula `=AND(LEN(A2)=10,SUMPRODUCT(LEN(A2)-LEN(SUBSTITUTE(A2,{0,1,2,3,4,5,6,7,8,9},"")))=10)` > Error Alert tab: Style Stop, message "Enter 10 digits only" > OK. Add `,ISNUMBER(MATCH(LEFT(A2,1),{"6","7","8","9"},0))` for Indian mobile numbers starting with 6-9 (assumption, not from a source).
+**Formula / Steps:** Dialog: not run here (steps from Microsoft Support). Select A2:A8 > Data > Data Validation > Settings > Allow: Custom > Formula `=AND(LEN(A2)=10,SUMPRODUCT(--ISNUMBER(--MID(A2,ROW(INDIRECT("1:10")),1)))=10)` > Error Alert tab: Style Stop, message "Enter 10 digits only" > OK. Add `,LEFT(A2,1)>="6"` inside the AND for Indian mobile numbers starting with 6-9 (assumption, not from a source).
 **Alternative:** Simple route: Allow: Text length > equal to > 10, which does not block letters.
 **Result:** Rule formulas run in LibreOffice 24.2 (TRUE = accepted):
 
@@ -1069,9 +1069,9 @@ Mobile numbers in A2:A8 (A2, A6, A8 stored as numbers; others as text).
 | 8 | 9876543210 | TRUE | TRUE | TRUE |
 
 The dialog: not run here.
-**Version note:** Works in Excel 2016 to 365 and Google Sheets (Sheets custom formula, array constants support from memory, unverified).
-**Edge cases:** Pasting bypasses validation (Q40). Numbers formatted as text and real numbers both pass LEN. Spaces or hyphens ("98765-43210") fail the digit count. 11-digit numbers with +91 or 0 prefix fail by design. A number larger than 15 digits loses precision in Excel: not relevant to 10 digits.
-**Likely follow-ups:** 1) *Use Whole number instead?* `between 6000000000 and 9999999999` blocks letters but breaks leading zeros; fine for Indian mobiles. 2) *Allow spaces?* Strip with SUBSTITUTE in the formula. 3) *Why not regex?* Excel has none in formulas.
+**Version note:** The formula uses functions found in Excel 2016 to 365. Google Sheets also has custom-formula validation; this formula was not tested there.
+**Edge cases:** Pasting bypasses validation ({{Q40}}). Numbers formatted as text and real numbers both pass LEN. Spaces or hyphens ("98765-43210") fail the digit count. 11-digit numbers with +91 or 0 prefix fail by design. A number larger than 15 digits loses precision in Excel: not relevant to 10 digits.
+**Likely follow-ups:** 1) *Use Whole number instead?* `between 6000000000 and 9999999999` blocks letters but breaks leading zeros; fine for Indian mobiles. 2) *Allow spaces?* Strip with SUBSTITUTE in the formula. 3) *Can you use regex?* Microsoft 365 has `REGEXTEST`, e.g. `=REGEXTEST(A2,"^[0-9]{10}$")` (Microsoft Support, "REGEXTEST Function", lists Microsoft 365 for Windows, Mac and the web; seen in a search summary). Older versions do not have it. Not run here; test it before relying on it inside validation.
 **Common mistakes:** Choosing Text Length only; writing the formula for the wrong first cell; a custom rule with a fully locked `$A$2`.
 
 ### Q36 ⭐ 🟡 What are the limitations of Goal Seek, and why might it say it may not have found a solution?
@@ -1094,8 +1094,8 @@ Set cell B2 `=B1^2`, changing cell B1.
 | 2 | x squared (Set cell) | =B1^2 |
 
 **Formula / Steps:** Not run here (Goal Seek dialog; steps from Microsoft Support): Data > What-If Analysis > Goal Seek > Set cell `B2` > To value `25` > By changing cell `B1` > OK. If the result is not acceptable, click Cancel, change the start value, try again.
-**Alternative:** For more inputs, limits or best/worst answers use Solver (Q30). For a closed form, solve the equation algebraically.
-**Result:** Not run here (my Python Newton-style illustration, not Excel's exact algorithm): target 25 gives 5.0 from start 3 and -5.0 from start -3. Target -4 for x squared has no real solution: x squared is never below 0, so the gap to -4 can never be less than 4 and no search can close it (by hand; I did not simulate Excel's stopping point). The 5.0 / -5.0 figures were re-run with a simple Newton loop.
+**Alternative:** For more inputs, limits or best/worst answers use Solver ({{Q30}}). For a closed form, solve the equation algebraically.
+**Result:** Not run here (my Python Newton-style illustration, not Excel's exact algorithm): target 25 gives 5.0 from start 3 and -5.0 from start -3. Target -4 for x squared has no real solution: x squared is never below 0, so the gap to -4 can never be less than 4 and no search can close it (by hand; I did not simulate Excel's stopping point).
 **Version note:** Goal Seek exists in all desktop Excel versions (Microsoft Support page "Introduction to What-If Analysis" lists 365, 2024, 2021). Google Sheets has no built-in Goal Seek; there is a Goal Seek add-on (from memory, unverified).
 **Edge cases:** It stops once within tolerance, so you may see 24.9996 instead of 25. Flat, jumpy (IF-based) or discontinuous formulas confuse it. Results are not updated if inputs change later (Goal Seek is a one-off). Ranges with errors in the chain stop it.
 **Likely follow-ups:** 1) *Why different answers on repeat?* Different start values. 2) *Can it keep a limit like units >= 0?* No, use Solver. 3) *Can a macro run it?* Yes, Range.GoalSeek in VBA (from memory).
@@ -1107,7 +1107,7 @@ Set cell B2 `=B1^2`, changing cell B1.
 **Say this in the interview:** "If calculation is set to Automatic except for data tables, normal formulas update but data tables wait. I press F9 to refresh, or switch the calculation option back to Automatic."
 **Explain simply:**
 - A *data table* (Data > What-If Analysis > Data Table) fills a grid with results of a formula for many input values (Microsoft Support, "Calculate multiple results by using a data table").
-- Data tables can be slow in big workbooks, so Excel lets you recalculate them manually. The setting named "Automatic except for data tables" is from memory (unverified wording); the page I fetched only says to set Automatic in File > Options > Formulas > Calculation options and press F9 to recalculate a data table.
+- Data tables can be slow in big workbooks, so Excel lets you recalculate them manually. Microsoft Support ("Change formula recalculation, iteration, or precision in Excel", seen in a search summary) uses the label "Automatic except for data tables": other formulas recalculate, data tables wait.
 - In Manual mode nothing recalculates until you press F9.
 **Example:** Loan EMI table for Rs 5,00,000 over 60 months at 8%-12%. Someone changes the loan to Rs 6,00,000; the table keeps old EMIs until F9, so 8% still shows 10,138 instead of 12,166.
 **Sample sheet:**
@@ -1164,7 +1164,7 @@ Status in column D.
 | 6 | Divya | Active |
 
 **Formula / Steps:** Not run here (steps from Google Docs Editors Help). CF: select range > Format > Conditional formatting > Format cells if > Custom formula is > `=$D2="Resigned"` > choose colour > Done. Drop-down: select cells > Insert > Dropdown > add options > Done.
-**Alternative:** Excel steps for comparison: Home > Conditional Formatting > New Rule > "Use a formula..."; Data > Data Validation > List (Q3).
+**Alternative:** Excel steps for comparison: Home > Conditional Formatting > New Rule > "Use a formula..."; Data > Data Validation > List ({{Q3}}).
 **Result:** The rule formula is the same in Excel and Sheets; run in LibreOffice 24.2 (TRUE = coloured):
 
 | Row | Employee | Status | Rule |
@@ -1178,7 +1178,7 @@ Status in column D.
 The Sheets panel: not run here.
 **Version note:** Sheets multi-select: "Allow multiple selections" can only be enabled for chip format dropdowns, and on mobile "you currently can't select multiple dropdown options even when multiple selection is enabled" (Google Docs Editors Help, "Create an in-cell dropdown list", fetched 2026-10-22). Excel has no built-in multi-select that I could find (Microsoft's "Create a drop-down list" page, fetched, does not mention multiple selection; unverified beyond that). Excel 2016 to 365 all have CF and validation (the drop-down page lists 2016-365).
 **Edge cases:** Sheets applies rules by order (first true wins); Excel applies all true rules unless Stop If True. Excel conditional formatting can read another worksheet of the same workbook directly (Microsoft Support CF page, fetched). Sheets data validation can reject or just warn (from memory).
-**Likely follow-ups:** 1) *Colour scale in Sheets?* Yes: Color scale tab. 2) *Drop-down from another sheet?* Choose range on other sheet. 3) *Does validation stop pasting?* No in either (Q40).
+**Likely follow-ups:** 1) *Colour scale in Sheets?* Yes: Color scale tab. 2) *Drop-down from another sheet?* Choose range on other sheet. 3) *Does validation stop pasting?* No in either ({{Q40}}).
 **Common mistakes:** Writing the formula for the wrong first cell; forgetting dollar signs; pasting from Excel and expecting the same rule order.
 
 ### Q39 ⭐ 🟡 How do you shade alternate rows (banded rows) with conditional formatting so the banding survives sorting and filtering?
@@ -1222,8 +1222,8 @@ Rows 3 and 5 hidden.
 
 The SUBTOTAL column alternates FALSE/TRUE as wanted; the ROW() column does not. Behaviour in real Excel AutoFilter: not run here (from Microsoft documentation/memory).
 **Version note:** Works in all desktop versions (from memory, unverified). Google Sheets has Format > Alternating colors for simple banding (from memory, unverified).
-**Edge cases:** Reference column ($A) must be a column that is never blank, else rows are skipped in the count. Slow on very long sheets because the range grows per row (see Q44). Manually hidden rows are ignored by 103; rows hidden via grouping also.
-**Likely follow-ups:** 1) *Why 103 not 3?* 3 counts hidden rows too. 2) *Banding after sort?* The rule follows positions, so yes. 3) *Excel Table?* Banded Rows is simpler.
+**Edge cases:** Reference column ($A) must be a column that is never blank, else rows are skipped in the count. Slow on very long sheets because the range grows per row (see {{Q44}}). Manually hidden rows are ignored by 103; rows hidden via grouping also.
+**Likely follow-ups:** 1) *Why 103 not 3?* Both skip rows hidden by a filter; 103 also skips rows you hid by hand, while 3 still counts those. 2) *Banding after sort?* The rule follows positions, so yes. 3) *Excel Table?* Banded Rows is simpler.
 **Common mistakes:** Using ROW() on filtered data; locking the range end (`$A$2:$A$2`) so every row counts one; using a column with blanks.
 
 ### Q40 ⭐ 🟡 Can data validation be bypassed, and how can you make it more reliable?
@@ -1310,7 +1310,7 @@ Inputs B1:B4, profit B6.
 | 6 | Profit | =B2*(B1-B3)-B4 |
 
 **Formula / Steps:** Not run here (steps from Microsoft Support). 1) Data > What-If Analysis > Scenario Manager > Edit the scenario if its values changed. 2) Delete the old "Scenario Summary" sheet. 3) Scenario Manager > Summary > Scenario summary > Result cells `B6` > OK.
-**Alternative:** Avoid the static summary: build a small comparison table with formulas for each case (Q26), which updates on its own.
+**Alternative:** Avoid the static summary: build a small comparison table with formulas for each case ({{Q26}}), which updates on its own.
 **Result:** Profit formula run in LibreOffice 24.2: with price 450 the formula returns 30000; with price 480 it returns 60000. The summary shows 30000 until recreated (by Microsoft documentation). Scenario Manager itself: not run here.
 **Version note:** Same in all desktop versions (Microsoft Support page covers 365 and the others from memory).
 **Edge cases:** A PivotTable-style summary also needs refreshing (from memory). Result cells in the summary must be re-selected each time. Old summaries pile up as sheets named "Scenario Summary 2".
@@ -1422,7 +1422,8 @@ Private Sub Worksheet_Change(ByVal Target As Range)
     newVal = Target.Value
     Application.Undo
     oldVal = Target.Value
-    If oldVal = "" Then
+    ' first pick, or the user pressed Delete: keep exactly what was entered
+    If oldVal = "" Or newVal = "" Then
         Target.Value = newVal
     ElseIf InStr(1, ", " & oldVal & ",", ", " & newVal & ",", vbTextCompare) = 0 Then
         Target.Value = oldVal & ", " & newVal
@@ -1432,9 +1433,9 @@ Done:
 End Sub
 ```
 
-Save as .xlsm. Set A2:A100 to a normal Data Validation list first (Q3). Sheets: select cells > Insert > Dropdown > add options > turn on "Allow multiple selections" (chip format).
+Save as .xlsm. Set A2:A100 to a normal Data Validation list first ({{Q3}}). Sheets: select cells > Insert > Dropdown > add options > turn on "Allow multiple selections" (chip format).
 **Alternative:** No-macro routes: one column per choice, check boxes (Developer > Insert), or Power Apps/Forms (from memory, unverified). To count picks use the formula below.
-**Result:** The macro's "append unless already there" logic simulated in Python (not VBA): pick "Excel" -> "Excel"; pick "SQL" -> "Excel, SQL"; pick "Excel" again -> unchanged (this macro ignores repeats; removing an item on a second pick needs extra code); pick "Power BI" -> "Excel, SQL, Power BI". Count formula `=IF(A2="",0,LEN(A2)-LEN(SUBSTITUTE(A2,",",""))+1)` run in LibreOffice 24.2: row 2 = 2, row 3 = 1, row 4 = 3, row 5 (blank) = 0. VBA and Sheets chips: not run here.
+**Result:** The macro's "append unless already there" logic simulated in Python (not VBA): pick "Excel" -> "Excel"; pick "SQL" -> "Excel, SQL"; pick "Excel" again -> unchanged (this macro ignores repeats; removing an item on a second pick needs extra code); pick "Power BI" -> "Excel, SQL, Power BI"; pressing Delete -> empty cell. Count formula `=IF(A2="",0,LEN(A2)-LEN(SUBSTITUTE(A2,",",""))+1)` run in LibreOffice 24.2: row 2 = 2, row 3 = 1, row 4 = 3, row 5 (blank) = 0. VBA and Sheets chips: not run here.
 **Version note:** VBA works in desktop Excel (all versions); not in Excel for the web (from memory). Google Sheets: chips with multiple selection (Google Docs Editors Help, fetched; no version stated).
 **Edge cases:** Items with commas in their names break the count. A macro that writes values bypasses the validation so the list "Allow only list items" will block manual editing of the combined text. Undo history is cleared by the macro (from memory).
 **Likely follow-ups:** 1) *Need security approval for macros?* Yes. 2) *Count/lookup each item?* TEXTSPLIT in 365 (not run here). 3) *Alternative in Sheets?* chips as above.
@@ -1466,7 +1467,7 @@ Table Roles in A1:B9 (A Dept, B Job).
 | 9 | Finance | Accountant |
 
 **Formula / Steps:** Not run here (LibreOffice 24.2 lacks UNIQUE/FILTER): 1) Convert A1:B9 to a Table named `Roles`. 2) E2 `=UNIQUE(Roles[Dept])`. 3) G2 `=FILTER(Roles[Job],Roles[Dept]=$D$2,"None")`. 4) D2: Data > Data Validation > List > Source `=$E$2#`. 5) D3 (job): List > Source `=$G$2#`.
-**Alternative:** Old-version route: named ranges per department with `=INDIRECT($D$2)` (Q21).
+**Alternative:** Old-version route: named ranges per department with `=INDIRECT($D$2)` ({{Q21}}).
 **Result:** Not run here. Expected from pandas: UNIQUE gives ['Sales', 'HR', 'IT', 'Finance']; FILTER for "IT" gives ['Data Analyst', 'Developer', 'Tester'].
 **Version note:** UNIQUE and FILTER need Excel 365, 2021 or 2024 (Microsoft Support pages list 365, 2024, 2021 and the Excel apps; they do not mention 2019 or earlier). Using the `#` source in validation: Excel University (fetched) and Office Watch (fetched; "Excel 365, 2021, 2024") describe it; I found no Microsoft Support page that documents it, so treat as third-party verified. In Excel 2019 or earlier the formulas return #NAME? (from memory, unverified).
 **Edge cases:** #SPILL!: anything in the spill cells (text, another formula, merged cells) blocks the spill; clear the cells. #CALC!: FILTER with no match and no third argument (Microsoft Support, "FILTER function"). Changing the parent selection does not clear the old child value; add a check. Cross-workbook spills need both files open (Microsoft Support).

@@ -1,7 +1,7 @@
 # Book 1 — Excel | Part 11: VBA Basics and Copilot in Excel and Google Sheets ⭐ 🟢🟡
 
-**Target:** 20 questions | **Actual:** 21 questions
-**Scope:** VBA and macro basics (12 questions plus 1 Apps Script gap-fill) and AI assistants in Excel and Google Sheets (8 questions).
+**Target:** 20 questions | **Actual:** 22 questions
+**Scope:** VBA and macro basics (12 questions plus 1 Apps Script gap-fill) and AI assistants in Excel and Google Sheets (9 questions).
 
 ### Q1 ⭐⭐ 🟢 What is a macro in Excel, and what is VBA?
 **Asked at:** commonly asked (no company-specific report found). Candidate reports for MIS Executive interviews mention "Macro and VBA" questions (AmbitionBox/Naukri search snippets, not fetched, unverified). VBA appears in 13% of the repo's pooled job-description sample, about 19% of MIS/people postings (repo research).
@@ -19,9 +19,9 @@ Sub BoldHeader()
     Rows(1).Font.Bold = True
 End Sub
 ```
-**Alternative:** Power Query for repeatable cleaning; Office Scripts for automation in Excel on the web (Microsoft Learn, "Differences between Office Scripts and VBA macros": Office Scripts run on Excel for the web, Windows and Mac, and need an enterprise or education licence; that page's last update shown is 2023, so check it is still current). I have not read Microsoft's Power Automate pages, so I will not describe them.
-**Version note:** VBA is part of desktop Excel (Windows and Mac). VBA macros are not supported in Excel on the web (Microsoft Learn, "Differences between Office Scripts and VBA macros", support table: VBA macros = Yes on Windows and Mac, No on the web and iOS). Google Sheets uses Apps Script instead (Q13).
-**Edge cases:** Macros only run if the file is a macro-enabled workbook and the user allows macros (Q7).
+**Alternative:** Power Query for repeatable cleaning; Office Scripts for automation in Excel on the web (Microsoft Learn, "Differences between Office Scripts and VBA macros": Office Scripts run on Excel for the web, Windows and Mac). They need a business or education Microsoft 365 licence; support on personal plans is unclear (Microsoft Learn, "Platform limits and requirements with Office Scripts", and Q&A threads, seen in search summaries). I have not read Microsoft's Power Automate pages, so I will not describe them.
+**Version note:** VBA is part of desktop Excel (Windows and Mac). VBA macros are not supported in Excel on the web (Microsoft Learn, "Differences between Office Scripts and VBA macros", support table: VBA macros = Yes on Windows and Mac, No on the web and iOS). Google Sheets uses Apps Script instead ({{Q13}}).
+**Edge cases:** Macros only run if the file is a macro-enabled workbook and the user allows macros ({{Q7}}).
 **Likely follow-ups:** 1) *Is a macro a formula?* No, a formula calculates a value in a cell; a macro performs actions. 2) *Do you need to know VBA to use macros?* No, recording needs no coding, but editing needs the basics.
 **Common mistakes:** Saying a macro "is" VBA (it is written in VBA); automating something a PivotTable would solve.
 
@@ -38,10 +38,10 @@ End Sub
 **Example:** Record: select A1:F1, make it bold with a blue fill, Stop. Open Edit and you will see lines such as `Selection.Font.Bold = True` (typical recorder output, from memory, not run here).
 **Formula / Steps:** 1. File > Options > Customize Ribbon > tick Developer (from memory) 2. Developer > Code > Record Macro 3. Name (for example `FormatHeader`), choose where to store it, OK 4. Do the actions 5. Developer > Stop Recording 6. Developer > Macros > select > Edit (not run here).
 **Alternative:** Alt+F11 opens the VBE (Microsoft Support, "Copy your macros to a Personal Macro Workbook", Windows steps; on Mac that page says use Visual Basic on the Developer tab). View > Macros > Record Macro also works (from memory).
-**Version note:** Microsoft's "Quick start: Create a macro" lists Excel for Microsoft 365, Excel 2024 and Excel 2021 for Mac in its Applies-to line; it does not list 2016 or 2019, and I believe the recording steps are the same there (from memory, unverified). The Mac menu names differ slightly (same page). Google Sheets has its own recorder (Q13).
+**Version note:** Microsoft's "Quick start: Create a macro" lists Excel for Microsoft 365, Excel 2024 and Excel 2021 for Mac in its Applies-to line; it does not list 2016 or 2019, and I believe the recording steps are the same there (from memory, unverified). The Mac menu names differ slightly (same page). Google Sheets has its own recorder ({{Q13}}).
 **Edge cases:** Recording captures every click, including mistakes; also the "Store macro in" choice decides whether it lives in this workbook or in the Personal Macro Workbook, a hidden file Personal.xlsb that is available in every workbook (Microsoft Support, "Copy your macros to a Personal Macro Workbook").
 **Likely follow-ups:** 1) *Can you assign a button?* Yes, insert a shape or button and Assign Macro. 2) *Can you undo a macro?* Usually not; save a copy first.
-**Common mistakes:** Clicking around while recording; not saving as .xlsm (Q7); spaces in the name.
+**Common mistakes:** Clicking around while recording; not saving as .xlsm ({{Q7}}); spaces in the name.
 
 ### Q3 ⭐⭐ 🟢 What is the difference between recording a macro and writing VBA code by hand?
 **Asked at:** commonly asked (no company-specific report found).
@@ -52,7 +52,7 @@ End Sub
 - Hand-written: you decide the logic: "for every row, if tenure is under a year, flag it".
 - Recorded code is slow and long because it selects things on screen; handwritten code can work on cells directly.
 - Best practice: use the recorder to discover the right commands, then rewrite.
-**Example:** Task: bold the header and flag short-tenure staff. The recorder can do the bold. Only handwritten code can loop through however many rows exist and flag them (see Q14).
+**Example:** Task: bold the header and flag short-tenure staff. The recorder can do the bold. Only handwritten code can loop through however many rows exist and flag them (see {{Q14}}).
 **Formula / Steps:** Typical recorded (from memory, not run here):
 ```vba
 Range("A1:F1").Select
@@ -115,8 +115,8 @@ End Sub
 ```
 **Alternative:** The same logic as formulas, `F2 =IF(D2=0,"n/a",E2/D2)` and `G2 =IF(ISNUMBER(F2),IF(F2<0.9,"Low","OK"),"Check")`.
 **Result:** (Formulas run in LibreOffice; the macro is expected to give the same) F2:F8 = 95.5%, 77.3%, 100%, 86.4%, 63.6%, 90.9%, n/a; G2:G8 = OK, Low, OK, Low, Low, OK, Check. Low count `=COUNTIF(G2:G8,"Low")` = 3, so the message box should say "3 employees below 90%". Pandas gives the same three flags. Average attendance: Ops 93.2%, HR 77.3% (the "n/a" row is ignored by AVERAGEIFS).
-**Version note:** Desktop Excel only; macros need .xlsm (Q7).
-**Edge cases:** Blank working days counts as 0 in VBA; text in D would cause an error (Q16).
+**Version note:** Desktop Excel only; macros need .xlsm ({{Q7}}).
+**Edge cases:** Blank working days counts as 0 in VBA; text in D would cause an error ({{Q16}}).
 **Likely follow-ups:** 1) *Why not formulas?* For this, formulas are fine; macros earn their keep when steps include copying, saving, emailing. 2) *How did you test?* On a copy, comparing counts to a manual check.
 **Common mistakes:** Claiming experience you cannot explain line by line; no zero-division guard.
 
@@ -148,10 +148,10 @@ End Sub
 **Result:** 33.3%, 50%, 0% (Sales, HR, Ops).
 **Version note:** Microsoft's page lists Excel for Microsoft 365 on Windows, Mac, web, iPad, iPhone, Android with different modes; Android is chat mode only (Microsoft Support, "Get started with Copilot in Excel"). Perpetual versions (Excel 2016-2024): the Applies-to lists on the Get started and FAQ pages name only Microsoft 365, iPad and the web app, and neither page states availability for perpetual versions either way (my reading, not a Microsoft statement). On iPad Microsoft lists chat and plan modes (edit rolling out), on iPhone chat mode.
 **Edge cases:** Small samples (1-3 employees) make percentages look dramatic; Copilot may not say so.
-**Likely follow-ups:** 1) *Is it a function?* The old COPILOT function is retired (Q18). 2) *Can you trust it?* Verify (Q6).
-**Common mistakes:** Pasting its numbers into a report unchecked; assuming it is free in every plan (Q12).
+**Likely follow-ups:** 1) *Is it a function?* The old COPILOT function is retired ({{Q18}}). 2) *Can you trust it?* Verify ({{Q6}}). 3) *How do you check what it changed?* See {{Q22}}.
+**Common mistakes:** Pasting its numbers into a report unchecked; assuming it is free in every plan ({{Q12}}).
 
-### Q6 ⭐⭐ 🟡 How do you verify the output of Copilot or any AI tool before you send a report to a manager?
+### Q6 ⭐⭐⭐ 🟡 How do you verify the output of Copilot or any AI tool before you send a report to a manager?
 **Asked at:** commonly asked (no company-specific report found); the standard follow-up to any AI-tool question.
 **What the interviewer is checking:** Professional skepticism and a repeatable checklist.
 **Say this in the interview:** "I treat AI output like a junior colleague's draft. I recompute key numbers independently, reconcile totals back to the source, test a sample row by hand, and check the logic and filters it used. Nothing goes to a manager until the totals tie out."
@@ -189,7 +189,7 @@ Checks (F:G):
 **Result:** 8, 2, 0.25, 139000, 354000, 0 (run in LibreOffice 24.2).
 **Version note:** The check formulas work in every Excel version and Google Sheets.
 **Edge cases:** A reconciliation of 0 only proves totals agree, not that categories are right; check for misspelt departments.
-**Likely follow-ups:** 1) *What if you can't verify?* Do not send it, or label it unverified. 2) *Do you share the prompt?* Yes, note AI was used and how it was checked.
+**Likely follow-ups:** 1) *What if you can't verify?* Do not send it, or label it unverified. 2) *Do you share the prompt?* Yes, note AI was used and how it was checked. 3) *Tell me about a time the AI was wrong.* Use a real one: what it said, the check that caught it, the fix. 4) *AI wrote this formula; explain it without the tool.* Walk through it one function at a time; if you cannot, do not use it.
 **Common mistakes:** Checking only the final number; trusting a confident-sounding explanation.
 
 ### Q7 ⭐ 🟢 How do you save a workbook that contains macros, and why does Excel show a security warning for macros?
@@ -247,7 +247,7 @@ Steps: Developer > Use Relative References (toggle on) > Record Macro > actions 
 ```vba
 Option Explicit
 Sub Demo()
-    Dim r As Long, name As String, salary As Double, joined As Date
+    Dim r As Long, employeeName As String, salary As Double, joined As Date
     Dim ws As Worksheet
     Set ws = ThisWorkbook.Worksheets("Employees")  ' objects need Set
     r = 2
@@ -305,12 +305,12 @@ Use in a cell: `=TenureYears(A2,B2)`.
 - Google's help page (fetched again in review; the working URL is support.google.com/docs/answer/14218565) says Gemini can build tables, write formulas, generate analysis and insights, create charts, and make edits such as conditional formatting, pivot tables, dropdowns, filters, sorting, find-and-replace (Google Docs Editors Help, "Collaborate with Gemini in Google Sheets").
 - The same page: "This feature requires an eligible Google Workspace or Google AI plan" and "works best with native Google Sheets files", so convert .xlsx first.
 - Chat history can be lost on reload; insert the output into the sheet to keep it (same page).
-- Cell-level AI function: the fetched Google page does not document a GEMINI function. Third-party guides describe `=GEMINI()` or `=AI()` (some describe an Apps Script you install yourself with your own API key); names and plans conflict and I found no official Google page for a cell function, so treat as unverified.
+- Cell-level AI function: `=AI("prompt", range)`, also typed as `=Gemini()`, can generate, summarise or categorise text in a cell. It needs an eligible plan, returns text only, has usage limits and cannot see the whole spreadsheet (Google Docs Editors Help, "Use the AI function in Google Sheets", seen in a search summary).
 **Example:** Paste 500 survey comments, ask Gemini to suggest a formula that counts comments containing "manager". You check the formula on 5 rows.
 **Formula / Steps:** Open the sheet > open the Gemini panel (button location from memory, unverified) > type request > review > insert.
 **Alternative:** Normal formulas, PivotTables, or Apps Script.
 **Version note:** Plan names and prices change often; check Google's current page (not verified).
-**Edge cases:** Sensitive data: check the company's AI policy first (Q19).
+**Edge cases:** Sensitive data: check the company's AI policy first ({{Q19}}).
 **Likely follow-ups:** 1) *Copilot vs Gemini?* Same idea, different ecosystem. 2) *Is it accurate?* Google warns it may suggest inaccurate information.
 **Common mistakes:** Assuming it can read Excel files directly; not saving the response.
 
@@ -340,7 +340,7 @@ Use in a cell: `=TenureYears(A2,B2)`.
 - You can also import any existing script function as a macro (Extensions > Macros > Import); a sheet can only have ten macros with shortcuts (same page).
 - Macros work only in bound scripts, not standalone scripts or web apps (same page).
 - Differences from VBA (from memory unless stated): language JavaScript vs VBA; no .xlsm; each call to read/write is slow, so read and write in blocks; runs on Google servers with usage quotas.
-**Example:** Same tenure-flag task as Q14 in Apps Script. Only the decision logic was run, in Node.js; Apps Script itself was not run here. Result on the Q14 sample: Under 1 yr, OK, Under 1 yr, OK, (blank), Check date, Under 1 yr, OK.
+**Example:** Same tenure-flag task as {{Q14}} in Apps Script. Only the decision logic was run, in Node.js; Apps Script itself was not run here. Result on the {{Q14}} sample: Under 1 yr, OK, Under 1 yr, OK, (blank), Check date, Under 1 yr, OK.
 **Formula / Steps:** Extensions > Macros > Record macro (Google page) or Extensions > Apps Script. Code (not run here):
 ```javascript
 function flagNewJoiners() {
@@ -409,10 +409,10 @@ Sub FlagNewJoiners()
 End Sub
 ```
 **Alternative:** Formula in D2: `=IF(C2="","",IF(ISNUMBER(C2),IF(DATEDIF(C2,$G$1,"y")<1,"Under 1 yr","OK"),"Check date"))`, copy down, with the as-of date in G1.
-**Result:** D2:D9 = Under 1 yr, OK, Under 1 yr, OK, (blank), Check date, Under 1 yr, OK. The DATEDIF formula was run in LibreOffice 24.2; a Python mirror of the VBA rule gave the identical eight results.
+**Result:** D2:D9 = Under 1 yr, OK, Under 1 yr, OK, (blank), Check date, Under 1 yr, OK. (The VBA uses today's `Date`, so it matches only when today is 22-Oct-2026; on a later date some flags change.) The DATEDIF formula was run in LibreOffice 24.2; a Python mirror of the VBA rule gave the identical eight results.
 **Version note:** Works in all desktop Excel versions; DATEDIF works in Excel 2016-365 (its Microsoft Support page lists those versions) but Microsoft calls it a compatibility function and warns it "may calculate incorrect results under certain scenarios", mainly the "MD" unit; this answer uses only "y".
-**Edge cases:** Text dates; blank rows; hard-coded 500 misses rows beyond it (use Q15's last row); leap-day hire dates.
-**Likely follow-ups:** 1) *Why not hard-code 500?* Use the last used row (Q15). 2) *Speed?* Read the column into an array first (Q17).
+**Edge cases:** Text dates; blank rows; hard-coded 500 misses rows beyond it (use {{Q15}}'s last row); leap-day hire dates.
+**Likely follow-ups:** 1) *Why not hard-code 500?* Use the last used row ({{Q15}}). 2) *Speed?* Read the column into an array first ({{Q17}}).
 **Common mistakes:** Using `<` vs `<=` wrongly at the exact anniversary; assuming blank cells are zero dates.
 
 ### Q15 ⭐ 🟡 How do you find the last used row in a column with VBA, and why is it needed?
@@ -460,7 +460,7 @@ lastBeforeGap = ws.Range("A1").End(xlDown).Row        ' expected 4 (stops at the
 - `Err.Number` and `Err.Description` tell you what failed (same page).
 - Put `Exit Sub` before the handler so it does not run when all is fine (same page).
 - Always restore settings (like ScreenUpdating) in the clean-up part.
-**Example:** Row 8 has 0 working days, so `E/D` gives Division by zero (error 11, from memory). Simulation in Python of VBA's behaviour (not run in Excel): with Resume Next, the variable keeps the previous row's value, so Neha's attendance shows 90.9% instead of an error: attendance values written = 95.5, 77.3, 100, 86.4, 63.6, 90.9, 90.9.
+**Example:** On the {{Q4}} sheet, row 8 (Neha) has 0 days present and 0 working days. In VBA, 0 / 0 raises run-time error 6 "Overflow", while a non-zero number divided by 0 raises error 11 "Division by zero" (forum reports seen in search summaries; not run here). Simulation in Python of VBA's behaviour (not run in Excel): with Resume Next, the variable keeps the previous row's value, so Neha's attendance shows 90.9% instead of an error: attendance values written = 95.5, 77.3, 100, 86.4, 63.6, 90.9, 90.9.
 **Formula / Steps:** VBA (not run here):
 ```vba
 Sub SafeReport()
@@ -480,7 +480,7 @@ Fail:
     Resume Done
 End Sub
 ```
-**Alternative:** Prevent the error: `If ws.Cells(r,"D").Value = 0 Then ... Else ...` (as in Q4).
+**Alternative:** Prevent the error: `If ws.Cells(r,"D").Value = 0 Then ... Else ...` (as in {{Q4}}).
 **Version note:** All versions.
 **Edge cases:** Handler errors inside a handler are not caught; Resume Next resets in called procedures (Microsoft page).
 **Likely follow-ups:** 1) *When is Resume Next fine?* To test whether a sheet exists, then check `Err.Number`. 2) *What is `Resume`?* Retry the failing line. 3) *When does Microsoft prefer Resume Next?* Its page says to use it rather than On Error GoTo when accessing objects, checking `Err` after each interaction.
@@ -495,7 +495,7 @@ End Sub
 - Manual calculation, events off (from memory): stops formulas recalculating after every write.
 - Each cell read/write has an overhead; one block read + one block write replaces tens of thousands of calls (from memory). I did not time anything here, so I cannot quote a speed-up.
 - Avoid `.Select`, use `With` blocks, avoid formulas copied per row if one array formula does it.
-**Example:** The Q14 loop done on 50,000 rows: cell-by-cell is 50,000 reads and 50,000 writes; array version is 1 read and 1 write. The labels are the same as Q14 (same logic; this version omits the yellow fill) but, like Q14, the VBA was not run here.
+**Example:** The {{Q14}} loop done on 50,000 rows: cell-by-cell is 50,000 reads and 50,000 writes; array version is 1 read and 1 write. The labels are the same as {{Q14}} (same logic; this version omits the yellow fill) but, like {{Q14}}, the VBA was not run here.
 **Formula / Steps:** VBA (not run here):
 ```vba
 Option Explicit
@@ -546,15 +546,15 @@ End Sub
 - As of 14 September 2026 the function "is no longer available"; old cells keep cached values but return #NAME? when they recalculate (same page).
 - Microsoft's replacement: Copilot in Excel from the icon in the lower-right corner, asking in plain language (same page).
 - Difference from SUM/IF: SUM and IF are deterministic (same input, same answer, offline, auditable). An AI function is probabilistic, needs a service, and could vary (from memory, reasoned, not on the page).
-**Example:** `=SUM(B2:B9)` always gives 354,000 on the Q6 sheet. A prompt like "classify each comment" could give different wording tomorrow.
-**Formula / Steps:** Today (22 Oct 2026) the formula is not usable (not run here). Instead: open the Copilot pane and ask: "Classify the comments in A2:A20 into themes and put the result in column B."
+**Example:** `=SUM(B2:B9)` always gives 354,000 on the {{Q6}} sheet. A prompt like "classify each comment" could give different wording tomorrow.
+**Formula / Steps:** Since 14 September 2026 the formula is not usable (not run here). Instead: open the Copilot pane and ask: "Classify the comments in A2:A20 into themes and put the result in column B."
 **Alternative:** Keyword formulas, e.g. `=IF(ISNUMBER(SEARCH("manager",A2)),"Manager","Other")`, which are repeatable.
 **Version note:** Confirmed against Microsoft Support "COPILOT Function" on 22 Oct 2026 (page: "Starting September 14, 2026, the COPILOT function is no longer available in Microsoft Excel"; earlier Frontier program only). Page says it applied to Microsoft 365 apps (Windows, Mac, web, iPhone); no licence terms stated on the page. Premise note: if the question assumes it is still available, that is out of date.
 **Edge cases:** Workbooks containing it will show #NAME? after recalculation; convert to values before relying on it.
 **Likely follow-ups:** 1) *Why did Microsoft retire it?* The page doesn't say. 2) *What replaces it?* The Copilot pane.
 **Common mistakes:** Building a report on the function now; calling it deterministic.
 
-### Q19 ⭐ 🟡 What data privacy risks should you consider when using AI tools on employee or payroll data?
+### Q19 ⭐⭐ 🟡 What data privacy risks should you consider when using AI tools on employee or payroll data?
 **Asked at:** commonly asked (no company-specific report found); especially relevant to HR-to-analytics candidates.
 **What the interviewer is checking:** Judgement: you protect personal data and follow policy.
 **Say this in the interview:** "Employee and payroll data is personal and sensitive. Before using any AI tool I check company policy, use only approved tools, remove names and IDs where possible, share the minimum data, and make sure outputs do not expose individuals."
@@ -562,14 +562,14 @@ End Sub
 - Risks: data leaving the company to a third-party tool; staff seeing data they should not; AI output or chat history exposing salaries; wrong AI output affecting someone's pay or career.
 - Microsoft states that changes Copilot saves to a workbook can be seen by anyone with access to the file, including people in a coauthoring session, and that Copilot in Excel is a Copilot Chat tool that can't be turned off independently (Microsoft Support, "Frequently asked questions about Copilot in Excel").
 - Microsoft also advises avoiding Copilot for decisions in sensitive areas (same page); Google notes Gemini conversation history can be lost on reload (Google Docs Editors Help, "Collaborate with Gemini in Google Sheets"), which affects what is recorded.
-- India's Digital Personal Data Protection Act 2023 (Act No. 22 of 2023, per an India Code listing in search results, not fetched) is relevant; a law-firm summary in search results says the Rules were notified on 13 November 2025 with phased commencement (unverified). Check current obligations with legal/IT.
+- India's Digital Personal Data Protection Act 2023 is relevant. Its Rules were notified in the Gazette on 13 November 2025 (the government's announcement is dated 14 November) and the main duties start 18 months later, about May 2027 (government and law-firm pages, seen in search summaries). Check current obligations with legal/IT.
 - Mitigation: anonymise (employee code instead of name), aggregate, use company-approved accounts, get approval, document usage.
 **Example:** Instead of uploading 2,000 rows with names and salaries, share department and salary band with a random ID, or ask the AI for formula help using 5 dummy rows.
 **Formula / Steps:** Pre-flight checklist: 1) Is the tool approved? 2) Do I need individual-level data? 3) Remove names/IDs/contact details 4) Use dummy rows to test the prompt 5) Keep an audit note.
 **Alternative:** Use formulas or Power Query locally with no AI.
 **Version note:** Data-handling terms differ by plan and tenant; check your company's admin documentation.
 **Edge cases:** Free consumer AI tools versus company-managed accounts handle data differently (from memory, unverified).
-**Likely follow-ups:** 1) *What data is most sensitive?* Pay, performance, health, disciplinary. 2) *Can anonymised data be re-identified?* Yes if small groups are unique.
+**Likely follow-ups:** 1) *What data is most sensitive?* Pay, performance, health, disciplinary. 2) *Can anonymised data be re-identified?* Yes if small groups are unique. 3) *Someone has pasted employee data into a public AI tool. What now?* Tell the security or privacy team at once, say what was pasted and when, and follow their steps; do not just delete the chat and stay quiet.
 **Common mistakes:** Pasting full payroll into a public chatbot; thinking removing names alone is enough.
 
 ### Q20 ⭐ 🟡 When would you use Copilot, and when would you use a formula, a PivotTable or Power Query instead?
@@ -581,10 +581,10 @@ End Sub
 - Formula: one clear rule, must update automatically and be auditable.
 - PivotTable: grouping/counting/summing quickly by category.
 - Power Query: same messy file every month; records the steps and refreshes (see Part 7).
-**Example:** Attrition by department (Q5 sheet): PivotTable or COUNTIFS gives 33.3%, 50%, 0% each month by refresh. Copilot is good to ask "what looks unusual?" first. Merging 12 monthly attendance files: Power Query.
+**Example:** Attrition by department ({{Q5}} sheet): PivotTable or COUNTIFS gives 33.3%, 50%, 0% each month by refresh. Copilot is good to ask "what looks unusual?" first. Merging 12 monthly attendance files: Power Query.
 **Formula / Steps:** Decision rule: repeatable monthly? Use Power Query/PivotTable/formula. One-off exploration? Copilot, then verify. Sensitive data? No AI unless approved.
 **Alternative:** Combine: ask Copilot to draft a formula, then paste and test it yourself.
-**Version note:** Copilot needs a licence (Q12); formulas, PivotTables and Power Query (built in from Excel 2016, from memory here; see the Power Query answers in Part 7) work without one.
+**Version note:** Copilot needs a licence ({{Q12}}); formulas, PivotTables and Power Query (built in from Excel 2016, from memory here; see the Power Query answers in Part 7) work without one.
 **Edge cases:** Copilot results can change on rerun; formulas do not.
 **Likely follow-ups:** 1) *Which is fastest?* Copilot to start, PivotTable to summarise. 2) *Which is most auditable?* Formulas.
 **Common mistakes:** Using AI for numbers that must be exact; rebuilding by hand what Power Query could refresh.
@@ -597,7 +597,7 @@ End Sub
 - State the input: "Column B, rows 2-501 (500 comments)".
 - Give a closed list of themes, so labels stay consistent.
 - Ask for one theme per comment plus a confidence note, and "Unclear" instead of guessing.
-- Keep the output in a new column, never overwrite the originals; no names in the data (Q19).
+- Keep the output in a new column, never overwrite the originals; no names in the data ({{Q19}}).
 - Verify: review a random sample, count themes, compare with a keyword check.
 **Example:** Prompt:
 "Act as an HR analyst. The sheet has 500 employee comments in column B (B2:B501). Classify each into exactly one theme from this list: Manager/Leadership, Pay & Benefits, Workload & Work-life balance, Career Growth, Culture & Team, Tools & Process, Other. If a comment is unclear or mixed, label 'Unclear' rather than guessing. Put the theme in column C and a short reason (max 10 words) in column D. Do not change column B. Afterwards give a count of comments per theme."
@@ -610,8 +610,45 @@ Illustrative expected output (hand-written, not a tool output):
 
 **Formula / Steps:** 1) Remove names/IDs 2) Test on 30 rows 3) Fix the theme list 4) Run on 500 5) Sample 10% (50 rows), count mistakes 6) Pivot the themes.
 **Alternative:** Keyword formula `=IF(ISNUMBER(SEARCH("salary",B2)),"Pay & Benefits","Other")` as a transparent baseline to compare against.
-**Version note:** Copilot in Excel or Gemini in Sheets need eligible plans (Q12, Q11); Copilot function is retired (Q18).
+**Version note:** Copilot in Excel or Gemini in Sheets need eligible plans ({{Q12}}, {{Q11}}); Copilot function is retired ({{Q18}}).
 **Edge cases:** Comments with several themes, sarcasm, other languages (Microsoft says Copilot was trained predominantly on English sources).
 **Likely follow-ups:** 1) *What if results change on rerun?* Fix the labels and save the output as values. 2) *How many to check?* A random sample, for example 50 of 500; no accuracy figure is claimed here.
 **Common mistakes:** Open-ended prompt with no list; no sampling check; sending names with the comments.
 
+### Q22 ⭐⭐ 🟡 Copilot's Agent Mode (editing) has changed your workbook. How do you check what it changed?
+**Asked at:** typical follow-up to an AI-tool question in 2026 (not a company's actual question; no interview report found).
+**What the interviewer is checking:** Do you stay in control when the AI edits the file itself, not just answers?
+**Say this in the interview:** "Agent Mode, shown on Microsoft's help page as \"Allow editing\", lets Copilot change the workbook directly in several steps. So I save a copy first and ask for a plan. Afterwards I review the changes, compare row counts and totals with my copy, and undo anything wrong."
+**Explain simply:**
+- *Agent Mode* means the AI does the steps itself (adds sheets, writes formulas, builds PivotTables). It needs an eligible Copilot licence ({{Q12}}).
+- Microsoft describes three modes: Allow editing (the default, changes apply at once), Plan (shows the plan first) and Chat only (no changes) (Microsoft Support, "Get started with Copilot in Excel", seen in search summaries).
+- *Review edits*, below Copilot's reply, shows what changed, with "Undo this edit" or "Undo all" for that one request. Microsoft says it is still rolling out, so your Excel may not have it yet (Microsoft Support, "Review and undo workbook edits with Copilot in Excel", search summary).
+- *Show Changes* (Review tab) can filter the edit history to Copilot's changes, and *Version History* brings back an older copy of the file (Microsoft Support, "Review the change history of your workbook with Copilot in Excel", search summary).
+**Example:** You ask it to "clean duplicates". (Invented illustration, not a real Copilot run.) It also deletes E2, a real employee. Rows drop from 8 to 7 and the salary total from 354,000 to 312,000. A 10-second check catches it.
+**Sample sheet:** A:B is your saved copy, D:E is the sheet after the edit.
+
+| | A Emp ID | B Salary | | D Emp ID | E Salary |
+|---|---|---|---|---|---|
+| 2 | E1 | 50000 | | E1 | 50000 |
+| 3 | E2 | 42000 | | E3 | 38000 |
+| 4 | E3 | 38000 | | E4 | 41000 |
+| 5 | E4 | 41000 | | E5 | 45000 |
+| 6 | E5 | 45000 | | E6 | 52000 |
+| 7 | E6 | 52000 | | E7 | 47000 |
+| 8 | E7 | 47000 | | E8 | 39000 |
+| 9 | E8 | 39000 | | | |
+
+**Formula / Steps:**
+```
+G1  =COUNTA(A2:A9)                        rows before
+G2  =COUNTA(D2:D9)                        rows after
+G3  =SUM(B2:B9)                           salary before
+G4  =SUM(E2:E9)                           salary after
+G5  =IF(AND(G1=G2,G3=G4),"OK","CHECK")
+I2  =IF(COUNTIF($D$2:$D$9,A2)=0,"Removed","")     copy down to row 9
+```
+**Result:** (run in LibreOffice 24.2) rows 8 and 7; totals 354000 and 312000; G5 = "CHECK"; only I3 (E2) says "Removed".
+**Alternative:** Ask for Plan mode, read the steps, then let it edit; or use Chat only and make the change yourself.
+**Edge cases:** Matching totals do not prove the edit is right: click new cells to see whether they hold formulas or typed numbers, and check formulas cover all rows. "Undo all" does not undo other requests or restore an earlier version of the file (same Microsoft page, search summary).
+**Likely follow-ups:** 1) *Would you let it edit the payroll file?* Only with an approved tool, on a copy, after a plan ({{Q19}}). 2) *No Review edits button?* Compare with the saved copy, or use Show Changes and Version History. 3) *Who is responsible for a wrong number?* I am; the tool only drafted it.
+**Common mistakes:** Accepting because it "looks right"; letting it edit the only copy; checking one total and not the row count.

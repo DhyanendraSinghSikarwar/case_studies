@@ -11,16 +11,16 @@
 **Say this in the interview:** "I used Excel for basic HR lists for years, but I only learned it properly over the last twelve weeks, about two hours a day. I went in order: basics, IF and COUNTIFS, lookups, data cleaning, pivot tables, charts, then Power Query. I practised on my own HR sheets and finished two small projects. I am comfortable with day-to-day MIS work and still learning Power Pivot and dynamic arrays."
 **Explain simply:**
 - Give a time frame you can defend. "12 weeks, about 2 hours a day, 6 days a week" is the roadmap in the "Skill-development plan" section at the end of this part. If your real timeline differs, say your real one.
-- Name the order so it sounds structured, not random (reasons in Q13).
+- Name the order so it sounds structured, not random (reasons in {{Q13}}).
 - Name one thing you built and one thing you are still weak at. Admitting a gap is safer than being caught overstating.
-- "How long" is not "how good". Add one proof point: a self-test score (Q22) or a project file.
+- "How long" is not "how good". Add one proof point: a self-test score ({{Q22}}) or a project file.
 **Example:** "Weeks 1-3: sorting, filters, IF, COUNTIFS, SUMIFS on an attendance sheet. Weeks 4-5: VLOOKUP and INDEX-MATCH, then cleaning messy data. Weeks 6-8: pivot tables, charts, conditional formatting. Weeks 9-12: dynamic arrays, Power Query, an HR attrition workbook and timed mock tests."
 **Weak vs strong:**
 - Weak: "I watched some YouTube videos and tried a few formulas." (no order, no time frame, no proof)
 - Strong: the answer above: a time frame, an order, a project, one honest gap.
-**Version note:** Not version-specific; but say which version you practised on (Q3), because XLOOKUP and UNIQUE exist only in newer Excel.
+**Version note:** Not version-specific; but say which version you practised on ({{Q3}}), because XLOOKUP and UNIQUE exist only in newer Excel.
 **Likely follow-ups:**
-- *What was the hardest part?* See Q6.
+- *What was the hardest part?* See {{Q6}}.
 - *Show me what you can do now.* Be ready to build a SUMIFS and a pivot table live.
 **Common mistakes:** Claiming "5 years of advanced Excel" when you have 3 months; saying you only watched videos; listing ten sites you opened once.
 
@@ -34,7 +34,7 @@
   - 5-6: COUNTIFS/SUMIFS, lookups, pivot tables, text and date functions, cleaning.
   - 7: Power Query, dynamic arrays (FILTER, UNIQUE), dashboards, error handling.
   - 8-9: Power Pivot data models, VBA, big-file performance, designing reusable models.
-- Back the number with evidence: "I scored 7 of 8 on my own timed test" (Q22).
+- Back the number with evidence: "I scored 7 of 8 on my own timed test" ({{Q22}}).
 - Never say 9 or 10 in an entry-level interview; the next question will be a hard one.
 **Example:** After Week 11 of the roadmap with Quiz 6 passed, "6 to 7 out of 10" is defensible. After Week 5, say "5".
 **Weak vs strong:**
@@ -55,7 +55,7 @@
 - Microsoft Support, "XLOOKUP function": a note says "XLOOKUP is not available in Excel 2016 and Excel 2019"; the page's "Applies To" list names 2016 and 2019 too, so the page contradicts itself. It also lists Excel for Microsoft 365 and Excel 2021.
 - Microsoft Support, "UNIQUE function": the "Applies To" list names Microsoft 365, Excel 2024 and Excel 2021, and does not list 2016 or 2019 (the page has no availability sentence). FILTER, SORT and LET are not on a page I fetched: from memory, unverified, same group as UNIQUE.
 - Power Query being built into Excel 2016 and later is from memory, unverified (I could not fetch a Microsoft page that confirms it).
-- Reported, unverified (secondary sites in search snippets, Microsoft page returned 404): support for Excel 2016 and 2019 ended on 14 October 2025.
+- Microsoft support ended for Excel 2016 and 2019 on 14 October 2025, and for Office 2021 on 13 October 2026 (Microsoft Tech Community posts, seen in search summaries). The programs still open, but get no more security updates.
 - If a file with XLOOKUP is opened in an older version, the cell shows `#NAME?`.
 **Example:** Same job, "salary of employee 7", two ways: new `=XLOOKUP(7,A2:A11,F2:F11)` or classic INDEX-MATCH that works everywhere.
 **Sample sheet:** (employee list used in the self-test kit; rows 2-11, columns A to G)
@@ -68,7 +68,7 @@
 | 8 | 7 | Gita | Sales | 2023-02-01 | | 57000 | N |
 | 9 | 8 | Hari | Sales | 2023-05-15 | 2024-06-30 | 59000 | Y |
 
-(Rows 2-4 and 10-11 of the full 10-row sheet are in Q22; the formulas below look at all rows 2 to 11.)
+(Rows 2-4 and 10-11 of the full 10-row sheet are in {{Q22}}; the formulas below look at all rows 2 to 11.)
 **Formula / Steps:** `=INDEX(F2:F11,MATCH(7,A2:A11,0))` (works in every version). Check your version: File > Account > About Excel.
 **Alternative:** `=XLOOKUP(7,A2:A11,F2:F11)` (365/2021/2024). Not run here: LibreOffice 24.2 does not support XLOOKUP; the expected value is the same 57000.
 **Result:** INDEX-MATCH returned 57000 (run in LibreOffice 24.2 on the full 10-row sheet).
@@ -85,10 +85,10 @@
 **Say this in the interview:** "In HR I already lived in Excel: attendance, payroll and attrition sheets. But I was copying and pasting. So I took twelve weeks to learn it properly: COUNTIFS and SUMIFS, lookups, pivot tables and Power Query. I rebuilt my own monthly attrition report with formulas instead of manual counting. I know what the numbers mean in HR; now I can also produce them faster and with fewer errors."
 **Explain simply:**
 - Start from a real pain point: a monthly report that took hours by hand.
-- Say what you did: structured plan, daily time, free resources (Q9), one project (Q5).
+- Say what you did: structured plan, daily time, free resources ({{Q9}}), one project ({{Q5}}).
 - Link to HR metrics you already understand: attrition rate, headcount, tenure, overtime, payroll cost.
 - Be clear on your level: experienced in the business context, newer in analytics tools.
-**Example:** "Counting exits by department used to take me an hour. With COUNTIFS it takes seconds: Sales had 2 exits out of 5 people, 40 percent." (This is the sample data in Q22.)
+**Example:** "Counting exits by department used to take me an hour. With COUNTIFS it takes seconds: Sales had 2 exits out of 5 people, 40 percent." (This is the sample data in {{Q22}}.)
 **Weak vs strong:**
 - Weak: "I have no technical background but I am a fast learner."
 - Strong: the pain point, the 12-week plan, the project with numbers, the honest gap.
@@ -109,7 +109,7 @@
 - Result with numbers, and the check that proves it.
 - Limitation and next step (for example, make it a pivot table or refresh with Power Query).
 **Example:** Ten employees, three departments. Sales 5 people and 2 exits, HR 3 and 1, IT 2 and 0; overall 3 of 10 = 30 percent.
-**Sample sheet:** summary block (columns L to P), built from the Q22 employee list (dept in C, exit date in E, salary in F)
+**Sample sheet:** summary block (columns L to P), built from the {{Q22}} employee list (dept in C, exit date in E, salary in F)
 
 | | L dept | M headcount | N exits | O attrition | P avg_salary |
 |---|---|---|---|---|---|
@@ -130,7 +130,7 @@
 **Edge cases:** Exit dates typed as text or a space instead of a blank would break `"<>"`; a department with no exits and AVERAGEIFS on leavers returns `#DIV/0!` (wrap in IFERROR).
 **Likely follow-ups:**
 - *Why COUNTIFS, not a pivot?* Formulas update with the row and stay visible for audit; pivots need a refresh.
-- *How do you know it is right?* Totals reconcile (Q14).
+- *How do you know it is right?* Totals reconcile ({{Q14}}).
 **Common mistakes:** Not being able to explain your own formula; showing a polished file with no checks; hard-coding numbers instead of formulas.
 
 ### Q6 ⭐⭐⭐ 🟡 Which Excel topic did you find hardest, and how did you overcome it?
@@ -164,7 +164,7 @@
 **Weak vs strong:**
 - Weak: "SUM and AVERAGE mostly."
 - Strong: a ranked list with a use for each, and one honest "not yet".
-**Version note:** Say which of your tools need Microsoft 365 or 2021 (XLOOKUP, UNIQUE, FILTER: Q3).
+**Version note:** Say which of your tools need Microsoft 365 or 2021 (XLOOKUP, UNIQUE, FILTER: {{Q3}}).
 **Likely follow-ups:**
 - *Why not VBA yet?* Only 13 percent of sampled postings asked for it; formulas and pivots first.
 - *Favourite function?* Pick one and explain a real use.
@@ -194,8 +194,8 @@
 **Version note:** Microsoft Support, "TEXTJOIN function" (fetched 2026-10-22): its Applies To list names Microsoft 365, Excel 2024, Excel 2021 and Excel 2019, and it says the feature is available "if you have Office 2019, or if you have a Microsoft 365 subscription". Excel 2016 is not listed, so avoid TEXTJOIN there. Run here with the `_xlfn.` prefix that file-writing tools need; in the Excel cell you just type `=TEXTJOIN(...)`.
 **Edge cases:** With `FALSE` instead of `TRUE`, an empty cell leaves a trailing `, `.
 **Likely follow-ups:**
-- *Where do you look it up?* Microsoft Support function pages and Exceljet (Q9).
-- *Do you use AI?* Yes, to explain, then I verify (Q16).
+- *Where do you look it up?* Microsoft Support function pages and Exceljet ({{Q9}}).
+- *Do you use AI?* Yes, to explain, then I verify ({{Q16}}).
 **Common mistakes:** Pasting a formula from the internet unchanged; testing only on the perfect case.
 
 ### Q9 ⭐⭐ 🟢 Which free resources would you recommend to a beginner learning Excel?
@@ -218,9 +218,9 @@
 **Weak vs strong:**
 - Weak: "YouTube and Google."
 - Strong: two or three named sources, what each is for, and a note on what is free.
-**Version note:** Sources describe whichever version they were written for; check function availability (Q3).
+**Version note:** Sources describe whichever version they were written for; check function availability ({{Q3}}).
 **Likely follow-ups:**
-- *Paid or free?* Free is enough to become job-ready; certification is optional (Q19).
+- *Paid or free?* Free is enough to become job-ready; certification is optional ({{Q19}}).
 - *One source you would skip?* Anything with no worked example.
 **Common mistakes:** Saying "all free" without checking; collecting resources instead of practising.
 
@@ -232,7 +232,7 @@
 - Stage 1: self-made 10-20 rows. You know the true answer, so mistakes show up.
 - Stage 2: a free 1,000-row practice set for lookups, pivots and cleaning (TrumpExcel "15 Free Datasets", includes Employee HR Records; licence unverified).
 - Stage 3: a public HR set for a project. AIHR's page lists 9 HR datasets (8 free; one needs a paid course; licences unverified). The IBM HR Analytics Attrition set is on Kaggle; I saw only the page title, so size, licence and login are unverified. It is a CSV, which opens in Excel.
-- Always record the source and check the licence before publishing a portfolio (Q20).
+- Always record the source and check the licence before publishing a portfolio ({{Q20}}).
 **Example:** "10 rows by hand: Sales attrition 40 percent. Then 1,000 rows: same COUNTIFS pattern, faster than checking by eye."
 **Weak vs strong:**
 - Weak: "Kaggle datasets." (which one? what did you find?)
@@ -270,7 +270,7 @@
 - The daily plan in this book is 120 minutes: Learn 30, Guided practice 30, Problem solving 40, Review 20 (see the plan at the end of this part).
 - Hours are my study-plan targets, not researched figures. Use your own real hours.
 - Consistent 1 hour a day beats a weekend marathon.
-**Example:** 6 days x 2 hours = 12 hours a week; 12 weeks = 144 hours. For comparison, Microsoft's MOS Excel Associate page suggests about 150 hours of instruction and practice (as shown on the page; see Q19).
+**Example:** 6 days x 2 hours = 12 hours a week; 12 weeks = 144 hours. For comparison, Microsoft's MOS Excel Associate page suggests about 150 hours of instruction and practice (as shown on the page; see {{Q19}}).
 **Weak vs strong:**
 - Weak: "Whenever I get time."
 - Strong: a schedule, a method, and what you do on busy days.
@@ -292,7 +292,7 @@
 **Weak vs strong:**
 - Weak: "Whatever the video said."
 - Strong: an order with a reason for each step.
-**Version note:** Dynamic arrays (FILTER, UNIQUE) need 365/2021 or later (Q3).
+**Version note:** Dynamic arrays (FILTER, UNIQUE) need 365/2021 or later ({{Q3}}).
 **Likely follow-ups:**
 - *Would you change it?* Move pivots earlier if the job is MIS reporting.
 - *Where does Power BI fit?* After pivots and Power Query.
@@ -301,7 +301,7 @@
 ### Q14 ⭐⭐ 🟡 How do you check that your own Excel work is correct when there is no answer key?
 **Asked at:** commonly asked (no company-specific report found). Candidate MIS-test reports (anecdotes, search snippets) mention being asked to explain every formula, which is a check of understanding.
 **What the interviewer is checking:** Quality habits: do you test, reconcile and look for traps before sending numbers?
-**Say this in the interview:** "I check three ways: totals reconcile with an independent calculation, I count rows and look for duplicates and text-numbers, and I spot-check three rows by hand. Before I send, I compare a pivot table total with a SUMIFS total. If they differ, something is wrong in the data."
+**Say this in the interview:** "I check three ways: totals reconcile with an independent calculation, I count rows and look for duplicates and text-numbers, and I spot-check three rows by hand. Before I send, I compare a pivot table total with a SUMIFS total, and both with the source system's total, because a text-number is skipped by both. If they differ, something is wrong in the data."
 **Explain simply:**
 - Reconcile: department totals must sum to the grand total.
 - Data-type check: a number stored as text is ignored by SUM and gives a silently low total.
@@ -344,7 +344,7 @@
 | 2 | VLOOKUP, INDEX-MATCH (and XLOOKUP if on 365) | 12 exercises |
 | 3 | Pivot tables, slicers, grouping dates | 8 pivots |
 | 4 | Cleaning: TRIM, Text to Columns, duplicates; text and dates | 10 exercises |
-| 5 | Timed mock 1 (30 min) on the Q22 kit style | review misses |
+| 5 | Timed mock 1 (30 min) on the {{Q22}} kit style | review misses |
 | 6 | Charts, conditional formatting, shortcuts; Timed mock 2 | review misses |
 | 7 | Rest, review mistakes log, set up files | none |
 
@@ -353,13 +353,13 @@
 **Weak vs strong:**
 - Weak: "I would practise a lot of formulas."
 - Strong: a day-by-day plan, timed mocks, a mistakes review.
-**Version note:** Ask which Excel version the test uses; avoid XLOOKUP, FILTER, UNIQUE if not confirmed (Q3).
+**Version note:** Ask which Excel version the test uses; avoid XLOOKUP, FILTER, UNIQUE if not confirmed ({{Q3}}).
 **Likely follow-ups:**
 - *What if you get stuck?* Say your approach, do the part you can, move on.
 - *Keyboard shortcuts?* Learn five: Ctrl+Shift+L (filter), Ctrl+T (table), F4 (lock reference), Ctrl+Z, Ctrl+Arrow (from memory, unverified).
 **Common mistakes:** Learning new features the last week; not practising under a timer.
 
-### Q16 ⭐⭐ 🟡 How do you use AI assistants such as Copilot or ChatGPT to learn Excel without depending on them?
+### Q16 ⭐⭐⭐ 🟡 How do you use AI assistants such as Copilot or ChatGPT to learn Excel without depending on them?
 **Asked at:** commonly asked (no company-specific report found). In the project's sample of 186 India analyst job postings, GenAI/AI tools were named in 14 percent (non-random, about plus or minus 7 points).
 **What the interviewer is checking:** Whether AI sharpens your skills or replaces them, and whether you verify outputs.
 **Say this in the interview:** "I use AI as a tutor, not an answer machine. I first try the formula myself, then ask the AI to explain a function or critique mine. I never paste an AI formula into real work without testing it on five rows where I know the answer. On a live test I do it myself without AI."
@@ -368,15 +368,17 @@
 - Rule: try first, ask second, verify third.
 - AI can invent functions or make a wrong assumption about your columns. Test on a small known sheet.
 - Never paste confidential employee data into a public AI tool.
-- Copilot in Excel is a paid-plan feature in Microsoft 365: from memory, unverified (see Book 1 Part 11).
-**Example:** AI suggests `=SUMIF(C:C,"Sales",F:F)`. I test on the Q22 sheet: expected Sales payroll 110000+60000+58000+57000+59000 = 344000, and I check the formula returns it.
+- Copilot in Excel needs an eligible Microsoft 365 plan or subscription (see {{Part 11 Q12}}).
+**Example:** I ask for Sales payroll and AI suggests `=SUMIF(C:C,"Sales",F:F)`. On the {{Q22}} sheet it returns 110000+60000+58000+57000+59000 = 344000. The sum is right but the question was about current staff: two of those five have left, so active Sales payroll is 227000 (`=SUMIFS(F:F,C:C,"Sales",E:E,"")`). That is a good "where was it wrong?" story: the formula worked, the assumption did not.
 **Weak vs strong:**
 - Weak: "I ask ChatGPT for all my formulas."
 - Strong: AI explains, I verify; I can do the task without it.
-**Version note:** Copilot availability depends on the Microsoft plan: from memory, unverified.
+**Version note:** Copilot availability depends on the Microsoft plan and admin settings ({{Part 11 Q12}}).
 **Likely follow-ups:**
 - *What if AI is wrong?* Test on a tiny known sample; compare with a hand calculation.
 - *Can AI replace Excel skill?* No; you must check its output.
+- *Walk me through an analysis where you used AI. Where was it wrong?* Tell one real case: the question, what AI gave, the check that caught the problem, the fix.
+- *Can you use AI in our test?* Ask before the test and follow their rule; practise both with and without it.
 **Common mistakes:** Sharing sensitive data; trusting output without testing; being unable to explain the formula.
 
 ### Q17 ⭐⭐ 🟡 Is Excel enough for a data analyst role, and what would you learn next?
@@ -410,7 +412,7 @@
 **Weak vs strong:**
 - Weak: "I read tech news."
 - Strong: a weekly routine, a source, a test method, a version check.
-**Version note:** See Q3 (sourced items).
+**Version note:** See {{Q3}} (sourced items).
 **Likely follow-ups:**
 - *Last thing you learned?* Name one, with a use.
 - *Do you rewrite old files?* Only when it helps.
@@ -422,6 +424,7 @@
 **Say this in the interview:** "I have not taken the Microsoft Office Specialist exam. In the job descriptions the project sampled, no Excel certification was named as required. I invest the time in projects and timed practice, which show skill directly. If an employer asked for it, I would consider the exam." (Say this only if true; if you hold a certificate, say which and when.)
 **Explain simply:**
 - Microsoft Office Specialist: Excel Associate (Office 2019), page checked 2026-10-21: proctored, 50 minutes, renewal 60 months, about 150 hours of instruction and practice suggested, "No training available for this exam". It is a paid exam by implication: "Price based on the country or region". No amount stated here. I did not find an India price; a non-official article gave a figure I could not verify, so I do not quote one.
+- A Microsoft 365 Apps version of the exam (MO-210) also exists (seen in a search summary); check which one your test centre offers.
 - Exam MO-200 outline as shown: worksheets, cells and ranges, tables, formulas and functions, charts. Power Query, pivot-based and dynamic-array skills did not appear in that outline.
 - Value: helps a fresher with no experience; does not replace a project.
 **Example:** A candidate with an MOS badge but no project may still fail a lookup question; a candidate with a portfolio can show work.
@@ -441,7 +444,7 @@
 **Explain simply:**
 - Portfolio = files a recruiter can open: .xlsx files and a short README on GitHub or a shared drive.
 - Each project: question, data source and licence, steps, five findings with numbers, one limitation.
-- Never publish confidential or personal data; use public datasets (Q10) or data you created, and check the licence.
+- Never publish confidential or personal data; use public datasets ({{Q10}}) or data you created, and check the licence.
 - Remove hidden sheets, personal names and file-path metadata before sharing: File > Info > Inspect Workbook (from memory, unverified).
 **Example:** README line: "Finding: Sales attrition 40 percent (2 of 5), HR 33.3 percent, IT 0 percent (self-made 10-row sample)."
 **Weak vs strong:**
@@ -458,7 +461,7 @@
 **What the interviewer is checking:** Your end-to-end method: question, cleaning, analysis, checks, story.
 **Say this in the interview:** "I would pick a public HR attrition dataset, such as the IBM HR Analytics set on Kaggle (I have only seen its title, so I would check the licence), write the business question first, clean it, analyse with COUNTIFS and a pivot table, add two charts and write five findings with numbers and one limitation."
 **Explain simply:**
-- Steps: (1) one question; (2) download and copy the raw file aside; (3) clean (TRIM, types, duplicates); (4) analyse (COUNTIFS, AVERAGEIFS, pivot); (5) chart; (6) checks (Q14); (7) README with findings and limitations.
+- Steps: (1) one question; (2) download and copy the raw file aside; (3) clean (TRIM, types, duplicates); (4) analyse (COUNTIFS, AVERAGEIFS, pivot); (5) chart; (6) checks ({{Q14}}); (7) README with findings and limitations.
 - The sample rows below are my own illustrative rows using IBM-style column names. They are not rows from the Kaggle file.
 - Do not claim causes from one table; say "associated with".
 **Example:** Question: "Which department has the highest attrition, and what is the average monthly income of leavers?"
@@ -495,7 +498,7 @@
 **Explain simply:**
 - Write the key before solving, and use a dataset you did not practise on for the real test.
 - Time it (30 minutes is my target; MIS tests were reported at about 30 minutes in anecdotal reports).
-- Pass marks are my study-plan targets, not researched figures. Rate yourself using Q2 only after passing.
+- Pass marks are my study-plan targets, not researched figures. Rate yourself using {{Q2}} only after passing.
 **Example:** Score 7 of 8 with one error: T6 tenure used YEAR difference instead of DATEDIF.
 **Sample sheet:** employee list in A1:G11 (the full sheet for all kit formulas)
 
@@ -546,7 +549,7 @@
 **Weak vs strong:**
 - Weak: "I will keep practising."
 - Strong: months, milestones, a measurable pass mark and a project.
-**Version note:** Dynamic arrays in week 9 need 365 or 2021 or later; skip them if your tool does not have them (Q3).
+**Version note:** Dynamic arrays in week 9 need 365 or 2021 or later; skip them if your tool does not have them ({{Q3}}).
 **Likely follow-ups:**
 - *What if you fall behind?* Repeat the week; retake the quiz after 3 days.
 - *After three months?* SQL and Power BI.
@@ -579,7 +582,7 @@
 3. Totals by formula: `=SUMIFS($C$2:$C$7,$D$2:$D$7,"Sales")`.
 **Alternative:** `=INDEX($F$2:$F$4,MATCH(B2,$E$2:$E$4,0))`.
 **Result:** (run in LibreOffice 24.2) both lookups give Sales, HR, Sales, IT, HR, Sales; SUMIFS totals: HR 39, Sales 63, IT 21. A missing code such as "Z" gives `#N/A`; `=IFERROR(VLOOKUP("Z",$E$2:$F$4,2,FALSE),"code missing")` shows "code missing". The pivot table gives the same totals: not run here (pivot tables cannot run headless); the totals are hand-checked (20+19 = 39; 22+18+23 = 63; 21).
-**Version note:** VLOOKUP, INDEX-MATCH and pivots work in all versions; XLOOKUP only in 365/2021/2024 (Q3).
+**Version note:** VLOOKUP, INDEX-MATCH and pivots work in all versions; XLOOKUP only in 365/2021/2024 ({{Q3}}).
 **Edge cases:** The fourth argument `FALSE` forces exact match; without it a lookup can return a wrong row silently.
 **Likely follow-ups:**
 - *What if they resist?* Start with a 10-minute win on their own report.
@@ -607,7 +610,7 @@ This is the plan the questions above refer to. It is a study design, not a resea
 | 11 | Scenario tasks: MIS reports, HR attrition sheet (Part 10) | 15 | Quiz 6: 4 of 5 scenarios |
 | 12 | Revisit weak parts; VBA and Copilot optional (Part 11); two timed mocks; finish projects | mocks | Final: 7 of 8 in 30 minutes |
 
-Weeks 1-11 add up to 240 exercises (20+30+30+25+20+25+20+20+20+15+15, checked by running the sum). If you miss a pass mark, repeat that week and retake the quiz after 3 days. Job-ready signal: pass the Final twice in a row on two different datasets and have two finished mini-projects online (Q22).
+Weeks 1-11 add up to 240 exercises (20+30+30+25+20+25+20+20+20+15+15, checked by running the sum). If you miss a pass mark, repeat that week and retake the quiz after 3 days. Job-ready signal: pass the Final twice in a row on two different datasets and have two finished mini-projects online ({{Q22}}).
 
 ### B. Daily practice plan (120 minutes)
 
@@ -621,21 +624,21 @@ Weeks 1-11 add up to 240 exercises (20+30+30+25+20+25+20+20+20+15+15, checked by
 With 1 hour a day, halve each block and never skip Review; the roadmap then takes about 24 weeks. One day a week is rest.
 
 ### C. Free resources
-Full table in Q9. Stage guide: Microsoft Support function pages (all weeks, for syntax), Exceljet articles (weeks 2-9; free vs paid per item unverified), Google's Sheets training page (optional, Q11). Not verified and therefore not recommended by name: Chandoo.org (blocked, HTTP 403), Microsoft free video courses (page showed no videos), YouTube, Coursera, Udemy, LinkedIn Learning (not checked). The MOS Excel Associate exam is paid by implication (price depends on country; no amount stated) and optional (Q19).
+Full table in {{Q9}}. Stage guide: Microsoft Support function pages (all weeks, for syntax), Exceljet articles (weeks 2-9; free vs paid per item unverified), Google's Sheets training page (optional, {{Q11}}). Not verified and therefore not recommended by name: Chandoo.org (blocked, HTTP 403), Microsoft free video courses (page showed no videos), YouTube, Coursera, Udemy, LinkedIn Learning (not checked). The MOS Excel Associate exam is paid by implication (price depends on country; no amount stated) and optional ({{Q19}}).
 
 ### D. Practice datasets
-Self-made 10-row HR sheet first (Q22), then TrumpExcel's 15 free 1,000-row datasets including Employee HR Records (licence unverified), then a public HR attrition set for a portfolio project (AIHR's list: 8 of 9 free; IBM HR Analytics Attrition on Kaggle: size, licence and login unverified). See Q10.
+Self-made 10-row HR sheet first ({{Q22}}), then TrumpExcel's 15 free 1,000-row datasets including Employee HR Records (licence unverified), then a public HR attrition set for a portfolio project (AIHR's list: 8 of 9 free; IBM HR Analytics Attrition on Kaggle: size, licence and login unverified). See {{Q10}}.
 
 ### E. Mini-projects
 
 | Project | Question | Data | Skills shown | Where explained |
 |---|---|---|---|---|
-| 1 HR attrition workbook | Which department loses people fastest? | Self-made employee sheet | COUNTIFS, AVERAGEIF, checks, pivot, chart | Q5 |
-| 2 Public HR dataset analysis | Which department has the highest attrition; what is the leavers' average income? | Public HR attrition CSV | Cleaning, COUNTIFS/AVERAGEIFS, pivot, charts | Q21 |
-| 3 Attendance MIS report | Days present by department and month | Self-made attendance list with department codes | Lookup, SUMIFS, pivot, slicers | Q24 |
+| 1 HR attrition workbook | Which department loses people fastest? | Self-made employee sheet | COUNTIFS, AVERAGEIF, checks, pivot, chart | {{Q5}} |
+| 2 Public HR dataset analysis | Which department has the highest attrition; what is the leavers' average income? | Public HR attrition CSV | Cleaning, COUNTIFS/AVERAGEIFS, pivot, charts | {{Q21}} |
+| 3 Attendance MIS report | Days present by department and month | Self-made attendance list with department codes | Lookup, SUMIFS, pivot, slicers | {{Q24}} |
 
-Each project: README with the question, data source and licence, steps, five findings with numbers, one limitation (Q20).
+Each project: README with the question, data source and licence, steps, five findings with numbers, one limitation ({{Q20}}).
 
 ### F. Self-check tests
-Six quizzes (weeks 2, 3, 5, 7, 9, 11) and a Final (week 12) use the pass marks in table A. Each quiz is 5 to 8 questions on that week's topics, written with an answer key before you solve and tried on a dataset you did not practise on, closed book, with your approach spoken aloud. The Final is the eight-question kit T1-T8 in Q22; verified results (run in LibreOffice 24.2): T1 = 7, T2 = 594000, T3 = 0.4, T4 = 63333.33, T5 = 57000, T6 = 5, T7 = 110000, T8 = 0.5. Retake on fresh data and aim for 7 of 8 in 30 minutes, twice.
+Six quizzes (weeks 2, 3, 5, 7, 9, 11) and a Final (week 12) use the pass marks in table A. Each quiz is 5 to 8 questions on that week's topics, written with an answer key before you solve and tried on a dataset you did not practise on, closed book, with your approach spoken aloud. The Final is the eight-question kit T1-T8 in {{Q22}}; verified results (run in LibreOffice 24.2): T1 = 7, T2 = 594000, T3 = 0.4, T4 = 63333.33, T5 = 57000, T6 = 5, T7 = 110000, T8 = 0.5. Retake on fresh data and aim for 7 of 8 in 30 minutes, twice.
 
