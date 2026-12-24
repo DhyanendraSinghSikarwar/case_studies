@@ -7,7 +7,7 @@
 | ⭐⭐ | Appears regularly; expected for strong candidates |
 | ⭐ | Senior/niche/differentiator; asked at specific companies or roles |
 
-Order inside each part: ⭐⭐⭐ → ⭐⭐ → ⭐ (within same star: easy → hard). Difficulty tag 🟢 Easy / 🟡 Medium / 🔴 Hard where relevant.
+Order inside each part: ⭐⭐⭐ → ⭐⭐ → ⭐ (within same star: latest and most asked → least asked; updated 2026-12-24). Difficulty tag 🟢 Easy / 🟡 Medium / 🔴 Hard where relevant.
 
 ## 2. Question-list format (Wave A)
 ```
