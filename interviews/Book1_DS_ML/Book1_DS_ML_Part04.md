@@ -288,7 +288,7 @@ for m in range(100):
 import xgboost as xgb
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
-X, y = make_classification(6000, 20, n_informative=8, flip_y=0.1, random_state=0)       # shared synthetic set used in Q9-Q26
+X, y = make_classification(6000, 20, n_informative=8, flip_y=0.1, random_state=0)       # shared synthetic set
 Xtr, Xtmp, ytr, ytmp = train_test_split(X, y, test_size=0.4, random_state=0)
 Xva, Xte, yva, yte = train_test_split(Xtmp, ytmp, test_size=0.5, random_state=0)       # 60/20/20 train/val/test
 m = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=4, min_child_weight=3,
