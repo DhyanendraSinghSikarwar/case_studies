@@ -2,7 +2,7 @@
 
 **Topic:** How hiring for data science, ML engineer, applied scientist and GenAI roles tends to run in four Southeast Asian and Middle Eastern markets, a baseline profile of the Indian process that every comparison in this book refers to, and a closing guide that turns the 13 profiles of Book 8 into a process-level preparation plan, built from live search research with an evidence tag on every claim.
 
-**Target:** 5 profiles plus 1 closing guide  |  **Actual:** 5 profiles (Singapore, Malaysia, Indonesia, United Arab Emirates, India baseline) and the guide  |  **Date:** 2026-10-31  |  **Status:** Complete (profiles merged, checked, reviewed)
+**Target:** 5 profiles plus 1 closing guide  |  **Actual:** 5 profiles (Singapore, Malaysia, Indonesia, United Arab Emirates, India baseline) and the guide  |  **Date:** 2026-10-31, reviewed 2026-12-24  |  **Status:** Complete (profiles merged, checked, reviewed)
 
 **Scope note:** same profile layout as Parts 1-2. R5 is the India baseline: for it, the section "Process differences for candidates coming from India's process" lists the baseline features that the other 12 profiles compare against, and the work-authorisation section says it is not applicable to domestic candidates. Pay is out of scope. Work authorisation sections only name official authorities to consult and what to verify: nothing in this book states a visa, work-permit, immigration, tax or employment-law rule, threshold, fee or timeline. Comparisons with India are about process, never about people. Book 9 (soft skills) is written; the profiles point to its parts where relevant.
 
@@ -34,6 +34,7 @@ Patterns across these profiles, each supported where tagged: online coding tests
 - Employer types in results: government and government-linked technology bodies (GovTech, DSTA) [S8]; banks (DBS, UOB, OCBC) [S3]; regional and global tech (ByteDance, Grab, Shopee, Gojek) [S2]; a university (NUS) and multinationals such as Micron, HP, GSK, AIG, Dell [S1][S8]. One undated listing article says Indian-headquartered analytics firms have Singapore offices [S8] (weak).
 - The city is Singapore itself; no further hub breakdown was found [U].
 - Government data roles are described as asking for SQL, Python and, in some listings, LLM API experience and PyTorch [S8]. GenAI role postings list RAG, vector databases and agent frameworks, but no Singapore interview reports for these roles appeared; GenAI reviews found were for India, not used [S12][S11].
+- June 2026: Shopee cut developer roles, including in Singapore, while its parent Sea invests more in AI [S13]; check requisitions are live.
 - Hiring season: not found [U]. Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -115,6 +116,7 @@ Patterns across these profiles, each supported where tagged: online coding tests
 - Employer stances vary: one recruiter is open to candidates using GenAI to prepare, one firm said in a May 2025 article it does not permit AI tools during assessments or interviews, and a bank said it might evaluate how candidates use AI [S9].
 - In February 2026 the tripartite fair-employment body TAFEP said employers remain accountable for fair hiring decisions when using AI tools [S9]. No official rule on candidate AI use in interviews was found [U].
 - An SMU commentary says firms may strengthen non-AI tests as AI spreads [S9]. Another item says Singapore employers struggle to test the AI skills they hire for [S9].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://www.glassdoor.ie/Interview/GovTech-Interview-E1371268-RVW22884651.htm . Supports: GovTech take-home (four questions, about two days) with presentation; the summary pooled Spectrum (https://www.glassdoor.sg/Interview/Spectrum-Interview-E1500006-RVW100084918.htm), Micron (https://www.glassdoor.sg/Interview/Micron-Technology-Interview-E1648-RVW96904108.htm), HP Inc (https://clear.glassdoor.nl/Interview/HP-Inc-Interview-E1093161-RVW84315447.htm), Gojek (https://www.glassdoor.co.nz/Interview/Gojek-Interview-E1282114-RVW98749037.htm) and aggregator guides (https://www.interviewquery.com/interview-guides/national-university-of-singapore-data-scientist, https://dataford.io/interview-guides/maybank-singapore/data-scientist); attribution approximate; anecdotal. Seen 2026-10-31. Snippet only.
@@ -129,6 +131,7 @@ Patterns across these profiles, each supported where tagged: online coding tests
 - S10: https://sg.jobstreet.com/career-advice/article/warning-interview-mistakes-that-could-cost-you-the-job . Supports: interview etiquette (punctuality, smart attire, preparation) with https://www.heysuccess.com/countries/singapore-country-guide/interview and https://www.roberthalf.com/sg/en/insights/landing-job/job-search-etiquette; English as usual interview language; government career site https://content.mycareersfuture.gov.sg/?p=2026 on confirming time and place. Job-board and recruiter. Seen 2026-10-31. Snippet only.
 - S11: https://www.glassdoor.sg/Interview/Deloitte-Interview-E2763-RVW104965530.htm . Supports: only that GenAI engineer interview reviews found for Deloitte were for India, not Singapore, so not used as Singapore evidence. Seen 2026-10-31. Snippet only.
 - S12: https://www.michaelpage.com.sg/job-detail/ai-engineer-llm-2-years-contract/ref/jn-082026-7077610 . Supports: Singapore LLM role postings listing RAG, vector databases, agent frameworks (also https://groupcareers.singtel.com/job/Lead-AI-Engineer-Sing/1054208466); job ads, not interview evidence. Seen 2026-10-31. Snippet only.
+- S13: https://www.thestar.com.my/business/business-news/2026/06/10/seas-shopee-cuts-hundreds-of-developer-jobs-during-pivot-to-ai . Supports: June 2026 Shopee developer cuts. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium for the take-home plus defence pattern in government and mid-size employers; low for big-tech and bank loops (few reports, aggregator guides) [S1][S2][S3].
@@ -144,6 +147,7 @@ Patterns across these profiles, each supported where tagged: online coding tests
 - Employer types in results: regional tech (Grab, Kuala Lumpur and Petaling Jaya) [S2]; a tobacco multinational's Kuala Lumpur office (BAT) and an airline-turned-platform (AirAsia) [S1]; a government-owned energy company (Petronas) and banks (Maybank, CIMB) [S3]; multinational data-centre and cloud investments (Microsoft, Google, AWS announced) [S6]. A promotional bootcamp blog lists Petronas, Maybank and AirAsia as AI employers (weak) [S2].
 - One 2026 company announcement describes a Kuala Lumpur technology hub recruiting software, data and AI staff; it is the employer's own claim [S6].
 - A recruiter hiring-trends overview for Malaysia exists but its content was not seen [S8].
+- Jobstreet's AI Gauge reported AI-related adverts at about 3 per cent of its Malaysian listings in October 2026, up from about 1 per cent in January 2024 (one job board's data) [S12].
 - Hiring season: not found [U]. Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -227,6 +231,7 @@ Patterns across these profiles, each supported where tagged: online coding tests
 - A March 2026 recruiter blog says employers are cautious about over-automating and candidates worry about unfair AI screening [S11].
 - Candidates are described as using AI interview-prep tools [S11].
 - No Malaysian rule or employer policy on candidate AI use during interviews was found [U].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://www.glassdoor.co.uk/Interview/BAT-Interview-E8378-RVW97314142.htm . Supports: BAT Kuala Lumpur stage breakdown (phone, one-on-one, skills test; three reviews) and about four weeks in one 2025 report; AirAsia single-review stage (https://www.glassdoor.com/Interview/Air-Asia-Interview-E4518950-RVW99441177.htm); Grab Kuala Lumpur 2021 senior report with three rounds (https://www.glassdoor.sg/Interview/Grab-Interview-E958580-RVW99961380.htm); generic guides (https://www.interviewquery.com/p/data-science-interview-rounds); attribution approximate; anecdotal. Seen 2026-10-31. Snippet only.
@@ -240,6 +245,7 @@ Patterns across these profiles, each supported where tagged: online coding tests
 - S9: https://my.jobstreet.com/career-advice/article/job-interview-etiquette-asia-quick-guide-dos-donts-infographic . Supports: etiquette, dress code check, behavioural questions; https://my.hiredly.com/advice/8-common-job-interview-questions ("why this company"), https://my.hiredly.com/advice/bringing-a-friend-to-a-job-interview (attend alone), https://www.ajobthing.com/resources/blog/technical-interviews-for-tech-roles (technical tests focus on approach). Job boards. Seen 2026-10-31. Snippet only.
 - S10: https://malaysia.ahk.de/en/immigration/expatriate-services-division-portal . Supports: chamber of commerce page naming the Expatriate Services Division portal; the esd.imi.gov.my address is from a law-firm snippet, not opened; secondary guides date from 2021 onward. Seen 2026-10-31. Snippet only.
 - S11: https://www.monroeconsulting.com/blog/2026/03/malaysias-hiring-disconnect-in-2026-when-skills-and-roles-dont-line-up . Supports: March 2026 employer caution on automation and candidate worries; Hays-based employer survey summary (https://www.peoplemattersglobal.com/?p=40230); Randstad 2026 outlook on candidate AI use (https://www.randstad.com.my/hr-trends/hr-technology/ai-job-search-transformation-malaysia/); recruiter and vendor sources, figures not used. Seen 2026-10-31. Snippet only.
+- S12: https://newswav.com/article/ai-skills-in-malaysia-job-ads-up-tenfold-jobstreet-study-finds-A2611_TTCaS5 . Supports: Jobstreet AI Gauge figures (job board). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low: interview rounds rest on a handful of anonymous reviews, one senior-level and old; bank and GLC process is generic [S1][S2][S3].
@@ -255,6 +261,7 @@ Patterns across these profiles, each supported where tagged: online coding tests
 - Employer types named in results: e-commerce and marketplaces (Tokopedia), ride-hailing and super-apps (Gojek, Grab), banking and financial services, technology and e-commerce, and telecom and media as the main hirers of data science and AI talent per a training provider (vendor page) [S1][S4][S5][S18].
 - Fintech engineers and AI and machine learning specialists are listed among the most in-demand roles in a talent summit report (title level only) [S19].
 - Hubs: Jakarta is the centre; tech firms are described as clustered in South and Central Jakarta and around BSD, with some keeping Bandung engineering offices (SEO-style guide, weak) [S16].
+- Tokopedia has been part of TikTok Shop since the 2024 deal, and in July 2026 it was reported to cut or buy out staff, including in technology and R&D [S25][S26]. Treat older Tokopedia interview reports as historical and ask which entity and team is hiring.
 - Market mood is mixed: one analysis cites tech layoffs at GoTo Group between mid-2023 and late 2024 alongside a gap in senior AI and fintech talent; another guide says hiring is selective, mainly for experienced people [S16][S17].
 - Hiring season: not found in sources [U]. Pay is out of scope in this book.
 
@@ -262,7 +269,7 @@ Patterns across these profiles, each supported where tagged: online coding tests
 1. Application, then HR screening. Indonesian guides describe HR first, assessing background and behaviour [S12][S11].
 2. Interviews are often split into an HR interview and a "user" interview, where "user" means the business or hiring team side; panel interviews and group activities can also appear [S11][S13].
 3. Psikotes (psychological or aptitude tests: logic, numerical, verbal, and personality such as DISC or MBTI) commonly sit in the process before an offer, per Indonesian career sites; whether tech employers use them for data roles is not shown [S14][S13] [U].
-4. Reported data-role examples. Tokopedia data scientist: one candidate account lists screening, an HR discussion, two user interviews with data science team leads, then the Head of Data Science, then offer and contract (anecdotal; the guide's description is pooled from a search summary) [S1][S2]. Other Tokopedia reports, mostly engineering, mention a HackerRank test, an HR interview and panel rounds [S2]. Gojek: a guide for a data analyst role lists four rounds (phone screen, online HackerRank test, data scientist round, manager round) with deep A/B testing questions, advanced SQL and experiment design [S4]; another guide says Gojek platform teams add a code-pairing round, described as an engineering process [S3] (commercial).
+4. Reported data-role examples (the Tokopedia ones may predate its 2024 combination with TikTok Shop [S25]). Tokopedia data scientist: one candidate account lists screening, an HR discussion, two user interviews with data science team leads, then the Head of Data Science, then offer and contract (anecdotal; the guide's description is pooled from a search summary) [S1][S2]. Other Tokopedia reports, mostly engineering, mention a HackerRank test, an HR interview and panel rounds [S2]. Gojek: a guide for a data analyst role lists four rounds (phone screen, online HackerRank test, data scientist round, manager round) with deep A/B testing questions, advanced SQL and experiment design [S4]; another guide says Gojek platform teams add a code-pairing round, described as an engineering process [S3] (commercial).
 5. Grab (Singapore-headquartered, regional; not necessarily Indonesia-based): guides describe a screen on past projects, a case study presenting an approach, and for analyst roles sometimes a take-home or presentation; Glassdoor reports mention a take-home SQL and data analysis task, SQL questions such as a day-over-day drop in completed rides, and SQL, statistics and root-cause analysis followed by a case study for a senior role (anecdotal, location of each report not confirmed) [S5][S6].
 6. Timeline: about three to four weeks from application to offer for Tokopedia data scientist in one guide; one Tokopedia Glassdoor report in Jakarta (July 2023) says about four weeks, another three weeks (2021) (anecdotal) [S1][S2].
 
@@ -343,6 +350,7 @@ Anecdotal throughout; candidate reports vary by company, year and role.
 - A Jobstreet survey reported on databoks says 20 per cent of Indonesian companies use AI in recruitment, most often for screening; the article date is unclear, possibly 2025 [S21].
 - Another report says 71 per cent of companies consider candidates' AI knowledge in recruitment, and a Goodstats summary says 69 per cent of employers are unwilling to hire without AI skills; these measure different things and conflict in framing with the 20 per cent figure; methodology not seen [S22].
 - No Indonesia-specific report on candidate use of AI during interviews, or on interview-time AI policies, was found; a global 2026 AI-interview survey appeared but is secondhand and not Indonesian evidence [U].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://interviewquery.com/interview-guides/tokopedia-data-scientist . Supports: Tokopedia data scientist guide; process covers ML, statistics, analytics, about 3-4 weeks; candidate account stages (screening, HR, two user interviews, Head of Data Science) came via search summary, attribution approximate; commercial. Seen 2026-10-31. Snippet only.
@@ -369,6 +377,8 @@ Anecdotal throughout; candidate reports vary by company, year and role.
 - S22: https://goodstats.id/article/2-dari-3-pemberi-kerja-enggan-terima-kandidat-tanpa-keahlian-ai-wXk9Z . Supports: summary that employers are reluctant to hire candidates without AI skills; the 71 per cent figure came from another report in the same search; methodology unseen. Seen 2026-10-31. Snippet only.
 - S23: https://jawapos.com/nasional/2605230277/kemnaker-siapkan-estafet-karir-jembatani-alumni-maganghub-ke-dunia-kerja . Supports: news report (May 2026) citing karirhub.kemnaker.go.id and SIAPkerja; partner portals Glints, Jobstreet, Kalibrr, KitaLulus from other news in the same search (e.g. https://investortrust.id/business/104256/jembatani-penyerapan-alumni-magang-di-pasar-kerja-kemnaker-integrasikan-karirhub-dengan-job-portal-swasta). Not verified on the ministry site. Seen 2026-10-31. Snippet only.
 - S24: https://www.peraturan.go.id/files2/permenakertrans-no-10-tahun-2018_terjemah.pdf . Supports: official English translation of a 2018 Ministry of Manpower regulation on foreign worker utilisation procedures (named, not summarised; may be superseded); law-firm and expat pages in the same search not relied on. Seen 2026-10-31. Snippet only.
+- S25: https://www.thejakartapost.com/business/2026/07/07/some-200-tokopedia-staff-leave-tiktok-amid-restructuring . Supports: July 2026 Tokopedia restructuring under TikTok. Seen 2026-12-24. Snippet only.
+- S26: https://www.caixinglobal.com/2026-07-10/tokopedia-downsizing-sparks-indonesian-government-concerns-over-mass-layoffs-102462773.html . Supports: July 2026 Tokopedia technology cuts; reported numbers differ. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low for process (few reports, mixed roles and years); low-to-medium for CV and stage naming [S1][S2][S11].
@@ -384,6 +394,7 @@ Anecdotal throughout; candidate reports vary by company, year and role.
 - Employer types named in results: a global consultancy (BCG, Dubai) [S1]; a technology multinational (IBM, Dubai) [S2]; a ride-hailing and super-app firm headquartered in Dubai (Careem) [S8][S9]; Abu Dhabi AI and research-linked bodies (G42, AI71, Technology Innovation Institute, MBZUAI) [S4][S5][S6][S7]. Banks and fintech: a jobs guide describes Dubai as the Middle East's financial centre with DIFC hosting banks and investment firms (low-quality source) [S14]. Specific interview reports for Emirates NBD, Mashreq, FAB and Noon were not found [U].
 - GenAI roles: an Abu Dhabi AI engineer posting asks for LLM applications, agent systems, tool calling and memory management; another lists RAG pipelines and agentic workflows [S26].
 - Press says nearly half of UAE and Saudi firms plan to hire more in 2026 (Cooper Fitch survey via trade press), and Gulf News lists sectors hiring most in Dubai and Abu Dhabi (title level) [S19][S18].
+- 2026 company changes: Careem was reported to cut staff in May [S27], and Uber's takeover of Delivery Hero, parent of talabat, was still awaiting regulatory clearance [S28]. Check the team is hiring.
 - Hubs: Dubai and Abu Dhabi, both named across sources [S1][S4][S18]. Hiring season: not found [U]. Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -474,6 +485,7 @@ Anecdotal throughout; one reviewer is not the norm.
 - At a 2026 careers fair, the telecom firm du reportedly used an AI avatar for initial interviews of fresh graduates, while experienced applicants met recruiters (press) [S22].
 - Recruiters say employers are moving to practical assignments, scenario interviews and verification of claimed experience; Cooper Fitch notes AI used for preliminary interviews in some cases (press and trade press) [S19][S21].
 - No UAE-specific policy on candidates using AI during technical interviews was found [U].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://www.glassdoor.it/Colloquio/Boston-Consulting-Group-Colloquio-E3879-RVW93119277.htm . Supports: one BCG Dubai report (May 2026): HR screen, online coding, pandas and data science case, three business cases including culture fit (anecdotal, via search summary). Seen 2026-10-31. Snippet only.
@@ -502,6 +514,8 @@ Anecdotal throughout; one reviewer is not the norm.
 - S24: https://gulfnews.com/uae/finding-jobs-in-uae-made-easier-with-new-version-of-virtual-labour-market-platform-1.71073417 . Supports: press on MOHRE Virtual Labour Market at careers.mohre.gov.ae (dated, around 2020; also https://mohre.gov.ae/en/careers.aspx for federal Emirati vacancies; confirm on the sites). Seen 2026-10-31. Snippet only.
 - S25: https://gulfnews.com/uae/abu-dhabi-government-launches-online-job-portal-1.63648980 . Supports: press on an Abu Dhabi government online job portal (dated; TAMM mention came from the u.ae summary). Seen 2026-10-31. Snippet only.
 - S26: https://www.gulftalent.com/uae/jobs/ai-engineer-617362 . Supports: Michael Page Abu Dhabi AI engineer posting: LLM applications, agents, tool calling, memory; another Abu Dhabi listing (https://zerotaxjobs.com/jobs/ai-engineer-ml-llm-rag-agentic-ai-le7si54s) lists RAG and agentic workflows (job postings). Seen 2026-10-31. Snippet only.
+- S27: https://www.techjuice.pk/careem-layoffs-pakistan-developers-reddit-reports-2026/ . Supports: May 2026 Careem cuts (press citing employee posts; numbers not confirmed). Seen 2026-12-24. Snippet only.
+- S28: https://gulfnews.com/business/retail/uber-to-buy-talabat-owner-delivery-hero-in-148-billion-deal-1.500609756 . Supports: Uber agreement to buy Delivery Hero, talabat's owner. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low for process (few single reports, mixed years); low-to-medium for CV and etiquette points, where sources conflict [S1][S10][S11].
@@ -528,7 +542,7 @@ Anecdotal throughout; one reviewer is not the norm.
 5. Round counts and timelines vary: about 4.7 rounds after screening at top product companies per one guide [S21]; a Fractal process of about a week and a TCS process of about two weeks in single reviews [S1][S3]; a Google-related report says two to three months [S3] (single review, role not data science). Treat all as rough.
 6. Campus hiring: run through college placement offices on a calendar, with the IIT and IIM season in December and January and pre-placement offers from internships announced before it; the usual campus sequence is a machine test, a technical interview and an HR interview [S6] (HR-vendor glossary).
 7. Lateral hiring: targeted at specific skills and experience, described by one vendor as the main route for specialised and senior roles [S5]. The share of lateral hires and the time-to-fill in vendor pages are unsourced; not used [U].
-8. Campus market signals: a Deloitte 2024 survey press release reports a fall in campus placement budgets and pre-placement offers, and a 2025 report says IT campus intake improved in H1 FY26 (headline level) [S7][S8].
+8. Campus market signals (2026): reporting says large IT-services firms resumed campus hiring with more weight on AI skills [S32][S33]. Earlier: a Deloitte 2024 survey press release reports a fall in campus placement budgets and pre-placement offers, and a 2025 report says IT campus intake improved in H1 FY26 (headline level) [S7][S8].
 9. Referrals: a LinkedIn trends survey, reported by People Matters, said at least 65 per cent of Indian recruiters use employee referral programmes (older survey) [S16]. Naukri's recruiter site says about two in three companies hire through referral programmes (platform claim) [S16]. Percentages of referral hires for data roles: not found [U].
 10. Channels named for data science roles in a community thread: Naukri, LinkedIn, iimjobs, Hirist and Indeed [S17]. Recruiter and consultancy fees and roles: not found in results [U].
 11. Offer stage: offers are described as usually conditional, mainly on background verification and proof of previous employment; the offer letter carries headline terms and the appointment letter on or after joining carries the detailed contract (HR blogs) [S9]. Acceptance windows of a few days appear in one blog and one sample offer [S9] (weak).
@@ -611,6 +625,7 @@ This section lists the baseline features the other profiles compare against.
 - Candidate side: one vendor that sells AI-interview tools reported that 38.5 per cent of candidates in its interviews were flagged for AI-cheating behaviour, and 48 per cent in technical roles; this is a flag rate from one vendor's detection, not verified cheating [S23]. An analysis notes confirmed 2026 cases are concentrated in exams rather than job interviews [S24].
 - Press mention of recruiters using AI to catch candidates using AI in campus hiring appears, details not seen [S26][U].
 - A 2026 HireRight blog on India covers employment risk, identity fraud and AI (title level only) [S30].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 - No source here on rules for AI use in Indian hiring; not claimed [U]. A German-language guide on India data science applications exists but its content was not seen [S31].
 
 **Sources:**
@@ -644,6 +659,8 @@ This section lists the baseline features the other profiles compare against.
 - S29: https://services.india.gov.in/service/detail/national-career-service-job-search . Supports: National Career Service portal of the Ministry of Labour and Employment (job search for seekers and employers). Seen 2026-10-31. Snippet only.
 - S30: https://www.hireright.com/blog/indias-hiring-landscape-2026-employment-risk-identity-fraud-ai-shift . Supports: existence of a 2026 HireRight blog on India hiring, employment risk, identity fraud and AI (title level). Seen 2026-10-31. Snippet only.
 - S31: https://jobrise.io/de/blog/india-data-scientist-application-guide-2026/ . Supports: existence of a German-language India data scientist application guide (title level). Seen 2026-10-31. Snippet only.
+- S32: https://www.businesstoday.in/technology/news/story/indian-its-hiring-model-is-changingand-ai-is-the-reason-512582-2026-01-23 . Supports: AI changing Indian IT hiring (January 2026). Seen 2026-12-24. Snippet only.
+- S33: https://www.newsbytesapp.com/news/business/top-indian-it-firms-resume-campus-hiring-for-ai-skilled-engineers/tldr . Supports: IT firms resuming campus hiring for AI-skilled engineers (aggregated news). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low-to-medium: the stage sequence is consistent across a few reviews but is not data-science specific [S1][S2][S3].
@@ -670,6 +687,7 @@ Write down your own Indian process first: stages you are used to (online assessm
 | Cover letter and extra documents | Cover letters are described as normal or tailored in Germany, the Netherlands, Ireland, the UK, Switzerland and Canada; supporting certificates in Germany and Switzerland | Part 1 R2-R6; Part 2 R2 |
 | Language | English is usable in most tech teams in Sweden, Singapore and UAE interviews; job-advert language lines matter in Germany, Switzerland, Malaysia and Indonesia (check the advert) | Part 1 R1, R2, R6; Part 3 R1-R4 |
 | Aptitude or psychometric style stages | Psikotes at some Indonesian employers; online assessments (HackerRank, HireVue-style) in several markets | Part 3 R3; Part 1 R5 |
+| AI tools and on-site rounds | Employer rules differ and changed in 2025-2026; some large employers added in-person rounds. Ask per round [G] | All profiles |
 | Referrals and networking | Described as a real channel in the US; also present in the Indian baseline | Part 2 R1; Part 3 R5 |
 | Notice periods and background checks | In the Indian baseline they are hiring-process steps; for most other markets the profiles found nothing, so ask the recruiter | Part 3 R5; other profiles [U] |
 
@@ -685,7 +703,7 @@ Write down your own Indian process first: stages you are used to (online assessm
 
 ### 4. Questions to ask the recruiter (to turn the thin evidence into facts)
 - How many stages are there for this role, in what order, and how long does each take? Is there a take-home, and how long do I get?
-- Which rounds allow or forbid AI tools, and how should I disclose any use?
+- Which rounds allow or forbid AI tools, and how should I disclose any use? Is any round on site?
 - What documents will you ask for, and when? (Do not offer immigration or legal details; ask only what the employer requires.)
 - What language is the interview in, and is any local language required for the role?
 - Who is the right person at the company to ask about work authorisation, and which official page should I read first?

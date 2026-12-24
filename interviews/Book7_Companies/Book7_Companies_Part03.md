@@ -2,7 +2,7 @@
 
 **Topic:** How the data science, ML engineer, applied scientist and GenAI interview loops at ten global companies with large India centres (global capability centres and captive units) are reported to work, built from live search research, with an evidence tag on every claim.
 
-**Target:** 10 companies  |  **Actual:** 10 (Walmart, Target, JPMorgan Chase, Goldman Sachs, American Express, Visa, Mastercard, Intuit, Atlassian, Optum)  |  **Date:** 2026-10-31  |  **Status:** Complete (profiles merged, checked, reviewed)
+**Target:** 10 companies  |  **Actual:** 10 (Walmart, Target, JPMorgan Chase, Goldman Sachs, American Express, Visa, Mastercard, Intuit, Atlassian, Optum)  |  **Date:** 2026-10-31, reviewed 2026-12-24  |  **Status:** Complete (profiles merged, checked, reviewed)
 
 **Scope note:** same profile layout as Parts 1-2. The main added difficulty here is entity attribution: a source may describe the global company, its India centre or a different business unit, and the profiles keep these apart with an entity note at the top and a note in each source line where it matters (for example Walmart Global Tech India versus the global company; Optum Global Solutions India versus other Optum business units; American Express reports tagged only by city). Pay is out of scope in this book, and so are visa and legal topics.
 
@@ -18,16 +18,16 @@
 |---|---|---|---|
 | Walmart (C1) | Thin | Recruiter or HR screen, online assessment (HackerRank), technical rounds and a hiring-manager round (one India report: 4 rounds); US and Toronto reports mixed in some sources | Unofficial single reports of an AI assistant in an assessment; no policy found; GenAI/LLM questions appear in technical talks per a 2026 guide |
 | Target (C2) | Thin | Prep-site outline of four rounds; Bengaluru reports of 3 to 6 rounds with DSA, ML and data science problem solving, then managerial and HR | None found [U]; postings list GenAI skills |
-| JPMorgan Chase (C3) | Thin to Medium | Online assessment (HackerRank), technical screen, Superday of 3 to 4 interviews (much of the detail is software-flavoured) | Third-party report of HireVue guidance not to generate answers unless invited; not confirmed against JPMorgan's page |
+| JPMorgan Chase (C3) | Thin to Medium | Online assessment (HackerRank), technical screen, Superday of 3 to 4 interviews (much of the detail is software-flavoured) | JPMorganChase careers documents: AI tools not expressly approved are prohibited during the interview process |
 | Goldman Sachs (C4) | Thin to Medium | Recruiter screen, coding assessment, technical interview, Superday of 2 to 5 interviews | News reports from June 2025: students told not to use outside tools in interviews; HireVue timing reported |
-| American Express (C5) | Thin | Recruiter screen, online coding test for analyst or junior roles, technical interviews, hiring-manager round | None found; GenAI hiring shows only in postings |
+| American Express (C5) | Thin | Recruiter screen, online coding test for analyst or junior roles, technical interviews, hiring-manager round | Official AI guidelines page: no AI in live interviews unless the interviewer authorises it; AI allowed for preparation |
 | Visa (C6) | Medium (general), Thin (India DS/ML) | Recruiter screen, online assessment (CodeSignal or HackerRank), two technical rounds, a fraud or risk case study, final round; official page says 2 to 4 rounds | Official careers page: AI use during interviews prohibited; Copilot transcription for interviewer notes only |
 | Mastercard (C7) | Thin | Official page: formats differ, every interview has a behavioural part and a problem-solving assessment; one guide describes four rounds for data scientist | Official careers page: AI encouraged for preparation; some roles may be invited to use AI in a technical assessment with rules given beforehand |
 | Intuit (C8) | Thin to Medium | Recruiter or manager screen, SQL and Python screen, craft demo (project presentation), loop | Anecdotal: AI allowed in some take-homes, an AI prompting round, an HR question on AI use; no official policy found [U] |
-| Atlassian (C9) | Thin | Recruiter, hiring manager, technical assessment, skills loop, values interview, hiring committee (from the engineering handbook and guides); round counts conflict, 3 to 7 | No official rule found; one non-India anecdote |
+| Atlassian (C9) | Thin | Recruiter, hiring manager, technical assessment, skills loop, values interview, hiring committee (from the engineering handbook and guides); round counts conflict, 3 to 7 | No official rule found; non-India candidate reports of an AI-assisted coding round on an unfamiliar repository |
 | Optum (C10) | Thin | UHG generic six-step process; third-party description of recruiter screen, recorded video interview, live round and a technical or domain round | No candidate policy found; Gen AI questions reported in 2025 and in postings |
 
-Patterns across several of these profiles, each supported where tagged in the profiles: an online coding or SQL assessment comes early at most of the banks and payments companies [G]; behavioural and values rounds recur everywhere, formally at Atlassian and as a stated component at Mastercard [G]; a project deep dive or presentation appears at Intuit, Visa-style case rounds and several others [G]; AI-tool rules differ by company and some are published on the company's own careers page (Visa, Mastercard), so read those first [G]. Treat these as topics to prepare, not as a promised process.
+Patterns across several of these profiles, each supported where tagged in the profiles: an online coding or SQL assessment comes early at most of the banks and payments companies [G]; behavioural and values rounds recur everywhere, formally at Atlassian and as a stated component at Mastercard [G]; a project deep dive or presentation appears at Intuit, Visa-style case rounds and several others [G]; AI-tool rules differ by company and some are published by the company itself (Visa, Mastercard, American Express, JPMorganChase), so read those first [G]. Treat these as topics to prepare, not as a promised process.
 
 ---
 
@@ -109,6 +109,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - 2026 guide: GenAI and LLM questions now appear in technical conversations (secondhand, India DS) [S10].
 - One candidate (location not shown) reported a HackerRank assessment with a debugging task where an AI assistant was available; a guide describes Karat-run coding rounds. Both are unofficial; no company-wide AI-use policy was found [S15][S14].
 - A 2026 Glassdoor report mentions a question about how the candidate uses AI day to day (single anecdote) [S15].
+- May 2026: Walmart was reported to be cutting or relocating about 1,000 corporate roles while consolidating tech and AI product teams [S17]. Check that the requisition is still open and which site it sits in.
 - April 2025: a second India centre in Chennai was reported, with focus on data engineering, AI, cloud and cybersecurity [S13]. Older: 2021 five-round Bengaluru report [S7].
 
 **Sources:**
@@ -128,6 +129,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - S14: https://interviewkickstart.com/blogs/interview-questions/walmart-interview-questions . Supports: guide describing 2-3 Karat coding rounds in an AI environment (third party). Seen 2026-10-31. Snippet only.
 - S15: https://www.lockedinai.com/company-details/WMT . Supports: single anecdote on AI use in the interview, June 2026; HackerRank-with-AI-assistant and AI-usage question anecdotes came from the same search summary of Glassdoor and aggregator results. Seen 2026-10-31. Snippet only.
 - S16: https://www.glassdoor.com.mx/Entrevista/Walmart-Global-Tech-Entrevista-E3293060-RVW95815953.htm . Supports: Walmart Global Tech Glassdoor reports 2025 (process list, Data Scientist III project question, Bengaluru Staff design rounds, Bentonville GenAI questions); details from a summary of several Glassdoor results, so page-to-detail match is uncertain (anecdotal). Seen 2026-10-31. Snippet only.
+- S17: https://hrexecutive.com/walmart-cuts-1000-corporate-roles-as-ai-reorganization-reshapes-tech-teams/ . Supports: May 2026 cuts and relocations in tech and product teams. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low confidence in round counts and order; reports differ by level, location and year [S1][S4][S7][S16].
@@ -214,6 +216,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - No source found describing AI tools allowed or banned in Target interviews, or an AI-era change to the loop. Do not assume either way [U].
 - Postings in Bengaluru increasingly list GenAI, LLM, RAG and agentic experience for senior and lead roles [S7][S8].
 - A July 2026 report says about 40 per cent of Target's global technology workforce is in Bengaluru [S9].
+- Late 2025: Target was reported to cut about 150 India roles as part of a global corporate restructuring [S12].
 - Older: the 2018-2021 reviews and a 2021 Blind post (an interviewer preferring R) may not reflect today [S6].
 
 **Sources:**
@@ -228,6 +231,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - S9: https://www.hrkatha.com/news/40-of-targets-global-tech-workforce-now-based-in-bengaluru/ . Supports: Target India footprint and functions, Bengaluru share of Target's tech workforce (July 2026 per search summary). Seen 2026-10-31. Snippet only.
 - S10: https://indiajobs.target.com/job/bengaluru/sr-engineer-ai-ml/34386/83236151520 . Supports: Bengaluru Senior Engineer AI/ML posting (about 4 years experience, Scala or Python/PySpark, promotion forecasting team). Seen 2026-10-31. Snippet only.
 - S11: https://www.glassdoor.com.br/Entrevista/Target-Entrevista-E194-RVW104316457.htm . Supports: Bengaluru senior and lead reports (SQL/PySpark/Python, bar raiser, HR; ML topics; April 2026 supply chain question; behavioural questions); details from a summary of several Glassdoor results, so mapping is uncertain (anecdotal). Seen 2026-10-31. Snippet only.
+- S12: https://www.angelone.in/news/global-market/us-retailer-target-to-cut-150-india-jobs-as-part-of-global-layoffs . Supports: late 2025 India cuts. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low confidence in round order and counts; the few reviews span years and levels [S1][S3][S11].
@@ -306,7 +310,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - Treating one candidate's loop or a third-party round count as official [G].
 
 **Recent changes and AI-era notes:**
-- A third-party prep site says JPMorgan's HireVue guidance tells candidates not to use software to generate answers unless invited; this was not confirmed against JPMorgan's own page [S15].
+- A JPMorganChase careers document says ChatGPT and other AI tools that are not expressly approved are strictly prohibited during the interview process [S18]; a third-party site reports similar HireVue wording, with an exception when you are invited to use an LLM [S15].
 - Reporting says the CEO stated the bank would hire more AI people and fewer bankers in some categories; this concerns hiring mix, not interview format [S16].
 - Bloomberg (Nov 2025) framed the tension that banks want staff to use AI but not applicants in interviews; the snippet does not describe JPMorgan's specific rule [S17].
 - No official announcement of AI interviewers or AI-assisted rounds was found.
@@ -329,6 +333,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - S15: https://prachub.com/resources/jpmorgan-hirevue-interview-questions-2027-video-prompts-coding-explanations-and-timeline . Supports: third-party report of HireVue guidance on not using answer-generating software. Seen 2026-10-31. Snippet only.
 - S16: https://finance.yahoo.com/news/ceo-dimon-says-jpmorgan-hire-092441143.html . Supports: statement on hiring more AI people and fewer bankers. Seen 2026-10-31. Snippet only.
 - S17: https://www.bloomberg.com/news/articles/2025-11-20/wall-street-wants-everyone-using-ai-except-its-job-applicants . Supports: Nov 2025 framing that banks restrict applicants' AI use. Seen 2026-10-31. Snippet only.
+- S18: https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/careers/jpmc-ec-application-reflection.pdf . Supports: official document: unapproved AI tools prohibited during the interview process; HireVue and HackerRank used for some candidates. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low-to-medium confidence in the shape; low in round counts, durations and which rounds apply to data science rather than software engineering [S4][S1].
@@ -507,7 +512,8 @@ Patterns across several of these profiles, each supported where tagged in the pr
 
 **Recent changes and AI-era notes:**
 - Recent job posts (2025-2026 listing dates on aggregators) show GenAI and agentic AI engineering roles in Gurugram, Bengaluru and Chennai, naming RAG pipelines, copilots and Google Cloud Platform [S13]. This is hiring demand, not an interview-format change.
-- No source on AI-tool policy in interviews, remote versus onsite shift, or any change in the American Express process: not found.
+- American Express publishes AI guidelines for candidates: AI is fine for practice and research, but not in a virtual or in-person interview unless the interviewer explicitly authorises it; do not submit AI-generated work you cannot explain or reproduce; misuse may disqualify you [S17].
+- No source on a remote versus onsite shift or any change in the round structure was found.
 - HireVue-style one-way video screens are described for student programs by a guide; scope for experienced data roles is unknown [S16].
 - Older: campus aptitude plus technical plus HR rounds, 2018 reports [S9].
 
@@ -528,6 +534,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - S14: https://in.indeed.com/cmp/American-Express/faq/interviews . Supports: general interview-stage description (up to four stages) and anecdotal tips. Seen 2026-10-31. Snippet only.
 - S15: https://www.glassdoor.co.in/Interview/American-Express-Interview-E35-RVW75736891.htm . Supports: Analyst Data Science candidate report (coding assessment, python/sql/pandas, guesstimates, ML/DL; 2025 case study on confusion matrix, director round); detail match from summary of several Glassdoor results. Anecdotal. Seen 2026-10-31. Snippet only.
 - S16: https://blog.theinterviewguys.com/?p=19007 . Supports: HireVue one-way video screen guidance (third-party blog, student programs). Seen 2026-10-31. Snippet only.
+- S17: https://www.americanexpress.com/en-us/careers/ai-guidelines/ . Supports: official candidate AI guidelines. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low-to-medium confidence in the broad shape (screen, technical, manager, senior round); low confidence in round counts, durations and the order [S1][S6][S2].
@@ -632,8 +639,6 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - India: no Bengaluru data scientist or ML engineer report body found; Bengaluru data engineer reports only [S8][S11].
 - Verify on Visa's careers page and with the recruiter: rounds and formats for your role and level, whether CodeSignal or HackerRank applies, and the current AI-tool rules for each stage [S1][S13].
 - No claim here that any question will be asked.
-
-# B7P03 C07-08 profiles
 
 ### C7 Mastercard (global payments network; India centres Pune, Gurugram, Mumbai)
 
@@ -792,6 +797,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 **Recent changes and AI-era notes:**
 - Anecdotal 2025-2026 reports: take-home projects with AI allowed (software engineer), an AI prompting round in a phone screen, and an HR question on how you use AI tools [S12][S13]. No official policy was found [U].
 - Intuit's GenOS platform and agentic AI push (Sept 2025 press release) suggests AI-platform roles exist, but says nothing about interviews [S15].
+- May 2026: Intuit announced about 3,000 job cuts (about 17% of staff) to refocus on AI [S17]. Check that the requisition and location are still active.
 - Older: the craft demo format, discussed on Blind over several years [S9][S10].
 
 **Sources:**
@@ -811,6 +817,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - S14: https://jobs.intuit.com/job/bengaluru/staff-ai-scientist/27595/81001228272 . Supports: Staff AI Scientist posting in Bengaluru exists; Bengaluru ML postings on a job board gave requirements. Seen 2026-10-31. Snippet only.
 - S15: https://www.businesswire.com/news/home/20250923904408/en/Intuit-Rapidly-Advances-GenOS-to-Accelerate-Development-of-Agentic-AI-Experiences-at-Scale/ . Supports: GenOS platform, Sept 2025. Seen 2026-10-31. Snippet only.
 - S16: https://www.interviewquery.com/prep-guides/intuit-ai-engineer . Supports: AI Engineer guide exists; no detail used beyond role name. Seen 2026-10-31. Snippet only.
+- S17: https://techcrunch.com/2026/05/20/intuit-to-lay-off-over-3000-employees-to-refocus-on-ai/ . Supports: May 2026 job cuts. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium on the craft demo and SQL/Python screening being common in data science loops; low on Bangalore specifics and on ML and GenAI loops [S1][S9][S4].
@@ -886,7 +893,7 @@ Round counts differ: 3-5 in one guide, 7 in another, 3 to 7 across sources [S5][
 - Days 7-8: Data-structure coding in a plain editor. Book 5 Parts 1, 2, 7 and Book 1 Part 12 [G].
 - Days 9-10: ML system design and recommenders or search. Book 1 Parts 7 and 11.
 - Days 11-12: LLM evaluation and RAG if the role is GenAI-adjacent. Book 2 Parts 6, 9, 12 [G].
-- Days 13-14: Values stories (two STAR stories per value is one guide's advice) and mocks. Book 6 Part 6; Book 9 when available [S2].
+- Days 13-14: Values stories (two STAR stories per value is one guide's advice) and mocks. Book 6 Part 6; Book 9 Part 1 [S2].
 
 **Common mistakes:**
 - Treating the values interview as soft and preparing no stories [S2][S5].
@@ -896,6 +903,8 @@ Round counts differ: 3-5 in one guide, 7 in another, 3 to 7 across sources [S5][
 
 **Recent changes and AI-era notes:**
 - No official Atlassian policy on AI use in interviews was found; a third-party guide says it is unpublished and to ask the recruiter [S13].
+- A 2026 guide reports an AI-assisted coding round for some engineering candidates: an unfamiliar repository, a built-in coding agent, then debugging or a scoped feature while the interviewer watches your reasoning. It is not described as universal; your invitation is the source of truth [S14].
+- March 2026: Atlassian announced about 1,600 job cuts, roughly 250 of them reported in India [S15]. Confirm the Bengaluru opening is current.
 - One Glassdoor review (Sydney, May 2026, a software engineering internship, anecdotal) describes an AI-assisted coding interview where the interviewer observed the candidate working with an agent; it is not evidence for India or data roles [S13].
 - Older: the 2021 values-interviewing document and the engineering handbook describe the stable structure [S1][S4].
 
@@ -913,6 +922,8 @@ Round counts differ: 3-5 in one guide, 7 in another, 3 to 7 across sources [S5][
 - S11: https://www.atlassian.com/company/careers/details/27453 . Supports: Senior ML Engineer posting (Rovo Agents quality, agent evaluation, LLM-as-a-judge); Senior Principal MLE posting at jobs.accel.com/companies/atlassian/jobs/65254842-senior-principal-machine-learning-engineer (Rovo Chat, online evals, RAG). Postings, not interview content. Seen 2026-10-31. Snippet only.
 - S12: https://www.levels.fyi/blog/interviewing-at-atlassian.html . Supports: general Atlassian interviewing overview, values interview as a distinct stage (title seen; detail from summary). Seen 2026-10-31. Snippet only.
 - S13: https://www.techinterview.org/post/3233474911/ai-tool-policy-tracker-tech-companies-2026/?format=md . Supports: AI-policy tracker context; no published Atlassian rule, ask the recruiter. Sydney May 2026 AI-assisted interview anecdote from the Glassdoor Software Engineer Internship page (static.glassdoor.ca/Interview/Atlassian-Software-Engineer-Internship-Interview-Questions-EI_IE115699.0,9_KO10,38.htm). Seen 2026-10-31. Snippet only.
+- S14: https://prachub.com/resources/atlassian-ai-assisted-coding-interview-guide-2026-repository-tasks-agent-use-and-values . Supports: AI-assisted repository coding round, not universal (third party). Seen 2026-12-24. Snippet only.
+- S15: https://www.businesstoday.in/technology/story/atlassian-lays-off-1600-employees-as-it-ramps-up-ai-investment-520224-2026-03-12 . Supports: March 2026 job cuts including India. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Confidence: medium for the five-stage shape (official handbook plus guides); low for DS and MLE round contents and order; none for Applied Scientist and GenAI loops [S1][S5][S7].
@@ -964,7 +975,7 @@ Round counts differ: 3-5 in one guide, 7 in another, 3 to 7 across sources [S5][
 - Design an agentic application that answers member questions over policy documents; how do you evaluate it? [S13] Book 2 Part 8 (agents) and Book 2 Part 12 (GenAI system design and coding).
 - SQL: flatten an employee-manager hierarchy with a recursive CTE. [S14] Book 3 Part 9 (recursive CTEs, hierarchies, graphs).
 - Walk me through the project on your CV: why this model, what failed? [S7] Book 6 Part 10 ("design a solution end-to-end" open scenarios).
-- Why healthcare and why Optum? [S7] Book 9 (soft skills) when available [G].
+- Why healthcare and why Optum? [S7] Book 9 Part 3 (leadership principles, negotiation process, HR round) [G].
 
 **What they score:**
 - Python coding fluency and ML fundamentals, with many questions drawn from your projects [S7].

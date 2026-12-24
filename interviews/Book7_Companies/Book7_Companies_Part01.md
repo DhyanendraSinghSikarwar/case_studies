@@ -2,7 +2,7 @@
 
 **Topic:** How the data science, ML engineer, applied scientist and GenAI interview loops at ten large technology companies are reported to work, built from live search research, with an evidence tag on every claim.
 
-**Target:** 10 companies  |  **Actual:** 10 (Google, Microsoft, Amazon, Meta, Apple, Netflix, Uber, LinkedIn, Adobe, Salesforce)  |  **Date:** 2026-10-31  |  **Status:** Complete (profiles merged, checked, reviewed)
+**Target:** 10 companies  |  **Actual:** 10 (Google, Microsoft, Amazon, Meta, Apple, Netflix, Uber, LinkedIn, Adobe, Salesforce)  |  **Date:** 2026-10-31, reviewed 2026-12-24  |  **Status:** Complete (profiles merged, checked, reviewed)
 
 **Scope note:** each profile covers rounds as reported, question types, illustrative sample questions mapped to Books 1-6 by part topic, what the loop scores, level notes (names and expectations only), a 2-week preparation plan, common mistakes, recent and AI-era changes, sources and what to verify. Pay is out of scope in this book, and so are visa and legal topics (Book 8 covers regions and points to official sources).
 
@@ -16,16 +16,16 @@
 
 | Company | Evidence | Data science loop as reported | ML engineer loop as reported | AI-tool signal reported (check with your recruiter) |
 |---|---|---|---|---|
-| Google (C1) | Medium | Recruiter screen, SQL/schema-style screens, loop on measurement and modelling, experimentation and applied analysis, Googleyness; committee review and team matching | Coding, ML system design, ML domain deep dive, Googleyness (4-5 rounds, anecdotal) | In-person round reporting (Aug 2025); a software-engineering AI-assisted pilot reported in 2026, scope unconfirmed |
+| Google (C1) | Medium | Recruiter screen, SQL/schema-style screens, loop on measurement and modelling, experimentation and applied analysis, Googleyness; committee review and team matching | Coding, ML system design, ML domain deep dive, Googleyness (4-5 rounds, anecdotal) | In-person round reporting (Aug 2025); a Gemini-assisted code comprehension pilot for some software-engineering candidates reported from the second half of 2026 |
 | Microsoft (C2) | Medium | Recruiter screen, technical screen (SQL, statistics, core ML), one-day loop of 4-5 rounds (ML, experimentation, product case, behavioural) | Screen with ML coding (senior anecdote), project deep dive, behavioural, live coding | Careers pages cover AI use in preparation; AI-assisted coding reported only for AI-focused orgs (guide, anecdote) |
 | Amazon (C3) | Medium | Phone screens, some timed SQL/coding tests (India anecdote), loop of about 4-5 interviews with a Bar Raiser and Leadership Principles focus; debrief | Applied Scientist loop with ML depth, coding and Leadership Principles; sources conflict on loop size | Reported disqualification for unauthorized GenAI tools (secondary reporting; Amazon policy text not seen) |
-| Meta (C4) | Medium | Recruiter call, SQL plus product sense screen, loop of 4-5 rounds (SQL, product sense, statistics/experimentation, behavioural) | Full loop of up to six 45-minute conversations per Meta ML page; coding, ML system design, behavioural | AI-enabled coding round reported as a limited, invite-only pilot; sources partly conflict |
+| Meta (C4) | Medium | Recruiter call, SQL plus product sense screen, loop of 4-5 rounds (SQL, product sense, statistics/experimentation, behavioural) | Full loop of up to six 45-minute conversations per Meta ML page; coding, ML system design, behavioural | AI-enabled coding round reported since October 2025, replacing one coding round in many software and ML engineer loops; not reported for data science |
 | Apple (C5) | Medium | Decentralised by team; 3-5 loop rounds in one guide; screens then loop then team match | 4-7 rounds in guides; counts differ widely | Conflicting: a third-party tracker lists a ban; an unconfirmed software-engineer thread claims an AI-assisted round |
-| Netflix (C6) | Thin | Prep-site stages (SQL, statistics and experimentation, ML, product case, culture); long-loop anecdotes of 11-12 rounds are not the standard process | Prep-site six-round loop (ML depth, coding, ML system design, culture) | Weakly sourced and unverified |
-| Uber (C7) | Medium | SQL/Python plus experimentation screen; loop with product case, experimentation, behavioural, sometimes a bar-raiser; marketplace emphasis | Coding, ML coding, ML system design, behavioural | No official statement found; one third-party claim tagged unverified |
-| LinkedIn (C8) | Medium | SQL/Python screen, virtual onsite of 4-5 rounds (SQL, product sense and experimentation, statistics, hiring-manager behavioural) | Coding, ML design, ML or data mining, behavioural | AI-enabled coding reported for software-engineer onsites; DS/ML scope unconfirmed |
-| Adobe (C9) | Thin | Online assessment, technical, manager and director rounds in one guide; another reports a presentation and case study | Thin coverage; one 2026 guide for an AI-engineer loop (coding, ML depth, ML system design) | Third-party guide says AI tools generally not allowed in live engineering interviews unless invited |
-| Salesforce (C10) | Thin | Recruiter screen, technical rounds (SQL, ML, statistics), behavioural interspersed; guides say 4, 6 or 7 rounds | Coding/assessment, ML theory, generative AI "under the hood" in one guide | No candidate AI policy found |
+| Netflix (C6) | Thin | Prep-site stages (SQL, statistics and experimentation, ML, product case, culture); long-loop anecdotes of 11-12 rounds are not the standard process | Prep-site six-round loop (ML depth, coding, ML system design, culture) | AI use while coding reported for software engineering; no official policy found |
+| Uber (C7) | Medium | SQL/Python plus experimentation screen; loop with product case, experimentation, behavioural, sometimes a bar-raiser; marketplace emphasis | Coding, ML coding, ML system design, behavioural | Guides report AI is off unless the recruiter says otherwise; confirm per round |
+| LinkedIn (C8) | Medium | SQL/Python screen, virtual onsite of 4-5 rounds (SQL, product sense and experimentation, statistics, hiring-manager behavioural) | Coding, ML design, ML or data mining, behavioural | LinkedIn's careers guide: no AI in live interviews unless it is announced as part of the format; an AI-enabled coding round is reported for software-engineer onsites |
+| Adobe (C9) | Thin | Online assessment, technical, manager and director rounds in one guide; another reports a presentation and case study | Thin coverage; one 2026 guide for an AI-engineer loop (coding, ML depth, ML system design) | Adobe's careers page welcomes responsible AI use; third-party guides say live-round use needs an invitation |
+| Salesforce (C10) | Thin | Recruiter screen, technical rounds (SQL, ML, statistics), behavioural interspersed; guides say 4, 6 or 7 rounds | Coding/assessment, ML theory, generative AI "under the hood" in one guide | Salesforce's blog: no AI during the interview unless the interviewer prompts it |
 
 Patterns across several companies, each supported in the profiles it is tagged in: product sense and experimentation rounds recur for data science loops (Meta, Uber, LinkedIn, Microsoft, Google) [G]; ML system design recurs for ML engineer loops (Meta, Uber, LinkedIn, Google, Netflix) [G]; behavioural and values-based rounds carry weight everywhere, most explicitly at Amazon [G]; many processes are decentralised by team, so round counts vary [G].
 
@@ -92,7 +92,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 - Days 7-8: Coding practice in a plain editor or shared doc, no autocomplete. Book 5 Parts 1-9 and Book 1 Part 12 [G].
 - Days 9-10: Transformers and GenAI basics if the role is ML or GenAI. Book 2 Parts 1, 6, 9.
 - Days 11-12: ML system design. Book 1 Part 11, Book 4 Part 12, Book 2 Part 12.
-- Days 13-14: Googleyness stories and two full mocks. Book 6 Parts 6 and 10; Book 9 when available [G].
+- Days 13-14: Googleyness stories and two full mocks. Book 6 Parts 6 and 10; Book 9 Part 1 [G].
 
 **Common mistakes:**
 - Writing SQL without first stating the definition of the metric [S13].
@@ -103,7 +103,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 
 **Recent changes and AI-era notes:**
 - Aug 2025 reporting: Google's CEO said at least one in-person round would be added for technical roles [S5]. An in-person pilot ran at large sites including Bangalore, reported as 2 virtual plus 3-4 in-person interviews; this is secondhand from interviewing.io and not an official description [S6].
-- 2026 reporting (based on a Business Insider review of an internal document): a pilot lets software engineering candidates use an approved AI assistant in a code comprehension round, "human-led, AI-assisted". Scope and levels are unconfirmed, and it is for software engineering, not clearly for data science or ML roles [S7].
+- 2026 reporting (based on a Business Insider review of an internal document): a pilot lets software engineering candidates use an approved AI assistant in a code comprehension round, "human-led, AI-assisted". It is for software engineering, not clearly for data science or ML roles [S7]. Republished Business Insider reporting puts it from the second half of 2026, for some junior and mid-level candidates on select US teams, with Gemini as the assistant; no later rollout status was found in December 2026 [S14].
 - Older: the standard structured loop and committee review [S8].
 
 **Sources:**
@@ -120,6 +120,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 - S11: https://www.glassdoor.com/Interview/Google-Interview-RVW87918743.htm . Supports: Bengaluru data scientist reports (time series, coding, YouTube thumbnail A/B design; anecdotal, small sample; the page-to-question match is from a summary of several Glassdoor results). Seen 2026-10-31. Snippet only.
 - S12: https://www.interviewquery.com/interview-guides/google-research-scientist . Supports: research roles, presentation, research depth, 4-6 weeks. Seen 2026-10-31. Snippet only.
 - S13: https://www.teamblind.com/post/google-product-data-science-interview-a8go2v8y . Supports: product DS candidate thread (SQL, A/B shakiness; anecdotal); SQL-in-shared-doc and product-sense details come from the search summary of several guides. Seen 2026-10-31. Snippet only.
+- S14: https://finance.yahoo.com/sectors/technology/articles/asking-kid-math-test-without-151500986.html . Supports: Gemini in a code comprehension round, some junior/mid-level software engineering candidates, select US teams, second half of 2026. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium confidence in the overall shape; low confidence in exact round counts and durations, which differ by source [S1][S8].
@@ -200,7 +201,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 
 **Recent changes and AI-era notes:**
 - Microsoft's careers pages say interviews for students are virtual and that candidates may use AI tools while preparing if done ethically and reflecting true capabilities [S5]. This is about preparation, not use during the interview.
-- One prep guide says AI-assisted coding interviews (VS Code with Copilot) exist only in AI-focused orgs such as CoreAI and Copilot, quoting a manager; a Blind post (anecdotal) says the bar is slightly higher with help. No official policy found [S8].
+- One prep guide says AI-assisted coding interviews (VS Code with Copilot) exist only in AI-focused orgs such as CoreAI and Copilot, quoting a manager; a Blind post (anecdotal) says the bar is slightly higher with help. No official policy found [S8]. A 2026 prep guide adds that candidates report repository or HackerRank tasks with an assistant, and that there is no company-wide AI-assisted format [S11].
 - Recent anecdotal reports from Hyderabad in 2026 show SQL retention and ML basics still appear [S7]; older Microsoft Research and 2021 L60/L61 reports exist but were not relied on [S1].
 
 **Sources:**
@@ -214,6 +215,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 - S8: https://www.teamblind.com/post/microsoft-ai-coding-interview-1c67wvu3 . Supports: Blind post on Microsoft AI-assisted round (anecdotal); org scope and Copilot detail from https://www.techinterview.org/post/3233474911/ai-tool-policy-tracker-tech-companies-2026/ via search summary. Seen 2026-10-31. Snippet only.
 - S9: https://www.teamblind.com/post/up-leveled-for-interview-microsoft-gvdkcsqv . Supports: level shifts during process (anecdotal; title only). Seen 2026-10-31. Snippet only.
 - S10: https://www.interviewquery.com/prep-guides/microsoft-ai-engineer . Supports: AI Engineer loop outline recruiter to stakeholder interview; RAG design question reported on https://www.hellointerview.com/community/questions/rag-application-design/cmhy2xydo009f08ads2e3ujij . Seen 2026-10-31. Snippet only.
+- S11: https://prachub.com/resources/microsoft-ai-assisted-coding-interview-guide-2026-tools-rules-and-scoring . Supports: no company-wide AI-assisted coding format; candidate-reported assistant-enabled tasks (third party). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium for the broad stages; low for exact counts and durations, which differ [S1].
@@ -291,7 +293,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 - Using AI tools during the interview (see below) [S6].
 
 **Recent changes and AI-era notes:**
-- Reported 2025: Amazon disqualifies candidates caught using unauthorized GenAI tools in interviews, and candidates acknowledge they will not use them; teleprompter-style tools are named. Reporting traces to Business Insider via secondary outlets; Amazon's own policy text was not seen [S6].
+- Reported 2025: Amazon disqualifies candidates caught using unauthorized GenAI tools in interviews, and candidates acknowledge they will not use them; teleprompter-style tools are named. Reporting traces to Business Insider via secondary outlets; Amazon's own policy text was not seen, and no newer statement turned up in a December 2026 search [S6].
 - Amazon's guide mentions 16 Leadership Principles; older guides cite 14, so check the current list [S2 snippet, third-party part].
 - LLM topics (training, evaluation, RAG versus fine-tuning) appear in recent Applied Scientist reviews (anecdotal, undated) [S8].
 - Older: 2021-2022 Bengaluru loops (anecdotal) [S5].
@@ -325,7 +327,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 3. Data Scientist full loop: estimates of four to five interviews covering SQL, product sense, statistics or A/B testing, analytical reasoning and behavioural; one candidate described four 45-minute virtual rounds (anecdotal) [S3].
 4. ML Engineer: Meta's ML page says the full loop is up to six 45-minute conversations with engineers [S1]; third-party guides describe screening, coding, ML system design and behavioural [S4].
 5. Timeline: guides say 4-6 weeks; Glassdoor candidates report about 2 to 2.5 months (anecdotal) [S3].
-6. Recruiter tells you ahead of time which round is which, and which allow AI (reported for the AI-enabled pilot) [S5].
+6. Recruiter tells you ahead of time which round is which, and which allow AI (reported when the AI-enabled round began) [S5].
 
 **Round by round:**
 
@@ -339,7 +341,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 | DS loop: behavioural | About 45 min | Past behaviour, collaboration | [S3] |
 | MLE: coding | LeetCode-style, several short problems | Correct, clean code, edge cases | [S4] anecdotal |
 | MLE: ML system design | Open design, e.g. recommendation | Data, features, model, offline/online evaluation, trade-offs | [S4] anecdotal |
-| MLE/RS: AI-enabled coding (pilot) | 60 min in CoderPad with built-in assistant | Working with AI on a larger problem | [S5] reported, limited pilot |
+| MLE/RS: AI-enabled coding | 60 min in CoderPad with built-in assistant | Working with AI on a larger problem | [S5][S9] reported, not in every loop |
 | Research Scientist: research fit | Present own research, open questions | Depth on own work | [S6] anecdotal |
 
 **Question types:**
@@ -382,7 +384,7 @@ Patterns across several companies, each supported in the profiles it is tagged i
 - Product answers without a clear success metric and guardrail metrics [G].
 
 **Recent changes and AI-era notes:**
-- Reported 2025: Meta confirmed building a coding interview with an AI assistant; one source says a pilot from October 2025 replaces one onsite coding round with a 60-minute CoderPad round with a built-in assistant, invite-only, and not universal [S5].
+- Reported 2025: Meta confirmed building a coding interview with an AI assistant; it began in October 2025 as a limited pilot [S5]. 2026 prep sites now describe it as a regular 60-minute CoderPad round that replaces one of the two onsite coding rounds in many software and ML engineer loops, still not in all of them; no data science version was found [S9].
 - Conflicting signal: Meta's careers guide is reported to still ask candidates not to use unauthorized AI tools; confirm in writing which round allows AI [S5].
 - 2026 research scientist reports mention behavioural, ML design, AI-enabled coding and traditional coding in one loop (anecdotal) [S6].
 - Older: DS loop structure from 2025 prep guides and reviews; undated for some [S3].
@@ -396,10 +398,11 @@ Patterns across several companies, each supported in the profiles it is tagged i
 - S6. https://www.glassdoor.sg/Interview/Meta-Interview-E40772-RVW92650100.htm ; https://www.1point3acres.com/interview/thread/1141203 ; https://www.interviewquery.com/guides/meta-ai-research-scientist : research/GenAI loop anecdotes. Seen 2026-10-31. Snippet only.
 - S7. https://blog.kowatek.com/?p=99262 ; https://www.jointaro.com/jobs/meta/software-engineer-machine-learning-85dfab93 : India offices and Bangalore openings (low-authority). Seen 2026-10-31. Snippet only.
 - S8. https://www.teamblind.com/post/ic5-behavioural-interview-expectations-at-meta-j0k1dwnv ; https://codemia.io/guides/meta-data-scientist : DS level and behavioural anecdotes; experience ranges conflict. Seen 2026-10-31. Snippet only.
+- S9. https://algo.monster/ai-coding-interview/meta : third-party 2026 page on the AI-enabled coding round (since October 2025, 60 minutes, replaces one coding round). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium for DS (SQL plus product sense screen, product/stats/behavioural loop) and MLE (coding, ML design, behavioural); low for exact round counts per role and team [S3][S4].
-- Low for the AI-enabled round: pilot, limited, sources partly conflict [S5].
+- Low to medium for the AI-enabled round: reported widely by prep sites, but which loops get it varies and Meta's own text was not seen [S5][S9].
 - India interview evidence: none firsthand found; only locations and openings [S7]. Assume the standard process only as [U].
 - Verify on Meta's careers prep page for your role and with your recruiter: loop length, which rounds permit AI, level, and whether a research presentation applies.
 
@@ -559,7 +562,8 @@ Round durations: duration not found in sources.
 
 **Recent changes and AI-era notes:**
 - A Greek news site reports Netflix lets candidates use AI tools when writing code while still assessing code quality, system design and testing; not confirmed from a primary source [S9][U].
-- A mirror page says interviews now discuss how candidates think about and use AI [U]; weakly sourced.
+- A trade-press interview with Netflix's product and technology chief says the company wants AI fluency, and that candidates may use AI tools while coding while fundamentals are still assessed [S12].
+- A third-party software-engineer intern guide describes an AI-assisted coding evaluation in the online screen; not reported for data science roles [S13].
 - A 2026 tracker lists AI policies by company; the snippet did not give a Netflix-specific line [S9].
 - The October 2025 long-loop anecdote is the most recent candidate evidence [S3].
 - India: no Netflix India hiring information found in sources.
@@ -576,6 +580,8 @@ Round durations: duration not found in sources.
 - S9: https://www.secnews.gr/en/722863/netflix-ai-fluency-dexiotita-ergazomenoi/ ; Greek news item on Netflix AI use in coding; unconfirmed; and https://www.techinterview.org/post/3233474911/ai-tool-policy-tracker-tech-companies-2026/ for the general tracker; seen 2026-10-31; snippet only.
 - S10: https://www.glassdoor.co.uk/Interview/Netflix-Interview-E11891-RVW44407200.htm ; 2021 Senior Data Scientist, Member UI review; supports recruiter, hiring manager, technical phone screen; anecdotal and dated; seen 2026-10-31; snippet only.
 - S11: https://www.interviewquery.com/interview-guides/netflix-research-scientist ; supports IC4-IC5 focus; seen 2026-10-31; snippet only.
+- S12: https://thenextweb.com/news/netflix-ai-fluency-elizabeth-stone . Supports: AI fluency expectation; AI tools while coding with fundamentals still assessed. Seen 2026-12-24. Snippet only.
+- S13: https://www.tryexponent.com/guides/netflix-software-engineer-intern-interview . Supports: AI-assisted coding evaluation in an intern online assessment (third party, software engineering). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Confidence: low on round structure, medium on question themes (experimentation, ML design, recommenders). [S1][S4]
@@ -655,7 +661,8 @@ Round durations: duration not found in sources.
 - Vague project deep dives with no personal ownership [S10].
 
 **Recent changes and AI-era notes:**
-- No official Uber statement on AI use in interviews was found. One third-party blog (2026) claims Uber embeds an AI assistant in coding rounds; another page from the same publisher does not list Uber, so treat as [U] [S8].
+- Uber has an official ML and AI engineering interview guide on its careers site; search snippets show HackerRank live coding and design and architecture topics, but no AI-tool rule was seen [S12].
+- Third-party guides disagree on AI: the default reported is no AI unless the recruiter says otherwise, and one 2026 blog claims some coding rounds embed an assistant [S8][U].
 - Prep guides are dated 2025 to 2026 [S3][S8]; many candidate reports are older. Ask the recruiter whether AI tools are allowed in each round [S8][G].
 - India: only job postings and sparse anecdotes were found; no detailed Bangalore or Hyderabad loop write-up [S7].
 - Michelangelo, Uber's ML platform, has moved from predictive to generative AI per Uber's engineering blog, useful context for ML and GenAI roles [S11].
@@ -672,6 +679,7 @@ Round durations: duration not found in sources.
 9. S9: https://dataford.io/interview-guides/uber-drivers/applied-scientist - applied scientist causal inference themes. Seen 2026-10-31. Snippet only; partly gated.
 10. S10: https://www.educative.io/blog/uber-interview-process-and-questions - bar-raiser round description (also values/behavioural summaries from related search results). Seen 2026-10-31. Snippet only.
 11. S11: https://uber.com/blog/from-predictive-to-generative-ai - Uber engineering post on Michelangelo's move toward generative AI. Seen 2026-10-31. Snippet only.
+12. S12: https://www.uber.com/nz/en/careers/ml-ai-interview-guide - Uber official ML and AI engineering interview guide (fragments only: HackerRank live coding, coding and design topics). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium for the shape of the loop; low for exact round counts, durations and order, which vary by team, level and region [S1].
@@ -753,7 +761,8 @@ Round durations: duration not found in sources.
 - Giving ML design answers with no metric or latency discussion [S5][G].
 
 **Recent changes and AI-era notes:**
-- 2026 candidate and prep-site reports say LinkedIn onsite loops for software engineers include a coding round with AI enabled in CoderPad; no official policy was found, and whether data science or ML roles get it is not confirmed [S10][U].
+- LinkedIn's careers guide on responsible AI use: preparing with AI is fine, but live interviews are AI-free unless the recruiting team has said in advance that AI is part of the format; in coding or assessments use it only where explicitly permitted [S14].
+- 2026 candidate and prep-site reports say software-engineer onsite loops include a coding round with AI enabled in CoderPad; whether data science or ML roles get it is not confirmed [S10][U].
 - LinkedIn's own engineering blog (March 2026) describes an LLM-based feed retrieval and sequential ranking rebuild, and other posts cover LLM ranking served with SGLang, useful context for ML and GenAI roles [S12][S13].
 - Several candidate reports are 2018 to 2023 and are older than the AI-era items [S5][S6].
 - India: sparse; one 2021 Bengaluru ML anecdote, one 2024 data scientist report, and a listing, no recent detailed loop [S6][S7].
@@ -772,6 +781,7 @@ Round durations: duration not found in sources.
 11. S11: https://pcdn-global.jobboardly.com/jobs/staff-data-scientist-754ac1d7 - Staff Data Scientist posting at LinkedIn (level name). Seen 2026-10-31. Snippet only.
 12. S12: https://www.zenml.io/llmops-database/next-generation-feed-ranking-with-llms-and-sequential-transformers - summary of LinkedIn's 2026 LLM feed ranking engineering post. Seen 2026-10-31. Snippet only; third-party summary.
 13. S13: https://scour.ing/p/https://www.linkedin.com/blog/engineering/ai/turbocharging-linkedins-recommendation-systems-with-sglang - mirror of a LinkedIn engineering post on LLM ranking served with SGLang (the mirror URL is the one seen). Seen 2026-10-31. Snippet only.
+14. S14: https://careers.linkedin.com/Howwehire/ai-usage - LinkedIn official: responsible AI use guide for candidates. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium on loop shape for data science; low-to-medium for ML and GenAI roles and for India specifics.
@@ -839,6 +849,7 @@ Round durations: duration not found in sources.
 - Preparing only DSA for a Firefly-type role when guides list ML and generative-AI depth [S6] (unverified, third-party).
 
 **Recent changes and AI-era notes:**
+- Adobe's careers page on AI in hiring says it wants candidates who use AI, to sharpen ideas rather than replace their own voice; the snippet gave no round-by-round rule [S12].
 - A third-party guide says AI tools are generally not allowed in live Adobe software-engineering interviews unless the interviewer invites them or an accommodation is approved, and that Adobe asks candidates not to use AI recording or scribing tools [S11]. This is not an Adobe statement and concerns engineering interviews; confirm with the recruiter.
 - A 2026-dated guide describes an AI-engineer loop with coding, ML depth and ML system design rounds [S6] (third-party).
 - Report dates span 2015 to 2026; older reports (such as take-home analysis on an open dataset) may be out of date [S4].
@@ -855,6 +866,7 @@ Round durations: duration not found in sources.
 - S9. https://careers.adobe.com/us/en/job/R151663/Machine-Learning-Engineer : Adobe job posting for ML Engineer; supports roles existing; snippet-only. Seen 2026-10-31.
 - S10. https://jobs.anitab.org/companies/adobe-software-2/jobs/49581714-machine-learning-scientist : job board posting, level P40; snippet-only. Seen 2026-10-31.
 - S11. https://www.datainterview.com/blog/adobe-software-engineer-interview : third-party guide on AI-tool policy for live interviews; snippet-only. Seen 2026-10-31.
+- S12. https://careers.adobe.com/us/en/ai-and-your-hiring-experience : Adobe official page on AI in the hiring experience; snippet-only. Seen 2026-12-24.
 
 **Confidence and what to verify:** Low to medium. Rounds, counts and timelines are third-party and anecdotal; the Adobe page gave little. Verify on adobe.com/careers and with your recruiter: the number of rounds for your team, whether a take-home or presentation is used, whether AI tools are allowed, and the India office loop (no Bangalore or Noida DS/ML-specific loop was found beyond a few reports) [U].
 
@@ -917,7 +929,8 @@ Round durations: duration not found in sources.
 
 **Recent changes and AI-era notes:**
 - Salesforce postings say AI tools help recruiters assess resumes, and that humans make selection and hiring decisions [S9].
-- No policy on candidates using AI tools in interviews was found; check with your recruiter [U].
+- Salesforce's candidate interview blog says: do not use AI tools during the interview unless the interviewer prompts it for an exercise; it encourages AI for preparation [S10].
+- A Salesforce recruiter article says AI fluency is assessed across roles, and that technical candidates may be asked to show how they use AI [S11].
 - Current ML postings (for example November 2025) reference LLMs, prompt engineering and the Agentforce platform [S7]. Older candidate reports (2019 to 2023) predate this [S3][S8].
 
 **Sources:**
@@ -930,6 +943,8 @@ Round durations: duration not found in sources.
 - S7. https://www.themuse.com/jobs/salesforce/machine-learning-engineer-hyderabad-bangalore : ML Engineer posting, Hyderabad and Bangalore, posted November 2025; snippet-only. Seen 2026-10-31.
 - S8. https://leetcode.com/discuss/interview-experience/4205025/ : anecdotal SMTS Bengaluru October 2023 software-engineer report (one hour, three medium problems); snippet-only. Seen 2026-10-31.
 - S9. https://builtin.com/job/lead-forward-deployed-engineer-agentforce/6225088 : Salesforce posting language on AI tools used by recruiters and human decisions (statement appeared across postings in results); snippet-only. Seen 2026-10-31.
+- S10. https://www.salesforce.com/blog/salesforce-candidate-interview-tips/ : Salesforce official blog; AI use during interviews and preparation; snippet-only. Seen 2026-12-24.
+- S11. https://www.salesforce.com/blog/ai-skills-salesforce-candidates/ : Salesforce official recruiter Q&A; AI fluency as a competency; snippet-only. Seen 2026-12-24.
 
-**Confidence and what to verify:** Low. Verify with your recruiter: your team's round count and format, whether there is a take-home or live ML exercise, behavioural expectations, India (Hyderabad, Bangalore) loop details, and the policy on AI tools. No India DS/ML-specific interview rounds were found [U].
+**Confidence and what to verify:** Low. Verify with your recruiter: your team's round count and format, whether there is a take-home or live ML exercise, behavioural expectations, India (Hyderabad, Bangalore) loop details, and whether any exercise allows AI tools. No India DS/ML-specific interview rounds were found [U].
 

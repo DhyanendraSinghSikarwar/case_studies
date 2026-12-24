@@ -2,7 +2,7 @@
 
 **Topic:** How hiring for data science, ML engineer, applied scientist and GenAI roles tends to run in six European markets, how the process differs from the Indian process, and how to use Books 1-7 to prepare, built from live search research with an evidence tag on every claim.
 
-**Target:** 6 region profiles  |  **Actual:** 6 (Sweden, Germany, Netherlands, Ireland, United Kingdom, Switzerland)  |  **Date:** 2026-10-31  |  **Status:** Complete (profiles merged, checked, reviewed)
+**Target:** 6 region profiles  |  **Actual:** 6 (Sweden, Germany, Netherlands, Ireland, United Kingdom, Switzerland)  |  **Date:** 2026-10-31, reviewed 2026-12-24  |  **Status:** Complete (profiles merged, checked, reviewed)
 
 **Scope note:** each profile covers the market snapshot, hiring process norms, round formats, culture and communication style, CV and application format, language and location notes, where to check work authorisation, process differences for candidates coming from India's process, how to use Books 1-7, a 2-week checklist, common mistakes, recent and AI-era changes, sources and what to verify. Pay is out of scope in this book. Work authorisation sections only name the official authority to consult and what to verify there: nothing in this book states a visa, work-permit, immigration, tax or employment-law rule, threshold, fee or timeline. Comparisons with India are about process (formats, conventions, paperwork, timing), never about people or national characteristics.
 
@@ -34,6 +34,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 **Market snapshot for data and ML roles (as reported):**
 - Employer types named in results: scale-ups (Spotify, Klarna), a large enterprise (Ericsson), manufacturing and retail (Scania, H&M, ICA) from candidate reviews [S1][S10]. Listings also show start-ups such as Lovable hiring data scientist and AI engineer roles in Stockholm [S11].
 - Hubs named: Stockholm, Gothenburg and Malmo in a 2026 career blog; Gothenburg coverage was thinner in listings [S10][S11].
+- Ericsson announced a proposed cut of about 1,600 jobs in Sweden in January 2026 [S18]; check that openings are live.
 - Job counts change daily; treat listings as a snapshot [S11]. Hiring season: not found in sources.
 - Pay is out of scope in this book.
 
@@ -114,7 +115,9 @@ Patterns across several of these profiles, each supported where tagged in the pr
 **Recent changes and AI-era notes:**
 - 2026: a Stockholm start-up, Fika Jobs, reported funding for an AI video-interview platform with roughly ten-minute AI interviews; launch still ahead, so early evidence [S13].
 - A 2025 qualitative study of nine Swedish recruiters found AI mostly used in early recruitment stages (student paper, small sample) [S14].
-- No evidence found on candidate use of AI during Swedish interviews, or Swedish rules on AI in hiring [U].
+- No evidence found on candidate use of AI during Swedish interviews, or Sweden-specific rules on AI in hiring [U].
+- EU AI Act duties for high-risk AI, which covers recruitment tools, were postponed to 2 December 2027 (agreed and approved in mid-2026) [S19][S20]; this concerns employers' tools, not your own AI use.
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://www.glassdoor.co.uk/Interview/Ericsson-Interview-E3472-RVW75169886.htm . Supports: Ericsson, Spotify, ICA, Klarna and Scania review summary (HR then technical then team; online screen; credit-scoring exercise; 3-4 rounds; about four weeks); the summary pooled several Glassdoor results (also https://www.glassdoor.co.nz/Interview/Klarna-Interview-E389854-RVW11329968.htm), so attribution is approximate; some reviews date 2016-2021. Seen 2026-10-31. Snippet only.
@@ -134,6 +137,9 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - S15: https://jobrise.io/en/blog/sweden-software-engineer-application-guide-2026/ . Supports: English as working language in most Stockholm and Gothenburg tech teams; mixed job-ad language lines; commercial. Seen 2026-10-31. Snippet only.
 - S16: https://www.expat.com/en/guide/europe/sweden/21141-stockholm-s-labour-market.html . Supports: English common in multinationals and tech; Swedish expected in smaller firms and customer-facing roles. Seen 2026-10-31. Snippet only.
 - S17: https://techsverige.se/en/2011/11/ar-it-branschens-krav-pa-svenskakunskaper-overdrivna/ . Supports: 2011 opinion that IT Swedish requirements were overstated; old. Seen 2026-10-31. Snippet only.
+- S18: https://www.ericsson.com/en/press-releases/2026/1/ericsson-announces-proposed-headcount-reduction-in-sweden . Supports: January 2026 proposed headcount cut in Sweden. Seen 2026-12-24. Snippet only.
+- S19: https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai . Supports: European Parliament page on the Digital Omnibus on AI. Seen 2026-12-24. Snippet only.
+- S20: https://www.orrick.com/fr-FR/Insights/2026/05/EUs-Digital-Omnibus-on-AI-7-Key-Changes-You-Need-to-Know . Supports: law-firm summary of the new high-risk dates. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low-to-medium: CV, language and job-seeker pages are reasonably sourced; the interview process is only a few anecdotes [S1][S2].
@@ -147,6 +153,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 **Market snapshot for data and ML roles (as reported):**
 - Employer types in results: e-commerce and delivery platforms (Zalando, Delivery Hero, HelloFresh), mobility and auto (Sixt, BMW), insurance (Allianz, Munich Re), software and analytics (Celonis, SAP appears in Book 7 Part 4), consulting (PwC, Machine Learning Reply), media and retail data firms [S1][S2][S3]. Company-specific claims for Zalando, Delivery Hero and SAP are in Book 7 Part 4 and are not repeated here.
 - Hubs: Berlin has the largest pool of English-only tech openings, Munich and Hamburg behind it, per a 2026 article and guides; a May 2026 Berlin analysis cited about one in five open tech roles with no German requirement [S6][S7]. No data-science-specific city breakdown was found [S7].
+- The market is softer: Bitkom (September 2026) counted about 79,000 unfilled IT posts against 149,000 in 2023 [S13].
 - Hiring season: not found in sources [U]. Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -232,6 +239,9 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - German university career workshops teach using AI for applications and interviews while staying authentic [S12].
 - No German 2025-2026 survey on recruiter or candidate AI use in interviews was found; a US figure on ChatGPT use is not German evidence and is not used [U].
 - Older: 2018 and 2020 pilots of recruiting robots and chatbots appeared; not relied on [U].
+- EU AI Act duties for high-risk AI, which covers recruitment tools, were postponed to 2 December 2027 (agreed and approved in mid-2026) [S14][S15]; this concerns employers' tools, not your own AI use.
+- Changes at large Berlin and Walldorf employers in 2026 (an Uber takeover offer for Delivery Hero, reported cuts at SAP, restructuring at Zalando, less Spotify engineering in Germany) are in Book 7 Part 4; check openings are live [G].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://www.glassdoor.co.uk/Interview/Sixt-Interview-E10875-RVW72611919.htm . Supports: summary of Glassdoor reports for Allianz (two rounds, case study), Wolt Berlin (HR, manager, PM, team), Machine Learning Reply (30-minute first screen), Zalando (five rounds, two months), Delivery Hero (six weeks), Sixt (three rounds, seven weeks), Allright; the summary pooled several results (also https://static.glassdoor.sg/Interview/Delivery-Hero-Interview-E504556-RVW99785483.htm and https://www.glassdoor.com/Interview/Zalando-Interview-RVW84395986.htm), attribution approximate; single anonymous reviews. Seen 2026-10-31. Snippet only.
@@ -246,6 +256,9 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - S10: https://www.lingoda.com/blog/en/how-to-have-a-successful-job-interview-in-germany/ . Supports: formal Sie, titles, punctuality, preparation (pooled with https://www.ue-germany.com/blog/how-to-prepare-for-a-job-interview-in-german and https://goausbildung.com/docs/students/interview-prep/understanding-german-interview-culture); language-school and career blogs. Seen 2026-10-31. Snippet only.
 - S11: https://compound.law/en-DE/news/ai-recruitment-germany/ . Supports: law-firm discussion of AI recruiting, GDPR, AI Act, works council. Seen 2026-10-31. Snippet only.
 - S12: https://www.b-tu.de/en/research/news/detail/28325-german-job-applications-102-interviews-leveraging-ai-for-your-career-start . Supports: university workshop on German interviews and using AI. Seen 2026-10-31. Snippet only.
+- S13: https://www.bitkom.org/Presse/Presseinformation/IT-Fachkraeftemangel-hat-sich-in-den-letzten-drei-Jahren-halbiert . Supports: September 2026 IT vacancy count (industry association, German). Seen 2026-12-24. Snippet only.
+- S14: https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai . Supports: European Parliament page on the Digital Omnibus on AI. Seen 2026-12-24. Snippet only.
+- S15: https://www.orrick.com/fr-FR/Insights/2026/05/EUs-Digital-Omnibus-on-AI-7-Key-Changes-You-Need-to-Know . Supports: law-firm summary of the new high-risk dates. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium for CV package and English-language availability; low for round counts and timelines (single reviews, mixed employers and years) [S1][S2].
@@ -260,6 +273,7 @@ Patterns across several of these profiles, each supported where tagged in the pr
 - Hiring is described as concentrated in and around Amsterdam, Eindhoven and Utrecht, with ASML, Philips, ING, Rabobank, Booking, Adyen and bol named as regular hirers (one guide; a commercial blog) [S1].
 - Employer types in the sources: a large bank (ING, Rabobank) [S2][S4], a travel platform (Booking.com, Amsterdam) [S6][S7], a payments company (Adyen) [S8][S9], a semiconductor equipment maker (ASML, Eindhoven and Veldhoven) [S10], and recruitment agencies, where an intake interview with an external recruiter is described as common [S13].
 - A January 2026 outlook describes AI acceleration and a market finding its balance, which is general commentary [S18]. One October 2026 live-listing count for Data and AI roles was very small and is a snapshot of one day, not a trend [S19].
+- 2026 changes: ASML announced about 1,700 job cuts in January and later planned fewer in the Netherlands [S20][S21]; Spotify proposed in December to close its Amsterdam office [S22].
 - Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -340,6 +354,8 @@ Anecdotal throughout; a single review is not the norm.
 - No reliable source on AI-related changes to Dutch data and ML interviews appeared in the search; this is a gap, not evidence of no change [U].
 - Market commentary only: a January 2026 outlook mentions AI acceleration in hiring demand [S18].
 - Older evidence: the ING candidate reports range from 2015 to recent; the older ones may not reflect current practice [S2][S3].
+- EU AI Act duties for high-risk AI, which covers recruitment tools, were postponed to 2 December 2027 (agreed and approved in mid-2026) [S23][S24]; this concerns employers' tools, not your own AI use.
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://jobrise.io/en/blog/netherlands-data-scientist-application-guide-2026/ . Supports: take-home common, notebook advice, direct style, English default, hubs and named employers, rounds guidance (commercial blog). Seen 2026-10-31. Snippet only.
@@ -361,6 +377,11 @@ Anecdotal throughout; a single review is not the norm.
 - S17: https://ind.nl/en/about-us/background-articles/national-highly-skilled-migrant-scheme . Supports: IND is the official immigration authority with pages on employer-based routes (named, not summarised). Seen 2026-10-31. Snippet only.
 - S18: https://www.sourcegroupinternational.com/insights/dutch-tech-hiring-outlook-2026/ . Supports: existence of a January 2026 Dutch tech hiring outlook on AI acceleration (recruiter report, title level). Seen 2026-10-31. Snippet only.
 - S19: https://jobrise.io/en/blog/data-ai-jobs-in-the-netherlands-whos-hiring-right-now-oct-2026/ . Supports: one-day snapshot of live Data and AI listings in October 2026 (small count, weak evidence). Seen 2026-10-31. Snippet only.
+- S20: https://dutchreview.com/news/asml-to-fire-1700-people/ . Supports: January 2026 ASML cut plan. Seen 2026-12-24. Snippet only.
+- S21: https://www.thestar.com.my/tech/tech-news/2026/06/11/asml-to-cut-fewer-jobs-after-talks-with-dutch-unions . Supports: fewer cuts after union talks. Seen 2026-12-24. Snippet only.
+- S22: https://thenextweb.com/news/spotify-layoffs-400-jobs-netherlands-closure . Supports: proposed closure of Spotify's Netherlands office. Seen 2026-12-24. Snippet only.
+- S23: https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai . Supports: European Parliament page on the Digital Omnibus on AI. Seen 2026-12-24. Snippet only.
+- S24: https://www.orrick.com/fr-FR/Insights/2026/05/EUs-Digital-Omnibus-on-AI-7-Key-Changes-You-Need-to-Know . Supports: law-firm summary of the new high-risk dates. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium for the broad shape (screen, technical check, take-home or case with presentation, team round) [S1][S3][S6].
@@ -378,6 +399,7 @@ Anecdotal throughout; a single review is not the norm.
 - Dublin is described as the centre, with Cork, Galway and Limerick described as emerging for fintech and AI (Cork), MedTech (Galway) and hardware engineering (Limerick) in a career-advice piece [S11].
 - Employer types in the sources: US technology multinationals with Dublin offices (LinkedIn, Meta, Stripe, Workday, eBay, Indeed) [S1][S5][S3][S2], financial firms (Citi, Mastercard) [S4], and AI-lab and R&D expansions announced in news items such as OpenAI in Dublin and Genesys in Galway [S12].
 - Ireland's skills body is quoted as saying demand is intensifying for AI and big data analytics skills [S13]. A one-day live-listing snapshot (October 2026) shows a small number of data and AI listings and should not be read as a trend [S14].
+- 2026 has been mixed: Eurofound lists about 350 planned Meta job cuts in Ireland [S20], while the Irish Times reports new Dublin hiring by AI and tech firms including OpenAI, Anthropic and Stripe [S21].
 - Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -457,6 +479,9 @@ Anecdotal throughout; one Indeed report cites more than 8 interviewers, which is
 - Candidate-side: Morgan McKinley reports that 71 per cent of candidates in Ireland use AI when applying, and Greenhouse is quoted saying 36 per cent of Irish job seekers have been interviewed by an AI, with non-disclosure a reason for dropout [S18][S19].
 - IrishJobs advises prioritising in-person interviews and project tasks in 2026 [S17].
 - No Dublin-specific report of AI-assisted technical rounds appeared [U].
+- An IrishJobs survey reported in May 2026 found many recruiters had cut graduate and entry-level roles [S22].
+- EU AI Act duties for high-risk AI, which covers recruitment tools, were postponed to 2 December 2027 (agreed and approved in mid-2026) [S23][S24]; this concerns employers' tools, not your own AI use.
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://www.jointaro.com/interviews/companies/linkedin/experiences/machine-learning-engineer-dublin-dublin-january-16-2024-no-offer-negative-a2167ca8/ . Supports: a Dublin ML engineer experience (Jan 2024): recruiter chat, technical phone screen, virtual loop with coding, ML design, behavioural (single negative anecdote). Seen 2026-10-31. Snippet only.
@@ -478,6 +503,11 @@ Anecdotal throughout; one Indeed report cites more than 8 interviewers, which is
 - S17: https://www.irishjobs.ie/recruiters/recruiters-news/top-five-recruitment-trends-for-2026/ . Supports: IrishJobs 2026 predictions, including in-person interviews and project tasks (recruiter site). Seen 2026-10-31. Snippet only.
 - S18: https://www.morganmckinley.com/article/how-use-ai-tools-are-impacting-hiring-in-ireland . Supports: employer and candidate AI use in Irish hiring; the employer percentages from IrishJobs research come from the search summary of several results (recruiter survey, definitions unclear). Seen 2026-10-31. Snippet only.
 - S19: https://rte.ie/news/2025/0919/1534221-ai-recruitment . Supports: news coverage of AI in Irish recruitment; the Greenhouse figure on AI interviews comes from a summary of several results (survey, weak evidence). Seen 2026-10-31. Snippet only.
+- S20: https://apps.eurofound.europa.eu/restructuring-events/detail/300426 . Supports: planned Meta job cuts in Ireland, May 2026. Seen 2026-12-24. Snippet only.
+- S21: https://irishtimes.com/business/2026/10/09/whos-hiring-and-whos-firing-in-irelands-technology-sector . Supports: October 2026 view of hiring and cuts. Seen 2026-12-24. Snippet only.
+- S22: https://www.irishtimes.com/business/2026/05/19/irish-businesses-cut-entry-and-graduate-level-job-postings-amid-rising-costs-irishjobs/ . Supports: IrishJobs survey on entry-level roles. Seen 2026-12-24. Snippet only.
+- S23: https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai . Supports: European Parliament page on the Digital Omnibus on AI. Seen 2026-12-24. Snippet only.
+- S24: https://www.orrick.com/fr-FR/Insights/2026/05/EUs-Digital-Omnibus-on-AI-7-Key-Changes-You-Need-to-Know . Supports: law-firm summary of the new high-risk dates. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Thin to Medium: a few small Dublin reports plus well-covered Irish CV and competency-interview conventions [S2][S6][S7].
@@ -569,10 +599,11 @@ Anecdotal throughout; one Indeed report cites more than 8 interviewers, which is
 - Over-engineering a take-home when the reviewer called the task long; stay within the stated time and explain trade-offs [S2][S9][G].
 
 **Recent changes and AI-era notes:**
-- Survey reports (recent, vendor or media sources): 47% of UK candidates surveyed use AI for applications and 30% reportedly walked away from a process that included an AI interview [S14][S15].
+- Survey reports (vendor or media sources): almost half of UK job seekers use AI for applications [S14]; a Greenhouse survey reported around May 2026 found 47% of UK candidates had sat through an AI interview and 30% had withdrawn from a process that required one [S15].
 - A recruiter survey reports that 55% of UK employers had not adopted AI in hiring, and that UK HR decision-makers view candidates' AI use more negatively than the global share [S16].
 - Opinion pieces argue live coding is replacing take-homes; this is not UK data [S23].
-- No UK source on rule changes for AI use inside technical rounds was found [U]; ask the recruiter what tools are allowed.
+- No UK source on rule changes for AI use inside technical rounds was found [U].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://www.glassdoor.co.uk/Interview/Featurespace-Interview-E840365-RVW41009595.htm . Supports: one candidate got a take-home task after an initial call with the hiring manager. Seen 2026-10-31. Snippet only.
@@ -609,6 +640,7 @@ Anecdotal throughout; one Indeed report cites more than 8 interviewers, which is
 - Employer types named in listings or reports: global tech (Google Zurich), banks and asset managers (UBS, Julius Baer, Zurcher Kantonalbank, Pictet), insurers and reinsurers (Zurich Insurance, Swiss Re), pharma and life sciences (Roche, Debiopharm, dsm-firmenich), trading and finance firms in Zug, and an ML firm in Lausanne [S1][S3][S4][S11][S12][S20].
 - Hubs: a datacareer.ch post lists Zurich, Basel and Geneva as big centres and Bern and Lausanne as smaller, but it uses June 2017 postings and is dated; a later snapshot shows postings mostly in Zurich, then Geneva and Lausanne [S10][S11].
 - ETH Zurich and EPFL as talent pipelines were not found in the results [U].
+- Late 2026 reporting is mixed: some large firms plan cuts for 2027 while others hire, including an AI lab enlarging its Zurich office [S25].
 - Pay is out of scope in this book.
 
 **Hiring process norms (as reported):**
@@ -693,6 +725,7 @@ Anecdotal throughout; one Indeed report cites more than 8 interviewers, which is
 - PwC's 2026 AI Jobs Barometer Swiss cut says AI skills are increasingly a hiring criterion in Switzerland [S22].
 - Older: AlgorithmWatch research (2021-2022) found most large Swiss employers were not using AI recruitment tools, with Roche and Novartis the exceptions [S23].
 - No Swiss source on AI inside technical interviews was found [U].
+- Several large employers changed interview AI-use and on-site rules in 2025-2026: ask whether AI tools are allowed in each round and whether any round is on site [G].
 
 **Sources:**
 - S1: https://leetcode.com/discuss/interview-experience/656923/google-l3-zurichmunich-may-2020-reject . Supports: Google Zurich/Munich 2020 report for an ML-team engineering role: phone screen, virtual onsite with graph coding, ML round, behavioural (one anecdote, older). Seen 2026-10-31. Snippet only.
@@ -718,6 +751,7 @@ Anecdotal throughout; one Indeed report cites more than 8 interviewers, which is
 - S22: https://www.pwc.ch/en/insights/transformation/2026-ai-global-jobs-barometer-swiss-cut.html . Supports: PwC 2026 AI Jobs Barometer Swiss cut, AI skills becoming a hiring criterion. Seen 2026-10-31. Snippet only.
 - S23: https://algorithmwatch.org/en/ai-in-recruiting/ . Supports: older AlgorithmWatch work (2021-2022) on AI in recruiting at large Swiss employers (older, snippet summary only). Seen 2026-10-31. Snippet only.
 - S24: https://www.ge.ch/actualite/vous-etes-inscrit-au-chomage-utilisez-services-ligne-job-room-16-01-2025 . Supports: Geneva cantonal page naming Job-Room as the federal online platform for unemployment-insurance services (named only as a place to check). Seen 2026-10-31. Snippet only.
+- S25: https://thelocal.ch/20261209/in-which-sectors-are-you-most-likely-to-find-a-job-in-switzerland-in-2027 . Supports: December 2026 hiring and cuts outlook. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:** Thin. Verify the stages and language with the recruiter, whether a photo and certificates are wanted for that employer, and the current official rules on the SEM pages. Candidate reports are small, partly old and mostly for engineering roles.
 

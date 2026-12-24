@@ -2,7 +2,7 @@
 
 **Topic:** How the data science, ML engineer, applied scientist and GenAI interview loops at ten European and Southeast Asian technology companies are reported to work, built from live search research, with an evidence tag on every claim.
 
-**Target:** 10 companies  |  **Actual:** 10 (Spotify, Zalando, Booking.com, Klarna, SAP, Delivery Hero, Revolut, Wise, Grab, Shopee)  |  **Date:** 2026-10-31  |  **Status:** Complete (profiles merged, checked, reviewed)
+**Target:** 10 companies  |  **Actual:** 10 (Spotify, Zalando, Booking.com, Klarna, SAP, Delivery Hero, Revolut, Wise, Grab, Shopee)  |  **Date:** 2026-10-31, reviewed 2026-12-24  |  **Status:** Complete (profiles merged, checked, reviewed)
 
 **Scope note:** same profile layout as Parts 1-3. Each profile names the office or entity a source refers to where the source says (for example Spotify Stockholm, Zalando Berlin, Booking.com Amsterdam, Klarna Stockholm, SAP Walldorf versus SAP Labs India, Delivery Hero Berlin, Revolut London, Wise London or Tallinn, Grab Singapore, Shopee as the e-commerce arm of Sea Limited). Evidence about candidates based in India is general process evidence only: there are no visa, relocation, work-permit or legal claims here, and Book 8 (regions) points to official sources for those. Pay is out of scope in this book.
 
@@ -17,17 +17,17 @@
 | Company | Evidence | Data science loop as reported | Official statement on AI or process (as found) |
 |---|---|---|---|
 | Spotify (C1) | Thin | Recruiter screen, technical screen (Python, SQL, statistics), case study or take-home with presentation, hiring manager; round counts conflict (3 to 7) | Official AI notice covers the company's recruiting tools, humans decide; no stage list on the careers page |
-| Zalando (C2) | Thin to Medium (applied scientist) | Recruiter call, technical conversation, live coding for applied scientist, onsite of about five rounds in anecdotes | Official: stages vary by role; no candidate AI policy found |
+| Zalando (C2) | Thin to Medium (applied scientist) | Recruiter call, technical conversation, live coding for applied scientist, onsite of about five rounds in anecdotes | Official: stages vary by role; official blog covers AI for preparation only |
 | Booking.com (C3) | Thin | HR call, online test, case-study or presentation round, technical interviews; take-home reports mostly older | Official how-we-hire page (about 3 to 6 weeks); official AI-use guide: practice is fine, some technical roles may test AI use in a controlled setting, real-time AI not recommended |
-| Klarna (C4) | Thin | Online logic test with strict cut-offs, HR screen, technical task (ML or analysis take-home), presentation, team-fit | None found for candidates; AI is hiring context only |
-| SAP (C5) | Thin | HR screen, online assessment or take-home, technical interviews, manager discussion; no Walldorf or Berlin reports | None found for candidates |
+| Klarna (C4) | Thin | Online logic test with strict cut-offs, HR screen, technical task (ML or analysis take-home), presentation, team-fit | Older official careers page: abstract reasoning test, then interview rounds; no candidate AI policy found |
+| SAP (C5) | Thin | HR screen, online assessment or take-home, technical interviews, manager discussion; no Walldorf or Berlin reports | Official AI-use page: AI fine for preparation; not in live, phone, video or recorded interviews, or in online assessments |
 | Delivery Hero (C6) | Medium | Recruiter call, technical or live-coding interview, data science deep dive or case, hiring manager, bar raiser; official engineering loop plus 2025 reports | None found; official material older and for engineering |
 | Revolut (C7) | Thin | HR screen, online or take-home assessment, interviews; guides say 3 to 5 rounds; take-home reports are 2018-2020 | Official: an AI interview tool launched in April 2025, with a candidate option to request a non-AI interview |
 | Wise (C8) | Thin to Medium | HR screen, hiring-manager call, technical test or take-home, case study | Official: practical test or take-home common; AI encouraged for analysis and prototyping, fully AI-generated or uncredited work not accepted |
-| Grab (C9) | Thin | Recruiter call, online test or take-home for some roles, interviews of 30 to 60 minutes each | Official: about a month overall, stages of 30 minutes to 1 hour; no AI-tool policy found |
+| Grab (C9) | Thin | Recruiter call, online test or take-home for some roles, interviews of 30 to 60 minutes each | Official: about a month overall, stages of 30 minutes to 1 hour; analytics page names SQL, Python or R, data modelling and case studies; no AI-tool policy found |
 | Shopee (C10) | Thin | Online assessment (Python, SQL, LeetCode-style), about three rounds with a mini project in a small sample; generative AI questions in recent anecdotes | None found; ML roles are called Algorithm Engineer |
 
-Patterns across several of these profiles, each supported where tagged: take-home or case-study tasks recur at European fintechs and marketplaces (Spotify, Booking.com, Klarna, Revolut, Wise) [G]; some companies publish their own AI-use guidance for candidates, so read those first (Booking.com, Wise; Revolut on its AI interview tool) [G]; round counts and total timelines differ between sources everywhere, and only a few companies state their own (Booking.com, Grab) [G]. Treat these as topics to prepare, not as a promised process.
+Patterns across several of these profiles, each supported where tagged: take-home or case-study tasks recur at European fintechs and marketplaces (Spotify, Booking.com, Klarna, Revolut, Wise) [G]; some companies publish their own AI-use guidance for candidates, so read those first (Booking.com, Wise; Revolut on its AI interview tool) [G]; round counts and total timelines differ between sources everywhere, and only a few companies state their own (Booking.com, Grab) [G]. Treat these as topics to prepare, not as a promised process. Company events in 2025-2026 (a takeover offer for Delivery Hero, job cuts at Spotify, Zalando, Booking.com and Shopee, reported cuts at SAP) can change which teams are hiring; see each profile.
 
 ---
 
@@ -94,7 +94,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - Days 7-8: Product metrics and metric drops. Book 3 Part 8; Book 6 Part 1.
 - Days 9-10: Recommenders, ranking, ML design for ML roles. Book 1 Parts 7 and 11.
 - Days 11-12: Build a 10-slide case presentation on a public dataset and present it aloud [G]. Book 6 Part 10.
-- Days 13-14: Behavioural stories and two mocks. Book 6 Part 6; Book 9 when available [G].
+- Days 13-14: Behavioural stories and two mocks. Book 6 Part 6; Book 9 Part 1 [G].
 
 **Common mistakes:**
 - Spending all prep on algorithms when sources emphasise SQL, statistics and cases [S2][S6].
@@ -106,6 +106,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - Official: Spotify's AI notice says AI and automated tools help recruiters organise and evaluate information, and humans make selection, advancement and hiring decisions [S16]. This covers Spotify's tooling, not candidate AI use.
 - No official rule on candidate AI use in interviews was found; one guide says ask the recruiter [S12]. Ask in writing for each round [G].
 - Most candidate reports are 2016-2023; a few 2025-2026 reviews carry no detail [S11][S12]. No evidence of a recent loop redesign.
+- 9 December 2026: Spotify announced about 400 job cuts (about 5% of staff), proposed closing its Amsterdam office and said it would shrink engineering in Germany, concentrating work in Stockholm, London, New York, Singapore, Sao Paulo and Los Angeles; about 250 more roles may be affected in 2027, subject to consultation [S17][S18]. Confirm your requisition and location are still open.
 
 **Sources:**
 - S1: https://lifeatspotify.com/how-we-hire . Supports: official principles (fit as much as skill, inclusivity at each stage), official-domain warning; no stage list. Seen 2026-10-31. Snippet only.
@@ -124,6 +125,8 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S14: https://www.glassdoor.ca/Interview/Spotify-Interview-E408251-RVW68233661.htm . Supports: senior DS anecdote that each team repeats post-screen interviews. Seen 2026-10-31. Snippet only.
 - S15: https://pcdn-global.jobboardly.com/jobs/senior-data-scientist-music-mission-27b6d279 . Supports: Senior Data Scientist posting (experimentation, causal inference). Seen 2026-10-31. Snippet only.
 - S16: https://lifeatspotify.com/ai-notice . Supports: official AI notice; AI assists recruiters, humans decide. Seen 2026-10-31. Snippet only.
+- S17: https://techcrunch.com/2026/12/09/spotify-lays-off-400-people-as-part-of-broad-restructuring-exercise/ . Supports: December 2026 job cuts. Seen 2026-12-24. Snippet only.
+- S18: https://thenextweb.com/news/spotify-layoffs-400-jobs-netherlands-closure . Supports: proposed Netherlands office closure, engineering hubs, possible 2027 cuts. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Confidence in the broad shape (recruiter, technical, case or presentation, manager) is low to medium; in round count and timings, low.
@@ -203,7 +206,8 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - Assuming engineering-style loops (Codility, system design) apply to science roles without checking [S13].
 
 **Recent changes and AI-era notes:**
-- No Zalando policy on candidate AI use in interviews was found; a general tracker did not list Zalando [U]. Ask the recruiter in writing [G].
+- An official Zalando blog suggests AI tools for preparation (company research, practice interviews) [S17]; it gives no rule for AI during live coding or other rounds, and none was found. Ask the recruiter in writing [G].
+- January 2026: after buying About You, Zalando announced the closure of its Erfurt logistics site; trade press also reports job cuts in Berlin and a growing Bucharest location [S18]. Check the office and team on your requisition.
 - An April 2026 Glassdoor applied scientist review (negative, anecdotal) mentions repeated identical questions across five rounds [S16].
 - Postings for LLM and agentic AI roles show the topics the team works on (agents, RAG, prompt engineering), not interview content [S9][S10].
 - Zalando's recruiting team has publicly acknowledged rescheduling problems in one Glassdoor response (anecdotal context) [S12].
@@ -225,6 +229,8 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S14: https://jobs.zalando.com/en/how-we-hire . Supports: official how we hire page; stages flexible by role, general tips. Seen 2026-10-31. Snippet only.
 - S15: https://www.interviewquery.com/guides/zalando-outlet-data-scientist . Supports: Zalando Outlet DS and senior applied scientist reports (project walk-through, optimisation questions); secondary. Seen 2026-10-31. Snippet only.
 - S16: https://www.glassdoor.com/Interview/Zalando-Interview-RVW82275698.htm . Supports: Glassdoor applied scientist listing, 2026 negative report as summarised (anecdotal). Seen 2026-10-31. Snippet only.
+- S17: https://jobs.zalando.com/en/blog/interviewing-at-zalando-your-interview-your-way . Supports: official interview blog; AI tools for preparation. Seen 2026-12-24. Snippet only.
+- S18: https://www.modaes.com/global/companies/zalando-continues-to-cut-jobs-in-berlin-while-opening-a-facility-in-romania . Supports: Berlin job cuts and Romania site (trade press). Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Confidence: medium that applied scientist interviews include a one-hour live coding round (official); low for everything else, including round counts, durations and which questions recur.
@@ -308,6 +314,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - Official, recent: Booking.com publishes "How to use AI fairly and effectively in your Booking.com interviews". Using AI to practise is fine; for some technical roles it may test how you use AI in a controlled setting such as pair coding; real-time AI use in interviews, coding tasks or independent assessments is not recommended, nor is AI recording or transcription of interviews [S7]. Date of the page not shown in the snippet.
 - GenAI and agentic teams are hiring (postings in Tel Aviv and Amsterdam); no interview reports for them were found [S9][S10].
 - Older: take-home and presentation reports date from 2016 onwards and may no longer apply [S2][S13].
+- July 2025: Booking.com planned about 1,000 job cuts worldwide, with Amsterdam reported as heavily affected [S15]. No 2026 round was found.
 
 **Sources:**
 - S1: https://www.interviewquery.com/interview-guides/bookingcom-data-scientist . Supports: DS stages (HR call, online test, optional presentation), 2025 three-round report, experimentation and deep dives, 47-day figure (third-party guide plus Glassdoor summary). Seen 2026-10-31. Snippet only.
@@ -324,6 +331,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S12: https://www.datacamp.com/community/podcast/online-experiments-booking . Supports: 2018 podcast with Booking.com's experimentation director on hiring mindset (older). Seen 2026-10-31. Snippet only.
 - S13: https://jobrise.io/en/blog/booking-com-data-scientist-resume-interview-2026/ . Supports: third-party prep guide; take-home presented to team as an optional stage, pandas and scikit-learn readiness. Seen 2026-10-31. Snippet only.
 - S14: https://www.glassdoor.com.au/Interview/Booking-com-Interview-E256653-RVW65256550.htm . Supports: possibly the Feb 2025 Amsterdam hotel-pricing design report (anecdotal); page match is uncertain, from a result summary. Seen 2026-10-31. Snippet only.
+- S15: https://nltimes.nl/2025/07/16/bookingcom-cut-hundreds-jobs-amsterdam-part-global-restructure . Supports: July 2025 job cuts. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low-to-medium confidence in the overall shape (screen, online test or take-home, case interviews, alignment); low confidence in round counts, durations and which part applies to your team [S1][S2][S4].
@@ -335,12 +343,12 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 
 **Entity note:** Klarna is headquartered in Stockholm. Candidate reports below are mostly Stockholm, with one Berlin report and some Glassdoor pages with no city shown [S1][S8]. Each claim names the office where the source does. No India-office reports were found.
 
-**Evidence level:** Thin. No official Klarna interview-process page appeared. Evidence is anonymous Glassdoor reports (2011 to 2026, many for other roles) and commercial prep guides that disagree on take-home length and round counts [S1][S2][S5][S6].
+**Evidence level:** Thin. The only official process page found is an old, general application-process page [S16]. Most evidence is anonymous Glassdoor reports (2011 to 2026, many for other roles) and commercial prep guides that disagree on take-home length and round counts [S1][S2][S5][S6].
 
 **Roles seen in sources:** Data Scientist [S2][S3][S5]; Machine Learning Engineer (guides only, no first-hand report found) [S4][S5]; Analytics Manager, Data Analyst and Product Analyst (adjacent roles, used for process shape only) [S1][S10]; Senior Software Engineer (Stockholm, Mar 2026 listing, no content used) [S11].
 
 **Process overview (as reported):**
-1. Early online logic or cognitive test. Stockholm anecdotes: an 18-question logic test (2018), two logic tests with strict cut-offs for a 2019 data scientist, and in a 2023 analytics-manager review a logic test, a 15-minute HR call, then the logic test again proctored [S1]. A 2026 guide gives about 15 to 30 minutes for this round [S2].
+1. Early online logic or cognitive test. An older official page calls an online abstract reasoning test a required first step for all applicants, with a coding test possible for engineers, then a recruiter interview and two interview rounds [S16]. Stockholm anecdotes: an 18-question logic test (2018), two logic tests with strict cut-offs for a 2019 data scientist, and in a 2023 analytics-manager review a logic test, a 15-minute HR call, then the logic test again proctored [S1]. A 2026 guide gives about 15 to 30 minutes for this round [S2].
 2. HR or recruiter screen [S1][S6].
 3. Technical task for data science: exploratory analysis, an ML model, and deployment on a cloud provider (guide) [S3]. Anecdotes: train a credit risk model and deploy it behind an API on any cloud provider; one candidate said it took over 10 hours [S7]. Guides disagree on size: about 7 days and 10+ hours in one, a 3 to 4 hour take-home in another [S2][S5].
 4. Presentation of the case and technical deep dive, plus behavioural questions (guide) [S4][S5].
@@ -351,7 +359,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 
 | Round | Format | What is tested | Evidence |
 |---|---|---|---|
-| Logic or cognitive test | Online, timed | Pattern recognition, reasoning; strict cut-offs reported | [S1][S2] anecdotal |
+| Logic or cognitive test | Online, timed | Pattern recognition, reasoning; strict cut-offs reported | [S16] official, older; [S1][S2] anecdotal |
 | HR or recruiter screen | Call, about 15 to 30 minutes | Fit, motivation | [S1][S6] |
 | ML case or take-home | Remote, hours to days (sources disagree) | EDA, model, cloud deployment, credit risk or similar | [S3][S7] anecdotal |
 | Case presentation and technical deep dive | Interview | Explaining choices, deployment, reproducibility | [S4][S5] |
@@ -401,6 +409,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 **Recent changes and AI-era notes:**
 - Reported hiring context, not interview policy: in late 2024 Klarna's CEO said hiring had effectively stopped a year earlier because of AI, then in May 2025 said Klarna was hiring again for customer service [S12][S13]. A July 2026 Swedish headline reports a hiring freeze and AI investment; the article itself was not seen [S14].
 - No official Klarna statement on AI use in interviews was found. Claims of "AI fluency" as a hiring signal come from low-quality aggregator pages and are unverified [U].
+- February 2026 press coverage says Klarna expects headcount to fall from about 3,000 to under 2,000 by 2030, mainly by not replacing leavers [S17]. Expect few openings and confirm the role is still live.
 - Take-home reports mix 2019 to 2026; the Berlin report is May 2025 [S1][S8].
 
 **Sources:**
@@ -419,6 +428,8 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S13: https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/ . Supports: May 2025 reversal, hiring customer service agents again. Seen 2026-10-31. Snippet only.
 - S14: https://www.realtid.se/bors-finans/bank-fintech/klarna-fryser-anstallningar-och-satsar-pa-ai/ . Supports: July 2026 headline only; article not seen. Seen 2026-10-31. Snippet only.
 - S15: https://ophyai.com/blog/company-guides/klarna-interview-guide . Supports: third-party 2026 guide; Klarna reportedly has no single fixed process, ask the recruiter. Seen 2026-10-31. Snippet only.
+- S16: https://www.klarna.com/careers/tips-and-tricks/application-process/ . Supports: official page: abstract reasoning test, possible coding test, recruiter interview, two interview rounds; several years old. Seen 2026-12-24. Snippet only.
+- S17: https://fortune.com/2026/02/17/klarnas-ceo-dario-amodei-ai-white-collar-workforce-shrink-2030/ . Supports: February 2026 headcount plan. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low-to-medium confidence that a logic test, an ML case or take-home, and team and culture interviews feature for data science; low confidence in durations, take-home size and ML engineer specifics [S1][S2][S5].
@@ -428,12 +439,12 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 
 ### C5 SAP (Enterprise software; Walldorf, Berlin, SAP Labs India)
 
-**Evidence level:** Thin. No official SAP interview-process page appeared in any result, no Walldorf- or Berlin-specific interview report for data science or ML roles was returned, and the reports that did appear are few, mixed across locations and mostly older (2017-2022, with a few 2025-2026 items) [S1][S3][S6].
+**Evidence level:** Thin. SAP's official "How we hire" page is generic (the process varies by role, team and region) [S14] and it has an official AI-use page [S13]; no Walldorf- or Berlin-specific interview report for data science or ML roles was returned, and the reports that did appear are few, mixed across locations and mostly older (2017-2022, with a few 2025-2026 items) [S1][S3][S6].
 
 **Roles seen in sources:** Data Scientist (guide and Glassdoor summaries, location mostly not stated) [S1][S3]; Machine Learning Engineer in Bengaluru (anecdotal) [S4]; AI Engineer and Senior AI Engineer (Glassdoor, location not stated) [S6]; Senior and Lead Applied Research Scientist, Machine Learning Scientist and ML Engineer postings in Walldorf and Berlin (job listings only, no interview content) [S7]; Research Scientist (generic guide) [S8].
 
 **Process overview (as reported):**
-1. Application and recruiter or HR screen. A generic stage list (HR screen, technical assessment, manager discussion, final HR round) comes from a general review-site FAQ, not from a data science source [S9].
+1. Application and recruiter or HR screen. SAP's official page says a process may include recruiter and hiring manager interviews and technical or behavioural assessments [S14]. A generic stage list (HR screen, technical assessment, manager discussion, final HR round) comes from a general review-site FAQ, not from a data science source [S9].
 2. Online assessment or take-home. One guide lists an online technical assessment [S1]. Anecdotal Glassdoor items mention a take-home ML task (a Singapore candidate around 2018, a text-classification task) and a later report of a first-round take-home on AI/ML [S5]. A 2018 candidate reported a 3-day data challenge, then a manager phone chat about a past project (anecdotal, old) [S1].
 3. Technical interviews. A guide describes a behavioural interview, a technical panel mixing whiteboard-style data structures with situational prompts, and sometimes a hands-on coding round [S1]. A Bengaluru ML candidate reported two technical rounds, the first on basic to intermediate ML and the second deeper on deep learning (anecdotal) [S4]. A Feb 2026 "Senior AI Engineer" report (location not stated) describes a recruiter call, a technical round with a LeetCode-style problem and an ML system design question, then a hiring-manager conversation (anecdotal) [S6].
 4. Manager or panel round on past projects [S1][S4].
@@ -490,13 +501,15 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 **Common mistakes:**
 - Preparing only ML theory when reports mention medium-level coding and LeetCode-style items [S10][S6].
 - Being unable to go deep on your own project, which several reports centre on [S1][S6].
+- Using AI live in an interview or online assessment, which SAP's page does not allow [S13].
 - Using one location's report (for example Singapore or Bengaluru) as a Walldorf or Berlin template [S6].
 - Treating a decade-old report as the current loop [S1].
 
 **Recent changes and AI-era notes:**
-- No SAP candidate-facing AI-tool policy was found. Results only showed SAP selling a generative AI interview-question feature to customer interviewers, which says nothing about SAP's own hiring [S12].
+- SAP publishes rules on AI in recruiting: AI may help you prepare and format an application based on your real experience, but live prompts or scripts in video, phone or recorded interviews are not allowed, and AI support in online assessments (including coding) counts as cheating [S13]. SAP also says it records and transcribes interviews with a tool (BrightHire) [S13].
+- July 2026: SAP was reported to be limiting new hiring almost entirely to AI roles [S15]. Late November 2026 press reports said SAP was weighing at least 10,000 job cuts; SAP had not confirmed this [S16]. Confirm the role is still open.
 - Newer (2025-2026) reports in snippets: a Feb 2026 Senior AI Engineer report with coding plus ML system design, and a Dec 2025 Bengaluru-area report with medium-level coding; the older take-home items are from around 2018-2022 [S6][S10][S5].
-- Whether AI tools are allowed in your rounds: not found in sources, ask the recruiter [U].
+- The AI rule above covers candidates generally; ask whether a specific exercise permits AI [S13][G].
 
 **Sources:**
 - S1: https://www.interviewquery.com/guides/sap-data-scientist . Supports: 3-5 round data scientist outline, online assessment, behavioural, technical panel, 3-day data challenge (2018) and manager project chat, behavioural examples. Seen 2026-10-31. Snippet only (via search summary).
@@ -511,15 +524,21 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S10: https://www.glassdoor.com.hk/Interview/SAP-Interview-E10471-RVW97417593.htm . Supports: mirror of the data scientist report in S3; Glassdoor India data scientist summary (5 interviews: one-on-one, skills test, phone, presentation), medium-level coding, project explanation, setbacks and stakeholder questions; summary did not tie each detail to one URL. Anecdotal. Seen 2026-10-31. Snippet only.
 - S11: https://www.geeksforgeeks.org/?p=482694 . Supports: SAP Labs (India) on-campus 2021 associate developer experience, with ML concepts mixed in; campus, not data science. Anecdotal, older. Seen 2026-10-31. Snippet only.
 - S12: https://www.sap.com/use-cases/generating-interview-questions . Supports: SAP product page on generative AI for interviewer question generation; not a candidate policy. Seen 2026-10-31. Snippet only.
+- S13: https://jobs.sap.com/en/how-we-hire/use-of-ai-in-the-recruiting-process/ . Supports: official candidate AI rules and SAP's own AI tools. Seen 2026-12-24. Snippet only.
+- S14: https://jobs.sap.com/en/how-we-hire/ . Supports: official generic process description. Seen 2026-12-24. Snippet only.
+- S15: https://www.cio.com/article/4192663/sap-cuts-hiring-and-travel-to-fund-ai.html . Supports: July 2026 hiring limits. Seen 2026-12-24. Snippet only.
+- S16: https://www.khaleejtimes.com/business/sap-considers-at-least-10000-job-cuts-in-ai-restructuring-bloomberg-reports . Supports: late November 2026 report of possible cuts, unconfirmed by SAP. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
-- Confidence is low on round count, order and duration. Verify with the recruiter: number of rounds, whether there is a take-home, whether the loop is coding-heavy for your team, and whether AI tools are allowed.
+- Confidence is low on round count, order and duration. Verify with the recruiter: number of rounds, whether there is a take-home, whether the loop is coding-heavy for your team, and the current wording of the AI-use page [S13].
 - Verify the location and team for each interview: Walldorf, Berlin and SAP Labs India (Bengaluru and other cities) may differ and the evidence here is not location-specific [S6].
 - Check jobs.sap.com for the exact posting and its listed requirements [S7].
 - India-only candidates: the India items here are general process evidence only; this profile makes no statement on relocation or legal matters (see Book 8) [G].
 
 
 ### C6 Delivery Hero (Food and quick-commerce delivery; Berlin and other hubs)
+
+**Ownership note:** in July 2026 Uber announced a takeover offer for Delivery Hero, with 14 overlapping markets to be sold to SSW Partners [S14]; by late November 2026 Uber reported about 87% of shares, with regulatory clearances still pending and closing expected in the second half of 2027 [S15]. Ask which entity would employ you.
 
 **Evidence level:** Medium. An official careers page and an official tech-blog interview post exist, and several 2025 Glassdoor reports describe a similar five-step shape, but the official material is aimed at engineering and is dated (2019-2023), data-science reports are anecdotal and differ on round count, and no interview content for India or other hubs was found for data science [S1][S2][S4][S3].
 
@@ -595,7 +614,8 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - Official engineering post (2023) and a 2019 post describe live coding at every level and a bar raiser step; these are older and for engineering [S2].
 - 2025 reports: July 2025 five-round senior data scientist loop, June 2025 Berlin bar-raiser report, Dec 2025 data engineer report (anecdotal) [S4][S7][S8].
 - A generative-AI question about LLM policy compliance appeared in a July 2025 report, showing GenAI knowledge can be asked in data science loops (single anecdote) [S4].
-- No Delivery Hero candidate AI-tool policy was found; ask the recruiter [U].
+- No Delivery Hero rule on candidates using AI tools was found; ask the recruiter [U]. Its candidate privacy policy says some interviewers may use AI note-taking, with your prior consent [S16].
+- 2026: the Uber takeover offer (see the ownership note) may change teams and hiring plans before and after closing [S14][S15][G].
 
 **Sources:**
 - S1: https://careers.deliveryhero.com/howwehire . Supports: official statement that the number of stages and their order may vary by role. Seen 2026-10-31. Snippet only.
@@ -611,6 +631,9 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S11: https://dataford.io/interview-guides/delivery-hero-india/data-scientist . Supports: existence of a Delivery Hero India guide page with role description only; the only India Glassdoor item seen was a Navi Mumbai data analyst report (not data science). Seen 2026-10-31. Snippet only.
 - S12: https://interviewquery.com/interview-guides/delivery-hero-data-analyst . Supports: guide statement that take-homes mean analysing a dataset and presenting; case presentation to a panel; plus Glassdoor items in the same results (hiring manager round of 90 minutes, take-home, case with a head of function, deep-dive with live code; analytics-adjacent roles). Seen 2026-10-31. Snippet only.
 - S13: https://www.glassdoor.es/Entrevista/Delivery-Hero-Entrevista-E504556-RVW99675065.htm . Supports: June 2025 report with repeated questions on ML basics such as building a model (anecdotal; role not confirmed as ML engineer). Seen 2026-10-31. Snippet only.
+- S14: https://www.sec.gov/Archives/edgar/data/0001543151/000155278126000382/e26302_ex99-1.htm . Supports: Uber offer announcement and SSW Partners carve-out. Seen 2026-12-24. Snippet only.
+- S15: https://cryptobriefing.com/uber-technologies-deal-delivery-hero-takeover-results-2026-11/ . Supports: about 87% of shares, pending clearances, expected closing (secondary). Seen 2026-12-24. Snippet only.
+- S16: https://careers.deliveryhero.com/delivery-hero-candidate-privacy-policy . Supports: AI note-taking with consent. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium confidence on the shape (recruiter, technical, hiring manager, bar raiser, system design for senior engineering); low on exact data-science rounds and durations.
@@ -692,6 +715,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 **Recent changes and AI-era notes:**
 - April 2025: Revolut launched an AI-driven people product that includes an AI interview and summarisation tool, reported by industry press [S12]. This is a product announcement, and its scope in actual data-role hiring is not stated.
 - Official privacy notice for a Revolut interview process (official, undated in snippet) says candidates can ask for a non-AI interview before the interview by replying to the invitation or contacting the recruiter [S11].
+- Revolut's AI-interview privacy notice describes a voice interview on background, experience, working style and values; taking it is voluntary and asking for a non-AI interview does not count against you [S18].
 - June 2026 Glassdoor review (anecdotal, one person) says to expect AI to play a significant role in the technical evaluation with limited direct interaction [S13].
 - A commercial prep site says its HireVue round is scored by humans against a rubric, which conflicts with the AI-scoring reports; weighted low [S15][U].
 - Industry press reported a very large number of applications and slower hiring, and possible changes to the interview structure (details not in snippet) [S14].
@@ -716,6 +740,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S15: https://www.intervyo.co.uk/firms/revolut/hirevue . Supports: commercial prep-site claim that the HireVue round is scored by humans against a rubric. Seen 2026-10-31. Snippet only.
 - S16: https://justjoin.it/offers/revolut-data-scientist-krakow-data . Supports: a Kraków data scientist posting exists (pay content discarded). Seen 2026-10-31. Snippet only.
 - S17: https://www.fishbowlapp.com/post/hi-all-anyone-data-scientists-working-at-revolut-i-am-currently-at-the-final-interview-stages-for-a-data-scientist-remote-position . Supports: only that a candidate was at a final stage for a remote data scientist role; no process detail in the snippet. Seen 2026-10-31. Snippet only.
+- S18: https://www.revolut.com/legal/aiinterviewing-privacy-notice/ . Supports: official notice on the AI voice interview and opt-out. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Low confidence in round counts and order; guides say three, four or five stages and detailed take-home accounts are from 2018-2020 [S1][S2][S4].
@@ -726,6 +751,8 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 ### C8 Wise (fintech; London, Tallinn and other offices)
 
 **Entity note:** Wise (formerly TransferWise) lists engineering hubs in London, Tallinn and Budapest in one job-board posting [S12]. Offices named by sources: London (data scientist and data analyst reviews, 2019-2026) [S2][S3], Tallinn (a June 2025 review with role not shown, an April 2026 Data Science Intern review, and Senior Data Scientist reviews from 2017 and 2019 per a search summary) [S10][S14], Tallinn or Budapest (Servicing ML and Data Engineering team posting) [S11][S12]. No source gave a process specific to an India-based candidate.
+
+**Company note:** Wise moved its primary listing to Nasdaq in May 2026 and kept a London listing [S16]; this does not change what is known about interviews.
 
 **Evidence level:** Thin to Medium. Wise has official pages on the analytics case study and on AI use in recruitment [S5][S6], and several recent Glassdoor accounts exist, but there is no official page listing the data scientist or ML engineer rounds, accounts mix roles and offices, and ML engineer and applied scientist interviews are barely covered [S1][S2][S9].
 
@@ -817,6 +844,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S13: https://jobrise.io/en/blog/wise-ai-engineer-resume-interview-2026/ . Supports: third-party guide statement that Wise AI work uses real, messy financial data. Seen 2026-10-31. Snippet only.
 - S14: https://www.glassdoor.co.uk/Interview/Wise-Interview-E637715-RVW103747002.htm . Supports: an April 2026 Tallinn Data Science Intern account with a final non-technical round (the page-to-detail match is from a search summary). Anecdotal. Seen 2026-10-31. Snippet only.
 - S15: https://dataford.io/interview-guides/wise . Supports: five-stage description (online or take-home assessment, then live pair programming or case rounds) from candidate reports; third party. Seen 2026-10-31. Snippet only.
+- S16: https://www.morningstar.co.uk/uk/news/AN_1778496508356713400/wise-debuts-on-new-yorks-nasdaq%3b-keeps-lse-main-market-listing-.aspx . Supports: May 2026 Nasdaq listing. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:**
 - Medium-low confidence in the sequence: recent accounts agree on recruiter or manager screens, a technical test or take-home and a case or live round, but order and counts vary by role, team and office [S2][S3][S9].
@@ -839,7 +867,8 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 3. For some data roles, an online test or take-home: MCQ on statistics and ML, basic SQL and algorithm questions (Singapore, 2025, anecdotal) [S1]; a take-home SQL and data analysis assignment on a Grab-provided dataset (anecdotal) [S1]; a Python and SQL assessment of about two hours described as tough (Kuala Lumpur 2025 and Jakarta 2023, Data Engineer, anecdotal) [S5].
 4. Technical interviews. One Senior Data Scientist report (Kuala Lumpur, 2021, anecdotal): tech lead round on SQL, manager round on ML theory and past projects, director round on behavioural questions [S1]. One ML Engineer report (Kuala Lumpur, August 2025, anecdotal): four rounds, mostly technical with live coding, candidate expected to talk through reasoning [S6].
 5. Case study variants: a 2025 Data Scientist report mentions a case study covering stats and ML, then a long wait and rejection (anecdotal) [S1]; one sequence reported as HR, case study, hiring manager, hiring manager's boss (role not stated, anecdotal) [S4].
-6. Hiring-manager or senior-leader conversation focused on values and fit; the engineering blog says technical and cultural fit are weighed about equally and fit is critical at the end [S3].
+6. Official analytics page: the technical stage checks problem understanding, explanation of reasoning and efficient solutions in SQL and Python or R, plus data modelling and pipelines; some tracks also test metrics, experimentation, data quality or AI/ML, and case studies look at hypotheses and speed, cost and scale trade-offs [S12]. The general page also lists take-home work followed by a presentation [S13].
+7. Hiring-manager or senior-leader conversation focused on values and fit; the engineering blog says technical and cultural fit are weighed about equally and fit is critical at the end [S3].
 
 **Round by round:**
 
@@ -898,6 +927,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 
 **Recent changes and AI-era notes:**
 - Most recent anecdotes are 2025 (Singapore analytics, Kuala Lumpur ML engineer) and a 2026 Singapore engineering report of two coding and system design rounds plus a manager round (software engineering, anecdotal) [S1][S4]. Older ones are 2019 to 2023 [S5][S11].
+- Grab's hiring pages ask candidates to show curiosity about AI and its ethics [S13]; that is not a rule on tool use.
 - No Grab-specific policy on AI tools in interviews was found; a search returned only other companies' policies. Ask your recruiter [U].
 - Postings list Python, SQL and TensorFlow or PyTorch as common skills [S10].
 
@@ -913,6 +943,8 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S9. https://www.designgurus.io/answers/detail/what-is-the-grab-interview-process-like-round-by-round : third-party guide; stage list (software engineer) and values Heart, Hunger, Honour, Humility; snippet-only. Seen 2026-10-31.
 - S10. https://jobs.spacetalent.org/companies/grab-com/jobs/31801613-senior-data-scientist-recommendation-singapore : aggregator posting, Senior Data Scientist recommendation, Singapore; also builtinsingapore.com Lead Data Scientist posting (7 years, 3 years senior), jobs.spacetalent.org/companies/grab-com/jobs/40006807-senior-machine-learning-engineer-fulfilment, and a Principal ML Engineer marketplace simulation listing; may be stale; snippet-only. Seen 2026-10-31.
 - S11. https://leetcode.com/discuss/interview-experience/1169330/grab-sde1-bangalore-mar-2021-offer : title only, software engineer Bengaluru March 2021 (office evidence, not data science); also Naukri Code360 Grab Data Scientist entry (2 rounds, 3 coding problems, campus February 2023, location not stated) at https://www.naukri.com/code360/interview-experiences/grab/grab-interview-experience-on-campus-feb-2023-2 ; snippet-only. Seen 2026-10-31.
+- S12. https://www.grab.careers/en/how-we-hire/analytics/ : official analytics hiring page (SQL, Python or R, data modelling, case studies); snippet-only. Seen 2026-12-24.
+- S13. https://www.grab.careers/en/how-we-hire/general/ : official general hiring page (functional and behavioural interview, practical assessments, take-home presentation, AI mindset); snippet-only. Seen 2026-12-24.
 
 **Confidence and what to verify:** Low. Verify on grab.careers and with your recruiter: the stages for your team, whether there is a take-home or online test, which office runs the loop, and any rules on AI tools [S2]. Treat all round counts as anecdotal [U].
 
@@ -993,6 +1025,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - 2025-2026 anecdotes add generative AI questions (transformer details, generative recommendation, a generative AI discussion before a technical test) to an otherwise coding-plus-ML format [S6][S11].
 - Postings for LLM post-training, agent applications and agentic commerce roles exist in Singapore [S8][S13].
 - No Shopee policy on candidates using AI tools in interviews was found. Ask your recruiter [U].
+- June 2026: Shopee cut hundreds of developer roles (reported as about 8% of developers), including in Singapore, while Sea invests more in AI [S15]. Confirm the requisition is still open.
 - Older reports (2017-2022) predate these changes [S3].
 
 **Sources:**
@@ -1010,6 +1043,7 @@ Patterns across several of these profiles, each supported where tagged: take-hom
 - S12. https://fr.glassdoor.ca/Entretien/Shopee-Entretien-E1263091-RVW45562084.htm : first Glassdoor result for the take-home/case study query; search summary: Python and SQL online assessment (Jakarta 2025), 7 SQL plus 7 Python questions (Singapore 2022), analyst case study March 2026, 2024 Kuala Lumpur dashboard take-home; also https://www.interviewquery.com/guides/shopee-data-analyst (assessment portal, analyst); attribution uncertain; snippet-only. Seen 2026-10-31.
 - S13. https://sg.jobstreet.com/job/94981245 : posting title, AI Engineer LLM Algorithm Engineer (Agentic Commerce), Singapore; details not retrieved; snippet-only. Seen 2026-10-31.
 - S14. https://www.efinancialcareers.com/news/2019/09/shopee-data-jobs-singapore : 2019 article, Shopee data scientist degree preference per its careers site; old; snippet-only. Seen 2026-10-31.
+- S15: https://www.thestar.com.my/business/business-news/2026/06/10/seas-shopee-cuts-hundreds-of-developer-jobs-during-pivot-to-ai . Supports: June 2026 developer job cuts. Seen 2026-12-24. Snippet only.
 
 **Confidence and what to verify:** Low. Verify on Shopee's careers site and with your recruiter: which Sea or Shopee entity and office hires for your role, the stage list, whether an online assessment or mini project applies, and AI-tool rules [U]. Treat all round counts and durations as anecdotal.
 
