@@ -1,10 +1,10 @@
 # Book 9 — Part 4: Soft-Skill Scenarios (Weak versus Strong Responses)
 
-**Topic:** Sixty short 'what do you do right now' situations from data, ML and GenAI workplaces and interview rooms, each answered later with a weak response, a strong response, why it works and what the interviewer scores. Workplace categories: stakeholder conflict, ambiguity and shifting requirements, failure and ownership, influence without authority, team dynamics, ethics and judgement (privacy, bias, metric pressure, a data leak, an unsafe launch, an AI tool used against policy), communication, and remote and global teams; plus twelve interview-room situations (blanking, a question you cannot answer, disagreeing with the interviewer, a bad connection, a late or distracted interviewer, an inappropriate question, a live-coding stumble, a long take-home, pushback on your solution, 'any questions for us?', a surprise panel, an earlier mistake).
+**Topic:** Sixty-four short 'what do you do right now' situations from data, ML and GenAI workplaces and interview rooms, each answered later with a weak response, a strong response, why it works and what the interviewer scores. Workplace categories: stakeholder conflict, ambiguity and shifting requirements, failure and ownership, influence without authority, team dynamics, ethics and judgement (privacy, bias, metric pressure, a data leak, an unsafe launch, an AI tool used against policy), communication, and remote and global teams; plus fifteen interview-room situations (blanking, a question you cannot answer, disagreeing with the interviewer, a bad connection, a late or distracted interviewer, an inappropriate question, a live-coding stumble, a long take-home, pushback on your solution, 'any questions for us?', a surprise panel, an earlier mistake, and three on AI tools in interviews).
 
-**Target:** 60  |  **Actual:** 60 (⭐⭐⭐ 20, ⭐⭐ 26, ⭐ 14)  |  **Categories:** stakeholder conflict 6, ambiguity 6, failure and ownership 6, influence without authority 6, team dynamics 6, ethics and judgement 6, communication 6, interview room 12, remote and global 6  |  **Date:** 2026-10-31  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 60  |  **Actual:** 64 (⭐⭐⭐ 18, ⭐⭐ 30, ⭐ 16)  |  **Categories:** stakeholder conflict 7, ambiguity 6, failure and ownership 6, influence without authority 6, team dynamics 6, ethics and judgement 6, communication 6, interview room 15, remote and global 6  |  **Date:** 2026-10-31, refreshed 2026-12-24  |  **Status:** Complete (answers merged, checked, reviewed)
 
-**Scope note:** this part is editor guidance. The strong responses written in Wave B are templates to adapt, not scripts to memorise, and the sample lines are illustrative. It gives NO pay figures, NO legal advice and no advice to deceive anyone. Where a scenario is legal-adjacent (a privacy concern, a data leak, an inappropriate interview question, an AI tool used against policy) the response is to stay calm, escalate through the proper internal channel or the recruiter, ask compliance or HR how it is handled and check official sources; this book gives no legal advice. Cultural points are process-level only (written-first versus live, meeting conventions, handover habits), with no claims about what people of any nationality or background are like. Company claims come only through Book 7 profiles with their caveats; this part names no company. Numeric data-science trade-off scenarios belong to Book 6 Part 6, and story-style behavioural questions to Book 9 Parts 1 to 3, so these scenarios are short, present-tense decisions. Each block carries a frozen **Situation:** line; Wave B keeps it and adds the remaining labels. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; stars and difficulty tags are editorial judgements.
+**Scope note:** this part is editor guidance. The strong responses are templates to adapt, not scripts to memorise, and the sample lines are illustrative. It gives NO pay figures, NO legal advice and no advice to deceive anyone. Where a scenario is legal-adjacent (a privacy concern, a data leak, an inappropriate interview question, an AI tool used against policy) the response is to stay calm, escalate through the proper internal channel or the recruiter, ask compliance or HR how it is handled and check official sources; this book gives no legal advice. Cultural points are process-level only (written-first versus live, meeting conventions, handover habits), with no claims about what people of any nationality or background are like. Company claims come only through Book 7 profiles with their caveats; this part names no company. Numeric data-science trade-off scenarios belong to Book 6 Part 6, and story-style behavioural questions to Book 9 Parts 1 to 3, so these scenarios are short, present-tense decisions. Each block starts with a **Situation:** line. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; stars and difficulty tags are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch result snippet or summary only (see research_notes/Book9_Part04_sources.md). Public material is mostly question banks, coaching blogs and crowd-sourced pages (codemia.io, Yardstick, Dataford, Towards Data Science, KDnuggets), not employer rubrics. They support the themes (stakeholder conflict, ambiguity, ownership, blanking, live-coding recovery, async and time-zone friction) but almost never the concrete situations, which are editor-designed. Thin or empty in the search: rude or late interviewers, over-long take-homes, interview pushback on a solution, questions to ask the interviewer (searched, nothing returned), credit taken, data leaks and AI-tool policy at work, metric inflation. Those 'Asked at' lines say 'no public page found, editor-designed'.
 
@@ -83,7 +83,7 @@ committing. I am happy to send you a short note on it afterwards.
 - Over-claiming that a related method is "basically the same".
 - Not using the question as a chance to show learning habits; see Book 9 Part 1 Q5 on learning something new quickly.
 
-### S3 ⭐⭐⭐ 🟢 Interview room: your connection is poor and a loud background is leaking in
+### S3 ⭐⭐ 🟢 Interview room: your connection is poor and a loud background is leaking in
 **Asked at:** No public page found on this exact situation, editor-designed; remote-interview guides in the results (hirevire offshore-candidate and remote-first interview pages) treat clear communication as part of remote work, vendor and guide content; search snippets only, not opened
 **Situation:** Ten minutes into a video interview your audio starts cutting out, and a neighbour begins drilling. The interviewer keeps asking you to repeat yourself. You have no quiet room to move to.
 **Weak response:** Struggle on in silence, guess at what was said, and answer a question you did not hear properly; or get visibly irritated at the noise.
@@ -215,7 +215,7 @@ until [time] and if it is still open I would like thirty minutes with
 - Turning the update into a complaint about the data.
 - Not asking for the help you need.
 
-### S7 ⭐⭐⭐ 🟢 Remote and global: the only team meeting is at 10pm your time
+### S7 ⭐⭐ 🟢 Remote and global: the only team meeting is at 10pm your time
 **Asked at:** Time-zone friction is a recurring remote-work theme in the results (Dataford's cross-time-zone communication question, thoughtbot 'when async becomes the default', a Glassdoor candidate-reported overlap-hours question, techinterview.org's distributed-team playbook); the 10pm framing is editor-designed; search snippets only, not opened
 **Situation:** Your team is spread across three time zones. The weekly planning call falls late at night for you, and you have joined it for two months. You are starting to miss details because you are tired.
 **Weak response:** Keep joining silently until burnout, or start skipping the call without telling anyone, or complain in the channel that the time is unfair.
@@ -428,7 +428,7 @@ note the feedback next to it, then plan a test to settle it.
 **Common mistakes:** Silent fixing. Waiting days to be sure. Reporting the bug without an impact number. Blaming a colleague. Skipping the preventive check.
 
 ### S15 ⭐⭐⭐ 🟡 Communication: a CXO asks in a meeting why last week's metric dropped and you do not know yet
-**Asked at:** Explaining a metric change to a senior audience is a roadmap item in the plan's communication scenarios; no public page found for this in-the-room framing, editor-designed; Book 9 Part 2 Q17 covers being told you are wrong; search snippets only, not opened
+**Asked at:** Explaining a metric change to a senior audience is a common communication theme; no public page found for this in-the-room framing, editor-designed; Book 9 Part 2 Q17 covers being told you are wrong; search snippets only, not opened
 **Situation:** Mid-meeting the CXO points to a dip in a model metric and asks for the reason. You have seen the dip but have not diagnosed it. Several people look at you.
 **Weak response:** Invent a plausible cause on the spot, such as "probably seasonality" or "data drift", to fill the silence. Or say "I don't know" and stop there.
 
@@ -462,7 +462,7 @@ note the feedback next to it, then plan a test to settle it.
 ```
 "Hi, I wanted to check in on your half of the report, since we're due next week and I haven't heard back. Is something blocking you? I'm happy to jump on a call today. If it helps, we could narrow the scope of your section. Could we agree on what I can expect by Wednesday?"
 ```
-Then to the manager: "The report is due [date]. Their half isn't yet started to the agreed level, I've asked twice, and I'd like your steer on narrowing scope or moving part of it."
+Then to the manager: "The report is due [date]. Their half isn't at the agreed level yet, I've asked twice, and I'd like your steer on narrowing scope or moving part of it."
 
 **If they push back:** If the colleague says they are overloaded, ask what can wait and offer to help prioritise, while asking the manager to confirm. If asked whether you went over their head, say you spoke to them first and only escalated when the deadline was at risk.
 
@@ -488,7 +488,7 @@ Then to the manager: "The report is due [date]. Their half isn't yet started to 
 
 **Common mistakes:** Saying nothing. Publicly declaring the design flawed. Being vague ("something feels off"). Offering no solution. Pressing the point repeatedly after it has been answered.
 
-### S18 ⭐⭐⭐ 🟡 Ethics and judgement: you notice customer emails in a notebook open to the whole company
+### S18 ⭐⭐ 🟡 Ethics and judgement: you notice customer emails in a notebook open to the whole company
 **Asked at:** Data-leak and privacy prompts appear in responsible-AI and ethics question lists in the results (hirevire, vintti, Yardstick pages; snippets, not employer rubrics); the shared-drive case is editor-designed; search snippets only, not opened
 **Situation:** While browsing a shared drive you find a notebook with a table of customer email addresses and purchase history, visible to everyone in the company. It was saved by a colleague last month. You are not sure whether this is allowed.
 **Weak response:** Ignore it because it is not your notebook. Or message the whole company, delete the file yourself, or ask the colleague in public chat.
@@ -530,7 +530,7 @@ Then to the manager: "The report is due [date]. Their half isn't yet started to 
 
 ### S20 ⭐⭐⭐ 🔴 Ethics and judgement: your manager asks you to report the best of five runs as the headline number
 **Asked at:** A responsible-AI question list in the results asks about advocating for good practice despite pressure to speed up (Yardstick page, snippet); no public page found for metric inflation specifically, editor-designed; Book 6 Part 6 covers a multi-metric version with numbers; search snippets only, not opened
-**Situation:** You ran five versions of an experiment and one looks clearly better by chance-prone margins. Your manager wants that one in the board update and says the others are not needed. The deck goes out tonight.
+**Situation:** You ran five versions of an experiment and one looks better, by a margin that could easily be chance. Your manager wants that one in the board update and says the others are not needed. The deck goes out tonight.
 **Weak response:** Put the best run in the deck as the headline and say nothing about the other four, since your manager asked. Or refuse flatly and say the manager is wrong.
 
 **Strong response:** Talk to your manager before the deck goes out, with a solution rather than a lecture. Explain in one line that picking the best of five runs makes a result look stronger than it is, because some difference is expected by chance. Offer options that still give a clean headline: report the pre-planned metric; show all five runs in a small table or range; or call the best run exploratory and say it needs confirming on fresh data or a re-run. Ask which wording fits the board. If your manager still wants only the best run presented as fact, do not do it; ask for the claim to be worded honestly, and if still unresolved, take it through your company's escalation route or ask a senior colleague. Keep the tone cooperative and factual.
@@ -628,7 +628,7 @@ I would not brush them off, because they are new and nervous. I would say: "I am
 
 **Common mistakes:** Showing annoyance; over-explaining to fill silence; rushing past key points; assuming you have failed; complaining about the interviewer to others in the room; making a remark about their phone.
 
-### S25 ⭐⭐ 🟡 Interview room: the interviewer asks about your family plans
+### S25 ⭐ 🟡 Interview room: the interviewer asks about your family plans
 **Asked at:** Guides on inappropriate interview questions exist (Welcome to the Jungle, UMass Humanities and Arts career guide; snippets suggest staying calm, answering only what you are comfortable with or asking what they want to learn); this book makes no legal claim; search snippets only, not opened
 **Situation:** Near the end of a friendly chat the interviewer asks whether you plan to have children soon. The question has nothing to do with the work. You feel your answer might matter.
 **Weak response:** Either answer in detail because you fear what silence will cost you, or snap back that the question is inappropriate. The first shares more than you wish to and the second can make the room tense.
@@ -688,7 +688,7 @@ I would not brush them off, because they are new and nervous. I would say: "I am
 
 **Common mistakes:** Arguing the same point louder; folding without a reason; treating the pushback as hostile; claiming the complex model always wins; skipping any plan to monitor or compare.
 
-### S28 ⭐⭐ 🟡 Interview room: a one-to-one interview turns into a panel of four
+### S28 ⭐ 🟡 Interview room: a one-to-one interview turns into a panel of four
 **Asked at:** Only a candidate anecdote about an unannounced panel was found (a Fishbowl post, anecdotal) and general curveball advice (Welcome to the Jungle, WebRecruit); editor-designed; search snippets only, not opened
 **Situation:** You expected to meet one hiring manager. Three more people join, introduce themselves quickly and start asking questions in turn. You have prepared nothing for this format.
 **Weak response:** Look rattled, address only the person you prepared for, or complain that you were not told. Or answer rapidly and go off in all directions.
@@ -809,7 +809,7 @@ I need to flag a problem right now. A job I ran about ten minutes ago replaced [
 **Common mistakes:** Fixing first and telling later. Going around the approval. Vague messages ("some data issue"). Spending the message explaining why it was not your fault. Skipping the safeguard afterwards.
 
 ### S34 ⭐⭐ 🟡 Influence without authority: you want engineering to adopt your pipeline but they have their own roadmap
-**Asked at:** Plan.md names convincing engineering to adopt your pipeline as an influence-without-authority example; codemia.io pushback pages cover related prompts (snippet only); the case wording is editor-designed; Book 9 Part 1 Q27 covers the story form; search snippets only, not opened
+**Asked at:** Convincing engineering to adopt your pipeline is a typical influence-without-authority case; codemia.io pushback pages cover related prompts (snippet only); the case wording is editor-designed; Book 9 Part 1 Q27 covers the story form; search snippets only, not opened
 **Situation:** You built a feature pipeline that saves analysts time. The engineering team owns the platform and says it is not on their quarter's plan. You have no authority over their work.
 **Weak response:** Keep pitching the pipeline as a great idea and ask why they will not prioritise it, or complain to your manager that engineering is blocking you. Another weak move is to build around them and hand them a surprise.
 
@@ -824,12 +824,12 @@ I need to flag a problem right now. A job I ran about ten minutes ago replaced [
 I understand this is not on your plan for [quarter]. I am not asking you to change it. Could we try one small thing: a thirty-minute review of the design, and a pilot on [one use case] that I would maintain? Right now it saves analysts about [measured hours]. If it holds up, we can talk about the next step then. If not, I would like to know what would make it worth your time.
 ```
 
-**If they push back:** If they say they cannot support it, ask what they would need: security review, tests, ownership. Offer to do the part you can. For the story form of this skill see Book 9 Part 1 Q27 and Q11.
+**If they push back:** If they say they cannot support it, ask what they would need: security review, tests, ownership. Offer to do the part you can. For the story form of this skill see Book 9 Part 1 Q27 and Book 9 Part 1 Q11.
 
 **Common mistakes:** Pitching features instead of their benefits. Escalating over their heads first. Claiming savings you have not measured. Building something that creates maintenance work for them without asking. Taking a no personally.
 
 ### S35 ⭐⭐ 🟡 Influence without authority: you need another team's analyst but they have no reason to help
-**Asked at:** Cross-team influence appears in Book 9 Part 1 Q11 and Q35 as stories and in codemia.io pushback prompts; no public page found for this resourcing case, editor-designed; search snippets only, not opened
+**Asked at:** Cross-team influence appears in Book 9 Part 1 Q11 and Book 9 Part 1 Q35 as stories and in codemia.io pushback prompts; no public page found for this resourcing case, editor-designed; search snippets only, not opened
 **Situation:** Your project needs a week of an analyst's time from a team with its own targets. Their manager says yes in principle and nothing happens. Your own manager says to sort it out yourself.
 **Weak response:** Keep reminding the manager who said yes, or tell your own manager it is blocked and wait. Another weak move is to ask the analyst directly to do extra work on top of their targets without anyone agreeing.
 
@@ -869,7 +869,7 @@ I understand the date is fixed. A two-week test is my preference, but here are o
 **Common mistakes:** Lecturing on statistics. Saying "I told you so" afterwards. Agreeing to a launch with no monitoring. Going over the manager's head before offering options. Presenting the test as the only acceptable answer.
 
 ### S37 ⭐⭐ 🟡 Team dynamics: a colleague presents your analysis as their own in a team meeting
-**Asked at:** Plan.md lists credit taken by others as a team-dynamics example; the search found no page on it (a Yardstick emotional-intelligence page appeared; snippet only); editor-designed; search snippets only, not opened
+**Asked at:** Credit taken by others is a typical team-dynamics case; the search found no page on it (a Yardstick emotional-intelligence page appeared; snippet only); editor-designed; search snippets only, not opened
 **Situation:** At the weekly review a peer walks through slides built on your analysis and does not mention you. Your manager nods along. Nobody else knows the work was yours.
 **Weak response:** Interrupt in the meeting to correct them, or say nothing and stew, then complain to others. Both leave the real problem unresolved, and the first can look petty in front of your manager.
 
@@ -929,7 +929,7 @@ Before I run this, I want to check one thing. These contact details were collect
 **Common mistakes:** Silently complying. Silently refusing. Accusing the product manager of bad intent. Making legal claims you cannot support. Going outside the company first.
 
 ### S40 ⭐⭐ 🟡 Ethics and judgement: a teammate pastes customer data into a public AI chatbot
-**Asked at:** No public page found, editor-designed; AI-tool policy and disclosure are AI-era themes in this series (Book 9 Part 1 Q17 covers how you use AI tools; Part 2 Q39 how you disclose use); policy claims are by source quality; search snippets only, not opened
+**Asked at:** No public page found, editor-designed; AI-tool policy and disclosure are AI-era themes in this series (Book 9 Part 1 Q17 covers how you use AI tools; Book 9 Part 2 Q39 how you disclose use); policy claims are by source quality; search snippets only, not opened
 **Situation:** You see a colleague paste a customer support export into a public AI chat tool to speed up an analysis. Company policy, as you understand it, says not to do that. They are senior to you and in a hurry.
 **Weak response:** Say nothing because they are senior and busy, or confront them loudly in front of others. Another weak move is to join in because everyone does it.
 
@@ -944,7 +944,7 @@ Before I run this, I want to check one thing. These contact details were collect
 Hey, quick thing. I saw the support export go into [tool]. I thought our policy said customer data should not go into public AI tools, but I could be wrong. Could we check the policy together? If it is a problem, I think we should tell [security or privacy contact] now, since it is hard to undo. For the rest of the analysis, I can help with a masked sample or [approved tool].
 ```
 
-**If they push back:** If they say everyone does it, reply that you are happy to be wrong, and ask to confirm with the policy owner. If they ask you to keep quiet, say you cannot promise that for customer data, and that reporting it early is better for both of you. For your own use of AI tools see Book 9 Part 1 Q17, and for disclosure Part 2 Q39.
+**If they push back:** If they say everyone does it, reply that you are happy to be wrong, and ask to confirm with the policy owner. If they ask you to keep quiet, say you cannot promise that for customer data, and that reporting it early is better for both of you. For your own use of AI tools see Book 9 Part 1 Q17, and for disclosure see Book 9 Part 2 Q39.
 
 **Common mistakes:** Assuming bad intent. Public call-outs. Reporting before checking the policy. Doing your own cleanup. Staying silent because of seniority.
 
@@ -974,7 +974,7 @@ If you honestly find your message was unclear or missing context, say so plainly
 Thanks for coming back quickly, [Name]. I can see my note read as more negative than I meant, and I am sorry for that. The result matters because I want your plan to work. Could we take ten minutes today so I can show you exactly what the data says and what options we still have? I will post a short summary here afterwards so everyone has the same picture.
 ```
 
-**If they push back:** If they still insist the result is wrong, ask what they would expect to see if their plan were working and check that with them. If they are right about a gap, update the analysis and say what changed. If they want you to soften the conclusion, keep the conclusion and offer a clearer way to word it. If it stays heated, tell your manager, and keep the escalation factual. For message-writing practice, see Book 9 Part 2 Q41 (escalation messages) and Q13 (presenting a no-effect result).
+**If they push back:** If they still insist the result is wrong, ask what they would expect to see if their plan were working and check that with them. If they are right about a gap, update the analysis and say what changed. If they want you to soften the conclusion, keep the conclusion and offer a clearer way to word it. If it stays heated, tell your manager, and keep the escalation factual. For message-writing practice, see Book 9 Part 2 Q41 (escalation messages) and Book 9 Part 2 Q13 (presenting a no-effect result).
 
 **Common mistakes:**
 - Replying immediately and defensively on the thread.
@@ -983,7 +983,7 @@ Thanks for coming back quickly, [Name]. I can see my note read as more negative 
 - Telling the director privately about the stakeholder's reaction before talking to the stakeholder.
 
 ### S42 ⭐⭐ 🟡 Communication: a long email thread has fourteen replies and you are asked to summarise the decision
-**Asked at:** No public page found, editor-designed; Book 9 Part 2 Q45 covers summarising a design document and Q15 the weekly update; search snippets only, not opened
+**Asked at:** No public page found, editor-designed; Book 9 Part 2 Q45 covers summarising a design document and Book 9 Part 2 Q15 the weekly update; search snippets only, not opened
 **Situation:** A thread about whether to retrain a model has contradictory opinions and unclear owners. Your manager asks you to write the one-paragraph summary of where things stand. You are not sure a decision has been made.
 
 **Weak response:** Pick the loudest or latest opinion and write it up as "the decision", or paste a list of who said what. The first invents a decision; the second is not a summary.
@@ -1008,7 +1008,7 @@ Never claim consensus that is not in the thread. If you are unsure whether a dec
 Here is where the retraining thread stands. No decision has been made. Two options are on the table: retrain this quarter, or wait for [the next data refresh]. The open question is whether [the drift metric] is large enough to justify the cost, and the thread uses two different baselines for it. Nobody is named as owner yet. I suggest [role] owns the decision and I can prepare a one-page comparison by [date]. Please correct me if I have missed a conclusion.
 ```
 
-**If they push back:** If your manager says "just write that we are retraining", ask whether that decision was made somewhere outside the thread; if yes, write it with the source and date. If not, offer "proposed" wording and say you are not able to present it as agreed. For longer summaries, see Book 9 Part 2 Q45 (summarising a design document) and Q15 (weekly update).
+**If they push back:** If your manager says "just write that we are retraining", ask whether that decision was made somewhere outside the thread; if yes, write it with the source and date. If not, offer "proposed" wording and say you are not able to present it as agreed. For longer summaries, see Book 9 Part 2 Q45 (summarising a design document) and Book 9 Part 2 Q15 (weekly update).
 
 **Common mistakes:**
 - Declaring a decision because the thread went quiet.
@@ -1043,7 +1043,7 @@ This is a process habit; it is not about any region or culture, just how this ma
 I have noticed my meetings moved until I sent a document, so I will work written-first from now on. Could you share a pre-read you found useful, and how long it should be? I will send a one-page proposal by [day] with the problem, the proposal, the options and the decision I need from you. In the meeting I would use the time for questions and disagreements only. Afterwards I will post a short recap with owners and dates.
 ```
 
-**If they push back:** If the manager says the document was too long or too thin, ask for a specific example and adjust. If you really find some topics need live talk, propose a short call for those and say why. Do not claim you are "bad at writing"; say you are building the habit. For related how-tos, see Book 9 Part 2 Q15 (weekly status) and Q45 (summarising a design document).
+**If they push back:** If the manager says the document was too long or too thin, ask for a specific example and adjust. If you really find some topics need live talk, propose a short call for those and say why. Do not claim you are "bad at writing"; say you are building the habit. For related how-tos, see Book 9 Part 2 Q15 (weekly status) and Book 9 Part 2 Q45 (summarising a design document).
 
 **Common mistakes:**
 - Writing a long document nobody can read in the time available.
@@ -1051,7 +1051,7 @@ I have noticed my meetings moved until I sent a document, so I will work written
 - Treating written-first as a judgement on your ability.
 - Skipping the recap, so decisions stay in memory.
 
-### S44 ⭐⭐ 🔴 Interview room: you realise you gave a wrong answer an hour ago
+### S44 ⭐ 🔴 Interview room: you realise you gave a wrong answer an hour ago
 **Asked at:** No public page found, editor-designed; the own-your-error theme appears in data-science behavioural lists (resumegeni.com, codemia.io; snippet only), and a coaching result suggested answering a missed question in a follow-up email; search snippets only, not opened
 **Situation:** In the second round you stated a definition of regularisation incorrectly. Now, in the third round, you realise the mistake. The earlier interviewer may have shared notes.
 
@@ -1085,7 +1085,7 @@ Email version for the recruiter: "Thank you for the process so far. After the se
 - Stating the correction in a way that blames the earlier interviewer.
 
 ### S45 ⭐⭐ 🔴 Ambiguity: a stakeholder expects a classifier in a month and you have no labels
-**Asked at:** Plan.md lists no-labelled-data as an ambiguity example; interview lists mention vague problem statements (Yardstick, Towards Data Science snippets); the labelling-expectation case is editor-designed; Book 2 and Book 6 cover technical options; search snippets only, not opened
+**Asked at:** Missing labelled data is a typical ambiguity case; interview lists mention vague problem statements (Yardstick, Towards Data Science snippets); the labelling-expectation case is editor-designed; Book 2 and Book 6 cover technical options; search snippets only, not opened
 **Situation:** A team wants a model that flags risky support tickets by the end of the month. No tickets have ever been labelled and nobody has time to label them. They already told their director it is coming.
 
 **Weak response:** Promise a classifier by month-end anyway (and quietly train on guesses), or say "we cannot do it without labels" and leave. The first delivers something untrustworthy under a director's name; the second leaves the team stuck.
@@ -1131,7 +1131,7 @@ I want to be open about what is possible by the end of the month. We have no lab
 3. Offer options with costs: delay the launch; launch with that language excluded or routed to a fallback or human review; launch with a clear limitation and monitoring plus a dated fix; or launch as planned with the gap accepted by a named person.
 4. Recommend one, say why, and write down the decision and who made it.
 5. Do not discuss it outside the company or go around your manager; if you are ignored on a serious harm, use the escalation routes in your company policy, such as compliance or HR, and check official sources. This book gives no legal advice.
-Book 6 Part 6 Q13 works through a numeric fairness trade-off; this is the same duty on a Friday afternoon.
+Book 6 Part 6 Q13 works through a numeric fairness trade-off; this is the same duty under launch pressure.
 
 **Why it works:** It treats a late finding as information the decision-makers need, not a blame event. You protect users and the team by making the risk visible and the choices concrete, without pretending to own the launch call.
 
@@ -1224,7 +1224,7 @@ Thanks for the time earlier, I know the roadmap is full. I have written up what 
 - Not recording that the model is limited without it.
 
 ### S49 ⭐ 🟡 Influence without authority: a peer team keeps rebuilding what yours already built
-**Asked at:** Cross-team standards and influence themes appear in Book 9 Part 1 Q35 and Q48 as stories; no public page found for this duplication case, editor-designed; search snippets only, not opened
+**Asked at:** Cross-team standards and influence themes appear in Book 9 Part 1 Q35 and Book 9 Part 1 Q48 as stories; no public page found for this duplication case, editor-designed; search snippets only, not opened
 **Situation:** Another team's data scientists have built three features that already exist in your shared library, because they did not know about it. You would like a common standard, but neither team reports to you.
 
 **Weak response:** Send a group email saying "we already built this" or complain to your manager. It sounds like blame, and the other team learns only that you were annoyed.
@@ -1249,7 +1249,7 @@ Thanks for the time earlier, I know the roadmap is full. I have written up what 
 I noticed your team built [feature] and it overlaps with our shared library, so I think we made it hard to find. I would like to fix that. Could I give you and your team a short walkthrough? I would also like to know what was missing, because if it was something we should add, I can do it. If it is useful, we could set up a shared feature list and a quick check before anyone builds a new feature. I will keep it light.
 ```
 
-**If they push back:** If they say your library is not good enough, ask for specifics and fix the top item. If they prefer their own, ask what makes it better and consider adopting it. If the duplication continues, take the evidence to both managers as a shared cost, not a complaint. Compare your own stories in Book 9 Part 1 Q35 and Q48.
+**If they push back:** If they say your library is not good enough, ask for specifics and fix the top item. If they prefer their own, ask what makes it better and consider adopting it. If the duplication continues, take the evidence to both managers as a shared cost, not a complaint. Compare your own stories in Book 9 Part 1 Q35 and Book 9 Part 1 Q48.
 
 **Common mistakes:**
 - Announcing the duplication to a wide audience.
@@ -1412,7 +1412,7 @@ I have been trying the daily updates for [two weeks]. They help me see what othe
 **Common mistakes:** Blind fixes. Silence to downstream users. Blaming the colleague. No log of what you changed. Never asking for a handover template afterwards.
 
 ### S57 ⭐ 🔴 Stakeholder conflict: your manager promised a client-facing team a feature without asking you
-**Asked at:** Plan.md lists a launch date your model cannot meet as a stakeholder-conflict example; Book 6 Part 6 Q1 covers the numeric version, and this scenario is the manager-promised, you-find-out variant; editor-designed, senior-leaning; search snippets only, not opened
+**Asked at:** A launch date your model cannot meet is a typical stakeholder-conflict case; Book 6 Part 6 Q1 covers the numeric version, and this scenario is the manager-promised, you-find-out variant; editor-designed, senior-leaning; search snippets only, not opened
 **Situation:** In a meeting you learn that your manager told another department that your model would be available next month. You had not been told. The date is not realistic.
 **Weak response:** Contradict your manager in front of the other department, or say nothing and quietly work towards an impossible date. Both damage trust, in different ways.
 
@@ -1471,7 +1471,7 @@ I have been trying the daily updates for [two weeks]. They help me see what othe
 
 **Common mistakes:** Going around the owner. Making it about their competence. Arriving with no data. Offering no fallback. Giving up silently.
 
-### S60 ⭐ 🔴 Ethics and judgement: leadership wants a customer-facing chatbot live before the safety tests finish
+### S60 ⭐⭐ 🔴 Ethics and judgement: leadership wants a customer-facing chatbot live before the safety tests finish
 **Asked at:** A responsible-AI list in the results asks for an example of advocating responsible practice despite pressure to expedite (Yardstick, snippet); Book 2 covers evaluation and guardrails technically; senior-leaning, editor-designed wording; search snippets only, not opened
 **Situation:** You asked for two weeks of red-team testing on an LLM chatbot. A senior leader wants it live this week because a competitor announced something. The tests so far have found a few harmful answers.
 **Weak response:** Say yes to the date and hope nothing goes wrong, or refuse flatly and say it is unsafe without offering any alternative. Staying silent and shipping while privately worried is the worst.
@@ -1491,3 +1491,129 @@ I have been trying the daily updates for [two weeks]. They help me see what othe
 
 **Common mistakes:** Pure refusal. Silent compliance. Exaggerating the risk. Going over the leader's head first. Treating a few harmful answers as unimportant.
 
+### S61 ⭐⭐⭐ 🟡 Interview room: you are asked to change your take-home live, and part of it was written with an AI tool
+**Asked at:** Follow-up rounds that walk through or extend a take-home, and differing AI-tool rules between employers, are reported in current public guides; search snippets only, not opened; the scenario is editor-designed
+**Situation:** Your take-home allowed AI tools. In the review round the interviewer asks you to add a time-based split to your pipeline. The function you must change is one an assistant drafted and you only skimmed.
+**Weak response:** Pretend you wrote every line, start editing without reading it, and guess at what it does. Or say "the AI wrote that part" and stop, as if that closes the matter.
+
+**Strong response:** Be straight and then take ownership. Say that an assistant drafted this function, that you checked what you checked, and that you want a minute to read it before changing it. Read it aloud line by line: inputs, what it returns, where the split happens now. State the change and the risk you are guarding against (for example future rows leaking into training). Make a small edit, then check it with something visible such as the date ranges and row counts of each side. If you find a flaw in the original, say so and fix it. The code went out under your name, so speak about it as yours.
+
+**Why it works:** The round is testing whether you understand what you submitted. Honest reading and checking shows that. A bluff tends to fail at the next question, and blaming the tool suggests you would ship unread code at work.
+
+**What the interviewer scores:**
+- Honesty about how the code was produced.
+- Ability to read and reason about unfamiliar code calmly.
+- Verification after the change, not just a run without errors.
+- Ownership of the submission.
+
+**Say it like this:**
+```
+An assistant drafted this function and I reviewed it less closely than the rest,
+so let me read it properly before I change it. It takes the full table and splits
+at random. For a time-based split I will sort by date, cut at one point, and then
+print the date range and row count on each side to confirm nothing overlaps.
+That random split was a real weakness in what I submitted, and I am glad to fix it.
+```
+
+**If they push back:** "So you did not check your own work?" Agree that this part got less checking than it should have, say what you did check, and what you would check now. If the rules of the task had not allowed AI, do not argue your way round it: say what happened truthfully and accept their decision.
+
+**Common mistakes:**
+- Claiming full authorship when asked directly.
+- Editing before reading.
+- Treating "it runs" as proof it is right.
+- Submitting a take-home you cannot explain; before submitting, practise changing it without help.
+
+### S62 ⭐⭐ 🟡 Interview room: the round does not allow AI tools and you are tempted to use one
+**Asked at:** Employers are reported to differ, with some allowing assistants in interviews and others forbidding them; search snippets only, not opened; the scenario is editor-designed
+**Situation:** The recruiter said no AI tools for this video round. You are stuck on a question, an assistant is open on your second screen, and the interviewer asks, "Are you looking at something else?"
+**Weak response:** Glance across and read the answer while pretending to think, or deny it when you were looking.
+
+**Strong response:** Do not use it. Better still, close it before the round starts so the choice does not come up. If asked, answer truthfully: say what is on the screen, close it, and offer to share your full screen. Then go back to the problem out loud: what you know, where you are stuck, and what you would try. If you did read something from it, say so; a short honest admission is better than a story. Being stuck is something you can recover from (see S2). If the rules are unclear before a round, ask the recruiter in writing what is allowed, including notes, documentation and editor autocomplete.
+
+**Why it works:** The interview is judging trust as well as skill. An answer you cannot build on unaided also tends to show at the first follow-up, and hidden help can end the process.
+
+**What the interviewer scores:**
+- Following the stated rules.
+- Truthfulness under a direct question.
+- Problem-solving when you do not know.
+- Calm recovery.
+
+**Say it like this:**
+```
+I have another window open on my second screen. Let me close it now, and I am
+happy to share my whole screen. I have not used it for this answer. Back to the
+problem: I know how to do the first part, I am unsure about the second, and here
+is what I would try first to find out.
+```
+Use the third sentence only if it is true. If you did read from the window, say that instead.
+
+**If they push back:** "How do we know?" Offer what you can: full screen sharing, a fresh question, or reasoning through the same one step by step. Do not get offended. If they end or discount the round, accept it politely and ask the recruiter what happens next.
+
+**Common mistakes:**
+- Assuming rules from one employer apply to another.
+- Leaving assistants and chat windows open.
+- A defensive or elaborate denial.
+- Preparing only with a tool beside you, so that working alone feels unfamiliar.
+
+### S63 ⭐⭐ 🟡 Interview room: in an AI-assisted coding round, the assistant gives confident code you have not checked
+**Asked at:** AI-assisted coding rounds are reported at some employers in current public guides; search snippets only, not opened; the scenario is editor-designed
+**Situation:** The round allows the built-in assistant. It produces thirty lines that compute retention by cohort. The output looks plausible, time is short, and the interviewer is watching.
+**Weak response:** Paste it, run it once, and announce that it works. Or refuse to use the tool at all although the round is built around it.
+
+**Strong response:** Treat the code as a draft from a colleague. Before running it, say what it should do: the cohort definition, the retention window and the denominator. Read the key lines for exactly those three. Then test on a tiny example you can work out by hand, including one awkward case such as a user with no later activity. Narrate what you accept, what you change and why. Ask the assistant for small pieces rather than the whole solution, so you can check each. If time runs out, state which parts you have verified and which you have not.
+
+**Why it works:** The tool can write code; your judgement is what is being observed. A hand-checked case is quick and catches the errors that look plausible, such as a wrong denominator.
+
+**What the interviewer scores:**
+- Clear specification before prompting.
+- Reading and testing generated code.
+- Catching errors and explaining the fix.
+- Honesty about what is unverified.
+
+**Say it like this:**
+```
+Before I trust this, here is what it should do: group users by first active month,
+and divide those active in a later month by everyone in that cohort. I will check
+the denominator line, then run three users I can count by hand, including one who
+never comes back. If the numbers match my hand count I will run it on the full table.
+```
+
+**If they push back:** "We are short of time, just run it." Run it, and say the hand check is still pending and takes about a minute. If they tell you to skip it, do so and state the result as unverified.
+
+**Common mistakes:**
+- Accepting code because it runs.
+- Long vague prompts, then long unread output.
+- Silent reading, so the interviewer cannot see your judgement.
+- Not knowing what the round allows; ask before you start.
+
+### S64 ⭐⭐ 🟡 Stakeholder conflict: a customer insists on an autonomous agent and you think a rules workflow is better
+**Asked at:** Customer-facing AI roles (often titled forward-deployed or similar) are reported as growing and testing ambiguous client requests; search snippets only, not opened; the scenario is editor-designed, and see Book 9 Part 1 Q52 and Book 9 Part 2 Q51
+**Situation:** A customer's sponsor says, "We want an agent that handles refunds end to end." The process has a few fixed steps, mistakes cost money, and your company is keen to win the work.
+**Weak response:** Agree to everything because the customer asked, or tell them agents are hype and they need a simple script.
+
+**Strong response:** Start with the outcome they want: faster handling, lower cost, fewer errors or fewer handoffs. Walk through a few real cases together and sort the steps into fixed rules, judgement calls and irreversible actions. Then propose in their terms: a rules workflow for the fixed steps, a model only where the input is messy, such as reading a free-text complaint, and human approval for payments above a limit they choose. Say what would justify more autonomy later (measured accuracy on their cases, clear audit logs) and agree a date to review it. Tell your own team early, since this may change the size of the deal. The customer decides; you make the trade-off visible.
+
+**Why it works:** You keep their goal and change only the means. A staged path gives them something to announce, limits the damage a wrong action can do and produces evidence for the next step.
+
+**What the interviewer scores:**
+- Discovery before proposing.
+- Matching the tool to the task and the risk.
+- Honesty despite commercial pressure.
+- A path forward rather than a refusal.
+
+**Say it like this:**
+```
+I want you to get the result you are after, so can we look at ten real refund
+cases together? Many of the steps look fixed, and a simple workflow would do
+those predictably. I would use a model to read the customer's message, and keep
+a person approving larger payments. Once we have measured it on your cases, we
+can decide together how much more it should do on its own.
+```
+
+**If they push back:** "Our leadership has already promised an agent." Offer to build the same design with the model choosing among a small set of safe actions, and help the sponsor describe it accurately. If they insist on unchecked payments, put the risk in writing and involve your manager before anyone builds it.
+
+**Common mistakes:**
+- Arguing about the word "agent" instead of the outcome.
+- Promising accuracy you have not measured.
+- Hiding doubts to win the deal.
+- No off switch, limit or log in the proposal.

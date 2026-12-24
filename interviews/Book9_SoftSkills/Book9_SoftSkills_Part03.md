@@ -2,9 +2,9 @@
 
 **Topic:** How to handle the values, offer and HR conversations of a data science, ML engineer or GenAI interview loop. Leadership-principle and values questions written so they work for any company (ownership, customer focus, bias for action, disagree and commit, diving deep, earning trust, raising the bar, simplifying, delivering despite obstacles, candour, long-term thinking, values under pressure); negotiation and pay-conversation process without numbers (answering an expectations question, asking for the range, redirecting a question about current pay, comparing offers by components, countering, asking for time, declining, competing offers and deadlines, non-pay terms such as scope, start date, remote arrangements, learning support, title and level, pay talks after a layoff); and the HR round (why us, why now, notice period and joining timeline, relocation, references, background verification as a process, other offers, a counter-offer from the current employer, gaps, job changes, a layoff, a performance issue, remote and hybrid work, long-term plans, startup versus large company).
 
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 17, ⭐⭐ 22, ⭐ 11)  |  **Groups:** leadership and values 18, negotiation and pay-conversation process 16, HR round 16  |  **Date:** 2026-10-31  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 50  |  **Actual:** 53 (⭐⭐⭐ 17, ⭐⭐ 25, ⭐ 11)  |  **Groups:** leadership and values 19, negotiation and pay-conversation process 17, HR round 17  |  **Date:** 2026-10-31, refreshed 2026-12-24  |  **Status:** Complete (answers merged, checked, reviewed)
 
-**Scope note:** this part is editor guidance for the leadership, offer and HR conversations in data, ML and GenAI hiring. The answers in Wave B are templates, not scripts to memorise, and each ends with a prompt to use your own real example. It gives NO pay figures and NO negotiation numbers: scripts use placeholders such as [your target range] and [their number]. It gives NO legal advice: where a topic is legal-adjacent (notice-period terms, questions about current pay, background checks, work authorisation) the advice is to ask the recruiter or HR how it is handled and to check official sources. Company claims come only through Book 7 profiles (Part 1 for Amazon, Google, Meta, Microsoft and Netflix; Part 3 for Atlassian, Visa and Mastercard) with their caveats, or through tagged sources. Leadership-principle names used in this part (for example ownership, customer obsession, bias for action, disagree and commit) come from the editor's memory of Amazon-style lists and are editor knowledge: check the company's current list, because older guides cite 14 principles and Amazon's own guide mentions 16 (Book 7 Part 1, Amazon). Behavioural stories in general belong to Book 9 Part 1, communication to Part 2, and numeric data-science trade-off scenarios to Book 6 Part 6. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part is editor guidance for the leadership, offer and HR conversations in data, ML and GenAI hiring. The answers are templates, not scripts to memorise, and each ends with a prompt to use your own real example. It gives NO pay figures and NO negotiation numbers: scripts use placeholders such as [your target range] and [their number]. It gives NO legal advice: where a topic is legal-adjacent (notice-period terms, questions about current pay, background checks, work authorisation) the advice is to ask the recruiter or HR how it is handled and to check official sources. Company claims come only through Book 7 profiles (Part 1 for Amazon, Google, Meta, Microsoft and Netflix; Part 3 for Atlassian, Visa and Mastercard) with their caveats, or through tagged sources. Leadership-principle names used in this part (for example ownership, customer obsession, bias for action, disagree and commit) come from the editor's memory of Amazon-style lists and are editor knowledge: check the company's current list, because older guides cite 14 principles and Amazon's own guide mentions 16 (Book 7 Part 1, Amazon). Behavioural stories in general belong to Book 9 Part 1, communication to Part 2, and numeric data-science trade-off scenarios to Book 6 Part 6. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch result snippet or summary only (see research_notes/Book9_Part03_sources.md). The searches returned prep blogs, career sites, HR-guide pages, forum threads and Glassdoor reviews, not employer rubrics. They agree on themes more than on wording. 'Asked at' lines name guide families; 'commonly reported in public guides' is used only where a snippet supports the theme. Thin coverage: Meta and Microsoft values questions (no snippet), offer deadlines and extension requests, negotiating scope and level, learning budgets, pay talks after a layoff, performance-plan questions, why-not-a-startup; those lines say 'editor-designed' or 'no public page found'. India-specific HR material is mostly guide-site and forum content (anecdotal). Star counts and difficulty tags are editorial.
 
@@ -163,7 +163,7 @@ How to use the convention: before any call, fill each bracket with your own rese
 - Honesty: a range you could actually accept.
 
 **Make it yours:**
-- Research the role from sources you trust (job posts that show ranges, peers, public pay-range listings and peers) and write the range in your private notes.
+- Research the role from sources you trust (job posts that show ranges, public pay-range listings and peers) and write the range in your private notes.
 - Decide your minimum before the call, and keep it private.
 - List two package items you care about besides pay, such as [learning support] or [remote days].
 - Say the sample aloud three times in your own words.
@@ -235,7 +235,7 @@ email by [date].
 - Asking only about the headline pay.
 - Never asking and then assuming.
 - Pushing hard when the recruiter has already said they cannot share it yet.
-- How a company handles range disclosure differs; ask the recruiter or HR and check official sources. This book gives no legal advice.
+- How a company handles range disclosure differs. Some places now require employers to share ranges, and EU countries are adopting pay transparency rules unevenly (late-2026 search snippets only), so check the current position. Ask the recruiter or HR and check official sources. This book gives no legal advice.
 
 ### Q6 ⭐⭐⭐ 🟢 Why do you want to join our company?
 **Asked at:** Why-this-company is a standard HR-round question (Naukri's data-scientist HR list includes why you want to work in the organisation; hyring and goodspace HR guides); Book 7 Part 3 lists why-Visa among Visa's behavioural topics (third-party); commonly reported in public guides; search snippets only, not opened
@@ -578,6 +578,7 @@ Once I know the scope, I will happily share what I am looking for: [your target 
 - What if they insist? "I ask what the process needs and why, and I decide what to share. I stay polite and honest."
 - Would you share it if asked in writing at offer stage? "Ask HR what form is used and how it is checked, and read official guidance first."
 - What if they refuse to give their range? "Say I am flexible for the right role and ask when we can discuss it."
+- Does it matter which country the role is in? Yes. Some places limit questions about pay history or require ranges to be shared, and the rules are changing (for example, EU countries were still at different stages with the Pay Transparency Directive in late 2026, per search snippets). Check the current official position for that country; do not assume a ban or the lack of one.
 
 **Common mistakes:**
 - Giving a figure before you know the role.
@@ -636,7 +637,7 @@ Hi [name], thank you for the call today. To confirm: you will send the written o
 - Showing disappointment.
 - AI-era note: do not read a script from a tool during the call; a natural tone matters more than perfect wording.
 
-### Q15 ⭐⭐⭐ 🟡 You have two offers. How do you compare them by components rather than by one headline figure?
+### Q15 ⭐⭐ 🟡 You have two offers. How do you compare them by components rather than by one headline figure?
 **Asked at:** General offer-comparison advice (guides on what to negotiate beyond the headline figure, for example Apartment Therapy, Airswift and Kolenda pages) lists components such as start date, title, leave and flexibility; the component-table framing is editor-designed; search snippets only, not opened
 **Say this first (1 line):** I put both offers into one table of components, weight each by what matters to me, and compare the whole package over time, not one headline figure.
 
@@ -679,6 +680,7 @@ Start date | [A] | [B] | [ ]
 ```
 
 **Follow-ups:**
+- What if both show the same total package but the monthly amount differs? "I ask each employer for the component breakdown and compare what is paid monthly, what is deferred and what is conditional." For India, see Q51.
 - What if one offer has equity? "Ask how it works and the conditions in writing; treat it as uncertain until you understand it, and check official sources for any tax question."
 - How do you decide if it is close? "Choose the one that matches my top priority, and ask one side whether a gap can be closed."
 - Do you tell them about the other offer? "Only truthfully, and only when it helps the conversation."
@@ -1124,7 +1126,7 @@ Thanks, [your name]
 - Asking about relocation terms as if they were guaranteed.
 - Treating relocation as only a pay question rather than also team, place and timeline.
 
-### Q26 ⭐⭐ 🟢 Can you provide references, and who would you choose and why?
+### Q26 ⭐ 🟢 Can you provide references, and who would you choose and why?
 **Asked at:** References are listed in background-verification guides as a typical pre-joining step (instahyre, factohr, jobrise); asked-in-interview wording is editor-designed; the process varies by employer; search snippets only, not opened
 **Say this first (1 line):** Yes, I can; I would choose people who have seen my work closely, and I will check with them before sharing their details.
 
@@ -1338,7 +1340,7 @@ Company note: frugality is an Amazon-style principle name (editor knowledge; che
 - No honest cost.
 - Reciting the principle name instead of the story.
 
-### Q31 ⭐⭐ 🟡 An offer comes in below what you hoped. What steps do you follow to make a counter, using placeholders for your own targets?
+### Q31 ⭐⭐⭐ 🟡 An offer comes in below what you hoped. What steps do you follow to make a counter, using placeholders for your own targets?
 **Asked at:** Guides on negotiating an offer cover asking for a better package and bundling terms (money and career sites in the results); the step-by-step counter framing is editor-designed; placeholders only; search snippets only, not opened
 **Say this first (1 line):** I would like to make this work, so here is what would get me to a yes, and I will explain why.
 
@@ -2145,7 +2147,7 @@ Would it be possible to discuss that, or agree a review at [date] with written g
 - Overstating your past scope.
 - Raising it after accepting.
 
-### Q49 ⭐ 🔴 You were laid off. How do you explain it in the HR round?
+### Q49 ⭐⭐ 🔴 You were laid off. How do you explain it in the HR round?
 **Asked at:** Layoff-explanation guides (designgurus, 4 Corner Resources; career blogs) advise one or two factual sentences without blame; commonly reported in public guides; search snippets only, not opened
 **Say this first (1 line):** I say it in one or two factual sentences, without blame, and move straight to what I did and what I want next.
 
@@ -2231,3 +2233,127 @@ Ask HR how references and past performance records are handled at this employer,
 - Having no change to point to.
 - A long, emotional account.
 
+### Q51 ⭐⭐ 🟡 Two offers in India show the same total package on paper. How do you work out what each pays you in hand, and what has changed with the new labour codes?
+**Asked at:** Editor-designed offer-stage question; India's labour codes are reported in force since 21 November 2025, with central rules notified in May 2026 (Press Information Bureau and law-firm notes, search snippets only, not opened)
+**Say this first (1 line):** A matching total can give different monthly pay, so I ask both employers for a line-by-line breakdown and compare monthly, deferred and conditional parts separately.
+
+**Structure:** Ask, sort, compare (editor guidance [G]; process only, not tax or legal advice).
+1. Ask for the written breakdown: basic and other components, employer and employee retirement contributions, gratuity, insurance, variable and one-time items.
+2. Sort each into three buckets: paid to you monthly; set aside for later (such as retirement contributions or gratuity); conditional (variable, joining or retention items with terms).
+3. Ask HR for an estimated monthly in-hand figure and what it assumes.
+4. Know why it may differ now: the codes use one definition of "wages" and, as widely reported, limit how much of total pay can sit in excluded allowances (about half). Some contributions are calculated on wages, so structures have been changing.
+5. Ask whether the structure in the offer already reflects the new rules, and check tax choices with a qualified adviser or official sources.
+
+**Strong sample answer (spoken):**
+*Illustrative; replace with your own offers.*
+"I would not compare the two totals. I would ask each HR team for the full breakdown and an estimate of monthly in-hand pay, with the assumptions written down. Then I put each line in one of three groups: what reaches my account every month, what is set aside for me later, and what depends on conditions like performance or staying a certain time. Two offers with the same total can differ a lot across those groups. I know the labour codes have changed how wages are defined, which can move money between take-home pay and retirement benefits, so I would ask whether each structure already reflects that. Then I decide based on what I need now and what I value later, along with the role itself."
+
+**Weak version (and why it fails):** "The totals are equal, so I pick the better brand." It ignores what is monthly, what is deferred and what may never be paid.
+
+**What the interviewer scores:**
+- Component thinking, not one headline figure.
+- Clear, polite questions to HR.
+- Awareness that rules changed, without stating them more firmly than you know them.
+- Separating guaranteed from conditional.
+
+**Make it yours:**
+- Draw the three buckets for your current pay slip.
+- Write the questions you would send HR.
+- Decide how much monthly pay you need before weighing anything deferred.
+- Check the current official position before relying on any rule; details and state rules may differ.
+
+**Script (copy and adapt):**
+```
+Hi [name], thank you for the offer. So that I can compare accurately, could you share:
+1. The full component breakdown, including employer contributions and gratuity.
+2. An estimate of monthly in-hand pay, and the assumptions behind it.
+3. Which items are variable or conditional, and their terms.
+4. Whether this structure already reflects the current labour codes.
+Thank you, [your name]
+```
+
+**Follow-ups:**
+- *Is more set aside for later worse?* "Not necessarily. It is still value, but I cannot spend it this month, so it depends on my needs."
+- *What about gratuity?* "Ask when it applies to your type of contract; reports say fixed-term employees now qualify after a shorter service period. Confirm with HR and official sources."
+
+**Common mistakes:**
+- Comparing totals only.
+- Counting one-time or conditional items as monthly pay.
+- Quoting a rule from a social media post.
+- Treating this as tax or legal advice.
+
+### Q52 ⭐⭐ 🟡 Tell me about a time you proposed something bigger or different from what you were asked to do.
+**Asked at:** Think-big and invent style prompts belong to Amazon-style principle lists (editor knowledge; check the company's current list); Book 7 Part 1 (Amazon, C3) reports behavioural questions tied to the Leadership Principles, anecdotal and third-party
+**Say this first (1 line):** I delivered on the real need first, showed that a wider version was worth it with a cheap test, and let the owner decide.
+
+**Structure:** STAR (see "STAR and CARL" in Book 9 Part 1).
+1. Situation: the request as given.
+2. Task: the larger problem you saw behind it, and your evidence.
+3. Action: how you tested the idea cheaply, who you brought in, how you protected the original ask.
+4. Result: what was adopted, what was not, and why.
+5. Reflection: how you judge when to widen scope.
+
+**Strong sample answer (spoken):**
+*Illustrative template; replace with your own story.*
+"I was asked to automate one team's weekly report. While gathering requirements I learned that [two other teams] built almost the same thing by hand, each with its own definition of [the metric]. I did not want to delay what I had been asked for, so I delivered the report first. In parallel I wrote one page showing the overlap, the time it cost and a shared version we could try with one more team. My manager agreed to [a short trial]. The second team adopted it. The third did not, because their need really was different, and I had assumed it was not. The shared definition has held since. I learned to show a bigger idea with a small piece of proof, and to check each team's need before promising it fits."
+
+**Weak version (and why it fails):** "They asked for a report, but I decided they needed a whole platform, so I built one." It ignores the request, has no permission and no evidence.
+
+**What the interviewer scores:**
+- Seeing past the literal request.
+- Evidence and a small test before a large investment.
+- Still delivering what was asked.
+- Honesty about the part that did not land.
+
+**Make it yours:**
+- Find a request where you saw a wider pattern.
+- Write the evidence that made you think so.
+- Name who decided and what you did not do without agreement.
+- Keep the scale honest; a small example is fine.
+
+**Follow-ups:**
+- *What if they had said no?* "I would have finished the original task, noted the opportunity and raised it again only with new evidence."
+- *How did you avoid scope creep?* "Two separate items with separate dates, and the original one first."
+
+**Common mistakes:**
+- A grand idea with no result or test.
+- Dropping the original deliverable.
+- Presenting a manager's idea as yours.
+- Using the principle's name instead of the story.
+
+### Q53 ⭐⭐ 🟢 This role expects set office days, or hours that overlap another region. Are you comfortable with that?
+**Asked at:** Editor-designed HR-round screening question; terms vary by employer and role, so ask the recruiter
+**Say this first (1 line):** Answer yes, no or yes with a stated limit, then ask what the pattern looks like in practice.
+
+**Structure:** Clarify, answer, confirm (editor guidance [G]).
+1. Ask what is expected: which days, which hours, how often, and whether it can change.
+2. Give your honest position.
+3. State any fixed limit now, not after joining.
+4. Offer what you can do, and ask for the agreed pattern in writing.
+
+**Strong sample answer (spoken):**
+*Illustrative; say only what is true for you.*
+"Thanks for raising it early. Could you tell me what it looks like day to day: which days in the office, and how late the overlap usually runs? Office days are fine for me. On hours, I can take calls into the evening [a few] days a week, but I cannot do that every day, because of [a brief reason, if you wish to give one]. If the team's overlap is mostly within [window], that works well. I have worked with another region before, using written handovers so that not everything needed a live call. If this is close to what you need, could we note the expected pattern in the offer?"
+
+**Weak version (and why it fails):** "Yes, anything is fine," followed by complaints after joining. Or a flat no with no question about what is actually needed.
+
+**What the interviewer scores:**
+- An honest answer you can keep.
+- Questions before assumptions.
+- A clear limit, stated without drama.
+- Practical ideas for working across hours.
+
+**Make it yours:**
+- Decide your real limits for days, hours and travel before the call.
+- Recall how you handled a schedule across places or shifts.
+- Prepare two questions about how the team works now.
+
+**Follow-ups:**
+- *What if it becomes every day?* "I would raise it early with the effect and suggest a rota or handovers."
+- *Is this a deal breaker?* "Answer truthfully; if it is, say so kindly so neither side loses time."
+
+**Common mistakes:**
+- Agreeing to get through the round.
+- Sharing more private detail than you want to.
+- Not asking how often "occasionally" is.
+- Relying on a verbal promise of flexibility.

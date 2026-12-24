@@ -1,10 +1,10 @@
 # Book 9 — Part 1: Behavioural Interviews, Levels and the STAR/CARL Framework
 
-**Topic:** The general behavioural round for data science, ML engineer and GenAI candidates. How to structure a story (STAR and CARL), what interviewers tend to expect at junior, mid, senior and staff level, and 50 behavioural questions: tell me about yourself and why this role, a proud project, failure and mistakes, conflict, disagreement, ambiguity, prioritisation, deadlines, feedback given and received, leading without authority, mentoring, learning fast, working with engineers, product managers and non-technical partners, ethics and judgement, remote and cross-time-zone work, motivation and career goals, why leave, strengths and weaknesses, changing your mind, data that contradicts intuition, using AI tools responsibly, questions to ask the interviewer, and level-specific questions for junior, mid, senior and staff.
+**Topic:** The general behavioural round for data science, ML engineer and GenAI candidates. How to structure a story (STAR and CARL), what interviewers tend to expect at junior, mid, senior and staff level, and behavioural questions: tell me about yourself and why this role, a proud project, failure and mistakes, conflict, disagreement, ambiguity, prioritisation, deadlines, feedback given and received, leading without authority, mentoring, learning fast, working with engineers, product managers and non-technical partners, ethics and judgement, remote and cross-time-zone work, motivation and career goals, why leave, strengths and weaknesses, changing your mind, data that contradicts intuition, using AI tools responsibly, questions to ask the interviewer, the project deep-dive, when not to use AI, and level-specific questions for junior, mid, senior and staff.
 
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 17, ⭐⭐ 22, ⭐ 11)  |  **Date:** 2026-10-31  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 50  |  **Actual:** 53 (⭐⭐⭐ 18, ⭐⭐ 23, ⭐ 12)  |  **Date:** 2026-10-31, refreshed 2026-12-24  |  **Status:** Complete (answers merged, checked, reviewed)
 
-**Scope note:** this part is editor guidance for the behavioural round. It is not a script to memorise: the answers in Wave B are templates with placeholders and clearly illustrative details, and every one ends with a prompt to use your own real example. It gives no pay or negotiation figures and no legal advice; where a point touches legal or pay matters, ask the recruiter or HR and check official sources. Data-science trade-off and stakeholder scenarios that carry numbers belong to Book 6 Part 6 and are not repeated here; communication craft goes to Book 9 Part 2, leadership principles, negotiation process and HR scripts to Part 3. Company evidence is cited only from the Book 7 profiles, with their tags and caveats. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part is editor guidance for the behavioural round. It is not a script to memorise: the answers are templates with placeholders and clearly illustrative details, and every one ends with a prompt to use your own real example. It gives no pay or negotiation figures and no legal advice; where a point touches legal or pay matters, ask the recruiter or HR and check official sources. Data-science trade-off and stakeholder scenarios that carry numbers belong to Book 6 Part 6 and are not repeated here; communication craft goes to Book 9 Part 2, leadership principles, negotiation process and HR scripts to Part 3. Company evidence is cited only from the Book 7 profiles, with their tags and caveats. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch result snippet or summary only (see research_notes/Book9_Part01_sources.md). The searches returned prep-site and vendor question lists, a few Towards Data Science and KDNuggets pieces and some commercial coaching pages. They agree on themes but not on exact wording, and none is a company rubric. 'Asked at' lines therefore name guide families, and 'commonly reported in public guides' is used only where a snippet supports the theme. Search coverage was thin for cross-time-zone work, mentoring, questions to ask the interviewer, and any rubric that maps behavioural criteria to level; those items say 'no public page found, editor-designed'. Star counts and difficulty tags are editorial.
 
@@ -179,7 +179,7 @@ Close: "I'm happy to go deeper on [project], if useful."
 - Saying you want "any data role".
 - Over-flattery that sounds scripted.
 
-### Q3 ⭐⭐⭐ 🟢 What are your two biggest strengths and one real weakness as a data or ML practitioner, and what are you doing about the weakness?
+### Q3 ⭐⭐ 🟢 What are your two biggest strengths and one real weakness as a data or ML practitioner, and what are you doing about the weakness?
 **Asked at:** General HR-style questions listed on aggregator pages (Glassdoor data science question pages, Prepfully and InterviewPal job-change-reason pages, an edX data-industry sample list); commonly reported in public guides; behavioural rounds appear in the Book 7 Part 1 profiles (Google, Microsoft, Amazon, Meta; see those profiles for their evidence tags and caveats); search snippets only, not opened
 **Say this first (1 line):** My strengths are [strength 1] and [strength 2], each with an example, and my real weakness is [genuine, fixable weakness], which I am working on in a specific way.
 
@@ -795,6 +795,8 @@ Close: "I'm happy to go deeper on [project], if useful."
 - Would you tell us if you used AI on a take-home? "Yes. I would follow the stated rules, and say what I used it for and what I checked."
 - When would you not use AI? "When the data is private, when I cannot verify the answer, or when the task is to show my own reasoning."
 - How do you catch subtle errors? "Test on small cases I can compute by hand, and compare with a trusted reference."
+- Do you use agents that edit files or run commands? Say only what is true, for example: "Yes, on a branch with limited access. I read the diff and run the tests myself, and I do not give it production credentials."
+- Could you do this without the assistant? "Yes for the core work." Some interview rounds allow no tools, so practise explaining and writing code unaided too.
 
 **Common mistakes:**
 - Claiming you never need to check it.
@@ -803,7 +805,7 @@ Close: "I'm happy to go deeper on [project], if useful."
 - Using AI to write this answer. Live follow-up depth is how rehearsed or AI-written stories are found out.
 - Blaming the tool instead of owning the check.
 
-### Q18 ⭐⭐ 🟢 Why are you looking to leave your current role, or why did you leave your last one?
+### Q18 ⭐⭐⭐ 🟢 Why are you looking to leave your current role, or why did you leave your last one?
 **Asked at:** General HR-style questions listed on aggregator pages (Glassdoor data science question pages, Prepfully and InterviewPal job-change-reason pages, an edX data-industry sample list); commonly reported in public guides; behavioural rounds appear in the Book 7 Part 1 profiles (Google, Microsoft, Amazon, Meta; see those profiles for their evidence tags and caveats); search snippets only, not opened
 **Say this first (1 line):** I explain what I am moving towards in a sentence or two, keep the reasons about growth and fit, and say nothing negative about my current or past team.
 
@@ -899,7 +901,7 @@ I would also like to contribute by [what you can give the team].
 - Making it all about what you will get and nothing about what you will give.
 - Copying an AI or website answer that does not match your real CV.
 
-### Q20 ⭐⭐ 🟢 What kind of work energises you, and what kind of work drains you, in data or ML?
+### Q20 ⭐ 🟢 What kind of work energises you, and what kind of work drains you, in data or ML?
 **Asked at:** No public page found for this exact wording, editor-designed; HR-style career and motivation questions of this kind appear on aggregator lists (Glassdoor data science question pages, Prepfully and InterviewPal pages, an edX data-industry sample list); commonly reported in public guides; see the Book 7 Part 1 profiles for company-specific process evidence and caveats.
 **Say this first (1 line):** I am energised by solving open problems with data and seeing people use the result, and drained by work with no clear purpose or no feedback, and I know how to manage that.
 
@@ -939,7 +941,7 @@ I would also like to contribute by [what you can give the team].
 - Listing only technical tasks and skipping people and impact.
 - Reading a polished answer that does not match your own experience, which falls apart when asked for an example.
 
-### Q21 ⭐⭐ 🟢 Describe the team and manager style in which you do your best work, and one situation where you adapted to a different style.
+### Q21 ⭐ 🟢 Describe the team and manager style in which you do your best work, and one situation where you adapted to a different style.
 **Asked at:** No public page found for this exact framing, editor-designed; the theme is adjacent to prompts in general behavioural guides; search snippets only, not opened
 **Say this first (1 line):** I do my best work with a manager who sets clear goals and leaves me room on the method, and I have learned to adapt when the style is different by asking for what I need instead of waiting.
 
@@ -1866,7 +1868,7 @@ What I propose: [fix and date], and I will update you by [time].
 
 **Common mistakes:** Making the senior person the villain. Pushing back in public. No alternative. A story where you were simply right and everyone agreed.
 
-### Q44 ⭐ 🟡 A teammate relied heavily on AI-generated code or analysis and it contained errors. Tell me about a time something like this happened and how you handled it.
+### Q44 ⭐⭐ 🟡 A teammate relied heavily on AI-generated code or analysis and it contained errors. Tell me about a time something like this happened and how you handled it.
 **Asked at:** 2026 AI-era behavioural guides (TheInterviewGuys, TechInterview.org, Tredence, PrachHub and FacePrep pages list daily AI-tool use, catching AI mistakes and judgement on when to use AI; PrachHub attributes one set to Amazon engineering loops, which is secondhand); commonly reported in public guides; search snippets only, not opened
 **Say this first (1 line):** I check AI output like any colleague's work, so when a teammate's AI-assisted work had errors, I helped fix it and agreed a review habit without blaming them.
 
@@ -2111,3 +2113,122 @@ What I propose: [fix and date], and I will update you by [time].
 
 **Common mistakes:** A plan with no cuts. Inflated scope. No evidence. Omitting the people who were told no.
 
+### Q51 ⭐⭐⭐ 🔴 Project deep-dive: walk me through one project end to end. I will stop you and ask why at each step.
+**Asked at:** Editor-designed wording; project deep-dive rounds are reported in 2026 interview guides (for example a Prepfully Amazon data scientist guide), search snippets only, not opened; Book 7 profiles carry company-specific round descriptions
+**Say this first (1 line):** I will give the one-minute version first, the problem, my part and the result, and then you can take me into any step.
+
+**Structure:** A map first, then depth on demand. STAR is too short for a 30 to 60 minute round, so prepare layers.
+- Map (60 seconds): user and decision, data, approach, how it was evaluated, how it shipped, result, your role.
+- Data: source, size, label definition, known problems, how you split it.
+- Choices: the baseline, what you chose instead and what you rejected, and why.
+- Evaluation: the metric, why that metric, the comparison, and what the number does not show.
+- Production and after: how it was served, monitored and owned; what broke; what you would change.
+
+**Strong sample answer (spoken):**
+*Illustrative; replace every detail with your own.*
+"The short version: [users] needed to [decision], and it was slow and inconsistent. I owned the data work and the model; a colleague owned serving. We started with a rule baseline, then a [model type]. I split the data by time, because a random split would have leaked future information. The main metric was [metric], chosen because a miss cost more than a false alarm. It beat the baseline by [measured amount] offline, and the live check showed a smaller gain, which I think came from [reason, and how sure you are]. It runs as a [batch or online] job, and we watch [two signals]. If I did it again I would fix the labels before modelling. Where would you like to go deeper?"
+
+**Weak version (and why it fails):** "We used XGBoost, then a transformer, and accuracy was 95%." It is a list of methods. It gives no decision, baseline, split, metric reason or personal role, and the first "why that?" has no answer.
+
+**What the interviewer scores:**
+- Whether you did the work: detail that holds up three "why" questions deep.
+- Judgement: baselines, alternatives and trade-offs.
+- Honest evaluation: leakage, offline against live, limits of the number.
+- Clear separation of your part from the team's.
+- Saying "I do not know" or "that was a colleague's part" when true.
+
+**Make it yours:**
+- Pick one project you can defend at every layer, ideally recent.
+- Draw the system on one page from memory; some rounds are in person or on a whiteboard with no tools.
+- For each choice, write the alternative and the reason in one line.
+- Rehearse with a friend who keeps asking "why" and "how do you know".
+- Remove confidential names and numbers; say that you are doing so.
+
+**Follow-ups:**
+- "What was the hardest bug?" Give the symptom, how you narrowed it down and the fix.
+- "What if you had ten times the data or traffic?" Name the first part that would break and what you would change.
+- "What would you do differently today?" One technical change and one change in how you worked.
+
+**Common mistakes:**
+- Starting with the model and not the problem.
+- A project you only watched.
+- Numbers you cannot explain.
+- A twenty-minute monologue with no pause for questions.
+- A polished AI-written summary that falls apart under the second follow-up.
+
+### Q52 ⭐⭐ 🟡 Tell me about a time you decided not to use AI, an LLM or an agent for a task. Why, and what did you do instead?
+**Asked at:** Editor-designed; judgement on when to use AI is listed in 2026 AI-era behavioural guides (TechInterview.org, PrachHub and similar pages), search snippets only, not opened
+**Say this first (1 line):** I chose the simpler option because the task needed something we could verify and afford, and I can say what would have changed my mind.
+
+**Structure:** CARL (see the STAR and CARL section at the top of this part).
+- Context: the task, and who suggested or expected AI.
+- Action: your criteria (cost of a wrong answer, can it be checked, data sensitivity, latency and cost, is a rule or query enough), what you compared, and how you explained the choice.
+- Result: what you built instead and how it did.
+- Learning: the condition under which you would use AI next time.
+
+**Strong sample answer (spoken):**
+*Illustrative; replace with your own real example.*
+"A product manager asked for an agent to route incoming requests. There were only [a handful of] request types, a wrong route cost a day, and the team had to explain each decision. I tested two options on [a set of past requests]: keyword rules with a small classifier, and a language model. The model was a little better on messy text, but slower, costlier per request and harder to debug. I proposed the classifier, with the unclear cases going to a person. I showed the comparison so it did not sound like I was against AI. We shipped it, and most requests routed without help. I also wrote down what would change the decision: many new request types, or too many cases landing on the person."
+
+**Weak version (and why it fails):** "I do not trust AI, so I wrote it by hand." No criteria, no comparison and no openness to change. It reads as resistance, not judgement.
+
+**What the interviewer scores:**
+- Criteria tied to the task, not to taste or fashion.
+- A real comparison, even a small one.
+- How you disagreed with an expectation without sounding dismissive.
+- Knowing when the answer would flip.
+
+**Make it yours:**
+- Recall a task where AI was tempting and you did something simpler.
+- Write your two or three criteria.
+- Say what you compared, and on how many cases.
+- If you have no such case, say how you would decide on a task from your own work.
+
+**Follow-ups:**
+- "Would you decide the same today?" Say what has changed since (model quality, price, your data) and what you would re-test.
+- "What did the stakeholder say?" Give their real concern and how you answered it.
+
+**Common mistakes:**
+- A story that is only about distrust.
+- No measurement.
+- Claiming the simple option was better on everything.
+- Hiding that you used an AI tool somewhere else in the same work.
+
+### Q53 ⭐⭐ 🟡 How has your role changed since AI tools became part of the work? What do you own now that you did not before?
+**Asked at:** Editor-designed; AI fluency is reported to be assessed through work scenarios (Irish Times, July 2026, and an Indeed employer guide), search snippets only, not opened
+**Say this first (1 line):** Less of my time goes on first drafts and more on framing, checking and deciding, and here is one thing I now own because of that.
+
+**Structure:** Before, now, proof. Not a full STAR answer.
+- Before: one or two tasks that used to take most of your time.
+- Now: what the tools do, and what you still do yourself.
+- New ownership: for example evaluation sets, review standards, guardrails or a wider slice of delivery.
+- Proof and limit: one result, and one thing that got worse or harder.
+
+**Strong sample answer (spoken):**
+*Illustrative; replace with what is true for you.*
+"A year or two ago much of my week went on boilerplate: data loading, plots, first versions of tests. An assistant drafts a lot of that now. The time has moved to two places. One is deciding what to build and how we will know it works. The other is checking. I now own [an evaluation set or review checklist] for our team, which did not exist before, because generated code and model answers can look right and be wrong. One concrete result: [a problem the check caught]. The harder part is review load, since there is more code to read than before, so we agreed [a rule, such as small changes with tests]. I also make sure I can still write and debug the core pieces myself."
+
+**Weak version (and why it fails):** "AI does most of my coding now, so I am ten times faster." It claims speed with no evidence and names no new responsibility, so it invites the question of what you are for.
+
+**What the interviewer scores:**
+- A specific change, not a slogan.
+- Ownership of quality and outcomes, not only speed.
+- Honesty about costs and limits.
+- Core skills kept.
+
+**Make it yours:**
+- List two tasks that changed and one that did not.
+- Name one thing you own now; if nothing yet, name what you want to own.
+- Give one example where checking mattered.
+- Do not quote a productivity multiple you did not measure.
+- Students and career changers: describe how your way of learning and checking changed.
+
+**Follow-ups:**
+- "What do you still do by hand, and why?" Problem framing, final checks and anything sensitive; give your own case.
+- "What skill are you building next?" One concrete skill and the first step.
+
+**Common mistakes:**
+- Hype or fear.
+- Unmeasured speed claims.
+- No mention of verification.
+- Describing tools rather than your responsibilities.

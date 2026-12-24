@@ -1,10 +1,10 @@
 # Book 9 — Part 2: Communication, Data Storytelling and Stakeholder Management
 
-**Topic:** How to explain, write, present and handle things as a data science, ML engineer or GenAI practitioner. Explaining models and statistics to non-technical people (random forest and boosted trees, regression, clustering, neural networks, LLMs, accuracy, precision and recall, AUC, p-values, confidence intervals, A/B results, correlation versus causation, overfitting, bias and fairness, probability forecasts, limitations, hallucination risk), storytelling with data (structure, charts, executive summaries, one-slide updates, null results, conflicting numbers, defending an analysis), written communication (status updates, emails, READMEs, design-doc summaries, incident reports, Slack escalations, documenting assumptions), stakeholder management (vague requests, expectations, saying no, scope changes, prioritising, delays, decisions, post-launch follow-up), presentation skills (openings, hostile questions, whiteboards, failed demos, time cuts, remote talks) and AI-era communication (explaining and disclosing AI-assisted analysis, reviewing AI-written work, explaining LLM limits).
+**Topic:** How to explain, write, present and handle things as a data science, ML engineer or GenAI practitioner. Explaining models and statistics to non-technical people (random forest and boosted trees, regression, clustering, neural networks, LLMs, accuracy, precision and recall, AUC, p-values, confidence intervals, A/B results, correlation versus causation, overfitting, bias and fairness, probability forecasts, limitations, hallucination risk, AI agents, retrieval-augmented generation, LLM quality), storytelling with data (structure, charts, executive summaries, one-slide updates, null results, conflicting numbers, defending an analysis), written communication (status updates, emails, READMEs, design-doc summaries, incident reports, Slack escalations, documenting assumptions), stakeholder management (vague requests, expectations, saying no, scope changes, prioritising, delays, decisions, post-launch follow-up), presentation skills (openings, hostile questions, whiteboards, failed demos, time cuts, remote talks) and AI-era communication (explaining and disclosing AI-assisted analysis, reviewing AI-written work, explaining LLM limits).
 
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 17, ⭐⭐ 22, ⭐ 11)  |  **Date:** 2026-10-31  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 50  |  **Actual:** 54 (⭐⭐⭐ 15, ⭐⭐ 30, ⭐ 9)  |  **Date:** 2026-10-31, refreshed 2026-12-24  |  **Status:** Complete (answers merged, checked, reviewed)
 
-**Scope note:** this part is editor guidance for the communication questions in data, ML and GenAI interviews. The answers in Wave B are templates, not scripts to memorise, and every one ends with a prompt to use your own real example. In this part the label Structure means the explanation or writing structure, and Strong sample answer means the spoken explanation or the short written sample (an email, an update, a summary). It gives no pay or negotiation figures and no legal advice. Behavioural stories ("tell me about a time") belong to Book 9 Part 1; numeric trade-off and stakeholder scenarios belong to Book 6 Part 6; metric definitions to Book 6 Part 1. This part asks "how would you explain, write, present or handle X". Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
+**Scope note:** this part is editor guidance for the communication questions in data, ML and GenAI interviews. The answers are templates, not scripts to memorise, and every one ends with a prompt to use your own real example. In this part the label Structure means the explanation or writing structure, and Strong sample answer means the spoken explanation or the short written sample (an email, an update, a summary). It gives no pay or negotiation figures and no legal advice. Behavioural stories ("tell me about a time") belong to Book 9 Part 1; numeric trade-off and stakeholder scenarios belong to Book 6 Part 6; metric definitions to Book 6 Part 1. This part asks "how would you explain, write, present or handle X". Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
 **Evidence limits:** WebFetch was unavailable, so no page was opened; every source is a WebSearch result snippet or summary only (see research_notes/Book9_Part02_sources.md). The searches returned question banks (Dataford, Interview Query, TryExponent, Prepfully, Yardstick, Adaface), a few Towards Data Science pieces, general presentation-training pages and vendor LLM explainers. They agree on themes, not on wording, and none is a company rubric. 'Asked at' lines name guide families; 'commonly reported in public guides' is used only where a snippet supports the theme. Thin coverage: live-demo failures, remote presentations, Slack escalations, README writing, post-launch follow-up and the exact null-result and reconcile-two-dashboards framings; those lines say 'editor-designed' or name the nearest guidance. No company is named as asking a question except where a snippet listed it, and that listing is secondhand. Star counts and difficulty tags are editorial.
 
@@ -22,25 +22,25 @@ This is editor guidance [G], not a company requirement. Public guides repeat the
 6. **Name the limit and the safeguard.** Where it can fail, and what you will check or who reviews it.
 7. **Check understanding and stop.** Ask "what would you want to know before you decide?" and leave room. Offer the detail, do not pour it out.
 
-Worked example (illustrative; replace with your own): a p-value for a product manager. Decision: ship or not. Answer first: "The lift looks real but is small." Picture: "If the change did nothing, how often would we still see a gap this big by luck? The p-value answers that." Number: "About one time in twenty." Not meant: "It is not the chance the change works." Limit: "It says nothing about whether the lift is big enough to matter, so look at the range." Check: "Does the range change your decision?"
+Worked example (illustrative; replace with your own): a p-value for a product manager. Decision: ship or not. Answer first: "There seems to be a small lift, but the evidence is modest." Picture: "If the change did nothing, how often would we still see a gap this big by luck? The p-value answers that." Number: "About one time in twenty." Not meant: "It is not the chance the change works." Limit: "It says nothing about whether the lift is big enough to matter, so look at the range." Check: "Does the range change your decision?"
 
 ---
 
 ### Q1 ⭐⭐⭐ 🟢 Explain to a non-technical executive how a random forest or gradient-boosted tree model makes a prediction, in about a minute and without equations.
 **Asked at:** Public question banks list explain-a-model-to-a-non-technical-stakeholder prompts in many variants (Dataford pages, a Prepfully answers page and a TryExponent ML-concepts guide, which advises checking whether the listener is technical); commonly reported in public guides; search snippets only, not opened
-**Say this first (1 line):** It is a panel of many simple checklists that each give a verdict and then vote, and the vote becomes a likelihood we can act on.
+**Say this first (1 line):** It is a panel of many simple checklists whose verdicts are combined into one score that we can act on.
 
 **Structure:** (follows the pattern in "A pattern for explaining anything to a non-technical person" above; this is the one-minute version)
 1. Decision: what the executive will use the prediction for (for example, who gets a retention call).
 2. Answer first: "It combines many small rule-sets into one score."
 3. One picture: a panel of reviewers who each ask a few yes-or-no questions.
-4. Difference in one line: forest means independent votes; boosting means each new reviewer studies the earlier ones' mistakes.
+4. Difference in one line: a forest averages independent votes; in boosting each new reviewer adds a small correction to what the earlier ones got wrong.
 5. What the score means: a likelihood, not a certainty.
 6. Limit and safeguard: hard to explain in one sentence, so you show top drivers and test on unseen cases.
 7. Stop and ask what they need before deciding.
 
 **Strong sample answer (spoken):** (illustrative; replace the churn example with your own)
-"Think of a panel of reviewers. Each reviewer asks a short run of yes-or-no questions about a customer, like 'has usage dropped lately?', and gives a verdict. One reviewer can be wrong, so we train hundreds, each looking at slightly different data, and let them vote. In a random forest every reviewer votes equally. In a boosted model they work in sequence, and each new reviewer concentrates on the cases the earlier ones got wrong. The final answer is the vote, which we read as a likelihood, never a certainty. It performs well on this kind of table of customer data, but no single rule explains a score. So we show which factors matter most, and we test it on customers it has never seen. What would you want to know before you decide how to use the list?"
+"Think of a panel of reviewers. Each reviewer asks a short run of yes-or-no questions about a customer, like 'has usage dropped lately?', and gives a verdict. One reviewer can be wrong, so we train hundreds, each looking at slightly different data, and let them vote. In a random forest every reviewer votes equally and we average them. In a boosted model they work in sequence, and each new reviewer adds a small correction where the earlier ones were still wrong. Either way we end with one score, which we read as a likelihood once we have checked it against real outcomes, never as a certainty. It performs well on this kind of table of customer data, but no single rule explains a score. So we show which factors matter most, and we test it on customers it has never seen. What would you want to know before you decide how to use the list?"
 
 **Weak version (and why it fails):** "It builds many decision trees using bagging and random feature subsets, and boosting fits residuals with gradient descent." It is correct and useless to the listener: jargon, no decision, no limit, no picture.
 
@@ -99,7 +99,7 @@ Worked example (illustrative; replace with your own): a p-value for a product ma
 - Find the threshold trade-off you actually saw, in words not numbers if you cannot recall them.
 - Practise the 100-transactions picture without writing it down.
 
-For the worked numeric version, see Book 6 Part 6, "Q25" (the CEO and the 30 percent precision question).
+For the worked numeric version, see Book 6 Part 6 Q25 (the CEO and the 30 percent precision question).
 
 **Follow-ups:**
 - *What about AUC?* "It says how well the model ranks risky above safe overall, regardless of threshold. It does not tell you where to set the alert line."
@@ -181,7 +181,7 @@ For the worked numeric version, see Book 6 Part 6, "Q25" (the CEO and the 30 per
 - Name one comparison group you could genuinely build with the data you know.
 - Rehearse a gentle opening sentence that does not start with "actually".
 
-For a numeric treatment of the same situation, see Book 6 Part 6, "Q29" (the CEO and the holiday campaign).
+For a numeric treatment of the same situation, see Book 6 Part 6 Q29 (the CEO and the holiday campaign).
 
 **Follow-ups:**
 - *So it didn't work?* "Not at all. It may have worked. We just can't tell yet how much of the rise it explains."
@@ -193,7 +193,7 @@ For a numeric treatment of the same situation, see Book 6 Part 6, "Q29" (the CEO
 - Using a heavy example with no link to their business.
 - Giving no next step.
 
-### Q5 ⭐⭐⭐ 🟢 A senior leader stops you in a corridor and asks what you are working on. Give a thirty-second answer that tells them why it matters.
+### Q5 ⭐⭐ 🟢 A senior leader stops you in a corridor and asks what you are working on. Give a thirty-second answer that tells them why it matters.
 **Asked at:** No public page found, editor-designed; the theme is adjacent to prompts in general data and analytics communication guides; search snippets only, not opened
 **Say this first (1 line):** Give the problem, what I am doing about it, and why it matters to them, in three sentences, then stop and let them ask.
 
@@ -233,7 +233,7 @@ For a numeric treatment of the same situation, see Book 6 Part 6, "Q29" (the CEO
 - Overselling an early result.
 - Ending without a hook or an offer.
 
-### Q6 ⭐⭐⭐ 🟢 How do you open a presentation of an analysis to a senior audience, and what do you say in the first minute?
+### Q6 ⭐⭐ 🟢 How do you open a presentation of an analysis to a senior audience, and what do you say in the first minute?
 **Asked at:** General presentation guidance on hostile and hard questions (HighSpark, a board-presentation guide and other training pages, none data-science specific); no public data-science interview list found for this prompt, so it is editor-designed; search snippets only, not opened
 **Say this first (1 line):** I open with the decision they need to make and my answer in one sentence, then say what I will cover and what I need from them.
 
@@ -304,7 +304,7 @@ For a numeric treatment of the same situation, see Book 6 Part 6, "Q29" (the CEO
 - Decide in advance what range would change your answer from ship to wait.
 - Do not borrow numbers from this sample.
 
-For a numeric version where the online test comes out flat, see Book 6 Part 6, "Q35".
+For a numeric version where the online test comes out flat, see Book 6 Part 6 Q35.
 
 **Follow-ups:**
 - *Just tell me yes or no.* "Yes, ship, staged. If you want a single figure, plan on the middle of the range."
@@ -346,7 +346,7 @@ For a numeric version where the online test comes out flat, see Book 6 Part 6, "
 - Name the real safeguard you used or would propose.
 - Rehearse the line "it will be wrong sometimes, here is how we handle that".
 
-For a worked numeric case, see Book 6 Part 6, "Q25" (precision and recall for a CEO).
+For a worked numeric case, see Book 6 Part 6 Q25 (precision and recall for a CEO).
 
 **Follow-ups:**
 - *So can I trust it?* "For this use, with this check, yes. For cases like X, no, and I would send those to a person."
@@ -645,7 +645,7 @@ I will update you on [day] each week. Can we talk for ten minutes on [time]?
 - Giving a new date you are not confident in.
 - AI-era note: AI can polish the email, but the date and cause must come from you; expect to be asked how you estimated the new date.
 
-### Q15 ⭐⭐⭐ 🟡 Write a short weekly status update for a project that is partly on track and partly at risk. What does it contain?
+### Q15 ⭐⭐ 🟡 Write a short weekly status update for a project that is partly on track and partly at risk. What does it contain?
 **Asked at:** Guidance on written communication for data scientists (Towards Data Science pieces on writing, a Yardstick communication-skills page, a HelloInterview page on design-doc experience, postmortem-writing guides, which are practitioner blogs, not interview lists); written-format prompts are partly editor-designed; search snippets only, not opened
 **Say this first (1 line):** A good status update lets a busy reader see in ten seconds whether the project is fine, what is at risk, and what I need from them.
 
@@ -697,7 +697,7 @@ Ask: [decision or help] from [name] by [date].
 - Writing only when things are good.
 - AI-era note: AI tools can tidy a draft; make sure every claim is something you can back up if asked.
 
-### Q16 ⭐⭐⭐ 🔴 Two dashboards show different numbers for the same metric in a leadership meeting. How do you handle it in the room and afterwards?
+### Q16 ⭐⭐ 🔴 Two dashboards show different numbers for the same metric in a leadership meeting. How do you handle it in the room and afterwards?
 **Asked at:** Data storytelling and analyst question pages (Adaface and Yardstick data-storytelling lists, a Dataford page on presenting findings to leadership, a Loopcv sample structure of what is happening, why it matters and what to recommend; Interview Query lists a take-home that asks for a summary for a marketing vice president); commonly reported in public guides; search snippets only, not opened
 **Say this first (1 line):** In the room I stay calm, do not argue about which is right, and promise a short follow-up; afterwards I trace the difference and write down one agreed definition.
 
@@ -1069,11 +1069,11 @@ Detail is here if useful: [link]. Happy to walk through it in 10 minutes.
 **Follow-ups:**
 - *Can you explain one prediction?* Often partly, by showing which inputs pushed it up or down; these explanations are approximate, and I would say so.
 - *Why not always use the simple model?* Sometimes we should; if it is nearly as good, I would.
-- *Is this the same for LLMs?* Largely yes; see Q25 and Q29.
+- *Is this the same for LLMs?* Largely yes; see Q25 and Q37.
 
 **Common mistakes:** Saying "it is a black box" without a safeguard; overselling explanation tools as exact; ignoring that stakes differ; jargon such as layers and activations.
 
-### Q25 ⭐⭐ 🟡 Explain what a large language model is to a non-technical executive who is about to buy an AI product built on one.
+### Q25 ⭐⭐⭐ 🟡 Explain what a large language model is to a non-technical executive who is about to buy an AI product built on one.
 **Asked at:** Public question banks list explain-a-model-to-a-non-technical-stakeholder prompts in many variants (Dataford pages, a Prepfully answers page and a TryExponent ML-concepts guide, which advises checking whether the listener is technical); commonly reported in public guides; search snippets only, not opened
 **Say this first (1 line):** An LLM is a system trained on huge amounts of text to predict plausible next words, which makes it fluent and useful, but it does not check facts, so buying one means planning for checking and for limits.
 
@@ -1147,7 +1147,7 @@ Detail is here if useful: [link]. Happy to walk through it in 10 minutes.
 2. **Plain meaning:** a weather-forecast picture, "30 percent chance of rain" and the right call is to take an umbrella or not depending on what getting wet costs.
 3. **Meaning for one person versus a group:** for one customer it is a likelihood, across a hundred similar ones it is about thirty.
 4. **Uncertainty:** the number itself is an estimate; say how reliable the scores are (are 30 percent customers really leaving about that often).
-5. **Turn it into a yes or no:** pick a threshold from the cost of acting versus the cost of losing the customer.
+5. **Turn it into a yes or no:** pick a threshold from the cost of acting, the value of keeping the customer, and how much the action actually changes their chance of staying.
 6. **Check:** "What does an offer cost compared with a lost customer?"
 
 **Strong sample answer (spoken):** "Think of a weather forecast. Thirty percent chance of rain does not mean it will or will not rain. It means that on days like this, about three in ten are wet. Same here: of a hundred customers with this score, we expect around thirty to leave and seventy to stay, and we cannot tell which ones in advance. So the model does not give a yes or no, you do, by choosing where to act. If a retention offer is cheap and losing a customer is expensive, you might act on everyone above 20 percent. If the offer is costly, you might wait until 50 percent. I have checked that when the model says thirty, about that share really do leave, so the number can be trusted as a rough guide. What does an offer cost compared with a lost customer? Then we can set the line together." (Illustrative; replace with your own figures.)
@@ -1165,6 +1165,7 @@ Detail is here if useful: [link]. Happy to walk through it in 10 minutes.
 
 **Follow-ups:**
 - *So will this customer leave?* We cannot say for one person; we can say the group like them loses about three in ten.
+- *Should you always target the highest scores?* Not necessarily. Some will leave whatever we do; what matters is whose decision the offer can change, which needs a test with a held-back group.
 - *Why not just say high or low risk?* Labels help but hide the threshold choice; I would show both.
 - *How do you know 30 percent is right?* Compare predicted against actual rates across score bands.
 
@@ -1538,7 +1539,7 @@ Could you reply with A or B, or take ten minutes on [slot]? If I do not hear bac
 - Guessing instead of saying you will follow up, and then not following up.
 - Treating the person as an enemy.
 
-### Q37 ⭐⭐ 🔴 A business owner plans to put an LLM chatbot in front of customers. How do you explain the hallucination risk and what you would put in place?
+### Q37 ⭐⭐⭐ 🔴 A business owner plans to put an LLM chatbot in front of customers. How do you explain the hallucination risk and what you would put in place?
 **Asked at:** Vendor and explainer pages on LLM hallucination in business (Kili, Glean, DataRobot and similar, which are marketing material, not interview lists); no interview question list found for the exact prompt, so it is editor-designed; search snippets only, not opened
 **Say this first (1 line):** I would say plainly that the chatbot writes plausible text and does not check facts, so it will sometimes be wrong with confidence, and then show the safeguards that match the cost of a wrong answer.
 
@@ -1932,7 +1933,7 @@ Keep it to one page. Have an engineer read it for accuracy before it goes out, a
 - Using jargon the readers will not know.
 - Skipping a technical review.
 
-### Q46 ⭐ 🟡 Your manager asks whether AI wrote your analysis. How do you describe your use of AI tools honestly, and what policy questions do you check first?
+### Q46 ⭐⭐ 🟡 Your manager asks whether AI wrote your analysis. How do you describe your use of AI tools honestly, and what policy questions do you check first?
 **Asked at:** 2026 AI-era guides (a PrachHub prompt on describing an analysis where you used AI responsibly, Dataford questions on explaining AI concepts to business stakeholders, a Gartner session title on explaining AI and ML models to stakeholders); commonly reported in public guides; search snippets only, not opened
 **Say this first (1 line):** I would say honestly what I used AI for, what I checked myself and what I own, and before that I would check my employer's policy on AI tools and on what data can go into them.
 
@@ -2113,7 +2114,7 @@ I will review it on [date], or earlier if [trigger]."
 - Over-explaining how transformers work.
 - Skipping the customer-facing steps.
 
-### Q50 ⭐ 🔴 A colleague sends you an AI-written analysis for review. What do you check, and how do you word your feedback so they learn from it?
+### Q50 ⭐⭐ 🔴 A colleague sends you an AI-written analysis for review. What do you check, and how do you word your feedback so they learn from it?
 **Asked at:** 2026 AI-era guides (a PrachHub prompt on describing an analysis where you used AI responsibly, Dataford questions on explaining AI concepts to business stakeholders, a Gartner session title on explaining AI and ML models to stakeholders); commonly reported in public guides; search snippets only, not opened
 **Say this first (1 line):** I would check the question, the data, the numbers and the conclusions as if a junior colleague wrote it, rerun the key steps myself, and word my feedback about the work, with specific examples and one thing to try next time.
 
@@ -2155,3 +2156,160 @@ Follow your team's rules on AI use; they differ by employer.
 - Vague comments with no examples.
 - Not rerunning anything.
 
+### Q51 ⭐⭐ 🟡 Explain to a business leader the difference between a chatbot and an AI agent, and what new risk an agent brings.
+**Asked at:** Editor-designed for 2026 GenAI and customer-facing roles; no question list was searched for this exact wording
+**Say this first (1 line):** A chatbot answers; an agent can also take actions, so a wrong step can change something real, and we control it by limiting what it can do and checking before the costly steps.
+
+**Structure:** (Explanation pattern; see "A pattern for explaining anything to a non-technical person" at the top of this part.)
+1. Decision: what they want it to do, and which actions it would need.
+2. Plain meaning: an assistant who can only tell you things, against one who also holds the keys to some systems.
+3. One example from their work: looking up an order, against issuing a refund.
+4. New risks: wrong actions, mistakes that build over several steps, being tricked by text it reads (for example in an incoming email), cost and hard-to-trace behaviour.
+5. Safeguards: least access, approval for irreversible or costly steps, limits on amounts and repeats, logs, and a stop switch.
+6. Ask which actions they are willing to let it take on its own.
+
+**Strong sample answer (spoken):**
+*Illustrative; replace the refund example with your own.*
+"A chatbot writes you an answer. You read it and decide what to do. An agent goes further: it plans a few steps and uses your systems to carry them out, such as looking up an order and then issuing the refund. That saves real time. The difference in risk is that a wrong answer can be ignored, but a wrong action has already happened. It can also be misled by text it reads, such as an email that contains instructions. So I would start with it reading and drafting, and a person approving anything that moves money or contacts a customer. We give it the smallest access it needs, cap what it can do, and log every step. As the records show it is reliable on a task, we widen what it does alone. Which actions would you be comfortable with from a new hire in week one?"
+
+**Weak version (and why it fails):** "An agent is an LLM with tool calling and a planning loop." It is true and useless to the listener, and it says nothing about risk or control.
+
+**What the interviewer scores:**
+- A plain, accurate distinction with a concrete example.
+- Naming the risk of actions, not only of wrong text.
+- Practical controls sized to the cost of a mistake.
+- Neither hype nor alarm.
+
+**Make it yours:**
+- Pick one real workflow you know and list its read steps and its write steps.
+- Mark the steps that cannot be undone.
+- Say what you would let the system do alone on day one.
+- State only what you have built or tested.
+
+**Follow-ups:**
+- *Do we need an agent at all?* "If the steps are always the same, a fixed workflow with a model in one step is easier to test. I would use an agent when the path really varies."
+- *How do we know it is safe to widen?* "A test set of real cases, error rate by action type, and review of the logs before each step up."
+
+**Common mistakes:**
+- Jargon first.
+- Promising that a prompt instruction is enough to stop a bad action.
+- No mention of access limits or approval.
+- Treating every action as equally risky.
+
+### Q52 ⭐⭐ 🟡 Leadership asks "how good is our LLM feature?" There is no single accuracy number. How do you answer?
+**Asked at:** Editor-designed for 2026 GenAI roles; no question list was searched for this exact wording
+**Say this first (1 line):** I report how it does on a fixed set of real cases, split by the kinds of failure that matter, with the worst one up front and a clear recommendation.
+
+**Structure:** (Explanation pattern; see the pattern section at the top of this part.)
+1. Decision: launch, widen, hold or stop.
+2. What was tested: how many real cases, where they came from, who judged them and against what rule.
+3. A small scorecard in their words: correct and useful, wrong but harmless, wrong and harmful, refused when it should have answered.
+4. Comparison: against the current process or the previous version.
+5. Limits: sample size, cases not covered, and how far an automated judge agrees with people if you used one.
+6. Recommendation and the bar for the next step.
+
+**Strong sample answer (spoken):**
+*Illustrative; replace every figure with your own.*
+"I can give you a picture that is more useful than one score. We took [number] real questions and had [people] mark each answer against a short rule. Out of every hundred, about [number] were correct and useful, [number] were unhelpful but harmless, and [number] were wrong in a way that could mislead a customer. That last group is the one to decide on. It is mostly [type of question]. It is better than [the current process or last version] on [measure], and worse on [measure]. This is a sample, so treat small differences as noise, and it does not cover [gap]. My recommendation is to launch for [safe scope], keep a person on [risky scope], and widen when the harmful group is below a level we agree now. What level would you accept?"
+
+**Weak version (and why it fails):** "It scores 0.87 on faithfulness." The listener cannot tell what the number means, what failed, or whether to launch.
+
+**What the interviewer scores:**
+- Translating evaluation into outcomes a leader understands.
+- Severity, not only frequency.
+- Honest limits of the test set and the judge.
+- A recommendation with a bar agreed before the next result.
+
+**Make it yours:**
+- Take an LLM feature or prototype you evaluated, even a small one.
+- Write your four outcome groups and one real example of each.
+- Say who judged, how you checked agreement, and what you did not test.
+- If you have not evaluated one, describe the test you would build and label it a plan.
+
+**Follow-ups:**
+- *Can another model do the marking?* "Partly. I compare it with human marks on a sample first, and keep people on the high-risk cases."
+- *Why did the score move?* "It may be the model, the prompt, the data or the judge. I rerun the fixed set and change one thing at a time."
+
+**Common mistakes:**
+- Quoting a public benchmark as if it described your feature.
+- Averaging away a rare harmful failure.
+- A test set made only of easy examples.
+- No agreed bar, so every result counts as good enough.
+
+### Q53 ⭐⭐ 🟡 Explain retrieval-augmented generation (RAG) to a non-technical stakeholder, and why it can still give a wrong answer.
+**Asked at:** Editor-designed for GenAI roles; explain-to-a-non-technical-person prompts are commonly reported in public guides; search snippets only, not opened
+**Say this first (1 line):** It first looks up the relevant pages in our own documents and then asks the model to answer from those pages, which helps but does not guarantee the answer is right.
+
+**Structure:** (Explanation pattern; see the pattern section at the top of this part.)
+1. Decision: whether to build an assistant over their documents.
+2. Picture: an open-book exam, with someone fetching the pages.
+3. Benefit: answers can use current, internal material and show the source.
+4. Three ways it fails: the wrong pages are fetched; the right page is out of date or contradicts another; the model misreads or adds to what it was given.
+5. What they must supply: owners who keep the documents current, and test questions.
+6. Check: who may see which documents?
+
+**Strong sample answer (spoken):**
+*Illustrative; replace with your own documents.*
+"Think of an open-book exam. When someone asks a question, the system first searches our documents and pulls the few passages that look relevant. Then the language model writes an answer using those passages, and we show where they came from. So it can answer about our own policies without being retrained. It can still be wrong in three ways. It may fetch the wrong passages. The passage may be out of date, and then it repeats old information confidently. Or it may misread the passage or add something that is not there. So the quality depends partly on your documents. I would need an owner for each set, a list of real questions with correct answers to test against, and rules for who can see what. Would your team be able to give me fifty such questions?"
+
+**Weak version (and why it fails):** "We embed chunks into a vector database and inject the top results into the context." Correct to an engineer, and it gives the stakeholder nothing to decide.
+
+**What the interviewer scores:**
+- One accurate analogy.
+- Honest failure modes, including the stakeholder's own documents.
+- Permissions and ownership raised without being asked.
+- A concrete request the listener can act on.
+
+**Make it yours:**
+- Use a retrieval system you built or tried, or a practice one.
+- Give one real example of each failure you saw; do not invent the others.
+- Say how you checked answers against sources.
+
+**Follow-ups:**
+- *Does it learn from our documents?* "Not in this design. The model is unchanged; we hand it the passages at question time. What the vendor stores is a separate question to check."
+- *If it shows a source, can we trust it?* "The source helps you check. It does not prove the answer follows from it."
+
+**Common mistakes:**
+- Saying RAG removes hallucination.
+- Ignoring document quality and permissions.
+- Using "embeddings" and "vectors" with a business audience.
+
+### Q54 ⭐⭐ 🟡 A client or business head says "we want to use GenAI". What do you ask in the first meeting?
+**Asked at:** Editor-designed; customer-facing applied AI and forward deployed roles are described in 2026 job pages (a Workable listing and a Scaler guide), search snippets only, not opened
+**Say this first (1 line):** I move the talk from the technology to one painful task, who does it today, what a good result is, what a mistake costs and what data we may use.
+
+**Structure:** (Discovery sequence, editor guidance [G].)
+1. Why now: what prompted this, and what do they hope will change?
+2. The task: walk through one real case step by step with the person who does it.
+3. Value: volume, time, errors or delay today; who would notice an improvement?
+4. Risk: what happens when the output is wrong, and who checks?
+5. Data and access: what exists, who owns it, what may be sent where.
+6. Simplest option: would search, rules, a form or a fix to the process solve it?
+7. Close with one small trial, a success measure, an owner and a date to decide.
+
+**Strong sample answer (spoken):**
+*Illustrative; adapt to the client.*
+"I would thank them and ask what made this a priority now. Then I would ask for one task that costs the team time or causes errors, and to see it done, not described. I want to know how often it happens, how long it takes, and what a good output looks like. I would ask what happens if the system is wrong, because that decides how much a person must check. Then the data: where it lives, who can approve its use, and any limits on sending it to an outside service. I would say openly that some of these tasks may not need a language model. I would end by proposing one narrow trial with a measure we agree now, a named owner, and a date when we decide to continue or stop."
+
+**Weak version (and why it fails):** "I would show them what the latest models can do and suggest a chatbot." It starts from a solution, skips the user and leaves no measure of success.
+
+**What the interviewer scores:**
+- Curiosity about the user's work before the model.
+- Questions about error cost, data access and ownership.
+- Willingness to recommend something simpler, or nothing.
+- A small, measurable next step.
+
+**Make it yours:**
+- Recall a request that started with a technology and not a problem.
+- Write your five opening questions in your own words.
+- Name one case where you would advise against GenAI.
+
+**Follow-ups:**
+- *They insist on a chatbot.* "I ask what a user would do with it on Monday, and offer to test that against the simpler option."
+- *They have no success measure.* "We measure today's process first, even roughly; otherwise we cannot tell whether we helped."
+
+**Common mistakes:**
+- Pitching before listening.
+- Talking only to the sponsor and never the people who do the task.
+- Promising accuracy before seeing data.
+- No stop condition for the trial.
