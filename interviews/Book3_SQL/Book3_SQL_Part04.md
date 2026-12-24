@@ -1,11 +1,11 @@
 # Book 3 — Part 4: Window functions: ranking and top-N per group, with pandas equivalents
 
 **Topic:** window function concepts (OVER, PARTITION BY, ORDER BY inside OVER, window versus GROUP BY, order of evaluation and why windows cannot be used in WHERE, CTE or subquery workaround, QUALIFY as dialect text), ROW_NUMBER versus RANK versus DENSE_RANK and ties, tie-breakers and deterministic ranking, top-N per group (with and without ties, WITH TIES hedge), nth highest salary and the LeetCode 176, 177, 184 and 185 classics, deduplication keeping the latest or first row, finding and deleting duplicates, first and last row per group, FIRST_VALUE, LAST_VALUE (default-frame trap) and NTH_VALUE, NTILE and quartiles or deciles, PERCENT_RANK and CUME_DIST, median and percentiles via windows (PERCENTILE_CONT hedged), percent of group total and difference from group average, ranking by multiple columns, ranking within a filtered subset, NULLs in window ORDER BY, ranking an aggregate (GROUP BY then RANK), named windows, windows versus join fan-out, window performance concept, and the pandas side (rank methods and na_option, groupby rank, cumcount, head, nlargest, transform, sort_values with drop_duplicates, idxmax, qcut versus NTILE, pct=True versus PERCENT_RANK)
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 19, ⭐⭐ 19, ⭐ 12)  |  **Date:** 2026-10-24  |  **Status:** Answers written (Wave B), Wave C review done
+**Target:** 50  |  **Actual:** 52 (⭐⭐⭐ 15, ⭐⭐ 18, ⭐ 19)  |  **Date:** 2026-10-24, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (re-run on pandas 3.0.5 with SQLite 3.45.1)
 
-Scope note: this part covers ranking, top-N, deduplication, first/last-value and percentile-style window functions. Running totals, LAG and LEAD, moving averages (Part 5), date/cohort logic (Part 6), gaps and islands and sessionization (Part 7) are deliberately out; frames appear only to explain the default RANGE frame and the LAST_VALUE trap. Every query question states its tables and columns so Wave B can build small sample data; answers must run on SQLite 3.45 (window functions since 3.25) and compare with pandas 3.0.x; anything engine-specific (QUALIFY, DISTINCT ON, WITH TIES, PERCENTILE_CONT) is shown as hedged text labelled 'not executed' unless run.
+Scope note: this part covers ranking, top-N, deduplication, first/last-value and percentile-style window functions. Running totals, LAG and LEAD, moving averages (Part 5), date/cohort logic (Part 6), gaps and islands and sessionization (Part 7) are deliberately out; frames appear only to explain the default RANGE frame and the LAST_VALUE trap. Every query question states its tables and columns; answers run on SQLite 3.45 or later (window functions since 3.25) and are compared with pandas 3.0.x; anything engine-specific (QUALIFY, DISTINCT ON, WITH TIES, PERCENTILE_CONT) is shown as hedged text labelled 'not executed' unless run.
 
-Verification notes for Wave B (from pages opened in Wave A, as summarised by the fetch tool): the SQLite windowfunctions page says window functions may appear only in the result set and ORDER BY of a SELECT, lists 11 built-ins (row_number, rank, dense_rank, percent_rank, cume_dist, ntile, lag, lead, first_value, last_value, nth_value), says ntile gives larger groups first, percent_rank is (rank-1)/(partition-rows-1) and 0.0 for a one-row partition, cume_dist is row-number of the last peer over partition rows, nth_value gives NULL when the frame has no Nth row, the default frame is RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE NO OTHERS, peers share ORDER BY values, the WINDOW clause sits after HAVING and before ORDER BY, and window functions arrived in 3.25.0 (2018-09-15) with GROUPS frames and EXCLUDE in 3.28.0; first_value, last_value and nth_value are the built-ins that use the frame. The PostgreSQL tutorial says windows run after WHERE, GROUP BY and HAVING, are allowed only in SELECT and ORDER BY, ties in row_number are numbered in unspecified order, and gives the subquery pattern for top-N. The pandas rank reference says methods are average, min, max, first and dense, na_option is keep, top or bottom, pct gives percentile form (docs example: pct 0.625 for a tied pair at ranks 2 and 3 of 4 non-NaN values), and the qcut reference says equal-frequency bins, duplicates='raise' by default and 'drop' removes non-unique edges. Items NOT verified from pages (run or hedge): how SQLite orders NULLs in a window ORDER BY (the page does not say; run it), NULLS FIRST / LAST in SQLite 3.30+ (version from general knowledge), PostgreSQL and MySQL NULL ordering defaults, QUALIFY support list, DISTINCT ON, FETCH FIRST WITH TIES (PostgreSQL 13), MySQL 8.0 window support, PERCENTILE_CONT availability, IGNORE NULLS, whether SQLite allows a named window to be extended in OVER, pandas cumcount, groupby head and nlargest keep='all' behaviour, groupby idxmax with NaN, pandas quantile default interpolation, and any LeetCode problem statement wording.
+Verification notes: SQL and pandas results come from running the Code blocks. Statements about PostgreSQL, MySQL, SQL Server, Oracle, BigQuery, Snowflake, Redshift, Databricks or Teradata are from documentation or memory and were not executed; where an answer cites DuckDB, it says whether it was run.
 
 Evidence limits: no candidate-reported SQL questions were found; the search returned prep guides, practice-site pages, third-party LeetCode list snippets and documentation. The 'Asked at' tags are source types, and 'expert gap-check' marks questions chosen from practice. Star ratings blend how often a topic appears across guides with judgement. See research_notes/Book3_Part04_sources.md for which pages were opened.
 
@@ -350,7 +350,7 @@ WHERE rnk <= 3
 ORDER BY dept_id, rnk, emp_id
 ```
 
-Dialect text, not executed here: BigQuery, Snowflake and DuckDB accept `QUALIFY`, which filters on a window result without the wrapper. SQLite, PostgreSQL and MySQL do not have it.
+Dialect text, not executed here: Snowflake, BigQuery, Databricks, Redshift, Teradata and DuckDB accept `QUALIFY`, which filters on a window result without the wrapper. SQLite, PostgreSQL (up to 19) and MySQL do not have it.
 ```sql
 SELECT dept_id, emp_id, name, salary
 FROM employees
@@ -725,7 +725,7 @@ asserts passed: DENSE_RANK wrapper == pandas on all four datasets (None means NU
 **Then explain:**
 - You want the second highest value, not the second row, so rank values: `DENSE_RANK`.
 - `RANK` skips numbers after a tie, so rank 2 can be missing. `ROW_NUMBER` counts rows, so it counts duplicates as separate positions.
-- The `LIMIT 1 OFFSET 1` plus `DISTINCT` version works too (Part 3 Q15); the window version generalises to Nth and to per-group (Q6, Q46).
+- The `LIMIT 1 OFFSET 1` plus `DISTINCT` version works too (Part 3 Q15). The window version generalises to Nth and to per-group (Q6, Q46).
 - I only know LeetCode 176's wording from third-party snippets; the behaviour above is what I ran.
 
 **Follow-ups:**
@@ -1503,7 +1503,7 @@ asserts passed: window == GROUP BY join == pandas duplicated
 - Using `COUNT(email)` and not flagging NULL duplicates.
 - Not saying which copy is kept.
 
-### Q11 ⭐⭐⭐ 🟡 Debug: 'my top-N per group returns more than N rows' (and, in another report, fewer than expected). employees(emp_id, name, dept_id, salary) with ties at the cutoff. A query uses RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) <= 3 and returns four rows for one department; another uses ROW_NUMBER and drops a tied employee. Reproduce both, explain exactly why, decide which behaviour the business wants (all ties versus exactly N), and show the fix for each. Give the pandas reproduction with rank(method='min') versus head(3).
+### Q11 ⭐⭐ 🟡 Debug: 'my top-N per group returns more than N rows' (and, in another report, fewer than expected). employees(emp_id, name, dept_id, salary) with ties at the cutoff. A query uses RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) <= 3 and returns four rows for one department; another uses ROW_NUMBER and drops a tied employee. Reproduce both, explain exactly why, decide which behaviour the business wants (all ties versus exactly N), and show the fix for each. Give the pandas reproduction with rank(method='min') versus head(3).
 **Asked at:** techinterview.org window-function gotchas article (ties, RANK = 2 returning nothing, window in WHERE, default frame), a guide and not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** `RANK() <= 3` returns four rows when several employees tie for the last qualifying place, because tied rows share a rank; `ROW_NUMBER() <= 3` returns exactly three but drops one of the tied employees arbitrarily; pick the behaviour the business wants, and fix the first with `ROW_NUMBER` plus a stated tie rule, the second with `RANK` (or `DENSE_RANK`).
 
@@ -1630,7 +1630,7 @@ asserts passed: RANK<=3 == pandas rank(method='min')<=3; ROW_NUMBER<=3 == sort_v
 - Adding a tie-breaker to `RANK` (it turns it into ROW_NUMBER, since ties disappear).
 - Not telling the stakeholder that the cutoff rule exists.
 
-### Q12 ⭐⭐⭐ 🟡 Ranking with ties and tie-breakers, deterministic results: players(player_id, name, score, last_updated). Build a leaderboard that ranks by score descending, then by earlier last_updated, then by player_id, and show how ROW_NUMBER differs with and without the full tie-breaker. Explain why ROW_NUMBER over a tied ORDER BY is not guaranteed to be repeatable across runs or engines, and give the pandas sort_values with a list of columns and rank(method='first') version.
+### Q12 ⭐⭐ 🟡 Ranking with ties and tie-breakers, deterministic results: players(player_id, name, score, last_updated). Build a leaderboard that ranks by score descending, then by earlier last_updated, then by player_id, and show how ROW_NUMBER differs with and without the full tie-breaker. Explain why ROW_NUMBER over a tied ORDER BY is not guaranteed to be repeatable across runs or engines, and give the pandas sort_values with a list of columns and rank(method='first') version.
 **Asked at:** techinterview.org window-function gotchas article (ties, RANK = 2 returning nothing, window in WHERE, default frame), a guide and not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** Rank with `ROW_NUMBER() OVER (ORDER BY score DESC, last_updated, player_id)` so no two rows tie in the ORDER BY; with only `score DESC` the order of tied rows is left to the engine, so positions can change between runs or engines.
 
@@ -2424,7 +2424,7 @@ asserts passed: SQL == pandas; user 3 (one transaction) has no second row
 - Using `RANK`, which can return two "second" rows.
 - Expecting a row for users with one transaction.
 
-### Q17 ⭐⭐⭐ 🟡 Employees whose salary is their department's top: employees(emp_id, name, dept_id, salary). Return them with MAX(salary) OVER (PARTITION BY dept_id) compared in an outer query, and again with RANK() = 1, and show the two give the same rows including ties. Explain which one reads better, what happens when salary is NULL (a NULL max if all NULL, NULL rows never equal the max), and give the pandas transform('max') mask and the idxmax contrast (idxmax returns only the first tied row).
+### Q17 ⭐⭐ 🟡 Employees whose salary is their department's top: employees(emp_id, name, dept_id, salary). Return them with MAX(salary) OVER (PARTITION BY dept_id) compared in an outer query, and again with RANK() = 1, and show the two give the same rows including ties. Explain which one reads better, what happens when salary is NULL (a NULL max if all NULL, NULL rows never equal the max), and give the pandas transform('max') mask and the idxmax contrast (idxmax returns only the first tied row).
 **Asked at:** datadriven.io window-function practice problems and cheat sheet (dedup latest per key, top-N with ties, LAST_VALUE frame trap, share of partition; labels from the platform), not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** Both `salary = MAX(salary) OVER (PARTITION BY dept_id)` and `RANK() = 1` return every employee tied for the top, but they only agree if NULL salaries are filtered for the RANK version; I find the `MAX` comparison clearer, and in pandas it is a `transform("max")` mask, not `idxmax`.
 
@@ -2595,7 +2595,7 @@ asserts passed: MAX OVER == RANK (NULLs filtered) == pandas mask
 - Writing `WHERE salary = MAX(salary) OVER (...)` in the same query (windows are not allowed in `WHERE`).
 - Using `groupby().max()` and merging back without thinking about NULL keys.
 
-### Q18 ⭐⭐⭐ 🟡 Rank users by activity: events(event_id, user_id, event_time). Rank users by number of events (most active first), show ties sharing a rank with RANK and consecutive ranks with DENSE_RANK, and return the top 5 including ties. Explain count-then-rank structure, adding a tie-breaker when you need exactly five, and give the pandas value_counts or groupby size then rank(method='min', ascending=False) version.
+### Q18 ⭐⭐ 🟡 Rank users by activity: events(event_id, user_id, event_time). Rank users by number of events (most active first), show ties sharing a rank with RANK and consecutive ranks with DENSE_RANK, and return the top 5 including ties. Explain count-then-rank structure, adding a tie-breaker when you need exactly five, and give the pandas value_counts or groupby size then rank(method='min', ascending=False) version.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Count events per user in a CTE, then rank the counts: `RANK()` gives tied users the same number and skips (1, 2, 2, 4), `DENSE_RANK()` does not skip (1, 2, 2, 3), and "top 5 including ties" is `RANK() <= 5` in an outer query; for exactly five rows add a unique tie-breaker and use `ROW_NUMBER`.
 
@@ -2789,7 +2789,7 @@ asserts passed: SQL == pandas for ranks, top 5 with ties and exactly five
 - Using `ROW_NUMBER` and silently dropping tied users.
 - Forgetting `ascending=False` in pandas `rank` (rank 1 would be the least active).
 
-### Q19 ⭐⭐⭐ 🔴 FIRST_VALUE, LAST_VALUE and the default-frame trap: products(product_id, category, name, price). For each product show the cheapest and the most expensive product name in its category using FIRST_VALUE and LAST_VALUE over (PARTITION BY category ORDER BY price). Show that LAST_VALUE returns the current row's own value (or its ties) under the default frame, explain that the default frame with ORDER BY is RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, and fix it with ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING or by reversing the ORDER BY. Give the pandas groupby transform('first') / transform('last') after sorting.
+### Q19 ⭐⭐ 🔴 FIRST_VALUE, LAST_VALUE and the default-frame trap: products(product_id, category, name, price). For each product show the cheapest and the most expensive product name in its category using FIRST_VALUE and LAST_VALUE over (PARTITION BY category ORDER BY price). Show that LAST_VALUE returns the current row's own value (or its ties) under the default frame, explain that the default frame with ORDER BY is RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, and fix it with ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING or by reversing the ORDER BY. Give the pandas groupby transform('first') / transform('last') after sorting.
 **Asked at:** datadriven.io window-function practice problems and cheat sheet (dedup latest per key, top-N with ties, LAST_VALUE frame trap, share of partition; labels from the platform), not candidate reports; analyst and data scientist screens
 **Say this first (1 line):** With `ORDER BY` in the window, the default frame ends at the current row (and its peers), so `LAST_VALUE` just returns the current row's own value; fix it with `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`, or get the same answer from `FIRST_VALUE` over the reversed order.
 
@@ -3077,7 +3077,7 @@ asserts passed: SQL == pandas; rank(method='first') on sorted data == ROW_NUMBER
 **Then explain:**
 - Three questions pick the function: do ties need separate numbers (`ROW_NUMBER`), do I need the gap after a tie (`RANK`), do I count distinct values (`DENSE_RANK`).
 - **pandas methods:** `rank` returns floats, so I cast to int. `method="first"` numbers ties in the order rows appear, which is why I sort first.
-- For huge offsets, keyset pagination (`WHERE (salary, emp_id) < (?, ?)`) is better than numbering every row; not executed here.
+- For huge offsets, keyset pagination is better than numbering every row: with `ORDER BY salary DESC, emp_id` the next page is `WHERE salary < ? OR (salary = ? AND emp_id > ?)`. A single row comparison `(salary, emp_id) < (?, ?)` would be wrong here because the two keys run in opposite directions (Q39 runs the keyset form).
 
 **Follow-ups:**
 - *Which one for "top 3 earners" if the business says "3 people"?* Ask; `ROW_NUMBER` gives exactly three, `RANK` may give more (Q26).
@@ -3285,7 +3285,7 @@ asserts passed: SQL NTILE == pandas positional version
 - Inner join dropping customers with no orders.
 - Using `pd.qcut` and expecting it to match NTILE exactly.
 
-### Q22 ⭐⭐ 🟢 PERCENT_RANK and CUME_DIST: scores(student_id, score) with ties. Show RANK, PERCENT_RANK (rank-1)/(n-1) and CUME_DIST (rows up to and including the last peer / n) side by side, explain the one-row partition (PERCENT_RANK is 0.0) and what each one means in words ('percentage of rows below you' versus 'at or below you'), and give the pandas rank(pct=True) comparison.
+### Q22 ⭐ 🟢 PERCENT_RANK and CUME_DIST: scores(student_id, score) with ties. Show RANK, PERCENT_RANK (rank-1)/(n-1) and CUME_DIST (rows up to and including the last peer / n) side by side, explain the one-row partition (PERCENT_RANK is 0.0) and what each one means in words ('percentage of rows below you' versus 'at or below you'), and give the pandas rank(pct=True) comparison.
 **Asked at:** vendor documentation (SQLite window functions page, PostgreSQL window-function tutorial), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** `PERCENT_RANK` is (rank - 1) / (n - 1), the share of rows strictly below you (0 for the lowest, 1 for the highest); `CUME_DIST` is (rows up to and including your last tie) / n, the share at or below you, and pandas `rank(pct=True, method="max")` equals `CUME_DIST`.
 
@@ -3421,11 +3421,11 @@ asserts passed: SQL == pandas; cume_dist == rank(method='max', pct=True)
 **Then explain:**
 - **Which to use:** "what percent of students scored below me" is `PERCENT_RANK`; "what percentile am I at or below" is `CUME_DIST`. Say which one you mean.
 - **Formulas:** both are documented in the SQLite window-function page; the run confirms them on this data.
-- **Top 10 percent:** `CUME_DIST() > 0.9` on a descending order, or `PERCENT_RANK`, are the usual filters.
+- **Top 10 percent:** on a descending order use `CUME_DIST() <= 0.1` (at most 10 percent); on an ascending order `CUME_DIST() >= 0.9` (at least 10 percent). `CUME_DIST() > 0.9` on a descending order would return the bottom rows. Q36 compares the choices.
 
 **Follow-ups:**
 - *Do they depend on ties?* Yes, as above.
-- *Percentile value (median)?* That is `PERCENTILE_CONT`, which is not in SQLite; pandas `quantile` does it.
+- *Percentile value (median)?* That is `PERCENTILE_CONT`, which SQLite does not include by default (3.51.0 and later can be compiled with a `percentile_cont(x, p)` function); pandas `quantile` does it.
 - *Same as `NTILE`?* No: NTILE equalises counts, these report position.
 
 **Common mistakes:**
@@ -3433,7 +3433,7 @@ asserts passed: SQL == pandas; cume_dist == rank(method='max', pct=True)
 - Reading `PERCENT_RANK = 1.0` as "100 percent of rows are below you"; it is the top rank.
 - Not guarding the single-row group in pandas.
 
-### Q23 ⭐⭐ 🟢 FIRST_VALUE and NTH_VALUE: products(product_id, category, name, price). For each product show the cheapest product's name in its category and the second cheapest, using FIRST_VALUE and NTH_VALUE(name, 2) over (PARTITION BY category ORDER BY price, product_id). Explain that NTH_VALUE returns NULL when the frame has fewer than N rows (and is frame-sensitive, so rows early in the default frame may see NULL), and give the pandas groupby nth or sort and cumcount version.
+### Q23 ⭐ 🟢 FIRST_VALUE and NTH_VALUE: products(product_id, category, name, price). For each product show the cheapest product's name in its category and the second cheapest, using FIRST_VALUE and NTH_VALUE(name, 2) over (PARTITION BY category ORDER BY price, product_id). Explain that NTH_VALUE returns NULL when the frame has fewer than N rows (and is frame-sensitive, so rows early in the default frame may see NULL), and give the pandas groupby nth or sort and cumcount version.
 **Asked at:** vendor documentation (SQLite window functions page, PostgreSQL window-function tutorial), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** `FIRST_VALUE(name)` gives the cheapest name for every row, and `NTH_VALUE(name, 2)` gives the second cheapest only for rows whose frame already contains two rows, so with the default frame early rows see NULL; add `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING` so every row sees it.
 
@@ -3569,7 +3569,7 @@ asserts passed: SQL (full frame) == pandas; nth(1) agrees
 - Off-by-one between SQL (1-based) and pandas `nth`/`cumcount` (0-based).
 - Not breaking price ties.
 
-### Q24 ⭐⭐ 🟢 Named windows and reuse: employees(emp_id, name, dept_id, salary). Write one query that uses ROW_NUMBER, RANK, DENSE_RANK and AVG over the same (PARTITION BY dept_id ORDER BY salary DESC) via a WINDOW clause (WINDOW w AS (...)) and OVER w. Explain where the WINDOW clause sits (after HAVING, before ORDER BY), the benefit (one definition, no drift), that a named window can be extended in OVER (w ORDER BY ...) in some cases (hedge), and that PostgreSQL, MySQL 8 and SQLite support it (hedged beyond SQLite).
+### Q24 ⭐ 🟢 Named windows and reuse: employees(emp_id, name, dept_id, salary). Write one query that uses ROW_NUMBER, RANK, DENSE_RANK and AVG over the same (PARTITION BY dept_id ORDER BY salary DESC) via a WINDOW clause (WINDOW w AS (...)) and OVER w. Explain where the WINDOW clause sits (after HAVING, before ORDER BY), the benefit (one definition, no drift), that a named window can be extended in OVER (w ORDER BY ...) in some cases (hedge), and that PostgreSQL, MySQL 8 and SQLite support it (hedged beyond SQLite).
 **Asked at:** vendor documentation (SQLite window functions page, PostgreSQL window-function tutorial), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** Define the window once with `WINDOW w AS (PARTITION BY dept_id ORDER BY salary DESC)` after `HAVING` and before `ORDER BY`, then write `OVER w` on each function; a named window can be extended with `OVER (w ORDER BY ...)` only when `w` does not already have that clause, and `AVG` over an ordered window is a running average, not the department average.
 
@@ -3822,7 +3822,7 @@ asserts passed: SQL == pandas (cumsum is ROWS-like; max over peers gives the RAN
 
 **Edge cases:**
 - Ties: peers share a `RANGE` value; `ROWS` depends on physical row order, so add a tie-break (`emp_id`) to make it deterministic. Without one, which of Ben and Chitra shows 110 is unspecified.
-- NULL salary: `SUM` skips it, and in the ordered window SQLite sorts NULL first, so the NULL row would come first with a NULL-only partial sum if it is first. I did not run a NULL case here.
+- NULL salary: `SUM` skips it. In the ordered window SQLite sorts NULL first, so a NULL-salary row would have no values in its frame and show a NULL running sum. I did not run a NULL case here.
 - One-row partition: the sum is just that row, under any frame.
 - Without `ORDER BY`, the default frame is the whole partition, which is why the first column is a total.
 
@@ -4042,7 +4042,7 @@ asserts passed: all three SQL variants == pandas
 - Using `DENSE_RANK` when the business means "3 products".
 - Assuming `WITH TIES` is per group.
 
-### Q27 ⭐⭐ 🟡 Ranking by multiple columns and mixed directions: candidates(candidate_id, name, score, attempts, submitted_at). Rank by score descending, then attempts ascending (fewer attempts is better), then submitted_at ascending, using DENSE_RANK and ROW_NUMBER. Explain how each ORDER BY key sets its own direction, that RANK treats rows as tied only when all ORDER BY keys are equal, and give the pandas sort_values(by=[...], ascending=[False, True, True]) with rank(method='first') and a tuple-based dense rank (groupby ngroup).
+### Q27 ⭐ 🟡 Ranking by multiple columns and mixed directions: candidates(candidate_id, name, score, attempts, submitted_at). Rank by score descending, then attempts ascending (fewer attempts is better), then submitted_at ascending, using DENSE_RANK and ROW_NUMBER. Explain how each ORDER BY key sets its own direction, that RANK treats rows as tied only when all ORDER BY keys are equal, and give the pandas sort_values(by=[...], ascending=[False, True, True]) with rank(method='first') and a tuple-based dense rank (groupby ngroup).
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Each key in `ORDER BY` carries its own `ASC`/`DESC`; `RANK` and `DENSE_RANK` call two rows tied only when every key is equal, and `ROW_NUMBER` needs a unique last key (here `candidate_id`) or ties are numbered arbitrarily; in pandas it is `sort_values(by=[...], ascending=[False, True, True, True])` plus `groupby(keys, sort=False).ngroup()` for the dense rank.
 
@@ -4394,7 +4394,7 @@ asserts passed: SQL == pandas for both orders; top-1 after the filter is empty
 - In pandas, ranking the full frame and then forgetting to filter, or expecting the new rank column to appear in the original `emp` after ranking a filtered slice (it does not on pandas 3.0).
 - Reading `rank` as an int: pandas returns floats unless you cast.
 
-### Q29 ⭐⭐ 🟡 NULLs inside window ORDER BY: employees(emp_id, name, dept_id, salary) with some NULL salaries. Show ROW_NUMBER and RANK over ORDER BY salary DESC and over ORDER BY salary ASC, where the NULLs land in SQLite (NULLs are treated as smaller than any value) and how NULLS FIRST / NULLS LAST changes it (SQLite 3.30+; run it). State PostgreSQL treats NULLs as larger by default and MySQL as smaller (hedged, not executed), that NULLs are peers of each other, and give the pandas rank(na_option='keep'/'top'/'bottom') comparison.
+### Q29 ⭐ 🟡 NULLs inside window ORDER BY: employees(emp_id, name, dept_id, salary) with some NULL salaries. Show ROW_NUMBER and RANK over ORDER BY salary DESC and over ORDER BY salary ASC, where the NULLs land in SQLite (NULLs are treated as smaller than any value) and how NULLS FIRST / NULLS LAST changes it (SQLite 3.30+; run it). State PostgreSQL treats NULLs as larger by default and MySQL as smaller (hedged, not executed), that NULLs are peers of each other, and give the pandas rank(na_option='keep'/'top'/'bottom') comparison.
 **Asked at:** vendor documentation (SQLite window functions page, PostgreSQL window-function tutorial), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
 **Say this first (1 line):** In SQLite a NULL sorts as smaller than every value, so inside a window `ORDER BY` NULLs come last under `DESC` and first under `ASC`, they are peers of each other (same `RANK`), and `NULLS FIRST` / `NULLS LAST` overrides the default (ran it on 3.45); pandas `rank` never gives NaN a rank by default (`na_option="keep"`), and `"top"` / `"bottom"` are the options that match SQL.
 
@@ -4518,7 +4518,7 @@ asserts passed: SQL == pandas for all six rank columns
 
 **Edge cases:**
 - NULLs are peers: both NULL rows get the same `RANK` (5 under `DESC`, 1 under `ASC`) and the next non-NULL rank skips accordingly. Only `ROW_NUMBER` separates them, and only via the tie-breaker.
-- `NULLS FIRST` / `NULLS LAST` ran without error on SQLite 3.45.1. The SQLite documentation page I opened does not say how NULLs sort in a window `ORDER BY`; I measured it, and from general knowledge the syntax arrived in SQLite 3.30.
+- `NULLS FIRST` / `NULLS LAST` ran without error on SQLite 3.45.1 (the syntax dates from 3.30). SQLite's SELECT documentation says NULL sorts as smaller than any other value, so it comes first in `ASC` and last in `DESC` unless you override it; the run shows the same inside a window `ORDER BY`.
 - An all-NULL partition: every row is a peer, so `RANK` is 1 for all, and `ROW_NUMBER` depends entirely on the tie-breaker.
 - pandas `na_option="keep"` returns NaN for those rows (printed as `[1.0, 3.0, nan, 1.0, nan, 4.0]`), and the result is a float column.
 
@@ -4539,7 +4539,7 @@ asserts passed: SQL == pandas for all six rank columns
 - Using pandas `rank()` and expecting NaN rows to be ranked.
 - Comparing the pandas float ranks to integer SQL ranks without casting.
 
-### Q30 ⭐⭐ 🟡 pandas rank and NaN handling versus SQL: a Series of salaries with NaN and ties. Show rank() with na_option 'keep' (NaN stays NaN, result is float), 'top' and 'bottom', method 'average' versus 'min', 'max', 'first' and 'dense', ascending=False, and pct=True. Contrast with SQL (NULLs always get a rank; NULL ordering depends on the engine). Explain how to cast the result to a nullable integer after dropping NaN, and what rank returns with groupby (ranks restart per group).
+### Q30 ⭐ 🟡 pandas rank and NaN handling versus SQL: a Series of salaries with NaN and ties. Show rank() with na_option 'keep' (NaN stays NaN, result is float), 'top' and 'bottom', method 'average' versus 'min', 'max', 'first' and 'dense', ascending=False, and pct=True. Contrast with SQL (NULLs always get a rank; NULL ordering depends on the engine). Explain how to cast the result to a nullable integer after dropping NaN, and what rank returns with groupby (ranks restart per group).
 **Asked at:** pandas reference and user guide (DataFrame.rank, qcut; groupby, Comparison with SQL), not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** pandas `rank()` leaves NaN unranked (`na_option="keep"`) and returns floats, `method` picks the tie rule (`min` is SQL `RANK`, `dense` is `DENSE_RANK`, `first` is `ROW_NUMBER` in row order, `average` and `max` have no direct SQL function), and with `groupby` the ranks restart per group; SQL always gives NULLs a rank, placed by the engine's NULL ordering.
 
@@ -5014,7 +5014,7 @@ asserts passed: SQL window columns == pandas cumcount/transform columns
 - Using `groupby(...).agg("size")` and trying to assign it to the frame (length mismatch); use `transform`.
 - Describing `MAX(x) OVER (PARTITION BY c ORDER BY d)` as the whole-group maximum: with an `ORDER BY` it becomes a running maximum (Part 5).
 
-### Q33 ⭐⭐ 🟡 qcut versus NTILE: a column of 10 spend values with ties. Bucket into quartiles with SQL NTILE(4) and with pandas pd.qcut(x, 4, labels=False) and show they can differ (NTILE is positional and splits ties across buckets; qcut cuts on quantile values so ties stay together and bucket sizes can differ or duplicates='drop' is needed). Show how to reproduce NTILE in pandas (rank(method='first') then qcut or floor arithmetic), and how pd.cut differs (equal-width bins).
+### Q33 ⭐ 🟡 qcut versus NTILE: a column of 10 spend values with ties. Bucket into quartiles with SQL NTILE(4) and with pandas pd.qcut(x, 4, labels=False) and show they can differ (NTILE is positional and splits ties across buckets; qcut cuts on quantile values so ties stay together and bucket sizes can differ or duplicates='drop' is needed). Show how to reproduce NTILE in pandas (rank(method='first') then qcut or floor arithmetic), and how pd.cut differs (equal-width bins).
 **Asked at:** pandas reference and user guide (DataFrame.rank, qcut; groupby, Comparison with SQL), not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** `NTILE(4)` is positional (sort the rows, deal them into 4 buckets of near-equal size, bigger buckets first, and it will split tied values across buckets), `pd.qcut(x, 4)` cuts on quantile values (equal-ish counts, but tied values land in the same bin so sizes can differ, and it raises on duplicate edges unless `duplicates="drop"`), and `pd.cut` makes equal-width bins; to reproduce `NTILE` in pandas, rank with `method="first"` and use the bucket-size arithmetic.
 
@@ -5168,7 +5168,7 @@ asserts passed: NTILE == pandas formula; qcut differs from NTILE on this data
 - Using `cut` when equal counts were wanted.
 - Forgetting that `qcut` can raise on duplicate edges.
 
-### Q34 ⭐⭐ 🟡 idxmax versus rank-based selection: employees(emp_id, name, dept_id, salary) with ties and NaN salaries. Pick the highest-paid employee per department in pandas with groupby()['salary'].idxmax() and with transform('max') / rank(method='min') == 1, and compare with the SQL ROW_NUMBER = 1 and RANK = 1 results. Explain that idxmax returns only the first tied label, how NaN salaries and all-NaN groups behave (hedge by running), and when one row per group is wanted.
+### Q34 ⭐ 🟡 idxmax versus rank-based selection: employees(emp_id, name, dept_id, salary) with ties and NaN salaries. Pick the highest-paid employee per department in pandas with groupby()['salary'].idxmax() and with transform('max') / rank(method='min') == 1, and compare with the SQL ROW_NUMBER = 1 and RANK = 1 results. Explain that idxmax returns only the first tied label, how NaN salaries and all-NaN groups behave (hedge by running), and when one row per group is wanted.
 **Asked at:** pandas reference and user guide (DataFrame.rank, qcut; groupby, Comparison with SQL), not a candidate report; analyst and data scientist rounds that mix SQL and pandas
 **Say this first (1 line):** `groupby()["salary"].idxmax()` returns one row label per group, the first tied row in frame order, so it matches `ROW_NUMBER() = 1` (with row order as the tie-break); `transform("max")` equality or `rank(method="min") == 1` returns every tied row, so it matches `RANK() = 1`; on pandas 3.0.5 `idxmax` raises a ValueError for a group that is entirely NaN, so drop NaN first.
 
@@ -5346,7 +5346,7 @@ asserts passed: idxmax(after dropna) == ROW_NUMBER; transform('max') == rank==1 
 - Calling `df.loc[idx]` with labels and `df.iloc[idx]` with positions interchangeably after a filter or sort.
 - Writing `ROW_NUMBER` with no tie-break and calling the result deterministic.
 
-### Q35 ⭐⭐ 🟡 Delete duplicates keeping the latest row using a window function: logs(log_id, user_id, message, created_at) with duplicate (user_id, message) pairs. Delete all but the latest row of each pair with DELETE FROM logs WHERE log_id IN (SELECT log_id FROM (SELECT log_id, ROW_NUMBER() OVER (PARTITION BY user_id, message ORDER BY created_at DESC, log_id DESC) AS rn FROM logs) WHERE rn > 1). Show before and after, explain why you SELECT the rows first, mention the CTE-before-DELETE alternative, a PostgreSQL ctid or MySQL derived-table variant (hedged, not executed), and give the pandas drop_duplicates version.
+### Q35 ⭐⭐⭐ 🟡 Delete duplicates keeping the latest row using a window function: logs(log_id, user_id, message, created_at) with duplicate (user_id, message) pairs. Delete all but the latest row of each pair with DELETE FROM logs WHERE log_id IN (SELECT log_id FROM (SELECT log_id, ROW_NUMBER() OVER (PARTITION BY user_id, message ORDER BY created_at DESC, log_id DESC) AS rn FROM logs) WHERE rn > 1). Show before and after, explain why you SELECT the rows first, mention the CTE-before-DELETE alternative, a PostgreSQL ctid or MySQL derived-table variant (hedged, not executed), and give the pandas drop_duplicates version.
 **Asked at:** GeeksforGeeks SQL interview questions (RANK vs DENSE_RANK vs ROW_NUMBER, window functions, duplicates entries), not candidate reports; analyst screens at IT services, GCCs and startups
 **Say this first (1 line):** Number the rows inside each `(user_id, message)` group newest first with `ROW_NUMBER() OVER (PARTITION BY user_id, message ORDER BY created_at DESC, log_id DESC)`, then delete every row with `rn > 1`; preview with a `SELECT` before the `DELETE`, and in pandas it is `sort_values(["created_at", "log_id"]).drop_duplicates(subset=[...], keep="last")`.
 
@@ -5502,7 +5502,7 @@ asserts passed: SQL delete (subquery) == SQL delete (CTE) == pandas drop_duplica
 - **Why SELECT first:** the preview shows exactly which rows will go and how many. A wrong `PARTITION BY` or sort direction deletes real data; run the `SELECT` (or wrap the `DELETE` in a transaction and check the count) before committing.
 - **Why a subquery or CTE:** a window function cannot appear in the `WHERE` of the `DELETE` itself, so rank in a subquery or CTE and delete by id. Deleting by `log_id` needs a unique key; if the table has none, use the engine's physical row id.
 - **CTE form:** `WITH ranked AS (...) DELETE FROM logs WHERE log_id IN (SELECT ...)` ran on SQLite 3.45. Support elsewhere varies (PostgreSQL allows a CTE before `DELETE`; MySQL 8 supports CTEs before `DELETE` as I remember; not executed here).
-- **Other engines (not executed):** PostgreSQL can delete by `ctid` when there is no key, and it requires an alias on a derived table (my SQL has none, which SQLite accepts). MySQL refuses to select from the table being deleted from in a plain subquery (error 1093 as I remember), the usual workaround being the extra derived-table layer, which the query above already has, but I have not run it there.
+- **Other engines (not executed):** PostgreSQL can delete by `ctid` when there is no key. A derived table without an alias (as in my SQL) is accepted by SQLite and by PostgreSQL 16 or later; older PostgreSQL requires the alias, as MySQL does. MySQL refuses to select from the table being deleted from in a plain subquery (error 1093 as I remember), the usual workaround being the extra derived-table layer, which the query above already has, but I have not run it there.
 - **pandas:** `drop_duplicates` returns a new frame; it does not delete in place unless you assign it back.
 
 **Follow-ups:**
@@ -5516,7 +5516,7 @@ asserts passed: SQL delete (subquery) == SQL delete (CTE) == pandas drop_duplica
 - Running the `DELETE` without a preview.
 - In pandas, `drop_duplicates(keep="last")` without sorting first, which keeps the last row by position, not by time.
 
-### Q36 ⭐⭐ 🟡 Top 10 percent of customers by spend using CUME_DIST, PERCENT_RANK or NTILE(10): customers(customer_id, name) and orders(order_id, customer_id, amount). Show the three ways of selecting the top decile on 25 customers, why they return different counts (ties, small n, NTILE rounding), and which one you would choose to say 'at least top 10 percent'. Give the pandas rank(pct=True) >= 0.9 and qcut versions and note pandas pct is rank/n, not (rank-1)/(n-1).
+### Q36 ⭐ 🟡 Top 10 percent of customers by spend using CUME_DIST, PERCENT_RANK or NTILE(10): customers(customer_id, name) and orders(order_id, customer_id, amount). Show the three ways of selecting the top decile on 25 customers, why they return different counts (ties, small n, NTILE rounding), and which one you would choose to say 'at least top 10 percent'. Give the pandas rank(pct=True) >= 0.9 and qcut versions and note pandas pct is rank/n, not (rank-1)/(n-1).
 **Asked at:** LetsDataScience SQL window-function interview guide (14 sample questions: top earner per department, nth highest salary, quartiles, top 5 percent per state), not a candidate report; analyst and data scientist screens at product companies and GCCs
 **Say this first (1 line):** On 25 customers the four rules give different answers (`CUME_DIST <= 0.10` returns 2, `NTILE(10) = 1` returns 3, `PERCENT_RANK <= 0.10` returns 4, and `RANK <= ceil(n/10)` returns 4), because CUME_DIST counts the tied peers, NTILE splits ties by position, and PERCENT_RANK uses (rank - 1) / (n - 1); for "at least the top 10 percent, ties included" I use `RANK() <= ceil(n / 10)`; in pandas `rank(pct=True, method="max")` is `CUME_DIST` (rank over n), not `PERCENT_RANK`.
 
@@ -5851,7 +5851,7 @@ asserts passed: SQL (tie-break + outer ORDER BY) == pandas rank(method='first') 
 - **Two jobs, two clauses:** the window `ORDER BY` defines position within a partition; the outer `ORDER BY` defines presentation.
 - **Determinism rule:** every ranking used for a decision (top 1, dedup, pagination) needs a unique last key.
 - **In pandas:** `rank()` returns a Series aligned to the original index, so row order is unchanged; `sort_values` is the explicit reorder. `rank(method="first")` breaks ties by current row order, which equals `emp_id` order here only because the frame was read `ORDER BY emp_id`.
-- **Other engines:** PostgreSQL's tutorial says tied rows are numbered in an unspecified order (as read from the page I opened); I have not run PostgreSQL or MySQL here.
+- **Other engines:** PostgreSQL's window-function tutorial says tied rows are numbered in an unspecified order; I have not run PostgreSQL or MySQL here.
 
 **Follow-ups:**
 - *How do you order the output by the rank and then by name?* `ORDER BY rn, name` outside.
@@ -5864,9 +5864,9 @@ asserts passed: SQL (tie-break + outer ORDER BY) == pandas rank(method='first') 
 - In pandas, calling `rank()` and expecting the frame to be sorted.
 - Treating the one run that looked sorted as proof.
 
-### Q38 ⭐⭐ 🔴 Median per group using ROW_NUMBER and COUNT (PERCENTILE_CONT is not in SQLite): employees(emp_id, name, dept_id, salary) with even and odd group sizes. Compute the median salary per department with ROW_NUMBER() and COUNT(*) OVER (PARTITION BY dept_id), keeping the middle one or two rows and averaging them. State NULL salaries are filtered first, show PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) as PostgreSQL/Snowflake dialect text (hedged, not executed), and confirm against pandas groupby median.
+### Q38 ⭐⭐ 🔴 Median per group using ROW_NUMBER and COUNT (SQLite has no PERCENTILE_CONT by default): employees(emp_id, name, dept_id, salary) with even and odd group sizes. Compute the median salary per department with ROW_NUMBER() and COUNT(*) OVER (PARTITION BY dept_id), keeping the middle one or two rows and averaging them. State NULL salaries are filtered first, show PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) as PostgreSQL/Snowflake dialect text (hedged, not executed), and confirm against pandas groupby median.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
-**Say this first (1 line):** Drop NULL salaries first, number each department's salaries in order with `ROW_NUMBER()`, count them with `COUNT(*) OVER (PARTITION BY dept_id)`, keep the rows at positions `(cnt + 1) / 2` and `(cnt + 2) / 2` (one middle row for an odd count, two for an even count) and average them; pandas does it with `groupby("salary").median()`.
+**Say this first (1 line):** Drop NULL salaries first, number each department's salaries in order with `ROW_NUMBER()`, count them with `COUNT(*) OVER (PARTITION BY dept_id)`, keep the rows at positions `(cnt + 1) / 2` and `(cnt + 2) / 2` (one middle row for an odd count, two for an even count) and average them; pandas does it with `groupby("dept_id")["salary"].median()`.
 
 **Schema and sample data:** five departments: 10 has four real salaries and one NULL (even count), 20 has three (odd, with a tie), 30 has one, 40 is all NULL, 50 has four with a tie in the middle.
 ```sql
@@ -5997,7 +5997,7 @@ asserts passed: SQL ROW_NUMBER/COUNT median == pandas groupby median (dept 40 ab
 
 **Then explain:**
 - **Why two positions:** an odd count has one middle, an even count has two; `(cnt + 1) / 2` and `(cnt + 2) / 2` are the same number when `cnt` is odd and consecutive numbers when it is even, so `rn IN (...)` and `AVG` handle both.
-- **PERCENTILE_CONT (not executed here):** PostgreSQL and Snowflake offer `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)` as an ordered-set aggregate (written from memory; SQLite has no such function and I did not run it). Availability and syntax differ across other engines (not executed here), so check your engine's documentation; MySQL has no such function as far as I remember.
+- **PERCENTILE_CONT (not executed here):** PostgreSQL and Snowflake offer `PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)` as an ordered-set aggregate (written from memory, not executed). SQLite 3.45.1 has no such function; SQLite 3.51.0 and later can be compiled with `median(x)` and `percentile_cont(x, 0.5)`, which use this two-argument form rather than `WITHIN GROUP`. Availability and syntax differ across other engines (not executed here), so check your engine's documentation; MySQL has no such function as far as I remember.
 - **Interpolation in pandas:** `quantile(0.5)` with the default linear interpolation equals the median (matched here); `interpolation="lower"` gave 60 and `"higher"` gave 70 for department 10, so they are not a median for an even count.
 - **Confirmation:** the SQL median equals pandas `groupby().median()` for all four departments that have values.
 
@@ -6447,7 +6447,7 @@ first 3 rows of SQL_ONE, index in place, no outer ORDER BY: [(270, 0, 3490, 1), 
 
 ### Q41 ⭐ 🟡 PERCENTILE_CONT and percentiles via windows, hedged: salaries per department. Compute the 90th percentile salary per department in SQLite using the nearest-rank method with ROW_NUMBER / COUNT / CEIL-style arithmetic (or CUME_DIST >= 0.9 and MIN), show PERCENTILE_CONT and PERCENTILE_DISC as PostgreSQL, Snowflake and Oracle dialect text (hedged, not executed), and explain the difference between nearest-rank, interpolated, and pandas quantile(0.9) (linear interpolation by default). Run pandas and compare numbers, saying exactly where they differ.
 **Asked at:** vendor documentation (SQLite window functions page, PostgreSQL window-function tutorial), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
-**Say this first (1 line):** SQLite has no PERCENTILE_CONT, so the 90th percentile is built from ROW_NUMBER and COUNT (nearest-rank: the value at rank ceil(0.9 n)), or CUME_DIST >= 0.9 with MIN, or an interpolation between two neighbouring ranks; pandas `quantile(0.9)` is the interpolated one, so it gives different numbers from nearest-rank except when the position lands exactly on a row.
+**Say this first (1 line):** The SQLite used here (3.45.1) has no PERCENTILE_CONT (3.51.0 and later can be compiled with one), so the 90th percentile is built from ROW_NUMBER and COUNT (nearest-rank: the value at rank ceil(0.9 n)), or CUME_DIST >= 0.9 with MIN, or an interpolation between two neighbouring ranks; pandas `quantile(0.9)` is the interpolated one, so it gives different numbers from nearest-rank except when the position lands exactly on a row.
 
 **Schema and sample data:** five departments chosen to expose the differences: dept 10 has ten salaries 10..100, dept 20 has four (100..400), dept 30 has one, dept 40 has seven with ties (10, 20 x5, 90), and dept 50 has one real salary (70) and two NULLs, which are filtered first.
 ```sql
@@ -6788,13 +6788,13 @@ asserts passed
 
 **Then explain:**
 - **Words:** PERCENT_RANK is "the fraction of the other rows that come strictly before this row's tie group". CUME_DIST is "the fraction of all rows at or before this row's tie group".
-- **Why CUME_DIST >= 0.9 selects at least 10 percent:** a row's value includes its ties and itself.
+- **Why `CUME_DIST() >= 0.9` on an ascending order selects at least 10 percent:** the excluded rows are those whose tie group ends before the 90 percent mark, so fewer than 90 percent of the rows are excluded.
 - **pandas:** `rank(pct=True, method='max')` is CUME_DIST; `rank(method='min')` minus 1 over n minus 1 is PERCENT_RANK. Asserted in the Code block.
 - **Default average:** the default `method='average'` is neither; it is often what people use by accident.
 
 **Follow-ups:**
 - *Which gives 0 for the lowest row?* PERCENT_RANK; CUME_DIST's lowest row is 1/n at least.
-- *Which one for "top 10 percent"?* CUME_DIST on the descending order or >= 0.9 on ascending, see Q36 and Q47.
+- *Which one for "top 10 percent"?* CUME_DIST: `<= 0.1` on a descending order gives at most 10 percent, `>= 0.9` on an ascending order gives at least 10 percent (Q36, Q47).
 - *Do they ever agree?* On the last row both are 1.0 in the output; elsewhere they differ on this data.
 
 **Common mistakes:**
@@ -7332,7 +7332,7 @@ asserts passed
 - **pandas:** `head(2)` after a full sort is the ROW_NUMBER variant; `rank(method='dense')` is DENSE_RANK; both asserted equal to SQL.
 
 **Follow-ups:**
-- *Why not RANK <= 2?* It includes ties at the cutoff like DENSE_RANK but also leaves gaps after ties; worked by hand, not run: for dept 10 it returns Asha plus the three at 80 (ranks 1 and 2), the same four rows, but for dept 20 Farid and Gita are both rank 1 and Hari is rank 3, so RANK <= 2 drops Hari while DENSE_RANK keeps him.
+- *Why not RANK <= 2?* It includes ties at the cutoff like DENSE_RANK but also leaves gaps after ties; checked in a side query: for dept 10 it returns Asha plus the three at 80 (ranks 1 and 2), the same four rows, but for dept 20 Farid and Gita are both rank 1 and Hari is rank 3, so `RANK() <= 2` drops Hari while `DENSE_RANK` keeps that row.
 - *Different tie rule?* Change the ORDER BY list; keep a unique column last.
 - *How do I show the rank?* Select `rn` or `drk` as in the output.
 
@@ -7342,7 +7342,7 @@ asserts passed
 - Forgetting `ascending=[...]` with mixed directions in pandas.
 - Leaving NULL salaries unhandled when the column allows them.
 
-### Q46 ⭐ 🔴 Second highest salary per department including departments with a single distinct salary (returned as NULL), with windows: employees(emp_id, name, dept_id, salary) and departments(dept_id, dept_name). Use DENSE_RANK in a CTE, a LEFT JOIN from departments so a department with one distinct salary or no employees still appears with NULL, and aggregate with MAX(CASE WHEN rnk = 2 THEN salary END). Run it, compare with the Part 3 correlated-subquery version, and give the pandas groupby with unique and nlargest approach.
+### Q46 ⭐⭐ 🔴 Second highest salary per department including departments with a single distinct salary (returned as NULL), with windows: employees(emp_id, name, dept_id, salary) and departments(dept_id, dept_name). Use DENSE_RANK in a CTE, a LEFT JOIN from departments so a department with one distinct salary or no employees still appears with NULL, and aggregate with MAX(CASE WHEN rnk = 2 THEN salary END). Run it, compare with the Part 3 correlated-subquery version, and give the pandas groupby with unique and nlargest approach.
 **Asked at:** public LeetCode-style problem bank (176 Second Highest Salary, 177 Nth Highest Salary, 184 Department Highest Salary, 185 Department Top Three Salaries; known only from third-party list snippets), not a candidate report; analyst and data scientist screens
 **Say this first (1 line):** Rank distinct salaries with DENSE_RANK per department in a CTE, LEFT JOIN from `departments` so every department stays, and take `MAX(CASE WHEN rnk = 2 THEN salary END)`, which is NULL when there is no second distinct salary or no employee at all.
 
@@ -7357,7 +7357,7 @@ INSERT INTO employees VALUES
  (7,'Gita',40,90),(8,'Hari',40,50),(9,'Ila',40,NULL);
 ```
 
-**SQL answer:** window version `SQL_MAIN`, correlated-subquery version `SQL_CORRELATED`. A note on the premise: Part 3 does not contain a per-department version; its Q15 is the whole-company Nth highest and the answer there says the per-department form needs `AND e2.dept_id = e1.dept_id`. The version below is my own per-department correlated form (second highest = the maximum below the maximum).
+**SQL answer:** window version `SQL_MAIN`, correlated-subquery version `SQL_CORRELATED`. Part 3 Q15 solves the whole-company Nth highest without windows and notes that the per-department form adds `AND e2.dept_id = e1.dept_id`. The correlated query below is a simpler form for "second" only (the maximum below the maximum).
 ```sql
 WITH r AS (
   SELECT dept_id, salary,
@@ -7677,7 +7677,7 @@ asserts passed
 - Mixing up pandas pct with SQL PERCENT_RANK.
 - Not saying how ties at the cutoff are treated.
 
-### Q48 ⭐ 🔴 Ranking after a join: a join fan-out silently changes ranks. orders(order_id, customer_id, amount) and order_items(item_id, order_id, product_id). A report ranks customers by SUM(amount) after joining orders to order_items, which repeats each order amount per item and inflates totals (and can change the rank order). Reproduce it, diagnose with COUNT(*) versus COUNT(DISTINCT order_id), and fix by aggregating to the right grain before ranking. Explain that RANK is computed on the wrong inputs, not wrongly, and give the pandas bug and fix.
+### Q48 ⭐⭐ 🔴 Ranking after a join: a join fan-out silently changes ranks. orders(order_id, customer_id, amount) and order_items(item_id, order_id, product_id). A report ranks customers by SUM(amount) after joining orders to order_items, which repeats each order amount per item and inflates totals (and can change the rank order). Reproduce it, diagnose with COUNT(*) versus COUNT(DISTINCT order_id), and fix by aggregating to the right grain before ranking. Explain that RANK is computed on the wrong inputs, not wrongly, and give the pandas bug and fix.
 **Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
 **Say this first (1 line):** Joining `orders` to `order_items` repeats each order's amount once per item, so `SUM(amount)` is inflated for customers whose orders have many items and the RANK computed on those totals is correct for the wrong numbers; diagnose with `COUNT(*)` versus `COUNT(DISTINCT order_id)` and rank after aggregating at the right grain.
 
@@ -7830,7 +7830,7 @@ asserts passed: SQL bug == pandas bug; SQL fix == pandas fix; the two rankings d
 - **Sanity check to propose:** compare the report total with the plain `SUM(amount)` on `orders`; they should match.
 
 **Follow-ups:**
-- *Related trap?* Joining two child tables to one parent (see Part 2 on the chasm trap).
+- *Related trap?* Joining two child tables to one parent (Part 2 Q13, the chasm trap).
 - *How do I test a CTE in isolation?* Select from it and compare row count and distinct keys.
 - *Why not `SUM(DISTINCT amount)`?* It would collapse two different orders with the same amount.
 
@@ -8018,7 +8018,7 @@ asserts passed
 
 ### Q50 ⭐ 🔴 Dialect map for ranking and top-N (hedge everything not run on SQLite 3.45): QUALIFY (BigQuery, Snowflake, DuckDB), PostgreSQL DISTINCT ON for one row per group, FETCH FIRST ... WITH TIES, PERCENTILE_CONT / PERCENTILE_DISC, NULLS FIRST / NULLS LAST support, window function support in MySQL 8.0 versus 5.7 (none), IGNORE NULLS on FIRST_VALUE / LAST_VALUE, and the ROW_NUMBER emulation in older engines. Present a table with a 'verified by running on SQLite' column and a 'hedged, not executed' column, and show the CTE emulation of QUALIFY that does run.
 **Asked at:** vendor documentation (SQLite window functions page, PostgreSQL window-function tutorial), not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
-**Say this first (1 line):** On SQLite 3.45 I ran what exists (windows, CTE emulations of QUALIFY and DISTINCT ON, NULLS FIRST, a window-free rank) and ran the unsupported syntaxes to capture the errors; everything about PostgreSQL, MySQL, BigQuery, Snowflake, Oracle, DuckDB and SQL Server below is from memory and is labelled "not executed".
+**Say this first (1 line):** On SQLite 3.45 I ran what exists (windows, CTE emulations of QUALIFY and DISTINCT ON, NULLS FIRST, a window-free rank) and ran the unsupported syntaxes to capture the errors; statements about other engines come from documentation or memory and are not executed, except where I say a side probe ran them on DuckDB.
 
 **Schema and sample data:** nine employees in three departments. Dept 10: Asha 90, Ben 80, Chitra 80, Dev 70. Dept 20: Esha 60, Farid NULL, Gita 50. Dept 30: Hari NULL, Ila NULL (only NULLs).
 ```sql
@@ -8063,18 +8063,18 @@ SELECT emp_id, salary FROM employees WHERE dept_id = 20 ORDER BY salary DESC NUL
 SELECT emp_id, salary FROM employees WHERE dept_id = 20 ORDER BY (salary IS NULL) DESC, salary DESC, emp_id
 ```
 
-The dialect map. "Ran on SQLite 3.45.1" means I executed it here (or the error text in the output is from this run). Everything in the right column is from memory and not executed; check the vendor documentation for your version.
+The dialect map. "Ran on SQLite 3.45.1" means I executed it here (or the error text in the output is from this run). The right column is from documentation or memory and was not executed, except the items marked "DuckDB 2.0.1 probe", which I ran separately from the Code block; check the vendor documentation for your version.
 
 | Feature | Ran on SQLite 3.45.1 | Hedged, not executed |
 |---|---|---|
-| QUALIFY | Syntax error in the run (`near "ROW_NUMBER"`). The CTE emulation ran: `SQL_QUALIFY_EMU` | Exists in BigQuery, Snowflake, DuckDB (and Teradata, Databricks as far as I remember); not in PostgreSQL or MySQL |
-| DISTINCT ON | Syntax error in the run (`near "ON"`). ROW_NUMBER = 1 emulation ran: `SQL_DISTINCT_ON_EMU` | PostgreSQL has `SELECT DISTINCT ON (dept_id) ... ORDER BY dept_id, salary DESC`; DuckDB I believe too |
-| FETCH FIRST n ROWS WITH TIES | Syntax error in the run (`near "FETCH"`). Emulation: `RANK() <= n` over the whole set (same idea as Q26) | PostgreSQL 13+ and Oracle 12c+ support it; SQL Server has `TOP n WITH TIES`; MySQL has no equivalent |
-| PERCENTILE_CONT / PERCENTILE_DISC | Syntax error in the run (`near "("`). Built from ROW_NUMBER/CUME_DIST in Q41 | PostgreSQL, Snowflake, Oracle use `... WITHIN GROUP (ORDER BY x)`; SQL Server and BigQuery have window-style forms; MySQL has none |
-| NULLS FIRST / NULLS LAST | Ran: `SQL_NULLS` returned the NULL row first on 3.45.1. The portable `ORDER BY (col IS NULL) DESC, col` form gave the same rows | PostgreSQL and Oracle support the syntax; PostgreSQL treats NULL as larger than any value by default, MySQL as smaller and has no NULLS FIRST/LAST syntax; I did not run them |
+| QUALIFY | Syntax error in the run (`near "ROW_NUMBER"`). The CTE emulation ran: `SQL_QUALIFY_EMU` | Snowflake, BigQuery, Databricks, Redshift, Teradata and DuckDB (DuckDB 2.0.1 probe: ran) have it; PostgreSQL 19 and MySQL do not |
+| DISTINCT ON | Syntax error in the run (`near "ON"`). ROW_NUMBER = 1 emulation ran: `SQL_DISTINCT_ON_EMU` | PostgreSQL has `SELECT DISTINCT ON (dept_id) ... ORDER BY dept_id, salary DESC`; so does DuckDB (DuckDB 2.0.1 probe: ran) |
+| FETCH FIRST n ROWS WITH TIES | Syntax error in the run (`near "FETCH"`). Emulation: `RANK() <= n` over the whole set (same idea as Q26) | PostgreSQL 13+ and Oracle 12c+ support it; SQL Server has `TOP n WITH TIES`; MySQL has no equivalent; DuckDB 2.0.1 probe: rejected |
+| PERCENTILE_CONT / PERCENTILE_DISC | Syntax error in the run (`near "("`). Built from ROW_NUMBER/CUME_DIST in Q41. SQLite 3.51.0+ can be compiled with `percentile_cont(x, p)`, not `WITHIN GROUP` by default | PostgreSQL, Snowflake, Oracle and DuckDB (2.0.1 probe: ran) use `... WITHIN GROUP (ORDER BY x)`; SQL Server and BigQuery have window-style forms; MySQL has none |
+| NULLS FIRST / NULLS LAST | Ran: `SQL_NULLS` returned the NULL row first on 3.45.1. The portable `ORDER BY (col IS NULL) DESC, col` form gave the same rows | PostgreSQL and Oracle support the syntax; PostgreSQL treats NULL as larger than any value by default, MySQL as smaller and has no NULLS FIRST/LAST syntax; DuckDB 2.0.1 probe: NULLs came last in both ASC and DESC |
 | NULL order default in SQLite | Ran: NULLs come first in ASC, last in DESC (NULL acts as the smallest value) | See the row above |
 | Window functions in MySQL | Not applicable | MySQL 8.0 added them; 5.7 and earlier have none (hence the user-variable or correlated-count tricks) |
-| IGNORE NULLS on FIRST_VALUE / LAST_VALUE | Syntax error in the run (`near "NULLS"`). Emulation: filter NULLs in a CTE then take the first row | Oracle, BigQuery, Snowflake support `IGNORE NULLS`; PostgreSQL did not as far as I know; SQL Server added it in a recent version (I am unsure which) |
+| IGNORE NULLS on FIRST_VALUE / LAST_VALUE | Syntax error in the run (`near "NULLS"`). Emulation: filter NULLs in a CTE then take the first row | PostgreSQL 19 added it; SQL Server has it from 2022; Oracle, BigQuery and Snowflake support it. DuckDB 2.0.1 probe: ran, written inside the parentheses |
 | ROW_NUMBER emulation with no windows | Ran: `SQL_NO_WINDOW_RANK` (1 + count of higher values in the group) equals RANK() | MySQL 5.7 era code often used session variables; not recommended, not executed |
 | Named windows (`WINDOW w AS`) | Ran in this Code block; extending a named window in OVER (`OVER (w ORDER BY ...)`) works when `w` has no ORDER BY of its own, and fails with `cannot override ORDER BY clause of window: w` when it does | PostgreSQL and MySQL 8 support WINDOW clauses; the extension rules I did not execute |
 
@@ -8250,7 +8250,7 @@ asserts passed
 - **Per-group top-1:** ROW_NUMBER = 1 with a tie-breaker replaces DISTINCT ON.
 - **Ties with a limit:** RANK <= n replaces WITH TIES.
 - **Percentiles:** emulate with ROW_NUMBER and COUNT or CUME_DIST (Q41).
-- **Always add the caveat:** the right column of the table is memory, not a run.
+- **Always add the caveat:** say which dialect claims you have run and which you are remembering, and check the version you will be using.
 
 **Follow-ups:**
 - *Which engines can't do windows at all?* MySQL 5.7 and earlier (hedged); use a correlated count as run above.
@@ -8263,3 +8263,392 @@ asserts passed
 - Using DISTINCT ON without ORDER BY and expecting a repeatable row.
 - Stating dialect facts as verified when they are remembered.
 
+### Q51 ⭐⭐ 🟡 Top 3 products per category plus an "Others" row: sales(sale_id, category, product, amount). For each category show the three best-selling products by total amount and one "Others" row that sums the rest, with the number of products and the share of the category. State the tie rule, what happens to a category with three or fewer products, and how to avoid merging a real product called 'Others' into the bucket. Give the pandas version and reconcile the report total with the source.
+**Asked at:** expert gap-check from practice, no candidate report found; analyst and dashboard-building rounds
+**Say this first (1 line):** Total per product, number the products inside each category with `ROW_NUMBER()` (total descending, then name), relabel everything after position 3 as 'Others' with a flag column, and group again by category, flag and label, so the bucket stays separate from any real product with that name and the grand total still matches the source.
+
+**Schema and sample data:** Books has five products with a tie for third place, Tech has a real product called 'Others', and Toys has only two products.
+```sql
+CREATE TABLE sales(sale_id INTEGER PRIMARY KEY, category TEXT, product TEXT, amount INTEGER);
+INSERT INTO sales VALUES
+ (1,'Books','Atlas',200),(2,'Books','Atlas',300),(3,'Books','Brief',300),(4,'Books','Cipher',200),
+ (5,'Books','Digest',200),(6,'Books','Epic',50),
+ (7,'Tech','Cable',400),(8,'Tech','Others',350),(9,'Tech','Dock',300),(10,'Tech','Fan',100),
+ (11,'Tech','Gimbal',50),
+ (12,'Toys','Kite',90),(13,'Toys','Lego',60);
+```
+
+**SQL answer:** `SQL_MAIN` (Code block). Three steps: aggregate, rank, then aggregate again on the new label.
+```sql
+WITH totals AS (
+  SELECT category, product, SUM(amount) AS total
+  FROM sales
+  GROUP BY category, product
+), ranked AS (
+  SELECT category, product, total,
+         ROW_NUMBER() OVER (PARTITION BY category ORDER BY total DESC, product) AS rn
+  FROM totals
+), labelled AS (
+  SELECT category, total,
+         CASE WHEN rn <= 3 THEN 0 ELSE 1 END AS is_tail,
+         CASE WHEN rn <= 3 THEN product ELSE 'Others' END AS label
+  FROM ranked
+)
+SELECT category, label, is_tail, SUM(total) AS total, COUNT(*) AS products,
+       ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (PARTITION BY category), 1) AS share_pct
+FROM labelled
+GROUP BY category, is_tail, label
+ORDER BY category, is_tail, total DESC, label
+```
+
+**pandas answer:** aggregate, sort with the same tie rule, mark positions from 4 onwards with `cumcount`, relabel and group again.
+```python
+totals = (sales.groupby(["category", "product"], as_index=False)["amount"].sum()
+               .rename(columns={"amount": "total"})
+               .sort_values(["category", "total", "product"], ascending=[True, False, True]))
+totals["is_tail"] = (totals.groupby("category").cumcount() >= 3).astype("int64")
+totals["label"] = totals["product"].where(totals["is_tail"] == 0, "Others")
+out = (totals.groupby(["category", "is_tail", "label"], as_index=False)
+             .agg(total=("total", "sum"), products=("product", "size")))
+out["share_pct"] = (100 * out["total"] / out.groupby("category")["total"].transform("sum")).round(1)
+pd_df = (out.sort_values(["category", "is_tail", "total", "label"], ascending=[True, True, False, True])
+            .reset_index(drop=True))[["category", "label", "is_tail", "total", "products", "share_pct"]]
+```
+
+**Example:**
+- Books totals: Atlas 500 (200 + 300), Brief 300, Cipher 200, Digest 200, Epic 50. Cipher and Digest tie for third; the name breaks the tie, so Cipher stays and Digest goes into Others with Epic: 250 from 2 products, 20 percent of 1250.
+- Tech: Cable 400, the real product 'Others' 350 and Dock 300 are the top three; Fan 100 and Gimbal 50 form the bucket (150). There are two rows labelled Others, told apart by `is_tail`. In a report I would rename the bucket to something like "All other products".
+- Toys: two products, so no Others row.
+
+**Code:** run with `python3 -I`.
+```python
+# Q51: top 3 products per category plus an "Others" row
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE sales(sale_id INTEGER PRIMARY KEY, category TEXT, product TEXT, amount INTEGER);
+INSERT INTO sales VALUES
+ (1,'Books','Atlas',200),(2,'Books','Atlas',300),(3,'Books','Brief',300),(4,'Books','Cipher',200),
+ (5,'Books','Digest',200),(6,'Books','Epic',50),
+ (7,'Tech','Cable',400),(8,'Tech','Others',350),(9,'Tech','Dock',300),(10,'Tech','Fan',100),
+ (11,'Tech','Gimbal',50),
+ (12,'Toys','Kite',90),(13,'Toys','Lego',60);
+"""
+SQL_MAIN = """
+WITH totals AS (
+  SELECT category, product, SUM(amount) AS total
+  FROM sales
+  GROUP BY category, product
+), ranked AS (
+  SELECT category, product, total,
+         ROW_NUMBER() OVER (PARTITION BY category ORDER BY total DESC, product) AS rn
+  FROM totals
+), labelled AS (
+  SELECT category, total,
+         CASE WHEN rn <= 3 THEN 0 ELSE 1 END AS is_tail,
+         CASE WHEN rn <= 3 THEN product ELSE 'Others' END AS label
+  FROM ranked
+)
+SELECT category, label, is_tail, SUM(total) AS total, COUNT(*) AS products,
+       ROUND(100.0 * SUM(total) / SUM(SUM(total)) OVER (PARTITION BY category), 1) AS share_pct
+FROM labelled
+GROUP BY category, is_tail, label
+ORDER BY category, is_tail, total DESC, label
+"""
+SQL_LABEL_ONLY = """
+WITH totals AS (
+  SELECT category, product, SUM(amount) AS total FROM sales GROUP BY category, product
+), ranked AS (
+  SELECT category, product, total,
+         ROW_NUMBER() OVER (PARTITION BY category ORDER BY total DESC, product) AS rn
+  FROM totals
+)
+SELECT category, CASE WHEN rn <= 3 THEN product ELSE 'Others' END AS label,
+       SUM(total) AS total, COUNT(*) AS products
+FROM ranked
+WHERE category = 'Tech'
+GROUP BY category, label
+ORDER BY total DESC, label
+"""
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+sql_df = pd.read_sql_query(SQL_MAIN, con)
+print("SQL top 3 plus Others:"); print(sql_df.to_string(index=False))
+print("\nWRONG, Tech grouped by label only:")
+print(pd.read_sql_query(SQL_LABEL_ONLY, con).to_string(index=False))
+
+sales = pd.read_sql_query("SELECT * FROM sales", con)
+# pd:main
+totals = (sales.groupby(["category", "product"], as_index=False)["amount"].sum()
+               .rename(columns={"amount": "total"})
+               .sort_values(["category", "total", "product"], ascending=[True, False, True]))
+totals["is_tail"] = (totals.groupby("category").cumcount() >= 3).astype("int64")
+totals["label"] = totals["product"].where(totals["is_tail"] == 0, "Others")
+out = (totals.groupby(["category", "is_tail", "label"], as_index=False)
+             .agg(total=("total", "sum"), products=("product", "size")))
+out["share_pct"] = (100 * out["total"] / out.groupby("category")["total"].transform("sum")).round(1)
+pd_df = (out.sort_values(["category", "is_tail", "total", "label"], ascending=[True, True, False, True])
+            .reset_index(drop=True))[["category", "label", "is_tail", "total", "products", "share_pct"]]
+# pd:end
+print("\npandas:"); print(pd_df.to_string(index=False))
+pd.testing.assert_frame_equal(sql_df, pd_df, check_dtype=False)
+assert sql_df["total"].sum() == sales["amount"].sum()
+print("\nreported total:", int(sql_df["total"].sum()), "| source total:", int(sales["amount"].sum()))
+print("asserts passed: SQL == pandas; the report reconciles with the source")
+```
+
+**Output (my run):**
+```text
+SQL top 3 plus Others:
+category  label  is_tail  total  products  share_pct
+   Books  Atlas        0    500         1       40.0
+   Books  Brief        0    300         1       24.0
+   Books Cipher        0    200         1       16.0
+   Books Others        1    250         2       20.0
+    Tech  Cable        0    400         1       33.3
+    Tech Others        0    350         1       29.2
+    Tech   Dock        0    300         1       25.0
+    Tech Others        1    150         2       12.5
+    Toys   Kite        0     90         1       60.0
+    Toys   Lego        0     60         1       40.0
+
+WRONG, Tech grouped by label only:
+category  label  total  products
+    Tech Others    500         3
+    Tech  Cable    400         1
+    Tech   Dock    300         1
+
+pandas:
+category  label  is_tail  total  products  share_pct
+   Books  Atlas        0    500         1       40.0
+   Books  Brief        0    300         1       24.0
+   Books Cipher        0    200         1       16.0
+   Books Others        1    250         2       20.0
+    Tech  Cable        0    400         1       33.3
+    Tech Others        0    350         1       29.2
+    Tech   Dock        0    300         1       25.0
+    Tech Others        1    150         2       12.5
+    Toys   Kite        0     90         1       60.0
+    Toys   Lego        0     60         1       40.0
+
+reported total: 2600 | source total: 2600
+asserts passed: SQL == pandas; the report reconciles with the source
+```
+
+**Edge cases:**
+- Ties at third place: `ROW_NUMBER` with the name as second key gives exactly three named rows. If tied products must all be shown, use `RANK() <= 3` and accept more than three.
+- A name collision: grouping by the label alone merged the real 'Others' product with the bucket (500 from 3 products in the run). Group by the flag as well.
+- Three or fewer products: no bucket row. If the chart needs one anyway, add it from a list of categories and `COALESCE` to 0.
+- NULL product names form one group of their own, and a NULL total (all amounts NULL) sorts last in SQLite under `DESC`; not in this data, not run.
+- Negative amounts (refunds) can make a share negative or push a product into the tail; agree the definition of "sales" first.
+
+**Then explain:**
+- **Two aggregations:** the first fixes the grain at one row per product so that ranking is over products, the second collapses the tail (Q13, Q14).
+- **Where the number comes from:** `SUM(SUM(total)) OVER (PARTITION BY category)` is a window over the grouped rows, the category total.
+- **Reconcile:** the report total equals `SUM(amount)` on the source (asserted). A top-N chart that drops the tail silently fails that check.
+- **pandas:** `cumcount()` after the sort is the zero-based `ROW_NUMBER`, so `>= 3` marks the tail.
+
+**Follow-ups:**
+- *Top products covering 80 percent of revenue instead of a fixed 3?* That needs a cumulative share (Part 5 Q25).
+- *Order the chart so Others is last?* Sort by the flag first, as here.
+- *Top 3 per category and month?* Add the month to both `GROUP BY` clauses and to `PARTITION BY`.
+
+**Common mistakes:**
+- Filtering `rn <= 3` and losing the rest of the revenue.
+- Ranking raw sales rows instead of product totals.
+- Grouping by the label only when the data can already contain that label.
+- Computing the share against the grand total when the question says share of the category.
+
+### Q52 ⭐⭐ 🟡 Most frequent value per group (the mode): orders(order_id, customer_id, category, order_date). Return each customer's most frequently ordered category, first keeping every tied category, then exactly one per customer with a stated tie rule. Explain what NULL categories do to the answer, and give the pandas version, including why Series.mode() returns a list-like result rather than one value.
+**Asked at:** expert gap-check from practice, no candidate report found; analyst and data scientist rounds
+**Say this first (1 line):** Count orders per customer and category, then rank the counts inside each customer: `RANK() = 1` keeps every tied mode, and `ROW_NUMBER() = 1` ordered by count, then most recent order, then category name gives exactly one; filter NULL categories first or "unknown" can win.
+
+**Schema and sample data:** customer 2 has a tie (the Toys orders are more recent), customer 4 has more NULL categories than Toys, and customer 5 has only a NULL category.
+```sql
+CREATE TABLE orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER, category TEXT, order_date TEXT);
+INSERT INTO orders VALUES
+ (1,1,'Books','2026-01-05'),(2,1,'Books','2026-02-01'),(3,1,'Books','2026-03-01'),(4,1,'Toys','2026-04-01'),
+ (5,2,'Books','2026-01-10'),(6,2,'Books','2026-01-20'),(7,2,'Toys','2026-02-10'),(8,2,'Toys','2026-03-10'),
+ (9,3,'Tech','2026-02-02'),
+ (10,4,NULL,'2026-01-01'),(11,4,NULL,'2026-01-02'),(12,4,'Toys','2026-01-03'),
+ (13,5,NULL,'2026-01-04');
+```
+
+**SQL answer:** `SQL_ALL` (every tied category) and `SQL_ONE` (one per customer) in the Code block.
+```sql
+WITH c AS (
+  SELECT customer_id, category, COUNT(*) AS n_orders
+  FROM orders
+  WHERE category IS NOT NULL
+  GROUP BY customer_id, category
+), r AS (
+  SELECT customer_id, category, n_orders,
+         RANK() OVER (PARTITION BY customer_id ORDER BY n_orders DESC) AS rk
+  FROM c
+)
+SELECT customer_id, category, n_orders
+FROM r
+WHERE rk = 1
+ORDER BY customer_id, category
+```
+```sql
+WITH c AS (
+  SELECT customer_id, category, COUNT(*) AS n_orders, MAX(order_date) AS last_date
+  FROM orders
+  WHERE category IS NOT NULL
+  GROUP BY customer_id, category
+), r AS (
+  SELECT customer_id, category, n_orders,
+         ROW_NUMBER() OVER (PARTITION BY customer_id
+                            ORDER BY n_orders DESC, last_date DESC, category) AS rn
+  FROM c
+)
+SELECT customer_id, category, n_orders
+FROM r
+WHERE rn = 1
+ORDER BY customer_id
+```
+
+**pandas answer:** count per pair once, then either compare with the group maximum (all ties) or sort and `drop_duplicates` (one row).
+```python
+c = (orders.dropna(subset=["category"])
+           .groupby(["customer_id", "category"], as_index=False)
+           .agg(n_orders=("order_id", "size"), last_date=("order_date", "max")))
+all_pd = c[c["n_orders"] == c.groupby("customer_id")["n_orders"].transform("max")]
+one_pd = (c.sort_values(["customer_id", "n_orders", "last_date", "category"],
+                        ascending=[True, False, False, True])
+           .drop_duplicates("customer_id"))
+```
+
+**Example:**
+- Customer 1: Books 3, Toys 1, so Books.
+- Customer 2: Books 2, Toys 2. All-ties returns both. The one-row rule picks Toys because its latest order (2026-03-10) is newer than the latest Books order. An alphabetical rule would have picked Books, so the rule changes the answer.
+- Customer 4: NULL 2, Toys 1. With the filter the answer is Toys; without it the answer is NULL.
+- Customer 5: only NULL, so no row in the filtered result.
+
+**Code:** run with `python3 -I`.
+```python
+# Q52: most frequent category per customer (mode per group)
+import sqlite3
+import pandas as pd
+
+SCHEMA = """
+CREATE TABLE orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER, category TEXT, order_date TEXT);
+INSERT INTO orders VALUES
+ (1,1,'Books','2026-01-05'),(2,1,'Books','2026-02-01'),(3,1,'Books','2026-03-01'),(4,1,'Toys','2026-04-01'),
+ (5,2,'Books','2026-01-10'),(6,2,'Books','2026-01-20'),(7,2,'Toys','2026-02-10'),(8,2,'Toys','2026-03-10'),
+ (9,3,'Tech','2026-02-02'),
+ (10,4,NULL,'2026-01-01'),(11,4,NULL,'2026-01-02'),(12,4,'Toys','2026-01-03'),
+ (13,5,NULL,'2026-01-04');
+"""
+SQL_ALL = """
+WITH c AS (
+  SELECT customer_id, category, COUNT(*) AS n_orders
+  FROM orders
+  WHERE category IS NOT NULL
+  GROUP BY customer_id, category
+), r AS (
+  SELECT customer_id, category, n_orders,
+         RANK() OVER (PARTITION BY customer_id ORDER BY n_orders DESC) AS rk
+  FROM c
+)
+SELECT customer_id, category, n_orders
+FROM r
+WHERE rk = 1
+ORDER BY customer_id, category
+"""
+SQL_ONE = """
+WITH c AS (
+  SELECT customer_id, category, COUNT(*) AS n_orders, MAX(order_date) AS last_date
+  FROM orders
+  WHERE category IS NOT NULL
+  GROUP BY customer_id, category
+), r AS (
+  SELECT customer_id, category, n_orders,
+         ROW_NUMBER() OVER (PARTITION BY customer_id
+                            ORDER BY n_orders DESC, last_date DESC, category) AS rn
+  FROM c
+)
+SELECT customer_id, category, n_orders
+FROM r
+WHERE rn = 1
+ORDER BY customer_id
+"""
+con = sqlite3.connect(":memory:")
+con.executescript(SCHEMA)
+all_sql = pd.read_sql_query(SQL_ALL, con)
+one_sql = pd.read_sql_query(SQL_ONE, con)
+print("SQL, every tied category (RANK = 1):"); print(all_sql.to_string(index=False))
+print("\nSQL, one per customer (count, then most recent, then name):"); print(one_sql.to_string(index=False))
+unfiltered = con.execute(SQL_ONE.replace("WHERE category IS NOT NULL", "")).fetchall()
+print("\nwithout the NULL filter:", [(c, cat) for c, cat, _ in unfiltered])
+
+orders = pd.read_sql_query("SELECT * FROM orders", con)
+# pd:main
+c = (orders.dropna(subset=["category"])
+           .groupby(["customer_id", "category"], as_index=False)
+           .agg(n_orders=("order_id", "size"), last_date=("order_date", "max")))
+all_pd = c[c["n_orders"] == c.groupby("customer_id")["n_orders"].transform("max")]
+one_pd = (c.sort_values(["customer_id", "n_orders", "last_date", "category"],
+                        ascending=[True, False, False, True])
+           .drop_duplicates("customer_id"))
+# pd:end
+cols = ["customer_id", "category", "n_orders"]
+pd.testing.assert_frame_equal(all_sql, all_pd[cols].reset_index(drop=True), check_dtype=False)
+pd.testing.assert_frame_equal(one_sql, one_pd[cols].reset_index(drop=True), check_dtype=False)
+
+modes = {cust: s.mode().tolist() for cust, s in orders.groupby("customer_id")["category"]}
+print("\nSeries.mode() per customer:", modes)
+try:
+    orders.groupby("customer_id")["category"].agg(lambda s: s.mode().iloc[0])
+except IndexError as e:
+    print("mode().iloc[0] on an all-NaN group -> IndexError:", e)
+print("asserts passed: SQL == pandas for both tie rules")
+```
+
+**Output (my run):**
+```text
+SQL, every tied category (RANK = 1):
+ customer_id category  n_orders
+           1    Books         3
+           2    Books         2
+           2     Toys         2
+           3     Tech         1
+           4     Toys         1
+
+SQL, one per customer (count, then most recent, then name):
+ customer_id category  n_orders
+           1    Books         3
+           2     Toys         2
+           3     Tech         1
+           4     Toys         1
+
+without the NULL filter: [(1, 'Books'), (2, 'Toys'), (3, 'Tech'), (4, None), (5, None)]
+
+Series.mode() per customer: {1: ['Books'], 2: ['Books', 'Toys'], 3: ['Tech'], 4: ['Toys'], 5: []}
+mode().iloc[0] on an all-NaN group -> IndexError: single positional indexer is out-of-bounds
+asserts passed: SQL == pandas for both tie rules
+```
+
+**Edge cases:**
+- Ties: decide before writing. "Favourite category" for an email campaign needs one value; a report may need all of them.
+- NULL category: `GROUP BY` makes NULL its own group, so it can win. `Series.mode()` drops NaN by default, so SQL and pandas disagree unless you filter in SQL.
+- A customer with no usable value disappears. If every customer must appear, `LEFT JOIN` from the customers table.
+- Same count and same latest date: the category name is the last key, so the result is repeatable.
+
+**Then explain:**
+- **Pattern:** count, then rank (Q13, Q18). SQLite has no `MODE` aggregate; some engines do (PostgreSQL has `mode() WITHIN GROUP (ORDER BY x)`, which returns only one of the tied values; from memory, not executed).
+- **pandas `mode()`:** it returns a Series because there can be several modes, sorted by value. `mode().iloc[0]` silently applies an alphabetical tie rule and raises `IndexError` on an all-NaN group (the run shows the error).
+- **Why not `value_counts().index[0]`:** its order among equal counts is not a rule I want to depend on.
+
+**Follow-ups:**
+- *Most frequent category in the last 90 days?* Filter on `order_date` before counting.
+- *Also show how dominant it is?* Divide `n_orders` by `SUM(n_orders) OVER (PARTITION BY customer_id)`.
+- *Most common pair of products bought together?* That is a self join (Part 2 Q37).
+
+**Common mistakes:**
+- `GROUP BY customer_id` with `MAX(COUNT(*))` in one level, which is not valid SQL.
+- Returning one of the tied categories without saying how it was chosen.
+- Forgetting NULLs, then reporting NULL as a favourite.
+- Assuming `mode()` returns a single scalar.

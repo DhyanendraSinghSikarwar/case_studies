@@ -1,7 +1,7 @@
 # Book 3 — Part 3: Subqueries and CTEs with pandas equivalents
 
 **Topic:** scalar subqueries in SELECT and WHERE (zero and many rows per engine), IN and NOT IN subqueries and the NULL trap, EXISTS and NOT EXISTS, correlated subqueries and per-row execution, derived tables and aliasing, ANY/SOME/ALL and their MAX/MIN/EXISTS equivalents, subquery versus JOIN equivalence, subqueries in HAVING, percent of total and above-average comparisons with scalar subqueries, nth-highest, median and top-N per group without window functions, max-per-group ties, relational division (GROUP BY HAVING COUNT DISTINCT and double NOT EXISTS), CTE syntax, naming, chained CTEs and CTE reuse, CTE versus subquery versus view versus temp table, CTE scaffolding for cohort and funnel questions, refactoring nested queries, debugging a join fan-out hidden in a CTE, UPDATE, DELETE and INSERT ... SELECT with subqueries, LIMIT inside subqueries, and the pandas side (boolean masks, groupby transform, isin and map from aggregated frames, merge of aggregated frames, query, pipe and assign, NaN pitfalls)
-**Target:** 40  |  **Actual:** 42 (⭐⭐⭐ 10, ⭐⭐ 16, ⭐ 16)  |  **Date:** 2026-10-24, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (re-run on pandas 3.0.5 with SQLite 3.55.0; Q42 also uses DuckDB)
+**Target:** 40  |  **Actual:** 42 (⭐⭐⭐ 10, ⭐⭐ 16, ⭐ 16)  |  **Date:** 2026-10-24, refreshed 2026-12-24  |  **Status:** Answers written, reviewed and refreshed (re-run on pandas 3.0.5 with SQLite 3.45.1; Q42 also uses DuckDB)
 
 Scope note: this part covers subqueries and non-recursive CTEs. Window functions (Parts 4 and 5) are deliberately absent: nth-highest, top-N per group, max-per-group and running comparisons are answered here without them and each points to the window version in Part 4 or 5. Recursive CTEs (Part 9), retention and funnel logic (Parts 6 and 8) and EXPLAIN-level tuning (Part 11) are out of scope; the CTE scaffolding questions only build the step-by-step structure. Every query question states its tables and columns; answers must run on SQLite 3.45 or later and compare with pandas 3.0.x, and anything engine-specific is shown as hedged text labelled 'not executed'.
 
@@ -830,7 +830,7 @@ pandas transform('mean') per row: [60.0, 60.0, 60.0, 65.0, 65.0, 55.0, 65.0, nan
       4  Dev     20.0    90.0
 
 with dropna=False pandas also returns: ['Ben', 'Dev', 'Hari']
-tick() calls for the correlated form over 9 rows: 16
+tick() calls for the correlated form over 9 rows: 19
 asserts passed: correlated == join == pandas transform
 ```
 
@@ -842,7 +842,7 @@ asserts passed: correlated == join == pandas transform
 
 **Then explain:**
 - **"Executed once per outer row":** think of a loop. For each employee, plug that employee's dept_id into the inner query, get an average, compare. The correlation predicate is `i.dept_id = e.dept_id`: it ties the inner query to the current outer row.
-- **What I measured:** I wrapped a Python function around the salary in the inner query and counted calls. For these 9 employees it was called 16 times on SQLite 3.55.0 (the output above) and 19 times on 3.45.1: 3 x 3 for dept 10, 1 for dept 30, 0 for the NULL-department rows, and either 2 x 3 or 3 x 3 for dept 20 (16 matches the newer build skipping the subquery for Gita, whose salary is NULL). Either way SQLite re-read the department rows per outer row (it did not cache by department); the exact count depends on the version. Other engines may decorrelate the query into a join (not executed here), so do not say "always slow".
+- **What I measured:** I wrapped a Python function around the salary in the inner query and counted calls. For these 9 employees it was called 19 times on SQLite 3.45.1 (the output above): 3 x 3 for dept 10, 3 x 3 for dept 20, 1 for dept 30, and 0 for the NULL-department rows. On 3.55.0 the same code counted 16 (which matches the newer build skipping the subquery for Gita, whose salary is NULL). Either way SQLite re-read the department rows per outer row (it did not cache by department); the exact count depends on the version. Other engines may decorrelate the query into a join (not executed here), so do not say "always slow".
 - **Join to a derived table:** compute each department's average once, join on dept_id, compare. Same result in my run, and usually the form I write for big tables.
 - **pandas:** `transform` is the equivalent of the join, one value per row, no merge needed.
 - Window function form (`AVG(salary) OVER (PARTITION BY dept_id)`) belongs to Part 4; I do not use it here.
@@ -1802,7 +1802,7 @@ EXPLAIN QUERY PLAN of the CTE version:
    SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
    USE TEMP B-TREE FOR ORDER BY
 
-scans of orders in the plan: nested = 3 | CTE = 1
+scans of orders in the plan: nested = 2 | CTE = 1
 
 pandas: ['Asha', 'Chitra']
 asserts passed: nested == CTE == pandas
@@ -1816,7 +1816,7 @@ asserts passed: nested == CTE == pandas
 
 **Then explain:**
 - **What the CTE buys:** names for each step (`customer_totals`, `above_average`), the `WHERE order_date >= ...` filter written once instead of twice, and a debugging path: replace the final SELECT with `SELECT * FROM customer_totals` and check each step against the sample data. My run does exactly that and prints the four totals.
-- **Computed once:** in the text, yes. In the engine it depends. The SQLite plan for the CTE version shows `MATERIALIZE customer_totals` and one `SCAN orders`; the nested version scans `orders` more than once (3 on SQLite 3.55.0 in the output above, 2 on 3.45.1). I would not promise that for other engines (not executed here): some inline a CTE referenced twice and compute it twice.
+- **Computed once:** in the text, yes. In the engine it depends. The SQLite plan for the CTE version shows `MATERIALIZE customer_totals` and one `SCAN orders`; the nested version scans `orders` more than once (2 on SQLite 3.45.1 in the output above, 3 on 3.55.0). I would not promise that for other engines (not executed here): some inline a CTE referenced twice and compute it twice.
 - **Alias point:** SQLite accepted `FROM (SELECT ...)` without an alias in my run. MySQL requires an alias on every derived table, and PostgreSQL did until version 16 (not executed here). A CTE name avoids the question.
 - **Why not leave it nested:** the reader has to start at the innermost SELECT and work outwards.
 
@@ -4561,7 +4561,7 @@ asserts passed: join == correlated == pandas transform mask (ids 1,2,4,5); idxma
 **Follow-ups:**
 - *How do I get exactly one per department?* Add a deterministic tie-break, `ORDER BY salary DESC, emp_id LIMIT 1`, or `ROW_NUMBER` in Part 4.
 - *Which is faster, join or correlated?* Not measured here; the join aggregates once, the correlated form runs the inner query per outer row unless the optimiser rewrites it (not executed).
-- *How would I find the second highest?* Part 4 and Q27.
+- *How would I find the second highest?* Q27 here, or the window version in Part 4.
 
 **Common mistakes:**
 - `WHERE salary = (SELECT MAX(salary) FROM employees)`: that is the single highest in the whole company, not per department.
@@ -6964,7 +6964,7 @@ plan (with index): ['SCAN c', 'CORRELATED SCALAR SUBQUERY 1', 'SEARCH o USING CO
 
 ### Q40 ⭐ 🔴 Dialect map for subqueries and CTEs (hedge everything not run on SQLite 3.45): scalar subquery returning many rows (first row in SQLite, error in PostgreSQL and MySQL), alias required on a derived table, ANY/SOME/ALL support, LIMIT inside IN subqueries (MySQL error 1235), UPDATE/DELETE reading the same table (MySQL error 1093), WITH before UPDATE, DELETE and INSERT, MATERIALIZED and NOT MATERIALIZED hints (SQLite 3.35+, PostgreSQL 12+), a derived table referenced once versus a CTE referenced many times, and LATERAL (not covered here). Present a table with a 'verified by running on SQLite' column and a 'hedged, not executed' column.
 **Asked at:** vendor documentation (SQLite, PostgreSQL, MySQL) on subquery expressions, WITH and subquery restrictions, not a candidate report; engine-behaviour follow-ups in analyst and data scientist rounds
-**Say this first (1 line):** On SQLite 3.45 (re-run on 3.55.0 with the same results) I ran every row of the table below; the engines differ most on a many-row scalar subquery (SQLite returns the first row, PostgreSQL and MySQL are documented to raise an error), on `ANY`/`ALL` (SQLite has no syntax for them), and on rules about aliases, `LIMIT` in subqueries and modifying the table you read (all of which SQLite accepts); everything else is from the vendor documentation or memory and is marked "not executed".
+**Say this first (1 line):** On SQLite 3.45 I ran every row of the table below; the engines differ most on a many-row scalar subquery (SQLite returns the first row, PostgreSQL and MySQL are documented to raise an error), on `ANY`/`ALL` (SQLite has no syntax for them), and on rules about aliases, `LIMIT` in subqueries and modifying the table you read (all of which SQLite accepts); everything else is from the vendor documentation or memory and is marked "not executed".
 
 **Schema and sample data:**
 ```sql
@@ -7101,7 +7101,7 @@ probe("LATERAL (SELECT ...)", "SELECT * FROM prices p, LATERAL (SELECT 1 AS x WH
 
 **Output (my run):**
 ```text
-SQLite version: 3.55.0
+SQLite version: 3.45.1
 
 UPDATE ... FROM result (SQLite):
  id  price
@@ -7192,7 +7192,7 @@ LATERAL (SELECT ...)                           -> ERROR: near "SELECT": syntax e
 
 **Edge cases:**
 - **SQLite accepts more than other engines:** a query that runs on SQLite is not proof that it runs elsewhere. The first-row scalar subquery is the dangerous one, since the answer depends on the row order the engine happens to produce.
-- **Version dependence inside SQLite:** `UPDATE ... FROM` needs 3.33, `MATERIALIZED` hints 3.35, `RETURNING` 3.35; the Code block prints `sqlite3.sqlite_version` (3.55.0 in the re-run shown; 3.45.1 originally, with the same rows).
+- **Version dependence inside SQLite:** `UPDATE ... FROM` needs 3.33, `MATERIALIZED` hints 3.35, `RETURNING` 3.35; the Code block prints `sqlite3.sqlite_version` (3.45.1 in my run; a re-run on 3.55.0 gave the same rows).
 - **Row order of the many-row scalar subquery:** with no `ORDER BY` the result is not guaranteed; I saw 10 because that row came first.
 
 **Then explain:**
