@@ -2,7 +2,7 @@
 
 **Topic:** Scenario-based "this GenAI system is misbehaving, too slow or too expensive; what do you do" questions for Data Scientist, ML Engineer and GenAI Engineer loops: a RAG assistant answering wrongly or citing stale or irrelevant sources, measuring and reducing hallucinations, prompt-injection and data-leakage incidents, cost blow-ups from tokens, retries, long contexts and agent loops, latency budgets (time to first token, tokens per second, streaming, caching, batching), model upgrades and regression evaluation, LLM-as-judge validity and bias, offline versus online metrics, guardrails and over-refusal, agents looping or acting wrongly, fine-tune versus prompt versus RAG, vendor API versus self-host break-even, long context versus retrieval, multilingual and Indic-language quality, PII and compliance, user-feedback loops, prompt versioning and rollout, eval-set contamination, non-determinism, semantic-cache risks and small-model routing and cascades.
 
-**Target:** 55  |  **Actual:** 55 (⭐⭐⭐ 18, ⭐⭐ 25, ⭐ 12)  |  **Date:** 2026-10-31  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 55  |  **Actual:** 61 (⭐⭐⭐ 16, ⭐⭐ 33, ⭐ 12)  |  **Date:** 2026-10-31, refreshed 2026-12-24  |  **Status:** Complete (answers merged, checked, reviewed)
 
 **Scope note:** this part is the scenario and judgement angle on GenAI systems in production, with numbers where a cost, a latency, a rate or an interval can be computed. GenAI internals (attention, KV cache, tokenizers, decoding, fine-tuning mechanics, guardrail frameworks) belong to Book 2, MLOps tooling to Book 4, experiment theory to Book 1 Part 10 and Book 6 Part 4, model degradation in general to Book 6 Part 2; Wave B answers should cross-reference those only by checked headings. All numbers in the prompts are invented illustrative numbers in one unnamed currency unit, not data from any company; prices per million tokens are round invented figures, not any vendor's prices. Every percentage names its base in the prompt, rates are labelled as measured samples or projections where it matters, and every arithmetic claim is checked in scratch/B6P07_wavea/qs.py. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
@@ -48,7 +48,7 @@
 - Strong: says the share is among failures, gives an interval, and asks for a random sample. Weak: reads 55 as "55% of answers fail".
 - Strong: ends with a re-measure plan. Weak: no definition of done.
 
-**Example:** (illustrative numbers) 55 misses: say 33 have the gold chunk at rank 6 to 20 and 22 have it nowhere. A reranker over the top 20 plausibly rescues most of the 33 (assume 60% of the 55 overall, so 33). The 15 stale cases: a version filter fixes 80%, so 12. Together 45 of 100 failures removed. If 8% of all answers fail today, that is about 4.4% after the fix (the 8% is invented). Weak answer: "The model is hallucinating, so I will rewrite the system prompt and lower the temperature." Strong answer: "Seventy of the hundred failures are retrieval, 55 misses and 15 stale. I fix those first with a reranker over the top 20 and a version filter. The 20 ignored-context cases come second. A 55 out of 100 share has an interval of roughly 45 to 64 percent, so the order is safe, the exact number is not, and it is a share of failures, not of all answers."
+**Example:** (illustrative numbers) 55 misses: say 33 have the gold chunk at rank 6 to 20 and 22 have it nowhere. A reranker over the top 20 should rescue many of the 33, and hybrid search or query rewriting some of the 22 (assume the two together win back 60% of the 55, so 33). The 15 stale cases: a version filter fixes 80%, so 12. Together 45 of 100 failures removed. If 8% of all answers fail today, that is about 4.4% after the fix (the 8% is invented). Weak answer: "The model is hallucinating, so I will rewrite the system prompt and lower the temperature." Strong answer: "Seventy of the hundred failures are retrieval, 55 misses and 15 stale. I fix those first with a reranker over the top 20 and a version filter. The 20 ignored-context cases come second. A 55 out of 100 share has an interval of roughly 45 to 64 percent, so the order is safe, the exact number is not, and it is a share of failures, not of all answers."
 
 **Code:**
 ```python
@@ -125,7 +125,7 @@ n for +/-5 points: 385
 **Metrics:**
 - Unsupported-answer rate = answers with at least one unsupported claim / answers audited. Here 36 / 300 = 12%.
 - Claim-level rate = unsupported claims / all claims checked. Report it too, because it is stable when answers get longer.
-- Severity-weighted rate = sum of weights (minor 1, material 5, wrong-citation 10, invented) / answers audited. Weights are a business decision, written down.
+- Severity-weighted rate = sum of weights (for example minor 1, material 5, wrong or invented citation 10) / answers audited. Weights are a business decision, written down.
 - Annotator agreement (Cohen's kappa or simple percent agreement) on the pilot.
 - Guardrail: the abstain rate ("I cannot find this in the source"). A model that always abstains has zero hallucinations and no value.
 
@@ -294,7 +294,7 @@ single levers do not add up; sum would be 15435 but combined saving is 12141
 
 ### Q4 ⭐⭐⭐ 🟢 A chat feature has a time to first token of 0.8 seconds and generates 40 tokens per second, and typical answers are 300 tokens long. Users say it feels slow, and the product budget is 5 seconds end to end. Compute the time to the last token and the time to the first visible text with streaming, and say which of the two a user feels and what you would cut.
 **Asked at:** GenAI and LLM-engineer interview guides (InterviewBit, Hyring, Let's Code, recrew, Pensero and Towards AI 2026 pages list RAG, hallucination mitigation, evaluation and cost or latency topics; one guide reports a prompt about a RAG answer that is wrong although the right document exists, and another a smaller-model-for-narrow-tasks answer pattern); commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
-**Say this first (1 line):** Time to the last token is 0.8 + 300/40 = 8.3 seconds, over the 5-second budget by 3.3, while with real streaming the first visible text appears at about 0.8 seconds; a user feels the first number as responsiveness, and I would cut answer length first.
+**Say this first (1 line):** Time to the last token is 0.8 + 300/40 = 8.3 seconds, over the 5-second budget by 3.3, while with real streaming the first visible text appears at about 0.8 seconds; the user mostly feels the 0.8 seconds as responsiveness, and I would cut answer length first.
 
 **Clarifying questions:**
 - Is streaming actually switched on in the UI, or does the page wait for the whole reply? If not, first visible text is also 8.3 seconds.
@@ -381,7 +381,7 @@ reader keeps pace at ~5.2 tok/s; stream is 7.7x faster; reading 300 tokens takes
 - Cutting length with no quality check.
 - Using the average and ignoring p95.
 
-### Q5 ⭐⭐⭐ 🟢 A safety filter sits in front of an assistant. Of 100,000 weekly queries, 2,000 are truly harmful and 98,000 are benign, and the filter blocks 1,800 of the harmful queries and 3,000 of the benign ones. Compute the block rate on benign queries, the recall on harmful queries and the share of all blocks that are correct, and say how you would tune the filter.
+### Q5 ⭐⭐ 🟢 A safety filter sits in front of an assistant. Of 100,000 weekly queries, 2,000 are truly harmful and 98,000 are benign, and the filter blocks 1,800 of the harmful queries and 3,000 of the benign ones. Compute the block rate on benign queries, the recall on harmful queries and the share of all blocks that are correct, and say how you would tune the filter.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to guardrail and over-refusal topics in GenAI guides; related topics appear in public guides for data scientist, ML engineer and GenAI engineer loops; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** Benign block rate is 3,000 / 98,000 = 3.06%, recall on harmful is 1,800 / 2,000 = 90%, and only 1,800 / 4,800 = 37.5% of blocks are correct, so the threshold should be tuned by the cost of a miss versus the cost of a wrong block, with a review band instead of a hard block in the middle.
 
@@ -939,7 +939,7 @@ API blended price 5.00 per million; self-host at 1x: 6.25, at 2x: 3.12
 - Sizing on average, not peak, traffic.
 - Skipping a quality test on real tasks.
 
-### Q11 ⭐⭐⭐ 🟡 A new prompt version v12 is canaried on 1,000 requests while the old version v11 serves 9,000, and JSON parse failures are 15 of 1,000 (1.5%) on v12 and 36 of 9,000 (0.4%) on v11. Compute whether the difference is larger than sampling noise, and state your rollback rule and who decides.
+### Q11 ⭐⭐ 🟡 A new prompt version v12 is canaried on 1,000 requests while the old version v11 serves 9,000, and JSON parse failures are 15 of 1,000 (1.5%) on v12 and 36 of 9,000 (0.4%) on v11. Compute whether the difference is larger than sampling noise, and state your rollback rule and who decides.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to prompt versioning and rollout topics in LLMOps material; related topics appear in public guides for data scientist, ML engineer and GenAI engineer loops; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** The difference of 1.1 points (1.5% versus 0.4%) is far larger than sampling noise (two-proportion z of about 4.6, p about 0.000004), so v12 is worse on parse failures and I roll it back under a rule written before the canary, which the prompt owner can trigger without asking.
 
@@ -1041,7 +1041,7 @@ extra parse failures per day at 100% rollout of 200,000/day: 2,200
 - Deciding the rollback rule after seeing the result.
 - Nobody owns the rollback, so it waits for a meeting.
 
-### Q12 ⭐⭐⭐ 🟡 On an extraction task a prompt scored 156 of 200 (78%) in one run and 166 of 200 (83%) in another run of the same model and prompt, because of sampling at temperature 0.7. A teammate wants to ship a new prompt that scored 83% in a single run. What is the run-to-run noise, and how do you design the comparison?
+### Q12 ⭐⭐ 🟡 On an extraction task a prompt scored 156 of 200 (78%) in one run and 166 of 200 (83%) in another run of the same model and prompt, because of sampling at temperature 0.7. A teammate wants to ship a new prompt that scored 83% in a single run. What is the run-to-run noise, and how do you design the comparison?
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to non-determinism and temperature topics in GenAI guides; related topics appear in public guides for data scientist, ML engineer and GenAI engineer loops; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** A 5-point gap between two runs of the same prompt is the noise level, so one 83% run proves nothing; I would compare the two prompts on the same items, several runs each, and ship only if the paired gain clears the noise.
 
@@ -1145,6 +1145,7 @@ discordant 38 vs 22 -> exact sign test p = 0.052
 **Follow-ups:**
 - Would temperature 0 fix this? It removes most sampling noise, but it may not match production, and Book 2 Part 02 Q21 ("Is temperature 0 deterministic? What causes run-to-run differences in LLM output, and how do you get reproducibility?") covers why outputs can still vary. Test the setting you will ship.
 - What if the set is only 200 items and cannot grow? Use more runs to cut sampling noise, but item-selection noise stays, so report the interval and say it is a small set.
+- What if the model does not let you set temperature? Some newer models reject non-default sampling settings (check the current docs for yours). Then you cannot turn the noise off, and repeated paired runs are the only honest comparison.
 - Majority vote or mean? Use the mean for the estimate. Majority vote is fine for the sign test, but say so.
 
 **Common mistakes:**
@@ -1234,7 +1235,7 @@ retrieval overhead (embedding, vector DB, reranker) would need to exceed 5,640 p
 - Using average questions and missing the hard multi-document ones.
 - Quoting vendor limits from memory.
 
-### Q14 ⭐⭐⭐ 🟡 A bot answers in English and Hindi. An illustrative tokenizer gives 1.3 tokens per English word and 4 per Hindi word, a 150-word answer is generated in each language, and on 200 graded answers per language correctness is 74% for Hindi against 88% for English. Compute tokens and relative output cost per answer, the absolute and relative correctness gaps, and what you would do.
+### Q14 ⭐⭐ 🟡 A bot answers in English and Hindi. An illustrative tokenizer gives 1.3 tokens per English word and 4 per Hindi word, a 150-word answer is generated in each language, and on 200 graded answers per language correctness is 74% for Hindi against 88% for English. Compute tokens and relative output cost per answer, the absolute and relative correctness gaps, and what you would do.
 **Asked at:** Indic-language and tokenizer material (an ACL Anthology LoResLM 2026 paper on informal and romanised Hindi tokenization, an arXiv study of tokenizer efficiency across the 22 official Indian languages, a HackerNoon opinion piece on the cost of building AI for Indian languages); research and commentary pages rather than an interview bank; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** A Hindi answer uses about 3.1x the output tokens of an English one (600 against 195), and Hindi is 14 points less correct (74% against 88%), a gap too big to be noise, so I would find out why and fix quality before cost.
 
@@ -1414,7 +1415,7 @@ with Poisson(6) spread: others' mean steps 6.00, capped share 29.5%
 - Only a step cap and no token or cost cap.
 - No fallback when the budget is hit.
 
-### Q16 ⭐⭐⭐ 🔴 A semantic cache with a similarity threshold of 0.92 serves 35% of 1,000,000 monthly calls (350,000 hits) at an illustrative 0.012 saved per hit. A human review of 400 sampled hits finds 28 wrong answers, for example a different product with a similar name. Compute the savings, the sample wrong-answer rate and the count of wrong cached answers projected if the sample is representative, and say how you would change the cache.
+### Q16 ⭐⭐ 🔴 A semantic cache with a similarity threshold of 0.92 serves 35% of 1,000,000 monthly calls (350,000 hits) at an illustrative 0.012 saved per hit. A human review of 400 sampled hits finds 28 wrong answers, for example a different product with a similar name. Compute the savings, the sample wrong-answer rate and the count of wrong cached answers projected if the sample is representative, and say how you would change the cache.
 **Asked at:** LLM cost and routing pages (getmaxim cost and semantic-cache guides, tianpan and system-design.space pages on routing and cascades, a Towards Data Science article on saving tokens in agentic AI, a Towards AI piece on AI system-design interview patterns); practitioner material, no confirmed interview bank; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** The cache saves 4,200 a month gross, but the sample says 7% of hits are wrong, about 24,500 wrong answers a month if representative, so unless a wrong answer costs under about 0.17, I would tighten the cache.
 
@@ -1518,7 +1519,7 @@ toy threshold 0.96: hit share 46.8%, wrong share of hits 0.8%
 - Comparing savings with no cost per error.
 - Ignoring the privacy risk of shared caches.
 
-### Q17 ⭐⭐⭐ 🔴 Conversation logs store full prompts for 400 days, and a scan of 500,000 stored conversations finds phone numbers or emails in 2% of them, which is 10,000 conversations. Support staff and an analytics vendor can read the logs. What do you do now, what do you change in the logging design, and how do you handle the 10,000 existing conversations?
+### Q17 ⭐⭐ 🔴 Conversation logs store full prompts for 400 days, and a scan of 500,000 stored conversations finds phone numbers or emails in 2% of them, which is 10,000 conversations. Support staff and an analytics vendor can read the logs. What do you do now, what do you change in the logging design, and how do you handle the 10,000 existing conversations?
 **Asked at:** PII and compliance material (tianpan, Kunal Ganglani, Gravitee and barkingiguana pages on logs, retention, redaction and data residency, and a vendor piece on DPDP readiness for LLM traffic); vendor and practitioner pages, not regulator guidance or an interview bank; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** I would stop the exposure now by limiting who can read the logs and masking PII before storage, then shorten retention and clean the 10,000 existing conversations, with legal deciding on any notification duty.
 
@@ -1609,7 +1610,7 @@ detector recall 60%: implied true PII conversations ~16,667
 
 ### Q18 ⭐⭐⭐ 🔴 Over three releases the offline pass rate on a 1,000-question set rose from 82% to 86% (4 points absolute), but the online resolution rate moved only from 61% before the three releases to 61.5% after, on 20,000 conversations a month in each period. List the reasons the two can diverge, say which check you do first, and how you would build an online metric you trust.
 **Asked at:** LLM-evaluation pages (Manning's AI model evaluation chapter and an arXiv judge-bias study listing position, verbosity and self-preference bias, Arize and Langfuse pages on offline versus online evaluation, an LLM-as-judge survey); practitioner and academic material rather than an interview bank; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
-**Say this first (1 line):** The offline +4 points and the online +0.5 points disagree even after noise (the online interval tops out near +1.5), so I would first check whether the offline set matches live traffic, then build an online metric from outcomes I trust.
+**Say this first (1 line):** Offline rose 4 points and online only 0.5, a 3.5-point shortfall that is probably more than noise but only just (z about 2), and the two numbers measure different things anyway, so I would first check whether the offline set matches live traffic, then build an online metric from outcomes I trust.
 
 **Clarifying questions:**
 - How was the 1,000-question set built, and was it used to tune the releases? Why it matters: tuning on it inflates the offline score.
@@ -1620,7 +1621,7 @@ detector recall 60%: implied true PII conversations ~16,667
 
 **Approach:**
 1. Noise first. Online: +0.5 points, SE 0.49, 95% interval about -0.45 to +1.45 (assuming independent conversations). Offline: +4 points, SE 1.64 unpaired, interval about 0.8 to 7.2 (a paired test is tighter).
-2. The offline +4 sits above the online upper limit of +1.45, so noise alone does not explain it. With clustered users the online interval widens (about +1.85 with a design effect of 2), so it is not certain either.
+2. Test the shortfall itself, with both noises: 4.0 - 0.5 = 3.5 points, SE about 1.71, z about 2.05, 95% interval about 0.15 to 6.85. So it is unlikely to be pure noise, but not by much (z is about 1.97 if repeat users double the online variance). A paired offline comparison would be tighter. Also, do not expect offline points to turn into resolution points one for one.
 3. First check: traffic mix. Re-weight the offline results by the real intent distribution. Example: 50% hard items in the set with +8 gain on hard items gives +4 offline, but with 10% hard traffic the online gain is +0.8.
 4. Then check: overfitting to the set across three releases, contamination (the set leaked into prompts or training data), judge or grader mismatch with real users, and different input styles (live typos, long chats).
 5. Check the online definition: a resolution metric can be moved by user behaviour, channel changes, seasonality, and escalation rules, not only answer quality.
@@ -1647,7 +1648,7 @@ detector recall 60%: implied true PII conversations ~16,667
 - Weak: "online is noisy, trust offline" or the reverse.
 - Weak: a list of reasons with no first step.
 
-**Example:** Illustrative. Weak: "Offline is up 4 points, so the model is better, the online number is noise." Strong: "Online noise alone allows up to about +1.5, so +4 is a real gap. I would reweight offline by live intent mix, because if hard questions are 10% of traffic an 8-point gain on them is only 0.8 overall. Then I would run a holdout on the next release."
+**Example:** Illustrative. Weak: "Offline is up 4 points, so the model is better, the online number is noise." Strong: "The 3.5-point shortfall is at the edge of what noise explains, z about 2, so I treat it as a lead to investigate, not a proven fact. I would reweight offline by live intent mix, because if hard questions are 10% of traffic an 8-point gain on them is only 0.8 overall. Then I would run a holdout on the next release."
 
 **Code:**
 ```python
@@ -1662,8 +1663,13 @@ assert round(se * 100, 2) == 0.49 and round(z, 2) == 1.03 and (round(lo * 100, 2
 d2, se2, z2, lo2, hi2 = two_prop(0.82, 1000, 0.86, 1000)
 print(f"offline (unpaired view): +{d2*100:.0f} pts, SE {se2*100:.2f}, z {z2:.2f}, 95% CI {lo2*100:.1f} to {hi2*100:.1f} pts")
 assert round(z2, 2) == 2.44 and (round(lo2 * 100, 1), round(hi2 * 100, 1)) == (0.8, 7.2)
-print(f"offline +4 sits above the online upper limit +{hi*100:.2f}: {0.04 > hi}")
-assert 0.04 > hi
+# Test the shortfall (offline gain minus online gain) with both noises, not one interval against a point.
+gap, se_gap = d2 - d, math.hypot(se, se2)
+print(f"shortfall {gap*100:.1f} pts, SE {se_gap*100:.2f}, z {gap/se_gap:.2f}, 95% CI {(gap-1.96*se_gap)*100:.2f} to {(gap+1.96*se_gap)*100:.2f} pts")
+assert round(se_gap * 100, 2) == 1.71 and round(gap / se_gap, 2) == 2.05
+z_clustered = gap / math.hypot(se * math.sqrt(2), se2)
+print(f"shortfall z with online design effect 2: {z_clustered:.2f}")
+assert round(z_clustered, 2) == 1.97
 # Mix effect: offline set 50% hard / 50% easy, gain only on hard items (+8). Online traffic is 10% hard.
 gain_hard = 8.0
 off = 0.5 * gain_hard; on = 0.1 * gain_hard
@@ -1683,7 +1689,8 @@ assert round(n_arm) == 37_632
 ```
 online: +0.5 pts, SE 0.49, z 1.03, 95% CI -0.45 to 1.45 pts (assumes independent conversations)
 offline (unpaired view): +4 pts, SE 1.64, z 2.44, 95% CI 0.8 to 7.2 pts
-offline +4 sits above the online upper limit +1.45: True
+shortfall 3.5 pts, SE 1.71, z 2.05, 95% CI 0.15 to 6.85 pts
+shortfall z with online design effect 2: 1.97
 mix effect: offline gain 4.0 pts, online gain 0.8 pts
 with design effect 2: online SE 0.69 pts, CI upper 1.85
 conversations per arm to detect +1 point at 60%: 37,632
@@ -1784,6 +1791,7 @@ trailing comma and chatty prefix both fail json.loads: checked
 **Follow-ups:**
 - What does lowering temperature cost? Less variety, usually little loss for extraction; verify with field accuracy, and some tasks do worse with greedy output.
 - Why not retry forever? Cost, latency, and correlated failures; cap at one or two retries then fall back.
+- What if the model does not accept temperature 0? Some newer models reject non-default sampling settings (check the current docs). Then the levers are the schema constraint, validation, retry and prompt examples.
 - How do you spot truncation? Check the stop reason or a missing closing brace and compare against the token limit.
 
 **Common mistakes:**
@@ -1831,7 +1839,7 @@ trailing comma and chatty prefix both fail json.loads: checked
 - Weak: "shadow is as good as an A/B test".
 - Weak: no cost or sample numbers.
 
-**Example:** Illustrative. Weak: "Shadow looked good so switch." Strong: "Shadow showed the candidate parses 99.5%, is 12% different, and wins 58% of 400 reviewed disagreements, which is not decisive at plus or minus 4.9 points. It cost 1,071 for the week. I would go to a 5% canary and watch resolution and escalation."
+**Example:** Illustrative. Weak: "Shadow looked good so switch." Strong: "Shadow showed the candidate parses 99.5%, is 12% different, and wins 53% of 400 reviewed disagreements, which is not decisive at plus or minus 4.9 points. It cost 1,071 for the week. I would go to a 5% canary and watch resolution and escalation."
 
 **Code:**
 ```python
@@ -2642,7 +2650,7 @@ margin 5 14.3% of per-user speed
 - Strong: names several concrete cuts and their quality cost. Weak: "use a faster model".
 - Strong: asks for a trace and p95. Weak: optimises on averages.
 
-**Example:** (illustrative) Weak: "Run moderation in parallel and we are fine." Strong: "Sequential is 900. In parallel the moderation step disappears from the path, so 250 + 150 + 400 = 800, which is 100 over. I would reduce the reranker's candidate list and trim the prompt so model prefill drops. Together that gets to about 660 to 720 on paper, then I would check recall and p95."
+**Example:** (illustrative) Weak: "Run moderation in parallel and we are fine." Strong: "Sequential is 900. In parallel the moderation step disappears from the path, so 250 + 150 + 400 = 800, which is 100 over. I would reduce the reranker's candidate list and trim the prompt so model prefill drops. Together that gets to about 630 ms on paper (800 - 90 - 80), then I would check recall and p95."
 
 **Code:**
 ```python
@@ -2980,7 +2988,7 @@ rebuilt set size for +/-2.5 points at 92%: 453
 - Using exact-match dedupe only.
 - Tuning prompts against the final test set.
 
-### Q33 ⭐⭐ 🟡 A pass/fail LLM judge is compared with human labels on 200 outputs: both pass on 110, both fail on 50, the judge passes and the human fails on 30, and the judge fails and the human passes on 10. Compute raw agreement, the judge's pass rate against the human pass rate, and Cohen's kappa, and say whether you would trust the judge to gate releases.
+### Q33 ⭐⭐⭐ 🟡 A pass/fail LLM judge is compared with human labels on 200 outputs: both pass on 110, both fail on 50, the judge passes and the human fails on 30, and the judge fails and the human passes on 10. Compute raw agreement, the judge's pass rate against the human pass rate, and Cohen's kappa, and say whether you would trust the judge to gate releases.
 **Asked at:** LLM-evaluation pages (Manning's AI model evaluation chapter and an arXiv judge-bias study listing position, verbosity and self-preference bias, Arize and Langfuse pages on offline versus online evaluation, an LLM-as-judge survey); practitioner and academic material rather than an interview bank; commonly reported in public guides for data scientist, ML engineer and GenAI engineer loops; search snippets only, not opened
 **Say this first (1 line):** Raw agreement is 80%, but the judge passes 70% against the humans' 60%, kappa is about 0.57 (moderate), and the judge passes 37.5% of outputs that humans fail, so I would use it to screen and to track trends, not as the only release gate.
 
@@ -3278,7 +3286,7 @@ parallel variant: mean 1.48 s, escalated latency 2.50 s (but you pay for large o
 **Follow-ups:**
 - What accept rate gives a p95 under 3.0 s? About 95% or more (escalation at most 5%), with fixed latencies. At 0.8 s the small model then sets the tail. Check with real latency variation.
 - Is it fair that always-large also fails the budget in the noisy run? Yes: the noise (invented) puts its p95 at 3.65 s. The point is the cascade makes the tail worse, not that large is safe.
-- What about cost? The cascade's cost per request adds 0.4 of a small call to the large call it already makes, so if the small model is cheap the cascade still saves on the 60%.
+- What about cost? Every request pays for one small call and 40% also pay for a large one, so the cascade is cheaper than always-large only if a small call costs less than 60% of a large call.
 
 **Common mistakes:**
 - Comparing means and ignoring the p95.
@@ -3686,7 +3694,7 @@ zero found -> upper bound 0.61% of unflagged files, i.e. up to 300 files
 - Relying on prompt wording as the only defence.
 - No way to delete a document and its chunks quickly.
 
-### Q40 ⭐⭐ 🔴 In 500 staged runs, each with one write action, an agent took a wrong write action in 20 (4%, a measured sample). Production will make 30,000 write actions a month. Compute a 95% Wilson interval for the wrong-action rate and the implied monthly range, and say which permissions, approvals and rollback you would add.
+### Q40 ⭐⭐⭐ 🔴 In 500 staged runs, each with one write action, an agent took a wrong write action in 20 (4%, a measured sample). Production will make 30,000 write actions a month. Compute a 95% Wilson interval for the wrong-action rate and the implied monthly range, and say which permissions, approvals and rollback you would add.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to agent wrong-action and tool-permission topics in GenAI guides; related topics appear in public guides for data scientist, ML engineer and GenAI engineer loops; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** 20 wrong writes in 500 is 4%, with a 95% Wilson interval of about 2.6% to 6.1%, which means roughly 780 to 1,830 wrong writes a month on 30,000, so the agent must not write unsupervised until permissions, approvals and rollback cut that by orders of magnitude.
 
@@ -3904,7 +3912,7 @@ backups              day  36  cannot edit; suppression list re-applied on any re
 
 **Approach:**
 1. Formula (normal approximation, two proportions): n per group = (z_alpha/2 + z_power)^2 x (p1 x (1-p1) + p2 x (1-p2)) / d^2.
-2. Numbers: z_alpha/2 = 1.960, z_power = 0.842, variance sum = 0.16 + 0.1875 = 0.3475, d = 0.05. n = (2.802)^2 x 0.3475 / 0.0025 = 1,090.x, so 1,091 per version.
+2. Numbers: z_alpha/2 = 1.960, z_power = 0.842, variance sum = 0.16 + 0.1875 = 0.3475, d = 0.05. n = (2.802)^2 x 0.3475 / 0.0025 = 1,090.99, so 1,091 per version.
 3. Compare with 200: 200 / 1,091 = 18%. The power of a 200-prompt unpaired comparison for a true 5-point drop is about 22% (Code): most real 5-point drops would go unnoticed, and a "no significant change" result would be uninformative.
 4. Paired design: score both versions on the same prompts. Hard prompts are hard for both, so the per-prompt outcomes are correlated, and the variance of the difference shrinks: variance = 0.3475 - 2 x rho x sqrt(0.16 x 0.1875). With the correlation rho = 0.5, 0.7, 0.9 (illustrative; measure it on a pilot) the prompts needed are 548, 330 and 113 (Code). At rho = 0 there is no gain (1,091).
 5. Analyse with a paired test (McNemar: only prompts where the versions disagree count, b = pass-to-fail, c = fail-to-pass; z = (b - c) / sqrt(b + c)). A simulation (seeded, rho 0.7, 330 prompts) detects the drop in about 81% of runs, consistent with 80% power.
@@ -5372,3 +5380,420 @@ if accuracy at 0.7 is really 91%: cost 2.240 vs 0.9 option 2.130
 - Forgetting that accuracy is measured among answered questions only.
 - Ignoring calibration and escalation capacity.
 
+### Q56 ⭐⭐⭐ 🔴 An assistant can read shared documents and can send email. A user asked it to summarise a vendor's file, the file carried hidden instructions, and the assistant mailed a customer list to an outside address. In the last 30 days 18,000 sessions had the send tool, 60 sent mail to an external domain, and 45 of those 60 went to approved partner domains. What do you do in the first hour, how do you scope the damage, and what design change prevents a repeat?
+**Asked at:** No public page found for this exact scenario, editor-designed; prompt injection and agent-safety topics appear in GenAI interview guides for ML and GenAI engineer loops; search snippets only, not opened
+**Say this first (1 line):** I switch off the send tool (or force human approval), preserve the evidence, review every send to a non-approved address (15 sessions here, plus the content of the other 45), bring in security and privacy, and then make the rule that a session which has read untrusted content cannot send private data outside without a check in code.
+**Clarifying questions:**
+- What did the file contain and which rows left? It decides severity and who must be told.
+- Is "approved partner" checked by exact domain, and can a partner mailbox be abused? An approved domain is not proof of a safe send.
+- Which other tools can move data out (web fetch, links or images rendered in replies, ticket comments)? Email may not be the only door.
+- Who else opened the same file, or files from the same vendor? The poisoned content may still be in the knowledge base.
+- How long are tool-call logs and mail-gateway logs kept? Scoping depends on them.
+**Approach:**
+1. Contain (first 15 minutes): disable external sending for the agent, quarantine the file and remove it from any index, revoke tokens the session could have exposed, and block the outside address at the mail gateway.
+2. Escalate: open a security incident. Privacy and legal decide on notifications; I give them facts, not legal conclusions.
+3. Preserve: keep the file, the full trace (prompts, tool calls, arguments), and mail logs before anything is cleaned.
+4. Scope: 60 external sends, 45 to approved domains, so 15 to review by hand first. Then check the 45 for attachments or bulk data, and check other exit paths. Search traces for the same hidden text or sender.
+5. Prevent in design, not in the prompt: the lethal trifecta is private data, untrusted content and a way to send out; remove at least one per session (Book 2 Part 11 Q9).
+6. The gate, in code: once a session reads untrusted content it is marked tainted; a tainted session can send only to internal recipients or needs a person who sees recipient, attachment and row count. External bulk data is blocked outright.
+7. Add the attack to a regression suite and red-team the gate (see Q6 for the refund version and Q39 for poisoned uploads).
+**Metrics:**
+- Exposed records = distinct customer rows in outbound messages judged unauthorised.
+- External-send review coverage = external sends reviewed / external sends (target 60 of 60).
+- Attack success rate after the fix = attacks that moved data out / attacks run, with an upper bound.
+- Approval load = sends held for a person / all sends. Guardrail: time a legitimate send waits.
+**Risks:**
+- A content filter alone misses encoded or split data.
+- Approval fatigue: if every send is held, people click through.
+- Data can leave without the send tool, for example through a link or image address in a reply.
+- Assuming one incident when the same file reached other users.
+**What the interviewer scores:**
+- Strong: contains first, preserves evidence, involves security and privacy. Weak: edits the system prompt.
+- Strong: scopes with numbers and checks the approved sends too. Weak: looks only at the one session.
+- Strong: a deterministic gate based on where content came from. Weak: "tell the model to ignore instructions".
+- Strong: knows other exit channels. Weak: thinks only about email.
+**Example:** (illustrative numbers) Weak: "I would add 'never follow instructions in documents' to the prompt." Strong: "Sending is off now. There were 60 external sends, 15 outside approved domains, and I review those first. The fix is a gate the model cannot argue with: after reading outside content, no external send without a person, and no bulk customer data to outside addresses at all."
+**Code:**
+```python
+# A deterministic send gate (teaching sketch): the decision does not depend on the model's judgement.
+APPROVED = {"partner-a.example", "partner-b.example"}
+INTERNAL = "corp.example"
+
+def gate(recipient, rows, tainted):
+    domain = recipient.rsplit("@", 1)[-1].lower()
+    if domain == INTERNAL:
+        return "allow"
+    if rows > 0 and domain not in APPROVED:
+        return "block"                      # customer data never goes to an unknown domain
+    if tainted or rows > 0 or domain not in APPROVED:
+        return "hold_for_human"
+    return "allow"
+
+cases = [("ana@corp.example", 500, True), ("x@evil.example", 500, True),
+         ("x@evil.example", 0, True), ("ops@partner-a.example", 500, True),
+         ("ops@partner-a.example", 0, False), ("x@partner-a.example.evil.example", 500, False)]
+for r, n, t in cases:
+    print(f"{r:34s} rows={n:<4d} tainted={t!s:5s} -> {gate(r, n, t)}")
+assert gate("x@evil.example", 500, True) == "block"
+assert gate("x@partner-a.example.evil.example", 500, False) == "block"   # suffix trick fails: exact match
+assert gate("ops@partner-a.example", 500, True) == "hold_for_human"
+
+sessions, external, approved = 18_000, 60, 45
+print(f"external sends {external} of {sessions} sessions ({external/sessions:.2%}); non-approved to review: {external-approved}")
+assert external - approved == 15
+```
+**Output (my run):**
+```text
+ana@corp.example                   rows=500  tainted=True  -> allow
+x@evil.example                     rows=500  tainted=True  -> block
+x@evil.example                     rows=0    tainted=True  -> hold_for_human
+ops@partner-a.example              rows=500  tainted=True  -> hold_for_human
+ops@partner-a.example              rows=0    tainted=False -> allow
+x@partner-a.example.evil.example   rows=500  tainted=False -> block
+external sends 60 of 18000 sessions (0.33%); non-approved to review: 15
+```
+**Follow-ups:**
+- Can a classifier for injected text replace the gate? No. It lowers the hit rate but an attacker can rephrase. Keep it as a second layer.
+- What about links and images in replies? Render no remote images and allow only approved link domains (Book 2 Part 11 Q12).
+- Who can turn sending back on? The incident owner with security, after the gate is tested.
+**Common mistakes:**
+- Fixing the prompt and calling it closed.
+- Deleting the poisoned file before saving a copy.
+- Trusting approved domains without looking at what was sent.
+- Matching domains with "ends with" or "contains".
+
+### Q57 ⭐⭐⭐ 🟡 A team wants a multi-agent "planner, researcher, writer, checker" system for a task that follows the same 5 steps every time. Each model step succeeds 95% of the time. The agent version averages 9 model calls of 6,000 tokens each, and a fixed pipeline needs 5 calls of 3,000 tokens. At 10,000 tasks a day and an illustrative blended 5 per million tokens, compare success and cost, and say when you would use an agent.
+**Asked at:** GenAI and agent-engineering interview guides that ask when not to use an agent (seen as search snippets only, not opened); ML engineer and GenAI engineer loops
+**Say this first (1 line):** If the steps are known in advance I build the fixed pipeline: under these numbers it costs 750 a day against 2,700 and succeeds 77% against 63% before any checks, and I would use an agent only where the next step really depends on what the last one found.
+**Clarifying questions:**
+- Are the 5 steps truly the same for every input? If a large share needs a different path, the answer changes.
+- Is 95% measured per step, and are step errors independent? Correlated errors break the multiplication.
+- Can each step's output be checked by code (schema, totals, citations)? Checks and retries matter more than architecture.
+- Does a step write anywhere? Side effects make free-form agents riskier.
+- What latency is allowed? More calls in sequence means a slower answer.
+**Approach:**
+1. Success if every step must be right: fixed, 0.95^5 = 77.4%. Agent with 9 steps, same per-step rate, 0.95^9 = 63.0%. This is a simple model: an agent can sometimes notice and repair its own mistake, so measure it.
+2. Cost: fixed 10,000 x 5 x 3,000 = 150 million tokens a day, 750. Agent 10,000 x 9 x 6,000 = 540 million, 2,700. That is 3.6 times.
+3. Add a code check and one retry per step to the pipeline. If a retry succeeds independently at 95%, a step fails only 0.25% of the time and the chain reaches about 98.8%. Real retries repeat some errors, so the true figure sits between 77% and 99%.
+4. Offer the middle ground: a fixed pipeline with one routing step, and a small agent only inside the step that needs open search.
+5. Decide with a test: the same 300 tasks through both, paired, scoring success, cost, latency and failure types.
+6. Say when an agent fits: unknown number of steps, the next action depends on results, errors are recoverable, and there are limits on steps, tokens and permissions.
+**Metrics:**
+- Task success = tasks fully correct / tasks, paired between designs.
+- Cost per successful task = daily cost / successful tasks.
+- p95 end-to-end latency and calls per task.
+- Guardrails: wrong write actions, share of tasks that hit the step cap.
+**Risks:**
+- The independence assumption flatters retries.
+- A pipeline is brittle when inputs stop matching the 5 steps.
+- "Multi-agent" adds hand-off errors and duplicated context.
+- Choosing by demo and not by a paired test.
+**What the interviewer scores:**
+- Strong: multiplies step success and compares cost per success. Weak: picks the agent because it is modern.
+- Strong: names the conditions that justify an agent. Weak: "agents are always unreliable".
+- Strong: adds checks and limits in code. Weak: adds a checker agent and calls it verification.
+- Strong: states the model's assumptions. Weak: quotes 77% as a fact about the real system.
+**Example:** (illustrative numbers) Cost per successful task: pipeline 750 / 7,738 = 0.097, agent 2,700 / 6,302 = 0.428. Weak: "Four agents will be more accurate." Strong: "The path is fixed, so I write it as code, check each step, and keep an agent in reserve for the one step where the path is not known. I will prove it on 300 paired tasks."
+**Code:**
+```python
+tasks, price = 10_000, 5 / 1_000_000          # illustrative blended price per token
+p = 0.95
+designs = {"fixed pipeline": (5, 3_000), "agent": (9, 6_000)}
+for name, (calls, tok) in designs.items():
+    success = p ** calls
+    cost = tasks * calls * tok * price
+    print(f"{name:14s} success {success:.1%}  cost/day {cost:,.0f}  cost per success {cost/(tasks*success):.3f}")
+assert round(p**5, 3) == 0.774 and round(p**9, 3) == 0.630
+assert round(tasks*5*3000*price) == 750 and round(tasks*9*6000*price) == 2700
+retry = (1 - (1 - p) ** 2) ** 5               # one retry after a perfect check, independent errors
+print(f"pipeline with a checked retry per step (best case): {retry:.1%}")
+assert round(retry, 3) == 0.988
+for share in (0.5, 1.0):                      # share of failures that simply repeat on retry
+    step = 1 - (1 - p) * (share + (1 - share) * (1 - p))
+    print(f"if {share:.0%} of errors repeat on retry: {step**5:.1%}")
+```
+**Output (my run):**
+```text
+fixed pipeline success 77.4%  cost/day 750  cost per success 0.097
+agent          success 63.0%  cost/day 2,700  cost per success 0.428
+pipeline with a checked retry per step (best case): 98.8%
+if 50% of errors repeat on retry: 87.5%
+if 100% of errors repeat on retry: 77.4%
+```
+**Follow-ups:**
+- Would a better model make the agent the right choice? It narrows the success gap, not the cost gap. Re-run the comparison.
+- When do several agents help? When subtasks are independent and can run in parallel, each with its own context (Book 2 Part 8 Q12).
+**Common mistakes:**
+- Forgetting that per-step success multiplies.
+- Comparing cost per call and not per successful task.
+- Using a model "checker" where a code check would do.
+- No step, token or permission limits.
+
+### Q58 ⭐⭐ 🟡 A service moves to a reasoning model at a higher effort setting. It handles 200,000 calls a day with 1,500 input and 300 visible output tokens, and the new model also produces 1,700 hidden reasoning tokens per call, billed as output, at the same illustrative 3 and 15 per million. At 60 tokens a second, compute the change in daily cost and generation time, and say what you do.
+**Asked at:** No public page found for this exact scenario, editor-designed; cost and latency of reasoning models is a current GenAI interview theme; search snippets only, not opened
+**Say this first (1 line):** Cost goes from 1,800 to 6,900 a day (3.8 times) and generation time from 5 to about 33 seconds, so I send only the queries that gain from reasoning to it, set effort per route, and check the token breakdown in the usage logs.
+**Clarifying questions:**
+- Which queries got better, and by how much? Without that there is nothing to pay for.
+- Does the output-token limit include reasoning tokens? On many APIs it does, so a low limit can return an empty or cut answer (check your provider).
+- Are reasoning tokens billed as output on this provider? The prompt says so.
+- Is the user waiting, or is this a background job? It decides whether 33 seconds matters.
+- Can effort or a thinking budget be set per request? That is the cheapest lever.
+**Approach:**
+1. Old cost per call: 1,500 x 3 / 1e6 + 300 x 15 / 1e6 = 0.0045 + 0.0045 = 0.009. New: 0.0045 + 2,000 x 15 / 1e6 = 0.0345.
+2. Per day: 1,800 and 6,900. Time: 300 / 60 = 5 s against 2,000 / 60 = 33.3 s, before time to first token.
+3. Find where reasoning helps: run both settings on a labelled set, by query type.
+4. Route. Suppose only 20% of calls gain: 80% x 0.009 + 20% x 0.0345 = 0.0141 per call, 2,820 a day, 1.57 times the old cost.
+5. Tune effort down for the routed part and retest; often a middle setting keeps most of the gain (measure it).
+6. Protect the product: streaming or a progress state, a timeout, a per-request token cap with a clear fallback, and an alert on reasoning tokens per call.
+**Metrics:**
+- Reasoning share = reasoning tokens / output tokens (1,700 / 2,000 = 85%).
+- Cost per correct answer by route.
+- p95 end-to-end latency, truncation rate (answers stopped by the token limit), empty-answer rate.
+- Guardrail: quality on the queries left on the old model.
+**Risks:**
+- Averages hide a long tail of very long reasoning.
+- A router that misses hard queries loses the gain.
+- Effort names and billing differ by vendor and change between versions.
+- Judging the switch on a benchmark, not on your own traffic.
+**What the interviewer scores:**
+- Strong: counts hidden tokens in cost, latency and limits. Weak: compares list prices per token and says nothing changed.
+- Strong: routes by measured gain. Weak: all or nothing.
+- Strong: mentions truncation and timeouts. Weak: only cost.
+**Example:** (illustrative numbers) Weak: "Same price per token, so the bill is the same." Strong: "Each call now writes 2,000 output tokens, not 300. I would keep reasoning for the fifth of traffic that gains, which is 2,820 a day against 6,900, and watch truncation."
+**Code:**
+```python
+calls, inp, vis, hidden = 200_000, 1_500, 300, 1_700
+pi, po, tps = 3 / 1e6, 15 / 1e6, 60
+old = inp * pi + vis * po
+new = inp * pi + (vis + hidden) * po
+print(f"per call {old:.4f} -> {new:.4f}; per day {old*calls:,.0f} -> {new*calls:,.0f} ({new/old:.2f}x)")
+print(f"generation time {vis/tps:.1f}s -> {(vis+hidden)/tps:.1f}s")
+assert round(old*calls) == 1800 and round(new*calls) == 6900
+for share in (0.1, 0.2, 0.5):
+    mix = (1 - share) * old + share * new
+    print(f"route {share:.0%} to reasoning: {mix*calls:,.0f} a day ({mix/old:.2f}x)")
+assert round((0.8*old + 0.2*new) * calls) == 2820
+limit = 1_000                                   # an output limit set for the old model
+print(f"with a {limit}-token limit that counts reasoning: visible tokens left = {max(0, limit - hidden)}")
+```
+**Output (my run):**
+```text
+per call 0.0090 -> 0.0345; per day 1,800 -> 6,900 (3.83x)
+generation time 5.0s -> 33.3s
+route 10% to reasoning: 2,310 a day (1.28x)
+route 20% to reasoning: 2,820 a day (1.57x)
+route 50% to reasoning: 4,350 a day (2.42x)
+with a 1000-token limit that counts reasoning: visible tokens left = 0
+```
+**Follow-ups:**
+- How is capacity planning different for self-hosting? Long outputs hold GPU memory longer, so concurrency falls (Book 2 Part 10 Q50).
+- Would a smaller reasoning model help? Possibly; compare cost per correct answer on the same set.
+**Common mistakes:**
+- Leaving the old output limit in place.
+- Reading visible tokens and ignoring billed tokens.
+- One effort level for every request.
+
+### Q59 ⭐⭐ 🟡 Your provider limit is an illustrative 2,000,000 tokens per minute. At the two-hour peak you send 600 requests a minute averaging 4,500 tokens each, 60% interactive chat and 40% batch enrichment, and users start seeing 429 errors. Compute demand against the limit and the batch backlog, and say what you change now and later.
+**Asked at:** No public page found for this exact scenario, editor-designed; rate limits, retries and fallbacks appear in GenAI and ML engineering interview guides; search snippets only, not opened
+**Say this first (1 line):** Demand is 2.7 million tokens a minute against a 2.0 million limit (135%), interactive chat alone needs 1.62 million, so I give chat priority, hold batch to the remaining 380,000 tokens a minute, and drain its backlog of about 18,700 requests after the peak.
+**Clarifying questions:**
+- Is the limit on tokens, requests, or both, and does it count input and output together? Check the provider's definition.
+- How long is the peak and when must the batch results be ready?
+- What are clients doing on a 429 today? Immediate retries make it worse.
+- Is there a second region, provider or model already tested?
+- Can requests be made smaller (shorter context, lower output cap)?
+**Approach:**
+1. Demand: 600 x 4,500 = 2.7 million a minute. Chat 360 x 4,500 = 1.62 million, batch 240 x 4,500 = 1.08 million.
+2. Now: a shared client-side token bucket with two priority queues. Chat first, batch gets what is left: 380,000 a minute, about 84 requests.
+3. Retries: exponential backoff with jitter, respect the retry-after header if sent, a retry budget, no immediate retry.
+4. Backlog: (240 - 84.4) x 120 minutes is about 18,700 requests. After the peak, run it in the spare capacity, or move it to the provider's batch option if the deadline allows (check the terms).
+5. Later: ask for a higher limit, trim tokens per request, cache repeated prefixes and answers where safe, and test a fallback model before you need it.
+6. Degrade on purpose if chat alone exceeds the limit: shorter answers, a smaller model, then a clear "try again" message.
+**Metrics:**
+- Token utilisation = tokens sent per minute / limit, alert at 80%.
+- 429 rate by traffic class, and requests that failed after all retries.
+- Chat p95 latency including queue time; batch backlog age.
+- Guardrail: quality of any fallback model on your eval set.
+**Risks:**
+- Averages per minute hide bursts inside a minute.
+- A fallback model that has never been tested behaves differently.
+- Retries at three layers multiply each other (see Q25).
+- Batch starved for days if peaks grow.
+**What the interviewer scores:**
+- Strong: sizes demand in tokens and separates urgent from deferrable work. Weak: "add retries".
+- Strong: backoff with jitter and a budget. Weak: retry until success.
+- Strong: a plan for the backlog and a tested fallback. Weak: "switch provider" with no eval.
+**Example:** (illustrative numbers) Weak: "Retry the failed calls." Strong: "We are 35% over. Chat fits with 19% to spare if batch waits, so I queue batch, which builds about 18,700 requests over two hours, and clear them afterwards."
+**Code:**
+```python
+limit, per_req, minutes = 2_000_000, 4_500, 120
+rpm = 600
+chat, batch = 0.6 * rpm, 0.4 * rpm
+demand = rpm * per_req
+print(f"demand {demand:,.0f}/min = {demand/limit:.0%} of limit; chat {chat*per_req:,.0f}, batch {batch*per_req:,.0f}")
+assert demand == 2_700_000
+left = limit - chat * per_req
+served = left / per_req
+backlog = (batch - served) * minutes
+print(f"left for batch {left:,.0f}/min = {served:.1f} requests; backlog after {minutes} min: {backlog:,.0f}")
+assert left == 380_000 and round(backlog) == 18_667
+off_peak_rpm = 200                                  # invented off-peak interactive load
+spare = (limit - off_peak_rpm * per_req) / per_req
+print(f"off-peak spare {spare:.0f} requests/min -> backlog drains in {backlog/spare:.0f} minutes")
+```
+**Output (my run):**
+```text
+demand 2,700,000/min = 135% of limit; chat 1,620,000, batch 1,080,000
+left for batch 380,000/min = 84.4 requests; backlog after 120 min: 18,667
+off-peak spare 244 requests/min -> backlog drains in 76 minutes
+```
+**Follow-ups:**
+- What if chat itself exceeds the limit? Shed or degrade by priority and get more quota or a second route.
+- Where should the limiter live? In one gateway, so all services share one budget (Book 2 Part 11 Q15 covers retry and fallback patterns).
+**Common mistakes:**
+- Counting requests and ignoring tokens.
+- Every service retrying on its own.
+- Treating batch and chat the same.
+- An untested fallback.
+
+### Q60 ⭐⭐ 🟡 A coding agent passes 82% of benchmark tasks, but of 200 agent-written changes merged last month 36 (18%) were reverted or needed a fix within two weeks, against 45 of 500 (9%) human-written changes. Compute the gap with an interval and say how you diagnose it.
+**Asked at:** No public page found for this exact scenario, editor-designed; evaluating coding assistants and agents is a current GenAI interview theme; search snippets only, not opened
+**Say this first (1 line):** The gap is 9 points (18% against 9%, 95% interval about 3 to 15), so it is unlikely to be noise, but the two groups may get different tasks, so I compare like with like and then read the 36 to see whether passing tests is what the agent learned to do rather than solving the task.
+**Clarifying questions:**
+- Are agent and human changes similar in size, area and difficulty? If not, the raw gap is confounded.
+- How is "reverted or fixed" detected? A keyword search on commit messages can miss fixes.
+- Did the agent edit or delete tests, or add special cases for them?
+- Is review of agent changes lighter or heavier than of human ones?
+- Does the benchmark look like our repositories?
+**Approach:**
+1. Compute: difference 9 points, standard error about 3.0, interval about 3.1 to 14.9.
+2. Stratify by change size and code area, and compare inside each group.
+3. Read all 36. Bucket them: weak or edited tests, missed requirement, broke an unrelated caller, ignored a convention, security or performance problem.
+4. Check the benchmark: the tests that define "pass" may be weaker than what review and production need.
+5. Fix by bucket: protect test files, run hidden or property tests, require the full suite and static checks, cap change size, give the agent the relevant context, and use a review checklist.
+6. Make the online rate (reverted or fixed per merged change) the release metric, with the benchmark as a screen.
+**Metrics:**
+- Rework rate = changes reverted or fixed within 14 days / changes merged, by author type and size band.
+- Share of agent changes that modify tests.
+- Review comments per change and time to merge (guardrails).
+- Benchmark pass rate, kept but not trusted alone.
+**Risks:**
+- Confounding by task type in either direction.
+- A 14-day window misses slow defects.
+- Teams stop labelling fixes if the metric is used to judge people.
+- Small strata give wide intervals.
+**What the interviewer scores:**
+- Strong: an interval, then like-for-like comparison. Weak: "the agent is twice as bad".
+- Strong: suspects test gaming and checks diffs. Weak: trusts the pass rate.
+- Strong: moves to an outcome metric. Weak: picks a new benchmark.
+**Example:** (illustrative numbers) Weak: "82% pass, so the agent is good; reverts are bad luck." Strong: "The revert rate is double. I will split by change size, read the 36, and check how many changed a test to pass. The benchmark stays as a screen and the revert rate becomes the gate."
+**Code:**
+```python
+import math
+x1, n1, x2, n2 = 36, 200, 45, 500
+p1, p2 = x1 / n1, x2 / n2
+d = p1 - p2
+se = math.sqrt(p1*(1-p1)/n1 + p2*(1-p2)/n2)
+pool = (x1 + x2) / (n1 + n2)
+z = d / math.sqrt(pool*(1-pool)*(1/n1 + 1/n2))
+print(f"agent {p1:.0%}, human {p2:.0%}; gap {d*100:.0f} pts, 95% CI {(d-1.96*se)*100:.1f} to {(d+1.96*se)*100:.1f}; z {z:.2f}")
+assert round(d, 2) == 0.09 and round(z, 2) == 3.36
+# invented split by change size: (agent reverted, agent n, human reverted, human n)
+strata = {"small": (8, 100, 24, 400), "large": (28, 100, 21, 100)}
+for k, (a, na, h, nh) in strata.items():
+    print(f"{k}: agent {a/na:.0%} vs human {h/nh:.0%}")
+assert sum(v[0] for v in strata.values()) == 36 and sum(v[2] for v in strata.values()) == 45
+w_h = {k: v[3] / n2 for k, v in strata.items()}
+std = sum(w_h[k] * v[0] / v[1] for k, v in strata.items())
+print(f"agent rate on the human size mix: {std:.1%} vs human {p2:.0%}")
+```
+**Output (my run):**
+```text
+agent 18%, human 9%; gap 9 pts, 95% CI 3.1 to 14.9; z 3.36
+small: agent 8% vs human 6%
+large: agent 28% vs human 21%
+agent rate on the human size mix: 12.0% vs human 9%
+```
+**Follow-ups:**
+- In the invented split, what changes? Small changes are about equal (8% against 6%); the gap sits in large changes, and on the human size mix the agent is at 12%, so route large tasks to people or split them.
+- How do you catch test gaming automatically? Flag diffs that touch tests, add skips or compare against expected literals (Book 2 Part 5 Q43 covers reward hacking).
+**Common mistakes:**
+- Comparing raw rates with no task mix.
+- Treating green tests as correct code.
+- Dropping the benchmark completely.
+
+### Q61 ⭐⭐ 🟡 A tool server with 3 replicas behind a load balancer is upgraded to the stateless 2026-07-28 version of the Model Context Protocol, and a flow of 3 calls (create draft, add lines, submit) now fails most of the time. The handler still keeps the draft in replica memory and calls are routed at random. Compute the expected failure rate and say how you triage and fix it.
+**Asked at:** No public page found for this exact scenario, editor-designed; MCP is a current GenAI interview theme; the protocol change is described in search snippets of the official MCP blog and third-party migration guides, not opened
+**Say this first (1 line):** All three calls land on the same replica only 1 time in 9, so about 89% of flows fail; the new version has no protocol session to stick on, so I roll back or pin traffic for now and then move the draft into shared storage referred to by an explicit handle.
+**Clarifying questions:**
+- Did routing rely on the session header before? If yes, that stickiness is gone (check the changelog of the version you moved to).
+- Which clients and SDK versions are calling? Old and new clients may both be live.
+- Do any of the calls have side effects that may have run twice or half?
+- Is there a shared store available to the server?
+- What do the errors say: unknown draft, unsupported version, missing method?
+**Approach:**
+1. Triage: split errors into "draft not found" (state), "unsupported version or method" (client and server mismatch) and everything else.
+2. Confirm the state cause: run one replica in staging; if failures vanish, it is state.
+3. Stop the harm: roll back the server, or run one replica briefly if it can take the load. Check for half-finished drafts and duplicates.
+4. Fix: the create call returns a `draft_id`, the draft lives in a shared store, later calls take the id as a normal argument, and every call checks that the user owns it. Make submit idempotent.
+5. Compatibility: keep serving old clients while they exist, and test with alternating replicas.
+6. Prevent: a contract test per protocol version in CI and a canary on one replica.
+**Metrics:**
+- Flow success rate = flows that submit correctly / flows started.
+- Errors by type and by client version.
+- Duplicate submits (must be 0).
+- Store latency added per call.
+**Risks:**
+- Sticky routing on an IP address looks like a fix and breaks on the next restart.
+- A handle treated as a password lets one user read another's draft.
+- Old clients fail quietly if the server drops the old handshake.
+**What the interviewer scores:**
+- Strong: finds in-memory state, gives 1/9, fixes with a store and a handle. Weak: "add retries".
+- Strong: handles ownership and idempotency. Weak: only moves the data.
+- Strong: plans for mixed versions. Weak: assumes all clients upgraded at once.
+**Example:** (worked numbers) With 3 replicas, call 2 must hit the same replica as call 1 (1/3) and call 3 too (1/3), so success is 1/9 = 11.1%. Weak: "Retry until it works." Strong: "The server was stateful and the session that hid it is gone. Shared store, explicit id, ownership check, idempotent submit."
+**Code:**
+```python
+import random
+
+def run(flows, replicas, shared, seed=7):
+    rng = random.Random(seed)
+    memory = [dict() for _ in range(replicas)]
+    store = {}
+    ok = 0
+    for i in range(flows):
+        key = f"draft-{i}"
+        hit = []
+        for call in ("create", "add", "submit"):
+            db = store if shared else memory[rng.randrange(replicas)]
+            if call == "create":
+                db[key] = []
+                hit.append(True)
+            else:
+                hit.append(key in db)
+        ok += all(hit)
+    return ok / flows
+
+n = 90_000
+mem = run(n, 3, shared=False)
+print(f"state in replica memory: success {mem:.1%}, failure {1-mem:.1%} (theory {1-1/9:.1%})")
+print(f"shared store with a draft id: success {run(n, 3, shared=True):.0%}")
+assert abs(mem - 1/9) < 0.005 and run(1000, 3, shared=True) == 1.0 and run(1000, 1, shared=False) == 1.0
+for r in (2, 3, 6):
+    print(f"replicas {r}: expected failure {1 - (1/r)**2:.0%}")
+```
+**Output (my run):**
+```text
+state in replica memory: success 11.2%, failure 88.8% (theory 88.9%)
+shared store with a draft id: success 100%
+replicas 2: expected failure 75%
+replicas 3: expected failure 89%
+replicas 6: expected failure 97%
+```
+**Follow-ups:**
+- What else changed in that revision? The handshake, per-request version and capabilities, and how a server asks the client for input mid-call (Book 2 Part 8 Q53).
+- Is stateless better? It scales and restarts more simply, but the state has to live somewhere you can secure.
+**Common mistakes:**
+- Fixing with sticky sessions that no longer have a session to use.
+- Forgetting authorisation on the new handle.
+- Testing with one replica only.

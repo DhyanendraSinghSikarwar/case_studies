@@ -2,7 +2,7 @@
 
 **Topic:** Scenario-based "something broke in the ML platform; what do you do" questions for ML Engineer, MLOps and Data Scientist loops: a training pipeline silently producing a worse model, bad deploys and rollback criteria, training-serving skew and feature-store incidents, late or failing data pipelines and backfills, upstream schema and unit changes, model-registry mix-ups, canary, shadow and blue/green problems, drift alerts that fire constantly or never, alert fatigue, GPU cost and autoscaling incidents, retraining loops gone wrong, on-call response, blameless postmortems, CI/CD and reproducibility failures, secrets leaks, serving outages and fallbacks, double-running batch jobs and idempotency, monitoring gaps, error budgets, blast radius and LLM-serving incidents.
 
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 15, ⭐⭐ 20, ⭐ 10)  |  **Date:** 2026-10-31  |  **Status:** Complete (answers merged, checked, reviewed)
+**Target:** 45  |  **Actual:** 47 (⭐⭐⭐ 17, ⭐⭐ 22, ⭐ 8)  |  **Date:** 2026-10-31, refreshed 2026-12-24  |  **Status:** Complete (answers merged, checked, reviewed)
 
 **Scope note:** this part is the incident, on-call and judgement angle, with numbers where an error budget, a detection delay, a rollback threshold, a backlog or a cost can be computed. MLOps tooling (CI/CD, containers, versioning, serving, monitoring tools) belongs to Book 4, model degradation in general to Book 6 Part 2, data quality gates to Book 6 Part 3 and GenAI quality and cost to Book 6 Part 7; Wave B answers should cross-reference those only by checked headings. All numbers in the prompts are invented illustrative numbers, not data from any company, and costs are in one unnamed currency unit. Every percentage names its base and says relative or absolute where it matters, rates are labelled as measured samples where it matters, and every arithmetic claim is checked in scratch/B6P08_wavea/qs.py. Stars: 3 means reported in most loops, 2 regular, 1 senior or niche; they are editorial judgements.
 
@@ -139,7 +139,7 @@ lesson: the row-count gap points to a missing slice, so find WHICH slice is miss
 **Follow-ups:**
 - Why not just rerun the job? A rerun of the same broken input gives the same model. Fix the input first, and keep the rollback in place meanwhile.
 - Is 0.005 the right margin? It is a policy choice; set it from the holdout noise (SE about 0.006 here) and the business cost of a small drop. If the margin is below the noise, the gate will flap, so use a margin or a bootstrap interval.
-- Book 4 link: see "Rolling updates, rollbacks and canary releases for a new model version on Kubernetes" in Book4_MLOps_Part03.md for the rollout mechanics.
+- Book 4 link: see Book 4 Part 3 Q10 (rolling updates, rollbacks and canary releases on Kubernetes) for the rollout mechanics.
 
 **Common mistakes:** Treating the green status as proof of quality. Talking only about the model and not the deploy gate. Saying "16% fewer rows explains 0.041" without finding the slice. Naming a person in the postmortem. No numeric rollback rule.
 
@@ -254,7 +254,7 @@ per-arm sessions to detect 0.3 points: 71776
 **Follow-ups:**
 - What would change your mind about conversion? A concurrent holdback with a planned sample size; at a 4.3% base, detecting a 0.3 point drop takes about 72,000 sessions per arm in my run.
 - Why 1.5 times and not 1.2 times to roll back? The first is a hard stop, the second only starts a clock. Both are policy choices; set them from the objective and rehearse the rollback.
-- Book 4 link: "Rolling updates, rollbacks and canary releases for a new model version on Kubernetes" in Book4_MLOps_Part03.md.
+- Book 4 link: Book 4 Part 3 Q10 (rolling updates, rollbacks and canary releases on Kubernetes).
 
 **Common mistakes:** Treating a 0.1 point gap as a signal or as proof of safety. Ignoring the latency number. Comparing against a non-concurrent baseline without saying so. Having no rollback rule written before the release. Blaming the person who clicked deploy.
 
@@ -368,7 +368,7 @@ continue solo, update channel every 10 min
 **Follow-ups:**
 - What if the segment cut shows nothing concentrated? Then suspect a global cause: a threshold or config change, a model version mix-up, or a real attack across segments; widen the search and wake the owner sooner.
 - Should the on-call roll back the model? Only if the model version changed or the old version is known good with the current features. Otherwise the fallback is safer.
-- Book 4 link: "Training-serving skew from the code side" in Book4_MLOps_Part01.md covers the feature mismatches that cause this pattern.
+- Book 4 link: Book 4 Part 1 Q13 (training-serving skew from the code side) covers the feature mismatches that cause this pattern.
 
 **Common mistakes:** Checking only the release calendar. Not confirming the metric is real. Loosening the threshold to make the graph look normal. Waking no one, or everyone. Writing "human error" as the root cause.
 
@@ -489,7 +489,7 @@ with feature correlation 0.7: P(any/hour)=0.375 (independence gave 0.871)
 **Follow-ups:**
 - Why not Benjamini-Hochberg? It controls the false discovery rate and is less strict than Bonferroni; it suits a ticket queue, but for a page I want a hard cap on false pages per day.
 - What about daily instead of hourly checks? That cuts checks to 40 a day and 2 false alerts expected, but multiplies detection delay by up to 24.
-- Book 4 link: "Training-serving skew from the code side" in Book4_MLOps_Part01.md separates drift from skew, which matters before you alert on either.
+- Book 4 link: Book 4 Part 1 Q13 (training-serving skew from the code side) separates drift from skew, which matters before you alert on either.
 
 **Common mistakes:** Computing only 40 x 5% = 2 and forgetting the 24 hours. Saying "5% of alerts are false" (the level is per test, not per alert). Raising the threshold with no replay check. Deleting the monitor. Paging on every feature instead of the outcome.
 
@@ -590,7 +590,7 @@ contract/smoke test against the real store fails at once: "feature view 'f_v2' n
 **Follow-ups:**
 - Why not rely on the contract test alone? It checks what you thought of; the canary also catches what you did not.
 - How do you keep the integration test fast? Seed a small staging feature store and test 20 representative keys; run the heavy suite nightly.
-- Book 4 link: "Rolling updates, rollbacks and canary releases for a new model version on Kubernetes" in Book4_MLOps_Part03.md.
+- Book 4 link: Book 4 Part 3 Q10 (rolling updates, rollbacks and canary releases on Kubernetes).
 
 **Common mistakes:** Multiplying by 12 instead of 12 x 60. Reporting only the first 12 minutes and ignoring the rollback minutes. Saying "add more tests" without naming the test. Using a mock for the one dependency that failed. Treating the rollback time as someone's fault instead of a missing automation.
 
@@ -718,7 +718,7 @@ parity test mismatches: 300
 **Follow-ups:**
 - Would a tree model be hit the same way? Not necessarily; zero and 48,000 may fall on the same side of a split. The replay answers it per model, so do not assume.
 - Why not just add a null indicator? It helps the model use missingness, but the mismatch between the paths still has to be removed first.
-- Book 4 link: "Training-serving skew from the code side" in Book4_MLOps_Part01.md.
+- Book 4 link: Book 4 Part 1 Q13 (training-serving skew from the code side).
 
 **Common mistakes:** Fixing the wrong side. Estimating damage by score points instead of decisions. Treating a 6% sample figure as exact. Trusting that two teams share a convention. Having no test that runs the same raw row through both paths.
 
@@ -840,7 +840,7 @@ detected by 10:15
 **Follow-ups:**
 - Why not make pods re-resolve the alias every minute? It removes the stale cache but replaces "provable" with "eventually consistent"; a pinned version plus a deliberate rollout is easier to prove and to roll back.
 - How do you roll back? Move the pinned version in the manifest to the previous number and roll the fleet; the alias follows afterwards, not before.
-- Book 4 link: "MLflow Model Registry: registered models, versions, aliases and the deprecated stages" in Book4_MLOps_Part04.md for alias basics.
+- Book 4 link: Book 4 Part 4 Q8 (MLflow Model Registry, aliases and the deprecated stages) for alias basics.
 
 **Common mistakes:** Only restarting without adding visibility. Assuming one alias move means one version served. Forgetting that mixed versions break per-user consistency and experiments. Not checking that v18 is the right target. Treating 0.08 as a fleet-wide shift instead of a per-request difference on the affected share.
 
@@ -960,7 +960,7 @@ alert time: 06:30 -> alert fires 180 min before the table lands
 **Follow-ups:**
 - Should the job wait for the table instead of failing? A bounded wait is fine (poll until a cutoff), then fail; waiting forever hides the problem and delays everything behind it.
 - What if yesterday's features are acceptable for some uses? Make that an explicit setting with a logged maximum age, not a default.
-- Book 4 link: "Idempotency in pipeline tasks" and "Backfills and catchup" in Book4_MLOps_Part05.md cover safe reruns.
+- Book 4 link: Book 4 Part 5 Q3 (idempotent tasks) and Book 4 Part 5 Q6 (safe backfill) cover safe reruns.
 
 **Common mistakes:** Rerunning without checking the new table. Leaving the stale scores readable. Treating a green exit code as correct output. Having no feature_date in the output. Asking another team to "be on time" as the whole fix.
 
@@ -1082,7 +1082,7 @@ readiness: duplicated table = False | clean table = True
 **Follow-ups:**
 - Why not just add a unique constraint? It turns the second write into a loud failure, which is good, but the job then fails on a retry instead of succeeding quietly; pair it with overwrite or merge so the retry succeeds harmlessly.
 - Merge or overwrite? Overwrite of a whole partition is simplest when each run recomputes everything; merge by key suits incremental updates. Both need a stable key.
-- Book 4 link: "Idempotency in pipeline tasks" in Book4_MLOps_Part05.md.
+- Book 4 link: Book 4 Part 5 Q3 (idempotent pipeline tasks).
 
 **Common mistakes:** Deleting in place without a snapshot. Assuming both runs produced identical scores. Ignoring the downstream campaign. Relying on "the scheduler will not retry". Using append for a job that a scheduler is allowed to rerun.
 
@@ -1196,7 +1196,7 @@ log-odds shift for a typical order: 1.38
 **Follow-ups:**
 - What if you cannot tell exactly which rows changed? Exclude the whole window from training, keep the raw rows, and ask upstream for the deploy time.
 - How strict should the contract be? Strict on name, unit, type and range at the producer; statistical checks at the consumer. Breaking changes need a version and a consumer sign-off.
-- How do you stop a bad model that trained on this? Compare it to the previous model on a fixed holdout built before the window and block promotion if it is worse (see Book 4 Part 1, Q5, "How do you make a trained model reproducible six months later?", on what to record per run).
+- How do you stop a bad model that trained on this? Compare it to the previous model on a fixed holdout built before the window and block promotion if it is worse (see Book 4 Part 1 Q5, "How do you make a trained model reproducible six months later?", on what to record per run).
 
 **Common mistakes:**
 - Fixing the table but not the served predictions.
@@ -1541,7 +1541,7 @@ final-week exposure Gini: 0.86
 **Approach:**
 1. Compute the gap: canary 9 / 2,000 = 0.45%, control 76 / 38,000 = 0.20%, a difference of 0.25 percentage points, relative risk 2.25. The expected canary errors if it were the same as control: 2,000 x 0.002 = 4.
 2. Test it: pooled z = 2.37, two-sided p about 0.018; Fisher exact p about 0.039 (better with small counts). A 95% interval for the gap (Newcombe-style) is 0.03 to 0.66 points: the lower end barely clears zero. So: probably real, imprecise, and 9 errors is a small count.
-3. Be careful about looking: one test is at 5% false alarm; six hourly looks give about 26% chance of at least one false alarm if you act on every p below 0.05. Use the pre-agreed rule rather than the first p-value.
+3. Be careful about looking: one test has a 5% false-alarm rate, but six hourly looks give more. If each look used a separate hour of data the chance of at least one false alarm would be about 26%; on cumulative data, where the looks are correlated, it is about 15% in my simulation, still about three times 5%. Use the pre-agreed rule rather than the first p-value.
 4. Action now (first 15 minutes): do not ramp to 25%. Hold at 5%, pull the 9 error logs and see their type, customer and input. Page the model owner. If any error is a crash, wrong-data or safety-relevant, roll back immediately; a statistical test is not needed for that.
 5. If the errors look random (timeouts), extend the canary for a pre-agreed time (for example 4 more hours, or until about 20 expected control-rate errors) and decide by the written rule: roll back if the canary error rate is above control by more than 0.3 points absolute with the interval above zero, or if p99 latency worsens by more than 20%.
 6. All errors in one segment: test within the segment (the run uses an illustrative segment that is 2% of traffic: 9 of 40 canary requests failed, 22.5%, against 4 of 760 for control, 0.53%, p about 5e-10), while the rest of the traffic shows 0 canary errors against 3.8 expected. This is a segment bug, not a diffuse increase. Action: route that segment to control, keep the canary elsewhere, and fix. If the segment is a key customer or regulated, roll the whole canary back.
@@ -1607,8 +1607,21 @@ print("requests per arm for 0.2% vs 0.3%:", round(n_arm))
 assert 30_000 < n_arm < 50_000
 # Expected canary errors if the canary were no worse: 2000 * 0.002 = 4
 assert nc * xt / nt == 4.0
-# Peeking: hourly looks for 6 hours inflate false alarms (independent-look approximation)
-print("false-alarm chance over 6 looks at 5%:", round((1 - 0.95**6) * 100, 1), "%")
+# Peeking: 6 hourly looks inflate false alarms under no real difference
+print("6 separate (independent) looks at 5%:", round((1 - 0.95**6) * 100, 1), "%")
+import random
+rng = random.Random(14)
+trials, hits = 100_000, 0
+for _ in range(trials):
+    s = 0.0
+    for k in range(1, 7):                      # cumulative z-score after k equal batches
+        s += rng.gauss(0, 1)
+        if abs(s / k ** 0.5) > 1.96:
+            hits += 1
+            break
+cumulative = hits / trials
+print("6 looks on cumulative data:", round(cumulative * 100, 1), "%")
+assert 0.14 < cumulative < 0.17
 assert round((1 - 0.95**6) * 100, 1) == 26.5
 
 # Segment case (illustrative split): segment A is 2% of traffic
@@ -1631,7 +1644,8 @@ Fisher exact p 0.039 | relative risk 2.25
 95% interval for the gap: 0.03 to 0.66 points
 Wald interval: -0.05 to 0.55 points
 requests per arm for 0.2% vs 0.3%: 39143
-false-alarm chance over 6 looks at 5%: 26.5 %
+6 separate (independent) looks at 5%: 26.5 %
+6 looks on cumulative data: 15.5 %
 segment A: canary 9 / 40 = 22.5 % vs control 4 / 760 = 0.53 %
 rest of traffic: canary 0 / 1960 vs control 72 / 37240 = 0.193 %
 segment A p 4.8e-10 | rest of traffic: canary errors 0 vs 3.8 expected from control rate
@@ -1752,7 +1766,7 @@ so a 0.013 gap is about 1.2 SE: not strong evidence of real change from the data
 ```
 
 **Follow-ups:**
-- Is the gap real? Not provable from these two numbers; test on one shared frozen holdout with a paired bootstrap (see Book 4 Part 1, Q5, "How do you make a trained model reproducible six months later?", for the record list).
+- Is the gap real? Not provable from these two numbers; test on one shared frozen holdout with a paired bootstrap (see Book 4 Part 1 Q5, "How do you make a trained model reproducible six months later?", for the record list).
 - What should the record contain? Data snapshot id or hash, code commit, lockfile and image digest, seeds, hardware, metrics with intervals, and the holdout id.
 - Can you get exact reproducibility? Only with fixed data, versions, seeds and deterministic settings; some GPU operations are non-deterministic unless configured (editor knowledge, check your framework).
 
@@ -1966,7 +1980,7 @@ steps to reach 8 nodes: 8 | minutes: 80
 3. Detection: add a counter `degraded_responses_total` with a reason label (feature_timeout, missing_feature, fallback_model) and ship it as a metric. Return a `degraded=true` field in the response so clients can react. Alert on the degraded share above 1% for 5 minutes. Add feature-coverage metrics (share of requests with all features fresh), score-distribution monitoring (a spike at one exact value), and a synthetic canary request every minute.
 4. Change the SLI: availability should count a request as good only if it is 200 and not degraded, and latency is measured on good requests. Here the useful share is 84.9%, not 99.9%.
 5. Next quarter: set an SLO for degraded share (for example 99% non-degraded), track feature-store latency and timeout budgets, and run a game day that breaks the lookup.
-6. Blameless postmortem: the service did what it was coded to do (return 0.5 on timeout). The gap is that nobody defined "healthy" beyond HTTP. Detection delay is unknown (days at 300,000 requests); with the alert it is 5 to 10 minutes. Action items: metric, alert, response flag, SLI change.
+6. Blameless postmortem: the service did what it was coded to do (return 0.5 on timeout). The gap is that nobody defined "healthy" beyond HTTP. Detection delay today is unknown and could be days; with the alert it is 5 to 10 minutes. Action items: metric, alert, response flag, SLI change.
 
 **Metrics:**
 - Degraded share = degraded responses / all responses = 300,000 / 2,000,000 = 15% (the HTTP error rate is only 0.1%, or 2,000 requests).
@@ -2320,11 +2334,11 @@ All figures are from a seeded synthetic simulation, not real data.
 - What is our latency objective, and what is the traffic at the switch time? Why: it sets the abort threshold and the number of requests at risk.
 - Can blue and green run side by side, and for how long can we pay for both? Why: instant rollback needs blue kept warm.
 - How many green pods do we need to carry full traffic? Why: staged shifts need enough warm pods at each stage.
-- Is the model file pulled at pod start (cold disk, network)? Why: a slow pull makes the startup window long. (Book 4, Part 2 has the heading "Where do model weights live: baked into the image, mounted as a volume, or downloaded at start?" for the options.)
+- Is the model file pulled at pod start (cold disk, network)? Why: a slow pull makes the startup window long. (Book 4 Part 2 Q16, on where model weights live, compares the options.)
 
 **Approach:**
 1. First 15 minutes (during the incident). If p99 is above 2x baseline (here above 240 ms) for 60 seconds after a switch, send traffic back to blue first and ask questions after. It cost about 3 minutes here; rolling back takes seconds if blue is still warm.
-2. First day. Change readiness: the pod reports ready only after (a) the model file is loaded and a version/hash check matches the expected model, and (b) a warm-up routine of synthetic requests ran with the last 5 under 2x baseline. On Kubernetes this is usually a startup probe plus a readiness probe that calls an endpoint testing the loaded model (the probe names are editor knowledge, not tested here; the checking logic is what matters). Book 4, Part 3 has "Rolling updates, rollbacks and canary releases for a new model version on Kubernetes" for the manifest details.
+2. First day. Change readiness: the pod reports ready only after (a) the model file is loaded and a version/hash check matches the expected model, and (b) a warm-up routine of synthetic requests ran with the last 5 under 2x baseline. On Kubernetes this is usually a startup probe plus a readiness probe that calls an endpoint testing the loaded model (the probe names are editor knowledge, not tested here; the checking logic is what matters). See Book 4 Part 3 Q10 for the manifest details.
 3. First day. Change the switch: 5%, 25%, 50%, 100% with a hold of 60 seconds at each, and an automatic abort rule at every stage. Keep blue running for at least 30 minutes after 100%.
 4. Next quarter. Put the switch in a runbook and a CI step; run a game day where green is deliberately cold to prove the gate holds; add a pre-warm job that sends traffic to green before the first user does. Track model-load time as a metric so growth in model size shows up before it hurts.
 5. Escalate to the service owner if p99 stays above 2x baseline after rollback (it means blue is also hurt), and page the platform team if green pods cannot reach ready within a set time (say 5 minutes).
@@ -2647,7 +2661,7 @@ The flip shares and the 12,000 projection come from invented synthetic data; wit
 **Follow-ups:**
 - Why not just rely on pipeline lag metrics? Lag at the source can look fine while the store is stale (writes failing), so measure age at the point of use.
 - Is "last known value" ever right? Yes for slow features with a short expiry and an age flag; not for a fast one like clicks in the last hour.
-- How do you stop training and serving using different hours? Define the feature once with its time window and use the same definition and point-in-time join for both; Book 6 Part 8 Q18 shows the "default score counted as success" pattern in the same family.
+- How do you stop training and serving using different hours? Define the feature once with its time window and use the same definition and point-in-time join for both; Q18 shows the "default score counted as success" pattern in the same family.
 
 **Common mistakes:** Serving the old value silently. Alerting on the job instead of the value's age. Not estimating the damage. Choosing a default the model never saw in training. Treating normal-looking scores as proof.
 
@@ -2885,11 +2899,11 @@ Slot durations are taken as constant 40 minutes, so real runs on a busy cluster 
 - What decisions were made on version 38's metric during the two days? Why: the harm may be in reports, not only in traffic.
 
 **Approach:**
-1. First 15 minutes. Check live metrics for version 38 (error rate, score distribution, business metric). If the model is worse or unverifiable, move the serving alias back to the last version with proven lineage (rollback is moving the alias, so it is quick; Book 4, Part 4 has "MLflow Model Registry: registered models, versions, aliases and the deprecated stages" for the mechanics). Page the model owner. Freeze promotions for the model name.
+1. First 15 minutes. Check live metrics for version 38 (error rate, score distribution, business metric). If the model is worse or unverifiable, move the serving alias back to the last version with proven lineage (rollback is moving the alias, so it is quick; Book 4 Part 4 Q8 covers the mechanics). Page the model owner. Freeze promotions for the model name.
 2. First day. Audit: for all 41 versions pull training row count, data snapshot ID, code commit and config from the experiment-tracking runs; flag any version trained on far fewer rows than the median (the simulation flags versions 12 and 38) and any version with no run attached. Mark flagged versions in the registry (tag, not delete). Estimate exposure: at an illustrative 100 requests per second, 48 hours is 17,280,000 requests.
 3. First day. Postmortem, blameless: the registry accepted "name, number, metric" and a human's belief; a sampled config was one flag away from production; promotion needed one person. Timeline, contributing causes, actions.
 4. Next quarter. Required metadata on every version: git commit, data version, train_rows, sampling_fraction, evaluation holdout ID and metric, training config hash, trainer, approver, environment. Promotion checks (automated, in CI): all fields present; sampling_fraction equals 1.0 (or a documented exception); train_rows within 80% of the expected size; metric measured on the frozen holdout, not the training set; metric not worse than the current champion by more than a stated tolerance; trainer is not the approver.
-5. Who promotes: the pipeline service account moves the alias after the checks pass and one named approver (model owner) signs; engineers cannot move the production alias by hand; every move is logged with who, when, and from which version (Book 4, Part 4 has "Governing the model registry beyond aliases" for tags, permissions and the audit question).
+5. Who promotes: the pipeline service account moves the alias after the checks pass and one named approver (model owner) signs; engineers cannot move the production alias by hand; every move is logged with who, when, and from which version (Book 4 Part 4 Q25 covers tags, permissions and audit).
 6. Escalation: a version that fails lineage after being promoted is rolled back at once; tell product and risk owners if decisions were made on its output.
 7. Find other mislabelled versions: the audit in step 2, then a monthly job that re-verifies lineage for every Production and Staging version.
 
@@ -3096,7 +3110,7 @@ All items and times are invented for illustration.
 
 **Common mistakes:** Naming the engineer in the report. Closing with "be more careful". Items with no owner or date. Fourteen items and no priority. Adding a slow review instead of an automatic check. Skipping the private conversation with the engineer first.
 
-### Q28 ⭐⭐ 🟡 A GPU service handles 400 requests per second against a capacity of 500, and traffic jumps to 900 per second. New pods need 90 seconds to load the model, and the autoscaler reacts to CPU, which stays low because the work is GPU-bound. Compute the backlog that builds in the 90 seconds before new capacity arrives, and say what you scale on instead and how you protect users meanwhile.
+### Q28 ⭐⭐⭐ 🟡 A GPU service handles 400 requests per second against a capacity of 500, and traffic jumps to 900 per second. New pods need 90 seconds to load the model, and the autoscaler reacts to CPU, which stays low because the work is GPU-bound. Compute the backlog that builds in the 90 seconds before new capacity arrives, and say what you scale on instead and how you protect users meanwhile.
 **Asked at:** GPU-serving and autoscaling pages (apxml and system-design.space on autoscaling and serving architecture; vendor pages from regolo.ai and lyceum.technology on cold starts and capacity, treated as vendor claims); no public postmortem located; commonly reported in public guides for ML engineer, MLOps and data scientist loops; search snippets only, not opened
 **Say this first (1 line):** The backlog is (900 - 500) x 90 = 36,000 requests, a 72-second wait for the last one, so CPU is the wrong signal: I scale on queue depth or in-flight requests per pod, shed load past a 2-second wait, and keep warm headroom for a 2.25x jump.
 
@@ -3113,7 +3127,7 @@ All items and times are invented for illustration.
 2. Backlog arithmetic (no shedding): 900 arrive, 500 are served, 400 per second pile up for 90 seconds = 36,000. With 15 seconds of detection lag it is 42,000. The last queued request waits 36,000 / 500 = 72 seconds, so almost all of them would time out anyway.
 3. Drain is the part people forget. Once new capacity lands, the surplus is only (new capacity - 900). With 8 pods (1,000/s) the 42,000 backlog takes 420 seconds to drain. With 10 pods (1,250/s) it takes 120 seconds. Overshoot on purpose.
 4. Protect users meanwhile: a bounded queue (queue limit = capacity x timeout = 1,000), a fast 429 or 503 with Retry-After, priority classes (paid or interactive first), and a fallback model for the shed share. With the queue bounded, my simulation serves 45,000, queues 1,000 and sheds 35,000 of 81,000 arrivals (43.2%). That is bad, but fast and honest, and it stops the queue from poisoning the next 5 minutes.
-5. First day: change the autoscaler signal. Scale on queue depth, in-flight requests per pod, or GPU utilisation, with a target of about 60-70% so a pod is never the last to know (HPA custom-metrics wiring is editor knowledge, not tested here). Raise the minimum replicas, and test pod start time (model load 90 seconds can be cut with a warm image cache or a pre-loaded standby pool).
+5. First day: change the autoscaler signal. Scale on queue depth or in-flight requests per pod (GPU utilisation alone can read high long before a batching server is full), with a target of about 60-70% so a pod is never the last to know (HPA custom-metrics wiring is editor knowledge, not tested here). Raise the minimum replicas, and test pod start time (model load 90 seconds can be cut with a warm image cache or a pre-loaded standby pool).
 6. Next quarter: load-test a 2.25x step, schedule known peaks, and add a capacity row to the on-call dashboard. Keep standby cost against loss: 4 extra pods at 10 units per pod-hour = 960 per day, against 1,750 lost per spike (illustrative), so it pays back at about 0.55 spikes per day.
 7. Blameless postmortem: the question is not who picked CPU, it is why the default metric looked fine. Timeline, the 90-second gap, what the signal missed, and action items with an owner and a date (signal change, minimum replicas, load test, runbook).
 
@@ -3265,7 +3279,7 @@ standby cost/day 960 loss per spike 1750.0 break-even spikes/day 0.55
 - Strong: order of action, rollback criteria and cost versus gain. Weak: no thresholds.
 - Strong: a blameless close with an alert and an owner. Weak: "the model team should be faster".
 
-**Example:** Illustrative numbers. Weak: "Conversion drops 30%, so we lose 30% of 40,000 requests, 12,000 conversions an hour; raise the timeout." Strong: "30% is relative. In absolute terms it is 1.5 points on 40,000 requests, so 600 conversions an hour, and that is an upper-end estimate because slow requests are not typical requests. I would look at why they time out first. If it is queueing, three more pods cost 30 units an hour and recover about 420 conversions, worth 16,800."
+**Example:** Illustrative numbers. Weak: "Conversion drops 30%, so we lose 30% of 40,000 requests, 12,000 conversions an hour; raise the timeout." Strong: "30% is relative. In absolute terms it is 1.5 points on 40,000 requests, so 600 conversions an hour, and that is a projection that can be off because slow requests are not typical requests. I would look at why they time out first. If it is queueing, three more pods cost 30 units an hour and recover about 420 conversions, worth 16,800."
 
 **Code:**
 ```python
@@ -3463,11 +3477,11 @@ recompute event-time range (minutes relative to restart): -80 to 120
 **Follow-ups:**
 - Why not just subtract 1,000,000? Duplicates are not spread evenly across keys, so a global subtraction corrupts every individual value.
 - What if there is no event ID? Build a deterministic one from source, partition, offset (stable across replays), or dedupe on a content key plus time.
-- Does this relate to batch reruns? Yes, same principle; see Book 4 Part 5, Q3 "Idempotency in pipeline tasks" and Q6 "Backfills and catchup".
+- Does this relate to batch reruns? Yes, same principle; see Book 4 Part 5 Q3 (idempotent tasks) and Book 4 Part 5 Q6 (safe backfill).
 
 **Common mistakes:** Assuming a restart is harmless. Subtracting a global constant. Repairing the online store but not training data. Writing "increment by 1" sinks. No reconciliation check. Blaming whoever restarted the job.
 
-### Q31 ⭐⭐ 🟡 A prompt edit shipped on Tuesday, and HTTP success stayed at 99.9%, but the thumbs-down share of rated answers rose from 3.1% of 8,000 rated answers the week before (248 answers) to 5.0% of 7,500 rated answers after (375), a 1.9 point absolute rise on a measured sample. Only a small share of traffic gets rated. Do you roll back, and how do you detect a prompt regression sooner next time?
+### Q31 ⭐⭐⭐ 🟡 A prompt edit shipped on Tuesday, and HTTP success stayed at 99.9%, but the thumbs-down share of rated answers rose from 3.1% of 8,000 rated answers the week before (248 answers) to 5.0% of 7,500 rated answers after (375), a 1.9 point absolute rise on a measured sample. Only a small share of traffic gets rated. Do you roll back, and how do you detect a prompt regression sooner next time?
 **Asked at:** LLM-serving resilience pages (getmaxim, TrueFoundry, tianpan and Statsig pages on retries, 429 handling, fallbacks, circuit breakers and cost during failover; one snippet notes that silent quality degradation is invisible to HTTP success rates); practitioner material, no confirmed interview bank; commonly reported in public guides for ML engineer, MLOps and data scientist loops; search snippets only, not opened
 **Say this first (1 line):** Yes, roll back now: the rise from 3.1% to 5.0% (1.9 points absolute, 61% relative) has z of about 6 and a 95% interval of 1.3 to 2.5 points, rollback of a prompt is cheap and reversible, and then I find out why with a proper split.
 
@@ -3590,12 +3604,12 @@ golden-set drop 6.0 pts, 1.96 se = 5.4 pts
 
 **Follow-ups:**
 - What if the rollback does not bring thumbs-down back? Then Tuesday had another cause; look at the other changes and the traffic mix.
-- Can an LLM judge replace ratings? It is a useful extra signal, but validate it against human labels before trusting it (see Book 6 Part 2, Q45, the LLM-as-judge versus human spot-check question).
+- Can an LLM judge replace ratings? It is a useful extra signal, but validate it against human labels before trusting it (see Book 6 Part 2 Q45, the LLM-as-judge versus human spot-check question).
 - Why report relative and absolute? 61% relative sounds huge and 1.9 points sounds small; the business cost depends on the base.
 
 **Common mistakes:** Treating HTTP success as quality. Treating a measured rating sample as the full population. Comparing weeks without checking mix. Shipping prompts without a version stamp or a rollback flag. Alerting on thumbs-down alone with a 10% canary.
 
-### Q32 ⭐⭐ 🟡 A new pricing-model threshold is about to roll out to 6 regions whose traffic shares are 40%, 25%, 15%, 10%, 6% and 4% of all requests. Order and size the rollout waves, say what you watch at each wave, and explain how you limit the blast radius if the threshold has a bug that only shows at a particular hour or customer type.
+### Q32 ⭐ 🟡 A new pricing-model threshold is about to roll out to 6 regions whose traffic shares are 40%, 25%, 15%, 10%, 6% and 4% of all requests. Order and size the rollout waves, say what you watch at each wave, and explain how you limit the blast radius if the threshold has a bug that only shows at a particular hour or customer type.
 **Asked at:** No public page found for this exact scenario, editor-designed; the theme is adjacent to blast radius and progressive delivery in release engineering; related topics appear in public MLOps guides; no page for the exact framing; search snippets only, not opened
 **Say this first (1 line):** Go smallest region first, 4%, then cumulative 10%, 20%, 35%, 60%, 80%, 100% (splitting the 40% region), advance only after a full 24-hour cycle and enough requests in each watched segment, and watch segments by hour and customer type, because a bug like that is invisible in global numbers.
 
@@ -3620,7 +3634,7 @@ golden-set drop 6.0 pts, 1.96 se = 5.4 pts
 8. Next quarter: add automated segment slicing to every threshold rollout, and keep a standing holdout region.
 9. Blameless postmortem: the bug was in a corner nobody tested; the question is why the process could not see the corner. Action items: segment gates, shadow comparison, coverage check for the first region.
 
-**Why global metrics miss the bug (numbers in the code):** Illustrative: 10,000,000 requests a day. A bug that affects customer type X only during one hour a day hits about 12,800 requests at full rollout and 83 in wave 1. That is 0.128% of all requests, under a 0.5% global alert, so the global monitor never fires. Inside that hour and segment every decision is wrong, so a segment monitor sees 100% bad, but only with enough requests: wave 1 gives 83 per day, so it takes 2.4 days to reach 200; wave 2 gives 333 per day. So the dwell rule must scale with segment sample size, not just the clock.
+**Why global metrics miss the bug (numbers in the code):** Illustrative: 10,000,000 requests a day. A bug that affects customer type X only during one hour a day (type X is an illustrative 4% of R1 traffic down to 0.5% in R6) hits about 12,800 requests at full rollout and 83 in wave 1. That is 0.128% of all requests, under a 0.5% global alert, so the global monitor never fires. Inside that hour and segment every decision is wrong, so a segment monitor sees 100% bad, but only with enough requests: wave 1 gives 83 per day, so it takes 2.4 days to reach 200; wave 2 gives 333 per day. So the dwell rule must scale with segment sample size, not just the clock.
 
 **Rollback and escalation criteria (illustrative):**
 - Halt and roll back a region if any segment with at least 200 requests has a decision-changed rate above 5%, or the global error rate is up 0.2 point for 15 minutes.
@@ -3720,7 +3734,7 @@ requests exposed at wave 1 over 72 h: 250 vs full rollout: 38500
 **Follow-ups:**
 - Why not start with the largest region for the best data? Because the blast radius is highest exactly where you learn most; use shadow for the data and the small region for the live check.
 - How do you size a holdout? Keep one region (or 1-5% of traffic) on the old threshold for the whole rollout; its size follows the sample-size arithmetic for the metric you judge.
-- Does a per-region flag need a deploy? It should not; a flag flip is the rollback. Related release mechanics are in Book 4 Part 3, Q10 "Rolling updates, rollbacks and canary releases for a new model version on Kubernetes".
+- Does a per-region flag need a deploy? It should not; a flag flip is the rollback. Related release mechanics are in Book 4 Part 3 Q10.
 
 **Common mistakes:** Judging a quiet wave with too few requests. A dwell shorter than one daily cycle. Global metrics only. No kill switch or kept old value. Jumping 40% in the last step. Starting in a region that is not representative.
 
@@ -3854,7 +3868,7 @@ lease, run-scoped paths and promotion checks passed
 **Follow-ups:**
 - Should the interval just be 12 hours? Only if a 12-hour refresh is acceptable; otherwise shorten the job or start the next run from the previous run's end.
 - What if overlap is intended (blue and green training)? Then they must write to different paths and promotion picks by validation, not by finish time.
-- Related reading: Book 4 Part 5, Q3 "Idempotency in pipeline tasks".
+- Related reading: Book 4 Part 5 Q3 (idempotent pipeline tasks).
 
 **Common mistakes:** Queueing overlapped runs (lag grows forever). Only fixing the schedule and not the shared paths. Not checking the registry and alias history. Resuming from "latest". Deleting checkpoints before auditing. Blaming the person who edited the schedule.
 
@@ -4150,7 +4164,7 @@ full-copy equivalents downloaded: 1.5
 **Approach:**
 1. First 15 minutes: renew the credential, re-run the latest day, confirm the dashboard updates. Put a visible banner on the dashboard that says "no coverage from day X to day Y". Tell consumers of the dashboard, in one line, that the numbers were stale.
 2. Check what else the credential touched, and whether the expiry broke other jobs silently.
-3. Backfill, first day: re-run the job for each of the 12 daily partitions (idempotent, one partition at a time), then read the daily results. In my illustrative simulation, drift began on gap day 6 and the KS statistic first passed a 0.10 threshold on day 8, so 5 days of drift were unwatched. Treat this as a retroactive incident if drift shows up: check the model's labelled performance for those days and the decisions made.
+3. Backfill, first day: re-run the job for each of the 12 daily partitions (idempotent, one partition at a time), then read the daily results. In my illustrative simulation, drift began on gap day 6 and the KS statistic first passed a 0.10 threshold on day 8, so it sat above the threshold, unwatched, for 5 days (7 days after it started). Treat this as a retroactive incident if drift shows up: check the model's labelled performance for those days and the decisions made.
 4. If the logs are gone, record the gap as unrecoverable, use labels when they arrive to check performance for the period, and say so in the postmortem. Do not fill the gap with the last value.
 5. Monitor the monitor (design):
    - Freshness stamp: the dashboard shows "computed at, covering up to" and turns red when the age is over 1.5 intervals (36 hours for a daily job). A dashboard that shows the last value without its age is the failure here.
@@ -4260,7 +4274,7 @@ first day over the 0.10 threshold: 8 -> days of unwatched drift: 5
 
 **Common mistakes:** Showing last-known values with no age. Relying only on job-failure alerts. Using the same credential for the monitor and its watcher. Ignoring the retention clock on the backfill. Filling the gap with the last value. Hunting for the person who missed the renewal.
 
-### Q37 ⭐ 🟡 A provider limits you to 200,000 tokens per minute, and your traffic is 150 requests per minute at 1,500 tokens each, which is 225,000 tokens per minute. That is 25,000 over the limit, about 11% of the demand (relative to the 225,000). Requests get rate-limit errors in bursts. What short-term and structural fixes do you consider, and why do extra API keys in one organisation usually not help?
+### Q37 ⭐⭐ 🟡 A provider limits you to 200,000 tokens per minute, and your traffic is 150 requests per minute at 1,500 tokens each, which is 225,000 tokens per minute. That is 25,000 over the limit, about 11% of the demand (relative to the 225,000). Requests get rate-limit errors in bursts. What short-term and structural fixes do you consider, and why do extra API keys in one organisation usually not help?
 **Asked at:** LLM-serving resilience pages (getmaxim, TrueFoundry, tianpan and Statsig pages on retries, 429 handling, fallbacks, circuit breakers and cost during failover; one snippet notes that silent quality degradation is invisible to HTTP success rates); practitioner material, no confirmed interview bank; commonly reported in public guides for ML engineer, MLOps and data scientist loops; search snippets only, not opened
 **Say this first (1 line):** Demand is 225,000 tokens a minute against a 200,000 limit, so I am 25,000 over (11.1% of demand, 12.5% of the limit); retries and queues cannot fix a sustained gap, so I cut demand or add capacity, and extra keys in one organisation do not add capacity because the limit sits on the organisation, not the key.
 
@@ -4299,9 +4313,6 @@ first day over the 0.10 threshold: 8 -> days of unwatched drift: 5
 - Weak: "add more keys" or "retry harder"; no arithmetic; blames the team that shipped the change.
 
 **Example:** Illustrative numbers. 150 requests a minute at 1,500 tokens is 225,000. Limit 200,000. Cutting 15% of tokens per request (caching, shorter prompts) gives 191,250 and 8,750 of headroom, and in my run bursts still get about 4% rejected, so I also add a queue with backoff.
-- Weak: "add more keys" or "retry harder"; no arithmetic; blames the team that shipped the change.
-
-**Example:** Illustrative numbers. 150 requests a minute at 1,500 tokens is 225,000. Limit 200,000. Caching 10% of requests and trimming 5% of tokens on the rest leaves about 192,000 (see code for a close version), a 4% burst reject rate remains, so I add a queue with backoff.
 - Weak: "We are getting 429s, so I will create more API keys and retry until it works."
 - Strong: "We are 25,000 tokens a minute over, about 11% of demand. In the next fifteen minutes I slow batch calls and cap retries with jitter. Today I add a token-bucket limiter, cache and trim prompts to get under about 190,000, and ask for more quota. More keys in the same organisation usually share one limit, so they would not help; I would confirm that in the provider's docs. Afterwards we alert at 80% of quota and review without blame why nobody saw this coming."
 
@@ -4377,12 +4388,13 @@ trimmed demand 191250 headroom 8750 rejected share 0.043
 ```
 
 **Follow-ups:**
+- Do cached prompt tokens count against the limit? It depends on the provider and model, so check the docs; if they do not, prompt caching buys headroom as well as money (Part 7 Q59 covers the peak-hour version).
 - What if the provider says the key limit is per key? Then keys can help, but I treat that as a provider-specific fact I check, and I still have to manage one budget and cost across keys.
 - Queue or shed? Queue what can wait (batch), shed what cannot be answered in time (stale user requests), and keep the reject rate visible. See also Book 6 Part 7 Q25 for retries that resend big prompts.
 
 **Common mistakes:** Retry storms. Counting requests instead of tokens. Assuming keys multiply the limit. Declaring a fallback model equal without a quality check. A postmortem that names a person.
 
-### Q38 ⭐ 🟡 A model service handles 1,000 requests per second and has a capacity of 1,500. During a 5-second slowdown every request times out and the clients retry up to 3 times at once, so the offered load can reach 4,000 requests per second, the original plus 3 retries each. How does this turn a short slowdown into an outage, and what do you add on the client and the server side?
+### Q38 ⭐⭐ 🟡 A model service handles 1,000 requests per second and has a capacity of 1,500. During a 5-second slowdown every request times out and the clients retry up to 3 times at once, so the offered load can reach 4,000 requests per second, the original plus 3 retries each. How does this turn a short slowdown into an outage, and what do you add on the client and the server side?
 **Asked at:** LLM-serving resilience pages (getmaxim, TrueFoundry, tianpan and Statsig pages on retries, 429 handling, fallbacks, circuit breakers and cost during failover; one snippet notes that silent quality degradation is invisible to HTTP success rates); practitioner material, no confirmed interview bank; commonly reported in public guides for ML engineer, MLOps and data scientist loops; search snippets only, not opened
 **Say this first (1 line):** The service runs at 67% of capacity (1,000 of 1,500) and a 5-second slowdown makes every call time out, so each client sends up to 3 retries at once and the offered load reaches 4,000 per second, 2.67 times capacity; the retries, not the slowdown, are what keep it down, so I add jittered backoff, a retry budget and a circuit breaker on the client and load shedding and deadline checks on the server.
 
@@ -4543,7 +4555,7 @@ drop dead work + retry budget 100/s      peak offered  1100  secs to recover aft
 1. Compute the budget: 28 x 5% = 1.4, so 1 whole miss. Actual: 25 of 28 on time, which is 89.3% (a sample of 28 runs, not a rate with a tight interval). Misses are 3, so the budget is overspent by 2 whole misses.
 2. First 15 minutes (if a run is late right now): check which stage is slow, whether upstream data arrived, and whether a rerun or a partial score is acceptable. Roll back a recent pipeline change if the lateness began with it. Tell consumers the ETA.
 3. First day: write down the three misses with cause, detection time and fix. Add an alert on "not finished by 06:30" so a miss is visible while there is still time to act.
-4. Policy when the budget is gone: pause non-reliability releases to this pipeline, spend the time on the top cause, resume when the rolling window is back within the objective (in my example that is day 38 with the miss on day 3 and day 10 still counting down).
+4. Policy when the budget is gone: pause non-reliability releases to this pipeline, spend the time on the top cause, resume when the rolling window is back within the objective (in my example, with misses on days 3, 10 and 20, that is day 38, when the first two have left the window).
 5. Next quarter: add a data-quality objective (for example, null rate of key features under 5% on 95% of runs) and a model-quality check on a labelled slice, and report all three together.
 6. Escalation: if two further misses occur while the freeze is on, escalate to the owning manager and the consuming team to renegotiate the target or fund redundancy.
 7. Blameless angle: the objective turns the argument from "who was late" into "how much unreliability we agreed to".
@@ -4780,7 +4792,7 @@ without optimizer state exact: False
 3. First day, the 9 with a known environment: rebuild the old environment, load, export, run golden-prediction parity (my toy export matches to 0.0 maximum difference), then serve the exported artifact on the new image.
 4. First day, the 5 without a known environment: do not guess library versions. (a) Load them in the old image if it exists; the pickle only needs the library it was written with. (b) If the version is recoverable from artifact metadata or logs, rebuild it (editor knowledge: some libraries store their version inside the pickle; check yours). (c) Otherwise treat each as lost, keep the previous model version serving, and retrain from the recorded data and code, or rebuild from the last prediction logs as a stopgap.
 5. Safety: only load pickles you trust. Loading a pickle can execute code (my demo shows a function running during load).
-6. Next quarter: a portable artifact format per model type (editor knowledge: ONNX, safetensors or the library's native text/JSON format; see Book 4 Part 6 Q9), a lockfile and a model-card field for the training environment (Book 4 Part 1 Q5 and Q11), base images pinned by digest, and a CI job that loads every registered model and checks golden predictions before any base-image change ships.
+6. Next quarter: a portable artifact format per model type (editor knowledge: ONNX, safetensors or the library's native text/JSON format; see Book 4 Part 6 Q9), a lockfile and a model-card field for the training environment (Book 4 Part 1 Q5 and Book 4 Part 1 Q11), base images pinned by digest, and a CI job that loads every registered model and checks golden predictions before any base-image change ships.
 7. Rollback and escalation criteria: roll back the image if more than 5% of models fail the load check in staging or any critical model fails; escalate to the model owners if a model has no reproducible environment after a day.
 8. Blameless angle: a refresh without a compatibility test is a process gap. The postmortem asks why "can every registered model still load" was never a pipeline check, and why 5 models had no recorded environment.
 
@@ -5252,7 +5264,7 @@ consumers still on v1 (block v1 retirement): ['D', 'E', 'F', 'G']
 
 **Common mistakes:** Rolling the producer back first. Breaking changes shipped in place. No consumer list. Retiring v1 on a calendar date. Blaming the producer team.
 
-### Q45 ⭐ 🔴 A model bug hits 3% of requests but those requests carry 20% of revenue, and it started 90 minutes ago. You are the incident commander with a shared on-call rota across 4 teams. How do you set the severity, who do you assign to which role, what cadence do you use for updates, and when do you decide between a fix, a rollback or a manual workaround?
+### Q45 ⭐⭐ 🔴 A model bug hits 3% of requests but those requests carry 20% of revenue, and it started 90 minutes ago. You are the incident commander with a shared on-call rota across 4 teams. How do you set the severity, who do you assign to which role, what cadence do you use for updates, and when do you decide between a fix, a rollback or a manual workaround?
 **Asked at:** MLOps interview guides (startup.jobs, Hyring, kore1, refresh.cv, wecreateproblems and Yardstick pages list rollback, canary versus blue/green versus shadow, and 'tell me about an urgent production incident' prompts, and one 2026 guide says the strongest questions test custody of a live model); practitioner and prep-site material rather than a confirmed employer round; commonly reported in public guides for ML engineer, MLOps and data scientist loops; search snippets only, not opened
 **Say this first (1 line):** 3% of requests carrying 20% of revenue is about 6.7 times the average value per request, so I set severity by revenue (SEV1 on my illustrative policy), name an incident commander and role owners from the 4 teams, update every 30 minutes, and default to a verified rollback if there was a recent change, a manual workaround if I can isolate the segment, and a forward fix only when neither exists.
 
@@ -5386,3 +5398,141 @@ update every 30 min; escalate to executive if no mitigation by 60 min after decl
 
 **Common mistakes:** Debugging as the commander. Severity from request count. Rolling back to an unverified version. No update cadence. Presenting loss estimates as facts. Blaming the person who shipped it.
 
+### Q46 ⭐⭐ 🔴 At 11:00 you learn that two releases of a Python package, which your training and serving images pull in indirectly, were malicious and sat on the public package index for 40 minutes yesterday. Your CI rebuilds images on merge and pins only direct dependencies. How do you find out whether you are exposed, and what do you do?
+**Asked at:** No public page found for this exact scenario, editor-designed; it is modelled on the March 2026 compromise of two LiteLLM releases on PyPI, which the project's notice and advisories describe as live for about 40 minutes, with one release running code at every Python start (search snippets only, not opened); no employer attribution
+**Say this first (1 line):** I assume any machine that installed either release is compromised, find those machines by what is actually installed rather than by build time, rebuild from a known-good version, and rotate every secret they could read.
+**Clarifying questions:**
+- What does the advisory say the code does, and when does it run? If it runs at install or at interpreter start, "we never imported it" is no defence.
+- Do we keep a software bill of materials or an installed-package list per image? Without it I have to scan images one by one.
+- Where were builds and installs run: CI runners, developer laptops, training nodes, serving pods?
+- Which secrets and cloud roles could each of those machines read? That is the real blast radius.
+- Do we have egress and cloud audit logs for the window since the first bad install?
+**Approach:**
+1. First 15 minutes. Declare a security incident and page security. Pause merges, image builds and deploys. Ask for the two bad versions to be blocked at the package proxy and the published indicator addresses to be blocked outbound.
+2. First hour, find exposure. Search every image in the registry, every running pod, the runners and laptops for the two versions and the files named in the advisory. Do not filter by build time: a cached dependency layer built inside the window keeps the bad version for days. In my invented log, 2 builds started inside the window but 11 images contain the bad release.
+3. Contain and preserve. Keep image digests and logs as evidence, then take affected pods out of service and redeploy from an image built before the window or rebuilt with no cache and a pinned good version.
+4. Rotate, from a clean machine: CI tokens, package publishing tokens, cloud keys, database passwords, service account tokens and SSH keys that any affected machine could read. Check audit logs for new users, keys or roles created with the old ones. Removing the package does not undo a theft.
+5. First day. Write down what was reachable and what the logs show, and give security and legal the facts so that they decide on notification. Release the build freeze only after the scan of all images is clean.
+6. Next quarter. A lock file with hashes for every transitive dependency; a waiting period before new releases are installed (pip and uv both offer a cutoff by upload date; check the current docs for the flag and its syntax); an internal package mirror; CI actions pinned to a commit; short-lived, narrow CI credentials; an installed-package list stored with each image; egress limits on build and serving machines.
+7. Blameless postmortem: nobody chose to install malware. The process allowed an hours-old release into a build that could read production secrets.
+**Metrics:**
+- Exposed images = images that contain a bad version / all images in the registry (11 of 48 here).
+- Time to full inventory = hours from the alert to every machine classified.
+- Secrets rotated / secrets reachable by affected machines. Target 100%.
+- Exposure window = first bad install to the last secret rotation.
+**Risks:**
+- Scanning only running pods and missing runners, laptops and stored images that may be deployed again by a rollback.
+- Rotating from an infected machine, which hands over the new secrets.
+- A rollback that redeploys an image built inside the window or from its cache.
+- A hash lock stops a changed file, but it will faithfully pin a bad version if the lock was generated during the window.
+**What the interviewer scores:**
+- Strong: checks installed contents and cache reuse. Weak: looks only at builds started in the 40 minutes.
+- Strong: rotates secrets and checks audit logs. Weak: upgrades the package and closes the ticket.
+- Strong: involves security and legal early. Weak: handles it inside the ML team.
+- Strong: lock files, cooldown, least-privilege CI. Weak: "review dependencies more carefully".
+**Example:** (illustrative) 48 builds in a day and three versions of the requirements file, one of them first built inside the window. Weak: "Only two builds ran in the window, so I rebuild those two." Strong: "Two started in the window, but their cached layer was reused, so 11 images carry the release. I block the versions, scan everything, redeploy from clean images and rotate every secret the runners and pods could read."
+**Code:**
+```python
+# Illustrative: which images carry a release that was on the index for only 40 minutes?
+from datetime import datetime, timedelta
+
+live_from = datetime(2026, 1, 12, 10, 0)            # invented window
+live_to = live_from + timedelta(minutes=40)
+
+# The dependency layer is rebuilt only when the requirements file (the cache key) changes.
+# It changes at 10:00 and 15:30; the 10:00 change lands inside the window.
+layer_cache, images = {}, []
+for n in range(48):
+    at = datetime(2026, 1, 12, 0, 0) + timedelta(minutes=30 * n)
+    key = "lock-A" if n < 20 else "lock-B" if n < 31 else "lock-C"
+    if key not in layer_cache:
+        layer_cache[key] = "bad" if live_from <= at < live_to else "good"
+    images.append((n, at, key, layer_cache[key]))
+bad = [i for i in images if i[3] == "bad"]
+in_window = [i for i in images if live_from <= i[1] < live_to]
+print("builds started in the window:", len(in_window), "| images that contain the release:", len(bad))
+print("last bad image built at", bad[-1][1].strftime("%H:%M"), "although the release was gone by", live_to.strftime("%H:%M"))
+print("exposed share of images:", f"{len(bad)}/{len(images)} = {len(bad) / len(images):.1%}")
+assert len(in_window) == 2 and len(bad) == 11
+```
+**Output (my run):**
+```text
+builds started in the window: 2 | images that contain the release: 11
+last bad image built at 15:00 although the release was gone by 10:40
+exposed share of images: 11/48 = 22.9%
+```
+**Follow-ups:**
+- The advisory says the code runs only on import. Do you still rotate? I would, for machines that installed it, unless logs prove it never ran; a later import or a test run is easy to miss.
+- How do you find indirect dependencies? From the lock file or the installed-package list, which also shows which direct dependency brought it in.
+- Does a cooldown delay urgent security fixes? It can, so keep a reviewed override for a named fix.
+- Related reading: Book 4 Part 12 Q29 (risk from downloaded weights and pickles).
+**Common mistakes:** Trusting build timestamps. Upgrading and not rotating. Forgetting laptops and CI runners. Rolling back to a cached bad image. Assuming pinned direct dependencies pin the whole tree.
+
+### Q47 ⭐⭐ 🟡 At 09:00 the JSON parse-failure rate of an LLM extraction service that makes 20,000 calls an hour jumps from 0.5% to 12%, and nobody on your team has deployed anything since Friday. How do you find what changed, and what do you do in the meantime?
+**Asked at:** No public page found for this exact scenario, editor-designed; newer models rejecting or ignoring sampling parameters and vendor model retirements appear in deprecation pages and developer forum posts (search snippets only, not opened)
+**Say this first (1 line):** "No deploy" does not mean no change: I check the model identifier returned on each response, the input mix, the image that is running and any config read at run time, while I stop failed items from being lost.
+**Clarifying questions:**
+- Do we call a pinned model snapshot or a moving alias? An alias can change what answers us with no change in our code.
+- What do the failures look like: HTTP errors, truncated output, extra text around the JSON, wrong fields? Each points to a different cause.
+- Did the input change: a new customer, document type or upstream format?
+- Was any image rebuilt or autoscaled from a new build, or a prompt or setting read from a config store?
+- What happens to a failed item now: retried, queued or dropped?
+**Approach:**
+1. First 15 minutes. Make failures safe: send them to a queue for reprocessing instead of dropping them. Read ten failed responses. Check the provider's status page and change notes.
+2. Split the failure rate by returned model identifier, input source, prompt version and image digest, and then by pairs of these. A single split can blame the wrong thing when two changes arrive together. In my simulation the new partner source looks almost twice as bad, but inside each model version both sources fail at the same rate: the model changed, and the partner traffic only arrived at the same hour.
+3. Confirm by replaying a fixed set of past inputs against the old and new versions, if the old one is still served.
+4. Mitigate: pin the previous snapshot if it is available. If it is not, turn on the provider's structured-output feature if the model has it, or add a strict parse, one repair retry and then the queue. A parameter your code sends may now be rejected or silently ignored, so compare the request with the current API reference.
+5. First day. Reprocess the queued items with an idempotency key, check a sample of the successful ones too (valid JSON can still hold wrong values), and tell the consumers which hours were affected.
+6. Next quarter. Pin snapshots, log the returned identifier and alert when it changes, run a small fixed prompt set against the live provider every hour even when nothing is deployed, and keep a tested second model.
+7. Blameless postmortem: the dependency changed outside our release process, so our process needs to watch it.
+**Metrics:**
+- Parse-failure rate = unparseable responses / calls, per hour (from 100 to 2,400 failures an hour here).
+- Schema-valid and value accuracy on a labelled sample, because parsing is a low bar.
+- Time to detect, time to mitigate, and backlog waiting for reprocessing.
+**Risks:**
+- A repair step that guesses at broken JSON can turn a loud failure into quiet wrong data.
+- Retrying 12% of calls with the full prompt adds cost and can hit rate limits.
+- Pinning helps only until the snapshot is retired, so put the retirement date in the calendar (see Part 7 Q45).
+**What the interviewer scores:**
+- Strong: looks for changes outside the team's deploys. Weak: "nothing changed, so it is random".
+- Strong: stratifies before blaming the new partner. Weak: stops at the first correlation.
+- Strong: protects failed items and checks the successful ones. Weak: only retries until it parses.
+- Strong: adds a live canary and an identifier alert. Weak: "watch the provider's emails".
+**Example:** (illustrative) Failures go from 100 to 2,400 an hour. Weak: "A new partner started this morning, so their documents are the problem." Strong: "The returned model identifier changed at 09:00. Within the old version both sources fail at 0.5%, within the new one both fail at 12%. I queue the failures, pin the old snapshot if it is still served, and replay a fixed set before moving again."
+**Code:**
+```python
+# Illustrative: two things change at 09:00. Which one explains the failures?
+rows = []   # (hour, model version returned, input source, calls, parse failures)
+for hour, model, partner_share, fail_rate in [("08:00", "snapshot-old", 0.10, 0.005),
+                                               ("09:00", "snapshot-new", 0.40, 0.12)]:
+    for source, share in (("partner", partner_share), ("direct", 1 - partner_share)):
+        calls = round(20_000 * share)
+        rows.append((hour, model, source, calls, round(calls * fail_rate)))
+
+def rate(**want):
+    names = ("hour", "model", "source")
+    keep = [r for r in rows if all(r[names.index(k)] == v for k, v in want.items())]
+    return sum(r[4] for r in keep) / sum(r[3] for r in keep)
+
+for h in ("08:00", "09:00"):
+    print(h, "failures:", sum(r[4] for r in rows if r[0] == h), f"rate {rate(hour=h):.1%}")
+print("by source, both hours:", {s: f"{rate(source=s):.1%}" for s in ("partner", "direct")})
+for m in ("snapshot-old", "snapshot-new"):
+    print(m, {s: f"{rate(model=m, source=s):.1%}" for s in ("partner", "direct")})
+assert rate(source="partner") / rate(source="direct") > 1.8
+for m in ("snapshot-old", "snapshot-new"):
+    assert abs(rate(model=m, source="partner") - rate(model=m, source="direct")) < 1e-9
+```
+**Output (my run):**
+```text
+08:00 failures: 100 rate 0.5%
+09:00 failures: 2400 rate 12.0%
+by source, both hours: {'partner': '9.7%', 'direct': '5.1%'}
+snapshot-old {'partner': '0.5%', 'direct': '0.5%'}
+snapshot-new {'partner': '12.0%', 'direct': '12.0%'}
+```
+**Follow-ups:**
+- The old snapshot is gone. Now what? Fix forward: adjust the prompt or output mode, gate it on the fixed set, and roll out as a canary.
+- The identifier did not change. What next? Hidden changes are still possible, so compare the fixed prompt set with last week's stored outputs, then check inputs and libraries.
+- Is this different from a bad prompt edit? Yes, there is no release of yours to roll back; for the other case see Q31.
+**Common mistakes:** Assuming no deploy means no change. Blaming the first thing that moved. Dropping failed items. Trusting output just because it parses. Calling an unpinned alias in production.
