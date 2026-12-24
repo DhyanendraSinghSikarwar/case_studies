@@ -1,6 +1,6 @@
 # Book 13 — Logical Reasoning & Analytical Thinking | Part 9: Data-Analyst Logic: Boolean, SQL/Excel NULL Traps, Decision Tables and Tracing 🟡🔴
 
-**Target:** 60 questions | **Actual:** 60 questions
+**Target:** 60 questions | **Actual:** 61 questions
 **Scope:** Boolean logic and truth tables, IF/AND/OR logic, SQL and Excel logic puzzles (NULL and three-valued logic, NOT IN traps, join and filter semantics), decision tables, flowchart and pseudocode tracing, and edge cases; SQL syntax how-to stays in Book 2, and puzzles state the dialect when it matters.
 
 ### Q1 ⭐⭐⭐ 🟢 In SQL's three-valued logic, what do `TRUE AND NULL`, `FALSE AND NULL`, `TRUE OR NULL`, `FALSE OR NULL` and `NOT NULL` evaluate to, and what does a `WHERE` clause do with a row whose condition evaluates to UNKNOWN?
@@ -74,7 +74,7 @@ SELECT COUNT(*) FROM employees WHERE bonus <> 0 OR bonus IS NULL;
 **Explain simply:**
 - De Morgan's laws: NOT (A AND B) = NOT A OR NOT B; NOT (A OR B) = NOT A AND NOT B.
 - The opposite of `>` is `<=`, not `<`: the equal case belongs to the opposite side.
-- This only holds cleanly without NULLs; with NULLs, UNKNOWN values complicate it (see Q14).
+- This only holds cleanly without NULLs; with NULLs, UNKNOWN values complicate it (see {{Q14}}).
 **Likely follow-ups:** 1) *Negate `a > 5 OR b = 'X'`.* `a <= 5 AND b <> 'X'`. 2) *Which people does the original keep?* Everyone except Active staff with tenure over 2.
 **Common mistakes / traps:** Flipping the comparisons but keeping AND (option a); writing `tenure < 2` and losing the value 2.
 
@@ -126,7 +126,7 @@ SELECT COUNT(*), COUNT(resolved_by), COUNT(DISTINCT resolved_by) FROM tickets;
 - Aggregate functions (SUM, AVG, COUNT of a column, MIN, MAX) ignore NULLs; only `COUNT(*)` counts rows regardless.
 - NULL is not counted as a "distinct value" either.
 - To count unresolved tickets, use `COUNT(*) - COUNT(resolved_by)` (= 3) or `SUM(CASE WHEN resolved_by IS NULL THEN 1 ELSE 0 END)`.
-**Likely follow-ups:** 1) *What if all 8 values were NULL?* `COUNT(*)` = 8, `COUNT(col)` = 0 (script-verified for a 2-row all-NULL case: COUNT(*) = 2). 2) *How many unresolved tickets?* 3.
+**Likely follow-ups:** 1) *What if all 8 values were NULL?* `COUNT(*)` = 8, `COUNT(col)` = 0 (checked on sqlite3 with 8 NULL rows). 2) *How many unresolved tickets?* 3.
 **Common mistakes / traps:** Saying all three return 8; counting NULL as a third distinct value (answer 3).
 
 ### Q6 ⭐⭐⭐ 🟢 Table `A` has `id` values 1, 2, 3, 4. Table `B` has `id` values 2 and NULL. How many rows does `SELECT id FROM A WHERE id NOT IN (SELECT id FROM B)` return, and why?
@@ -246,7 +246,7 @@ SELECT * FROM t WHERE x = x OR x IS NULL;
 **Explain simply:**
 - NULL means "unknown", and two unknowns are not known to be equal.
 - Use `IS NULL` / `IS NOT NULL` to test for NULL, never `= NULL`.
-- Some databases offer `IS NOT DISTINCT FROM` so that NULL matches NULL (see Q16).
+- Some databases offer `IS NOT DISTINCT FROM` so that NULL matches NULL (see {{Q16}}).
 **Likely follow-ups:** 1) *Does `x <> x` return anything?* No rows: for non-NULL it is FALSE, for NULL it is UNKNOWN. 2) *What does `WHERE x IS NOT NULL` return for the same data?* Same three rows.
 **Common mistakes / traps:** Saying it returns every row because "a thing equals itself"; saying it errors.
 
@@ -386,7 +386,7 @@ Real output from Python sqlite3 for the row (NULL, 5) (value of the condition; N
 - WHERE keeps TRUE only; UNKNOWN is thrown away, like FALSE.
 - (c) is the surprising one: the opposite of an unknown is still unknown, so `NOT (x > 3)` does not rescue the row.
 - To keep NULL rows deliberately, write `x IS NULL` into the condition.
-**Likely follow-ups:** 1) *How would you make (c) keep this row?* `NOT (x > 3) OR x IS NULL`, which is TRUE OR... for this row (UNKNOWN OR TRUE = TRUE). 2) *What does `x > 3 OR x <= 3` return for this row?* UNKNOWN (so the row is dropped, even though it "looks like" a tautology).
+**Likely follow-ups:** 1) *How would you make (c) keep this row?* `NOT (x > 3) OR x IS NULL`, which for this row is UNKNOWN OR TRUE, and that is TRUE. 2) *What does `x > 3 OR x <= 3` return for this row?* UNKNOWN (so the row is dropped, even though it "looks like" a tautology).
 **Common mistakes / traps:** Treating UNKNOWN as FALSE inside NOT (answering that (c) is TRUE); assuming `x = x` is always TRUE.
 
 ### Q15 ⭐⭐⭐ 🔴 Table `A` has `id` values 1, NULL, 3. Table `B` has `id` values 3 and 4. How many rows does `SELECT id FROM A WHERE id NOT IN (SELECT id FROM B)` return, and which value is it?
@@ -409,7 +409,7 @@ SELECT id FROM A WHERE NOT EXISTS (SELECT 1 FROM B WHERE B.id=A.id) -> [(1,), (N
 **Explain simply:**
 - UNKNOWN means "cannot tell". `WHERE` treats UNKNOWN like FALSE, so the row is not shown.
 - A NULL value is never "not in" a list, because the database cannot say it differs from every list member.
-**Likely follow-ups:** 1) *What if B also held a NULL?* Then no outer row can be TRUE, so 0 rows (see Q6 and Q22). 2) *How do you keep the NULL row?* Use `NOT EXISTS`, or `WHERE id IS NULL OR id NOT IN (...)`; decide what the business wants first.
+**Likely follow-ups:** 1) *What if B also held a NULL?* Then no outer row can be TRUE, so 0 rows (see {{Q6}} and {{Q22}}). 2) *How do you keep the NULL row?* Use `NOT EXISTS`, or `WHERE id IS NULL OR id NOT IN (...)`; decide what the business wants first.
 **Common mistakes / traps:** Answering 2 (1 and NULL) because "NULL is not in the list"; or answering 0 by copying the "NOT IN with NULL returns nothing" rule when the NULL is on the wrong side.
 
 ### Q16 ⭐⭐ 🟢 How do you correctly compare two columns that may both be NULL so that NULL matches NULL (for example with `IS NOT DISTINCT FROM` or a manual expression), and why does `a = b` fail for this?
@@ -426,11 +426,11 @@ Real sqlite3 output for pairs (a, b), columns: `a=b`, `a IS b`, manual expressio
 (1, 2)       -> 0, 0, 0, 0
 ```
 Note the manual expression returns NULL (not 0) for (1, NULL); in a `WHERE` that still drops the row, which is the same effect as FALSE. For a strict TRUE/FALSE result use `IS NOT DISTINCT FROM`.
-Support by database (from memory, not run here; confirm in the tool): PostgreSQL has `IS NOT DISTINCT FROM`; MySQL uses `a <=> b`; SQL Server recent versions have `IS NOT DISTINCT FROM`, older ones need the manual form; Oracle needs the manual form or `DECODE`.
+Support by database (from memory, not run here; confirm in the tool): PostgreSQL has `IS NOT DISTINCT FROM`; MySQL uses `a <=> b`; SQL Server recent versions have `IS NOT DISTINCT FROM`, older ones need the manual form; older Oracle versions need the manual form or `DECODE` (check what your version supports).
 **Explain simply:**
 - NULL means "value not known", so two unknowns might or might not be equal; SQL answers UNKNOWN.
 - "Distinct from" is the null-safe version of "not equal": it treats two NULLs as the same thing.
-**Likely follow-ups:** 1) *Where does this matter?* Joining on a key that has NULLs (a plain `ON a.k = b.k` never matches NULL rows, see Q37 in this part), and comparing old and new snapshots to find changes. 2) *What does `a <> b` return for (NULL, NULL)?* UNKNOWN too.
+**Likely follow-ups:** 1) *Where does this matter?* Joining on a key that has NULLs (a plain `ON a.k = b.k` never matches NULL rows, see {{Q37}}), and comparing old and new snapshots to find changes. 2) *What does `a <> b` return for (NULL, NULL)?* UNKNOWN too.
 **Common mistakes / traps:** Writing `a = NULL` or `a = b OR a IS NULL` (the second matches (NULL, 1) wrongly). The manual form must test that both sides are NULL.
 
 ### Q17 ⭐⭐ 🟢 Define XOR (exclusive or). For three Boolean inputs A, B and C, how many of the 8 input combinations make `A XOR B XOR C` true?
@@ -568,7 +568,7 @@ IN                          -> [(2,)]
 **Explain simply:**
 - EXISTS tests "is there at least one matching row"; it returns TRUE or FALSE, never UNKNOWN.
 - NOT IN expands to a chain of "not equal" tests joined by AND, and one UNKNOWN poisons the chain.
-**Likely follow-ups:** 1) *Does a NULL in A change NOT EXISTS?* Yes: an A row with NULL has no match, so it is returned (see Q15). 2) *Is a LEFT JOIN ... WHERE B.id IS NULL also safe?* Yes, same result as NOT EXISTS here.
+**Likely follow-ups:** 1) *Does a NULL in A change NOT EXISTS?* Yes: an A row with NULL has no match, so it is returned (see {{Q15}}). 2) *Is a LEFT JOIN ... WHERE B.id IS NULL also safe?* Yes, same result as NOT EXISTS here.
 **Common mistakes / traps:** Assuming NOT IN and NOT EXISTS are interchangeable, or expecting 1, 3, 4 from NOT IN.
 
 ### Q23 ⭐⭐ 🟡 Using symbols A, B and `→` for "implies", how many of these four statements are tautologies (true for every combination of A and B)?
@@ -702,7 +702,7 @@ The fixed order puts `IS NULL` first, then `>= 75`, then `>= 40`, then ELSE.
 **Explain simply:**
 - CASE is evaluated top to bottom and returns the first TRUE condition; UNKNOWN counts as not true.
 - A branch that can never be reached is a silent bug, not an error.
-**Likely follow-ups:** 1) *What happens with no ELSE and score 30?* The result is NULL. 2) *Would `score = NULL` ever be TRUE in a branch?* No, use `IS NULL` (see Q48).
+**Likely follow-ups:** 1) *What happens with no ELSE and score 30?* The result is NULL. 2) *Would `score = NULL` ever be TRUE in a branch?* No, use `IS NULL` (see {{Q48}}).
 **Common mistakes / traps:** Answering Distinction for 80, or sending NULL to Fail by assuming ELSE catches every non-match (here the IS NULL branch comes first).
 
 ### Q29 ⭐⭐ 🟡 Column `region` holds: North, NULL, South, North, NULL, NULL. How many groups does `SELECT region, COUNT(*) FROM t GROUP BY region` return, and what is the count in the NULL group?
@@ -1253,7 +1253,7 @@ With WHERE email IS NOT NULL:
 **Asked at:** commonly asked (no company-specific report found); a HR-analytics reporting judgement question (our own construction, no source claim).
 **What the interviewer is checking:** Whether you can anticipate data and logic edge cases, not only compute the formula.
 **Say this in the interview:** "I would test zero headcount, a missing headcount, an average built from the wrong periods, people who joined and left in the same period, and leavers counted twice or outside the period. I also check integer division and what counts as a leaver."
-**Answer:** **At least these eight edge cases, grouped below.** Priorities are our suggestion.
+**Answer:** **Here are eight edge cases, grouped below.** Priorities are our suggestion.
 **Step-by-step reasoning:**
 1. **Zero average headcount** (a new or closed team): division by zero. Use `NULLIF(avg_headcount, 0)` to return NULL instead of an error.
 2. **Missing (NULL) headcount** in some months: the average silently ignores NULLs; decide whether that is right.
@@ -1280,7 +1280,7 @@ SQLite returns NULL for division by zero; PostgreSQL raises an error (from memor
 **What the interviewer is checking:** A calm, repeatable method for following code by hand.
 **Say this in the interview:** "I write a small table with a column for each variable and one row per pass, update it line by line, and stop when the loop condition is false. Before I answer I check the first and last pass, integer division, and what exactly gets printed."
 **Answer:** **Use a variable table, one row per pass, follow the exit condition exactly, then run a short trap checklist. Our suggestion, not a research result.**
-**Worked mini-example (verified by script):** Q43's loop: n = 1234. Table rows (n, s): (123, 8), (12, 14), (1, 18), (0, 20). Stop because n > 0 is false; print 20. Q44: (x, k) rows (100,0) (33,1) (11,2) (3,3); the test is before the division, so print 3 and 3.
+**Worked mini-example (verified by script):** the loop in {{Q43}}: n = 1234. Table rows (n, s): (123, 8), (12, 14), (1, 18), (0, 20). Stop because n > 0 is false; print 20. For the flowchart in {{Q44}}: (x, k) rows (100,0) (33,1) (11,2) (3,3); the test is before the division, so print 3 and 3.
 **Method:**
 1. **Write down** all variables with their start values in column headings (pencil on scratch paper, or the on-screen notepad).
 2. **One row per pass:** copy the values after the last line of the body, not halfway.
@@ -1301,7 +1301,7 @@ SQLite returns NULL for division by zero; PostgreSQL raises an error (from memor
 **Say this in the interview:** "NULL means 'unknown', not 'empty'. `NOT IN` asks 'is this value different from every value on the list?' If one value on the list is unknown, I can never be sure, so the answer is 'unknown' for everyone and the query returns nothing. I use `NOT EXISTS`, or I filter the NULLs out of the list."
 **Answer:** **A single NULL in the `NOT IN` list makes every comparison "unknown", so the query silently returns zero rows. Two safe rewrites: `NOT EXISTS`, or `NOT IN` with `WHERE ... IS NOT NULL` inside the subquery (a `LEFT JOIN ... IS NULL` also works).**
 **Explain simply:**
-- Manager story (our wording): "You have a list of 4 employees. HR gives you a list of people who resigned: Bala, and one name that is blank because the form was not filled. You ask: who is NOT on the resigned list? The blank might be Asha, or Chitra, or anybody. You cannot honestly say any of them is safe, so the system answers 'cannot tell' for everyone." The report shows nothing, with no error message, which is why it is dangerous.
+- Manager story (our wording): "You have a list of 4 employees. HR gives you a list of people who resigned: Bala, and one name that is blank because the form was not filled. You ask: who is NOT on the resigned list? The blank might be Asha, or Chitra, or anybody. Bala is clearly on the list, but you cannot honestly say any of the others is safe, so the system answers 'cannot tell' for them and the query returns no names at all." The report shows nothing, with no error message, which is why it is dangerous.
 - Technical reason: `x NOT IN (2, NULL)` is the same as `x <> 2 AND x <> NULL`. The second part is UNKNOWN (never TRUE), so the whole condition is FALSE or UNKNOWN. `WHERE` keeps only rows that are TRUE.
 - `NOT EXISTS` works because it asks "does a matching row exist?" and only tests rows where the ids actually match. NULL never matches, so it is simply ignored.
 
@@ -1424,5 +1424,51 @@ FROM records;
 **Explain simply:**
 - "Exactly one is true" is a counting condition: test each possible world and count truths.
 - "Or" is true if at least one side is true, so Asha's statement is true for both Transform and Load.
-**Likely follow-ups:** 1) *What if the rule were "exactly two are true"?* Then both Extract and Transform fit (2 truths each), so the puzzle is not unique. 2) *What if "exactly one is false"?* Brute force gives: Extract has one false, Transform has one false, Load has two false, so again not unique (checked from the same table).
+**Likely follow-ups:** 1) *What if the rule were "exactly two are true"?* Then both Extract and Transform fit (2 truths each), so the puzzle is not unique. 2) *What if "exactly one is false"?* With three statements that is the same condition as "exactly two are true", so again both Extract and Transform fit (checked from the same table).
 **Common mistakes / traps:** Reading Asha's "or" as exclusive; taking the first case that looks plausible without counting the truths in the others.
+
+### Q61 ⭐⭐ 🟢 An AI assistant wrote `WHERE status <> 'Cancelled' OR status <> 'Returned'` to "exclude cancelled and returned orders". What is wrong, what does it actually return, and how would you check and fix it?
+**Asked at:** commonly asked (no company-specific report found); this is a typical "check the AI's output" question written for this book, not a reported company question.
+**What the interviewer is checking:** Whether you test AI-written logic instead of trusting it, and whether you know that negating "A or B" needs AND.
+**Say this in the interview:** "Every non-blank status is different from at least one of the two words, so the OR is always TRUE for it. The filter removes nothing except NULLs. It needs AND, or `NOT IN`, and I would confirm the fix by counting which statuses survive."
+**Answer:** **The `OR` must be `AND`. As written it keeps the Cancelled and Returned orders and drops only the order with a blank status.**
+
+Test table `orders` (invented), then real sqlite3 output:
+
+| order_id | status | is_test |
+|---|---|---|
+| 1 | Delivered | 0 |
+| 2 | Cancelled | 0 |
+| 3 | Returned | 0 |
+| 4 | Pending | 1 |
+| 5 | NULL | 0 |
+
+```sql
+-- As the AI wrote it: returns order_id 1, 2, 3, 4
+SELECT order_id FROM orders
+WHERE status <> 'Cancelled' OR status <> 'Returned';
+
+-- Fixed: returns order_id 1, 4
+SELECT order_id FROM orders
+WHERE status NOT IN ('Cancelled', 'Returned');
+
+-- Fixed, and a blank status is kept on purpose: returns order_id 1, 4, 5
+SELECT order_id FROM orders
+WHERE status IS NULL
+   OR status NOT IN ('Cancelled', 'Returned');
+```
+
+**Step-by-step reasoning:**
+1. Take a Cancelled order: `status <> 'Cancelled'` is FALSE, but `status <> 'Returned'` is TRUE. FALSE OR TRUE = TRUE, so the row stays.
+2. A Returned order stays for the mirror-image reason. Any other non-blank status makes both sides TRUE.
+3. A NULL status makes both sides UNKNOWN, so `WHERE` drops it.
+4. "Not (cancelled or returned)" is "not cancelled AND not returned" (De Morgan's rule).
+5. Whether a blank status should stay is a business decision, so ask before choosing the second or third query.
+
+**Fast method (30 seconds):** Put one bad value through the filter in your head. If a Cancelled row comes out TRUE, the filter is wrong.
+**Check:** All three queries were run on sqlite3 with the table above. Running `SELECT status, COUNT(*) FROM orders WHERE <the AI filter> GROUP BY status` still lists Cancelled and Returned, which exposes the error at once.
+**Explain simply:**
+- "A status that is not Cancelled, or not Returned" is true for everything, because no order is both at the same time.
+- AI-written code can read well and still be wrong. A tiny table with one row per case, including a blank, is a quick test.
+**Likely follow-ups:** 1) *Now add a constraint: also exclude test orders.* Add `AND COALESCE(is_test, 0) = 0`, with brackets around the `OR` in the third query; it then returns 1 and 5, and the second query returns 1. 2) *How would you check this on a large table?* Group the filtered rows by status and confirm that no excluded value appears, then compare the row counts before and after.
+**Common mistakes / traps:** Reading the sentence "exclude A and B" and typing `AND`/`OR` by ear; forgetting the NULL rows; forgetting brackets when you mix `OR` with a new `AND`.

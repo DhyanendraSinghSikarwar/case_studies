@@ -471,7 +471,7 @@
 **Explain simply:**
 - Absolute numbers ignore size; a rate divides by the base so groups compare fairly.
 - Note: the percentage rise in the complaint count (A 50%, B 30%) is not a rate per customer. It would match the per-customer rise only if customer numbers stayed constant over the month; the size fact in (a) is what lets us compare the two branches per customer, and it flips the raw-count verdict.
-**Likely follow-ups:** 1) *If B had only twice A's customers?* Per customer, A rises 10/N to 15/N (+5/N); B rises 50/N to 65/N (+15/N), a bigger per-customer rise than A's +5/N, so on that measure B declined more and the argument is no longer weakened. So the ten-times fact matters. 2) *What do you ask for?* Customers served or transactions handled per branch.
+**Likely follow-ups:** 1) *If B had only twice A's customers?* Per customer, A goes from 10/N to 15/N and B from 50/N to 65/N. B rose by more per customer (+15/N against +5/N), but A rose by more in percentage terms (50% against 30%), so the verdict now depends on which measure you use. Say which one you mean. With ten times the customers both branches start at the same rate, which is why (a) is so decisive. 2) *What do you ask for?* Customers served or transactions handled per branch.
 **Common mistakes / traps:** Trusting the raw gap of 30 versus 5; not asking for the denominator.
 
 ### Q25 ⭐⭐ 🟢 Why are absolute numbers often a poor basis for comparing two groups, and what should you ask for before accepting a claim such as "Branch A had more complaints than Branch B"?
@@ -630,7 +630,7 @@ X wins in both groups, yet Y wins overall. Why: Y was given mostly easy cases (9
 **Explain simply:**
 - Percent versus percentage points: 20% to 19% is a drop of 1 percentage point and 5% in relative terms.
 - A dashboard shows a number, never why it moved; the questions look for rival explanations.
-**Worked mini-example:** 200 people, 20 leavers (10%) last year; 190 left in headcount after the cut, 19 leavers (10%) this year. The number of leavers fell 5% but the rate did not move.
+**Worked mini-example:** Last year: 20 leavers out of 200 people (10%). This year: 19 leavers out of 190 people (10%). The number of leavers fell 5% but the rate did not move.
 **Likely follow-ups:** 1) *Which one first?* Definition and baseline, because errors there make the rest meaningless. 2) *What would convince you?* A comparison group over the same period and enough people.
 **Common mistakes / traps:** Questioning only the arithmetic; accepting a count when the rate is the right measure; ignoring that the policy and another event may overlap.
 
@@ -678,7 +678,7 @@ X wins in both groups, yet Y wins overall. Why: Y was given mostly easy cases (9
 **Check:** hand-checked (judgement item).
 **Explain simply:**
 - A changed survey method (who is asked, how) can move an average on its own.
-- This is the survivorship idea from Q33 in a satisfaction setting.
+- This is the survivorship idea from {{Q33}} in a satisfaction setting.
 **Likely follow-ups:** 1) *Another good weakener?* "Product defects fell sharply during the same months." 2) *What data would you request?* Scores for the same customer mix before and after.
 **Common mistakes / traps:** Picking (b) because it feels "real" (it strengthens); ignoring that the argument is about the average, which depends on who responds.
 
@@ -768,7 +768,7 @@ X wins in both groups, yet Y wins overall. Why: Y was given mostly easy cases (9
 - (a) Before-and-after with no control: anything that changed in the year (job market, layoffs) is mixed in with the bonus.
 - (b) Self-selection: people who apply for a bonus differ (for example, they already planned to stay), so the groups differ before the bonus.
 - (d) Opinions are not outcomes; managers have biases and cannot see the counterfactual.
-**Check:** hand-checked (judgement item; ranking as in Q31).
+**Check:** hand-checked (judgement item; ranking as in {{Q31}}).
 **Explain simply:**
 - Randomisation breaks the link between who gets the bonus and any other trait.
 - Assign whole teams so people in the same team cannot share the bonus news across groups.
@@ -790,7 +790,7 @@ X wins in both groups, yet Y wins overall. Why: Y was given mostly easy cases (9
 - Average of averages is right only when the groups are the same size.
 - Weighted average: multiply each group's average by its size (or share), add, divide by the total size.
 **Likely follow-ups:** 1) *Teams are 20 and 20?* Then 5.0, the simple average is right (20 x 6 + 20 x 4 = 200, 200/40). 2) *Team B grows to 60?* (60 + 240) / 70 = 4.29 (hand-computed).
-**Common mistakes / traps:** Simply averaging the averages; also the same error causes Simpson-type surprises when group sizes differ (Q32).
+**Common mistakes / traps:** Simply averaging the averages; also the same error causes Simpson-type surprises when group sizes differ ({{Q32}}).
 
 ### Q42 ⭐⭐ 🟡 Day shift had 9 accidents over 30,000 worker-hours; night shift had 6 accidents over 6,000 worker-hours. A manager says the day shift is more dangerous because it had more accidents. Compare accident rates per 10,000 worker-hours and say how many times riskier the night shift is.
 **Asked at:** commonly asked (no company-specific report found).
@@ -1202,7 +1202,7 @@ X wins in both groups, yet Y wins overall. Why: Y was given mostly easy cases (9
 - Arithmetic is fine: 38/40 = 95% (verified). The problem is the *definition* of success and the *denominator*.
 - **Denominator question:** were the 40 everyone enrolled, or only people who stayed? If 60 enrolled and 20 dropped out, the completion rate is 38/60 = 63%. (Hypothetical numbers, to show the point.)
 - **Outcome measures:** test scores before versus after; on-the-job metrics such as error rate or sales after 3 to 6 months; promotion or retention.
-- **Comparison:** compare against similar people who did not do the programme (or ideally were randomly chosen not to), otherwise improvements may come from experience, selection of keen people, or regression to the mean (see Q59).
+- **Comparison:** compare against similar people who did not do the programme (or ideally were randomly chosen not to), otherwise improvements may come from experience, selection of keen people, or regression to the mean (see {{Q59}}).
 - Worked mini-example: trained group's average test score rises 10 points; a comparable untrained group rises 6; the programme's effect is about 4 points, not 10.
 **Likely follow-ups:**
 - *Is completion useless?* No; it is a useful engagement indicator, just not an effectiveness measure.

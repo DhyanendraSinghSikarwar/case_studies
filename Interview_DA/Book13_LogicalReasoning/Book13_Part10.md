@@ -143,7 +143,7 @@
 1. *Rate first (small numbers):* 3 people paint 3 walls in 3 hours, so 1 person paints 1 wall in 3 hours.
 2. *Apply to the claim:* 6 people each paint their own wall at that speed, so 6 walls take 3 hours.
 3. *Extreme case:* if "6 walls in 6 hours" were true, then in 6 hours 6 people would paint 6 walls, which is 1 wall per person in 6 hours, twice as slow as before. People did not slow down, so it fails.
-4. *Units:* wall-people per hour: the original speed is 3 walls / (3 people x 3 hours) = 1/3 wall per person-hour. The claim gives 6 / (6 x 6) = 1/6. The rates differ, so it is wrong. (Computed by hand.)
+4. *Units:* walls per person-hour: the original speed is 3 walls / (3 people x 3 hours) = 1/3 wall per person-hour. The claim gives 6 / (6 x 6) = 1/6. The rates differ, so it is wrong. (Computed by hand.)
 **The routine (our suggestion):**
 - **Units:** does the answer come out in the unit asked (hours, rupees, km/h)?
 - **Rate per unit:** reduce to "one person, one wall" before scaling.
@@ -172,7 +172,7 @@
 - "My first idea is X; let me test it on a small case."
 - "That did not work because... so I will try Y."
 - If stuck: "I have shown that fewer than k steps cannot work because of the counting argument; I am looking for a way to reach k." A partial result with a reason earns credit.
-**Worked mini-example:** For Q1 you would say: "Each weighing has 3 outcomes, so 2 weighings tell 9 coins apart and 3 tell 27; 30 needs 4." That is a clear argument even before you describe the weighings.
+**Worked mini-example:** For the coin puzzle in {{Q1}} you would say: "Each weighing has 3 outcomes, so 2 weighings tell 9 coins apart and 3 tell 27; 30 needs 4." That is a clear argument even before you describe the weighings.
 **Explain simply:**
 - Interviewers often care how you think more than whether you reach the answer, because on the job you will meet unfamiliar problems.
 - Silence looks like being stuck; narration shows structure.
@@ -205,7 +205,7 @@
 1. Rows: 5 crore = 5 x 10^7.
 2. Bytes: 5 x 10^7 x 200 = 5 x 10^7 x 2 x 10^2 = 10 x 10^9 = 10^10 bytes.
 3. GB: 10^10 / 10^9 = 10 GB.
-**Fast method (30 seconds):** 5 x 2 = 10, and the powers of ten add: 10^7 x 10^2 = 10^9, which is exactly 1 GB per "10 units". So 10 GB.
+**Fast method (30 seconds):** 5 x 2 = 10 and 10^7 x 10^2 = 10^9, so the table is 10 x 10^9 bytes. 10^9 bytes is 1 GB, so the answer is 10 GB.
 **Check:** Verified by script (5e7 x 200 / 1e9 = 10.0).
 **Explain simply:**
 - A crore is 10 million (10^7), a common Indian unit.
@@ -537,7 +537,7 @@ Total in the team who know at least one tool: 135.
 **Explain simply:**
 - A pair of people is one handshake, so we count pairs, not people.
 - Dividing by 2 fixes the double count (A shaking B is the same as B shaking A).
-**Likely follow-ups:** 1) *What if only one person in each couple takes part in handshakes (10 people, no spouses present)?* Then it is plain pairs: 10 x 9 / 2 = 45. 2) *With 8 couples?* 16 x 14 / 2 = 112 (verified by script).
+**Likely follow-ups:** 1) *What if only one person from each couple attends (10 people)?* No spouses are present together, so it is plain pairs: 10 x 9 / 2 = 45. 2) *With 8 couples?* 16 x 14 / 2 = 112 (verified by script).
 **Common mistakes / traps:** Forgetting to halve (answer 360), using 20 x 19 without removing spouses (190), or removing only 20 instead of 10 spouse pairs (170).
 
 ### Q29 ⭐ 🟡 A knockout tournament has 37 players, and any odd player in a round gets a bye (advances without playing). How many matches are played in total to decide the champion, and what is the shortcut?
@@ -615,7 +615,7 @@ Total in the team who know at least one tool: 135.
 **Explain simply:**
 - Order matters here: 1 + 2 and 2 + 1 are different ways.
 - A recurrence splits a big problem by its last step, which turns a long list into three small ones.
-**Likely follow-ups:** With only 1 or 2 steps allowed? 21 (the Fibonacci pattern 1, 2, 3, 5, 8, 13, 21, checked by script). With steps 1, 2, 3 and 10 stairs? 274 by the same table (not needed here; extend 44 + 24 + 13 = 81 for 8, 149 for 9, 274 for 10).
+**Likely follow-ups:** With only 1 or 2 steps allowed? 21 (the Fibonacci pattern 1, 2, 3, 5, 8, 13, 21, checked by script). With steps 1, 2, 3 and 10 stairs? 274: extend the same table with 81 (8 stairs), 149 (9) and 274 (10).
 **Common mistakes / traps:** Counting only unordered sets of steps (that gives the number of partitions, 8, not 44), or forgetting W(0) = 1.
 
 ### Q33 ⭐ 🟡 There are 100 lockers numbered 1 to 100, all closed. Student k (k = 1 to 100) toggles every k-th locker (open becomes closed, closed becomes open). After all 100 students finish, how many lockers are open and which ones?
@@ -675,7 +675,7 @@ Total in the team who know at least one tool: 135.
 **Likely follow-ups:** A 31-day month with a 31-unit bar? 4 cuts (1, 2, 4, 8, 16). Why not 2 cuts? Three pieces give at most 7 different totals, fewer than the 15 needed.
 **Common mistakes / traps:** Giving 15 one-unit pieces (14 cuts), or forgetting the exchange rule, or counting pieces (4) instead of cuts (3).
 
-### Q36 ⭐ 🟡 A worker is paid one link per day for 7 days from a closed chain of 7 links. What is the minimum number of links you must open, and which link do you open?
+### Q36 ⭐ 🟡 A worker is paid one link per day for 7 days from a straight chain of 7 links (not joined into a ring). What is the minimum number of links you must open, and which link do you open?
 **Asked at:** commonly asked (no company-specific report found); the gold-chain puzzle is a classic (prep-site claim, unverified).
 **What the interviewer is checking:** Whether you use one opened link as a connector that creates pieces of sizes 1, 2 and 4.
 **Say this in the interview:** "Open just the third link. It frees a single link and leaves a 2-link piece and a 4-link piece. Those sizes 1, 2, 4 let me make any total 1 to 7 by swapping."
@@ -684,12 +684,12 @@ Total in the team who know at least one tool: 135.
 1. Open (and detach) link 3 of the straight chain of 7 (see the reading above). The chain falls into: links 1-2 (a piece of 2), link 3 on its own (a piece of 1), links 4-7 (a piece of 4).
 2. Day 1: give the single link (1). Day 2: take it back, give the 2-piece. Day 3: give the 2-piece and the single (total 3).
 3. Day 4: take both back, give the 4-piece. Day 5: 4 + 1. Day 6: 4 + 2 (take back the single). Day 7: all three, 4 + 2 + 1 = 7.
-4. Zero opened links cannot work because you cannot hand over exactly one link from a closed chain.
+4. Zero opened links cannot work because you cannot hand over exactly one link from an uncut chain.
 5. Opening any other link gives piece sizes that cannot make every total from 1 to 7. For example, opening link 4 gives pieces 3, 1, 3, and a total of 2 is impossible.
 **Fast method (30 seconds):** You need pieces of size 1, 2, 4 (binary). 1 + 2 + 4 = 7, so the opened link is the one with 2 links on one side and 4 on the other.
 **Check:** Checked by script over all 7 choices of the single link to open in a straight chain: only link 3 and link 5 give pieces that can pay every day from 1 to 7; opening 0 links cannot pay one link. For a closed ring the same script gives a minimum of 2 opened links.
 **Explain simply:**
-- Opening a link does not destroy it: it turns a closed ring into pieces, and the opened link itself becomes a 1-unit piece.
+- Opening a link does not destroy it: it splits the chain into pieces, and the opened link itself becomes a 1-unit piece.
 - The same binary idea as 1-2-4-8 pieces applies.
 **Likely follow-ups:** A chain of 15 links? Opening 1 link cannot work, 2 links can (straight chain, checked by script, for example open links 3 and 7: pieces 2, 1, 3, 1, 8). A 3-link chain? Open the 1st link.
 **Common mistakes / traps:** Opening link 4, the middle link (pieces 3, 1, 3), or saying 2 links without testing whether 1 is enough.
@@ -710,7 +710,7 @@ Total in the team who know at least one tool: 135.
 **Explain simply:**
 - A weight on the object's own pan counts as negative.
 - Balanced ternary is base 3 with digits -1, 0, +1 instead of 0, 1, 2.
-**Likely follow-ups:** Up to 121? 5 weights (1, 3, 9, 27, 81). Weights on one pan only (the earlier question) needs 1, 2, 4, 8, ...: for 40 that is 6 weights.
+**Likely follow-ups:** Up to 121? 5 weights (1, 3, 9, 27, 81). Weights on one pan only ({{Q26}}) needs 1, 2, 4, 8, ...: for 40 that is 6 weights.
 **Common mistakes / traps:** Using 1, 2, 4, 8, 16, 32 (6 weights) because you forget weights may go on the object's pan.
 
 ### Q38 ⭐ 🟡 There are 10 bags with 10 coins each. One bag has all counterfeit coins, each weighing 9 g, while genuine coins weigh 10 g. You have a digital scale and may weigh once. You take 1 coin from bag 1, 2 from bag 2, up to 10 from bag 10 and the scale reads 545 g. Which bag is counterfeit?
@@ -803,7 +803,7 @@ Write (8-litre, 5-litre, 3-litre) after each move:
 7. 5 into 3: (1, 4, 3).
 8. 3 into 8: (4, 4, 0). Goal reached.
 9. Moves are counted from step 2 to step 8, which is 7 moves. A search over all reachable states shows that no route with 6 or fewer moves reaches (4, 4, 0), and this 7-move route is the only shortest one.
-**Fast method (30 seconds):** Keep pouring the 3-litre into the 8-litre when it is full, and the 5-litre into the 3-litre; this "fill the middle, empty the small" rhythm walks through the states above.
+**Fast method (30 seconds):** Follow one rule: if the 3-litre is full, empty it into the 8-litre; otherwise, if the 5-litre is empty, fill it from the 8-litre; otherwise pour the 5-litre into the 3-litre. This walks through the states above.
 **Check:** Checked by breadth-first search over all (8, 5, 3) states: minimum 7 moves, with exactly one shortest path.
 **Explain simply:**
 - Each state is just three numbers adding to 8. A move is a pour that stops when the source is empty or the target is full, so there are few options.
@@ -946,7 +946,7 @@ Write (8-litre, 5-litre, 3-litre) after each move:
 3. Plan for balls 1 to 13. **Weighing 1:** 1-4 against 5-8.
 4. **If equal:** the odd ball is among 9 to 13 and balls 1 to 8 are genuine. Weighing 2: 9, 10, 11 against 1, 2, 3. If they differ, the odd one is among 9-11 and you know whether it is heavy or light from the tilt; weighing 3: 9 against 10; the one that matches the known direction is odd, and if equal it is 11. If weighing 2 is equal, the odd ball is 12 or 13; weighing 3: 12 against a genuine ball; if they differ it is 12, if equal it is 13.
 5. **If 1-4 are heavier than 5-8:** balls 1-4 may be heavy, 5-8 may be light, 9-13 are genuine. Weighing 2: {1, 2, 5} against {3, 6, 9}. Left side heavier means 1 or 2 is heavy or 6 is light: weighing 3: 1 against 2 (heavier is odd, equal means 6). Right side heavier means 3 is heavy or 5 is light: weighing 3: 3 against a genuine ball (if it is heavier it is 3, else 5). Equal means 4 is heavy or 7 or 8 is light: weighing 3: 7 against 8 (lighter is odd, equal means 4). The mirror case (5-8 heavier) swaps the roles.
-**Fast method (30 seconds):** The formula for finding the ball only is (3^k - 1) / 2: 1, 4, 13, 40 for k = 1 to 4. (If you also must say heavy or light, the maximum drops to (3^k - 3) / 2, which is 12 for k = 3; that second formula is from memory and was not run here.)
+**Fast method (30 seconds):** The formula for finding the ball only is (3^k - 1) / 2: 1, 4, 13, 40 for k = 1 to 4. (If you also must say heavy or light, the maximum drops to (3^k - 3) / 2, which is 12 for k = 3; the k = 3 case was checked by script.)
 **Check:** Verified by script: the full plan above was simulated for all 26 cases (each of 13 balls heavy or light) and always names the right ball; the search confirmed 13 solvable and 14 not for k = 3 (and 4 solvable, 5 not for k = 2; 40 solvable, 41 not for k = 4).
 **Explain simply:**
 - A balance has three outcomes, not two, so each weighing can split the suspects into three groups.

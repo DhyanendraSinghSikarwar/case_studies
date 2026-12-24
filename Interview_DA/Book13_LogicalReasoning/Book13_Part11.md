@@ -77,7 +77,7 @@ Options: (a) maternal uncle (b) mother's cousin (c) cousin (d) nephew
 2. The uncle's daughter = Naveen's cousin (a child of your parent's sibling).
 3. That cousin is Tara's mother. So Tara is the cousin's child (Tara's gender is not given).
 4. Naveen is the cousin of Tara's mother. So Naveen is Tara's mother's cousin, which is option (b).
-**Fast method (30 seconds):** Write the chain as arrows: Naveen, mother, brother, daughter, daughter (Tara). Cancel the first four steps into "cousin of Naveen". Tara is one generation below that cousin, so Tara sits one generation below Naveen's own level.
+**Fast method (30 seconds):** Write the chain: Naveen, his mother, her brother, his daughter, her daughter (Tara). The first three steps make "Naveen's cousin". Tara is that cousin's child, so Naveen is Tara's mother's cousin.
 **Check:** Hand-checked (family tree with 3 generations).
 **Explain simply:**
 - Your mother's brother is your maternal uncle; his children are your cousins.
@@ -246,7 +246,7 @@ Final row (left to right):
 | R | Q | S | P | T | U |
 Unique because every step was forced; the brute-force search over all 720 orders found exactly one arrangement.
 **Fast method (30 seconds):** Start with the fixed seat (S at 3), then the end clue (R, with "Q to the right" ruling out the right end), then place the 3-seat block into the only free stretch of seats.
-**Check:** Verified by brute force over all 720 permutations: exactly one row passes all clues; re-read all seven clues against the table (R at end yes; P not at end yes; Q right of R yes; S at 3 yes; T between P and U yes; Q and U apart yes).
+**Check:** Verified by brute force over all 720 permutations: exactly one row passes all clues; re-read all six clues against the table (R at end yes; P not at end yes; Q right of R yes; S at 3 yes; T between P and U yes; Q and U apart yes).
 **Explain simply:**
 - Facing north, left to right is the same as position 1 to 6 as given.
 - A "block" clue ("T immediately between P and U") moves three people at once.
@@ -269,7 +269,7 @@ Unique because every step was forced; the brute-force search over all 720 orders
 5. Check the neighbour clues: C (2) is next to E and D, not B (4), fine. F (5) is next to B (4) and A (0), not D (3), fine.
 Clockwise order: A(0), E(1), C(2), D(3), B(4), F(5). Opposites: A-D, E-B, C-F.
 **Fast method (30 seconds):** Fix one person at a seat, use "opposite = +3". Work out left/right by one rule written at the top of the page: facing in, left = clockwise. Placing the two pairs (A, D) and (A, F) gives four seats at once.
-**Check:** Verified by brute force over all 120 arrangements with A fixed (so rotations are not counted twice): exactly one passes; re-read all seven clues against the final order.
+**Check:** Verified by brute force over all 120 arrangements with A fixed (so rotations are not counted twice): exactly one passes; re-read all six clues against the final order.
 **Explain simply:**
 - At a round table facing the centre, your left hand points clockwise (as seen from above). This convention is stated in the question.
 - Opposite seats are half-way round the table: three seats away for six people.
@@ -296,7 +296,7 @@ Clockwise order: A(0), E(1), C(2), D(3), B(4), F(5). Opposites: A-D, E-B, C-F.
 - A truth-teller's statement must be true; a liar's statement must be false (not "partly" false).
 - Use contradictions to rule options out: if a statement being true breaks itself, it must be false.
 - The number of liars is a single fixed number, so statements naming different numbers cannot both be true.
-**Likely follow-ups:** 1) *If A and B both said "exactly one of us is lying", C said "all three lie"?* Then A and B tell the truth and C lies (script-checked: unique). 2) *If all three said "exactly two of us are lying"?* Then 2 liars among 3 equal speakers is impossible (hand-checked: the same statement would be both true and false).
+**Likely follow-ups:** 1) *If A and B both said "exactly one of us is lying", C said "all three lie"?* Then A and B tell the truth and C lies (script-checked: unique). 2) *If all three said "exactly two of us are lying"?* Then all three lie. If any one told the truth, all three would be telling the truth (same words), so nobody could be lying; with all three lying, the statement is false, which is consistent (script-checked).
 **Common mistakes / traps:** Assuming the first speaker is truthful and stopping; treating C's claim as possibly true; forgetting that a liar's statement must be false.
 **If you are short of time (our suggestion):** Do not skip; try counts 1, 2, 3 in turn. This takes under a minute.
 
@@ -399,7 +399,7 @@ Options: (a) Average resolution time also fell by about 12% over the same period
 **Common mistakes / traps:** Picking (c) or (d) because they sound related to the module; cost (b) is a distractor about value, not cause.
 **If you are short of time (our suggestion):** Do not skip; reasoning-style items are quick marks. If you must guess, pick the option that mentions a group without the module.
 
-### Q19 ⭐⭐ 🟡 Mock Set 2, Q9 (suggested time 60 seconds): After 6 minutes on Mock Set 2, Q2 (a seating row) still is not solved, 4 questions remain unattempted and the set has 9 minutes left. Explain what you do, with the time you give each remaining question, and why.
+### Q19 ⭐⭐ 🟡 Mock Set 2, Q9 (suggested time 60 seconds): After 6 minutes on question 2 of this set ({{Q12}}, a seating row) it still is not solved, 4 questions remain unattempted and the set has 9 minutes left. Explain what you do, with the time you give each remaining question, and why.
 **Asked at:** commonly asked (no company-specific report found); skip and time-split advice appears on prep sites (reported, unverified), and the splits below are our suggestion, not a research finding.
 **Target time:** 60 seconds (rule of thumb, as written in the heading).
 **What the interviewer is checking:** Whether you can cut a loss: stop spending time on a sunk puzzle and spread the remaining time sensibly.
@@ -661,7 +661,7 @@ while x > 0:
 - "Expected value" is the average result if you repeated the same gamble many times.
 - A guess is worth it only when the average gain beats the average loss.
 - The puzzle can also be partly done: sometimes the first 3 clues already eliminate 3 of 5 options.
-**Likely follow-ups:** *What if there were no negative marking?* Guess everything you cannot finish. *What if you had 6 minutes?* Still the cheap two first, then the puzzle with the remaining 3 minutes plus any time saved.
+**Likely follow-ups:** *What if there were no negative marking?* Guess everything you cannot finish. *What if you had 6 minutes?* Still the cheap two first, then the puzzle: 360 - 105 = 255 seconds are left, enough for its 240 with 15 to spare.
 **Common mistakes / traps:** Starting the puzzle because it is "worth the same", then running out of time before the easy marks; guessing blind under heavy penalties.
 
 ### Q31 ⭐⭐⭐ 🟡 Mock Set 4, Q1 (suggested time 75 seconds): Statements: All bonds are assets. Some assets are risky. Conclusions: I. Some bonds are risky. II. No bond is risky. Which of the following is correct? (a) Only I follows (b) Only II follows (c) Either I or II follows (d) Neither follows (e) Both follow
@@ -760,7 +760,7 @@ while x > 0:
 **If you are short of time (our suggestion):** this is a 5-item single-line puzzle with a clear start (IT on 5); do it in the first two thirds, skip only if you have already used your 2-minute puzzle budget.
 **Step-by-step reasoning:**
 1. IT is on floor 5.
-2. Ops is two above HR; Ops cannot be on 5 (IT), so Ops is on 4 or lower, which puts HR on 1 or 2 (or 3 would give Ops 5, impossible).
+2. Ops is two above HR; Ops cannot be on 5 (IT), so Ops is on 4 or lower, which puts HR on 1 or 2 (HR on 3 would put Ops on 5).
 3. HR is not on floor 1, so HR is on 2, and Ops is on 4.
 4. Legal is directly below HR, so Legal is on 1.
 5. Finance takes the last floor, 3. Check: Finance (3) is below Ops (4); Finance (3) and IT (5) are not adjacent.
@@ -768,13 +768,13 @@ while x > 0:
    | Floor | 5 | 4 | 3 | 2 | 1 |
    |---|---|---|---|---|---|
    | Dept | IT | Ops | Finance | HR | Legal |
-7. Unique: every other order breaks at least one clue (step 2 and 3 force HR on 2).
+7. Unique: every other order breaks at least one clue (steps 2 and 3 force HR on 2).
 **Fast method (30 seconds):** Start from the clue with the most pinned facts ("Ops is exactly two above HR") combined with "IT is on the top"; the rest fills in.
 **Check:** Verified by brute force over all 120 orderings: exactly one satisfies every clue.
 **Explain simply:**
 - "Adjacent" means directly next to; "exactly two floors above" means a gap of one floor in between.
 - Every extra "not" clue (HR not on 1) is used to cut the remaining options.
-**Likely follow-ups:** *Remove "HR is not on floor 1": is the answer still unique?* HR on 1 would put Ops on 3 and Legal below HR is impossible, so it stays unique (checked by reasoning; same final arrangement). *Which is on floor 4?* Ops.
+**Likely follow-ups:** *Remove "HR is not on floor 1": is the answer still unique?* Yes. HR on floor 1 would leave no floor for Legal below it, so the same single arrangement remains (checked by script). *Which is on floor 4?* Ops.
 **Common mistakes / traps:** Reading "Legal below HR" as "anywhere below"; forgetting that Ops cannot take floor 5.
 
 ### Q36 ⭐⭐ 🟡 Mock Set 4, Q6 (suggested time 75 seconds): A set of 10 coins looks identical, but one is heavier. Using only a two-pan balance with no weights, what is the minimum number of weighings that is guaranteed to find the heavy coin, and how do you show that fewer cannot work?

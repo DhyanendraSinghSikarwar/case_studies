@@ -1,7 +1,7 @@
 # Book 13 — Logical Reasoning & Analytical Thinking | Part 12: How to Develop Logical Reasoning 🟢🟡
 
-**Target:** 20 questions | **Actual:** 23 questions
-**Scope:** learning-journey interview questions plus the scope of a reasoning skill-development plan for career switchers: roadmap, daily practice plan, free resources, practice sets, mini-projects and self-check tests, with a few small worked items (the remaining practice questions are in Parts 2-10: 554 questions in the current files, while the question text and plan count 540; timed mocks in Part 11).
+**Target:** 20 questions | **Actual:** 24 questions
+**Scope:** learning-journey interview questions plus the scope of a reasoning skill-development plan for career switchers: roadmap, daily practice plan, free resources, practice sets, mini-projects and self-check tests, with a few small worked items (the main practice banks are Parts 2-10; timed mocks are in Part 11).
 
 ### Q1 ⭐⭐⭐ 🟢 How did you build your logical reasoning skills, and how long did it take you?
 **Asked at:** commonly asked (no company-specific report found); learning-journey questions are standard in skill-development rounds.
@@ -17,7 +17,7 @@
 **Explain simply:**
 - Interviewers cannot check your exact hours, but they can hear whether details are consistent and specific.
 - "How long" has no standard answer; any timeline in prep articles is anecdotal, not research.
-- If you have not practised much yet, say that and describe the plan you are following (see Q3 and Q4).
+- If you have not practised much yet, say that and describe the plan you are following (see {{Q3}} and {{Q4}}).
 **Likely follow-ups:** 1) *What was hardest?* Name one real topic and what changed your method. 2) *What would you do differently?* Name one real change, for example starting the error log earlier.
 **Common mistakes / traps:** Inventing a dramatic score jump; claiming a fixed number of weeks you did not follow; saying "I am naturally logical" with no evidence.
 
@@ -29,7 +29,7 @@
 **Explain simply:**
 - HR link: in HR you already judge claims, such as "attrition fell because of the new policy". Reasoning practice gives you a checklist for that judgement: what else could explain it, what is assumed, what data is missing.
 - Expected change (modest, our expectation, not a proven result): fewer careless errors, clearer written conclusions, and more confident handling of rule-based logic in SQL and Excel (for example a bonus rule with "unless").
-- What I do not expect: that puzzles alone make me a better analyst. Skills are shown by SQL, Excel and portfolio work (see Q22 and Q23).
+- What I do not expect: that puzzles alone make me a better analyst. Skills are shown by SQL, Excel and portfolio work (see {{Q22}} and {{Q23}}).
 **Example:** Rule "bonus if rating is 4 or more and tenure over 1 year": a reasoning habit is to ask "what happens at exactly 1 year, or if the rating is blank?" before writing the formula.
 **Likely follow-ups:** 1) *Is that not just puzzle practice?* Puzzles are the gym; the real use is the habit of checking assumptions. 2) *Give a recent use.* Use your own real example, never an invented one.
 **Common mistakes / traps:** Saying "I like puzzles" only; claiming reasoning practice guarantees job success; apologising for the HR background instead of using it.
@@ -41,15 +41,15 @@
 **Answer:** **A 4-phase roadmap (our suggestion; durations are a guide, not measured). Weeks are about 5 to 6 sessions each.**
 | Phase | What you do | Exit check to move on |
 |---|---|---|
-| 1. Diagnose (week 1) | Take a 12-question mixed diagnostic (see Q18); start the error log | Every topic scored once; weakest 3 topics named |
-| 2. Methods, untimed (weeks 2 to 5) | Learn one topic at a time in the order of Q7; solve untimed, write the method in your own words | In each topic: 8 of 10 correct untimed, and a new-variant question solved (Q8) |
-| 3. Speed (weeks 6 to 9) | Timed sets of 10 to 20 on weak topics; review every error | At least 70% accuracy and about 90 seconds per question or better on two sets in a row (the Q6 targets; adjust to your test) |
-| 4. Mixed mocks (weeks 10 to 12) | Full mixed sets from Part 11, plus oral explanation practice (Q17) | Two mocks at target, and you can explain any solved item aloud in under 2 minutes |
+| 1. Diagnose (week 1) | Take a 12-question mixed diagnostic (see {{Q18}}); start the error log | Every topic scored once; weakest 3 topics named |
+| 2. Methods, untimed (weeks 2 to 5) | Learn one topic at a time in the order of {{Q7}}; solve untimed, write the method in your own words | In each topic: 8 of 10 correct untimed, and a new-variant question solved ({{Q8}}) |
+| 3. Speed (weeks 6 to 9) | Timed sets of 10 to 20 on weak topics; review every error | At least 70% accuracy and about 90 seconds per question or better on two sets in a row (the {{Q6}} targets; adjust to your test) |
+| 4. Mixed mocks (weeks 10 to 12) | Full mixed sets from Part 11, plus oral explanation practice ({{Q17}}) | Two mocks at target, and you can explain any solved item aloud in under 2 minutes |
 **Explain simply:**
 - An "exit check" is a pass mark you set in advance, so you do not move on because you feel ready.
 - Phase 2 is untimed on purpose: speed built on a wrong method just makes mistakes faster.
-- After phase 4, shift time to SQL, Excel and portfolio work (Q23).
-**Likely follow-ups:** 1) *Only 4 weeks?* Merge phases 1 and 2 for the top 3 topics and keep one mock (Q12, Q19). 2) *What if you fail an exit check?* Stay in the phase and fix the error-log pattern (Q16).
+- After phase 4, shift time to SQL, Excel and portfolio work ({{Q23}}).
+**Likely follow-ups:** 1) *Only 4 weeks?* Merge phases 1 and 2 for the top 3 topics and keep one mock ({{Q12}}, {{Q19}}). 2) *What if you fail an exit check?* Stay in the phase and fix the error-log pattern ({{Q16}}).
 **Common mistakes / traps:** Starting with timed mocks; skipping the diagnostic; treating the 12 weeks as a promise of results.
 
 ### Q4 ⭐⭐⭐ 🟢 What does a daily reasoning practice plan look like for someone with 30 minutes on weekdays and 60 minutes on weekends: what goes into each slot (warm-up, new problems, review, error log)?
@@ -62,7 +62,7 @@
 | Warm-up | 5: two quick items from a topic you already know | 5: same |
 | New problems | 15: 3 to 5 questions on this week's topic, untimed | 25: one timed set of 10 on a mix of topics |
 | Review | 7: re-solve one old wrong question without looking at the answer | 20: review every wrong or guessed item in the set |
-| Error log | 3: log each mistake (see Q10) | 10: log, then pick next week's topic from the summary |
+| Error log | 3: log each mistake (see {{Q10}}) | 10: log, then pick next week's topic from the summary |
 **Explain simply:**
 - Warm-up keeps old methods fresh. Review is where most of the learning happens, so it is not squeezed out.
 - A "guessed but correct" item goes in the log too; it is a weak spot that looks like a pass.
@@ -121,8 +121,8 @@
 - Step 7: critical reasoning (assumptions, cause vs correlation) needs the conditional logic from step 1 and is key in analyst interviews.
 - Step 8 to 9: multi-attribute grids and quantitative puzzles are the heaviest, so they come once methods and speed exist.
 **Example:** Before a 5-person, 3-attribute grid puzzle, you should already handle a 4-person seating row without error.
-**Likely follow-ups:** 1) *Test is in 2 weeks?* Reorder by what your target test lists (Q19). 2) *Can you swap steps 5 and 6?* Yes; they are independent.
-**Common mistakes / traps:** Starting with the hardest puzzles; leaving data-analyst logic last; spending equal time on every topic regardless of the diagnostic (Q18).
+**Likely follow-ups:** 1) *Test is in 2 weeks?* Reorder by what your target test lists ({{Q19}}). 2) *Can you swap steps 5 and 6?* Yes; they are independent.
+**Common mistakes / traps:** Starting with the hardest puzzles; leaving data-analyst logic last; spending equal time on every topic regardless of the diagnostic ({{Q18}}).
 
 ### Q8 ⭐⭐⭐ 🟡 How do you test yourself to know that you have really learned a reasoning topic and not just remembered the solved examples? Describe a self-check test with an untimed part, a timed part and a new-variant part, with a pass mark for each.
 **Asked at:** commonly asked (no company-specific report found).
@@ -136,10 +136,10 @@
 | C. New variant | 3 questions made by changing a solved one (change a clue, a number or a name) | 3 of 3 solved, with the changed answer explained |
 **Explain simply:**
 - Memory trap: if you only remember "the answer was C", changing one clue breaks you. A variant shows whether you have the method.
-- "New" means not from the sets you already studied. Use a different part of the book or a friend's set (Q9).
+- "New" means not from the sets you already studied. Use a different part of the book or a friend's set ({{Q9}}).
 - If A passes and B fails, the problem is speed, not understanding; if A fails, go back to the method.
 **Example:** Solved: "A sits left of B". Variant: "A sits two places left of B". If you redo the deduction rather than recall, you pass part C.
-**Likely follow-ups:** 1) *What if you pass A and C but not B?* Do short timed sets on the same topic; see Q16. 2) *How often?* After finishing each topic, then again after a week to test retention.
+**Likely follow-ups:** 1) *What if you pass A and C but not B?* Do short timed sets on the same topic; see {{Q16}}. 2) *How often?* After finishing each topic, then again after a week to test retention.
 **Common mistakes / traps:** Re-using solved questions as the test; setting the pass mark after seeing the score; counting lucky guesses as passes.
 
 ### Q9 ⭐⭐⭐ 🟡 How do you build your own practice set of 10 questions on a topic, and how do you make sure every question has one correct answer and no hidden assumption?
@@ -151,24 +151,24 @@
 1. Choose a topic and mix difficulty: 4 easy, 4 medium, 2 hard.
 2. Start from a hidden answer (for example the order B, C, A, D), then write clues it satisfies.
 3. State conventions in the text: "some means at least one", "a row has positions 1 to 4 left to right", "no two people share a place".
-4. List every possible arrangement or case (4 people give 24 orders) and cross out those breaking a clue. Exactly one should survive. A spreadsheet or a few lines of code can do this (see Q11).
+4. List every possible arrangement or case (4 people give 24 orders) and cross out those breaking a clue. Exactly one should survive. A spreadsheet or a few lines of code can do this (see {{Q11}}).
 5. Have a friend solve it cold and say where they hesitated; each hesitation may be a hidden assumption.
 6. Write the answer key with the reasoning, not only the final letter.
-**Ready-made practice sets and small datasets in this book (counts tallied from the current files; Part 11 holds 40 and Book 6 Part 7 holds 80 reasoning items):**
+**Ready-made practice sets and small datasets in this book (Part 11 holds the timed mocks and Book 6 Part 7 has more reasoning items):**
 
-| Set | Questions | Use |
-|---|---|---|
-| Part 2 Deductive logic | 73 | syllogisms, conditions |
-| Part 3 Inequalities and ranking | 51 | order puzzles |
-| Part 4 Arrangements | 74 | seating, floors, boxes, days |
-| Part 5 Multi-attribute, truth-teller | 70 | grid and constraint puzzles |
-| Part 6 Relations, direction, coding | 60 | blood relations, coding-decoding |
-| Part 7 Series and analogy | 50 | pattern work |
-| Part 8 Critical reasoning | 62 | assumptions, cause vs correlation |
-| Part 9 Data-analyst logic | 60 | NULL traps, decision tables |
-| Part 10 Quantitative puzzles | 54 | brain teasers |
+| Set | Use |
+|---|---|
+| Part 2 Deductive logic | syllogisms, conditions |
+| Part 3 Inequalities and ranking | order puzzles |
+| Part 4 Arrangements | seating, floors, boxes, days |
+| Part 5 Multi-attribute, truth-teller | grid and constraint puzzles |
+| Part 6 Relations, direction, coding | blood relations, coding-decoding |
+| Part 7 Series and analogy | pattern work |
+| Part 8 Critical reasoning | assumptions, cause vs correlation |
+| Part 9 Data-analyst logic | NULL traps, decision tables |
+| Part 10 Quantitative puzzles | brain teasers |
 
-That is 554 in Parts 2 to 10 (73+51+74+70+60+50+62+60+54). Small datasets you build yourself, all invented (our suggestion): the 7-row employees test table in Q14, the 8-row error log in Q10, and a 20-row invented HR table (employee, department, rating, tenure, left yes/no) for the claim note in Q13. Never use real employee data.
+Small datasets you build yourself, all invented (our suggestion): the 7-row employees test table in {{Q14}}, the 8-row error log in {{Q10}}, and a 20-row invented HR table (employee, department, rating, tenure, left yes/no) for the claim note in {{Q13}}. Never use real employee data.
 **Explain simply:**
 - "Hidden assumption" means something the writer takes for granted that the solver does not know, such as "left" meaning the speaker's left.
 - Brute force means trying every case; it is slow by hand but easy for a computer on small puzzles, and it proves uniqueness.
@@ -184,7 +184,7 @@ That is 554 in Parts 2 to 10 (73+51+74+70+60+50+62+60+54). Small datasets you bu
 | Column | Example | Why |
 |---|---|---|
 | Date | 2026-11-03 | track progress by week |
-| Source and question ID | Book 13 Part 4 Q12 | find it again |
+| Source and question ID | {{Book 13 Part 4 Q12}} | find it again |
 | Topic | Seating | group errors |
 | Error type | Misread clue / Method gap / Careless / Time / Scope shift | what to fix |
 | Seconds taken | 140 | speed check |
@@ -247,23 +247,23 @@ Real output: `('B', 'C', 'A', 'D')`, one line only, so the answer is unique.
 **Likely follow-ups:** *Drop the clue "C and D not next to each other"?* Then two arrangements pass: A=2, D=3 gives B, A, D, C, and the original B, C, A, D (verified by editing the clue and re-running the same logic).
 **Common mistakes / traps:** Reading "somewhere to the left" as "immediately to the left"; forgetting positions run left to right; stopping at the first arrangement found without checking for others.
 
-### Q12 ⭐⭐ 🟡 The remaining Book 13 practice parts (Parts 2 to 10) hold 540 questions. You plan to solve and review 15 questions a day for 6 days a week, and each question takes about 3 minutes including review. How many days and how many weeks does that take, how many minutes a day is that, and what do you drop first if you have only 4 weeks?
+### Q12 ⭐⭐ 🟡 You have a bank of 540 practice questions. You plan to solve and review 15 questions a day for 6 days a week, and each question takes about 3 minutes including review. How many days and how many weeks does that take, how many minutes a day is that, and what do you drop first if you have only 4 weeks?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Simple planning arithmetic and prioritisation.
-**Say this in the interview:** "On the 540 in the question, 540 divided by 15 is 36 days, 6 weeks at 6 days a week, and 15 times 3 is 45 minutes a day. The book now actually holds 554, which is 37 days, about 7 weeks. With 4 weeks I can do 360 either way, so I drop 180 (of 540) or 194 (of 554), starting with the hardest and least job-relevant."
-**Answer:** **Two counts exist, so both are given. Using the 540 stated in the question: 36 study days = 6 weeks, at 45 minutes a day; in 4 weeks you cover 24 days x 15 = 360 questions, so drop 180 (one third). Using the 554 questions the part files actually hold (counted by script: 73+51+74+70+60+50+62+60+54): 37 study days (36 full days of 15 plus one day of 14), which is 6 weeks and 1 day, so 7 calendar weeks; still 45 minutes a day; in 4 weeks you drop 194 (35%).**
-**Step-by-step reasoning (540 as stated, then 554 in brackets):**
-1. Days = 540 / 15 = 36 (554 / 15 = 36.93, so 37 days when you round up).
-2. Weeks = 36 / 6 = 6 (37 / 6 = 6.17, so 7 calendar weeks).
-3. Minutes per day = 15 x 3 = 45 (same for both counts).
-4. Four weeks = 4 x 6 = 24 study days, 24 x 15 = 360 questions (same for both counts).
-5. Dropped = 540 - 360 = 180 (554 - 360 = 194).
-**What to drop first (our suggestion):** the hardest red-rated items and the topics least likely to appear in your target test: first quantitative puzzles and brain teasers (Part 10), then the hardest multi-attribute and truth-teller puzzles (Part 5). Keep Part 2 (deductive logic), Part 8 (critical reasoning) and Part 9 (data-analyst logic), which link most directly to analyst work. Use your diagnostic (Q18) to adjust.
-**Check:** Re-run by script: 540 gives 36 days, 6 weeks, 45 minutes, 360 done, 180 dropped; 554 gives 37 days, 7 calendar weeks, 360 done, 194 dropped. The question says 540 but the part files now hold 554 (an earlier planning count); use 540 to answer the question as asked and mention 554 as the real total.
+**Say this in the interview:** "540 divided by 15 is 36 study days, which is 6 weeks at 6 days a week, and 15 times 3 is 45 minutes a day. With only 4 weeks I can do 360, so I drop 180, starting with the hardest and least job-relevant."
+**Answer:** **36 study days = 6 weeks, at 45 minutes a day. In 4 weeks you cover 24 days x 15 = 360 questions, so you drop 180 (one third).**
+**Step-by-step reasoning:**
+1. Days = 540 / 15 = 36.
+2. Weeks = 36 / 6 = 6.
+3. Minutes per day = 15 x 3 = 45.
+4. Four weeks = 4 x 6 = 24 study days, and 24 x 15 = 360 questions.
+5. Dropped = 540 - 360 = 180.
+**What to drop first (our suggestion):** the hardest red-rated items and the topics least likely to appear in your target test: first quantitative puzzles and brain teasers (Part 10), then the hardest multi-attribute and truth-teller puzzles (Part 5). Keep Part 2 (deductive logic), Part 8 (critical reasoning) and Part 9 (data-analyst logic), which link most directly to analyst work. Use your diagnostic ({{Q18}}) to adjust.
+**Check:** Re-run by script: 36 days, 6 weeks, 45 minutes, 360 done, 180 dropped.
 **Explain simply:**
 - Rate x time: questions per day times minutes per question gives daily time.
 - The 3 minutes per question is an assumption; if your real average is 4, the daily time is 60 minutes (15 x 4).
-**Likely follow-ups:** *Only 5 days a week?* 540 / 15 = 36 days / 5 = 7.2, so about 8 weeks (7.2 rounded up to whole weeks); with 554, 37 days / 5 = 7.4, also 8 weeks.
+**Likely follow-ups:** *Only 5 days a week?* 36 days / 5 = 7.2, so 8 calendar weeks.
 **Common mistakes / traps:** Dividing by 7 days instead of 6; forgetting the review time; dropping the topics you dislike rather than the ones the test does not need.
 
 ### Q13 ⭐⭐ 🟡 Mini-project: pick one claim from an HR report (for example 'employees who attended training have lower attrition') and write a one-page note that lists the conclusion, the assumptions behind it and one alternative explanation. Which reasoning skills does this practise, and how would you show it to an interviewer?
@@ -396,11 +396,11 @@ Gita shows the trap: comparing a blank (NULL) gives "unknown", which falls into 
 
   That is 2+1+2+1+2+1+1+1+1 = 12. Each question should be medium difficulty, single answer, picked from Parts 2 to 10.
 - Take it untimed first (knowledge), then note the time if you like. A topic with 2 questions scores 0, 1 or 2; a topic with 1 scores 0 or 1.
-- Decision rule (our suggestion): rank topics by score; the 3 lowest go into month one; if your target round is known (Q19), break ties towards the topics that round uses.
+- Decision rule (our suggestion): rank topics by score; the 3 lowest go into month one; if your target round is known ({{Q19}}), break ties towards the topics that round uses.
 - Be honest about the limit: one or two questions per topic is a rough signal, not a measurement. One careless miss changes a score. Re-test with different questions after month one.
 - A zero: do not just drill harder. Go back to the topic's basic method (learn the convention, study 3 solved examples, then solve easy items untimed). If you still score zero after a week, ask whether the method or the notation is the gap.
 **Worked mini-example:** Scores: seating 0 of 2, series 0 of 1, critical reasoning 0 of 1, blood relations 1 of 2, the rest full marks. Month one: seating, series, critical reasoning (the three lowest), with blood relations as a light fourth topic. Seating is a zero, so it starts with 3-person row puzzles before 5-person ones.
-**Likely follow-ups:** 1) *Why not just use all 554 practice questions as a test?* Too long and you lose the fresh-eyes questions you need for later re-tests. 2) *What if two topics tie?* Pick the one more relevant to your target round.
+**Likely follow-ups:** 1) *Why not just use the whole practice bank as a test?* Too long and you lose the fresh-eyes questions you need for later re-tests. 2) *What if two topics tie?* Pick the one more relevant to your target round.
 **Common mistakes / traps:** Treating 12 questions as precise; timing the test first and mixing "slow" with "does not know"; reusing the same 12 questions as the re-test.
 
 ### Q19 ⭐⭐ 🟡 How should a 4-week reasoning plan differ for a service-MNC online test, an analytics-firm puzzle round such as Mu Sigma or Fractal, and a data-analyst interview with an oral puzzle, given that the exact formats are only reported on prep sites?
@@ -409,10 +409,10 @@ Gita shows the trap: comparing a blank (NULL) gives "unknown", which falls into 
 **Say this in the interview:** "I first check the current format with the recruiter or recent candidates, because prep sites disagree. Then I weight the 4 weeks: speed for online tests, variety and explanation for puzzle rounds, spoken reasoning for oral interviews."
 **Answer:** **Same four phases (basics, mixed practice, timed work, mocks and review), but shift the weights: speed and accuracy for the online test, puzzle variety and written reasoning for the analytics-firm round, spoken explanation for the oral round. This split is our suggestion, built on unverified prep-site reports.**
 **Explain simply:**
-- Step zero for all three: confirm the format (time limit, negative marking, topics, whether a calculator or paper is allowed) from the recruiter, the invitation email or recent candidates. Treat prep-site counts and timings as reported, unverified.
+- Step zero for all three: confirm the format (time limit, negative marking, topics, whether it is proctored, and whether a calculator, paper or any AI help is allowed; assume AI is not allowed unless told) from the recruiter, the invitation email or recent candidates. Treat prep-site counts and timings as reported, unverified.
 - Service-MNC online test (typically timed multiple choice, reported): weeks 1 to 2 topic basics (Parts 2, 3, 4, 6, 7); week 3 timed sets and a skip rule; week 4 full mocks (Part 11) and error review. Practise reading carefully fast.
 - Analytics-firm puzzle round (reported mix of puzzles, series, seating, estimation): weeks 1 to 2 broader puzzle types (Parts 4, 5, 10, 7); week 3 estimation-style and trick puzzles; week 4 mixed sets, writing out the reasoning because such rounds may judge the method.
-- Data-analyst interview with an oral puzzle: weeks 1 to 2 core puzzles and critical reasoning (Parts 5, 8, 10); weeks 3 to 4 solve aloud daily (Q17 method), plus data-analyst logic (Part 9: NULLs, conditions). Accuracy matters but so does a calm, structured path and checking.
+- Data-analyst interview with an oral puzzle: weeks 1 to 2 core puzzles and critical reasoning (Parts 5, 8, 10); weeks 3 to 4 solve aloud daily ({{Q17}} method), plus data-analyst logic (Part 9: NULLs, conditions). Accuracy matters but so does a calm, structured path and checking.
 **Worked mini-example:** A 20-hour budget (5 hours a week, hand-added), split as a suggestion: online test, 12 hours on topic drills and timed sets, 8 on mocks and review. Oral round: 8 hours on solving, 8 hours explaining aloud, 4 hours on Part 9. The numbers show different shapes, not a proven ratio.
 **Likely follow-ups:** 1) *What if you have all three in one month?* Do the common core (Weeks 1 to 2), then spend week 3 on the earliest date and week 4 on the next. 2) *What if the format changes?* Fall back on the core methods, which any format uses.
 **Common mistakes / traps:** Stating a company's format as fact from a prep site; over-practising speed for an oral round; ignoring negative marking in an online test.
@@ -428,7 +428,7 @@ Gita shows the trap: comparing a blank (NULL) gives "unknown", which falls into 
   - Interview-style puzzles (river-crossing, weighing, estimation) match analytics-firm and oral rounds (Part 10); a site such as folj.com's "Analytical Problems and Puzzles" or GPuzzles lists them (same label: unverified, answers not checked).
   - Aptitude-style multiple choice matches online tests; this book's Parts 2 to 11 are the safest source because the answers here were checked.
 - Keep it purposeful: set a per-puzzle time limit (our suggestion: easy 5 minutes, hard 15), stop when it passes, note the key trick in the log.
-- Check answers: if a site gives a solution, re-verify it by testing every clue (Q5 method).
+- Check answers: if a site gives a solution, re-verify it by testing every clue ({{Q5}} method).
 **Worked mini-example:** Target is an oral puzzle round in 4 weeks. Weekly: 2 interview-style puzzles untimed then explained aloud, 1 grid puzzle for elimination practice, 20 multiple-choice questions from Part 11 for stamina. Time spent on a daily crossword-style game is not counted.
 **Likely follow-ups:** 1) *Is entertainment wasted?* No, motivation matters, but do not count it as targeted practice. 2) *What if a site's answer looks wrong?* Check against the clues; if it fails, drop that item.
 **Common mistakes / traps:** Picking only puzzles you can already solve; spending an hour on one hard puzzle; trusting every posted solution.
@@ -447,10 +447,10 @@ Gita shows the trap: comparing a blank (NULL) gives "unknown", which falls into 
 - Protect yourself:
   - Re-check every clue against the final arrangement; one failing clue means the answer is wrong.
   - For small puzzles, write 10 lines of code that tries every arrangement; a unique pass is stronger evidence than the AI's say-so.
-  - Be extra careful with its generated variants: ask it for the answer, then verify that the puzzle has exactly one answer (Q9).
+  - Be extra careful with its generated variants: ask it for the answer, then verify that the puzzle has exactly one answer ({{Q9}}).
   - Compare two attempts; if they disagree, neither is trustworthy until you check.
 - Rule of thumb (our suggestion): no AI until you have spent at least 10 minutes, or written down what you tried.
-**Worked mini-example:** You get Q11's seating puzzle (from this part) wrong. You paste your reasoning and ask for the first faulty step only. It points to your use of "to the left of" as "immediately left". You fix it, solve again, then verify the answer by checking the four conditions yourself. If the AI had instead said "5 arrangements", you would check, not accept.
+**Worked mini-example:** You get {{Q11}}'s seating puzzle (from this part) wrong. You paste your reasoning and ask for the first faulty step only. It points to your use of "to the left of" as "immediately left". You fix it, solve again, then verify the answer by checking the four conditions yourself. If the AI had instead said "5 arrangements", you would check, not accept.
 **Likely follow-ups:** 1) *Is it acceptable in an interview to say you use AI?* Yes if you describe the checking habit; the risk is dependence, so show you can solve unaided. 2) *Can AI mark your timed tests?* Better to mark with a key you verified.
 **Common mistakes / traps:** Asking for the answer straight away; copying its explanation without redoing it; accepting a generated puzzle without checking uniqueness.
 
@@ -462,10 +462,10 @@ Gita shows the trap: comparing a blank (NULL) gives "unknown", which falls into 
 **Explain simply:**
 - CV lines (only if true): "Practised timed analytical reasoning sets; accuracy on comparable 20-question sets rose from X to Y, with a documented error log" (replace X and Y with your numbers).
 - GitHub or portfolio items:
-  - A small program that enumerates every arrangement for a seating puzzle (Q11).
-  - A spreadsheet error log with a pivot table by topic and cause (Q10).
-  - A one-page note on an HR claim with conclusion, assumptions and an alternative explanation (Q13).
-  - Business rules turned into Excel or SQL conditions with edge-case tests (Q14).
+  - A small program that enumerates every arrangement for a seating puzzle ({{Q11}}).
+  - A spreadsheet error log with a pivot table by topic and cause ({{Q10}}).
+  - A one-page note on an HR claim with conclusion, assumptions and an alternative explanation ({{Q13}}).
+  - Business rules turned into Excel or SQL conditions with edge-case tests ({{Q14}}).
 - Honesty rules: do not invent scores, do not claim percentile ranks or test results you do not have; a mock-test score is a practice score, not a ranking.
 - In an interview: pick one artefact, explain a decision you made, and name one thing you got wrong and fixed. This is a template, so use your own real example.
 **Worked mini-example:** Interviewer: "How do you know you are good at this?" Template: "Three things. My log: [fill in first and latest scores]. A checker I wrote for [puzzle], which showed [real finding, for example that my first answer broke one clue]. And I can solve one aloud now if you like."
@@ -480,13 +480,41 @@ Gita shows the trap: comparing a blank (NULL) gives "unknown", which falls into 
 **Explain simply:**
 - Suggested thresholds (adjust to your target, confirmed format first):
   - Untimed fresh set of 20 across topics: at least 80% correct.
-  - Timed mixed mock (Part 11): at least 70% accuracy at or under 90 seconds per question on average (the same target used in Q6).
+  - Timed mixed mock (Part 11): at least 70% accuracy at or under 90 seconds per question on average (the same target used in {{Q6}}).
   - New-variant test: change numbers or clues on questions you solved before and solve them correctly at least 7 of 10 times.
   - Explanation test: explain two solved puzzles aloud in under 2 minutes each, with answer, steps and check.
-  - No topic below 50% on the Q18 diagnostic.
+  - No topic below 50% on the {{Q18}} diagnostic.
 - Stop rule: all thresholds met on two checks, a week or more apart, using unseen questions. Then keep about 20 to 30 minutes, 2 or 3 times a week, as maintenance (our suggestion).
 - The reason to stop: reasoning gates are only one part of the process, and analyst interviews also test SQL, Excel and portfolio evidence. Time spent beyond the targets has a smaller payoff than time on those.
 - Exception: if a specific target round is very reasoning-heavy and you are below its bar, keep practising and say why.
 **Worked mini-example:** Week 11 check: untimed 17 of 20 (85%), timed 15 of 20 correct in 28 minutes (75%, 84 seconds each), variants 8 of 10, explanations fine, lowest topic 60%. All met. Week 12 repeats on new questions and meets them again. Result: from week 13, reasoning drops to 25 minutes, three times a week, and daily SQL and portfolio time goes up.
 **Likely follow-ups:** 1) *What if you pass the thresholds but fail a real test?* Review that test's format and errors; your thresholds were a proxy and need updating. 2) *What if 12 weeks is too long?* Shorten with the same method; the 12 weeks is a planning assumption, not a norm.
 **Common mistakes / traps:** Moving the goal posts forever; stopping after one lucky set; using questions you have already seen; dropping practice completely and losing speed.
+
+### Q24 ⭐⭐ 🟡 Live round: "Four people, A, B, C and D, present in slots 1 to 4. A presents before B. C is neither first nor last. D presents immediately after C. Who is in which slot?" Then the interviewer says, "Now add: B does not present second." Talk through how you handle it.
+**Asked at:** commonly asked (no company-specific report found). This is a typical think-aloud format with a follow-up constraint, written for this book; it is not a reported company question.
+**What the interviewer is checking:** Whether you notice that the first set of clues does not give one answer, state your assumptions, and reuse your work when a clue is added.
+**Say this in the interview:** "I assume one person per slot and no ties. C must be in slot 2 or 3, with D right after. That leaves two orders, A B C D and A C D B, so the only certain fact so far is that A is first. With your new clue, B cannot be second, so the order is A C D B."
+**Answer:** **First stage: not unique (A B C D or A C D B); only "A presents first" is certain. After the new clue: A, C, D, B.**
+**Step-by-step reasoning:**
+1. State the assumptions aloud: four slots, one person each, "before" means any earlier slot, "immediately after" means the very next slot.
+2. Start with the tightest clue: C is in slot 2 or 3, and D takes the next slot.
+3. Case 1: C = 2, D = 3. A and B take slots 1 and 4, and A is before B, so A C D B.
+4. Case 2: C = 3, D = 4. A and B take slots 1 and 2, so A B C D.
+5. Say that two orders fit, and name what is common to both (A is first).
+6. Add the new clue: B is not second. Case 2 fails, so A C D B is the only order.
+
+```
+Slot:           1   2   3   4
+Before new clue A   C   D   B
+            or  A   B   C   D
+After new clue  A   C   D   B
+```
+
+**Fast method (30 seconds):** Place the C-D block in slots 2-3 or 3-4, then drop A and B into the two gaps in the order A, B.
+**Check:** Verified by script over all 24 orders: two fit the first three clues, one fits after the new clue.
+**Explain simply:**
+- A puzzle can have more than one answer. Saying so, and naming what is certain, is a correct reply.
+- A new constraint only removes cases; keep your earlier cases on paper so you do not start again.
+**Likely follow-ups:** 1) *Now replace that clue with "A does not present first".* No order fits, because A was first in both cases; say the clues contradict each other and show the two cases. 2) *What clue would you add to make it unique?* Any clue true in one case only, for example "B presents last" or "C presents third".
+**Common mistakes / traps:** Stopping at the first order that works; silently assuming A and B are neighbours; restarting from zero when the new clue arrives.

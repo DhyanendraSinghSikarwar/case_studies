@@ -149,7 +149,7 @@
 **Explain simply:**
 - Part-to-whole: the first word is a piece of the second.
 - A table is made of rows and columns; each row holds cells.
-**Likely follow-ups:** *Cell is to row as ? is to table.* Both row and column are parts of a table, so the item would need options that separate them; the natural reading is row (a cell is part of a row, a row is part of a table). Hand-checked.
+**Likely follow-ups:** *Cell is to Row as Row is to what?* Table: a cell is part of a row, and a row is part of a table, so the same part-to-whole link holds one level up. Hand-checked.
 **Common mistakes / traps:** Picking Column because it "goes with" row (word association), or Cell by reversing the direction.
 
 ### Q10 ⭐⭐⭐ 🟢 Find the odd one out among these Excel functions: COUNTIF, SUMIF, AVERAGEIF, VLOOKUP, SUMIFS.
@@ -248,7 +248,7 @@
 - Letter track: convert letters to positions (A=1 to Z=26) and look at the gaps. Number track: look at differences, ratios, squares and cubes.
 - Why split: one rule in two small parts is far easier than one big rule, and a mistake in one part cannot hide behind the other.
 - If they seem unrelated, check these in order: does the number equal the letter's position, or a function of it (B2, D4 ...)? Does the number equal the term's place (1st, 2nd, 3rd) times something? Do letters and numbers actually alternate as one series (A 1 B 4 C 9 reads as two interleaved lists)? Does a letter wrap past Z back to A?
-- Worked mini-example: B2, D6, F12, H20 (a practice item). Letters B, D, F, H are 2, 4, 6, 8 (step 2). Numbers 2, 6, 12, 20 have differences 4, 6, 8, so the next is 30. Here the number is also the product of neighbouring even numbers (1x2, 2x3, 3x4, 4x5), so the tracks are linked: letter position 2k with number k(k+1).
+- Worked mini-example: B2, D6, F12, H20 (the series in {{Q13}}). Letters B, D, F, H are 2, 4, 6, 8 (step 2). Numbers 2, 6, 12, 20 have differences 4, 6, 8, so the next is 30. Here the number is also the product of neighbouring even numbers (1x2, 2x3, 3x4, 4x5), so the tracks are linked: letter position 2k with number k(k+1).
 **Likely follow-ups:** 1) *What if only one track is regular?* Answer from that track, and say the other looks like noise or a distractor. 2) *How long do you spend?* Our suggestion: about 40 to 60 seconds, then guess and move on.
 **Common mistakes / traps:** Forcing one rule over the whole term; forgetting that the number track may count the term number, not the letter value.
 
@@ -456,7 +456,7 @@
 - Simplest means fewest steps and no strange constants. Doubling is one step; rule B needs two layers.
 - Tie-breakers: (1) check the answer options, because often only one of the rival values is offered (our suggestion, not a guarantee); (2) a longer given series removes the ambiguity, so more terms mean less doubt; (3) if still tied, take the simplest rule and move on.
 **Worked mini-example:** 2, 4, 8, 16, 32 (doubling) and 2, 4, 8, 14, 22 (differences 2, 4, 6, 8) agree on three terms and split on the fourth. Shown by script.
-**Likely follow-ups:** If the options are 14, 16 and 18, which? Both 14 and 16 fit, so look for the setter's intent: doubling is the simplest, so 16; say you assumed the simplest rule. If the series is 2, 4, 8, 14, ? then rule B is now forced, next is 22.
+**Likely follow-ups:** If the options are 14, 16 and 18, which? Both 14 and 16 fit, so look for the setter's intent: doubling is the simplest, so 16; say you assumed the simplest rule. If the series is 2, 4, 8, 14, ? then doubling no longer fits and rule B does, so the next term is 22.
 **Common mistakes / traps:** Spending two minutes proving the rule is the only one. Also picking a clever, complicated rule when a plain one fits.
 
 ### Q28 ⭐⭐ 🟢 A test gives 20 series, analogy and classification questions in 15 minutes. How many seconds can you spend per question, and what is your rule for skipping?
@@ -545,7 +545,7 @@
 **Check:** Verified by script: B plus 3 each time generates B, E, H, K, N, Q, T, W; only the 7th term differs from the given one.
 **Explain simply:**
 - This is like spotting an outlier: first learn the normal pattern, then see what breaks it.
-- The two odd differences (+2, +4) are a signature of one swapped term, since they add up to 6 = 2 x 3.
+- The two odd differences (+2, +4) are a signature of one wrong term, since they add up to 6 = 2 x 3.
 **Likely follow-ups:** In B, E, H, L, N, Q, T which is wrong? L (12) should be K (11).
 **Common mistakes / traps:** Blaming W because it is the last term, or saying two terms are wrong.
 
@@ -735,7 +735,7 @@
 3. So the rule is Col 1 x Col 1 - Col 2.
 4. Row 4: 8 x 8 = 64; 64 - 5 = 59.
 **Fast method (30 seconds):** Numbers that grow faster than steadily (22, 32, 47 for inputs 5, 6, 7) hint at squares. Compare to squares, then see what is left over.
-**Check:** Rule re-applied to rows 1 to 3 (22, 32, 47, all match). A script search over formulas with small whole coefficients (squares and product of the columns, each column, and a constant) found two other fits, but each needs six non-zero terms and they give 56 and 62; Col 1 squared minus Col 2 is by far the simplest, so it is the rule used.
+**Check:** Rule re-applied to rows 1 to 3 (22, 32, 47, all match). A script search over formulas with small whole coefficients (squares and product of the columns, each column, and a constant) found no other rule that needs only a couple of terms; the other fits need five or six terms (for example, giving 56 or 62). Col 1 squared minus Col 2 is by far the simplest, so it is the rule used.
 **Explain simply:**
 - Three rows that fit one rule give good evidence; the fourth row is the prediction.
 - "Squared" means a number multiplied by itself.
@@ -762,7 +762,7 @@
 **Say this in the interview:** "Both ask what rule produces these values. A series puzzle has one exact rule; real data has trend, repeating seasonality and noise, and I must test a pattern, not just spot it."
 **Answer:** **Series puzzles train the same habits as trend, seasonality and anomaly spotting, but real data is noisy, has no guaranteed single rule, and needs checking before you trust a pattern.**
 **Explain simply:**
-- Trend means a steady drift up or down; seasonality means a pattern that repeats on a calendar cycle (like weekly sales peaks). An anomaly is a point that breaks the pattern, like the wrong term in "B, E, H, K, N, Q, S, W" (S should be T).
+- Trend means a steady drift up or down; seasonality means a pattern that repeats on a calendar cycle (like weekly sales peaks). An anomaly is a point that breaks the pattern, like the wrong term in "B, E, H, K, N, Q, S, W" from {{Q32}} (S should be T).
 - Same moves: split into tracks (a letter track and a number track is like separating trend from seasonal part), compare each term with the previous one (differences), and check the rule against every point.
 - Where it breaks down: a puzzle has exactly one intended rule and no errors; data has randomness, missing values and several rules that fit equally well. A fitted pattern can be a coincidence, so we validate on held-back data and ask the business whether a cause exists.
 - An outlier in data may be a real event or a data entry error; the puzzle never makes you decide that.
