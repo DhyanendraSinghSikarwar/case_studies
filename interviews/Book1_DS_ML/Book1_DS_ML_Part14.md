@@ -1,12 +1,9 @@
 # Book 1 — Part 14: Statistics Deep Dive II
 
 **Topic:** Probability puzzles, conditional probability & Bayes, Markov chains, random walks, order statistics, regression diagnostics, Bayesian statistics, sequential testing, CUPED / variance reduction, Monte Carlo simulation
-**Target:** >=50 questions  |  **Actual:** 62 (⭐⭐⭐ 19, ⭐⭐ 26, ⭐ 17)  |  **Date:** 2026-10-20
+**Actual:** 63 (⭐⭐⭐ 17, ⭐⭐ 30, ⭐ 16)  |  **Date:** 2026-12-24
+**Versions:** code re-run on NumPy 2.5, SciPy 1.18, scikit-learn 1.10, statsmodels 0.15.
 **Scope note:** Distributions, sampling, estimators, CLT, CIs, classical tests and power belong to Part 13; A/B and causal design belong to Part 10.
-
----
-
-> Dedupe pass: removed 1 cross-part duplicate(s); renumbered Q1–Q62.
 
 ---
 
@@ -103,7 +100,7 @@ print("stay", (pick == car).mean(), "switch", (pick != car).mean())  # switching
 
 **Common mistakes:** Saying 50/50; ignoring that the host's choice is constrained.
 
-### Q5 ⭐⭐⭐ 🟡 Expected number of rolls of a fair die until you see every face at least once (coupon collector), and how does it scale with n?
+### Q5 ⭐⭐ 🟡 Expected number of rolls of a fair die until you see every face at least once (coupon collector), and how does it scale with n?
 **Asked at:** Typical (prep sources): Quant puzzles, Optiver/Jane Street style, product cos (DataInterview)
 **Say this first (1 line):** For a 6-sided die it is 14.7 rolls; in general n·H_n ≈ n·ln n + 0.577n, which is O(n log n).
 
@@ -165,7 +162,7 @@ print("P(ham), P(spam):", nb.predict_proba(cv.transform(["free prize meeting"]))
 
 **Common mistakes:** Forgetting smoothing; multiplying raw probabilities (underflow); claiming the features must truly be independent; trusting the predicted probabilities.
 
-### Q7 ⭐⭐⭐ 🟡 Expected number of fair-coin tosses until you see HH vs HT: why are they different?
+### Q7 ⭐⭐ 🟡 Expected number of fair-coin tosses until you see HH vs HT: why are they different?
 **Asked at:** Typical (prep sources): Quant firms, Jane Street style, product cos
 **Say this first (1 line):** HH takes 6 tosses on average and HT only 4, because after a miss HT can reuse the toss but HH cannot.
 
@@ -195,7 +192,7 @@ print("HH", np.mean([wait([1, 1]) for _ in range(20000)]), "HT", np.mean([wait([
 
 **Common mistakes:** Saying both are 4 because "each has probability 1/4"; not setting up the state equations.
 
-### Q8 ⭐⭐⭐ 🟡 Boy-or-girl puzzle: a family has two children and at least one is a boy: probability both are boys? What if you know the older one is a boy?
+### Q8 ⭐⭐ 🟡 Boy-or-girl puzzle: a family has two children and at least one is a boy: probability both are boys? What if you know the older one is a boy?
 **Asked at:** Typical (prep sources): Conditional-probability classic at product cos and trading firms
 **Say this first (1 line):** 1/3 if you only know "at least one is a boy", and 1/2 if you know the older one is a boy.
 
@@ -512,8 +509,8 @@ print("n for +-0.001 on a p=0.5 estimate:", int((1.96 * 0.5 / 0.001) ** 2))
 
 | Prior | Data 3/20 | Data 300/2000 |
 |---|---|---|
-| Beta(1,1) flat | mean 0.182, CrI [0.055, 0.363] | mean 0.150, CrI [0.135, 0.166] |
-| Beta(20,180) (n_prior=200) | mean 0.105, CrI [0.068, 0.148] | mean 0.146, CrI [0.131, 0.161] |
+| Beta(1,1) flat | mean 0.182, CrI [0.054, 0.363] | mean 0.150, CrI [0.135, 0.166] |
+| Beta(20,180) (n_prior=200) | mean 0.105, CrI [0.068, 0.148] | mean 0.145, CrI [0.131, 0.160] |
 | Beta(200,1800) (n_prior=2000) | mean 0.101, CrI [0.088, 0.114] | mean 0.125, CrI [0.115, 0.135] |
 
 - Small n (3/20) with a flat prior gives a very wide interval; the informative prior shrinks it toward 10%. At n = 2000 the flat and moderate priors agree; only the very strong prior (worth 2000 observations) still pulls the answer.
@@ -527,7 +524,7 @@ print("n for +-0.001 on a p=0.5 estimate:", int((1.96 * 0.5 / 0.001) ** 2))
 
 **Common mistakes:** Saying priors are subjective so Bayes is invalid; choosing a very strong prior without justification; not checking sensitivity.
 
-### Q19 ⭐⭐⭐ 🔴 You test positive twice on independent tests, or the test is run on a high-risk group: how do you update the posterior? Where does the independence assumption break?
+### Q19 ⭐⭐ 🔴 You test positive twice on independent tests, or the test is run on a high-risk group: how do you update the posterior? Where does the independence assumption break?
 **Asked at:** Likely (expert gap-check): Follow-up to the medical-test question; senior DS loops
 **Say this first (1 line):** Update in odds form: posterior odds = prior odds × likelihood ratio, repeated for each independent test; with 99%/95% a second positive takes 1% to ~80%, and high-risk people start from a higher prior so the answer is higher still.
 
@@ -742,7 +739,7 @@ print("p=.45  sim:", sim(i, N, p), " theory:", (ruin, dur))
 - Stock modelling: price changes as unpredictable increments is the random-walk (efficient market) idea: variance grows linearly with time, so volatility scales with √t (annual vol ≈ daily vol × √252). Real prices are better modelled with log-returns (geometric Brownian motion, prices stay positive); real markets have fat tails and volatility clustering.
 - In 2D it is still recurrent; in 3 or more dimensions it is transient.
 
-**Example:** A trader betting Rs 1 on a fair coin with a Rs 5 profit target (a = 5) and a Rs 3 stop-loss (b = 3) reaches the target first with probability b/(a+b) = 3/8 = 37.5%, after ab = 15 bets on average (the code below uses a = 3, b = 5). The nearer barrier is hit more often, even though the game is fair.
+**Example:** A trader betting Rs 1 on a fair coin with a Rs 3 profit target (a = 3) and a Rs 5 stop-loss (b = 5) reaches the target first with probability b/(a+b) = 5/8 = 62.5%, after ab = 15 bets on average. The nearer barrier is hit more often, but the loss is bigger when it happens, so the expected profit is still zero.
 
 **Code:**
 ```python
@@ -921,7 +918,7 @@ print("p-value (z-test)    :", proportions_ztest([kB, kA], [nB, nA])[1].round(3)
 | Winsorizing / capping | Clip extreme values at, say, the 99th percentile | Heavy tails (revenue); accept a small bias for a big variance cut (Q50) |
 | Control variates | Subtract any variable with a known mean that correlates with Y | The general trick; CUPED is the special case where X is pre-period Y |
 | More data / longer run | Variance falls as 1/n | Last resort; it costs time |
-- They stack: stratify, then CUPED, then winsorize.
+- They stack: stratify at design time, cap the raw metric (and the covariate) with a rule fixed in advance, then apply CUPED to the capped values.
 - All except winsorizing keep the effect estimate unbiased.
 - Lower variance means a smaller minimum detectable effect or fewer days.
 
@@ -961,7 +958,7 @@ print("reduction:", round(1 - y_cuped.var() / y.var(), 3), " rho^2:", round(np.c
 - **Ratio metrics:** yes, but not directly. Use the delta method on the numerator and denominator, apply CUPED to each, or linearize the ratio first (Q61).
 - Fit θ on pooled data from both arms (or per-arm and average), not on a post-hoc subset.
 
-**Example:** 30% of users are new. In my simulation, CUPED cut variance by 56% on the full sample but only by about 39% overall once the new users were mean-imputed (they contribute nothing).
+**Example:** With history for everyone, CUPED cut variance by 56% (Q32's data). With 30% new users, mean-imputed with a flag, the same setup gives only about 39%, because new users get no reduction.
 
 **Code:**
 ```python
@@ -983,6 +980,7 @@ print("variance reduction with indicator:", round(1 - y_adj.var() / y.var(), 3))
 **Follow-ups:**
 - *Is a longer lookback always better?* Not always: correlation decays with distance; test 1, 2, 4 weeks and pick on variance reduction.
 - *Does CUPED change the estimand?* No, same average treatment effect, smaller standard error.
+- *Can an ML model's prediction be the covariate?* Yes, if every input is known before assignment (DoorDash calls this CUPAC). Train on earlier data or cross-fit, and compare the variance reduction with plain CUPED to see if the extra pipeline pays off.
 
 **Common mistakes:** Using in-experiment data as the covariate; fitting θ only on the control arm after peeking at results; dropping new users (introduces selection bias).
 
@@ -1028,7 +1026,7 @@ print("OBF bounds:", (calib(1/np.sqrt(t)) / np.sqrt(t)).round(2))
 
 **Common mistakes:** Treating "peek only 3 times" as safe at 1.96; changing the look schedule after seeing data; forgetting that the effect estimate after early stopping is biased upward.
 
-### Q35 ⭐⭐ 🟡 Does multicollinearity hurt prediction? How do ridge regression and PCA regression deal with it versus dropping variables?
+### Q35 ⭐⭐⭐ 🟡 Does multicollinearity hurt prediction? How do ridge regression and PCA regression deal with it versus dropping variables?
 **Asked at:** Typical (prep sources): Prepfully multicollinearity answers; Indian product cos
 **Say this first (1 line):** Multicollinearity does not hurt prediction much as long as new data has the same correlation pattern; it hurts interpretation, because coefficients and standard errors become unstable.
 
@@ -1152,7 +1150,7 @@ Output of this run: DW 0.59, Ljung-Box p 0.0, naive SE 0.287, HAC SE 0.597 (sing
 - Bad regions (some piece > 1/2): both cuts left of 1/2 (area 1/4), both right of 1/2 (area 1/4), or the cuts more than 1/2 apart (two corner triangles, total area 1/4). They do not overlap, so P(bad) = 3/4 and P(triangle) = 1/4.
 - Equivalent view: the three sorted-cut piece lengths are uniform on the simplex a + b + c = 1; the triangle condition picks the middle triangle, 1/4 of its area.
 
-**Example:** Cutting at random gives a usable triangle only 1 time in 4, so a quick simulation of 10^6 sticks should land near 0.25 (it did: 0.2507).
+**Example:** Cutting at random gives a usable triangle only 1 time in 4, so a quick simulation of 10^6 sticks should land near 0.25 (it did: 0.2497).
 
 **Code:**
 ```python
@@ -1161,7 +1159,7 @@ rng = np.random.default_rng(0)
 u = np.sort(rng.random((10**6, 2)), axis=1)
 a, b, c = u[:, 0], u[:, 1] - u[:, 0], 1 - u[:, 1]
 print(((a < .5) & (b < .5) & (c < .5)).mean())
-# 0.250681
+# 0.24969
 ```
 
 **Follow-ups:**
@@ -1182,7 +1180,7 @@ print(((a < .5) & (b < .5) & (c < .5)).mean())
 | Jeffreys prior Beta(0.5, 0.5) | (k+0.5)/(n+1) | 10.5/11 = 0.955 |
 | Informative Beta(5,5) (a believed-fair coin) | (k+5)/(n+10) | 15/20 = 0.75 |
 - MLE has zero uncertainty at the boundary and would assign 0 probability to tails; that is dangerous in classifiers (zero-frequency problem).
-- Prior = pseudo-counts: Beta(a, b) acts as a imaginary heads and b imaginary tails seen before.
+- Prior = pseudo-counts: Beta(a, b) acts like a heads and b tails already seen (imaginary ones).
 - As n grows the prior washes out; with 10 flips it matters a lot.
 - The honest answer reports uncertainty too: posterior Beta(11, 1) has a 95% equal-tailed interval of about 0.72 to 1.00.
 
@@ -1250,7 +1248,7 @@ print("var :", tot.var().round(0), "theory", lam*s**2 + lam*mu**2)
 - Rank by the posterior mean, or by a lower credible bound (e.g. 5th percentile) if you want to be cautious about unproven items.
 - This is the Beta-Binomial analogue of the James-Stein estimator and of partial pooling (Q60); it reduces total squared error even though each estimate is biased.
 
-**Example:** 500 items with true CTR around 11% (prior Beta(20,180)) and 5 to 2,000 impressions each. The fitted prior is about Beta(16.7, 150.2). Mean squared error vs the true CTR: raw 0.00031, shrunk 0.00011. The top 5 by raw CTR had mostly tiny n (18, 18, 62, 179, 393 impressions); after shrinkage their estimates dropped from 18 to 28% to between 11 and 17%.
+**Example:** 500 items with true CTR around 10% (prior Beta(20,180)) and 5 to 2,000 impressions each. The fitted prior is about Beta(16.7, 150.2). Mean squared error vs the true CTR: raw 0.00031, shrunk 0.00011. The top 5 by raw CTR had mostly tiny n (18, 18, 62, 179, 393 impressions); after shrinkage their estimates dropped from 18 to 28% to between 11 and 17%.
 
 **Code:**
 ```python
@@ -1275,7 +1273,7 @@ print("MSE raw %.5f  shrunk %.5f" % (((raw - p)**2).mean(), ((post - p)**2).mean
 
 **Common mistakes:** Sorting by raw mean; using a fixed arbitrary prior like Beta(1,1) that is far from the real base rate; using the sample variance as tau² without subtracting sampling noise.
 
-### Q42 ⭐⭐ 🟡 AI-era: an LLM benchmark shows 83/100 correct for model A vs 80/100 for model B. How do you give a credible interval and decide if A is better? How would you review an LLM-generated statistical analysis for errors?
+### Q42 ⭐⭐⭐ 🟡 AI-era: an LLM benchmark shows 83/100 correct for model A vs 80/100 for model B. How do you give a credible interval and decide if A is better? How would you review an LLM-generated statistical analysis for errors?
 **Asked at:** Likely (expert gap-check): 2025-2026 GenAI evaluation roles at product cos
 **Say this first (1 line):** 83 vs 80 out of 100 is well within noise: the 95% intervals overlap a lot and P(A better) is only about 0.7, so I would say the data does not show A is better.
 
@@ -1283,8 +1281,8 @@ print("MSE raw %.5f  shrunk %.5f" % (((raw - p)**2).mean(), ((post - p)**2).mean
 - Each score is a binomial proportion. With a Beta(1,1) prior the posterior is Beta(1 + k, 1 + n − k): A is Beta(84, 18), B is Beta(81, 21).
 - 95% credible intervals: A is 0.744 to 0.891, B is 0.711 to 0.866. They overlap heavily, and both are about ±7 points wide.
 - Compare them directly: sample both posteriors; P(A > B) ≈ 0.71 and the 95% interval for A − B is about −0.08 to +0.14, which contains zero.
-- Because the same test questions are given to both models, the proper comparison is paired (McNemar or a paired bootstrap on per-question wins); it is more powerful than treating them as independent.
-- To tell a 3-point gap you need roughly thousands of questions (the SE of a difference of two proportions at n = 100 is about 0.055). Also watch for contamination, prompt sensitivity and run-to-run variance.
+- Because the same test questions are given to both models, the proper comparison is paired (McNemar or a paired bootstrap on per-question wins; Part 3 Q35); it is more powerful than treating them as independent.
+- To tell a 3-point gap you need roughly thousands of questions (the SE of a difference of two proportions at n = 100 is about 0.055). Also watch for contamination, prompt sensitivity and run-to-run variance (repeated runs are not new questions: Part 13 Q62).
 
 **Example:** If the same 83% vs 80% had come from 3,000 questions per model, the SE of the difference would be about 0.010 and z ≈ 3.0, so the gap would be convincing. At 100 questions it is not (hand-computed, illustrative).
 
@@ -1496,7 +1494,7 @@ print("at least one ace:", round(1 - comb(48, 5) / tot, 4))
 **Then explain:**
 - **St. Petersburg:** flip until the first tail; payoff 2^k if the first tail is on flip k. EV = Σ (½)^k·2^k = ∞, but a typical outcome is tiny. Resolution: people maximise expected utility (log wealth), or the bank has finite money. With log utility the game is worth only a few units.
 - **Kelly criterion:** maximise the expected log growth E[log(wealth)]. For a bet paying b-to-1 with win probability p and q = 1 − p: f* = p − q/b = (bp − q)/b. For even-money bets f* = 2p − 1.
-- Betting more than Kelly increases risk without more growth and eventually loses; twice Kelly gives zero growth. Many practitioners use half-Kelly to cope with estimation error.
+- Betting more than Kelly adds risk and lowers growth; at about twice Kelly growth is roughly zero, and beyond that you lose in the long run. Many practitioners use half-Kelly to cope with estimation error.
 - Never bet when the edge is negative; EV > 0 does not mean you should bet everything (gambler's ruin, Q26).
 
 **Example:** A coin wins even money with p = 0.55: f* = 0.10, so bet 10% of the bankroll each time. The log-growth per bet is 0.0050 at 10% and −0.089 (shrinking wealth) at 50%.
@@ -1559,7 +1557,7 @@ print("eps-greedy regret:", np.mean([run("eg", seed=i) for i in range(20)]).roun
 
 ### Q50 ⭐ 🟡 Winsorizing, capping and trimming outliers: how do they reduce variance and what bias do they introduce?
 **Asked at:** Likely (expert gap-check): Booking, Zalando, Spotify experimentation
-**Say this first (1 line):** Winsorizing clips extreme values to a percentile, capping sets a fixed ceiling, and trimming drops them; all three cut variance a lot for heavy-tailed metrics but introduce a downward bias in the mean.
+**Say this first (1 line):** Winsorizing clips extreme values to a percentile, capping sets a fixed ceiling, and trimming drops them; all three cut variance for heavy-tailed metrics but introduce a downward bias in the mean.
 
 **Then explain:**
 - **Winsorizing:** replace values above the p-th percentile (and/or below the (100−p)th) with that percentile. Keeps all rows.
@@ -1637,7 +1635,7 @@ print("Cook matches statsmodels:", np.allclose(D, res.get_influence().cooks_dist
 - To get β_x in y ~ x + Z: (1) regress x on Z and keep the residuals x̃; (2) regress y on Z and keep the residuals ỹ; (3) regress ỹ on x̃. The slope equals the full-model β_x exactly (and so do the residuals).
 - That is why a coefficient is a "partial" effect: it uses only the part of x that Z cannot explain. If x is almost explained by Z, x̃ has little variance and the SE is huge (multicollinearity, Q35).
 - Regressing y on x alone without Z gives a different slope (omitted-variable bias) unless x and Z are uncorrelated.
-- **CUPED link:** in an experiment, y ~ treatment + pre-period X. By FWL, the treatment effect equals the slope of (y with X removed) on (treatment with X removed). Because randomization makes treatment independent of X, removing X from y just cuts noise and does not change the estimate: that is CUPED = regression adjustment.
+- **CUPED link:** in an experiment, y ~ treatment + pre-period X. By FWL, the treatment effect equals the slope of (y with X removed) on (treatment with X removed). Because randomization makes treatment independent of X, removing X from y mainly cuts noise: that is CUPED as regression adjustment. In a finite sample the two numbers differ slightly, because CUPED fits θ without the treatment term.
 
 **Example:** Let y = 2x + 3z + noise with z correlated with x. Full-model β_x = 2.0443; FWL gives the identical 2.0443.
 
@@ -1804,7 +1802,7 @@ print("absorption probs (ruin, win):\n", N @ R)
 - **mSPRT (mixture sequential probability ratio test):** average the likelihood ratio over a prior on the effect (a Gaussian mixture), giving a statistic Λ_n. Under H0, Λ_n is a nonnegative martingale with mean 1, so by Ville's inequality P(Λ_n ≥ 1/α for some n) ≤ α. Reject the first time Λ_n ≥ 1/α. The always-valid p-value is p_n = min over t ≤ n of 1/Λ_t.
 - **Confidence sequences:** intervals that cover the true effect at all times simultaneously with probability ≥ 1 − α (a time-uniform guarantee); they are wider than a fixed-n interval and shrink slightly slower than 1/√n (roughly √(log n / n) for mixture boundaries).
 - **Versus group sequential:** group sequential needs a maximum sample size, a fixed look schedule and alpha spending (Q34), and is more powerful at the planned looks. mSPRT needs none of that, works for any stopping rule, and costs some power; its result is not tied to one planned sample size.
-- Sequential testing in commercial platforms is built on this idea (the Optimizely approach follows Johari et al.); τ² is usually tuned to the effect size you expect.
+- Some commercial platforms use this idea (Optimizely's Stats Engine follows Johari et al.); others offer group sequential tests, so check which one yours runs. τ² is usually tuned to the effect size you expect.
 
 **Example:** Normal data with known variance, τ² = 1, α = 0.05, 2,000 observations, 2,000 simulated tests: peeking at z > 1.96 at every step rejects a true null 56% of the time; mSPRT 3% (≤ 5%); with a true effect of 0.1 SD mSPRT detects it 85% of the time within the window.
 
@@ -1878,7 +1876,7 @@ print("control variate: var ratio", (cv.var() / f.var()).round(4), " mean", cv.m
 - **Algorithm:** from θ, propose θ' = θ + step·noise; compute log ratio = log p(θ'|data) − log p(θ|data) (the normalising constant cancels); accept if log u < ratio. Work in log space to avoid underflow.
 - **Tuning:** step too small means slow, random-walk exploration; too large means most proposals are rejected. Aim for roughly 20-40% acceptance (about 23% optimal in high dimensions, around 44% in 1-d).
 - **Burn-in:** discard the early draws before the chain reaches the typical set.
-- **Diagnostics:** (1) trace plots of several chains from different starting points should overlap like a "hairy caterpillar"; (2) R-hat compares between-chain to within-chain variance, and should be below about 1.01; (3) effective sample size (ESS) = n / (1 + 2Σρ_k) accounts for autocorrelation, since 5,000 correlated draws are worth far fewer independent ones.
+- **Diagnostics:** (1) trace plots of several chains from different starting points should overlap like a "hairy caterpillar"; (2) R-hat compares between-chain to within-chain variance, and should be below about 1.01 (Stan and ArviZ report a rank-normalised split R-hat, stricter than the basic version coded below); (3) effective sample size (ESS) = n / (1 + 2Σρ_k) accounts for autocorrelation, since 5,000 correlated draws are worth far fewer independent ones.
 - Also check the posterior against known cases (here the conjugate normal answer).
 
 **Example:** Normal mean with known σ = 1, prior N(0,10²), 30 observations, 4 chains from −5, 0, 5, 10. R-hat = 1.0002; posterior mean 1.875 (exact 1.878), SD 0.182 (exact 0.183); ESS of one chain ≈ 1,275 of 5,000 draws.
@@ -1951,7 +1949,7 @@ print("shrink weight on own data: min %.2f max %.2f" % (w.min(), w.max()))
 
 **Common mistakes:** Fixed effects per store with tiny samples (no pooling); pooling when groups are truly different; ignoring that τ is itself uncertain.
 
-### Q61 ⭐ 🔴 Delta method for ratio metrics (e.g. revenue per session) and its variance; how do you combine it with CUPED?
+### Q61 ⭐⭐ 🔴 Delta method for ratio metrics (e.g. revenue per session) and its variance; how do you combine it with CUPED?
 **Asked at:** Likely (expert gap-check): Spotify, Booking, Microsoft ExP
 **Say this first (1 line):** A ratio metric like revenue per session is a ratio of two averages over users, so you can't treat per-user ratios as independent; the delta method gives its variance from the variances and covariance of numerator and denominator, and CUPED is applied to each part (or to the linearised ratio).
 
@@ -1960,10 +1958,11 @@ print("shrink weight on own data: min %.2f max %.2f" % (w.min(), w.max()))
 - **Delta method** (first-order Taylor expansion of R):
   Var(R) ≈ (1/n)·[Var(X)/μ_Y² − 2μ_X·Cov(X,Y)/μ_Y³ + μ_X²·Var(Y)/μ_Y⁴].
 - Equivalent trick: linearise per user, ℓ_i = (X_i − R·Y_i)/μ_Y; then Var(R) ≈ Var(ℓ)/n, and you can run ordinary t-tests or CUPED on ℓ.
+- Part 13 Q54 covers the same method with a shorter example.
 - **With CUPED:** adjust X and Y with their pre-period values (or adjust the linearised ℓ with a pre-period linearised ℓ). The delta method then uses the adjusted variances and covariance.
 - **Wrong approach:** averaging per-user ratios X_i/Y_i (weights light users equally and answers a different question) or treating sessions as independent when they are clustered within users (SE too small).
 
-**Example:** 5,000 users; revenue per session = 2.95. Delta-method SE 0.0653; bootstrap SE 0.0652 (agree); the naive per-user-ratio SE 0.0602 is both a different estimand and mis-sized.
+**Example:** 5,000 users; revenue per session = 2.95. Delta-method SE 0.0653; bootstrap SE 0.0652 (agree); the per-user-ratio SE of 0.0602 looks smaller but belongs to a different quantity (the average of per-user ratios).
 
 **Code:**
 ```python
@@ -2026,4 +2025,61 @@ print("iid SE", sm.OLS(yg, Xg).fit().bse[1].round(4), " cluster SE",
 - *Why not always use robust SEs?* They are slightly noisy in small samples and unnecessary if the errors are really homoscedastic; most practitioners use HC3 or cluster by default.
 - *Do robust SEs change the point estimate?* No. For efficiency, use WLS if you know the variance structure.
 
-**Common mistakes:** Believing robust SEs fix bias; clustering at too fine a level; using cluster-robust with very few clusters; reporting HC SEs but still using a t-distribution with n − p degrees of freedom for tiny samples.
+**Common mistakes:** Believing robust SEs fix bias; clustering at too fine a level; using cluster-robust with very few clusters; with few clusters, using n − p degrees of freedom instead of about G − 1 (G = number of clusters).
+
+### Q63 ⭐⭐ 🟡 AI-era: an LLM judge says 15% of answers are bad, but you know the judge makes mistakes. How do you estimate the real rate, with a confidence interval?
+**Asked at:** Likely (expert gap-check): GenAI evaluation roles; no verified company report
+**Say this first (1 line):** I do not report the judge's number on its own. I have humans label a random sample, measure how the judge differs from them, and correct the judge's rate by that gap, with an interval that includes the uncertainty of the audit.
+
+**Then explain:**
+- A judge with errors gives a biased rate. With true rate π, sensitivity s and specificity c, the judge flags π·s + (1 − π)·(1 − c). Running it on more answers shrinks the interval around the wrong number.
+- **Correction on the rate (Rogan-Gladen):** π = (p_judge + c − 1) / (s + c − 1), with s and c estimated from the human-labelled sample. It is unstable when s + c is close to 1.
+- **Prediction-powered inference (PPI):** judge mean on the unlabelled items plus the mean of (human − judge) on the labelled items. The variance adds both parts. It needs no model of how the judge errs.
+- The audit sample must be random from the same traffic. If you sample flagged items more often, weight each item by the inverse of its sampling probability.
+- PPI beats "humans only" when the judge agrees well with humans. A poor judge adds little, or can even hurt without a tuned weight (PPI++).
+- Human labels are the reference here, so check human-human agreement too (Part 3 Q40). A new model or judge prompt needs a fresh audit.
+
+**Example:** In the simulation the true rate is 10.2%. The judge alone says 14.7% with a very tight interval that misses the truth. 500 human labels alone give 9.8% (7.2 to 12.4). Judge plus correction gives 10.3% (8.1 to 12.6), a somewhat narrower interval.
+
+**Code:**
+```python
+import numpy as np
+rng = np.random.default_rng(1)
+N, n = 20_000, 500                      # judged answers; how many of them humans also label
+bad = rng.random(N) < 0.10                                        # truth (unknown in real life)
+judge = np.where(bad, rng.random(N) < 0.80, rng.random(N) < 0.07)  # misses 20%, over-flags 7%
+gold = rng.choice(N, n, replace=False)                            # RANDOM audit sample
+rest = np.setdiff1d(np.arange(N), gold)                           # judged only
+y, f = bad[gold].astype(float), judge[gold].astype(float)
+
+def show(name, est, se):
+    print(f"{name:26s}{est:.3f}  95% CI [{est - 1.96*se:.3f}, {est + 1.96*se:.3f}]")
+
+p = judge[rest].mean()
+show("judge only (biased)", p, np.sqrt(p * (1 - p) / len(rest)))
+show("humans only, n=500", y.mean(), y.std(ddof=1) / np.sqrt(n))
+
+# judge on the rest + average human-minus-judge error on the audit sample
+ppi = p + (y - f).mean()
+se = np.sqrt(judge[rest].astype(float).var(ddof=1) / len(rest) + (y - f).var(ddof=1) / n)
+show("judge + correction (PPI)", ppi, se)
+
+sens, spec = f[y == 1].mean(), 1 - f[y == 0].mean()               # Rogan-Gladen point estimate
+print(f"audit: sensitivity {sens:.2f}, specificity {spec:.2f}, Rogan-Gladen {(p + spec - 1)/(sens + spec - 1):.3f}")
+print(f"true rate in this data    {bad.mean():.3f}")
+```
+Output:
+```
+judge only (biased)       0.147  95% CI [0.142, 0.152]
+humans only, n=500        0.098  95% CI [0.072, 0.124]
+judge + correction (PPI)  0.103  95% CI [0.081, 0.126]
+audit: sensitivity 0.90, specificity 0.94, Rogan-Gladen 0.104
+true rate in this data    0.102
+```
+
+**Follow-ups:**
+- *Comparing two model versions?* Audit both arms the same way and correct each, or apply PPI to the paired difference; the judge's error rate may differ between versions.
+- *How big should the audit be?* It depends on the judge's disagreement rate and the margin you need. Start with a few hundred, look at the interval, and add labels if it is too wide.
+- *Why not just improve the judge?* Do that too, but a better judge still has some error, and the audit is how you know how much.
+
+**Common mistakes:** quoting the judge's rate with a tiny interval, auditing only the flagged answers (then misses are invisible), and reusing the items you tuned the judge prompt on.
