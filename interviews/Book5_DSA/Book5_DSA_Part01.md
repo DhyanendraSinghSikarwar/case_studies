@@ -2,7 +2,7 @@
 
 **Topic:** Python DSA for product-company interviews: two-sum family and complement lookup, frequency counting, anagram grouping, duplicates and set membership, prefix and suffix products, subarray sums with a hashmap, longest consecutive sequence, top-k frequent, majority element and Boyer-Moore, in-place array rewrites (remove duplicates, move zeroes, rotate, next permutation), index-as-marker and matrix encoding tricks, hash-key design (tuples, sorted strings, counts), Python dict and set internals, collisions and ordering, Counter and defaultdict idioms, sorting versus hashing trade-offs, and concept-level notes on randomised hashing (Bloom filter)
 
-**Target:** 50  |  **Actual:** 50 (⭐⭐⭐ 16, ⭐⭐ 20, ⭐ 14)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 50  |  **Actual:** 52 (⭐⭐⭐ 14, ⭐⭐ 25, ⭐ 13)  |  **Date:** 2026-10-27, refreshed 2026-12-24  |  **Status:** Answered
 
 Scope note: this part owns arrays, hash maps and hash sets, frequency counting, in-place array rewrites and the prefix-sum-plus-hashmap pattern in its basic form. Part 2 owns two pointers and sliding window; Part 3 strings (anagram and isomorphism questions here are about hashing, not string algorithms); Part 4 stacks, queues and monotonic stacks; Part 5 binary search; Part 6 linked lists; Part 7 trees; Part 8 heaps, intervals and greedy (no interval questions here; heaps appear only as the top-k alternative to bucket counting); Part 9 graphs; Parts 10 and 11 dynamic programming; Part 12 backtracking, tries and bit manipulation (the XOR question here is a prefix-hashmap question); Part 13 owns deep prefix sums, matrices and grids, math and randomised algorithms (this part uses prefix sums only with a hashmap and the Bloom filter only as a concept); Part 14 owns full design problems (LRU, LFU, rate limiter), so the randomised-set questions here are limited to the list-plus-dict trick. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example. Questions are paraphrased from well-known problems and named by common names only.
 
@@ -15,7 +15,7 @@ Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for neetcode.io) so no p
 
 **Pattern:** Hash set for membership ("have I seen this?"). Sorting is the alternative: equal values become neighbours.
 
-**Say this first (1 line):** "One pass with a set: the first value already in the set is a duplicate, O(n) time and O(n) space; if memory matters I sort and compare neighbours in O(n log n) with O(1) extra space."
+**Say this first (1 line):** "One pass with a set: the first value already in the set is a duplicate, O(n) time and O(n) space; if memory matters I sort in place and compare neighbours in O(n log n), which needs far less space than a set."
 
 **Brute force:** Compare every pair. O(n^2) time, O(1) space. At n = 10^5 that is about 5 x 10^9 comparisons. Too slow.
 
@@ -30,7 +30,7 @@ Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for neetcode.io) so no p
 |---|---|---|
 | Pairs | O(n^2) | O(1) |
 | Hash set | O(n) average, O(n^2) worst case if hashes collide badly (not for ints in practice) | O(n) |
-| Sort then scan | O(n log n) | O(1) with `nums.sort()` in place, O(n) with `sorted` (Timsort needs up to n/2 temp space anyway) |
+| Sort then scan | O(n log n) | O(1) only with a true in-place sort such as heapsort; `nums.sort()` (Timsort) can use up to n/2 temporary slots, so O(n) worst case; `sorted` also copies the list |
 
 **When each wins:**
 - Set: default. Fastest on random data and exits early.
@@ -69,7 +69,7 @@ def dup_len(nums):
 
 
 def dup_sort(nums):
-    s = sorted(nums)  # copy, input untouched; use nums.sort() for O(1) extra if allowed
+    s = sorted(nums)  # copy, input untouched; use nums.sort() to skip the copy if allowed
     return any(s[i] == s[i + 1] for i in range(len(s) - 1))
 
 
@@ -115,7 +115,7 @@ Both prompt examples are correct as written ([1,2,3,1] gives True, [1,2,3,4] giv
 
 **Common mistakes:**
 - Sorting `nums` in place and not saying the caller's list changed.
-- Claiming the sort version is O(1) space while using `sorted()`.
+- Claiming the sort version is O(1) space in Python: `sorted()` copies, and `list.sort()` can still use O(n) temporary space.
 - Adding to the set before checking (always True).
 - Calling the hash version O(n) worst case without the word "average".
 
@@ -356,7 +356,7 @@ Both prompt examples are correct as written.
 
 **Follow-ups:**
 - One string is a long text and t is a pattern (find all anagram windows)? Sliding window with counts, Part 2 or 3.
-- Group many words? See Group anagrams (Q9 in this part).
+- Group many words? See Group anagrams (Q9).
 - Why not compare the sums of ords? Collisions: "ad" and "bc" have the same sum.
 
 **Common mistakes:**
@@ -844,7 +844,7 @@ Both prompt examples are correct as written.
 
 **Brute force / alternatives:**
 - Hash set: put everything in a set, then test v = 0..n. O(n) time, O(n) space.
-- Sort: after sorting, the first index i with `nums[i] != i` is the answer; if none, the answer is n. O(n log n) time, O(1) to O(n) space.
+- Sort: after sorting, the first index i with `nums[i] != i` is the answer; if none, the answer is n. O(n log n) time; extra space depends on the sort (see the table below).
 - Checking `v in nums` for each v with a list is O(n^2).
 
 **Optimal (sum formula):**
@@ -857,7 +857,7 @@ Both prompt examples are correct as written.
 | Version | Time | Extra space |
 |---|---|---|
 | Set | O(n) | O(n) |
-| Sort | O(n log n) | O(1) (in place) or O(n) |
+| Sort | O(n log n) | O(n) worst case with Python's `list.sort()`; O(1) with an in-place heapsort |
 | Sum | O(n) | O(1) |
 
 **Overflow point:**
@@ -1630,7 +1630,7 @@ nums[-0:] = [1, 2, 3] so the k == 0 guard matters
 
 ---
 
-### Q15 ⭐⭐⭐ 🟡 Valid Sudoku. Given a 9x9 board of characters (digits 1-9 or '.' for empty), decide whether the filled cells so far break no rule: no repeated digit in any row, column or 3x3 box (you do not have to solve it). Show how to key sets by (row), (col) and (row//3, col//3) in one pass. Example: a board with two '5' in the first row -> False.
+### Q15 ⭐⭐ 🟡 Valid Sudoku. Given a 9x9 board of characters (digits 1-9 or '.' for empty), decide whether the filled cells so far break no rule: no repeated digit in any row, column or 3x3 box (you do not have to solve it). Show how to key sets by (row), (col) and (row//3, col//3) in one pass. Example: a board with two '5' in the first row -> False.
 **Asked at:** Public pattern lists (NeetCode 150 / Blind 75 style 'Arrays & Hashing' sections as mirrored on a Scribd copy, a dev.to prep-sheet post and GitHub roadmap repos; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); community lists, not verified company reports
 
 **Pattern:** Set-per-group membership in one pass. A cell is a clash if its digit is already in its row set, column set or box set.
@@ -1740,7 +1740,7 @@ True False False False
 
 ---
 
-### Q16 ⭐⭐⭐ 🔴 First missing positive. Given an unsorted integer list (negatives and duplicates allowed), return the smallest positive integer that is not in it, in O(n) time and O(1) extra space beyond the input (you may modify it). Explain the answer is in 1..n+1 and the place-each-value-at-its-own-index trick. Example: [3,4,-1,1] -> 2; [1,2,0] -> 3; [7,8,9,11,12] -> 1.
+### Q16 ⭐⭐ 🔴 First missing positive. Given an unsorted integer list (negatives and duplicates allowed), return the smallest positive integer that is not in it, in O(n) time and O(1) extra space beyond the input (you may modify it). Explain the answer is in 1..n+1 and the place-each-value-at-its-own-index trick. Example: [3,4,-1,1] -> 2; [1,2,0] -> 3; [7,8,9,11,12] -> 1.
 **Asked at:** Public pattern lists (NeetCode 150 / Blind 75 style 'Arrays & Hashing' sections as mirrored on a Scribd copy, a dev.to prep-sheet post and GitHub roadmap repos; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); community lists, not verified company reports | Company-tagged and product-company prep lists (Weekday 'DSA interview questions 2026: 60 must-know problems with patterns' post, Naukri Code360 must-do list for product-based companies; snippets only, not opened); commercial prep content, not verified candidate reports
 
 **Pattern:** Index as hash (cyclic placement). Use the array itself as the "set" of which small positive values are present.
@@ -2823,7 +2823,7 @@ edge cases OK
 
 **Follow-ups:**
 - *Negative numbers?* Python's `%` already returns a non-negative remainder for positive k, so the idea still holds. Without that guarantee, normalise with `((p % k) + k) % k`.
-- *Count them instead of existence?* Count remainder frequencies and add `c*(c-1)/2` per remainder (this is a later question in this part).
+- *Count them instead of existence?* Count remainder frequencies and add `c*(c-1)/2` per remainder (Q33 does this for subarrays of any length).
 - *Why a dict and not a set?* You need the index, to enforce length at least 2.
 
 **Common mistakes:**
@@ -3052,7 +3052,7 @@ edge cases OK
 | Method | Time | Extra space | Modifies input |
 |---|---|---|---|
 | Set of seen values | O(n) | O(n) | no |
-| Sort and scan neighbours | O(n log n) | O(1) if in place, O(n) for a copy | yes if in place |
+| Sort and scan neighbours | O(n log n) | O(n) worst case with Timsort; O(1) with an in-place heapsort | yes if in place |
 | Binary search on value range | O(n log n) | O(1) | no |
 | Floyd cycle detection | O(n) | O(1) | no |
 
@@ -3264,7 +3264,7 @@ edge cases OK
 
 **Follow-ups:**
 - *Return distinct values with counts?* Use `sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))`.
-- *Only the top k?* Heap or bucket by frequency (an earlier question in this part).
+- *Only the top k?* Heap or bucket by frequency (Q10).
 - *Strings?* The same, which is a common variant.
 
 **Common mistakes:**
@@ -4173,7 +4173,7 @@ cross-check passed: 1500 random lists
 
 ---
 
-### Q37 ⭐ 🟡 Python dict and set internals. Explain how a CPython dict stores entries (hash table plus a dense entries array), what insertion order guarantee holds since which version, what the load factor and resize behaviour mean for amortised O(1), why keys must be hashable and consistent with equality, and why mutating a dict while iterating it raises an error. Show a short demo of each claim. Say where your knowledge ends (probing details change between versions). Example check: {1:'a',2:'b'} keeps 1 before 2 after deleting and reinserting 1? Show it moves to the end.
+### Q37 ⭐⭐ 🟡 Python dict and set internals. Explain how a CPython dict stores entries (hash table plus a dense entries array), what insertion order guarantee holds since which version, what the load factor and resize behaviour mean for amortised O(1), why keys must be hashable and consistent with equality, and why mutating a dict while iterating it raises an error. Show a short demo of each claim. Say where your knowledge ends (probing details change between versions). Example check: {1:'a',2:'b'} keeps 1 before 2 after deleting and reinserting 1? Show it moves to the end.
 **Asked at:** Python dict and set internals explainers (designgurus.io, a discuss.python.org thread, medium and dev.to posts, CPython dictobject.c excerpts; snippets only, not opened; sources disagree on probing details so verify against current CPython docs); interview-style Python Q&A, not company reports
 
 **Pattern:** Hash table internals, explained with runnable demos. Not an algorithm question: the interviewer wants correct claims and honest limits.
@@ -4341,9 +4341,9 @@ print("   the growth points above are 6, 11, 22, 43, 86, 171: each is one past 2
 
 **Optimal:** (the claims, each shown in the code)
 - **Collision handling.** Open addressing. Compare stored hash, then identity, then `==`. A colliding key is placed at another probed slot. The demo has five keys with `__hash__` returning 0, and all five are found correctly.
-- **`hash(-1) == hash(-2)`.** In CPython's C API, a hash function returns -1 to signal an error. So a real hash of -1 is remapped to -2. For ints, `hash(x)` is otherwise `x` modulo `2**61 - 1` (on 64-bit builds), so `-1` becomes `-2` and collides with `-2`. A one-off, harmless in practice.
+- **`hash(-1) == hash(-2)`.** In CPython's C API, a hash function returns -1 to signal an error. So a real hash of -1 is remapped to -2. For ints, `hash(x)` is otherwise `|x|` modulo `2**61 - 1` with the sign of `x` kept (on 64-bit builds), so `-1` would hash to -1, becomes `-2`, and collides with `-2`. A one-off, harmless in practice.
 - **Strings change between runs, ints do not.** `str` and `bytes` hashes are salted with a random per-process key (SipHash, `PYTHONHASHSEED`). Ints hash to their value. The demo launches child interpreters with seed 1 and 2: the string hash differs, the int hash is `12345` in both. Setting `PYTHONHASHSEED=0` disables randomisation (useful for reproducible tests, not for production). Note the code runs with `-I`, which ignores environment variables in the parent; the child processes pass the variable explicitly.
-- **Adversarial input.** If an attacker knows the hash function, they pick many keys that land in the same slots: the old hash-flooding denial of service. Salting the hash stops precomputed collisions for strings. But ints are not salted. Since `hash(x) = x mod (2**61 - 1)`, the keys `M, 2M, 3M, ...` with `M = 2**61 - 1` all hash to 0. The demo shows it. For competitive-style tests, the defence is a custom wrapper or a random xor on integer keys.
+- **Adversarial input.** If an attacker knows the hash function, they pick many keys that land in the same slots: the old hash-flooding denial of service. Salting the hash stops precomputed collisions for strings. But ints are not salted. Since `hash(x) = x mod (2**61 - 1)` for non-negative x, the keys `M, 2M, 3M, ...` with `M = 2**61 - 1` all hash to 0. The demo shows it. For competitive-style tests, the defence is a custom wrapper or a random xor on integer keys.
 - **Measured effect.** Insert n objects with a constant `__hash__` (identity equality, compared in C) into a set. The time per insert grows with n, so total time grows about quadratically. Timings are sandbox-only. The shape matters, not the digits.
 
 **Complexity:** Average O(1) per operation with a well-spread hash. Worst case O(n) per operation, so O(n^2) for n inserts, when all keys share a probe path. Reason from the code: insert number k probes through about k occupied slots, so the total is 1 + 2 + ... + n = n(n+1)/2.
@@ -4372,7 +4372,7 @@ print("2) hash(-1) =", hash(-1), "| hash(-2) =", hash(-2), "| hash(-3) =", hash(
 assert hash(-1) == hash(-2) == -2
 print("   small ints hash to themselves:", [hash(i) for i in (0, 1, 2, 1000)])
 M = 2**61 - 1                                  # CPython int hash modulus on 64-bit builds
-print("   int hash is x mod (2**61 - 1): hash(M) =", hash(M), ", hash(M + 5) =", hash(M + 5), ", hash(-M - 1) =", hash(-M - 1))
+print("   int hash is |x| mod (2**61 - 1), sign kept: hash(M) =", hash(M), ", hash(M + 5) =", hash(M + 5), ", hash(-M - 1) =", hash(-M - 1))
 assert sys.hash_info.modulus == M and hash(M) == 0 and hash(M + 5) == 5
 
 # 3. str hashes change between runs; int hashes do not
@@ -4427,7 +4427,7 @@ assert growth > 12                              # far above linear (8x); quadrat
 1) all-collide dict still correct: 3 5 False
 2) hash(-1) = -2 | hash(-2) = -2 | hash(-3) = -3
    small ints hash to themselves: [0, 1, 2, 1000]
-   int hash is x mod (2**61 - 1): hash(M) = 0 , hash(M + 5) = 5 , hash(-M - 1) = -2
+   int hash is |x| mod (2**61 - 1), sign kept: hash(M) = 0 , hash(M + 5) = 5 , hash(-M - 1) = -2
 3) hash('apple') under seed 1 vs seed 2 equal? False | seed 1 twice equal? True
    hash(12345) under seed 1 vs 2: 12345 12345
    str ordering of a set can differ between runs: True
@@ -4615,7 +4615,7 @@ idioms agree: {'b': 3, 'a': 2, 'c': 1}
 
 **Pattern:** Choosing between hashing and sorting under real constraints (time, memory, mutation, determinism, worst case). The same three problems, two tools.
 
-**Say this first (1 line):** "Hash is O(n) average with O(n) extra space; sort is O(n log n) with little or no extra space if you may mutate; with 10^7 ints and 200 MB, memory decides, not speed."
+**Say this first (1 line):** "Hash is O(n) average with O(n) extra space; sort is O(n log n) and needs much less extra space than a set, especially if you may mutate; with 10^7 ints and 200 MB, memory decides, not speed."
 
 **Brute force:** Compare all pairs, O(n^2). Fine as the reference, hopeless at n = 10^7.
 
@@ -4623,14 +4623,14 @@ idioms agree: {'b': 3, 'a': 2, 'c': 1}
 
 | Problem | Hash approach | Sort approach |
 |---|---|---|
-| Duplicate detection | set; stop at first repeat; O(n) avg time, O(n) space | sort, scan neighbours; O(n log n); `list.sort()` is O(1) extra but mutates, `sorted()` copies |
+| Duplicate detection | set; stop at first repeat; O(n) avg time, O(n) space | sort, scan neighbours; O(n log n); `list.sort()` mutates and can still use n/2 temporary slots, `sorted()` also copies |
 | Pair sum exists | set of seen values; look up `t - x` | sort, two pointers from both ends; indices are lost unless you sort `(value, index)` |
 | Anagram grouping | dict keyed by sorted string or 26-count tuple | sort `(key, word)` pairs, cut runs of equal keys |
 
 | Criterion | Hash | Sort |
 |---|---|---|
 | Time | O(n) average, O(n^2) adversarial worst case | O(n log n) guaranteed (Timsort) |
-| Extra space | O(n), with a large constant (a set costs about 50 bytes per int in my run below) | O(1) in place, O(n) for a copy |
+| Extra space | O(n), with a large constant (a set costs about 50 bytes per int in my run below) | Timsort: up to n/2 slots in place, plus n for a `sorted()` copy; O(1) with heapsort |
 | Mutates input | no | yes if in place |
 | Determinism | order of iteration depends on insertion; str hashes are salted per run but results are the same | fully deterministic, stable |
 | Early exit | yes, on the first duplicate | no, sorting finishes first |
@@ -4640,12 +4640,12 @@ idioms agree: {'b': 3, 'a': 2, 'c': 1}
 - A Python `list` of 10^7 ints is about 80 MB of pointers plus 28 bytes per int object (values above 256), about 360 MB in total. It does not fit. Neither does a set (about 50 bytes per element by my measurement, so about 500 MB).
 - Store the data as `array('q')` (8 bytes each, 80 MB) or read it in chunks.
 - Option A, in place sort in a compact array: the standard library `array` has no sort, so you would use numpy (`ndarray.sort()`) if allowed. That is O(n log n) time, O(1) extra, but mutates.
-- Option B, multi-pass partition (the code): pass p keeps only values with `x % P == p` in a set. Peak extra memory is about one P-th of the full set. With P = 8 and 10^7 values, each set has about 1.25 million items, so about 60 MB on my measured ratio. Total: 80 MB array + 60 MB set, under 200 MB. Cost: P scans of the data. It is exact, and exits early on a duplicate.
+- Option B, multi-pass partition (the code): pass p keeps only values with `x % P == p` in a set. Peak extra memory is about one P-th of the full set. With P = 8 and 10^7 values, each set has about 1.25 million items. Estimate: 80 MB array + at most about 80 MB of set table and int objects. Measured at 10^7 distinct values on CPython 3.13 (Linux): peak process memory 189 MB including the interpreter, so it fits with little headroom; use P = 16 for more margin. Cost: P scans of the data. It is exact, and exits early on a duplicate.
 - Option C, if values are bounded (for example 0 to 10^9): a bitmap in a `bytearray` of 125 MB marks seen values in O(n).
 - Option D, external: hash-partition to files on disk, then process each file in memory.
 - My pick: B if stdlib only, A if numpy is allowed, C if the range is bounded.
 
-**Complexity:** Hash O(n) expected time and O(n) space. Sort O(n log n) time (comparison lower bound) and O(1) to O(n) space. Partition O(P * n) time with O(n / P) extra space. Sandbox-only timings below: they show the constants on this machine and are not proof of big-O.
+**Complexity:** Hash O(n) expected time and O(n) space. Sort O(n log n) time (comparison lower bound) and O(1) (heapsort) to O(n) (Timsort) space. Partition O(P * n) time with O(n / P) extra space. Sandbox-only timings below: they show the constants on this machine and are not proof of big-O.
 
 **Dry run:** `[7, 3, 9, 3]` with P = 2. Pass 0 (even values): none. Pass 1 (odd): 7, 3, 9 enter the set, then 3 is already there: duplicate found on pass 1. Memory held at most three values.
 
@@ -4672,7 +4672,7 @@ def dup_hash(a):                      # O(n) avg time, O(n) extra space, input u
         seen.add(x)
     return False
 
-def dup_sort(a):                      # O(n log n) time, sorted() copy = O(n) space (list.sort() in place = O(1) extra but mutates)
+def dup_sort(a):                      # O(n log n) time, sorted() copy = O(n) space (list.sort() mutates and can still use O(n) temp space)
     b = sorted(a)
     return any(b[i] == b[i + 1] for i in range(len(b) - 1))
 
@@ -4810,7 +4810,7 @@ sandbox-only timings, seconds, n = 1,000,000 (a single machine, not proof of big
   8-pass partition    : 0.321
 ```
 
-Reading the numbers: the timings are one machine and one input, and the relative order can change with data size, cache and Python version. The memory numbers are measured at 10^6; the 10^7 figures above are a linear extrapolation (reasoned, not run).
+Reading the numbers: the timings are one machine and one input, and the relative order can change with data size, cache and Python version. The memory numbers in the block are measured at 10^6; the 10^7 list and set figures above are a linear extrapolation (reasoned, not run). The 189 MB figure for the 8-pass partition is a separate run at 10^7.
 
 **Edge cases:**
 - Empty or single element: no duplicates, no pair.
@@ -5912,7 +5912,7 @@ Both prompt examples are correct (3 and 4). The prompt says points are distinct;
   - v=0: pre=0, add seen[0] = 1 (subarray [0]); seen[0] becomes 2.
   - v=1: pre=1, add seen[1] = 0.
   - v=0: pre=1, add seen[1] = 1 (the last [0]). Count 2.
-- Rows with a 1 in every column sum or any range crossing the middle column give sums >= 1: 0 more.
+- Any row range that includes row 1 has every column sum >= 1, so it adds 0.
 - top=2, bottom=2: col = [0,1,0] again: 2.
 - Total 4: the four corner zeros.
 
@@ -6011,3 +6011,273 @@ The prompt example is correct (4).
 - Looping over the longer dimension for pairs.
 - Counting only maximal rectangles instead of all.
 
+---
+
+### Q51 ⭐⭐ 🟡 Design a hash map. Implement `put(key, value)`, `get(key)` (return -1 if absent) and `remove(key)` without using `dict` or `set`. Explain collisions, load factor and resizing. Example: put(1,1), put(2,2), get(1) -> 1, get(3) -> -1, put(2,1), get(2) -> 1, remove(2), get(2) -> -1.
+**Asked at:** Python and general coding rounds; a long-standing design warm-up in public problem lists (added in the 2026 refresh on editorial judgement; no company report was checked)
+**Pattern:** Hash table from first principles: an array of buckets, a hash function to pick the bucket, and a rule for collisions.
+**Say this first (1 line):** "An array of buckets, `hash(key) % capacity` to pick one, a small list per bucket for collisions, and I double the array when the load factor passes 0.75, so operations are O(1) on average."
+**Brute force:** One list of (key, value) pairs and a linear scan. Correct, but every operation is O(n).
+**Optimal:** Separate chaining.
+- The bucket index is `hash(key) % capacity`. Only that bucket is scanned, and the stored key is compared with `==`, because two different keys can share a bucket.
+- `put` on an existing key overwrites in place and does not change the size.
+- `remove` can move the last pair of the bucket into the hole, because order inside a bucket does not matter.
+- Load factor = size / capacity. When it passes 0.75, allocate twice the buckets and re-insert every pair: the index depends on the capacity, so old positions cannot be copied.
+- Invariant: each key is stored at most once, in the bucket its current hash and capacity select.
+**Complexity:** O(1) average for put, get and remove when hashes spread well, because the chain length stays near the load factor. O(n) worst case when every key collides. A resize is O(n), but doubling makes insert amortised O(1). Space O(n + capacity).
+**Dry run:** 8 buckets, keys 0, 8, 16. All three give `key % 8 == 0`, so bucket 0 is [(0,0), (8,80), (16,160)]. `remove(0)` finds index 0, copies the last pair (16,160) into it and pops: [(16,160), (8,80)].
+**Code:**
+```python
+import random
+
+
+class BruteMap:                                  # list of [key, value] pairs: every op scans, O(n)
+    def __init__(self):
+        self.pairs = []
+
+    def put(self, key, value):
+        for p in self.pairs:
+            if p[0] == key:
+                p[1] = value
+                return
+        self.pairs.append([key, value])
+
+    def get(self, key, default=-1):
+        for k, v in self.pairs:
+            if k == key:
+                return v
+        return default
+
+    def remove(self, key):
+        for i, p in enumerate(self.pairs):
+            if p[0] == key:
+                del self.pairs[i]
+                return
+
+
+class MyHashMap:                                 # separate chaining, doubles when load > 0.75
+    def __init__(self, capacity=8):
+        self.buckets = [[] for _ in range(capacity)]
+        self.size = 0
+
+    def _bucket(self, key):
+        return self.buckets[hash(key) % len(self.buckets)]
+
+    def put(self, key, value):
+        bucket = self._bucket(key)
+        for i, (k, _) in enumerate(bucket):
+            if k == key:
+                bucket[i] = (key, value)         # overwrite: size does not change
+                return
+        bucket.append((key, value))
+        self.size += 1
+        if self.size > 0.75 * len(self.buckets):
+            self._resize(2 * len(self.buckets))
+
+    def get(self, key, default=-1):
+        for k, v in self._bucket(key):
+            if k == key:
+                return v
+        return default
+
+    def remove(self, key):
+        bucket = self._bucket(key)
+        for i, (k, _) in enumerate(bucket):
+            if k == key:
+                bucket[i] = bucket[-1]           # order inside a bucket does not matter
+                bucket.pop()
+                self.size -= 1
+                return
+
+    def _resize(self, capacity):
+        old = self.buckets
+        self.buckets = [[] for _ in range(capacity)]
+        for bucket in old:
+            for key, value in bucket:            # indexes depend on capacity: rehash all
+                self._bucket(key).append((key, value))
+
+
+m = MyHashMap()
+m.put(1, 1)
+m.put(2, 2)
+a, b = m.get(1), m.get(3)
+m.put(2, 1)
+c = m.get(2)
+m.remove(2)
+d = m.get(2)
+print("example:", a, b, c, d)
+assert (a, b, c, d) == (1, -1, 1, -1)
+
+# keys 0, 8, 16 all land in bucket 0 of an 8-slot table
+m = MyHashMap()
+for k in (0, 8, 16):
+    m.put(k, k * 10)
+print("colliding bucket before:", m.buckets[0])
+m.remove(0)
+print("after remove(0):       ", m.buckets[0])
+
+m = MyHashMap()
+for k in range(100):
+    m.put(k, k)
+print("after 100 puts: capacity", len(m.buckets), "size", m.size,
+      "longest chain", max(map(len, m.buckets)))
+assert len(m.buckets) == 256
+
+# edge asserts
+m = MyHashMap()
+assert m.get(5) == -1
+m.remove(5)
+assert m.size == 0
+m.put(-1, "a")
+m.put(-2, "b")                                   # hash(-1) == hash(-2): same bucket, different keys
+assert (m.get(-1), m.get(-2)) == ("a", "b")
+m.put((1, 2), None)
+assert m.get((1, 2)) is None
+
+rng = random.Random(51)
+for _ in range(400):
+    fast, slow = MyHashMap(capacity=2), BruteMap()
+    for _ in range(60):
+        op, key = rng.choice("ppgr"), rng.randint(-20, 20)
+        if op == "p":
+            v = rng.randint(0, 9)
+            fast.put(key, v)
+            slow.put(key, v)
+        elif op == "g":
+            assert fast.get(key) == slow.get(key)
+        else:
+            fast.remove(key)
+            slow.remove(key)
+    assert fast.size == len(slow.pairs)
+    assert all(fast.get(k) == v for k, v in slow.pairs)
+print("400 random operation sequences agree with the brute force")
+```
+**Output (my run):**
+```text
+example: 1 -1 1 -1
+colliding bucket before: [(0, 0), (8, 80), (16, 160)]
+after remove(0):        [(16, 160), (8, 80)]
+after 100 puts: capacity 256 size 100 longest chain 1
+400 random operation sequences agree with the brute force
+```
+**Edge cases:**
+- Get or remove a missing key: return -1, or do nothing.
+- Overwriting a key must not increase the size.
+- `hash(-1) == hash(-2)` in CPython: same bucket, still two keys, because `==` decides.
+- A stored value of -1 is indistinguishable from "missing": ask, or return `None` or raise.
+**Follow-ups:**
+- *Open addressing instead?* Probe to another slot in the same array. Deletion then needs a tombstone, so a later lookup does not stop too early. CPython's dict uses open addressing (Q37).
+- *Shrinking?* Halve when the load drops below a lower threshold (for example 0.2), far enough from 0.75 to avoid resizing back and forth.
+- *Thread safety?* One lock for the whole map, or one lock per stripe of buckets; resize needs all of them.
+**Common mistakes:**
+- Using a fixed number of buckets, then calling it O(1).
+- Appending on `put` without checking for the existing key.
+- Copying buckets across on resize instead of rehashing.
+- Comparing hashes only, not keys.
+
+---
+
+### Q52 ⭐⭐ 🟡 Join and group without pandas. `users` is a list of {id, city} rows with unique ids and `orders` is a list of {user_id, amount} rows. Return one row per user with order count and total amount (users with no orders included, as in a SQL left join), then revenue by city. State the complexity and what goes wrong if a user id appears twice. Example: users 1 (Pune), 2 (Delhi), 3 (Pune); orders (1,250), (2,900), (1,150), (9,70).
+**Asked at:** Data-science and analytics coding rounds that test data manipulation in plain Python (added in the 2026 refresh on editorial judgement; no company report was checked)
+**Pattern:** Hash join plus group-by: build a dict on one side keyed by the join key, then probe it from the other side.
+**Say this first (1 line):** "I aggregate the orders into a dict keyed by user_id in one pass, then walk the users and look each one up with a default of zero: O(U + O) instead of O(U x O)."
+**Brute force:** For every user, scan all orders. O(U x O) time.
+**Optimal:**
+- One pass over orders builds `user_id -> [count, total]`. This is `GROUP BY user_id`.
+- One pass over users reads it with `.get(id, (0, 0))`. Keeping every user is the left join; skipping misses would be an inner join.
+- A second dict groups the joined rows by city.
+- Orders whose user id is unknown vanish from a left join from users. Say so, and report them: a set difference finds them.
+- A duplicated user row repeats that user's whole total. Check that the "one" side is unique before trusting the sums (the last line of the output shows Pune going from 400 to 800).
+**Complexity:** O(U + O) average for the join, plus O(C log C) to sort C cities. Extra space O(distinct users in orders + cities), plus the output rows.
+**Dry run:** Aggregate: 1 -> [2, 400], 2 -> [1, 900], 9 -> [1, 70]. Probe: user 1 -> (2, 400), user 2 -> (1, 900), user 3 -> (0, 0). City totals: Delhi 900, Pune 400. Order with user 9 is an orphan.
+**Code:**
+```python
+import random
+from collections import defaultdict
+
+
+def brute(users, orders):                        # nested loops: O(U * O)
+    out = []
+    for u in users:
+        total, count = 0, 0
+        for o in orders:
+            if o["user_id"] == u["id"]:
+                total += o["amount"]
+                count += 1
+        out.append((u["id"], u["city"], count, total))
+    return out
+
+
+def hash_join(users, orders):                    # O(U + O): aggregate once, then probe
+    agg = defaultdict(lambda: [0, 0])            # user_id -> [order count, total amount]
+    for o in orders:
+        cell = agg[o["user_id"]]
+        cell[0] += 1
+        cell[1] += o["amount"]
+    out = []
+    for u in users:                              # left join: every user stays
+        count, total = agg.get(u["id"], (0, 0))  # .get does not insert a key
+        out.append((u["id"], u["city"], count, total))
+    return out
+
+
+def by_city(rows):
+    city = defaultdict(int)
+    for _, c, _, total in rows:
+        city[c] += total
+    return sorted(city.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+users = [{"id": 1, "city": "Pune"}, {"id": 2, "city": "Delhi"}, {"id": 3, "city": "Pune"}]
+orders = [{"user_id": 1, "amount": 250}, {"user_id": 2, "amount": 900},
+          {"user_id": 1, "amount": 150}, {"user_id": 9, "amount": 70}]
+
+rows = hash_join(users, orders)
+for r in rows:
+    print(r)
+print("revenue by city:", by_city(rows))
+orphans = {o["user_id"] for o in orders} - {u["id"] for u in users}
+print("orders with no matching user:", sorted(orphans))
+
+# the trap: a duplicated id on the "one" side repeats the whole total
+dup_users = users + [{"id": 1, "city": "Pune"}]
+print("revenue by city with a duplicated user row:", by_city(hash_join(dup_users, orders)))
+
+# edge asserts
+assert hash_join([], orders) == []
+assert hash_join(users, []) == [(1, "Pune", 0, 0), (2, "Delhi", 0, 0), (3, "Pune", 0, 0)]
+assert by_city([]) == []
+assert orphans == {9}
+
+rng = random.Random(52)
+for _ in range(500):
+    us = [{"id": i, "city": rng.choice("ABC")} for i in range(rng.randint(0, 6))]
+    os_ = [{"user_id": rng.randint(0, 8), "amount": rng.randint(-50, 100)}
+           for _ in range(rng.randint(0, 12))]
+    assert hash_join(us, os_) == brute(us, os_)
+print("500 random cases agree with the nested-loop join")
+```
+**Output (my run):**
+```text
+(1, 'Pune', 2, 400)
+(2, 'Delhi', 1, 900)
+(3, 'Pune', 0, 0)
+revenue by city: [('Delhi', 900), ('Pune', 400)]
+orders with no matching user: [9]
+revenue by city with a duplicated user row: [('Delhi', 900), ('Pune', 800)]
+500 random cases agree with the nested-loop join
+```
+**Edge cases:**
+- Empty users or empty orders.
+- Negative amounts (refunds) are valid and reduce the total.
+- Money as floats drifts: use integer paise or `decimal.Decimal`.
+- The same id as `1` in one file and `"1"` in the other never matches: normalise types first.
+**Follow-ups:**
+- *Orders too big for memory?* Stream the orders file; the dict holds one entry per user, not per order. If users are too many, hash-partition both inputs by id and join one partition at a time.
+- *Both inputs already sorted by id?* A merge join with two pointers needs only O(1) extra space.
+- *In SQL or pandas?* `LEFT JOIN` then `GROUP BY`; in pandas, `merge(..., how="left", validate=...)` also checks key uniqueness.
+**Common mistakes:**
+- Scanning the order list inside the user loop.
+- Using an inner join by accident and dropping users with no orders.
+- Reading a `defaultdict` during the probe and silently adding keys.
+- Summing after a join that fanned out because of duplicate keys.

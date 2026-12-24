@@ -2,9 +2,9 @@
 
 **Topic:** Python DSA for product-company interviews: opposite-ends two pointers (sorted two-sum, container with most water, 3Sum, 3Sum closest, 4Sum, trapping rain water, palindrome variants), same-direction and partition pointers on arrays (remove duplicates keeping at most two, parity partition, Dutch national flag), merging and walking sorted lists, fixed-size windows (maximum average, anagram and permutation windows, cards from the ends), variable windows (longest substring without repeats, minimum window substring, at most k distinct, minimum size subarray sum, character replacement, fruit baskets, flips), counting subarrays with 'at most k minus at most k-1', Counter-state windows, why windows break with negatives and when to switch to prefix sums, the monotonic-deque window maximum, fast and slow pointers on arrays, and invariants and off-by-one patterns
 
-**Target:** 45  |  **Actual:** 45 (⭐⭐⭐ 16, ⭐⭐ 17, ⭐ 12)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 45  |  **Actual:** 46 (⭐⭐⭐ 15, ⭐⭐ 20, ⭐ 11)  |  **Date:** 2026-10-27, refreshed 2026-12-24  |  **Status:** Answered
 
-Scope note: this part owns two pointers (opposite ends, same direction, partition, fast and slow on arrays) and sliding windows (fixed, variable, counting, Counter state). Part 1 already owns hashing, prefix sums with a hashmap, and the in-place keep-one remove-duplicates, move-zeroes and merge-into-array tasks (cross-referenced here only as 'Part 1 Q3, Q5, Q6, Q13, Q22', each checked against its heading); Part 3 owns string algorithms proper (KMP, Z, rolling hash, palindromic substrings), so string questions here are windows and pointers only; Part 4 owns stacks, queues and the monotonic stack and queue family (the two window-maximum questions here use the deque idea only); Part 5 owns binary search (including the O(log) two-sorted-arrays selection); Part 6 linked-list two pointers; Part 8 heaps, intervals and greedy (boats-style pairing appears here only as the sort plus two-pointer step); Part 13 owns deep prefix sums. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example in every prompt was run against brute-force reference code (scratch/B5P02_wavea/check_examples.py, python3 -I) before freezing. Questions are paraphrased from well-known problems and named by common names only.
+Scope note: this part owns two pointers (opposite ends, same direction, partition, fast and slow on arrays) and sliding windows (fixed, variable, counting, Counter state). Part 1 already owns hashing, prefix sums with a hashmap, and the in-place keep-one remove-duplicates, move-zeroes and merge-into-array tasks (cross-referenced here only as 'Part 1 Q3, Part 1 Q5, Part 1 Q6, Part 1 Q13, Part 1 Q22', each checked against its heading); Part 3 owns string algorithms proper (KMP, Z, rolling hash, palindromic substrings), so string questions here are windows and pointers only; Part 4 owns stacks, queues and the monotonic stack and queue family (the two window-maximum questions here use the deque idea only); Part 5 owns binary search (including the O(log) two-sorted-arrays selection); Part 6 linked-list two pointers; Part 8 heaps, intervals and greedy (boats-style pairing appears here only as the sort plus two-pointer step); Part 13 owns deep prefix sums. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example in every prompt was run against brute-force reference code (scratch/B5P02_wavea/check_examples.py, python3 -I) before freezing. Questions are paraphrased from well-known problems and named by common names only.
 
 Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for neetcode.io) so no page was opened; every external source is a WebSearch snippet only (see research_notes/Book5_Part02_sources.md). Searches for TCS NQT, Infosys, Wipro and for Amazon, Google and other company frequency returned only generic pattern guides, so 'Asked at' tags name source types (public pattern lists, pattern guides, Indian placement-style prep sheets, company-tagged prep pages), not verified company reports; company tags on community pages are unverified. Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only (sortedcontainers only where a question says so).
 
@@ -111,13 +111,13 @@ All four examples in the prompt are correct.
 **Follow-ups:**
 - *Why not `s = ''.join(...)` and compare?* It works but uses O(n) space; the question asked for O(1).
 - *Unicode input?* `str.isalnum()` already handles Unicode letters, but `lower()` can be wrong for some scripts; use `casefold()` and mention normalisation.
-- *Allow one deletion?* That is Valid palindrome II (Part 2 Q20).
+- *Allow one deletion?* That is Valid palindrome II (Q20).
 
 **Common mistakes:**
 - Forgetting `i < j` in the inner skip loops, which gives an index error on a string like `".,"`.
 - Using `isalpha()` and dropping digits.
 - Forgetting to lowercase before comparing.
-- Using `str.isalnum` through a regex strip first and calling it "O(1) space".
+- Stripping the junk with a regex first and still calling it O(1) space.
 
 ### Q2 ⭐⭐⭐ 🟢 Two Sum on a sorted array. `numbers` is sorted in non-decreasing order (2 <= len <= 3*10^4, values may be negative) and exactly one pair of different positions sums to `target`. Return that pair of 0-based indices (i, j) with i < j using O(1) extra space. Explain why moving the left pointer up or the right pointer down is safe (the exchange argument). Example: numbers=[2,7,11,15], target=9 -> (0, 1); numbers=[2,3,4], target=6 -> (0, 2); numbers=[-1,0], target=-1 -> (0, 1).
 **Asked at:** Public pattern lists (NeetCode 150 style 'Two Pointers' and 'Sliding Window' sections as mirrored in a LeetCode discuss post and GitHub roadmap repos; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); community lists, not verified company reports | Pattern guides (techinterview.org two-pointer and sliding-window guides, a LeetCode discuss 'Summary of Sliding Window Patterns' post and a '10 Variations of Two Pointers' post, Hello Interview two-pointers page; search snippets only, not opened); prep content, not company reports | Indian online-assessment style prep (a search for TCS NQT, Infosys and Wipro sliding-window questions returned only generic guides, nothing company-specific; the fixed-window max-sum and 'longest subarray with sum <= k' tasks are the typical easy-tier shape in such sheets; indicative only, no company attribution)
@@ -212,7 +212,7 @@ All three prompt examples are correct. The random check keeps only inputs that h
 - If no pair existed the loop would end with `i == j`; the prompt promises one, so I return None only for safety.
 
 **Follow-ups:**
-- *Unsorted input?* Use a hash map of value to index in O(n) (Part 1 Two Sum), or sort first if I do not need original indices.
+- *Unsorted input?* Use a hash map of value to index in O(n) (Part 1 Q2), or sort first if I do not need original indices.
 - *Return 1-based indices?* Add 1 to each.
 - *Many pairs, return all?* Skip duplicates after each hit; this is the building block of 3Sum (Q8).
 
@@ -222,14 +222,14 @@ All three prompt examples are correct. The random check keeps only inputs that h
 - Returning values instead of indices.
 - Applying this to unsorted data.
 
-### Q3 ⭐⭐⭐ 🟢 Maximum average of a fixed-size window. Given integers `nums` (1 <= k <= len <= 10^5, values may be negative) and k, return the largest average over all contiguous blocks of exactly k elements, as a float. Slide a running sum instead of re-summing each block. Example: nums=[1,12,-5,-6,50,3], k=4 -> 12.75; nums=[5], k=1 -> 5.0.
+### Q3 ⭐⭐ 🟢 Maximum average of a fixed-size window. Given integers `nums` (1 <= k <= len <= 10^5, values may be negative) and k, return the largest average over all contiguous blocks of exactly k elements, as a float. Slide a running sum instead of re-summing each block. Example: nums=[1,12,-5,-6,50,3], k=4 -> 12.75; nums=[5], k=1 -> 5.0.
 **Asked at:** Pattern guides (techinterview.org two-pointer and sliding-window guides, a LeetCode discuss 'Summary of Sliding Window Patterns' post and a '10 Variations of Two Pointers' post, Hello Interview two-pointers page; search snippets only, not opened); prep content, not company reports | Indian online-assessment style prep (a search for TCS NQT, Infosys and Wipro sliding-window questions returned only generic guides, nothing company-specific; the fixed-window max-sum and 'longest subarray with sum <= k' tasks are the typical easy-tier shape in such sheets; indicative only, no company attribution) | Standard-problem lists and solution sites (Educative and Grokking-style pattern courses, algo.monster and similar solution libraries; search snippets only, not opened); problem lists, not verified company reports
 
 **Pattern:** Fixed-size sliding window. Neighbouring windows share k-1 elements, so update the sum instead of recomputing it.
 
 **Say this first (1 line):** "Sum the first k, then slide: add the entering element, subtract the leaving one, keep the best sum, divide by k once at the end. O(n) time, O(1) space."
 
-**Brute force:** For every start, `sum(nums[i:i+k])`. O(n*k) time. With n = k = 10^5 half that is already 2.5*10^9 operations.
+**Brute force:** For every start, `sum(nums[i:i+k])`. O(n*k) time. With n = 10^5 and k = 5*10^4 that is already about 2.5*10^9 operations.
 
 **Optimal:**
 - `s = sum(nums[:k])`, `best = s`.
@@ -406,7 +406,7 @@ Both prompt examples are correct.
 **Common mistakes:**
 - Taking `max(prices) - min(prices)`, which ignores order.
 - Initialising `best` to a negative number and returning a loss.
-- Updating `best` before `lowest` on the same day in a way that lets you buy and sell on one day; harmless for profit but wrong if you report days.
+- Letting buy and sell fall on the same day: harmless for the profit, wrong if you report the days.
 
 ### Q5 ⭐⭐⭐ 🟢 Squares of a sorted array. `nums` is sorted non-decreasing and may hold negatives (1 <= len <= 10^4). Return the squares in non-decreasing order in O(n) time with two pointers from the ends filling the output from the back, and explain why the largest square is always at one of the two ends. Example: [-4,-1,0,3,10] -> [0,1,9,16,100]; [-7,-3,2,3,11] -> [4,9,9,49,121].
 **Asked at:** Pattern guides (techinterview.org two-pointer and sliding-window guides, a LeetCode discuss 'Summary of Sliding Window Patterns' post and a '10 Variations of Two Pointers' post, Hello Interview two-pointers page; search snippets only, not opened); prep content, not company reports | Standard-problem lists and solution sites (Educative and Grokking-style pattern courses, algo.monster and similar solution libraries; search snippets only, not opened); problem lists, not verified company reports | Indian online-assessment style prep (a search for TCS NQT, Infosys and Wipro sliding-window questions returned only generic guides, nothing company-specific; the fixed-window max-sum and 'longest subarray with sum <= k' tasks are the typical easy-tier shape in such sheets; indicative only, no company attribution)
@@ -1218,7 +1218,7 @@ Both prompt examples are correct. The stale and exact versions agree with the br
 - *Return the substring?* Track the start where the window last grew.
 
 **Common mistakes:**
-- Using `while` with the stale `max_f`, which can shrink the window below the true best.
+- Mixing the two versions: with a `while` loop and an exactly recounted max the window can shrink, so you must keep `best` yourself instead of returning `len(s) - left`.
 - Returning the last window length without understanding that it equals the best (it does, since the window never shrinks).
 - Using `k` replacements per letter instead of in total.
 
@@ -1879,7 +1879,7 @@ True False True
 **Follow-ups:**
 - *Billions of queries?* Precompute letter positions (or a next-occurrence table) once and answer each query with binary search. Shown above.
 - *Early exit?* Stop when `i == len(s)`. Also reject if `len(s) > len(t)`.
-- *Which one is it if it is a stream?* Same pointer, update per arriving character of `t`.
+- *What if `t` arrives as a stream?* Keep the same pointer into `s` and update it per arriving character of `t`.
 
 **Common mistakes:**
 - Advancing the `s` pointer when it does not match, or advancing both always.
@@ -1987,7 +1987,7 @@ order change example: [4, 2, 3, 1] (stable would give [2, 4, 1, 3])
 **Common mistakes:**
 - Checking one exact expected output in a test, when many answers are valid.
 - Swapping when both are the same parity.
-- Using `while l <= r`, which can swap an element with itself or miscount.
+- Skipping evens or odds with inner `while` loops that lack the `l < r` guard, which runs off the list on all-even input.
 - Assuming `x % 2 == 1` identifies odds in languages where negatives give -1.
 
 ---
@@ -3223,7 +3223,7 @@ All three prompt examples are correct as written.
 - n = 10^5: linear.
 
 **Follow-ups:**
-- Delete at most k elements instead? Keep a window with at most k zeros and count the ones left: `window length - zeros`, but you must still delete exactly k if the problem insists.
+- Delete at most k elements instead? Keep a window with at most k zeros and count the ones left: `window length - zeros`. If exactly k deletions are required and the whole list has fewer than k zeros, the answer is n - k.
 - Need the index to delete? Record the zero position in the best window.
 - Alternative: count ones before and after each zero with two passes (prefix/suffix of consecutive ones).
 
@@ -3246,7 +3246,7 @@ All three prompt examples are correct as written.
 - `at_most(k)`: slide a window; shrink while odds > k; add `right - left + 1` (the number of subarrays ending at `right` with at most k odds).
 - Then `at_most(k) - at_most(k-1)` removes the ones with fewer than k odds.
 - Why exact-k has no single shrink rule: when the window has exactly k odds you cannot tell whether to shrink (to look for more starts) or extend. Valid starts for one right end form a range, not a prefix, so one pointer cannot track both ends of it. At most k is monotone: shrinking keeps it valid.
-- Alternative: prefix counts. `odds` so far; add `seen[odds - k]` to the total; this is Part 1 Q13 (Subarray sum equals k) with each element mapped to its parity. It is O(n) time and O(n) space, and it also works when values change meaning (negatives).
+- Alternative: prefix counts. `odds` so far; add `seen[odds - k]` to the total; this is Part 1 Q13 (Subarray sum equals k) with each element mapped to its parity. It is O(n) time and O(n) space, and unlike the window it still works when elements can be negative (the general sum problem).
 
 **Complexity:** Time O(n) (two linear window passes). Space O(1) for the window; O(n) for the prefix-count dict.
 
@@ -3631,7 +3631,7 @@ Both prompt examples are correct as written. Values up to 10^9 in magnitude caus
 - Negative target.
 
 **Follow-ups:**
-- Count of quadruplets, with no uniqueness? The hash-map on pair sums approach is O(n^2) (four separate lists, that is the "4Sum II" style problem).
+- Only counting, over four separate lists? A hash map of pair sums does it in O(n^2) (Part 1 Q23). With one list the distinct-index rule needs extra care.
 - Why the pruning? It cuts many branches, but worst-case stays O(n^3).
 - Can you do 4Sum without sorting? Use a hash map of pair sums, but then deduplicating the answer is messier.
 
@@ -3748,11 +3748,11 @@ Both prompt examples are correct as written.
 
 **Common mistakes:**
 - Not deleting zero-count keys, so `len(count)` is wrong.
-- Forgetting `at_most(0) = 0`; the shrink loop would then misbehave on an empty window.
+- Dropping the `k <= 0` guard without checking the helper: `k = 0` still returns 0, but a negative k would run the shrink loop off the list.
 - Adding 1 instead of `right - left + 1`.
 - Subtracting `at_most(k)` from itself or using `k+1` instead of `k-1` in the second call.
 
-### Q34 ⭐ 🟡 Why a window breaks with negatives. Show with a concrete failing case that the shrink-while-too-big window gives the wrong answer for 'longest subarray with sum at most k' when `nums` may contain negatives, then give the correct way for 'longest subarray with sum exactly k' when negatives are allowed (prefix sums in a dict of first index; the counting version is Part 1 Q13). Your answer must state the missing property (monotonicity of the window sum) and say where deep prefix-sum material continues (Part 13). Example: nums=[4,-3,1], k=2: the true longest subarray with sum <= 2 is the whole array (length 3) but the naive shrinking window returns 2; and for 'sum exactly k': nums=[1,-1,5,-2,3], k=3 -> 4; nums=[-2,-1,2,1], k=1 -> 2.
+### Q34 ⭐⭐ 🟡 Why a window breaks with negatives. Show with a concrete failing case that the shrink-while-too-big window gives the wrong answer for 'longest subarray with sum at most k' when `nums` may contain negatives, then give the correct way for 'longest subarray with sum exactly k' when negatives are allowed (prefix sums in a dict of first index; the counting version is Part 1 Q13). Your answer must state the missing property (monotonicity of the window sum) and say where deep prefix-sum material continues (Part 13). Example: nums=[4,-3,1], k=2: the true longest subarray with sum <= 2 is the whole array (length 3) but the naive shrinking window returns 2; and for 'sum exactly k': nums=[1,-1,5,-2,3], k=3 -> 4; nums=[-2,-1,2,1], k=1 -> 2.
 **Asked at:** Pattern guides (techinterview.org two-pointer and sliding-window guides, a LeetCode discuss 'Summary of Sliding Window Patterns' post and a '10 Variations of Two Pointers' post, Hello Interview two-pointers page; search snippets only, not opened); prep content, not company reports | Indian online-assessment style prep (a search for TCS NQT, Infosys and Wipro sliding-window questions returned only generic guides, nothing company-specific; the fixed-window max-sum and 'longest subarray with sum <= k' tasks are the typical easy-tier shape in such sheets; indicative only, no company attribution)
 **Pattern:** Sliding window needs a monotone window sum. With negatives that property is gone, so switch to prefix sums plus a dict (exact) or prefix sums plus binary search (at most).
 
@@ -4174,7 +4174,7 @@ Exchange argument:
   - If h is with some `y`, and x is in another boat with `z` (or alone): swap y and x. The boat with h now holds h + x <= h + y <= limit. The other boat holds y + z (or just y); since h is the heaviest, z <= h, so y + z <= y + h <= limit. It fits.
 - So some optimal plan has h and x together. Repeat on the rest.
 
-**Complexity:** Sorting O(n log n) dominates; the loop is O(n); space O(n) for the sorted copy (O(1) extra if sorting in place).
+**Complexity:** Sorting O(n log n) dominates; the loop is O(n); space O(n) for the sorted copy (sorting in place saves the copy, but Python's sort can still use O(n) temporary space).
 
 **Dry run:** people = [3, 2, 2, 1], limit 3, sorted [1, 2, 2, 3].
 - l=0 (1), r=3 (3): 4 > 3, 3 alone. Boats 1.
@@ -4269,7 +4269,7 @@ All three prompt examples are right (3, 4, 1).
 
 **Dry run:** arr = [2, 1, 4, 7, 3, 2, 5].
 - i=1: 2 > 1 < 4, not a peak. i=2: 1 < 4 < 7, not a peak.
-- i=3: 4 < 7 > 3, peak. Left: arr[1]=1 < arr[2]=4 so l=2... then arr[0]=2 < arr[1]=1 is false, so l stops at 1. Right: 7 > 3 > 2 so r=5; 2 > 5 is false, stop. Length 5-1+1 = 5.
+- i=3: 4 < 7 > 3, peak. Left: l starts at 2; arr[1]=1 < arr[2]=4 so l=1; arr[0]=2 < arr[1]=1 is false, so stop. Right: r starts at 4; 3 > 2 so r=5; 2 > 5 is false, stop. Length 5-1+1 = 5.
 - Jump to i = 6, the last index; the loop ends. Answer 5.
 
 **Code:**
@@ -4341,7 +4341,7 @@ Both prompt examples are right (5 and 0).
 **Common mistakes:**
 - Using `<=` and accepting plateaus.
 - Counting a pure ascent as a mountain.
-- Not jumping `i`, which makes long slopes quadratic when a start is rescanned.
+- Expanding from every index instead of only from peaks, which is O(n^2) on a long slope.
 - Off-by-one on the `l` and `r` bounds (`l > 0`, `r < n - 1`).
 
 ---
@@ -4737,7 +4737,7 @@ Both prompt examples are right ('bcde' and '').
 **Follow-ups:**
 - Why not restart at `end + 1`? You might skip a shorter window that starts after the tightened left edge but before `end`.
 - Faster than O(n * m)? A DP over (position in s, position in t) has the same bound; precomputed next-occurrence tables help for repeated queries on the same `s`.
-- How is it different from minimum window substring (the Counter-window question earlier in this part)? That one is order-free and uses a Counter; this one is order-sensitive.
+- How is it different from minimum window substring (Q15)? That one is order-free and uses a Counter; this one is order-sensitive.
 
 **Common mistakes:**
 - Using a Counter (ignores order).
@@ -4798,7 +4798,7 @@ def shortest(nums, k):
     for j in range(n + 1):
         while dq and P[j] - P[dq[0]] >= k:      # front start is good: record it, and it can never help later (any later end is longer)
             best = min(best, j - dq.popleft())
-        while dq and P[dq[-1]] >= P[j]:         # back start is dominated: later AND not larger prefix means longer-never, sum-never-worse
+        while dq and P[dq[-1]] >= P[j]:         # back start is dominated: j is later and its prefix is no larger
             dq.pop()
         dq.append(j)
     return best if best <= n else -1
@@ -4835,8 +4835,8 @@ All three prompt examples are right (1, -1, 3).
 
 **Follow-ups:**
 - Why not two pointers? Extending can lower the sum and shrinking can raise it, so no pointer rule is safe.
-- Why pop the front only once per j? You pop repeatedly while the condition holds, and each start is popped at most once overall.
-- Longest instead of shortest with sum >= k? Different structure (prefix-maximum records plus bisect), Part 13.
+- Is the inner front-popping loop still O(n) overall? Yes: you pop repeatedly while the condition holds, but each start is popped at most once.
+- Longest instead of shortest with sum >= k? Different structure: keep prefix-minimum records and binary search for the earliest start with `P[i] <= P[j] - k`; more on prefix sums in Part 13.
 
 **Common mistakes:**
 - Forgetting P[0] = 0 (windows starting at index 0).
@@ -5054,3 +5054,110 @@ All three prompt examples are right (2, 4, 3).
 - Popping with strict `<` and breaking the monotone order on ties.
 - Shrinking with an `if` instead of a `while`.
 
+---
+
+### Q46 ⭐⭐ 🟡 As-of join of two event streams. `trades` is a sorted list of timestamps and `quotes` is a list of (timestamp, price) sorted by timestamp. For each trade return the price of the latest quote at or before it (None if there is none, or if it is older than an optional `tolerance`). Do it in O(n + m) without pandas and say what you change if the trades are unsorted. Example: trades=[1,5,6,12,30], quotes=[(2,100),(5,101),(5,102),(10,99)], tolerance=5 -> [None,102,102,99,None].
+**Asked at:** Data-science and data-engineering coding rounds that work with timestamped data (added in the 2026 refresh on editorial judgement; no company report was checked)
+**Pattern:** Two pointers over two time-sorted sequences. The quote pointer never needs to move back, because later trades can only see later quotes.
+**Say this first (1 line):** "Both sides are sorted by time, so I walk the trades and keep advancing one quote pointer while the quote is not later than the trade: the quote just behind the pointer is the answer, O(n + m)."
+**Brute force:** For each trade scan all quotes and keep the last one with time <= trade time. O(n x m).
+**Optimal:**
+- Keep `j` = number of quotes already consumed.
+- For each trade time `t`, advance `j` while `quotes[j]` has time <= `t`.
+- If `j == 0` there is no earlier quote. Otherwise `quotes[j-1]` is the latest one; apply the tolerance check to it.
+- Invariant: before moving to the next trade, every quote in `quotes[:j]` is at or before the current trade and every later quote is after it.
+- Unsorted trades: either sort them with their original positions, or binary search each one with `bisect_right` over the quote times, O(n log m).
+**Complexity:** O(n + m) time: `j` only moves forward. O(1) extra space besides the output. The bisect version is O(n log m) plus O(m) to build the list of times.
+**Dry run:** quotes at 2, 5, 5, 10 with prices 100, 101, 102, 99.
+- t=1: nothing consumed, None.
+- t=5: consume 2, 5, 5; latest is 102.
+- t=6: nothing new, 102.
+- t=12: consume 10; latest is 99.
+- t=30: latest is still 99, but 30 - 10 = 20 > 5, so None under the tolerance.
+**Code:**
+```python
+import random
+from bisect import bisect_right
+
+
+def asof_brute(trades, quotes, tolerance=None):          # O(n * m)
+    out = []
+    for t in trades:
+        best = None
+        for q_time, price in quotes:
+            if q_time <= t:
+                best = (q_time, price)                   # quotes are sorted: keep the last
+        if best and tolerance is not None and t - best[0] > tolerance:
+            best = None
+        out.append((t, best[1] if best else None))
+    return out
+
+
+def asof_two_pointers(trades, quotes, tolerance=None):   # O(n + m), both sorted by time
+    out, j = [], 0
+    for t in trades:
+        while j < len(quotes) and quotes[j][0] <= t:     # consume every quote at or before t
+            j += 1
+        price = None
+        if j and (tolerance is None or t - quotes[j - 1][0] <= tolerance):
+            price = quotes[j - 1][1]
+        out.append((t, price))
+    return out
+
+
+def asof_bisect(trades, quotes, tolerance=None):         # O(n log m), trades in any order
+    times = [q[0] for q in quotes]
+    out = []
+    for t in trades:
+        j = bisect_right(times, t)                       # number of quotes with time <= t
+        price = None
+        if j and (tolerance is None or t - times[j - 1] <= tolerance):
+            price = quotes[j - 1][1]
+        out.append((t, price))
+    return out
+
+
+trades = [1, 5, 6, 12, 30]
+quotes = [(2, 100), (5, 101), (5, 102), (10, 99)]
+print("no tolerance: ", asof_two_pointers(trades, quotes))
+print("tolerance = 5:", asof_two_pointers(trades, quotes, tolerance=5))
+assert asof_two_pointers(trades, quotes) == [(1, None), (5, 102), (6, 102), (12, 99), (30, 99)]
+assert asof_two_pointers(trades, quotes, 5) == [(1, None), (5, 102), (6, 102), (12, 99), (30, None)]
+
+# edge asserts
+assert asof_two_pointers([], quotes) == []
+assert asof_two_pointers([3], []) == [(3, None)]
+assert asof_two_pointers([2], quotes) == [(2, 100)]      # equal timestamps match
+assert asof_two_pointers([7, 7], quotes) == [(7, 102), (7, 102)]
+
+rng = random.Random(46)
+for _ in range(2000):
+    tr = sorted(rng.randint(0, 20) for _ in range(rng.randint(0, 8)))
+    qu = sorted(((rng.randint(0, 20), rng.randint(1, 9)) for _ in range(rng.randint(0, 8))),
+                key=lambda q: q[0])                      # stable: ties keep arrival order
+    tol = rng.choice([None, 0, 3])
+    want = asof_brute(tr, qu, tol)
+    assert asof_two_pointers(tr, qu, tol) == want
+    assert asof_bisect(tr, qu, tol) == want
+print("2000 random cases agree (brute, two pointers, bisect)")
+```
+**Output (my run):**
+```text
+no tolerance:  [(1, None), (5, 102), (6, 102), (12, 99), (30, 99)]
+tolerance = 5: [(1, None), (5, 102), (6, 102), (12, 99), (30, None)]
+2000 random cases agree (brute, two pointers, bisect)
+```
+**Edge cases:**
+- Equal timestamps match (`<=`). If the rule is "strictly before", use `<` (or `bisect_left`) and say so.
+- Several quotes at one timestamp: the last one in input order wins, so the input order of ties matters.
+- Empty quotes or empty trades.
+- A trade older than the first quote: None, not index -1 (which would silently read the last quote).
+**Follow-ups:**
+- *Many symbols?* Group both sides by symbol first, then run the same walk per symbol.
+- *In pandas?* `pd.merge_asof(trades, quotes, on="time", by="symbol", tolerance=...)`; both frames must be sorted by the `on` column. On this example (no `by`), pandas 3.0.6 returns NaN, 102, 102, 99, NaN.
+- *Streams?* Hold only the latest quote per symbol; no lists needed if events arrive in time order. Late events need a buffer and a watermark.
+**Common mistakes:**
+- Restarting the quote pointer at 0 for every trade, which is O(n x m) again.
+- Reading `quotes[j-1]` when `j == 0`.
+- Using future data: taking the nearest quote instead of the latest earlier one leaks information into a model feature.
+- Assuming the inputs are sorted without asking.

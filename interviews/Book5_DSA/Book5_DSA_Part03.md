@@ -2,9 +2,9 @@
 
 **Topic:** Python DSA for product-company interviews: palindromes (longest palindromic substring and counting by expand-around-center, shortest palindrome, Manacher at concept level, rearrangement counting), string building and immutability (join versus +=, StringIO), parsing and tokenising in one left-to-right pass (atoi, valid number, version comparison, basic calculator without a stack design), reverse words and in-place character-list work, run-length compression, encode and decode with escaping, longest common prefix, numeric-string arithmetic (add, add binary, multiply) and Roman numerals both ways, zigzag, pattern matching (naive search, KMP prefix function, Z-function, Rabin-Karp with collision handling, longest happy prefix, longest repeated substring with rolling hash plus binary search), repeated-substring and rotation problems (rotated string, lexicographically smallest rotation), Unicode versus bytes versus code points versus graphemes, normalisation and case-folding with unicodedata, UTF-8 validation, regex versus manual matching and catastrophic backtracking, wildcard matching, and edit distance, LCS and tries at concept level only
 
-**Target:** 40  |  **Actual:** 40 (⭐⭐⭐ 13, ⭐⭐ 15, ⭐ 12)  |  **Date:** 2026-10-27  |  **Status:** Questions frozen (Wave A); answers pending (Wave B)
+**Target:** 40  |  **Actual:** 41 (⭐⭐⭐ 10, ⭐⭐ 16, ⭐ 15)  |  **Date:** 2026-10-27, refreshed 2026-12-24  |  **Status:** Answered
 
-Scope note: this part owns string algorithms and string-specific Python behaviour (palindromic substrings, parsing, numeric strings, pattern matching, Unicode). Part 1 already owns hashing and anagram grouping, valid anagram, isomorphic strings and word pattern, ransom note and the length-prefix list codec (cross-referenced here only as 'Part 1 Q3, Q24', each checked against its heading; isomorphic and word-pattern problems are not repeated). Part 2 owns sliding-window string problems (longest substring without repeats, minimum window substring, permutation in string, anagram start positions, character replacement) and the two-pointer valid palindrome and valid palindrome II (cross-referenced only as 'Part 2 Q1, Q20', checked against headings); none of those is repeated. Part 4 owns stacks and queues (the calculator question here is a single-pass parse with no stack design); Part 11 owns edit distance, LCS and regex matching as DP (concept level only here, with memoised recursion on tiny inputs); Part 12 owns backtracking (palindrome partitioning), tries and bit manipulation (the prefix-query question here is a sorted-list plus bisect answer with the trie described only); Part 13 owns number theory and sorting internals. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example in every prompt was run against brute-force or reference code (scratch/B5P03_wavea/check_examples.py, python3 -I) before freezing; one example was found wrong during that run (a ligature does not separate casefold from compatibility normalisation because casefold already expands it) and was replaced. Questions are paraphrased from well-known problems and named by common names only.
+Scope note: this part owns string algorithms and string-specific Python behaviour (palindromic substrings, parsing, numeric strings, pattern matching, Unicode). Part 1 already owns hashing and anagram grouping, valid anagram, isomorphic strings and word pattern, ransom note and the length-prefix list codec (cross-referenced here only as 'Part 1 Q3, Part 1 Q24', each checked against its heading; isomorphic and word-pattern problems are not repeated). Part 2 owns sliding-window string problems (longest substring without repeats, minimum window substring, permutation in string, anagram start positions, character replacement) and the two-pointer valid palindrome and valid palindrome II (cross-referenced only as 'Part 2 Q1, Part 2 Q20', checked against headings); none of those is repeated. Part 4 owns stacks and queues (the calculator question here is a single-pass parse with no stack design); Part 11 owns edit distance, LCS and regex matching as DP (concept level only here, with memoised recursion on tiny inputs); Part 12 owns backtracking (palindrome partitioning), tries and bit manipulation (the prefix-query question here is a sorted-list plus bisect answer with the trie described only); Part 13 owns number theory and sorting internals. Book 3 owns SQL, Book 4 systems, Book 1 ML maths. Each question is a frozen, self-contained prompt with a precise statement, constraints and at least one input/output example; every example in every prompt was run against brute-force or reference code (scratch/B5P03_wavea/check_examples.py, python3 -I) before freezing; one example was found wrong during that run (a ligature does not separate casefold from compatibility normalisation because casefold already expands it) and was replaced. Questions are paraphrased from well-known problems and named by common names only.
 
 Evidence limits: WebFetch failed (getaddrinfo ENOTFOUND for neetcode.io) so no page was opened; every external source is a WebSearch snippet only (see research_notes/Book5_Part03_sources.md). Searches for TCS, Infosys and Amazon string rounds returned generic aggregator and candidate-reported pages, and nothing for Google, so 'Asked at' tags name source types (public pattern lists, community roundups, Indian placement-style prep, pattern-matching tutorials, Unicode docs and tutorials, editor knowledge of standard lists), not verified company reports; company tags on community pages are unverified. The Unicode searches did not return the official Python docs, so the casefold and grapheme claims rest on editor knowledge and on the sandbox run. Star ratings are an editorial judgement from how consistently a problem appears across these lists. No salary figures are used. Wave B code runs as Python 3.13 with the standard library only.
 
@@ -170,7 +170,8 @@ All three examples in the prompt are correct.
 - Invariant (vertical): at column `i`, every string agrees with `strs[0]` on columns `0..i-1`.
 
 **Complexity:**
-- Vertical and horizontal: O(S * m) where m is the length of the answer plus one (the mismatch column). In the worst case that is the total number of characters, O(sum of lengths). Space O(1) besides the returned slice.
+- Vertical: O(S * m), where S is the number of strings and m is the length of the answer plus one (the mismatch column). That is at most on the order of the total number of characters. Space O(1) besides the returned slice.
+- Horizontal: the prefix only shrinks, but every failed `startswith` also builds a new slice, so the worst case is O(total characters + L^2) for first-string length L. With L <= 200 that does not matter.
 - Min/max: `min` and `max` each compare strings, up to O(total chars) in the worst case, then O(L) for the final scan. Same bound, O(1) extra space.
 
 **Dry run:** `['flower','flow','flight']`, vertical.
@@ -397,7 +398,7 @@ All four examples in the prompt are correct. The input is promised valid, so I d
 - `j` walks the needle while `h[i+j] == nd[j]`.
 - If `j == m`, return `i`. Empty needle returns 0 up front.
 
-**Optimal:** For the question as asked, the naive loop is the answer. In real code: `h.find(nd)`. To go below O(n*m) you use KMP or Z (O(n+m)) or Rabin-Karp (expected linear, worst case still O(n*m)); I would name them and say they get their own questions.
+**Optimal:** For the question as asked, the naive loop is the answer. In real code: `h.find(nd)`. To go below O(n*m) you use KMP or Z (O(n+m)) or Rabin-Karp (expected linear, worst case still O(n*m)); I would name them: Q23 (KMP), Q22 (Z) and Q24 (Rabin-Karp).
 
 **Complexity:** Time O(n * m) worst case, O(n) best case (first character mismatches everywhere). Space O(1).
 - Input that forces the worst case: haystack `'a' * n`, needle `'a' * (m-1) + 'b'`. Every start matches m-1 characters and then fails on the `b`. There are n-m+1 starts, so about (n-m+1)*m comparisons; the code counts it exactly.
@@ -501,7 +502,7 @@ All four examples in the prompt are correct. The timing line varies run to run; 
 - Overlapping partial matches (`'aaab'` in `'aaaab'`).
 
 **Follow-ups:**
-- *Can you do O(n+m)?* Yes: KMP never moves the haystack pointer back, using the prefix function (its own question).
+- *Can you do O(n+m)?* Yes: KMP never moves the haystack pointer back, using the prefix function (Q23).
 - *Why stop at `n - m`?* A window starting later would run past the end.
 - *All occurrences?* Keep searching from `i + 1` (overlapping) or `i + m` (non-overlapping).
 
@@ -511,7 +512,7 @@ All four examples in the prompt are correct. The timing line varies run to run; 
 - Slicing `h[i:i+m] == nd` and calling it O(1); the slice copies and compares m characters, so it is still O(m) per start.
 - Saying "Python `find` is O(n)" without qualification.
 
-### Q5 ⭐⭐⭐ 🟢 Rotate string check. Given strings `s` and `goal` (1 <= len <= 100), return True if `goal` can be obtained by moving some number of leading characters of `s` to its end (left rotations, zero allowed). Show the `goal in s + s` test, explain why the length check must come first, and why it is correct. Example: ('abcde','cdeab') -> True; ('abcde','abced') -> False; ('aa','a') -> False.
+### Q5 ⭐⭐ 🟢 Rotate string check. Given strings `s` and `goal` (1 <= len <= 100), return True if `goal` can be obtained by moving some number of leading characters of `s` to its end (left rotations, zero allowed). Show the `goal in s + s` test, explain why the length check must come first, and why it is correct. Example: ('abcde','cdeab') -> True; ('abcde','abced') -> False; ('aa','a') -> False.
 **Asked at:** Public pattern lists (NeetCode 150 style lists as mirrored in a LeetCode discuss post, GitHub roadmap repos and a freeCodeCamp guide; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); community lists, not verified company reports | Community string-problem roundups (a LeetCode discuss post 'Most Common String Interview Problems' and similar; search snippet only, not opened); prep content, not company reports
 
 **Pattern:** Doubling the string to see every rotation as a substring.
@@ -607,7 +608,7 @@ All three examples in the prompt are correct.
 **Common mistakes:**
 - Skipping the length check (shown above).
 - Using `goal in s` and forgetting to double.
-- Thinking `s + s` is needed for lengths of unequal strings; it is only valid once lengths match.
+- Applying the `s + s` test to strings of different lengths; it only means "rotation" once the lengths match.
 
 ### Q6 ⭐⭐⭐ 🟢 String building and immutability in Python. Strings are immutable. Given a list `words`, return them joined by ', '. Show three versions: `out += w` in a loop, collecting pieces in a list and calling `', '.join(...)`, and `io.StringIO`. Explain why the first can degrade to O(n^2) copying in principle, what CPython's in-place concatenation optimisation does and why you must not rely on it (other interpreters, other references to the string, `out = w + out`), and what `join` does in one pass (sizes first, then copies once). Any timing you show is sandbox-only and not proof of big-O. Example: ['ab','cd','e'] -> 'ab, cd, e'; [] -> ''; ['x'] -> 'x'.
 **Asked at:** Community string-problem roundups (a LeetCode discuss post 'Most Common String Interview Problems' and similar; search snippet only, not opened); prep content, not company reports | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
@@ -666,8 +667,8 @@ def join_stringio(words):
 
 def join_prepend(words):                 # out = w + out : never gets the in-place trick
     out = ""
-    for w in reversed(words):
-        out = w + (", " + out if out else "")
+    for i, w in enumerate(reversed(words)):
+        out = w + ", " + out if i else w
     return out
 
 
@@ -686,7 +687,7 @@ for words, want in [(["ab", "cd", "e"], "ab, cd, e"), ([], ""), (["x"], "x")]:
         assert f(words) == want, (f.__name__, words)
     print(words, "->", repr(want))
 
-assert join_list(["", ""]) == ", "
+assert join_list(["", ""]) == join_prepend(["", ""]) == ", "
 assert join_plus(["", "a"]) == ", a"
 
 print("python", sys.version.split()[0], sys.implementation.name)
@@ -708,13 +709,13 @@ for n in (10000, 20000, 40000, 80000):
 ['ab', 'cd', 'e'] -> 'ab, cd, e'
 [] -> ''
 ['x'] -> 'x'
-python 3.13.17 cpython
+python 3.13.18 cpython
 sandbox-only timings (seconds), not proof of big-O:
        n         +=       join   StringIO      w+out   += aliased
-   10000     0.0007     0.0000     0.0007     0.0268       0.0124
-   20000     0.0017     0.0002     0.0014     0.0980       0.0492
-   40000     0.0034     0.0004     0.0025     0.4498       0.1967
-   80000     0.0065     0.0006     0.0052     3.0800       1.1294
+   10000     0.0009     0.0001     0.0007     0.0113       0.0137
+   20000     0.0019     0.0002     0.0013     0.0485       0.0479
+   40000     0.0040     0.0003     0.0026     0.1925       0.1927
+   80000     0.0076     0.0008     0.0052     0.8191       0.9985
 ```
 How to read the timings: they are sandbox-only numbers and vary every run, so they are not proof of big-O. Observed on CPython 3.13 here: plain `+=` stayed fast, because the in-place optimisation applied. The `w + out` and the aliased version got about four times slower each time n doubled, which is the quadratic shape. `join` was fastest. All five versions returned identical strings, so the asserts passed. The prompt's three examples are correct.
 
@@ -876,7 +877,7 @@ All six examples in the prompt are correct.
 - `expand(l, r)`: while `l >= 0`, `r < n` and `s[l] == s[r]`, step `l -= 1`, `r += 1`. The palindrome is `s[l+1:r]`, length `r - l - 1`.
 - Replace the best only when strictly longer. Centres are visited left to right, and for equal lengths a later centre means a later start, so strict `>` keeps the leftmost.
 - Invariant: when the loop stops, `s[l+1:r]` is the largest palindrome around that centre; the stop condition is an out-of-range index or a mismatch.
-- Manacher's algorithm (separate question) reuses mirror information of earlier palindromes to get O(n). Palindrome partitioning is a backtracking topic (Part 12), only mentioned here.
+- Manacher's algorithm (Q39) reuses mirror information of earlier palindromes to get O(n). Palindrome partitioning is a backtracking topic (Part 12), only mentioned here.
 
 **Complexity:** Time O(n^2) worst case (for example `'aaaa...'`: each centre expands to the edge). Space O(1) besides the answer slice. The brute force is O(n^3).
 
@@ -1068,7 +1069,7 @@ All three examples in the prompt are correct.
 
 **Follow-ups:**
 - *Distinct palindromic substrings instead?* Need a set (or a palindromic tree / eertree); counting by position is not enough.
-- *Faster than O(n^2)?* Manacher's radii array gives the count in O(n): sum of radii.
+- *Faster than O(n^2)?* Manacher's radii over the `#`-separated string give the count in O(n): sum `(r + 1) // 2` over all centres (Q39).
 - *DP version?* `dp[i][j]` true if `s[i] == s[j]` and `dp[i+1][j-1]`; O(n^2) time and space.
 
 **Common mistakes:**
@@ -1090,7 +1091,7 @@ All three examples in the prompt are correct.
 - `write = read = 0`. While `read < n`: remember `ch = chars[read]` and `start = read`, then advance `read` past the whole run.
 - Write `ch` at `write`, then `write += 1`. If `read - start > 1`, write each character of `str(read - start)`.
 - `write` never overtakes `read`: a run of length L has already been fully read when we write, so `read` has advanced L positions past `start`, and we write at most `1 + digits(L)` characters. For L = 1 that is 1, for L >= 2 it is `1 + digits(L) <= L` (L = 2 gives 2, L = 10 gives 3, L = 100 gives 4). So the output for a run never exceeds the input it came from, and the next run's write starts at or before where it starts being read. The code asserts this.
-- `str(L)` makes a short temporary string, one character per digit of L (about log10 n characters). That is tiny and bounded for any realistic list, so I count it as O(1) extra space (strictly it is O(log n) bits-worth of digits).
+- `str(L)` makes a short temporary string, one character per digit of L (about log10 n characters). That is tiny and bounded for any realistic list, so I count it as O(1) extra space (strictly it is O(log n) characters).
 
 **Complexity:** Time O(n): `read` only moves forward and each character is written at most once. Space O(1) (digits string of at most a few characters).
 
@@ -1188,7 +1189,7 @@ All three examples in the prompt are correct.
 
 **Follow-ups:**
 - *Decompress in place?* Harder: the output can be longer than the input, so work from the end or use extra space.
-- *Why not compress when it makes the string longer?* This question says always write the count above 1; length 2 gives the same size, so it never grows.
+- *Can the result be longer than the input?* No: a run of 2 takes 2 slots and every longer run shrinks.
 - *Why use a list of characters?* Python strings are immutable (Q6), so in-place work is only possible on a mutable sequence.
 
 **Common mistakes:**
@@ -1197,7 +1198,7 @@ All three examples in the prompt are correct.
 - Updating the read pointer inside the write loop by mistake.
 - Returning the compressed list instead of the length (the first k slots are the contract; the tail is garbage and is not checked).
 
-### Q11 ⭐⭐⭐ 🟡 Multiply strings. `num1` and `num2` are non-negative integers written as decimal strings (1 <= len <= 200, no leading zeros except the single string '0'). Return their product as a string without converting either whole string to an int and without a big-integer library. Do schoolbook multiplication into an array of len1+len2 digit slots, handle carries and strip leading zeros, and state the O(len1 * len2) cost (mention that Python's own int multiplication is faster than this and what Karatsuba is, at concept level). Example: ('2','3') -> '6'; ('123','456') -> '56088'; ('0','9999') -> '0'; ('99','99') -> '9801'.
+### Q11 ⭐⭐ 🟡 Multiply strings. `num1` and `num2` are non-negative integers written as decimal strings (1 <= len <= 200, no leading zeros except the single string '0'). Return their product as a string without converting either whole string to an int and without a big-integer library. Do schoolbook multiplication into an array of len1+len2 digit slots, handle carries and strip leading zeros, and state the O(len1 * len2) cost (mention that Python's own int multiplication is faster than this and what Karatsuba is, at concept level). Example: ('2','3') -> '6'; ('123','456') -> '56088'; ('0','9999') -> '0'; ('99','99') -> '9801'.
 **Asked at:** Public pattern lists (NeetCode 150 style lists as mirrored in a LeetCode discuss post, GitHub roadmap repos and a freeCodeCamp guide; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); community lists, not verified company reports | Community string-problem roundups (a LeetCode discuss post 'Most Common String Interview Problems' and similar; search snippet only, not opened); prep content, not company reports | Indian placement and IT-services style prep (a search for TCS, Infosys, Amazon string rounds returned an AtoZ placement-kit post, talentd.in Infosys and TCS practice lists that name reverse-string, anagram and palindrome tasks, and AmbitionBox and Naukri Code360 candidate reports describing basic array and string questions; snippets only, not opened; candidate-reported and unverified, no company attribution)
 
 **Pattern:** Schoolbook arithmetic on digit arrays. Digit `i` of one number times digit `j` of the other lands in slot `i + j + 1` (carry goes to `i + j`).
@@ -1295,7 +1296,7 @@ All four examples in the prompt are correct.
 **Follow-ups:**
 - *Why n + m slots?* Product < 10^n * 10^m = 10^(n+m), so at most n + m digits.
 - *Faster?* Karatsuba, or FFT-based multiplication for huge inputs; real libraries (and CPython's `int`) already do this.
-- *Add two numbers given as strings?* Same carry idea, one pass; see Add strings later in this part.
+- *Add two numbers given as strings?* Same carry idea, one pass; see Q14.
 
 **Common mistakes:**
 - Returning `'000'` or `''` for a zero product.
@@ -1303,7 +1304,7 @@ All four examples in the prompt are correct.
 - Iterating left to right, so carries flow the wrong way.
 - Calling `int()` on the inputs "just for the digits" and breaking the rule.
 
-### Q12 ⭐⭐⭐ 🟡 Repeated substring pattern. Given `s` (1 <= len <= 10^4), decide whether it can be built by repeating some shorter non-empty block two or more times. Give the divisor-length check, the `s in (s + s)[1:-1]` trick with a proof sketch, and the prefix-function (KMP failure array) solution where the candidate period is n - pi[n-1]. Example: 'abab' -> True; 'aba' -> False; 'abcabcabcabc' -> True; 'a' -> False.
+### Q12 ⭐⭐ 🟡 Repeated substring pattern. Given `s` (1 <= len <= 10^4), decide whether it can be built by repeating some shorter non-empty block two or more times. Give the divisor-length check, the `s in (s + s)[1:-1]` trick with a proof sketch, and the prefix-function (KMP failure array) solution where the candidate period is n - pi[n-1]. Example: 'abab' -> True; 'aba' -> False; 'abcabcabcabc' -> True; 'a' -> False.
 **Asked at:** Public pattern lists (NeetCode 150 style lists as mirrored in a LeetCode discuss post, GitHub roadmap repos and a freeCodeCamp guide; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); community lists, not verified company reports | Community string-problem roundups (a LeetCode discuss post 'Most Common String Interview Problems' and similar; search snippet only, not opened); prep content, not company reports | Pattern-matching tutorials and guides (techinterview.org string-algorithm patterns pages, a dev.to Z/KMP/Rabin-Karp article, HackerEarth exact-matching notes; search snippets only, not opened); tutorial content, not company reports
 
 **Pattern:** Periodicity and borders. A string is a repeat of a block exactly when its smallest period divides its length and is shorter than the length.
@@ -1669,7 +1670,6 @@ All four examples in the prompt are correct. The extra line shows the Python 3.1
 **Common mistakes:**
 - Forgetting the final carry.
 - Building the result with `res = str(digit) + res`.
-- Using `int(ch)` with a lookup table when `ord(ch) - 48` is enough (minor, not wrong).
 - Appending digits and forgetting to reverse.
 
 ### Q15 ⭐⭐ 🟢 Add binary. `a` and `b` are non-empty binary strings (len <= 10^4). Return their sum as a binary string using a right-to-left carry loop. Then state what `bin(int(a, 2) + int(b, 2))` costs and why interviewers still ask the manual loop. Example: ('11','1') -> '100'; ('1010','1011') -> '10101'; ('0','0') -> '0'.
@@ -1872,7 +1872,7 @@ All four examples in the prompt are correct.
 **Follow-ups:**
 - *Build the palindrome, not just the length?* Put half of each pair on the left, the odd letter in the middle, then mirror.
 - *Can the letters be rearranged into a palindrome at all (all letters used)?* True iff at most one letter has an odd count.
-- *Longest palindromic substring?* Different problem, expand around centres (earlier in this part).
+- *Longest palindromic substring?* Different problem, expand around centres (Q8).
 
 **Common mistakes:**
 - Adding 1 for every odd count instead of once.
@@ -1904,7 +1904,7 @@ All four examples in the prompt are correct.
 |---|---|---|---|
 | 1 | 0, 7 -> 6 | i is on I (vowel); j skips m and lands on A; swap | A c e C r e I m |
 | 2 | 1 -> 2, 5 | i skips c to e; j is on e; swap (same letter) | A c e C r e I m |
-| 3 | 3 -> 4, 4 | i skips C and r and meets j; the swap is a self-swap | A c e C r e I m |
+| 3 | 3 -> 4, 4 | i skips C and meets j at r; the swap is a self-swap | A c e C r e I m |
 
 Result `'AceCreIm'`.
 
@@ -1998,7 +1998,7 @@ All three examples in the prompt are correct.
 **Optimal:**
 - Table: M 1000, CM 900, D 500, CD 400, C 100, XC 90, L 50, XL 40, X 10, IX 9, V 5, IV 4, I 1.
 - For each pair, `count, n = divmod(n, value)` and append `symbol * count`.
-- Invariant: the remaining `n` is always smaller than the last value I processed (or I have not reached it yet), so I never need a symbol I already passed.
+- Invariant: after the row with value `v`, the remaining `n` is below `v`, so I never need a symbol I already passed.
 - Why greedy is safe: I listed the subtractive pairs as their own entries, so every place's pattern (1-3 repeats, 4, 5, 6-8, 9) comes out of the table in one left-to-right sweep. This is not a general fact about greedy and coins (coins 1, 3, 4 and target 6 break greedy). It holds here because the table is "decimal-shaped": the digit table and the greedy agree for all 3999 inputs, which my run checks exhaustively.
 
 **Complexity:** O(1) time and space: the table has 13 rows, and the output is at most 15 characters for 1..3999 (`MMMDCCCLXXXVIII`, as the run prints). If I say O(log n), it is the number of decimal digits.
@@ -2088,7 +2088,7 @@ All four examples in the prompt are correct.
 **Common mistakes:**
 - Omitting the subtractive pairs.
 - Putting them out of order (the table must be strictly descending).
-- Using `n -= value` with a bug in the order of 4 and 5.
+- With a subtraction loop, writing `if n >= value` instead of `while`, so 3 comes out as `I`.
 - Claiming greedy is always valid for coin-like tables.
 
 ### Q19 ⭐⭐ 🟡 Zigzag conversion. Write `s` in a zigzag of `numRows` rows (down the rows, then up diagonally, repeating), then read the rows left to right, top to bottom, and return the concatenation. Do it in O(n) by appending each character to its row's buffer while a direction flag flips at the top and bottom rows (handle numRows = 1). Example: ('PAYPALISHIRING', 3) -> 'PAHNAPLSIIGYIR'; ('PAYPALISHIRING', 4) -> 'PINALSIGYAHRPI'; ('AB', 1) -> 'AB'.
@@ -2191,7 +2191,7 @@ All three examples in the prompt are correct.
 - Characters can be anything, including spaces and punctuation; they are never inspected.
 
 **Follow-ups:**
-- *Jump formula instead of a flag?* Row `r` takes indices `r, r + cycle - 2r, ...` with `cycle = 2 * (rows - 1)`; the middle rows alternate two different gaps.
+- *Jump formula instead of a flag?* Row `r` takes indices `r, cycle - r, cycle + r, 2 * cycle - r, ...` with `cycle = 2 * (rows - 1)`; the middle rows alternate two different gaps (the top and bottom rows take each index once).
 - *Reverse (unzigzag)?* Compute the row lengths from the cycle pattern, split the string, and read it back using the same flag walk.
 - *Why a list of lists, not strings?* Repeated `str +=` can degrade; lists plus one `join` are the safe habit.
 
@@ -2461,7 +2461,7 @@ Both prompt examples are correct.
 - Treating `[]` and `['']` as the same.
 - Splitting the decoded stream on `'#'` first and unescaping afterwards; an escaped `#` has already been cut in two.
 
-### Q22 ⭐⭐ 🟡 Z-function and pattern search. The Z-array of a string `s` has Z[i] equal to the length of the longest common prefix of `s` and `s[i:]` (Z[0] = n by convention). Build it in O(n) with the [l, r) window of the rightmost match and explain why each character is compared a bounded number of times. Then use it to list every start of `pattern` in `text` by running Z on pattern + '\x00' + text. Example: Z('aabxaab') -> [7,1,0,0,3,1,0]; occurrences of 'aba' in 'abababa' -> [0,2,4].
+### Q22 ⭐ 🟡 Z-function and pattern search. The Z-array of a string `s` has Z[i] equal to the length of the longest common prefix of `s` and `s[i:]` (Z[0] = n by convention). Build it in O(n) with the [l, r) window of the rightmost match and explain why each character is compared a bounded number of times. Then use it to list every start of `pattern` in `text` by running Z on pattern + '\x00' + text. Example: Z('aabxaab') -> [7,1,0,0,3,1,0]; occurrences of 'aba' in 'abababa' -> [0,2,4].
 **Asked at:** Pattern-matching tutorials and guides (techinterview.org string-algorithm patterns pages, a dev.to Z/KMP/Rabin-Karp article, HackerEarth exact-matching notes; search snippets only, not opened); tutorial content, not company reports | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
 
 **Pattern:** Z-function: for every position, the length of the longest match with the start of the string, built with a "rightmost match window" so earlier work is reused. Used for linear-time pattern search.
@@ -2864,7 +2864,7 @@ All three prompt examples are correct. The hit counts above depend on the seed a
 - Computing `B^(m-1)` with `B ** (m-1) % M`, which builds a huge integer; use three-argument `pow`.
 - Rolling with the wrong power: removing the leading character needs `B^(m-1)`, not `B^m`.
 
-### Q25 ⭐⭐ 🟡 Lexicographically smallest rotation. Given a lowercase string `s` (1 <= len <= 10^5), find the smallest string among all its rotations and the smallest start index achieving it. Give the O(n^2) brute force over all n rotations, then an O(n) method with two candidate start indices i, j and an offset k (advance past equal characters, drop the larger candidate, jump by k + 1); also name the alternative of running Booth's algorithm or building the minimal suffix of s + s. Example: 'bca' -> ('abc', 2); 'cba' -> ('acb', 2); 'abab' -> ('abab', 0); 'aaa' -> ('aaa', 0).
+### Q25 ⭐ 🟡 Lexicographically smallest rotation. Given a lowercase string `s` (1 <= len <= 10^5), find the smallest string among all its rotations and the smallest start index achieving it. Give the O(n^2) brute force over all n rotations, then an O(n) method with two candidate start indices i, j and an offset k (advance past equal characters, drop the larger candidate, jump by k + 1); also name the alternative of running Booth's algorithm or building the minimal suffix of s + s. Example: 'bca' -> ('abc', 2); 'cba' -> ('acb', 2); 'abab' -> ('abab', 0); 'aaa' -> ('aaa', 0).
 **Asked at:** Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution) | Pattern-matching tutorials and guides (techinterview.org string-algorithm patterns pages, a dev.to Z/KMP/Rabin-Karp article, HackerEarth exact-matching notes; search snippets only, not opened); tutorial content, not company reports
 
 **Pattern:** Two-candidate elimination on a circular string. Keep two start indices and discard the loser of each comparison in bulk, skipping `k + 1` starts at once.
@@ -2964,7 +2964,7 @@ All four prompt examples are correct.
 
 **Follow-ups:**
 - *Use it to test rotation equivalence?* Canonicalise both strings to their minimum rotation and compare. O(n) each, no `s + s` substring search needed.
-- *Compare to `goal in s + s`?* That answers "is it a rotation?" (Part 3 Q5). This finds the canonical rotation.
+- *Compare to `goal in s + s`?* That answers "is it a rotation?" (Q5). This finds the canonical rotation.
 - *Simple alternative?* `min(s[i:] + s[:i] for i in range(n))` is fine for small n and a good checker, but it is O(n^2).
 
 **Common mistakes:**
@@ -2973,7 +2973,7 @@ All four prompt examples are correct.
 - Returning `max(i, j)` or the one that "won" last; the survivor is the smaller index.
 - Comparing without the modulo, so `i + k` runs off the string.
 
-### Q26 ⭐⭐ 🔴 Longest happy prefix. Given `s` (1 <= len <= 10^5, lowercase), return the longest non-empty proper prefix that is also a suffix (proper means it is not the whole string), or '' if none. Solve it with the prefix function (the answer is pi[n-1]) and explain why that value is exactly the border you want; also give the Z-function view (the smallest i with Z[i] = n - i) and a rolling-hash alternative with its collision caveat. Example: 'level' -> 'l'; 'ababab' -> 'abab'; 'abc' -> ''; 'a' -> ''.
+### Q26 ⭐ 🔴 Longest happy prefix. Given `s` (1 <= len <= 10^5, lowercase), return the longest non-empty proper prefix that is also a suffix (proper means it is not the whole string), or '' if none. Solve it with the prefix function (the answer is pi[n-1]) and explain why that value is exactly the border you want; also give the Z-function view (the smallest i with Z[i] = n - i) and a rolling-hash alternative with its collision caveat. Example: 'level' -> 'l'; 'ababab' -> 'abab'; 'abc' -> ''; 'a' -> ''.
 **Asked at:** Pattern-matching tutorials and guides (techinterview.org string-algorithm patterns pages, a dev.to Z/KMP/Rabin-Karp article, HackerEarth exact-matching notes; search snippets only, not opened); tutorial content, not company reports | Public pattern lists (NeetCode 150 style lists as mirrored in a LeetCode discuss post, GitHub roadmap repos and a freeCodeCamp guide; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); community lists, not verified company reports
 
 **Pattern:** Border of a string (a prefix that is also a suffix). The KMP prefix function gives the longest border directly.
@@ -2983,7 +2983,7 @@ All four prompt examples are correct.
 **Brute force:** For `L` from `n-1` down to 1, test `s[:L] == s[-L:]`. The first success is the answer. O(n^2) because each test costs O(L).
 
 **Optimal:**
-- Compute `pi` in O(n) (Part 3 Q23).
+- Compute `pi` in O(n) (Q23).
 - Return `s[:pi[n-1]]`.
 - Why it is exactly the border you want: `pi[i]` is defined as the longest proper prefix of `s[:i+1]` that is also a suffix of `s[:i+1]`. At `i = n-1` the string is all of `s`. "Proper" excludes the whole string, "non-empty" is `pi[n-1] > 0`.
 - Z view: a border of length `L` means `s[n-L:]` equals `s[:L]`, so `Z[n-L] == L`, i.e. `i + Z[i] == n` with `i = n - L`. The longest border is the smallest such `i >= 1`.
@@ -3120,7 +3120,7 @@ All four prompt examples are correct.
 - In the hash version, rolling the suffix hash in the same direction as the prefix hash, so the two never line up.
 - Using Z but taking the largest `i` instead of the smallest, which gives the shortest border.
 
-### Q27 ⭐⭐ 🔴 Shortest palindrome by prepending. Given `s` (0 <= len <= 5*10^4, lowercase), return the shortest palindrome you can make by adding characters only at the front. Reduce it to the longest palindromic prefix of `s`, and find that in O(n) by running the prefix function on s + '#' + reverse(s). Contrast with the O(n^2) loop that tries each prefix. Example: 'aacecaaa' -> 'aaacecaaa'; 'abcd' -> 'dcbabcd'; '' -> ''; 'aba' -> 'aba'.
+### Q27 ⭐ 🔴 Shortest palindrome by prepending. Given `s` (0 <= len <= 5*10^4, lowercase), return the shortest palindrome you can make by adding characters only at the front. Reduce it to the longest palindromic prefix of `s`, and find that in O(n) by running the prefix function on s + '#' + reverse(s). Contrast with the O(n^2) loop that tries each prefix. Example: 'aacecaaa' -> 'aaacecaaa'; 'abcd' -> 'dcbabcd'; '' -> ''; 'aba' -> 'aba'.
 **Asked at:** Public pattern lists (NeetCode 150 style lists as mirrored in a LeetCode discuss post, GitHub roadmap repos and a freeCodeCamp guide; search snippets only, not opened; WebFetch failed with getaddrinfo ENOTFOUND); community lists, not verified company reports | Community string-problem roundups (a LeetCode discuss post 'Most Common String Interview Problems' and similar; search snippet only, not opened); prep content, not company reports | Pattern-matching tutorials and guides (techinterview.org string-algorithm patterns pages, a dev.to Z/KMP/Rabin-Karp article, HackerEarth exact-matching notes; search snippets only, not opened); tutorial content, not company reports
 
 **Pattern:** Reduce to the longest palindromic prefix, and find that with the prefix function on a glued string.
@@ -3366,7 +3366,7 @@ All nineteen prompt examples are correct (nine valid, ten invalid).
 - Using `str.isdigit`, which says yes to superscripts and non-ASCII digits.
 - Treating a bare sign or a bare dot as valid.
 
-### Q29 ⭐ 🟡 Bytes, code points and graphemes. Explain the difference between bytes, code points and user-perceived characters (graphemes) in Python and write `counts(s)` returning (number of code points, number of UTF-8 bytes, number of UTF-16 code units) for a str. State what `len(s)` counts, why the same visible 'e-acute' can be 1 or 2 code points, why a flag or family emoji is several code points, and why slicing, indexing and reversal can cut a grapheme (the standard library has no grapheme segmenter; name the third-party options). Example: counts('a\u00e9\U0001F600') -> (3, 7, 4); len('e\u0301') -> 2 but len('\u00e9') -> 1; len('\U0001F600'.encode('utf-8')) -> 4.
+### Q29 ⭐ 🟡 Bytes, code points and graphemes. Explain the difference between bytes, code points and user-perceived characters (graphemes) in Python and write `counts(s)` returning (number of code points, number of UTF-8 bytes, number of UTF-16 code units) for a str. State what `len(s)` counts, why the same visible 'e-acute' can be 1 or 2 code points, why a flag or family emoji is several code points, and why slicing, indexing and reversal can cut a grapheme (say what the standard library offers for grapheme segmentation, which depends on the Python version, and name the third-party options). Example: counts('a\u00e9\U0001F600') -> (3, 7, 4); len('e\u0301') -> 2 but len('\u00e9') -> 1; len('\U0001F600'.encode('utf-8')) -> 4.
 **Asked at:** Unicode and Python text-handling docs and tutorials (pandas and xarray str.normalize pages and the pyunormalize project surfaced by search; snippets only, the official Python unicodedata and str docs were not opened, so claims about casefold and grapheme clusters rest on editor knowledge and the sandbox run) | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
 
 **Pattern:** Three different "lengths" of the same text. A **byte** is what is stored or sent (depends on the encoding). A **code point** is one Unicode number, and it is what Python's `str` indexes. A **grapheme** is what a person sees as one character, and it can be several code points.
@@ -3379,10 +3379,10 @@ All nineteen prompt examples are correct (nine valid, ten invalid).
 - `counts(s) = (len(s), len(s.encode('utf-8')), len(s.encode('utf-16-le')) // 2)`.
 - Use `utf-16-le` (no BOM). Plain `'utf-16'` adds a 2-byte byte-order mark, so the length is off by one unit.
 - UTF-8 uses 1 byte up to U+007F, 2 up to U+07FF, 3 up to U+FFFF, 4 above. UTF-16 uses 1 unit up to U+FFFF and a surrogate pair (2 units) above. JavaScript and Java `length` is this UTF-16 count.
-- `len('e\u0301') == 2` and `len('\u00e9') == 1` for the same visible letter: one is a base letter plus a combining accent, the other a precomposed letter. NFC normalisation joins them where a precomposed form exists (Part 3 Q30).
+- `len('e\u0301') == 2` and `len('\u00e9') == 1` for the same visible letter: one is a base letter plus a combining accent, the other a precomposed letter. NFC normalisation joins them where a precomposed form exists (Q30).
 - A flag (two regional-indicator letters) and a family emoji (several people joined by zero-width joiners) are several code points but look like one symbol.
 - Slicing, indexing and reversing work on code points, so they can cut a grapheme in the middle: split the accent from its letter, or reverse a flag into a different flag.
-- The standard library has no grapheme segmenter. Third-party options include the `regex` module (`\X`), the `grapheme` package, `uniseg`, and PyICU. None of these is installed in my sandbox, so I did not run them.
+- Grapheme segmentation in the standard library arrived only in Python 3.15: `unicodedata.iter_graphemes(s)` follows the extended grapheme cluster rules of Unicode UAX #29. On CPython 3.15.0b4 (a beta build) it gave 1 cluster for the family emoji above and 2 clusters for two flags. On 3.14 and earlier use a third-party package: the `regex` module (`\X`), `grapheme`, `uniseg` or PyICU (I did not run those).
 - Python 3.13 detail, as observed: a `str` is stored per object with 1, 2 or 4 bytes per character depending on the widest character (PEP 393), so `sys.getsizeof` grows by 1, 1, 2 and 4 bytes per character for `'a'`, `'\u00e9'`, a CJK character and an emoji. That is an implementation detail, not a language promise.
 
 **Complexity:** `len` is O(1). `counts` is O(n) because it encodes. Space O(n) for the temporary byte strings.
@@ -3499,7 +3499,7 @@ All three prompt examples are correct. Python 3.13 behaviour is as observed abov
 - Combining marks, zero-width joiners and flags: code points that are not characters on their own.
 
 **Follow-ups:**
-- *How would you count graphemes?* Use a segmenter per Unicode UAX #29 (the `regex` module's `\X`, or `grapheme`/`uniseg`/ICU). Do not use `len` or a combining-mark check; the latter covers accents only (Part 3 Q31).
+- *How would you count graphemes?* On 3.15+, `sum(1 for _ in unicodedata.iter_graphemes(s))`; before that, a UAX #29 segmenter (the `regex` module's `\X`, or `grapheme`/`uniseg`/ICU). Do not use `len` or a combining-mark check; the latter covers accents only (Q31).
 - *What does `len(b'...')` count?* Bytes. A `bytes` object has no characters; decoding is the step that creates code points.
 - *Why do databases and APIs report different "lengths"?* Each counts a different unit: bytes (UTF-8), UTF-16 units (JS, Java), or code points (Python). Check which one a limit means.
 
@@ -3784,18 +3784,18 @@ Both prompt examples are correct. Observed on Python 3.13.17, which reports Unic
 - Orphan marks: a leading mark has no base. After reversal it lands on the previous cluster's letter, silently attaching to a new base.
 - Also: emoji skin-tone modifiers, variation selectors (those two are not "combining" by this test either).
 
-**What a real grapheme segmenter adds:** The Unicode text-segmentation rules (UAX #29, "extended grapheme clusters") use a per-character property table: Extend, ZWJ, SpacingMark, Prepend, Regional_Indicator, Hangul L/V/T and Extended_Pictographic. They also keep regional indicators in pairs. The standard library has no such segmenter in Python 3.13 (I did not find one in `unicodedata`). In practice you use the third-party `regex` module's `\X` or the `grapheme` package. I did not install either here.
+**What a real grapheme segmenter adds:** The Unicode text-segmentation rules (UAX #29, "extended grapheme clusters") use a per-character property table: Extend, ZWJ, SpacingMark, Prepend, Regional_Indicator, Hangul L/V/T and Extended_Pictographic. They also keep regional indicators in pairs. Python 3.15 added `unicodedata.iter_graphemes`, so there `''.join(reversed([str(g) for g in unicodedata.iter_graphemes(s)]))` reverses by cluster. I ran that separately on CPython 3.15.0b4 (a beta build): flags, the ZWJ family, Hangul jamo and skin-tone modifiers each stayed whole. On 3.13 and 3.14 use the third-party `regex` module's `\X` or the `grapheme` package (not installed or run here).
 
 **Edge cases:**
 - Empty string, one character.
 - A lone mark, or only marks: returned as is.
 - Stacked marks (`a`, acute, circumflex): the order inside the cluster must not flip.
 - Precomposed `é` has no mark, so plain reversal already works. `unicodedata.normalize('NFC', ...)` first removes many (not all) of these cases.
-- Equality trap: `'é' == 'é'` is False; they only match after normalisation.
+- Equality trap: `'e\u0301' == '\u00e9'` is False; they only match after normalisation.
 
 **Follow-ups:**
-- *Does NFC fix this?* Often. `normalize('NFC', 'é')` is one code point, `\xe9`, so `[::-1]` is safe for it. It cannot compose a letter and mark that have no precomposed form, and it never fixes flags or ZWJ emoji.
-- *What does `len` count?* Code points, not user-perceived characters. `len('café')` is 5, a reader sees 4.
+- *Does NFC fix this?* Often. `normalize('NFC', 'e\u0301')` is one code point, `'\u00e9'`, so `[::-1]` is safe for it. It cannot compose a letter and mark that have no precomposed form, and it never fixes flags or ZWJ emoji.
+- *What does `len` count?* Code points, not user-perceived characters. `len('cafe\u0301')` is 5, a reader sees 4.
 - *Why not reverse bytes?* Reversing UTF-8 bytes corrupts every multi-byte character. Not an option.
 
 **Common mistakes:**
@@ -3957,7 +3957,7 @@ All four prompt examples are correct. The cross-check compares against Python 3.
 
 ---
 
-### Q33 ⭐ 🟡 Regex versus manual matching. Explain when you reach for `re` and when you hand-roll a parser, at concept level: regex for tokenising and validation with a fixed grammar, manual loops for hot paths, streaming and anything that needs error positions. Demonstrate catastrophic backtracking: `re.fullmatch(r'(a+)+', 'a' * n + 'b')` takes exponential time in CPython's backtracking engine as n grows (show growth for n up to about 22 and label the timings sandbox-only), and write the linear manual check for the same language 'one or more a'. Mention that a DFA or Thompson-NFA engine avoids this and that full regex matching with '.' and '*' is a DP problem in Part 11. Example: re.fullmatch(r'(a+)+', 'aaaa') -> match; re.fullmatch(r'(a+)+', 'aaab') -> None.
+### Q33 ⭐⭐ 🟡 Regex versus manual matching. Explain when you reach for `re` and when you hand-roll a parser, at concept level: regex for tokenising and validation with a fixed grammar, manual loops for hot paths, streaming and anything that needs error positions. Demonstrate catastrophic backtracking: `re.fullmatch(r'(a+)+', 'a' * n + 'b')` takes exponential time in CPython's backtracking engine as n grows (show growth for n up to about 22 and label the timings sandbox-only), and write the linear manual check for the same language 'one or more a'. Mention that a DFA or Thompson-NFA engine avoids this and that full regex matching with '.' and '*' is a DP problem in Part 11. Example: re.fullmatch(r'(a+)+', 'aaaa') -> match; re.fullmatch(r'(a+)+', 'aaab') -> None.
 **Asked at:** Pattern-matching tutorials and guides (techinterview.org string-algorithm patterns pages, a dev.to Z/KMP/Rabin-Karp article, HackerEarth exact-matching notes; search snippets only, not opened); tutorial content, not company reports | Standard-problem lists known to the editor (not found as an opened page; included on the editor's knowledge of widely circulated problem sets; indicative only, no company attribution)
 **Pattern:** Concept question with a demonstration. The tool choice depends on grammar shape and on what happens on failure. The demo is exponential backtracking against a linear scan.
 
@@ -4050,7 +4050,7 @@ Both prompt examples are correct (`aaaa` matches, `aaab` gives `None`). Timings 
 - `re.match` versus `re.fullmatch`: `match` anchors only at the start. Using `match` with `$` has its own newline quirk (`$` also matches before a trailing newline).
 
 **Follow-ups:**
-- *How do you defend in Python?* Rewrite the pattern without nested quantifiers, cap input length, run untrusted patterns in a separate process with a timeout, or use a linear-time engine (the third-party `re2` bindings). Python 3.13's `re` has no timeout argument that I know of, so I did not rely on one.
+- *How do you defend in Python?* Rewrite the pattern without nested quantifiers, cap input length, run untrusted patterns in a separate process with a timeout, or use a linear-time engine (the third-party `re2` bindings). `re` has no timeout argument that I know of, so I do not rely on one. Since Python 3.11, `re` also has possessive quantifiers and atomic groups: `(a++)+` and `(?>a+)+` give up no characters once matched, and in my 3.13 run both rejected `'a' * 40 + 'b'` in under a millisecond.
 - *When do I need backreferences or lookaheads?* Then DFA engines cannot help, and you must write the pattern carefully or parse by hand.
 - *What does `fullmatch` versus `^...$` change?* `fullmatch` requires the whole string; `$` accepts a trailing `\n`.
 
@@ -4186,7 +4186,7 @@ All six prompt examples are correct, including the `('','')` -> False and `('ab'
 
 **Follow-ups:**
 - *What if you need "at most one edit"?* Return True when the strings are equal as well.
-- *Distance k in general?* Then it is the edit-distance DP, Part 11; the concept is in the next question.
+- *Distance k in general?* Then it is the edit-distance DP, Part 11; the concept is in Q35.
 - *Transposition counts as one edit?* Different problem (Damerau-Levenshtein); a swap of two adjacent letters needs an extra branch.
 
 **Common mistakes:**
@@ -4477,7 +4477,7 @@ All four prompt examples are correct (`ap` -> 3, `bat` -> 2, `c` -> 0, empty -> 
 - Duplicates: the prompt says distinct. With duplicates the same formula counts each copy.
 
 **Follow-ups:**
-- *Why not append `'￿'` as the upper bound?* It works for any text, since `p + '￿'` is above anything made of ordinary characters. `'{'` is only right for lowercase a-z.
+- *What bound for arbitrary Unicode text?* `p + '\uffff'` is not enough: characters above U+FFFF, such as emoji, sort higher. Increment the last character of `p`, or compare only the first `len(p)` characters with `bisect_right(words, p, key=lambda w: w[:len(p)])`. `'{'` is only right for lowercase a-z.
 - *Another way for the upper bound?* Increment the last character of `p` (`'ap'` -> `'aq'`) and use `bisect_left`; handle the all-`z` or empty case separately.
 - *Words arrive online?* Trie, or `insort` on a list (O(n) shift per insert).
 
@@ -5075,7 +5075,7 @@ All four prompt examples are correct. The tiny-modulus runs (modulus 5 and 11) c
 - `'aa'`: length 1 repeats, answer 1. `'ab'`: 0.
 - All the same letter: n-1 (maximal overlap).
 - No repeated letter at all: 0 (the binary search must end with `lo = 0`, so keep length 0 and 1 both handled).
-- A periodic string like `'abcabcabc'`: 6, the overlap case; a version requiring non-overlap would give 4.
+- A periodic string like `'abcabcabc'`: 6, the overlap case; a version requiring non-overlap would give 3.
 - Upper search bound is n-1, because a length-n substring occurs once.
 
 **Follow-ups:**
@@ -5091,3 +5091,128 @@ All four prompt examples are correct. The tiny-modulus runs (modulus 5 and 11) c
 - Using a small base or modulus and claiming O(n log n) without the collision caveat.
 - Assuming the search needs monotonicity of the hash. It is the length predicate that is monotone.
 
+---
+
+### Q41 ⭐⭐ 🟡 Parse one CSV record without the csv module. Fields are separated by commas; a field may be wrapped in double quotes, inside which a comma is ordinary text and two double quotes mean one literal quote. Return the list of fields and raise ValueError for an unterminated quoted field or text after a closing quote. Do it in one left-to-right pass with explicit states, then say what changes when a quoted field contains a newline. Example: 'a,"b,c","he said ""hi""",' -> ['a', 'b,c', 'he said "hi"', ''].
+**Asked at:** Practical parsing rounds for data and engineering roles (added in the 2026 refresh on editorial judgement; no company report was checked)
+**Pattern:** A four-state scanner: field start, inside a plain field, inside quotes, just after a quote. The state says what a comma or a quote means.
+**Say this first (1 line):** "`split(',')` breaks on quoted commas, so I scan once with a small state machine: inside quotes a comma is data, and a quote is either the end of the field or the first half of an escaped quote."
+**Brute force:** `line.split(',')`. It is O(n) but wrong for any quoted comma or quote; repairing it by gluing pieces back together is harder than scanning. My reference checker is the standard library, `csv.reader(..., strict=True)`.
+**Optimal:**
+- Keep the current field as a list of characters and a state.
+- **quoted:** a `"` moves to **closing**; anything else is data.
+- **closing:** a second `"` adds one literal quote and returns to **quoted**; a `,` ends the field; anything else is an error.
+- **start:** `"` opens a quoted field; `,` ends an empty field; anything else starts a **plain** field.
+- **plain:** `,` ends the field; anything else, including a quote, is data.
+- At the end, being in **quoted** is an error; otherwise append the last field. A trailing comma therefore gives a final empty field.
+**Complexity:** O(n) time, one pass. O(n) space for the fields. Appending to a list and joining once per field avoids quadratic string building.
+**Dry run:** `a,"b,c"`
+| char | state before | action | fields |
+|---|---|---|---|
+| a | start | data, state plain | [] |
+| , | plain | end field | ['a'] |
+| " | start | open quotes | ['a'] |
+| b | quoted | data | ['a'] |
+| , | quoted | data (not a separator) | ['a'] |
+| c | quoted | data | ['a'] |
+| " | quoted | state closing | ['a'] |
+| end | closing | append last field | ['a', 'b,c'] |
+**Code:**
+```python
+import csv
+import random
+
+
+def parse_split(line):                      # broken on purpose: ignores quoting
+    return line.split(",")
+
+
+def parse_line(line):
+    """Fields of one CSV record. Raises ValueError on a malformed quoted field."""
+    fields, buf = [], []
+    state = "start"                         # start | plain | quoted | closing
+    for i, ch in enumerate(line):
+        if state == "quoted":
+            if ch == '"':
+                state = "closing"           # either the end of the field or the first of ""
+            else:
+                buf.append(ch)              # commas and newlines are data here
+        elif ch == ",":
+            fields.append("".join(buf))
+            buf = []
+            state = "start"
+        elif state == "closing":
+            if ch != '"':
+                raise ValueError(f"text after closing quote at position {i}")
+            buf.append('"')                 # "" inside quotes is one literal quote
+            state = "quoted"
+        elif state == "start" and ch == '"':
+            state = "quoted"
+        else:
+            buf.append(ch)                  # a quote inside an unquoted field is literal
+            state = "plain"
+    if state == "quoted":
+        raise ValueError("unterminated quoted field")
+    fields.append("".join(buf))
+    return fields
+
+
+def outcome(parse, line):
+    try:
+        return parse(line)
+    except (ValueError, csv.Error):
+        return "error"
+
+
+def parse_library(line):                    # reference: the standard library in strict mode
+    return next(csv.reader([line], strict=True)) or [""]   # csv gives [] for an empty line
+
+
+line = 'a,"b,c","he said ""hi""",'
+print("split:     ", parse_split(line))
+print("parse_line:", parse_line(line))
+assert parse_line(line) == ["a", "b,c", 'he said "hi"', ""] == parse_library(line)
+
+# edge asserts
+assert parse_line("") == [""]
+assert parse_line(",") == ["", ""]
+assert parse_line('""') == [""]
+assert parse_line('""""') == ['"']
+assert parse_line('a"b,c') == ['a"b', "c"]
+for bad in ('"abc', '"a"b', '"a""'):
+    assert outcome(parse_line, bad) == "error" == outcome(parse_library, bad), bad
+    print("rejected:", bad)
+
+rng = random.Random(41)
+errors = 0
+for _ in range(20000):
+    s = "".join(rng.choice('a ,"') for _ in range(rng.randint(0, 9)))
+    got = outcome(parse_line, s)
+    assert got == outcome(parse_library, s), (s, got)
+    errors += got == "error"
+print("20000 random lines agree with csv.reader(strict=True);", errors, "were rejected by both")
+```
+**Output (my run):**
+```text
+split:      ['a', '"b', 'c"', '"he said ""hi"""', '']
+parse_line: ['a', 'b,c', 'he said "hi"', '']
+rejected: "abc
+rejected: "a"b
+rejected: "a""
+20000 random lines agree with csv.reader(strict=True); 6142 were rejected by both
+```
+**Edge cases:**
+- Empty line: this function returns `['']`; `csv.reader` returns `[]` for it. Say which you want.
+- `""` is one empty field; `""""` is one field holding a single quote.
+- A quote in the middle of an unquoted field is kept as data (the same choice `csv` makes). A stricter format would reject it.
+- Spaces are data: `a, b` has a second field that starts with a space.
+**Follow-ups:**
+- *Newlines inside quotes?* The record is then not the same as a line. Scan the whole stream with the same states and end a record only on a newline seen outside quotes. With the library, open the file with `newline=''`.
+- *A file larger than memory?* Keep the state across chunks and yield one record at a time.
+- *Another delimiter?* Pass it as a parameter. Tab-separated files often use different quoting rules, so ask.
+- *In production?* Use `csv` or a dataframe reader, and decide what to do with bad rows: fail, skip or quarantine, and count them.
+**Common mistakes:**
+- Using `split(',')` or a regex that cannot handle the doubled quote.
+- Toggling an `inside_quotes` flag and forgetting that `""` is a literal quote.
+- Forgetting the last field after the loop.
+- Silently accepting an unterminated quote, which swallows the rest of the file.
