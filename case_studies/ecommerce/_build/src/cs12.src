@@ -495,7 +495,7 @@ Assumptions (D-12-07): the 16-FC network above is the planning unit; cu = ₹135
 SCEN = {"best": (200.0, 30.0), "base": (135.0, 35.0), "worst": (90.0, 60.0)}; bnames = list(costs.keys()); rows = {}
 for sname, (cu_, co_) in SCEN.items():
     qs_ = cu_ / (cu_ + co_); c_pt = cost(MEANF[0][..., B0:], YB, cu_, co_); c_base = cost(order_q(0, qs_), YB, cu_, co_); c_best = cost(order_q(bi, qs_), YB, cu_, co_)
-    pa = c_pt.mean(axis=(1, 2, 3)); ba = c_base.mean(axis=(1, 2, 3)); bb = c_best.mean(axis=(1, 2, 3)); ann = lambda x: x * NB * 52 / 1e7
+    pa = c_pt.mean(axis=(1, 2)); ba = c_base.mean(axis=(1, 2)); bb = c_best.mean(axis=(1, 2)); ann = lambda x: x * NB * 52 / 1e7
     d1 = pa - bb; d2 = ba - bb; bs1 = [d1[RNG.integers(0, O, O)].mean() for _ in range(1000)]; bs2 = [d2[RNG.integers(0, O, O)].mean() for _ in range(1000)]
     rows[sname] = {"cu (₹/unit short)": cu_, "co (₹/unit leftover)": co_, "optimal quantile": qs_, "saving vs point forecast (₹ crore/yr)": ann(d1.mean()), "  95% CI low": ann(np.percentile(bs1, 2.5)), "  95% CI high": ann(np.percentile(bs1, 97.5)),
                    "saving vs incoherent base distribution (₹ crore/yr)": ann(d2.mean()), "  CI low": ann(np.percentile(bs2, 2.5)), "  CI high": ann(np.percentile(bs2, 97.5)), "cost at point forecast (₹ crore/yr)": ann(pa.mean())}

@@ -27,18 +27,18 @@ Stars: **★★★ Must-visit** · **★★ Good to have** · **★ Optional**.
 | Case | Priority | Notebook | Status | Core technique | Public evidence |
 |---|---|---|---|---|---|
 | 1 | ★★★ Must-visit | `cs01_delivery_eta_prediction.ipynb` | ✅ built & verified | ETA / delivery-time regression with SLA-aware loss: the most-asked ML case in food and quick-commerce interviews | Strong |
-| 2 | ★★ Good to have | `cs02_prep_time_dispatch.ipynb` | ⏳ pending | Prep-time estimation and its effect on dispatch: noisy-label regression and cost of lateness | Strong |
-| 3 | ★★ Good to have | `cs03_dark_store_inventory.ipynb` | ⏳ pending | Demand planning for availability vs wastage plus picking batching: the newsvendor core | Strong |
+| 2 | ★★ Good to have | `cs02_prep_time_dispatch.ipynb` | ✅ built & verified | Prep-time estimation and its effect on dispatch: noisy-label regression and cost of lateness | Strong |
+| 3 | ★★ Good to have | `cs03_dark_store_inventory.ipynb` | ✅ built & verified | Demand planning for availability vs wastage plus picking batching: the newsvendor core | Strong |
 | 4 | ★★ Good to have | `cs04_rider_assignment_batching.ipynb` | ⏳ pending | Assignment and batching as an optimisation problem; rolling-horizon dispatch | Strong |
-| 5 | ★★ Good to have | `cs05_delivery_promise_date.ipynb` | ⏳ pending | Delivery promise with breach control: quantile regression and coverage guarantees | Strong |
+| 5 | ★★ Good to have | `cs05_delivery_promise_date.ipynb` | ✅ built & verified | Delivery promise with breach control: quantile regression and coverage guarantees | Strong |
 | 6 | ★ Optional | `cs06_address_quality_geocoding.ipynb` | ⏳ pending | Address and geocoding quality: classification with clustering; narrower use | Strong |
 | 7 | ★★★ Must-visit | `cs07_quickcommerce_demand_forecasting.ipynb` | ✅ built & verified | Demand forecasting under stock-outs (censored sales): asked in every supply-chain interview | Medium |
-| 8 | ★★ Good to have | `cs08_price_elasticity_discounts.ipynb` | ⏳ pending | Price elasticity and discount efficacy; interview staple but little public company method | Weak |
+| 8 | ★★ Good to have | `cs08_price_elasticity_discounts.ipynb` | ✅ built & verified | Price elasticity and discount efficacy; interview staple but little public company method | Weak |
 | 9 | ★★ Good to have | `cs09_delivery_fee_surge_pricing.ipynb` | ⏳ pending | Surge and fee design; marketplace economics, little public company method | Weak |
 | 10 | ★ Optional | `cs10_sale_event_capacity_planning.ipynb` | ⏳ pending | Sale-event capacity planning; methods undisclosed, seasonal and peak forecasting | Weak |
-| 11 | ★★★ Must-visit | `cs11_new_item_demand_forecasting.ipynb` | ⏳ pending | Cold-start demand forecasting for new items (fashion); strongly documented | Strong |
-| 12 | ★★ Good to have | `cs12_hierarchical_probabilistic_forecasting.ipynb` | ⏳ pending | Hierarchical, probabilistic forecasting; advanced but increasingly standard | Medium |
-| 13 | ★★ Good to have | `cs13_hinglish_search_queries.ipynb` | ⏳ pending | Query understanding for Hinglish; NLP evaluation in search | Medium |
+| 11 | ★★★ Must-visit | `cs11_new_item_demand_forecasting.ipynb` | ✅ built & verified | Cold-start demand forecasting for new items (fashion); strongly documented | Strong |
+| 12 | ★★ Good to have | `cs12_hierarchical_probabilistic_forecasting.ipynb` | ✅ built & verified | Hierarchical, probabilistic forecasting; advanced but increasingly standard | Medium |
+| 13 | ★★ Good to have | `cs13_hinglish_search_queries.ipynb` | ✅ built & verified | Query understanding for Hinglish; NLP evaluation in search | Medium |
 | 14 | ★★ Good to have | `cs14_visual_similarity_recommendations.ipynb` | ⏳ pending | Visual similar-item retrieval with A/B-validated lift | Strong |
 | 15 | ★★★ Must-visit | `cs15_item_to_item_collaborative_filtering.ipynb` | ✅ built & verified | Item-to-item CF: the foundational recommender, asked in almost every ecommerce interview | Strong |
 | 16 | ★★ Good to have | `cs16_dish_search_ranking.ipynb` | ⏳ pending | Search relevance and ranking metrics (NDCG, MRR) in food delivery | Strong |

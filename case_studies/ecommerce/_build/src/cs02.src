@@ -63,14 +63,14 @@ Every Indian delivery app combines a prep-time estimate with a rider assignment 
 | Level | Statement |
 |---|---|
 | Business | When should we send the rider, so that the rider arrives just as the food is ready, at the lowest total cost of waiting? |
-| Analytical | How biased is the pick-up label, does the FOR label fix it, which model predicts the true food-ready time best, and how much does it save to dispatch on a deliberately **high** quantile rather than the average? |
+| Analytical | How biased is the pick-up label, does the FOR label fix it, which model predicts the true food-ready time best, and how much does it save to dispatch on a deliberately **low** quantile (lean early) rather than the average? |
 
 **Hypotheses**
 - **H1:** H0: the pick-up label is unbiased for the true food-ready time (paired Wilcoxon and t-test); and the bias is the same for quick and slow dishes.
 - **H2 (FOR coverage):** H0: restaurants press FOR on a random subset of orders (test press rate vs kitchen load and type; compare true prep time of pressed vs unpressed orders).
 - **H3:** H0: gradient boosting equals the restaurant-mean baseline in absolute error against the truth (paired Wilcoxon).
 - **H4 (label vs model):** H0: a model trained on the FOR label is no better than one trained on the pick-up label at being within 5 minutes of the truth (McNemar; Holm across comparisons).
-- **H5 (dispatch):** H0: just-in-time dispatch at the best quantile has the same expected waiting cost as dispatching at once; and the best quantile is close to the newsvendor ratio cost_late / (cost_late + cost_early).
+- **H5 (dispatch):** H0: just-in-time dispatch at the best quantile has the same expected waiting cost as dispatching at once; and the best quantile is close to the newsvendor ratio rider-waiting cost / (rider-waiting cost + food-waiting cost).
 
 **Primary metrics:** MAE and "within 5 minutes" accuracy **against the hidden true time** (what really matters) and against the observed label (what a team would see). **Decision metric:** waiting cost in ₹ per order (rider waiting minutes × ₹ per minute + food waiting minutes × ₹ per minute).
 
@@ -133,7 +133,7 @@ raw.head(4)
 | Kitchen state | Running orders in the last 15 minutes (cap 5), previous completed orders | **Documented** feature family (running orders, last completed orders) |
 | Rider first mile | Mean about 8.5 minutes including assignment, larger in rain and at peaks | Our assumption (Swiggy's example uses 5 minutes) |
 | Old label | Later of food ready and rider arrival under dispatch-at-once, plus handover | **Documented** problem (label includes rider pick-up behaviour) |
-| FOR label | Pressed on about half of orders; press rate falls with kitchen load; about 14% of presses made at pick-up | Our assumption; compliance as a data-quality issue is noted in the case file |
+| FOR label | Pressed on about half of orders; press rate falls with kitchen load; about 16% of presses made at pick-up | Our assumption; compliance as a data-quality issue is noted in the case file |
 | DQ issues | 800 duplicate rows, about 0.4% impossible timestamps, 1.5% missing order value | Built-in messiness |
 
 ### 4.3 Data dictionary
@@ -141,7 +141,7 @@ raw.head(4)
 #%% code
 dd = pd.DataFrame([
     ("order_id, restaurant_id, order_ts, day, hour, dow", "Order, restaurant, acceptance time, day 0 to 59, hour, day of week"),
-    ("rest_type, kitchen_capacity, cuisine_group", "Restaurant type, rated kitchen capacity (1 to 6), main cuisine"),
+    ("rest_type, kitchen_capacity, cuisine_group", "Restaurant type, rated kitchen capacity (1 to 5), main cuisine"),
     ("dish_group, n_items, order_value_inr", "Main dish group of the order, number of items, basket value"),
     ("running_orders", "Orders accepted by the same restaurant in the previous 15 minutes (capped at 5)"),
     ("rain", "1 if it rained that day"),
@@ -178,7 +178,7 @@ print(f"Orders per restaurant: median {df.groupby('restaurant_id').size().median
 fig, axes = plt.subplots(1, 3, figsize=(16, 4.4))
 bins = np.arange(0, 51, 1)
 axes[0].hist(df._true_fpt_min.clip(upper=50), bins=bins, alpha=0.55, color="#2a6f97", label="true food-ready time (hidden)"); axes[0].hist(df.pickup_label_min.clip(upper=50), bins=bins, alpha=0.55, color="#e07a1f", label="pick-up label (old)")
-axes[0].set_xlabel("Minutes from acceptance"); axes[0].set_ylabel("Orders"); axes[0].set_title("The old label has no quick orders"); axes[0].legend(fontsize=8)
+axes[0].set_xlabel("Minutes from acceptance"); axes[0].set_ylabel("Orders"); axes[0].set_title("The old label has few quick orders"); axes[0].legend(fontsize=8)
 hh = df.groupby("hour").agg(true=("_true_fpt_min", "mean"), pick=("pickup_label_min", "mean"), forl=("for_label_min", "mean"))
 axes[1].plot(hh.index, hh.true, color="#2a6f97", label="true"); axes[1].plot(hh.index, hh.pick, color="#e07a1f", label="pick-up label"); axes[1].plot(hh.index, hh.forl, color="#3a7d44", ls="--", label="FOR label (pressed orders)")
 axes[1].set_xlabel("Hour of day"); axes[1].set_ylabel("Mean minutes"); axes[1].set_title("Prep time by hour: peaks are slower"); axes[1].legend(fontsize=8)
@@ -226,7 +226,7 @@ df["pressed"] = df.for_label_min.notna().astype(int); df["peak"] = df.hour.isin(
 print(df.groupby("running_orders").agg(orders=("pressed", "size"), press_rate=("pressed", "mean"), mean_true_fpt=("_true_fpt_min", "mean")).round(3).T.to_string())
 lg = smf.logit("pressed ~ running_orders + peak + n_items + C(rest_type)", data=df).fit(disp=0)
 ci = lg.conf_int().loc["running_orders"]; print(f"Logistic: odds ratio per extra running order {np.exp(lg.params['running_orders']):.3f} (95% CI {np.exp(ci[0]):.3f} to {np.exp(ci[1]):.3f}), p = {lg.pvalues['running_orders']:.2g}")
-print("Odds ratios by type (vs cloud kitchen):", {k.split('T.')[1].rstrip(']'): round(float(np.exp(v)), 2) for k, v in lg.params.items() if 'rest_type' in k})
+print("Odds ratios by type (vs casual dining):", {k.split('T.')[1].rstrip(']'): round(float(np.exp(v)), 2) for k, v in lg.params.items() if 'rest_type' in k})
 a, b_ = df[df.pressed == 1]._true_fpt_min, df[df.pressed == 0]._true_fpt_min; t_ = stats.ttest_ind(a, b_, equal_var=False); sp = np.sqrt((a.var() + b_.var()) / 2)
 print(f"True prep time: pressed {a.mean():.2f} vs unpressed {b_.mean():.2f} min; Welch t = {t_.statistic:.1f}, p = {t_.pvalue:.2g}; Cohen's d = {(a.mean() - b_.mean()) / sp:+.3f}")
 rp = df.groupby("restaurant_id").pressed.mean(); print(f"Restaurants with a press rate under 10%: {(rp < 0.10).mean():.1%}; over 80%: {(rp > 0.80).mean():.1%}; spread (sd) of press rate across restaurants {rp.std():.2f}")
@@ -313,7 +313,7 @@ for k, c in ((K3, "#e07a1f"), (K4, "#3a7d44"), (K5, "#8e44ad"), (K1, "#888888"))
 axes[0].plot(xs, xs, "k--", lw=1, label="perfect"); axes[0].set_xlabel("True prep time, decile mean (min)"); axes[0].set_ylabel("Mean predicted time (min)"); axes[0].set_title("Pick-up-trained models over-predict quick orders"); axes[0].legend(fontsize=8)
 ntr = df[tr].groupby("restaurant_id").size().reindex(range(gen.N_R), fill_value=0); vb = pd.cut(dte.restaurant_id.map(ntr), [-1, 99, 299, 799, 10 ** 6], labels=["< 100", "100-299", "300-799", "800+"]); cs = {}
 for k in (K1, K3, K4): cs[k] = pd.Series(AE[k]).groupby(vb.values).mean()
-cs = pd.DataFrame(cs); cs.plot(kind="bar", ax=axes[1], color=["#888888", "#e07a1f", "#3a7d44"], width=0.8); axes[1].set_xlabel("Training orders at the restaurant"); axes[1].set_ylabel("MAE vs truth (min)"); axes[1].set_title("Error is larger for restaurants with little history"); axes[1].legend(fontsize=8); axes[1].tick_params(axis="x", rotation=0)
+cs = pd.DataFrame(cs); cs.plot(kind="bar", ax=axes[1], color=["#888888", "#e07a1f", "#3a7d44"], width=0.8); axes[1].set_xlabel("Training orders at the restaurant"); axes[1].set_ylabel("MAE vs truth (min)"); axes[1].set_title("Error by restaurant training volume"); axes[1].legend(fontsize=8); axes[1].tick_params(axis="x", rotation=0)
 plt.tight_layout(); plt.show()
 res4 = truth[te] - PT[K4]; ex = sm.add_constant(dte[["running_orders", "n_items"]].assign(peak=dte.peak.values).astype(float)); bp = het_breuschpagan(res4, ex)
 print(f"Breusch-Pagan on {K4} residuals (running orders, items, peak): LM = {bp[0]:.0f}, p = {bp[1]:.2g}; residual sd by running orders: " + ", ".join(f"{r}: {s:.2f}" for r, s in pd.Series(res4).groupby(dte.running_orders.clip(upper=3).values).std().items()))
@@ -341,7 +341,7 @@ sg = pd.DataFrame(rows, columns=["segment", "test orders", "MAE pick-up-trained"
 
 ### 7.7 From prediction to dispatch: asymmetric cost and the right quantile (H5)
 
-**(a) Why?** Under just-in-time dispatch the rider leaves after a delay of (predicted prep time − estimated first-mile time). If the rider arrives **before** the food, the rider waits (cost ₹3 a minute: paid rider time that could serve another order). If the rider arrives **after**, the food waits and the customer waits (cost ₹8 a minute: cold food, late delivery, support contacts). Both rates are our assumptions (D-2-05). With unequal costs, the best prediction to dispatch on is **not the mean but a quantile**. The newsvendor ratio says it should be near 8 / (8 + 3) = 0.73 of the error distribution.
+**(a) Why?** Under just-in-time dispatch the rider leaves after a delay of (predicted prep time − estimated first-mile time). If the rider arrives **before** the food, the rider waits (cost ₹3 a minute: paid rider time that could serve another order). If the rider arrives **after**, the food waits and the customer waits (cost ₹8 a minute: cold food, late delivery, support contacts). Both rates are our assumptions (D-2-05). With unequal costs, the best prediction to dispatch on is **not the mean but a quantile**. The newsvendor ratio says it should be near 3 / (3 + 8) = 0.27 of the error distribution (error = true time − predicted time): waiting food costs more than a waiting rider, so we lean towards sending the rider early.
 
 **Method:** for each model, add to its prediction the q-th quantile of its validation errors (truth − prediction), q from 0.05 to 0.95. Pick the q with the lowest cost **on validation**, then report cost **on test**. Policies compared on test: dispatch at once; just-in-time on the mean (q = 0.5); just-in-time at the chosen q; an oracle that knows the true food time (but only the estimated first mile); and perfect knowledge of both.
 
@@ -366,7 +366,7 @@ for nm, (rw, fw, c) in pol.items():
     d = asap[2] - c; bs = [d[i].mean() for i in (RNG.integers(0, len(d), len(d)) for _ in range(500))] if nm != "dispatch at once" else [0, 0]
     rows.append((nm, rw.mean(), fw.mean(), (rw > 5).mean(), c.mean(), d.mean(), np.percentile(bs, 2.5), np.percentile(bs, 97.5)))
 pol_t = pd.DataFrame(rows, columns=["policy (test)", "rider wait min/order", "food wait min/order", "share rider waits > 5 min", "cost ₹/order", "saving vs at once ₹/order", "CI low", "CI high"]).set_index("policy (test)")
-print(f"Newsvendor ratio CF / (CF + CR) = {CF / (CF + CR):.3f} | chosen q on validation: " + ", ".join(f"{k.split(',')[0] if ',' in k else k}: {QSTAR[k]:.2f}" for k in (K3, K4, K5)))
+print(f"Newsvendor ratio CR / (CR + CF) = {CR / (CR + CF):.3f} | chosen q on validation: " + ", ".join(f"{k.split(',')[0] if ',' in k else k}: {QSTAR[k]:.2f}" for k in (K3, K4, K5)))
 lab_t = pd.DataFrame({k: {"chosen q": QSTAR[k], "cost ₹/order (test)": CURVE[k][1][list(QS).index(QSTAR[k])], "saving vs at once ₹/order": asap[2].mean() - CURVE[k][1][list(QS).index(QSTAR[k])]} for k in (K3, K4, K5)}).T
 d43 = cost(delay_of(PT[K3] + CURVE[K3][2][QSTAR[K3]], ft), tru_t, fm_t)[2] - cost(delay_of(PT[K4] + CURVE[K4][2][QSTAR[K4]], ft), tru_t, fm_t)[2]; bs43 = [d43[i].mean() for i in (RNG.integers(0, len(d43), len(d43)) for _ in range(500))]
 print(f"Extra saving from training on FOR instead of the pick-up label (both at their own q): ₹{d43.mean():.3f}/order (95% CI {np.percentile(bs43, 2.5):.3f} to {np.percentile(bs43, 97.5):.3f}); label-quality table below")
@@ -375,8 +375,8 @@ print(lab_t.round(3).to_string()); SAV = pol_t.iloc[2]; pol_t.round(3)
 #%% code
 fig, axes = plt.subplots(1, 2, figsize=(14, 4.6))
 for k, c in ((K3, "#e07a1f"), (K4, "#3a7d44"), (K5, "#8e44ad")): axes[0].plot(QS, CURVE[k][1], "o-", color=c, ms=3, label=k)
-axes[0].axhline(asap[2].mean(), color="k", ls=":", label="dispatch at once"); axes[0].axvline(CF / (CF + CR), color="#c0392b", ls="--", label=f"newsvendor q = {CF / (CF + CR):.2f}")
-axes[0].set_xlabel("Quantile q added to the prediction"); axes[0].set_ylabel("Waiting cost, ₹ per order (test)"); axes[0].set_title("Dispatch on a high quantile, not the mean"); axes[0].legend(fontsize=8)
+axes[0].axhline(asap[2].mean(), color="k", ls=":", label="dispatch at once"); axes[0].axvline(CR / (CR + CF), color="#c0392b", ls="--", label=f"newsvendor q = {CR / (CR + CF):.2f}")
+axes[0].set_xlabel("Quantile q added to the prediction"); axes[0].set_ylabel("Waiting cost, ₹ per order (test)"); axes[0].set_title("Dispatch on a low quantile, not the mean"); axes[0].legend(fontsize=8)
 names = ["dispatch at once", "just-in-time on the mean (q = 0.5)", f"just-in-time at chosen q = {QSTAR[KB]:.2f}", "oracle food time, estimated first mile"]; xx = np.arange(len(names))
 axes[1].bar(xx - 0.2, [pol[n][0].mean() for n in names], 0.4, color="#2a6f97", label="rider waiting (min/order)"); axes[1].bar(xx + 0.2, [pol[n][1].mean() for n in names], 0.4, color="#e07a1f", label="food waiting (min/order)")
 axes[1].set_xticks(xx); axes[1].set_xticklabels(["at once", "JIT mean", "JIT chosen q", "oracle food time"], fontsize=9); axes[1].set_xlabel("Dispatch policy"); axes[1].set_ylabel("Minutes per order (test)"); axes[1].set_title("Just-in-time trades rider waiting for food waiting"); axes[1].legend(fontsize=8)
@@ -413,7 +413,7 @@ ss.round(3)
 
 ## 9. Business Translation — ₹ impact
 
-Assumptions (D-2-07): **5 lakh orders a day** in the covered cities (illustrative, not a company figure); rider waiting ₹3 a minute and food waiting ₹8 a minute; the saving per order is the simulated test saving of just-in-time dispatch at the chosen quantile over dispatch-at-once, with its bootstrap interval. Real-world friction (riders rejecting a delayed assignment, swaps that do not work, restaurants that do not press FOR) is modelled as a **realisation factor**: worst 40%, base 70%, best 100% of the simulated saving. The label-fix line uses the extra saving of the FOR-trained model over the pick-up-trained model.
+Assumptions (D-2-07): **5 lakh orders a day** in the covered cities (illustrative, not a company figure); rider waiting ₹3 a minute and food waiting ₹8 a minute; the saving per order is the simulated test saving of just-in-time dispatch at the chosen quantile over dispatch-at-once, with its bootstrap interval. Real-world friction (riders rejecting a delayed assignment, swaps that do not work, restaurants that do not press FOR) is modelled as a **realisation factor**: worst 40%, base 70%, best 100% of the simulated saving. The label-fix column is the difference between the FOR-trained and pick-up-trained models. The dispatch column already uses the FOR-trained model, so the two columns must **not** be added.
 
 #### Code
 
@@ -422,7 +422,6 @@ ORD = 5e5; sav, lo, hi = SAV["saving vs at once ₹/order"], SAV["CI low"], SAV[
 def cr_(x): return x * ORD * 365 / 1e7
 money = pd.DataFrame({"worst (40%, CI low)": {"JIT dispatch ₹ crore/year": cr_(lo * 0.4), "label fix (FOR) ₹ crore/year": cr_(lfl * 0.4)}, "base (70%, mean)": {"JIT dispatch ₹ crore/year": cr_(sav * 0.7), "label fix (FOR) ₹ crore/year": cr_(lf * 0.7)},
                       "best (100%, CI high)": {"JIT dispatch ₹ crore/year": cr_(hi), "label fix (FOR) ₹ crore/year": cr_(lfh)}}).T
-money["total ₹ crore/year"] = money.sum(axis=1)
 rwm = pol_t.iloc[0]["rider wait min/order"] - pol_t.iloc[2]["rider wait min/order"]; print(f"Rider waiting avoided: {rwm:.2f} min/order = {rwm * ORD / 60 / 1e3:,.0f} thousand rider-hours/day at 5 lakh orders (before realisation factor); food waiting added: {pol_t.iloc[2]['food wait min/order'] - pol_t.iloc[0]['food wait min/order']:+.2f} min/order")
 print(f"Runtime so far: {(time.time() - T_START) / 60:.1f} min"); money.round(2)
 
@@ -451,7 +450,7 @@ print(f"Runtime so far: {(time.time() - T_START) / 60:.1f} min"); money.round(2)
 | Rider wait / food wait | max(0, ready − arrival) / max(0, arrival − ready) |
 | Just-in-time delay | max(0, predicted prep time − estimated first-mile time) |
 | Waiting cost | CR × rider wait + CF × food wait (₹3 and ₹8 per minute here) |
-| Newsvendor quantile | q* = CF / (CF + CR) |
+| Newsvendor quantile | q* = CR / (CR + CF) |
 | MAE / RMSE | mean absolute error / square root of mean squared error |
 | Within-5 accuracy | share of orders with absolute error of at most 5 minutes |
 | Design effect | 1 + (m − 1) × ICC, m = mean orders per cluster |

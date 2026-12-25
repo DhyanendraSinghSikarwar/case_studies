@@ -337,7 +337,9 @@ for _ in range(200):
     bb, _, _ = fit(ye[idx], Xe[idx], st2, cn2); nb.append(netm(bb[:3]))
 net_ci = (np.percentile(nb, 2.5), np.percentile(nb, 97.5)); R1, R2 = bE[1] / bE[0], bE[2] / bE[0]
 P = d0[(d0.promo == 1) & d0.obs]; Pm = P.dropna(subset=["mu_f1", "mu_f2"])
-true_ = [P._mu.sum() / P._mu_cf.sum() - 1, Pm.mu_f1.sum() / Pm.mucf_f1.sum() - 1, Pm.mu_f2.sum() / Pm.mucf_f2.sum() - 1]; true_net = (Pm._mu.sum() + Pm.mu_f1.sum() + Pm.mu_f2.sum()) / (Pm._mu_cf.sum() + Pm.mucf_f1.sum() + Pm.mucf_f2.sum()) - 1
+# effect of THIS promotion alone: the generator removes 70% of the log price cut next week and 30% the week after.
+# (Comparing actual with no-promotion units in later weeks would wrongly count LATER promotions as part of the effect.)
+true_ = [(P._mu_cf * np.exp(P._eps * P._promo_m)).sum() / P._mu_cf.sum() - 1, np.exp(0.7 * P._promo_m).mean() - 1, np.exp(0.3 * P._promo_m).mean() - 1]; true_net = np.mean(1 + np.array(true_)) - 1
 Dd = d0[d0.obs & d0.promo.notna()]; prec = (Dd[Dd.promo == 1]._promo_m < -0.10).mean(); rec = (Dd[Dd._promo_m < -0.10].promo == 1).mean()
 tab = pd.DataFrame({"estimated lift": gross, "CI low": lo, "CI high": hi, "true lift (hidden)": true_}, index=["promotion week", "week +1", "week +2"])
 fig, ax = plt.subplots(figsize=(9, 4.4)); xx = np.arange(3)
@@ -417,7 +419,7 @@ mlr.round(4)
 
 **What a discount costs the platform.** At price cut δ with elasticity ε, the sale-week log lift is L = ε · ln(1 − δ). Platform revenue per ₹ of GMV is a **take rate** (commission plus ads and fees) and the platform funds a share of the discount. Over the promotion week and the next two weeks, the **profit multiplier** (1 = same profit as three normal weeks) is [ e^L × (take × (1 − δ) − funding × δ) / take + e^(r1·L) + e^(r2·L) ] / 3, where r1 and r2 are the dip sizes estimated in 7.4 (as multiples of the sale-week log lift).
 
-Assumptions (D-08-07, all ours): take rate 17% of GMV; platform funds 10% of the base price when it cuts price (sensitivity: 0% and 25%); these 8 categories are worth ₹30,000 crore of GMV a year; no value is placed on new-customer acquisition or ads shown during sales. Best and worst cases use the ends of each category's IV confidence interval.
+Assumptions (D-08-07, all ours): take rate 17% of GMV; platform funds 10% of the price cut (sensitivity: 0% and 25%); these 8 categories are worth ₹30,000 crore of GMV a year; no value is placed on new-customer acquisition or ads shown during sales. Best and worst cases use the ends of each category's IV confidence interval.
 
 #### Code
 
@@ -436,7 +438,7 @@ def gain(stop, col): return float((-3 * tb["promo share"] * TAKE * tb["base GMV 
 stop = tb["mult (base)"] < 1; sc_ = {"worst (more elastic)": gain(stop, "mult (worst: more elastic)"), "base": gain(stop, "mult (base)"), "best (less elastic)": gain(stop, "mult (best: less elastic)")}
 grid = np.linspace(-0.5, -10, 400); be_eps = {f: (grid[np.argmax(mult(grid, 0.2, f) >= 1)] if (mult(grid, 0.2, f) >= 1).any() else np.nan) for f in (0.0, 0.10, 0.25)}
 fig, ax = plt.subplots(figsize=(10, 4.6)); xs = np.linspace(-0.6, -4.0, 80)
-for f, col in ((0.0, "#2a6f97"), (0.10, "#e07a1f"), (0.25, "#c0392b")): ax.plot(xs, mult(xs, 0.2, f), color=col, label=f"platform funds {f:.0%} of base price")
+for f, col in ((0.0, "#2a6f97"), (0.10, "#e07a1f"), (0.25, "#c0392b")): ax.plot(xs, mult(xs, 0.2, f), color=col, label=f"platform funds {f:.0%} of the price cut")
 ax.scatter(tb["IV elasticity"], mult(tb["IV elasticity"], 0.2, FUND), color="k", zorder=3, label="categories (IV estimate, 10% funding)"); ax.axhline(1, color="grey", ls=":", lw=1); ax.invert_xaxis()
 ax.set_xlabel("Price elasticity (more elastic to the right)"); ax.set_ylabel("3-week profit multiplier of a 20% promotion (1 = break-even)"); ax.set_title("A promotion pays only where the response beats the subsidy")
 ax.legend(loc="lower right", fontsize=8); plt.tight_layout(); plt.show()

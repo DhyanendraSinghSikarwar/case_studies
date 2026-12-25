@@ -6,7 +6,7 @@ You own ONLY the cases named in your task. Repo root: /home/user/case_studies. N
 - Read the notebook/document end to end (read notebooks as source + text outputs; skip image blobs).
 - Run the code in a COPY of the folder under your scratchpad, so repo data is not rewritten. Interpreter: make or reuse a venv under the scratchpad from the folder's requirements.txt.
 - Check: errors; written conclusions that disagree with outputs; leakage; wrong statistics or assumptions; metric choice; business arithmetic; synthetic vs real data stated; dated facts (WebSearch, snippets only, never invent); broken links; stale status tables; unclear wording.
-- Fix what is wrong. If you change notebook code, re-execute it in the copy and copy back only the .ipynb (never regenerated data). If a `_build/` source generates that notebook, apply the same fix there. Do not restructure or rewrite what already works.
+- Fix what is wrong. If you change notebook code, re-execute it in the copy and copy back only the .ipynb (never regenerated data). If a `_build/` source generates that notebook, apply the same fix there. If your fix changes a data generator, also copy back the data files it changes. Do not restructure or rewrite what already works.
 
 ## Part 2: one tutor card per case, `claude_tutor/<source folder path>/<case file stem>.md`
 Read aloud by Claude, so: plain simple English, short sentences, no tables, no code, no symbols that sound odd spoken. Under 1,200 words. Numbers only from the reviewed outputs. Sections:

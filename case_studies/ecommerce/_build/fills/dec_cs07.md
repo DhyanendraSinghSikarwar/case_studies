@@ -64,7 +64,7 @@
 - Context / question: What service level should each SKU get?
 - Options considered: legacy rule; mean forecast × 1.0/1.1; one quantile (τ = 0.9); class-specific critical ratio.
 - Decision: Class-specific ratio (0.93 non-perishable, 0.42 perishable).
-- Why: +₹28.2 per store-SKU-day (CI 26.5 to 29.9); fill 88.5% vs 71.3%; expiry 1.87% vs 4.07%. One τ = 0.9 loses ₹11.3.
+- Why: +₹28.2 per store-SKU-day (CI 26.5 to 29.9); fill 88.5% vs 71.3%; expiry 10.0% vs 12.2% of perishable stock. One τ = 0.9 loses ₹11.3.
 - Assumption checks / evidence: Quantile coverage conservative because stock is an integer.
 - Impact if wrong / mitigation: Margins and waste costs are assumed; re-fit the ratios with real costs.
 

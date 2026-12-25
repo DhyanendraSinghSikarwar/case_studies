@@ -46,18 +46,18 @@ How to read the stars: **★★★ Must-visit** = core techniques that Indian ec
 | Case | Priority | Why | Notebook | Status |
 |---|---|---|---|---|
 | 1 | ★★★ Must-visit | ETA / delivery-time regression with SLA-aware loss: the most-asked ML case in food and quick-commerce interviews | `cs01_delivery_eta_prediction.ipynb` | ✅ |
-| 2 | ★★ Good to have | Prep-time estimation and its effect on dispatch: noisy-label regression and cost of lateness | `cs02_prep_time_dispatch.ipynb` | ⏳ |
-| 3 | ★★ Good to have | Demand planning for availability vs wastage plus picking batching: the newsvendor core | `cs03_dark_store_inventory.ipynb` | ⏳ |
+| 2 | ★★ Good to have | Prep-time estimation and its effect on dispatch: noisy-label regression and cost of lateness | `cs02_prep_time_dispatch.ipynb` | ✅ |
+| 3 | ★★ Good to have | Demand planning for availability vs wastage plus picking batching: the newsvendor core | `cs03_dark_store_inventory.ipynb` | ✅ |
 | 4 | ★★ Good to have | Assignment and batching as an optimisation problem; rolling-horizon dispatch | `cs04_rider_assignment_batching.ipynb` | ⏳ |
-| 5 | ★★ Good to have | Delivery promise with breach control: quantile regression and coverage guarantees | `cs05_delivery_promise_date.ipynb` | ⏳ |
+| 5 | ★★ Good to have | Delivery promise with breach control: quantile regression and coverage guarantees | `cs05_delivery_promise_date.ipynb` | ✅ |
 | 6 | ★ Optional | Address and geocoding quality: classification with clustering; narrower use | `cs06_address_quality_geocoding.ipynb` | ⏳ |
 | 7 | ★★★ Must-visit | Demand forecasting under stock-outs (censored sales): asked in every supply-chain interview | `cs07_quickcommerce_demand_forecasting.ipynb` | ✅ |
-| 8 | ★★ Good to have | Price elasticity and discount efficacy; interview staple but little public company method | `cs08_price_elasticity_discounts.ipynb` | ⏳ |
+| 8 | ★★ Good to have | Price elasticity and discount efficacy; interview staple but little public company method | `cs08_price_elasticity_discounts.ipynb` | ✅ |
 | 9 | ★★ Good to have | Surge and fee design; marketplace economics, little public company method | `cs09_delivery_fee_surge_pricing.ipynb` | ⏳ |
 | 10 | ★ Optional | Sale-event capacity planning; methods undisclosed, seasonal and peak forecasting | `cs10_sale_event_capacity_planning.ipynb` | ⏳ |
-| 11 | ★★★ Must-visit | Cold-start demand forecasting for new items (fashion); strongly documented | `cs11_new_item_demand_forecasting.ipynb` | ⏳ |
-| 12 | ★★ Good to have | Hierarchical, probabilistic forecasting; advanced but increasingly standard | `cs12_hierarchical_probabilistic_forecasting.ipynb` | ⏳ |
-| 13 | ★★ Good to have | Query understanding for Hinglish; NLP evaluation in search | `cs13_hinglish_search_queries.ipynb` | ⏳ |
+| 11 | ★★★ Must-visit | Cold-start demand forecasting for new items (fashion); strongly documented | `cs11_new_item_demand_forecasting.ipynb` | ✅ |
+| 12 | ★★ Good to have | Hierarchical, probabilistic forecasting; advanced but increasingly standard | `cs12_hierarchical_probabilistic_forecasting.ipynb` | ✅ |
+| 13 | ★★ Good to have | Query understanding for Hinglish; NLP evaluation in search | `cs13_hinglish_search_queries.ipynb` | ✅ |
 | 14 | ★★ Good to have | Visual similar-item retrieval with A/B-validated lift | `cs14_visual_similarity_recommendations.ipynb` | ⏳ |
 | 15 | ★★★ Must-visit | Item-to-item CF: the foundational recommender, asked in almost every ecommerce interview | `cs15_item_to_item_collaborative_filtering.ipynb` | ✅ |
 | 16 | ★★ Good to have | Search relevance and ranking metrics (NDCG, MRR) in food delivery | `cs16_dish_search_ranking.ipynb` | ⏳ |
@@ -163,7 +163,7 @@ Cart model (Aug 2023, company claims): MIMO reduced training memory footprint "b
 
 ## Case Study 2 — Zomato's food preparation time (FPT) prediction and how prep time drives rider dispatch (with Swiggy JIT dispatch)
 
-**Priority:** ★★ Good to have — Prep-time estimation and its effect on dispatch: noisy-label regression and cost of lateness. **Notebook:** `cs02_prep_time_dispatch.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Prep-time estimation and its effect on dispatch: noisy-label regression and cost of lateness. **Notebook:** `cs02_prep_time_dispatch.ipynb` (✅ notebook built)
 
 **Company:** Zomato (prep-time model); Swiggy (documents how prep time feeds just-in-time dispatch)
 **Industry:** Food delivery
@@ -236,7 +236,7 @@ Zomato (company claims, 2020): the deep learning architecture let them "reduce o
 
 ## Case Study 3 — Swiggy Instamart dark-store demand planning: forecasting for availability versus wastage (plus dark-store picking batching)
 
-**Priority:** ★★ Good to have — Demand planning for availability vs wastage plus picking batching: the newsvendor core. **Notebook:** `cs03_dark_store_inventory.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Demand planning for availability vs wastage plus picking batching: the newsvendor core. **Notebook:** `cs03_dark_store_inventory.ipynb` (✅ notebook built)
 
 **Company:** Swiggy Instamart (substituted for Zepto/Blinkit: I found no primary technical post for either that I could fetch)
 **Industry:** Quick commerce (grocery)
@@ -374,7 +374,7 @@ Instamart posts: ND (no figures). The 2022 ML batching paper summary: "an increa
 
 ## Case Study 5 — Myntra (Flipkart group) customer promise date: predicting delivery dates with breach control
 
-**Priority:** ★★ Good to have — Delivery promise with breach control: quantile regression and coverage guarantees. **Notebook:** `cs05_delivery_promise_date.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Delivery promise with breach control: quantile regression and coverage guarantees. **Notebook:** `cs05_delivery_promise_date.ipynb` (✅ notebook built)
 
 **Company:** Myntra, an Indian fashion e-commerce company (substituted for Flipkart and Amazon India: I found no Flipkart or Amazon India primary technical source on delivery promise; the paper's own text says "Myntra" and lists "Myntra Designs, India". That Myntra belongs to the Flipkart group is my background knowledge, not stated on the pages I read)
 **Industry:** E-commerce (fashion)
@@ -567,7 +567,7 @@ Observed sales are not demand; fix censoring before choosing a model. Aggregate 
 
 ## Case Study 8 — Marketplace price monitoring / discount efficacy on Flipkart (substitution: only an external analysis is public)
 
-**Priority:** ★★ Good to have — Price elasticity and discount efficacy; interview staple but little public company method. **Notebook:** `cs08_price_elasticity_discounts.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Price elasticity and discount efficacy; interview staple but little public company method. **Notebook:** `cs08_price_elasticity_discounts.ipynb` (✅ notebook built)
 
 **Company:** Flipkart (external analysis by academic authors)
 **Industry:** E-commerce marketplace
@@ -726,7 +726,7 @@ Only scale parameters are public; the notebook can simulate a multiplicative eve
 
 ## Case Study 11 — Myntra: forecasting demand for new fashion items to guide assortment and buying
 
-**Priority:** ★★★ Must-visit — Cold-start demand forecasting for new items (fashion); strongly documented. **Notebook:** `cs11_new_item_demand_forecasting.ipynb` (⏳ notebook pending)
+**Priority:** ★★★ Must-visit — Cold-start demand forecasting for new items (fashion); strongly documented. **Notebook:** `cs11_new_item_demand_forecasting.ipynb` (✅ notebook built)
 
 **Company:** Myntra (India, fashion e-commerce)
 **Industry:** Fashion e-commerce
@@ -785,7 +785,7 @@ Cold-start forecasting by attributes, out-of-time validation by launch cohort, r
 
 ## Case Study 12 — Hierarchical probabilistic forecasting for supply chain: Amazon Forecasting Science (CLOVER), with Flipkart CPP context
 
-**Priority:** ★★ Good to have — Hierarchical, probabilistic forecasting; advanced but increasingly standard. **Notebook:** `cs12_hierarchical_probabilistic_forecasting.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Hierarchical, probabilistic forecasting; advanced but increasingly standard. **Notebook:** `cs12_hierarchical_probabilistic_forecasting.ipynb` (✅ notebook built)
 
 **Company:** Amazon (Forecasting Science / Supply Chain Optimization Team); Flipkart CPP as Indian context
 **Industry:** E-commerce / supply chain
@@ -844,7 +844,7 @@ Evaluate quantile/distribution forecasts with CRPS or pinball loss, not MAPE; en
 
 ## Case Study 13 — Hinglish Search Query Translation at Flipkart
 
-**Priority:** ★★ Good to have — Query understanding for Hinglish; NLP evaluation in search. **Notebook:** `cs13_hinglish_search_queries.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Query understanding for Hinglish; NLP evaluation in search. **Notebook:** `cs13_hinglish_search_queries.ipynb` (✅ notebook built)
 
 **Company:** Flipkart
 **Industry:** Ecommerce (marketplace)

@@ -183,7 +183,7 @@ print(f"Series-level: share of store-SKU series whose average sales understate d
 We estimate the true demand on stock-out days using only logged information, then compare with the hidden truth.
 1. **Raw sales** (no correction).
 2. **Availability scaling:** demand ≈ sales ÷ availability (capped at 3×): assumes demand is spread evenly across open hours.
-3. **Profile scaling:** demand ≈ sales ÷ F(availability), where F is the cumulative share of demand that arrives by that point of the day (the **intraday profile** estimated from the logs of items that never stock out): lunch and dinner peaks mean an early stock-out hides more demand than the even-spread rule thinks.
+3. **Profile scaling:** demand ≈ sales ÷ F(availability), where F is the cumulative share of demand that arrives by that point of the day (the **intraday profile**). ⚠️ Here we take the profile directly from the simulator (the truth); in real life it must be estimated, for example from items that never stock out. Lunch and dinner peaks mean an early stock-out hides more demand than the even-spread rule thinks.
 
 Metric: wMAPE and bias vs truth on stock-out days, and the share of rows within ±25%. **Paired Wilcoxon** on absolute errors.
 
@@ -327,7 +327,7 @@ def evalpol(S, idx=None):
 rows = []; PROF = {}
 for k, S in POL.items():
     sold, left, profit = evalpol(S); PROF[k] = profit.reshape(len(TE_DAYS), P_).mean(0)
-    rows.append((k, sold.sum() / y_true_te.sum(), (left * (per == 1) * 0.5).sum() / S.sum(), left.sum() / S.sum(), profit.mean(), (y_true_te <= S).mean()))
+    rows.append((k, sold.sum() / y_true_te.sum(), (left * (per == 1) * 0.5).sum() / (S * (per == 1)).sum(), left.sum() / S.sum(), profit.mean(), (y_true_te <= S).mean()))
 pol = pd.DataFrame(rows, columns=["stocking policy", "fill rate (sold / true demand)", "wasted share of stock (perishables)", "leftover share (all)", "profit per store-SKU-day ₹", "P(demand ≤ stock)"]).set_index("stocking policy")
 base_k = "legacy rule (realised opening stock)"
 for k in POL:
@@ -398,6 +398,8 @@ money.round(3)
 ## 11. Risks, Limitations and Next Steps
 
 - **Simulated censoring:** the intraday profile, spill-over rate and the legacy rule were assumed. Real stores also have **late deliveries, phantom inventory and picking errors** that distort availability signals. Audit the availability logs.
+- **Upper bound:** the de-biased target uses the simulator's true intraday profile. With an estimated profile, or plain availability scaling (17% error on stock-out days instead of 1.5%), the forecast, stocking and rupee results would be weaker. This was not tested.
+- **Each day is scored on its own:** leftover stock does not carry to the next day in the policy comparison.
 - **De-biasing needs the intraday profile:** if the profile is wrong (a festival changes the shape of the day), profile scaling errs. Re-estimate by day type.
 - **Evaluating on truth is possible only in simulation.** In practice use the **estimated** availability and wastage (Instamart's approach), plus **randomised store holdouts** (switchback or store-level) to measure the real effect.
 - **Newsvendor assumes independent items:** pick-capacity and shelf-space limits couple them. Add constraints (a knapsack) for tight stores.

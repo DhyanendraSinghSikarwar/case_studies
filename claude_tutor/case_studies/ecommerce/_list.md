@@ -1,0 +1,9 @@
+- cs01_delivery_eta_prediction | Predicting delivery time and what to promise | How accurate a delivery estimate can be and how cautious the promise should be.
+- cs02_prep_time_dispatch | Kitchen time and sending the rider | Fixing a dirty cooking time label and choosing when to dispatch a rider.
+- cs03_dark_store_inventory | Stocking a quick commerce dark store | How much to order each day to balance empty shelves against waste.
+- cs05_delivery_promise_date | Promising a delivery date | Keeping late deliveries near five percent without padding the date.
+- cs07_quickcommerce_demand_forecasting | Forecasting when the shelf runs empty | Correcting sales that hide real demand, then setting stock levels.
+- cs08_price_elasticity_discounts | Do discounts pay for themselves | Measuring price sensitivity properly and judging promotions.
+- cs11_new_item_demand_forecasting | Demand for a new fashion style | Forecasting styles with no sales history to split a buying budget.
+- cs12_hierarchical_probabilistic_forecasting | Forecasts that add up | Making national, regional and warehouse forecasts agree, with ranges.
+- cs13_hinglish_search_queries | Understanding Hinglish searches | Translating Hindi-in-English queries so that search works.

@@ -612,7 +612,7 @@ plt.tight_layout(); plt.show()
 
 ### 7.10 Damage to English queries, and latency: teacher vs memoised student
 
-**(a) Why?** A good translator is useless if it corrupts English queries or is slow. (1) We run the **gate + translator** on the 3,000 English test queries, and also the translator **without a gate** (apply to every query), and count queries that change. (2) The paper distils a slow teacher into a fast quantised student (BLEU 51.3 to 50.8, p95 about 200 ms to about 47 ms). Our analogue is **memoisation**: cache the teacher's output for every word and word-context already seen, and call the teacher only on a miss. We time both, one query at a time (single thread), on 1,000 Hinglish test queries. Hardware timings are specific to this machine.
+**(a) Why?** A good translator is useless if it corrupts English queries or is slow. (1) We run the **gate + translator** on the 3,000 English test queries, and also the translator **without a gate** (apply to every query), and count queries that change. (2) The paper distils a slow teacher into a fast quantised student (BLEU 51.3 to 50.8, p95 about 200 ms to about 47 ms). Our analogue is **memoisation**: cache the teacher's output for every whole query already seen, and call the teacher only on a miss. We time both, one query at a time (single thread), on 1,000 Hinglish test queries. Hardware timings are specific to this machine.
 
 #### Code
 

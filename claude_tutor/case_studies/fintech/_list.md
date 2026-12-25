@@ -1,0 +1,12 @@
+- 01_payment_routing_success_rate | Choosing the right payment gateway for each payment | A learning router beats fixed rules and an alarm chart catches gateway outages.
+- 02_msme_credit_scoring | Scoring small businesses for loans | A simple scorecard approves more businesses at the same bad loan rate.
+- 03_nudge_campaign_ab_test | Did the festive nudges really work | A randomised test shows the messages caused more bill payment sign-ups and loans.
+- cs02_card_decline_funnel | Finding where card payments fail | The cheaper processor loses payments at the one time password step.
+- cs03_foundation_model_evaluation | Testing one shared model for many payment decisions | It helps checkout but not routing or fraud.
+- cs04_adaptive_anomaly_alerts | Smarter alarms for payment health | Alarms that know what is normal cut false alerts and catch more incidents.
+- cs05_merchant_review_automation | Can an AI agent review new merchants | How to check an accuracy claim and automate only confident cases.
+- cs06_upi_p2p_fraud | Stopping UPI person to person fraud before money leaves | Cleaning complaint labels is the key to real time fraud prevention.
+- cs07_velocity_graph_fraud_screening | Screening online payments for fraud in real time | Fast repeat counts and a scored model beat hand written rules.
+- cs08_mule_account_detection | Finding mule bank accounts | A weighted random forest with three action levels beats rules.
+- cs09_mule_typology_alert_precision | One shared mule detector for many banks | Expert patterns and pooling help, and precision depends on alert volume.
+- cs10_bnpl_fraud_rings_graph | Catching fraud rings in buy now pay later | Simple sharing counts catch rings without punishing families and hostels.

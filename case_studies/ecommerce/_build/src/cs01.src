@@ -334,18 +334,17 @@ display(bal.round(3)); vt.round(3)
 **(a)** The tracking ETA is refreshed at four stages: **ordered, assigned, arrived at restaurant, picked up**. Each stage knows more:
 - *Assigned:* O2A is known.
 - *Arrived:* O2A and FM are known, plus the restaurant's current stress.
-- *Picked up:* O2A, FM, WT are known, plus a **live-speed signal** (distance ÷ time from the first minute of the last mile, noisy GPS).
+- *Picked up:* O2A, FM, WT are known. We use **no live GPS signal**: the simulator has no minute-by-minute trace, and a speed derived from the full last-mile time would leak the answer (an earlier version did this).
 
 We compare for each stage the **remaining-time MAE** of: (i) the **cart prediction minus elapsed time** (no update), (ii) an **independent stage model**, and (iii) a **chained stage model** that also uses the previous stage's ETA (out-of-fold in training) as an input. The **bump** at each refresh is the change in the predicted arrival time, |ETA_k − ETA_(k−1)|; a bump of more than 5 minutes is "inaccurate" in Swiggy's sense (we cannot separate necessary jumps, so we compare methods on the same orders). **Paired Wilcoxon** compares bump sizes.
 
 #### Code
 
 #%% code
-oo = orders.copy(); rng_ = np.random.default_rng(SEED + 1)
+oo = orders.copy(); 
 oo["elapsed1"] = 0.0; oo["elapsed2"] = oo.o2a_min; oo["elapsed3"] = oo.o2a_min + oo.fm_min; oo["elapsed4"] = oo.o2a_min + oo.fm_min + oo.wt_min
 oo["rem1"] = oo.o2r_min; oo["rem2"] = oo.o2r_min - oo.elapsed2; oo["rem3"] = oo.o2r_min - oo.elapsed3; oo["rem4"] = oo.o2r_min - oo.elapsed4
-oo["live_speed"] = oo.distance_km / np.clip((oo.lm_min - 2.5) / 60, 0.05, None) * np.exp(rng_.normal(0, 0.15, len(oo)))
-base = FEAT; ST = {1: base, 2: base + ["o2a_min"], 3: base + ["o2a_min", "fm_min", "kitchen_orders_vs_capacity"], 4: base + ["o2a_min", "fm_min", "wt_min", "live_speed"]}
+base = FEAT; ST = {1: base, 2: base + ["o2a_min"], 3: base + ["o2a_min", "fm_min", "kitchen_orders_vs_capacity"], 4: base + ["o2a_min", "fm_min", "wt_min"]}
 trm, tem = TR.values, TE.values; kf = KFold(3, shuffle=True, random_state=SEED)
 def fit_oof(Xa, ya, Xb):
     oof = np.zeros(len(Xa));
@@ -409,7 +408,7 @@ p0 = df.placed.mean(); c0 = orders.care_contact.astype(float).mean(); rows = []
 for nm, base, d in (("conversion", p0, 0.005), ("conversion", p0, 0.01), ("conversion", p0, 0.02), ("care-contact rate", c0, -0.005), ("care-contact rate", c0, -0.01)):
     p1 = base + d; n = int(np.ceil(2 * (1.96 + 0.84) ** 2 * ((base * (1 - base) + p1 * (1 - p1)) / 2) / d ** 2)); rows.append((nm, f"{d * 100:+.1f} pp", n))
 hr_sd = df.groupby(["city", "day", "hour"]).placed.mean().std(); ch_n = int(np.ceil(2 * (1.96 + 0.84) ** 2 * hr_sd ** 2 / 0.01 ** 2))
-print(f"Between city-hour SD of conversion = {hr_sd:.3f}: a switchback (randomise city-hour blocks) needs ≈ {ch_n:,} blocks per arm to detect +1 pp (≈ {ch_n / (3 * 17):,.0f} days across 3 cities × 17 active hours)")
+print(f"Between city-hour SD of conversion = {hr_sd:.3f}: a switchback (randomise city-hour blocks) needs ≈ {ch_n:,} blocks per arm to detect +1 pp (≈ {2 * ch_n / (3 * df.hour.nunique()):,.0f} days for both arms across 3 cities × {df.hour.nunique()} active hours)")
 pd.DataFrame(rows, columns=["metric", "effect to detect", "sessions per arm"]).set_index(["metric", "effect to detect"])
 
 #%% md
@@ -448,7 +447,7 @@ money.round(3)
 - **Feedback:** the promise changes conversion and therefore demand and rider load. A live rollout needs switchback or geo-split testing, not only customer-level A/B (7.7).
 - **Chained ETAs can propagate an error forward.** Monitor stage-wise MAE and keep a floor on how far an ETA may move when no new information has arrived.
 - **Fairness and trust:** a promise that is systematically short in rain or in some areas erodes trust there. Segment calibration (7.6) should be a standing dashboard.
-- **Next steps:** restaurant and geohash embeddings; rider-level speed features; separate prep-time model as an input (Case 2); a live switchback test of τ = 0.8.
+- **Next steps:** restaurant and geohash embeddings; rider-level speed features; separate prep-time model as an input (Case 2); a live switchback test of τ = 0.7.
 
 ## 12. Appendix
 

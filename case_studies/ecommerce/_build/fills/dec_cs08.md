@@ -42,7 +42,7 @@
 - Context / question: Does the sale-week lift survive the weeks after?
 - Options considered: sale-week lift only; event study with two lags and a cluster bootstrap.
 - Decision: Report net units over the promotion week and the next two weeks.
-- Why: Estimated lift +64% then −16% and −8%; net +13.6% (CI +12.3% to +14.9%). Truth in the simulation is +24.2% net, so the event study overstates the dip.
+- Why: Estimated lift +64% then −16% and −8%; net +13.6% (CI +12.3% to +14.9%). Truth in the simulation is +18.0% net: the dip is right, the sale-week lift is understated.
 - Assumption checks / evidence: Promotion flag (15% below trailing median) has precision 92.6% and recall 87.0% against the hidden truth.
 - Impact if wrong / mitigation: The estimated dip is conservative; a real test with randomised promotions would measure it directly.
 
@@ -76,7 +76,7 @@
 - Options considered: keep all promotions; stop where the base three-week profit multiplier is below 1; seller funding.
 - Decision: Fund a promotion only if its multiplier at the less elastic end of the CI is at least 1; otherwise seller-funded or none.
 - Why: At 17% take rate and 10% platform funding every category is below 1 (0.91 to 0.99); break-even elasticity for a 20% promotion is −1.79 (0% funding), −2.88 (10%) and −4.76 (25%). Stopping is worth about ₹136 crore a year (₹106 to ₹160 crore) on an assumed ₹30,000 crore of GMV.
-- Assumption checks / evidence: Take rate, funding share and GMV are assumptions; the dip estimate overstates the true dip; acquisition and ad value are excluded.
+- Assumption checks / evidence: Take rate, funding share and GMV are assumptions; the event study understates the sale-week lift; acquisition and ad value are excluded.
 - Impact if wrong / mitigation: Rupee figure may be too high; the category ranking is the more reliable result. Validate with seller-funded versus platform-funded tests.
 
 ## D-08-08: Size price experiments for a 0.3 half-width

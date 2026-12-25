@@ -75,7 +75,7 @@
 - Context / question: Do chained stage models reduce ETA jumps?
 - Options considered: independent stage models; chained models.
 - Decision: Chained models; no extra smoothing at pickup.
-- Why: Early-stage jumps fall ~10% (1.21 vs 1.35 min) but the pickup jump is 3.6 min either way, with 23% of customers seeing > 5 min.
+- Why: Early-stage jumps fall ~10% (1.21 vs 1.35 min) but the pickup jump is about 2.9 min either way, with 16% of customers seeing > 5 min.
 - Assumption checks / evidence: Wilcoxon p < 1e-4.
 - Impact if wrong / mitigation: A damper may hide real information; test the customer experience.
 
@@ -85,7 +85,7 @@
 - Case: 1
 - Context / question: How should we test the new promise live?
 - Options considered: session-level randomisation; city-hour switchback.
-- Decision: Switchback with about 463 blocks per arm (about 9 days) for +1 pp conversion.
+- Decision: Switchback with about 463 blocks per arm (about 24 days for both arms) for +1 pp conversion.
 - Why: Sessions in a city-hour share rider supply and demand, so session-level randomisation understates variance; between-block SD of conversion is 0.054.
 - Assumption checks / evidence: Session-level needs 34,550 per arm for +1 pp (138,746 for +0.5 pp).
 - Impact if wrong / mitigation: Carry-over between blocks; add a washout period.

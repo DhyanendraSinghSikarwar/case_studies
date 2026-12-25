@@ -49,7 +49,7 @@ def generate(seed=SEED):
     brand = rng.integers(0, 40, N_STYLES); tier_of_brand = rng.choice(3, 40, p=[0.4, 0.4, 0.2])
     tier = tier_of_brand[brand]; band = np.clip(tier + rng.choice([-1, 0, 0, 1], N_STYLES), 0, 2)
     colour = rng.integers(0, len(COLOURS), N_STYLES); material = rng.integers(0, len(MATERIALS), N_STYLES); pattern = rng.integers(0, len(PATTERNS), N_STYLES)
-    price = np.round(np.exp(rng.normal(np.log([600, 1400, 900, 700, 550])[ptype] * np.array([0.65, 1.0, 1.7])[band], 0.25)), -1)
+    price = np.round(np.exp(rng.normal(np.log(np.array([600, 1400, 900, 700, 550])[ptype] * np.array([0.65, 1.0, 1.7])[band]), 0.25)), -1)
     launch = rng.integers(0, LAUNCH_WEEKS, N_STYLES)
     life = 4 + np.minimum(22, rng.geometric(0.11, N_STYLES) - 1)
     quality = rng.normal(0, 0.65, N_STYLES)

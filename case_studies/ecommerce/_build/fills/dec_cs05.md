@@ -42,7 +42,7 @@
 - Context / question: Plain quantile regression breaches only 1.3% against a 5% target; how do we use the slack?
 - Options considered: plain quantile regression; split-conformal; Mondrian by zone; 3-day feedback; 10-day rolling conformal.
 - Decision: Split-conformal offset on the rounded score scale.
-- Why: BAU breach 4.9% (CI 3.8% to 5.9%), accuracy 73.7% vs 37.4%, mean promise 4.28 vs 5.29 days; the finite-sample coverage law was verified (mean 94.9% to 95.0%, KS p 0.34 to 0.69).
+- Why: BAU breach 4.9% (CI 3.8% to 5.9%), accuracy 73.7% vs 37.4%, mean promise 4.28 vs 5.29 days; the finite-sample coverage law was verified (mean 95.0% to 95.1%, KS p 0.25 to 0.49).
 - Assumption checks / evidence: Mondrian zone is no better (4.9%, zone differences still significant, Holm p 0.002); orders after 16:00 breach 6.0%.
 - Impact if wrong / mitigation: Valid only if calibration and future days are exchangeable; monitor by zone and cut-off.
 
