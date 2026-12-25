@@ -1,0 +1,18 @@
+- 10_insurance_claim_cost | Predicting health claim cost and reserves | Modelling very skewed claim amounts with a gamma model to estimate costs and money to set aside.
+- 11_churn_logistic_regression | Which savings customers will leave | Logistic regression for churn risk and choosing whom to call using rupee value.
+- 12_fraud_imbalanced_classification | Catching rare fraud | Finding fraud when it is half a percent of payments, ranked by money at risk.
+- 13_is_ml_worth_it | Is machine learning worth it for loans | Comparing a scorecard with boosting and exposing leaked information.
+- 14_acquisition_channel_anova | Best credit card acquisition channel | Comparing five channels with analysis of variance, income adjustment and cost.
+- 15_branch_processing_nonparametric | Slow branches and a new workflow | Rank based tests for processing times with extreme values.
+- 16_payment_outliers | Unusual payments | Telling typing errors, fraud and genuine big payments apart.
+- 17_missing_income | Missing income in loan applications | Why deleting or average filling misleads, and what to do instead.
+- 18_survey_sampling_bias | Who answered the satisfaction survey | Why a precise survey score can still be badly wrong.
+- 01_loan_portfolio_health_check | A health check of a personal loan book | Is the average loan and the overdue rate in line with plan and risk limits?
+- 02_income_and_default | Do higher earners default less? | They do, but a higher income floor would turn away too many good customers.
+- 03_email_campaign_conversion | Did the email campaign really increase loans? | A randomised holdout shows a small but profitable effect.
+- 04_checkout_ab_test | Designing and reading a checkout test | Sample size, peeking, a broken split and a real gain of about one point.
+- 05_correlation_card_spend | What correlation can and cannot tell us | Three growth proposals built on misleading correlations.
+- 06_loan_amount_simple_regression | Predicting a loan amount from income | A simple regression turned into a branch offer rule with honest ranges.
+- 07_loan_amount_drivers | What drives the amount customers ask for | Multiple regression separates real drivers from stand-ins for income.
+- 08_work_experience_confounding | Why work experience seemed to stop mattering | Mediation, confounding, suppression and masking in one salary model.
+- 09_multicollinearity_credit_limit | When two income signals say the same thing | Unstable coefficients that are harmless until the customer mix changes.

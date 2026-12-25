@@ -51,7 +51,7 @@ def main() -> None:
             f"**Show branches a realistic range, not just one number.** On new loans our 80% range held {cov['log_model_coverage'].iloc[:5].min():.0%}–"
             f"{cov['log_model_coverage'].iloc[:5].max():.0%} of the time in every income band.",
         ],
-        takeaway="Recommendation: roll out the pre-offer table below for incomes up to ₹4 lakh/month; above that, offer the cap and refer to an RM.",
+        takeaway="Recommendation: roll out the pre-offer table below for incomes up to ₹2.5 lakh/month; above that, refer to an RM.",
         size=18,
     )
     deck.kpis(
@@ -100,7 +100,7 @@ def main() -> None:
     deck.two_columns(
         "What the rule can and cannot do",
         "It can",
-        ["Give a consistent starting offer across branches.", "Give a realistic range for incomes up to ₹4 lakh/month.",
+        ["Give a consistent starting offer across branches.", "Give a realistic range for incomes up to ₹2.5 lakh/month.",
          "Be explained in one sentence."],
         "It cannot",
         ["Say what very high earners would borrow without our ₹20 lakh cap.",
@@ -110,8 +110,8 @@ def main() -> None:
     deck.bullets(
         "Recommendations and next steps",
         [
-            "**Roll out the pre-offer table** (incomes up to ₹4 lakh/month) with its 80% range.",
-            "**Above ₹4 lakh/month:** offer the cap; route to a relationship manager.",
+            "**Roll out the pre-offer table** (incomes up to ₹2.5 lakh/month) with its 80% range.",
+            "**Above ₹2.5 lakh/month:** too little data for a rule; route to a relationship manager.",
             "**In planning materials:** 'about ₹26,000 more per ₹10,000 of income, on average', with the range.",
             "**Next quarter:** add job type and existing debts to narrow the ranges (multiple regression).",
             "**Monitor monthly:** check the range still holds ~80% of the time in each income band.",

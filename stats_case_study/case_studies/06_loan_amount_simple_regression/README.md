@@ -49,12 +49,12 @@ A 25% holdout is set aside before modelling.
 | Log-log elasticity | **0.92** (0.89–0.95): +10% income → ≈ +9% loan; typical customer within ×/÷ 1.5 |
 | Holdout 80% PI coverage | Raw model 99% (lowest band) to 71% (top band), 90% overall; **log model 73–86% in every band** (81% overall) |
 | Holdout accuracy | Log model MAE ₹52k vs raw ₹55k; median abs. % error 26% vs 28% |
-| Extrapolation | Data barely extends past ₹2.5 lakh/month; above ~₹4 lakh, the product cap decides |
+| Extrapolation | Data barely extends past ₹2.5 lakh/month; the largest loans are set by the product cap |
 
 ## 6. Business recommendations
 
-1. Adopt the log-log pre-offer table (median suggestion + 80% range) for incomes up to ₹4 lakh/month.
-2. Above ₹4 lakh/month, offer the cap and refer to an RM.
+1. Adopt the log-log pre-offer table (median suggestion + 80% range) for incomes up to ₹2.5 lakh/month.
+2. Above ₹2.5 lakh/month the data are too thin for a rule: refer to an RM.
 3. In planning decks: "≈ ₹26,000 more per ₹10,000 of income, on average", with its range.
 4. Add other drivers next (Case 07).
 

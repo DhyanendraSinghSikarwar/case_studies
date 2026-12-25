@@ -52,7 +52,7 @@ def main() -> None:
         [
             f"**For v5+ app users** (91% of users): checkout completion rose from **{rate_c:.1%} to {rate_t:.1%}**, "
             f"a gain of **+{lift['estimate']:.1f} point** (likely +{lift['ci_low']:.1f} to +{lift['ci_high']:.1f}).",
-            "**It is real** (not a fluke), and payment errors did not increase.",
+            "**It is very unlikely to be luck alone**, and payment errors did not increase.",
             "**But we cannot confirm it reaches leadership's 1-point bar**: the likely range straddles it.",
             f"**Old Android app (pre-v5): one-tap crashes** for about a third of users. About {missing:,} users silently dropped out of the test.",
             f"**Stopping on day 3 would have overstated the gain** (+{d3['estimate']:.1f} vs +{lift['estimate']:.1f} points).",
@@ -111,7 +111,7 @@ def main() -> None:
         [
             (f"+{lift['estimate']:.2f} pts", "checkout completion", f"Likely range +{lift['ci_low']:.1f} to +{lift['ci_high']:.1f} points."),
             (f"+{rel['estimate']:.1%}", "relative gain", f"From {rate_c:.1%} to {rate_t:.1%}."),
-            ("~1 in 200", "chance it's a fluke", "If one-tap did nothing, a gain this big would rarely appear."),
+            ("~1 in 200", "if one-tap did nothing", "How often a gain this big would appear by luck alone."),
             (f"{'−' if guard['estimate'] < 0 else '+'}{abs(guard['estimate']):.2f} pts", "payment errors", "No increase; any rise larger than ~0.13 points is ruled out."),
         ],
     )
@@ -149,7 +149,7 @@ def main() -> None:
         ],
         "Option B: extend the test 2 weeks",
         [
-            "Roughly halves the uncertainty around the 1-point bar.",
+            "Shrinks the uncertainty around the 1-point bar by about 30%.",
             "Delays any benefit by 2+ weeks.",
             "Pre-v5 must be fixed and excluded either way.",
         ],

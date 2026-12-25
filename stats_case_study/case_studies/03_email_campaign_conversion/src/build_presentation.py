@@ -105,7 +105,7 @@ def main() -> None:
             (f"+{lift['estimate']:.2f} pts", "conversion lift", f"Likely range +{lift['ci_low']:.2f} to +{lift['ci_high']:.2f} points."),
             (f"+{rel['estimate']:.0%}", "relative lift", f"Likely range +{rel['ci_low']:.0%} to +{rel['ci_high']:.0%}."),
             (f"~{loans['estimate']:.0f}", "extra loans", f"Likely {loans['ci_low']:.0f}–{loans['ci_high']:.0f}, caused by the email."),
-            ("< 1 in 250", "chance of a fluke", "If the email did nothing, a gap this big would almost never appear."),
+            ("< 1 in 250", "if the email did nothing", "How often a gap this big would appear by luck alone."),
         ],
         takeaway="Report this as '+0.4 points (+23%)'. Relative lifts sound bigger than they are when the base rate is ~2%.",
     )
