@@ -7,7 +7,7 @@ R["«EXEC»"] = """*(Synthetic data built on Simpl's documented design; Simpl di
   - Without pruning, **12.9% of genuine users** land in "suspicious" communities of 4+ (one has 2,394 people).
   - Dropping attributes shared by more than 10 users (hostels, offices) cuts that to **4.8%** while keeping **98%** of ring members.
   - A placeholder device ID from an old SDK, left uncleaned, would have glued 9,042 users together.
-- **Where to draw the line:** total cost (fraud + credit loss + ₹1,200 lifetime value per wrongly declined good user) is lowest when declining the riskiest **0.5% of applicants**: half of all fraudsters stopped, almost no good users declined, ≈ **₹0.8 crore/month saved at 5 lakh sign-ups**. Declining more than 2% *costs* money.
+- **Where to draw the line:** total cost (fraud + credit loss + ₹1,200 lifetime value per wrongly declined good user) is lowest when declining the riskiest **0.5% of applicants**: half of all fraudsters stopped, almost no good users declined, ≈ **₹0.8 crore/month saved at 5 lakh sign-ups**. Declining more than about 2.5% *costs* money.
 - **Other findings:**
   - Real-time (hourly) graph updates beat a nightly batch only for rings signing up the same day (90% vs 84% caught); overall the difference is not significant (p = 0.36).
   - Training on **confirmed fraud** instead of first-payment default improves AUC by +0.05 (p ≈ 3e-9).

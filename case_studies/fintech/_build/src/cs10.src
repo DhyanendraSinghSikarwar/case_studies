@@ -450,7 +450,7 @@ sc.round(2)
 - **Synthetic rings:** real gangs adapt, using fresh devices per account and rented addresses. Graph value decays as rings learn, which is why the 1-hop and community features must be refreshed with new link types (UPI handles, employer IDs, KYC document hashes).
 - **Collateral damage is a fairness issue:** hostels, PGs and joint families are often students and lower-income users. Monitor decline rates for users in shared-address communities, and offer a **lower limit or extra verification** instead of a flat decline.
 - **Label delay:** FPD is known only ~45 days after onboarding, so "known defaulters" in a community lag behind the ring. Investigator-confirmed fraud flags shorten this.
-- **Privacy:** linking identities is processing personal data. It needs a lawful purpose (fraud prevention is a legitimate use under the DPDP Act), data minimisation (hashed attributes) and retention limits.
+- **Privacy:** linking identities is processing personal data. It needs a lawful basis: the DPDP Act (section 17(1)(c)) exempts processing needed to prevent or detect offences from several duties, and legal counsel should confirm this applies. It also needs data minimisation (hashed attributes) and retention limits.
 - **Latency:** community lookups must fit the documented 70–80 ms SLA. Precompute component IDs in the feature store and update incrementally (union-find) on each onboarding.
 - **Next steps:** (1) shadow-run the tier-3 model for 4 weeks; (2) A/B "decline" vs "₹500 starter limit" for the riskiest 1%; (3) add device-fingerprint and KYC-document links.
 

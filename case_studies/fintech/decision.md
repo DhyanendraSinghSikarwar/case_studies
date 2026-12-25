@@ -424,7 +424,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Context / question: Logistic regression or the documented XGBoost?
 - Options considered: logistic only; XGBoost only; tuned XGBoost; logistic champion + default XGBoost challenger.
 - Decision: One XGBoost with fixed sensible defaults (400 trees, learning rate 0.05, depth 4, subsample/colsample 0.8, seed 42). No tuning, per the brief. SHAP via XGBoost's native `pred_contribs` (no `shap` library, so no extra dependency). Logistic is recommended as champion.
-- Why: The brief allows one model with defaults. On ~20 engineered monotonic features, XGBoost over-fits (train AUC 0.93) and is significantly worse on test (ΔAUC −0.026, CI −0.037 to −0.014). Explainability and stability favour logistic.
+- Why: The brief allows one model with defaults. On ~20 engineered monotonic features, XGBoost over-fits (train AUC 0.93) and is significantly worse on test (ΔAUC −0.024, CI −0.035 to −0.013). Explainability and stability favour logistic.
 - Assumption checks / evidence: The bootstrap CI of the AUC difference excludes 0. SHAP top drivers agree with the logistic model.
 - Impact if wrong / mitigation: With richer raw features (Lendingkart's 5,000+), a tuned XGBoost may win. Keep it as a challenger.
 
@@ -1096,9 +1096,9 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Case: 13
 - Context / question: Which features may be used, and how should approvals be valued?
 - Options considered: report all features as usable; separate permissible from prohibited.
-- Decision: Call logs/contacts treated as **not permissible** (RBI Digital Lending Guidelines, Sep 2022). Footprint is "restricted" (consent, app-store policy, DPDP Act). A "permissible today" model is evaluated separately. Economics: revenue 6% of principal on good loans (4–8%), LGD 80% (70–90%). Thresholds PD < 10% and < 5%.
+- Decision: Call logs/contacts treated as **not permissible** (RBI Digital Lending Guidelines, Sep 2022, now the Digital Lending Directions, 2025). Contact-list and SMS counts are also left out of the permissible set. Footprint is "restricted" (consent, app-store policy, DPDP Act). A "permissible today" model is evaluated separately. Economics: revenue 6% of principal on good loans (4–8%), LGD 80% (70–90%). Thresholds PD < 10% and < 5%.
 - Why: A recommendation that ignores regulation is not actionable. Break-even PD ≈ revenue / (revenue + LGD) ≈ 7%.
-- Assumption checks / evidence: PD < 10% is ≈ break-even (−₹2.6 lakh per 1 lakh apps); PD < 5% ≈ +₹6 lakh. The permissible model qualifies only 3.6% of denied.
+- Assumption checks / evidence: All-features PD < 10% is ≈ break-even (−₹2.6 lakh per 1 lakh apps); PD < 5% ≈ +₹6 lakh. The permissible model (AUC 0.61) qualifies only 2.4% of denied at PD < 10%, at 9.4% default (≈ −₹3.2 lakh).
 - Impact if wrong / mitigation: Legal review is required before using any footprint signal.
 
 ---
@@ -2133,7 +2133,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: pooled metrics; per-user paired tests.
 - Decision: Per-user mean hit@3 over 14 test days; Wilcoxon signed-rank with rank-biserial effect sizes; history segments (BH); spike vs normal days (Mann–Whitney).
 - Why: Users are the unit; metrics are skewed and bounded.
-- Assumption checks / evidence: Bayes +0.40 pp vs affinity (small), +11.1 vs trending, +9.2 vs MF; festival boost p = 0.054.
+- Assumption checks / evidence: Bayes +0.34 pp vs affinity (small), +13.0 vs trending, +9.2 vs rank-4 MF (about +2 vs a tuned rank-11 MF, notebook 8.1); festival boost p = 0.054.
 - Impact if wrong / mitigation: None.
 
 ## D-21-06: Digital-twin A/B on expected top-3 CTR
@@ -2155,7 +2155,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: CTR only; ₹ with assumptions.
 - Decision: 1 crore visits/day; 35% conversion; ₹3 take per transaction.
 - Why: Business-readable.
-- Assumption checks / evidence: ≈ ₹50 crore/yr vs trending; ₹36 crore vs MF; ₹1 crore vs affinity; ₹18.5 crore headroom.
+- Assumption checks / evidence: ≈ ₹50 crore/yr vs trending (upper figure); ₹36 crore vs rank-4 MF, ₹7 crore vs tuned rank-11 MF; ₹1 crore vs affinity; ₹18.5 crore headroom.
 - Impact if wrong / mitigation: Linear in the assumptions.
 
 ---
@@ -2398,7 +2398,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: coverage only; ₹ with leakage.
 - Decision: 80,000 claims/month; ₹1,500 per surveyor visit; ₹20,000 leakage per complex claim wrongly settled.
 - Why: Leaders weigh savings against leakage.
-- Assumption checks / evidence: ≈ ₹0.65 crore/month saved; leakage 0 measured (upper bound ≈ ₹3.5 crore).
+- Assumption checks / evidence: ≈ ₹0.65 crore/month saved; leakage 0 measured (≈ ₹0.17 crore if 2% were complex); under-payment ≈ ₹0.07 crore to be topped up.
 - Impact if wrong / mitigation: Assumptions are explicit.
 
 ---
@@ -2468,7 +2468,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: ignore; measure accuracy when the summary is wrong; sensitivity/specificity of the flags.
 - Decision: Fisher/Newcombe for wrong vs right summaries; sensitivity/specificity with Wilson CIs and cut-off table.
 - Why: Decision-support risk.
-- Assumption checks / evidence: −11.7 pp when wrong (p ≈ 3e-6); guideline sensitivity 74%, 28% of flags false.
+- Assumption checks / evidence: −11.7 pp when wrong (p ≈ 3e-6), ≈ −10 pp within complexity levels; guideline sensitivity 74%, 28% of flags false.
 - Impact if wrong / mitigation: Source-check steps and audits.
 
 ## D-25-07: ₹ translation
@@ -2549,7 +2549,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: simulate conversions via the observational model; use the arms for conversions and simulate only the queue.
 - Decision: The second. A conversion model driven by simulated waits gave 251 a day vs an observed 144, because simulated waits are shorter than real delays.
 - Why: Avoid reporting an uncalibrated number.
-- Assumption checks / evidence: FCFS utilisation 83% vs 4% with AI first touch.
+- Assumption checks / evidence: FCFS utilisation 83% vs 4% with AI first touch (≈ 21% if RMs also make scheduled callbacks).
 - Impact if wrong / mitigation: Replace the stylised queue with real call durations and rosters.
 
 ## D-28-07: ₹ translation
@@ -2619,7 +2619,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: accuracy only; test whether life-event shares improve loan-uptake prediction.
 - Decision: 50/50 customer split; base (income, age) vs + life events; DeLong + Holm; top-decile capture.
 - Why: The business value is targeting.
-- Assumption checks / evidence: Home loans AUC 0.537 → 0.679; education loans not shown (64 test takers).
+- Assumption checks / evidence: Home loans AUC 0.537 → 0.679; education loans AUC 0.460 → 0.469 (p = 0.04, still below chance, no practical value; 64 test takers).
 - Impact if wrong / mitigation: Re-test with more customers.
 
 ## D-23-06: Evaluation hygiene — correcting a misleading check
@@ -2641,7 +2641,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: accuracy only; campaign margin.
 - Decision: 10 lakh customers; top-decile campaign; ₹60,000 per home loan, ₹25,000 per education loan; ₹40 per contact.
 - Why: Links accuracy to money.
-- Assumption checks / evidence: ≈ +2,970 home-loan takers, ≈ ₹17.8 crore; education −₹0.6 crore (not significant).
+- Assumption checks / evidence: ≈ +2,970 home-loan takers, ≈ ₹17.8 crore (upper figure, not incremental); education −₹0.6 crore (no evidence of a gain).
 - Impact if wrong / mitigation: Assumptions are explicit.
 
 ---
@@ -2770,7 +2770,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: ignore; quantify.
 - Decision: Γ on matched discordant pairs; E-values for raw and AIPW.
 - Why: Honest uncertainty about unobserved confounding.
-- Assumption checks / evidence: Γ ≈ 1.75; E-value 2.8.
+- Assumption checks / evidence: Γ just under 1.75 (p = 0.05); E-value 2.8.
 - Impact if wrong / mitigation: Use the experiment.
 
 ## D-26-05: Encouragement design — ITT, first stage, Wald/2SLS LATE
@@ -2803,7 +2803,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: raw 2×; adjusted; experimental.
 - Decision: 30 lakh visitors/month; chat share 9.7% → 30%; average premium ₹11,005; commission 15%.
 - Why: Shows how the choice of estimate changes the business case.
-- Assumption checks / evidence: Raw ≈ 29,000 policies; LATE ≈ 21,000 (range 7,500–31,900); truth ≈ 12,000.
+- Assumption checks / evidence: Raw ≈ 29,000 policies; LATE ≈ 21,000 (range 7,500–31,900); truth with reply delays ≈ 9,600.
 - Impact if wrong / mitigation: Plan with the conservative end.
 
 ---
@@ -2873,7 +2873,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Options considered: threshold only; threshold plus never auto-closing high-stakes issues. The first cost formula multiplied the bot term by zero; replaced by an explicit ₹1 bot cost and unresolved escalations counted.
 - Decision: Compare on cost per contact with Clopper–Pearson bounds on high-stakes false closures.
 - Why: The right control is which issues, not only confidence.
-- Assumption checks / evidence: Ring-fence at τ = 0.2: true resolution 84.2%, ₹34 per contact vs ₹87 as run.
+- Assumption checks / evidence: Ring-fence at τ = 0.2: true resolution 84.2%, ₹34 per contact vs ₹87 as run. With ₹900 on every unresolved high-stakes contact: ₹61 vs ₹96 (human-only ₹105).
 - Impact if wrong / mitigation: Cost weights are illustrative; compliance sets them.
 
 ## D-30-07: ₹ translation
@@ -2885,7 +2885,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 - Decision: 3 crore contacts/month; ₹6/min human; ₹1 per bot-closed; ₹120 per unresolved; ₹900 per high-stakes false closure.
 - Why: Time, quality and harm in one currency.
 - Assumption checks / evidence: ≈ ₹103 crore/month (ring-fence) vs ₹233 crore (human-only) vs ₹262 crore (as run).
-- Impact if wrong / mitigation: Ranking holds if the high-stakes penalty exceeds ≈ ₹150.
+- Impact if wrong / mitigation: Ring-fence stays cheaper than the bot as run for any penalty above ≈ ₹34; 'as run worse than human-only' depends on not charging humans for their failures.
 
 ---
 
@@ -2929,7 +2929,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 | D-2-12 | 2 | Chi-square (Fisher fallback) and Mann–Whitney + rank-biserial | Expected counts < 5 in one table; skewed numerics |
 | D-2-13 | 2 | Interpretable logistic model; one backward pass + LR test | Odds ratios in business units; avoids stepwise bias |
 | D-2-14 | 2 | 650 at 20:1 odds, 50 PDO; fixed bands A–F | Explainable; fixed bands reveal population shift |
-| D-2-15 | 2 | Logistic champion, default XGBoost challenger | XGBoost significantly worse on test (ΔAUC −0.026) and less explainable |
+| D-2-15 | 2 | Logistic champion, default XGBoost challenger | XGBoost significantly worse on test (ΔAUC −0.024) and less explainable |
 | D-2-16 | 2 | LGD 65%, EAD 80%, margin 7%; profit-max cut-off with bad rate ≤ 5% | Typical unsecured-MSME economics (assumptions); 575 normal, 600 shock |
 | D-2-17 | 2 | Add xgboost only; native SHAP | Stays within the approved library list |
 | D-3-01 | 3 | UCI Bank Marketing attributes + synthetic experiment | Brief's suggestion; UCI has no randomisation |
@@ -3113,7 +3113,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 | D-28-03 | 28 | Delay bands, trend test, adjusted logistic incl. oracle | OR 0.57 → 0.80 once true quality is controlled |
 | D-28-04 | 28 | Randomised ITT; subgroups on pre-treatment covariates | Conversion +1.16 pp (+28%); peak +40% |
 | D-28-05 | 28 | Raw curve vs experiment benchmark | Curve predicts +298%, experiment +28% |
-| D-28-06 | 28 | Queue simulation for waits/utilisation only | Utilisation 83% → 4% |
+| D-28-06 | 28 | Queue simulation for waits/utilisation only | Utilisation 83% → 4% (21% with callbacks) |
 | D-28-07 | 28 | ₹ from the randomised lift | ≈ ₹0.9 crore/month; raw ₹74 lakh/min overstated |
 | D-23-01 | 23 | Synthetic Indian-format narrations, noisy labels + audited test | Narrations are personal financial data |
 | D-23-02 | 23 | Typos, truncation, generic remarks | Keyword rules only 55% |
@@ -3135,7 +3135,7 @@ Global conventions (apply to every case unless an entry says otherwise):
 | D-26-04 | 26 | Rosenbaum Γ and E-value | Not robust beyond Γ ≈ 1.75 |
 | D-26-05 | 26 | Encouragement design: ITT, first stage, IV/LATE | LATE +3.5 pp (CI +1.2 to +5.2) |
 | D-26-06 | 26 | Delay effect (sign bug fixed by named lookup) | Delays >5 min 45% → 6%; OR 0.944/min |
-| D-26-07 | 26 | ₹ under raw, adjusted and experimental effects | Raw overstates 1.5–2.4× |
+| D-26-07 | 26 | ₹ under raw, adjusted and experimental effects | Raw overstates 1.4× (vs experiment), 3× (vs truth) |
 | D-30-01 | 30 | Synthetic contacts, 5% human-only holdout, biased survey | Closed ≠ fixed; needs a benchmark |
 | D-30-02 | 30 | Bot over-claims; 7-day recontact; response bias | Documented resolution-vs-CSAT lesson |
 | D-30-03 | 30 | Randomised AI vs holdout, NI margin 3 pp | 80.2% vs 85.9%: not non-inferior |

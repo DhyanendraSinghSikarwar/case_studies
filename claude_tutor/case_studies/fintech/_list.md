@@ -10,3 +10,21 @@
 - cs08_mule_account_detection | Finding mule bank accounts | A weighted random forest with three action levels beats rules.
 - cs09_mule_typology_alert_precision | One shared mule detector for many banks | Expert patterns and pooling help, and precision depends on alert volume.
 - cs10_bnpl_fraud_rings_graph | Catching fraud rings in buy now pay later | Simple sharing counts catch rings without punishing families and hostels.
+- cs12_collections_bucket_scorecards | Which late borrowers to phone first | Allocating limited calls by the money each call is likely to save.
+- cs13_alternate_data_credit_scoring | Can phone data replace a credit score | Comparing data sources for thin file lending, and what is legally usable.
+- cs14_segmented_underwriting | One credit model or many | When splitting customers into many models helps and when it hurts.
+- cs15_bnpl_limit_assignment | How big a buy now pay later limit to give | Using a behaviour score and a random limit test to set limits.
+- cs16_merchant_qr_lending | How much a small shopkeeper can borrow | Sizing loans from QR sales and checking names automatically.
+- cs17_preapproved_pl_noninferiority | Are ten second loans as safe as branch loans | A non inferiority test on instant pre approved loans.
+- cs18_custom_score_vs_bureau | Better than the bureau score, but at what | Comparing an in house score with a bureau score on many measures.
+- cs19_collections_propensity_uplift | Who should get a collections call | Propensity versus uplift when human agents are scarce.
+- cs20_propensity_ltv_ranking | Which product the home screen should show | Ranking by chance times value, with guard rails.
+- cs21_bayesian_trend_personalisation | Choosing what to show on an app's home page | A simple habit times trend rule beats trending lists and learned recommenders.
+- cs23_transaction_purpose_classification | Working out what each bank payment was for | A simple text model reads payment purpose and helps find home loan customers.
+- cs24_motor_inspection_cv_validation | Can phone photos replace a car surveyor | Good at cracks and weak at dents, so only a small slice can be automated.
+- cs25_claims_copilot_evaluation | Testing an AI helper for health insurance claims | It saves time, but people follow it into mistakes when it is wrong.
+- cs26_chat_conversion_causal | Does chat really double insurance sales | A random pop up shows chat helps much less than the raw numbers suggest.
+- cs27_call_analytics_dialler | Learning from phone calls and testing a new dialler | Transcripts rank topics and flag rule breaks, and the new dialler clearly helps.
+- cs28_speed_to_lead | How much does a slow call back cost | A fast AI call lifts sales by 28 percent, not the 298 percent raw data suggests.
+- cs29_penny_stock_nudge_causal | Did the warning really cut penny stock trading | The warning cut trading by about 30 percent, not more than 50.
+- cs30_support_automation_resolution | Is the support bot really solving problems | Closed is not solved, and serious issues should go to humans.

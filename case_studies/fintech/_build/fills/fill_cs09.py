@@ -9,7 +9,7 @@ R["«EXEC»"] = """*(Synthetic data calibrated to RBIH MuleHunter.AI's documente
   - Precision measured against *confirmed* labels understates it by ~15 pp, because 15% of mules are never confirmed.
   - **A random audit of 139 alerts** verifies the claim within ±5 pp.
 - **Limits:**
-  - The model largely misses a **typology it has never seen**: recall falls 20–48 pp, and single-pattern mules of an unseen type are almost all missed.
+  - The model largely misses a **typology it has never seen**: recall falls 6–48 pp, and single-pattern mules of an unseen type are almost all missed.
   - It catches only **32% of low-intensity "sleeper" mules** (vs 72% of active ones).
 - **₹ (scaled to 10 crore accounts, per 90 days):**
   - At the rules' alert volume, the model catches **4.3× more mules** and stops ≈ ₹850 crore of mule inflow vs ₹196 crore.
@@ -41,7 +41,7 @@ R["«O73»"] = """
   - **At the legacy rules' own volume (6,662):** 15% → 21%, recall 81%.
 - **(f) Business meaning:** expert typologies are worth encoding. Raw aggregates alone cannot separate a genuine trader from a fan-in mule; pass-through speed and holding time can. This supports the documented "typology-first" approach."""
 R["«O74»"] = """
-- **The pooled model wins in all 6 banks** (sign test p = 0.016). PR-AUC improves by **+0.08 to +0.20** (every bootstrap CI excludes 0), and precision in each bank's top 0.5% rises by 3–21 pp. The largest gains are at **PSB-A (+18 pp)** and **Private-D (+22 pp)**, whose own mule mix covers fewer typologies.
+- **The pooled model wins in all 6 banks** (sign test p = 0.016). PR-AUC improves by **+0.08 to +0.20** (every bootstrap CI excludes 0), and precision in each bank's top 0.5% rises by 3–22 pp. The largest gains are at **PSB-A (+18 pp)** and **Private-D (+22 pp)**, whose own mule mix covers fewer typologies.
 - **Precision still varies by bank under the pooled model:** from 82% (PSB-A) to 99% (SFB-E), Cochran Q = 36.9, **I² = 86%**. Higher prevalence and more distinctive typologies make some banks easier.
 - **(f) Business meaning:** pooling is valuable because each bank has only 150–380 confirmed mules. But one network-wide precision number hides large bank-to-bank differences, so each bank should monitor its own."""
 R["«O75»"] = """

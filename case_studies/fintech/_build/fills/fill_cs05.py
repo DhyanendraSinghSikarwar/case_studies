@@ -8,7 +8,7 @@ R["«EXEC»"] = """*(Synthetic data built on Razorpay's documented design and he
   - **Balanced accuracy:** 0.95 vs 0.77.
   - Both McNemar p < 1e-11.
 - **The sobering part:** against what really happened 6 months later, even the senior panel stops only **48%** of eventually-bad merchants, and the agent **52%**. About half of merchant fraud is **not visible at onboarding**. The agent lets through the same number of bad merchants as analysts (≈ 430 per 12,000 reviews) but **wrongly rejects ~800 fewer good merchants a month**.
-- **A safe automation policy:** let the agent decide alone when its confidence ≥ 0.3. That covers **96%** of reviews with an error rate of 0.35% (95% upper bound 0.6%, inside the 1% limit). The rest (contested cases, where 53% of agent errors live, plus timeouts) go to analysts.
+- **A safe automation policy:** let the agent decide alone when its confidence ≥ 0.3. That covers **96%** of reviews with an error rate of 0.35% (95% upper bound 0.6%, inside the 1% limit). The rest (low-confidence cases plus timeouts) go to analysts.
 - **Speed and cost:**
   - **Speed:** median 10 s (P95 15 s) vs 22 minutes.
   - **Tokens:** 60% fewer than the monolithic design, matching the documented figure.
@@ -60,7 +60,7 @@ R["«O10»"] = """**Decision against the hypotheses:**
 - **Caveat:** onboarding review, human or AI, catches only about half of eventually-bad merchants.
 
 **I recommend:**
-1. **Agent-first review:** auto-decide when confidence ≥ 0.3 (≈ 96% of reviews), or ≥ 0.5 if risk appetite is lower. Escalate contested cases, timeouts and new high-risk categories to analysts.
+1. **Agent-first review:** auto-decide when confidence ≥ 0.3 (≈ 96% of reviews), or ≥ 0.5 if risk appetite is lower. Escalate low-confidence cases, timeouts and new high-risk categories to analysts.
 2. **Define accuracy properly:** maintain a **frozen gold set** (3-senior majority), and report sensitivity, specificity, balanced accuracy and κ for every model or prompt version.
 3. **Monthly audit:** ~170 random auto-decisions re-reviewed by seniors, plus checks that the agent's cited evidence matches the source (hallucination/faithfulness), plus prompt-injection tests.
 4. **Close the real gap:** route the freed analyst time (~4,500 hours a month) to **post-onboarding monitoring**: early transaction patterns, chargebacks, website changes after approval.

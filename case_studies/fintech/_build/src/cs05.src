@@ -354,6 +354,7 @@ money.round(2)
 
 - **Synthetic agent:** we assumed the agent uses the same evidence more consistently than tired, variable humans. Real LLM agents can fail in new ways (hallucinated evidence, fetch errors, prompt injection), so the gold-set evaluation must be run on the *real* system.
 - **Gold panels are not truth:** seniors agree on only part of the cases. Outcome data (6-month fraud) are the final arbiter but arrive late and exist only for approved merchants. Keep a small random "approve and watch" sample of borderline cases, within risk appetite, to learn about the rejected side.
+- **Threshold choice:** the 0.3 confidence threshold was chosen and checked on the same gold panel, so confirm the error bound on a fresh audit sample before relying on it.
 - **Regulation:** RBI's payment-aggregator guidelines require merchant due diligence by the PA. Automation must keep an auditable trail (evidence, decision, version) and human accountability.
 - **Fairness:** small, new or rural merchants (new domains, no social presence) may be rejected more often for reasons unrelated to fraud. Monitor reject rates by segment.
 

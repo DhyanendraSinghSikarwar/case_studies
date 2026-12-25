@@ -72,7 +72,7 @@ R["«O79»"] = """
 - **The explainable logistic model** reaches AUC 0.891 (vs 0.974 for gradient boosting) and recall@1% 54% (vs 64%). Explainability costs about 10 points of recall, so use the tree model to decide and the linear model to explain.
 - **Its reason codes make sense:** the top reason family is strongly tied to the true attack type (**Cramér's V = 0.54**, p ≈ 1e-182).
   - Card-testing alerts are explained by **velocity** (416 of 520).
-  - Promo abuse is explained by contact, velocity and graph signals.
+  - Promo abuse is explained by contact, velocity, device and graph signals.
   - Stolen cards are explained by geo/IP and negative lists.
 - **Genuine customers alerted by mistake** are mostly explained by **device** (new phone) or **contact** (disposable email) signals.
 - **Business meaning:** reason codes tell analysts what to check, and they show which signals produce false alarms. That is where post-processing should focus."""

@@ -982,7 +982,7 @@ At a 10% (1%) predicted-default threshold, "about 42% (22%) borrowers who were d
 ### 10. What a Data Scientist Can Learn *(interpretation)*
 - **Compare feature sets by AUC** to show the business the value of a new data source.
 - **Reject inference** matters: you never observe the outcomes of applicants you denied, and the counterfactual method addresses this.
-- Use of consented alternate data must follow RBI's Digital Lending Directions and the DPDP Act. This regulatory note is mine, not the paper's.
+- Use of consented alternate data must follow RBI's Digital Lending Directions, 2025 (which replaced the 2022 guidelines and bar lending apps from accessing contact lists and call logs) and the DPDP Act with its 2025 Rules (most duties phase in over 18 months, to about May 2027). So the paper's call-log signals cannot be used by a lending app today. This regulatory note is mine, not the paper's.
 
 ### 11. Source Links
 - SSRN 3507827 — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3507827
@@ -1091,6 +1091,8 @@ BNPL pre-approval and limit assignment based on MobiScore. Collections used 89 i
 
 ### 9. Business Impact
 Not publicly disclosed.
+
+**Later update:** MobiKwik's ZIP BNPL product was discontinued in 2025 and the company moved its focus to ZIP EMI ([Business Standard, Nov 2025](https://www.business-standard.com/companies/news/mobikwik-bnpl-product-discontinued-losses-q2fy26-2025-125110401526_1.html)). Read this case as a design from the 2021 filing, not a current product.
 
 ### 10. What a Data Scientist Can Learn *(interpretation)*
 - "Contactability" and "responsiveness" are features chosen for **collections feasibility**, not just willingness to pay. Good feature design anticipates the downstream process.
@@ -1256,7 +1258,7 @@ ND.
 
 ### 6. Machine Learning
 - **Model(s):** "ML-based credit models"; algorithms ND.
-- **Metrics:** "More than 40% improvement" over generic bureau models. The metric (Gini / KS / other) is ND.
+- **Metrics:** "More than 40% improvement" over generic bureau models. The metric (Gini / KS / other) is ND on the Cloudera page. A trade article ([Analytics India Magazine](https://analyticsindiamag.com/ai-features/how-axis-bank-is-driving-distinctive-advantage-through-analytics), seen only as a search excerpt) describes it as a lift in Gini.
 
 ### 7. Tools & Technology
 
