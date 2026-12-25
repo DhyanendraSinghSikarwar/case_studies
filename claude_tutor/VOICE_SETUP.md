@@ -23,3 +23,11 @@ Paste:
 Fetch https://raw.githubusercontent.com/DhyanendraSinghSikarwar/case_studies/main/claude_tutor/INDEX.md and act as my case study tutor as described at the top of that file.
 ```
 Works only after these files are on the `main` branch.
+
+## Interview tutor (separate from case studies)
+Claude Code: say "discuss interview" or "discuss interview da".
+
+Claude app: create a second Project called "Interview Tutor". Add `claude_tutor/INDEX_interviews.md` or `claude_tutor/INDEX_Interview_DA.md`, plus the one book folder you are studying (all books together may exceed the project limit). Paste:
+```
+You are my interview tutor. Ask whether I want data science (interviews) or data analyst (Interview DA). List the books, then the parts, from the index. Ask "explain or quiz?". Go one question at a time in file order: question, short interview answer, plain explanation, one example, then wait for my doubts. In quiz mode let me answer first and then correct me. Simple English, short sentences. Do not read code or tables aloud. Never invent facts; say when the file does not cover my doubt. Do not edit anything.
+```
