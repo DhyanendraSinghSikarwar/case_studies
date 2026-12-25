@@ -104,7 +104,7 @@ flowchart LR
 
 | Lens | Success |
 | --- | --- |
-| Business | Median response time from 38 minutes to under 8 minutes. 80% within 15 minutes met in the peak season. About ₹25 Cr a year of hiring avoided |
+| Business | Median response time from 38 minutes to under 8 minutes. 80% within 15 minutes in normal months, with a separate surge plan for exam peaks. About ₹25 Cr a year of hiring avoided |
 | Model | Recall at 20 of the right answer in the bank above 90% when one exists. Safe-reuse precision at least 97% at the chosen threshold, covering about 35% of doubts |
 | Student | Satisfaction on resolved doubts from 71% to above 78%. Re-ask rate within 24 hours below 6% on auto-answers |
 | Teachers | Average load within 15% of capacity, no teacher above 110% for more than a day |
@@ -223,11 +223,14 @@ flowchart LR
 Hybrid retrieval with a number-aware re-rank (simplified):
 
 ```python
+from collections import Counter
+
 # Score a candidate: dense similarity, then block reuse if key numbers differ
 def reuse_score(q, cand, cross_encoder):
     sim = cosine(q.embedding, cand.embedding)             # first-stage signal
     pair = cross_encoder.predict(q.text, cand.text)       # same exact problem?
-    numbers_match = set(q.numbers) == set(cand.numbers)   # 12 vs 15 must not match
+    numbers_match = Counter(q.numbers) == Counter(cand.numbers)  # 12 vs 15 must not match
+    # (swapped values still pass this check, so the cross-encoder must catch them)
     if not numbers_match and q.doubt_type == "numerical":
         return 0.0                                        # never reuse the final answer
     return 0.3 * sim + 0.7 * pair * cand.quality_weight
@@ -271,7 +274,7 @@ def reuse_score(q, cand, cross_encoder):
 ### From model metric to business value
 
 - Monthly doubts: 45 lakh. Auto-resolved at 35% coverage: **15.75 lakh**.
-- Teachers then see 29.25 lakh doubts against capacity of 32.4 lakh, about **90% utilisation**, which leaves room for peaks.
+- Teachers then see 29.25 lakh doubts against capacity of 32.4 lakh, about **90% utilisation**. That is only about 10% headroom. A 2x exam peak would still be about 1.8 times capacity, so peaks need on-call teachers and surge mode.
 - Avoided hiring: about 700 teachers x ₹30,000 x 12 = about **₹25 Cr a year**.
 - Running cost: vector search, OCR and LLM calls. At about ₹1.5 per auto-resolved doubt, the cost is 15.75 lakh x ₹1.5 = about ₹24 lakh a month, or about **₹2.8 Cr a year**, plus about ₹1.2 Cr of engineering. Net saving is about **₹21 Cr a year**.
 - Risk cost: if 3% of auto-answers are wrong and half of those lead to a re-ask at ₹17 teacher cost, extra cost is small (15.75 lakh x 1.5% x ₹17 = about ₹4 lakh a month). The larger cost is trust, so the precision target is strict.
@@ -341,7 +344,7 @@ flowchart TD
 ### Explain it to a non-technical leader
 
 > "When a student uploads a doubt, we first read the photo, find the subject and look for the same solved question in our bank of 1.2 crore answers. If we find a trusted match for exactly this question, with the same numbers, the student gets it in seconds. If not, the doubt goes to the best available teacher, who often starts from an AI draft that we have checked.
-> About a third of doubts can be answered instantly, so teachers handle fewer but harder doubts, and no new hiring is needed for exam season. That is worth about ₹21 Cr a year, and students wait minutes instead of hours.
+> About a third of doubts can be answered instantly, so teachers handle fewer but harder doubts, and in normal months no new hiring is needed. Exam peaks still need on-call teachers. That is worth about ₹21 Cr a year, and students wait minutes instead of hours.
 > The rule is strict: if we are not sure, a human answers."
 
 ### Questions leadership will ask

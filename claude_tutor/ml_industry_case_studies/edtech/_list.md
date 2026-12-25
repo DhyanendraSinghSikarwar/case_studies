@@ -1,0 +1,12 @@
+- 09_edtech_dropout_prediction | Course dropout early warning | Score learners each week so mentors can help before they go quiet.
+- 10_edtech_lead_scoring | Sales lead scoring | Rank enquiries so counsellors call the likeliest buyers first and fast.
+- 51_edtech_next_best_content_recommendation | What to study next | Recommend content by expected learning gain, not watch time.
+- 52_edtech_subjective_answer_grading | Grading written answers | Grade confident low stakes answers automatically and send the rest to teachers.
+- 53_edtech_knowledge_tracing_adaptive_testing | Adaptive testing | Measure skill with fewer questions by choosing each one from earlier answers.
+- 54_edtech_course_cross_sell_recommendation | Second course offers | Offer the right next course only to learners who are ready.
+- 55_edtech_refund_prediction_abuse | Refunds and abuse | Help unhappy learners early and curb abuse with fair shared rules.
+- 56_edtech_doubt_routing_retrieval | Answering student doubts | Reuse a stored answer only when it truly fits, otherwise route to a teacher.
+- 57_edtech_live_class_engagement_instructor_quality | Fair instructor scores | Adjust engagement for class context and show uncertainty, mainly for coaching.
+- 58_edtech_placement_outcome_prediction | Honest placement guidance | Estimate job chances honestly to guide and support, never to reject.
+- 59_edtech_marketing_budget_allocation_cac_ltv | Marketing budget | Use experiments and a mix model to move money to what truly adds sales.
+- 60_edtech_exam_proctoring_cheating_detection | Exam cheating detection | Rank sessions for human review and never penalise automatically.

@@ -168,7 +168,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | Peer-standardised averages | Simple, easy to explain | Cannot handle many confounders at once, no uncertainty | Baseline and sanity check |
 | Ordinary regression with instructor dummies | Easy | Unstable for instructors with few sessions | Not recommended |
-| **Mixed-effects (hierarchical) model**: fixed effects for context, random effect for instructor | Adjusts for confounders and shrinks small samples toward the average | Needs care in interpretation | **Production model** |
+| **Mixed-effects (hierarchical) model**: fixed effects for context, random effect for instructor | Adjusts for confounders and shrinks small samples toward the average | Assumes the instructor effect is unrelated to the context. Seniors get better slots, so add each instructor's average context as extra terms, or cross-check with fixed effects | **Production model** |
 | Gradient boosting for expected engagement, then instructor residual averaged with shrinkage | Captures non-linear context effects | Two-step process, residuals may absorb instructor effects | Good for the **session-level expectation** |
 | Bayesian hierarchical model with partial pooling by subject | Gives full credible intervals, handles multiple subjects | More effort | Strong option if the team has the skill |
 | Causal methods (matching, difference in differences) | More credible for fairness claims | Need overlap and design | Use on **substitute-teacher and rotation** data |
@@ -230,6 +230,7 @@ m = smf.mixedlm(
 
 # BLUP-style instructor effect and its uncertainty (shrunk toward 0 for few sessions)
 effects = m.random_effects            # one value per instructor
+spread = m.random_effects_cov         # conditional variance, for the uncertainty range
 ```
 
 ---
@@ -261,7 +262,7 @@ effects = m.random_effects            # one value per instructor
 | Step | Design | Why |
 | --- | --- | --- |
 | Time-based split | Fit on months 1 to 9 and test on months 10 to 12 | Matches deployment |
-| Split-half reliability | Randomly split each instructor's sessions into two halves and correlate effects | Direct measure of signal vs noise |
+| Split-half reliability | Randomly split each instructor's sessions into two halves, correlate effects, then apply the Spearman-Brown correction because each half has only half the sessions | Direct measure of signal vs noise |
 | Placebo test | Shuffle instructor labels within slot and topic, and check that effects collapse to zero | Verifies the model is not inventing effects |
 | Substitute-teacher check | Compare adjusted effects with the difference seen when a substitute taught the same batch | Best available causal check |
 | Subgroup audit | Report by language, gender, slot, subject and tenure, with intervals | Finds unfair patterns |

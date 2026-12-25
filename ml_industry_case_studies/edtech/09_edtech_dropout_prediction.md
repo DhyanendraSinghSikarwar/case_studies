@@ -250,10 +250,10 @@ def weekly_features(events, learner_id, checkpoint):
 
 ### From model metric to business value
 
-- 1.22 lakh dropouts a year. The list of about 1 lakh flagged learners during their courses (unique learners) captures about **50%** of them (about 60,800), with about 55% precision.
+- 1.22 lakh dropouts a year. The list of about 1.1 lakh flagged learners during their courses (unique learners) captures about **50%** of them (about 60,800), with about 55% precision.
 - Intervention package (tiered nudge, plan and mentor call) saves about **25%** of captured dropouts: about 15,200 learners. That is about 4.75 points on the dropout rate, from 38% to about 33%.
 - Value: 15,200 x ₹6,500 = about **₹9.9 Cr**.
-- Cost: about 30,000 mentor calls x ₹250 = ₹0.75 Cr, plus nudges and plans, about ₹1 Cr in total.
+- Cost: about 30,000 mentor calls (one call per learner, not one for every weekly flag) x ₹250 = ₹0.75 Cr, plus nudges and plans, about ₹1 Cr in total.
 - **Net benefit about ₹9 Cr a year.** The 25% save rate is a pilot figure and must be verified with a randomised test.
 
 ---
@@ -286,7 +286,7 @@ flowchart LR
 | --- | --- | --- |
 | Data quality | Event volume per day, missing live-class attendance, duplicate logs | Drop of more than 20% from normal |
 | Data drift | Feature distributions (active days, progress gap) by course | PSI above 0.2 |
-| Model performance | Precision at top 15% and lead time on matured labels (3 weeks later) | Precision falls 8 points |
+| Model performance | Precision at top 15% and lead time on matured labels (up to 6 weeks later, because a 21-day inactive spell that starts in week 3 takes that long to confirm) | Precision falls 8 points |
 | Intervention effect | Save rate vs the random control group | Below break-even |
 | Business KPIs | Dropout rate, completion rate, refund requests, NPS | Outside agreed bands |
 | Learner experience | Opt-outs, complaints about messages, message frequency per learner | Frequency above the policy limit |

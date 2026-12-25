@@ -1,6 +1,6 @@
-# Frameworks and Lessons Across All 10 Cases
+# Frameworks and Lessons Across the 10 Core Cases
 
-This file pulls the ten case studies together into reusable tools: a decision table, a flowchart, a domain comparison, fifteen lessons, and a self-test.
+This file pulls the ten core case studies (1 to 10) together into reusable tools: a decision table, a flowchart, a domain comparison, fifteen lessons, and a self-test.
 
 ---
 
@@ -156,7 +156,7 @@ In the collections case, why is a "who will default?" model a poor way to decide
 
 For a quick-commerce ETA, why should the promised time be a high quantile (such as P80) and not the average predicted time?
 
-**Answer:** Late deliveries cost much more than early ones (refunds, lost trust), so the cost of error is asymmetric. A mean-based promise is late for about half of orders by design. Train with quantile (pinball) loss at the quantile set by the cost trade-off, and check calibration and sharpness, not just MAE.
+**Answer:** Late deliveries cost much more than early ones (refunds, lost trust), so the cost of error is asymmetric. A mean-based promise is late for a large share of orders by design. Train with quantile (pinball) loss at the quantile set by the cost trade-off, and check calibration and sharpness, not just MAE.
 
 ### Question 5
 

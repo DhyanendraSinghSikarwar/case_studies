@@ -16,6 +16,7 @@ A mentor-style guide with 60 realistic case studies from Indian finance, quick c
 - Cases 1 to 10 are the original "core ten". They are the most common industry and interview problems, and they teach the main ideas.
 - Cases 11 to 60 extend each domain with more problems. Each one teaches a decision that the core ten did not.
 - The core ten use one fictional company per domain, and the extension cases use their own fictional companies. All numbers are teaching figures, not real data.
+- Privacy note: several cases cite the DPDP Act, 2023. Its Rules were notified in November 2025, and most duties (including those on children's data) apply from May 2027. Check the current position before relying on any legal point.
 
 ---
 

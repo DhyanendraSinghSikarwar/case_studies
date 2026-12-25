@@ -123,15 +123,15 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** 6 lakh learners, about 42,000 second purchases a year. Over 2 years that is about **75,000 positives** across 120 courses, which is thin for per-course models (many courses have under 300 buyers).
-- **Granularity:** one row per learner-week for propensity. A learner is in the data for up to 104 weeks (so there are tens of millions of rows, with only about 0.15% positives per week).
+- **Volume:** 6 lakh learners, about 42,000 second purchases a year. Over 2 years that is about **84,000 positives** across 120 courses, which is thin for per-course models (many courses have under 300 buyers).
+- **Granularity:** one row per learner-week for propensity. A learner is in the data for up to 104 weeks (so there are tens of millions of rows, but only about 0.14% of learners buy in any one week, so about 0.6% of rows have `buy_30d = 1`).
 - **Refresh:** progress and browsing data daily, billing in near real time, scores weekly.
 
 ### Common data issues
 
 | Issue | How it shows up here |
 | --- | --- |
-| **Small purchase data** | Only about 75,000 purchases across 120 courses, and new courses have none |
+| **Small purchase data** | Only about 84,000 purchases across 120 courses, and new courses have none |
 | **Past discounts affect the label** | The old blast offered 20% to everyone, so we never saw what happens without a discount |
 | Offer exposure bias | Learners who were messaged more often had more chances to buy |
 | Success moments are not logged everywhere | Mentor feedback and project grades are in separate tools |
@@ -165,7 +165,7 @@ flowchart LR
 | **Logistic regression for propensity** | Stable on rare events, explainable | Limited interactions | **Strong first model** |
 | **Gradient boosting for propensity** | Handles non-linear patterns and missing values | Needs calibration, monitoring | **Production model** |
 | Item-to-item co-purchase and sequence rules (people who bought A then bought B) | Works with small data, interpretable | Needs smoothing, weak for new courses | **Good for recommendation** |
-| Matrix factorisation or neural recommender | Learns tastes | 75,000 purchases are too few | Not at this scale |
+| Matrix factorisation or neural recommender | Learns tastes | 84,000 purchases are too few | Not at this scale |
 | Content-based ranking (profile and course tags) | Handles new courses | Weaker on actual buying patterns | Use as a prior and for cold-start |
 | Hierarchical model by category, then course | Shares strength across courses | More complex to maintain | Good middle path |
 | Uplift model for the discount decision | Finds who needs an incentive | Needs random discounts | Phase 2 (see Case 3 and Case 7) |
@@ -238,7 +238,7 @@ trans = (pairs["n_AB"] + alpha * pairs["prior_B"]) / (pairs["n_A"] + alpha)
 | Metric | Role | Why |
 | --- | --- | --- |
 | **Lift and capture rate at the contact budget** (share of purchases in the top 20% scored) | Primary offline metric | Matches how many messages we can send |
-| **PR-AUC and AUC** for propensity | Model quality | Positives are about 0.15% of learner-weeks, so use PR-AUC |
+| **PR-AUC and AUC** for propensity | Model quality | Positives are about 0.6% of learner-weeks, so use PR-AUC |
 | Calibration by decile | Secondary | Needed if scores drive discounts and forecasts |
 | **Top-3 hit rate** of the recommended course | Recommender quality | Matches how many cards we show |
 | **Good-buy rate** (purchase not refunded and 25% progress in 45 days) | Primary business metric | Quality of sale |
@@ -268,6 +268,7 @@ trans = (pairs["n_AB"] + alpha * pairs["prior_B"]) / (pairs["n_A"] + alpha)
 
 - Baseline: 7% of 6 lakh = 42,000 second purchases, about ₹58.8 Cr.
 - Target: 9% = 54,000, so **+12,000** purchases.
+- Reality check: the completion gate stops paid offers to the 60% who have not finished. If they still buy at 3% unprompted (10,800), the 2.4 lakh completers must move from 13% to about **18%** to reach 54,000. If unprompted buying falls, the bar is higher still, unless more learners complete.
 - 12,000 x ₹14,000 = **₹16.8 Cr** revenue. At 55% contribution about **₹9.2 Cr**.
 - Cost side:
   - discount spend falls because discounts go only to the price-sensitive segment (about 30% of today's discount cost saved);
@@ -374,7 +375,7 @@ flowchart TD
   - A randomised holdout to measure true incremental sales.
   - Guardrails for opt-outs, NPS, refunds and affordability.
 - ❌ **What not to over-engineer:**
-  - Deep recommenders on 75,000 purchases.
+  - Deep recommenders on 84,000 purchases.
   - Per-course models for 120 courses.
   - A very precise price-elasticity model before the basic targeting works.
 - 💡 **Key takeaway:** **Sell at the moment of success, to learners who are ready.** In education, a sale that the learner cannot use is a future refund and a lost customer, so the best cross-sell model is one that also knows when to stay quiet.

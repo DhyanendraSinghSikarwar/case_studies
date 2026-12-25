@@ -206,12 +206,23 @@ flowchart LR
 Source conversion rate computed only from the past (target encoding without leakage):
 
 ```python
-# Source conversion using only leads old enough to have a known outcome at each lead's creation date
+import pandas as pd
+
+# A lead's outcome is known only 45 days after it was created
 df = df.sort_values("created_at")
-df["src_conv_past"] = (
-    df.groupby("source")["enrolled_45d"]
-      .transform(lambda s: s.shift(45 * 24).expanding().mean())  # lag by label window
-)
+hist = df[["created_at", "source"]].copy()
+hist["known_at"] = hist["created_at"] + pd.Timedelta(days=45)
+g = df.groupby("source")["enrolled_45d"]
+hist["n"] = g.cumcount() + 1       # leads from this source so far
+hist["k"] = g.cumsum()             # enrolments among them
+
+# For each lead, take the latest totals already known on its creation date
+out = pd.merge_asof(df, hist[["known_at", "source", "n", "k"]],
+                    left_on="created_at", right_on="known_at", by="source")
+
+# Smooth towards the overall rate, so small sources are not extreme
+prior, m = 0.02, 500
+out["src_conv_past"] = (out["k"].fillna(0) + m * prior) / (out["n"].fillna(0) + m)
 ```
 
 ---

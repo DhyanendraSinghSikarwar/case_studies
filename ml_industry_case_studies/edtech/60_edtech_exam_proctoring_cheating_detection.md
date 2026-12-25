@@ -78,7 +78,7 @@
 | Phone call or notification on a mobile device triggers a tab-switch event | Whitelist system events, and weigh app-switches by duration and context | Android and iOS fire many harmless events |
 | Two students from the same coaching class have similar answers | Compare against the expected agreement for that class, not the general population | Shared teaching and notes create shared mistakes |
 | Student refuses webcam consent | Offer an alternative (a test centre, or a lower-monitoring mode for low-stakes tests), and never hold the refusal against them | Consent must be a real choice. Treat the weaker evidence accordingly |
-| Under-18 test taker | Require verifiable parental consent, minimise data, and get legal review before using behavioural monitoring | Children's data gets stricter treatment under the DPDP Act |
+| Under-18 test taker | Require verifiable parental consent, minimise data, and get legal review before using behavioural monitoring | The DPDP Act restricts tracking and behavioural monitoring of children. The DPDP Rules, 2025 (main duties apply from May 2027) give limited exemptions to educational institutions, so Legal must confirm whether they apply |
 
 ### Unit of prediction
 
@@ -134,7 +134,7 @@ flowchart LR
 - **Volume:** about 2.0 lakh proctored sessions a month, with about 1 to 2 frames per 10 seconds sampled on device. A 60-minute exam gives about 360 to 720 frames, which are processed on device and stored only as flagged clips and event logs.
 - **Storage and retention:** only short clips around flagged events and the event log are stored, and deleted within a fixed window (for example 30 days) unless an investigation or appeal is open.
 - **Collusion data:** answer matrices for each exam (for example 50,000 students x 100 questions for a scholarship test).
-- **Labels:** about 24,000 reviews a month, with panel decisions on about 2,500 of them. A random audit adds only about 1,000 sessions a month, so about 45 confirmed positives a quarter. Pool audits across quarters.
+- **Labels:** about 24,000 reviews a month, with panel decisions on about 2,500 of them. A random audit of unflagged sessions adds only about 1,000 a month, so only about 10 to 20 confirmed positives a quarter (unflagged sessions have a much lower violation rate than the 1.35% average). Pool audits across quarters.
 
 ### Common data issues
 
@@ -357,7 +357,7 @@ flowchart TD
 
 ### Explain it to a non-technical leader
 
-> "The system does not decide who cheated. It helps our reviewers look at the 10 to 25% of sessions most worth a look, and it puts the evidence in front of them: a clip, a time, what happened. Nobody is penalised until a person has reviewed it and the student has had a chance to respond.
+> "The system does not decide who cheated. It helps our reviewers look at the 7 to 25% of sessions most worth a look, and it puts the evidence in front of them: a clip, a time, what happened. Nobody is penalised until a person has reviewed it and the student has had a chance to respond.
 > With the same 13 reviewers we expect to catch about 2,160 real violations a month instead of about 1,485, and we stop wrongly voiding about 340 honest students a month. High-stakes tests get more scrutiny, and mock tests get none.
 > We process video on the student's device, keep only short clips, delete them on schedule and follow the DPDP Act. It is better to miss some cheating than to wrongly accuse a student."
 

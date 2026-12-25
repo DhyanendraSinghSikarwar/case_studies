@@ -54,7 +54,7 @@
 | --- | --- |
 | "Can we grade answers instantly and cheaply, as fairly as teachers do?" | "For each answer to a given question and rubric, predict the rubric score (an integer from 0 to the maximum marks) and a confidence. Auto-release only when the model is confident and the stakes are low. Send the rest to a teacher. Give feedback tied to rubric points." |
 
-> **Mentor note:** Your model cannot be better than the human labels. If two good teachers agree with each other at a quadratic weighted kappa (QWK) of 0.78, a model that reaches 0.76 is essentially at the human level. Chasing 0.95 means you are fitting teacher noise. The real engineering is in knowing **which answers not to grade automatically**.
+> **Mentor note:** Your model cannot be better than the human labels. If two good teachers agree with each other at a quadratic weighted kappa (QWK) of 0.78, a model that reaches 0.76 against a single teacher is essentially at the human level. Compare like with like: a model scored against the two-teacher consensus gets an easier target than one teacher scored against another. Chasing 0.95 means you are fitting teacher noise. The real engineering is in knowing **which answers not to grade automatically**.
 
 ### Target variable definition
 
@@ -155,7 +155,7 @@ flowchart LR
 - **Baseline 1:** keyword and rubric-point matching (does the answer contain the key terms). Quick, but easily gamed. QWK about 0.55 to 0.62.
 - **Baseline 2:** embedding similarity between the answer and the model answer, then a regression on top. QWK about 0.68.
 - **Baseline 3:** predict the mean score for each question (to understand how much is just question difficulty). QWK near 0.30 across questions.
-- **Why it matters:** human-human QWK of 0.78 to 0.84 is the **ceiling**, so you need to know where on the line from 0.55 to 0.78 each approach sits and what it costs.
+- **Why it matters:** human-human QWK of 0.78 to 0.84 is the **practical benchmark**, so you need to know where on the line from 0.55 to 0.78 each approach sits and what it costs.
 
 ### Candidate models
 
@@ -172,7 +172,7 @@ flowchart LR
 
 | What if... | Recommended action | Reasoning |
 | --- | --- | --- |
-| **The model reaches QWK 0.77 and the product lead asks for 0.90** | Show the human-human QWK of 0.78 from the double-graded set, and explain that going higher means copying one teacher's quirks. Spend effort on confidence and routing instead | The ceiling is set by label agreement. Beyond it you gain nothing real |
+| **The model reaches QWK 0.77 and the product lead asks for 0.90** | Show the human-human QWK of 0.78 from the double-graded set, and explain that going higher means copying one teacher's quirks. Spend effort on confidence and routing instead | The useful limit is set by label agreement. Chasing far beyond it mostly copies noise |
 | **A new question has no graded answers** | Use the LLM with a rubric to grade the first 200 answers, send all of them to teachers as well, then fine-tune on the teacher labels. Keep the question in "human-only" mode until its calibration is checked | Cold-start questions are risky. Teacher labels are cheap when only 200 are needed |
 | **Learners paste rubric keywords in a random list and get high marks** | Add a gaming detector (keyword density, coherence score, sentence structure checks), train with adversarial examples of keyword stuffing labelled low, and cap the score of incoherent answers | A grader that can be gamed teaches learners to game. Gaming has to be a trained and monitored class, not a surprise |
 | **The model works for typed English but is weaker on handwritten Hindi** | Report QWK per segment, set a higher confidence bar for that segment, send more to humans until the gap closes, and gather more labels there | A fair system is judged by its worst group, not its average |
@@ -236,7 +236,7 @@ send_to_human = (confidence < tau[df["question_id"]]) | stuffed | (df["novelty"]
 | Metric | Role | Why |
 | --- | --- | --- |
 | **Quadratic weighted kappa (QWK) vs consensus score** | Primary model metric | Penalises larger errors more, and is the standard for scoring |
-| **Human-human QWK on double-graded answers** | The ceiling | The reference for whether the model is good enough |
+| **Human-human QWK on double-graded answers** (also score the model against each single teacher) | The human benchmark | The reference for whether the model is good enough |
 | Exact and adjacent (within 1 mark) agreement | Easy to explain | Teachers understand it |
 | Large error rate (2 or more marks off) among auto-released answers | Safety metric | The error that hurts learners |
 | **Auto-grade coverage at a fixed error budget** (share released automatically) | Primary business metric | Value comes from coverage at safe quality |
@@ -269,8 +269,8 @@ send_to_human = (confidence < tau[df["question_id"]]) | stuffed | (df["novelty"]
   - saved cost: 18 lakh x ₹8 + 4.8 lakh x ₹22 + 1.2 lakh x ₹45 = ₹1.44 Cr + ₹1.06 Cr + ₹0.54 Cr = about **₹3.04 Cr**;
   - audit cost (10% of auto-graded answers graded by a human): about ₹0.30 Cr;
   - model, OCR and LLM inference about ₹0.45 Cr.
-- Net monthly saving about **₹2.3 Cr**, or about ₹27 Cr a year.
-- Error budget: with 1.5% large errors in 24 lakh auto-released answers, about 36,000 answers a month are off by 2 or more marks. The audit and dispute path must catch and fix these, so the dispute channel is part of the cost.
+- Net monthly saving about **₹2.3 Cr**, or about ₹27 Cr a year before the platform cost below, so about **₹24 Cr** a year after it.
+- Error budget: with 1.5% large errors in 24 lakh auto-released answers, about 36,000 answers a month are off by 2 or more marks. The 10% random audit sees only about 3,600 of them, so the rest depend on learners raising a dispute. The dispute channel is therefore part of the cost.
 - Platform cost: data labelling, engineering and GPUs about ₹3 Cr a year.
 
 ---
@@ -341,7 +341,7 @@ flowchart TD
 
 | Question | Suggested answer |
 | --- | --- |
-| "Why not 95% accuracy?" | "Two teachers do not agree 95% of the time. The honest ceiling is about 0.78 to 0.84. Beyond that we would be copying noise" |
+| "Why not 95% accuracy?" | "Two teachers do not agree 95% of the time. On the standard scoring metric they reach about 0.78 to 0.84. Far beyond that we would be copying noise" |
 | "What if learners learn to game it?" | "We train on stuffed and nonsense answers, monitor keyword patterns, and cap incoherent answers. Gaming is expected and watched" |
 | "Is the LLM enough, so we can skip training our own model?" | "LLMs are great for new questions and writing feedback, but they cost more per answer and their scores can vary. A fine-tuned model is cheaper and easier to calibrate for the bulk of answers" |
 | "What about a student who disputes a mark?" | "Every dispute goes to a human. That is a promise, and it also gives us the best labels" |

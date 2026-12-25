@@ -124,7 +124,7 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** about 3 crore responses a month, and about 36 crore a year, from about 25 lakh learners. A typical learner has 40 to 200 responses a month.
+- **Volume:** about 6 crore responses a month (the diagnostic alone is about 4 crore), and about 72 crore a year, from about 25 lakh learners. A typical active learner has 40 to 200 responses in a month.
 - **Granularity:** one row per response with time taken and attempt number.
 - **Refresh:** responses stream in real time. Item parameters are re-estimated weekly. The sequence model is retrained monthly.
 
@@ -176,7 +176,7 @@ flowchart LR
 | **Deep tracing beats IRT by 3 AUC points, but teachers cannot explain it** | Use IRT or BKT for the reported mastery and the diagnostic. Use deep tracing for ranking practice questions behind the scenes. Distil what the deep model finds into skill-level hints | A 3-point AUC gain is not worth losing the trust of teachers and parents. Interpretability is a product requirement here |
 | **A brand-new question has no responses** | Predict its difficulty from text embeddings, topic, and past authors, set a wide uncertainty, and use it as a **pilot item** (ungraded, mixed into tests) until about 200 responses arrive | Cold-start questions need a controlled trial so that they do not distort scores |
 | **Many fast, random answers on a 4-option question** | Model guessing explicitly (3PL), use response time to flag guesses, and require 2 or more consistent signals before declaring mastery | A lucky guess must not lift mastery, and a slip must not drop it |
-| **The test is meant to stop early. When is "enough"** | Stop when the standard error of the main skill estimate is below 0.30 **and** each major topic has at least 3 questions **and** a minimum of 15 questions, with a cap at 40 | Precision alone can skip chapters. A coverage rule is also needed |
+| **The test is meant to stop early. When is "enough"** | Stop when the standard error of the main skill estimate is 0.33 or less **and** each major topic has at least 3 questions **and** a minimum of 15 questions, with a cap at 40 | Precision alone can skip chapters, so a coverage rule is also needed. Reaching 0.33 in about 25 questions on a logit scale needs well-targeted items with discrimination around 1.2 (2PL). With a pure Rasch model (discrimination 1) the best possible at 25 questions is 0.40, so confirm the length by simulation |
 | **The most informative questions are overexposed and are shared on Telegram** | Use exposure control: randomise among the top 5 most informative questions, and retire any question seen by more than a fixed share of learners in a month | Pure information-maximising picks the same few questions, which then leak |
 | **Hindi-medium learners score lower on a maths word problem than English-medium learners with the same skill** | Run **differential item functioning** (DIF) analysis, and compare item difficulty across language versions among learners of equal overall skill. Revise or flag items with large gaps | The item may be testing reading level, not maths. Fairness is a modelling task, not just a policy |
 | **A learner's mastery drops from 80% to 40% after 3 wrong answers** | Smooth with a prior, show the range, and wait for more evidence before downgrading | The estimate should move with evidence, not panic |
@@ -218,12 +218,15 @@ Next-question selection with exposure control (choose the question with the most
 import numpy as np
 
 def pick_next(theta, items, seen, exposure, k=5, max_exposure=0.20):
+    # items: table with id, a, b, topic_needed. exposure: share of learners shown, indexed by id
     # 2PL information: a^2 * p * (1 - p)
     p = 1 / (1 + np.exp(-items["a"] * (theta - items["b"])))
     info = items["a"] ** 2 * p * (1 - p)
-    ok = ~items["id"].isin(seen) & (exposure[items["id"]] < max_exposure) & items["topic_needed"]
-    top = info.where(ok).nlargest(k)           # k most informative eligible items
-    return np.random.choice(top.index, p=top / top.sum())
+    shown = exposure.reindex(items["id"]).fillna(0).to_numpy()
+    ok = ~items["id"].isin(seen) & (shown < max_exposure) & items["topic_needed"]
+    top = info[ok].nlargest(k)                 # k most informative eligible items
+    row = np.random.choice(top.index, p=top / top.sum())
+    return items.loc[row, "id"]
 ```
 
 ---
@@ -267,7 +270,7 @@ def pick_next(theta, items, seen, exposure, k=5, max_exposure=0.20):
 - 8 lakh diagnostics a month, with completion rising from 71% (5.68 lakh) to 86% (6.88 lakh), which is about **1.2 lakh** extra completions.
 - Extra completers convert at about 3%: 1.2 lakh x 3% = **3,600** more paid plans a month.
 - At about ₹6,000 per plan: 3,600 x ₹6,000 = about **₹2.16 Cr a month**, about **₹26 Cr a year**.
-- Cost: engineering, psychometrics, and question piloting of about ₹2.5 Cr a year. Compute for 3 crore responses a month is small.
+- Cost: engineering, psychometrics, and question piloting of about ₹2.5 Cr a year. Compute for 6 crore responses a month is small.
 - Side benefits not counted: better study plans, less load on support, and stronger teacher trust.
 
 ---

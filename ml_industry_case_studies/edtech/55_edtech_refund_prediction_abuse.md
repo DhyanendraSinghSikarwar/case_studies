@@ -79,7 +79,7 @@
 
 ### Unit of prediction
 
-- One **(enrolment, day in window)**. Score at day 1, day 3, day 5, day 7, day 9 and day 11, so that there is still time to act.
+- One **(enrolment, day in window)**. Scored daily from day 1 to day 13, with actions at fixed points (about day 3, 6 and 10), so that there is still time to act.
 
 ### Prediction timing
 
@@ -125,7 +125,7 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** about 12,000 enrolments a month, so about **1.4 lakh a year**, with about 15,000 refunds. Learner-day rows over 14 days are about 20 lakh a year.
+- **Volume:** about 12,000 enrolments a month, so about **1.4 lakh a year**, with about 16,000 refunds. Learner-day rows over 14 days are about 20 lakh a year.
 - **Granularity:** one row per enrolment per day. The label is known after 14 days.
 - **Refresh:** platform usage in near real time, and scoring once a day in the early morning.
 
@@ -220,19 +220,21 @@ Building day-wise snapshots without look-ahead (each row only uses data up to th
 import pandas as pd
 
 rows = []
-for d in [1, 3, 6, 9, 11]:
+for d in [1, 3, 6, 10]:
     snap = events[events["day_since_pay"] <= d]                 # only data available on day d
     f = snap.groupby("enrol_id").agg(
         mins=("watch_min", "sum"),
         dl_files=("is_download", "sum"),
         classes=("live_attended", "sum"),
     ).reset_index()
+    f = enrol_static.merge(f, on="enrol_id", how="left")        # keep learners with no activity
+    f = f.fillna({"mins": 0, "dl_files": 0, "classes": 0})
     f["score_day"] = d
     rows.append(f)
 
-X = pd.concat(rows).merge(enrol_static, on="enrol_id")
-X = X.merge(labels[["enrol_id", "refund_day"]], on="enrol_id")
-X["y"] = (X["refund_day"] > X["score_day"]) & (X["refund_day"] <= 14)   # refund still to come
+X = pd.concat(rows).merge(labels[["enrol_id", "refund_day"]], on="enrol_id")
+X = X[~(X["refund_day"] <= X["score_day"])]                     # already asked: nothing to predict
+X["y"] = X["refund_day"] <= 14                                  # refund still to come
 ```
 
 ---
@@ -273,7 +275,7 @@ X["y"] = (X["refund_day"] > X["score_day"]) & (X["refund_day"] <= 14)   # refund
 ### From model metric to business value
 
 - 12,000 enrolments a month, 11% refund, so **1,320** refunds a month, about ₹3.17 Cr.
-- Genuine dissatisfaction: 72% = **950**. Mentor outreach and batch switching save 20%: 190 x ₹24,000 = **₹0.456 Cr** a month.
+- Genuine dissatisfaction: 72% = **950**. Mentor outreach and batch switching save 20%: 190 x ₹24,000 = **₹0.456 Cr** a month. Note: the top 15% by risk holds only about 55% of refunds (roughly 520 genuine cases), so saving 190 means saving about 36% of those reached. The outreach test must confirm this.
 - Abuse-pattern: 28% = **370**. Policy controls on bulk downloads (not individual denial) cut it by 40%: 148 x ₹24,000 = **₹0.355 Cr** a month.
 - Total about **₹0.81 Cr a month**, or about **₹9.7 Cr a year**.
 - Costs: mentor time (about 1,800 outreach calls a month at ₹150 each is about ₹2.7 lakh), engineering and review about ₹1.2 Cr a year, so the net benefit is still about ₹8 Cr a year.

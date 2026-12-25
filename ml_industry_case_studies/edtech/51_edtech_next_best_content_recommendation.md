@@ -253,7 +253,7 @@ model.fit(df.loc[eligible, features], df.loc[eligible, "topic_gain_7d"],
 | Step | Design | Why |
 | --- | --- | --- |
 | Time-based split | Train on weeks 1 to 30, validate on weeks 31 to 36, test on weeks 37 to 42 | Syllabus and seasons change |
-| Off-policy evaluation | Doubly robust estimate of gain using logged propensities | Do not ship rankers that only look good on logged data |
+| Off-policy evaluation | Doubly robust estimate of gain using logged propensities. First collect a few weeks of randomised exploration, because the current "Trending" row is deterministic and gives no usable propensities | Do not ship rankers that only look good on logged data |
 | Slice analysis | By exam, class, language, device tier, new vs old learners, and days to exam | Finds groups where the model hurts |
 | Prerequisite audit | Teachers review 500 sampled recommendations for sensibility | Domain check that metrics miss |
 | Proxy validation | Correlation of 7-day gain with 8-week mock gain | Keeps the proxy honest |
@@ -266,6 +266,7 @@ model.fit(df.loc[eligible, features], df.loc[eligible, "topic_gain_7d"],
 - If 65% of paid learners move into the higher-gain group (0.65 x 58% plus 0.35 x 51% is about 55.6%), renewal rises from about 52% to about 56%:
   - 6 lakh subscribers, 4% more renewals is about 24,000 learners;
   - 24,000 x ₹7,500 is about **₹18 Cr** a year, about **₹10.8 Cr** contribution at 60%.
+- Caution: the gain-to-renewal link comes from surveys, so it is a correlation (motivated learners may both gain more and renew more). Today's 52% implies only about 1 in 7 learners is in the higher-gain group. Treat ₹18 Cr as a hypothesis until the 12-month renewal holdout confirms it.
 - Cost: data science and engineering about ₹2.2 Cr a year, plus about ₹0.5 Cr for the experiment platform and extra probe questions. Net contribution is about ₹8 Cr, before counting lower support load.
 
 ---

@@ -127,7 +127,7 @@ flowchart LR
 ### Data volume, granularity and refresh
 
 - **Mix model data:** 87 weeks x 5 channels at national level is a tiny dataset. A **geo-level panel** (about 20 geo clusters x 87 weeks = about 1,740 rows) gives much more variation.
-- **Lead level:** about 2.4 lakh to 3 lakh leads a month. With 12 months of matured leads and 24-month LTV known for only the oldest cohorts, only about 6 to 8 months of leads have **complete** value.
+- **Lead level:** about 2.4 lakh to 3 lakh leads a month. No lead in the 20 months of reliable channel data is 24 months old yet, so 24-month value must be projected from 6 and 12 month actuals with survival curves (older payment records, if any, help check the shape).
 - **Refresh:** spend and leads daily, enrolments with lag, LTV updated monthly as revenue arrives.
 
 ### Common data issues
@@ -285,6 +285,7 @@ def hill(x, half_sat, shape):
   - Add ₹1.2 Cr to partnerships at ₹32,000: gain 375 (LTV ₹46,000, so ₹1.73 Cr).
   - Add ₹1.8 Cr to YouTube at ₹45,000: gain 400 (LTV ₹39,000, so ₹1.56 Cr).
 - **Net:** 775 gained minus 460 lost = **+315 incremental enrolments a month**. Lifetime contribution moves from ₹1.54 Cr lost to ₹3.29 Cr gained, so about **₹1.75 Cr a month**, or about **₹21 Cr a year** of 24-month contribution at the same spend. Cash arrives over 24 months, so the first-year P&L effect is smaller.
+- Two cautions on this plan. First, the last YouTube rupees are below break-even: a marginal iCAC of ₹45,000 against an LTV of ₹39,000 (₹1.8 Cr spent for ₹1.56 Cr back). It still beats Google brand at a fixed budget, but test it, and consider spending less in total. Second, the 15% monthly cap means this is a phased move of about 5 months (partnerships grows by 80%), beyond the spend range seen so far, so verify each step.
 - **Cost of an experiment:** cutting Meta in 20% of geos for 4 weeks saves 20% x ₹7 Cr = ₹1.4 Cr of spend and loses about 20% x 1,820 = 364 incremental enrolments (about ₹1.24 Cr of LTV). The test is almost **free**, and the knowledge is worth far more.
 
 ---

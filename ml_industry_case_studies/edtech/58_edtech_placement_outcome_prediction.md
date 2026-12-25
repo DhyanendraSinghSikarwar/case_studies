@@ -177,7 +177,7 @@ flowchart LR
 | What if... | Recommended action | Reasoning |
 | --- | --- | --- |
 | **The model says a prospect has only a 15% chance of placement** | Use it in the conversation: share the range honestly, explain what would improve it (a bridge course, more weekly hours), offer alternatives including a different program, and let the learner choose. **Never auto-reject** | The score informs a decision. It does not make it, and chances can change with preparation |
-| **Placed learners answer the survey at 80% and unplaced at 35%** | Treat non-response as informative. Fit a **response model** and re-weight (inverse probability weighting), and run phone follow-ups on a random sample of 300 non-responders to measure the true rate | Without correction the average placement rate is inflated |
+| **Placed learners answer the survey at 80% and unplaced at 35%** | Treat non-response as informative. Run phone follow-ups on a random sample of 300 non-responders (margin about plus or minus 6 points) and weight them up to stand for all non-responders. A **response model** on learner features helps too, but it cannot fix bias that comes from the outcome itself | Without correction the average placement rate is inflated |
 | **Marketing wants to advertise "82% placed"** | Publish the definition, the denominator and the full funnel (enrolled, completed, placement-registered, placed), and say how many were verified. Prefer ranges and "placed within 6 months of completing" | Honest claims protect learners and reduce regulatory risk. Advertising rules cover misleading claims in general |
 | **A feature such as college tier gives a large boost in AUC** | Keep it out of **steering and counselling outputs**, and test whether it is a proxy for opportunity. Use changeable readiness features for advice. Use the fixed feature only for calibration or auditing if at all | A fixed feature cannot be improved by the learner, and using it to steer is unfair |
 | **The IT hiring market drops and placements fall 12 points in a quarter** | Add market features (openings by role, partner demand) and shorten the training window. Update communicated ranges and warn the placement team early | The model must not blame the learner for a market shock |
@@ -216,16 +216,18 @@ flowchart LR
 | Post-completion bonus or refund status | Future information |
 | Counsellor ID | Encodes who enrolled whom, and old selling styles |
 
-A simple calibration check for communicated probabilities:
+A simple weighted calibration check for communicated probabilities (scikit-learn's `calibration_curve` does not take weights):
 
 ```python
-from sklearn.calibration import calibration_curve
+import pandas as pd
 
-# Compare predicted probabilities with actual placement, on matured cohorts, IPW-weighted
-frac_pos, mean_pred = calibration_curve(
-    y_true, p_pred, n_bins=10, strategy="quantile"
-)
-# Weighted version: use sample weights = 1 / P(outcome observed | features)
+# Matured learners with a known outcome. w = how many learners each row stands for
+# (1 for survey responders, non-responders / number phoned for the phone sample)
+d = pd.DataFrame({"p": p_pred, "y": y_true, "w": w})
+d["bin"] = pd.qcut(d["p"], 10, duplicates="drop")
+d["wp"], d["wy"] = d["p"] * d["w"], d["y"] * d["w"]
+s = d.groupby("bin", observed=True)[["wp", "wy", "w"]].sum()
+table = pd.DataFrame({"predicted": s["wp"] / s["w"], "actual": s["wy"] / s["w"]})
 ```
 
 ---
@@ -258,7 +260,7 @@ frac_pos, mean_pred = calibration_curve(
 | --- | --- | --- |
 | Time-based split | Train on cohorts from years 1 and 2, test on a later cohort whose outcomes have **fully matured** (6 months after completion plus verification time) | Matches deployment, avoids immature labels |
 | Market-shift check | Test separately on a hot-market cohort and a slow-market cohort | Checks robustness |
-| Response-bias correction | Fit a response model, apply weights, and compare with the phone-verified random sample of non-responders | Measures the true rate and the size of the bias |
+| Response-bias correction | Fit a response model, apply weights, and check it against the phone-verified random sample of non-responders, which is the trusted figure | Measures the true rate and the size of the bias |
 | Subgroup report | Calibration and AUC by program, gender, college tier and city tier | Finds unequal quality |
 | Counsellor study | Compare conversations with and without the fit report, for a random half of counsellors | Does it improve honesty and outcomes |
 | Online test | Randomise by prospect (or counsellor group) to offer the fit report and prep-track recommendation vs usual practice | Measures effect on dropout, refunds and satisfaction |
