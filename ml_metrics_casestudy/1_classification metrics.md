@@ -4033,22 +4033,26 @@ Macro-F1 = --- ×  Σ  F1ₖ         <-- mean of the per-class F1s
 ```
 Macro-Precision = (0.8000 + 0.7143 + 0.6667) / 3 = 2.1810 / 3 = 0.7270
 Macro-Recall    = (0.8000 + 0.8333 + 0.5000) / 3 = 2.1333 / 3 = 0.7111
-Macro-F1        = (0.8000 + 0.7692 + 0.5714) / 3 = 2.1406 / 3 = 0.7135
+Macro-F1        = (0.8000 + 0.7692 + 0.5714) / 3 = 0.7136   (from unrounded F1s)
 ```
-Compare: **Accuracy = 0.7500, Macro-F1 = 0.7135.** Macro is lower because it gives the poorly-performing small class C a full one-third vote.
+Compare: **Accuracy = 0.7500, Macro-F1 = 0.7136.** Macro is lower because it gives the poorly-performing small class C a full one-third vote.
 
-Cross-check on the confusion of the two macro-F1 definitions: F1 computed from macro-P and macro-R would be `2(0.7270)(0.7111)/(0.7270+0.7111) = 1.0338/1.4381 = 0.7189` — different from 0.7135. sklearn reports **0.7135** (the mean of per-class F1s).
+Cross-check on the confusion of the two macro-F1 definitions: F1 computed from macro-P and macro-R would be `2(0.7270)(0.7111)/(0.7270+0.7111) = 1.0338/1.4381 = 0.7189` — different from 0.7136. sklearn reports **0.7136** (the mean of per-class F1s).
 
 ### 5. Python
 
 ```python
 from sklearn.metrics import precision_score, recall_score, f1_score, classification_report
 
-precision_score(y_true, y_pred, average='macro')   # 0.7270
-recall_score(y_true, y_pred,    average='macro')   # 0.7111
-f1_score(y_true, y_pred,        average='macro')   # 0.7135
+# The multi-class example from 8.1 (0 = A, 1 = B, 2 = C)
+y_true_mc = [0]*50 + [1]*30 + [2]*20
+y_pred_mc = ([0]*40 + [1]*5 + [2]*5) + ([0]*5 + [1]*25) + ([0]*5 + [1]*5 + [2]*10)
 
-print(classification_report(y_true, y_pred, target_names=['A','B','C'], digits=4))
+precision_score(y_true_mc, y_pred_mc, average='macro')   # 0.7270
+recall_score(y_true_mc, y_pred_mc,    average='macro')   # 0.7111
+f1_score(y_true_mc, y_pred_mc,        average='macro')   # 0.7136
+
+print(classification_report(y_true_mc, y_pred_mc, target_names=['A','B','C'], digits=4))
 ```
 Output:
 ```
@@ -4168,9 +4172,9 @@ Accuracy        = 75/100 = 0.7500   <-- identical, as predicted
 ```python
 from sklearn.metrics import f1_score, precision_score, accuracy_score
 
-f1_score(y_true, y_pred, average='micro')          # 0.75
-precision_score(y_true, y_pred, average='micro')   # 0.75
-accuracy_score(y_true, y_pred)                     # 0.75   <- all equal
+f1_score(y_true_mc, y_pred_mc, average='micro')          # 0.75
+precision_score(y_true_mc, y_pred_mc, average='micro')   # 0.75
+accuracy_score(y_true_mc, y_pred_mc)                     # 0.75   <- all equal
 ```
 - `average='micro'` — pools counts globally.
 - In `classification_report`, sklearn **omits the `micro avg` row for single-label problems and shows `accuracy` instead**, precisely because they are the same number. If you see a `micro avg` row, you are looking at a multi-label report.
@@ -4263,9 +4267,9 @@ Weighted-F1        = (0.50 × 0.8000) + (0.30 × 0.7692) + (0.20 × 0.5714)
 ```python
 from sklearn.metrics import f1_score, precision_score, recall_score
 
-precision_score(y_true, y_pred, average='weighted')   # 0.7476
-recall_score(y_true, y_pred,    average='weighted')   # 0.7500  == accuracy
-f1_score(y_true, y_pred,        average='weighted')   # 0.7451
+precision_score(y_true_mc, y_pred_mc, average='weighted')   # 0.7476
+recall_score(y_true_mc, y_pred_mc,    average='weighted')   # 0.7500  == accuracy
+f1_score(y_true_mc, y_pred_mc,        average='weighted')   # 0.7451
 ```
 - `average='weighted'` weights by support. This is the row labelled `weighted avg` in `classification_report`.
 - Note that support is computed from `y_true`, not `y_pred`.
@@ -4275,7 +4279,7 @@ Weighted-F1 answers: **"how well does the model do on a typical SAMPLE, while st
 
 Our three numbers side by side:
 ```
-Macro-F1    = 0.7135   <- rare class C penalises us; each class gets 1/3 vote
+Macro-F1    = 0.7136   <- rare class C penalises us; each class gets 1/3 vote
 Weighted-F1 = 0.7451   <- weighted by 50/30/20
 Micro-F1    = 0.7500   <- = accuracy; dominated by the frequent classes
 ```
@@ -6631,7 +6635,7 @@ The probability that a randomly chosen positive is scored higher than a randomly
 `Gini = 2·AUC − 1`. Banks report Gini because chance maps to 0.
 
 **Q52. What is Average Precision?**
-The precision at each rank where a positive is retrieved, averaged: `Σ(Rₙ − Rₙ₋₁)·Pₙ`. It is the standard unbiased estimate of PR-AUC.
+The precision at each rank where a positive is retrieved, averaged: `Σ(Rₙ − Rₙ₋₁)·Pₙ`. It is the standard estimate of PR-AUC and avoids the optimism of linear interpolation.
 
 **Q53. AP vs mAP?**
 mAP is the mean of AP across classes (object detection) or queries (search).
@@ -6645,7 +6649,7 @@ The top 10% contains 2.5× as many positives as a random 10%. The maximum is `1/
 ## 15.C Advanced (Q56–Q80)
 
 **Q56. ★★ Why is ROC-AUC misleading for imbalanced data? Use numbers.**
-FPR's denominator is the entire negative class. With 100 frauds among 9,900 legitimate transactions, flagging the top 1,000 (containing 90 frauds) gives FPR = 910/9,900 = 0.092 — which looks negligible — while precision is 90/1,000 = 0.090, meaning 91% of investigations are wasted. Same 910 false positives; ROC divides by 9,900 and shrugs, PR divides by 1,000 and exposes it. Crucially, ROC-AUC is *unchanged* if you vary prevalence while holding the score distributions fixed, whereas precision collapses from 0.947 at 50% prevalence to 0.018 at 0.1% prevalence.
+FPR's denominator is the entire negative class. With 100 frauds among 9,900 legitimate transactions, flagging the top 1,000 (containing 90 frauds) gives FPR = 910/9,900 = 0.092 — which looks negligible — while precision is 90/1,000 = 0.090, meaning 91% of investigations are wasted. Same 910 false positives; ROC divides by 9,900 and shrugs, PR divides by 1,000 and exposes it. Crucially, ROC-AUC is *unchanged* if you vary prevalence while holding the score distributions fixed, whereas precision collapses: with recall 0.90 and FPR 0.05 it is 0.947 at 50% prevalence but only 0.018 at 0.1% prevalence.
 
 **Q57. ★★ Why is PR-AUC preferred for fraud, rare disease, and anomaly detection?**
 Four reasons: (1) it never credits true negatives, and nobody cares that you ignored 9,990 normal transactions; (2) false positives consume a fixed scarce resource, and precision is directly proportional to that waste while FPR is not; (3) its baseline equals prevalence, so it honestly reveals problem difficulty; (4) it is far more sensitive to improvements at the top of the ranking, which is the only region a capacity-constrained deployment ever uses.

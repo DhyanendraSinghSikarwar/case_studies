@@ -1,0 +1,14 @@
+- 1_classification_metrics | Classification metrics, the full course | Long course and interview questions on judging yes or no and class models.
+- 2_regression_metrics | Regression metrics, the full course | Long course and interview questions on judging number predictions.
+- classification_metrics_case_studies | Choosing a classification metric | Index, comparison and decision guide for 45 classification metrics.
+- classification_part1_basic_and_cell_ratio | Four counts and basic rates | Accuracy, precision, recall and related rates with business cases.
+- classification_part2_combined_and_imbalance | Combined and imbalance scores | F scores, balanced accuracy, MCC and kappa with cases.
+- classification_part3_probability_and_calibration | Probabilities and costs | Log loss, calibration, Brier score and expected cost.
+- classification_part4_ranking_and_curves | Ranking scores and curves | ROC, precision recall, lift, gain, KS and Gini.
+- classification_part5_multiclass_multilabel_and_other | Many classes and labels | Averages, tag and overlap scores, and top K accuracy.
+- regression_metrics_case_studies | Choosing a regression metric | Index, comparison and decision guide for 44 regression metrics.
+- regression_part1_absolute_squared | Absolute and squared errors | MAE, RMSE, maximum error and bias with cases.
+- regression_part2_percentage_scaled | Percentage and scaled errors | MAPE, WAPE, MASE and related measures.
+- regression_part3_log_and_goodness_of_fit | Log errors, fit and agreement | RMSLE, R squared and correlations.
+- regression_part4_robust_asymmetric_timeseries | Robust, lopsided and time series | Huber, quantile loss, tracking signal and deviances.
+- regression_part5_probabilistic_and_model_selection | Forecast ranges and model choice | Interval scores, AIC, BIC and cross validation.

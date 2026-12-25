@@ -201,7 +201,7 @@ Read each cell as a rule of thumb, not a law. Details and exceptions are in each
 | Tukey's Biweight Loss | Very low | Yes | Yes | No | Yes (cut-off constant) | Low |
 | Tracking Signal | Medium | No | Not applicable | No | Yes (alarm limit) | High |
 | Multi-output Regression Averaging | Depends on the base metric | Depends on the base metric | Not applicable | No | Yes (weights) | Medium |
-| Tweedie / Poisson / Gamma Deviance | Medium | No | Yes | Distribution assumption | Yes (power) | Low |
+| Tweedie / Poisson / Gamma Deviance | Medium | Poisson and Tweedie yes, Gamma no | Yes | Distribution assumption | Yes (power) | Low |
 | Mean Directional Accuracy (MDA) | Very low | No | Partly | No | No | High |
 | Gaussian Negative Log-Likelihood (NLL) | High | Yes | Not applicable | Yes (full distribution) | No | Low |
 | Continuous Ranked Probability Score (CRPS) | Medium | Yes | Not applicable | Yes (full distribution) | No | Medium |

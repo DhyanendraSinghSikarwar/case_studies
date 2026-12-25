@@ -80,7 +80,7 @@
 | Why other metrics are NOT suitable here | MSE: one storm day would dominate the fit; MAE: ignores the useful fact that small errors are worth tracking closely and is non-smooth; quantile loss: the cost here is symmetric, so an asymmetric loss adds nothing. |
 | Better alternative (if BAD fit) | Not needed – this metric is the right choice |
 | Business impact of choosing wrong | A model bent by one storm day mis-prices the normal days and the cooperative either overpays farmers or loses the buyers' orders. |
-| Small numeric example | Errors (VND/kg): 400, −600, 800, −300, 5,000; δ = 1,000. Huber: 80,000 + 180,000 + 320,000 + 45,000 + 1,000×(5,000 − 500) = 4,500,000; sum 5,125,000; mean 1,025,000. Half-MSE = 26,250,000/5/2 = 2,625,000, so Huber charges 61% less. |
+| Small numeric example | Errors (VND/kg): 400, −600, 800, −300, 5,000; δ = 1,000. Huber charges: 80,000; 180,000; 320,000; 45,000; and for the 5,000 miss 1,000×(5,000 − 500) = 4,500,000; sum 5,125,000; mean 1,025,000. Half-MSE = 26,250,000/5/2 = 2,625,000, so Huber charges 61% less. |
 
 | Field | Details |
 |---|---|
