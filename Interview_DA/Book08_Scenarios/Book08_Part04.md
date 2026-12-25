@@ -944,7 +944,7 @@ Data: 10,000 subscribers at INR 199 before; price rises to INR 249; monthly chur
 4. If there had been no price change: 9,700 x 199 = INR 19,30,300, so the price rise adds about INR 4.48 lakh relative to that.
 5. Break-even: 199 / 249 = 79.9%, so churn would have to reach about 20.1% for revenue to be flat.
 **Result:** Revenue is better next month by about INR 3.88 lakh (+19.5%). Rounded.
-**Caveats / what else I would check:** Longer view: if 4.5% churn persists, expected lifetime is 1/0.045 = 22.2 months, so revenue per subscriber over life is 249 x 22.2 = INR 5,533 vs 199 x 33.3 = INR 6,633 before. Churn can rise further after the first bill; new sign-ups may fall; price rise may not apply to everyone.
+**Caveats / what else I would check:** Longer view: if 4.5% churn persists, expected lifetime is 1/0.045 = 22.2 months, so revenue per subscriber over life is 249 / 0.045 = INR 5,533 vs 199 / 0.03 = INR 6,633 before. Churn can rise further after the first bill; new sign-ups may fall; price rise may not apply to everyone.
 **Next step / recommendation:** Recommend keeping the price if churn is a one-time bump, and track churn weekly for three months; compare cohorts.
 **Likely follow-ups:** (1) What would worry you? Churn that keeps rising. (2) What about margin? Revenue is not profit; check support and acquisition cost.
 **Common mistakes / traps:** Stopping at one month; mixing up percentage-point (1.5 points) and percent change (50% relative).
