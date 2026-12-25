@@ -97,7 +97,7 @@
 - Close with a result and a measure: "We changed onboarding for that team and tracked 90-day exits."
 - Practice step: write your example in five lines (goal, tree, first test, finding, action) and time it at 90 seconds.
 
-**Likely follow-ups:** 1) *What if your hypothesis was wrong?* I moved to the next branch (see Q12). 2) *What data did you use?* Name the actual fields.
+**Likely follow-ups:** 1) *What if your hypothesis was wrong?* I moved to the next branch (see {{Q12}}). 2) *What data did you use?* Name the actual fields.
 **Common mistakes / traps:** Telling a hypothetical as if real; no numbers; a tree with no finding; claiming credit for a team's work.
 
 ### Q8 ⭐⭐⭐ 🟡 Which part of guesstimates and cases did you find hardest, and how did you overcome it?
@@ -279,7 +279,7 @@
 - Mini-example: you estimate daily absentees as 1,200 staff x 3% = 36. Ask the AI to challenge 3%, then decide yourself whether 2% to 5% is fair.
 - Dependence check: once a week do a case with no AI, timed, and score it.
 **Practice step:** Keep a log with two columns: "my answer" and "what the AI added"; the second column should shrink over time.
-**Likely follow-ups:** 1) *Would you use AI in the interview?* Only if allowed; I practise so I do not need it. 2) *What if AI disagrees?* I test both with a quick sanity check.
+**Likely follow-ups:** 1) *Would you use AI in the interview?* Only if allowed; I practise so I do not need it. 2) *What if AI disagrees?* I test both with a quick sanity check. 3) *AI is allowed in the round, what changes?* Confirm the rules, say your own plan first, use the tool for a draft, and check every number aloud; see {{Book 9 Part 9 Q100}}.
 **Common mistakes / traps:** Copying its framework; skipping the solve-first step; trusting its statistics.
 
 ### Q21 ⭐⭐ 🟡 How do you find your weak spots in case solving and fix them week by week?
@@ -605,7 +605,7 @@
 **Likely follow-ups:** 1) *Should you ignore frameworks?* No, use them as a checklist, then tailor. 2) *Example?* A generic "customers, product, competition" tree ignores that your data only covers one region.
 **Common mistakes / traps:** Forcing a framework onto the problem; never revisiting the structure.
 
-### Q44 ⭐ 🟡 How do you structure an answer when the interviewer gives you incomplete or contradictory data?
+### Q44 ⭐⭐ 🟡 How do you structure an answer when the interviewer gives you incomplete or contradictory data?
 **Asked at:** commonly asked (no company-specific report found); career-centre guides say reasoning is judged over the final answer (unverified, snippet-level).
 **What the interviewer is checking:** Whether you notice problems, say them out loud and still move forward.
 **Say this in the interview:** "I will flag it, ask which figure to trust, and if I cannot get a clear answer I will state an assumption and show how much it changes the result."
@@ -620,7 +620,7 @@
 **Likely follow-ups:** 1) *What if the interviewer will not clarify?* Pick the more plausible figure and move on. 2) *Do you stop?* No; stopping looks worse than a flagged assumption.
 **Common mistakes / traps:** Silently choosing one number; arguing the interviewer is wrong; freezing.
 
-### Q45 ⭐ 🟡 How do you decide when to stop structuring and start calculating in a guesstimate or case?
+### Q45 ⭐⭐ 🟡 How do you decide when to stop structuring and start calculating in a guesstimate or case?
 **Asked at:** commonly asked (no company-specific report found); gap-fill question (judgement).
 **What the interviewer is checking:** Time judgement: structure is a means, numbers are the output.
 **Say this in the interview:** "I stop when each branch is something I can put a number on from a simple assumption, usually about two or three layers deep and a few minutes in."
@@ -634,7 +634,7 @@
 **Likely follow-ups:** 1) *What if you are still unsure of the tree?* Start with the largest branch; it often reveals the rest. 2) *Can you return to structure?* Yes, briefly.
 **Common mistakes / traps:** A beautiful tree with no numbers; calculating with no structure; never reaching an answer.
 
-### Q46 ⭐ 🟡 How do you learn to ask good clarifying questions, and which five would you almost always ask?
+### Q46 ⭐⭐ 🟡 How do you learn to ask good clarifying questions, and which five would you almost always ask?
 **Asked at:** commonly asked (no company-specific report found); a FACE Prep-type note that ZS-style case rounds expect clarifying scope first (prep-site, unverified).
 **What the interviewer is checking:** Whether you narrow the problem before solving it.
 **Say this in the interview:** "I ask about goal, scope, definition, time period and constraints, then repeat the scope back before starting."
@@ -660,7 +660,7 @@
 **Likely follow-ups:** 1) *What if the check fails?* Re-check units and zeros first. 2) *How close is close enough?* Within about 2 to 3 times for a guesstimate.
 **Common mistakes / traps:** Unit slips (lakh vs crore, per month vs per year); never checking; false precision.
 
-### Q48 ⭐ 🟡 How do you decide which hypotheses to test first when time and data are limited?
+### Q48 ⭐⭐ 🟡 How do you decide which hypotheses to test first when time and data are limited?
 **Asked at:** commonly asked (no company-specific report found); metric-drop guides on practice sites say to rank hypotheses (unverified, snippet-level).
 **What the interviewer is checking:** Prioritisation: likely, high impact and cheap to test first.
 **Say this in the interview:** "I score each hypothesis on likelihood, impact and effort, and test the high-value, cheap ones first, starting with a data check."
@@ -674,7 +674,7 @@
 **Likely follow-ups:** 1) *Where do likelihoods come from?* Experience and quick data cuts, a guess at first. 2) *What if two tie?* Take the cheaper.
 **Common mistakes / traps:** Testing everything evenly; starting with the exotic; false precision in the scores.
 
-### Q49 ⭐ 🔴 How do you respond when an interviewer challenges your assumption or structure mid-answer?
+### Q49 ⭐⭐ 🔴 How do you respond when an interviewer challenges your assumption or structure mid-answer?
 **Asked at:** commonly asked (no company-specific report found); interview-style judgement.
 **What the interviewer is checking:** Whether you stay calm, listen, and update with reasons rather than defending or collapsing.
 **Say this in the interview:** "I would acknowledge it, ask what they have in mind, then either defend with a reason or adjust and show the effect."
@@ -702,7 +702,7 @@
 **Likely follow-ups:** 1) *Is paid coaching needed?* Not necessarily; useful for calibration only. 2) *How often?* Two or three cases a week with one review.
 **Common mistakes / traps:** Reading solutions without attempting; only grading the final answer; practising silently.
 
-### Q51 ⭐ 🔴 You are given an open problem you have never seen, such as improving employee engagement at a 5,000-person company. How do you structure it in two minutes?
+### Q51 ⭐⭐ 🔴 You are given an open problem you have never seen, such as improving employee engagement at a 5,000-person company. How do you structure it in two minutes?
 **Asked at:** commonly asked (no company-specific report found); a generic open-case opener (judgement).
 **What the interviewer is checking:** Whether you can produce an orderly, MECE structure under pressure from a standing start.
 **Say this in the interview:** "First I define engagement and the goal, then I split into who is disengaged, why, and what we can do, and I start with the data we already have."
@@ -719,7 +719,7 @@
 **Likely follow-ups:** 1) *What if there is no survey?* Use proxies: attrition, absenteeism, internal transfers, exit interviews. 2) *Which branch first?* The one with the most data.
 **Common mistakes / traps:** Listing ideas without structure; jumping to solutions; never defining engagement.
 
-### Q52 ⭐ 🔴 How do you move from a structured analysis to a clear recommendation, for example by comparing options on impact and effort?
+### Q52 ⭐⭐ 🔴 How do you move from a structured analysis to a clear recommendation, for example by comparing options on impact and effort?
 **Asked at:** commonly asked (no company-specific report found); Pyramid Principle (answer first) is a common consulting-prep idea (unverified dates and sources).
 **What the interviewer is checking:** Whether you can turn findings into a decision, with reasons and next steps.
 **Say this in the interview:** "I list options, score them on impact and effort, pick the best ratio, and state it answer first with risks and how I would measure it."
@@ -747,3 +747,22 @@
 **Likely follow-ups:** 1) *Do you need machine learning?* Not for most analyst roles. 2) *How long?* Plan a few months per layer.
 **Common mistakes / traps:** Treating cases as the end goal; learning tools without a question; jumping to experiments without basics.
 
+### Q54 ⭐⭐ 🟡 How do you handle a take-home case study differently from a live case?
+**Asked at:** commonly asked (no company-specific report found); some prep guides describe a take-home followed by a presentation (unverified, snippet level).
+**What the interviewer is checking:** Whether you use the extra time for better evidence and a clearer answer, not for more slides.
+**Say this in the interview:** "In a live case they watch me think aloud on assumptions. In a take-home they expect checked data, a short clear answer and a defence afterwards. So I fix the scope first, keep a time budget and rehearse the questions they are likely to ask."
+**Explain simply:**
+- Ask first: deadline, expected hours, format and length, allowed tools (including AI), and who will be in the room.
+- Order of work: restate the decision, check the data (blanks, duplicates, odd values), analyse only what affects the decision, write the answer first, then list assumptions and limits.
+- Time budget (assumed 6 hours): 1 hour data checks, 2.5 hours analysis, 1.5 hours writing, 1 hour rehearsal.
+- Keep a short log of choices you rejected and why; it answers many follow-ups.
+- Do not send real or confidential data to public tools.
+| | Live case | Take-home |
+|---|---|---|
+| Numbers | Rounded assumptions said aloud | Calculated and re-checked |
+| Clarifying | Ask the interviewer | Ask by email, or state assumptions |
+| Output | Spoken answer | Short document or a few slides |
+| Follow-up | During the case | Presentation and challenge questions |
+**Practice step:** Take one solved case, write it up on one page in two hours, then ask a friend to challenge three choices.
+**Likely follow-ups:** 1) *You had more time, why so short?* The panel needs the decision; detail is in the appendix. 2) *Did you use AI?* Answer truthfully and show what you checked. 3) *How would you defend the metric and late data?* See {{Part 7 Q72}}.
+**Common mistakes / traps:** Spending all the time on charts; hiding assumptions; submitting something you cannot explain line by line.

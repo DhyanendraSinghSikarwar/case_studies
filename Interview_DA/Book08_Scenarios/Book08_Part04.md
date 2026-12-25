@@ -1,6 +1,6 @@
 # Book 8 — Scenario-Based & Data Interpretation | Part 4: Metric-Change Investigations 🟡
 
-**Target:** 80 questions | **Actual:** 80 questions
+**Target:** 80 questions | **Actual:** 81 questions
 **Scope:** On-the-job metric-change investigations: confirm the change is real, localise it by segment and funnel step, separate rate from mix, rule out data and definition artefacts, size the impact and communicate the finding, in sales, e-commerce, operations and HR contexts, with inline exercise data where a figure can be derived.
 
 ### Q1 ⭐⭐⭐ 🟢 A stakeholder messages you, "Sales have dropped, please look into it." What clarifying questions do you ask before you touch any data?
@@ -25,7 +25,7 @@ I do not open the data, form a theory or reply with a cause yet.
 **If I find...:** the drop is not reproducible, it is a data or definition problem; if it is real and narrow, I localise it; if real and broad, I check traffic and external events first.
 **What I would tell the stakeholder:** "Thanks, I have noted the drop. I am confirming the number is real and comparing like for like. I will send you a first update by 3 pm with what is known and unknown."
 **Prevent it next time:** Keep a short intake template (metric, window, comparison, decision, deadline) and a metric dictionary so "sales" has one meaning.
-**Likely follow-ups:** 1) *Why not just start querying?* Without a defined metric and comparison you may answer the wrong question. 2) *What if they cannot answer?* Say so, state your own assumptions in writing, and proceed.
+**Likely follow-ups:** 1) *Why not just start querying?* Without a defined metric and comparison you may answer the wrong question. 2) *What if they cannot answer?* Say so, state your own assumptions in writing, and proceed. *Typical chain ("sales fell 20%"):* *Is the data right?* I check load completeness, definition and dates first. *Which segment?* I split by region, product and channel. *Give one hypothesis first.* Name the most likely one and how you would test it. *What do you tell the manager today?* What is confirmed, what is not, and when they will hear more.
 **Common mistakes / traps:** Starting with a cause guess; accepting "sales" without a definition; not asking what decision it supports.
 
 ### Q2 ⭐⭐⭐ 🟢 A key dashboard metric moves sharply overnight. What is your first-hour checklist, in order, before you say anything to the business?
@@ -80,7 +80,7 @@ Data: last week 12,500 orders; this week 11,000 orders.
 **Caveats / what else I would check:**
 - Data complete for both weeks? Same number of days, same cut-off?
 - Holiday, payday, sale or festival in either week?
-- Usual weekly variation: is -12% outside the past 8 to 12 weeks' range (see Q15)?
+- Usual weekly variation: is -12% outside the past 8 to 12 weeks' range (see {{Q15}})?
 - Where: by region, category, channel, device.
 - Traffic vs conversion: did visits fall or did fewer visitors buy?
 **Next step / recommendation:** If the data is clean and -12% is outside normal swings, escalate with the segment where it is concentrated; if it is within normal variation or data-related, report it as "monitoring" with a re-check date.
@@ -214,7 +214,7 @@ Data (views to paid orders):
 - Payment-failure error codes; any gateway change or outage this week.
 - Whether "payment successful" tracking changed.
 - Retries: did failed users try again later (delayed orders)?
-**Next step / recommendation:** Break payment failures down by gateway and method (see Q17), involve the payments owner, and track hourly success rate until it recovers.
+**Next step / recommendation:** Break payment failures down by gateway and method (see {{Q17}}), involve the payments owner, and track hourly success rate until it recovers.
 **Likely follow-ups:** 1) *Is the 0.1 pp at add-to-cart important?* No, it is small and within normal noise. 2) *How to prove it is payment?* Show the other step rates are unchanged.
 **Common mistakes / traps:** Only comparing views and orders; ignoring step-level rates; blaming marketing.
 
@@ -439,7 +439,7 @@ Data: last month 10,000 ratings averaging 4.4. This month the same 10,000 existi
 **What I would tell the stakeholder:** "Revenue yesterday was about X, which is Y% below the usual level for a [weekday]. I have confirmed the data loaded fully. The drop is concentrated in [segment]; it is not a company-wide pattern. I have not yet established why; I am checking [two items]. I will update you by [time] and sooner if it changes."
 What I do not say: a guessed cause ("it is the competitor"), a final number I have not verified, blame on a team, or "nothing to worry about". I avoid jargon and I also do not hide partial findings.
 **Prevent it next time:** A standard incident-style update template (confirmed, suspected, ruled out, next update time) and a daily revenue monitor.
-**Likely follow-ups:** 1) *What if the CEO insists on a cause?* Offer the most likely hypotheses, labelled as hypotheses, with how and when you will confirm. 2) *What if you are wrong later?* Correct it quickly and plainly (see Q30).
+**Likely follow-ups:** 1) *What if the CEO insists on a cause?* Offer the most likely hypotheses, labelled as hypotheses, with how and when you will confirm. 2) *What if you are wrong later?* Correct it quickly and plainly (see {{Q30}}).
 **Common mistakes / traps:** Guessing a cause to fill silence; giving a number you have not checked; going quiet until you are certain.
 
 ### Q20 ⭐⭐⭐ 🟡 How would you build a metric tree for orders on an e-commerce marketplace so that you can localise a decline in minutes?
@@ -455,7 +455,7 @@ What I do not say: a guessed cause ("it is the competitor"), a final number I ha
 4. Supply side: sellers live, products in stock, price competitiveness, delivery promise (cannot buy what is unavailable).
 5. Overlay cuts for every node: category, region, device, app version, customer type.
 6. Pre-build a table or dashboard with each node as a column, today vs baseline, so that the node with the biggest change stands out.
-**Method choice and why:** A simple multiplication tree plus segment cuts first; add price-volume and mix decomposition if rates move in opposite directions, as in Q11. Statistical models are not required to localise a drop.
+**Method choice and why:** A simple multiplication tree plus segment cuts first; add price-volume and mix decomposition if rates move in opposite directions, as in {{Q11}}. Statistical models are not required to localise a drop.
 **Pitfalls:**
 - Nodes that overlap or do not multiply back to the top (the tree must reconcile).
 - Different definitions of "visitor" across tools.
@@ -578,7 +578,7 @@ Data:
 | Mobile | 40% | 2.0% | 70% | 2.2% |
 | Desktop | 60% | 5.0% | 30% | 5.5% |
 
-Use period 1 rates for the mix effect and period 2 shares for the rate effect.
+Use period 1 rates for the mix effect and period 2 shares for the rate effect. This is the same data as {{Q11}}; here you split the change into its two parts.
 **Asked at:** commonly asked (no company-specific report found); rate versus mix decomposition appears on question-bank and vendor pages on Simpson's paradox (unverified).
 **What the interviewer is checking:** Whether you can show that every segment improved yet the total fell, and name the right owner for the fix.
 **Say this in the interview:** "Overall conversion fell 0.61 points, but both segments improved. The fall is a mix effect of -0.90 points, partly offset by a rate effect of +0.29."
@@ -791,7 +791,7 @@ Data: last month spend INR 10 lakh, 5,000 new customers; this month spend INR 12
 5. Customer-count effect (new spend, new customers versus old) = 12,00,000 / 4,800 - 12,00,000 / 5,000 = 250 - 240 = +INR 10.
 6. Check: 40 + 10 = 50.
 **Result:** CAC +INR 50 (+25%): spend effect +INR 40, customer-count effect +INR 10. Doing the count effect first would give roughly INR 8.3 and INR 41.7, so quote it as "about 80% spend, 20% fewer customers".
-**Caveats / what else I would check:** Spend by channel and campaign; blended versus channel CAC and mix (see Q40); attribution window and lag (spend today brings customers later); what counts as a "new customer" (first order or sign-up); whether incentives or brand spend are included; seasonality; and customer quality (are cheaper customers also lower value?). Check also whether the extra spend was planned for growth.
+**Caveats / what else I would check:** Spend by channel and campaign; blended versus channel CAC and mix (see {{Q40}}); attribution window and lag (spend today brings customers later); what counts as a "new customer" (first order or sign-up); whether incentives or brand spend are included; seasonality; and customer quality (are cheaper customers also lower value?). Check also whether the extra spend was planned for growth.
 **Next step / recommendation:** Break CAC by channel, compare against payback and lifetime value, and decide where spend has stopped being efficient.
 **Likely follow-ups:** (1) Is a higher CAC bad? Not if the customers are worth more. (2) Which effect is more actionable? The spend one: test where the extra money went.
 **Common mistakes / traps:** Reading CAC without lifetime value; ignoring attribution lag; not stating the decomposition order.
@@ -912,7 +912,7 @@ Data: Rep A quota 100, achieved 120; Rep B quota 400, achieved 360 (units of INR
 **Result:** 105% (simple) vs 96% (weighted). Team is 4% short of target.
 **Caveats / what else I would check:** Are quotas fair across reps? Are targets set by territory size? Is the unit identical (INR lakh)? State the definition on the report.
 **Next step / recommendation:** Report team attainment as total achieved / total quota (96%) and show each rep's own ratio next to it.
-**Likely follow-ups:** (1) When is the simple average ok? When all quotas are equal. (2) Name the effect? Weighted vs unweighted mean, similar to the mix problem in Q41.
+**Likely follow-ups:** (1) When is the simple average ok? When all quotas are equal. (2) Name the effect? Weighted vs unweighted mean, similar to the mix problem in {{Q41}}.
 **Common mistakes / traps:** Averaging percentages and telling management the team beat target.
 
 ### Q47 ⭐⭐ 🟡 Churn fell from 5% to 4.0% and a manager calls it an improvement. Check the figures and give your view.
@@ -1018,7 +1018,7 @@ Data: historically 50% of conversions arrive within 1 day of the click, 80% with
 
 ### Q53 ⭐⭐ 🟡 Biometric-recorded attendance dropped after a new device was installed at gate 2. Estimate how many employees are affected and what you would do.
 Data: 500 employees; recorded attendance fell from 94% to 86% starting the day the device was installed; 40 employees use gate 2.
-**Asked at:** commonly asked (no company-specific report found); HR attendance data-quality scenarios are a typical gap-fill for HR candidates (unverified for any company).
+**Asked at:** commonly asked (no company-specific report found); HR attendance data-quality scenarios are typical for HR candidates (unverified for any company).
 **What the interviewer is checking:** Whether you connect the drop to a system change and protect employees from wrong pay or discipline actions.
 **Say this in the interview:** "The drop is 8 points, or 40 of 500 employees, which matches the 40 who use gate 2. It is probably the device not recording them, not 40 people suddenly absent."
 **First, clarify / contain:** Ask IT and security when the device went live and who uses gate 2. Do not mark absences, apply loss of pay, or send attendance warnings for these people yet.
@@ -1187,7 +1187,7 @@ Data (revenue index, before to after): Region A (price rise and campaign) 100 to
 
 ### Q63 ⭐⭐ 🔴 Revenue in INR rose 2.4% but USD revenue is flat. What happened, and how do you report it?
 Data: USD revenue 10,00,000 in both months; exchange rate 82 to 84 INR per USD.
-**Asked at:** commonly asked (no company-specific report found); the currency effect is a gap-fill item beyond common question-bank themes (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you separate real business growth from exchange-rate translation.
 **Say this in the interview:** "Nothing changed in the business. The same 10 lakh dollars is worth more rupees because the rupee weakened. I would report constant-currency revenue next to the reported figure."
 **What the data shows:** Dollar sales are identical; only the conversion rate moved.
@@ -1221,7 +1221,7 @@ Data: USD revenue 10,00,000 in both months; exchange rate 82 to 84 INR per USD.
 **Common mistakes / traps:** One threshold for everything; no owner; never reviewing alerts.
 
 ### Q65 ⭐ 🟢 A stakeholder asks you to just fix the number because it looks wrong. When do you refuse, and how do you say it?
-**Asked at:** commonly asked (no company-specific report found); stakeholder-pressure and ethics prompts are gap-fill items (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Integrity: you will correct errors, but never edit numbers to match expectations.
 **Say this in the interview:** "I will always check a number that looks wrong, but I will not change it without evidence. If the data is right, I explain it; if it is wrong, I fix the cause and document it."
 **First, clarify / contain:** Ask why it looks wrong and what they expected, with source. Do not overwrite anything yet.
@@ -1237,7 +1237,7 @@ Data: USD revenue 10,00,000 in both months; exchange rate 82 to 84 INR per USD.
 **Common mistakes / traps:** Quietly editing; refusing without checking; sounding accusatory.
 
 ### Q66 ⭐ 🟡 A weekly sales target was announced and a spike appeared in the last two days of every quarter. How do you investigate metric gaming?
-**Asked at:** commonly asked (no company-specific report found); metric gaming is a gap-fill item (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you look for patterns, test them with data, and stay fair rather than accusing.
 **Say this in the interview:** "A spike at every quarter end can be normal buying, or people pulling sales forward. I would check whether the following weeks dip and whether those orders are later cancelled or returned."
 **First, clarify / contain:** Ask how targets and incentives work and when the target was announced. Do not accuse anyone; keep the findings at pattern level first.
@@ -1255,7 +1255,7 @@ Data: USD revenue 10,00,000 in both months; exchange rate 82 to 84 INR per USD.
 **Common mistakes / traps:** Accusing individuals; ignoring genuine seasonality; checking only the spike, not the aftermath.
 
 ### Q67 ⭐ 🟡 How do you verify that a fix actually restored a metric, and when do you declare an incident closed?
-**Asked at:** commonly asked (no company-specific report found); gap-fill item (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you confirm recovery with evidence rather than assume the fix worked.
 **Say this in the interview:** "I check the fixed data against the expected range and the source, backfill the affected days, then watch for a full cycle before closing."
 **First, clarify / contain:** Agree what "restored" means: back within normal range, matching source totals, and all affected periods corrected.
@@ -1273,7 +1273,7 @@ Data: USD revenue 10,00,000 in both months; exchange rate 82 to 84 INR per USD.
 **Common mistakes / traps:** Closing when the number "looks right"; forgetting to backfill; no monitor afterwards.
 
 ### Q68 ⭐ 🟡 Write the structure of a short post-mortem for a metric incident: what goes in each section and what stays out?
-**Asked at:** commonly asked (no company-specific report found); gap-fill item (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you learn from incidents in a blameless, useful way.
 **Say this in the interview:** "A post-mortem is a short, blameless write-up: what happened, impact, cause, how we fixed it, and what we change. It names processes, not people."
 **Clarify first:** Who reads it (the metric owners and leadership) and what decision it supports (prevent a repeat).
@@ -1292,7 +1292,7 @@ Data: USD revenue 10,00,000 in both months; exchange rate 82 to 84 INR per USD.
 **Common mistakes / traps:** Blame; no owners on actions; never following up.
 
 ### Q69 ⭐ 🟡 When an investigation cannot find a definite cause, how do you present the findings without overclaiming?
-**Asked at:** commonly asked (no company-specific report found); gap-fill item (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Honesty and calibration: you can say "not sure" and still be useful.
 **Say this in the interview:** "I say what I ruled out, what is still possible, how confident I am, and what I will do to narrow it down."
 **Clarify first:** What decision is waiting on this, and can it be made without certainty?
@@ -1309,7 +1309,7 @@ Data: USD revenue 10,00,000 in both months; exchange rate 82 to 84 INR per USD.
 **Common mistakes / traps:** Overclaiming; vague hedging with no next step.
 
 ### Q70 ⭐ 🟡 A data pipeline was fixed after you reported a drop. How do you communicate that the earlier numbers were wrong?
-**Asked at:** commonly asked (no company-specific report found); gap-fill item (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Transparency and ownership when you reported a wrong number, even if the cause was upstream.
 **Say this in the interview:** "I tell everyone who saw the earlier number, right away, in plain words: what was wrong, the corrected figure, and what it changes."
 **First, clarify / contain:** Confirm the corrected numbers first; list who received the wrong report and which decisions used it.
@@ -1378,7 +1378,7 @@ Data: USD revenue 10,00,000 in both months; exchange rate 82 to 84 INR per USD.
 **Common mistakes / traps:** Treating a signal as proof; naming individuals; not back-testing.
 
 ### Q74 ⭐ 🟡 How should a team define a metric dictionary entry so that a mid-year definition change does not silently break trend comparisons?
-**Asked at:** commonly asked (no company-specific report found); metric dictionary is a gap-fill item (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you treat metric definitions as versioned, governed assets.
 **Say this in the interview:** "Each entry has an owner, a precise formula and a version history. A definition change gets a new version, a date, and a restated back-series, or a visible break in the chart."
 **Clarify first:** Who owns the metric, who uses it and for which decisions?
@@ -1439,7 +1439,7 @@ Detection:
 **Say this in the interview:** "When something changed for one group and not another and I cannot run an experiment, I compare the change in the affected group with the change in a similar unaffected group. It works only if both would have moved together anyway."
 **Clarify first:** What changed, where and when, and is there a comparable group that did not get it?
 **Plan:**
-1. Difference-in-differences: change in the treated group minus the change in the comparison group (for example Q62: 12 - 6 = 6 points).
+1. Difference-in-differences: change in the treated group minus the change in the comparison group (for example {{Q62}}: 12 - 6 = 6 points).
 2. Check the trends before the change look parallel.
 3. Synthetic control: when no single region is a good match, build a weighted mix of several untouched regions that follows the treated region closely before the change; after the change, the gap is the estimated effect.
 4. Test robustness: use different comparison groups and a fake change date (placebo).
@@ -1468,7 +1468,7 @@ Detection:
 **Common mistakes / traps:** Hunting for supporting data only; dismissing the stakeholder's idea without testing it.
 
 ### Q79 ⭐ 🔴 A decline appears only in a survivorship-biased view of cohorts (only users still active). How do you spot and correct the bias?
-**Asked at:** commonly asked (no company-specific report found); survivorship in cohorts is a gap-fill item (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you always keep the original cohort size as the denominator.
 **Say this in the interview:** "A view of only the users who stayed hides everyone who left. I recompute the metric per original sign-up, including the ones who left, and the story often changes."
 **What the data shows (illustrative):** The premise is unusual: survivorship bias more often flatters a metric, but it can also create a false decline when a cohort keeps more marginal users, who dilute the survivors' average. Exercise numbers: Cohort A has 1,000 sign-ups, 400 still active, average 10 sessions each. Cohort B has 1,000 sign-ups, 600 still active, average 8 each.
@@ -1500,3 +1500,44 @@ Detection:
 **Likely follow-ups:** 1) *How to evaluate?* Replay history and count false and missed alarms. 2) *New festival?* Use the nearest similar event with a wider band at first.
 **Common mistakes / traps:** Muting the detector on festival days; hard-coding last year's dates.
 
+### Q81 ⭐⭐ 🟡 An AI tool recommends giving retention offers to long-standing customers because "they churn the most", but your raw data suggests new customers do. What do you do?
+Inline data: new customers (under 6 months) 2,000, of whom 240 churned; long-standing customers 8,000, of whom 320 churned.
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
+**What the interviewer is checking:** Whether you test a recommendation against the data, and see the difference between a count and a rate.
+**Say this in the interview:** "I would find out what the recommendation counted. Long-standing customers are more of the churners, 320 against 240, but their churn rate is 4% against 12% for new customers. For choosing whom to contact, the rate is the better starting point."
+
+**Clarify first:** How does the tool define churn and "long-standing"? Which period and which data did it use? What decision will follow: who receives the offer, and at what cost?
+**Plan:**
+1. Recompute churners and customers for each group from the raw data.
+2. Compare rates, not only counts.
+3. Check the two use the same definition and period.
+4. Split further, in case a small high-risk group hides inside the long-standing customers.
+5. Test the offer on a random sample, with a control group, before rolling it out.
+
+**Code (what you write in the interview):**
+```python
+import pandas as pd
+
+data = pd.DataFrame({
+    "segment": ["New (under 6 months)", "Long (6 months or more)"],
+    "customers": [2000, 8000],
+    "churned": [240, 320],
+})
+data["churn_rate_percent"] = data["churned"] / data["customers"] * 100
+data["share_of_churners_percent"] = (data["churned"] / data["churned"].sum() * 100).round(1)
+print(data.to_string(index=False))
+```
+Output:
+
+```
+                segment  customers  churned  churn_rate_percent  share_of_churners_percent
+   New (under 6 months)       2000      240                12.0                       42.9
+Long (6 months or more)       8000      320                 4.0                       57.1
+```
+**Working:** 240 / 2,000 = 12%. 320 / 8,000 = 4%. Overall (240 + 320) / 10,000 = 5.6%.
+**Method choice and why:** A rate per group is enough to check the claim. A high churn rate shows who is at risk, not who an offer will keep; only a test shows that.
+**Pitfalls:** Reading "most churners" as "highest risk"; assuming the offer works equally on both groups; accepting a model's answer because it sounds precise.
+**Deliverable:** A short note: what the tool said, what the raw data shows, the likely reason for the difference, and a proposed test.
+
+**Likely follow-ups:** 1) *Could the tool still be right?* Yes. It may rank individual customers on more than tenure, or weigh customer value; ask to see which customers it picks and why. 2) *What would change your mind?* A test in which the offer keeps more revenue per rupee spent among long-standing customers. 3) *How do you tell your manager?* "The claim is true as a count and misleading as a rate. I suggest a small test before we spend." See also {{Q11}} and {{Book 9 Part 9 Q5}}.
+**Common mistakes / traps:** Rejecting the tool without checking; presenting counts when group sizes differ; skipping the control group.

@@ -1,6 +1,6 @@
 # Book 8 — Scenario-Based & Data Interpretation | Part 3: Dashboard and Report Scenarios 🟡
 
-**Target:** 70 questions | **Actual:** 70 questions
+**Target:** 70 questions | **Actual:** 71 questions
 **Scope:** On-the-job dashboard and report scenarios: numbers that do not match, slow dashboards and refreshes, stale or provisional data, and how to communicate and fix them, with inline exercise numbers where a figure can be derived.
 
 ### Q1 ⭐⭐⭐ 🟢 Your dashboard shows 10,200 orders for last month and a colleague's SQL report shows 9,800 for the same month. What is the first thing you check, and in what order do you work through the rest?
@@ -150,7 +150,7 @@ Question: how many orders are over-counted, by what percentage, and what is the 
 ### Q9 ⭐⭐⭐ 🟡 The HR dashboard shows 1,248 active employees on 30 September while the payroll report shows 1,196. How do you reconcile the two, and what do you do with any gap you cannot explain?
 Inline data: HRIS includes 38 contractors who are not on payroll; 9 new joiners have a joining date of 1 October but were entered early with 30 September; payroll excludes all of these.
 Question: how many employees remain unexplained?
-**Asked at:** commonly asked (no company-specific report found); this HRIS vs payroll reconciliation is a gap-fill scenario (judgement, no source).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Structured reconciliation and honesty about the unexplained remainder.
 **Say this in the interview:** "Gap is 52. Contractors explain 38 and early-entered joiners 9, so 5 remain unexplained, and I would list those 5 by employee ID and chase them."
 **What the data shows:** HRIS counts more people than payroll, and two known rules explain most of it.
@@ -281,7 +281,7 @@ Inline data: Day A had 100 orders with an average of INR 1,000; Day B had 400 or
 
 ### Q16 ⭐⭐⭐ 🟡 The dashboard shows Sales department attrition of 18.0%, but the HR lead calculated 14.4% for the same quarter. Explain the gap and say which you would publish.
 Inline data: 54 leavers; closing headcount 300; opening headcount 450. Dashboard divides leavers by closing headcount; HR divides by average of opening and closing headcount.
-**Asked at:** commonly asked (no company-specific report found); the attrition denominator is a gap-fill HR scenario (judgement, no source).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you know attrition needs the average headcount over the period.
 **Say this in the interview:** "Same 54 leavers, different denominators. Closing headcount gives 18.0%, average headcount gives 14.4%. I would publish the average-headcount version and label it."
 **What the data shows:** The department shrank from 450 to 300, so the denominator choice matters a lot.
@@ -518,12 +518,12 @@ Question: which report uses which denominator?
 **How I decide:** Ask the users, check the source schedule, test the load, and show the "data as of" time on the page so nobody assumes it is live.
 **Practice step:** For three dashboards you know, write the decision, the source refresh time and the refresh you would choose.
 **Likely follow-ups:** 1) *Why not refresh every minute?* Cost, source load and no extra value if decisions are daily. 2) *Who agrees the schedule?* The business owner with IT.
-**Common mistakes / traps:** Choosing real-time by default; refreshing before the upstream data is ready (see Q38).
+**Common mistakes / traps:** Choosing real-time by default; refreshing before the upstream data is ready (see {{Q38}}).
 
 ### Q30 ⭐⭐ 🟢 A dashboard card shows "Attrition +20%", and an executive reads it as attrition being 20%. How would you fix the presentation?
 Inline data: last quarter attrition was 10% and this quarter it is 12%.
 Question: what are the two correct ways to state the change?
-**Asked at:** commonly asked (no company-specific report found); a percentage versus percentage-point trap (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a percentage versus percentage-point trap (added on judgement).
 **What the interviewer is checking:** Whether you separate a rate from a change in that rate.
 **Say this in the interview:** "I would show the level first, 12%, then the change as either +2 percentage points or +20% relative, labelled clearly."
 
@@ -539,7 +539,7 @@ Question: what are the two correct ways to state the change?
 
 ### Q31 ⭐⭐ 🟢 A stakeholder objects that the percentages in a pie chart add up to 99%. How do you handle it?
 Inline data: 121 employees split across three locations as 55, 33 and 33, shown rounded to whole percentages.
-**Asked at:** commonly asked (no company-specific report found); a rounding trap (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a rounding trap (added on judgement).
 **What the interviewer is checking:** That you can explain rounding calmly and offer a fix without altering the data.
 **Say this in the interview:** "The data is right; each slice is rounded separately. I would explain it in one line and show one decimal place or a footnote."
 
@@ -557,7 +557,7 @@ Inline data: 121 employees split across three locations as 55, 33 and 33, shown 
 ### Q32 ⭐⭐ 🟢 The dashboard shows year-to-date revenue on a calendar-year basis, but the company's financial year runs April to March. How do you show the right figure?
 Inline data: January to March revenue INR 24 lakh in total; April to October revenue INR 10 lakh per month.
 Question: what are calendar YTD and financial-year YTD at the end of October?
-**Asked at:** commonly asked (no company-specific report found); a fiscal-year definitional trap (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a fiscal-year definitional trap (added on judgement).
 **What the interviewer is checking:** That you know YTD depends on the year definition and can fix it at the source.
 **Say this in the interview:** "I would build the date table with a financial year column starting in April and make YTD follow it, then label the card 'FY YTD'."
 
@@ -589,7 +589,7 @@ Question: what are calendar YTD and financial-year YTD at the end of October?
 
 ### Q34 ⭐⭐ 🟡 The attendance dashboard shows an employee at 61.3% attendance, but the employee expects a much higher figure. Find the cause and give the right figure.
 Inline data: October has 31 calendar days and 22 working days. The employee was present 19 days, on approved leave 2 days and absent 1 day. The dashboard divides present days by calendar days.
-**Asked at:** commonly asked (no company-specific report found); an attendance denominator trap (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); an attendance denominator trap (added on judgement).
 **What the interviewer is checking:** That you check the denominator and the definition, not just the arithmetic.
 **Say this in the interview:** "The dashboard divides by calendar days, which includes weekends and holidays. The right base is working days."
 
@@ -625,7 +625,7 @@ Question: show that the freight explains the gap.
 ### Q36 ⭐⭐ 🟡 On 20 November, the dashboard shows month-to-date revenue 28% below last November and leadership is worried. Is the comparison fair?
 Inline data: MTD revenue to 20 November is INR 3.6 crore. Last November in full was INR 5.0 crore, of which INR 3.4 crore fell between 1 and 20 November.
 Question: what is the like-for-like change?
-**Asked at:** commonly asked (no company-specific report found); a partial-period comparison trap (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a partial-period comparison trap (added on judgement).
 **What the interviewer is checking:** That you compare the same days, not a part month against a full month.
 **Say this in the interview:** "No, it is not fair: it compares 20 days with 30. Like for like, revenue is up about 6%."
 
@@ -643,7 +643,7 @@ Question: what is the like-for-like change?
 ### Q37 ⭐⭐ 🟡 The revenue by region chart shows an "Unknown" bucket. What do you do about it and what do you tell the stakeholder?
 Inline data: North INR 40 lakh, South INR 35 lakh, East INR 13 lakh, Unknown INR 12 lakh.
 Question: what is North's share with and without the Unknown bucket?
-**Asked at:** commonly asked (no company-specific report found); a data-quality theme (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a data-quality theme (added on judgement).
 **What the interviewer is checking:** That you find the cause of the missing region, and show shares with the gap stated.
 **Say this in the interview:** "Unknown is 12% of revenue, too large to hide. I would find why those rows have no region, fix the mapping, and meanwhile show it as its own bar."
 
@@ -663,7 +663,7 @@ Question: what is North's share with and without the Unknown bucket?
 ### Q38 ⭐⭐ 🟡 Users see yesterday's numbers every morning even though refreshes succeed. How do you find the problem?
 Inline data: source extract finishes 02:40; ETL runs 03:00 to 04:10; dataset refresh is scheduled for 04:00; report is viewed from 08:00.
 Question: how long is the overlap, and what would you change?
-**Asked at:** commonly asked (no company-specific report found); a refresh-chain timing theme (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a refresh-chain timing theme (added on judgement).
 **What the interviewer is checking:** That you trace the full chain (source, ETL, dataset, report) and compare timestamps.
 **Say this in the interview:** "The dataset refresh starts at 04:00, 10 minutes before the ETL finishes at 04:10, so it reads the old tables. Refresh succeeds, but with yesterday's data."
 
@@ -798,7 +798,7 @@ Question: what is the load time now, and what else must you do?
 **Common mistakes / traps:** Fixing silently; excluding accounts by guessing names; forgetting downstream reports.
 
 ### Q45 ⭐⭐ 🟡 How would you design a dashboard so users can tell when its numbers are provisional or incomplete?
-**Asked at:** commonly asked (no company-specific report found); a design and trust theme (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a design and trust theme (added on judgement).
 **What the interviewer is checking:** That you design trust signals into the page, not into a side email.
 **Say this in the interview:** "I would show a 'data as of' time on every page and mark incomplete periods visually, with a short note on what is missing."
 
@@ -814,7 +814,7 @@ Question: what is the load time now, and what else must you do?
 **Common mistakes / traps:** Showing a partial month as a drop; putting the timestamp in small print where nobody sees it.
 
 ### Q46 ⭐⭐ 🟡 A scheduled refresh failed at 3 am because of an expired credential and you only learnt about it at 9 am from users. How do you handle it and stop it recurring?
-**Asked at:** commonly asked (no company-specific report found); a refresh-failure and monitoring theme (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a refresh-failure and monitoring theme (added on judgement).
 **What the interviewer is checking:** Fix now, communicate, then remove the single point of failure.
 **Say this in the interview:** "First I renew the credential and refresh, and tell users the state. Then I make sure failures alert me, and that the credential does not depend on one person's password."
 
@@ -834,7 +834,7 @@ Question: what is the load time now, and what else must you do?
 **Common mistakes / traps:** Fixing and not telling anyone; alerting only one person who is on leave.
 
 ### Q47 ⭐⭐ 🟡 An executive asks for a real-time dashboard, but the source can only deliver hourly batches and live queries would slow the operational system. How do you respond?
-**Asked at:** commonly asked (no company-specific report found); a refresh-architecture and stakeholder theme (gap-fill, judgement).
+**Asked at:** commonly asked (no company-specific report found); a refresh-architecture and stakeholder theme (added on judgement).
 **What the interviewer is checking:** That you ask what "real time" really means and offer options with costs.
 **Say this in the interview:** "I would ask what decision needs it and how fresh it must be. Often hourly is enough; if not, there are options with a cost, and I would not slow the operational system."
 
@@ -873,7 +873,7 @@ Question: what is the load time now, and what else must you do?
 ### Q49 ⭐⭐ 🟡 Three regional managers each see only their region, and the national head sees a different total from the sum of their numbers. What do you check?
 Inline data: the national head sees 1,000 records; managers see 400, 350 and 300 records.
 Question: what does the 50-record excess suggest?
-**Asked at:** commonly asked (no company-specific report found); the "RLS total mismatch" theme is a gap-fill question (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you understand that row-level security (RLS, a rule that shows each user only their rows) can double count or hide rows.
 **Say this in the interview:** "The managers add up to 1,050 but the national head sees 1,000, so 50 records appear in more than one region. I would find those records and the rule that places them twice."
 **What the data shows:** 400 + 350 + 300 = 1,050. The national head sees 1,000. The managers' views exceed the total by 50 records, which is 5.0% of the national figure. Note the excess is on the managers' side, not the head's.
@@ -884,11 +884,11 @@ Question: what does the 50-record excess suggest?
 **Result:** 50 records (5.0% of 1,000) are probably double counted across regions. If instead the national head were short, it would point to unmapped records.
 **Caveats / what else I would check:** Do the roles use one region per record? Is a record linked to two regions, or a duplicate row in the security table? Is the national head's role filtering anything out? Check by listing record IDs per manager and finding IDs that appear in two lists.
 **Next step / recommendation:** Fix the mapping so each record has one owning region (or state clearly that totals of regions are not additive), then add a check that regional counts sum to the national count.
-**Likely follow-ups:** 1) *Is it a security risk?* If a manager sees another region's rows, yes, treat it like Q57. 2) *Could it be a filter?* Yes, test with the same filters on both views.
+**Likely follow-ups:** 1) *Is it a security risk?* If a manager sees another region's rows, yes, treat it like {{Q57}}. 2) *Could it be a filter?* Yes, test with the same filters on both views.
 **Common mistakes / traps:** Assuming the national total is wrong; forgetting that shared records are legitimate sometimes; not saying which side is larger.
 
 ### Q50 ⭐⭐ 🟡 The headcount for March showed 520 when you published the report, but today the same dashboard shows 500 for March. What happened and how do you prevent it?
-**Asked at:** commonly asked (no company-specific report found); as-of headcount is a gap-fill definitional trap (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you know that data can be changed after the fact, and the difference between a snapshot and a live record.
 **Say this in the interview:** "Something in the source changed after I published: 20 fewer people now count for March. I would find out whether it is a late correction or a definition change, then lock the published month."
 **First, clarify / contain:** Ask who noticed and what they used the 520 for. Do not overwrite or delete the old number; keep a copy of both.
@@ -965,7 +965,7 @@ Question: what does the 50-record excess suggest?
 4. How users found the errors (they found it, not us, is the signal for missing checks).
 **If I find...:** Same root cause: fix once, test everywhere. Separate causes: fix each, and add a pre-release test. Definitions unclear: write them down on the report.
 **What I would tell the stakeholder:** "Two numbers were wrong: A because of X, B because of Y. Both are fixed and re-checked. We added daily checks and a definitions page. I will send a short status note each week for a month."
-**Prevent it next time:** Automated checks (see Q52), a change log, a named owner, and a feedback link on the dashboard.
+**Prevent it next time:** Automated checks (see {{Q52}}), a change log, a named owner, and a feedback link on the dashboard.
 **Likely follow-ups:** 1) *How do you know trust is back?* Usage and fewer queries. 2) *Who do you tell?* Everyone who saw the wrong numbers.
 **Common mistakes / traps:** Quiet fixes; blaming the data team or source; over-promising.
 
@@ -1037,7 +1037,7 @@ Question: what does the 50-record excess suggest?
 **Common mistakes / traps:** Cutting without asking viewers; ignoring weekends; forgetting that two viewers may be the senior ones.
 
 ### Q59 ⭐ 🟢 A scheduled email PDF of the dashboard goes out at 7 am, while the data refreshes at 8 am, so recipients see old numbers. How do you fix it?
-**Asked at:** commonly asked (no company-specific report found); the refresh-chain timing overlap is a gap-fill question (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you see this as an ordering and dependency problem.
 **Say this in the interview:** "The email runs one hour before the data. I would move the email after the refresh, ideally triggered by the refresh finishing, not by a clock time."
 **First, clarify / contain:** Confirm the times and time zones (7 am in which zone?). Tell recipients for now that the 7 am email is yesterday's data, so they do not act on it.
@@ -1053,18 +1053,18 @@ Question: what does the 50-record excess suggest?
 **Common mistakes / traps:** Moving only the clock time without a buffer; ignoring time zones; no "as of" stamp.
 
 ### Q60 ⭐ 🟢 The department headcount chart sums to 1,150, but the HRIS export totals 1,170. How do you find the difference?
-Inline data: Engineering 410, Sales 280, Operations 330, Corporate 150 in the export; the dashboard excludes 20 employees whose department field is blank.
+Inline data: the chart shows Engineering 400, Sales 275, Operations 325, Corporate 150. The HRIS export has 1,170 employees, and 20 of them have a blank department.
 Question: confirm the 20-person gap and decide how to show them.
-**Asked at:** commonly asked (no company-specific report found); HRIS versus report headcount is a gap-fill question (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you reconcile systematically and treat missing values as a category, not silently drop them.
-**Say this in the interview:** "The export adds to 1,170, the chart to 1,150, and the 20 blank-department employees explain the gap exactly. I would show them as 'Unassigned', not hide them."
-**What the data shows:** The export's four departments sum to 1,170. The dashboard counts only employees with a department, so it shows 1,150.
+**Say this in the interview:** "The export has 1,170 employees, the chart adds to 1,150, and the 20 blank-department employees explain the gap exactly. I would show them as 'Unassigned', not hide them."
+**What the data shows:** The chart counts only employees who have a department, so the blank ones drop out.
 **Working:**
-1. Export total: 410 + 280 + 330 + 150 = 1,170.
-2. Dashboard total: 1,150.
+1. Chart total: 400 + 275 + 325 + 150 = 1,150.
+2. Export total: 1,170.
 3. Gap: 1,170 minus 1,150 = 20, equal to the 20 employees with a blank department (1.7% of 1,170).
-4. Check: 1,170 minus 20 blank = 1,150, so nothing else is unexplained.
-**Result:** The 20-person gap is fully explained, by the blank department field. Premise caution: the four department figures already add to 1,170, so the 20 blank-department people cannot also sit in a separate blank row of that export (the export would then total 1,190 and 40 would be unexplained). The consistent reading is that the export has a department for these 20 but the dashboard's department lookup fails for them, so they show blank. I would compare the dashboard's per-department counts with the export's to see which departments lose people, and confirm this reading before telling anyone.
+4. Check: 1,150 + 20 = 1,170, so nothing else is unexplained.
+**Result:** The 20-person gap is fully explained by the blank department field. I would still compare each department's count with the export one by one, because two errors in opposite directions can hide inside a correct-looking total.
 **Caveats / what else I would check:** Are the 20 new joiners awaiting assignment, or data entry errors? Are they in other fields (cost centre)? Do the blank rows differ by location?
 **Next step / recommendation:** Add an "Unassigned" bar with a count of 20, send the list to HR operations to fill the department, and add a check that unassigned stays near zero.
 **Likely follow-ups:** 1) *Why not just exclude them?* Totals would not match the HRIS and people would lose trust. 2) *What if the blank count grows?* Raise it as a data quality issue.
@@ -1073,7 +1073,7 @@ Question: confirm the 20-person gap and decide how to show them.
 ### Q61 ⭐ 🟡 Dashboard sales in INR differ from Finance's INR figure for USD sales. Find the likely cause and decide which to use.
 Inline data: USD 10,000 of sales in the month. Finance converts at one month-average rate of INR 83.00; the dashboard converts each transaction at its daily rate, giving INR 8,36,500.
 Question: how big is the difference in rupees and per cent?
-**Asked at:** commonly asked (no company-specific report found); currency conversion is a gap-fill question (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you can find the method difference and choose a rule by purpose.
 **Say this in the interview:** "The gap is Rs 6,500, about 0.78%, and it comes from daily rates against one average rate. I would use Finance's rule for official reporting and keep the daily view as a labelled analysis."
 **What the data shows:** Finance: 10,000 x 83.00. Dashboard: Rs 8,36,500, which is an effective rate of 83.65.
@@ -1167,7 +1167,7 @@ It returns each category's share within the selection; use ALL in place of ALLSE
 **Common mistakes / traps:** Using ALL when users expect a share of the selection; testing only without a slicer; forgetting DIVIDE for a zero total.
 
 ### Q66 ⭐ 🟡 How do you measure whether a dashboard is actually being used and decide whether to retire it?
-**Asked at:** commonly asked (no company-specific report found); dashboard retirement is a gap-fill differentiator (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Evidence-based housekeeping, and consulting users before removal.
 **Say this in the interview:** "I would look at usage logs for views, unique viewers and recency, ask the owners and users, and retire it in stages if the evidence is clear."
 **Clarify first:** Which dashboards, and over what period (at least one full business cycle, such as a quarter, since some reports are used only at quarter end)? What is the cost of keeping them (refresh load, maintenance, risk)?
@@ -1203,7 +1203,7 @@ It returns each category's share within the selection; use ALL in place of ALLSE
 **Common mistakes / traps:** Assuming a bug; not asking for the filters; ignoring that the user may be seeing a different role.
 
 ### Q68 ⭐ 🔴 A BI tool's approximate distinct count differs by 1.2% from an exact SQL count. When do you accept this and when not?
-**Asked at:** commonly asked (no company-specific report found); approximate distinct counts are a gap-fill differentiator (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Understanding the trade-off between speed and exactness, and the purpose of the number.
 **Say this in the interview:** "I accept a small, known error for exploring large data where speed matters; I do not accept it for numbers that must tie to a record, such as headcount, billing or audit figures."
 **First, clarify / contain:** Confirm the function is approximate (many large-data tools offer one that is faster, with a small error; check the tool's documentation, from memory, unverified). Ask what the number will be used for.
@@ -1220,7 +1220,7 @@ It returns each category's share within the selection; use ALL in place of ALLSE
 **Common mistakes / traps:** Mixing approximate and exact counts in one table; hiding that it is an estimate; assuming the exact SQL is always right (check the join duplicates).
 
 ### Q69 ⭐ 🔴 After a department restructure, last year's department-wise numbers on the dashboard changed. How do you handle history in the model and what do you tell users?
-**Asked at:** commonly asked (no company-specific report found); history of changing dimensions is a gap-fill differentiator (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you know the choice between restating history and keeping it as it was, and can communicate it.
 **Say this in the interview:** "Last year changed because the department names or mappings were overwritten. I would decide with the business whether they want history as it was or restated to the new structure, and keep both views clearly labelled."
 **First, clarify / contain:** Tell users now that history changed because of the restructure. Do not revert or overwrite anything yet; take a copy of the current model.
@@ -1251,3 +1251,40 @@ It returns each category's share within the selection; use ALL in place of ALLSE
 **Likely follow-ups:** 1) *What if you are told to remove it anyway?* Escalate to my manager and the data owner, and record the request. 2) *Can you ever remove a KPI?* Yes, through the agreed change process, with a record and a reason, if it is retired or redefined.
 **Common mistakes / traps:** Quietly complying; refusing rudely; changing thresholds to turn it green.
 
+### Q71 ⭐⭐ 🟡 An AI assistant's summary says revenue grew 20% in September, but your dashboard card shows 5%. What do you do?
+Inline data (six orders): August completed 60,000 and 40,000, cancelled 5,000. September completed 70,000 and 35,000, cancelled 21,000.
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
+**What the interviewer is checking:** Whether you treat an AI answer as something to verify, and can find which rows and rules make the difference.
+**Say this in the interview:** "I would not forward either number until I can reproduce both. I check what each one counted. Here the summary included cancelled orders and the dashboard did not."
+
+**First, clarify / contain:** Hold the summary back from others. Ask what it was reading (which report, table or export), which measure, which dates and filters.
+**What I would check, in order:**
+1. The agreed definition of revenue.
+2. Same dates, filters and data refresh on both sides.
+3. My own recount from the order rows, with and without the status filter.
+4. If the tool wrote a query or formula, read it line by line.
+
+**Code (what you write in the interview):**
+```sql
+SELECT order_month,
+       SUM(amount) AS all_orders,
+       SUM(CASE WHEN status = 'Completed' THEN amount ELSE 0 END) AS completed_only
+FROM orders
+GROUP BY order_month
+ORDER BY order_month;
+```
+Output:
+
+| order_month | all_orders | completed_only |
+|---|---|---|
+| 2026-08 | 105000 | 100000 |
+| 2026-09 | 126000 | 105000 |
+
+**Working:** All orders: 126,000 / 105,000 - 1 = 20%. Completed only: 105,000 / 100,000 - 1 = 5%.
+**Result:** Both sums are arithmetically right; they answer different questions. If revenue means completed orders, 5% is the figure to report.
+**If I find...:** The definition matches the dashboard: correct the summary and say why. The definition should include something the dashboard drops: fix the dashboard. Neither number reproduces: report neither yet, and check the data source and refresh.
+**What I would tell the stakeholder:** "Please use 5%. The 20% included cancelled orders, which we do not count as revenue."
+**Prevent it next time:** Write the definition into the measure name or description, test the assistant with a few questions whose answers you know, and label AI-written summaries.
+
+**Likely follow-ups:** 1) *Where was the assistant wrong?* It used all orders for a question about revenue. 2) *AI tools are not allowed in this exercise. How do you check?* A pivot table with month in rows and status in columns. 3) *What would you never paste into a public AI tool while debugging this?* Real customer rows, names, contacts or unreleased figures. See also {{Q1}} and {{Book 9 Part 9 Q11}}.
+**Common mistakes / traps:** Trusting the summary because it reads well; assuming the dashboard is always right; fixing the gap without agreeing the definition.

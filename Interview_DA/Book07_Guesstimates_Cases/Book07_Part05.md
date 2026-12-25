@@ -16,7 +16,7 @@
 **What I would check, in order:** data validity, then the calendar, then segment cuts, then internal vs external causes. I only start cutting once the definition is agreed.
 **If the answers show...:** a definition change or a calendar quirk means no real drop; a drop in one segment means chase that segment; a drop everywhere points to something global (price, tracking, market).
 **Recommendation:** write the agreed problem statement in one line ("net sales in rupees, all channels, fell 20% month-on-month, from the 12th onward") and confirm it with the interviewer.
-**Likely follow-ups:** 1) *What if the interviewer says "assume nothing is known"?* Say you will assume the data is correct but state the assumption aloud. 2) *Which question matters most?* Definition and baseline, since they can erase the problem.
+**Likely follow-ups:** 1) *What if the interviewer says "assume nothing is known"?* Say you will assume the data is correct but state the assumption aloud. 2) *Which question matters most?* Definition and baseline, since they can erase the problem. 3) *Typical chain:* "Is the data right?" then "Which segment?" then "Your first hypothesis?" then "What do you tell the manager today?" Answer in that order, and end with what you know, what you do not, and when you will update.
 **Common mistakes / traps:** Diving into causes immediately; asking ten unfocused questions; not confirming the baseline period.
 
 ### Q2 ⭐⭐⭐ 🟢 Orders on Tuesdays fell 20% compared with earlier weeks. How do you find out why?
@@ -69,7 +69,7 @@
 - **AOV effect** = (new AOV - old AOV) x new orders. How much we lost from smaller baskets.
 - Volume effect + AOV effect = total revenue change exactly, with no leftover term, because the AOV effect uses the new order count.
 - **Price vs mix inside AOV:** price effect is a change in price for the same item; mix effect is customers moving to cheaper items or smaller baskets (compare the price of the same item across weeks, then the item share).
-**Worked mini-example (numbers from Q12):** orders 20,000 to 18,000 at old AOV ₹250: volume = -2,000 x 250 = -₹5,00,000. New AOV = 40,00,000 / 18,000 = ₹222.22; AOV effect = (222.22 - 250) x 18,000 = -₹5,00,000. Total -₹10,00,000, matching 50,00,000 to 40,00,000.
+**Worked mini-example (numbers from {{Q12}}):** orders 20,000 to 18,000 at old AOV ₹250: volume = -2,000 x 250 = -₹5,00,000. New AOV = 40,00,000 / 18,000 = ₹222.22; AOV effect = (222.22 - 250) x 18,000 = -₹5,00,000. Total -₹10,00,000, matching 50,00,000 to 40,00,000.
 **Practice step:** take any two weeks of revenue and orders and compute both effects in Excel; check they sum to the change.
 **Likely follow-ups:** 1) *Why not use the old AOV in both?* You then get a leftover interaction term that needs explaining. 2) *Does the order matter?* Yes; reversing gives different but still additive splits, so state your convention.
 **Common mistakes / traps:** Leaving a residual; calling a fall in AOV a "price effect" when it is a mix shift; mixing gross and net revenue.
@@ -133,7 +133,7 @@
 7. **Channel and promo:** paid, organic, promo code; catches marketing changes.
 **Rule of thumb:** run each cut as a "contribution to the drop" table (segment drop divided by total drop). A segment with 15% of volume but 60% of the drop is the lead.
 **Likely follow-ups:** 1) *When do you stop?* When 80% of the drop is explained. 2) *What if no cut shows a pattern?* The drop is spread out: suspect a global cause (data, price, season).
-**Common mistakes / traps:** Cutting by many dimensions at once; reading percent change without the volume share; ignoring Simpson's paradox (a total can fall while every segment improves, because the mix shifted; see Q77).
+**Common mistakes / traps:** Cutting by many dimensions at once; reading percent change without the volume share; ignoring Simpson's paradox (a total can fall while every segment improves, because the mix shifted; see {{Q77}}).
 
 ### Q9 ⭐⭐⭐ 🟢 A food-delivery app's revenue last month was ₹5,00,000 (2,000 orders at ₹250 AOV) and this month it is ₹4,00,000 (1,600 orders at ₹250 AOV). By what percent did revenue fall and which driver explains it?
 **Asked at:** commonly asked (no company-specific report found).
@@ -149,7 +149,7 @@
 **Result:** Revenue down 20% (₹1,00,000), 100% explained by order volume; AOV effect is zero.
 **Check:** 1,600 x 250 = 4,00,000. Also 0.8 x 1.0 = 0.8, a 20% fall.
 **Caveats:** This only says volume fell, not why; next split orders into customers x orders per customer, and by funnel and segment.
-**Likely follow-ups:** 1) *What do you do next?* Split the order fall by segment and funnel. 2) *If AOV also fell?* Use the volume/AOV split (Q4).
+**Likely follow-ups:** 1) *What do you do next?* Split the order fall by segment and funnel. 2) *If AOV also fell?* Use the volume/AOV split ({{Q4}}).
 **Common mistakes / traps:** Dividing by this month's revenue (25%); looking for a price cause when AOV is flat.
 
 ### Q10 ⭐⭐⭐ 🟢 How do you decide which hypothesis to test first when you have ten possible causes and little time?
@@ -271,7 +271,7 @@
 3. Tuesday alone: 200 / 1,000 = 20%.
 **Result:** About 2.9% weekly; 20% for that day.
 **Check:** Tuesday 800 + other six days 6,000 = 6,800.
-**Caveats:** Urgency depends on three things: does it repeat next Tuesday? Is it outside normal noise (see Q45, where 800 is far outside the usual range of about 980 to 1,020)? Is a cause plausible and growing (a bug, an outage)? My plan: 30-minute check of platform and release logs now, escalate if it repeats or spreads. Also compare Tuesday with Tuesday, not with other days.
+**Caveats:** Urgency depends on three things: does it repeat next Tuesday? Is it outside normal noise (see {{Q45}}, where 800 is far outside the usual range of about 980 to 1,020)? Is a cause plausible and growing (a bug, an outage)? My plan: 30-minute check of platform and release logs now, escalate if it repeats or spreads. Also compare Tuesday with Tuesday, not with other days.
 **Likely follow-ups:** 1) *What if it were Friday, the biggest day?* The weekly impact would be larger, so more urgent. 2) *What if it is the start of a trend?* Watch a second Tuesday.
 **Common mistakes / traps:** Calling it a 20% weekly drop; ignoring it completely because the week looks fine.
 
@@ -322,9 +322,9 @@
 3. Cities and platforms: one city suggests local events, all suggests technical.
 4. Backfilled data: did the numbers rise later (late events)?
 5. Next-day orders: was there a catch-up (delayed demand) or are they truly lost?
-**If the data shows...:** a block of missing hours plus an outage ticket, estimate lost orders (hours x normal rate x drop) and move on; a data gap that fills in later means no business loss; no technical cause and a pattern recurring on Tuesdays means start the weekday investigation (Q20).
+**If the data shows...:** a block of missing hours plus an outage ticket, estimate lost orders (hours x normal rate x drop) and move on; a data gap that fills in later means no business loss; no technical cause and a pattern recurring on Tuesdays means start the weekday investigation ({{Q20}}).
 **Recommendation:** document the cause, add an alert, and watch the next two Tuesdays.
-**Likely follow-ups:** 1) *Is it worth a full analysis?* Only if it repeats or the loss is material. 2) *How do you separate lost from delayed?* See Q74.
+**Likely follow-ups:** 1) *Is it worth a full analysis?* Only if it repeats or the loss is material. 2) *How do you separate lost from delayed?* See {{Q74}}.
 **Common mistakes / traps:** Over-investigating one blip; assuming a business cause before ruling out data issues.
 
 ### Q20 ⭐⭐⭐ 🟡 Orders are down 20% only on Tuesdays and normal on other days. List the weekday-specific hypotheses you would test, grouped by demand, supply, operations, marketing and data.
@@ -358,7 +358,7 @@
 6. **Test and size:** how many orders each cause explains; stop at about 80%.
 7. **Communicate:** headline, size, evidence, action, owner.
 **What I would check, in order:** the steps above, each as one query or chart.
-**If the data shows...:** a rise in cancellations means operations (Q17); a fall in new customers means acquisition (Q15); a data gap means fix the pipeline and republish.
+**If the data shows...:** a rise in cancellations means operations ({{Q17}}); a fall in new customers means acquisition ({{Q15}}); a data gap means fix the pipeline and republish.
 **Recommendation:** share a one-page finding with the action and a metric and date to confirm recovery, and add an alert for next time.
 **Likely follow-ups:** 1) *What if you have only 30 minutes?* Validate, then the biggest-contribution cut. 2) *Who do you tell first?* The owner of the affected area.
 **Common mistakes / traps:** Skipping validation; presenting causes without sizes; no recommendation.
@@ -619,7 +619,7 @@
 **Example:** Orders 1,000 per day, then 800 for one day: dip. 1,000 then 800 every day from the 15th: step. 1,000 falling about 2% a week: slope; after 10 weeks about 817.
 **Practice step:** Plot any metric by day and label each pattern, then list two causes for each.
 
-**Likely follow-ups:** (1) Which is hardest? Gradual, because there is no date to anchor. (2) How do you tell a step from noise? Compare to normal variation (see Q45).
+**Likely follow-ups:** (1) Which is hardest? Gradual, because there is no date to anchor. (2) How do you tell a step from noise? Compare to normal variation (see {{Q45}}).
 **Common mistakes / traps:** Treating a dip with long-run strategy work; searching for a "date" in a gradual decline.
 
 ### Q36 ⭐⭐ 🟢 How do you size the impact of a hypothesis so you know whether it explains the whole drop?
@@ -634,7 +634,7 @@
 **Example (illustrative):** Orders fell 10,000 to 8,000 (drop 2,000). Hypothesis A: Tuesday partner restaurants closed; affected Tuesday orders 1,000, down 20%, impact 200, which is 200 / 2,000 = 10% of the drop. Hypothesis B: Android bug; Android baseline 6,000, down 15%, impact 900, which is 45%. Together 55%, so 45% remains unexplained and needs more hypotheses.
 **Practice step:** For your last three hypotheses, write "who is affected x how much" and the share explained.
 
-**Likely follow-ups:** (1) What if hypotheses overlap? Use mutually exclusive segments. (2) When to stop? See Q41.
+**Likely follow-ups:** (1) What if hypotheses overlap? Use mutually exclusive segments. (2) When to stop? See {{Q41}}.
 **Common mistakes / traps:** Testing a hypothesis without ever sizing it; summing above 100% from overlap; sizing percent changes instead of volumes.
 
 ### Q37 ⭐⭐ 🟢 What are leading and lagging indicators, and how do they help diagnose a decline in orders?
@@ -647,7 +647,7 @@
 - Leading: early signals that predict them (visits, searches, cart adds, signups, ratings, delivery time).
 - For diagnosis, line up the series by date. The earliest one to bend points at the origin.
 - HR analogy: attendance dips and late logins lead; attrition lags.
-**Example (illustrative):** Delivery time rose in week 1, ratings fell in week 2, repeat orders fell in week 3, orders in week 4. The chain suggests delivery time is the root, though it still needs testing (Q47, Q56).
+**Example (illustrative):** Delivery time rose in week 1, ratings fell in week 2, repeat orders fell in week 3, orders in week 4. The chain suggests delivery time is the root, though it still needs testing ({{Q47}}, {{Q56}}).
 **Practice step:** Pick one lagging metric and write three leading indicators and the data source for each.
 
 **Likely follow-ups:** (1) Can an indicator be both? Yes, depending on the question; revenue leads profit. (2) Danger? Leading metrics may not truly predict; check the lag historically.
@@ -701,7 +701,7 @@
 **Check:** 5,000 x 4 = 20,000 and 5,000 x 5 = 25,000.
 **Caveats:** Note the premise says the per-Tuesday figures are equal, so the stated drop is arithmetic only. The other weekdays also have different counts in different months, so compare per-day or same-weekday averages for them too.
 
-**Likely follow-ups:** (1) How to avoid it in dashboards? Show orders per day or per same-weekday. (2) What about a 28-day versus 31-day month? Use per-day (see Q72).
+**Likely follow-ups:** (1) How to avoid it in dashboards? Show orders per day or per same-weekday. (2) What about a 28-day versus 31-day month? Use per-day (see {{Q72}}).
 **Common mistakes / traps:** Calling 25,000 to 20,000 a drop; running a long investigation on a calendar artefact.
 
 ### Q41 ⭐⭐ 🟢 How do you decide that a root-cause analysis is finished and you can recommend an action?
@@ -806,7 +806,7 @@
 **Check:** Even with the population SD (11.5, dividing by 8 instead of 7) the answer is about -17.5 SDs. Even if SD were 50, 800 would still be -4 SDs.
 **Caveats:** Eight points is a small sample; check it was not a holiday or a data delay; if usual levels trend or have seasonality, compare with the trend-adjusted expectation.
 
-**Likely follow-ups:** (1) What would be within noise? About 965 to 1,035. (2) Next step? Confirm data completeness, then cut by segment (Q19, Q20).
+**Likely follow-ups:** (1) What would be within noise? About 963 to 1,037. (2) Next step? Confirm data completeness, then cut by segment ({{Q19}}, {{Q20}}).
 **Common mistakes / traps:** Quoting only "20% lower" without a noise scale; using a very short history; not checking holiday or data issues.
 
 ### Q46 ⭐⭐ 🟡 Ride requests were 1,00,000 in both weeks. Driver acceptance fell from 85% to 70% and 95% of accepted rides are completed in both weeks. By what percent did completed rides fall and where do you look?
@@ -860,7 +860,7 @@
 1. Last month: 50,000 x 0.40 = 20,000 approved; x 0.90 = 18,000 disbursed.
 2. This month: 48,000 x 0.32 = 15,360 approved; x 0.90 = 13,824 disbursed.
 3. Change: 13,824 / 18,000 - 1 = -23.2% (4,176 fewer loans).
-4. Split by stage: applications 48,000/50,000 = -4%; approval 32/40 = -20%; disbursal rate 0%.
+4. Split by stage: applications 48,000 versus 50,000 = -4%; approval rate 32% versus 40% = -20%; disbursal rate unchanged (0%).
 **Result:** 18,000 to 13,824, -23.2%. Driver: approval rate (-20%), with applications adding a small -4%.
 **Check:** 0.96 x 0.80 x 1.00 = 0.768, which is -23.2%. Matches.
 **Caveats:** The approval rate fell 8 percentage points (40% to 32%), which is a 20% relative fall; do not mix the two. Next, ask why: stricter credit rules, a riskier applicant mix (for example a new marketing channel), or a model or data-feed problem.
@@ -912,7 +912,7 @@
 - Pipeline: missing events (for example a tracking bug in a new app version) would shrink the dashboard but not payments, which come from the bank side.
 - Match order IDs: a join of the two lists gives orders in both, only in dashboard, only in settlement.
 **If the data shows...:** Many settled orders with no dashboard event: tracking or pipeline bug, and the real drop is near 2%. Dashboard orders exist but payments do not: payment failures; real revenue is fine only if retries succeed. IDs match and both drop: then the real drop is real and the 2% is a timing lag.
-**Numeric illustration (assumed):** Dashboard 10,000 to 8,000 (-20%); settled 9,000 to 8,820 (-2%). The 1,800-order gap in the second period would be the lost events.
+**Numeric illustration (assumed):** Dashboard 10,000 to 8,000 (-20%); settled 9,000 to 8,820 (-2%). At the earlier ratio of dashboard to settled orders (10,000 to 9,000), 8,820 settled orders should show as about 9,800 on the dashboard, so about 1,800 events are missing.
 **Recommendation:** Do not act on the 20% until the ID-level reconciliation is done; fix the source and set an automated daily check between the two.
 **Likely follow-ups:** (1) Which is the "truth"? Money from the bank is usually the stronger record. (2) How often to reconcile? Daily.
 **Common mistakes / traps:** Picking the number you like; ignoring settlement lag; comparing different date fields.
@@ -944,7 +944,7 @@
 **Result:** Not a drop; about 5.9% above the seasonal expectation. The seasonally adjusted figure is 90 / 0.85 = 105.9.
 **Check:** 105.9 is above the average of 100, so adjusted demand is healthy.
 **Caveats:** The index is assumed to come from several past years; check it is stable, and whether trend growth is already in the 100. Also compare with last November.
-**Likely follow-ups:** (1) What if the index is based on one year? Weak; use more. (2) What about a trend? Add it (see Q67).
+**Likely follow-ups:** (1) What if the index is based on one year? Weak; use more. (2) What about a trend? Add it (see {{Q67}}).
 **Common mistakes / traps:** Comparing a festive or slow month with the yearly average; using the index the wrong way round (dividing when you should multiply to get expected).
 
 ### Q54 ⭐⭐ 🟡 A company raised its price by 10% and volume fell by 8%. Did revenue fall? Compute the change and say what else you would check before blaming the price rise.
@@ -1002,7 +1002,7 @@
 **Structure:** Internal causes first (release, price, stock); then external-footprint checks.
 **What I would check, in order:**
 - Timing: does the decline begin at the launch date, as a step, not a slow slide?
-- Geography: compare launch cities with others (difference-in-differences: the change in launch cities minus the change in other cities; see Q63).
+- Geography: compare launch cities with others (difference-in-differences: the change in launch cities minus the change in other cities; see {{Q63}}).
 - Who left: customers who used us weekly and stopped, rather than new customers failing to arrive; the lost customers' last orders.
 - Our own funnel: if conversion and delivery time are stable but new-user installs and returning users fall, the cause is outside.
 - Competitor's offers: any discount or ad spike on the same dates (outside data, optional).
@@ -1126,7 +1126,7 @@
 **Explain simply:**
 - Compare like with like: Tuesday against previous Tuesdays, not Tuesday against Monday.
 - Expected band: mean and spread of the last 8 same-weekdays. Example (assumed): past Tuesdays average 10,000 with a standard deviation (typical swing) of about 200; the alert line at the mean minus 3 swings is about 9,400, so 8,000 would trigger immediately (exactly 10 swings below).
-- Use hourly checks as well, so a drop is seen within hours; adjust for data lag (see Q59).
+- Use hourly checks as well, so a drop is seen within hours; adjust for data lag (see {{Q59}}).
 - Alert on drivers too: active restaurants, delivery time, app errors, payment success, not just orders.
 - Automatic split: every alert shows which city, platform, app version and category is responsible.
 - Reduce noise: minimum size, holidays calendar, and a weekly review of false alarms.
@@ -1140,7 +1140,7 @@
 **What the interviewer is checking:** Whether you know observational methods and their assumptions.
 **Say this in the interview:** "Without a randomised test I need a credible comparison group: customers or regions that were not affected, or the same customers before and after against a forecast. Each method relies on an assumption I would state."
 **Explain simply:**
-- Difference-in-differences: compare affected and unaffected groups before and after (see Q63); needs parallel trends.
+- Difference-in-differences: compare affected and unaffected groups before and after (see {{Q63}}); needs parallel trends.
 - Staggered rollout: if the change reached regions at different dates, compare treated and not-yet-treated regions.
 - Interrupted time series: model the trend and seasonality before the change, project it forward, and read the gap after the change as the effect; needs no other change at that date.
 - Matched groups: compare customers who lost benefits with similar customers who did not (similar order history, city, tenure).
@@ -1348,7 +1348,7 @@
 - Mechanism: price change passed to customers? Compliance steps added at checkout?
 **What I would check, in order:** Daily orders around the date; split affected versus unaffected; price and conversion at checkout; competitors under the same rule.
 **If the data shows...:** Affected group drops, control flat, starts at the date: likely the rule. Everything drops everywhere: look elsewhere. Pre-announcement spike then dip: pull-forward, temporary.
-**Recommendation:** Quantify as the difference between affected and unaffected groups' change (difference-in-differences: the change in the affected group minus the change in the unaffected group, see Q63) and recommend a price or process response.
+**Recommendation:** Quantify as the difference between affected and unaffected groups' change (difference-in-differences: the change in the affected group minus the change in the unaffected group, see {{Q63}}) and recommend a price or process response.
 **Likely follow-ups:** (1) Why a control group? To remove seasonality. (2) Pull-forward? Compare total over the combined weeks.
 **Common mistakes / traps:** Assuming causation from timing; using no control group.
 
@@ -1508,3 +1508,15 @@
 **Likely follow-ups:** (1) Why not just split 50-50? It ignores size. (2) Is Shapley exact? It is a fair convention, not proof of cause.
 **Common mistakes / traps:** Adding solo effects and expecting 100%; claiming precise shares without a control.
 
+### Q92 ⭐⭐ 🟡 You may use an AI assistant in a root-cause case round. It says "orders fell because you raised prices". How do you use it and check it?
+**Asked at:** commonly asked (no company-specific report found); a typical AI-allowed variant of the root-cause case, unverified as any company's question.
+**What the interviewer is checking:** Whether you treat the AI's answer as a hypothesis, test it with data, and keep private data out of the tool.
+**Say this in the interview:** "I would first confirm the rules. I would use the assistant to list causes and draft queries, without pasting any customer data. Its 'because of price' is only a guess until I compare what was repriced with what was not."
+**Clarify first:** Is AI allowed, and which tool? What may I share with it? Which products had the price change, and on what date?
+**Structure:** Treat the claim as one branch of the tree: did the fall start after the price date, is it concentrated in repriced products, and what else changed then?
+**What I would check, in order:** data completeness; the date the fall started; repriced against non-repriced products; other changes (stock, app release, competitor, festival); the figures and code the AI produced.
+**Numeric work (assumed):** Total orders fell from 10,000 to 8,000 (-20%). Repriced products fell from 4,000 to 3,120 (-22%). Unchanged products fell from 6,000 to 4,880 (about -18.7%). If repriced products had fallen like the others, they would be at about 3,253, so price explains only about 133 of the 2,000 lost orders (about 7%).
+**If the data shows...:** Both groups fall about equally: price is not the main cause. Only repriced products fall, starting on the price date: price is a strong suspect, to be confirmed with a controlled test.
+**Recommendation:** Say what the AI suggested, what you tested and what you rejected. Here, look for a wider cause before reversing the price.
+**Likely follow-ups:** 1) *AI is banned in this round, what changes?* Nothing in the logic; you build the tree and the comparison yourself. 2) *Is this comparison proof?* No, repriced products may differ from the rest; see {{Book 9 Part 9 Q60}}. 3) *How do you prepare for such rounds?* See {{Book 9 Part 9 Q100}}.
+**Common mistakes / traps:** Repeating the AI's cause as fact; pasting real company data into a public tool; not being able to explain the query it wrote.

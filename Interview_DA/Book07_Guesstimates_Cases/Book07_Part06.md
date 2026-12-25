@@ -593,7 +593,7 @@ Data: last year 100 units sold at Rs 100 each; this year 120 units at Rs 90 each
 **Result:** Price -Rs 1,200, volume +Rs 800, total -Rs 400.
 **Check:** -1,200 + 800 = -400, matching steps 1 to 3.
 **Caveats:** Order matters. Using last year's units for price and this year's contribution for volume gives a different split; only the total is order-free. Say which convention you used.
-**Likely follow-ups:** 1) *Was the price cut worth it?* Not here: it lost Rs 400. Break-even volume at Rs 30 contribution is 133 units. 2) *Add mix?* Split volume further by product.
+**Likely follow-ups:** 1) *Was the price cut worth it?* Not here: it lost Rs 400. Break-even volume at Rs 30 contribution is about 133.3, so 134 units. 2) *Add mix?* Split volume further by product.
 **Common mistakes / traps:** Using revenue instead of contribution; changing the convention midway; a split that does not add to the total.
 
 ### Q32 ⭐⭐ 🟡 Edtech course: what is the contribution per sale, and how many sales a month are needed to cover fixed costs?
@@ -631,7 +631,7 @@ Data: billing Rs 450 per productive hour; 160 paid hours per agent per month; ut
 **Result:** Loss of Rs 4,600 per agent per month; break-even needs about 76.4% utilisation (about 122 productive hours), roughly 6.4 points more.
 **Check:** 0.7639 x 72,000 = Rs 55,000. Alternatively, a billing rate of 55,000 / 112 = Rs 491 per hour would break even at 70%.
 **Caveats:** 100% utilisation is not achievable; most centres run well below it. Billing rate, shrinkage and attrition (HR levers) all move the answer.
-**Likely follow-ups:** 1) *Options?* Lift utilisation, raise the rate, cut cost per agent through scheduling. 2) *Fix at a team of 200?* Loss of Rs 9.2 lakh a month.
+**Likely follow-ups:** 1) *Options?* Lift utilisation, raise the rate, cut cost per agent through scheduling. 2) *What is the loss for a team of 200?* Rs 9.2 lakh a month.
 **Common mistakes / traps:** Using paid hours as billable hours; comparing monthly cost to hourly rate; forgetting overheads in "fully loaded".
 
 ### Q34 ⭐⭐ 🟡 A marketplace cuts its seller commission from 15% to 12% to attract sellers. By how much must GMV grow to keep commission revenue unchanged?
@@ -794,8 +794,8 @@ Data: non-members order 3 times a month and pay a delivery fee of Rs 40 that equ
 2. Payback at maturity: A = 3 / 1.25 = 2.4 months; B = 1.5 / 1.2 = 1.25 months.
 3. Yearly return per rupee: A = 15 / 3 = 5.0 times; B = 14.4 / 1.5 = 9.6 times.
 4. Time to reach maturity, then adjust payback (a slower ramp-up hurts both).
-**If the data shows...:** B reaches maturity slower, or the contribution figure of Rs 40 is unproven: A's volume may win. If cash is limited, B wins; if cash is available, launch both and A larger.
-**Numeric work (if data given):** Results above. A earns Rs 5 lakh more a month than B (Rs 1.25 crore versus Rs 1.2 crore); B costs half.
+**If the data shows...:** B reaches maturity slower, or the contribution figure of Rs 40 is unproven: A's volume may win. If cash is limited, B wins; if cash is available, launch both, with A as the bigger bet.
+**Numeric work (if data given):** A earns Rs 5 lakh more a month than B (Rs 1.25 crore versus Rs 1.2 crore); B costs half.
 **Recommendation:** Launch B first for faster payback and lower risk, A next; then track actual orders and contribution against these plan numbers.
 **Likely follow-ups:** 1) *What if A had far more growth potential?* A longer-term upside could justify A. 2) *Unit-economics risk?* Contribution per order often falls with competition.
 **Common mistakes / traps:** Picking A because the order volume is larger; ignoring ramp-up time; using maturity numbers as month-1 numbers.
@@ -875,7 +875,7 @@ Data: 4,000 new users a month and 4% monthly churn give a steady 100,000 users. 
 3. Option 2: 5,000 / 0.04 = 1,25,000 (+25%).
 **Result:** Option 1 (churn to 3%) gives about 1,33,000 users, versus 1,25,000 for Option 2.
 **Check:** At 3% churn, leavers = 0.03 x 1,33,333 = 4,000, matching arrivals.
-**Caveats:** The model assumes constant churn; reaching steady state takes time (about 1 / churn months, so 33 months at 3%), so acquisition shows results faster. Cost of each option is not given; a 1-point churn cut may cost more than 25% more marketing. Newer users usually churn faster than older ones.
+**Caveats:** The model assumes constant churn; reaching steady state is slow, because each month closes only the churn share of the remaining gap (at 3% churn, about half the gap in 23 months and 63% in 33 months), so acquisition shows results faster. Cost of each option is not given; a 1-point churn cut may cost more than 25% more marketing. Newer users usually churn faster than older ones.
 **Likely follow-ups:** 1) *Which is faster?* Acquisition. 2) *What would change your mind?* Cost per point of churn reduction versus cost per new user.
 **Common mistakes / traps:** Adding the percentages; ignoring the time to reach the steady state; ignoring cost.
 
@@ -950,7 +950,7 @@ Data: Rs 10 lakh spend brings 1,000 users; Rs 20 lakh in total brings 1,600 user
 **Asked at:** commonly asked (no company-specific report found); PhonePe is listed in research/interview_processes.md as a payments-company interview pattern (prep-site level, unverified).
 **What the interviewer is checking:** Whether you separate the free payment "hook" from the products that actually earn money, and can name unit-economics metrics.
 **Say this in the interview:** "Payments are the front door, not the shop. I would earn on things users do after they trust the app (loans, insurance, investments, merchant tools, ads), and track revenue per active user against cost per active user."
-**Clarify first:** Is the zero fee a rule we cannot change (assume yes, a regulatory or market norm; unverified)? Do we have a user base to cross-sell? Time horizon (3 years)?
+**Clarify first:** Is the zero fee a rule we cannot change (assume yes for this case)? Rules are moving: news reports say NPCI (the UPI network operator) announced in September 2026 a 0.4% fee on some merchant payments above Rs 2,000, but its start was deferred and no date had been set as of 22 December 2026 (search snippets; check the latest). Do we have a user base to cross-sell? Time horizon (3 years)?
 **Structure:**
 - Revenue: (1) lending and credit-on-UPI, where a partner bank pays a commission; (2) insurance and mutual-fund distribution; (3) merchant services (soundbox, the small speaker that announces payments to shopkeepers; billing software; working-capital loans); (4) ads and brand offers; (5) bill-pay and recharge commissions.
 - Cost: payment processing and bank charges, fraud and support, cashback, marketing.
@@ -958,7 +958,7 @@ Data: Rs 10 lakh spend brings 1,000 users; Rs 20 lakh in total brings 1,600 user
 **Numeric work (assumed, approximate, unverified):** 1 crore monthly active users. Loans: 3% take a Rs 20,000 loan a year, partner pays 2% = Rs 400, so 3 lakh x Rs 400 = Rs 12 crore, about Rs 12 per user a year. Add assumed Rs 8 (insurance, funds), Rs 6 (ads), Rs 25 (merchant services) = about Rs 51 per user a year. If cost to serve is Rs 4 a month = Rs 48 a year, the app is only just positive. Lever size matters more than the exact figures.
 **If the data shows...:** high usage but under 2% taking any second product means the cross-sell is weak, fix product fit before buying users. Revenue per user above cost per user and rising means scale will make profit.
 **Recommendation:** Track revenue per monthly active user minus cost per monthly active user, share of users with 2+ products, 30/90-day retention, cashback as a percentage of revenue, and CAC payback in months. Aim for contribution positive per user before scaling marketing.
-**Likely follow-ups:** 1) *Which lever first?* The one with highest revenue per user and least regulatory risk, usually merchant services. 2) *Why not charge a small fee?* Users switch to a free rival.
+**Likely follow-ups:** 1) *Which lever first?* The one with highest revenue per user and least regulatory risk, usually merchant services. 2) *Why not charge a small fee?* Users may switch to a free rival, and payment charges are bound by regulator and network rules, not set by one app alone.
 **Common mistakes / traps:** Counting payment volume (the total rupees moved) as revenue; ignoring that cashback can exceed all earnings; listing ideas with no sizing.
 
 ### Q52 ⭐⭐ 🟡 A SaaS growth case: new-logo growth has slowed but net revenue retention is 115%. Where do you put effort, and why?
@@ -970,7 +970,7 @@ Data: Rs 10 lakh spend brings 1,000 users; Rs 20 lakh in total brings 1,600 user
 **What I would check, in order:** gross revenue retention (excluding upgrades); expansion by segment; new-logo funnel (leads, win rate, sales cycle); CAC payback for new versus expansion; concentration (are a few large accounts driving the 115%?).
 **If the data shows...:** expansion concentrated in a few big accounts means NRR is fragile, so do not relax. Broad expansion with low churn means invest in upsell and customer success. Slowdown from weak leads means fix marketing or ideal-customer targeting.
 **Numeric work:** Starting revenue 1,000 with zero new logos becomes 1,150, a 15% rise from the base alone.
-**Recommendation:** Split effort roughly toward expansion now (cheapest growth) while repairing the funnel, since without new logos the expansion pool stops growing in a couple of years. Measure NRR, gross retention, new-logo count and CAC payback quarterly.
+**Recommendation:** Split effort roughly toward expansion now (cheapest growth) while repairing the funnel, since without new logos the expansion pool will eventually stop growing. Measure NRR, gross retention, new-logo count and CAC payback quarterly.
 **Likely follow-ups:** 1) *Is 115% good?* Generally strong, but it depends on segment and is unverified as a benchmark. 2) *Why gross retention too?* NRR can hide churn behind upsell.
 **Common mistakes / traps:** Reading NRR as growth including new logos; ignoring churn hidden by expansion; abandoning acquisition entirely.
 
@@ -1019,11 +1019,11 @@ Data: a typical driver generates Rs 3,000 of fares a day; commission model takes
 **Likely follow-ups:** 1) *Adverse selection?* Yes, high earners opt in, low earners stay. 2) *Fix?* A tiered fee or a cap.
 **Common mistakes / traps:** Comparing only at the average; forgetting the platform's revenue falls; ignoring that a flat fee is a cost on slow days.
 
-### Q56 ⭐⭐ 🔴 How would you decide whether to enter the 10-minute grocery delivery market in a new city? Give a structure, the numbers you need and a decision rule.
+### Q56 ⭐⭐ 🔴 How would you decide whether to enter the quick-commerce (very fast grocery delivery) market in a new city? Give a structure, the numbers you need and a decision rule.
 **Asked at:** commonly asked (no company-specific report found); market-entry cases appear at Mu Sigma and Fractal per prep-site material in the sources file (unverified).
 **What the interviewer is checking:** A structured entry test with explicit numbers and a go or no-go rule.
 **Say this in the interview:** "I would test demand, store economics, competition and cash needed, and go only if a store can break even within a set number of months."
-**Clarify first:** Is this our first city or are we expanding? Budget and time limit? Own dark stores or partners?
+**Clarify first:** Is this our first city or are we expanding? Budget and time limit? Own dark stores or partners? What delivery time will we promise? (News reports say large Indian apps dropped "10-minute" branding in January 2026 after a government push, so I would not build the case on that promise; search snippets.)
 **Structure:** Market (households, income, density); demand (users, order frequency); store economics; competition; capability and capital.
 **What I would check, in order:** population density and affluent households in delivery radius; competitor presence; rider supply and rents; contribution per order in similar cities.
 **Numeric work (assumed, illustrative):** 4 lakh reachable households; 10% active users x 4 orders a month = 1.6 lakh orders a month = about 5,333 a day. Dark store fixed cost Rs 5 lakh a month = Rs 16,667 a day; contribution Rs 25 an order, so break-even is about 667 orders a day per store. The city supports about 8 stores at break-even volume (5,333 / 667), or about 5 stores running at 1,000 orders a day.

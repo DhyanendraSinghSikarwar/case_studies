@@ -174,7 +174,7 @@ Inline data: dashboard 5,000; CRM 4,600.
 ### Q11 ⭐⭐⭐ 🟡 A payroll file has one salary of 9,50,00,000 per annum while every other value is between 3 and 40 lakh. How do you decide what to do with it?
 **Asked at:** commonly asked (no company-specific report found); outlier handling is a standard theme (unverified).
 **What the interviewer is checking:** That you investigate an outlier before deleting or keeping it.
-**Say this in the interview:** "9,50,00,000 is 9.5 crore, about 24 times the next possible maximum. I would first check whether it is a typing error, a unit error or a real executive package, and not delete it blindly."
+**Say this in the interview:** "9,50,00,000 is 9.5 crore, about 24 times the highest normal salary. I would first check whether it is a typing error, a unit error or a real executive package, and not delete it blindly."
 **First, clarify / contain:** Keep the raw file. Do not delete or edit the row yet. Check the figure: 9,50,00,000 / 40,00,000 is 23.75 times the highest normal value.
 **What I would check, in order:**
 1. Employee, grade and role: is the person plausible for such a package (leadership, a joining or retention bonus counted as salary)?
@@ -202,7 +202,7 @@ Inline data: orders before join 10,000; rows after join 10,900.
 **Result:** Likely a fan-out (rows multiplied) from duplicate keys in the customers table; 900 extra rows. (Not certain: it could also be a join on a non-key column.)
 **Caveats / what else I would check:** The customers table may be a history table with one row per address change; revenue totals are now overstated by the repeated orders; a join on the wrong column can also multiply rows.
 **Next step / recommendation:** Reduce customers to one row per ID (keep the current record), rejoin, and confirm the row count returns to 10,000 and revenue matches the orders table.
-**Likely follow-ups:** 1) *Could it be a LEFT JOIN issue?* A left join keeps at least all orders; rows only rise with repeated keys. 2) *What if the count fell?* An inner join dropped unmatched orders.
+**Likely follow-ups:** 1) *Could it be a LEFT JOIN issue?* A left join keeps at least all orders; rows only rise with repeated keys. 2) *What if the count fell?* An inner join dropped unmatched orders. *Typical chain (live SQL round):* *Read your query aloud.* "For each customer ID I count the rows and show only IDs with more than one." *What does one row of each table mean?* One order in orders; it should be one customer in customers. *Did the join multiply rows?* Yes, 10,000 became 10,900. *How do you check the total?* Sum revenue before and after the join; after the fix the two must match.
 **Common mistakes / traps:** Not checking row counts after a join; using DISTINCT to hide the problem; not checking the totals.
 
 ### Q13 ⭐⭐⭐ 🟡 The dashboard shows total revenue of 12,40,000 while Finance's ledger shows 11,98,000 for the same month. What is the gap in rupees and as a percentage of the Finance figure, and what are the first causes you check?
@@ -415,7 +415,7 @@ Inline data: order timestamp 2025-03-31 20:00 UTC; IST is UTC+5:30.
 4. Check for IDs that are legitimately different (e.g. 453 and 00453 both existing in the master).
 **If I find...:** Fixed width everywhere: rebuild with `=TEXT(A2,"00000")` and match again. Original available: re-import, no repair needed. Mixed widths or both 453 and 00453 in the master: do not pad blindly; ask the HRIS owner for the rule.
 **What I would tell the stakeholder:** "The lookup failed because Excel stripped the leading zeros from employee IDs. I have restored them from the original export and the match rate is back to X%. Nothing in the HR master was changed. I will share the file only as CSV with the ID column set to text."
-**Prevent it next time:** Treat IDs as text in every tool; share through a database, a CSV with a documented schema, or Power Query rather than manual opens.
+**Prevent it next time:** Treat IDs as text in every tool; share through a database, a CSV with a documented schema, or Power Query rather than manual opens. Excel for Microsoft 365 and Excel 2024 also have "Automatic Data Conversion" options that can stop leading zeros being removed; importing the column as Text is still the safer habit.
 **Likely follow-ups:** 1) Why not just convert the master to numbers? Leading zeros may be meaningful and other systems expect them. 2) How do you test the fix? Count unmatched IDs before and after.
 **Common mistakes / traps:** Padding to the wrong width; formatting the cell as "00000" (display only, the stored value is still a number); saving the damaged file over the original.
 
@@ -513,7 +513,7 @@ Inline data: submissions 800; unique emails 765; invited 1,000.
 
 **First, clarify / contain:** Ask the source team which systems feed the file and which countries or entities bill in USD. Do not convert anything before the rule is confirmed.
 **What I would check, in order:**
-1. Plot or bucket the values: a cluster of small values beside a cluster of large ones suggests two currencies (a USD price is often about 80 times smaller; the rate is an assumption to confirm).
+1. Plot or bucket the values: a cluster of small values beside a cluster of large ones suggests two currencies (the same price written in USD is smaller by roughly the exchange rate, about 90 times or more in late 2026; confirm the actual rate with finance).
 2. Compare the same product's price across rows.
 3. Cross-tab values against country, entity or customer type.
 4. Check against a control total from finance.
@@ -810,7 +810,7 @@ Inline data: records 1,000; mandatory fields 5; nulls per field 20, 150, 0, 30, 
 **Common mistakes / traps:** Dropping negatives (overstates sales); flipping the sign (double counts).
 
 ### Q48 ⭐⭐ 🟡 An attrition analysis was built from a file of current employees only. What is wrong with that, and how do you fix it?
-**Asked at:** commonly asked (no company-specific report found); the sources list survivorship in attrition files as a gap-fill question (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you see survivorship bias: you cannot measure leavers from a list of stayers.
 **Say this in the interview:** "A file of current employees contains only people who stayed, so it cannot show who left. I would rebuild it from a full employee history, including leavers, with joining and exit dates."
 
@@ -853,12 +853,12 @@ Inline data: records 1,000; mandatory fields 5; nulls per field 20, 150, 0, 30, 
 
 **First, clarify / contain:** Close the file without saving. Saving a CSV from Excel can overwrite the original with the damaged values. Keep a copy of the untouched CSV.
 **What I would check, in order:**
-1. Click a cell: if the formula bar shows the full number (for example 123456789012), only the display is wrong. If it shows zeros at the end (for example 123457000000), digits were already lost. A CSV saved from Excel writes the shortened display value, which is how damage becomes permanent; IDs of more than about 15 digits are cut even on opening (from memory, unverified).
+1. Click a cell: if the formula bar shows the full number (for example 123456789012), only the display is wrong. If it shows zeros at the end (for example 123457000000), digits were already lost. A CSV saved from Excel writes the shortened display value, which is how damage becomes permanent; IDs longer than 15 digits lose the extra digits as soon as Excel reads them as numbers.
 2. Open the original CSV in a text editor to confirm the full IDs are there.
 3. Re-import with Data > From Text/CSV (or Power Query) and set the ID column type to Text.
 4. Count digits: `=LEN(A2)` should be the same for every row (for example 12).
 5. Check for lost leading zeros and duplicates created by rounding.
-**If I find...:** Display only: widen the column or set the format to Number with 0 decimals, then re-import as Text anyway. Digits already replaced by zeros: they cannot be recovered from the damaged file (Excel keeps about 15 significant digits, from memory, unverified), so go back to the source system or the original CSV.
+**If I find...:** Display only: widen the column or set the format to Number with 0 decimals, then re-import as Text anyway. Digits already replaced by zeros: they cannot be recovered from the damaged file (Excel keeps only 15 significant digits), so go back to the source system or the original CSV.
 **What I would tell the stakeholder:** "The ID column was altered by Excel, not by our system. I am re-pulling it as text; nothing downstream should use the damaged file. Corrected file by end of day."
 **Prevent it next time:** Treat IDs as text, never numbers; load CSVs through Power Query or Python with the ID column declared as a string.
 
@@ -973,7 +973,7 @@ Inline data: HRIS leavers 45; exit log 38.
 **Common mistakes / traps:** Calling it 16% without rounding care; assuming the 7 are a random sample; matching on names.
 
 ### Q57 ⭐⭐ 🔴 An employee history table keeps one row per change in role or manager. A headcount report counts rows and overstates staff. How do you diagnose and fix it?
-**Asked at:** commonly asked (no company-specific report found); HRIS history-table duplication is a gap-fill scenario (judgement, not from a source).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you understand the grain (what one row represents) and count people, not rows.
 **Say this in the interview:** "The table's grain is one row per change, so counting rows counts changes. I count distinct employees whose row is current on the report date."
 
@@ -983,7 +983,7 @@ Inline data: HRIS leavers 45; exit log 38.
 2. Look at one employee with five rows to see the pattern.
 3. Check how current rows are marked (an end date empty or 9999-12-31, or a flag).
 4. Check for overlapping date ranges, which would double count even after filtering.
-**If I find...:** Clean effective dating: count rows where `start_date <= report_date` and (`end_date > report_date` or end_date is empty). Missing or messy flags: take the latest row per employee by date. Overlaps or gaps: flag them to HR operations to fix at the source.
+**If I find...:** Clean effective dating: count rows where `start_date <= report_date` and (`end_date > report_date` or end_date is empty; use `>=` if end_date is the last day the row applies). Missing or messy flags: take the latest row per employee by date. Overlaps or gaps: flag them to HR operations to fix at the source.
 **What I would tell the stakeholder:** "Headcount was inflated because it counted job changes as people. Corrected figure is X as of the report date; previous reports using rows were overstated by Y. The history is still available for movement analysis."
 **Prevent it next time:** A validation: headcount must equal one row per employee on the report date, and test it every load.
 
@@ -1006,7 +1006,7 @@ Inline data: HRIS leavers 45; exit log 38.
 **Prevent it next time:** Agree up front with HR and payroll which fields the analyst may access, under confidentiality rules; confirm applicable privacy obligations with the legal team.
 
 **Likely follow-ups:** 1) *When is imputation fine?* When missing is random and small, and you report it. 2) *Why not drop the rows?* You then analyse a biased subset.
-**Common mistakes / traps:** Filling with the overall mean; deleting silently; ignoring the ethics of inferring a person's disclosed-private pay.
+**Common mistakes / traps:** Filling with the overall mean; deleting silently; guessing pay that a person chose not to disclose without thinking about the ethics.
 
 ### Q59 ⭐⭐ 🔴 Delivery times in an operations log range from 0 to 1,440 minutes, with a median of 32. How do you tell errors from genuine extremes before you treat them?
 Inline data: delivery time minimum 0, maximum 1,440, median 32 minutes.
@@ -1031,7 +1031,7 @@ Inline data: delivery time minimum 0, maximum 1,440, median 32 minutes.
 Inline data: records 10,000; flagged 12%; sample 400; confirmed 200.
 **Asked at:** commonly asked (no company-specific report found); a Meesho prompt on deduplication was seen in a vendor guide snippet (unverified).
 **What the interviewer is checking:** Whether you can scale a sample result to a population with an honest range, and know precision from recall.
-**Say this in the interview:** "Flagged is 1,200; half the sample was real, so about 600 are true duplicates, give or take roughly 50. That is precision; I would still need to check what the matcher missed."
+**Say this in the interview:** "Flagged is 1,200; half the sample was real, so about 600 are true duplicates, give or take about 60. That is precision; I would still need to check what the matcher missed."
 
 **What the data shows:** The matcher is only about 50% precise: half the flagged records are false alarms.
 **Working:**
@@ -1043,11 +1043,11 @@ Inline data: records 10,000; flagged 12%; sample 400; confirmed 200.
 **Caveats / what else I would check:** This says nothing about duplicates the matcher did not flag (recall), so total duplicates could be higher; test by reviewing a random sample of unflagged records. "Duplicate records" may count both members of a pair; define whether you are counting records or pairs. Reviewers can disagree; use two reviewers on a subset. A random sample must really be random.
 **Next step / recommendation:** Do not auto-merge at 50% precision. Raise the match threshold or add rules (same phone or email plus similar name), re-sample, and auto-merge only very high-confidence matches while sending the rest for human review. Keep a merge log so merges can be undone.
 
-**Likely follow-ups:** 1) *Why not trust the tool?* A 50% hit rate would merge about 600 different customers wrongly. 2) *What is a larger sample's benefit?* A narrower range; quadrupling the sample halves it.
+**Likely follow-ups:** 1) *Why not trust the tool?* A 50% hit rate would merge about 600 different customers wrongly. 2) *What does a larger sample buy?* A narrower range. Checking all 1,200 flagged records removes the sampling error, though reviewer mistakes remain.
 **Common mistakes / traps:** Reporting 200 as the total; ignoring recall; merging automatically; forgetting the margin of error.
 
 ### Q61 ⭐⭐ 🔴 Daily figures for yesterday change when you rerun the report today because some data arrives late. How do you handle late-arriving data in reporting?
-**Asked at:** commonly asked (no company-specific report found); late-arriving data and restatement are a gap-fill scenario (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you know data settles over time and design reporting for it.
 **Say this in the interview:** "Yesterday's number is provisional until late records land. I measure how long data typically takes to settle, mark recent days as provisional, and refresh a rolling window."
 
@@ -1061,11 +1061,11 @@ Inline data: records 10,000; flagged 12%; sample 400; confirmed 200.
 **What I would tell the stakeholder:** "The last 2 days are provisional: yesterday's sales typically rise by about 3% (illustrative) as late data lands. Figures older than 3 days are stable."
 **Prevent it next time:** Keep snapshots of what each report showed on each day, add a visible "data as of" timestamp, and agree a cut-off time for publishing.
 
-**Likely follow-ups:** 1) *Event date or load date?* Event date for trends; load date for tracking arrival. 2) *Do you re-state old numbers?* Within the settle window yes; beyond it, only by a controlled correction (see Q62).
+**Likely follow-ups:** 1) *Event date or load date?* Event date for trends; load date for tracking arrival. 2) *Do you re-state old numbers?* Within the settle window yes; beyond it, only by a controlled correction (see {{Q62}}).
 **Common mistakes / traps:** Comparing a partial day with a full one and reporting a drop; no "as of" label; treating revisions as errors.
 
 ### Q62 ⭐⭐ 🔴 A correction to old data changes numbers that leadership has already seen. How do you handle versioning and communication?
-**Asked at:** commonly asked (no company-specific report found); restatement is a gap-fill scenario (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Calm, early, transparent communication and a clean audit trail.
 **Say this in the interview:** "I tell leadership before they find out, show old versus new with the reason, keep both versions on record, and say whether any decision changes."
 
@@ -1154,7 +1154,7 @@ Inline data: records 10,000; flagged 12%; sample 400; confirmed 200.
 
 **First, clarify / contain:** Freeze the current state, save a backup, and ask who edits what and why. Do not merge by eye.
 **What I would check, in order:**
-1. List the versions and compare them (Excel Compare, or a lookup of each key against the other copies).
+1. List the versions and compare them (Spreadsheet Compare if your Office edition includes it, or a lookup of each key against the other copies).
 2. Identify conflicting records and who is right (agree with the owners).
 3. Create one master and mark the retired copies.
 4. Add data validation (drop-downs, date and number rules), locked formula cells and a version or last-updated cell.
@@ -1175,13 +1175,13 @@ Inline data: records 10,000; flagged 12%; sample 400; confirmed 200.
 - **Truly missing:** the answer exists but was not recorded. Example: an active employee's date of birth is blank. Code: null, or an explicit "Unknown", plus a missing flag.
 - **Not applicable:** the field does not apply. Example: "Exit date" for a current employee, or "Notice-period end date" for someone who has not resigned. Code: a separate label such as "N/A" (or null, with a documented rule); never zero.
 - **Zero is a real value:** zero leave taken is different from leave not recorded.
-**Worked mini-example:** 100 employees, 10 have blank exit date. If all 10 are current staff, exit date is N/A, not a problem. If 6 are leavers with blank exit date, those 6 are missing data to fix (6% of the rows).
+**Worked mini-example:** 100 employees, 10 have blank exit date. If all 10 are current staff, exit date is N/A, not a problem. If 6 of those 10 are known leavers, those 6 are missing data to fix (6% of all rows) and the other 4 are N/A.
 **Practice step:** Take one HR table and write, for each column, what a blank means and how you would code it.
 **Likely follow-ups:** 1) *Why does it matter?* Averages and counts treat them differently; N/A should be excluded, missing needs follow-up or a decision. 2) *What about "refused"?* A third category, "declined to answer".
 **Common mistakes / traps:** Filling blanks with 0; using one code for everything; removing N/A rows as errors.
 
 ### Q69 ⭐ 🔴 Ages in an employee file cluster at 30, 40 and 50 far more than at neighbouring values. What does this suggest, and what do you do?
-**Asked at:** commonly asked (no company-specific report found); heaping is a gap-fill question (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you recognise rounding behaviour (heaping) and its effect on analysis.
 **Say this in the interview:** "Spikes at round numbers suggest people (or a form) rounded or guessed ages, called heaping. I would check where the data comes from and avoid over-precise use of age."
 
@@ -1233,7 +1233,7 @@ Inline data: records 10,000; flagged 12%; sample 400; confirmed 200.
 **Common mistakes / traps:** Assuming MCAR by default; claiming you can prove MNAR from data alone; mean-imputing everything.
 
 ### Q72 ⭐ 🔴 Records show that the same person was rehired under a new employee ID. How do you link them for tenure and attrition analysis?
-**Asked at:** commonly asked (no company-specific report found); HRIS blogs describe duplicates from rehires and name changes (unverified); rehire linking is a gap-fill question (judgement).
+**Asked at:** commonly asked (no company-specific report found); HRIS blogs describe duplicates from rehires and name changes (unverified); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Careful, rule-based linking and awareness of what the business definition of tenure and attrition is.
 **Say this in the interview:** "I would find rehires using a stable identifier and supporting fields, link them to a person-level master ID, and then agree with HR whether tenure counts continuous service or each stint."
 

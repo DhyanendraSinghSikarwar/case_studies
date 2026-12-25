@@ -388,7 +388,7 @@ Assume the full-rollout results equal the test rates.
 **Likely follow-ups:** 1) *Do you launch?* Likely yes if the margin on 5,708 net orders beats the refund cost; confirm refund difference significance. 2) *Sample size needed?* About 69,000 per arm to detect 0.3 points with 95% confidence and 80% power (power = the chance of spotting a real lift of that size; approximate), so this test, at 50,000 per arm, is somewhat underpowered.
 **Common mistakes / traps:** Calling 0.3 points "0.3%"; using the refund rate on visitors instead of on orders.
 
-### Q17 ⭐⭐⭐ 🟡 A food app launches a "10-minute" tab. Before launch the app had 100,000 orders per day; after launch it has 12,000 on the new tab and 92,000 on the standard tab. Compute the net incremental orders and the cannibalisation share, and say how you would validate the numbers.
+### Q17 ⭐⭐⭐ 🟡 A food app launches an "express delivery" tab. Before launch the app had 100,000 orders per day; after launch it has 12,000 on the new tab and 92,000 on the standard tab. Compute the net incremental orders and the cannibalisation share, and say how you would validate the numbers.
 **Asked at:** commonly asked (no company-specific report found); cannibalisation was not found directly in sources and is a gap-fill from general product-analytics practice.
 **What the interviewer is checking:** Separating total new orders from orders that just moved.
 **Say this in the interview:** "Total orders went from 100,000 to 104,000, so net incremental is 4,000. Of the 12,000 on the new tab, 8,000 moved from the standard tab (if the whole standard-tab loss is moved orders), so cannibalisation, meaning orders the feature took from your own other orders, is two-thirds."
@@ -1205,7 +1205,7 @@ Assumptions to use: 1,000,000 eligible monthly users; 10% adopt; each adopter pl
 **Likely follow-ups:** 1) *Guardrail?* Satisfaction and escalation time. 2) *Which queries to automate first?* High volume, low complexity.
 **Common mistakes / traps:** Reporting 60%; counting abandoned chats as resolved.
 
-### Q63 ⭐ 🟡 A 50/50 A/B test shows 50,000 users in control and 48,500 in treatment. Is this a problem, and what do you do before reading the results?
+### Q63 ⭐⭐ 🟡 A 50/50 A/B test shows 50,000 users in control and 48,500 in treatment. Is this a problem, and what do you do before reading the results?
 **Asked at:** commonly asked (no company-specific report found); sample ratio mismatch is a gap-fill from standard experimentation practice.
 **What the interviewer is checking:** Whether you know the sample ratio mismatch (SRM) check and refuse to read a broken test.
 **Say this in the interview:** "Yes, it is a problem. With 98,500 users I expect 49,250 each; a gap this size is very unlikely by chance, so I would stop and find the cause before reading any result."
@@ -1276,7 +1276,7 @@ Assumptions to use: 1,000,000 eligible monthly users; 10% adopt; each adopter pl
 **Say this in the interview:** "Treatment and control users compete for the same stock and riders, so what happens to one group changes the other. The test result then differs from the true full-rollout effect, so I would randomise at a level that contains the interaction."
 **Explain simply:**
 - Interference: one user's treatment changes another user's outcome. If treated buyers snap up limited inventory, control buyers get less.
-- Mini example (made up): treatment buyers get a discount and order 10% more, taking stock from control buyers, whose orders fall 5%. The test reads about +15% difference, while a full rollout of the discount cannot create more stock, so the real total gain is much smaller.
+- Mini example (made up): treatment buyers get a discount and order 10% more, taking stock from control buyers, whose orders fall 5%. The test reads about 16% more orders in treatment than control (1.10 / 0.95), while a full rollout of the discount cannot create more stock, so the real total gain is much smaller.
 - Both sides are affected: seller-side features (fee changes) change what buyers see too.
 **Alternatives:**
 1. Cluster randomisation: randomise whole cities, regions or seller groups.
@@ -1300,7 +1300,7 @@ Assumptions to use: 1,000,000 eligible monthly users; 10% adopt; each adopter pl
 **Likely follow-ups:** 1) *How big?* Large enough to detect the expected cumulative lift, often 1 to 5%. 2) *How long?* Until the effect stabilises.
 **Common mistakes / traps:** Holdout too small; letting changes leak in; summing individual lifts instead.
 
-### Q69 ⭐ 🔴 How would you measure success of an AI assistant added to a shopping app, including quality, cost and guardrails?
+### Q69 ⭐⭐ 🔴 How would you measure success of an AI assistant added to a shopping app, including quality, cost and guardrails?
 **Asked at:** commonly asked (no company-specific report found); no reported question found, and the Part sources note only prep-site feature-metric items (unverified).
 **What the interviewer is checking:** Whether you cover business value, answer quality, cost and safety, not just usage.
 **Say this in the interview:** "I would define success as more purchases or easier shopping at an acceptable cost per use, and make accuracy and safety hard guardrails."
@@ -1334,7 +1334,7 @@ Assumptions to use: 1,000,000 eligible monthly users; 10% adopt; each adopter pl
 **Likely follow-ups:** 1) *Why not just orders?* Orders are revenue-like, and these extra orders are lower quality. 2) *Sensitivity?* Here a refund rate of 3.5% instead of 3% would push net below control.
 **Common mistakes / traps:** Counting placed orders as value; ignoring the cost of cancellations; missing later churn.
 
-### Q71 ⭐ 🔴 UPI payments in an app dropped 50% week on week. Walk through your investigation order, hypotheses and the data each one needs.
+### Q71 ⭐⭐ 🔴 UPI payments in an app dropped 50% week on week. Walk through your investigation order, hypotheses and the data each one needs.
 **Asked at:** prep sites (PracHub) list a "50% weekly drop in Paytm payment transactions" case and Agoda wallet/UPI failure case (community question banks, unverified); not confirmed as asked at any company.
 **What the interviewer is checking:** Whether you stay calm, check the data first, decompose the metric, and rank hypotheses by speed and likelihood.
 **Say this in the interview:** "A 50% fall is too big for normal behaviour, so I would first check data and outages, then break it into users who start UPI, attempts, and success rate, and cut by bank and app version."
@@ -1353,3 +1353,15 @@ Assumptions to use: 1,000,000 eligible monthly users; 10% adopt; each adopter pl
 **Likely follow-ups:** 1) *Quantify the impact?* Lost orders = missing UPI transactions x share that would not switch to another method. 2) *How do you stop recurrence?* Real-time alerts on success rate and error spikes.
 **Common mistakes / traps:** Theorising about user behaviour before checking logs and outages; looking only at the total, not by bank or version.
 
+### Q72 ⭐⭐ 🟡 You present a take-home product case. The panel asks: "Why that metric? What if the data arrives late? What would change your recommendation?" How do you answer?
+**Asked at:** commonly asked (no company-specific report found); take-home presentation follow-ups appear on prep sites (unverified, snippet level).
+**What the interviewer is checking:** Whether you chose the metric on purpose, know the data's weak points and can name in advance what would reverse your advice.
+**Say this in the interview:** "I chose paid orders per user because it is closest to the decision. Late payment confirmations can distort an early read, so I compare both arms only after the same maturity window. I would reverse my advice if the matured lift fell below the agreed minimum or a guardrail got worse."
+**Clarify first:** What decision does the metric feed? How late can data arrive? Was a minimum worthwhile lift agreed before the test?
+**Structure:** Metric and why; data timing; decision rule; what would change it.
+**What I would check, in order:** the metric definition and denominator; how many records arrive after 24 and 48 hours, per arm; guardrails (metrics that must not get worse, such as refunds); the lift on matured data.
+**Numeric work (assumed, 10,000 users per arm):** Read at once: control 500 paid orders (5.0%), treatment 540 (5.4%), lift +8%. Read 48 hours later: control 530 (5.3%), treatment 548 (5.48%), lift about +3.4%. More than half of the early lift was timing, and neither reading is statistically clear (z about 1.3 and 0.6).
+**If the data shows...:** Lift holds after maturity and guardrails are flat: roll out in stages. Lift shrinks to noise: extend the test or stop.
+**Recommendation:** Do not ship on the early read. Fix the maturity window, state the decision rule, and report both the estimate and its uncertainty.
+**Likely follow-ups:** 1) *Why not revenue?* It is noisier because a few large orders move it; I would show it alongside. 2) *The business needs an answer today?* Give a provisional view, label it, and name the date of the final read. 3) *What would you do with one more week?* Cut by new and repeat users, planned in advance.
+**Common mistakes / traps:** Defending every choice as if it were the only one; comparing arms with different maturity; having no condition that would change your mind.

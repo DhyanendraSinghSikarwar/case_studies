@@ -1,6 +1,6 @@
 # Book 8 — Scenario-Based & Data Interpretation | Part 2: Stakeholder Request Scenarios (Vague Asks, Urgent Reports) 🟡
 
-**Target:** 70 questions | **Actual:** 79 questions
+**Target:** 70 questions | **Actual:** 80 questions
 **Scope:** On-the-job stakeholder scenarios for an analyst: vague or ambiguous asks, urgent and conflicting requests, scope creep, pushback, communicating caveats and errors, and privacy-sensitive asks, with some exercise data for a checkable figure.
 
 ### Q1 ⭐⭐⭐ 🟢 A manager messages you, "Can you send me the sales numbers?" with no other detail. What do you do before you touch any data?
@@ -146,7 +146,7 @@
 - Answer as asked when it is a clear, factual ask, it is time-critical, or the stakeholder already knows the context.
 - Answer the deeper question when the literal answer would mislead (a single month with a holiday spike), or the person is clearly stuck on a decision.
 - Best practice: give the literal answer first, then one line, "this might also be worth looking at", and let them choose.
-**Mini-example:** Asked: "What was last month's headcount?" Literal answer: 1,090 active employee IDs (illustrative; see Q24). Better question: "Do you mean employees on payroll, or including contractors?" Ask it before answering, since the numbers differ.
+**Mini-example:** Asked: "What was last month's headcount?" Literal answer: 1,090 active employee IDs (illustrative; see {{Q24}}). Better question: "Do you mean employees on payroll, or including contractors?" Ask it before answering, since the numbers differ.
 **Practice step:** Take three past requests and write the literal question, the likely real question and your one-line flag.
 **Likely follow-ups:** 1) *What if they get annoyed?* Keep it short and offer the answer first. 2) *Who decides?* The stakeholder; I advise.
 **Common mistakes / traps:** Overriding the ask with your own agenda; never questioning a misleading ask; delivering a long essay when a number was needed.
@@ -182,7 +182,7 @@
 **If I find...:** Missing part is random: a rough estimate may work (illustrative: 4,500 shown at 90% loaded suggests about 5,000, computed as 4,500 divided by 0.9; label it as an estimate, range stated). Missing part is one region or system: do not scale up; show the gap by region. Load finishes before the meeting: refresh and re-verify.
 **What I would tell the stakeholder:** "The last complete week was 4,200 and is firm (illustrative). The latest week is 90% loaded and shows 4,500; scaling up suggests about 5,000, but I cannot guarantee that. That would be about 19% above the last complete week, so I am also checking that the jump is plausible. I suggest showing last week as final and this week as provisional. I will update you the moment the load completes."
 **Prevent it next time:** Show a "data complete through" date on every report; automate a load-completeness check.
-**Likely follow-ups:** 1) *Why not just scale up by 10%?* It assumes the missing data looks like the rest. 2) *What if the VP insists on a single number?* Give the estimate with the label attached.
+**Likely follow-ups:** 1) *Why not just scale up by 10%?* It assumes the missing data looks like the rest. 2) *What if the VP insists on a single number?* Give the estimate with the label attached. 3) *What would change your mind about showing the estimate?* If past 90%-loaded weeks had moved a lot once complete, or the missing part sat in one region, I would show no estimate.
 **Common mistakes / traps:** Presenting a partial total as final; silently dropping the week; hiding the gap.
 
 ### Q12 ⭐⭐⭐ 🟡 The sales head and the finance head both ask you for "revenue by region", but their definitions differ (booked versus recognised). How do you handle it?
@@ -383,7 +383,7 @@
 ### Q24 ⭐⭐⭐ 🟡 Your manager asks for a figure from an HRIS export you know includes contractors and exited staff. The ask was "how many employees do we have?". How do you answer?
 Illustrative export: 1,250 rows, 1,180 distinct employee IDs, of which 1,090 have status Active and 90 have status Exited with a past end date.
 (Exercise data only.)
-**Asked at:** commonly asked (no company-specific report found); HRIS headcount ambiguity is a judgement gap-fill (not a sourced report).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** That you clean and define before you count, and show how the total was reached.
 **Say this in the interview:** "I would not say 1,250. I would remove duplicates and exited staff, ask whether contractors count, and give the cleaned number with the bridge."
 **What the data shows:** The export has 1,250 rows but only 1,180 distinct IDs, so 70 rows are repeats. Of the 1,180 people, 1,090 are active and 90 have already left.
@@ -639,7 +639,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 1. The business purpose (budget, headcount plan, pay review) and what level of detail it really needs.
 2. Authorisation: is this person's role entitled to this data under company policy? Does the HR head or data owner need to approve?
 3. Whether aggregated data (by grade, band or department) or an anonymised file works.
-4. Applicable rules: the company's data policy and privacy law (for India, the DPDP Act is relevant; from memory, unverified, confirm with legal or the data protection team).
+4. Applicable rules: the company's data policy and privacy law. For India, the Digital Personal Data Protection (DPDP) Act 2023 and the DPDP Rules notified in November 2025 are relevant; going by search results checked in December 2026, most duties apply from about 13 May 2027. Confirm the current position with legal or the data protection team.
 **If I find...:** Aggregates are enough: send those, with small groups suppressed. Names are truly needed and approved: share via a controlled, access-restricted file, only needed fields, and log it. Not authorised: decline politely and point them to the data owner.
 **What I would tell the stakeholder:** "Salary data is restricted, so I cannot send named lists directly. For planning I can give average and range by grade and department by Wednesday. If you need individual data, the HR head can approve it and I will prepare it securely."
 **Prevent it next time:** Role-based access, a data-sharing checklist, and approval trail.
@@ -681,7 +681,7 @@ Department sizes (exercise data): Finance 38, Support 120, Legal 2.
 
 ### Q43 ⭐⭐ 🟡 A stakeholder reads a survey result and says, "85% of employees are satisfied, so morale is great." What do you check and say?
 Survey sent to 800 employees; 40 responded; 34 of the 40 chose satisfied or very satisfied (exercise data).
-**Asked at:** commonly asked (no company-specific report found); survey response-rate caveats are a gap-fill theme (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you check response rate, bias and uncertainty before accepting a headline.
 **Say this in the interview:** "34 of 40 is 85% of respondents, but only 5% of employees responded. I would call it 'among those who answered', not 'employees'."
 **What the data shows:** 34 / 40 = 85% satisfied among respondents. Response rate: 40 / 800 = 5%. Non-responders: 760 people.
@@ -698,7 +698,7 @@ Survey sent to 800 employees; 40 responded; 34 of the 40 chose satisfied or very
 
 ### Q44 ⭐⭐ 🟡 A manager says attrition in a 40-person team "doubled" this quarter. You see the leavers count. How do you respond and how would you present the change?
 Previous quarter: 2 leavers; this quarter: 4 leavers; team size about 40 (exercise data).
-**Asked at:** commonly asked (no company-specific report found); small-number changes are a gap-fill theme (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you separate a true statement ("doubled") from a useful one, and avoid overreacting to small counts.
 **Say this in the interview:** "Technically yes, 2 to 4, but that is 5% to 10% of the team in a quarter, an increase of 5 percentage points, and with numbers this small it can be noise. I would show counts and rates together."
 **What the data shows:** Leavers went from 2 to 4 in a team of about 40.
@@ -716,7 +716,7 @@ Previous quarter: 2 leavers; this quarter: 4 leavers; team size about 40 (exerci
 
 ### Q45 ⭐⭐ 🟡 A stakeholder wants to know the conversion rate. Sessions were 20,000, unique visitors 16,000 and orders 500. Which denominator do you use, and what do you tell them?
 Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
-**Asked at:** commonly asked (no company-specific report found); conversion denominators are a gap-fill theme (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you know the denominator changes the answer and you pick one deliberately and label it.
 **Say this in the interview:** "It depends on the question, so I would name the definition. Per session it is 2.5%, per unique visitor 3.125%; I would report both with labels and agree which one is the standard."
 **What the data shows:** The same 500 orders give two different rates depending on what you divide by.
@@ -725,7 +725,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 2. Visitor conversion rate: 500 / 16,000 = 3.125%, about 3.1%.
 3. Sessions per visitor: 20,000 / 16,000 = 1.25, so some visitors came back.
 4. The gap: 3.125% / 2.5% = 1.25 times, the same 1.25.
-**Result:** 2.5% per session; 3.1% per unique visitor (rounded to one decimal; 3.125% exactly). Not 20 or 31 percent: the difference is the denominator, not an error.
+**Result:** 2.5% per session; 3.1% per unique visitor (rounded to one decimal; 3.125% exactly). The difference is the denominator, not an error.
 **Caveats / what else I would check:** Are orders counted as orders or as buyers (one person with two orders)? What period and does it include bots or internal traffic? Is "unique visitor" counted by device or by login (one person on two devices counts twice)? Does the order belong to the session where it was placed or an earlier visit?
 **Next step / recommendation:** Use session conversion for trend and comparing marketing channels (it is the usual industry convention in e-commerce, from memory, unverified); use visitor conversion when asking how many people ever buy. Document the definition on the dashboard and keep it the same each month.
 **Likely follow-ups:** 1) Which is higher and why? Visitor-based, because the denominator is smaller. 2) Why not divide by page views? It would mix in browsing depth.
@@ -816,7 +816,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Common mistakes / traps:** Defending the work; blaming vague requirements; redoing everything from scratch; not confirming the revised ask.
 
 ### Q51 ⭐⭐ 🟡 A stakeholder wants to change the definition of a KPI mid-quarter because the current one looks bad. How do you respond?
-**Asked at:** commonly asked (no company-specific report found); KPI redefinition is a gap-fill theme (judgement).
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you protect metric integrity while recognising that some definitions do need fixing.
 **Say this in the interview:** "I would ask why: if the old definition is genuinely flawed, change it openly for the future and show both. If it is only because it looks bad, I would hold the definition and discuss the underlying issue."
 **First, clarify / contain:** Ask what is wrong with the current definition and what they would change. Do not change it quietly and do not refuse without hearing them.
@@ -858,7 +858,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 2. Whether finance's goal can be met with totals, averages or grouped data instead of named rows.
 3. Whether finance already has approved access through another route.
 4. Who owns the rule (privacy officer, HR head, legal) and how exceptions are approved.
-**If I find...:** The need is met by grouped data: send that. The need truly needs row-level data: raise a written exception request to the data owner with purpose, fields, who sees it and for how long. The rule is unclear: ask the privacy team before sending anything. Laws such as India's DPDP Act may apply (from memory, unverified); I would confirm with legal, not interpret them myself.
+**If I find...:** The need is met by grouped data: send that. The need truly needs row-level data: raise a written exception request to the data owner with purpose, fields, who sees it and for how long. The rule is unclear: ask the privacy team before sending anything. Laws such as India's DPDP Act 2023 and its 2025 Rules may apply (going by search results checked in December 2026, most duties start about 13 May 2027); I would confirm with legal, not interpret them myself.
 **What I would tell the stakeholder:** "I want to get you what you need. Employee-level pay is restricted, so I can give you cost by department today. If you need named rows, I will send an exception request to the privacy owner now and update you by tomorrow noon."
 **Prevent it next time:** Agree a short data-sharing guide with finance (what is open, what needs approval) and use role-based access so the question does not depend on one analyst's judgement.
 
@@ -955,7 +955,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Pitfalls:** Choosing the metric after seeing the result; ignoring cost or side effects; small samples; pilot participants that were not typical.
 **Deliverable:** A one-page summary: goal, each metric, the result against the target, confidence, and a recommendation (scale, extend or stop) with the decision owner named. The decision stays with the owner.
 
-**Likely follow-ups:** 1) *No agreed target?* Say so, and propose one with both sides. 2) *Results mixed?* Recommend a longer or larger pilot.
+**Likely follow-ups:** 1) *No agreed target?* Say so, and propose one with both sides. 2) *Results mixed?* Recommend a longer or larger pilot. *Typical chain in a case-presentation round:* *Why this metric?* It is the one the pilot was approved on. *What if some pilot data arrives late?* Show the result as partial, with its as-of date and the date of the update. *What would change your recommendation?* A longer or bigger pilot in which the gap clearly holds, or disappears. The take-home version is in {{Book 4 Part 8 Q48}}.
 **Common mistakes / traps:** Declaring a winner; hiding the disagreement; mixing relative and absolute change.
 
 ### Q59 ⭐⭐ 🔴 A stakeholder asks you for a regional breakdown that you know will look like a performance ranking of specific managers, and some of the groups are tiny. How do you handle it?
@@ -1224,7 +1224,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Common mistakes / traps:** Guessing silently; skipping reconciliation; changing the template.
 
 ### Q74 ⭐ 🔴 A department head asks you to produce an attrition analysis that quietly excludes a recent round of layoffs, "to keep the trend clean". How do you respond?
-**Asked at:** commonly asked (no company-specific report found); ethics-of-exclusion is a judgement gap-fill rather than a sourced company question.
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Integrity: whether you refuse to hide data but find a legitimate way to meet the real need.
 **Say this in the interview:** "I would not quietly exclude them. I would show the trend with and without layoffs, label both clearly, and let the audience see the difference."
 
@@ -1260,7 +1260,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Common mistakes / traps:** Accusing without evidence; saying nothing; gossiping.
 
 ### Q76 ⭐ 🔴 The same stakeholder sends you urgent requests every week and your other work is suffering. How do you address the pattern, not just the single request?
-**Asked at:** commonly asked (no company-specific report found); ad-hoc load arithmetic is a judgement gap-fill.
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Pattern thinking: addressing the root cause rather than just coping.
 **Say this in the interview:** "I would measure the load, show the stakeholder the data, and agree a standing slot or a self-service fix."
 
@@ -1278,7 +1278,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Common mistakes / traps:** Silent resentment; refusing everything; arguing without numbers.
 
 ### Q77 ⭐ 🔴 You join a company where nobody can say who owns the main revenue number and each team reports its own. How do you approach your first stakeholder requests?
-**Asked at:** commonly asked (no company-specific report found); ownerless-metric onboarding is a judgement gap-fill.
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you reconcile definitions first and do not add a fifth version of the number.
 **Say this in the interview:** "I would not add another number. I would list each team's definition, show where they differ, and propose an owner."
 
@@ -1314,7 +1314,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Common mistakes / traps:** Bluffing; delivering a long hedge with no recommendation; staying up all night to hide the problem.
 
 ### Q79 ⭐ 🔴 Design a lightweight intake process (form, triage rules and service levels) for a small analytics team that currently gets requests by chat and email.
-**Asked at:** commonly asked (no company-specific report found); intake design is a judgement gap-fill.
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Practical design: simple enough to be used, firm enough to help.
 **Say this in the interview:** "One short form, a weekly triage, three priority levels with clear response times, and a visible board."
 
@@ -1333,3 +1333,20 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *Senior people bypass it?* Ask my manager to make the form the standard and log their requests for them. 2) *How to measure success?* Fewer lost requests and shorter time to first response.
 **Common mistakes / traps:** Over-engineering; no service levels; no exceptions policy.
 
+### Q80 ⭐⭐ 🟡 You see that your manager has pasted a file with customer names and phone numbers into a public AI chatbot. What do you do?
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
+**What the interviewer is checking:** Whether you act quickly, stay respectful and use the proper reporting route instead of staying quiet or playing investigator.
+**Say this in the interview:** "I would speak to my manager privately and straight away, ask them to stop, and get it reported to the privacy or security team the same day. Whether it counts as a breach is their decision, but they can only act if they hear quickly."
+
+**First, clarify / contain:** Ask which tool and which account it was. A company-approved tool with a data agreement is very different from a personal or free account. Ask them not to paste anything more. Do not copy the file or paste it again to "check" what happened.
+**What I would check, in order:**
+1. Is the tool approved for customer data under company policy?
+2. What went in: which fields, about how many people, when.
+3. The company's incident route and its time limit.
+4. Leave deletion of the chat and any request to the provider to the security team's advice; note what was shared before anything changes.
+**If I find...:** Approved tool and allowed data: no incident, though I would still suggest sharing only the columns needed. Public or personal account with customer details: report it as a possible incident. Manager says "leave it": say politely that I have to report it, then use the security or privacy channel myself.
+**What I would tell the stakeholder:** "I think the customer list went into a tool we have not approved for personal data. We should tell the privacy team today. I can help write down what was shared and when."
+**Prevent it next time:** Give the team an approved tool and a short rule: share column names and made-up rows, never real names, phone numbers, IDs, salaries or passwords. In India, check the DPDP position with the privacy team (see {{Q53}}).
+
+**Likely follow-ups:** 1) *It was only names and phone numbers.* Those are still personal data. 2) *They deleted the chat. Is that enough?* No; deleting it on screen does not show what the provider kept, so it is still reported. 3) *How would you get the same help safely?* Describe the columns, use invented sample rows, and run the code on the real file inside company systems (see {{Part 7 Q43}} and {{Book 9 Part 9 Q28}}).
+**Common mistakes / traps:** Staying silent to protect the manager; correcting them in front of others; deciding yourself that it is harmless.

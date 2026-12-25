@@ -16,7 +16,7 @@
 **Result:** 2.6% a month, about 31% annualised (simple) or 27% (compounded).
 **Check:** If every month were 2.6%, a year of leavers would be about 12 x 13 = 156 on a base of 500, i.e. 31.2%, which matches the simple method.
 **Caveats:** One month is noisy (a batch of exits inflates it), so annualise only from a steady run of months. Decide whether to include voluntary only, interns, contractors, and retirements, and state it. Some firms divide by opening headcount; say which you use.
-**Likely follow-ups:** 1) *Why average and not opening headcount?* Headcount changes during the period, and average matches the people actually exposed to leaving. 2) *Which annualisation do you prefer?* The trailing 12-month leavers over the average headcount, since it needs no assumption.
+**Likely follow-ups:** 1) *Why average and not opening headcount?* Headcount changes during the period, and average matches the people actually exposed to leaving. 2) *Which annualisation do you prefer?* The trailing 12-month leavers over the average headcount, since it needs no assumption. 3) *Typical chain:* "Which three attrition numbers would you show?" (overall, voluntary or regretted, and early attrition), "Who is in the denominator?" (say whether contractors and interns count), "What could mislead?" (tiny teams, a one-off layoff, seasonal exits after bonus payout).
 **Common mistakes / traps:** Dividing by closing headcount; multiplying a one-off bad month by 12 and presenting it as the annual rate; mixing voluntary with all exits without saying so.
 
 ### Q2 ⭐⭐⭐ 🟢 A company had 480 employees on 1 April and 520 on 30 April, and 13 employees left during April. What is the monthly attrition rate using average headcount?
@@ -467,7 +467,7 @@ Inline data: interviews 120; offers 30.
 - **Control access:** role-based access, password-protected files, no personal email, share dashboards rather than extracts.
 - **Follow the rules and purpose:** use data only for the stated purpose, in line with company policy and the applicable law (India's data protection rules); check with legal.
 **Mini-example:** A 3-woman engineering team's average pay shown by gender reveals each woman's pay range. Combine with neighbouring teams instead.
-**Likely follow-ups:** 1) *What threshold?* Set by policy; common practice is a minimum group of a handful of people. 2) *Exit-interview comments?* Anonymise or summarise themes.
+**Likely follow-ups:** 1) *What threshold?* Set by policy; common practice is a minimum group of a handful of people. 2) *Exit-interview comments?* Anonymise or summarise themes. 3) *Does the law matter?* Yes. In India the Digital Personal Data Protection (DPDP) Act and its 2025 Rules are relevant; most duties are reported to apply from about May 2027, and a proposal to bring that forward was discussed in 2026 (search snippets; confirm current dates with legal).
 **Common mistakes / traps:** Emailing raw files; reporting tiny cells; forgetting that combining filters can re-identify people.
 
 ### Q31 ⭐⭐ 🟢 Why do offer-to-joining drop-outs ('renege' rate) matter more in India than in many markets, and how would you measure them?
@@ -687,7 +687,7 @@ Inline data: company-wide gap 15%; gap within each grade 2%; men are concentrate
 **What each tells you:** The 2% asks "equal pay for equal work?", a fairness and legal question; the 15% asks "equal access to well-paid roles?", a hiring, promotion and retention question.
 **Practice step:** Rebuild the example in Excel with grade shares as inputs and watch the gap move.
 **Likely follow-ups:** 1) *Is 2% fine?* Still check it is not larger in specific grades or roles. 2) *How to cut the 15%?* Promotion and hiring pipeline, not pay adjustments.
-**Common mistakes / traps:** Saying "no gender pay problem because within-grade is 2%"; treating grade as neutral when promotions may be biased (see the pay-equity regression question).
+**Common mistakes / traps:** Saying "no gender pay problem because within-grade is 2%"; treating grade as neutral when promotions may be biased (see {{Q49}}).
 
 ### Q45 ⭐⭐ 🟡 A bank is rolling out a return-to-office policy of three days a week. How would you measure its effect on attrition, productivity and hiring?
 **Asked at:** commonly asked (no company-specific report found); policy-impact questions appear in people-analytics question banks (unverified).
@@ -759,13 +759,13 @@ Inline data: treated group 300 employees, attrition 15% before and 9% after; com
 **Explain simply:**
 - A control is meant to remove differences that are fair (experience, role). Grade is partly an outcome of the process we are auditing.
 - With grade included, the model compares women and men only inside the same grade, so any unfairness in who got promoted disappears from the estimate.
-- Example from the pay-gap question: 15.5% raw gap falls to 2% with grade. The 13.5 points that "disappeared" might be real, caused by slower promotion.
+- Example from {{Q44}}: 15.5% raw gap falls to 2% with grade. The 13.5 points that "disappeared" might be real, caused by slower promotion.
 **What to do:**
 1) Run models in layers: no controls; legitimate controls only (tenure, performance, location, skill); then add grade. Show how the gender coefficient changes.
 2) Analyse promotion separately: time to promotion by gender with survival analysis (Kaplan-Meier), or a logistic model for promotion given performance and tenure.
 3) Use a decomposition (Oaxaca-type): the gap explained by differences in characteristics versus unexplained.
 4) Use salary on log scale so the coefficient reads as a percentage gap.
-**Practice step:** Rerun the earlier example with grade distribution held equal and see the gap.
+**Practice step:** Rerun the example from {{Q44}} with grade distribution held equal and see the gap.
 **Likely follow-ups:** 1) *Do you then drop grade?* Keep both views and explain which question each answers. 2) *Legal angle?* Involve counsel; findings can create obligations.
 **Common mistakes / traps:** Treating the adjusted 2% as "the answer"; adding every available variable as a control; ignoring small groups.
 
@@ -865,7 +865,7 @@ Inline data: programme cost INR 80 lakh; 800 participants; outcomes available: r
 **Likely follow-ups:** 1) *Time horizon?* Benefits may take over a year. 2) *Intangibles?* Report separately.
 **Common mistakes / traps:** Comparing volunteers with non-volunteers; counting all billing growth; ignoring participants' time cost.
 
-### Q57 ⭐ 🔴 What bias risks arise in using AI or resume-screening models in hiring, and how would you audit one for adverse impact?
+### Q57 ⭐⭐ 🔴 What bias risks arise in using AI or resume-screening models in hiring, and how would you audit one for adverse impact?
 **Asked at:** commonly asked (no company-specific report found); bias in hiring algorithms and adverse-impact checks appear in prep content (unverified).
 **What the interviewer is checking:** Awareness of how bias enters (training data, proxies) and a concrete audit using selection-rate ratios.
 **Say this in the interview:** "A model trained on past hiring learns past bias, so I would audit selection rates by group, check the four-fifths ratio, test for proxy variables and run fairness tests before and after deployment, with a human review path."
