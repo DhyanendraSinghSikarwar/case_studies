@@ -11,7 +11,7 @@
 - **QuickRupee Finance** (fictional) is a mid-size NBFC (Non-Banking Financial Company, a lender regulated by RBI but without a banking licence).
 - Product: instant unsecured personal loans of ₹50,000 to ₹5,00,000, tenure 6 to 36 months, interest 16% to 28% a year.
 - Channel: mobile app plus partnerships with 6 salary-advance and shopping apps.
-- Scale: about 1.2 lakh loan applications a month, about 45% approved, so about 54,000 loans disbursed a month.
+- Scale: about 53,000 loan applications a month, about 45% approved, so about 24,000 loans disbursed a month.
 - Annual disbursal: about ₹1,500 Cr.
 
 ### The pain, with numbers
@@ -120,7 +120,7 @@ flowchart LR
 ### Data volume, granularity and refresh
 
 - **Training population:** 8.6 lakh disbursed loans from Jan 2021 to Dec 2023 (labels matured). Bad rate 7.5%, so about 64,500 bad loans, which is plenty.
-- **Reject population:** about 6 lakh applications that were rejected, with no repayment outcome at all.
+- **Reject population:** about 10.5 lakh applications that were rejected, with no repayment outcome at all.
 - **Granularity:** one row per loan application.
 - **Refresh:** monthly vintage cohorts. The bureau data is pulled fresh at every application (point-in-time).
 
@@ -259,10 +259,10 @@ QUALIFY ROW_NUMBER() OVER (
 ```mermaid
 flowchart LR
     A["Model score"] --> B{"Score band"}
-    B -->|"Top 40%"| C["Auto approve<br/>standard pricing"]
-    B -->|"Middle 15%"| D["Approve with lower limit<br/>or higher rate"]
+    B -->|"Top 35%"| C["Auto approve<br/>standard pricing"]
+    B -->|"Middle 10%"| D["Approve with lower limit<br/>or higher rate"]
     B -->|"Marginal 10%"| E["Manual review<br/>or test and learn"]
-    B -->|"Bottom 35%"| F["Reject with<br/>reason codes"]
+    B -->|"Bottom 45%"| F["Reject with<br/>reason codes"]
 ```
 
 ---

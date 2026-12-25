@@ -163,7 +163,7 @@ flowchart LR
 | --- | --- | --- |
 | **A new dark store opens with no history** (cold start) | Forecast using a **similar-store cluster**: pick 5 to 10 mature stores with similar catchment (office, residential, student), scale by the new store's expected size and an opening-ramp curve (for example 40% of mature volume in week 1, 80% by week 8). Replace with store-specific learning as data grows | Without history, the best prior is similar stores. A ramp curve avoids both over-stocking and empty shelves in the first weeks |
 | **A new SKU is launched** | Use attribute-based matching: forecast from similar SKUs (same category, price band and brand tier) and from the launch plan of the category team | New items have no history, but similar items do |
-| **60% of series are intermittent** (mostly zeros) | Train the global model with a Poisson or Tweedie objective and predict quantiles. Judge with pinball loss and WAPE, not MAPE. For the slowest items, stock the minimum display quantity and avoid forecasting noise | Count data with many zeros needs a count-aware loss. Forecasting 0.3 units per day is meaningless without a sensible rounding policy |
+| **60% of series are intermittent** (mostly zeros) | Train the global model with a quantile (pinball) objective for the order quantiles (a Poisson or Tweedie objective gives only the mean, so it needs an assumed count distribution to become quantiles). Judge with pinball loss and WAPE, not MAPE. For the slowest items, stock the minimum display quantity and avoid forecasting noise | Count data with many zeros needs a count-aware loss. Forecasting 0.3 units per day is meaningless without a sensible rounding policy |
 | **Milk must be near 100% available, but bakery items expire in 24 hours** | Choose the order quantile by item economics: P95 for essentials with low wastage cost, P60 to P70 for fragile or short-shelf-life items. Use cost of a lost sale vs cost of wastage to set it | Same forecast, different service levels. This is where the money is made |
 | **A festival (Diwali, Holi) or IPL final changes demand sharply** | Add event features with a calendar table that includes lead-in and lead-out days. For rare events, add a category-manager override with a logged reason. Keep the model forecast visible next to the override | Events recur yearly, so they can be learned, but with only 2 years of data a human adjustment adds safety |
 | **Store managers override the forecast all the time** | Track override accuracy (FVA of the manager vs the model) per category and store. Keep overrides where managers are consistently better | Respect domain knowledge, and measure it |
@@ -205,7 +205,7 @@ Safe lag creation example:
 df = df.sort_values(["store_id", "sku_id", "date"])
 g = df.groupby(["store_id", "sku_id"])["units_adj"]
 df["lag_7"] = g.shift(7)
-df["roll_mean_14"] = g.shift(1).rolling(14).mean().reset_index(level=[0, 1], drop=True)
+df["roll_mean_14"] = g.transform(lambda s: s.shift(1).rolling(14).mean())  # stays inside one series
 ```
 
 ---
@@ -246,7 +246,7 @@ df["roll_mean_14"] = g.shift(1).rolling(14).mean().reset_index(level=[0, 1], dro
 - Bias is cut from +6% (over-ordering on average, driven by manual buffers) to about +1%.
 - Simulation of orders based on the forecast quantiles shows:
   - wastage down 20%, about **₹11 Cr**;
-  - availability from 91% to 94%, which recovers about 25% of the lost margin, about **₹15 Cr**.
+  - availability from 91% to 94%. That is a third fewer out-of-stock moments, but we cautiously count only 25% of the lost margin as recovered (some shoppers buy a substitute), about **₹15 Cr**.
 - **Total about ₹26 Cr a year**, against a cost of data platform and compute in the order of ₹1.5 Cr.
 
 ---

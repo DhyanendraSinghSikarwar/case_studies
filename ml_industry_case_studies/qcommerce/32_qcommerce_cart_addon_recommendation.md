@@ -56,7 +56,7 @@
 ### Target variable definition
 
 - **Training label (stage 1, ranking):** the add-on was accepted (tapped Add and still in the final order), given that it was shown.
-- **Value label (stage 2):** expected incremental value = P(accept) x price x incrementality factor, where incrementality comes from the 10% no-strip holdout (the share of accepted items that the holdout group also buys in the same order).
+- **Value label (stage 2):** expected incremental value = P(accept) x price x incrementality factor, where the incrementality factor is 1 minus the share that would have been bought anyway, estimated from the 10% no-strip holdout (how often comparable holdout carts end up buying the same item).
 - **Final score:** expected incremental margin, not revenue, so that discount-heavy items do not win.
 
 ### Edge cases

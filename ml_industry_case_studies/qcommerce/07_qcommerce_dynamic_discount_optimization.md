@@ -158,7 +158,7 @@ flowchart LR
 
 | What if... | Recommended action | Reasoning |
 | --- | --- | --- |
-| **Past prices were not randomised** (they followed manager rules, festivals and trends) | Run a **randomised price test**: for a sample of 40 stores and 200 SKUs, randomly assign discount levels by store-day (a switchback design) for 6 weeks, with a loss budget approved by Finance. Use that data to calibrate or validate the observational elasticity model | Randomisation is the only way to be sure the price effect is causal. A small experiment is cheaper than a year of wrong discounts |
+| **Past prices were not randomised** (they followed manager rules, festivals and trends) | Run a **randomised price test**: for a sample of 40 stores and 200 SKUs, randomly assign discount levels by store-day (a switchback design) for 6 weeks, with a loss budget approved by Finance. Daily switching cannot show customers stocking up, so keep a few stores on one level for longer blocks to measure the dip. Use that data to calibrate or validate the observational elasticity model | Randomisation is the only way to be sure the price effect is causal. A small experiment is cheaper than a year of wrong discounts |
 | **Elasticity differs by SKU, store and time** (milk is inelastic, chips are elastic, offices differ from hostels) | Estimate elasticity at a hierarchy level: SKU group x store cluster x time block. Shrink noisy SKU-level estimates toward the group average (partial pooling) | Separate estimates for sparse SKUs are noise. Pooling gives stable estimates |
 | **Discounting one item steals from a neighbour** (cannibalisation) | Model substitute groups, and measure effect on **category** margin, not only item margin. Include the prices of substitutes as features | Optimising each item separately double-counts gains |
 | **Some items are traffic drivers** (milk, bread) | Add a basket-effect term: the extra margin from other items in the same basket. Use a separate "role" tag per SKU (traffic driver, margin earner, filler) | The best discount on a loss-leader may be negative item margin but positive total margin |
@@ -202,6 +202,7 @@ Simple elasticity estimate with controls:
 import statsmodels.formula.api as smf
 
 # log-log model with fixed effects: the coefficient on log_price is the elasticity
+# log(0) is undefined: aggregate until there are no zero-sale rows, or use a Poisson model
 m = smf.ols(
     "log_units ~ log_price + log_comp_price + log_baseline_fcst"
     " + C(store_id) + C(sku_id) + C(week)",
@@ -244,12 +245,14 @@ print(m.params["log_price"])
 
 ### From model metric to business value
 
-- Randomised test: average elasticity of snacks is about -2.1 (a 10% price cut lifts units by about 21%), milk about -0.4, fruit and vegetables about -1.3, personal care about -1.8.
+- Randomised test: average elasticity of snacks is about -2.1 (a 10% price cut lifts units by about 25% on a constant-elasticity curve; the quick linear rule says 21%), milk about -0.4, fruit and vegetables about -1.3, personal care about -1.8.
 - Discount spend today: ₹110 Cr, of which about 35% goes to customers who would have bought anyway.
 - Optimiser re-allocates: cut discounts on inelastic staples, and use the money on elastic categories and on high-halo items.
 - Incremental margin per ₹1 of discount: from ₹0.40 to ₹0.58, so +₹0.18 x ₹110 Cr = **about ₹20 Cr**.
 - Smarter markdowns on short-dated items reduce residual write-off by **about ₹4 Cr**. This is on top of Case 5's wastage saving and counts only the leftover after better ordering.
 - **Total about ₹24 Cr a year.**
+
+> **Mentor note: a sanity check.** On the item alone, a price cut adds margin only if margin as a share of price is above 1 divided by the size of the elasticity. For -2.1 that is about 48%, far above most grocery margins. So the gain has to come from cutting wasteful discounts, basket halo, clearance of short-dated stock, or brand-funded offers. Test this before promising the ₹20 Cr.
 
 ---
 

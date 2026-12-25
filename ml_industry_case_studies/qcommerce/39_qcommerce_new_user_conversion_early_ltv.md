@@ -234,7 +234,9 @@ reg = lgb.LGBMRegressor(n_estimators=300, learning_rate=0.05)
 reg.fit(X_train[mask], np.log1p(np.minimum(value_train[mask], cap)))
 
 p_repeat = clf.predict_proba(X_new)[:, 1]
-value_if_repeat = np.expm1(reg.predict(X_new))          # note: smearing correction is still needed
+# smearing correction: exp of a mean log understates the mean (held-out residuals are better)
+resid = np.log1p(np.minimum(value_train[mask], cap)) - reg.predict(X_train[mask])
+value_if_repeat = np.exp(reg.predict(X_new)) * np.mean(np.exp(resid)) - 1
 expected_value = p_repeat * value_if_repeat + (1 - p_repeat) * first_order_margin
 ```
 
@@ -266,7 +268,7 @@ expected_value = p_repeat * value_if_repeat + (1 - p_repeat) * first_order_margi
 
 | Step | Design | Why |
 | --- | --- | --- |
-| Cohort-based time split | Train on cohorts 1 to 9, validate on cohort 10, test on cohorts 11 and 12 (each matured for 90 days) | Matches deployment and avoids future leakage |
+| Cohort-based time split | Train on cohorts 1 to 7, validate on cohort 8, test on cohorts 11 and 12. Cohorts 9 and 10 are a gap, because a 90-day label arrives late | Matches deployment and avoids future leakage |
 | Channel-held-out test | Train without one channel, test on it | Estimates behaviour for a channel the model has not seen |
 | City-held-out test | Hold out 1 or 2 cities | Tests new-city generalisation |
 | Calibration by channel, city and week | Reliability tables with confidence bands | Finds hidden bias |
@@ -322,7 +324,7 @@ flowchart LR
 ### A/B test or champion-challenger design
 
 - **Bids:** paired campaigns or geo splits, with one half bid on installs (champion) and the other half on predicted value (challenger). Read at day 90 for value and day 30 for early signals.
-- **Incentives:** randomise by user. Arms: ₹100 (control), ₹50 for model-selected high-conversion users, and a ₹50 holdout.
+- **Incentives:** randomise by user. Among model-selected high-conversion users, randomise between ₹50 (treatment) and ₹100 (holdout control).
 - Primary: 90-day contribution per rupee of marketing spend, and payback days. Guardrails: first-order conversion, refund rate, opt-outs.
 
 ---

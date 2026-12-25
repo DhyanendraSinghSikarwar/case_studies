@@ -175,7 +175,7 @@ flowchart LR
 
 | What if... | Recommended action | Reasoning |
 | --- | --- | --- |
-| **The pick-time prediction is too optimistic and riders wait at the store** | Dispatch using a slightly high quantile of pick time (about P60) so the rider arrives just after the order is ready, and track rider wait and customer wait separately. Tune the quantile from rider wait cost vs order delay cost | Rider waiting costs about ₹1.83 a minute. A delayed order costs more because it risks a late delivery. So bias towards the rider arriving a little late rather than early, but not too late |
+| **The pick-time prediction is too optimistic and riders wait at the store** | Recalibrate the pick-time model, then dispatch on the quantile equal to rider-wait cost divided by (rider-wait cost plus order-delay cost), and track rider wait and order wait separately | Rider waiting costs about ₹1.83 a minute. For an order with little slack, a minute of the packed order waiting costs more, so dispatch below the median (about P40) and the rider tends to arrive first. For an order with plenty of slack, order waiting is cheap, so a higher quantile (about P60) is right |
 | **Holding an order for 30 seconds could allow a batch, but delays the first customer** | Compute **slack** for each order: promised time minus predicted delivery time. Allow a hold only if the first order keeps slack above 2 minutes after the hold, and cap the hold at 40 seconds | Batching trades speed for efficiency. Slack makes the trade explicit, order by order, instead of a single global rule |
 | **At 9 PM the exact solver exceeds the 1 second limit in the biggest city** | Split the city into store clusters, warm-start with the greedy solution, give the solver a 300 ms limit, and use the best solution found so far. If nothing is ready, use greedy | A good answer on time is better than a perfect answer late. Anytime solvers give a solution at every stage |
 | **The same fast riders get the best orders every shift** (fairness) | Add a fairness term that raises the cost of giving another order to a rider who is already ahead of the shift average of orders per hour. Report the Gini coefficient of orders per rider-hour by shift. Do not use rider age, gender, or rating in assignment | The nearest-rider rule rewards position and luck. A cost term, not a hard rule, balances efficiency and fairness and keeps riders trusting the system |
@@ -218,8 +218,9 @@ A compact set-partitioning view of one cycle with candidate bundles (OR-Tools st
 ```python
 from ortools.sat.python import cp_model
 
-def solve_cycle(orders, riders, candidates, time_limit_s=0.3):
-    """candidates: list of (rider_id, tuple_of_order_ids, expected_cost)."""
+def solve_cycle(orders, riders, candidates, time_limit_s=0.3, unserved_penalty=100_000):
+    """candidates: list of (rider_id, tuple_of_order_ids, expected_cost in rupees).
+    unserved_penalty is in paise and must exceed any trip cost, or nothing gets assigned."""
     m = cp_model.CpModel()
     x = [m.NewBoolVar(f"c{i}") for i in range(len(candidates))]
     for o in orders:                      # each order assigned at most once
@@ -227,7 +228,7 @@ def solve_cycle(orders, riders, candidates, time_limit_s=0.3):
     for r in riders:                      # each rider used at most once
         m.Add(sum(x[i] for i, c in enumerate(candidates) if c[0] == r) <= 1)
     # reward assigning orders: unassigned orders carry a waiting penalty
-    served = sum(len(c[1]) * 1000 * x[i] for i, c in enumerate(candidates))
+    served = sum(len(c[1]) * unserved_penalty * x[i] for i, c in enumerate(candidates))
     cost = sum(int(c[2] * 100) * x[i] for i, c in enumerate(candidates))
     m.Minimize(cost - served)
     s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = time_limit_s

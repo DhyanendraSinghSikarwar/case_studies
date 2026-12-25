@@ -82,7 +82,7 @@ def main() -> None:
                                      ["Unweighted (naive)", "Post-stratified", "Raked", "Inverse propensity", "Phone follow-up combined"]],
     })
     deck.table(f"Grading the estimates (truth: {truth:.2f})", rows,
-               takeaway="Weighting removes about 30% of the error. The follow-up gets closest. No interval contains the truth: bias, not noise, is the problem.",
+               takeaway="Weighting removes about 30% of the error and its intervals miss because of bias. The follow-up is closest; its narrow miss is sampling chance here.",
                col_widths=[2.8, 1.2, 1.4, 1.8], font_size=15, highlight_rows=[4])
     deck.image("Measured error versus the truth", figs / "fig04_estimator_grading.png",
                takeaway=f"Customers who left scored {left.mean():.1f}. Including them, the experience of everyone served this year was {truth_all:.2f}.")
@@ -107,7 +107,7 @@ def main() -> None:
                  takeaway="Decision needed: approve a random-sample design for the next survey.")
     deck.two_columns("Limitations and next steps", "Limitations",
                      ["Weights use only variables on the customer list; hidden drivers remain.",
-                      "Only 60% of the follow-up sample was reached.",
+                      "Only 60% of the follow-up sample was reached (at random here; rarely so in real life).",
                       "Synthetic population with a chosen response mechanism."],
                      "Next steps",
                      ["Run a stratified random-sample survey in parallel.", "Run an exit survey for leavers.",

@@ -39,7 +39,7 @@
 | Head of Risk and Fraud | Fewer mule and synthetic accounts | An accepted deepfake ring and a regulator query |
 | Head of Growth | Higher onboarding completion | Genuine users bounced at the selfie step |
 | Compliance and the Principal Officer | Human oversight, audit trail, RBI-compliant storage | A fully automated reject that cannot be explained |
-| Video-KYC ops manager | A manageable review queue (about 120 officers, each handling about 70 sessions a day) | Alert floods and unexplained scores |
+| Video-KYC ops manager | A manageable review queue (about 150 officers, each handling about 70 sessions a day) | Alert floods and unexplained scores |
 | Data protection officer | Minimum face-data retention, consent records | Selfies reused to train models without consent |
 | Engineering lead | Scoring under 1.5 seconds on a mobile network | Heavy on-device models that crash cheap phones |
 

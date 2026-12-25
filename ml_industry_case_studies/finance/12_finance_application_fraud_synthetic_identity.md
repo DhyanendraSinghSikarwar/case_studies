@@ -106,7 +106,7 @@ flowchart LR
 | --- | --- |
 | Business | Catch 60% of fraud attempts before disbursal (up from 30%). Net saving about ₹31 Cr a year |
 | Model | Recall of 60% at a review plus decline rate of about 5% of applications. PR-AUC above 0.25 against a base rate of 0.5% |
-| Operations | Queue under 600 cases a day, at least 25% of reviewed cases confirmed as fraud |
+| Operations | Queue under 600 cases a day, at least 5% of reviewed cases confirmed as fraud (about 10 times the base rate) |
 
 ---
 
@@ -216,19 +216,17 @@ Time-safe cluster size for each application (simplified):
 
 ```python
 import networkx as nx
-import pandas as pd
 
 def cluster_features(apps, links):
-    """apps: id, ts. links: app_id, key. Count linked earlier applications only."""
+    """apps: id, ts. links: app_id, key. Size = applications in the cluster, as of decision time."""
     feats = {}
-    for t, batch in apps.groupby(apps.ts.dt.floor("15min")):
-        past = links[links.ts <= t]               # only edges known at time t
-        g = nx.Graph()
-        g.add_edges_from(zip(past.app_id, past.key))
-        comp = {n: i for i, c in enumerate(nx.connected_components(g)) for n in c}
-        sizes = pd.Series(comp).value_counts()
-        for a in batch.id:
-            feats[a] = sizes.get(comp.get(a), 1)
+    g = nx.Graph()
+    by_app = links.groupby("app_id")["key"].apply(list)
+    for r in apps.sort_values("ts").itertuples():      # add applications in time order
+        a = ("app", r.id)
+        g.add_node(a)
+        g.add_edges_from((a, ("key", k)) for k in by_app.get(r.id, []))
+        feats[r.id] = sum(kind == "app" for kind, _ in nx.node_connected_component(g, a))
     return feats
 ```
 
@@ -299,7 +297,7 @@ flowchart LR
 | --- | --- | --- |
 | Data drift | Feature PSI, share of new devices and phones | PSI above 0.2 |
 | Graph health | Cluster size distribution, number of super-nodes, entity-match rate | A cluster above the agreed size, or a sudden jump in links |
-| Queue | Daily cases, queue precision, age of the oldest case | Queue above 800 or precision below 15% |
+| Queue | Daily cases, queue precision, age of the oldest case | Queue above 800 or precision below 3% |
 | Concept drift | Weekly recall on matured labels | Drop of more than 5 points |
 | Fairness and customer impact | Decline and review rates by channel, region, and shared-household groups | Any group above the agreed band |
 | Ring response | Time from ring's first application to first decline | More than 24 hours |
@@ -315,7 +313,7 @@ flowchart LR
 
 - **Shadow first:** the challenger scores all applications silently for 4 weeks, and analysts review a sample of its top-ranked cases.
 - **Then a live split:** 10% of applications, randomised by applicant identity key (so repeat attempts see the same treatment).
-- **Guardrails:** stop if approval rate of good customers drops by more than 1 point or queue precision falls under 15%.
+- **Guardrails:** stop if approval rate of good customers drops by more than 1 point or queue precision falls under 3%.
 - **Holdout:** keep 2% on the old process and a 1% random-review sample for unbiased labels.
 
 ---

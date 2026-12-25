@@ -11,7 +11,7 @@
 - **RoadSure General Insurance** (fictional) sells private car insurance through agents, a few bancassurance partners and its own website.
 - Scale: about 25 lakh private cars insured at any time, gross written premium (total premium billed) of about ₹3,000 Cr a year on the **own-damage (OD)** cover.
 - Two covers in a private car policy:
-  - **Third-party (TP):** liability for injury or damage to others. The premium for TP is set by the regulator (IRDAI) as a tariff, so the insurer cannot price it freely.
+  - **Third-party (TP):** liability for injury or damage to others. The premium for TP is notified as a tariff by the government (Ministry of Road Transport and Highways, in consultation with IRDAI), so the insurer cannot price it freely.
   - **Own damage (OD):** repairs to the policyholder's own car. The insurer sets this price within the rating filing it has made to IRDAI.
 - This case is about pricing the **OD cover**.
 - Terms used in this case:
@@ -50,7 +50,7 @@
 | Head of Distribution | Competitive quotes on aggregator sites | Premium jumps that agents cannot explain to customers |
 | Head of Claims | Pricing that reflects repair costs and fraud trends | Premium models ignoring parts inflation |
 | Compliance | Only approved rating factors, no unfair discrimination | Regulatory objection to unexplained factors |
-| CFO | Predictable combined ratio | Margin falling under 95% by price wars |
+| CFO | Predictable combined ratio | Combined ratio rising above 100% in a price war |
 
 ---
 

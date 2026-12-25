@@ -178,7 +178,7 @@ flowchart LR
 | **Auto-debit customers lapse at 6% but manual-payment customers lapse at 31%** | Make **channel conversion** an action: offer an auto-debit or UPI mandate at renewal, and track the conversion rate. Model risk **given** the channel and show the channel as a lever | Payment friction is the cheapest cause to fix. The model should point to the action, not only the risk |
 | **One agent's customers have 92% persistency and another's 58%** | Shrink agent effects toward the average using a mixed model or smoothed target encoding. Flag agents with high early free-look cancellations and complaints for a **quality review**, not for punishment based on the model | Agent effect is a mix of customer fit and sales behaviour. A raw rate for an agent with 40 policies is noise. Mis-selling checks must be fair and reviewed |
 | **Lapse is 3 times more likely when sold to a customer aged 60 plus on a 20-year endowment** | Raise this as a **suitability alert at point of sale**, not only a renewal feature. Feed it to Compliance for sales-quality review | The cheapest fix for early lapse is not selling the wrong product. The model has a second use |
-| **A customer's 13th-month risk is high, but the policy is a ₹12,000 premium health-rider** | Use value-aware ranking: expected retained margin (P(lapse) x uplift x margin), then spend call effort in order, and use cheap channels for small policies | Calls cost ₹90 each. Saving a ₹1,000 margin policy at that price is not worth it |
+| **A customer's 13th-month risk is high, but the policy is a ₹12,000 premium health-rider** | Use value-aware ranking: expected retained margin (P(lapse) x uplift x margin), then spend call effort in order, and use cheap channels for small policies | Calls cost ₹90 each. If a call lowers lapse risk by 8 points, it pays back only when the margin at stake is above about ₹1,125 (₹90 ÷ 0.08) |
 | **The year-two model works. The 25th-month model has far fewer policies and a different pattern** | Train a separate model, with year-two behaviour (payment pattern, claims, servicing requests) as extra features, and with survival modelling to use the whole timeline | Behaviour in year two (a rejected claim, a missed service request) changes the story |
 | **A recent policy cohort looks great on lapse because many have not reached the end of their grace period** | Mark such cases as censored, evaluate only on matured cohorts, and use the survival model to project recent cohorts | Immature labels make recent months look safer than they are (the same lesson as in Case 2) |
 
@@ -277,10 +277,10 @@ for train_idx, test_idx in gkf.split(panel, groups=panel["agent_id"]):
 
 - Policies due for first renewal: 5 lakh. Baseline lapse 20%, so 1 lakh lapses.
 - Call the **top 20% by risk and value**: 1 lakh policies at about ₹90 per call (including telecaller time and agent incentive) = **₹0.9 Cr**.
-- Reminder and nudge messaging for all 5 lakh at about ₹0.5 each = **₹0.25 Cr**.
+- Reminder and nudge messaging for all 5 lakh at about ₹0.5 each = ₹2.5 lakh (**₹0.025 Cr**).
 - Calls reduce lapse in this group by about 8 points (for example, from 45% to 37%) = **8,000 policies saved**. Channel conversion to auto-debit saves another about **2,000 policies**. Total about **10,000 policies**, which is **2 points** of persistency.
 - Renewal premium protected: 10,000 x ₹36,000 = **₹36 Cr** in year two, with more to come in later years.
-- Cost: about ₹1.15 Cr, plus about ₹0.5 Cr for tools and analysts. Net benefit in year two premium terms is about **₹34 Cr**, and in **margin terms** (about 12% of premium) about **₹4 Cr** in the first renewal year, with the longer-term value far higher. Finance should state which view they use.
+- Cost: about ₹0.93 Cr, plus about ₹0.5 Cr for tools and analysts, so about ₹1.4 Cr. Net benefit in year two premium terms is about **₹35 Cr**, and in **margin terms** (about 12% of premium, so ₹4.3 Cr, less the cost) about **₹2.9 Cr** in the first renewal year, with the longer-term value far higher. Finance should state which view they use.
 
 ---
 

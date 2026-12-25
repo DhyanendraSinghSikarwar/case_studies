@@ -23,7 +23,7 @@
 | Item | Value |
 | --- | --- |
 | ATMs | 8,000 |
-| Average daily withdrawals per ATM | about ₹3.2 lakh, so about ₹256 Cr a day across the network |
+| Average daily withdrawals per ATM | about ₹1.8 lakh, so about ₹144 Cr a day across the network |
 | Average cash held in ATMs (loaded cash) | about ₹14 lakh per ATM, so about ₹1,120 Cr in total |
 | Cost of funds (what the bank could earn, or pays, on that cash) | about 6.5% a year |
 | **Annual cost of idle cash** | 1,120 Cr x 6.5% = about **₹72.8 Cr** |
@@ -178,7 +178,7 @@ flowchart LR
 | What if... | Recommended action | Reasoning |
 | --- | --- | --- |
 | **An ATM ran dry at 2 pm on 5 of the last 30 days** | Mark those days as censored. Estimate true demand using the hourly pattern of similar non-dry days (scale the hours before the cash-out to a full day), or use a censored (Tobit-type) loss. Add a flag for censored days in training | Raw data understates demand, so the model keeps under-supplying the same busy ATM |
-| **Cost of a stock-out is ₹2,500 and the cost of holding extra ₹1 lakh for 10 days is about ₹180** | Use the newsvendor idea (a classic rule for choosing a stock level when running short and holding extra have different costs). Target the quantile `Cu / (Cu + Co)` of demand, where Cu is the cost of a shortage and Co is the cost of excess. For the ATM-level cost of about ₹180 per ₹1 lakh over the cycle, a typical high-volume ATM needs about the 90th to 95th percentile | Under asymmetric costs, the median is the wrong target. The quantile comes from the cost ratio, not from a default |
+| **Cost of a stock-out is ₹2,500 and the cost of holding extra ₹1 lakh for 10 days is about ₹180** | Treat ₹2,500 as the cost of being short by about ₹1 lakh (a simplifying assumption) and use the newsvendor idea (a classic rule for choosing a stock level when running short and holding extra have different costs). Target the quantile `Cu / (Cu + Co)` of demand, where Cu is the cost of a shortage and Co is the cost of excess. For the ATM-level cost of about ₹180 per ₹1 lakh over the cycle, a typical high-volume ATM needs about the 90th to 95th percentile | Under asymmetric costs, the median is the wrong target. The quantile comes from the cost ratio, not from a default |
 | **Diwali and Eid weeks, with demand 40% above normal for 4 to 5 days** | Add festival-window features (days to festival, days since), use last year's festival effect by location type, and raise the safety quantile for high-risk windows. Preload a few days earlier at highway and market ATMs | Festival dates shift, and the effect differs by location. Preloading is cheaper than emergency visits during a peak |
 | **Salary day (1st and 7th) and month-end spikes at office-area ATMs** | Include day-of-month and "days since salary credit" features, and model cluster effects (IT park, mall, residential) separately | The day-of-month cycle is the strongest regular pattern, and it differs by location type |
 | **The CIT vendor can serve only 1,100 ATMs per day and needs 48 hours notice** | Make this a constraint in the optimiser, rank ATMs by urgency, and spread non-urgent refills over days with spare capacity | A perfect plan that exceeds vendor capacity fails in execution |
@@ -221,7 +221,7 @@ Quantile forecast for a safety stock level that follows the cost ratio:
 ```python
 import lightgbm as lgb
 
-# Cost ratio: shortage costs Cu, extra cash over the cycle costs Co
+# Simplification: Cu = cost of being short by about 1 lakh, Co = cost of holding an extra 1 lakh
 Cu, Co = 2500.0, 180.0
 tau = Cu / (Cu + Co)            # about 0.93, the target quantile
 
@@ -230,7 +230,7 @@ model = lgb.LGBMRegressor(objective="quantile", alpha=tau,
 # y_true uses demand corrected for censored (cash-out) days
 model.fit(X_train, y_true_train, sample_weight=w_train)
 
-cycle_demand_q = model.predict(X_next_cycle)   # cash to load per ATM
+cycle_demand_q = model.predict(X_next_cycle)   # cash needed per ATM; subtract cash already in it
 load_amount = cycle_demand_q.clip(max=cassette_cap * 0.95)
 ```
 

@@ -25,12 +25,12 @@
 | Normal maturity closures a year | about 3%, about 3,300 loans |
 | Partial prepayments (loan continues) | about 18% of loans a year |
 | Upfront cost to acquire a loan (DSA commission, legal, valuation, processing) | about ₹30,000 |
-| Net margin after funding cost, operating cost and credit cost | about 1.4% a year, about ₹15,000 a year on an average loan |
+| Net margin after funding cost, operating cost and credit cost | about 1.4% a year, about ₹15,000 a year on an outstanding of about ₹11 lakh |
 | Value of keeping one loan for 3 more years | about ₹45,000 |
 
 - **Why prepayment hurts profit:** the ₹30,000 acquisition cost is paid on day one and earned back over about 2 years of margin. A loan that closes in year 2 never pays back its cost. A loan that leaves at year 6 takes with it the best years of margin.
 - **Balance transfer risk when rates fall:** when market rates drop, competitors offer lower rates, and customers on older, higher rates have a strong reason to move. Their loans are the ones with the most margin left, so we lose profitable customers first.
-- **Regulatory backdrop:** RBI has barred prepayment and foreclosure charges on floating-rate loans to individual borrowers for non-business purposes. Fixed-rate or business loans may still carry charges as per contract. So fees no longer cushion the loss, and retention must work through service and pricing.
+- **Regulatory backdrop:** RBI has barred prepayment and foreclosure charges on floating-rate loans to individual borrowers for non-business purposes. The RBI Pre-payment Charges on Loans Directions, 2025 (loans sanctioned or renewed from 1 January 2026) keep this and add many business loans to individuals and small firms. Fixed-rate or business loans may still carry charges as per contract. So fees no longer cushion the loss, and retention must work through service and pricing.
 
 ### Stakeholders and what each wants
 
@@ -126,8 +126,8 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** about 2.1 lakh loans disbursed in the last 5 years, of which 1.1 lakh are still live. With an average of about 34 months of observation per loan, that is about **71 lakh loan-month rows**.
-- **Events:** about 48,000 prepayment events (about 0.7% of rows), about 4,500 defaults and about 9,000 maturities, so some causes are rare.
+- **Volume:** about 1.7 lakh loans disbursed or acquired in the last 5 years, of which 1.1 lakh are still live. With an average of about 34 months of observation per loan, that is about **58 lakh loan-month rows**.
+- **Events:** about 48,000 prepayment events (about 0.8% of rows), about 4,500 defaults and about 9,000 maturities, so some causes are rare.
 - **Granularity:** one row per loan per month. Market features are shared across loans in the same month.
 - **Refresh:** monthly for loan and market features, quarterly for bureau data. The model is retrained every 6 months.
 
@@ -178,7 +178,7 @@ flowchart LR
 | **Live loans outnumber closed ones, and recent vintages are young** | Include censored loans in the likelihood (survival models do this). Never drop live loans or define "prepaid within 12 months" on loans younger than 12 months | Dropping them removes survivors and biases hazard upwards |
 | **The repo rate is expected to fall by 50 bps in 2 quarters** | Build scenarios for the rate gap and market rates (for example, competitor rates fall 40 bps, our pass-through takes 3 months), then re-score the book. Report the extra BT exposure by gap bucket | A forecast needs the future value of time-varying features, so scenarios are part of the model |
 | **Floating-rate loans reset automatically, legacy loans do not** | Segment by benchmark type, and include "months since last reset" and "pass-through complete" flags | The same market move creates a big gap for legacy loans and almost none for reset ones |
-| **The new RBI rule removes foreclosure charges** | Treat the rule date as a structural break. Add a "fee applies" flag, train mostly on the no-fee period, and shrink the weight of older data for loans that used to pay a fee | Old data understates prepayment for the same rate gap |
+| **A rule change removes foreclosure charges on some loans** (for example business loans under the 2025 RBI directions) | Treat the rule date as a structural break. Add a "fee applies" flag, train mostly on the no-fee period, and shrink the weight of older data for loans that used to pay a fee | Old data understates prepayment for the same rate gap |
 | **A customer requests a foreclosure statement** | Treat it as a **trigger** for a same-day retention call, and keep it out of the features used for early ranking | It is a late signal (days before closure) and a human action. Using it as a feature inflates AUC without giving time to act |
 | **A retention offer costs ₹16,500 per accepted loan but only about 37% of flagged loans would have left** | Choose the offer using expected net value: probability of leaving × value saved × take-up, minus offer cost × all takers. Run a small randomised test, and use a cheaper non-price offer for low scores | A broad discount transfers margin to customers who would have stayed |
 | **Defaults rise in one vintage and prepayment falls** | Check the cumulative incidence for both. The default hazard can steal loans from the prepayment pool | Separate causes show real behaviour, and a single exit rate hides it |
@@ -219,16 +219,18 @@ Expand loans into loan-month rows with competing events and censoring:
 import pandas as pd
 
 def to_person_period(loans: pd.DataFrame) -> pd.DataFrame:
-    """loans: one row per loan with disbursal_month, last_obs_month, event_type
+    """loans: one row per loan with loan_id, entry_month, last_obs_month, event_type
+    (months are loan age, counted from disbursal)
     event_type in {'prepay_self', 'prepay_bt', 'default', 'mature', 'censored'}"""
     rows = []
     for r in loans.itertuples():
         for m in range(r.entry_month, r.last_obs_month + 1):   # entry_month handles delayed entry
             is_last = (m == r.last_obs_month)
+            event = r.event_type if is_last and r.event_type != "censored" else "none"
             rows.append({
                 "loan_id": r.loan_id,
                 "age_m": m,
-                "event": r.event_type if is_last else "none",   # 'censored' on the final row if still live
+                "event": event,   # a live (censored) loan gets 'none' on its last row, not a class of its own
             })
     return pd.DataFrame(rows)
 
@@ -253,7 +255,7 @@ def to_person_period(loans: pd.DataFrame) -> pd.DataFrame:
 ### Metrics that look good but are misleading here
 
 - **Plain AUC on "closed within 12 months":** ignores censoring and mixes causes.
-- **Accuracy:** about 90% by predicting "stays" for everybody.
+- **Accuracy:** about 85% by predicting "stays" for everybody.
 - **One overall prepayment rate:** can look right while BT is under-predicted and self-funded is over-predicted.
 
 ### Validation strategy

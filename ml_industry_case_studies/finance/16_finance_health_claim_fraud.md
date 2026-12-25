@@ -158,7 +158,7 @@ flowchart LR
 ### Baseline first
 
 - **Baseline:** the 85 rules plus processor referrals. 22% hit rate on 1,500 cases a month.
-- **Simple benchmark:** rank claims by the ratio of billed amount to the median amount for the same procedure and city tier. This z-score style ranking is easy to explain and is often a strong baseline.
+- **Simple benchmark:** rank claims by the ratio of billed amount to the median amount for the same procedure and city tier. This peer-ratio ranking is easy to explain and is often a strong baseline.
 - **Why it matters:** the claims doctors already trust this peer comparison. A fancy model must clearly beat it.
 
 ### Candidate models

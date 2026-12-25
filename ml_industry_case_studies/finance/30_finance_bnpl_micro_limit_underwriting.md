@@ -60,7 +60,7 @@
   - `late_first_cycle = 1` if the first bill is not fully paid by its due date plus 5 days (known by day 30 to 35).
   - `paid_early = 1` if the first bill is repaid before the due date (known by day 15 to 30).
   - `second_use_within_30d` as a behaviour signal.
-- **Dollar-style label (rupees):** `loss_given_default x exposure` for expected loss calculations.
+- **Rupee loss label:** `loss_given_default x exposure` for expected loss calculations.
 
 ### Edge cases
 
@@ -277,7 +277,7 @@ def starting_limit(pd_hat, usage=0.7, lgd=0.9, loss_cap_per_user=60.0,
 - **Today:** 3 lakh approved x 9% default x ₹2,800 average drawn = **₹7.6 Cr** loss. Revenue 3 lakh x ₹300 = ₹9 Cr. Net about **₹1.4 Cr**.
 - **New policy:** 4.5 lakh approved at an average limit of ₹1,200 and 75% drawn (₹900). Default 8%. Loss = 4,50,000 x 8% x ₹900 = **₹3.2 Cr**. Revenue per user ₹260 (smaller limits, lower fee volume) x 4.5 lakh = **₹11.7 Cr**. Net **₹8.5 Cr**.
 - **Exploration cost:** 15,000 x ₹400 average drawn x 20% = **₹12 lakh**, included in the loss.
-- **Improvement:** about ₹8.5 Cr minus ₹1.4 Cr = about **₹7 Cr a year**, before ladder gains (users who graduate to higher limits earn more) and before extra collections cost (about 36,000 delinquent cases x ₹120 = ₹0.4 Cr, so net about ₹6.6 Cr).
+- **Improvement:** about ₹8.5 Cr minus ₹1.4 Cr = about **₹7 Cr a year**, before ladder gains (users who graduate to higher limits earn more) and before extra collections cost (about 36,000 delinquent cases against 27,000 today, so 9,000 more x ₹120 = about ₹0.1 Cr, leaving about ₹6.9 Cr).
 
 ---
 
@@ -337,7 +337,7 @@ flowchart LR
 
 > "Today we only lend to people with a credit history, so we know nothing about the 4.5 lakh first-time users we turn away.
 > We will start them with very small limits, ₹500 to ₹2,000, so a bad outcome costs little. We will also approve a small random group of people the model is unsure about, with a fixed learning budget of about ₹12 lakh, so that the model finally learns about them.
-> Users who repay on time earn higher limits step by step. We estimate this moves our net contribution from about ₹1.4 Cr to about ₹6 to ₹7 Cr a year, and every loan runs directly through our regulated lending partner with a full disclosure of cost."
+> Users who repay on time earn higher limits step by step. We estimate this moves our net contribution from about ₹1.4 Cr to about ₹8 Cr a year, and every loan runs directly through our regulated lending partner with a full disclosure of cost."
 
 ### Questions leadership will ask
 

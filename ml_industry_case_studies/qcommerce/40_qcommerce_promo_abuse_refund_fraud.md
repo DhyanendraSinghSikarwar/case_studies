@@ -127,7 +127,7 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** about 33.9 lakh claims a year, about 2.8 lakh a month. Confirmed abusive claims are about 8% of approved claims, so about 22,000 a month, but only the reviewed ones carry a reliable label. Accounts: about 1.2 crore registered, with about 38 lakh active in a month.
+- **Volume:** about 33.9 lakh claims a year, about 2.8 lakh a month. Abusive claims are about 8% of approved claims, so an estimated 18,500 a month (about 2.2 lakh a year), but only the reviewed ones carry a reliable label. Accounts: about 1.2 crore registered, with about 38 lakh active in a month.
 - **Granularity:** claim-level and account-level tables, and an **edge list** (account to device, address, payment, referral) for the graph.
 - **Refresh:** graph updated every few minutes, claim features in real time, labels weekly after reviews, model refreshed every 2 to 4 weeks.
 
@@ -241,7 +241,7 @@ def excess_claim_score(orders, claims, expected_rate, prior_orders=20):
 ### Metrics that look good but are misleading here
 
 - **AUC:** can be high while the top-ranked 0.1% includes many genuine heavy claimers. Use precision at the action threshold.
-- **Overall false-positive rate:** looks tiny (0.1%) but is 31,000 customers, and concentrated in some areas.
+- **Overall false-positive rate:** looks tiny (under 1% of monthly users) but is 31,000 customers, and concentrated in some areas.
 - **Abuse rupees prevented alone:** ignores the honest customers lost, which can wipe out the gain.
 - **Recall measured only on reviewed cases:** inherits the bias of the old rules. Use the random audit.
 - **Accuracy:** with 8% abuse the answer "no abuse" is already 92% right.

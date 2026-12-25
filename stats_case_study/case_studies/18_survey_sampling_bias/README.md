@@ -43,7 +43,7 @@ Do not publish 7.9 or NPS +19; if a number is needed give a range (about 7.3 to 
 
 ## 6. Limitations
 
-Weights use only variables on the frame; here response also depends on the score itself, which weighting cannot fix · the follow-up reaches 60% of its sample (the reachable non-respondents score 7.28 against 7.03 for all non-respondents) · simulated population and response mechanism.
+Weights use only variables on the frame; here response also depends on the score itself, which weighting cannot fix · the follow-up reaches 60% of its sample, at random here (real reach is rarely random); its 246 scored 7.28 against 7.03 for all non-respondents by sampling chance · simulated population and response mechanism.
 
 ## 7. Concepts learned
 

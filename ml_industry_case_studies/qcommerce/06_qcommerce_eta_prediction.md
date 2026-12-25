@@ -9,6 +9,7 @@
 ### Company background
 
 - Same company as Case 5: **Jhatpat** (fictional), 320 dark stores, about 3 lakh orders a day, about 10.95 crore orders a year.
+- Real-world context (Jhatpat itself is fictional): in January 2026, after India's Labour Ministry raised rider-safety concerns, Blinkit dropped its "10-minute delivery" tagline (PTI, 13 January 2026). Fast delivery itself was not banned.
 - At checkout, the app shows a promised delivery time, for example "Delivery in 12 mins". During the order, a live tracker shows the updated arrival time.
 - Delivery partners (riders) are a mix of full-time and gig workers, assigned by a dispatch system.
 
@@ -115,7 +116,7 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** about 3 lakh orders a day, so about 9 crore orders a year. Use the last 6 to 9 months, about 5 to 7 crore rows, and plenty of stage-level data.
+- **Volume:** about 3 lakh orders a day, so about 11 crore orders a year. Use the last 6 to 9 months, about 5.5 to 8 crore rows, and plenty of stage-level data.
 - **Granularity:** one row per order, with a timeline of stage timestamps.
 - **Refresh:** live features updated every 30 to 60 seconds. Model refreshed weekly.
 
@@ -250,6 +251,8 @@ promise_model.fit(X_train, y_train)
 - At ₹35 each, the saving is about **₹30 Cr** at the full effect. We take a cautious ₹19 Cr, because only part of the gain is realised after allowing for overlap with other fixes.
 - Shorter average promise (13 to 12 minutes) lifts conversion by about 1.2%: about ₹62 Cr of GMV, at about 20% contribution margin, **about ₹12 Cr**.
 - **Total about ₹31 Cr a year**.
+
+> **Mentor note: check this before promising it.** The median delivery is 11.5 minutes and the target median-ETA error is about 2.2 minutes. A promise that is met 80% of the time usually sits about 2 minutes above the median, so an average promise near 12 minutes is very tight. Treat "13 down to 12" as a stretch target to prove in shadow mode. If the average promise does not fall, the ₹12 Cr conversion gain does not happen and only the late-order saving remains.
 
 ---
 

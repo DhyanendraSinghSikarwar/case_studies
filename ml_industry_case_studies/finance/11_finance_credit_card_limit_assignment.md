@@ -102,7 +102,7 @@ flowchart LR
 | --- | --- |
 | Business | Net profit from limit decisions up by about ₹10 Cr a year, with the loss rate staying under 3.5% |
 | Model | PD model with AUC of 0.78 or better, well calibrated. Spend model with weighted error under 25% at account level and under 5% at segment level |
-| Test and learn | A randomised limit test that shows the real effect of +25% limit on spend, balance and delinquency |
+| Test and learn | A randomised limit test that shows the real effect of a 15% or 30% higher limit on spend, balance and delinquency |
 
 ---
 

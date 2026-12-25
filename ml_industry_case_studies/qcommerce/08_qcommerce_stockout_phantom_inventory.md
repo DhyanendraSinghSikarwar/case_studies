@@ -95,7 +95,7 @@ flowchart LR
 | --- | --- |
 | Business | Item-missing rate from 4.2% to 2.5%, shrinkage down 15%. About ₹20 Cr a year |
 | Model | Hit rate of the top 40 recount tasks per store per day at 55% or more (vs 20% for the rule list, 11% for random). Precision of auto-hide above 90% |
-| Operations | No more than 40 extra recount tasks per store per day, and under 5% of auto-hidden items found to be actually in stock |
+| Operations | No more than 40 extra recount tasks per store per day, and under 10% of auto-hidden items found to be actually in stock |
 
 ---
 
@@ -167,8 +167,8 @@ flowchart LR
 | --- | --- | --- |
 | **There are almost no labels at the start** | Start with the statistical zero-sales anomaly score plus rules. Use cycle counts to measure hit rate. Train a supervised model once a few months of counts exist | Anomaly detection gives value on day one, and the first recounts create the labels |
 | **Audit labels are biased because counts followed the old rule** | Reserve **30% of daily counts for random items** (stratified by category and velocity). Use them for unbiased evaluation and for training weights. Apply inverse-propensity weighting to the rest | Without a random sample, you are measuring how well you copy the old rule |
-| **Stores can do only 40 recounts a day** | Rank by expected benefit: P(phantom) x expected lost orders per day (from item velocity) x item value. Pick the top 40. Split the budget: 30 model-ranked, 10 random | Value per recount matters more than raw probability. A phantom on a top seller costs far more than one on a slow item |
-| **Hiding an item wrongly loses sales, not hiding it causes failed orders** | Set the auto-hide threshold by cost: hide when P(phantom) x cost of a failed order is greater than (1 minus P) x margin lost from a wrong hide. For a typical item, that is about P above 0.85 | A threshold based on business cost beats a fixed 0.5 |
+| **Stores can do only 40 recounts a day** | Rank by expected benefit: P(phantom) x expected lost orders per day (from item velocity) x item value. Pick the top 40. Split the budget: 28 model-ranked, 12 random (the 30% random slice) | Value per recount matters more than raw probability. A phantom on a top seller costs far more than one on a slow item |
+| **Hiding an item wrongly loses sales, not hiding it causes failed orders** | Set the auto-hide threshold by cost: hide when P(phantom) x cost of a failed order is greater than (1 minus P) x margin lost from a wrong hide. With a ₹60 failed-order cost, a threshold near P = 0.85 fits items where a wrong hide loses about ₹340 of margin before the recheck; cheaper-to-hide items can use a lower threshold | A threshold based on business cost beats a fixed 0.5 |
 | **Different causes need different actions** (theft, damage, receiving error, location error) | Add a second-stage classifier or rules that tag the likely cause using patterns: gradual ledger drift suggests theft, a drop right after receiving suggests a receiving error, a sudden stop after re-slotting suggests a location error | Fixing causes reduces future phantoms, not just current ones |
 | **A festival or a competitor changes demand and the forecast is off** | Compare each store-SKU with its **peer stores and sibling SKUs** at the same time. If everyone's sales dropped, it is demand, not phantom. Add peer-relative features | A real phantom is local to one store-SKU |
 | **The model decides which items get counted, which biases the next training set** | Keep the 30% random counts permanently, and retrain on them with weights | Standard way to break the feedback loop (as in Case 3) |
@@ -232,7 +232,7 @@ df["phantom_signal"] = (df["p_silence_6h"] < 0.01) & (df["system_stock"] > 0)
 
 ### Metrics that look good but are misleading here
 
-- **Accuracy:** about 99% for predicting "no phantom" everywhere.
+- **Accuracy:** about 90% or more for predicting "no phantom" everywhere, because most stock records are right.
 - **AUC on the audited sample:** the audited sample is biased toward items the old rule suspected.
 - **Number of anomalies flagged:** more flags are not better. They are cost.
 - **Precision on slow movers:** low-volume items rarely matter for the business.
@@ -250,9 +250,9 @@ df["phantom_signal"] = (df["p_silence_6h"] < 0.01) & (df["system_stock"] > 0)
 
 ### From model metric to business value
 
-- Daily recounts: 12,800 (320 stores x 40). Phantoms found per day: random 11% = 1,400; rule list 20% = 2,560; model 55% = about 7,000.
-- Each fixed phantom prevents about 0.8 failed orders (the item would have been ordered again, not found, and refunded). Extra fixes over the rule: 4,400 x 0.8 = about 3,500 failed orders a day, plus auto-hides of high-confidence items.
-- Together with auto-hide, the item-missing rate falls from 4.2% to about 2.5%: 1.7 points x 10.95 crore orders = about 18.6 lakh fewer failed orders x ₹60 = **about ₹11 Cr**.
+- Daily recounts: 12,800 (320 stores x 40), of which 28 per store are ranked and 12 are random. Phantoms found per day: model at 55% plus random at 11% = about 5,350; rule list at 20% plus random at 11% = about 2,210.
+- Each fixed phantom prevents about 0.8 failed orders (the item would have been ordered again, not found, and refunded). Extra fixes over the rule: about 3,100 x 0.8 = about 2,500 failed orders a day, or about 9 lakh a year (about ₹5.5 Cr).
+- The target is for the item-missing rate to fall from 4.2% to about 2.5%: 1.7 points x 10.95 crore orders = about 18.6 lakh fewer failed orders x ₹60 = **about ₹11 Cr**. Recounts give only about half of this, so auto-hide and top-ups must deliver the other half. Prove that in the A/B test before booking the full ₹11 Cr.
 - Better detection of loss patterns (receiving errors, theft clusters) cuts shrinkage by about 15%: **about ₹5.5 Cr**.
 - Stock-out prediction and emergency top-ups: about **₹4 Cr** of extra sales and margin.
 - **Total about ₹20 Cr a year.**
@@ -298,7 +298,7 @@ df["phantom_signal"] = (df["p_silence_6h"] < 0.01) & (df["system_stock"] > 0)
 
 > "Sometimes our system says an item is in stock, but the shelf is empty. The customer orders it, our picker cannot find it, and we refund and apologise. That happens in about 4 of every 100 orders.
 > The model notices when an item is not selling although it should be, or when its stock numbers do not add up, and it points the store to the 40 items most likely to be wrong each day. For very clear cases, it hides the item from the app.
-> In pilots, more than half of the recounts it asks for find a real problem, against about 1 in 5 today.
+> The target is that more than half of the recounts it asks for find a real problem, against about 1 in 5 today.
 > We expect failed orders to fall from 4.2% to about 2.5%, and we will also learn where stock is being lost."
 
 ### Questions leadership will ask

@@ -125,7 +125,7 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** about 10.95 crore orders a year, and about 3 to 4 times that many cart views. Fee tests use user-level samples, so a 2-week test on 5% of users covers about 15 lakh cart sessions.
+- **Volume:** about 10.95 crore orders a year, and about 3 to 4 times that many cart views. Fee tests use user-level samples, so a 2-week test on 5% of users covers about 3.5 lakh cart sessions (about 2.1 lakh orders at about 60% conversion).
 - **Granularity:** one row per cart session with the fee actually shown.
 - **Refresh:** exposure logs real-time, elasticity models monthly, rain and peak tiers by the hour.
 
@@ -257,7 +257,7 @@ low, high = est.effect_interval(X_new, alpha=0.1)
 | Step | Design | Why |
 | --- | --- | --- |
 | Randomised pilot | User-level randomisation within city, 2 to 4 weeks, 3 to 5 fee arms, pre-registered metrics | Clean elasticity |
-| Sample size check | At 3% baseline difference in conversion detection and about 60% baseline conversion, plan for about 1.5 lakh users per arm | Avoids under-powered tests |
+| Sample size check | To detect a 0.5-point change in a conversion rate of about 60% (5% two-sided test, 80% power), plan for about 1.5 lakh users per arm | Avoids under-powered tests |
 | Bunching analysis | Compare basket distributions near ₹199 before and after any threshold move | Reveals gaming |
 | Long holdout | 3% of users kept on the old schedule for 90 days | Long-run effect |
 | Spillover check | Zone-level randomisation in a few zones, compared with user-level | Measures interference |
@@ -267,7 +267,7 @@ low, high = est.effect_interval(X_new, alpha=0.1)
 ### From model metric to business value
 
 - **Re-tier the ₹99 to ₹199 fee for low-elasticity segments** (40% of 120.45 lakh orders, about 48.2 lakh): fee up ₹5, conversion down 1.4%. Fee gain 48.2 lakh x 0.986 x ₹5 = about ₹2.4 Cr. Lost orders (about 0.68 lakh) contribute about ₹3 each, so the loss is about ₹0.02 Cr. Net about **₹2.4 Cr**.
-- **Targeted rain and peak fee:** ₹15 on 10% of orders (109.5 lakh) gives ₹16.4 Cr against ₹15.8 Cr today, about ₹0.6 Cr more. About 5% of orders in surge hours (about 6.6 lakh) shift or drop, avoiding late orders at ₹35 (from Case 6), about ₹2.3 Cr. Total about **₹2.9 Cr**.
+- **Targeted rain and peak fee:** ₹15 on 10% of orders (109.5 lakh) gives ₹16.4 Cr against ₹15.8 Cr today, about ₹0.6 Cr more. About 5% of orders in surge hours (about 6.6 lakh) shift or drop, avoiding late orders at ₹35 (from Case 6), about ₹2.3 Cr. Total about **₹2.9 Cr**. (This is an upper estimate: it counts ₹35 for every shifted order, as if each would have been late, and ignores the margin on dropped orders.)
 - **Threshold test, ₹199 to ₹249, in 3 cities (about 40% of orders):** orders in the new band about 35 lakh. 70% pay ₹25, 30% add about ₹50 of items at 22% margin (about ₹11): 35 lakh x (0.7 x 25 + 0.3 x 11) = about ₹7.3 Cr. Less lost orders and retention offset (about 4% fewer orders in the band, and 3% fewer orders from affected customers) of about ₹1.3 Cr. Net about **₹6.0 Cr**.
 - **Total about ₹11.3 Cr a year**, with a wide band. Only the long-run holdout will confirm the retention offset.
 

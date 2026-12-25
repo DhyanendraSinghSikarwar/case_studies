@@ -131,7 +131,7 @@ flowchart LR
 | Issue | How it shows up here |
 | --- | --- |
 | Label noise between graders | Two experienced graders agree on reject vs accept about 90% of the time, but on A vs B only about 75% (Cohen's kappa, which measures agreement beyond chance, is about 0.81 for C and about 0.62 for A vs B) |
-| Class imbalance of defects | A model that says "all fresh" is 96% accurate, and useless |
+| Class imbalance of defects | A model that never says "reject" is 96% accurate, and useless |
 | Lighting variation | Hub dock under bright white light, stores under warm LED, cold rooms with glare and fog |
 | Phone camera variation | Cheap phones over-sharpen or compress. Each store uses different phones |
 | Near-duplicate photos | Several photos of the same crate sit in train and test, which inflates results |
@@ -247,7 +247,7 @@ def decide(p_bad, low=None, high=None):
 
 ### Metrics that look good but are misleading here
 
-- **Accuracy:** 96% by calling everything fresh. Useless.
+- **Accuracy:** 96% by never rejecting anything. Useless.
 - **Macro F1 alone:** treats the rare pest class and the common bruise class as equal, ignores cost.
 - **Agreement with one grader only:** hides label noise, and rewards copying one person's style.
 - **Random-split results:** inflated by near-duplicate photos of the same crate.
@@ -339,7 +339,7 @@ flowchart TD
 | --- | --- |
 | "Will it replace our graders?" | "No. It handles the clear cases and sends the 8% that are unclear to a person. Graders also give us the labels the model needs" |
 | "What about defects inside the item?" | "A camera cannot see them. We use supplier history and complaint feedback for that, and we will not claim to fix it" |
-| "Why not accept 99% accuracy as the target?" | "Accuracy is misleading when 96% of items are fine. We track how many rotten items we catch, and the cost of wrong calls" |
+| "Why not accept 99% accuracy as the target?" | "Accuracy is misleading when 96% of items are not rejects. We track how many rotten items we catch, and the cost of wrong calls" |
 | "What if suppliers dispute the rejects?" | "Each reject has time-stamped photos and the lot. Large rejects are confirmed by a person first" |
 | "Is it safe with customer privacy?" | "Photos are of produce, not people. We block images with faces, keep them for a limited time, and follow our data-retention policy under the DPDP Act 2023" |
 | "What happens in the mango season?" | "We retrain before the season with new labels. During the first 2 weeks, review rates are higher, by design" |

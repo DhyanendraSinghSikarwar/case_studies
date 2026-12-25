@@ -260,7 +260,7 @@ def riders_needed(demand_samples, orders_per_rider_hr, shortage_cost, idle_cost)
 
 ### From model metric to business value
 
-- **Over-supply:** 13,200 idle rider-hours a day x ₹110 x 365 is about ₹53 Cr a year. Capture about 50% (minimum guarantees and slot rounding remain): about **₹26 Cr**.
+- **Over-supply:** 13,200 idle rider-hours a day x ₹110 x 365 is about ₹53 Cr a year. Capture about 50% (minimum guarantees and slot rounding remain): about **₹26 Cr**. (Capturing half means utilisation of about 59%, not the full 63% target.)
 - **Under-supply:** halve the under-supplied share (14% to 7%): the ₹66 Cr cost falls by about ₹33 Cr. Realise 70% after allowing for extra riders needed: about **₹23 Cr**.
 - **Incentive budget** for short-notice top-ups: about **₹8 Cr** a year.
 - **Net about ₹41 Cr a year.** Cost to build: 2 data scientists, 1 engineer and a planner tool for 6 months.

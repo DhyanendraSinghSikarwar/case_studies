@@ -121,7 +121,7 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** about 20 lakh active SIPs and about 66 months of history. A SIP-month table is about 8 crore rows, with about 1.8% positives on average.
+- **Volume:** about 20 lakh active SIPs and about 66 months of history. A SIP-month table is about 8 crore rows (the book was smaller in earlier years), with about 1.8% positives on average.
 - **Granularity:** one row per SIP per month. Market features are the same for every SIP in a month, so they behave like a "month ID" with only about 66 distinct values.
 - **Refresh:** NAV (net asset value, the daily unit price) updates daily. Features refresh daily during stress and monthly in calm periods. The model is retrained quarterly.
 
@@ -258,7 +258,7 @@ print(pd.DataFrame(results))
 | Leave-one-regime-out | Hold out each market phase in turn | Shows how the model performs in an unseen phase |
 | Segment reports | Tenure band, equity vs debt, city tier, SIP size | Behaviour differs, and averages hide weak spots |
 | Calibration check per regime | Predicted vs observed stop rate for crash, grind and rally | Needed for planning inflows |
-| Randomised nudge test | Keep 10% of flagged SIPs as a no-nudge control | Measures true causal effect, not just correlation |
+| Randomised nudge test | Keep 10% of flagged investors as a no-nudge control | Measures true causal effect, not just correlation |
 | Stress backtest | Apply the regime multiplier to a past crash and compare the predicted stop volume | Confirms the two-stage structure |
 
 ### From model metric to business value
@@ -296,7 +296,7 @@ flowchart TD
 | Type | What to track | Alert trigger |
 | --- | --- | --- |
 | Market regime | Index drawdown and volatility index levels | Drawdown above 8% moves the system to weekly scoring |
-| Calibration | Predicted vs observed monthly stop rate | Relative error above 20% for two consecutive weeks |
+| Calibration | Predicted vs observed monthly stop rate | Relative error above 20% for two months in a row |
 | Ranking quality | Capture rate at top 10% on matured labels | Below 40% |
 | Data drift | PSI on SIP return, tenure mix, app activity | PSI above 0.2 |
 | Nudge effects | Retention uplift versus control, pause and stop mix | Uplift not above zero for 2 months |

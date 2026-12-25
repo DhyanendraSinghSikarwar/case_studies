@@ -9,7 +9,7 @@
 ### Company background
 
 - **Jhatpat** (fictional): 320 dark stores in 9 cities, about 3 lakh orders a day, about 10.95 crore orders a year, average basket about ₹480, GMV about ₹5,200 Cr a year.
-- A dark store is a small warehouse closed to the public. Each one stocks about 6,000 to 7,000 SKUs and serves customers within roughly 2 to 3 km.
+- A dark store is a small warehouse closed to the public. Each one stocks about 4,500 active SKUs and serves customers within roughly 2 to 3 km.
 - In quick commerce there is no shelf to browse. Customers either scroll category pages or **type a query** and expect the right item at the top, in seconds.
 
 ### The pain, with numbers
@@ -214,10 +214,13 @@ flowchart LR
 Position-debiased LambdaMART with propensity weights:
 
 ```python
+import numpy as np
 import lightgbm as lgb
 
-# w = 1 / examination_probability(position), clipped to avoid huge weights
-w = (1.0 / exam_prob[train.position]).clip(upper=10.0)
+# rows must be sorted by search_id so that they line up with `group`
+# weight only the positives by 1 / examination_probability(position), clipped; others stay 1
+ip = (1.0 / exam_prob[train.position].to_numpy()).clip(max=10.0)
+w = np.where(y_train > 0, ip, 1.0)
 
 ranker = lgb.LGBMRanker(
     objective="lambdarank",
@@ -274,7 +277,9 @@ ranker.fit(
 
 - Search-led GMV is about ₹2,100 Cr a year. A 3% relative conversion lift (13.3% to 13.7%) adds about ₹63 Cr of GMV. At about 18% contribution margin, that is about **₹11.3 Cr**.
 - Zero-result sessions fall from 54,000 to about 31,500 a day, so about 22,500 sessions a day are saved. If 12% of them end in an order, that is about 2,700 orders a day, about 9.9 lakh a year, about ₹47 Cr of GMV. Assume only half is truly incremental, and 18% margin: about **₹4.3 Cr**.
-- **Total about ₹15.6 Cr a year**, rounded to about ₹15 Cr. Cost: about 4 engineers and 1 data scientist for 6 months, and a labelling budget of a few lakh rupees.
+> **Mentor note: possible double count.** 2,700 recovered orders a day are about 0.3 points of search conversion, most of the 0.4-point target lift. Unless the 3% lift is measured only on sessions that already returned results, do not add the two lines. The safe figure is then about ₹11 Cr.
+
+- **Total about ₹15.6 Cr a year** if the two effects are separate, rounded to about ₹15 Cr. Cost: about 4 engineers and 1 data scientist for 6 months, and a labelling budget of a few lakh rupees.
 
 ---
 

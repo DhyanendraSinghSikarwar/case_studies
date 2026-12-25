@@ -103,7 +103,7 @@ flowchart LR
 | Lens | Success |
 | --- | --- |
 | Business | Roll rate falls from 5.0% to 4.25% with the same 41% call coverage. Saves about ₹21 to 22 Cr a year |
-| Model | Qini coefficient (explained in section 6) clearly above the random line and above the current rule. Top 40% by uplift captures at least 75% of the total incremental cures |
+| Model | Qini coefficient (explained in section 6) clearly above the random line and above the current rule. Top 40% by uplift captures at least 55% of the total incremental cures |
 | Customer | Complaints per 1,000 accounts fall, because sleeping dogs are not called |
 
 ---
@@ -246,7 +246,7 @@ flowchart LR
 
 - Randomised test result: a call lifts the 30-day cure rate from 58% to 71%, an average uplift of 13 points.
 - By segment: persuadables about +22 points, sure things about +2, lost causes about +3, sleeping dogs about -4.
-- Old list (sorted by amount): the 41,000 called accounts have an average uplift of about 9 points.
+- Old list (sorted by amount): the 41,000 called accounts have an average uplift of about 9 points. This is lower than the 13 points a random pick would give.
 - New list (sorted by uplift value): the 41,000 called accounts have an average uplift of about 18 points.
 - Extra cures from the new list over the old list: 41,000 x (18 - 9) points = about 3,700 extra cures a month. Roughly 20% of these would otherwise have rolled to NPA, about 750 accounts a month, which brings roll rate from 5.0% to 4.25%.
 - Annual impact: 0.75 points x 12 lakh accounts = 9,000 fewer rolled accounts x ₹60,000 x 40% LGD = **about ₹21.6 Cr a year**, with the same agents.

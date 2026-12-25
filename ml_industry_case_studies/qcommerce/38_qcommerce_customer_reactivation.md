@@ -106,7 +106,7 @@ flowchart LR
 
 | Lens | Success |
 | --- | --- |
-| Business | Net margin from reactivation from about minus ₹2.9 Cr to about plus ₹6.5 Cr at full effect, about ₹7 Cr a year planned after a haircut. Cost per incremental returner under ₹300 |
+| Business | Net margin from reactivation from about minus ₹2.9 Cr to about plus ₹6.5 Cr at full effect. Planned after a haircut: an improvement of about ₹7 Cr a year, ending near plus ₹4 Cr. Cost per incremental returner under ₹300 |
 | Model | Churn classifier AUC (how well it ranks lapsers above returners) about 0.80 and a lift of 1.4x in the top 40%. Calibrated risk by segment |
 | Behaviour | No rise in "coupon-dependent" users (see section 7), and no increase in the share of users who delay orders after the programme starts |
 
@@ -233,7 +233,7 @@ seg_p70 = {"heavy": 8, "regular": 15, "light": 40}       # at-risk points from P
 def label_event(row, next_order_date, segment):
     # lapsed = 1 if no order between the at-risk day and the segment limit
     window_end = row["at_risk_date"] + pd.Timedelta(days=seg_limits[segment] - seg_p70[segment])
-    return int(next_order_date is pd.NaT or next_order_date > window_end)
+    return int(pd.isna(next_order_date) or next_order_date > window_end)
 ```
 
 ---
@@ -256,7 +256,7 @@ def label_event(row, next_order_date, segment):
 
 - **Redemption rate of the coupon:** a high rate may mean we paid people who would have ordered anyway.
 - **Overall AUC:** high because users who ordered yesterday are easy. Evaluate at the at-risk moment only.
-- **Reactivation rate without a holdout:** 24% of silent users come back on their own, so a "31% reactivation" is a 7-point effect, not 31.
+- **Reactivation rate without a holdout:** if 24% of silent users come back on their own, a "27.5% reactivation" is a 3.5-point effect, not 27.5.
 - **Churn accuracy:** 54% lapse, so a model that says "everyone lapses" is already 54% accurate.
 
 ### Validation strategy
@@ -277,7 +277,7 @@ def label_event(row, next_order_date, segment):
 - **Gross margin:** 1.41 lakh x ₹768 = about **₹10.8 Cr**.
 - **Cost:** coupon ₹75, redeemed by about 27% = 5.44 lakh x ₹75 = about ₹4.1 Cr, plus messaging and tools about ₹0.2 Cr, so **about ₹4.3 Cr**.
 - **Net at full effect:** about **₹6.5 Cr**, against minus ₹2.9 Cr today, a **swing of about ₹9.4 Cr a year**.
-- **Plan on about ₹7 Cr (75%)**, to allow for coupon-training, fading effects and overlap with other CRM programmes.
+- **Plan on an improvement of about ₹7 Cr (75% of the swing), which means a net of about plus ₹4 Cr**, to allow for coupon-training, fading effects and overlap with other CRM programmes.
 
 ---
 
@@ -333,7 +333,7 @@ flowchart LR
 
 > "Today everyone who is quiet for 30 days gets ₹100 off. That is wasteful, because a daily-milk customer is lost after 3 weeks, while an occasional shopper is normal at 30 days. Many also would have come back anyway.
 > The new approach sets the 'quiet' point for each customer based on their own habit. We message the ones at risk, start with a free nudge, and keep coupons for the customers who are worth it and likely to respond. A group we never contact tells us what really works.
-> We expect to turn a loss of about ₹3 Cr into a gain of about ₹7 Cr a year."
+> We expect to turn a loss of about ₹3 Cr into a gain of about ₹4 Cr a year, an improvement of about ₹7 Cr."
 
 ### Questions leadership will ask
 

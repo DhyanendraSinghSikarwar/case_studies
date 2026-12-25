@@ -73,6 +73,7 @@
 | Milk 500 ml, daily delivery, shelf life 3 days | ₹4 margin plus ₹30 (the basket often leaves, traffic driver) = ₹34 | ₹26 | 34 / 60 = 0.57 | Moderate service, but very tight forecast needed |
 | Atta 5 kg, price ₹290, cost ₹250 | ₹40 margin plus ₹20 goodwill = ₹60 | ₹3 (holding cost for a few days) | 60 / 63 = 0.95 | Target about 95% service, holding stock is cheap |
 
+- **Check the cost of one unit too many.** The paneer and milk rows charge the whole cost, which is right only if every leftover unit is thrown away. With a 3 to 5 day shelf life, much of the leftover sells later. `Co` is then about cost times the chance the unit expires unsold, and the right service level is much higher.
 - The same maths gives very different service levels. This is the key teaching point: **one service-level target for all SKUs is wrong in both directions**.
 - Customers add a fresh-category item to nearly every basket, so milk and bread also carry a "basket loss" in `Cu`. Ask category and growth teams for it, and test sensitivity.
 
@@ -135,7 +136,7 @@ flowchart LR
 ### Data volume, granularity and refresh
 
 - **Volume:** 14.4 lakh store-SKU pairs, two decisions a day, so about 29 lakh order decisions a day. Of these, about 40% are "do nothing" because stock is above s.
-- **Granularity:** store-SKU-run for decisions, store-SKU-hour for demand, delivery-level for lead times (about 2,33,600 deliveries a year per direction).
+- **Granularity:** store-SKU-run for decisions, store-SKU-hour for demand, delivery-level for lead times (about 2,33,600 deliveries a year).
 - **Refresh:** stock position every few minutes, forecasts twice a day, lead-time distributions weekly, cost parameters monthly.
 
 ### Common data issues
@@ -280,6 +281,7 @@ def order_quantity(demand_paths, cost_under, cost_over, on_hand, in_transit, cas
 - **Wastage:** from 3.8% to 3.0% of ₹1,144 Cr is 0.8% x 1,144 = ₹9.2 Cr, **about ₹9.2 Cr**.
 - **Unplanned trips:** 14% to 8% of 2,33,600 deliveries is about 14,000 fewer trips, at ₹1,100 each, **about ₹1.5 Cr**.
 - **Total at full effect: about ₹19 Cr a year.** Inventory is held flat, so no capital charge is claimed.
+- Case 5 uses different baseline figures for lost sales and wastage. Treat each case as standalone and do not add the two savings together.
 - We plan on **about ₹13 Cr (70%)**, because part of the gain overlaps with the forecasting work in Case 5, and planners will keep a few overrides.
 
 ---

@@ -121,7 +121,7 @@ flowchart LR
 ### Data volume, granularity and refresh
 
 - **Volume:** 12 lakh accounts x 36 months of history is about 4.3 crore account-months.
-- Positives are about 0.9% per window, which gives about 39 lakh "bad-window" rows. These rows overlap heavily, because one account that goes bad appears in about 3 monthly windows. The number of distinct bad accounts over 3 years is only about 1.26 lakh (42,000 a year x 3).
+- Positives are about 0.9% per window, which gives about 3.9 lakh "bad-window" rows. These rows overlap heavily, because one account that goes bad appears in about 3 monthly windows. The number of distinct bad accounts over 3 years is only about 1.26 lakh (42,000 a year x 3).
 - **Granularity:** account-month, with daily payment and balance data rolled up.
 - **Refresh:** monthly scoring of the whole book, weekly refresh for the top 5%, bureau data monthly.
 

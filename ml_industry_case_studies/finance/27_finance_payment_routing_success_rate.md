@@ -9,7 +9,7 @@
 ### Company background
 
 - **FlowPe** (fictional) is a payment gateway (an intermediary that lets online merchants accept payments). It serves about 18,000 merchants across e-commerce, travel, utilities and EdTech.
-- Scale: about **40 lakh payment attempts a day** (about 14.6 crore a year). Mix: UPI 55%, cards 30%, net banking 10%, wallets 5%.
+- Scale: about **40 lakh payment attempts a day** (about 146 crore a year). Mix: UPI 55%, cards 30%, net banking 10%, wallets 5%.
 - Each attempt can be sent through one of several **routes**: a payment service provider (PSP) or acquiring bank, and for cards a choice of network tokens or acquirers. FlowPe has 6 PSPs or acquirers for cards and net banking and 4 UPI rails or PSP apps.
 - Routing today is a **static rule table**, reviewed monthly: "HDFC cards go to acquirer A, everything else to B, fall back to C".
 - Average ticket: about ₹1,400. FlowPe earns about ₹9 net per successful payment after paying the acquirer or PSP cost.
@@ -214,11 +214,12 @@ class CellPosterior:
     """Beta posterior for success rate of one route in one context cell."""
     def __init__(self, alpha0=20.0, beta0=2.0, decay=0.995):
         self.a, self.b, self.decay = alpha0, beta0, decay
+        self.a0, self.b0 = alpha0, beta0
 
     def update(self, success, weight=1.0):
-        # decay old evidence so the router can notice outages
-        self.a = self.a * self.decay + weight * success
-        self.b = self.b * self.decay + weight * (1 - success)
+        # decay old evidence (not the prior) so the router can notice outages
+        self.a = self.a0 + (self.a - self.a0) * self.decay + weight * success
+        self.b = self.b0 + (self.b - self.b0) * self.decay + weight * (1 - success)
 
     def sample_value(self, margin, cost, rng):
         p = rng.beta(self.a, self.b)
@@ -269,7 +270,7 @@ def choose_route(cells, margin, costs, explore_ok, rng):
 
 ### From model metric to business value
 
-- Attempts: 40 lakh a day x 365 = about 14.6 crore a year.
+- Attempts: 40 lakh a day x 365 = about 146 crore a year.
 - SR lift of 1.2 points: about 1.75 crore extra successful payments a year. At ₹9 net each, about **₹15.8 Cr**.
 - Exploration cost: 2% of traffic at 5 points worse is about 4,000 extra failures a day, about 14.6 lakh a year, which at ₹9 is about **₹1.3 Cr**.
 - Extra engineering, monitoring and bank-relationship cost: about ₹1.5 Cr a year.

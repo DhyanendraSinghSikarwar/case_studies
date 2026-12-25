@@ -27,7 +27,7 @@
 | Cost of each false alarm (support call, lost transaction, some churn) | about ₹40 |
 | **Annual cost of false alarms** | **about ₹16 Cr** |
 
-- Regulatory backdrop: under RBI's customer-protection rules for unauthorised electronic transactions, a customer who reports within 3 working days has zero liability, so the loss falls on the company. RBI's fraud risk management directions also expect early-warning and monitoring systems.
+- Regulatory backdrop: under RBI's customer-protection rules for unauthorised electronic transactions, a customer who reports within 3 working days has zero liability when the loss comes from a third-party breach and not from the customer's own negligence, so the loss falls on the company. (RBI issued amended directions in June 2026, due to apply from January 2027, so check the current text.) RBI's fraud risk management directions also expect early-warning and monitoring systems.
 
 ### Stakeholders and what each wants
 
@@ -92,7 +92,7 @@ flowchart LR
 
 | Lens | Success |
 | --- | --- |
-| Business | Catch 75% of fraud value (up from 45%) while flagging only 0.5% of transactions (down from 1.1%). Net saving about ₹28 Cr a year |
+| Business | Catch 75% of fraud value (up from 45%) while flagging only 0.5% of transactions (down from 1.1%). Net saving about ₹30 Cr a year |
 | Model | PR-AUC of 0.40 or more (against a random baseline of 0.0004), and recall of 75% at 0.5% alert rate |
 | Operations | Manual review queue stays under 3,000 cases a day |
 
@@ -205,12 +205,13 @@ Point-in-time aggregate for training (never look past the transaction time):
 ```python
 # Count of the user's transactions in the 10 minutes BEFORE each transaction
 df = df.sort_values(["user_id", "txn_time"])
-df["cnt_10m"] = (
+counts = (
     df.groupby("user_id")
       .rolling("10min", on="txn_time", closed="left")["txn_id"]
       .count()
-      .reset_index(level=0, drop=True)
 )
+# counts is in the same order as the sorted df; no history means 0, not missing
+df["cnt_10m"] = counts.fillna(0).to_numpy()
 ```
 
 ---
@@ -246,9 +247,9 @@ df["cnt_10m"] = (
 
 ### From model metric to business value
 
-- Gross fraud passing through today: ₹51 Cr a year. The model catches an additional 50% of that: **₹25 Cr** less gross fraud. After a 20% recovery on the rest, net saving is about **₹20 Cr**.
+- Gross fraud passing through today: ₹51 Cr a year. Today's rules catch 45% of fraud value, so ₹51 Cr is the 55% that gets through. Catching 75% leaves 25%, which is about **₹28 Cr** less gross fraud. Since about 20% of it would have been recovered anyway, the net saving is about **₹22 Cr**.
 - False alarms fall from 1.1% to 0.5% of transactions: about 6,000 fewer a day, at ₹40 each, which is about ₹8.8 Cr a year. We round to **₹8 Cr**.
-- **Total benefit: about ₹28 Cr a year**, minus the cost of extra step-up friction and engineering.
+- **Total benefit: about ₹30 Cr a year**, minus the cost of extra step-up friction and engineering.
 
 ---
 

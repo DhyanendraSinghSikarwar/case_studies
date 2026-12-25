@@ -27,7 +27,7 @@
 | ECL today | about ₹805 Cr (3.2% of the book) |
 | Auditor finding | Macro-economic adjustment is a manual factor with no data behind it |
 | Management overlay in last 4 quarters | ₹40 to 90 Cr, with thin documentation |
-| Cost of a 20% over-estimate of PD in Stage 1 | about ₹34 Cr of extra provision (20% of ₹172 Cr) |
+| Cost of a 20% over-estimate of PD in Stage 1 | about ₹29 Cr of extra provision (₹172 Cr − ₹172 Cr ÷ 1.2) |
 | P&L volatility from staging | Moving ₹100 Cr from Stage 1 to Stage 2 raises provision from about ₹0.8 Cr to ₹7 Cr (about ₹6.2 Cr more) |
 
 - **Staging** decides how far ahead you look:
@@ -223,8 +223,9 @@ import numpy as np
 
 def loan_ecl(marginal_pd, lgd, ead, eir_annual, stage):
     """marginal_pd, ead: arrays by month (length = remaining months).
-    marginal_pd[t] = probability of defaulting in month t given survival until then,
-    already multiplied by survival so it is the unconditional probability for month t."""
+    marginal_pd[t] = unconditional probability of defaulting in month t
+    (monthly hazard times the probability of surviving to month t).
+    For a Stage 3 loan, which has already defaulted, use PD = 1 instead."""
     months = np.arange(1, len(marginal_pd) + 1)
     discount = (1 + eir_annual / 12) ** (-months)          # discount at effective interest rate
     horizon = 12 if stage == 1 else len(marginal_pd)         # 12-month vs lifetime
@@ -277,7 +278,7 @@ def loan_ecl(marginal_pd, lgd, ead, eir_annual, stage):
   - Downside: Stage 1 20,500 × 1.2% = 246, Stage 2 3,000 × 10% = 300, Stage 3 1,500 × 40% = 600, total **₹1,146 Cr**.
 - **Probability-weighted ECL** (50% base, 20% upside, 30% downside): 0.5 × 805 + 0.2 × 709 + 0.3 × 1,146 = 402.5 + 141.8 + 343.8 = about **₹888 Cr**.
 - **Management overlay:** ₹60 Cr for the textile MSME cluster. Total provision about **₹948 Cr** (3.8% of the book).
-- **Value of calibration:** removing a 20% over-estimate in Stage 1 PD frees about ₹34 Cr of provision, a direct improvement to profit before tax with no change in true risk.
+- **Value of calibration:** removing a 20% over-estimate in Stage 1 PD frees about ₹29 Cr of provision, a direct improvement to profit before tax with no change in true risk.
 - **Value of the stress test:** the downside is ₹258 Cr above the weighted figure (1,146 − 888), so the Board can decide on capital and pricing buffers before a downturn.
 
 ---

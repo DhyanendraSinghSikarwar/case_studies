@@ -1,0 +1,15 @@
+- 05_qcommerce_demand_forecasting | Demand forecasting per dark store | Forecast a range of demand for each store and item, then order by the cost of waste against the cost of empty shelves.
+- 06_qcommerce_eta_prediction | Delivery time prediction | Promise a high quantile of delivery time and show the middle value on the tracker.
+- 07_qcommerce_dynamic_discount_optimization | Discount optimisation | Measure the true effect of discounts with experiments, then spend the discount budget where it earns most.
+- 08_qcommerce_stockout_phantom_inventory | Phantom inventory and stock outs | Spot shelves that are empty although the system shows stock, and send recounts where they matter.
+- 31_qcommerce_search_ranking | Search result ranking | Understand misspelt queries, show only what can be delivered, and order results by what people really buy.
+- 32_qcommerce_cart_addon_recommendation | Cart add on suggestions | Suggest items that create extra value, measured against shoppers who see no suggestions.
+- 33_qcommerce_rider_demand_shift_planning | Rider shift planning | Forecast orders, turn them into riders needed, and plan according to the cost of being short or idle.
+- 34_qcommerce_order_batching_rider_assignment | Rider assignment and order pairing | Predict packing and travel times, then assign riders and pair orders safely every few seconds.
+- 35_qcommerce_dark_store_location_selection | Dark store location choice | Rank new sites by the extra money they would make, tested on areas the model has not seen.
+- 36_qcommerce_replenishment_reorder_optimisation | Store replenishment | Set each item's order by the cost of running short against the cost of waste, within truck and shelf limits.
+- 37_qcommerce_fresh_produce_quality_grading | Produce quality grading from photos | Grade crates from phone photos and send unsure cases to people.
+- 38_qcommerce_customer_reactivation | Winning back quiet customers | Define lapse by habit and pay coupons only where they change behaviour.
+- 39_qcommerce_new_user_conversion_early_ltv | New customer value prediction | Predict 90 day value from the first week to guide ad spend and offers.
+- 40_qcommerce_promo_abuse_refund_fraud | Coupon abuse and refund fraud | Catch abuse without punishing honest customers, using the mildest action that works.
+- 41_qcommerce_item_substitution | Item substitution | Block unsafe replacements, rank the rest by acceptance, and refund when none is good.

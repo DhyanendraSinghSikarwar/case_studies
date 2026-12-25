@@ -99,7 +99,7 @@ flowchart LR
 | Lens | Success |
 | --- | --- |
 | Business | Weak-store share (below 800 orders a day at week 26) from 23% to 12% on the next 120 stores, about ₹6 Cr a year after a cautious haircut |
-| Model | Spatial cross-validation R-squared of about 0.55 or higher, median absolute percentage error below 22%, and at least 75% of the top-third ranked sites actually clearing break-even |
+| Model | Spatial cross-validation R-squared of about 0.55 or higher, median absolute percentage error below 22%, and at least 90% of the top-third ranked sites actually clearing break-even (today about 77% of all openings do) |
 | Calibration | Predicted probability of clearing 800 orders a day matches actual share (for example 70% predicted gives about 70% actual) |
 | Process | Every shortlisted site has a one-page explanation, a field review and a documented override reason if any |
 
@@ -229,7 +229,8 @@ for train_idx, test_idx in GroupKFold(n_splits=6).split(X, y, groups):
     model.fit(X.iloc[train_idx], y.iloc[train_idx])
     preds[test_idx] = model.predict(X.iloc[test_idx])
 
-mape = np.mean(np.abs(np.exp(preds) - np.exp(y)) / np.exp(y))   # target below 0.22
+# GroupKFold keeps a block together but adds no buffer: also drop training stores within 3 km of a test block
+mdape = np.median(np.abs(np.exp(preds) - np.exp(y)) / np.exp(y))   # target below 0.22
 ```
 
 ---
@@ -271,6 +272,7 @@ mape = np.mean(np.abs(np.exp(preds) - np.exp(y)) / np.exp(y))   # target below 0
 - Without the model, about 23% of 120 new stores, about **28** (27.6) are weak. With the model at about 12%, about **14** (14.4) are weak. That is about 13 fewer weak stores.
 - Each swap from a weak store (loss about ₹26 lakh a year) to a typical strong store (profit about ₹44 lakh) is worth about ₹70 lakh a year. Gross: 13 x ₹70 lakh is about ₹9.1 Cr a year.
 - Assume only 70% of the swaps find a truly better available site: about **₹6.4 Cr a year**.
+- This assumes the better site behaves like a strong store (1,100 orders a day). If it is only an average store (937 orders), each swap is worth about ₹46 lakh and the total is nearer ₹4 Cr.
 - Capex at risk avoided: 13 x ₹60 lakh is about ₹7.8 Cr (one time, partly recoverable).
 - Cost to build: one data scientist and one analyst for 4 months, data purchases of about ₹30 to ₹40 lakh a year.
 
@@ -300,7 +302,7 @@ flowchart LR
 | Type | What to track | Alert trigger |
 | --- | --- | --- |
 | Prediction vs ramp | New store orders vs curve at weeks 4, 8, 14 | Below 80% of the expected curve at week 8 |
-| Accuracy | MAPE at week 26, hit rate of top-ranked sites, calibration | Hit rate below 65% on the last 20 stores |
+| Accuracy | MAPE at week 26, hit rate of top-ranked sites, calibration | Hit rate below 80% on the last 20 stores |
 | Cannibalisation | Observed neighbour loss vs predicted | Error above 8 percentage points |
 | Data | Freshness of competitor and population data, coverage of latent-demand data | Older than 6 months |
 | Override log | Share of model-ranked sites vetoed by the field team and reasons | Above 30%, or the same reason repeated |

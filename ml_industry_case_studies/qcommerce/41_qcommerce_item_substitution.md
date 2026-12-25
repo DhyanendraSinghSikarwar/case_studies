@@ -9,7 +9,7 @@
 ### Company background
 
 - Same company as Case 6: **Jhatpat** (fictional), 320 dark stores in 9 cities, about 3 lakh orders a day, about 10.95 crore orders a year, average basket about ₹480.
-- A dark store holds about 5,500 SKUs. The app shows an item as available based on system stock, but the shelf does not always agree (damaged packs, mis-slotted stock, an item picked by the previous order).
+- A dark store holds about 4,500 SKUs. The app shows an item as available based on system stock, but the shelf does not always agree (damaged packs, mis-slotted stock, an item picked by the previous order).
 - When a picker cannot find an item, the order is already paid for and the customer is already waiting. Someone must decide within seconds: substitute, or remove the item and refund.
 - Today a simple rule suggests a substitute: same category, same brand if possible, nearest price. The picker taps "substitute" on a handheld, and the customer gets a push message to approve or reject. If the customer does not respond in 60 seconds, the item is refunded.
 
@@ -61,7 +61,8 @@
 - **Target for the ranker:** `accepted = 1` if the customer approved the offered substitute, `0` if rejected.
 - **Secondary target:** `happy = 1` if the substituted item was accepted and there was no complaint, return or rating below 3 within 24 hours.
 - **Expected value of offering candidate c:**
-  - `EV(c) = P(accept) x (margin(c) + retention_value) - (1 - P(accept)) x rejection_cost`
+  - `EV(c) = P(accept) x (margin(c) + retention_value) - P(reject) x rejection_cost`
+  - `P(reject)` is not `1 - P(accept)`, because many customers do not reply and are simply refunded.
   - Compare with the value of an immediate refund, which is about ₹0 margin and a small retention penalty.
 
 ### Edge cases
@@ -101,7 +102,7 @@ flowchart LR
 
 | Lens | Success |
 | --- | --- |
-| Business | Acceptance 38% to 50%, rejection 27% to 18%, about ₹5.4 Cr a year |
+| Business | Acceptance 38% to 50%, rejection 27% to 18%, about ₹3.5 Cr a year |
 | Model | Top-1 acceptance AUC of 0.78 or more on responders, calibrated probabilities, zero hard-rule violations in logs |
 | Experience | Complaints about substitutions down by one third, no fall in picking speed |
 
@@ -215,7 +216,7 @@ import lightgbm as lgb
 
 # Stage 1: hard rules (never learnt, always enforced)
 def allowed(orig, cand, cust):
-    if cand.diet_mark != orig.diet_mark:
+    if cand.diet_mark is None or cand.diet_mark != orig.diet_mark:  # missing mark = not allowed
         return False
     if cand.allergen_tags - orig.allergen_tags:
         return False
@@ -268,8 +269,8 @@ ranker.fit(X_train, y_accept, sample_weight=ipw_weights)
 - Offered substitutions: about 46 lakh lines a year.
 - Acceptance up 12 points (38% to 50%): 5.5 lakh extra accepted lines at about ₹22 margin, about **₹1.2 Cr**.
 - Rejection down 9 points (27% to 18%): about 4.1 lakh fewer rejected lines at ₹40, about **₹1.7 Cr**.
-- Retention: about 21.9 lakh affected orders see a better outcome, 3 points higher repeat gives about 65,700 retained customers. At 4 further orders each and about ₹96 contribution (20% of ₹480), about **₹2.5 Cr**.
-- **Total about ₹5.4 Cr a year.**
+- Retention: only orders that move from a refund to an accepted substitute benefit, at most the 5.5 lakh extra accepted lines. 3 points higher repeat gives about 16,500 retained customers. At 4 further orders each and about ₹96 contribution (20% of ₹480), about **₹0.6 Cr**.
+- **Total about ₹3.5 Cr a year.**
 
 ---
 
@@ -324,7 +325,7 @@ flowchart LR
 
 > "When we cannot find an item, today we guess a replacement using price and category. The new system first removes any replacement that breaks a hard rule, such as veg or non-veg, size or allergen. Then it picks the one this customer is most likely to accept, and if no replacement is good enough, it refunds immediately instead of offering a poor one.
 > We expect acceptance to rise from 38% to about 50%, with fewer rejections and complaints.
-> About ₹5.4 Cr a year, and, more importantly, fewer customers lost after a bad experience."
+> About ₹3.5 Cr a year, and, more importantly, fewer customers lost after a bad experience."
 
 ### Questions leadership will ask
 

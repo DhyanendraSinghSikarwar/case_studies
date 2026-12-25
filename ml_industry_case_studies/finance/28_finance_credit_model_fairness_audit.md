@@ -24,9 +24,9 @@
 | Approval rate, women | 49%, so about 1.76 lakh approvals |
 | Overall approval rate | about 57% |
 | Estimated share of applicants who would repay (good payers) | about 93% for both groups in the bureau-matched sample |
-| Approval rate among good payers (true positive rate, TPR), men | 78% |
-| Approval rate among good payers, women | 69% |
-| Possible revenue left on the table | about ₹7 Cr a year net (see Section 6) |
+| Approval rate among good payers (true positive rate, TPR), men | 64% |
+| Approval rate among good payers, women | 51% |
+| Possible revenue left on the table | about ₹11 Cr a year net (see Section 6) |
 | Regulatory and reputation risk | Unquantified, but a finding of unfair practice can mean supervisory action, and public trust falls fast |
 
 - Regulatory backdrop: RBI's fair-practices expectations for lenders say credit decisions must be non-discriminatory, transparent and explainable, with grievance redressal. Model-risk guidance expects documentation, validation and governance for models that drive decisions. The DPDP Act 2023 limits how personal data may be used beyond the stated purpose. There is no single "fairness formula" in law, so the audit must be reasoned and documented.
@@ -97,7 +97,7 @@ flowchart LR
 
 | Lens | Success |
 | --- | --- |
-| Business | Gap in good-payer approval between men and women cut from 9 points to 3 points or lower with the default rate no worse than 4.5% |
+| Business | Gap in good-payer approval between men and women cut from 13 points to 3 points or lower with the default rate no worse than 4.5% |
 | Audit quality | Every metric has a confidence interval, a stated proxy error, and a documented limitation |
 | Governance | A model-risk document with scope, data, metrics, findings, decisions, owners and review dates, approved by Risk and Compliance |
 | Customer | A reason code for every decline that does not rely on a suspect proxy |
@@ -175,7 +175,7 @@ flowchart LR
 | **The model never sees gender or caste but the approval gap is still 12 points** | Test proxies: run feature ablation, check pincode, phone price, employer type and app-install features against gender and survey community. Compute how much of the gap disappears when each is removed | "Fairness through unawareness" fails when features carry the same information. The audit must find carriers of the signal |
 | **Equal approval rates and calibration cannot both hold** | State the conflict openly. Pick a **primary** metric with Risk, Legal and the Board (for credit, usually calibration plus equal opportunity), report the rest, and record why. When base rates differ across groups, the metrics cannot all be satisfied | A known mathematical result: when group default rates differ, one cannot have parity, calibration and equal error rates together. Hiding the trade-off is worse than naming it |
 | **There is no group label for community** | Use three evidence types and report ranges: probabilistic surname-and-geography inference, pincode-level census shares, and a consented survey. Do not store inferred community in any decision table. Keep it in a locked audit environment and delete it after the study | Inferring sensitive attributes is itself a privacy and DPDP risk. Use it only for audit, with minimum retention |
-| **Women show 69% approval among good payers versus 78% for men, but predicted PD for women is 5.0% and observed is 4.1%** | The score **over-predicts** risk for women, meaning the model is too harsh. Recalibrate, review features that are weaker for thin-file women, add alternative data like rent or utility payments, and re-measure | Miscalibration by group is direct evidence the score means different things. Fix the feature set, not the output by group |
+| **Women show 51% approval among good payers versus 64% for men, but predicted PD for women is 5.0% and observed is 4.1%** | The score **over-predicts** risk for women, meaning the model is too harsh. Recalibrate, review features that are weaker for thin-file women, add alternative data like rent or utility payments, and re-measure | Miscalibration by group is direct evidence the score means different things. Fix the feature set, not the output by group |
 | **Legal says group-specific thresholds could be discriminatory** | Use mitigations that do not set thresholds by protected group: drop or cap proxy features, add stronger legitimate features, train with a fairness constraint, or adjust policy rules that apply to everyone (for example income-proof alternatives) | Different rules by protected trait are risky even with good intent. Neutral rules that reduce a gap are easier to defend |
 | **Removing pincode cuts the gap by 5 points but costs 0.8 points of AUC** | Quantify in rupees: extra defaults versus extra good customers. Consider keeping a **local risk** feature built from legitimate data (local default experience by branch catchment, with smoothing) rather than raw pincode | Some geography carries real risk. The question is whether we can capture the risk without the community proxy |
 | **Branch officers override model declines more often for men** | Audit overrides as their own decision layer: override rate, reason, outcome by group. Add a required override reason and review monthly | Human discretion can offset or add bias. The audit must include it |
@@ -263,10 +263,10 @@ def calibration_by_group(df, group_col, n_bins=10):
 
 ### From model metric to business value
 
-- **Equal opportunity gap:** among women, good payers are about 93% of 3.6 lakh = **3,34,800**. At TPR 69%, 2,31,012 are approved. At TPR 78%, 2,61,144 would be approved. **Additional good customers: about 30,100.**
-- **Revenue:** at about ₹3,200 net lifetime margin per good loan, about **₹9.6 Cr**.
+- **Equal opportunity gap:** among women, good payers are about 93% of 3.6 lakh = **3,34,800**. At TPR 51%, 1,70,748 are approved. At TPR 64%, 2,14,272 would be approved. **Additional good customers: about 43,500.**
+- **Revenue:** at about ₹3,200 net lifetime margin per good loan, about **₹13.9 Cr**.
 - **Added risk:** bad payers among women are about 25,200. If their approval (FPR) rises from 18% to 24%, 1,512 more bad loans at about ₹18,000 loss each is about **₹2.7 Cr**.
-- **Net benefit:** about **₹6.9 Cr a year**, an upper bound because some of the missed good payers will not accept offers, and the TPR estimate for declined applicants has uncertainty.
+- **Net benefit:** about **₹11.2 Cr a year**, an upper bound because some of the missed good payers will not accept offers, and the TPR estimate for declined applicants has uncertainty.
 - **Risk side:** the cost of an adverse finding (supervisory action, reputation, customer trust) is not in this number and is the main reason to act.
 
 ---
@@ -321,8 +321,8 @@ flowchart LR
 
 ### Explain it to a non-technical leader
 
-> "We checked whether our credit model treats groups of applicants differently. Women who would have repaid are approved about 69% of the time, against 78% for men. The model never sees gender, but it uses signals such as pincode and phone type that can stand in for it.
-> We propose to remove or limit the worst signals, add better ones such as rent and utility payment history, and re-test. We expect this to bring in about 30,000 more good customers a year without raising defaults noticeably.
+> "We checked whether our credit model treats groups of applicants differently. Women who would have repaid are approved about 51% of the time, against 64% for men. The model never sees gender, but it uses signals such as pincode and phone type that can stand in for it.
+> We propose to remove or limit the worst signals, add better ones such as rent and utility payment history, and re-test. We expect this to bring in about 43,000 more good customers a year without raising defaults noticeably.
 > Fairness has several definitions that cannot all be met at once, so we have recorded which ones we chose, and why, for the Board and the regulator."
 
 ### Questions leadership will ask
@@ -331,7 +331,7 @@ flowchart LR
 | --- | --- |
 | "We do not use gender. Isn't that enough?" | "No. Other inputs can carry the same information. We tested this by removing and swapping each input and measuring the change" |
 | "Can we just set a lower cut-off for women?" | "That is a different rule by protected group and needs Legal approval. We prefer neutral fixes, such as better features and removing proxies, that reduce the gap for everyone affected" |
-| "Will it raise our losses?" | "We estimate a small rise in bad loans, about ₹2.7 Cr, against about ₹9.6 Cr of new margin. We will test on a capped trial first" |
+| "Will it raise our losses?" | "We estimate a small rise in bad loans, about ₹2.7 Cr, against about ₹13.9 Cr of new margin. We will test on a capped trial first" |
 | "How can we audit community when we do not collect it?" | "We use careful proxies and a consented survey for audit only, keep the data locked, and delete it after the study. Results come with a stated error range" |
 | "Which fairness metric do we follow?" | "Calibration and equal opportunity are primary, parity is a screening check. The documented reason is that they relate to repayment and to missed good customers" |
 | "Is this a one-off?" | "No. It becomes a quarterly audit and a gate for every new model" |

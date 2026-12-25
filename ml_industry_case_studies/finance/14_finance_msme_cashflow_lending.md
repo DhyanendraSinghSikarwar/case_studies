@@ -28,7 +28,7 @@
 | Turnaround time | 6 days, and many applicants walk away to faster lenders |
 | Applicants with thin or no bureau history who are rejected only because of that | about 15% of rejects |
 
-- The business owner's bureau score tells little about the business. Cash flow does: GST returns show the sales, bank statements show the money moving, and e-invoices show who buys.
+- The business owner's bureau score tells little about the business. Cash flow does: GST returns show the sales, bank statements show the money moving, and e-invoices show who buys (e-invoicing is compulsory only above ₹5 Cr turnover, so many small firms will not have them).
 - **Account Aggregator (AA)** is the RBI-regulated, consent-based framework through which a customer shares bank statements and other financial data directly from their bank with the lender, in a standard digital format. It replaces PDF uploads that can be edited.
 - Under the GST system, sales returns (GSTR-1 and GSTR-3B) and e-invoices create a digital record of turnover that can be shared with consent through a GST data provider.
 - The DPDP Act 2023 requires clear consent, a stated purpose and limited retention for this data.
@@ -65,7 +65,7 @@
 
 | Edge case | Recommended treatment | Reason |
 | --- | --- | --- |
-| Business files GST quarterly (composition scheme) | Convert to a monthly-equivalent and add a "filing frequency" feature | Do not compare monthly and quarterly filers as if they were the same |
+| Business files GST quarterly (composition or QRMP scheme) | Convert to a monthly-equivalent and add a "filing frequency" feature | Do not compare monthly and quarterly filers as if they were the same |
 | Owner uses a personal account for business flows | Ask for AA consent on all accounts, and flag low business-account coverage | Part of the cash flow would be invisible |
 | Very high sales on GST but low bank credits | Flag as "turnover mismatch" and send to a field visit | May be inflated invoices, cash sales, or credits going elsewhere |
 | Loan restructured because of a flood or a lockdown | Label by the original schedule and add a "restructured" flag | Do not hide a real stress event |
@@ -174,7 +174,7 @@ flowchart LR
 | **A garment trader applies in March after a strong festive and wedding season** | Compare with the same months last year, use a 12-month trailing figure, and use the weakest 3 months for limit sizing | Seasonal peaks overstate repayment capacity if used as the base |
 | **GST turnover is ₹1.2 Cr, but bank credits for the same year are only ₹60 lakh** | Flag as a mismatch. Ask for all bank accounts through AA, and send to a field visit. Do not auto-approve | A big gap suggests cash sales, a second account, or inflated invoices |
 | **AA consent gives only 5 months of bank data for a new account** | Use GST for the long history and treat bank features as incomplete. Cap the limit at a lower multiple and add a "short history" flag | Short history is a risk by itself. Be conservative until the data matures |
-| **The model score on the cut-off suggests approving 60% of files, but the validation set has 1,300 loans** | Put the cut-off on a lower-confidence estimate (for example the upper end of the PD confidence interval). Start with a 52% approval rate, and move up in steps after live results | A cut-off chosen on a small set is noisy. A conservative start protects the book |
+| **The model score on the cut-off suggests approving 60% of files, but the validation set has 1,300 loans** | Set the cut-off using a cautious estimate (for example the upper end of the PD confidence interval). Start with a 52% approval rate, and move up in steps after live results | A cut-off chosen on a small set is noisy. A conservative start protects the book |
 | **A new customer shows a sudden jump in inflows in the last 30 days** | Add a "recent spike" feature that compares the last month with the prior 6 months, and check if the inflows come from the same few sources | A sudden spike before applying is a classic window-dressing signal |
 
 ---
@@ -215,7 +215,7 @@ import numpy as np
 weak = np.percentile(monthly_net_cf, 20)
 
 # instalment must be covered with a safety margin, even in a weak month
-max_emi = 0.5 * weak                        # DSCR-style buffer: EMI is half of weak-month cash flow
+max_emi = 0.5 * max(weak, 0)                        # DSCR-style buffer: EMI is half of weak-month cash flow
 tenor = 12
 rate_m = 0.20 / 12
 limit_cf = max_emi * (1 - (1 + rate_m) ** -tenor) / rate_m

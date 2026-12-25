@@ -42,8 +42,8 @@ def main() -> None:
         "Summary: two branches are slower, and the workflow saves about a day; the 'not significant' verdict came from the wrong test",
         [
             f"**Panvel and Thane are slower:** typical times {desc.loc['Panvel', 'median']:.0f} and {desc.loc['Thane', 'median']:.0f} days vs "
-            f"about {desc.loc[['Andheri', 'Borivali', 'Vashi'], 'median'].mean():.0f} at Andheri, Borivali and Vashi.",
-            f"**Averages hide it:** a few 'stuck' loans of 40–70 days blur the means. A test of averages found nothing "
+            f"about {desc.loc[['Andheri', 'Borivali', 'Vashi'], 'median'].min():.0f}–{desc.loc[['Andheri', 'Borivali', 'Vashi'], 'median'].max():.0f} at Andheri, Borivali and Vashi.",
+            f"**Averages hide it:** a few 'stuck' loans of 20–70 days blur the means. A test of averages found nothing "
             f"({pfmt(bt.iloc[0]['p_value'])}); a test of typical times found a clear difference ({pfmt(bt.iloc[3]['p_value'])}).",
             f"**The new workflow cut a typical officer's time by about a day** (≈ 12%): {n_fast} of {len(pilot)} officers got faster.",
             f"**One officer got {change.max():.0f} days slower** because of an unrelated system migration. It dragged the average change "
@@ -54,7 +54,7 @@ def main() -> None:
     )
     deck.image("Stuck loans dominate the raw numbers; on a log scale the branch differences show",
                figs / "fig01_branch_times.png",
-               takeaway="Every branch has a few loans stuck for 40–70 days; typical loans at Panvel and Thane take longer.")
+               takeaway="Every branch has some loans stuck for weeks; typical loans at Panvel and Thane take longer.")
     rows = pd.DataFrame({
         "Test": ["Test of averages (ANOVA)", "Test of averages, unequal spread (Welch)", "Test of log times (ANOVA)",
                  "Test of typical times (Kruskal-Wallis)"],
