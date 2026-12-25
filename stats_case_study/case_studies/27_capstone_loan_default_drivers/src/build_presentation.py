@@ -76,7 +76,7 @@ def main() -> None:
         [f"**{int(rec['CI covers truth'].sum())} of {len(rec)} coefficient intervals contain the true value;** the thin-file coefficient is the one miss.",
          "**The three variables with no real effect** (interest rate, age, income) have intervals containing zero in the kitchen-sink model.",
          "**The ceiling AUC using the true probabilities is 0.798;** the final model is at 0.793.",
-         "**The model captures about 95% of the attainable profit.**"],
+         "**The model captures about 98% of the attainable profit.**"],
         takeaway="The drivers are real, the proxies were seen through, and the model is close to the best possible.", size=18)
     deck.bullets("Recommendations",
                  ["**Do not stop agent lending:** underwrite agent loans with the same model; monitor the agent share.",

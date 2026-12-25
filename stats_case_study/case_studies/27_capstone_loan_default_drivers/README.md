@@ -32,7 +32,7 @@ Default was 7.5% against 6% priced. The dashboard says agent-sourced loans defau
 | Kitchen-sink model | interest rate, age, income, city tier add nothing (LR p = 0.92) |
 | Out-of-time (2023) | AUC 0.793 (CI 0.777 to 0.808), KS 0.44, calibration slope 0.96; credit score alone 0.726; PSI of score 0.003; agent share 21.9% to 29.0% |
 | Policy on 2023 loans | approve all ₹135 lakh · agent ban ₹191 lakh · score ≥ 650 ₹237 lakh · model (PD below 9.1%) ₹334 lakh |
-| Truth | 9 of 10 coefficient intervals cover the truth (thin file misses); AUC ceiling 0.798; model captures about 95% of attainable profit |
+| Truth | 9 of 10 coefficient intervals cover the truth (thin file misses); AUC ceiling 0.798; model captures about 98% of attainable profit |
 
 ## 4. Business recommendations
 
@@ -40,7 +40,7 @@ Decline the three proposed actions (they act on proxies) · adopt a probability-
 
 ## 5. Limitations
 
-Observational, so "driver" means "associated after adjustment" · cost assumptions drive the policy results · one out-of-time year · simple missing-data treatments · synthetic data with a known process.
+Observational, so "driver" means "associated after adjustment" · cost assumptions drive the policy results · every loan is given the same margin and loss · real lenders see outcomes only for approved loans · one out-of-time year · simple missing-data treatments · synthetic data with a known process.
 
 ## 6. Concepts learned
 

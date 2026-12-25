@@ -73,7 +73,7 @@ stats_case_study/
 ├── case_studies/
 │   └── NN_case_name/
 │       ├── README.md             ← business problem, findings, recommendations, limitations
-│       ├── data/                 ← generated CSV(s) + data dictionary
+│       ├── data/                 ← generated CSV(s)
 │       ├── src/
 │       │   ├── generate_data.py  ← documented, seeded synthetic data generator
 │       │   └── build_presentation.py
@@ -270,7 +270,7 @@ Everything ──► 27 Capstone
 | `numpy`, `pandas` | Data generation and manipulation |
 | `scipy.stats` | Distributions, classical tests, bootstrap |
 | `statsmodels` | Regression (OLS, logit) with full inference, ANOVA, Tukey, power analysis, proportion tests, time series, survival |
-| `scikit-learn` | Classification metrics, cross-validation, class weights (cases 11–12, 27) |
+| `scikit-learn` | Classification metrics, cross-validation, class weights (cases 11–13, 27) |
 | `matplotlib`, `seaborn` | Figures |
 | `python-pptx` | Stakeholder decks |
 | `jupyter`, `nbclient` | Running and validating notebooks |
@@ -314,7 +314,7 @@ Each case's data comes from `src/generate_data.py`. The generator:
 - documents **why each variable exists, how it is generated, the intended relationships, and the noise**;
 - deliberately includes the mess real data has: **skewed distributions, missing values, outliers, data-entry errors,
   duplicates, class imbalance and correlated predictors**, wherever they fit the case;
-- writes a CSV to `data/` and a data dictionary to `data/data_dictionary.md`.
+- writes a CSV to `data/`; the columns are described at the top of the generator.
 
 > **All datasets in this book are synthetic.** They were generated to reproduce realistic business situations.
 > They are not actual customer data. Parameter choices (default rates, income levels, conversion rates and so on)

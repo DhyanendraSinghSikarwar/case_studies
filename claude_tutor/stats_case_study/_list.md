@@ -16,3 +16,12 @@
 - 07_loan_amount_drivers | What drives the amount customers ask for | Multiple regression separates real drivers from stand-ins for income.
 - 08_work_experience_confounding | Why work experience seemed to stop mattering | Mediation, confounding, suppression and masking in one salary model.
 - 09_multicollinearity_credit_limit | When two income signals say the same thing | Unstable coefficients that are harmless until the customer mix changes.
+- 19_multiple_testing_segments | Testing one campaign across 40 customer groups | How to avoid false winners when you run many tests.
+- 20_simpsons_paradox_approvals | Did the new loan approval policy make approvals harder | Overall approval fell while every risk band improved.
+- 21_cashback_churn_causality | Does cashback really reduce churn | Why a large gap between customers is not proof of cause.
+- 22_statistical_vs_practical_significance | Significant but useless, and not significant but promising | Judge effects against break-even, not only p-values.
+- 23_bootstrap_credit_limit_spend | What a higher credit limit does to spending | Using the bootstrap to get honest ranges for skewed spending.
+- 24_bayes_fraud_alert | A fraud alert fired | Why most alerts from a good rule are still false.
+- 25_digital_payments_time_series | Forecasting monthly payment volume | Trend, seasons and an honest baseline forecast.
+- 26_collections_sla_time_to_event | Are overdue accounts paid within 30 days | Handling unfinished cases and planning call desk staff.
+- 27_capstone_loan_default_drivers | What really drives loan default | A full project from messy data to an approval policy.

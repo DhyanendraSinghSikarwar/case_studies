@@ -52,7 +52,7 @@ def main() -> None:
         size=16,
     )
     deck.image("Call arrivals: Poisson within the hour, but the rate changes through the day", figs / "fig01_arrivals.png",
-               takeaway="Within each hour the variance equals the mean (no hour rejects Poisson). Across the day the variance is twice the mean because the rate moves.")
+               takeaway="Within each hour the variance is close to the mean (no hour rejects Poisson). Across the day the variance is twice the mean because the rate moves.")
     rows = pd.DataFrame({"Hour": [f"{h:02d}:00" for h in staff.index], "Calls per 15 min": [f"{v:.1f}" for v in staff["calls per 15 min"]],
                          "Agents needed": [int(v) for v in staff["agents needed (80/20)"]],
                          "Service level": [f"{v:.0%}" for v in staff["service level at that staffing"]]})

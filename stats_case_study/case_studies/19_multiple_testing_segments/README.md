@@ -5,7 +5,7 @@
 | **Domain** | Marketing: cross-sell SMS campaign |
 | **Difficulty** | Intermediate |
 | **Importance** | 🟠 SHOULD GO THROUGH |
-| **Techniques** | Multiple comparisons · family-wise error rate and false discovery rate · Bonferroni, Šidák, Holm, Benjamini-Hochberg · adjusted p-values and q-values · p-value histogram · all-null simulation · winner's curse and replication across waves · empirical-Bayes shrinkage · minimum detectable effect per segment · tiered decision list |
+| **Techniques** | Multiple comparisons · family-wise error rate and false discovery rate · Bonferroni, Holm, Benjamini-Hochberg · adjusted p-values and q-values · p-value histogram · all-null simulation · winner's curse and replication across waves · empirical-Bayes shrinkage · minimum detectable effect per segment · tiered decision list |
 | **Notebook** | [`notebooks/01_analysis.ipynb`](notebooks/01_analysis.ipynb) |
 | **Deck** | [`presentation/case_study_presentation.pptx`](presentation/case_study_presentation.pptx) |
 
@@ -49,7 +49,7 @@ Segments overlap in practice, so the exact error rates differ · one simulated d
 
 ## 7. Concepts learned
 
-Each p-value is right on its own, the circled ones are survivors of a screen · FWER versus FDR and which to pick · Holm always beats Bonferroni · FDR is a long-run average, not a guarantee for one list · selected winners are overstated and fall back on replication · "not significant" in an underpowered segment means no evidence, not no effect · decide the family of tests before looking.
+Each p-value is right on its own, the circled ones are survivors of a screen · FWER versus FDR and which to pick · Holm is never worse than Bonferroni · FDR is a long-run average, not a guarantee for one list · selected winners are overstated and fall back on replication · "not significant" in an underpowered segment means no evidence, not no effect · decide the family of tests before looking.
 
 ## How to reproduce
 

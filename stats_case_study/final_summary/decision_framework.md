@@ -66,7 +66,7 @@ Is the data itself the problem?
 | Say | Not |
 |---|---|
 | "Among respondents, the average was 7.9." | "Our customers' satisfaction is 7.9." (18) |
-| "The offer reduced churn by about 2 points in a randomised pilot." | "Cashback cuts churn by two thirds." (21) |
+| "The offer reduced churn by about 2 points in a randomised pilot." | "Cashback cuts churn by nearly three quarters." (21) |
 | "The data are compatible with an effect from −1.4 to +5.4 points; the pilot was too small to be conclusive." | "No effect was found, so drop it." (22) |
 | "Two segments are confirmed; four are promising and need a confirmation wave." | "Seven segments respond." (19) |
 | "42% of accounts are paid within 30 days (CI 41% to 43%)." | "61% of resolved accounts were paid within 30 days." (26) |

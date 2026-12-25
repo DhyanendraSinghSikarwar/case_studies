@@ -54,7 +54,7 @@ def main() -> None:
             f"**Blocking every rule alert costs ₹{block_all['total cost (₹ lakh)']:.0f} lakh** and blocks {int(block_all['genuine customers blocked']):,} genuine customers. "
             f"A probability-based policy costs ₹{best['total cost (₹ lakh)']:.0f} lakh and blocks {int(best['genuine customers blocked'])}.",
         ],
-        takeaway="Recommendation: investigate single alerts where the probability clears 2.5%, block only on combined evidence.",
+        takeaway="Recommendation: investigate single alerts where the probability clears 2.5%, block outright only when fraud is very likely (above 80%).",
         size=16,
     )
     deck.image("Out of every 100,000 transactions, who is in the alert queue?", figs / "fig01_natural_frequencies_and_ppv.png",
@@ -78,7 +78,7 @@ def main() -> None:
         "Frauds stopped": [f"{int(v)}" for v in pol["frauds stopped"]],
         "Genuine blocked": [f"{int(v):,}" for v in pol["genuine customers blocked"]],
     })
-    deck.table("Decisions from probabilities: investigate above 2.5%, block above 11%", prow,
+    deck.table("Decisions from probabilities: investigate above 2.5%, block above 80%", prow,
                takeaway="Costs are assumptions (₹300 per investigation, ₹12,000 per fraud, ₹1,500 per wrongly blocked customer). Policy thresholds were set on the same data, so its edge is somewhat optimistic.",
                col_widths=[4.6, 1.2, 1.2, 1.4], font_size=13, highlight_rows=[3])
     deck.image("Small merchant groups: raw rates are mostly noise", figs / "fig04_beta_binomial_shrinkage.png",
@@ -94,7 +94,7 @@ def main() -> None:
     )
     deck.bullets("Recommendations",
                  ["**Report the PPV and alert volume** to operations, not just the catch rate.",
-                  "**Do not block on a single alert.** Investigate in card-not-present, and block when both screens agree.",
+                  "**Do not block on a single alert.** Investigate first; block outright only above 80% (both screens on card-not-present or UPI).",
                   "**Use channel-specific thresholds:** the base rate differs about 6-fold.",
                   "**Check independence** before chaining screens; track PPV and base rate monthly.",
                   "**Monitor merchant groups with posterior probabilities,** not raw rates."],

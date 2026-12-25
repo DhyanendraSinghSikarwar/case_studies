@@ -30,14 +30,14 @@
 | Likelihood ratios | rule 32, ML 40; prior odds about 1 in 237 |
 | Two alerts | both fire: 86.6% fraud (Bayes prediction 84.6%) · rule only 2.5% · ML only 2.5% · neither 0.013% |
 | If screens overlap | only 70% independent evidence: P(fraud given both) falls from 85% to 39% |
-| Decision (₹300 investigation, ₹12,000 loss, ₹1,500 wrong block) | investigate above 2.5%, block above 11.1% |
-| Policy cost | pass all ₹76.1 lakh · block every rule alert ₹70.7 lakh (3,950 genuine blocked) · investigate every alert ₹24.9 lakh · probability-based ₹18.8 lakh (68 blocked) |
+| Decision (₹300 investigation, ₹12,000 loss, ₹1,500 wrong block) | investigate above 2.5%, block without investigating above 80% |
+| Policy cost | pass all ₹76.1 lakh · block every rule alert ₹70.7 lakh (3,950 genuine blocked) · investigate every alert ₹24.9 lakh · probability-based ₹18.8 lakh (41 genuine blocked) |
 | Merchant groups | prior Beta(4.4, 740); P(rate above 1%): N 55%, J 44%, G 21% (G has the highest raw rate, 3 frauds in 189) |
 | Shrinkage vs truth | on this one set it did not beat raw rates (squared error 5.6 vs 3.1 ×10⁻⁶); over 3,000 simulated sets it won 71% of the time |
 
 ## 4. Business recommendations
 
-Report PPV and alert volume, not just the catch rate · investigate (not block) single alerts where the probability clears the threshold, block on combined evidence · use channel-specific thresholds · check independence before chaining screens · monitor merchant groups with posterior probabilities.
+Report PPV and alert volume, not just the catch rate · investigate (not block) single alerts where the probability clears the threshold, block outright only above 80% · use channel-specific thresholds · check independence before chaining screens · monitor merchant groups with posterior probabilities.
 
 ## 5. Limitations
 

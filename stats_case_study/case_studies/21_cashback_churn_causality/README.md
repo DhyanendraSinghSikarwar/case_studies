@@ -39,7 +39,7 @@ Do not scale cashback on the 19-point gap · keep it voluntary and reduce its co
 
 ## 5. Limitations
 
-Costs and margins are assumptions · the complier effect assumes the offer acts only through enrolment and describes customers who enrol when offered · 12-month follow-up · synthetic data in which the hidden confounder is known by construction.
+Costs and margins are assumptions · the break-even counts only churn saved, not extra fee income from higher spend · the complier effect assumes the offer acts only through enrolment and describes customers who enrol when offered · 12-month follow-up · synthetic data in which the hidden confounder is known by construction.
 
 ## 6. Concepts learned
 
