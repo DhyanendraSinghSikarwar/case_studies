@@ -267,7 +267,7 @@ for b_ in order:
     m = bk == b_; d = hit[kb][m] - hit[kd][m]; lo, hi = boot_ci(d)
     rows.append((b_, int(m.sum()), hit[kp][m].mean(), hit[kd][m].mean(), hit[ke][m].mean(), hit[kb][m].mean(), d.mean(), lo, hi, mass["oracle (true top 3)"][m].mean(), g_te[m].mean()))
 cb = pd.DataFrame(rows, columns=["history", "users", "popularity", "DemoRec", "ESPM-style", "CWN-style", "Δ CWN − DemoRec", "CI low", "CI high", "oracle mass", "mean gate (warm weight)"]).set_index("history")
-dfb = pd.DataFrame({"d": hit[kb] - hit[kd], "bucket": bk}); an = anova_lm(smf.ols("d ~ C(bucket)", data=dfb).fit())
+dfb = pd.DataFrame({"d": hit[kb] - hit[kd], "bucket": bk}); an = anova_lm(smf.ols("d ~ bucket", data=dfb).fit())   # bucket is text, so it is treated as categorical (the array C shadows patsy C())
 rho_g = stats.spearmanr(np.log1p(nt), g_te)[0]
 print(f"Interaction (gain over DemoRec by history bucket): F = {an['F'].iloc[0]:.1f}, p = {an['PR(>F)'].iloc[0]:.2g} | Spearman(log(1+n), gate) = {rho_g:+.2f}")
 cb.round(4)
@@ -449,8 +449,8 @@ for k in (kp, ke, kb):
     da = SLOPE0 * (mm[k] - mm[kd]); pa = act_base; pb_ = pa + da; ok = abs(da) > 1e-6
     rows2.append((f"{k[2:]} vs DemoRec", mm[k] - mm[kd], pa, pb_, int(np.ceil((1.96 + 0.84) ** 2 * (pa * (1 - pa) + pb_ * (1 - pb_)) / da ** 2)) if ok else np.nan))
 sa = pd.DataFrame(rows2, columns=["comparison", "Δ true top-3 mass", "control activation", "treatment activation", "new users per arm"]).set_index("comparison")
-sd_u = (hit[kb] - hit[kd]).std(); n_hit = int(np.ceil(2 * (2.8 * sd_u / 0.01) ** 2))
-print(f"Greedy CTR per slot {p0:.4f}; users per arm to detect a 0.01 absolute change in per-user hit rate (offline hit-rate sd of the difference {sd_u:.3f}): {n_hit:,}")
+sd_u = hit[kd].std(); n_hit = int(np.ceil(2 * (2.8 * sd_u / 0.01) ** 2))
+print(f"Greedy CTR per slot {p0:.4f}; users per arm to detect a 0.01 absolute change in per-user hit rate (between-user sd of the DemoRec hit rate {sd_u:.3f}): {n_hit:,}")
 print(ss.round(4).to_string()); print(); sa.round(5)
 
 #%% md

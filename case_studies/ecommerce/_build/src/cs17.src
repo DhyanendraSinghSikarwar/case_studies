@@ -497,6 +497,9 @@ lo_, a1, b1, _ = lift_ci(o_t, O0, "organic orders"); lr_, a2, b2, _ = lift_ci(o_
 sc_ = {"worst": (a1, a2), "base": (lo_, lr_), "best": (b1, b2)}
 money = {k: {"requests / day (crore)": vol[k] / 1e7, "organic orders lift": sc_[k][0], "ad revenue lift": sc_[k][1], "₹ crore / year: organic orders": sc_[k][0] * r_o * B_ORD * vol[k] * 365 / 1e7, "₹ crore / year: ad revenue": sc_[k][1] * r_a * vol[k] * 365 / 1e7} for k in vol}
 money["company-reported lifts on our baseline (base volume)"] = {"requests / day (crore)": 3.0, "organic orders lift": 0.0136, "ad revenue lift": 0.034, "₹ crore / year: organic orders": 0.0136 * r_o * B_ORD * 3e7 * 365 / 1e7, "₹ crore / year: ad revenue": 0.034 * r_a * 3e7 * 365 / 1e7}
+for lab, key in (("lambda = 1, M2 model (base volume)", "unified, M2 + flag x crosses"), ("tuned M0 organic-features model (base volume)", "tuned M0")):
+    l_o, l_a = lift_ci(OC[key], O0, "organic orders")[0], lift_ci(OC[key], O0, "ad revenue")[0]
+    money[lab] = {"requests / day (crore)": 3.0, "organic orders lift": l_o, "ad revenue lift": l_a, "₹ crore / year: organic orders": l_o * r_o * B_ORD * 3e7 * 365 / 1e7, "₹ crore / year: ad revenue": l_a * r_a * 3e7 * 365 / 1e7}
 money = pd.DataFrame(money).T; money["₹ crore / year: total"] = money.iloc[:, 3] + money.iloc[:, 4]
 print(f"Baseline per 1,000 requests (pinned, twin): organic orders {1000 * r_o:.2f}, ad revenue ₹{1000 * r_a:.1f}; ad revenue at base volume ₹{r_a * 3e7 * 365 / 1e7:,.0f} crore / year")
 money.round(3)

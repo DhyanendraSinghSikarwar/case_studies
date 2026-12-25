@@ -85,7 +85,7 @@
 - Case: 14
 - Context / question: What is it worth?
 - Options considered: twin lift with 50% incrementality; best and worst cases.
-- Decision: Base ₹98 crore a year gross over best-sellers (best ₹141 crore, worst ₹27 crore) against an assumed ₹3 crore cost; active learning alone about ₹12 crore.
+- Decision: Base ₹98 crore a year gross over best-sellers (best ₹141 crore, worst ₹27 crore) against an assumed ₹3 crore cost; active learning alone about ₹7 crore.
 - Why: 60 lakh views a day, 2.88 garments per image, 30% cart-to-order, ₹1,150 order, 16% margin (all assumed); worst halves the lift and uses the pre-active-learning detector.
 - Assumption checks / evidence: Positive in all scenarios; brute-force search about 15 to 17 ms per query at 2 lakh items, so approximate nearest-neighbour search is needed at scale.
 - Impact if wrong / mitigation: Treat the figure as an order of magnitude; rely on the method ranking.

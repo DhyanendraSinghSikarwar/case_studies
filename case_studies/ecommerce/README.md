@@ -39,21 +39,21 @@ Stars: **★★★ Must-visit** · **★★ Good to have** · **★ Optional**.
 | 11 | ★★★ Must-visit | `cs11_new_item_demand_forecasting.ipynb` | ✅ built & verified | Cold-start demand forecasting for new items (fashion); strongly documented | Strong |
 | 12 | ★★ Good to have | `cs12_hierarchical_probabilistic_forecasting.ipynb` | ✅ built & verified | Hierarchical, probabilistic forecasting; advanced but increasingly standard | Medium |
 | 13 | ★★ Good to have | `cs13_hinglish_search_queries.ipynb` | ✅ built & verified | Query understanding for Hinglish; NLP evaluation in search | Medium |
-| 14 | ★★ Good to have | `cs14_visual_similarity_recommendations.ipynb` | ⏳ pending | Visual similar-item retrieval with A/B-validated lift | Strong |
+| 14 | ★★ Good to have | `cs14_visual_similarity_recommendations.ipynb` | ✅ built & verified | Visual similar-item retrieval with A/B-validated lift | Strong |
 | 15 | ★★★ Must-visit | `cs15_item_to_item_collaborative_filtering.ipynb` | ✅ built & verified | Item-to-item CF: the foundational recommender, asked in almost every ecommerce interview | Strong |
-| 16 | ★★ Good to have | `cs16_dish_search_ranking.ipynb` | ⏳ pending | Search relevance and ranking metrics (NDCG, MRR) in food delivery | Strong |
-| 17 | ★★★ Must-visit | `cs17_ads_ranking_ctr_cvr.ipynb` | ⏳ pending | Sponsored/organic ranking with CTR/CVR prediction and calibration: the revenue engine of marketplaces | Strong |
-| 18 | ★★ Good to have | `cs18_cold_start_exploration_bandits.ipynb` | ⏳ pending | Cold start and bandit exploration for feeds | Medium |
-| 19 | ★★★ Must-visit | `cs19_experimentation_ab_testing.ipynb` | ⏳ pending | A/B testing, variance reduction, interference and switchbacks: THE interview staple | Medium |
-| 20 | ★★★ Must-visit | `cs20_customer_lifetime_value.ipynb` | ⏳ pending | Predicted customer LTV for acquisition bidding: asked everywhere, drives marketing spend | Medium |
-| 21 | ★★ Good to have | `cs21_membership_programme_retention.ipynb` | ⏳ pending | Membership design and retention: causal measurement without randomisation | Weak |
-| 22 | ★★★ Must-visit | `cs22_coupon_allocation_uplift_budget.ipynb` | ⏳ pending | Uplift targeting and budget-constrained coupon allocation: the core promo-optimisation problem | Strong |
+| 16 | ★★ Good to have | `cs16_dish_search_ranking.ipynb` | ✅ built & verified | Search relevance and ranking metrics (NDCG, MRR) in food delivery | Strong |
+| 17 | ★★★ Must-visit | `cs17_ads_ranking_ctr_cvr.ipynb` | ✅ built & verified | Sponsored/organic ranking with CTR/CVR prediction and calibration: the revenue engine of marketplaces | Strong |
+| 18 | ★★ Good to have | `cs18_cold_start_exploration_bandits.ipynb` | ✅ built & verified | Cold start and bandit exploration for feeds | Medium |
+| 19 | ★★★ Must-visit | `cs19_experimentation_ab_testing.ipynb` | ✅ built & verified | A/B testing, variance reduction, interference and switchbacks: THE interview staple | Medium |
+| 20 | ★★★ Must-visit | `cs20_customer_lifetime_value.ipynb` | ✅ built & verified | Predicted customer LTV for acquisition bidding: asked everywhere, drives marketing spend | Medium |
+| 21 | ★★ Good to have | `cs21_membership_programme_retention.ipynb` | ✅ built & verified | Membership design and retention: causal measurement without randomisation | Weak |
+| 22 | ★★★ Must-visit | `cs22_coupon_allocation_uplift_budget.ipynb` | ✅ built & verified | Uplift targeting and budget-constrained coupon allocation: the core promo-optimisation problem | Strong |
 | 23 | ★ Optional | `cs23_push_notification_optimisation.ipynb` | ⏳ pending | Notification volume and timing experiments; methods undisclosed | Weak |
 | 24 | ★★ Good to have | `cs24_marketing_mix_modelling.ipynb` | ⏳ pending | Marketing-mix modelling with geo-lift calibration; common in D2C and marketplaces | Weak |
-| 25 | ★★★ Must-visit | `cs25_cod_rto_prediction.ipynb` | ⏳ pending | COD return-to-origin prediction: imbalanced classification with a business cost; India-specific and very common | Strong |
-| 26 | ★★ Good to have | `cs26_size_fit_returns.ipynb` | ⏳ pending | Size/fit prediction to cut returns in fashion | Strong |
-| 27 | ★★ Good to have | `cs27_fake_review_rating_fraud.ipynb` | ⏳ pending | Rating-fraud detection with anomaly scoring | Strong |
+| 25 | ★★★ Must-visit | `cs25_cod_rto_prediction.ipynb` | ✅ built & verified | COD return-to-origin prediction: imbalanced classification with a business cost; India-specific and very common | Strong |
+| 26 | ★★ Good to have | `cs26_size_fit_returns.ipynb` | ✅ built & verified | Size/fit prediction to cut returns in fashion | Strong |
+| 27 | ★★ Good to have | `cs27_fake_review_rating_fraud.ipynb` | ✅ built & verified | Rating-fraud detection with anomaly scoring | Strong |
 | 28 | ★ Optional | `cs28_catalogue_attribute_extraction.ipynb` | ⏳ pending | Catalogue attribute extraction with multimodal models; heavy deep-learning engineering | Medium |
-| 29 | ★★ Good to have | `cs29_support_automation_resolution.ipynb` | ⏳ pending | Support automation, containment vs CSAT | Medium |
-| 30 | ★★ Good to have | `cs30_buy_box_seller_quality.ipynb` | ⏳ pending | Buy Box and seller quality: auditing a ranking algorithm from outside | Medium |
+| 29 | ★★ Good to have | `cs29_support_automation_resolution.ipynb` | ✅ built & verified | Support automation, containment vs CSAT | Medium |
+| 30 | ★★ Good to have | `cs30_buy_box_seller_quality.ipynb` | ✅ built & verified | Buy Box and seller quality: auditing a ranking algorithm from outside | Medium |
 <!-- CASE-INDEX-END -->

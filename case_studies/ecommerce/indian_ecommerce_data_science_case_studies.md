@@ -58,23 +58,23 @@ How to read the stars: **★★★ Must-visit** = core techniques that Indian ec
 | 11 | ★★★ Must-visit | Cold-start demand forecasting for new items (fashion); strongly documented | `cs11_new_item_demand_forecasting.ipynb` | ✅ |
 | 12 | ★★ Good to have | Hierarchical, probabilistic forecasting; advanced but increasingly standard | `cs12_hierarchical_probabilistic_forecasting.ipynb` | ✅ |
 | 13 | ★★ Good to have | Query understanding for Hinglish; NLP evaluation in search | `cs13_hinglish_search_queries.ipynb` | ✅ |
-| 14 | ★★ Good to have | Visual similar-item retrieval with A/B-validated lift | `cs14_visual_similarity_recommendations.ipynb` | ⏳ |
+| 14 | ★★ Good to have | Visual similar-item retrieval with A/B-validated lift | `cs14_visual_similarity_recommendations.ipynb` | ✅ |
 | 15 | ★★★ Must-visit | Item-to-item CF: the foundational recommender, asked in almost every ecommerce interview | `cs15_item_to_item_collaborative_filtering.ipynb` | ✅ |
-| 16 | ★★ Good to have | Search relevance and ranking metrics (NDCG, MRR) in food delivery | `cs16_dish_search_ranking.ipynb` | ⏳ |
-| 17 | ★★★ Must-visit | Sponsored/organic ranking with CTR/CVR prediction and calibration: the revenue engine of marketplaces | `cs17_ads_ranking_ctr_cvr.ipynb` | ⏳ |
-| 18 | ★★ Good to have | Cold start and bandit exploration for feeds | `cs18_cold_start_exploration_bandits.ipynb` | ⏳ |
-| 19 | ★★★ Must-visit | A/B testing, variance reduction, interference and switchbacks: THE interview staple | `cs19_experimentation_ab_testing.ipynb` | ⏳ |
-| 20 | ★★★ Must-visit | Predicted customer LTV for acquisition bidding: asked everywhere, drives marketing spend | `cs20_customer_lifetime_value.ipynb` | ⏳ |
-| 21 | ★★ Good to have | Membership design and retention: causal measurement without randomisation | `cs21_membership_programme_retention.ipynb` | ⏳ |
-| 22 | ★★★ Must-visit | Uplift targeting and budget-constrained coupon allocation: the core promo-optimisation problem | `cs22_coupon_allocation_uplift_budget.ipynb` | ⏳ |
+| 16 | ★★ Good to have | Search relevance and ranking metrics (NDCG, MRR) in food delivery | `cs16_dish_search_ranking.ipynb` | ✅ |
+| 17 | ★★★ Must-visit | Sponsored/organic ranking with CTR/CVR prediction and calibration: the revenue engine of marketplaces | `cs17_ads_ranking_ctr_cvr.ipynb` | ✅ |
+| 18 | ★★ Good to have | Cold start and bandit exploration for feeds | `cs18_cold_start_exploration_bandits.ipynb` | ✅ |
+| 19 | ★★★ Must-visit | A/B testing, variance reduction, interference and switchbacks: THE interview staple | `cs19_experimentation_ab_testing.ipynb` | ✅ |
+| 20 | ★★★ Must-visit | Predicted customer LTV for acquisition bidding: asked everywhere, drives marketing spend | `cs20_customer_lifetime_value.ipynb` | ✅ |
+| 21 | ★★ Good to have | Membership design and retention: causal measurement without randomisation | `cs21_membership_programme_retention.ipynb` | ✅ |
+| 22 | ★★★ Must-visit | Uplift targeting and budget-constrained coupon allocation: the core promo-optimisation problem | `cs22_coupon_allocation_uplift_budget.ipynb` | ✅ |
 | 23 | ★ Optional | Notification volume and timing experiments; methods undisclosed | `cs23_push_notification_optimisation.ipynb` | ⏳ |
 | 24 | ★★ Good to have | Marketing-mix modelling with geo-lift calibration; common in D2C and marketplaces | `cs24_marketing_mix_modelling.ipynb` | ⏳ |
-| 25 | ★★★ Must-visit | COD return-to-origin prediction: imbalanced classification with a business cost; India-specific and very common | `cs25_cod_rto_prediction.ipynb` | ⏳ |
-| 26 | ★★ Good to have | Size/fit prediction to cut returns in fashion | `cs26_size_fit_returns.ipynb` | ⏳ |
-| 27 | ★★ Good to have | Rating-fraud detection with anomaly scoring | `cs27_fake_review_rating_fraud.ipynb` | ⏳ |
+| 25 | ★★★ Must-visit | COD return-to-origin prediction: imbalanced classification with a business cost; India-specific and very common | `cs25_cod_rto_prediction.ipynb` | ✅ |
+| 26 | ★★ Good to have | Size/fit prediction to cut returns in fashion | `cs26_size_fit_returns.ipynb` | ✅ |
+| 27 | ★★ Good to have | Rating-fraud detection with anomaly scoring | `cs27_fake_review_rating_fraud.ipynb` | ✅ |
 | 28 | ★ Optional | Catalogue attribute extraction with multimodal models; heavy deep-learning engineering | `cs28_catalogue_attribute_extraction.ipynb` | ⏳ |
-| 29 | ★★ Good to have | Support automation, containment vs CSAT | `cs29_support_automation_resolution.ipynb` | ⏳ |
-| 30 | ★★ Good to have | Buy Box and seller quality: auditing a ranking algorithm from outside | `cs30_buy_box_seller_quality.ipynb` | ⏳ |
+| 29 | ★★ Good to have | Support automation, containment vs CSAT | `cs29_support_automation_resolution.ipynb` | ✅ |
+| 30 | ★★ Good to have | Buy Box and seller quality: auditing a ranking algorithm from outside | `cs30_buy_box_seller_quality.ipynb` | ✅ |
 <!-- PRIORITY-INDEX-END -->
 
 ---
@@ -908,7 +908,7 @@ Without labels, bootstrap with noisy third-party labels at scale, then correct w
 
 ## Case Study 14 — ShopLook: Recommending Similar Products for Every Garment in a Model Image at Myntra
 
-**Priority:** ★★ Good to have — Visual similar-item retrieval with A/B-validated lift. **Notebook:** `cs14_visual_similarity_recommendations.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Visual similar-item retrieval with A/B-validated lift. **Notebook:** `cs14_visual_similarity_recommendations.ipynb` (✅ notebook built)
 
 **Company:** Myntra (Flipkart group)
 **Industry:** Fashion ecommerce
@@ -1028,7 +1028,7 @@ Move cost from the online path to the offline path. Item similarity is more stab
 
 ## Case Study 16 — Dish Search and Query Understanding at Swiggy
 
-**Priority:** ★★ Good to have — Search relevance and ranking metrics (NDCG, MRR) in food delivery. **Notebook:** `cs16_dish_search_ranking.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Search relevance and ranking metrics (NDCG, MRR) in food delivery. **Notebook:** `cs16_dish_search_ranking.ipynb` (✅ notebook built)
 
 **Company:** Swiggy (substituted from "Swiggy/Zomato": Swiggy is far better documented)
 **Industry:** Food delivery
@@ -1095,7 +1095,7 @@ Three-level negatives (clicked > shown > random) are a practical way to use impl
 
 ## Case Study 17 — Unified Ranking of Sponsored and Organic Products on Flipkart "Similar Products"
 
-**Priority:** ★★★ Must-visit — Sponsored/organic ranking with CTR/CVR prediction and calibration: the revenue engine of marketplaces. **Notebook:** `cs17_ads_ranking_ctr_cvr.ipynb` (⏳ notebook pending)
+**Priority:** ★★★ Must-visit — Sponsored/organic ranking with CTR/CVR prediction and calibration: the revenue engine of marketplaces. **Notebook:** `cs17_ads_ranking_ctr_cvr.ipynb` (✅ notebook built)
 
 **Company:** Flipkart
 **Industry:** Ecommerce / retail media
@@ -1158,7 +1158,7 @@ Gap: no public Flipkart/Meesho/Myntra source on auction mechanics (GSP/VCG, rese
 
 ## Case Study 18 — Cold-Start Feeds for New Users at Meesho (with exploration evidence from Myntra)
 
-**Priority:** ★★ Good to have — Cold start and bandit exploration for feeds. **Notebook:** `cs18_cold_start_exploration_bandits.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Cold start and bandit exploration for feeds. **Notebook:** `cs18_cold_start_exploration_bandits.ipynb` (✅ notebook built)
 
 **Company:** Meesho (cold-start); Myntra (bandit exploration, substituted in because the Meesho post contains no exploration detail)
 **Industry:** Value commerce / fashion ecommerce
@@ -1222,7 +1222,7 @@ Treat cold-start as a gating problem: blend a demographic expert and a behaviour
 
 ## Case Study 19 — Switchback vs A/B experimentation in two-sided marketplaces (Cabify documented; Flipkart's early A/B framework as the Indian reference)
 
-**Priority:** ★★★ Must-visit — A/B testing, variance reduction, interference and switchbacks: THE interview staple. **Notebook:** `cs19_experimentation_ab_testing.ipynb` (⏳ notebook pending)
+**Priority:** ★★★ Must-visit — A/B testing, variance reduction, interference and switchbacks: THE interview staple. **Notebook:** `cs19_experimentation_ab_testing.ipynb` (✅ notebook built)
 
 **Company:** Cabify (substitute; Spain/LatAm ride-hailing marketplace). Indian reference: Flipkart (2012 A/B framework). Swiggy's in-house Experimentation Platform (XP) exists per search-result snippets, but its posts could not be fetched.
 **Industry:** Ride-hailing marketplace (substitute); Indian ecommerce (reference)
@@ -1283,7 +1283,7 @@ Be able to say when user-level randomisation breaks (shared supply), what the un
 
 ## Case Study 20 — Predicted lifetime value (pLTV) of new customers for bid optimisation at Swiggy
 
-**Priority:** ★★★ Must-visit — Predicted customer LTV for acquisition bidding: asked everywhere, drives marketing spend. **Notebook:** `cs20_customer_lifetime_value.ipynb` (⏳ notebook pending)
+**Priority:** ★★★ Must-visit — Predicted customer LTV for acquisition bidding: asked everywhere, drives marketing spend. **Notebook:** `cs20_customer_lifetime_value.ipynb` (✅ notebook built)
 
 **Company:** Swiggy (Food delivery and Instamart)
 **Industry:** Food delivery / quick commerce
@@ -1337,7 +1337,7 @@ Zero-inflated, heavy-tailed LTV targets are better evaluated by ranking than by 
 
 ## Case Study 21 — Zomato Gold relaunch (2023) and Flipkart Plus tiering as membership design
 
-**Priority:** ★★ Good to have — Membership design and retention: causal measurement without randomisation. **Notebook:** `cs21_membership_programme_retention.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Membership design and retention: causal measurement without randomisation. **Notebook:** `cs21_membership_programme_retention.ipynb` (✅ notebook built)
 
 **Company:** Zomato (primary); Flipkart (design contrast)
 **Industry:** Food delivery; ecommerce
@@ -1393,7 +1393,7 @@ Members self-select, so "frequency up 60% after joining" is not a causal effect;
 
 ## Case Study 22 — Real-time personalised coupon allocation under a budget (Meituan Bike; substitute for Indian companies)
 
-**Priority:** ★★★ Must-visit — Uplift targeting and budget-constrained coupon allocation: the core promo-optimisation problem. **Notebook:** `cs22_coupon_allocation_uplift_budget.ipynb` (⏳ notebook pending)
+**Priority:** ★★★ Must-visit — Uplift targeting and budget-constrained coupon allocation: the core promo-optimisation problem. **Notebook:** `cs22_coupon_allocation_uplift_budget.ipynb` (✅ notebook built)
 
 **Company:** Meituan (substitute; no Indian company source with method detail found)
 **Industry:** Bike-sharing subscription / local-services platform (China)
@@ -1557,7 +1557,7 @@ Interviewers expect: MMM as regression with adstock and saturation (Bayesian, e.
 
 ## Case Study 25 — Predicting Return-to-Origin (RTO) on cash-on-delivery orders at checkout using order history plus public social-profile signals
 
-**Priority:** ★★★ Must-visit — COD return-to-origin prediction: imbalanced classification with a business cost; India-specific and very common. **Notebook:** `cs25_cod_rto_prediction.ipynb` (⏳ notebook pending)
+**Priority:** ★★★ Must-visit — COD return-to-origin prediction: imbalanced classification with a business cost; India-specific and very common. **Notebook:** `cs25_cod_rto_prediction.ipynb` (✅ notebook built)
 
 **Company:** Flipkart (research with IIIT Delhi / IIIT Hyderabad academics)
 **Industry:** Ecommerce marketplace (India)
@@ -1657,7 +1657,7 @@ The paper says the prediction, "combined with other attributes like customer his
 
 ## Case Study 26 — Reducing size-related returns with a size and fit predictor that reads customer reviews
 
-**Priority:** ★★ Good to have — Size/fit prediction to cut returns in fashion. **Notebook:** `cs26_size_fit_returns.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Size/fit prediction to cut returns in fashion. **Notebook:** `cs26_size_fit_returns.ipynb` (✅ notebook built)
 
 **Company:** Flipkart (substituted for Myntra; see below)
 **Industry:** Fashion ecommerce (India)
@@ -1745,7 +1745,7 @@ Output is intended as a product-page tip: "buy one size large", "buy one size sm
 
 ## Case Study 27 — Detecting rating fraud (fake and defaming reviews) on a marketplace with a Bayesian anomaly model (BIRDNEST)
 
-**Priority:** ★★ Good to have — Rating-fraud detection with anomaly scoring. **Notebook:** `cs27_fake_review_rating_fraud.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Rating-fraud detection with anomaly scoring. **Notebook:** `cs27_fake_review_rating_fraud.ipynb` (✅ notebook built)
 
 **Company:** Flipkart (with Carnegie Mellon and other academic collaborators)
 **Industry:** Ecommerce marketplace (India)
@@ -1896,7 +1896,7 @@ Supplementary Flipkart item (vendor-authored, D): Flipkart's Trust & Safety team
 
 ## Case Study 29 — Automating food-delivery customer support with LLM agents and measuring containment, latency and CSAT (Zomato Zia and Nugget)
 
-**Priority:** ★★ Good to have — Support automation, containment vs CSAT. **Notebook:** `cs29_support_automation_resolution.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Support automation, containment vs CSAT. **Notebook:** `cs29_support_automation_resolution.ipynb` (✅ notebook built)
 
 **Company:** Zomato (Eternal group), with Together AI and MongoDB as vendor narrators
 **Industry:** Food delivery / quick commerce (India)
@@ -1977,7 +1977,7 @@ Replace most first-line support with LLM agents; keep humans via escalation and 
 
 ## Case Study 30 — Marketplace winner selection (Buy Box) and seller-quality signals: an external audit of Amazon.in and other Amazon sites
 
-**Priority:** ★★ Good to have — Buy Box and seller quality: auditing a ranking algorithm from outside. **Notebook:** `cs30_buy_box_seller_quality.ipynb` (⏳ notebook pending)
+**Priority:** ★★ Good to have — Buy Box and seller quality: auditing a ranking algorithm from outside. **Notebook:** `cs30_buy_box_seller_quality.ipynb` (✅ notebook built)
 
 **Company:** Amazon (India marketplace, plus US, Germany, France), studied by Indian and German academics
 **Industry:** Ecommerce marketplace

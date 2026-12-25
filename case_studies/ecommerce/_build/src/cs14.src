@@ -485,7 +485,7 @@ la = cboot(TW["5 triplet-trained"][1] - TW[ctl][1]); lc = cboot(TW["5 triplet-tr
 def rupees(dlift, det, incr): return dlift * VIEWS * g_per * det * 365 * CART2ORD * AOV * MG * incr / 1e7
 sc = pd.DataFrame({"base": dict(lift=la[0], det=da, incr=0.5), "best": dict(lift=la[2], det=da, incr=0.7), "worst": dict(lift=max(la[1], 0) * 0.5, det=db, incr=0.3)}).T
 sc["Δ add-to-cart per carousel (pp)"] = sc.lift * 100; sc["carousels per day (lakh)"] = VIEWS * g_per * sc.det / 1e5; sc["gross ₹ crore / year"] = [rupees(r.lift, r.det, r.incr) for r in sc.itertuples()]; sc["net of ₹3 crore cost"] = sc["gross ₹ crore / year"] - COST
-al = rupees(la[0], da, 0.5) - rupees(la[0] * (ok_b.mean() / ok_a.mean()), db, 0.5)
+al = rupees(la[0], da, 0.5) * (1 - ok_b.mean() / ok_a.mean())   # end-to-end success already includes detection
 print(f"Garments per image {g_per:.2f}; detection {db:.1%} -> {da:.1%}; end-to-end relevance {ok_b.mean():.1%} -> {ok_a.mean():.1%}; base-case value of active learning ≈ ₹{al:.1f} crore a year (relevance-proportional approximation)")
 sc[["Δ add-to-cart per carousel (pp)", "carousels per day (lakh)", "gross ₹ crore / year", "net of ₹3 crore cost"]].round(3)
 

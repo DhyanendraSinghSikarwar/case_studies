@@ -163,7 +163,7 @@ print(f"Top 1% of items = {cum[int(0.01 * NI)] * 100:.1f}% of purchases; top 20%
 
 ### 7.1 Setup: leave-last-out, five recommenders
 
-**Evaluation protocol:** for every customer with ≥ 2 purchases, the **last purchase (by time)** is the test item; everything before it is training. This respects time order (no peeking at the future). A recommender returns 10 items the customer has not bought. **HR@10** = hit if the test item is in the list; **NDCG@10** rewards ranking it higher; **MRR** = 1/rank.
+**Evaluation protocol:** for every customer with ≥ 2 purchases, the **last purchase (by time)** is the test item; everything before it is training. This keeps each customer's own purchases in time order. It is not a strict calendar split: other customers' later purchases are in the training data, so the scores may be a little optimistic. A recommender returns 10 items the customer has not bought. **HR@10** = hit if the test item is in the list; **NDCG@10** rewards ranking it higher; **MRR** = 1/rank.
 
 | # | Method | In one line |
 |---|---|---|

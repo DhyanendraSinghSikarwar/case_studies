@@ -480,7 +480,7 @@ bz.round(1)
 
 - **Simulated world:** signal strengths, the hurdle structure and the auction are assumptions. The ROAS gain depends on how much information the model has beyond what competing bidders see (here: coarse signals only) and on the second-price rule; Google's tROAS auction is not public.
 - **Far fewer features than Swiggy:** about 60 versus 350+; our Spearman is not comparable with the reported 0.75.
-- **Label delay:** a 180-day target means the training set is at least six months old; drift (channel mix, pricing, competitors) is the main production risk. Monitor PSI and the ranking metric by cohort.
+- **Label delay:** a 180-day target means the training set is at least six months old. The split here is optimistic on this point: at the start of the test weeks (week 44) a full 180 days of value would be known only for signup weeks 0 to about 18, yet training uses weeks 0 to 35. A real system must train on the older cohorts, so expect somewhat weaker results. Drift (channel mix, pricing, competitors) is the main production risk. Monitor PSI and the ranking metric by cohort.
 - **Closed-loop bias:** users we do not bid for are never observed, so the model learns only from acquired customers; keep an exploration slice of random bids (Case 18).
 - **Fraud and incentives:** cashback/affiliate traffic can be gamed once the model is known; keep fraud signals outside the bid-optimisation feedback loop.
 - **Margin, not GOV:** LTV here is gross order value; real bidding should use contribution margin after delivery cost, refunds and discounts.

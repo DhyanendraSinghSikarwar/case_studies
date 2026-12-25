@@ -315,7 +315,7 @@ print("\nA/A validation on control users only (400 random splits):"); aat.round(
 ### 7.4 Power, minimum detectable effect and duration
 
 **(a) Why?** A test that cannot detect a plausible effect wastes traffic and teaches nothing. For conversion with baseline p₀ and treatment share s, the **MDE** at 80% power and α = 0.05 is (z₁₋α/₂ + z₀.₈)·√(p₀(1−p₀)(1/n_T + 1/n_C)). We use it to compare **Flipkart's documented 10% ramp** with a 50/50 test, to size relative lifts of 2%, 5% and 10%, and to show what CUPED saves for revenue.
-- **Hypotheses:** none (design calculation). Assumes the traffic of this simulation: about 8,300 eligible users a day.
+- **Hypotheses:** none (design calculation). Assumes the traffic of this simulation: about 8,100 eligible users a day.
 
 #### Code
 

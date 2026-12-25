@@ -7,3 +7,17 @@
 - cs11_new_item_demand_forecasting | Demand for a new fashion style | Forecasting styles with no sales history to split a buying budget.
 - cs12_hierarchical_probabilistic_forecasting | Forecasts that add up | Making national, regional and warehouse forecasts agree, with ranges.
 - cs13_hinglish_search_queries | Understanding Hinglish searches | Translating Hindi-in-English queries so that search works.
+- cs14_visual_similarity_recommendations | Similar clothes from a photo | Finding and matching each garment in a model picture.
+- cs15_item_to_item_collaborative_filtering | Customers also bought | Item to item recommendations compared with simpler methods.
+- cs16_dish_search_ranking | Finding the right dish | Handling wrong spellings, vague searches and unavailable dishes.
+- cs17_ads_ranking_ctr_cvr | Ranking ads and products together | One score for ads and normal items, with calibration.
+- cs18_cold_start_exploration_bandits | New users and new widgets | What to show with little history, and how to explore.
+- cs19_experimentation_ab_testing | Trusting experiments | Broken splits, peeking and switchback tests.
+- cs20_customer_lifetime_value | Value of a new customer | Predicting spend before the first order to bid better.
+- cs21_membership_programme_retention | Does membership pay | Separating cause from selection in a paid plan.
+- cs22_coupon_allocation_uplift_budget | Discounts within a budget | Choosing prices for each user while keeping the budget.
+- cs25_cod_rto_prediction | Cash on delivery returns | Predicting which orders will come back.
+- cs26_size_fit_returns | Size tips | Telling shoppers to size up or down to cut returns.
+- cs27_fake_review_rating_fraud | Fake ratings | Ranking suspicious accounts for human review.
+- cs29_support_automation_resolution | Support bots | Why tickets kept by a bot are not problems solved.
+- cs30_buy_box_seller_quality | The buy button | Auditing which seller wins and what a fair rule costs.

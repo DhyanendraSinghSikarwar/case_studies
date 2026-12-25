@@ -76,7 +76,7 @@
 - Options considered: base volume of 3 crore requests a day; worst 1 crore (lower CI bounds); best 5 crore (upper CI bounds); company-reported lifts on our baseline.
 - Decision: Value of an organic order ₹60, ad revenue as bid per click; report ₹128.5 crore a year base (₹25.7 crore organic, ₹102.8 crore ads), worst ₹40.8 crore, best ₹224.7 crore.
 - Why: Company-reported lifts (+1.36% and +3.4%) on our baseline would be ₹31.7 crore. About 80% of the base value is ad revenue from the high bid weight.
-- Assumption checks / evidence: At lambda = 1 the revenue lift is +5.7% (about ₹13 crore a year) with +14.2% organic orders.
+- Assumption checks / evidence: At lambda = 1 the lifts are +14.2% organic orders and +5.7% ad revenue, worth about ₹261 crore a year on the same money model, about twice the lambda = 3 figure.
 - Impact if wrong / mitigation: Volume, order value and the click-price mechanism are assumptions; use the ranking of options more than the rupee level.
 
 ## D-17-08: A/B test design — size by metric, run at least a week, A/A check

@@ -77,7 +77,7 @@
 - Decision: Treat offline ranks as screening only.
 - Why: Spearman +0.89 between offline and twin online ranks; user-based and sequence-aware swap places.
 - Assumption checks / evidence: Twin CTR (best-sellers 13.4%, item-to-item 25.3%) is assumed.
-- Impact if wrong / mitigation: Run a live A/B with ≈ 1,500 customers per arm for a 10% relative lift.
+- Impact if wrong / mitigation: Run a live A/B with about 6,000 customers per arm, sized for the 5% ship threshold (about 1,500 would detect only a 10% lift).
 
 ## D-15-08: Business case and scaling claim
 
