@@ -365,7 +365,7 @@ print(f"Bureau + application logistic at 70% approval: bad rate {bad_at_approval
 
 - **Synthetic risk structure:** we gave internal data as much information as the bureau. Real gains depend on how much the bank's data see that the bureau does not. Measure it with this exact out-of-time, multi-metric comparison.
 - **Existing-customer bias:** in-house data exist only for existing customers. The score cannot replace the bureau for new-to-bank applicants, and the "66% / 79% data-driven sourcing" is by construction limited to the customer base.
-- **Selection in training data:** we observe outcomes only for approved applicants. A champion–challenger deployment (a few percent of decisions by the challenger) and reject inference are needed before full switch-over.
+- **Selection in training data:** in real life we observe outcomes only for approved applicants (this simulation has outcomes for everyone, which flatters the comparison). A champion–challenger deployment (a few percent of decisions by the challenger) and reject inference are needed before full switch-over.
 - **Explainability and fairness:** a 2,000-attribute ML score needs reason codes for declined customers and checks that internal features (e.g., cash-withdrawal share) do not proxy for protected groups.
 - **Metric hygiene:** always report the metric behind "X% better", together with the business translation (bad rate at fixed approval, approvals at fixed bad rate).
 

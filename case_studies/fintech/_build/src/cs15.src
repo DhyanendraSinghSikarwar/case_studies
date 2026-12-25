@@ -45,12 +45,12 @@ This notebook:
 
 | Item | Our choice |
 |---|---|
-| Data | ≈ 132,000 pre-approved wallet users with 16 behavioural, device and engagement features, in two cohorts: **historical** (limits from the old rule, which favoured better-looking users) and **experiment** (limits randomly ₹1k / 2k / 3k / 5k). 6-month outcomes: line spend, revenue (2% merchant fee + late fees), 30+ DPD, 90+ DPD default, loss, and collections **cure** after 30+ DPD |
+| Data | ≈ 132,000 pre-approved wallet users with 15 behavioural, device and engagement features, in two cohorts: **historical** (limits from the old rule, which favoured better-looking users) and **experiment** (limits randomly ₹1k / 2k / 3k / 5k). 6-month outcomes: line spend, revenue (2% merchant fee + late fees), 30+ DPD, 90+ DPD default, loss, and collections **cure** after 30+ DPD |
 | Statistics added (none disclosed) | Feature screening (Mann–Whitney + rank-biserial, Holm); score AUC/KS with decile rank ordering; engagement features for default vs cure (odds ratios, LR tests); **confounding demonstration** (historical vs randomised limit effect); randomisation checks (SRM, SMD); limit × score-band heterogeneity (LR test); **profit-optimal limits** per band with bootstrap CIs, chosen on one half of the experiment and evaluated on the other; power |
 
 ### (c) How the industry uses this
 
-Behaviour scores from first-party data drive limits at every Indian BNPL and credit-line product: Paytm Postpaid, Amazon Pay Later, Flipkart Pay Later, LazyPay, Simpl (Case 10) and MobiKwik ZIP. **Randomised credit-line tests** are standard at card issuers worldwide (Capital One's "test-and-learn"), because limit effects cannot be learned from historical data where limits followed risk. RBI's Digital Lending Guidelines (2022) require limits to be set by the regulated lender's credit policy, which is exactly this kind of documented, tested rule.
+Behaviour scores from first-party data drive limits at every Indian BNPL and credit-line product: Paytm Postpaid, Amazon Pay Later, Flipkart Pay Later, LazyPay, Simpl (Case 10) and MobiKwik ZIP (MobiKwik discontinued ZIP BNPL in 2025; some other products in this list have also changed since, so check their current status). **Randomised credit-line tests** are standard at card issuers worldwide (Capital One's "test-and-learn"), because limit effects cannot be learned from historical data where limits followed risk. RBI's Digital Lending Guidelines (2022, now the Digital Lending Directions, 2025) require limits to be set by the regulated lender's credit policy, which is exactly this kind of documented, tested rule.
 
 #%% md
 ## 3. Business Question → Analytical Question → Statistical Hypotheses
@@ -178,7 +178,7 @@ plt.tight_layout(); plt.show()
 
 ### 7.1 Which behaviours separate defaulters? (screening)
 
-**(a) Why?** Before modelling, check each feature's univariate separation with a test that does not assume normality (wallet features are skewed): **Mann–Whitney U** with the **rank-biserial correlation** as the effect size (± 0.1 small, 0.3 medium, 0.5 large), Holm across 16 features. Computed on the historical cohort, where the score is built.
+**(a) Why?** Before modelling, check each feature's univariate separation with a test that does not assume normality (wallet features are skewed): **Mann–Whitney U** with the **rank-biserial correlation** as the effect size (± 0.1 small, 0.3 medium, 0.5 large), Holm across 15 features. Computed on the historical cohort, where the score is built.
 
 #%% code
 FEAT = ["tenure_months", "txn_count_6m", "wallet_spend_6m", "bill_pay_share", "ontime_bill_rate", "topup_regularity", "low_balance_days_6m", "p2p_out_share",
@@ -335,7 +335,7 @@ pt.round(3)
 
 ### 7.7 Power: how big must a limit test be?
 
-Profit per user is very noisy (most users earn ₹30–150; a few defaulters lose up to ₹4,000). We compute the users needed **per arm per band** to detect a ₹20 per-user profit difference (80% power, α = 0.05), from the observed standard deviation of profit in each band.
+Profit per user is very noisy (most users earn ₹30–150; a few defaulters lose up to about ₹4,250, which is 85% of a ₹5,000 limit). We compute the users needed **per arm per band** to detect a ₹20 per-user profit difference (80% power, α = 0.05), from the observed standard deviation of profit in each band.
 
 #%% code
 pw = ex.groupby("band").profit.std().to_frame("profit SD ₹")

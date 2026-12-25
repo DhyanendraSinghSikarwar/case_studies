@@ -438,8 +438,8 @@ money.round(3)
 - **Digital twin:** the policy comparison in 7.4 uses the generator's true default function. In production, run a **randomised limit test** (Case 15) before switching rules, because the burden–default curve is the key unknown.
 - **Shocks:** 6% of merchants suffered a business shock no history could predict. Keep EDI monitoring with automatic restructuring (pause or extend) when daily inflow drops, rather than relying only on the upfront limit.
 - **Self-dealing and circular flows:** QR inflow can be inflated by merchants paying themselves to raise their limit. Add checks on payer diversity (the unique-payer ratio feature) and on round-tripping.
-- **Name matching:** thresholds were tuned on synthetic variants. Tune on real penny-drop results, monitor false accepts via fraud reports, and keep human review for the middle zone. Never auto-reject without a clear reason shown to the merchant.
-- **Regulation:** the lending partner (an NBFC or bank) owns the credit decision under RBI's Digital Lending Guidelines. The limit rule, its validation and the KFS (Key Fact Statement) must be documented.
+- **Name matching:** thresholds were tuned on synthetic variants, and on the same pairs used to report the results, so the auto-accept rates are optimistic. The hybrid matcher also auto-accepts only about half of names with a dropped middle name and under 40% of names with typos. Tune on real penny-drop results, monitor false accepts via fraud reports, and keep human review for the middle zone. Never auto-reject without a clear reason shown to the merchant.
+- **Regulation:** the lending partner (an NBFC or bank) owns the credit decision under RBI's digital lending rules (now the Digital Lending Directions, 2025). The limit rule, its validation and the KFS (Key Fact Statement) must be documented.
 
 ## 12. Appendix
 

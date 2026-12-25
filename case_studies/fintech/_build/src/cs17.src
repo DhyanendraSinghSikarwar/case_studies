@@ -43,7 +43,7 @@ The notebook tests the layered "P27" score, shows the trap in the raw comparison
 | Item | Our choice |
 |---|---|
 | Data | 200,000 existing customers with four score layers; top third eligible. Loans followed for 12 months: **observational** instant (≈ 5.6k) and branch (≈ 3.7k) loans, plus a **randomised pilot** of 16,000 eligible applicants assigned 1:1 to instant vs physical processing. Hidden truth: instant processing raises 30+ DPD risk slightly (+0.12 log-odds) for the *same* customer; branch officers screen on information the data do not capture. |
-| Statistics added (none disclosed) | Layer-by-layer AUC and LR tests (is the "social" layer worth it?); **non-inferiority tests** (one-sided CI vs a pre-set margin, Farrington–Manning z, risk-ratio margin); covariate balance (SMD) and **inverse-probability weighting**; **E-value** sensitivity to unmeasured confounding; Kaplan–Meier, log-rank and **Cox** hazard-ratio non-inferiority; power and sample size for NI designs |
+| Statistics added (none disclosed) | Layer-by-layer AUC and LR tests (is the "social" layer worth it?); **non-inferiority tests** (one-sided CI vs a pre-set margin, one-sided Wald z-test, risk-ratio margin); covariate balance (SMD) and **inverse-probability weighting**; **E-value** sensitivity to unmeasured confounding; Kaplan–Meier, log-rank and **Cox** hazard-ratio non-inferiority; power and sample size for NI designs |
 
 ### (c) How the industry uses this
 
@@ -280,7 +280,7 @@ true_rr = pil.groupby("digital")._p30.mean(); print(f"(Truth, from the hidden mo
 ### 7.5 The randomised pilot: the causal non-inferiority test
 
 **(a) Why?** Randomly assigning eligible applicants to instant vs physical processing removes all confounding, measured or not. **(b) Checks:** sample-ratio mismatch (χ²) and covariate balance (SMD). **Tests:**
-- **Primary:** difference in 12-month 30+ DPD with a Newcombe 95% CI. Non-inferior if the upper bound is below +1 pp; Farrington–Manning-style z-test against the margin.
+- **Primary:** difference in 12-month 30+ DPD with a Newcombe 95% CI. Non-inferior if the upper bound is below +1 pp; one-sided Wald z-test against the margin.
 - **Secondary:** risk ratio (margin 1.25); time to 30+ DPD with **Kaplan–Meier**, **log-rank**, and a **Cox** hazard ratio (margin 1.25), adjusted for the layers.
 - **Guardrail:** 90+ DPD.
 
@@ -375,7 +375,7 @@ pd.DataFrame(rows, columns=["scenario", "extra 30+ DPD (pp)", "extra credit loss
 | Quantity | Formula |
 |---|---|
 | Non-inferiority (difference) | H0: p_d − p_p ≥ δ; reject if upper 95% CI < δ (one-sided α = 0.025) |
-| Farrington–Manning-style z | z = (p̂_d − p̂_p − δ) / SE; p = Φ(z) |
+| Wald z against the margin | z = (p̂_d − p̂_p − δ) / SE; p = Φ(z) |
 | Newcombe CI | hybrid Wilson-score interval for p₁ − p₂ |
 | ATT weights | digital: 1; physical: e/(1 − e), e = P(digital ∣ X) |
 | SMD | (mean_d − mean_p) / √((s²_d + s²_p)/2) |

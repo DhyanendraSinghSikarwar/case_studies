@@ -15,12 +15,12 @@ R["«EXEC»"] = """*(Synthetic data built on MobiKwik's documented MobiScore des
   - The biggest money is in **avoiding high limits for risky users**, not in fine-tuning.
 - **I recommend:**
   - Pre-approve on the behaviour score.
-  - Start everyone at ₹1–2k and raise limits only for the safest band (₹5k), with a permanent 2–5% random-limit holdout to keep learning. The test needs ≈ 2,000–10,000 users per arm per band to detect a ₹20 profit difference.
+  - Start everyone at ₹1–2k and raise limits only for the safest band (₹5k), with a permanent 2–5% random-limit holdout to keep learning. The test needs ≈ 1,700–22,000 users per arm, depending on the band, to detect a ₹20 profit difference.
   - Route contactability and responsiveness into the collections model, not the approval score."""
 R["«O5»"] = """we removed **300 duplicate users**, filled **350 missing app-session counts** with the median (keeping a "missing" flag, which turned out to carry no signal), and capped **120 utilisations above the limit** (late-posted merchant reversals, not real over-limit spending). Outcomes are internally consistent: every default passed through 30+ DPD, and losses occur only on defaults. Clean data: **132,246 pre-approved users** (66,268 historical, 65,978 in the randomised experiment); 6-month default **5.69%**, 30+ DPD **17.9%**."""
 R["«O61»"] = """
 - **Left, the key chart of this notebook:** in the **historical** cohort, default *falls* as the limit rises (4.9% at ₹1k → 3.2% at ₹5k). In the **randomised experiment** it *rises* steeply (3.0% → 13.0%). The two cohorts are similar customers; only the way limits were assigned differs. The historical pattern is **confounding**: the old rule gave higher limits to better customers.
-- **Right:** among customers who fall 30+ days behind, the chance of being cured by collections roughly **doubles when the customer is contactable**, and rises further with responsiveness to nudges (from ≈ 15% to ≈ 60% across groups)."""
+- **Right:** among customers who fall 30+ days behind, the chance of being cured by collections roughly **doubles when the customer is contactable**, and rises further with responsiveness to nudges (from ≈ 15% to ≈ 56% across groups)."""
 R["«O71»"] = """the features most associated with default (Holm p < 0.0001) are:
 - **Low-balance days**, with the largest effect (rank-biserial r = +0.27, small to medium).
 - **Irregular top-ups** (−0.14).
@@ -61,7 +61,7 @@ R["«O76»"] = """the policy chosen on the design half, **A:₹5k, B:₹2k, C–
 - **Uniform ₹3,000 or ₹5,000:** loses money (−₹12.5 and −₹144.8).
 
 The gain of the optimal policy over uniform ₹1k is **+₹2.5 per user, CI −₹1.4 to +₹6.1**, so **we cannot reject H0**: the evidence favours it but is not yet conclusive. All sensible policies pass the 6% default guardrail; uniform ₹5k does not (13.3%). **Business meaning:** the big, certain win is *not* giving large limits to risky users. Fine-tuning limits for safe users is a small, still-uncertain gain that needs a bigger test."""
-R["«O77»"] = """profit is very noisy: its standard deviation is ₹209 per user in the safest band and **₹749 in the riskiest**, because a few defaults lose up to ₹4,000. Detecting a **₹20** profit difference between two limits needs ≈ **1,700 users per arm in band A** but **≈ 22,000 in band E**. To detect ₹10 differences, about 4× more. This test (≈ 3,200 per arm per band) is powered for ₹20 differences only in bands A–B. **Business meaning:** that is why the profit-optimal policy's +₹2.5 gain is not yet significant. A permanent random-limit holdout of a few percent of new users, run for several cycles, provides the needed sample cheaply."""
+R["«O77»"] = """profit is very noisy: its standard deviation is ₹209 per user in the safest band and **₹749 in the riskiest**, because a few defaults lose up to about ₹4,250 (85% of a ₹5,000 limit). Detecting a **₹20** profit difference between two limits needs ≈ **1,700 users per arm in band A** but **≈ 22,000 in band E**. To detect ₹10 differences, about 4× more. This test (≈ 3,200 per arm per band) is powered for ₹20 differences only in bands A–B. **Business meaning:** that is why the profit-optimal policy's +₹2.5 gain is not yet significant. A permanent random-limit holdout of a few percent of new users, run for several cycles, provides the needed sample cheaply."""
 R["«O9»"] = """per **10 lakh pre-approved users per 6 months**:
 - **Profit by policy:**
   - Profit-optimal limits: ≈ **₹3.0 crore**.

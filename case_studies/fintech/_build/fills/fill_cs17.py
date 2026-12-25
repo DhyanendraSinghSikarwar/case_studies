@@ -2,15 +2,15 @@ R = {}
 R["«EXEC»"] = """*(Synthetic data built on HDFC Bank's documented design and success criterion. Written after the analysis.)*
 
 - **The question:** are 10-second pre-approved personal loans really "on a par" with branch-sourced loans on delinquency, given they are far cheaper and faster?
-- **The randomised pilot says yes.** Among 16,000 eligible applicants randomly assigned to instant or physical processing, 12-month 30+ DPD was **3.90% vs 3.69%: +0.22 pp, 95% CI −0.38 to +0.81 pp**. The upper bound is below the pre-agreed **1 pp** margin, so non-inferiority is shown (p = 0.005). Time to delinquency agrees (hazard ratio 1.06, CI 0.90–1.24, below the 1.25 margin), and 90+ DPD is identical (1.29% vs 1.31%).
+- **The randomised pilot says yes.** Among 16,000 eligible applicants randomly assigned to instant or physical processing, 12-month 30+ DPD was **3.90% vs 3.69%: +0.22 pp, 95% CI −0.38 to +0.81 pp**. The upper bound is below the pre-agreed **1 pp** margin, so non-inferiority is shown (p = 0.005). Time to delinquency agrees (hazard ratio 1.06, CI 0.90–1.24, below the 1.25 margin), and 90+ DPD is nearly identical (1.29% vs 1.31%).
 - **The raw historical comparison could not have proved it,** and was misleading in two ways:
   - Instant vs branch loans differ by +0.6 pp, "not significantly different", yet the CI reaches +1.4 pp, so **non-inferiority is *not* shown**. "No significant difference" is not "on par".
   - After adjusting for who borrows (instant borrowers are much better-scored), the gap grows to **+2.0 pp**, because branch officers screen on information the data do not hold. Observational adjustment overstates the harm. Only randomisation gives the truth (true effect ≈ +0.46 pp).
 - **The layered score:** bureau and behaviour layers carry most of the information. The "social" (internet-usage) layer adds almost nothing (Holm p = 0.07), a candidate to drop on privacy grounds.
-- **₹ economics:** at ≈ ₹2,000 crore/month of instant disbursals, processing savings are ≈ **₹6.7 crore/month**. The pilot's best estimate of extra credit loss is ≈ ₹1.5 crore/month, a net gain of **≈ ₹5.2 crore/month** (≈ ₹1.1 crore even at the pessimistic CI bound). **Break-even is +0.96 pp of extra delinquency**, which shows the 1 pp margin is economically sound.
+- **₹ economics:** at ≈ ₹2,000 crore/month of instant disbursals, processing savings are ≈ **₹6.7 crore/month**. The pilot's best estimate of extra credit loss is ≈ ₹1.5 crore/month, a net gain of **≈ ₹5.2 crore/month** (≈ ₹1.1 crore even at the pessimistic CI bound). **Break-even is +0.96 pp of extra delinquency**, so the 1 pp margin is about break-even: a true deterioration right at the margin would roughly cancel the savings.
 - **I recommend:**
   - Keep instant loans for eligible customers, and adopt the NI pilot as the standard evidence for any expansion of eligibility.
-  - Use a pre-registered 1 pp margin and ≥ 6,000–9,000 loans per arm.
+  - Use a pre-registered 1 pp margin and ≥ 16,000 loans per arm (enough even if the true deterioration is +0.4 pp).
   - Re-test on 24-month 90+ DPD.
   - Drop the "social" layer unless a pilot shows it adds value."""
 R["«O5»"] = """we removed **300 duplicate loan rows**. **11 delinquent loans lack the month they first reached 30+ DPD**; they are set to month 6 for the survival analysis and flagged, and a sensitivity analysis excluding them (7.5) gives the same hazard ratio. **1,500 missing engagement scores** are filled with the median plus a flag. No loan exceeds the documented ₹15 lakh cap, and every 90+ DPD passed through 30+ DPD. Clean: **25,306 loans**: 9,306 observational (5,558 instant, 3,748 branch) and 16,000 in the randomised pilot; overall 30+ DPD 3.95%."""

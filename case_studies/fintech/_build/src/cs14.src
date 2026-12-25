@@ -411,6 +411,7 @@ ap.round(4)
 ## 11. Risks, Limitations and Next Steps
 
 - **Synthetic drivers:** we built segment-specific drivers into the data, so heterogeneity is guaranteed here. On real data, test it first (7.1) before building sub-models.
+- **Cut-off chosen on test data:** the approval rate at a 3% bad rate picks the cut-off using the test outcomes, so it is slightly optimistic. Set cut-offs on a validation month in practice.
 - **Booked-loan bias:** we only see the outcomes of approved loans, so the approval-rate analysis is a proxy. Reject inference (Case 13) or a small random-approval holdout is needed for real cut-off setting.
 - **Model risk and governance:** every sub-model needs development documentation, validation, monitoring and annual review (RBI's model-risk expectations for regulated entities and their lending partners). 39 models carry roughly 39 times the governance load.
 - **Mix shift:** the repeat share grows (PSI in 7.7). Monitor PSI per segment monthly and recalibrate when it exceeds 0.1.

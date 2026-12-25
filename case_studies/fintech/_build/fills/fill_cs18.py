@@ -14,7 +14,7 @@ R["«EXEC»"] = """*(Synthetic data built on Axis Bank's documented claim; the s
 | Approvals at a 3.5% bad rate | +50% |
 | Brier skill | +100% |
 
-  All are statistically significant. **"40% better" is a true statement here only for KS.** Without the metric it is not a claim a credit committee can use.
+  All are statistically significant. **The documented "more than 40%" matches KS most closely here.** Approvals and Brier skill also exceed 40%, while AUC, Gini, bad rate and capture fall short. Without the metric it is not a claim a credit committee can use.
 - **What the improvement means:**
   - At today's 70% approval rate, the bad rate falls from **4.34% to 3.86%**.
   - At the same risk, approvals rise from **70.5% to 81.3%**.
@@ -43,7 +43,7 @@ R["«O72»"] = """**the same two scores, seven verdicts** (in-house over bureau,
 
 **Why they differ:** AUC starts from 0.5, so relative changes look small. Gini and KS are "excess over random", so they look larger. Approval-at-target depends on how close the target is to the base rate, and can swing a lot. **Business meaning:** "40% better" can be honestly produced by choosing KS. Ask for the metric, then translate it into the bad rate at the current approval rate. That is the number that moves the P&L."""
 R["«O73»"] = """at a 70% approval rate, the two scores agree on 76% of applicants (58% approved by both, 18% rejected by both). The **swap set** is 11.7% each way:
-- **Swap-in** (newly approved by the in-house score): bad rate **5.55%** (CI 5.0–6.2%). They are mostly thin-file customers whose internal data look good.
+- **Swap-in** (newly approved by the in-house score): bad rate **5.55%** (CI 5.0–6.2%). Most have thick bureau files (only about a quarter are thin, and none are no-hit); their internal data look good.
 - **Swap-out** (newly rejected): bad rate **8.46%** (CI 7.8–9.2%). **27% are no-hit applicants** whom the bureau "approved" only because it gave them the median score.
 - **The difference is significant** (z = 6.2, p ≈ 7e-10). The swap trades higher-risk approvals for lower-risk ones at no change in volume.
 
@@ -58,7 +58,7 @@ R["«O75»"] = """the in-house advantage holds in **every** test month: ΔGini b
 R["«O8»"] = """by permutation importance, the **bureau score is still the single most important input** (shuffling it drops AUC by 0.085). The top internal signals are **salary-credit regularity** (0.013), **bounces** (0.011), **cash-withdrawal share** (0.007), **EMI-to-salary** (0.006) and **internal DPD history** (0.005). Each is small alone, but together they add +0.04 AUC. This is consistent with "2,000 attributes": many weak internal signals add up."""
 R["«O9»"] = """per **1 lakh applications a month** (₹1.5 lakh average exposure, 65% LGD, ₹6,000 12-month margin per good customer):
 - **(a) Keep approving 70%:** the bad rate falls 4.34% → 3.86% → ≈ **₹40 crore/year of credit losses avoided** (95% CI ₹26–53 crore).
-- **(b) Keep the bureau's risk level:** approvals rise from 70.5% to **81.3% (+10.8 pp)** → ≈ **₹20 crore/year of extra profit**, plus 13,000 more customers served a year.
+- **(b) Keep the bureau's risk level:** approvals rise from 70.5% to **81.3% (+10.8 pp)** → ≈ **₹20 crore/year of extra profit**, plus about 10,800 more customers approved a month (roughly 1.3 lakh a year).
 - **The cheap partial upgrade** (bureau + application logistic) gets only a fraction of this (bad rate 4.25% at 70% approval).
 - **Reading:** this is how "40% better" should be presented to a business, as ₹ and approvals at a stated operating point."""
 R["«O10»"] = """**Decision against the hypotheses:**

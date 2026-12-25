@@ -66,6 +66,9 @@ A: No. Each loan must earn more than it is expected to lose. Here that means ris
 Q: What rules apply?
 A: The Reserve Bank of India's Digital Lending Directions of 2025, which replaced the 2022 guidelines, and the data protection law of 2023. Its detailed rules came in November 2025 and most duties phase in over 18 months.
 
+Q: How would you check the model on rejected people in real life?
+A: Approve a small random set of them with low limits, for about six months. Then compare their real defaults with what the model predicted.
+
 ## Words explained
 
 Thin file: a person with little credit history.
