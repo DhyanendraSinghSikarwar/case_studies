@@ -1,0 +1,24 @@
+- 01_finance_credit_default_scoring | Who will fail to repay a personal loan | Score loan applicants to lose less at the same approval rate.
+- 02_finance_fraud_detection | Catching payment fraud in real time | Score payments in real time and choose allow, check or block.
+- 03_finance_collections_prioritization | Who should the collections team call first | Call those whose behaviour a call changes.
+- 04_finance_banking_churn | Which savings customers are quietly leaving | Spot valuable customers moving away early.
+- 11_finance_credit_card_limit_assignment | Choosing each customer's credit card limit | Pick each card limit by profit and risk.
+- 12_finance_application_fraud_synthetic_identity | Spotting fake and stolen identities in loan applications | Link applications to catch rings and fake identities.
+- 13_finance_risk_based_loan_pricing | Choosing the interest rate for each borrower | Set each rate using cost, risk and acceptance.
+- 14_finance_msme_cashflow_lending | Lending to small businesses using their cash flow | Judge small businesses from their own cash data.
+- 15_finance_portfolio_early_warning | Early warning for loans that may get into trouble | Flag trouble before a payment is missed.
+- 16_finance_health_claim_fraud | Finding suspicious health insurance claims | Rank claims for investigators by expected recovery.
+- 17_finance_motor_insurance_pricing | Pricing car insurance fairly for each risk | Price car cover from claim frequency and cost.
+- 18_finance_aml_alert_reduction | Reducing false alarms in money laundering monitoring | Rank laundering alerts without switching off rules.
+- 19_finance_cross_sell_clv | Choosing the next product to offer a bank customer | One profitable offer per customer, or none.
+- 20_finance_atm_cash_forecasting | How much cash to put in each ATM | Forecast demand and plan ATM refills.
+- 21_finance_transaction_categorisation | Sorting bank transactions into categories | Label messy transaction text correctly.
+- 22_finance_support_intent_routing | Understanding what a bank customer wants | Understand customer requests and automate safely.
+- 23_finance_sip_stoppage_churn | Which investors will stop their monthly investment | Keep monthly investors through market falls.
+- 24_finance_loan_prepayment | Which home loan customers will repay early | Predict how and when home loans end.
+- 25_finance_expected_credit_loss_stress_testing | Setting money aside for future loan losses | Provide for losses under economic scenarios.
+- 26_finance_video_kyc_face_match | Checking identity on a video call | Verify faces, liveness and documents fairly.
+- 27_finance_payment_routing_success_rate | Sending each payment down the best route | Learn which payment route works best now.
+- 28_finance_credit_model_fairness_audit | Checking whether a loan model is fair | Audit a loan model for unfair treatment.
+- 29_finance_insurance_renewal_persistency | Which insurance customers will not renew | Target renewal reminders and calls.
+- 30_finance_bnpl_micro_limit_underwriting | Small first loans for people with no credit history | Learn about first time borrowers safely.

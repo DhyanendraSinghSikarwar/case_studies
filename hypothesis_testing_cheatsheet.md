@@ -288,7 +288,7 @@ Old times: 100, 120, 90, 110, 105. New times: 95, 118, 85, 100, 106.
 - Ranks by size: 1 gets rank 1, 2 gets rank 2, the two 5s share ranks 3 and 4 so each gets 3.5, and 10 gets rank 5.
 - Signed: only the negative 1 is negative.
 - Positive rank sum = 2 + 3.5 + 3.5 + 5 = 14. Negative rank sum = 1.
-- The positive side dominates, suggesting the new version is faster. With only five pairs the p-value is borderline, but that is the idea.
+- The positive side dominates, suggesting the new version is faster. With only five pairs the two-sided exact p-value is 0.125, so this is not yet significant at 0.05. (With five pairs the smallest possible p-value is 0.0625, so you need more data.)
 
 **What the p-value tells you**
 - Below 0.05: there is a real shift between the paired measurements.
@@ -426,9 +426,9 @@ Old manual scoring: 5,000 leads, 600 convert (12%). New model: 5,000 leads, 700 
 > **★ Important (your question): How exactly do we get the expected value?**
 > - Overall conversion rate = 420 / 3,000 = 14%. This ignores source completely.
 > - If source has no effect, every source should convert at the same 14%.
-> - LinkedIn with 1,000 leads: expected conversions = 14% of 1,000 = 140, expected non-conversions = 860.
-> - If LinkedIn actually had 200 conversions, that is the **observed** value. The gap between 200 and 140 is the evidence that LinkedIn behaves differently.
-> - Shortcut formula: row total times column total divided by grand total. For LinkedIn conversions: 1,000 times 420 divided by 3,000 = 140.
+> - Referral with 1,000 leads: expected conversions = 14% of 1,000 = 140, expected non-conversions = 860.
+> - Referral actually had 200 conversions, that is the **observed** value. The gap between 200 and 140 is the evidence that referral behaves differently.
+> - Shortcut formula: row total times column total divided by grand total. For referral conversions: 1,000 times 420 divided by 3,000 = 140.
 
 > **★ Important (your question):** The related **G-test** uses a likelihood ratio instead and is used in the same situations. It is sometimes preferred with small counts.
 
