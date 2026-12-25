@@ -365,6 +365,7 @@ Inline data: men 50 of 200; women 18 of 120.
 **What the interviewer is checking:** You can compute the impact ratio and know it is a screening flag, not a verdict.
 **Say this in the interview:** "Men are shortlisted at 25% and women at 15%. The ratio is 0.60, below the 0.80 line, so this is a red flag worth investigating, not proof of discrimination."
 **Definition in plain words:** The four-fifths (80%) rule compares each group's selection rate with the highest group's rate. Impact ratio = lower rate / higher rate; below 0.80 flags possible adverse impact.
+**US status note:** the US EEOC voted on 8 December 2026 to rescind the Uniform Guidelines selection standards, including this rule; it takes effect 30 days after Federal Register publication (search snippets only, check the current status). Treat 0.80 as a screening rule of thumb, not proof of compliance or of bias; anti-discrimination law still applies.
 **Worked answer:** Men: 50/200 = 25%. Women: 18/120 = 15%. Impact ratio = 15 / 25 = 0.60. To reach 0.80, women would need a 20% rate: 24 of 120, so 6 more women (18 vs 24). A two-proportion z-test (a standard check of whether two percentages differ by more than chance) gives z about 2.12, p about 0.034; the p-value is the chance of a gap this big if the true rates were equal, so it is unlikely to be pure chance at the usual 5% level.
 **Result:** Impact ratio 0.60, below 0.80: flagged.
 **Check:** 0.8 x 25% = 20%; 20% of 120 = 24. Rule uses selection rates, not counts.
