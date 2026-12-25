@@ -341,7 +341,7 @@ avg_loss = h.loc[h.traded_penny_90d == 1, "penny_loss_90d_inr"].mean(); BASE_TRA
 p_base = x0 / N0
 ests = {"naive pre/post (documented style)": rr - 1, "ITS + market control": itst.iloc[1]["effect at day +60"], "DiD (pooled, vs other brokers)": np.exp(tau_pool) - 1, "randomised holdout": rr_h - 1}
 proj = pd.DataFrame([(k, v, BASE_TRADERS * p_base * (-v) * 4, BASE_TRADERS * p_base * (-v) * 4 * avg_loss / 1e7) for k, v in ests.items()],
-                    columns=["estimate", "% change in penny trading", "first-time investors protected / year", "losses avoided ₹ crore / year"]).set_index("estimate")
+                    columns=["estimate", "% change in penny trading", "investor-quarters protected / year", "losses avoided ₹ crore / year"]).set_index("estimate")
 print(f"Average 90-day loss of a holdout user who traded penny stocks ≈ ₹{avg_loss:,.0f}")
 proj.round(3)
 

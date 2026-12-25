@@ -65,7 +65,7 @@
 - Options considered: threshold only; threshold plus never auto-closing high-stakes issues. The first cost formula multiplied the bot term by zero; replaced by an explicit ₹1 bot cost and unresolved escalations counted.
 - Decision: Compare on cost per contact with Clopper–Pearson bounds on high-stakes false closures.
 - Why: The right control is which issues, not only confidence.
-- Assumption checks / evidence: Ring-fence at τ = 0.2: true resolution 84.2%, ₹34 per contact vs ₹87 as run.
+- Assumption checks / evidence: Ring-fence at τ = 0.2: true resolution 84.2%, ₹34 per contact vs ₹87 as run. With ₹900 on every unresolved high-stakes contact: ₹61 vs ₹96 (human-only ₹105).
 - Impact if wrong / mitigation: Cost weights are illustrative; compliance sets them.
 
 ## D-30-07: ₹ translation
@@ -77,4 +77,4 @@
 - Decision: 3 crore contacts/month; ₹6/min human; ₹1 per bot-closed; ₹120 per unresolved; ₹900 per high-stakes false closure.
 - Why: Time, quality and harm in one currency.
 - Assumption checks / evidence: ≈ ₹103 crore/month (ring-fence) vs ₹233 crore (human-only) vs ₹262 crore (as run).
-- Impact if wrong / mitigation: Ranking holds if the high-stakes penalty exceeds ≈ ₹150.
+- Impact if wrong / mitigation: Ring-fence stays cheaper than the bot as run for any penalty above ≈ ₹34; 'as run worse than human-only' depends on not charging humans for their failures.

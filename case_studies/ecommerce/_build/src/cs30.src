@@ -71,7 +71,7 @@ Every marketplace with multiple sellers per product has a default-offer rule (Am
 **Hypotheses**
 - **H1 (outcome):** H0: the related-seller win rate equals the rate under a neutral "lowest total price wins" rule (McNemar on the same competitions).
 - **H2 (hidden preference):** H0: after controlling for price gap, delivery, reported feedback and number of ratings, being a related seller has no effect on winning (conditional logit; compared with the hidden truth).
-- **H3 (customers):** H0: customers' first-preference share for the related offer in the top-4 equals chance (25%); and the algorithm's pick is the customers' pick in every task.
+- **H3 (customers):** H0: customers' first-preference share for a related offer in the top-4 equals chance (the share of shown offers that are related); and the algorithm's pick is the customers' pick in every task.
 - **H4 (metric integrity):** H0: strike-through rates of low-rated reviews are equal for fulfilled-by-marketplace and merchant-fulfilled sellers; reported and rectified feedback are equal.
 - **H5 (treatments):** H0: first-preference share for the related offer is the same in each treatment arm and control (cluster-robust logit, Holm).
 - **H6 (redesign):** H0: a scale-normalised, outcome-based rule gives the same customer overpay and defect rate as the current winner (paired bootstrap).
@@ -273,7 +273,8 @@ tab.round(3)
 #### Code
 
 #%% code
-evs = survey[survey.is_related == 1].copy()
+# one row per evaluation: did the first-preference vote go to a related-seller offer? (some tasks show two related offers)
+evs = survey.assign(chosen=survey.chosen * survey.is_related).groupby(["arm", "participant_id", "task_comp_id"], as_index=False)[["chosen", "is_related"]].agg({"chosen": "max", "is_related": "mean"}).rename(columns={"is_related": "related_frac"})
 def arm_stats(arm, B=1000):
     x = evs[evs.arm == arm]; k, n = int(x.chosen.sum()), len(x); lo, hi = proportion_confint(k, n, method="wilson")
     pp = x.groupby("participant_id").chosen.agg(["sum", "count"]); bs = []
@@ -282,12 +283,13 @@ def arm_stats(arm, B=1000):
     msb = 15 * ((pp["sum"] / 15 - k / n) ** 2).sum() / (len(pp) - 1); msw = ((x.groupby("participant_id").chosen.apply(lambda v: ((v - v.mean()) ** 2).sum())).sum()) / (n - len(pp))
     icc = (msb - msw) / (msb + 14 * msw); return k, n, k / n, lo, hi, np.percentile(bs, 2.5), np.percentile(bs, 97.5), icc
 s1 = arm_stats("S1_control"); t0c = arm_stats("T0_control"); icc_c = np.mean([s1[7], t0c[7]]); deff = 1 + 14 * max(icc_c, 0)
-pb = stats.binomtest(s1[0], s1[1], 0.25)
+chance = evs[evs.arm == "S1_control"].related_frac.mean()   # random pick among the options shown
+pb = stats.binomtest(s1[0], s1[1], chance)
 cheap = survey[survey.arm == "S1_control"].copy(); cheap["is_cheapest"] = cheap.groupby(["participant_id", "task_comp_id"]).price_premium_pct.transform("min") == cheap.price_premium_pct
 cheap_share = cheap[(cheap.chosen == 1)].is_cheapest.mean()
 cc = smf.logit("chosen ~ C(arm)", data=evs[evs.arm.isin(["S1_control", "T0_control"])]).fit(disp=0, cov_type="cluster", cov_kwds={"groups": evs[evs.arm.isin(["S1_control", "T0_control"])].participant_id.astype("category").cat.codes})
 print(f"S1 control: {s1[0]} of {s1[1]} evaluations chose the related offer = {s1[2]:.1%} (Wilson CI {s1[3]:.1%} to {s1[4]:.1%}; cluster bootstrap {s1[5]:.1%} to {s1[6]:.1%}); documented: 407 of 750 = 54.3%")
-print(f"Algorithm picked the related offer in 100% of these 60 tasks by construction; gap to customers {1 - s1[2]:.1%}. Binomial test against chance (25%): p = {pb.pvalue:.2g}")
+print(f"Algorithm picked the related offer in 100% of these 60 tasks by construction; gap to customers {1 - s1[2]:.1%}. Binomial test against chance ({chance:.0%}, the share of shown offers that are related): p = {pb.pvalue:.2g}")
 print(f"Customers picked the cheapest offer in {cheap_share:.1%} of evaluations | ICC (S1, T0) = {s1[7]:.3f}, {t0c[7]:.3f}; design effect for 15 tasks per person = {deff:.2f}")
 print(f"Replication: second control {t0c[2]:.1%} (CI {t0c[3]:.1%} to {t0c[4]:.1%}); difference vs S1 {t0c[2] - s1[2]:+.1%}, cluster-robust p = {cc.pvalues.iloc[1]:.2g}")
 pd.DataFrame([("S1_control",) + s1[:7], ("T0_control",) + t0c[:7]], columns=["group", "related chosen", "evaluations", "share", "Wilson low", "Wilson high", "boot low", "boot high"]).set_index("group").round(4)

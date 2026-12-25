@@ -175,7 +175,7 @@ fa["CI low"], fa["CI high"] = [c[0] for c in ci], [c[1] for c in ci]
 e = ext.assign(err=1 - ext.extraction_correct, pages_10=ext.pages / 10)
 m0 = smf.logit("err ~ C(field) + pages_10", data=e).fit(disp=0); m1 = smf.logit("err ~ C(field) + pages_10 + C(doc_quality, Treatment('clean_print'))", data=e).fit(disp=0); LR = 2 * (m1.llf - m0.llf)
 orr = np.exp(m1.params.filter(like="doc_quality")); print(f"Overall field accuracy {ext.extraction_correct.mean():.1%} | LR test for document quality: χ² = {LR:.0f}, p = {stats.chi2.sf(LR, 2):.2g} | "
-      f"OR scan = {orr.iloc[0]:.2f}, handwritten = {orr.iloc[1]:.2f}, per +10 pages = {np.exp(m1.params['pages_10']):.2f}")
+      f"OR scan = {orr.filter(like='scan').iloc[0]:.2f}, handwritten = {orr.filter(like='handwritten').iloc[0]:.2f}, per +10 pages = {np.exp(m1.params['pages_10']):.2f}")
 claim_ok = ext.groupby("claim_id").extraction_correct.min(); lo, hi = proportion_confint(claim_ok.sum(), len(claim_ok), method="wilson")
 print(f"Claims with ALL 8 fields correct: {claim_ok.mean():.1%} (Wilson {lo:.1%}–{hi:.1%}), so most claims need at least a glance at the source")
 fa.sort_values("mean").round(4)
@@ -255,7 +255,13 @@ lo, hi = confint_proportions_2indep(w_.ok_all.sum(), len(w_), r_.ok_all.sum(), l
 man = adj[adj.ai_assisted == 0]
 print(f"AI summary wrong in {ai._summary_wrong.mean():.1%} of AI-assisted claims ({len(w_)}), {w_.complex_claim.mean():.0%} of them complex")
 print(f"Adjudicator accuracy when the summary is right {r_.ok_all.mean():.1%} vs wrong {w_.ok_all.mean():.1%} → {(w_.ok_all.mean() - r_.ok_all.mean()) * 100:+.1f} pp (CI {lo * 100:+.1f} to {hi * 100:+.1f}), Fisher p = {p_f:.2g}; manual arm overall {man.ok_all.mean():.1%}")
-print(f"Net effect: the {len(w_)} wrong-summary claims cost ≈ {(r_.ok_all.mean() - w_.ok_all.mean()) * len(w_):.0f} extra wrong decisions, offset by better accuracy elsewhere in the AI arm")
+# wrong summaries are commoner on complex claims, which are harder anyway, so compare within each complexity level
+st = ai.groupby(["complex_claim", "_summary_wrong"]).ok_all.agg(["mean", "size"]).unstack()
+gap = st[("mean", 0)] - st[("mean", 1)]; n_wrong = st[("size", 1)]
+adj_gap = (gap * n_wrong).sum() / n_wrong.sum()
+print(f"Within-complexity gap: simple {gap[0] * 100:.1f} pp, complex {gap[1] * 100:.1f} pp; weighted {adj_gap * 100:.1f} pp (unadjusted {(r_.ok_all.mean() - w_.ok_all.mean()) * 100:.1f} pp)")
+print(f"Net effect: the {len(w_)} wrong-summary claims cost ≈ {adj_gap * len(w_):.0f} extra wrong decisions (complexity-adjusted), offset by better accuracy elsewhere in the AI arm")
+print(man.groupby("complex_claim").ok_all.mean().rename("manual arm accuracy by complexity").round(4).to_string())
 
 #%% md
 **Observation:** «O75»

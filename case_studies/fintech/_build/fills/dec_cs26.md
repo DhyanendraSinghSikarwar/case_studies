@@ -43,7 +43,7 @@
 - Options considered: ignore; quantify.
 - Decision: Γ on matched discordant pairs; E-values for raw and AIPW.
 - Why: Honest uncertainty about unobserved confounding.
-- Assumption checks / evidence: Γ ≈ 1.75; E-value 2.8.
+- Assumption checks / evidence: Γ just under 1.75 (p = 0.05); E-value 2.8.
 - Impact if wrong / mitigation: Use the experiment.
 
 ## D-26-05: Encouragement design — ITT, first stage, Wald/2SLS LATE
@@ -76,5 +76,5 @@
 - Options considered: raw 2×; adjusted; experimental.
 - Decision: 30 lakh visitors/month; chat share 9.7% → 30%; average premium ₹11,005; commission 15%.
 - Why: Shows how the choice of estimate changes the business case.
-- Assumption checks / evidence: Raw ≈ 29,000 policies; LATE ≈ 21,000 (range 7,500–31,900); truth ≈ 12,000.
+- Assumption checks / evidence: Raw ≈ 29,000 policies; LATE ≈ 21,000 (range 7,500–31,900); truth with reply delays ≈ 9,600.
 - Impact if wrong / mitigation: Plan with the conservative end.

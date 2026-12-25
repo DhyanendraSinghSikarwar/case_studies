@@ -284,6 +284,9 @@ rt6 = pd.DataFrame({"conversions per day (randomised arms)": [ctrl_conv_day, ai_
 print(f"{N_DAY:,} leads/day, {N_RM} RMs, ~{SERVE:.0f} min per call. AI hand-off share of all leads: {p_hand:.1%}")
 print(f"Conversions per day use the randomised arms (control {ctrl_conv_day:,.0f}, AI {ai_conv_day:,.0f}). The simulated queue is used ONLY for waits and utilisation: a conversion model driven by the simulated waits gives {np.mean(fcfs):,.0f}/day, "
       f"not the observed {obs.converted.mean() * N_DAY:,.0f}/day, because simulated waits (median {np.mean(w50):.0f} min) are shorter than real first-contact delays (median {obs.first_contact_delay_min.median():.0f} min), which include retries and breaks")
+cb_share = (a.route == "scheduled_callback").mean()
+print(f"If RMs also make the scheduled callbacks ({cb_share:.0%} of AI-touched leads), RM calls ≈ {N_DAY * (p_hand + cb_share):,.0f}/day and utilisation ≈ {N_DAY * (p_hand + cb_share) * SERVE / (N_RM * 14 * 60):.0%}")
+print(f"At the documented 80 calls per RM a day, today's capacity is {N_RM * 80:,} calls against {N_DAY:,} leads; the 14-hour simulation is more generous")
 rt6.round(3)
 
 #%% md

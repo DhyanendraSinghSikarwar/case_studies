@@ -80,7 +80,8 @@ Stars (also added to `indian_fintech_data_science_case_studies.md`): **★★★
 01_payment_routing_success_rate.ipynb   Case 1 (Juspay)
 02_msme_credit_scoring.ipynb            Case 2 (Lendingkart)
 03_nudge_campaign_ab_test.ipynb         Case 3 (Axis Bank)
-decision.md                             Decision log for all three cases (+ summary table)
+cs02_*.ipynb … cs30_*.ipynb             The other 27 cases (numbered by case; Cases 11 and 22 are the 02_ and 03_ files)
+decision.md                             Decision log for all 30 cases (+ summary table)
 requirements.txt                        Pinned library versions
 data/
   generate_case_1.py                    Synthetic generator: 30 days of gateway-routed payments
@@ -103,14 +104,14 @@ data/
 ### Case 1 — Payment routing (Juspay)
 
 - **Problem:** fixed rules route 4.2 lakh payments a month across 4 gateways; 17% fail. Is any gateway truly best, and does dynamic routing beat the rules?
-- **Finding:** no single best gateway. The top two are statistically tied (84.0% vs 83.9%, p = 0.66), and the winner depends on the bank (gateway × bank interaction p ≈ 10⁻¹¹⁸). A Thompson-Sampling router lifts SR from **82.7% to 83.7% (+0.91 pp, 95% CI +0.87 to +0.96)**, a 1.1% relative gain in line with Juspay's documented "up to 1.15%", worth **≈ ₹41 lakh net GMV a month** (range ₹16–60 lakh). A p-chart detects the outage within 15 minutes.
+- **Finding:** no single best gateway. The top two are statistically tied (84.0% vs 83.9%, p = 0.66), and the winner depends on the bank (gateway × bank interaction p ≈ 10⁻¹¹³). A Thompson-Sampling router lifts SR from **82.7% to 83.7% (+0.91 pp, 95% CI +0.87 to +0.96)**, a 1.1% relative gain in line with Juspay's documented "up to 1.15%", worth **≈ ₹41 lakh net GMV a month** (range ₹16–60 lakh). A p-chart detects the outage within 15 minutes.
 - **Recommendation:** apply 4 Holm-confirmed segment rules now, deploy the outage alarm, then run a pre-registered 14-day 50/50 A/B test (≈ 89k payments per arm, no peeking) before rolling out with a permanent holdout.
 
 ### Case 2 — MSME credit scoring (Lendingkart)
 
 - **Problem:** score MSMEs from bank-statement, GST and bureau data; check stability after a COVID-like shock; set cut-offs and A–F buckets.
-- **Finding:** cheque bounces (OR 1.50 per bounce), credit declines, low minimum balance, shrinking inflows, bureau score, vintage and Tier 3 drive default. The logistic scorecard reaches **test KS 39 / Gini 0.52**, holds in the shock (OOT KS 38.5), has clean monotonic buckets (1.3% → 27.5% bad rate), and approves **68% more** applicants than a manual policy at the same bad rate (documented: ~50%). In the shock, the score PSI is 0.15 and hospitality and transport default 26–60% above prediction.
-- **Recommendation:** logistic champion (it beats untuned XGBoost by 0.026 AUC, significant), cut-off **575** (≈ ₹52 crore expected profit per 10k applications), Zero-Touch for A–B, and a shock playbook: cut-off 600 + industry overlay, triggered when PSI > 0.10.
+- **Finding:** cheque bounces (OR 1.50 per bounce), credit declines, low minimum balance, shrinking inflows, bureau score, vintage and Tier 3 drive default. The logistic scorecard reaches **test KS 39 / Gini 0.52**, holds in the shock (OOT KS 38.5), has clean monotonic buckets (1.3% → 27.5% bad rate), and approves **63% more** applicants than a manual policy at the same bad rate (documented: ~50%). In the shock, the score PSI is 0.15 and hospitality and transport default 26–60% above prediction.
+- **Recommendation:** logistic champion (it beats untuned XGBoost by 0.024 AUC, significant), cut-off **575** (≈ ₹52 crore expected profit per 10k applications), Zero-Touch for A–B, and a shock playbook: cut-off 600 + industry overlay, triggered when PSI > 0.10.
 
 ### Case 3 — Nudge campaign A/B test (Axis Bank)
 

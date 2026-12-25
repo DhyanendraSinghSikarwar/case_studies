@@ -14,7 +14,7 @@ R["«EXEC»"] = """*(Synthetic data built on Zerodha's documented intervention a
 
 - **The checks that make the DiD credible:**
   - Placebo launch dates find ≈ 0 in 8 of 9 cases.
-  - The event study is flat before each launch (wobbles ≤ 6%) and drops after.
+  - The event study is nearly flat before each launch (weekly wobbles ≤ 6.4%) and drops after, although the formal pre-trend test still rejects for Android and iOS.
   - Allowing each platform its own trend still gives −25% to −27%.
 - **The nudge works,** cutting penny trading by about **30%**, which is very valuable. But the headline "more than 50%" overstates it roughly 2×.
 - **₹ impact (a broker with 20 lakh active first-time investors):** the holdout implies ≈ **₹220 crore/year of investor losses avoided** (₹280 per user per quarter). Pre/post would have claimed ≈ ₹430 crore. "Tens of crores" is, if anything, conservative.
@@ -39,7 +39,7 @@ R["«O73»"] = """
 - **The formal pre-trend tests reject for Android and iOS** (p < 0.001; web p = 0.09). The pre-launch wobbles are small (at most 4.6–6.4%), but with ~1,500–9,000 trades a day the test can detect even tiny drifts.
 - **Robustness:** allowing each platform its own linear trend gives **−25% to −27%**, the same conclusion.
 - **(f) Business meaning:** the staggered rollout plus a never-nudged comparison group turns an anecdote into evidence. Parallel trends are never perfect, so always show the size of pre-launch deviations next to the p-value."""
-R["«O74»"] = """with fake launch dates (days 140/170/200, before any real nudge), the DiD finds **≈ 0 in 8 of 9 tests** (−2% to +4%, p ≥ 0.33). One placebo, iOS at day 140, shows **+9.8%** (p < 0.001). It has only four pre-weeks of data and sits in the noisiest, smallest series. One false alarm in nine at 5% is not alarming, but it is a reminder that short pre-periods make DiD fragile. By contrast, **naive pre/post on the never-nudged control "finds" −46.8%**: the method itself generates a large fake effect. **Business meaning:** the DiD passes its placebo checks; pre/post fails them badly."""
+R["«O74»"] = """with fake launch dates (days 140/170/200, before any real nudge), the DiD finds **≈ 0 in 8 of 9 tests** (−2% to +4%, p ≥ 0.33). One placebo, iOS at day 140, shows **+9.8%** (p < 0.001). It has only about three weeks of pre-period data and sits in the noisiest, smallest series. One false alarm in nine at 5% is not alarming, but it is a reminder that short pre-periods make DiD fragile. By contrast, **naive pre/post on the never-nudged control "finds" −46.8%**: the method itself generates a large fake effect. **Business meaning:** the DiD passes its placebo checks; pre/post fails them badly."""
 R["«O75»"] = """
 - **The holdout is balanced** (6,011 users, 5.0%; age SMD 0.003).
 - **Users who never saw nudges** traded penny stocks **23.5%** of the time in 90 days, vs **16.0%** for nudged users: **−7.5 pp** (CI −8.6 to −6.4; z = −15.3, p ≈ 1e-53), a relative effect of **−31.9%** (CI −35.1% to −28.6%). This matches the true −30% and the DiD.
@@ -48,7 +48,7 @@ R["«O75»"] = """
 R["«O76»"] = """with 1.2 lakh users and a 23% base rate, a **2% holdout** (2,400 users) detects a ~10% relative reduction, and a **5% holdout** (6,000 users) detects ~7%. **Business meaning:** a very small holdout is enough to prove an effect of this size (~30%). Keeping it at 2% for a quarter minimises the number of investors who go without the warning, which addresses the ethical concern."""
 R["«O9»"] = """for a broker with **20 lakh active first-time investors** (≈ ₹3,645 average 90-day loss per penny trader, from the holdout):
 
-| Estimate | Investors protected a year | Losses avoided |
+| Estimate | Investor-quarters protected a year | Losses avoided |
 |---|---|---|
 | **Holdout (best estimate)** | ≈ **6.0 lakh** | ≈ **₹219 crore/year** |
 | DiD | ≈ 5.3 lakh | ≈ ₹194 crore/year |
@@ -59,7 +59,7 @@ R["«O9»"] = """for a broker with **20 lakh active first-time investors** (≈ 
 - Losses avoided are investors' money, not broker revenue. Brokers may even lose some brokerage, which makes the decision an investor-protection choice."""
 R["«O10»"] = """**Decision against the hypotheses:**
 - **H1** rejected: pre/post shows a drop, but it is biased (control −47%).
-- **H2:** ITS shows a break only with a market control (−20%).
+- **H2:** ITS shows a break with and without the market control, but only the controlled estimate (−20%) is believable (−72% without).
 - **H3 ✅:** DiD −28% (CI −30% to −27%), consistent across three staggered launches and robust to platform trends.
 - **H4 ✅:** holdout −32% (p ≈ 1e-53).
 - **Conclusion:** the nudge causes a **≈ 30% reduction** in penny-stock trading by first-time investors, not "more than 50%".
@@ -68,7 +68,7 @@ R["«O10»"] = """**Decision against the hypotheses:**
 1. **Keep and extend the nudge** (to F&O for first-time investors, illiquid SME stocks, etc.). It is a cheap, rule-based, highly effective protection.
 2. **Measure every such launch credibly:**
    - Roll out in **stages** (by platform, city or user cohort).
-   - Benchmark against a **never-treated** group (other brokers' public data, or untreated segments).
+   - Benchmark against a **never-treated** group (untreated segments, or a data-sharing partner; broker-level data for other brokers is not public).
    - Keep a **2% randomised holdout** for one quarter.
 3. **Report impact as "−30% (holdout), −28% (DiD)",** not a pre/post figure, especially through market turns.
 4. **Check displacement:** track total risky activity per user (penny + F&O + other brokers where visible), not just the nudged product.

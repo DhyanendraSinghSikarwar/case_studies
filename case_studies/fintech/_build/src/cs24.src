@@ -43,7 +43,7 @@ The model never has to be perfect. It has to be **"fit for purpose"**: good enou
 
 | Item | Our choice |
 |---|---|
-| Data | 24,000 inspections (45% break-in renewals, 55% own-damage claims) × 10 parts = 240,000 part assessments. True damage, the model's probabilities for none/scratch/dent/crack, photo quality and night shots, and repair costs. A **20% surveyor re-inspection sample** (surveyors are 97% accurate). "Complex" = cost > ₹25,000 or a structural dent. |
+| Data | 24,000 inspections (45% break-in renewals, 55% own-damage claims) × 10 parts = 240,000 part assessments. True damage, the model's probabilities for none/scratch/dent/crack, photo quality and night shots, and repair costs. A **20% surveyor re-inspection sample** (simulated surveyors sometimes read a scratch as a dent). "Complex" = cost > ₹25,000 or a structural dent. |
 | Statistics added | Per-class sensitivity/precision with Wilson CIs and Cohen's κ vs surveyor; logistic model of errors on photo quality; **Bland–Altman** agreement for cost estimates; a **triage rule** chosen by grid search with a **Clopper–Pearson upper bound** on complex claims wrongly auto-settled; renewal pre-existing-damage sensitivity; validation sample size (rule of three); ₹ |
 
 ### (c) How the industry uses this
@@ -117,7 +117,7 @@ parts_raw.drop(columns=["_true_damage", "_true_cost"]).sample(3, random_state=SE
 | Parts × damage | 10 parts; glass/lamps mostly cracks; body panels scratches and dents | **Documented** damage types |
 | Model behaviour | Cracks on glass easy; dents often confused with scratches; glare creates false scratches; accuracy rises with photo quality; 12% night shots | Typical CV failure modes |
 | Costs | Scratch ₹2.5k, dent ₹6.5k, crack ₹9k × part multiplier (bonnet 1.6, mirror 0.4); "complex" = > ₹25k or structural dent | Our assumption |
-| Surveyor sample | 20% of cases re-inspected; surveyors 97% accurate on damage class, ±8% on cost | Our design |
+| Surveyor sample | 20% of cases re-inspected; surveyors misread 3% of scratches as dents; ±8% on cost | Our design |
 | DQ issues | 500 duplicate frames; 150 cases missing photo metadata (EXIF) | Built-in messiness |
 
 ### 4.3 Data dictionary
@@ -170,7 +170,7 @@ plt.tight_layout(); plt.show()
 
 ### 7.1 Part-level validation against the surveyor
 
-Per damage class: **sensitivity** (surveyor-damaged parts the model labels correctly), **precision** and **F1**, with Wilson CIs; Cohen's κ overall; glass vs body panels. Note that the surveyor is the reference, not perfect truth (97% accurate here), so we also report agreement with hidden truth as a check.
+Per damage class: **sensitivity** (surveyor-damaged parts the model labels correctly), **precision** and **F1**, with Wilson CIs; Cohen's κ overall; glass vs body panels. Note that the surveyor is the reference, not perfect truth (here 99.9% consistent with the truth, since simulated errors only turn scratches into dents), so we also report agreement with hidden truth as a check.
 
 #%% code
 rows = []
@@ -313,9 +313,10 @@ Assumptions (D-24-07):
 #%% code
 N_M, SURV, LEAK = 80000, 1500, 20000
 cov = best.coverage; cx = best["complex share"]; overpay = best["mean over-payment ₹"]
-saved = N_M * cov * SURV; leak = N_M * cov * cx * LEAK; over = N_M * cov * overpay
+saved = N_M * cov * SURV; leak = N_M * cov * cx * LEAK; over = N_M * cov * overpay                                   # negative = the model under-estimates, so money is owed to customers
 money = pd.Series({"claims auto-settled / month": N_M * cov, "surveyor cost saved ₹ crore / month": saved / 1e7, "complex-claim leakage ₹ crore / month": leak / 1e7,
-                   "net over(+)/under(−)-payment on auto claims ₹ crore / month": over / 1e7, "net benefit ₹ crore / month": (saved - leak - over) / 1e7,
+                   "extra payment from over-estimates ₹ crore / month": max(over, 0) / 1e7, "under-payment to be topped up (not a saving) ₹ crore / month": max(-over, 0) / 1e7,
+                   "net benefit ₹ crore / month": (saved - leak - max(over, 0)) / 1e7, "leakage if 2% were complex ₹ crore / month": N_M * cov * 0.02 * LEAK / 1e7,
                    "customer-days of waiting avoided / month": N_M * cov * 2.5})
 money.round(2).to_frame("value")
 

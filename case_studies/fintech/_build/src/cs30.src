@@ -226,7 +226,7 @@ oc["p_holm"] = multipletests(oc["p (AI < human)"], method="holm")[1]; oc.sort_va
 
 ### 7.4 CSAT: who answers, and what does the score really say?
 
-**(a)** Only ≈ 9% of customers answer. We (i) model **who responds** (logistic on language, issue type, bot-closed, resolved, wait), (ii) compute raw CSAT (top-2-box share, 4–5) among responders, (iii) reweight responders by **inverse probability of response** using only information available for everyone (language, issue type, bot-closed, wait, and handling time, not the unobservable true satisfaction), and (iv) compare with the **true latent top-2-box** share (known only in simulation). We also show CSAT for AI-first vs holdout, raw and weighted, with bootstrap CIs.
+**(a)** Only ≈ 9% of customers answer. We (i) model **who responds** (logistic on language, issue type, bot-closed, resolved, wait), (ii) compute raw CSAT (top-2-box share, 4–5) among responders, (iii) reweight responders by **inverse probability of response** using only information available for everyone (language, issue type, bot-closed, arm, wait, handling time and recontact, not the unobservable true satisfaction), and (iv) compare with the **true latent top-2-box** share (known only in simulation). We also show CSAT for AI-first vs holdout, raw and weighted, with bootstrap CIs.
 
 #%% code
 d = df.copy(); d["resp"] = d.csat.notna().astype(int); d["handling_f"] = d.handling_minutes.fillna(d.handling_minutes.median()); d["lang_c"] = d.language

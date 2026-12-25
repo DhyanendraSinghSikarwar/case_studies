@@ -76,5 +76,5 @@
 - Options considered: coverage only; ₹ with leakage.
 - Decision: 80,000 claims/month; ₹1,500 per surveyor visit; ₹20,000 leakage per complex claim wrongly settled.
 - Why: Leaders weigh savings against leakage.
-- Assumption checks / evidence: ≈ ₹0.65 crore/month saved; leakage 0 measured (upper bound ≈ ₹3.5 crore).
+- Assumption checks / evidence: ≈ ₹0.65 crore/month saved; leakage 0 measured (≈ ₹0.17 crore if 2% were complex); under-payment ≈ ₹0.07 crore to be topped up.
 - Impact if wrong / mitigation: Assumptions are explicit.

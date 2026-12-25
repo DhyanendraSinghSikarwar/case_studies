@@ -2,24 +2,25 @@ R = {}
 R["«EXEC»"] = """*(Synthetic data built on Paytm Labs' documented formula; Paytm disclosed no A/B results. Written after the analysis.)*
 
 - **The question:** does the one-line Bayesian rule ("the user's own preference × how much a category is trending today vs usual") pick better homepage tiles than simpler or more complex alternatives?
-- **Yes, and its edge over a "proper" learned model is large:**
+- **Yes, and it clearly beats a simple matrix-factorisation baseline (but see the tuning check in 8.1):**
 
 | Rule | Share of next-day clicks landing in the user's top-3 tiles |
 |---|---|
 | **Bayesian filter** | **60.4%** |
 | User habits alone | 60.1% |
-| Matrix-factorisation recommender | 51.2% |
+| Matrix-factorisation recommender (rank 4, untuned) | 51.2% |
 | "Show everyone what's trending" | 47.4% |
 
   All differences are significant (Wilcoxon p < 0.0001, Holm). On a simulated A/B with known true click probabilities, the filter achieves **93% of the best possible** top-3 click-through.
-- **But its edge over "user habits alone" is small:** +0.4 pp (≈ +0.26 pp of expected click-through). It comes mostly on **festival and trend days**: +1.25 pp on Dhanteras vs +0.15 pp on normal days (borderline, p = 0.054). Trend weighting is a seasonal booster, not a transformation.
+- **But its edge over "user habits alone" is small:** +0.4 pp (≈ +0.26 pp of expected click-through). It comes mostly on **festival and trend days**: spike days average +0.61 pp (peak +1.25 pp at Dhanteras) vs +0.15 pp on normal days (borderline, p = 0.054). Trend weighting is a seasonal booster, not a transformation.
 - **Its two dials can be set from data:**
   - The smoothing strength chosen on validation (α = 10 pseudo-clicks) matches the textbook empirical-Bayes estimate (10.9).
   - The best trend window is the **last 1 day**. A 14-day window reacts too late to spikes (−1.2 pp on Dhanteras).
 - **Who benefits:** gains are significant for users with 6–60 past clicks. Brand-new users cannot be personalised and get the trending list, which the filter does automatically.
 - **₹ (1 crore homepage visits/day; 35% of tile clicks transact; ₹3 take per transaction):**
   - **vs a non-personalised trending homepage:** ≈ **+13 lakh tile clicks/day ≈ ₹50 crore/year**.
-  - **vs the learned matrix-factorisation model:** ≈ ₹36 crore/year.
+  - **vs the rank-4 matrix-factorisation model:** ≈ ₹36 crore/year; a tuned one (rank 11, see 8.1) reaches 58.6%, and the gap to it is worth only ≈ ₹7 crore/year.
+  - **These are upper figures:** they assume a click lost from the top 3 is a transaction lost, but users can still find a service through the menu.
   - **vs habits alone:** ≈ ₹1 crore/year.
   - **Remaining headroom** to a perfect ranking: ≈ ₹18 crore/year.
 - **I recommend:**
@@ -40,8 +41,8 @@ R["«O72»"] = """over 14 test days and 44,258 active users:
 - **vs affinity only (60.1%):** **+0.40 pp per user** (CI +0.27 to +0.53). Wilcoxon p < 0.0001, but the effect size is tiny (rank-biserial 0.08); 12% of users are better off and 11% worse.
 - **vs global trending (47.4%):** **+11.1 pp** (rank-biserial 0.52, a large effect).
 - **vs matrix factorisation (51.2%):** **+9.2 pp** (rank-biserial 0.49). The rank-4 SVD model blurs individual habits into broad patterns and has no sense of time.
-- **(f) Business meaning:** personal history is the main signal, and trend weighting adds a modest, real lift on top. A generic learned recommender is clearly worse here: "start simple" is vindicated."""
-R["«O73»"] = """for **brand-new users** (0 clicks), nobody can personalise: the Bayesian filter falls back to the trending list (46.7%, vs 45.3% for affinity, which falls back to *usual* popularity). The +1.4 pp difference is not significant (482 users). For users with **6–20, 21–60 and 60+** clicks the filter's edge over affinity is small but significant (+0.25 to +0.47 pp; q ≤ 0.08). The **gap to "trending only" widens with history**, from +0.5 pp (new users) to +16.1 pp (60+ clicks): the more we know, the more personalisation pays. Matrix factorisation is worst for light users (42% for 1–5 clicks), because it needs data to learn factors."""
+- **(f) Business meaning:** personal history is the main signal, and trend weighting adds a modest, real lift on top. The rank-4 model is clearly worse here, but it was not tuned: at rank 11 it reaches 58.6% (8.1), so "start simple" holds by about 2 pp, not 9."""
+R["«O73»"] = """for **brand-new users** (0 clicks), nobody can personalise: the Bayesian filter falls back to the trending list (46.7%, vs 45.3% for affinity, which falls back to *usual* popularity). The +1.4 pp difference is not significant (482 users). For users with **6–20 and 21–60** clicks the filter's edge over affinity is small but significant (+0.37 to +0.47 pp; q < 0.001); for **60+** it is +0.25 pp and only borderline (q = 0.08). The **gap to "trending only" widens with history**, from +0.5 pp (new users) to +16.1 pp (60+ clicks): the more we know, the more personalisation pays. Matrix factorisation is worst for light users (42% for 1–5 clicks), because it needs data to learn factors."""
 R["«O74»"] = """the filter's advantage over affinity peaks exactly on trend days:
 - **Dhanteras (days 45–47):** **+0.85, +1.25 and +0.94 pp**.
 - **Blockbuster weekend (days 49–51):** smaller gains.
@@ -59,14 +60,15 @@ R["«O75»"] = """using the true click probabilities, the expected share of clic
 The twin confirms the offline ranking without day-to-day noise. **The remaining 7% headroom** is mostly users' individual responsiveness to trends, which a single global trend weight cannot capture: the natural next refinement."""
 R["«O9»"] = """at **1 crore homepage visits a day** (assumptions: 35% of tile clicks lead to a transaction; ₹3 average take):
 - **vs a non-personalised "trending" homepage:** ≈ **+13 lakh tile clicks/day ≈ ₹50 crore/year**.
-- **vs the matrix-factorisation recommender:** ≈ +9.3 lakh clicks/day ≈ **₹36 crore/year**.
+- **vs the rank-4 matrix-factorisation recommender:** ≈ +9.3 lakh clicks/day ≈ **₹36 crore/year**; against the tuned rank-11 version only ≈ **₹7 crore/year** (8.1).
+- **Upper figures:** users can still reach a service through the menu, so not every click outside the top 3 is a lost transaction.
 - **vs habits alone:** ≈ +0.26 lakh clicks/day ≈ **₹1 crore/year**, concentrated in festival weeks.
 - **Headroom:** a perfect ranking would add ≈ ₹18.5 crore/year more. That is the most a fancier model could ever win here.
 - **Reading:** personalisation itself is worth tens of crores. The trend term is a cheap seasonal top-up. Complexity is not automatically value."""
 R["«O10»"] = """**Decision against the hypotheses:**
 - **H1 ✅:** Bayes beats affinity (+0.40 pp, p < 0.0001), but the effect is small.
 - **H2 ✅:** Bayes beats global trending (+11.1 pp).
-- **H3 ✅:** Bayes beats matrix factorisation (+9.2 pp).
+- **H3 ✅:** Bayes beats rank-4 matrix factorisation (+9.2 pp); against a tuned rank-11 version the lead is about 2 pp.
 - **Twin:** 93% of the oracle.
 
 **I recommend:**

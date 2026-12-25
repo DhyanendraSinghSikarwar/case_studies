@@ -54,7 +54,7 @@
 - Options considered: pooled metrics; per-user paired tests.
 - Decision: Per-user mean hit@3 over 14 test days; Wilcoxon signed-rank with rank-biserial effect sizes; history segments (BH); spike vs normal days (Mann–Whitney).
 - Why: Users are the unit; metrics are skewed and bounded.
-- Assumption checks / evidence: Bayes +0.40 pp vs affinity (small), +11.1 vs trending, +9.2 vs MF; festival boost p = 0.054.
+- Assumption checks / evidence: Bayes +0.34 pp vs affinity (small), +13.0 vs trending, +9.2 vs rank-4 MF (about +2 vs a tuned rank-11 MF, notebook 8.1); festival boost p = 0.054.
 - Impact if wrong / mitigation: None.
 
 ## D-21-06: Digital-twin A/B on expected top-3 CTR
@@ -76,5 +76,5 @@
 - Options considered: CTR only; ₹ with assumptions.
 - Decision: 1 crore visits/day; 35% conversion; ₹3 take per transaction.
 - Why: Business-readable.
-- Assumption checks / evidence: ≈ ₹50 crore/yr vs trending; ₹36 crore vs MF; ₹1 crore vs affinity; ₹18.5 crore headroom.
+- Assumption checks / evidence: ≈ ₹50 crore/yr vs trending (upper figure); ₹36 crore vs rank-4 MF, ₹7 crore vs tuned rank-11 MF; ₹1 crore vs affinity; ₹18.5 crore headroom.
 - Impact if wrong / mitigation: Linear in the assumptions.

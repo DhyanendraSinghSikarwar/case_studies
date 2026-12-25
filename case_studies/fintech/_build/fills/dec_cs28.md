@@ -65,7 +65,7 @@
 - Options considered: simulate conversions via the observational model; use the arms for conversions and simulate only the queue.
 - Decision: The second. A conversion model driven by simulated waits gave 251 a day vs an observed 144, because simulated waits are shorter than real delays.
 - Why: Avoid reporting an uncalibrated number.
-- Assumption checks / evidence: FCFS utilisation 83% vs 4% with AI first touch.
+- Assumption checks / evidence: FCFS utilisation 83% vs 4% with AI first touch (≈ 21% if RMs also make scheduled callbacks).
 - Impact if wrong / mitigation: Replace the stylised queue with real call durations and rosters.
 
 ## D-28-07: ₹ translation

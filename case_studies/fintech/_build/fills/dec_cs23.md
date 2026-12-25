@@ -54,7 +54,7 @@
 - Options considered: accuracy only; test whether life-event shares improve loan-uptake prediction.
 - Decision: 50/50 customer split; base (income, age) vs + life events; DeLong + Holm; top-decile capture.
 - Why: The business value is targeting.
-- Assumption checks / evidence: Home loans AUC 0.537 → 0.679; education loans not shown (64 test takers).
+- Assumption checks / evidence: Home loans AUC 0.537 → 0.679; education loans AUC 0.460 → 0.469 (p = 0.04, still below chance, no practical value; 64 test takers).
 - Impact if wrong / mitigation: Re-test with more customers.
 
 ## D-23-06: Evaluation hygiene — correcting a misleading check
@@ -76,5 +76,5 @@
 - Options considered: accuracy only; campaign margin.
 - Decision: 10 lakh customers; top-decile campaign; ₹60,000 per home loan, ₹25,000 per education loan; ₹40 per contact.
 - Why: Links accuracy to money.
-- Assumption checks / evidence: ≈ +2,970 home-loan takers, ≈ ₹17.8 crore; education −₹0.6 crore (not significant).
+- Assumption checks / evidence: ≈ +2,970 home-loan takers, ≈ ₹17.8 crore (upper figure, not incremental); education −₹0.6 crore (no evidence of a gain).
 - Impact if wrong / mitigation: Assumptions are explicit.

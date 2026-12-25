@@ -61,7 +61,7 @@ Speech analytics is mainstream in Indian BFSI contact centres (Policybazaar, Baj
 
 **Hypotheses**
 - **H1:** H0: intent accuracy does not differ by language (χ²).
-- **H2:** H0: the weekly share of cashless-hospital requests has no trend (Cochran–Armitage, on corrected shares).
+- **H2:** H0: the weekly share of cashless-hospital requests has no trend (Cochran–Armitage, on predicted counts; corrected shares are plotted).
 - **H3:** H0: the compliance flag's precision at a 5% alert budget ≤ the base rate (6%).
 - **H4:** H0: the new dialler has no effect on talk-time share / sales per agent-day (team-level permutation test and cluster-robust regression).
 

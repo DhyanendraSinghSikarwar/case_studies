@@ -65,7 +65,7 @@
 - Options considered: ignore; measure accuracy when the summary is wrong; sensitivity/specificity of the flags.
 - Decision: Fisher/Newcombe for wrong vs right summaries; sensitivity/specificity with Wilson CIs and cut-off table.
 - Why: Decision-support risk.
-- Assumption checks / evidence: −11.7 pp when wrong (p ≈ 3e-6); guideline sensitivity 74%, 28% of flags false.
+- Assumption checks / evidence: −11.7 pp when wrong (p ≈ 3e-6), ≈ −10 pp within complexity levels; guideline sensitivity 74%, 28% of flags false.
 - Impact if wrong / mitigation: Source-check steps and audits.
 
 ## D-25-07: ₹ translation

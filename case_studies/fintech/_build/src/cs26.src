@@ -303,6 +303,13 @@ pt = ex.copy(); lin = (-3.2 + 0.85 * pt._intent + 0.45 * pt._u - 0.012 * np.clip
                        + pt.traffic_source.map({"search": 0.2, "renewal_email": 0.6, "display_ad": -0.6, "direct": 0.3, "affiliate": -0.2}))
 true_eff = (expit(lin + gen.CHAT_EFFECT) - expit(lin))
 print(f"Truth (hidden model): average effect of chatting for all visitors ≈ {true_eff.mean() * 100:+.2f} pp; for those who actually chat ≈ {true_eff[ex.chatted == 1].mean() * 100:+.2f} pp (ignoring delays)")
+# the same truth including the reply-delay penalty, and for compliers (the visitors the pop-up moves into chat)
+z0 = -3.0 + 0.55 * pt._intent + 0.35 * pt._u + 0.25 * pt.returning_visitor + 0.15 * np.log1p(pt.quotes_viewed) - 0.2 * pt.mobile
+wt = (expit(z0 + 1.05) - expit(z0)).values
+rd = np.random.default_rng(1); bot = rd.random(len(pt)) < np.where(pt.week >= 5, 0.78, 0.20)
+dly = np.where(bot, rd.exponential(0.3, len(pt)), rd.exponential(np.where(pt.week >= 5, 4, 9), len(pt)))
+eff_d = (expit(lin + gen.CHAT_EFFECT - 0.06 * np.clip(dly - 2, 0, 30)) - expit(lin)).values
+print(f"Truth including reply delays: all visitors {eff_d.mean() * 100:+.2f} pp; compliers {(wt * eff_d).sum() / wt.sum() * 100:+.2f} pp (this is what the LATE estimates)")
 
 #%% md
 **(c)/(f) Observation:** «O75»

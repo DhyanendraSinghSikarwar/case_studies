@@ -26,7 +26,7 @@ R["«O73»"] = """the quality gap is almost entirely in the **hard, high-stakes 
 - **Wrong-recipient transfers:** 38% vs 83% for humans (false-closure 62%).
 - **Merchant disputes:** 53% vs 84%; **blocked accounts:** 63% vs 85%; **cashback missing:** 71% vs 87%.
 - All significantly worse than humans (Holm p < 0.001), as are **KYC updates** (80% vs 87%).
-- **Routine issues:** recharge/bill failure, app login, refund status, transaction history and "payment debited but failed" are statistically **no worse than humans** (several slightly better).
+- **Routine issues:** for recharge/bill failure, app login, refund status, transaction history and "payment debited but failed" there is **no clear shortfall** against humans (recharge and login are about 2 points lower).
 
 **Business meaning:** AI-first works for routine issues and fails where the stakes are highest, exactly where RBI grievance-redressal rules and customer harm concentrate."""
 R["«O74»"] = """
@@ -51,7 +51,7 @@ R["«O9»"] = """at **3 crore support contacts a month** (human handling ₹6/mi
 
 - **Saving of the recommended policy:** ≈ **₹130 crore/month vs human-only** and ≈ **₹160 crore/month vs AI as run**, while keeping 76% of contacts bot-handled.
 - **Staffing:** if every contact were human-handled, ≈ 34,000 agent-equivalents (at 150 hours a month) would be needed. AI-first leaves ≈ 4,000, or ≈ 8,000 with the ring-fence.
-- **The ₹ figures are driven by the assumed ₹900 cost per high-stakes false closure,** which makes the "AI as run" policy look worse than human-only. With a lower penalty, the AI-as-run policy would look better. The ranking of "ring-fence" as the cheapest holds as long as that cost is above ≈ ₹150."""
+- **The ₹ figures are driven by the assumed ₹900 cost per high-stakes false closure,** which makes the "AI as run" policy look worse than human-only. With a lower penalty, the AI-as-run policy would look better. The bot as run and the ring-fence cost the same at a penalty of only ≈ ₹34, so the ring-fence is cheapest for any larger penalty (see 9.1)."""
 R["«O10»"] = """**Decision against the hypotheses:**
 - **H1 ✅ (claim vs reality):** bot-closed tickets are truly resolved 79.4% vs 85.9% for human-only.
 - **H2 ❌:** AI-first is **not** non-inferior to humans on true resolution (−5.7 pp; margin 3 pp).
