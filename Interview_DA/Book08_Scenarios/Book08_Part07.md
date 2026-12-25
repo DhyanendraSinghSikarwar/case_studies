@@ -1,6 +1,6 @@
 # Book 8 — Scenario-Based & Data Interpretation | Part 7: Prioritisation & Ethics Scenarios 🟡
 
-**Target:** 60 questions | **Actual:** 60 questions
+**Target:** 60 questions | **Actual:** 61 questions
 **Scope:** On-the-job prioritisation (competing requests, deadlines, scoring methods) and data ethics (privacy, integrity, fairness, pressure from stakeholders), with some inline-number exercises.
 
 ### Q1 ⭐⭐⭐ 🟢 You have five open requests from different teams and time to finish only two this week. What framework do you use to decide which two to do, and what do you tell the other three requesters?
@@ -183,6 +183,7 @@
 **What I would tell the stakeholder:** "I found an error in last week's attrition report: leavers from the notice-period group were counted twice. The corrected rate is X, not Y. This changes/does not change the recommendation. I am checking the other reports from the same file and will confirm by 5 pm."
 **Prevent it next time:** Peer review for leadership reports, reconciliation checks against a known total, and version notes.
 **Likely follow-ups:** 1) *Do you wait for the root cause?* No, flag it now; root cause follows. 2) *What if it is embarrassing?* Still disclose; owning it builds trust.
+**Typical recorded-video version:** "Tell us about a time your analysis was wrong." Answer in about 60 to 90 seconds: the mistake, how you found it, who you told, and the check you added. Use a real example of your own, including from a non-analytics job.
 **Common mistakes / traps:** Silent fix; blaming the data team; over-apologising with no corrected numbers.
 
 ### Q11 ⭐⭐⭐ 🟡 HR and Finance define "headcount" differently and both want their dashboard first. How do you prioritise and resolve the conflict?
@@ -393,7 +394,7 @@
 - **Effort:** person-weeks to deliver. Bigger effort lowers the score.
 - **ICE** is Impact, Confidence, Ease, with no Reach. It is quicker and fine for a small backlog where everything touches about the same audience.
 - Use RICE when requests differ in audience: a payroll fix for 300 people versus a roster study for 1,200. Use ICE when you are short of time or have no reach data.
-- Scores are a conversation starter, not a verdict (see Q29 for overrides).
+- Scores are a conversation starter, not a verdict (see {{Q29}} for overrides).
 **Likely follow-ups:** 1) *Who sets the numbers?* I propose them, then check Reach and Impact with the requester and Effort with whoever builds it. 2) *Is a high score always first?* No; legal deadlines and blockers can override.
 **Common mistakes / traps:** Treating the score as exact; scoring Impact on different scales per request; ignoring Confidence.
 
@@ -405,7 +406,7 @@
 - Payback = build time / time saved per run = 20 / 3 = 6.67 weeks, so about **7 weeks** (21 hours saved by then, rounded up to a whole run).
 - Over a year (52 weeks): 52 x 3 = 156 hours by hand, versus 20 to build; about 136 hours saved before maintenance.
 - Real payback is a little longer because automated reports need upkeep (a changed column, a new filter) and a check that the numbers still match; I would budget a few hours a quarter and re-check.
-- Before building, confirm: will the report run at least a few months, are the source and logic stable, and does anyone actually read it (see Q17)? If the report may be dropped in a month, do not automate.
+- Before building, confirm: will the report run at least a few months, are the source and logic stable, and does anyone actually read it (see {{Q17}})? If the report may be dropped in a month, do not automate.
 - Decision: automate, because the payback is short, and tell the requester the manual hours return to the team for analysis.
 **Likely follow-ups:** 1) *What if the build is 80 hours?* 80 / 3 = 26.7 weeks (about 27); still worth it for a long-lived report, not for a short one. 2) *What is the risk?* Silent errors; add row-count and total checks.
 **Common mistakes / traps:** Ignoring maintenance; automating a report nobody uses; not validating the first automated output against the manual one.
@@ -460,11 +461,11 @@
 **Explain simply:**
 - **One front door:** a form or ticket list for every request, with the question, the decision it supports, and the deadline.
 - **A visible board** (a shared sheet or Kanban board): request, requester, priority, status (new, in progress, review, done), and an estimated date.
-- **Clear priority rules** published once: for example impact, deadline, effort (see RICE in Q22), so people see why the order is what it is.
+- **Clear priority rules** published once: for example impact, deadline, effort (see RICE in {{Q22}}), so people see why the order is what it is.
 - **A fixed update rhythm:** a short weekly note or a 15-minute prioritisation huddle with the main requesters and my manager.
 - **Tell people early** when a date moves, and why.
 - Hallway requests are welcome, but I say "great, please add it to the queue so I can place it fairly; I will confirm the date today."
-**Likely follow-ups:** 1) *What if a senior person ignores the queue?* See Q33: I log it and show the trade-off. 2) *What tool?* Anything shared and simple; the habit matters more than the tool.
+**Likely follow-ups:** 1) *What if a senior person ignores the queue?* See {{Q33}}: I log it and show the trade-off. 2) *What tool?* Anything shared and simple; the habit matters more than the tool.
 **Common mistakes / traps:** Keeping priorities in your head; over-engineering the tool; never closing requests visibly.
 
 ### Q28 ⭐⭐ 🟡 Three analytics projects are scored with RICE (Reach x Impact x Confidence / Effort). Compute the scores, pick the first project, and say how you would break the tie between the other two.
@@ -668,7 +669,7 @@ The manager wants to report growth from March to June. Compute that growth and t
 2. Who was the recipient: a clearly wrong typo address, or an external company? Is the attachment password-protected?
 3. Was it opened or forwarded (a read receipt or mail-server logs, via IT)?
 4. Is there any other copy, such as a shared link I can revoke?
-**If I find...:** Sensitive fields or many people: the incident team decides on contacting the recipient to ask for deletion in writing and on whether affected employees or regulators must be informed. Laws such as GDPR and India's DPDP Act have breach-notification principles with time limits; from memory, unverified, confirm with legal and the privacy officer, who decide, not me. Low-risk (a protected file, a mistyped internal-looking address) still gets reported.
+**If I find...:** Sensitive fields or many people: the incident team decides on contacting the recipient to ask for deletion in writing and on whether affected employees or regulators must be informed. Laws such as GDPR and India's DPDP Act have breach-notification principles with time limits; from memory, unverified, confirm with legal and the privacy officer, who decide, not me (India's phase-in dates: see {{Q56}}). Low-risk (a protected file, a mistyped internal-looking address) still gets reported.
 **What I would tell the stakeholder:** "At 2:10 pm I sent the salary sheet (about 300 employees: name, ID, salary) to an incorrect external address. I tried to recall it. I am reporting it now so you can decide next steps. I will send you the full details in 15 minutes."
 **Prevent it next time:** Password-protect or share via a controlled link, use the minimum fields, turn on external-recipient warnings, and double-check the address before sending.
 **Likely follow-ups:** 1) *What if no one noticed?* I still report it; hiding it is worse. 2) *Will you be punished?* Prompt reporting is what most policies look for (confirm local policy).
@@ -685,7 +686,7 @@ The manager wants to report growth from March to June. Compute that growth and t
 3. Ratio = 24 / 40 = 0.60 (the gap is 40 - 24 = 16 percentage points).
 4. A simple two-group test (chi-square test, which asks how often a gap this big would appear by luck alone) gives p of about 0.015 (plain) to 0.023 (with continuity correction, or Fisher's exact test). A small p means the gap is unlikely to be chance alone with 100 per group; it still says nothing about why.
 **Result:** Selection-rate ratio 0.60; difference 16 percentage points.
-**Caveats / what else I would check:** A common rule of thumb in US employment practice is the "four-fifths rule" (a ratio below 0.80 flags possible adverse impact); from memory, unverified, other countries differ, so confirm with legal. The ratio alone does not prove bias: check whether the applicant groups differ in qualifications or roles applied for, whether the tool uses proxies (gaps in work history, college names, keywords), and the data for other attributes. Small samples (100 each) are limited.
+**Caveats / what else I would check:** A common rule of thumb in US employment practice is the "four-fifths rule" (a ratio below 0.80 flags possible adverse impact); from memory, unverified, other countries differ, so confirm with legal. Dated note (search snippets, December 2026): the US EEOC, the employment-discrimination regulator, voted on 8 December 2026 to rescind the guidelines that contain this rule, effective only 30 days after official publication, so treat 0.80 as a screening habit, not a legal test. The ratio alone does not prove bias: check whether the applicant groups differ in qualifications or roles applied for, whether the tool uses proxies (gaps in work history, college names, keywords), and the data for other attributes. Small samples (100 each) are limited.
 **Next step / recommendation:** Report it to HR and the tool owner now with the figures; compare shortlisting by job-relevant criteria; ask the vendor how the tool was trained and tested; suggest a human review of rejected female applicants; and pause or monitor the tool until understood. Monitor the ratio every hiring cycle. Handle the applicants' data carefully (privacy), and keep the analysis within a small, authorised group.
 **Likely follow-ups:** 1) *Is 0.60 proof of discrimination?* No; it is a flag that needs investigation. 2) *What if the vendor says it is fair?* Ask for evidence, run our own check on our data.
 **Common mistakes / traps:** Subtracting instead of dividing and calling it "16 percent" (it is 16 percentage points); claiming intent; ignoring the legal and privacy side of sensitive attributes.
@@ -723,7 +724,7 @@ The manager wants to report growth from March to June. Compute that growth and t
 **Likely follow-ups:** 1) What if they insist on no range? Give the number, but keep the caveat in the written version so I am not misquoted. 2) How do you explain a range? "Most likely outcomes sit between X and Y."
 **Common mistakes / traps:** Burying the answer in caveats; false precision (12.347%); giving in silently and being blamed later.
 
-### Q43 ⭐⭐ 🟡 Can you paste company data into a public AI chatbot to speed up your analysis? What is your rule of thumb and what would you do instead?
+### Q43 ⭐⭐⭐ 🟡 Can you paste company data into a public AI chatbot to speed up your analysis? What is your rule of thumb and what would you do instead?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you protect confidential and personal data when using AI tools.
 **Say this in the interview:** "Not without approval. My rule: if I would not email it to a stranger, it does not go into a public tool. I would use an approved company tool, or share only a made-up sample."
@@ -737,6 +738,7 @@ The manager wants to report growth from March to June. Compute that growth and t
 **What I would tell the stakeholder:** "To stay within policy I will ask the AI about the method using a fake sample with the same columns, and run the real data only inside our systems."
 **Prevent it next time:** Keep a small synthetic or anonymised sample dataset for AI help; ask IT for an approved tool.
 **Likely follow-ups:** 1) Is removing names enough? No; salary, grade and joining date can still identify someone. 2) What can I safely ask? Questions like "how do I write a formula to flag duplicates?"
+**Typical follow-up chain:** *What data do you never paste in?* Names, contact details, IDs, salaries, health or performance records, customer data, passwords and unpublished business figures. *How do you check an answer the tool gave?* Run it on a small sample where you know the result, then compare totals with the source.
 **Common mistakes / traps:** Pasting "just a few rows" of real data; assuming anonymised means safe; hiding a mistake instead of reporting it.
 
 ### Q44 ⭐⭐ 🟡 A stakeholder is unhappy that your analysis contradicts their belief and asks you to 'recheck' it until it fits. How do you handle this?
@@ -944,7 +946,7 @@ The manager wants to report growth from March to June. Compute that growth and t
 **Likely follow-ups:** 1) What if an urgent request arrives? Take it, but log what was displaced. 2) How do you justify the slice? Hours saved and incidents avoided.
 **Common mistakes / traps:** Treating maintenance as optional; no measurement of its benefit.
 
-### Q56 ⭐ 🟡 What does India's data protection law, the Digital Personal Data Protection Act 2023, mean in practice for an analyst working with employee or customer data? Say what you know and what you would verify with the legal team.
+### Q56 ⭐⭐ 🟡 What does India's data protection law, the Digital Personal Data Protection Act 2023, mean in practice for an analyst working with employee or customer data? Say what you know and what you would verify with the legal team.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you know the basic principles and know the limits of your own legal knowledge.
 **Say this in the interview:** "I am not a lawyer, so I would state the principles and confirm details with legal. In practice: use personal data only for a stated purpose, take only what I need, keep it secure, and report problems quickly."
@@ -957,6 +959,7 @@ The manager wants to report growth from March to June. Compute that growth and t
 - Retention limits: do not keep data once the purpose ends, unless a law requires it.
 - Rights for individuals, such as accessing or correcting their data.
 - Rules for employees' data may differ from customers' (for example certain employment-related uses); confirm exactly with legal.
+**Dated note (search snippets, December 2026):** the DPDP Rules were notified in November 2025 and apply in phases. The Consent Manager part (registered services that handle people's consent) starts after 12 months; the main duties on organisations, such as notice, security, breach reporting and retention, after 18 months, about May 2027. A proposal to shorten this was reported in early 2026; no final notification was found. Confirm the current dates with legal.
 **What I do day to day:** Work with the minimum columns; mask or aggregate before sharing; keep data in approved tools; avoid personal downloads.
 **What I would verify with legal:** Which basis covers employee analytics, retention periods, cross-border transfers, vendor and AI-tool use, breach reporting duties, and how current Rules apply.
 **Likely follow-ups:** 1) Does it apply to anonymised data? Principle (from memory, unverified): truly anonymous data is generally outside personal data rules; confirm with legal. 2) Who is responsible? The organisation, but analysts must follow the procedures.
@@ -986,7 +989,7 @@ The manager wants to report growth from March to June. Compute that growth and t
 
 **First, clarify / contain:** Pause live use or add human review. Tell my manager, HR and the owner of the tool.
 **What I would check, in order:**
-1. Measure selection rate for women and men and the ratio (compare Q40: the lower rate divided by the higher).
+1. Measure selection rate for women and men and the ratio (compare {{Q40}}: the lower rate divided by the higher).
 2. Check training data: were past hires mostly men?
 3. Look for proxy features (college clubs, gaps in work history, certain words).
 4. Check whether the gap exists even among equally qualified candidates.
@@ -1030,3 +1033,18 @@ The manager wants to report growth from March to June. Compute that growth and t
 **Likely follow-ups:** 1) What if it is already published? Tell my manager so it can be pulled. 2) What if the teammate is a friend? Same process.
 **Common mistakes / traps:** Approving to avoid conflict; accusing without checking; saying nothing.
 
+### Q61 ⭐⭐ 🟡 You see that your manager has pasted a customer list with names and phone numbers into a public AI tool to get a quick summary. What do you do?
+**Asked at:** commonly asked (no company-specific report found); "a manager pasted customer data into a public AI tool" appears in 2026 question guides (unverified).
+**What the interviewer is checking:** Whether you act quickly and respectfully when the person at fault is senior to you.
+**Say this in the interview:** "I would tell my manager privately and straight away, so no more is pasted, and ask that we report it to the privacy or security team together. Seniority does not change the duty to report."
+**First, clarify / contain:** Is the tool really public, or a company-approved one? If public, ask them to stop, and keep a note of what was pasted and when. Deleting the chat may not remove the provider's copy, so deleting it is not the end of the matter.
+**What I would check, in order:**
+1. What went in: how many customers and which fields.
+2. Which tool and account, and what its terms say about storing inputs (IT or security checks this).
+3. Whether the output or chat was shared with anyone.
+4. What company policy says about reporting and by when.
+**If I find...:** An approved tool used within policy: no incident; I check my understanding. A public tool with personal data: it goes to the privacy or security team, who decide on notifications. If my manager refuses to report it, I tell them that I have to, and use the reporting channel.
+**What I would tell the stakeholder:** "I think the customer list in that chat should not have gone into a public tool. Can we report it to security today? I can write down the facts, and I can redo the summary in an approved tool."
+**Prevent it next time:** Offer a safe route: an approved tool, or a made-up sample with the same columns.
+**Likely follow-ups:** 1) *What if it was only ten rows?* It is still personal data; report it and let the team judge the size. 2) *Would you go over their head at once?* No; I speak to them first, unless policy says to report directly or they refuse.
+**Common mistakes / traps:** Staying silent because it is your manager; announcing it in a team meeting; deciding yourself that it does not count.

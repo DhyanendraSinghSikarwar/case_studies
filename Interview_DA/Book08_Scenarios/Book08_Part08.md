@@ -1,6 +1,6 @@
 # Book 8 — Scenario-Based & Data Interpretation | Part 8: Project Deep-Dive Questions 🟡
 
-**Target:** 60 questions | **Actual:** 62 questions
+**Target:** 60 questions | **Actual:** 63 questions
 **Scope:** Project-agnostic deep-dive questions an interviewer asks about any analytics project, each to be answered with a structure the candidate fills from their own project, plus HR-analytics project angles (attrition, hiring funnel, HRIS data, privacy).
 
 ### Q1 ⭐⭐⭐ 🟢 Walk me through your project in two minutes: how would you structure the answer so that the business problem, your role, the method and the result are all covered?
@@ -20,6 +20,7 @@
 (13.4% = 162 exits / 1,205 average headcount; all figures are invented exercise data.)
 
 **Likely follow-ups:** 1) *Which part took longest?* Cleaning; name the step. 2) *What would you change?* One honest improvement. 3) *Can you go slower on the method?* Have a 30-second version ready.
+**Typical recorded-video version:** "Walk us through an analysis that changed a decision." Keep to about 60 to 90 seconds: decision, your role, one method, one number, what changed. If nothing changed yet, say what you recommended and that it is not yet measured.
 **Common mistakes / traps:** Starting with tools; talking five minutes; saying "we" for everything; no number in the result.
 
 ### Q2 ⭐⭐⭐ 🟢 What was the business problem or question behind your project, and who was going to use the answer?
@@ -35,7 +36,7 @@
 
 **Illustrative project, replace with your real one:** "The HR head asked: where are we losing people, and are the exits early or late in tenure? She would decide whether to invest in onboarding or in salary reviews. If exits were concentrated in year one, onboarding; if spread across senior staff, pay and growth."
 
-**Likely follow-ups:** 1) *How did you know this was the real question?* I asked what she would do differently with the answer. 2) *Did the question change?* Describe honestly (see Q20).
+**Likely follow-ups:** 1) *How did you know this was the real question?* I asked what she would do differently with the answer. 2) *Did the question change?* Describe honestly (see {{Q20}}).
 **Common mistakes / traps:** Inventing a client for a self-study project; stating a vague goal ("improve retention"); no named user.
 
 ### Q3 ⭐⭐⭐ 🟢 What was your own contribution to the project, as distinct from what the team, your guide or a template provided?
@@ -112,7 +113,7 @@
 **Illustrative project, replace with your real one:** First-year employees are about 15% of staff but account for 39% of exits (63 of 162), so the problem is in onboarding, not pay for senior staff. Computed: first-year exit rate about 35% versus about 9.7% for everyone else (on average headcounts of 180 and 1,025; invented data).
 **One-line version for a manager:** "Roughly one in three new joiners leaves within a year, about three and a half times the rate of other staff."
 
-**Likely follow-ups:** 1) *Is that causal?* No; it shows where, not why (see Q26). 2) *Is the number stable?* Check another period.
+**Likely follow-ups:** 1) *Is that causal?* No; it shows where, not why (see {{Q26}}). 2) *Is the number stable?* Check another period.
 **Common mistakes / traps:** Reading out a statistical result; no comparison; claiming a cause.
 
 ### Q8 ⭐⭐⭐ 🟢 What business impact did your project have, and if it was a learning or portfolio project, how would you describe the impact you would expect in a real setting?
@@ -151,7 +152,7 @@
 
 **Illustrative project, replace with your real one:** "I would fix the attrition definition with HR in week one; I lost two days when I discovered they excluded contract staff. I would also validate on a second year of data before showing the first-year finding."
 
-**Likely follow-ups:** 1) *Why did you not do it then?* Time and a late discovery; say it plainly. 2) *What is the biggest remaining gap?* Name it (see Q27).
+**Likely follow-ups:** 1) *Why did you not do it then?* Time and a late discovery; say it plainly. 2) *What is the biggest remaining gap?* Name it (see {{Q27}}).
 **Common mistakes / traps:** "Nothing"; a fake weakness ("I work too hard"); blaming others.
 
 ### Q11 ⭐⭐⭐ 🟢 Why did you choose this topic or project, and how does it relate to the role you are applying for?
@@ -163,7 +164,7 @@
 
 **Illustrative project, replace with your real one:** "From years in HR operations I knew attrition is where HR is asked the hardest questions with the weakest data. The project exercised the skills this role needs: cleaning HRIS data, defining a metric, and presenting to a non-technical user."
 
-**Likely follow-ups:** 1) *Would you do another domain?* Yes; the method transfers (Q55). 2) *Why not a more advanced model?* The question needed description first.
+**Likely follow-ups:** 1) *Would you do another domain?* Yes; the method transfers ({{Q55}}). 2) *Why not a more advanced model?* The question needed description first.
 **Common mistakes / traps:** "It was the assignment"; no link to the role; overselling the difficulty.
 
 ### Q12 ⭐⭐⭐ 🟢 How did you validate that your numbers were correct before you shared them?
@@ -197,7 +198,7 @@
 
 **Illustrative project, replace with your real one:** Audience: HR head and business-unit HR partners. KPIs: monthly attrition rate (13.4% yearly equivalent), voluntary vs involuntary split (138 vs 24 of 162 exits), first-year exit share (39%), headcount trend, and department rate. Left off: exit-interview scores (too sparse).
 
-**Likely follow-ups:** 1) *Which KPI would you cut?* Name one (Q32). 2) *How do they filter?* Slicers for department and period.
+**Likely follow-ups:** 1) *Which KPI would you cut?* Name one ({{Q32}}). 2) *How do they filter?* Slicers for department and period.
 **Common mistakes / traps:** Listing every chart; no audience; KPIs with no definition.
 
 ### Q14 ⭐⭐⭐ 🟢 You are asked to explain a project that you did as part of a team of four. How do you talk about it honestly without over-claiming or under-selling your part?
@@ -344,7 +345,7 @@
 ### Q23 ⭐⭐⭐ 🟡 In your attrition analysis project, how did you define "attrition" (voluntary only or all exits, which date, which employee groups), and why did that definition matter?
 **Asked at:** commonly asked (no company-specific report found); project walk-throughs show up in about 14 candidate profiles in the internal research, and prep-site prompts for HR attrition projects exist (unverified).
 **What the interviewer is checking:** Whether you know "attrition" is a definition choice, not a given, and can show the effect of the choice on the number.
-**Say this in the interview:** "I wrote the definition down with HR before calculating: who counts as a leaver, which date, and what the denominator is. Different choices gave 13.8% to 14.8% on the same data, so it had to be agreed."
+**Say this in the interview:** "I wrote the definition down with HR before calculating: who counts as a leaver, which date, and what the denominator is. Different choices gave 11.2% to 14.8% on the same data, so it had to be agreed."
 **Answer structure:** (1) which exits count; (2) which date decides the period; (3) which employees are in or out; (4) denominator; (5) why it matters.
 **Illustrative project, replace with your real one:** the export had 222 exit rows. I removed 8 internal transfers (not exits) and 4 contract-end or intern completions, leaving 210 exits in the 12 months by last working day (not resignation date). Average headcount was 1,500 (opening 1,520, closing 1,480). Results (rounded to 2 decimals): all exits 210/1500 = 14.00%; voluntary only 168/1500 = 11.20%; using closing headcount 210/1480 = 14.19%; using opening 210/1520 = 13.82%; if transfers and contract ends had stayed in, 222/1500 = 14.80%.
 **Why it matters:** HR can act on voluntary exits (pay, manager, growth); layoffs and contract ends are planned. Mixing them hides the signal and makes year-on-year comparison unfair.
@@ -756,7 +757,7 @@ I picked them in a 30-minute session with the HR head, who ranked them; two were
 **Likely follow-ups:** 1) *Is a tutorial project always bad?* No, if you extended it and say so. 2) *How many projects?* Two or three you can defend.
 **Common mistakes / traps:** Padding the resume; saying "none, all are good"; being unable to explain a listed one.
 
-### Q53 ⭐ 🟢 How did you use AI tools (for code, queries or summaries) in your project, and how did you verify their output?
+### Q53 ⭐⭐⭐ 🟢 How did you use AI tools (for code, queries or summaries) in your project, and how did you verify their output?
 **Asked at:** commonly asked (no company-specific report found); an AI-project anecdote exists in the internal interview-process notes but is not company-confirmed.
 **What the interviewer is checking:** Honest, careful use of AI, and that you still own the correctness.
 **Say this in the interview:** "I use AI to draft and explain, but I treat its output as unverified. I test every query and number myself."
@@ -768,6 +769,7 @@ I picked them in a 30-minute session with the HR head, who ranked them; two were
 5. Disclosure: say so when asked.
 **Illustrative project, replace with your real one:** "AI suggested a join that duplicated some rows because the key was not unique. I caught it because the total headcount rose from 1,200 to 1,250 (exercise numbers), then fixed it by de-duplicating first (say this only if it really happened to you)."
 **Likely follow-ups:** 1) *Would you use it at work?* Within company rules, on non-sensitive data. 2) *Can you write the query without it?* Be ready to, say so only if true.
+**Typical follow-up chain:** *Where was it wrong?* Give one specific case. *How did you catch it?* Name the check: a row count, a hand-calculated sample or a known total. *What data do you never paste in?* Names, IDs, salaries, customer records, passwords and unpublished business figures.
 **Common mistakes / traps:** Hiding the use; trusting output blindly; uploading confidential data.
 
 ### Q54 ⭐ 🟡 What is the difference between a project you did in a course and one you would do in a job, and how do you show job-ready thinking from a course project?
@@ -899,3 +901,18 @@ I picked them in a 30-minute session with the HR head, who ranked them; two were
 **Likely follow-ups:** 1) *Why a range?* Because inputs are uncertain. 2) *Who supplies the numbers?* Finance and talent acquisition.
 **Common mistakes / traps:** One precise number with false confidence; counting costs that would occur anyway; omitting ranges.
 
+### Q63 ⭐⭐ 🟡 You have presented your take-home or project. The panel asks: "Why this metric? What if the data arrives late? What would change your mind?" How do you answer?
+**Asked at:** commonly asked (no company-specific report found); follow-up challenges after a take-home presentation are described in 2026 prep guides (unverified).
+**What the interviewer is checking:** Whether you chose your metric on purpose, know how the data behaves and can say what would prove you wrong.
+**Say this in the interview:** "I chose voluntary attrition because the decision was about keeping people we wanted to keep. Late exit records would make recent months look better than they are, so I mark them as provisional. I would change my recommendation if the gap between departments disappeared once I compared people with the same tenure."
+
+**Illustrative project, replace with your real one (exercise numbers):** 210 exits on an average headcount of 1,500 is 14.0% for all exits; 168 voluntary exits is 11.2%.
+
+**Structure of the answer:**
+1. **Why this metric:** name the decision, the metric, and the one you rejected. "All exits (14.0%) include people we asked to leave; voluntary (11.2%) is what a retention action can move."
+2. **Late data:** say how late, which way it biases the number, and your fix. "If an exit is entered two weeks after the last working day, the latest month is too low. I report it as provisional and restate it next month."
+3. **Change my mind:** name a result, not a feeling. "If departments look the same within each tenure band, the department is not the issue."
+4. **Say what you did not check**, and how long it would take.
+
+**Likely follow-ups:** 1) *What would you do with one more week?* One item tied to the weakest part of the answer. 2) *What if the data grew ten times?* See {{Q44}}. 3) *You did not think of that before, did you?* Say so honestly, then say how you would check it.
+**Common mistakes / traps:** Defending every choice; answering "it depends" without saying on what.

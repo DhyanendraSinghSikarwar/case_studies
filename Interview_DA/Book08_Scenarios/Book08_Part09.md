@@ -3,7 +3,7 @@
 **Target:** 20 questions | **Actual:** 24 questions
 **Scope:** learning-journey interview questions plus the scope for a scenario-thinking practice plan (answer routine, clarifying questions, own scenario bank, mock rounds, project and story preparation, free resources, self-check tests, 30- and 90-day plans).
 
-### Q1 ⭐⭐⭐ 🟢 How did you learn to handle scenario-based questions such as data quality problems, vague stakeholder requests and metric drops, and how long did it take you?
+### Q1 ⭐⭐ 🟢 How did you learn to handle scenario-based questions such as data quality problems, vague stakeholder requests and metric drops, and how long did it take you?
 **Asked at:** commonly asked (no company-specific report found); prep-site guides (unverified) say scenario questions appear at several interview stages.
 **What the interviewer is checking:** Whether you learned deliberately, can be honest about effort, and have a repeatable method.
 **Say this in the interview:** "I learned it in stages over about ten weeks at roughly six to seven hours a week: first a fixed answer routine, then practice on data I already understood from HR work, then timed mocks aloud." (Template: replace every figure with your true one; say it only if true.)
@@ -71,6 +71,7 @@
 - Practice step: write each story in 6 lines and say it in 90 seconds.
 
 **Likely follow-ups:** 1) *Can I use a project?* Yes, say it was a project. 2) *What if you have no result?* State what you learned and changed.
+**Practise the recorded format too:** some first rounds ask you to record answers to a camera with no interviewer. Record "a time your analysis was wrong" and "an analysis that changed a decision", about 60 to 90 seconds each, and play them back.
 **Common mistakes / traps:** Inventing stories; saying "we" for everything; no result; blaming others; sharing confidential details.
 
 ### Q6 ⭐⭐⭐ 🟡 Which project from your portfolio best shows scenario thinking, and how did you design it to include dirty data, a vague brief and a stakeholder question?
@@ -86,7 +87,7 @@
 **Likely follow-ups:** 1) *What would you do differently?* One honest improvement. 2) *Was the stakeholder real?* Say plainly if simulated.
 **Common mistakes / traps:** Claiming a real stakeholder for a self-made project; showing only the polished dashboard; no cleaning evidence.
 
-### Q7 ⭐⭐⭐ 🟡 What is your weekly routine for practising scenario questions, and how many hours do you spend on each activity?
+### Q7 ⭐ 🟡 What is your weekly routine for practising scenario questions, and how many hours do you spend on each activity?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Discipline and a realistic, structured plan.
 **Say this in the interview:** "About six and a half hours a week: three one-hour drills, a two-hour mock on Saturday, and an hour and a half of review on Sunday." (Illustrative; replace with your real routine.)
@@ -117,7 +118,7 @@
 **Likely follow-ups:** 1) *What if they offer a hint?* Use it and say so. 2) *Would you guess a number?* Only as a labelled assumption.
 **Common mistakes / traps:** Silence; bluffing with jargon; saying "I give up"; answering a different question.
 
-### Q9 ⭐⭐⭐ 🔴 How would you rate your scenario and problem-solving skills out of 10, and which one weakness are you working on?
+### Q9 ⭐⭐ 🔴 How would you rate your scenario and problem-solving skills out of 10, and which one weakness are you working on?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Self-awareness and evidence, with a real improvement plan.
 **Say this in the interview:** "About a 6 out of 10: strong on structure and clarifying questions, weaker on speed with messy numbers. I am fixing that with timed drills." (Illustrative; use your honest rating.)
@@ -185,6 +186,7 @@
 - Practice step: schedule one mock a week and save the score.
 
 **Likely follow-ups:** 1) *No partner available?* Record yourself and review. 2) *How do you act on feedback?* Pick one fix per week.
+**Add follow-up chains:** have your partner push each answer three steps, for example "Is the data right?", "Which segment?", "What do you tell the manager today?" Also do one mock with no AI tool or notes, and one where they are allowed, because rules differ between rounds.
 **Common mistakes / traps:** Friendly mocks with no pushback; no scoring; ignoring repeated feedback.
 
 ### Q14 ⭐⭐ 🟡 How do you track progress in scenario practice, and what self-check test tells you that you are ready for interviews?

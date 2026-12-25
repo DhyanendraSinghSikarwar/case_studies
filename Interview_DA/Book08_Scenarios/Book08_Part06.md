@@ -21,6 +21,7 @@
 **Pitfalls:** Jumping to a cause from one view; confusing percent with percentage points; reading blank or incomplete cells as zero; trusting a truncated axis.
 **Deliverable:** A one-line headline, two supporting numbers, one caveat and one next step.
 **Likely follow-ups:** 1) *What if there is no time?* Do steps 1, 2 and 5 aloud, and flag what you have not checked. 2) *What if the numbers do not add up?* Say so first; it is a finding.
+**Typical live version:** "You have two minutes; think aloud." Say the title and units, one check, the headline number and one next step, in that order. Do not stay silent while you read.
 **Common mistakes / traps:** Describing the chart instead of interpreting it; skipping units; giving an insight with no next step.
 
 ### Q2 ⭐⭐⭐ 🟢 A stakeholder says "cancellations went up 1%" when the cancellation rate moved from 2% to 3%. How do you restate this, and why does the wording matter?
@@ -66,7 +67,7 @@
 - Observation: a fact you can read off the table.
 - Insight: a fact plus a reason or comparison, the business meaning, and an action.
 
-**Example (a regional sales table, Q1 to Q2, in lakh: North 120 to 132, South 80 to 84, East 60 to 72, West 40 to 34; figures computed in Q6):**
+**Example (a regional sales table, Q1 to Q2, in lakh: North 120 to 132, South 80 to 84, East 60 to 72, West 40 to 34; figures computed in {{Q6}}):**
 - Observation: "North sales rose from 120 to 132 lakh."
 - Insight: "Total sales grew 7.3%, and North and East each added 12 lakh. But East grew 20% on a smaller base, while West fell 15%. Growth is coming from East, and West needs a review, so I would check East's capacity to keep growing and what happened in West."
 
@@ -351,6 +352,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Caveats / what else I would check:** Was the sample size planned in advance? Did the test run full weeks? Was assignment random (check both groups look alike)? Were guardrail metrics checked (revenue per visitor, refunds, page speed)? Novelty effects? Did I peek and stop early?
 **Next step / recommendation:** Keep running to a pre-agreed sample size, or accept that a small lift needs more traffic: to detect 0.4 pp reliably (80% power, 5% level) needs about 48,000 visitors per arm, far more than 10,000. If the change is cheap and harmless, a business may still ship it on non-statistical grounds, saying so openly.
 **Likely follow-ups:** 1) *Does p = 0.20 mean no effect?* No, it means the data cannot rule out chance. 2) *Percent or percentage points?* Say both.
+**Typical follow-up chain:** 1) *The manager says "it is up, ship it." Your answer?* State the range (about -0.2 to +1.0 points) and what a wrong call would cost. 2) *Someone checked daily and stopped on a good day?* Then the p-value is too optimistic; fix the sample size in advance. 3) *The split came out 60/40 on a planned 50/50?* That is a broken assignment or tracking; fix it before reading any result.
 **Common mistakes / traps:** Shipping because B is higher; quoting 8% without the 0.4 pp; stopping the test the first time it looks good.
 
 ### Q18 ⭐⭐⭐ 🟡 Variant B has a higher conversion rate than A in every device segment below, but a lower rate overall. Verify the overall rates, explain how this can happen, and say which variant you would recommend.
@@ -616,7 +618,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 | Men | 200 | 40 |
 | Women | 120 | 16 |
 
-**Asked at:** commonly asked (no company-specific report found); adverse-impact checks are a standard HR-analytics prompt (unverified; the 80% rule is a US guideline recalled from memory, so confirm the applicable standard with HR/legal).
+**Asked at:** commonly asked (no company-specific report found); adverse-impact checks are a standard HR-analytics prompt (unverified; the 80% rule comes from US guidelines; dated note from search snippets, December 2026: the US EEOC, the employment-discrimination regulator, voted on 8 December 2026 to rescind those guidelines, effective only 30 days after official publication; confirm the applicable standard with HR/legal).
 **What the interviewer is checking:** That you compute selection rates correctly, compare them as a ratio, and handle a sensitive finding carefully.
 **Say this in the interview:** "Men were selected at 20% and women at 13.3%, a ratio of 0.67. That is below the common 0.8 screening threshold, so I would flag it for review, not call it discrimination yet."
 **What the data shows:** Women were selected at a lower rate than men.
@@ -677,8 +679,8 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *How do you treat the March cohort if joiners are too recent?* Mark it "not mature" and use a shorter window for all cohorts. 2) *Is it statistically significant?* Probably not on its own at these counts; I would call it a signal to monitor.
 **Common mistakes / traps:** Reading the March cohort before 90 days have passed; mixing resignations and terminations; no cohort split.
 
-### Q33 ⭐⭐⭐ 🔴 Two dashboards show different totals for the same month: Finance shows revenue of 10.4 crore and Sales shows 10.9 crore. Given a table of both definitions (booking date versus invoice date, taxes included versus excluded), how do you reconcile them and what do you present?
-**Asked at:** commonly asked (no company-specific report found); reconciling two dashboards is a standard data-trust scenario (unverified). Premise note: the question refers to a definitions table that is not in the part file, so the amounts below are an illustrative bridge I built to total the 0.5 crore gap.
+### Q33 ⭐⭐⭐ 🔴 Two dashboards show different totals for the same month: Finance shows revenue of 10.4 crore and Sales shows 10.9 crore. You know Sales counts on booking date and Finance on invoice date, and you are not sure both exclude tax. How do you reconcile them and what do you present?
+**Asked at:** commonly asked (no company-specific report found); reconciling two dashboards is a standard data-trust scenario (unverified). The bridge amounts below are invented to total the 0.5 crore gap.
 **What the interviewer is checking:** Whether you reconcile with a bridge from one number to the other instead of picking a winner.
 **Say this in the interview:** "Both can be right under different definitions. I would build a bridge from Sales 10.9 to Finance 10.4, explain each step, and present one agreed metric."
 **First, clarify / contain:** The gap is 10.9 - 10.4 = 0.5 crore (about 4.8% of Finance's figure). I do not say either dashboard is wrong, and I do not send the numbers upward until reconciled.
@@ -693,6 +695,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **What I would tell the stakeholder:** "The two numbers differ by 0.5 crore because of timing and credit notes. Bookings are a leading indicator; invoiced revenue is what we report externally. I suggest we show both, clearly labelled, with this bridge, by Friday."
 **Prevent it next time:** One metric dictionary with one owner per definition, both labelled "Bookings" and "Invoiced revenue", and an automatic monthly reconciliation.
 **Likely follow-ups:** 1) *Which do you show the CEO?* Both, labelled, with the bridge; use the Finance number for reported revenue. 2) *What if a residual remains?* List it, set a tolerance (for example under 0.5%), and investigate above it.
+**Typical follow-up:** *Why not just average the two, 10.65?* An average matches neither definition and cannot be traced back to any invoice or order.
 **Common mistakes / traps:** Choosing a winner; renaming both "Revenue"; forgetting taxes and credit notes.
 
 ### Q34 ⭐⭐⭐ 🔴 Revenue by product is shown below (exercise data). Compute the overall growth, and say what the real story is when the existing products are flat or declining.
@@ -838,7 +841,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 | Transfers in | 3 |
 | Transfers out | 8 |
 
-**Asked at:** commonly asked (no company-specific report found); bridge and reconciliation checks are common HR-data prompts (judgement; no source report). Premise note: the stated 515 does not match the bridge.
+**Asked at:** commonly asked (no company-specific report found); bridge and reconciliation checks are common HR-data prompts (judgement; no source report).
 **What the interviewer is checking:** Whether you recompute a bridge instead of trusting the stated figure, and find the cause of the gap.
 **Say this in the interview:** "The bridge gives 510, not 515. The 5 difference is exactly the net transfers (3 in, 8 out), so the report seems to have ignored transfers."
 **What the data shows:** The reported closing headcount does not tie out to its own components.
@@ -861,7 +864,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 | Q3 | 100 |
 | Q4 | 130 |
 
-**Asked at:** commonly asked (no company-specific report found); seasonal index (seasonality) is a standard part of trend discussions (unverified). Premise note: a seasonal index from one year of data is only a rough illustration.
+**Asked at:** commonly asked (no company-specific report found); seasonal index (seasonality) is a standard part of trend discussions (unverified).
 **What the interviewer is checking:** Whether you adjust for seasonality before comparing quarters.
 **Say this in the interview:** "Q4 is 1.3 times an average quarter. If that seasonal pattern is real, Q4 beating Q1 by 62.5% is mostly the season. But one year of data cannot prove the pattern."
 **What the data shows:** Sales rise through the year, with Q4 the highest.
@@ -877,12 +880,12 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Simplest fix?* Compare the same quarter last year. 2) *What if there is a real trend?* Use a model to separate trend and season.
 **Common mistakes / traps:** Comparing consecutive quarters raw; building an index from a single year without saying so.
 
-### Q44 ⭐⭐ 🟢 A seven-day moving average of daily orders is built from the figures below (exercise data). Compute the 3-day moving average for days 3 to 5, and say what it hides.
+### Q44 ⭐⭐ 🟢 Daily orders for five days are shown below (exercise data). Compute the 3-day moving average for days 3 to 5, say what it hides, and why dashboards often use 7 days.
 | Day | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Orders | 90 | 120 | 60 | 150 | 90 |
 
-**Asked at:** commonly asked (no company-specific report found); moving averages are a common smoothing topic (unverified). Premise note: the question says seven-day moving average but only five days are given, so I compute the 3-day version it asks for.
+**Asked at:** commonly asked (no company-specific report found); moving averages are a common smoothing topic (unverified).
 **What the interviewer is checking:** Whether you can compute a moving average and know that smoothing hides things.
 **Say this in the interview:** "The 3-day averages are 90, 110 and 100. It smooths the jumpy daily numbers, but it also hides the real peaks and dips."
 **What the data shows:** The daily orders jump between 60 and 150; the raw series is noisy.
@@ -890,19 +893,19 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 1. Day 3: (90 + 120 + 60) / 3 = 90.
 2. Day 4: (120 + 60 + 150) / 3 = 110.
 3. Day 5: (60 + 150 + 90) / 3 = 100.
-**Result:** 90, 110, 100 (centred on days 3, 4, 5; the first and last days have no value without the window). The raw range is 60 to 150; the smoothed range is 90 to 110.
+**Result:** 90, 110, 100 (trailing averages: each uses that day and the two before it, so days 1 and 2 have no value. A centred average would put the same three figures on days 2, 3 and 4). The raw range is 60 to 150; the smoothed range is 90 to 110.
 **Caveats / what else I would check:** The average hides the single-day peaks (the 150 on day 4) and the dip on day 3, which may matter for staffing and stock. A moving average lags a real change. A seven-day window suits daily data because it covers one full weekly cycle; 3 days would blend weekday and weekend patterns. Check missing days.
 **Next step / recommendation:** Show daily bars with the 7-day line over them; use the average for trend and the daily values for operations.
 **Likely follow-ups:** 1) *Why 7 days?* It covers each weekday once. 2) *Trailing or centred?* Trailing for live dashboards; centred for looking back.
 **Common mistakes / traps:** Reading the smoothed line as actual daily demand; picking a window that clashes with weekly patterns.
 
-### Q45 ⭐⭐ 🟡 Revenue by region before and after a price change is shown below (exercise data, in lakh). Prices rose 10% on average. How much of the revenue change is price and how much is volume?
+### Q45 ⭐⭐ 🟡 Total revenue before and after a price change is shown below (exercise data, in lakh). Prices rose 10% on average. How much of the revenue change is price and how much is volume?
 | Period | Revenue | Units |
 |---|---|---|
 | Before | 200 | 10,000 |
 | After | 209 | 9,500 |
 
-**Asked at:** commonly asked (no company-specific report found); price-volume decomposition appears in finance and e-commerce case discussions (unverified). Premise note: the table says "by region" but shows one total row per period; I treat it as a single total.
+**Asked at:** commonly asked (no company-specific report found); price-volume decomposition appears in finance and e-commerce case discussions (unverified).
 **What the interviewer is checking:** Whether you split a revenue change into price and volume effects and know the split depends on the method.
 **Say this in the interview:** "Revenue rose 9 lakh. Price added about 19 lakh and lower volume took away about 10, so the price rise did the work while volume fell 5%."
 **What the data shows:** Revenue up 4.5%, units down 5%, so the average price went up about 10%.
@@ -1267,7 +1270,8 @@ R-squared = 0.30, n = 220
 **Result:** About 0.6 lakh extra per year of tenure on average; R-squared 0.30.
 **Caveats / what else I would check:** Residual plot (are errors larger at high salaries?); outliers such as executives; non-straight relationship (pay may flatten after some years); grade and job family as extra variables; n = 220 only; the model describes this group, not every company.
 **Next step / recommendation:** Add grade, role and performance and see how the tenure effect shrinks; use the model to flag employees far below predicted pay, then review them individually.
-**Likely follow-ups:** 1) Is 0.30 low? It leaves 70% unexplained; I would expect grade to explain a lot more of pay, but I would test that rather than assume. 2) Does tenure cause pay? Possibly through raises, but this does not prove it.**Common mistakes / traps:** "Tenure explains 30% of salary" (it is of the variation, not of the amount); causal language; extrapolating to 30 years.
+**Likely follow-ups:** 1) Is 0.30 low? It leaves 70% unexplained; I would expect grade to explain a lot more of pay, but I would test that rather than assume. 2) Does tenure cause pay? Possibly through raises, but this does not prove it.
+**Common mistakes / traps:** "Tenure explains 30% of salary" (it is of the variation, not of the amount); causal language; extrapolating to 30 years.
 
 ### Q61 ⭐⭐ 🟡 Support tickets per thousand orders are shown by quarter (exercise data). Raw tickets rose 40% but orders rose 60%. What is the change in the rate, and which framing would you present?
 | Quarter | Orders | Tickets |

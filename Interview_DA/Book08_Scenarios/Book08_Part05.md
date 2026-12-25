@@ -1,6 +1,6 @@
 # Book 8 — Scenario-Based & Data Interpretation | Part 5: Analysis-Approach Scenarios 🟡
 
-**Target:** 90 questions | **Actual:** 101 questions
+**Target:** 90 questions | **Actual:** 103 questions
 **Scope:** "How would you analyse X" scenarios from the analyst's seat: framing the question, checking data, choosing cuts and comparisons, avoiding causal over-claims, and presenting findings, across HR, sales, e-commerce, finance and operations contexts.
 
 ### Q1 ⭐⭐⭐ 🟢 A manager says, 'Analyse our sales data and tell me what is going on.' What is your step-by-step approach before you open any data?
@@ -18,6 +18,7 @@
 **Pitfalls:** Starting to chart without a question; using a metric the manager defines differently; comparing unequal periods (days, festivals).
 **Deliverable:** A short note: question, answer in one line, three supporting cuts, caveats, suggested action.
 **Likely follow-ups:** 1) *What if the manager cannot say what they want?* Offer two or three concrete questions and ask which matters most. 2) *What if time is short?* Deliver the headline trend and say what is still unchecked.
+**Typical follow-up chain (live round):** The interviewer says "Sales fell 20%, go." 1) *Is the data right?* Check the last refresh, the definition and that both periods have the same number of days. 2) *Which segment holds the fall?* Cut by region, product and channel and name the biggest piece in rupees, not only in percent. 3) *One hypothesis?* State one, and the single check that would disprove it. 4) *What do you tell the manager today?* What is known, what is not, and when you will update.
 **Common mistakes / traps:** Producing a pile of charts; skipping the definition of sales; never confirming the question back.
 
 ### Q2 ⭐⭐⭐ 🟢 You are handed a new dataset and asked to analyse it with no further brief. What is your general framework for approaching any analysis from question to recommendation?
@@ -73,6 +74,7 @@
 **Pitfalls:** Comparing counts across teams of different size; tiny teams with large swings; ignoring seasonality (appraisal and bonus cycles); treating correlation as cause.
 **Deliverable:** A one-page view: overall rate, the 2 or 3 hotspots with rates and headcount, likely reasons, a suggested action, and the follow-up measure.
 **Likely follow-ups:** 1) *What if the overall rate is normal?* A hotspot can still exist in one team or tenure band. 2) *Are all exits bad?* No; separate regretted from non-regretted exits.
+**Typical follow-up chain:** *Which three metrics would you show HR?* For example overall attrition rate, voluntary attrition rate and first-year attrition rate. *What is the denominator?* Average headcount for the same period and the same employee group. *What could mislead?* Small teams, a one-off closure, transfers counted as exits, or comparing a half-year rate with a yearly one.
 **Common mistakes / traps:** Counts without headcount; one blended number; confidentiality ignored when showing small teams.
 
 ### Q5 ⭐⭐⭐ 🟢 How would you analyse a sales funnel (lead, qualified, proposal, won) to find where the biggest loss is?
@@ -564,6 +566,7 @@ Inline data: Region A: 400 leads, 60 won. Region B: 1,000 leads, 120 won (exerci
 **Deliverable:** A private walk-through first, then a short written note with the finding, evidence, limits and the decision at stake. If they still disagree, record both views and agree a test.
 
 **Likely follow-ups:** 1) *What if you were wrong?* Say so promptly and fix it. 2) *What if the manager insists?* Escalate neutrally with the evidence, not as a complaint.
+**Typical follow-up:** *What would change your mind?* Name it in advance: for example, "If the result disappears when I use Finance's definition of revenue, or in last year's data, I would withdraw the conclusion."
 **Common mistakes / traps:** Defensiveness; skipping the re-check; presenting before the manager has seen it.
 
 ### Q32 ⭐⭐⭐ 🟡 How would you analyse the effect of a salary revision on attrition across bands, given the revision was not applied randomly?
@@ -724,6 +727,7 @@ Inline data: Trained: 200 employees, 18 left in 12 months. Not trained: 800 empl
 **Deliverable:** One page: the answer, confidence level (high/medium/low), three caveats, what I would do with another week.
 
 **Likely follow-ups:** 1) *What if data is too bad?* Say which part is unusable and give a direction, not a number. 2) *What do you drop?* Nice-to-have breakdowns.
+**Typical follow-up:** *Can you use an AI tool?* Ask first; rules differ between companies and rounds. If allowed, use it for a first draft of a query and check every number against a trusted total; never paste real data into an unapproved tool. If it is not allowed, do not open it, including in an online test.
 **Common mistakes / traps:** Trying to clean everything; hiding limits.
 
 ### Q40 ⭐⭐ 🟢 How would you analyse customer feedback comments (free text) to give leadership a view of the main complaints?
@@ -967,6 +971,7 @@ Inline data: Group A: 2,000 visitors, 100 orders, AOV 1,500. Group B: 3,000 visi
 **Deliverable:** A short readout: "Result inconclusive. Plausible effect between a small loss and a moderate gain. Options: ship if cheap and safe, or extend the test to N users (about X weeks)." Ask the team what size of lift would justify the change.
 
 **Likely follow-ups:** 1) *Would you ship?* If the change is free and reversible, possibly; otherwise extend. 2) *Does non-significant mean no effect?* No, it means unproven.
+**Typical follow-up chain:** 1) *What does p = 0.63 mean?* If there were truly no difference, a gap at least this big would still appear about 63% of the time. It is not the chance that the change works or fails. 2) *Is 0.15 points worth anything?* Turn it into extra orders or rupees a month, with the range. 3) *What if someone checked the result every day and stopped early?* Repeated peeking raises the chance of a false win, so fix the sample size in advance or use a method built for repeated looks. 4) *The split was 10,300 against 9,700, not 50/50. Does it matter?* Yes: on a planned equal split that is very unlikely by chance (chi-square p below 0.001), so fix the assignment or tracking before reading any result.
 **Common mistakes / traps:** Saying "it failed"; reading 3 percent as certain; confusing percent and percentage points. (Figures above are computed exercise numbers, rounded.)
 
 ### Q53 ⭐⭐ 🟡 How would you analyse inventory data to find slow-moving and fast-moving items and decide what to do with each?
@@ -1192,7 +1197,7 @@ Inline data: Group A: 2,000 visitors, 100 orders, AOV 1,500. Group B: 3,000 visi
 4. Never average segment rates; recompute the overall rate as total conversions divided by total visitors.
 5. When comparing segments, use a test of two proportions, or ranges that do not overlap, and beware of testing many segments (some will look different by chance).
 **Method choice and why:** Counts plus intervals is enough. For many segments of mixed size, shrink small groups toward the overall rate (a mention is enough at interview).
-**Pitfalls:** Ranking segments by raw rate; mix effects (Simpson's paradox, see Q72); changing denominators.
+**Pitfalls:** Ranking segments by raw rate; mix effects (Simpson's paradox, see {{Q72}}); changing denominators.
 **Deliverable:** A table or chart with error bars, small segments greyed out, and a plain note on what can and cannot be concluded.
 
 **Likely follow-ups:** 1) *Minimum sample size?* Depends on the rate and the difference to detect; use a power calculation. 2) *Why not just a percentage?* It hides reliability.
@@ -1558,7 +1563,7 @@ Inline data: Exercise data.
 **Likely follow-ups:** 1) *What if the manager pushes for speed?* Share the draft marked as provisional. 2) *Which check never gets skipped?* Reconciliation to a known total.
 **Common mistakes / traps:** Treating "more analysis" as always better; no stated caveats.
 
-### Q84 ⭐ 🟡 How would you analyse the impact of an AI screening tool on shortlisting, including possible bias?
+### Q84 ⭐⭐ 🟡 How would you analyse the impact of an AI screening tool on shortlisting, including possible bias?
 **Asked at:** commonly asked (no company-specific report found); a differentiator topic for HR analytics.
 **What the interviewer is checking:** Comparing before and after fairly, and testing for unequal outcomes by group, with legal care.
 **Say this in the interview:** "I would compare shortlisting rates and quality of hires before and after the tool, then compare selection rates across groups, and bring in legal if one group's rate is much lower."
@@ -1566,7 +1571,7 @@ Inline data: Exercise data.
 **Clarify first:** What was the tool meant to improve, speed, cost or quality? Which roles? Which group data (gender, age, college tier) is lawfully held and usable?
 **Plan:**
 1. Funnel per role: applications, shortlisted, interviewed, hired, before versus after, or tool-scored versus human-only if both exist.
-2. Selection rate by group = shortlisted / applied. Compare the lowest group's rate to the highest (the "four-fifths" rule of thumb from US practice, from memory, unverified, flags a ratio below 80%).
+2. Selection rate by group = shortlisted / applied. Compare the lowest group's rate to the highest (the "four-fifths" rule of thumb from US practice flags a ratio below 80%). Dated note (search snippets, December 2026): the US EEOC, the employment-discrimination regulator, voted on 8 December 2026 to rescind the guidelines that contain this rule; the change takes effect only 30 days after official publication. Treat 80% as a screening habit, not a legal test, and check the current position with legal.
 3. Quality: interview-to-offer rate, 6-month performance, early attrition of those the tool shortlisted.
 4. Sample audit: have a person rescreen a random batch the tool rejected; how many would have passed?
 5. Look at which inputs the tool uses and any proxies (college, pin code).
@@ -1716,7 +1721,7 @@ Inline data: Exercise data.
 ### Q92 ⭐ 🟡 How would you analyse a large dataset in Excel if it has about 800,000 rows and keeps crashing, and when would you move to another tool?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you know the limits of the tool and the practical next step.
-**Say this in the interview:** "Excel's sheet limit is about 1 million rows (from memory, unverified), so 800,000 rows fits but is heavy; I would first slim the file, then move to Power Query, Power Pivot, SQL or Python."
+**Say this in the interview:** "An Excel sheet holds 1,048,576 rows, so 800,000 rows fits but is heavy; I would first slim the file, then move to Power Query, Power Pivot, SQL or Python."
 
 **Clarify first:** What is the question, how often will it recur, who needs to open the result? Are all columns needed?
 **Plan:**
@@ -1729,7 +1734,7 @@ Inline data: Exercise data.
 **Pitfalls:** Filtering and copying huge ranges; opening the same file on a weak laptop; losing the original; no documentation of steps.
 **Deliverable:** A summary workbook (small), the reproducible query or script, and a note on when it was last refreshed.
 
-**Likely follow-ups:** 1) *Why Power Query?* It records the steps and handles large files better. 2) *More than 1 million rows?* A sheet cannot hold them (from memory, unverified); use the Data Model, a database or Python.
+**Likely follow-ups:** 1) *Why Power Query?* It records the steps and handles large files better. 2) *More than 1,048,576 rows?* A sheet cannot hold them (limit as listed on Microsoft's specification page, seen in a search snippet, December 2026); use the Data Model, a database or Python.
 **Common mistakes / traps:** Buying a bigger computer rather than changing the method.
 
 ### Q93 ⭐ 🟡 How would you analyse the data to decide whether to open a new store location, given limited internal data?
@@ -1908,3 +1913,68 @@ Inline data: Exercise data.
 **Likely follow-ups:** 1) *Does engagement cause performance?* Not shown; needs timing and a test. 2) *Small teams?* Scores are noisy, so be careful.
 **Common mistakes / traps:** Saying "raising engagement will raise performance"; ignoring response rates.
 
+### Q102 ⭐⭐ 🟡 An AI assistant wrote a query for total completed sales and it shows 1,200, but the dashboard shows 850. Walk me through how you find the cause.
+**Asked at:** commonly asked (no company-specific report found); AI-output-versus-dashboard prompts are appearing in 2026 question guides (unverified).
+**What the interviewer is checking:** Whether you verify AI output instead of trusting it, and can find a join that repeats rows.
+**Say this in the interview:** "I would not assume either number is right. I compare the definitions, then count rows before and after each join. Here the AI's query counted a cancelled order and repeated an order that had two payments."
+
+**Clarify first:** What does the dashboard count (completed orders only, net of returns, which dates)? What one row in each table stands for. Exercise data below: table `orders` has five orders (order 4, for 150, is cancelled); table `payments` has one row per payment, and order 2 (value 200) was paid in two parts.
+
+**The AI's query:**
+```sql
+-- Join repeats an order once for every payment row
+SELECT SUM(o.amount) AS total_sales
+FROM orders o
+JOIN payments p ON p.order_id = o.order_id;
+```
+Output: `1200`
+
+**Plan:**
+1. Find orders with more than one payment row:
+```sql
+SELECT order_id, COUNT(*) AS payment_rows
+FROM payments
+GROUP BY order_id
+HAVING COUNT(*) > 1;
+```
+Output: order_id `2`, payment_rows `2`.
+
+2. Fix both problems. The question is about order value, so the payments table is not needed:
+```sql
+SELECT SUM(amount) AS total_sales
+FROM orders
+WHERE status = 'completed';
+```
+Output: `850`
+
+**Method choice and why:** Explain the gap in full: 1,200 minus 150 (the cancelled order) minus 200 (order 2 counted twice) equals 850. A gap explained only partly is not explained.
+**Pitfalls:** Adding `DISTINCT` to hide the repeat (two different orders can have the same amount); editing the query until it matches without knowing why; assuming the dashboard is right.
+**Deliverable:** The corrected figure, a two-line bridge from 1,200 to 850, and a note of the definition used.
+
+**Likely follow-ups:** 1) *What if the numbers matched by luck?* Test on a few orders you can total by hand, including a split payment and a cancellation. 2) *How do you stop it happening again?* Give the assistant the table definitions and what one row means, and keep a reconciliation total next to the query. 3) *What would you never give the assistant?* Real customer or employee data in a tool the company has not approved.
+**Common mistakes / traps:** Blaming "the AI" without finding the cause; skipping the row counts.
+
+### Q103 ⭐⭐ 🔴 An AI tool recommends stopping discounts because discounted customers churn about twice as often, but the account team says discounts keep people. What do you do?
+**Asked at:** commonly asked (no company-specific report found); "model recommendation contradicts the raw data" appears in 2026 question guides (unverified).
+**What the interviewer is checking:** Whether you look for who got the discount before accepting a recommendation.
+**Say this in the interview:** "I would check how discounts were handed out. If they mostly went to customers who were already likely to leave, the overall rate blames the discount for the risk. I compare like with like, then test it."
+
+**Clarify first:** Who decides which customer gets a discount, and on what signal? What counts as churn, and over which period?
+**Plan:** Split by the risk level known before the discount was offered (exercise data).
+
+| Group | Discount: customers | Discount: churned | No discount: customers | No discount: churned |
+|---|---|---|---|---|
+| At risk | 800 | 240 | 200 | 80 |
+| Safe | 200 | 10 | 800 | 48 |
+
+1. Overall: discount 250 / 1,000 = 25.0%; no discount 128 / 1,000 = 12.8%. This is the "twice as often" claim.
+2. At risk: discount 30.0% against 40.0% without.
+3. Safe: discount 5.0% against 6.0% without.
+4. With half at-risk and half safe in both arms: discount 17.5%, no discount 23.0%.
+
+**Method choice and why:** Within both groups churn is lower with a discount, so the overall figure comes from who received it (Simpson's paradox, see {{Q72}}). This is still observational: agents may have chosen whom to discount for reasons not in the table.
+**Pitfalls:** Declaring the opposite ("discounts work") as proven; splitting by something measured after the discount; ignoring what the discount costs.
+**Deliverable:** A short note: the claim, why the overall figure misleads, the split table, and a proposed test: among at-risk customers, give the discount at random to some and not others, and compare churn and margin.
+
+**Likely follow-ups:** 1) *The team cannot wait for a test.* Do not stop all discounts; reduce them for a small random share first and watch churn. 2) *How would you tell the person who trusts the tool?* "The tool saw the pattern correctly but could not see why those customers were given discounts."
+**Common mistakes / traps:** Accepting or rejecting the recommendation without looking at the raw data.
