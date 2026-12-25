@@ -1,6 +1,6 @@
 # Book 11 — Soft Skills, HR Round, GD & Career-Switch Story | Part 1: "Tell Me About Yourself" and the Career-Switch Story 🟢🟡🔴
 
-**Target:** 40 questions | **Actual:** 46 questions
+**Target:** 40 questions | **Actual:** 47 questions
 **Scope:** the exact introduction and career-switch questions a recruiter or manager asks an HR professional applying for analyst roles; answerable aloud in 1-2 minutes, to be filled with the candidate's true experience.
 
 ### Q1 ⭐⭐⭐ 🟢 Tell me about yourself.
@@ -14,7 +14,7 @@
 Say this only if it is true for you. If you have no direct example, use the no-experience version below.
 **STAR breakdown:** Not a story question. Structure: Present, Past, Future, Link to this company. About 90 seconds, roughly 200 words at normal speed (a rough rule of thumb, my suggestion).
 **If you have no direct experience:** Skip the project line and say what is true: "I have been learning through [course name] and practising on sample HR data."
-**Likely follow-ups:** 1) *Go deeper on one point?* Give one concrete data example. 2) *Why leave HR?* Say what you move towards, not what you dislike.
+**Likely follow-ups:** 1) *Go deeper on one point?* Give one concrete data example. 2) *Why leave HR?* Say what you move towards, not what you dislike. 3) *Typical newer follow-up:* "Do you use AI tools?" Give one true use and how you check the answer.
 **Common mistakes:** Starting from school; sounding memorised; going past two minutes; no reason for being here.
 
 ### Q2 ⭐⭐⭐ 🟢 Please introduce yourself in one minute.
@@ -28,7 +28,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 Say this only if it is true for you. If you have no direct example, use the no-experience version below.
 **STAR breakdown:** Structure: Who I am (one line), My data link (one example), What I have learned (tools), What I want (this role). Practise with a timer.
 **If you have no direct experience:** Replace the data example with a true task, such as "I prepared monthly headcount numbers" and name the tool you used, even if only Excel.
-**Likely follow-ups:** 1) *Tell me more about the tracker.* Be ready with the numbers and what changed. 2) *Which tool are you best at?* Name one and show it (see Q31).
+**Likely follow-ups:** 1) *Tell me more about the tracker.* Be ready with the numbers and what changed. 2) *Which tool are you best at?* Name one and show it (see {{Q31}}).
 **Common mistakes:** Cramming everything in at fast speed; no ending; sounding rehearsed. Practise until it is a shape in your head, not a script.
 
 ### Q3 ⭐⭐⭐ 🟢 Walk me through your resume.
@@ -41,7 +41,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Illustrative example, replace with your own true story:** "I did my MBA in HR, then joined a services company as an HR executive handling onboarding. After two years I moved to a larger team where I also prepared the monthly attendance and attrition (people leaving) numbers in Excel. That was the part I liked best, so I added SQL and a dashboard tool on my own. Now I want a role where analysis is the main job."
 Say this only if it is true for you. If you have no direct example, use the no-experience version below.
 **STAR breakdown:** Structure: Education (one line), Job 1 (what and why moved), Job 2 (data link), Switch decision, Today. Give each step one sentence, and name the reason for each move.
-**If you have no direct experience:** If a step is a gap or a short stint, say the honest reason in one calm sentence and move on (see Q45).
+**If you have no direct experience:** If a step is a gap or a short stint, say the honest reason in one calm sentence and move on (see {{Q45}}).
 **Likely follow-ups:** 1) *Why did you leave that job?* Give a forward-looking reason. 2) *What was your best achievement there?* Pick one with a number if you truly have it.
 **Common mistakes:** Reading the paper aloud; criticising employers; skipping reasons for moves.
 
@@ -56,7 +56,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 Say this only if it is true for you. If you have no direct example, use the no-experience version below.
 **STAR breakdown:** Structure: Point (why analytics), Reason (the moment you noticed), Example (what you did about it), Link back to the role.
 **If you have no direct experience:** "I have always worked with HR reports, and learning analytics showed me I enjoy the work. I started with [course] and practice data." Do not claim a big discovery you did not have.
-**Likely follow-ups:** 1) *Will you miss HR?* Honest and calm: you value it and will use it. 2) *Why not HR analytics only?* Say you are open to people analytics roles.
+**Likely follow-ups:** 1) *Will you miss HR?* Honest and calm: you value it and will use it. 2) *Why not HR analytics only?* Say you are open to people analytics roles. 3) *Typical chain:* "When did you notice it?" then "What did you do next?" then "Show me what you made." Have a date, an action and a file ready.
 **Common mistakes:** Running down HR; talking only about salary; vague passion with no proof.
 
 ### Q5 ⭐⭐⭐ 🟢 What did you do in your last HR role, and what part of it involved data?
@@ -84,7 +84,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 Say this only if it is true for you. If you have no direct example, use the no-experience version below.
 **STAR breakdown:** Structure for each strength: Point (the strength), Reason (why analysts need it), Example (one true proof), Link to the role.
 **If you have no direct example:** Choose strengths you can prove with a class project, a course exercise or a daily habit, and say that plainly.
-**Likely follow-ups:** 1) *Which one is strongest?* Pick one and expand. 2) *Which is your weakness?* See Q16.
+**Likely follow-ups:** 1) *Which one is strongest?* Pick one and expand. 2) *Which is your weakness?* See {{Q16}}.
 **Common mistakes:** Listing five strengths with no proof; choosing strengths unrelated to the job.
 
 ### Q7 ⭐⭐⭐ 🟡 Tell me about yourself in a way that connects your HR experience to this analyst job.
@@ -126,7 +126,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 Say this only if it is true for you. If you have no direct example, use the no-experience version below.
 **STAR breakdown:** Structure: Skills (list), Practice (habit), Proof (one project), Next step (what you are learning now).
 **If you have no direct experience:** If you have only just started, say so: "I started [time] ago; so far I have learned [skills] and I am building [first project]." A small true start beats a big false one.
-**Likely follow-ups:** 1) *Which project are you proudest of?* See Q24. 2) *What is next?* Name a real next step.
+**Likely follow-ups:** 1) *Which project are you proudest of?* See {{Q24}}. 2) *What is next?* Name a real next step.
 **Common mistakes:** Listing many tools you only watched videos on; no project; no plan.
 
 ### Q10 ⭐⭐⭐ 🟡 What from your HR experience will make you a better analyst than someone from a pure IT background?
@@ -227,7 +227,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *How will you know when it is fixed?* Give a measurable test, such as finishing a project on larger data. 2) *Any other weakness?* Have a second, smaller one ready.
 **Common mistakes:** Fake weaknesses; naming a weakness that rules you out of the job; no plan to fix it.
 
-### Q17 ⭐⭐ 🟢 Which analytics tools have you actually used, and for what?
+### Q17 ⭐⭐⭐ 🟢 Which analytics tools have you actually used, and for what?
 **Asked at:** commonly asked (no company-specific report found); tool questions appear in prep-site data analyst question lists (unverified).
 **What the interviewer is checking:** Whether your list is honest, and whether each tool is tied to a real task rather than a keyword.
 **Say this in the interview:** "I use [tool 1] daily for [task], I am comfortable with [tool 2] for [task], and I am still learning [tool 3], which I have used on [small project]." Three levels: daily, comfortable, learning.
@@ -260,8 +260,8 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Weak answer (what not to say):** "I handled a lot of data in Excel. It was very big and complicated and I learnt a lot."
 **Why it is weak:** No numbers, no steps, no lesson. The interviewer learns nothing.
 **Strong answer (template, speak it in your own words):** "The most data-heavy task was [task] covering [number of people / months / sources]. The data was messy because [real problem: duplicates, blanks, different formats]. I [steps: removed duplicates, matched IDs, built a pivot]. The result was [what was produced and who used it]. What I learnt was [lesson], and I now always [habit]."
-**Illustrative example, replace with your own true story:** "I once matched three months of attendance for about 480 employees against payroll (reconciliation). Some IDs were typed differently in the two files. I matched them with a lookup and found 38 late-mark records, about 8% of the 480 employees, that had not been reflected in salary. I learnt to check IDs and counts before any analysis, and to keep a note of every fix."
-**STAR breakdown:** Situation: reconciliation needed. Task: match two sources. Action: clean IDs, lookup, flag mismatches. Result: 38 records found; lesson about validation.
+**Illustrative example, replace with your own true story:** "I once matched three months of attendance for about 480 employees against payroll (reconciliation). Some IDs were typed differently in the two files. I matched them with a lookup and found that 38 of the 480 employees (about 8%) had late marks that were not reflected in salary. I learnt to check IDs and counts before any analysis, and to keep a note of every fix."
+**STAR breakdown:** Situation: reconciliation needed. Task: match two sources. Action: clean IDs, lookup, flag mismatches. Result: 38 employees with missed late marks found; lesson about validation.
 **If you have no direct experience:** Use a practice dataset: "The biggest dataset I handled was a public employee file of [rows] that I cleaned in Excel/SQL. I learnt that cleaning takes more time than charts." Say it was practice.
 **Likely follow-ups:** 1) *How did you know the data was correct?* Row counts before and after, spot checks against source. 2) *What would you automate?* The matching step, with a query or macro.
 **Common mistakes:** Claiming "big data" for 500 rows; skipping the data-quality problems (the interesting part); no lesson.
@@ -318,7 +318,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if the salary is lower than your current one?* Be honest about your limits without ultimatums: "I have planned for a transition; let us see the full offer." 2) *How long do you stay junior?* "Until I have shown I can own tasks; I will ask for feedback to know when."
 **Common mistakes:** Saying yes with no conviction; being quietly resentful in tone; saying you will be a manager soon.
 
-### Q24 ⭐⭐ 🟡 What is one project you did on your own to learn analytics, and what did you find?
+### Q24 ⭐⭐⭐ 🟡 What is one project you did on your own to learn analytics, and what did you find?
 **Asked at:** commonly asked (no company-specific report found); showing self-directed learning is advised in prep-site guides for HR analysts (unverified).
 **What the interviewer is checking:** That the project is real, that you can explain every step, and that you found something, not just built charts.
 **Say this in the interview:** "I took [dataset], asked [question], used [tools] to [steps], and found [finding]. If I did it again, I would [improvement]."
@@ -328,7 +328,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Illustrative example, replace with your own true story:** "I took a public HR attrition practice file of about 1,400 rows (illustrative) and asked who leaves. After cleaning blanks, I used SQL GROUP BY and a Power BI page. Attrition was highest among employees with short tenure and long overtime. It is only correlation in a practice file, so I would not claim a cause."
 **STAR breakdown:** Situation: wanted proof of skill. Task: answer a question from open data. Action: clean, query, visualise. Result: a finding with a stated limit.
 **If you have no direct experience:** Do not make up a project. Say "I have been working through [course] exercises; I am about to start a small project on [dataset]. Here is my plan." Then actually do one before the interview.
-**Likely follow-ups:** 1) *Can I see it?* Have a link or screenshots ready, only if true. 2) *What was the hardest part?* Data cleaning, with a specific example.
+**Likely follow-ups:** 1) *Can I see it?* Have a link or screenshots ready, only if true. 2) *What was the hardest part?* Data cleaning, with a specific example. 3) *Typical deep-dive chain:* "Why did you measure it that way?" then "Who would use this?" then "What if the data arrived late?" then "Did you use AI, and where was it wrong?"
 **Common mistakes:** Presenting a tutorial copy as your own; not knowing your own project's numbers; claiming causes from correlation.
 
 ### Q25 ⭐⭐ 🟡 How do you explain your decision to switch careers to someone who says you are throwing away your HR experience?
@@ -374,10 +374,10 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Honest duration, consistency, and whether you can manage time and still do your job well.
 **Say this in the interview:** "I have been learning for [true duration], about [hours] a week: [when, e.g. early mornings and weekends]. I keep my job first, and I track my progress with [practice/project]."
-**Weak answer (what not to say):** "I am learning for two years, very seriously, night and day." (When it was one month.)
+**Weak answer (what not to say):** "I have been learning for two years, very seriously, night and day." (When it was one month.)
 **Why it is weak:** An exaggerated duration is easy to catch with one follow-up, and "night and day" sounds unbalanced.
 **Strong answer (template, speak it in your own words):** "I started [month/year], so about [duration]. I study around [hours] a week, [schedule], and I protect my work hours. I check progress by [finishing a module / one practice project a month]. So far I have [honest list]."
-**Illustrative example, replace with your own true story:** "About four months. I do roughly 6 hours a week, a few evenings and one weekend slot, which is about 100 hours so far (6 hours times about 17 weeks, about 102). My job comes first; I never use office time. I have finished an Excel course and a SQL practice set and have one small project in progress." (Invented figures.)
+**Illustrative example, replace with your own true story:** "About four months. I do roughly 6 hours a week, a few evenings and one weekend slot, so roughly 100 hours so far (about 17 weeks). My job comes first; I never use office time. I have finished an Excel course and a SQL practice set and have one small project in progress." (Invented figures.)
 **STAR breakdown:** Point (duration, hours), Reason (schedule), Example (what it produced), Link back (consistency as a work habit).
 **If you have no direct experience:** If you have only just started, say so: "I started [recently], and here is my plan for the next 30 days." Truth about a short start is better than a stretched timeline.
 **Likely follow-ups:** 1) *Will you keep that pace if hired?* Yes, and it will shift to learning on the job. 2) *Does it affect your current job?* Not if the answer is truly no; do not claim it if it does.
@@ -617,3 +617,16 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if the connection fails?* Rejoin quickly, send a message, and offer to continue by phone. 2) *What if you cannot tell they understood?* Ask a short check-in question.
 **Common mistakes:** Speaking fast; reading from notes visibly; going silent when the line lags; not testing the setup.
 
+### Q47 ⭐⭐ 🟡 This is a one-way recorded interview: you get a question on screen, a short time to think and a time limit to answer. "Tell us about yourself and why analytics." How do you handle it?
+**Asked at:** typical format wording (our own, not a reported company question); generic vendor lists describe recorded one-way video screens (unverified, search snippets only). Check your invite for the actual rules.
+**What the interviewer is checking:** A clear, complete answer inside the time limit, with no interviewer to prompt you.
+**Say this in the interview:** "Read the prompt twice, note three keywords, give the point first, one true example, then a clear closing line before the timer ends."
+**Weak answer (what not to say):** "Um, hi, can you hear me? Where do I start? I was born in..." and the recording cuts off in the middle.
+**Why it is weak:** Time is lost on warm-up, there is no structure, and the key point never arrives.
+**Strong answer (template, speak it in your own words):** "I work in [current role] and I am moving into data analytics. In my work I [one data task you really did]. I then learnt [tool] and built [one small true project], where I found [finding]. I am applying for this role because [one reason from the job description]. Thank you."
+**Illustrative example, replace with your own true story:** "I work in HR operations and I am moving into data analytics. Each month I check attendance against payroll, and I liked finding why the two did not match. I learnt pivot tables and basic SQL, and built a small attendance summary on practice data. This role works with people data, which I already understand. Thank you." (About 30 seconds when read aloud; invented example.)
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**STAR breakdown:** Not a story question. Structure: who I am, one proof, why this role, closing line. If the prompt asks "tell us about a time", switch to Situation, Task, Action, Result, with most of the time on Action.
+**If you have no direct experience:** Practise on your phone: set a timer, record one answer, watch it once, fix one thing, record again. Say only true things about your learning.
+**Likely follow-ups:** 1) *Typical second prompts:* "Walk us through an analysis that changed a decision" or "Tell us about a time your analysis was wrong." Prepare a true story for each, or an honest how-I-would version. 2) *Can I retake it?* Rules differ by tool; read the instructions before you press record. 3) *Will a person check what I said?* Possibly, in a later round, so never say anything you cannot explain face to face.
+**Common mistakes:** Looking at your own picture instead of the camera; reading a script; a long warm-up; running over time; using outside help when the rules forbid it.

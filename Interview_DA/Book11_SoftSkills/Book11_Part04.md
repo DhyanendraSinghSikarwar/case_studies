@@ -1,6 +1,6 @@
 # Book 11 — Soft Skills, HR Round, GD & Career-Switch Story | Part 4: Communication: Explaining Data and Findings to Non-Technical People 🟢🟡🔴
 
-**Target:** 80 questions | **Actual:** 92 questions
+**Target:** 80 questions | **Actual:** 93 questions
 **Scope:** interview-room questions on explaining data and findings in speech and writing to non-technical people (HR heads, managers, finance, plant supervisors), including role-plays and numbers to say aloud; chart and dashboard design stay in Book 4 Part 8 and Book 8, analysis method in Book 8 Part 2.
 
 ### Q1 ⭐⭐⭐ 🟢 Tell me about a time you explained data, numbers or a finding to someone who was not comfortable with numbers.
@@ -225,7 +225,7 @@ Also state the relative change: (12 - 10) / 10 = 20% higher than before.
 **Illustrative example, replace with your own true story:** Project: attrition tracker (invented). Non-technical: "We wanted to know where we lose people. It is mostly in the first year, in two locations. I suggest we review onboarding there." Technical: "I used a 12-month employee extract, cleaned duplicate IDs and missing exit dates in Excel, calculated attrition by tenure band and location, and the limit is that exit reasons were mostly blank." Say this only if it is true for you. If you have no direct example, use the no-experience version below.
 **STAR breakdown (here: Point, Reason, Example, Link back to role):** Same project; version 1 = problem, finding, action; version 2 = data, method, checks, limits.
 **If you have no direct experience:** Use a course, Kaggle, or practice project you truly did, or an HR task (headcount reconciliation). Be honest that it is a practice project.
-**Likely follow-ups:** 1) *What did you drop for the non-technical?* Method names, tool details. 2) *What did you keep in both?* The finding and the action.
+**Likely follow-ups:** 1) *What did you drop for the non-technical?* Method names, tool details. 2) *What did you keep in both?* The finding and the action. 3) *Typical chain:* "Why that measure?" then "What if the data arrives late?" then "What would change your recommendation?"
 **Common mistakes:** Two identical versions; the technical one too vague; claiming a project you cannot explain in depth.
 
 ### Q15 ⭐⭐⭐ 🟡 Tell me about a time you presented findings to senior people. How did you prepare, and what was the outcome?
@@ -379,7 +379,7 @@ Q1: 18 leavers, average headcount 300 (6.0%). Q2: 27 leavers, average headcount 
 **Weak answer (what not to say):** "Attrition went up because people are unhappy with the new policy." (No data supports this.)
 **Why it is weak:** It states a cause as a fact; the data given has only totals.
 **Strong answer (template, speak it in your own words):** "Attrition rose from [6.0]% to [8.7]% quarter on quarter, from [18] to [27] leavers, while headcount was almost flat. That is [2.7] percentage points higher. I cannot yet tell you why from these totals. I would split it by [tenure, team, location, reason for leaving] to see whether it is one group or everywhere. I can bring that to you by [day]."
-**Illustrative example, replace with your own true story:** "Attrition went from 6.0% to 8.7%, which is 2.7 percentage points higher. Leavers went from 18 to 27, a rise of 9, or 50%, while headcount only grew from 300 to 310, about 3%. So the rise is real, not caused by a bigger team. I do not yet know why. I would first split the 27 leavers by tenure and team, because if most are first-year staff in one team, that points to a different action than a company-wide drop. I can show that to you on Thursday." (Rate = leavers divided by average headcount for the quarter. These are quarterly rates, not annual; do not compare them with an annual figure.)
+**Illustrative example, replace with your own true story:** "Attrition went from 6.0% to 8.7%, which is 2.7 percentage points higher. Leavers went from 18 to 27, a rise of 9, or 50%, while headcount only grew from 300 to 310, about 3%. So a bigger team does not explain the rise. I do not yet know why. I would first split the 27 leavers by tenure and team, because if most are first-year staff in one team, that points to a different action than a company-wide drop. I can show that to you on Thursday." (Rate = leavers divided by average headcount for the quarter. These are quarterly rates, not annual; do not compare them with an annual figure.)
 **STAR breakdown:** (Role-play, so use this structure.) Point: attrition up 2.7 percentage points. Reason: leavers up 50%, headcount about 3%, so not a size effect. Example: the split I would run. Link back to the role: say what I need and by when.
 **If you have no direct experience:** The structure works without any: number, comparison, honest limit, next step. Practise it aloud with a timer for 90 seconds.
 **Likely follow-ups:** 1) *Can you guess the reason?* "I can suggest hypotheses to test, like onboarding or a manager change, but I would not present them as findings." 2) *Is 8.7% high?* "I would compare with our own past quarters and, if available, our industry's published figures; I do not want to quote a benchmark from memory."
@@ -455,7 +455,7 @@ Q1: 18 leavers, average headcount 300 (6.0%). Q2: 27 leavers, average headcount 
 3. State the decision or action needed.
 4. Stop, and ask if they want more.
 5. Send a short written summary afterwards.
-**Worked example or script:** "Two minutes: attrition is 8.7% this quarter, up from 6.0%. I do not yet know the cause, and I need your approval to run exit interviews on the 27 leavers. If you agree, I will report back next Friday." (Invented numbers from the Q24 data.)
+**Worked example or script:** "Two minutes: attrition is 8.7% this quarter, up from 6.0%. I do not yet know the cause, and I need your approval to run exit interviews on the 27 leavers. If you agree, I will report back next Friday." (Invented numbers from the {{Q24}} data.)
 **Likely follow-ups:** 1) *What if they ask for detail?* Give it in one sentence at a time and check. 2) *What if they cut you short?* Give the one-sentence version straight away.
 **Common mistakes:** Starting with the background; reading a slide aloud; using terms like "standard deviation" without translation; leaving without a clear ask.
 
@@ -488,11 +488,11 @@ Q1: 18 leavers, average headcount 300 (6.0%). Q2: 27 leavers, average headcount 
 3. Use short sentences and local examples.
 4. Ask one person to explain it back.
 5. Send a short summary in the same language.
-**Worked example or script:** "For a plant-supervisor meeting, I would say in Hindi: 'Pichhle quarter mein 300 mein se 18 log gaye, is quarter mein 310 mein se 27. Matlab is quarter mein har 100 mein se lagbhag 9 log.' Then I would ask one supervisor to repeat it in his own words." (Numbers from the Q24 data: 27/310 = 8.7%, rounded to about 9 per 100. Language is a sample; use the one your audience speaks, and check the phrasing with a native speaker.)
+**Worked example or script:** "For a plant-supervisor meeting, I would say in Hindi: 'Pichhle quarter mein 300 mein se 18 log gaye, is quarter mein 310 mein se 27. Matlab is quarter mein har 100 mein se lagbhag 9 log.' Then I would ask one supervisor to repeat it in his own words." (Numbers from the {{Q24}} data: 27/310 = 8.7%, rounded to about 9 per 100. Language is a sample; use the one your audience speaks, and check the phrasing with a native speaker.)
 **Likely follow-ups:** 1) *What if you do not speak the regional language?* Ask a colleague to help present or translate and keep slides simple. 2) *Is English never useful?* Where the audience mixes, keep common business terms in English.
 **Common mistakes:** Insisting on English to look professional; machine-translating terms without checking; long sentences; no check that they understood.
 
-### Q31 ⭐⭐ 🟢 English is not my first language, a candidate might say. How do you make sure your spoken English is clear in a business discussion?
+### Q31 ⭐⭐ 🟢 English is not your first language. How do you make sure your spoken English is clear in a business discussion?
 **Asked at:** commonly asked (no company-specific report found); some firms run spoken-English or communication assessments (research/interview_processes.md mentions an Accenture communication assessment and a Cognizant online communication round; details unverified).
 **What the interviewer is checking:** Whether you are honest and practical about it, and whether you aim for clarity rather than perfect accent or fancy words.
 **Say this in the interview:** "I aim for clear, not fancy. I use short sentences, speak a little slower, and practise the sentences I use most often. If someone does not follow, I say it another way."
@@ -508,7 +508,7 @@ Q1: 18 leavers, average headcount 300 (6.0%). Q2: 27 leavers, average headcount 
 3. Learn 10 stock phrases ("The main point is...", "To summarise...", "Let me check I understood...").
 4. Speak with one friendly person each week and ask for feedback.
 5. Read aloud for ten minutes daily, a news article or your own mails.
-**Worked example or script:** "Let me say it simply. Attrition is 8.7% this quarter, up from 6.0%. I will check the reasons and come back to you on Friday." (Short sentences, one number, one promise. Numbers from the Q24 exercise data.)
+**Worked example or script:** "Let me say it simply. Attrition is 8.7% this quarter, up from 6.0%. I will check the reasons and come back to you on Friday." (Short sentences, one number, one promise. Numbers from the {{Q24}} exercise data.)
 **Likely follow-ups:** 1) *What if you cannot find a word?* Use a simpler word or describe it. 2) *Does it affect your work?* "No; I write clearly, and I check understanding in meetings."
 **Common mistakes:** Using long difficult words to impress; speaking too fast; apologising repeatedly; not preparing the first line.
 
@@ -1248,7 +1248,7 @@ Time plan (a suggestion): about 30 seconds for the answer, 2.5 minutes for the e
 **Likely follow-ups:** 1) *What if no one answers?* I name a likely question: "Some people ask whether this includes contract staff; it does not." 2) *What about in writing?* I add "tell me if anything is unclear" with an exact contact point.
 **Common mistakes:** "Does that make sense?" every minute; "Do you understand?"; asking a question and then not waiting.
 
-### Q78 ⭐ 🟡 Do you use AI tools to draft summaries or emails about findings? How do you make sure the message is still accurate and your own?
+### Q78 ⭐⭐ 🟡 Do you use AI tools to draft summaries or emails about findings? How do you make sure the message is still accurate and your own?
 **Asked at:** commonly asked (no company-specific report found); an emerging question in 2025-26 prep material (unverified, no company report found).
 **What the interviewer is checking:** Honest use of AI, protection of confidential data, and ownership of accuracy.
 **Say this in the interview:** "If I use it, I use it for wording only, never for the numbers, and never with confidential employee data unless the company has approved the tool. I check every figure against my own analysis and rewrite in my own voice."
@@ -1260,7 +1260,7 @@ Time plan (a suggestion): about 30 seconds for the answer, 2.5 minutes for the e
 **STAR breakdown:** Point: yes or no, truthfully. Reason: AI saves time on wording but may add errors. Example: what you do, step by step. Link back to the role: the analyst owns the accuracy and the confidentiality.
 **If you have no direct experience:** Say you have not used it for work. If true, say how you would approach it: check the company policy first, use it only for wording, verify all numbers.
 
-**Likely follow-ups:** 1) *What if the tool adds a claim you did not make?* Remove it. 2) *What if the company bans it?* Follow the policy.
+**Likely follow-ups:** 1) *What if the tool adds a claim you did not make?* Remove it. 2) *What if the company bans it?* Follow the policy. 3) *Typical chain:* "Where was it wrong?" then "How did you catch it?" then "What data do you never paste in?" Give one true case, or say you have not had one and describe your check.
 **Common mistakes:** Pasting employee data into a public tool; not checking numbers; sending text that does not sound like you; claiming never to use it when you do.
 
 ### Q79 ⭐ 🟡 How would you explain a chart you built to a person who is colour-blind or who cannot see the screen on a phone call?
@@ -1492,7 +1492,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 3. Persuade only on matters where you have solid evidence and the decision needs a push.
 4. Respect that the decision belongs to the business owner.
 
-**Worked example or script:** "The data shows [fact: 27 leavers on average headcount 310, so 8.7%]. I would advise checking exit reasons at two plants. If we do nothing, [risk, if supported]. The decision on action is yours." (Numbers from the Q24 exercise; 27/310 = 8.7%.)
+**Worked example or script:** "The data shows [fact: 27 leavers on average headcount 310, so 8.7%]. I would advise checking exit reasons at two plants. If we do nothing, [risk, if supported]. The decision on action is yours." (Numbers from the {{Q24}} exercise; 27/310 = 8.7%.)
 
 **Likely follow-ups:**
 - *Which is your job?* Inform and advise; persuasion only with clear evidence.
@@ -1606,3 +1606,47 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Getting defensive, claiming the data is always right, and not offering a way to check.
 
+### Q93 ⭐⭐ 🟡 Here is a query you wrote. Explain what it does, and what it tells us, to a manager who does not know SQL.
+**Asked at:** typical live-round follow-up (our own wording, not a reported company question).
+**What the interviewer is checking:** Whether you understand your own query, can say it without code words, and do not claim more than the result shows.
+**Say this in the interview:** "I say what question it answers, who is counted and who is left out, what one row means, the main result, and one limit."
+
+Sample table `leavers` (invented; one row per person who left):
+
+| emp_id | department | months_in_company |
+|---|---|---|
+| 1 | Sales | 3 |
+| 2 | Sales | 5 |
+| 3 | Sales | 8 |
+| 4 | Sales | 11 |
+| 5 | Sales | 30 |
+| 6 | Support | 2 |
+| 7 | Support | 6 |
+| 8 | Support | 9 |
+| 9 | Finance | 7 |
+| 10 | Finance | 26 |
+
+```sql
+SELECT department, COUNT(*) AS leavers
+FROM leavers
+WHERE months_in_company < 12
+GROUP BY department
+ORDER BY leavers DESC;
+```
+
+Result:
+
+| department | leavers |
+|---|---|
+| Sales | 4 |
+| Support | 3 |
+| Finance | 1 |
+
+**Weak answer (what not to say):** "It selects department and count star from leavers, where months is less than twelve, then group by and order by."
+**Why it is weak:** It reads the code aloud; the manager learns neither the question nor the answer.
+**Strong answer (template, speak it in your own words):** "This answers [the business question]. It looks only at [who is included]. Each line of the result is [one group]. The main point is [finding with a number]. It does not show [limit], so before acting I would check [next step]."
+**Worked example or script:** "This counts people who left within their first year, department by department, with the biggest number first. Sales has the most: 4 of the 8 early leavers. These are counts, not rates, so a large team can look worse simply because it is large. I would add the number of people in each department before saying Sales has a bigger problem."
+**STAR breakdown (here: Point, Reason, Example, Link back to role):** Point: the question and the answer. Reason: the manager decides from meaning, not code. Example: the Sales script and its limit. Link back to the role: analysts explain their own queries every week.
+**If you have no direct experience:** This is a live task, so no story is needed. Practise on any query you wrote while learning: say the question, the filter, one row, the result and the limit in under a minute.
+**Likely follow-ups:** 1) *Who is left out?* Anyone who left after 12 months or more, and everyone still employed. 2) *What if two departments tie?* Their order between themselves is not fixed unless I add a second sort column, such as department name. 3) *Would a department with no early leavers appear?* No; to show it with zero I would start from a list of departments and join to it. 4) *How would you check the total?* Count the rows with less than 12 months: 8, which equals 4 + 3 + 1.
+**Common mistakes:** Reading the syntax; using words like "aggregate" with a manager; calling a count a rate; forgetting to say who was filtered out.

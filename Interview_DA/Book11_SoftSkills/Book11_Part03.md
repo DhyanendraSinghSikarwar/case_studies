@@ -1,6 +1,6 @@
 # Book 11 — Soft Skills, HR Round, GD & Career-Switch Story | Part 3: Behavioural (STAR) Questions 🟢🟡🔴
 
-**Target:** 90 questions | **Actual:** 90 questions
+**Target:** 90 questions | **Actual:** 91 questions
 **Scope:** behavioural ("tell me about a time") and STAR-method questions for a 0-3 year analyst or HR career switcher, including no-experience variants and follow-up probes; Amazon Leadership Principle questions are in Part 11.
 
 ### Q1 ⭐⭐⭐ 🟢 What is the STAR method, and how will you use it to answer behavioural questions in this interview?
@@ -15,7 +15,7 @@
 - Result: what changed, with a number if you honestly have one, plus what you learned.
 
 **Plan / steps:**
-1. Before the interview, pick 6 to 8 true stories from your work, study or projects (a mistake, a conflict, a deadline, a data-based decision, a time you learned something new; see Q32).
+1. Before the interview, pick 6 to 8 true stories from your work, study or projects (a mistake, a conflict, a deadline, a data-based decision, a time you learned something new; see {{Q32}}).
 2. For each, write one line for S, one for T, three for A, one for R. Keep notes, not a script.
 3. Practise aloud until each story fits in about 2 minutes.
 4. In the interview, listen for the theme (teamwork, failure, pressure) and pick the story that fits.
@@ -102,6 +102,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:**
 - "What did your manager say?" Answer honestly and calmly.
 - "What would you do differently?" Describe the exact new check.
+- Typical chain: "How did you find it?" then "Who did you tell, and when?" then "Has it happened again?" Answer each in one true line.
 
 **Common mistakes:** blaming others; choosing a trivial mistake; skipping the fix and the prevention step.
 
@@ -140,6 +141,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:**
 - "How did you check the data was reliable?" Mention a sanity check.
 - "What tool did you use?" Name only the tool you really used.
+- Also asked as "Walk me through an analysis that changed a decision." Typical chain: "Why that measure?" then "Who acted on it?" then "What would have changed your mind?"
 
 **Common mistakes:** no actual number; claiming a huge business impact; unclear link between data and decision.
 
@@ -254,6 +256,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:**
 - "What would you do differently?" One concrete improvement.
 - "Which part are you proudest of?" Your own contribution.
+- Typical chain: "What did you decide yourself?" then "What went wrong?" then "What if you had half the time?"
 
 **Common mistakes:** describing the team's project with no "I"; choosing a project without a real challenge; skipping the result.
 
@@ -342,7 +345,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Illustrative example, replace with your own true story:** "Our manager felt people were leaving too much. I took the exit list for the year: 48 exits from a headcount of 400, so 12% attrition. I then split exits by months of service and found 20 of the 48 (about 42%, rounded) left within six months. I showed this in a simple chart, and the team added a check-in at month three for new joiners."
 Say this only if it is true for you. If you have no direct example, use the no-experience version below.
 **STAR breakdown:** Situation: concern about attrition. Task: find out where it was happening. Action: counted, split by months of service, charted. Result: clear finding and a small action.
-**If you have no direct example:** Use a portfolio or course project (see Q30) and say it was a practice dataset. A true practice project beats an invented job story.
+**If you have no direct example:** Use a portfolio or course project (see {{Q30}}) and say it was a practice dataset. A true practice project beats an invented job story.
 
 **Likely follow-ups:**
 - *How did you check the numbers?* Counts matched the source, totals added up, spot checks.
@@ -558,7 +561,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Talking only about what you said, not what they learnt; too technical; no check.
 
-### Q30 ⭐⭐ 🟢 You have no formal analytics job experience. Tell me about a project you did on your own (course, portfolio or work-related) and what you did in it.
+### Q30 ⭐⭐⭐ 🟢 You have no formal analytics job experience. Tell me about a project you did on your own (course, portfolio or work-related) and what you did in it.
 **Asked at:** commonly asked of career switchers (no company-specific report found).
 **What the interviewer is checking:** proof of real skills: can you plan a project, handle messy data and explain the result?
 **Say this in the interview:** Use a true project. Say it was a practice project, then walk through question, data, steps, finding and what you would do next. Own your part.
@@ -575,6 +578,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 - *What was the hardest part?* Messy data or choosing the right question.
 - *How did you check your results?* Counts, totals and a second look.
 - *Can I see it?* Have a link ready.
+- *Typical deep-dive chain:* "Why did you group it that way?" then "What if new data arrived late?" then "Did you use AI, and where was it wrong?"
 
 **Common mistakes:** Presenting a tutorial copy as your own; listing tools without a question; no finding; claiming it was real company data.
 
@@ -587,7 +591,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "At [workplace or situation] we needed [a task] and I did not know [tool]. I set a small goal: [one concrete output]. I spent [time per day] on [course or practice], using [real or sample data] instead of only watching. When stuck I [searched, asked a colleague]. After [time period] I delivered [output], and now I use it [how often]. I am learning SQL the same way for this role."
 **Illustrative example, replace with your own true story:** "Our attendance report was built by hand in Excel and took about 3 hours each week. I decided to learn pivot tables and basic formulas. I set a goal of one working summary in two weeks, practised 30 minutes a day on last month's data, and had a colleague check my totals. The new report took about 30 minutes, and I now teach the new joiners."
 **STAR breakdown:** Situation: manual weekly attendance report. Task: reduce effort, but I lacked the skill. Action: small goal, daily practice on real data, peer check. Result: report time fell from 3 hours to 30 minutes (invented numbers).
-**If you have no direct experience:** Use a self-study example: an online course, a practice dataset, a small project you built after hours. Say exactly what you built and how you checked it. Say this only if it is true for you; if you have no direct example, use this version.
+**If you have no direct experience:** Use a self-study example: an online course, a practice dataset, a small project you built after hours. Say exactly what you built and how you checked it. Say only what is true for you.
 **Likely follow-ups:** "How did you know you had learned it?" Answer: I produced a result a colleague could check and use. "What will you learn next?" Answer: [the specific tool the job needs], with a plan for the first month.
 **Common mistakes:** Naming a tool but no output; claiming expert level after one course; making up a dramatic story when a small true one is more believable.
 
@@ -637,7 +641,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "In [situation] I noticed [what looked off] in [report]. I checked it against [source] and confirmed [the size of the gap]. I told [owner] privately the same day, with [evidence], and suggested a fix. We told the people using it and sent the corrected version. Then I added [a simple check]. The result was [what changed]."
 **Illustrative example, replace with your own true story:** "A monthly headcount report showed 520 employees. While matching it to the payroll list I saw some names twice. I counted 48 duplicates, so the true figure was 472, which means the report had overstated headcount by about 10 percent (48 divided by 472). I told the report owner that morning with a list of the duplicate IDs, we sent a corrected sheet to everyone who had received it, and I added a duplicate-ID check before each month's report."
 **STAR breakdown:** Situation: report already in use with a wrong headcount. Task: get it corrected without causing panic. Action: verify, tell owner privately, notify users, add check. Result: corrected figure (472) shared the same day, duplicate check added (invented numbers).
-**If you have no direct experience:** Use a smaller true case (a typo in your own spreadsheet that you caught), or answer with the approach: verify, tell the owner, correct, prevent. Say this only if it is true for you; if you have no direct example, use the no-experience version.
+**If you have no direct experience:** Use a smaller true case (a typo in your own spreadsheet that you caught), or answer with the approach: verify, tell the owner, correct, prevent. Say only what is true for you.
 **Likely follow-ups:** "What if people had already made decisions on it?" Answer: tell them quickly, explain the impact, and let them decide what to redo.
 **Common mistakes:** Blaming; sitting on the error; fixing quietly without telling those who used the wrong number; no prevention step.
 
@@ -650,7 +654,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "In [situation], [person] concluded [claim]. I understood why: [their reason]. But the data I had seen suggested [different picture]. I asked if we could look at [the data] together, showed [one simple comparison], and asked what I might be missing. In the end we [agreed on what], and [result]."
 **Illustrative example, replace with your own true story:** "A senior colleague said attrition had jumped to 18 percent (27 exits out of about 150 employees). When I checked the exit list, 9 of the 27 were contract end dates, not resignations. Counting only resignations gave 18 exits out of 150, which is 12 percent. I showed this in a small table and asked if we should report the two numbers separately. We agreed to show both, labelled clearly."
 **STAR breakdown:** Situation: attrition figure presented as 18 percent. Task: raise a concern about the conclusion. Action: listened, checked data, showed one comparison, asked for their view. Result: reported both figures, 18 percent total exits and 12 percent resignations (invented numbers).
-**If you have no direct example:** Describe a smaller disagreement from study or a team project, or say how you would do it: understand their reasoning, check the data, show one clear comparison, invite their view. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Describe a smaller disagreement from study or a team project, or say how you would do it: understand their reasoning, check the data, show one clear comparison, invite their view. Say only what is true for you.
 **Likely follow-ups:** "What if they still disagreed?" Answer: note both views respectfully and accept the decision.
 **Common mistakes:** Making it a fight; overloading with charts; no mention of the other person's reasonable view; ending without a clear outcome.
 
@@ -663,7 +667,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "I was working on [task] when [person] asked for [new urgent thing] because [reason]. I first checked [what exactly was needed and by when]. Then I looked at what I was already doing, decided [what could wait], and told [who] about the delay. I finished [new task] by [time], then went back to the first one. What I took from it was [lesson]."
 **Illustrative example, replace with your own true story:** "I was preparing the monthly joiner report when my manager asked for an urgent list of employees missing mandatory documents for an audit the next morning. I asked what format and which fields she needed, told the report's audience it would come a day later, built the list from the tracker, and double-checked it against 10 sample records. The audit list went out that evening and the joiner report the next day."
 **STAR breakdown:** Situation: routine report interrupted by an urgent audit request. Task: deliver the urgent item without losing the routine one. Action: clarified the need, communicated the delay, checked quality. Result: both delivered, one a day late with notice.
-**If you have no direct example:** Use a study or personal-project change (a deadline moved), or explain your approach: clarify, re-rank, tell people, deliver. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Use a study or personal-project change (a deadline moved), or explain your approach: clarify, re-rank, tell people, deliver. Say only what is true for you.
 **Likely follow-ups:** "How do you decide what to drop?" Answer: ask the manager the impact and deadline of each. "What if everything is urgent?" Answer: ask the manager to rank them.
 **Common mistakes:** Saying yes to everything; not telling anyone about the delayed task; complaining about the manager.
 
@@ -676,7 +680,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "I had [task A] due [time] and [task B] due [time]. I compared them on [impact] and [deadline] and checked with [manager or owner]. I decided [A] first because [reason]. I told the owner of [B] straight away and gave a new time of [time]. I delivered [A] on time and [B] by the new time. Since then, I [habit I built]."
 **Illustrative example, replace with your own true story:** "On a Friday I had a payroll variance check (comparing this month's pay with last month's to spot odd changes) due by 3 pm and a request for a new-joiner dashboard due the same day. Payroll affected salary release, so I did it first and told the dashboard requester it would be Monday morning, with a draft of the layout that afternoon. Payroll was verified by 2:30 pm and the dashboard went out Monday at 10 am."
 **STAR breakdown:** Situation: two same-day deadlines. Task: decide order and manage expectations. Action: ranked by impact, informed the waiting requester, offered a draft. Result: critical task on time, other delivered on new agreed time (invented times).
-**If you have no direct example:** Use a study clash (two assignments) or describe your method: list both, rank by impact and deadline, ask the owner, tell the other person early. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Use a study clash (two assignments) or describe your method: list both, rank by impact and deadline, ask the owner, tell the other person early. Say only what is true for you.
 **Likely follow-ups:** "Was the other person unhappy?" Answer: say honestly how they reacted and what you did. "Would you do anything differently?" Answer: raise the clash earlier.
 **Common mistakes:** Claiming you never miss anything; no reason for the choice; telling the waiting person late.
 
@@ -689,7 +693,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "[Manager] asked for [request] by [time]. I understood the goal was [real purpose], but I estimated it needed [time or effort] because [reason]. I did not just say no. I proposed [option 1: smaller version by the deadline] and [option 2: full version later]. We agreed on [choice], and I gave [update schedule]. The result was [what happened]."
 **Illustrative example, replace with your own true story:** "My manager wanted a full attrition analysis by department in one day. I knew the exit data was not yet clean. I said I could give a headline attrition rate for the whole company by end of day (a quick, safe number) and the department split in two days once I had cleaned the data. He agreed, and the headline was ready that evening."
 **STAR breakdown:** Situation: request that did not fit the time or data. Task: set realistic expectations without refusing. Action: found the real goal, offered two options, agreed a plan. Result: a useful headline on time, full detail later.
-**If you have no direct example:** Explain how you would do it, using the same steps, and mention a smaller true case (an unrealistic group-project plan, for instance). Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Explain how you would do it, using the same steps, and mention a smaller true case (an unrealistic group-project plan, for instance). Say only what is true for you.
 **Likely follow-ups:** "What if he insisted?" Answer: I would do my best, flag the risk in writing, and keep him updated. "How did it affect the relationship?" Answer: say honestly.
 **Common mistakes:** Complaining; saying "I said no"; no alternative offered; no mention of the real goal.
 
@@ -702,7 +706,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "In [role or situation] I worked with [type of data, for example salary or performance records]. I protected it by [keeping files in a restricted folder], [sharing only with people who needed it], [using passwords or secure links, not personal email], and [removing names when sharing summaries]. When [someone asked for more than they needed], I [checked with my manager first]. Nothing was leaked, and I kept the same habits when I started working with data tools."
 **Illustrative example, replace with your own true story:** "While preparing a salary-revision file, I kept it in a folder only three people could open, replaced employee names with IDs in the working copy, and shared the final totals, not the individual rows, with finance. When a team lead asked to see one colleague's figure, I politely said I would need approval from HR head first."
 **STAR breakdown:** Situation: sensitive salary file. Task: keep it safe. Action: restricted access, anonymised, shared minimum, asked approval. Result: no leakage, finance got what they needed.
-**If you have no direct example:** Describe your habits and how you would apply them to analytics data: anonymise, least access, secure sharing, follow company policy. Do not describe real people or companies. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Describe your habits and how you would apply them to analytics data: anonymise, least access, secure sharing, follow company policy. Do not describe real people or companies. Say only what is true for you.
 **Likely follow-ups:** "What if a senior asked for data you should not share?" Answer: politely decline until proper approval, and tell my manager.
 **Common mistakes:** Giving real names or figures; saying "I just don't talk about it"; ignoring digital habits.
 
@@ -715,7 +719,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "In [situation], I was asked to [request]. It did not feel right because [reason]. I asked [clarifying question] to be sure I understood. I explained my concern calmly: [what you said], and suggested [honest alternative]. When [the outcome], I [what you did, including escalating if needed]. I learned [lesson]."
 **Illustrative example, replace with your own true story:** "I was asked to adjust an attendance record so that a colleague would not lose pay for a day. I said I understood the situation but I could not change a record without proof. I suggested he apply for a leave regularisation through the proper approval, and I helped him fill the form. The manager approved it two days later."
 **STAR breakdown:** Situation: request to alter a record. Task: stay honest without hurting a colleague. Action: said no politely, offered the proper route, helped. Result: approved legitimately.
-**If you have no direct example:** It is fine to say you have not faced a serious case. Then give your approach: clarify, say concerns, offer a proper alternative, escalate if needed. Never invent a dramatic story. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** It is fine to say you have not faced a serious case. Then give your approach: clarify, say concerns, offer a proper alternative, escalate if needed. Never invent a dramatic story. Say only what is true for you.
 **Likely follow-ups:** "What if your manager insisted?" Answer: I would ask for it in writing or approval from the next level, and I would not falsify data. "Would you report it?" Answer: if serious, through the company's proper channel (policy specifics vary, confirm the process).
 **Common mistakes:** Making someone a villain; saying you would do it anyway; sharing company names or real people.
 
@@ -728,7 +732,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "In [situation], [task] was taking [before: time, errors or cost]. I [what you did]. After that it took [after]. That is a change of [calculation, for example hours saved per week]. I know the number because [how measured]. Since then [what continued]."
 **Illustrative example, replace with your own true story:** "Our weekly attendance summary took about 3 hours by hand. I built a simple template with formulas, and it took about 30 minutes. That saves 2.5 hours a week, about 83 percent less time (2.5 divided by 3), and over four weeks about 10 hours. I measured it by noting the time before and after across a month."
 **STAR breakdown:** Situation: slow manual report. Task: cut the time. Action: built a template with formulas. Result: 3 hours to 30 minutes, 83 percent less, 10 hours saved in four weeks (invented numbers).
-**If you have no direct example:** Use a study or project number (for example, a practice dataset where you cleaned 5 percent bad rows), or estimate honestly: "I did not formally measure it, but I estimate it saved about X because Y." Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Use a study or project number (for example, a practice dataset where you cleaned 5 percent bad rows), or estimate honestly: "I did not formally measure it, but I estimate it saved about X because Y." Say only what is true for you.
 **Likely follow-ups:** "How did you measure it?" Answer: before and after timing or counts. "Is the number reliable?" Answer: say what it covers and what it does not.
 **Common mistakes:** Inflating numbers; giving a percentage without the base; no before figure; claiming credit for team results.
 
@@ -741,7 +745,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "In [situation], [problem] was happening and no one owned it. I offered to coordinate. I [listed tasks], asked each person which part suited them, set [a simple check-in], and handled [my own part]. When [problem], I [what you did]. We finished [result], and [what others said or what changed]."
 **Illustrative example, replace with your own true story:** "Our onboarding for four new joiners was disorganised. I offered to coordinate, made a simple checklist, split tasks among three colleagues, and held a five-minute check-in each morning. All four joiners had their access and documents ready on day one."
 **STAR breakdown:** Situation: messy onboarding with no owner. Task: take initiative without authority. Action: checklist, shared tasks, daily check-in. Result: all four ready on day one (invented numbers).
-**If you have no direct example:** Use college, volunteering or community events, or a group project where you organised. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Use college, volunteering or community events, or a group project where you organised. Say only what is true for you.
 **Likely follow-ups:** "What if someone did not cooperate?" Answer: talk privately, understand why, adjust the task. "Did you enjoy leading?" Answer: honestly, and say what you learned.
 **Common mistakes:** Saying "I" for everything and no credit to others; vague scope; no result.
 
@@ -754,7 +758,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "At [time of year or event], we had [deadline] with [reason it was fixed, such as a payroll cut-off]. I worked [extra hours or a weekend] because [reason]. I planned [the order of tasks], took [short breaks, slept properly], and told my family or manager [how]. We finished [result]. Afterwards I suggested [a change], so next time the work is spread out."
 **Illustrative example, replace with your own true story:** "At month-end we had a payroll cut-off on Monday morning, and a late attendance correction arrived on Friday. I worked one Saturday for about five hours, did the hardest checks first, and took a proper break at lunchtime. Payroll closed on time, and I proposed an earlier cut-off for attendance corrections."
 **STAR breakdown:** Situation: fixed payroll deadline and late data. Task: finish on time. Action: planned order, worked one weekend, protected energy. Result: closed on time, process change proposed.
-**If you have no direct example:** Use a study or exam period, or explain honestly that you prefer to plan but are ready to put in extra effort when the work truly needs it. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Use a study or exam period, or explain honestly that you prefer to plan but are ready to put in extra effort when the work truly needs it. Say only what is true for you.
 **Likely follow-ups:** "Would you do it regularly?" Answer: when needed yes, but I would fix the cause if it keeps happening. "How do you avoid burnout?" Answer: plan, rest, and raise problems early.
 **Common mistakes:** Bragging about overwork; blaming the team; saying you never cope badly; no prevention.
 
@@ -767,7 +771,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "We needed [deliverable] by [short deadline]. I decided [the critical checks] could not be skipped, such as [example], but [nice-to-have items] could wait. I did [quick check method] and told [stakeholder] clearly what was covered and what was not. We delivered [on time], and I completed [the rest] afterwards."
 **Illustrative example, replace with your own true story:** "A manager needed a quick list of 40 candidates for next day's interviews. I checked every candidate's contact details and interview slot, which was critical, and skipped formatting polish. I noted that experience details were not fully verified. The list went out in an hour with no wrong contacts, and I cleaned the formatting afterwards."
 **STAR breakdown:** Situation: urgent candidate list. Task: be fast but correct where it matters. Action: checked critical fields, deferred polish, flagged limits. Result: delivered in an hour, no errors in critical fields (invented numbers).
-**If you have no direct example:** Use a study example or explain your rule: never skip checks that could cause harm, simplify the rest, and state limits openly. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Use a study example or explain your rule: never skip checks that could cause harm, simplify the rest, and state limits openly. Say only what is true for you.
 **Likely follow-ups:** "How do you decide what is critical?" Answer: what would cause real damage if wrong. "Ever delivered something with an error?" Answer: be honest and say how you fixed it.
 **Common mistakes:** Choosing one side only; hiding the limits of a quick job; no example of a specific check.
 
@@ -780,7 +784,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Strong answer (template, speak it in your own words):** "[Person] told me [feedback], and my first reaction was that it was unfair because [reason]. I did not argue. I asked for [an example] so I could understand. I found that [part that was fair or a misunderstanding]. I [what you changed or how you explained your side], and later [result]. I now [habit]."
 **Illustrative example, replace with your own true story:** "My manager said my weekly report was often late. I felt it was unfair because the data arrived late from another team. I asked for specific examples, and we found 2 of the last 5 reports were late for that reason, but 1 was my own delay. I agreed to send an early draft and flagged the data delay to the other team. The next month, all reports were on time."
 **STAR breakdown:** Situation: feedback of late reports. Task: respond constructively. Action: asked for examples, accepted my part, raised the cause. Result: improved, on time the next month (invented numbers).
-**If you have no direct example:** Use a feedback moment from study or training, or describe your approach: listen, ask for specifics, separate fair from unfair, respond politely. Say this only if it is true for you; if you have no direct example, use that version.
+**If you have no direct example:** Use a feedback moment from study or training, or describe your approach: listen, ask for specifics, separate fair from unfair, respond politely. Say only what is true for you.
 **Likely follow-ups:** "Was the feedback actually unfair?" Answer: partly or fully, honestly. "How do you ask for feedback now?" Answer: with specific questions.
 **Common mistakes:** Proving the manager wrong; picking a trivial feedback that shows nothing; saying you take all feedback perfectly.
 
@@ -1044,7 +1048,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Weak answer (what not to say):** "I once had to choose between two tasks and I went with my gut. It worked out fine."
 **Why it is weak:** "Gut" and "fine" give no reasoning and no evidence.
 **Strong answer (template, speak it in your own words):** "The toughest decision was [the decision], because [why it was hard, for example both options had a cost]. I based it on three things: [fact or data 1], [fact or data 2] and [advice from whom]. I chose [option] because [reason]. I told [who] about it and the risk I was accepting. The result was [outcome], and looking back [what I learned]." Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**Illustrative example, replace with your own true story:** Two days before payroll close, I noticed that 6 employees' attendance data looked wrong. Holding payroll would delay everyone; running it could underpay 6 people. I checked the source sheet, found the biometric file had missed one shift upload, and asked my manager. We ran payroll on time and paid the 6 people the correct amount in an extra small payroll run two days later. I wrote down the cause and added a checklist step for the upload.
+**Illustrative example, replace with your own true story:** Two days before payroll close, I noticed that 6 employees' attendance data looked wrong. Holding payroll would delay everyone; running it could underpay 6 people. I checked the source sheet, found the biometric file had missed one shift upload, and asked my manager. We ran payroll on time for everyone else and paid those 6 the correct amount in a small extra run two days later. I wrote down the cause and added a checklist step for the upload.
 **STAR breakdown:** Situation: two options, a deadline, a real cost either way. Task: decide responsibly. Action: gathered facts, consulted the right person, chose, communicated the risk. Result: outcome plus a lesson or a process fix.
 **If you have no direct experience:** Use an academic, personal or volunteer decision. Or answer as a method: "I list the options, check what data I can get quickly, ask someone who knows more, decide, and write down my reason so I can review it later."
 **Likely follow-ups:** 1) *Would you decide the same way today?* Say what you would keep and what you would change. 2) *What if the data had been missing?* I would say what I knew, what I assumed, and ask for a decision-maker's view.
@@ -1057,7 +1061,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Weak answer (what not to say):** "I have never really been wrong with a senior. Once the number was off, but it was because the data was bad."
 **Why it is weak:** It denies the mistake and blames the data, which sounds defensive.
 **Strong answer (template, speak it in your own words):** "I was [doing task] when I realised [what was wrong] was my mistake: I had [specific error]. I went to [senior person] the same day and said, 'I made an error in [item]. This is the effect, and this is how I plan to fix it.' I corrected it by [action] and told [affected people]. Since then I [new check or habit]. It was uncomfortable, but [senior's reaction or outcome]." Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**Illustrative example, replace with your own true story:** I sent the monthly attrition figure to the HR head: 21 exits on a headcount of 500, which is 4.2%. Next morning I noticed that 4 of those exits were contract workers who should have been excluded, so the right figure was 17 out of 500, which is 3.4%. I called her before the leadership meeting, explained the slip, sent the corrected sheet with the exclusion rule written on it, and now I run a two-line checklist (who is included, which dates) before sending any figure.
+**Illustrative example, replace with your own true story:** I sent the monthly attrition figure to the HR head: 21 exits on a permanent headcount of 500, which is 4.2%. Next morning I noticed that 4 of those exits were contract workers who should have been excluded, so the right figure was 17 out of 500, which is 3.4%. I called her before the leadership meeting, explained the slip, sent the corrected sheet with the exclusion rule written on it, and now I run a two-line checklist (who is included, which dates) before sending any figure.
 **STAR breakdown:** Situation: my own error found after sending or using it. Task: tell my senior and limit damage. Action: spoke up fast, brought a fix not just a problem, informed affected people. Result: corrected number or action plus a new habit.
 **If you have no direct example:** Pick a smaller true mistake (a wrong formula, a missed date) and tell it honestly. If truly none: "I cannot recall one with a senior, but my rule is to tell them early with the fix ready, because a late surprise costs more than an early correction."
 **Likely follow-ups:** 1) *How did they react?* Say it truthfully, even if they were annoyed. 2) *Did it happen again?* Only claim "no" if it is true; describe the check that prevents it.
@@ -1429,3 +1433,16 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if you blank?* "Ask for a moment to think; it is fine." 2) *Can one story serve many questions?* Yes, if you change the angle honestly.
 **Common mistakes:** Reciting a story that does not answer the question; changing facts to fit; refusing to answer; using the same story repeatedly in one interview.
 
+### Q91 ⭐⭐ 🟡 Tell me about a time your analysis or conclusion turned out to be wrong. How did you find out?
+**Asked at:** typical behavioural wording (no company-specific report found); a generic one-way video question list includes "a time your analysis was wrong" (unverified, search snippet only).
+**What the interviewer is checking:** Whether you test your own conclusions, admit a wrong one openly, and change how you work. This is different from a typing or data error: the numbers can be right and the reading wrong.
+**Say this in the interview:** "Say what you concluded, what showed it was wrong, what you told people, and the check you now do before drawing a conclusion."
+**Weak answer (what not to say):** "My analysis has not been wrong. I double-check everything."
+**Why it is weak:** Anyone who has analysed anything has misread something; denial suggests you do not test your own work.
+**Strong answer (template, speak it in your own words):** "I concluded that [finding]. Then [a question, new data or a check] showed that [what I had missed, for example the group mix, a season, or a changed definition]. I told [who] the same day, showed the corrected view and said what we could and could not claim. Now I [specific check] before I state a cause."
+**Illustrative example, replace with your own true story:** "I reported that one team had an exit problem: 6 of its 20 people had left (30%), against 36 of 200 elsewhere (18%). A colleague asked how new the team was. Half of that team were in their first year, against 20% elsewhere. When I split by tenure, both groups showed the same rates: 50% for first-year staff and 10% for everyone else. So the mix of new joiners explained the gap, not the team. I told my manager, replaced the slide with the split, and now I check group mix before comparing rates." (Invented numbers; the groups are small, so treat any conclusion with caution.)
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**STAR breakdown:** Situation: I stated a finding. Task: make sure people did not act on a wrong reading. Action: checked, split the data, told the manager, corrected the slide. Result: the conclusion changed and a new check became routine.
+**If you have no direct experience:** Use a course or practice project where a second check changed your reading. If you have none, say: "I have not had this at work. Before I state a cause I check group mix, the time period and the definition, and if I find I was wrong I say so at once."
+**Likely follow-ups:** 1) *Had anyone acted on it?* Answer truthfully and say what you did about it. 2) *How did it feel to say so?* One honest line, then the fix. 3) *What if a senior person liked your first answer?* Show the split calmly and let the numbers speak; see also {{Q63}}. 4) *Was it an AI tool that misled you?* Then tell that story instead; see {{Book 9 Part 12 Q14}}.
+**Common mistakes:** Choosing a typing slip when asked about a conclusion; blaming the data; no new check; claiming a cause in the corrected version too.
