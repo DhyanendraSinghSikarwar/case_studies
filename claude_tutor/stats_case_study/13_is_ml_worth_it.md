@@ -21,13 +21,13 @@ The data is simulated. It is not real customer data. There are about forty thous
 With the leaked flag, boosting scored about zero point nine six on A U C. Without it, about zero point seven seven, almost the same as today's scorecard.
 On the latest six months, today's scorecard scored zero point seven seven one. The improved logistic model scored zero point seven eight seven. Boosting scored zero point seven seven nine.
 The improved logistic model is worth about two hundred and forty five lakh rupees a year more than today's scorecard, though the range is wide.
-Boosting showed about thirty nine lakh more than that, but the range includes zero, and the chance that it covers its extra running cost is under half.
+Boosting was worth about thirty nine lakh a year more than the improved logistic model, but the range includes zero, and the chance that it covers its extra running cost is under half.
 
 ## What the business should do
 Reject the machine learning proposal as submitted. Put in the improved logistic scorecard. Run boosting quietly alongside as a challenger, and review in twelve months. Require every future proposal to beat a good statistical model on later data and to pay for itself.
 
 ## Limits
-The data is simulated and covers only approved applicants, so we do not know how rejected ones would behave. There is one six month test window. Boosting was tuned only modestly. The improved model's design choices were made on the development data, so its internal score is a little optimistic.
+The data is simulated and covers only approved applicants, so we do not know how rejected ones would behave. There is one six month test window. Boosting was tuned only modestly. The improved model's design choices were made on the development data, so its internal score is a little optimistic. A rerun with newer software moved the boosting numbers a little. Its extra value even turned slightly negative. The recommendation stays the same.
 
 ## Likely questions
 Q: What is target leakage?
