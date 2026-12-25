@@ -8,7 +8,7 @@
 **What the interviewer is checking:** Whether you have a calm, structured method instead of panic or "I will just google it".
 **Say this in the interview:** "In week one I learn the words and the money flow: who the customers are, what is sold, how the company earns. In week two I learn the data: which reports exist, which tables feed them, and which three numbers the team watches. I ask a lot of questions and write everything in a glossary. I do not change any report until I understand why it exists."
 **Explain simply:**
-- **Week 1, words and map:** read the company's public pages and any onboarding documents; start a glossary (a list of terms in plain words); sketch one page: customers, products, how money comes in, where data is created (see Q5).
+- **Week 1, words and map:** read the company's public pages and any onboarding documents; start a glossary (a list of terms in plain words); sketch one page: customers, products, how money comes in, where data is created (see {{Q5}}).
 - **Week 2, data and people:** list the existing reports and dashboards (an inventory); find out which table feeds each; sit with 2 or 3 colleagues who use those reports and ask what decision each report supports.
 - **Rule:** listen before changing anything. A strange-looking number often has a business reason.
 - **HR parallel:** like learning a new company's org chart, job families and pay cycle before you analyse its headcount.
@@ -23,9 +23,9 @@
 **Explain simply:**
 - **What carries over:** handling confidential data carefully; explaining numbers to non-technical managers; metrics like attrition, absenteeism, cost per hire, which have close cousins elsewhere (customer churn is attrition for customers).
 - **Process knowledge:** you know how a business runs its people processes end to end (hire, pay, exit), the same way you will learn its customer or order processes.
-- **What you are building:** vocabulary, 5 to 8 core metrics, one dataset project (see Q14 and Q17 for plans). Name only what you have really done so far.
+- **What you are building:** vocabulary, 5 to 8 core metrics, one dataset project (see {{Q14}} and {{Q17}} for plans). Name only what you have really done so far.
 - **Be specific:** one real sentence beats ten claims, for example "I computed churn on a public bank dataset and wrote down three questions I would ask the business."
-**Likely follow-ups:** 1) *Why not stay in HR analytics?* Answer truthfully with your own reasons; HR analytics is also a valid domain (Q13). 2) *What is your biggest gap?* Name one and say how you are closing it.
+**Likely follow-ups:** 1) *Why not stay in HR analytics?* Answer truthfully with your own reasons; HR analytics is also a valid domain ({{Q13}}). 2) *What is your biggest gap?* Name one and say how you are closing it.
 **Common mistakes:** Hiding the HR background; listing courses without any output; saying "I learn fast" with no example.
 
 ### Q3 ⭐⭐⭐ 🟢 What goes into a personal domain glossary in the first week, and how do you keep it accurate?
@@ -86,13 +86,13 @@
 **What the interviewer is checking:** That you know reliable sources and use them with a method.
 **Say this in the interview:** "I start with the company's and industry's own public material: annual reports, regulator and industry-body websites, glossaries; then free course videos and beginner articles; then datasets to practise. I cross-check any definition with a second source."
 **Explain simply:** (All items from memory, unverified, check the link before relying on them.)
-- **Company material:** annual report, investor presentation, earnings call transcript, product pages, careers page (see Q18).
+- **Company material:** annual report, investor presentation, earnings call transcript, product pages, careers page (see {{Q18}}).
 - **Industry glossaries and explainers:** Investopedia for finance terms; Khan Academy finance and economics videos; the websites of regulators and industry bodies for official terms (for India, central bank and insurance regulator sites; confirm current pages).
 - **Courses:** free-to-audit courses on Coursera or edX in finance, healthcare data or supply chain basics (audit availability changes).
-- **Data practice:** Kaggle datasets (see Q8) and public data portals.
+- **Data practice:** Kaggle datasets (see {{Q8}}) and public data portals.
 - **Community:** industry subreddits, LinkedIn posts, YouTube walkthroughs; treat as unverified opinion.
 - **Self-test:** after each source, write 5 terms in your glossary and 1 question for an expert.
-**Likely follow-ups:** 1) *How do you trust a source?* Prefer official or primary ones; confirm with a second. 2) *How long per week?* See Q14 for a plan.
+**Likely follow-ups:** 1) *How do you trust a source?* Prefer official or primary ones; confirm with a second. 2) *How long per week?* See {{Q14}} for a plan.
 **Common mistakes:** Collecting links without reading; trusting one blog; no notes.
 
 ### Q8 ⭐⭐ 🟢 Which free public datasets would you use to practise analysis in domains such as banking, e-commerce, healthcare and supply chain?
@@ -157,7 +157,7 @@
 **What the interviewer is checking:** Preparation, respect for time and the quality of your questions.
 **Say this in the interview:** "I read the public material and existing reports first, then bring five written questions: what decision this data supports, how key terms are defined, what usually goes wrong in the data, which numbers they trust, and who else I should talk to. I send a summary afterwards."
 **Explain simply:**
-- **Prepare:** one-page map (Q5), glossary draft, the report you want explained, and your own guesses.
+- **Prepare:** one-page map ({{Q5}}), glossary draft, the report you want explained, and your own guesses.
 - **Ask:** "What do you use this for?" "How do you define X?" "What would surprise you in this data?" "What did past analysts get wrong?"
 - **During:** repeat back in your words to check understanding.
 - **After:** send notes within a day and list open points.
@@ -174,8 +174,8 @@
 - **Demand:** count entry-level job postings for each domain in your city over one week (your own tally; in this project's job sample, finance appears frequently, which is a small sample and may be stale).
 - **Interest:** pick a domain whose news you can read for months.
 - **Barrier:** banking and healthcare have more regulation and vocabulary; e-commerce data is often easier to find publicly for practice.
-- **Method:** score each 1 to 5 on the four factors, pick the top, and test it with a 2-week trial using Q14.
-- **Stay flexible:** the first domain is not forever (see Q27).
+- **Method:** score each 1 to 5 on the four factors, pick the top, and test it with a 2-week trial using {{Q14}}.
+- **Stay flexible:** the first domain is not forever (see {{Q27}}).
 **Likely follow-ups:** 1) *Can you apply to several?* Yes, with one main story and one backup. 2) *What if you pick wrong?* Skills transfer; your notes system carries over.
 **Common mistakes:** Choosing by salary rumours alone; spreading across four domains; ignoring HR as an asset.
 
@@ -186,10 +186,10 @@ Weekday hours: 5 x 1 = 5 per week. Weekend hours: 3 per week. Over 4 weeks: (5 +
 **Say this in the interview:** (Template; adapt the domain.) "I have 32 hours in 30 days. Week 1 vocabulary and business map, week 2 metrics, week 3 a dataset and first analysis, week 4 finish a mini-project, write a one-page summary and test myself."
 **Explain simply:**
 - **Budget:** 5 weekday hours + 3 weekend hours = 8 hours a week; 8 x 4 = 32 hours (checked).
-- **Week 1 (8 h):** weekday hours: read overview sources, build 25-term glossary; weekend: draw business map (Q5) and read one annual report.
+- **Week 1 (8 h):** weekday hours: read overview sources, build 25-term glossary; weekend: draw business map ({{Q5}}) and read one annual report.
 - **Week 2 (8 h):** weekdays: learn 6 core metrics with a worked number each on paper; weekend: read an earnings call and match its metrics.
-- **Week 3 (8 h):** weekdays: pick a free dataset (Q8), read its description, profile it in SQL or Excel; weekend: compute the metrics from week 2.
-- **Week 4 (8 h):** weekdays: write a 1-page findings note and 3 questions you would ask the business; weekend: self-check test (20 marks, see Q19), fix gaps, practise a 2-minute spoken summary.
+- **Week 3 (8 h):** weekdays: pick a free dataset ({{Q8}}), read its description, profile it in SQL or Excel; weekend: compute the metrics from week 2.
+- **Week 4 (8 h):** weekdays: write a 1-page findings note and 3 questions you would ask the business; weekend: self-check test (20 marks, see {{Q19}}), fix gaps, practise a 2-minute spoken summary.
 - **Daily habit:** 5 minutes at the end to update the glossary.
 - **Note:** 4 weeks is 28 days, so 32 hours fits a 30-day window with a couple of spare days.
 **Likely follow-ups:** 1) *What if you miss a week?* Drop reading, keep the project. 2) *How do you know it worked?* Self-test score and a project you can explain.
@@ -203,10 +203,10 @@ Total budget: 6 hours x 12 weeks = 72 hours.
 **Explain simply:**
 - **Vocabulary (10 hours, about 14%):** build a glossary of 60 to 80 terms; a term is "domain vocabulary" such as "claim" in insurance or "SKU" (stock-keeping unit, one sellable item) in retail.
 - **Metrics (14 hours, about 19%):** learn 10 to 15 key numbers (the ratios the business watches) and work each one by hand with a small number.
-- **Datasets (16 hours, about 22%):** explore two public datasets to see what real tables look like (choices in Q8).
-- **Mini-project (24 hours, about 33%):** one end-to-end analysis with a one-page write-up (method and ideas in Q17).
-- **Self-check and mock interviews (8 hours, about 11%):** explain everything aloud and fix the gaps (test design in Q19).
-- **Sources for the reading hours:** see Q7.
+- **Datasets (16 hours, about 22%):** explore two public datasets to see what real tables look like (choices in {{Q8}}).
+- **Mini-project (24 hours, about 33%):** one end-to-end analysis with a one-page write-up (method and ideas in {{Q17}}).
+- **Self-check and mock interviews (8 hours, about 11%):** explain everything aloud and fix the gaps (test design in {{Q19}}).
+- **Sources for the reading hours:** see {{Q7}}.
 **Worked example:** 10 + 14 + 16 + 24 + 8 = 72 hours (percentages are rounded, so they show 99%; exact values are 13.9, 19.4, 22.2, 33.3 and 11.1). Per week that is about 0.8 h vocabulary, 1.2 h metrics, 1.3 h datasets, 2 h project, 0.7 h self-check (rounded to one decimal; they add to 6). Weeks 1 to 3 are mostly vocabulary and metrics, weeks 4 to 9 mostly datasets and project, weeks 10 to 12 polish and self-check.
 **Likely follow-ups:** 1) *What if you fall behind?* Cut dataset breadth, never the project or the self-check. 2) *Why so much on the project?* It is the only item that produces something you can show and talk about.
 **Common mistakes:** Spending 50 hours on videos and nothing on practice; learning 200 terms and no metrics; never saying the plan aloud; leaving the self-check to the last day.
@@ -218,11 +218,11 @@ Total budget: 6 hours x 12 weeks = 72 hours.
 **Explain simply:**
 - **Days 1 to 30, language and map:** build a glossary (60 terms), draw the business as a simple flow (who pays whom, what is sold, where records are created). Done when you can explain the business in two minutes.
 - **Days 31 to 60, numbers and data:** learn 10 to 15 metrics, each with a formula, a worked number and a "what moves it" note; list the typical tables (for example `employee_master`, `claims`, `orders`). Done when you can compute each metric on a tiny sample.
-- **Days 61 to 90, analysis and story:** pick a public dataset, run one analysis, write one page, rehearse a 3-minute talk and answer 10 mock questions. Done when you score at least 80% on your self-check (see Q19).
+- **Days 61 to 90, analysis and story:** pick a public dataset, run one analysis, write one page, rehearse a 3-minute talk and answer 10 mock questions. Done when you score at least 80% on your self-check (see {{Q19}}).
 - **Weekly rhythm:** 4 days of study, 1 day of practice, 1 day of revision, 1 day off; review the glossary every Sunday.
-- **Resources:** see the free resources in Q7 and the datasets in Q8; any other course or book you add should be one you have verified exists.
-**Likely follow-ups:** 1) *What if the domain changes mid-way?* Keep the notes system (Q27); about half of the structure carries over. 2) *What is the single most important output?* The mini-project (Q17).
-**Common mistakes:** Starting with tools or dashboards before vocabulary; no checkpoints; trying to learn the whole industry instead of the part the target job uses (see Q24).
+- **Resources:** see the free resources in {{Q7}} and the datasets in {{Q8}}; any other course or book you add should be one you have verified exists.
+**Likely follow-ups:** 1) *What if the domain changes mid-way?* Keep the notes system ({{Q27}}); about half of the structure carries over. 2) *What is the single most important output?* The mini-project ({{Q17}}).
+**Common mistakes:** Starting with tools or dashboards before vocabulary; no checkpoints; trying to learn the whole industry instead of the part the target job uses (see {{Q24}}).
 
 ### Q17 ⭐⭐ 🟡 How would you build a mini-project from a public dataset that shows domain understanding and not only tool skill?
 **Asked at:** commonly asked (no company-specific report found); portfolio-project advice is widespread (unverified).
@@ -235,8 +235,8 @@ Total budget: 6 hours x 12 weeks = 72 hours.
 - **Step 4, data checks:** duplicates, missing values, impossible values, a total that reconciles with a known figure.
 - **Step 5, findings in business words:** "late deliveries cluster in these regions, so a manager could review the carrier there", with caveats.
 - **Step 6, one page:** question, method, 3 findings, limits, next step.
-- **Four mini-project ideas, one per domain (illustrative; datasets as in Q8, from memory, unverified, check the link):** e-commerce: which orders arrive late and how do review scores change; banking: which customer groups said yes to a phone offer; HR: which groups show higher attrition, with a note that the data is synthetic; healthcare: how many synthetic patients have repeat visits within 30 days (only synthetic data, never real patient records).
-- **Done-checklist:** one-sentence question, written metric definitions, data checks listed, 3 findings with caveats, one recommendation, one page. Rehearse a 2-minute spoken version (it feeds Q19).
+- **Four mini-project ideas, one per domain (illustrative; datasets as in {{Q8}}, from memory, unverified, check the link):** e-commerce: which orders arrive late and how do review scores change; banking: which customer groups said yes to a phone offer; HR: which groups show higher attrition, with a note that the data is synthetic; healthcare: how many synthetic patients have repeat visits within 30 days (only synthetic data, never real patient records).
+- **Done-checklist:** one-sentence question, written metric definitions, data checks listed, 3 findings with caveats, one recommendation, one page. Rehearse a 2-minute spoken version (it feeds {{Q19}}).
 - **Datasets (from memory, unverified, check the link):** the Olist Brazilian e-commerce dataset on Kaggle (orders, items, reviews); the "Bank Marketing" dataset from the UCI Machine Learning Repository (a bank's phone campaign results); Kaggle also hosts HR analytics datasets (for example IBM-style attrition data, which is synthetic), good for an HR switcher's first project.
 **Likely follow-ups:** 1) *How do you show domain understanding in one slide?* Show the metric definition and one business action. 2) *Which tools?* Whatever you know; the choice matters less than the reasoning.
 **Common mistakes:** Pretty charts with no question; no metric definitions; ignoring data quality; claiming a cause when you only saw a pattern.
@@ -278,7 +278,7 @@ Example scoring sheet: define 10 terms (1 mark each), draw 1 process (3 marks), 
 **Explain simply:**
 - **Principles that repeat across domains:** consent, purpose limitation (use data only for the reason it was collected), data minimisation (keep only what you need), access control (only people who need it), retention (delete when no longer needed), anonymisation.
 - **Per domain, sensitive items:** banking: account and transaction data; healthcare: patient records and diagnoses; HR: salary, performance, health leave and personal identifiers.
-- **Names to know (from memory, unverified, confirm with the compliance/legal team):** India's Digital Personal Data Protection Act (DPDP) for personal data; HIPAA, a US health-privacy law; the RBI as banking regulator in India. Details and dates change, so I check current official sources.
+- **Names to know (from memory, unverified, confirm with the compliance/legal team):** India's Digital Personal Data Protection Act (DPDP) for personal data; HIPAA, a US health-privacy law; the RBI as banking regulator in India. Details and dates change, so I check current official sources. For example, the DPDP Rules were notified in November 2025 and the main duties are due from 13 May 2027 (law-firm summaries, checked December 2026).
 - **Habits in daily work:** mask or remove names and IDs in practice files, use synthetic or public data for projects, share only aggregates, never post company data in public tools or to an AI assistant.
 - **Boundary:** analysts raise questions ("is this field allowed in this report?"); legal and compliance decide.
 **Likely follow-ups:** 1) *What would you do if asked for individual salaries in a report?* Ask the purpose and the approver, and offer an aggregate. 2) *What is anonymised data?* Data from which a person cannot reasonably be identified; small groups can still reveal people.
@@ -320,7 +320,7 @@ Output: 7 rows but 6 distinct claims, and 1 missing amount; paid 5 rows, average
 - **Use the job:** if you are in HR, practise on headcount, attendance and attrition data (with permission and masked) before moving to a new domain.
 - **Protect the habit:** same time daily, a visible tracker, lower the target on busy weeks but never go to zero.
 - **Weekly review:** 10 minutes on Sunday: what did I learn, what is unclear, what is next.
-- **Daily practice block (30 minutes, same order each day):** 5 minutes revise yesterday's glossary terms, 15 minutes on one task (one metric worked by hand, one dataset question, or one source from Q7), 5 minutes write what you learned, 5 minutes note one question for an expert. Once a week, take the self-check from Q19.
+- **Daily practice block (30 minutes, same order each day):** 5 minutes revise yesterday's glossary terms, 15 minutes on one task (one metric worked by hand, one dataset question, or one source from {{Q7}}), 5 minutes write what you learned, 5 minutes note one question for an expert. Once a week, take the self-check from {{Q19}}.
 **Worked example:** 3 x 0.5 + 2 x 0.5 + 2 + 1 = 5.5 hours; add one 30-minute catch-up slot for 6 hours. Over 12 weeks this is 72 hours.
 **Likely follow-ups:** 1) *What if a week is missed?* Resume; do not try to make up the whole backlog. 2) *Do you study at work?* Only if it is related to your work and allowed; otherwise on your own time.
 **Common mistakes:** Planning 2 hours daily and quitting in week 2; no weekly review; using confidential company data in personal practice.
@@ -353,7 +353,7 @@ Output: 7 rows but 6 distinct claims, and 1 missing amount; paid 5 rows, average
 **Likely follow-ups:** 1) *What if postings are vague?* Use the company's product pages and ask. 2) *Do postings reflect the real job?* Partly; confirm in interviews.
 **Common mistakes:** Studying from one posting; ignoring repeated terms; treating a wish list as requirements.
 
-### Q25 ⭐ 🟡 How do you use AI assistants to learn a domain without trusting wrong facts, such as invented rules or definitions?
+### Q25 ⭐⭐ 🟡 How do you use AI assistants to learn a domain without trusting wrong facts, such as invented rules or definitions?
 **Asked at:** commonly asked (no company-specific report found); a newer topic, so no reliable report found.
 **What the interviewer is checking:** That you use AI as a helper with verification, not as a source of truth.
 **Say this in the interview:** "I use AI to explain terms simply, quiz me and draft glossary entries, but I treat every rule, definition, number and law as a claim to verify against an official or primary source before I use it. For anything company-specific I ask a person."
@@ -366,6 +366,7 @@ Output: 7 rows but 6 distinct claims, and 1 missing amount; paid 5 rows, average
 - **Privacy:** never paste confidential employee or customer data into a public assistant.
 - **Label in notes:** mark each fact "verified (source)" or "unverified".
 **Likely follow-ups:** 1) *Can you give an example?* Say only a real one you have seen; otherwise describe the habit. 2) *Would you quote AI in a report?* No; I quote the verified source.
+**Typical follow-up chain (as often spoken):** "Do you use AI?" -> "Walk me through one real task" -> "Where was it wrong?" -> "How did you catch it?" -> "What data do you never paste in?" Answer only from your own experience. Some tests ban AI and some allow it, so ask the recruiter which applies.
 **Common mistakes:** Copying definitions without checking; trusting invented links or citations; asking only for answers instead of explanations you can test; sharing sensitive data.
 
 ### Q26 ⭐ 🟡 How do you tell an interviewer honestly that you are new to their domain without losing the opportunity?

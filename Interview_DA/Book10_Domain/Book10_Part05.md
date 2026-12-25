@@ -1,6 +1,6 @@
 # Book 10 — Domain Knowledge | Part 5: Supply Chain & Operations 🟢🟡🔴
 
-**Target:** 70 questions | **Actual:** 85 questions
+**Target:** 70 questions | **Actual:** 87 questions
 **Scope:** supply chain and operations domain: inventory, demand forecasting, logistics, warehouse, procurement, OTIF, lead time and S&OP; vocabulary, metrics with inline-number calculations, data tables and sources, privacy awareness, and domain case-style analysis.
 
 ### Q1 ⭐⭐⭐ 🟢 What is a supply chain, and what are its main stages from supplier to customer?
@@ -29,6 +29,7 @@
 - A customer cares about both: a late truck and a half-empty truck both leave the shelf empty.
 - Definitions differ across companies (order level or line level, tolerance, which date counts), so always ask and state yours.
 **Likely follow-ups:** 1) *Can OTIF be higher than on-time?* No. 2) *Why do companies fine suppliers on OTIF?* Missing deliveries cost the buyer sales.
+**Typical follow-up chain (as often spoken):** "What is OTIF?" -> "An order is half delivered on time and the rest next day: pass or fail?" (fail on the usual order-level rule; state your rule) -> "Order level or line level, and why?" -> "Which would you fix first, late or short?" (split the failures and count them).
 **Common mistakes:** Multiplying the two rates (only valid if the failures are independent, which is rare); counting an order as on time using the ship date instead of the delivery date.
 
 ### Q3 ⭐⭐⭐ 🟢 What is inventory turnover, and what does a low or high value tell a supply chain analyst?
@@ -107,7 +108,7 @@
 - **Promotions and pricing:** from the marketing and commercial teams.
 - **Customer input:** orders pipeline, sales team estimates, retailer sell-through data.
 - **Statistical model plus human override:** the model gives a baseline; planners adjust for what the model cannot know.
-- Forecasts are wrong by nature; the job is to measure and reduce the error (bias and WAPE, see Q19).
+- Forecasts are wrong by nature; the job is to measure and reduce the error (bias and WAPE, see {{Q19}}).
 **Likely follow-ups:** 1) *Forecast at which level?* Usually item and location by week or month. 2) *New product with no history?* Use a similar item's history.
 **Common mistakes:** Forecasting from sales when stockouts hid demand; ignoring promotions.
 
@@ -297,6 +298,7 @@ print(round(bias_pct, 1), round(wape_pct, 1))
 ```
 Output: `-8.7 8.7`. The forecast is about 8.7% too low overall, and it is wrong by about 8.7% of volume in total.
 **Likely follow-ups:** 1) *What would you do?* Check why the forecast is low (missed promotions, new customers) and uplift it, since consistent bias is easier to fix than random error. 2) *Why not MAPE?* It averages percentages, so a small month with a big percentage miss distorts it.
+**Typical follow-up chain (as often spoken):** "Which way is the forecast wrong?" -> "Can bias be zero and the forecast still be bad?" (yes, misses cancel; check WAPE) -> "What if a month has zero actual sales?" (WAPE still works on the total; a per-month percentage error cannot be computed).
 **Common mistakes:** Averaging the monthly percentages; forgetting to say which sign means under-forecast; reading a low bias as "accurate" when WAPE is high.
 
 ### Q20 ⭐⭐⭐ 🟡 An item's forecast is consistently higher than actual sales. What are the consequences for inventory, cash and service, and how would you detect the pattern in data?
@@ -525,7 +527,7 @@ Output: `-8.7 8.7`. The forecast is about 8.7% too low overall, and it is wrong 
 **Explain simply:**
 - **Carrying cost** (often stated as a percentage of stock value per year; the percentage is company-specific): capital cost (cash locked in stock), warehouse space and staff, insurance, shrinkage (loss or theft), spoilage and obsolescence.
 - **Ordering cost:** staff time to raise and approve a purchase order, transport per delivery, receiving and inspection effort, supplier invoice processing.
-- Bigger, rarer orders lower ordering cost per unit but raise carrying cost; smaller, frequent orders do the opposite (Q39 shows the balance point).
+- Bigger, rarer orders lower ordering cost per unit but raise carrying cost; smaller, frequent orders do the opposite ({{Q39}} shows the balance point).
 - HR parallel: hiring in one big batch versus many small batches; each hiring round has a fixed cost, but idle new hires cost salary.
 **Likely follow-ups:** 1) *Which is easier to measure?* Ordering cost; carrying cost needs an assumption for the cost of capital. 2) *Is purchase price included?* Not in these two; it is a separate cost.
 **Common mistakes:** Counting the item's purchase price as ordering cost; ignoring the cost of capital in holding cost.
@@ -569,8 +571,8 @@ Daily demand standard deviation 20 units, lead time 9 days, z = 1.65 (about 95% 
 - sqrt(9) = 3, so safety stock = 1.65 x 20 x 3 = 99 units.
 - If lead time were 16 days, sqrt = 4 and stock = 132 units.
 - If variability rose to 30 a day, stock = 1.65 x 30 x 3 = 148.5, about 149 units.
-- Assumes demand is roughly normal, days are independent and lead time is fixed (Q49 relaxes the last).
-**Likely follow-ups:** 1) *Does this include average demand during lead time?* No, that sits in the reorder point (Q16). 2) *What if the supplier is also variable?* Add lead-time variability (Q49).
+- Assumes demand is roughly normal, days are independent and lead time is fixed ({{Q49}} relaxes the last).
+**Likely follow-ups:** 1) *Does this include average demand during lead time?* No, that sits in the reorder point ({{Q16}}). 2) *What if the supplier is also variable?* Add lead-time variability ({{Q49}}).
 **Common mistakes:** Using the standard deviation of monthly demand with a daily lead time; multiplying by lead time instead of its square root.
 
 ### Q41 ⭐⭐ 🟡 Rank the SKUs below into A, B and C classes by share of annual revenue and say what you would do differently for each class.
@@ -665,8 +667,8 @@ Counted 500 locations; 460 matched system quantity exactly; 25 differed by 1-2 u
 **Say this in the interview:** "A service level target is the share of demand or cycles we promise to serve from stock, for example 95%. Higher targets need more safety stock, and the stock needed rises steeply near the top, so I weigh it against the cost of a lost sale."
 **Explain simply:**
 - Two common definitions: cycle service level (share of order cycles with no stockout) and fill rate (share of demand met from stock). Say which one you use.
-- Using the Q40 data (daily standard deviation 20, lead time 9 days, z values from memory, unverified): 90% needs about 77 units, 95% about 99, 99% about 140. Going from 95% to 99% adds about 41 more units (41%) for 4 points more service.
-- So the right target differs by item: high for important, high-margin items; lower for cheap, slow or easily substituted ones (links to ABC, Q48).
+- Using the {{Q40}} data (daily standard deviation 20, lead time 9 days, z values from memory, unverified): 90% needs about 77 units, 95% about 99, 99% about 140. Going from 95% to 99% adds about 41 more units (41%) for 4 points more service.
+- So the right target differs by item: high for important, high-margin items; lower for cheap, slow or easily substituted ones (links to ABC, {{Q48}}).
 - Yearly holding cost = holding cost per unit x (average cycle stock + safety stock), so every extra unit of safety stock is a running cost.
 **Likely follow-ups:** 1) *How to choose the target?* Compare the cost of a stockout with the cost of holding extra stock. 2) *Can we raise service without more stock?* Yes, by cutting lead time or forecast error.
 **Common mistakes:** Setting 99% for every item; confusing cycle service level with fill rate.
@@ -733,7 +735,7 @@ Average order-to-cash for these three orders is 37.3 days, and collection (waiti
 - Columns: SKU, location, on-hand quantity, reserved or allocated quantity, available quantity (on hand minus reserved), open purchase orders and expected arrival date, average daily demand (recent 7-28 days), days of cover (available / daily demand), supplier lead time, reorder point, ABC class, last stock update time.
 - Thresholds: red if available is zero or days of cover is less than lead time with no inbound order due in time; amber if available is below the reorder point or cover is below lead time plus a buffer. Values are set by the business and differ by item class.
 - Make it actionable: sort by revenue at risk, show owner and suggested order quantity, and filter out discontinued or seasonal-off items.
-- Check data quality first: stale stock figures and wrong stock records (Q46) cause false alarms.
+- Check data quality first: stale stock figures and wrong stock records ({{Q46}}) cause false alarms.
 **Likely follow-ups:** 1) *How often refresh?* As often as the stock data updates; fast-moving items daily or better. 2) *How to avoid alert fatigue?* Prioritise by value and use few, clear levels.
 **Common mistakes:** Alerting only at zero (too late); ignoring inbound stock already on order; using total stock instead of available stock.
 
@@ -772,7 +774,7 @@ Average order-to-cash for these three orders is 37.3 days, and collection (waiti
 - **Festivals** such as Diwali move with the lunar calendar, so the date changes each year; use a festival flag rather than a fixed month.
 - In data they show as spikes at a SKU or category level, often followed by a lull.
 - Treatment: add flag columns (promo, festival, price); compare against the same period last year; either remove the promo uplift to get a baseline demand, or model the uplift separately; do not let one spike inflate the normal forecast.
-- Also check stockouts in the period, because a flat week may be missing demand (see Q56).
+- Also check stockouts in the period, because a flat week may be missing demand (see {{Q56}}).
 **Likely follow-ups:** 1) *How much history do you need?* At least two full years to see a yearly pattern. 2) *New SKUs?* Borrow the pattern of similar items.
 **Common mistakes:** Using last month as the baseline when it held a sale; treating a spike as the new normal; fixed-date festival flags.
 
@@ -807,7 +809,7 @@ Average order-to-cash for these three orders is 37.3 days, and collection (waiti
 **What the interviewer is checking:** Whether you see how small, fast stores need different timing, assortment and accuracy from large stock-holding warehouses.
 **Say this in the interview:** "A dark store has a tiny space, a few thousand SKUs, orders in minutes, and perishables, so it needs daily or even intra-day replenishment at SKU level. A central warehouse replenishes retail stores in bigger, scheduled batches and pools stock across many outlets."
 **Explain simply:**
-- A **dark store** is a small shop closed to walk-in customers, used only to pack online orders for delivery in minutes (e.g. 10 to 20).
+- A **dark store** is a small shop closed to walk-in customers, used only to pack online orders for delivery in minutes (e.g. 10 to 20). News reports say Blinkit and rivals dropped "10-minute" branding in January 2026 after government pressure, so say "quick delivery" and do not assume a fixed promise.
 - Dark store: limited shelf space, so the cap on stock per SKU matters more than economic order quantity; short lead time from the warehouse (hours); forecast by hour and by neighbourhood; heavy waste risk on fresh items; stockouts visible immediately.
 - Central warehouse: larger, less frequent orders; trucks must be filled; order quantity can follow cost trade-offs; one forecast serves many stores and aggregate demand is steadier.
 - Dark store key metrics: availability at order time, wastage, picks per hour, order-to-delivery time. Warehouse: fill rate to stores, inventory days, truck utilisation.
@@ -867,6 +869,7 @@ Forecast 20,000 order lines per day; standard 30 lines per labour hour; 8 produc
 - **Step 5, quantify and recommend:** share how many late orders each cause explains, and a fix and owner.
 - Eight points over two weeks is large, so look for a single step change date.
 **Likely follow-ups:** 1) *Single cause or many?* Use contribution analysis. 2) *Is it the customer's promised date?* Check if promises became tighter.
+**Typical follow-up chain (as often spoken):** "On-time fell, what do you do?" -> "Is the data right?" -> "Which segment?" -> "Give me one hypothesis and the query that tests it" -> "What do you tell the manager today?" (what is confirmed, what is not, and when the next update comes).
 **Common mistakes:** Jumping to a cause; using averages not distributions; not checking definition or data issues first.
 
 ### Q62 ⭐⭐ 🔴 Fill rate is stable at 96% but OTIF dropped from 92% to 83%. What does this pattern suggest and how would you test the hypotheses?
@@ -938,6 +941,7 @@ Forecast 20,000 order lines per day; standard 30 lines per labour hour; 8 produc
 **Say this in the interview:** "GST is India's indirect tax on goods and services; an e-way bill is an electronic document needed to move goods above a value limit; eInvoicing is the system where business invoices are registered on a government portal and get a unique number. Details are from memory, unverified."
 **Explain simply:**
 - **GST** (Goods and Services Tax): one tax on supply of goods and services, with rates by product category; businesses claim credit for tax paid on purchases.
+- **GST 2.0:** from 22 September 2025 most goods moved to two main rates, 5% and 18%, with a 40% rate for some luxury and "sin" goods, and nil-rated items besides (news reports; check the official rate notification). Old reports may still show 12% or 28%.
 - **E-way bill:** generated for movement of goods when consignment value exceeds a threshold (threshold and rules should be checked), carries vehicle, route and invoice details.
 - **eInvoicing:** invoices of businesses above a turnover threshold are reported to a portal, which returns a unique invoice reference number.
 - Why it matters: data fields such as GSTIN, HSN code (product classification), e-way bill number, vehicle number and invoice reference link transport, invoicing and inventory records; missing or expired e-way bills delay trucks; tax rates affect landed cost.
@@ -1078,7 +1082,7 @@ spend = spend.sort_values("spend", ascending=False)
 spend["share_pct"] = spend["spend"] / spend["spend"].sum() * 100
 spend["cumulative_pct"] = spend["share_pct"].cumsum()
 ```
-Output: cumulative share is 40, 65, 77, 85, 91, 95, 98, 100. The top 3 suppliers (37.5% of suppliers) give 77% of spend; the top 4 cross 80% (85%). Meaning: focus on A to D.
+Output: cumulative share is 40, 65, 77, 85, 91, 95, 98, 100. The top 3 suppliers (37.5% of suppliers) give 77% of spend; the top 4 cross 80% (85%). Meaning: the four biggest suppliers are where negotiating effort goes first.
 
 **Likely follow-ups:** 1) *Is it always 80/20?* No, it may be 90/10 or 70/30. 2) *Count or cost for defects?* Show both; a rare defect can be costly.
 **Common mistakes:** Not sorting before the cumulative step; mixing categories of different sizes; treating the top few as the only ones worth watching (a small supplier may be critical).
@@ -1164,7 +1168,7 @@ Book stock Rs 8.0 crore; physical count Rs 7.8 crore; sales for the period Rs 40
 - Work in approved systems, with access logs; no personal email or cloud copies.
 - Ask when unsure; contract terms and company policy decide.
 
-**Regulation / privacy note (awareness only):** India's Digital Personal Data Protection Act, 2023 covers personal data handling, including consent and purpose limits (from memory, unverified, confirm with the compliance/legal team). Contracts may also contain confidentiality clauses.
+**Regulation / privacy note (awareness only):** India's Digital Personal Data Protection Act, 2023 covers personal data handling, including consent and purpose limits (from memory, unverified, confirm with the compliance/legal team). The DPDP Rules were notified in November 2025 and the main notice, consent and security duties are due from 13 May 2027 (law-firm summaries, checked December 2026). Contracts may also contain confidentiality clauses.
 
 **Likely follow-ups:** 1) *A manager asks for one driver's data?* Check the purpose and permission first. 2) *Vendor price list in a dashboard?* Restrict viewers.
 **Common mistakes:** Sending raw extracts by email; leaving names in a published dashboard; keeping data forever.
@@ -1278,3 +1282,63 @@ Book stock Rs 8.0 crore; physical count Rs 7.8 crore; sales for the period Rs 40
 
 **Likely follow-ups:** 1) *Which cause is most likely?* Let the data decide; check bias and MOQ first. 2) *Quick fix?* Pause orders on high-cover items.
 **Common mistakes:** Checking only accuracy; averaging all items (growth is usually concentrated); blaming planners before checking supplier data.
+
+### Q86 ⭐⭐ 🟡 Live task: write SQL that gives OTIF % by supplier from an order-line table. An order counts only if every line is on time and in full.
+**Asked at:** typical live-SQL style for supply chain analyst rounds; not a reported company question.
+**What the interviewer is checking:** Whether you roll up from line to order before calculating the percentage.
+**Say this in the interview:** "First I flag each order as pass or fail, using MIN across its lines so one bad line fails the order. Then I average those flags by supplier."
+**Explain simply:**
+- A line passes if it arrived on or before the promised date with at least the ordered quantity.
+- A missing delivery date fails the test, so an undelivered line counts against the supplier. This assumes every promised date in the data has already passed; filter out future ones otherwise.
+**Code / Steps:** sample `order_lines` (order_id, line_no, supplier, promised_date, delivered_date, ordered_qty, received_qty):
+
+| order | line | supplier | promised | delivered | ordered | received |
+|---|---|---|---|---|---|---|
+| 1 | 1 | Asha Traders | 05 Nov | 04 Nov | 100 | 100 |
+| 1 | 2 | Asha Traders | 05 Nov | 04 Nov | 50 | 50 |
+| 2 | 1 | Asha Traders | 08 Nov | 08 Nov | 80 | 70 |
+| 3 | 1 | Bharat Supplies | 06 Nov | 09 Nov | 40 | 40 |
+| 4 | 1 | Bharat Supplies | 10 Nov | 10 Nov | 60 | 60 |
+| 5 | 1 | Bharat Supplies | 12 Nov | (blank) | 30 | 0 |
+
+```sql
+-- one row per order: did every line arrive on time and in full?
+with order_result as (
+    select supplier,
+           order_id,
+           min(case when delivered_date <= promised_date
+                     and received_qty >= ordered_qty
+                    then 1 else 0 end) as is_otif
+    from order_lines
+    group by supplier, order_id
+)
+-- share of orders that passed, per supplier
+select supplier,
+       count(*) as orders,
+       sum(is_otif) as otif_orders,
+       round(100.0 * sum(is_otif) / count(*), 1) as otif_pct
+from order_result
+group by supplier
+order by otif_pct;
+```
+Output (dates stored as `2026-11-05` text, run in SQLite):
+```
+supplier         orders  otif_orders  otif_pct
+Bharat Supplies       3            1      33.3
+Asha Traders          2            1      50.0
+```
+Plain words: Bharat passes 1 order in 3 and Asha 1 in 2, on very few orders, so I would not rank them yet.
+**Likely follow-ups:** 1) *What if one line arrives in two shipments?* Add up received quantity per line first and use the last delivery date. 2) *Why MIN?* The smallest flag is 0 as soon as any line fails. 3) *One day of grace allowed?* Compare with `date(promised_date, '+1 day')` (SQLite).
+**Common mistakes:** Computing the share of lines and calling it OTIF; dropping rows with a blank delivery date.
+
+### Q87 ⭐⭐ 🟡 If you could track only three supply chain metrics, which three would you pick and why?
+**Asked at:** typical "which three metrics" style for domain rounds; not a reported company question.
+**What the interviewer is checking:** Whether you can prioritise, define the denominator and say what could mislead.
+**Say this in the interview:** "OTIF for the customer, days of inventory for the cash, and forecast error with bias for the cause behind both. I would confirm this with what the business is trying to fix."
+**Explain simply:**
+- **OTIF** = orders on time and in full / total orders. It can mislead if the promised date is quietly moved.
+- **Days of inventory** = average inventory at cost / cost of goods sold per day. An average can hide dead stock in some items and stockouts in others.
+- **WAPE and bias** = size and direction of forecast error. A category total can look accurate while single items are wrong.
+- The three pull against each other: more stock usually lifts OTIF but raises inventory days, so read them together.
+**Likely follow-ups:** 1) *And for a dark store?* Availability at order time, wastage and order-to-delivery time. 2) *OTIF is up and inventory days are up too, good?* Only if the extra stock costs less than the service it buys. 3) *Which one if only one?* Depends on the pain: service complaints, OTIF; cash pressure, inventory days.
+**Common mistakes:** Listing ten metrics; giving no formula; ignoring the trade-off.

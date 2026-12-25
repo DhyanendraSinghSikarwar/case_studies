@@ -1,6 +1,6 @@
 # Book 10 — Domain Knowledge | Part 7: IT Services / GCC Reporting & MIS, plus Workday and Alteryx 🟢🟡🔴
 
-**Target:** 65 questions | **Actual:** 76 questions
+**Target:** 65 questions | **Actual:** 77 questions
 **Scope:** how IT services companies and GCCs run (utilisation, bench, billing, pyramid, SLAs, project health), the data behind MIS packs, and a mini-section on Workday HR reporting and Alteryx workflows.
 
 ### Q1 ⭐⭐⭐ 🟢 How does an IT services company make money, and what is the difference between time-and-materials and fixed-price contracts from a reporting point of view?
@@ -13,7 +13,7 @@
 - **Fixed-price:** one agreed price for a defined scope. Revenue is usually recognised as the work progresses (for example by percentage of effort completed; this is an accounting choice, confirm with Finance). The company carries the risk: more hours do not mean more revenue.
 - **Reporting difference:** for T&M, track hours and rate. For fixed-price, track effort spent against the budget and the estimated cost to finish, because margin can quietly disappear.
 - **HR parallel:** T&M is like paying a contractor by the hour; fixed-price is like paying a flat fee for a finished job.
-**Likely follow-ups:** 1) *Which is riskier for the vendor?* Fixed-price, because of overruns. 2) *What is a retainer or managed service?* A recurring monthly fee for running a service; often tracked against SLAs (see Q8).
+**Likely follow-ups:** 1) *Which is riskier for the vendor?* Fixed-price, because of overruns. 2) *What is a retainer or managed service?* A recurring monthly fee for running a service; often tracked against SLAs (see {{Q8}}).
 **Common mistakes:** Assuming revenue always equals hours x rate; reporting fixed-price margin without an estimate of remaining effort; mixing contract types in one average.
 
 ### Q2 ⭐⭐⭐ 🟢 What does 'bench' mean in an IT services company, and why does management track bench strength every week?
@@ -26,7 +26,7 @@
 - **What the report shows:** bench headcount, bench as a percentage of total headcount, skills on the bench, how long each person has been there (ageing), and upcoming roll-offs (projects ending).
 - **Definitions vary:** some firms count trainees or people in client-paid training separately; state your definition (assumption, confirm with the team).
 - **Analyst angle:** ageing and skill mismatch matter more than the raw count; ten people with an in-demand skill is a different story from ten with an outdated one.
-**Likely follow-ups:** 1) *Is bench always bad?* No, a small buffer lets the firm staff new deals quickly. 2) *Bench vs idle hours?* Bench is about people; idle hours is about time (see Q15).
+**Likely follow-ups:** 1) *Is bench always bad?* No, a small buffer lets the firm staff new deals quickly. 2) *Bench vs idle hours?* Bench is about people; idle hours is about time (see {{Q15}}).
 **Common mistakes:** Counting everyone not billing as bench (leave and internal roles are different); showing only a count with no ageing or skills.
 
 ### Q3 ⭐⭐⭐ 🟢 What is the difference between gross utilisation and net utilisation, and which employees are usually excluded from the denominator?
@@ -39,7 +39,8 @@
 - **Usually excluded from the denominator (varies by firm, confirm the policy):** senior management, sales, HR, finance and other support staff; people on long leave; sometimes trainees and bench in formal training.
 - **Why it matters:** the same team can show, for example, 70% gross and 80% net (illustrative). Always state which one a report uses.
 - **HR parallel:** like attendance rate, where you must decide whether approved leave counts as absence.
-**Likely follow-ups:** 1) *Which is better?* Net for judging allocation, gross for judging total capacity use. 2) *Is higher always better?* No; very high utilisation leaves no time for training and risks burnout (see Q16).
+**Likely follow-ups:** 1) *Which is better?* Net for judging allocation, gross for judging total capacity use. 2) *Is higher always better?* No; very high utilisation leaves no time for training and risks burnout (see {{Q16}}).
+**Typical follow-up chain (as often spoken):** "What is utilisation?" -> "Which hours in the denominator?" -> "Someone was on leave all week, what happens?" -> "It rose but margin fell, why?" -> "Write the query for it".
 **Common mistakes:** Comparing a gross number with a net target; including non-delivery staff; not using the same headcount in numerator and denominator.
 
 ### Q4 ⭐⭐⭐ 🟢 What is the onsite-offshore model, and why does the onsite-offshore mix matter for revenue and margin reporting?
@@ -77,7 +78,7 @@
 - **BI dashboard:** a live visual tool (for example Power BI or Tableau) where users slice by team or month. Good for self-service.
 - **Ad hoc analysis:** a new question, for example "why did attrition jump in one team?" Answered once, then possibly turned into a regular report.
 - **Link between them:** a good ad hoc finding may become an MIS line; MIS numbers feed dashboards.
-**Likely follow-ups:** 1) *What makes MIS reliable?* Fixed definitions, checks and reconciliation (see Q18). 2) *Is MIS outdated?* No; many leaders still want a fixed pack.
+**Likely follow-ups:** 1) *What makes MIS reliable?* Fixed definitions, checks and reconciliation (see {{Q18}}). 2) *Is MIS outdated?* No; many leaders still want a fixed pack.
 **Common mistakes:** Treating MIS as just copy-paste; changing definitions silently between months; building a dashboard when a fixed pack was asked for.
 
 ### Q7 ⭐⭐⭐ 🟢 What does a typical monthly MIS pack for an IT delivery or shared-services unit contain?
@@ -85,13 +86,13 @@
 **What the interviewer is checking:** Whether you can think like a delivery manager and list what leaders look at.
 **Say this in the interview:** "A pack usually has headcount and attrition, utilisation and bench, revenue and margin or cost, SLA performance and ticket volumes, and project health, each against target and last month."
 **Explain simply:**
-- **People:** headcount, joiners, leavers, attrition rate, open positions, bench, pyramid mix (see Q25).
-- **Utilisation:** billable or productive share by team (Q3).
+- **People:** headcount, joiners, leavers, attrition rate, open positions, bench, pyramid mix (see {{Q25}}).
+- **Utilisation:** billable or productive share by team ({{Q3}}).
 - **Financial:** revenue, cost, margin by project or account; for a GCC, cost against budget.
-- **Service quality:** SLA compliance by priority (Q9), ticket volume, backlog and ageing.
-- **Projects:** RAG status (Q11), schedule and cost variance (Q20), top risks.
+- **Service quality:** SLA compliance by priority ({{Q9}}), ticket volume, backlog and ageing.
+- **Projects:** RAG status ({{Q11}}), schedule and cost variance ({{Q20}}), top risks.
 - **Format:** one summary page with the headline numbers, then detail pages, each with target, actual, last month and a short commentary on why numbers moved.
-**Likely follow-ups:** 1) *How do you decide what goes in?* Ask who reads it and what decision they make. 2) *How do you prevent errors?* Reconcile totals to the source (Q18).
+**Likely follow-ups:** 1) *How do you decide what goes in?* Ask who reads it and what decision they make. 2) *How do you prevent errors?* Reconcile totals to the source ({{Q18}}).
 **Common mistakes:** Numbers with no target or comment; too many pages; mixing definitions between sections.
 
 ### Q8 ⭐⭐⭐ 🟢 What is an SLA in IT support, and what is the difference between response time and resolution time?
@@ -142,18 +143,18 @@
 **Explain simply:**
 - **Green:** on track. **Amber:** at risk, needs attention. **Red:** off track, needs escalation.
 - **Problem with opinion:** project managers may keep projects green too long ("watermelon" status: green outside, red inside).
-- **Objective rules (thresholds below are invented examples; set your own with the PMO):** schedule index (SPI, see Q20) 0.95 or above green, 0.85 to 0.95 amber, below 0.85 red, and cost index (CPI) likewise, the same illustrative bands used in Q20; open critical risks above a count; milestones late by more than N days.
+- **Objective rules (thresholds below are invented examples; set your own with the PMO):** schedule index (SPI, see {{Q20}}) 0.95 or above green, 0.85 to 0.95 amber, below 0.85 red, and cost index (CPI) likewise, the same illustrative bands used in {{Q20}}; open critical risks above a count; milestones late by more than N days.
 - **Worst-of rule:** overall colour is the worst of the individual measures.
 - **Keep a comment column:** a manager can add context, but must not overwrite the calculated colour silently.
-**Likely follow-ups:** 1) *What data do you need?* Plan dates, actual progress, cost and effort. 2) *Where do the numbers come from?* See Q20 for the formulas.
+**Likely follow-ups:** 1) *What data do you need?* Plan dates, actual progress, cost and effort. 2) *Where do the numbers come from?* See {{Q20}} for the formulas.
 **Common mistakes:** Thresholds that differ by report; allowing manual overrides with no trace; judging only schedule and not cost.
 
-### Q12 ⭐⭐⭐ 🟢 What is the difference between a calculated field and a report in Workday, and why do HR reporting analysts use calculated fields?
+### Q12 ⭐⭐ 🟢 What is the difference between a calculated field and a report in Workday, and why do HR reporting analysts use calculated fields?
 **Asked at:** commonly asked (no company-specific report found); Workday prep pages (training vendors, unverified). Tool features below: from memory, unverified.
 **What the interviewer is checking:** Whether you grasp the building blocks of Workday reporting.
 **Say this in the interview:** "A report is the output, a list or summary of HR data. A calculated field is a custom column you build from existing fields, such as tenure or an age band, and then use inside reports."
 **Explain simply:**
-- **Workday:** a cloud system where companies keep HR and payroll data (see Q13).
+- **Workday:** a cloud system where companies keep HR and payroll data (see {{Q13}}).
 - **Report (from memory, unverified):** a saved definition of which data source to use, which columns to show, filters and sorting.
 - **Calculated field (from memory, unverified):** a reusable formula that creates a new value from other fields, for example "years of service" from hire date, or "yes/no" for "joined in last 90 days".
 - **Why analysts use them:** one definition, built once, can feed many reports, so attrition or tenure bands are identical everywhere. This avoids each person redoing logic in Excel.
@@ -161,7 +162,7 @@
 **Likely follow-ups:** 1) *Do you need coding?* Mostly configuration, with formula-like functions (from memory, unverified). 2) *What if one is wrong?* Every report using it changes, so test first.
 **Common mistakes:** Copying logic into each report; no naming convention; confusing a calculated field with a report filter.
 
-### Q13 ⭐⭐⭐ 🟢 What is Workday HCM, and which HR data does it hold that an analyst would report on?
+### Q13 ⭐⭐ 🟢 What is Workday HCM, and which HR data does it hold that an analyst would report on?
 **Asked at:** commonly asked (no company-specific report found); Workday was absent from in-scope 0-2 year JDs per the sources file, so treat as a possible bonus topic. Product details: from memory, unverified.
 **What the interviewer is checking:** Whether you know what an HR system of record holds.
 **Say this in the interview:** "Workday HCM, human capital management, is a cloud HR system that holds the employee record: who they are, job, manager, pay, absence and hiring history. Analysts report on headcount, hires, exits and similar measures."
@@ -173,10 +174,10 @@
 - **Recruiting and talent:** requisitions, candidates, performance and skills data, if the modules are used.
 - **Analyst use:** headcount by month, attrition, hiring funnel, diversity mix, span of control.
 - **Privacy:** employee data needs role-based access; awareness only, confirm with HR and legal.
-**Likely follow-ups:** 1) *Is Workday the only source?* Often not; timesheets and finance data are separate (Q17). 2) *What is a key?* Employee ID is the usual join field.
+**Likely follow-ups:** 1) *Is Workday the only source?* Often not; timesheets and finance data are separate ({{Q17}}). 2) *What is a key?* Employee ID is the usual join field.
 **Common mistakes:** Treating the HR system as the source for billable hours; sharing salary data too widely.
 
-### Q14 ⭐⭐⭐ 🟢 What is Alteryx, and what kind of recurring MIS work is it used to automate?
+### Q14 ⭐⭐ 🟢 What is Alteryx, and what kind of recurring MIS work is it used to automate?
 **Asked at:** commonly asked (no company-specific report found); the sources show Alteryx in about 3% of broader skills data and 0 of the in-scope MIS JD sample. Product details: from memory, unverified.
 **What the interviewer is checking:** That you know what a workflow tool is for and when it adds value.
 **Say this in the interview:** "Alteryx is a drag-and-drop tool to build repeatable data workflows: pull files and databases, clean, join, calculate and output. It suits monthly MIS jobs that otherwise need hours of copy-paste."
@@ -186,7 +187,7 @@
 - **Benefit:** once built, you refresh by running it; steps are visible and repeatable, which cuts manual errors.
 - **Limits:** it is a licensed product, and someone must maintain the workflow when source files change.
 - **HR parallel:** like a payroll checklist that runs itself every month.
-**Likely follow-ups:** 1) *Alternatives?* Power Query, SQL or Python (Q22). 2) *Does it replace Excel?* No, it often feeds Excel.
+**Likely follow-ups:** 1) *Alternatives?* Power Query, SQL or Python ({{Q22}}). 2) *Does it replace Excel?* No, it often feeds Excel.
 **Common mistakes:** Automating before the process is stable; building a workflow nobody else can read or maintain.
 
 ### Q15 ⭐⭐⭐ 🟡 A team of 40 people has 6,400 available hours in a month after holidays and leave. Billable hours logged were 4,480, internal and training hours were 640, and the rest was idle. Compute billable utilisation, non-billable share and bench (idle) share.
@@ -210,9 +211,9 @@
 **What the interviewer is checking:** That you understand utilisation is volume of hours, not price or cost.
 **Say this in the interview:** "Utilisation only says how busy people are. Margin depends on rate and cost too, so it can fall if rates drop, if costs rise, or if the work is billed below its true effort."
 **Explain simply:**
-- **1. Lower realised rate or discounting:** people are busy but billed at lower rates (discounts, junior people on senior rates). Check: billing rate by resource and contract, invoiced vs standard rate (realisation, see Q24).
-- **2. Higher cost per person:** salary hikes, expensive onsite staff, subcontractors, or a more senior mix. Check: cost rate by person from HR and finance; mix by level and location (Q4, Q25).
-- **3. Fixed-price overrun or unbilled effort:** hours are logged as "billable" but the client is not paying for them (scope creep, rework, free support). Check: logged hours vs invoiced hours (Q18), effort vs budget on fixed-price projects.
+- **1. Lower realised rate or discounting:** people are busy but billed at lower rates (discounts, junior people on senior rates). Check: billing rate by resource and contract, invoiced vs standard rate (realisation, see {{Q24}}).
+- **2. Higher cost per person:** salary hikes, expensive onsite staff, subcontractors, or a more senior mix. Check: cost rate by person from HR and finance; mix by level and location ({{Q4}}, {{Q25}}).
+- **3. Fixed-price overrun or unbilled effort:** hours are logged as "billable" but the client is not paying for them (scope creep, rework, free support). Check: logged hours vs invoiced hours ({{Q18}}), effort vs budget on fixed-price projects.
 - **Another cause:** the 85% may count mostly low-rate work, so the revenue per hour is down. Compare revenue per billable hour month on month.
 **Likely follow-ups:** 1) *First check?* Revenue per billable hour and cost per hour trend. 2) *Which cut helps?* By project and by level.
 **Common mistakes:** Assuming high utilisation means health; looking only at team totals instead of by project and level; ignoring non-billed "billable" hours.
@@ -245,6 +246,7 @@
 6. **Write a bridge:** Utilisation hours, minus items, equals billed hours. Show it to both owners and agree the fix.
 **Worked example:** Utilisation report 4,480 hours; finance 4,310 hours; gap of 170 hours (computed). The bridge might show 100 not yet approved, 50 capped by the client contract, 20 on a wrong project code; those three add to 170, so nothing is left unexplained. (Invented numbers.)
 **Likely follow-ups:** 1) *Which report is right?* Both, for their own definition; document it. 2) *How do you stop it recurring?* A standing monthly bridge and a shared definition sheet.
+**Typical follow-up chain (as often spoken):** "The two numbers differ, which is right?" -> "Which definition and which cut-off?" -> "Show me the bridge" -> "What do you send the manager while you are still checking?"
 **Common mistakes:** Forcing one number to match without explanation; comparing different cut-off dates; blaming the finance team before checking definitions.
 
 ### Q19 ⭐⭐⭐ 🟡 A support team closed 1,250 tickets last month. 1,075 were resolved within the SLA target and 90 were still open past their target. How do you compute SLA compliance, and what ambiguity must you resolve before reporting the number?
@@ -257,7 +259,7 @@
 - **Closed-only:** 1,075 / 1,250 = 86.0%. Breached closed tickets = 175.
 - **Including open breached:** 1,075 / (1,250 + 90) = 80.2% (rounded to one decimal).
 - **Open tickets not yet due** stay out of both; they have not had a chance to fail.
-- **Other points to settle:** is the clock paused while waiting for the customer; is it business hours or 24x7; response or resolution target; and the numbers must be split by priority (see Q9).
+- **Other points to settle:** is the clock paused while waiting for the customer; is it business hours or 24x7; response or resolution target; and the numbers must be split by priority (see {{Q9}}).
 **Likely follow-ups:** 1) *Why is the gap 6 points?* Because 90 breached tickets were hidden from the closed-only view. 2) *Which should you report?* The one the contract defines; otherwise the stricter one.
 **Common mistakes:** Dropping open breached tickets; quoting percentage points as percent (86% to 80% is about 6 percentage points); one blended figure across priorities.
 
@@ -274,7 +276,7 @@
 **Likely follow-ups:** 1) *What would you do?* Find why cost is high: extra people, rework or scope creep. 2) *Can SPI mislead?* Yes, late in a project it drifts toward 1 even when late.
 **Common mistakes:** Mixing up the sign of the variances; dividing by the wrong base; treating AC as the budget.
 
-### Q21 ⭐⭐⭐ 🟡 In Alteryx, what is the difference between the Join tool and the Union tool, and what are the three outputs of Join?
+### Q21 ⭐⭐ 🟡 In Alteryx, what is the difference between the Join tool and the Union tool, and what are the three outputs of Join?
 **Asked at:** commonly asked (no company-specific report found); Join versus Union appears in Alteryx prep guides (DataCamp, InterviewBit, unverified). Tool details here are from memory, unverified.
 **What the interviewer is checking:** That you know side-by-side combining versus stacking.
 **Say this in the interview:** "Join matches records from two inputs on a key and adds columns side by side, like a lookup. Union stacks two inputs on top of each other and adds rows. Join has three outputs: L (left only), J (joined), R (right only)."
@@ -386,7 +388,7 @@
 - **SOW:** the agreed list of what will be delivered and for how much.
 - **Change request:** a documented, approved change to that agreement.
 - **Scope creep:** client asks for a little more; the team agrees informally.
-- **In MIS:** actual hours exceed planned hours (effort variance, see Q39), margin falls on fixed-price work.
+- **In MIS:** actual hours exceed planned hours (effort variance, see {{Q39}}), margin falls on fixed-price work.
 - **Analyst action:** compare planned and actual hours by project and look for projects with no approved change requests.
 **Likely follow-ups:** 1) *How do you spot it early?* Weekly burn against plan. 2) *Is overrun always scope creep?* No: poor estimates and rework also cause it.
 **Common mistakes:** Blaming the team; not checking whether requirements truly changed.
@@ -605,7 +607,7 @@
 - **Personal data:** anything that identifies a person: name, employee ID, salary, health leave, performance rating.
 - **GCC context:** the GCC often handles data of the parent company's staff and customers in other countries, so the rules of those countries may apply, and the client contract may add rules.
 - **GDPR (from memory, unverified):** the EU law on personal data; principles include a lawful reason, collecting only what is needed, keeping it only as long as needed, and keeping it secure.
-- **DPDP Act (India, from memory, unverified):** India's data protection law; centred on consent and notice, purpose limitation and responsibility of the organisation holding the data. Rules and dates are still being phased in as I recall; confirm.
+- **DPDP Act (India, from memory, unverified):** India's data protection law; centred on consent and notice, purpose limitation and responsibility of the organisation holding the data. The DPDP Rules were notified in November 2025, with the main duties due from 13 May 2027 (law-firm summaries, checked December 2026); confirm the current position.
 - **Analyst habits:** minimum data, aggregate or anonymise, no data on personal email or chat, no downloads to unsecured devices, suppress tiny groups (a team of two shows an individual's salary).
 **Regulation / privacy note (awareness only):** from memory, unverified, confirm with the compliance or legal team; this is not legal advice.
 **Likely follow-ups:** 1) *You accidentally email salary data to the wrong person; what next?* Report it immediately through the company's incident process. 2) *Can you use production data for testing?* Only if masked or approved.
@@ -871,7 +873,7 @@ P1: 20 tickets, 15 within SLA | P2: 100, 85 | P3: 400, 380 | P4: 480, 470
 - Headcount: show employees and contingent workers as two lines plus a total, labelled.
 - Utilisation: decide whether they are in the base. They are often tracked on delivery capacity, but not in employee-attrition or bench metrics.
 - Cost: their cost sits in vendor or subcontract cost, not salary cost; per-head cost comparisons need to separate the two.
-- Each report states its rule so the numbers reconcile (see Q59).
+- Each report states its rule so the numbers reconcile (see {{Q59}}).
 **Likely follow-ups:** 1) *Attrition?* Usually excluded; show contract-end separately. 2) *Revenue per employee?* Say whether contractors are in the denominator.
 **Common mistakes:** Merging them into employee counts; counting their cost as zero; using different rules in different reports.
 
@@ -1073,5 +1075,42 @@ Output: reported_pct 100.0, customer_view_pct 40.0. Plain words: same tickets, t
 - **RAG:** replace opinion with objective rules where possible (for example schedule variance beyond a set limit), with a manual override that must be explained.
 - **Controls:** reconcile totals to finance and HR, define the 40-project list and how new ones join, and set access rules (sensitive people data at aggregate level).
 - Build in phases and agree what the dashboard will not show.
-**Likely follow-ups:** 1) *Who signs off?* Business owners, with the head of MIS as final reviewer. 2) *How do you stop numbers disagreeing with other reports?* One shared data dictionary (see Q68) and a reconciliation step.
+**Likely follow-ups:** 1) *Who signs off?* Business owners, with the head of MIS as final reviewer. 2) *How do you stop numbers disagreeing with other reports?* One shared data dictionary (see {{Q68}}) and a reconciliation step.
 **Common mistakes:** Building first and defining later; no owners; mixing refresh cycles without saying so; RAG set by opinion only.
+
+### Q77 ⭐⭐ 🟡 Live task: write SQL for billable utilisation by team from an employee table and a timesheet table, without double counting.
+**Asked at:** typical live-SQL style for MIS and delivery analyst rounds; not a reported company question.
+**What the interviewer is checking:** Whether you notice that joining many timesheet rows to one employee repeats their available hours.
+**Say this in the interview:** "I total the timesheet to one row per employee first, then left join to the employee table, and divide team totals. Joining first would repeat available hours once per timesheet row."
+**Explain simply:**
+- **Fan-out:** one employee with two timesheet rows appears twice after a join, so their 160 available hours are counted twice.
+- LEFT JOIN keeps people with no billable hours in the denominator.
+- `available_hours` here is already net of leave and holidays.
+**Code / Steps:** sample: `employee` 1 and 2 (Alpha, 160 each), 3 (Beta, 160), 4 (Beta, 120). `timesheet` (emp, project, hours, billable): 1 P1 80 yes; 1 P2 60 yes; 2 P1 120 yes; 2 internal 20 no; 3 P3 100 yes; 4 internal 40 no.
+```sql
+-- add up hours to one row per employee BEFORE joining
+with billed as (
+    select emp_id, sum(hours) as billable_hours
+    from timesheet
+    where is_billable = 1
+    group by emp_id
+)
+select e.team,
+       sum(coalesce(b.billable_hours, 0)) as billable_hours,
+       sum(e.available_hours) as available_hours,
+       round(100.0 * sum(coalesce(b.billable_hours, 0))
+             / sum(e.available_hours), 1) as utilisation_pct
+from employee e
+left join billed b on b.emp_id = e.emp_id
+group by e.team
+order by e.team;
+```
+Output (run in SQLite):
+```
+team   billable_hours  available_hours  utilisation_pct
+Alpha             260              320             81.3
+Beta              100              280             35.7
+```
+Plain words: joining the raw timesheet first would show Alpha as 260 / 640 = 40.6%, half the true figure.
+**Likely follow-ups:** 1) *How would you catch the error?* Compare total available hours in the result with the sum from `employee` alone (600). 2) *Why not average each person's percentage?* People with fewer available hours would get the same weight as others. 3) *Monthly?* Add a month column to both the grouping and the join.
+**Common mistakes:** Joining before aggregating; using an inner join that drops people with no billable time; hiding the denominator definition.

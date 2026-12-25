@@ -1,6 +1,6 @@
 # Book 10 — Domain Knowledge | Part 6: Marketing & Sales Analytics 🟢🟡🔴
 
-**Target:** 80 questions | **Actual:** 93 questions
+**Target:** 80 questions | **Actual:** 94 questions
 **Scope:** marketing and sales analytics vocabulary, funnel and campaign metrics, attribution, CRM and pipeline data, segmentation, pricing and promotions, data sources, consent and privacy awareness, and domain case questions (generic metric definitions are in Book 7 Part 4).
 
 ### Q1 ⭐⭐⭐ 🟢 What is the marketing funnel (awareness, consideration, conversion, retention), and which metric would you track at each stage?
@@ -27,7 +27,7 @@
 - **SQL (sales qualified lead):** a sales rep has had a conversation and confirmed need, budget and timing (the exact checklist varies by company).
 - **Who decides:** the two teams agree the rules in a *service level agreement* (SLA), a written promise such as "sales follows up within 24 hours". Sales accepts or rejects each MQL with a reason.
 - **Why analysts care:** the MQL-to-SQL rate shows whether marketing and sales agree on what a "good" lead is.
-**Likely follow-ups:** 1) *What if sales rejects most MQLs?* Review the scoring rules and the reject reasons with both teams. 2) *Is there a stage after SQL?* Yes, an opportunity (see Q7).
+**Likely follow-ups:** 1) *What if sales rejects most MQLs?* Review the scoring rules and the reject reasons with both teams. 2) *Is there a stage after SQL?* Yes, an opportunity (see {{Q7}}).
 **Common mistakes:** Treating MQL and SQL as universal definitions; counting MQLs as sales success; ignoring how fast sales followed up.
 
 ### Q3 ⭐⭐⭐ 🟢 What do CTR, CPC, CPM and CPL stand for, and how is each calculated?
@@ -39,9 +39,9 @@
 - **CTR = clicks / impressions** (a percentage). It tells you whether the ad is attractive.
 - **CPC = spend / clicks.** The price of bringing one visitor.
 - **CPM = spend / impressions x 1,000.** M is the Roman numeral for thousand. It is the price of reach, used by awareness campaigns.
-- **CPL = spend / leads.** The price of one enquiry, but not all leads are equal (see Q41).
-- Each metric covers one stage of the funnel (Q1); a cheap click is worthless if it never turns into a customer.
-**Worked example:** see Q13 for all of these computed on one campaign.
+- **CPL = spend / leads.** The price of one enquiry, but not all leads are equal (see {{Q41}}).
+- Each metric covers one stage of the funnel ({{Q1}}); a cheap click is worthless if it never turns into a customer.
+**Worked example:** see {{Q13}} for all of these computed on one campaign.
 **Likely follow-ups:** 1) *CPM or CPC for a brand campaign?* CPM, since the goal is being seen. 2) *Is a low CPL always good?* No, check lead quality.
 **Common mistakes:** Forgetting the x 1,000 in CPM; dividing clicks by reach instead of impressions; comparing CPL across channels without checking quality.
 
@@ -52,9 +52,10 @@
 **Explain simply:**
 - **ROAS = ad revenue / ad spend.** Spend Rs 1 lakh, earn Rs 3 lakh revenue: ROAS 3.0.
 - **Marketing ROI = (profit attributable to marketing - marketing cost) / marketing cost.** Definitions vary (some vendors define it differently), so state yours.
-- **Why high ROAS can lose money:** if the gross margin is 20%, Rs 3 of revenue gives only Rs 0.60 of gross profit per Rs 1 of ads, a loss. The break-even ROAS is 1 divided by the margin (see Q15).
-- **Other traps:** revenue from customers who would have bought anyway (Q36), returns and cancellations not deducted, and costs such as discounts, delivery and team salaries left out.
+- **Why high ROAS can lose money:** if the gross margin is 20%, Rs 3 of revenue gives only Rs 0.60 of gross profit per Rs 1 of ads, a loss. The break-even ROAS is 1 divided by the margin (see {{Q15}}).
+- **Other traps:** revenue from customers who would have bought anyway ({{Q36}}), returns and cancellations not deducted, and costs such as discounts, delivery and team salaries left out.
 **Likely follow-ups:** 1) *Which would you show leadership?* Both, plus margin-adjusted ROAS. 2) *Is ROAS 1 break-even?* Only if margin is 100%, which never happens.
+**Typical follow-up chain (as often spoken):** "ROAS is 4, good?" -> "What is the margin?" -> "What is break-even ROAS?" -> "Would those customers have bought anyway?" -> "How would you test that?" (holdout or geo test).
 **Common mistakes:** Treating ROAS and ROI as the same; ignoring margin; using gross revenue before returns.
 
 ### Q5 ⭐⭐⭐ 🟢 What is marketing attribution, and why is it hard to say which campaign caused a sale?
@@ -65,7 +66,7 @@
 - **Touchpoint:** any contact between customer and brand: an ad, an email, a store visit, a friend's recommendation.
 - **The problem:** a buyer may see a video, search on Google, get an email, then buy. Who earned the sale? Every rule you pick gives a different answer.
 - **Why it is hard:** people use several devices; tracking is limited by privacy rules and browser changes; offline influence (word of mouth, TV) is invisible; and some buyers would have bought anyway.
-- **Correlation is not cause:** attribution shows which touches *appeared before* a sale, not which *caused* it. Causation needs experiments (Q36, Q39).
+- **Correlation is not cause:** attribution shows which touches *appeared before* a sale, not which *caused* it. Causation needs experiments ({{Q36}}, {{Q39}}).
 - **HR parallel:** which job portal "caused" a hire when the candidate saw the ad, got a referral and then applied?
 **Likely follow-ups:** 1) *How do you check an attribution model?* Compare with a holdout test. 2) *What do you do in practice?* Use one agreed model consistently and say its limits.
 **Common mistakes:** Presenting attribution as truth; mixing models between reports; trusting each platform's own numbers, which each claim credit for the same sale.
@@ -80,8 +81,8 @@
 - **Linear:** equal share to every touch. Misleads because a casual banner view counts as much as a demo.
 - **Time-decay:** more credit as the touch gets closer to the sale. Misleads on long B2B cycles where early touches did the heavy lifting.
 - **Position-based (U-shaped):** a common split is 40% first, 40% last, 20% shared by the middle (the split is a choice, not a rule). Misleads because the weights are arbitrary.
-- **Worked example:** see Q16.
-**Likely follow-ups:** 1) *Which is best?* None; pick by sales-cycle length and question asked. 2) *Is there a data-driven option?* Yes, models that learn weights from many journeys, but they need lots of data.
+- **Worked example:** see {{Q16}}.
+**Likely follow-ups:** 1) *Which is best?* None; pick by sales-cycle length and question asked. 2) *Is there a data-driven option?* Yes, models that learn weights from many journeys, but they need lots of data. Google Analytics 4 and Google Ads retired the first-click, linear, time-decay and position-based models in 2023; they now centre on data-driven and last-click. Still know all five, as interviewers ask for the logic.
 **Common mistakes:** Saying one model is "correct"; not stating the weights used; comparing reports built on different models.
 
 ### Q7 ⭐⭐⭐ 🟢 In a CRM such as Salesforce or HubSpot, what are a lead, contact, account and opportunity, and how do they relate to each other?
@@ -105,9 +106,9 @@
 **Explain simply:**
 - **Typical stages (names vary):** new lead, qualified, demo or proposal, negotiation, closed won, closed lost.
 - **Pipeline value:** the total of open deal amounts. Sometimes *weighted* by the chance of winning at each stage.
-- **Stage conversion:** the share of deals that move from one stage to the next (worked in Q14).
+- **Stage conversion:** the share of deals that move from one stage to the next (worked in {{Q14}}).
 - **Stage ageing:** days a deal has been in its stage; old deals are often dead.
-- **Coverage:** pipeline divided by target (Q40). **Velocity:** how fast value moves through (Q46).
+- **Coverage:** pipeline divided by target ({{Q40}}). **Velocity:** how fast value moves through ({{Q46}}).
 - **Creation:** new pipeline added per week, as the leading indicator of future sales.
 **Likely follow-ups:** 1) *What is a stalled deal?* One with no activity or stage change beyond a typical time. 2) *Why weighted pipeline?* Because a Rs 10 lakh early-stage deal is less likely than the same deal in negotiation.
 **Common mistakes:** Summing all open deals as if they will close; ignoring stale deals; using different stage definitions by team.
@@ -121,7 +122,7 @@
 - **Average deal size = total won value / number of won deals.**
 - **Sales cycle length = average days from creation to close** (usually for won deals).
 - **Together:** more revenue comes from a higher win rate, bigger deals, or faster cycles. Chasing small quick deals shortens the cycle but cuts size; chasing big deals lengthens it and lowers win rate.
-- They are the inputs to pipeline velocity (Q46).
+- They are the inputs to pipeline velocity ({{Q46}}).
 **Likely follow-ups:** 1) *Would you use mean or median deal size?* Median if a few huge deals skew the average. 2) *Is a rising win rate always good?* Not if reps stopped chasing hard deals.
 **Common mistakes:** Including open deals in win rate; mixing definitions across teams; ignoring segment mix when comparing periods.
 
@@ -132,7 +133,7 @@
 **Explain simply:**
 - **Examples of bases:** who they are (age, city, company size), what they do (purchases, app usage), what they value (price or quality).
 - **Why segment:** a heavy buyer needs a loyalty reward; a lapsed buyer needs a win-back nudge; discounting to someone who would pay full price loses margin.
-- **How analysts do it:** rule-based groups (e.g. orders in last 90 days), RFM (Q11), or clustering (grouping similar customers by algorithm).
+- **How analysts do it:** rule-based groups (e.g. orders in last 90 days), RFM ({{Q11}}), or clustering (grouping similar customers by algorithm).
 - **Good segments are:** distinct, big enough to act on, measurable and actionable.
 - **HR parallel:** employee groups (new joiners, high performers, flight risks) get different engagement plans.
 **Likely follow-ups:** 1) *How many segments?* As many as the team can act on, often 4 to 6. 2) *How do you test value?* Compare response and revenue between segment-targeted and generic campaigns.
@@ -148,7 +149,7 @@
 - **M:** total spend; higher is better.
 - **Scoring:** rank customers and give each measure a score, say 1 to 5 or 1 to 3. High on all three is a *champion*; high F and M but poor R is *at risk*.
 - **Decisions supported:** reward champions, win back at-risk customers, welcome new ones, cut spend on dormant low-value ones.
-- **Worked example:** see Q43.
+- **Worked example:** see {{Q43}}.
 **Likely follow-ups:** 1) *What are RFM's limits?* It looks only at the past and ignores why people buy. 2) *How often to refresh?* Regularly, since recency changes daily.
 **Common mistakes:** Fixed score cut-offs that do not suit the data; ignoring product mix; treating RFM as prediction.
 
@@ -170,7 +171,7 @@ Spend Rs 2,00,000; impressions 40,00,000; clicks 80,000; leads 2,400; new custom
 **What the interviewer is checking:** Correct formulas, units and a sensible reading of the results.
 **Say this in the interview:** "CTR is 2%, CPC is Rs 2.50, CPM is Rs 50, CPL is about Rs 83, CPA is about Rs 1,667 and ROAS is 3.0."
 **Explain simply:**
-- Each metric divides spend or an outcome by a different stage count (see Q3).
+- Each metric divides spend or an outcome by a different stage count (see {{Q3}}).
 **Worked example:** (all figures computed by code; rounded to 2 decimals; Rs 2,00,000 = 200,000)
 - CTR = 80,000 / 4,000,000 = **2.0%**
 - CPC = 200,000 / 80,000 = **Rs 2.50**
@@ -178,7 +179,7 @@ Spend Rs 2,00,000; impressions 40,00,000; clicks 80,000; leads 2,400; new custom
 - CPL = 200,000 / 2,400 = **Rs 83.33**
 - CPA (cost per new customer) = 200,000 / 120 = **Rs 1,666.67**
 - ROAS = 600,000 / 200,000 = **3.0**
-- Reading: each customer brought Rs 5,000 revenue (600,000 / 120) for Rs 1,667 cost. Profit depends on margin (Q15). Lead-to-customer rate is 120 / 2,400 = 5%.
+- Reading: each customer brought Rs 5,000 revenue (600,000 / 120) for Rs 1,667 cost. Profit depends on margin ({{Q15}}). Lead-to-customer rate is 120 / 2,400 = 5%.
 **Likely follow-ups:** 1) *Is ROAS 3 good?* Only against break-even ROAS for the product margin. 2) *Where is the weak stage?* Compare stage rates with past campaigns.
 **Common mistakes:** CPM without x 1,000; using leads as the CPA denominator; stating ROAS as a percentage without saying so.
 
@@ -188,7 +189,7 @@ Leads 5,000; MQLs 1,500; SQLs 600; opportunities 240; won 48. Marketing spend Rs
 **What the interviewer is checking:** That you divide each stage by the previous one and also report end-to-end.
 **Say this in the interview:** "Stage rates are 30%, 40%, 40% and 20%. Lead-to-won is 0.96%, and marketing cost per won deal is Rs 12,500."
 **Explain simply:**
-- *MQL* = marketing qualified lead, *SQL* = sales qualified lead (Q2); an *opportunity* is a live potential deal (Q7).
+- *MQL* = marketing qualified lead, *SQL* = sales qualified lead ({{Q2}}); an *opportunity* is a live potential deal ({{Q7}}).
 - Stage rate = this stage / previous stage; end-to-end = last / first.
 **Worked example:** (computed by code; percentages exact)
 - Leads to MQL: 1,500 / 5,000 = **30%**
@@ -215,7 +216,7 @@ Leads 5,000; MQLs 1,500; SQLs 600; opportunities 240; won 48. Marketing spend Rs
 - Break-even ROAS = 1 / 0.30 = **3.33**; ROAS 4.0 is 0.67 above it
 - For Rs 1,00,000 spend: revenue Rs 4,00,000, gross profit Rs 1,20,000, net Rs 20,000.
 - Caveat: other costs (delivery, returns, discounts, platform fees) are not counted; if they take more than 5 points of margin (30% minus the 25% break-even margin, which is 1 / 4, at ROAS 4), the channel loses money.
-**Likely follow-ups:** 1) *What if margin is 20%?* Break-even ROAS 5; ROAS 4 would lose. 2) *Does new vs repeat matter?* Yes (Q19).
+**Likely follow-ups:** 1) *What if margin is 20%?* Break-even ROAS 5; ROAS 4 would lose. 2) *Does new vs repeat matter?* Yes ({{Q19}}).
 **Common mistakes:** Calling ROAS 4 profitable without margin; confusing margin with markup; leaving out returns.
 
 ### Q16 ⭐⭐⭐ 🟡 A customer clicked a Google ad, then an Instagram ad, then an email, and bought for Rs 10,000. Split the credit across the three touches under first-touch, last-touch and linear attribution.
@@ -232,7 +233,7 @@ Leads 5,000; MQLs 1,500; SQLs 600; opportunities 240; won 48. Marketing spend Rs
 | Linear | Rs 3,333.33 | Rs 3,333.33 | Rs 3,333.33 |
 - Each row sums to the total Rs 10,000 under each model (linear: 3,333.33 x 3 = 9,999.99, rounding gap of Re 0.01).
 - Instagram gets nothing under first or last touch, though it may have helped.
-**Likely follow-ups:** 1) *Position-based split here?* With 40/40/20 it is Rs 4,000 / Rs 2,000 / Rs 4,000 (weights are a choice, see Q6). 2) *Which would you report?* One agreed model, plus a note on its bias.
+**Likely follow-ups:** 1) *Position-based split here?* With 40/40/20 it is Rs 4,000 / Rs 2,000 / Rs 4,000 (weights are a choice, see {{Q6}}). 2) *Which would you report?* One agreed model, plus a note on its bias.
 **Common mistakes:** Credits that do not add to the sale total; mixing models across channels; assuming the email "caused" the sale because it came last.
 
 ### Q17 ⭐⭐⭐ 🟡 A 10% discount cuts the unit margin from 30% to 20% of the original price. How much must volume rise for gross profit to stay the same, and what does that tell you about discount planning?
@@ -267,7 +268,7 @@ Baseline 1,000 units/day at Rs 100 price and Rs 70 cost. During a 7-day promotio
 - Incremental units = (1,500 - 1,000) x 7 = **3,500**.
 - Baseline revenue = 100 x 1,000 x 7 = Rs 7,00,000; promo revenue = 90 x 1,500 x 7 = Rs 9,45,000, so revenue is up Rs 2,45,000.
 - Baseline gross profit = 30 x 1,000 x 7 = Rs 2,10,000; promo gross profit = 20 x 1,500 x 7 = Rs 2,10,000.
-- **Incremental gross profit = Rs 0.** It matches Q17: a 50% lift exactly offsets this discount.
+- **Incremental gross profit = Rs 0.** It matches {{Q17}}: a 50% lift exactly offsets this discount.
 **Likely follow-ups:** 1) *What would make it pay off?* A lift above 1,500 a day, or a lower discount. 2) *What would you also check?* Cannibalisation (shoppers switching from other products), stock-piling, and the post-promotion dip, which we were told to ignore.
 **Common mistakes:** Celebrating revenue or unit growth; forgetting the discounted units that would have sold anyway at full price; leaving out campaign costs.
 
@@ -337,7 +338,7 @@ Baseline 1,000 units/day at Rs 100 price and Rs 70 cost. During a 7-day promotio
 - New versus returning customers.
 - Revenue by channel over the two months, including organic and direct.
 - Incrementality: pause or reduce spend in a test region and compare.
-**Likely follow-ups:** 1) *How would you prove it?* A holdout or geo test (see Q39 for holdout, geo and before-and-after tests, and Q36 for incrementality). 2) *Would you cut spend?* Only after the test; ROAS 6 might still be incremental for non-branded terms.
+**Likely follow-ups:** 1) *How would you prove it?* A holdout or geo test (see {{Q39}} for holdout, geo and before-and-after tests, and {{Q36}} for incrementality). 2) *Would you cut spend?* Only after the test; ROAS 6 might still be incremental for non-branded terms.
 **Common mistakes:** Trusting the platform dashboard; comparing ROAS with total revenue directly; changing spend without a test.
 
 ### Q23 ⭐⭐⭐ 🔴 The marketing head says a discount campaign worked because sales rose 25% during it. How would you evaluate whether it really worked?
@@ -346,12 +347,13 @@ Baseline 1,000 units/day at Rs 100 price and Rs 70 cost. During a 7-day promotio
 **Say this in the interview:** "A 25% rise only matters against what would have happened anyway. I would build a baseline, measure incremental sales and gross profit, and check for pulled-forward demand and cannibalisation."
 **Explain simply:**
 - Build the **baseline** from the same weeks last year, recent trend, or better, a comparison group of stores or customers without the discount.
-- **Uplift** is actual minus baseline. Convert it to gross profit, since each unit earns less after a discount (see Q17).
+- **Uplift** is actual minus baseline. Convert it to gross profit, since each unit earns less after a discount (see {{Q17}}).
 - Subtract campaign costs.
 - **Pull-forward:** people bought early or stocked up, so sales fall after the campaign. Compare a few weeks before and after.
 - **Cannibalisation:** shoppers switched from full-price products or other categories.
 - Also check who bought: new customers, or regulars who would have paid full price?
 **Likely follow-ups:** 1) *Best method?* A holdout or geo test, since before-and-after mixes in seasonality. 2) *Long term effect?* Discount-led customers may not return at full price; check repeat rates.
+**Typical follow-up chain (as often spoken):** "Sales rose 25%, so it worked?" -> "Compared with what?" -> "No control group exists, now what?" -> "Profit, not sales?" -> "What do you tell the marketing head today?"
 **Common mistakes:** Comparing with the previous week only; judging on revenue; ignoring the post-campaign dip.
 
 ### Q24 ⭐⭐⭐ 🔴 Lead volume rose 40% this quarter but sales say lead quality is worse and win rate is down. How do you investigate?
@@ -405,11 +407,12 @@ Baseline 1,000 units/day at Rs 100 price and Rs 70 cost. During a 7-day promotio
 **Likely follow-ups:** 1) *Who sets the scoring rules?* Marketing and sales together; they must be reviewed against actual wins. 2) *Can it be wrong?* Yes, if the points are guesses.
 **Common mistakes:** Mixing the three fields; never checking if high scores really win more.
 
-### Q28 ⭐⭐ 🟢 What is a marketing automation platform (for example Marketo, HubSpot or Salesforce Marketing Cloud), and what kind of data does it produce for an analyst?
+### Q28 ⭐⭐ 🟢 What is a marketing automation platform (for example Marketo, HubSpot or Salesforce Agentforce Marketing), and what kind of data does it produce for an analyst?
 **Asked at:** commonly asked (no company-specific report found); these tools appear in analyst job postings (unverified).
 **What the interviewer is checking:** Whether you know where campaign data lives.
 **Say this in the interview:** "It is software that sends emails and runs nurture journeys automatically, and it records what each contact did, which feeds engagement and lead scoring analysis."
 **Explain simply:**
+- **Names:** Salesforce renamed Marketing Cloud to Agentforce Marketing in 2025; job ads may use either name.
 - **Nurture** means a planned series of messages to warm up a lead.
 - Data: contact records, email sends, opens, clicks, form fills, landing page visits, campaign membership, lead scores, journey steps, unsubscribes.
 - Typically linked to the CRM, so leads and campaign touches can be tied to deals.
@@ -441,15 +444,15 @@ Baseline 1,000 units/day at Rs 100 price and Rs 70 cost. During a 7-day promotio
 **Likely follow-ups:** 1) *What is cash?* Money actually received, which may come later. 2) *Why matter to analysts?* Reports from sales and finance will not match.
 **Common mistakes:** Using the words interchangeably; comparing a sales report with the finance report without reconciling.
 
-### Q31 ⭐⭐ 🟢 What are first-party, second-party and third-party data, and why does the decline of third-party cookies matter to marketing analysts?
+### Q31 ⭐⭐ 🟢 What are first-party, second-party and third-party data, and why do limits on third-party cookies matter to marketing analysts?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you understand the data privacy shift.
-**Say this in the interview:** "First-party is data we collect ourselves, second-party is another company's first-party data shared with us, and third-party is bought from aggregators. Cookie decline makes tracking people across sites harder, so first-party data matters more."
+**Say this in the interview:** "First-party is data we collect ourselves, second-party is another company's first-party data shared with us, and third-party is bought from aggregators. Cookie limits make tracking people across sites harder, so first-party data matters more."
 **Explain simply:**
 - **First-party:** our purchases, app activity, sign-ups, CRM.
 - **Second-party:** a partner's customer data shared through an agreement.
 - **Third-party:** data collected by others, such as cookies from many websites, bought or used for ad targeting.
-- **Cookies** are small files browsers store to recognise a visitor. As browsers and users restrict third-party ones, cross-site tracking, retargeting and attribution lose coverage.
+- **Cookies** are small files browsers store to recognise a visitor. Safari and Firefox block third-party cookies by default and many users refuse them, so cross-site tracking, retargeting and attribution lose coverage. Google dropped its plan to remove them from Chrome (announced 2024-2025), so do not say "cookies are gone".
 - Analysts respond with consented first-party data, modelled or aggregated measurement and incrementality tests.
 **Regulation / privacy note (awareness only):** from memory, unverified, confirm with the compliance/legal team: privacy laws, including India's data protection law, generally expect clear purpose and consent for using personal data in marketing.
 **Likely follow-ups:** 1) *Effect on attribution?* Fewer visible paths, so rely more on tests. 2) *What should a company do?* Collect consented data directly.
@@ -480,7 +483,7 @@ Baseline 1,000 units/day at Rs 100 price and Rs 70 cost. During a 7-day promotio
 - **Markup:** (selling price - cost) / cost. **Margin:** (selling price - cost) / selling price.
 - Think of an HR parallel: a bonus as a percentage of base salary versus as a percentage of total pay. Same rupees, different denominator.
 **Worked example (invented figures, Rs):** MRP and list price 1,000; discount 20%, so selling price = 1,000 x 0.8 = 800; unit cost 600. Profit = 200. Markup = 200 / 600 = **33.3%**. Margin = 200 / 800 = **25%**. Discount = 200 / 1,000 = **20%**. Rounded to one decimal place.
-**Likely follow-ups:** 1) *If you want a 25% margin, what markup is needed?* 33.3% on cost. 2) *Is a bigger discount always bigger sales?* No; it also cuts margin (see the discount questions).
+**Likely follow-ups:** 1) *If you want a 25% margin, what markup is needed?* 33.3% on cost. 2) *Is a bigger discount always bigger sales?* No; it also cuts margin (see {{Q17}}).
 **Common mistakes:** Calling a 25% margin a 25% markup; applying a discount percentage to cost instead of to the list price.
 
 ### Q34 ⭐⭐ 🟢 What are common promotion types (flat discount, percentage off, buy-one-get-one, coupon, cashback, bundle), and what does each do to the customer's behaviour and the company's margin?
@@ -500,7 +503,7 @@ Baseline 1,000 units/day at Rs 100 price and Rs 70 cost. During a 7-day promotio
 ### Q35 ⭐⭐ 🟢 What is price elasticity of demand, and why do analysts care about it when a discount is planned?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you can define elasticity and link it to whether a discount raises revenue.
-**Say this in the interview:** "Price elasticity is the percentage change in quantity sold divided by the percentage change in price. If the number is beyond minus 1 in size, demand is elastic and a discount can lift revenue; if it is smaller, a discount just gives money away."
+**Say this in the interview:** "Price elasticity is the percentage change in quantity sold divided by the percentage change in price. If its size is above 1, demand is elastic and a discount can lift revenue; if it is smaller, a discount just gives money away."
 **Explain simply:**
 - **Elasticity** = % change in units / % change in price. It is usually negative because price down means units up; analysts often quote the size only.
 - **Elastic (size above 1):** customers react strongly, like shoppers on a fashion sale. **Inelastic (size below 1):** customers barely react, like a daily medicine or salt.
@@ -548,7 +551,7 @@ Baseline 1,000 units/day at Rs 100 price and Rs 70 cost. During a 7-day promotio
 - New reps often get lower quotas during a ramp period (the months before they are fully productive), like a probation target in HR.
 - Data needed: quota by rep and period (from sales ops), closed-won opportunities with amount, close date and owner, rep start date and territory, and credit rules for split or shared deals.
 - Fix the cut-off rule: which date counts (close date or booking date) and whether cancellations are netted off.
-**Likely follow-ups:** 1) *Should every rep hit 100%?* Quotas are set so a reasonable share of reps hit them; if almost all do, the quota was probably too low. 2) *Team versus rep attainment?* See the quota-attainment calculation question.
+**Likely follow-ups:** 1) *Should every rep hit 100%?* Quotas are set so a reasonable share of reps hit them; if almost all do, the quota was probably too low. 2) *Team versus rep attainment?* See {{Q45}}.
 **Common mistakes:** Changing quotas mid-quarter without versioning; ignoring ramping reps, transfers and territory changes when comparing reps.
 
 ### Q39 ⭐⭐ 🟢 What is the difference between a holdout test, a geo test and a simple before-and-after comparison for measuring a campaign?
@@ -926,7 +929,7 @@ Output: C1 spend 2,200, 3 leads, 2 orders, revenue 8,000, cost per lead 733.3; C
 **What the interviewer is checking:** That you know consent and purpose limits exist and will work within them, not that you quote legal sections.
 **Say this in the interview:** "As I understand it, we need clear consent for the specific purpose before using someone's data for marketing, we should collect only what we need, and people can withdraw consent. I would confirm details with compliance."
 **Explain simply:**
-- The **DPDP Act** (Digital Personal Data Protection Act, 2023) is India's law on handling personal data. Details below are from memory, unverified; rules and dates have been phased in and sources conflict, so confirm the current position with the legal team.
+- The **DPDP Act** (Digital Personal Data Protection Act, 2023) is India's law on handling personal data. Details below are from memory, unverified; the DPDP Rules were notified in November 2025 and the main notice, consent and security duties are due from 13 May 2027 (law-firm summaries, checked December 2026), so confirm the current position with the legal team.
 - Practical points as I understand them:
   - **Consent** should be free, specific, informed and clear, asked in plain language, for a stated purpose.
   - **Purpose limitation:** data collected for delivering an order should not be reused for marketing without suitable consent.
@@ -966,6 +969,9 @@ Output: C1 spend 2,200, 3 leads, 2 orders, revenue 8,000, cost per lead 733.3; C
 **Worked example:** (pandas, run on invented rows)
 ```python
 import hashlib, pandas as pd
+
+df = pd.DataFrame({"email": [" Asha@Example.com", "ravi@example.com"],
+                   "phone": ["+91 98765-43210", "99887 76789"]})
 def hash_email(x): return hashlib.sha256(x.strip().lower().encode()).hexdigest()  # clean first, so matches work
 df["email_hash"] = df["email"].map(hash_email)
 df["phone_masked"] = df["phone"].str.replace(r"\D", "", regex=True).str[-10:].map(lambda p: "XXXXXX" + p[-4:])
@@ -1000,7 +1006,7 @@ Output (first 12 characters of hash shown): `ea4e36a82998...` and `10571c2886aa.
 **Explain simply:**
 - **Cookie:** a small file a website stores in your browser so it can recognise you on the next visit. Attribution (giving credit to the ad or channel that led to a sale) relies on it to connect an ad click to a later purchase.
 - **Consent banner:** the pop-up asking visitors to accept or reject tracking. Every visitor who rejects is missing from analytics, and they may behave differently from those who accept, so the tracked group is not a random sample.
-- **Browser limits:** some browsers (Safari, Firefox) shorten cookie life or block third-party cookies (set by other companies, such as ad networks). A customer who clicks an ad and buys 10 days later may be counted as a new, unattributed visitor. Details change often (from memory, unverified).
+- **Browser limits:** some browsers (Safari, Firefox) shorten cookie life or block third-party cookies (set by other companies, such as ad networks). A customer who clicks an ad and buys 10 days later may be counted as a new, unattributed visitor. Chrome, by contrast, has kept third-party cookies (Google dropped the removal plan in 2024-2025). Details change often (browser behaviour from memory, unverified).
 - **What you can still measure:** orders in your own system (first-party data, which you collect directly), coupon codes, "how did you hear about us" answers, and total sales before and after a campaign.
 - Report conversions as "tracked" versus "total orders", and show the gap.
 **Regulation / privacy note (awareness only):** from memory, unverified, confirm with the compliance/legal team: India's data protection law (DPDP Act) is built around consent for a stated purpose; the exact rules for cookies are not something to state from memory.
@@ -1034,7 +1040,7 @@ If the mix had changed but each segment's rate stayed the same, the win rate wou
 **What the interviewer is checking:** Whether you avoid trusting one tool blindly and recommend a decision with a test, not just a number.
 **Say this in the interview:** "I would not cut a channel based on any single tool. I reconcile the three views, then run a small holdout test on the candidate channel and decide on incremental sales and margin."
 **Explain simply:**
-- **Why they differ:** each tool uses its own rule. Ad platforms credit themselves for any click or view in a long window; Google Analytics (web analytics) usually credits the last click; the CRM sees the final sale and its revenue but may only record the first lead source.
+- **Why they differ:** each tool uses its own rule. Ad platforms credit themselves for any click or view in a long window; Google Analytics 4 (web analytics) uses data-driven attribution by default, with last-click options; the CRM sees the final sale and its revenue but may only record the first lead source.
 - **Reconcile first:** compare total conversions against actual orders. The sum of platform claims often exceeds real sales because each takes credit for the same customer.
 - **What matters:** incremental sales, meaning sales that would not have happened without the channel, not credited sales. Brand search and retargeting look great but often capture people who would have bought anyway.
 - **Advise:** rank channels by cost per incremental order and margin; pause or reduce spend in a test region and watch total sales there against a control region.
@@ -1119,7 +1125,7 @@ If the mix had changed but each segment's rate stayed the same, the win rate wou
 **What the interviewer is checking:** Whether you align the comparison window and normalise for budget and range.
 **Say this in the interview:** "I would line up both years by days relative to Diwali, compare like-for-like products, and judge efficiency per rupee spent, not total revenue alone."
 **Explain simply:**
-- **Dates:** Diwali moves each year (from memory, it fell in early November in 2024 and in October in 2025; unverified). Compare "day minus 21 to day plus 7" around the festival, not calendar dates.
+- **Dates:** Diwali moves each year: about 31 October to 1 November in 2024, 20-21 October in 2025 and 8 November in 2026 (public holiday calendars; the day varies by region). Compare "day minus 21 to day plus 7" around the festival, not calendar dates.
 - **Budget:** compare revenue per rupee spent (ROAS) and also the incremental revenue per extra rupee.
 - **Product range:** compare only products sold in both years for the like-for-like view; report new products separately.
 - **Baseline:** also compare each year to its own normal weeks, so growth of the whole business is not credited to the campaign.
@@ -1273,6 +1279,7 @@ If the mix had changed but each segment's rate stayed the same, the win rate wou
 **Explain simply:**
 - Four levers: more opportunities, higher win rate, bigger deals, shorter cycle. (An **opportunity** is a live sales deal; **sales cycle** is days from creation to close.)
 - Improving any one raises velocity; the formula shows which lever is cheapest.
+- A full calculation with a ranking of the levers is in {{Q46}}.
 **Worked example:** 40 opportunities x 25% x Rs 8 lakh / 80 days = Rs 1.0 lakh per day.
 - 50 opportunities: 1.25. Win rate 30%: 1.20. Deal size Rs 10 lakh: 1.25. Cycle 60 days: 1.33.
 - Shortening the cycle by 20 days gives the biggest gain here.
@@ -1379,3 +1386,47 @@ If the mix had changed but each segment's rate stayed the same, the win rate wou
 - Avoid features that proxy for personal traits; review fairness.
 **Likely follow-ups:** 1) *Metric?* Conversion by score band, and AUC (a 0.5-to-1 score of how well the model ranks winners above non-winners; 0.5 is a coin toss). 2) *Refresh?* Retrain regularly.
 **Common mistakes:** Random split with time leakage; using fields filled after sales contact (leakage); never re-checking.
+
+### Q94 ⭐⭐ 🟡 Live task: write SQL that gives each order's revenue to the last channel the customer touched before buying.
+**Asked at:** typical live-SQL style for marketing analyst rounds; not a reported company question.
+**What the interviewer is checking:** Window functions, the "before the order" condition, ties and orders with no touch.
+**Say this in the interview:** "I join each order to the customer's earlier touches, number them newest first with ROW_NUMBER, keep number 1, and keep orders with no touch as their own line."
+**Explain simply:**
+- **Last-touch attribution:** all credit to the final contact before the purchase ({{Q6}}).
+- Touches after the order must be excluded, or a later message gets credit for a sale it could not cause.
+- The second sort key, `touch_id`, breaks ties the same way every run.
+**Code / Steps:** sample: orders 101 (customer A, 10 Nov 12:00, 3000), 102 (B, 11 Nov 09:00, 5000), 103 (C, 12 Nov 18:00, 2000). Touches: A search 08 Nov 10:00, A email 10 Nov 09:00, A social 10 Nov 15:00; B social 09 Nov 11:00, B search 11 Nov 08:00; C none.
+```sql
+-- number each order's touches, newest first (only touches before the order)
+with ranked_touches as (
+    select o.order_id,
+           o.order_value,
+           t.channel,
+           row_number() over (
+               partition by o.order_id
+               order by t.touch_time desc, t.touch_id desc
+           ) as touch_rank
+    from orders o
+    left join touches t
+           on t.customer_id = o.customer_id
+          and t.touch_time <= o.order_time
+)
+-- keep only the last touch; orders with no touch stay visible
+select coalesce(channel, 'no touch') as channel,
+       count(*) as orders,
+       sum(order_value) as revenue
+from ranked_touches
+where touch_rank = 1
+group by coalesce(channel, 'no touch')
+order by revenue desc;
+```
+Output (run in SQLite):
+```
+channel   orders  revenue
+search         1     5000
+email          1     3000
+no touch       1     2000
+```
+Plain words: A's social touch came after the order, so email gets the 3000.
+**Likely follow-ups:** 1) *First-touch instead?* Sort by `touch_time asc`. 2) *Only touches in the last 7 days?* In SQLite add `and t.touch_time >= datetime(o.order_time, '-7 days')` to the join condition, not to WHERE. 3) *Why LEFT JOIN?* So orders with no touch do not disappear. 4) *How do you check it?* The revenue column must add to total order revenue (10,000 here).
+**Common mistakes:** Forgetting the time condition; using RANK and double-counting ties; losing untouched orders.
