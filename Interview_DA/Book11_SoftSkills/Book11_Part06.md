@@ -1,6 +1,6 @@
 # Book 11 — Soft Skills, HR Round, GD & Career-Switch Story | Part 6: Problem-Solving, Ownership, Learning Agility 🟢🟡🔴
 
-**Target:** 80 questions | **Actual:** 80 questions
+**Target:** 80 questions | **Actual:** 81 questions
 **Scope:** behavioural and situational interview questions on problem-solving approach, ownership of mistakes and results, and learning agility (analysis method stays in Book 8; learning a business domain stays in Book 10 Part 8).
 
 
@@ -1081,10 +1081,14 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if the deadline is too tight to check?* Tell the requester what is checked and what is not. 2) *How do you make checking faster?* A fixed checklist and reusable checks.
 **Common mistakes:** Claiming you never make trade-offs; labelling nothing as draft; checking everything equally.
 
-### Q66 ⭐ 🟡 How do you use AI assistants to solve a work problem, and how do you check that what they tell you is correct?
-**Asked at:** commonly asked (no company-specific report found); validating AI output appears in recent analyst prep guides (unverified).
+### Q66 ⭐⭐⭐ 🟡 How do you use AI assistants to solve a work problem, and how do you check that what they tell you is correct?
+**Asked at:** commonly asked (no company-specific report found); "walk me through an analysis where you used an AI assistant, where was it wrong, and how did you check?" appears in 2026 analyst prep guides (search snippet, unverified).
 **What the interviewer is checking:** That you use AI as a helper, not as an authority, and protect data.
 **Say this in the interview:** "I use AI to speed up the first draft, such as a formula or an explanation. I never trust it blindly, and I never paste confidential employee data."
+**Weak answer (what not to say):** "I ask an AI tool and use what it gives me." Or: "I never use AI, I do everything myself."
+**Why it is weak:** The first shows no checking; the second may sound untrue or out of date.
+**Strong answer (template, speak it in your own words):** "I use [tool, only one you have really used] for [drafting a formula / explaining an error]. I give it made-up or anonymised data. I test what it gives me on a few rows where I already know the answer, and compare the total with the source. One time it was wrong: [what it got wrong, only if true], and I caught it because [check]."
+**STAR breakdown:** Situation: a task where AI helped. Task: get a correct result safely. Action: anonymise, ask, test, compare. Result: [what you delivered and what the check caught, only if true].
 **Explain simply:**
 - AI is good for drafts, formula ideas, explaining an error, and structuring a summary.
 - It can be confidently wrong, so every output needs a check.
@@ -1098,6 +1102,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 6. Note in the work that AI helped, if your team expects that.
 **Worked example or script:** (Illustrative example, replace with your own true story; say this only if it is true for you.) "I wanted a formula to count absences per employee. I asked an AI tool using a made-up sample of 10 rows. It gave me a formula. I tested it on those 10 rows where I had counted by hand, and it matched. Then I ran it on the real file inside our own system, and compared the grand total with the HRMS report."
 **Likely follow-ups:** 1) *What if the AI and your check disagree?* Trust the check, find why, and do not ship until it is clear. 2) *Would you share salary data with a public AI tool?* No, not unless the company approves a tool for it.
+**More follow-ups interviewers may chain (typical, not from a named company):** 3) *Tell me one time it was wrong.* Give a real case; if you have none, say "I have not caught one yet in real work, and here is how I would" (a join that repeats rows, a made-up function name, a wrong date filter). 4) *Now do this without AI.* Explain the logic step by step in your own words. 5) *Here is an AI-written query. What would you check?* The grain of the result (what one row means), whether a join multiplied rows, filters and blanks, and whether the total matches the source.
 **Common mistakes:** Saying "I just copy the answer"; pasting real employee data; saying AI is never reliable (shows you do not use it).
 
 ### Q67 ⭐ 🟡 If I gave you a task today with no instructions, what would you do in the first hour?
@@ -1295,3 +1300,15 @@ Inline data: reported attrition 14.0%; corrected attrition 15.1%. Compute the ga
 **Likely follow-ups:** 1) *Why did you not change earlier?* An honest reason, without excuses. 2) *Any other regret?* Have one more small one, or say none big.
 **Common mistakes:** Blaming a boss or company; picking a trivial or fake regret; no lesson.
 
+### Q81 ⭐⭐ 🟡 Tell me about a time your analysis or conclusion turned out to be wrong. How did you find out, and what did you change?
+**Asked at:** commonly asked (no company-specific report found); "a time your analysis was wrong" appears on a generic vendor list of one-way video prompts (search snippet, unverified).
+**What the interviewer is checking:** Whether you can separate a wrong conclusion from a typing slip, own it, and improve how you reason.
+**Say this in the interview:** "I concluded X, a later check showed Y, I told the people who had relied on it, and I now test that assumption first."
+**Weak answer (what not to say):** "My analysis has never been wrong." Or: "The data was bad, so it was not my fault."
+**Why it is weak:** The first is hard to believe; the second shows no lesson.
+**Strong answer (template, speak it in your own words):** "I was looking at [question]. I concluded [first conclusion] because [evidence]. Later [who or what] showed [the new fact]. My mistake was [assumption I did not test, for example I compared two groups of very different size]. I told [who] what had changed and what it affected. Now I [specific check, for example split the data by group before I state a cause]."
+**Illustrative example, replace with your own true story:** An exercise: overall overtime went up, so I concluded every team was working more. Splitting by team showed hours rose in only 1 of 4 teams. I corrected the summary to name that team, and now I break a total into groups before I explain it. Say this only if it is true for you.
+**STAR breakdown:** Situation: a question to answer. Task: give a sound conclusion. Action: found the flaw, told the reader, corrected it. Result: [the corrected conclusion and the habit, only if true].
+**If you have no direct experience:** Use a course or practice project where your first conclusion did not hold, and say it was practice. If you have none, say so and describe the test you would run before stating a cause.
+**Likely follow-ups:** 1) *Had anyone acted on it?* Answer truthfully and say what you did about it. 2) *How would you catch it earlier?* Write the assumption down and test it before sharing. 3) *How is this different from a calculation error?* The numbers can be right and the explanation still wrong.
+**Common mistakes:** Telling a typing mistake as if it were a reasoning mistake; blaming the data; no changed habit.

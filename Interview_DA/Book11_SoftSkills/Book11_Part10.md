@@ -3,7 +3,7 @@
 **Target:** 40 questions | **Actual:** 43 questions
 **Scope:** skill-development playbooks for communication, storytelling, business acumen, structured thinking, presentation, written emails and confidence, as interview or coaching questions: self-assessment, daily practice, 30-day plans, free resources, mini-projects, self-check tests and how to show the skill.
 
-### Q1 ⭐⭐⭐ 🟢 How would you rate your communication skills out of 10, and what evidence supports that score?
+### Q1 ⭐⭐ 🟢 How would you rate your communication skills out of 10, and what evidence supports that score?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Honest self-awareness: a believable number with proof.
 **Say this in the interview:** Give a number (6 to 8 is a believable range, my suggestion) only if your evidence supports it, name proof, and name one thing you are improving.
@@ -127,7 +127,7 @@
 
 **Common mistakes:** Saying "I am a great communicator" then rambling; speeding up when nervous; not stopping after the answer.
 
-### Q7 ⭐⭐⭐ 🟡 Design a 30-day plan to improve your communication for analyst interviews if you can give one hour on weekdays and three hours on weekends. What do you do each week?
+### Q7 ⭐ 🟡 Design a 30-day plan to improve your communication for analyst interviews if you can give one hour on weekdays and three hours on weekends. What do you do each week?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether your plan is realistic, specific and measurable.
 **Say this in the interview:** "Four weeks: baseline, structure, data stories, pressure; I record and score every week."
@@ -149,7 +149,7 @@
 
 **Common mistakes:** Plans that are all reading; no recording; no review day.
 
-### Q8 ⭐⭐⭐ 🟡 You have no analyst job experience. How do you build real confidence before interviews, and not just pretend to be confident?
+### Q8 ⭐⭐ 🟡 You have no analyst job experience. How do you build real confidence before interviews, and not just pretend to be confident?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether your confidence comes from preparation and evidence.
 **Say this in the interview:** Confidence comes from reps: projects completed, answers rehearsed aloud, mocks done, and being honest about gaps.
@@ -168,7 +168,7 @@
 
 **Common mistakes:** Faking certainty; avoiding mocks; practising only silently.
 
-### Q9 ⭐⭐⭐ 🟡 What does a good two-minute spoken explanation of an insight sound like, and how do you practise it every day?
+### Q9 ⭐⭐ 🟡 What does a good two-minute spoken explanation of an insight sound like, and how do you practise it every day?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Clear, structured, short explanation of a finding.
 **Say this in the interview:** "Headline, evidence, meaning, action, in about two minutes."
@@ -581,7 +581,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 **Likely follow-ups:** 1) *Would you use it in an interview?* Only where allowed; never to feed live answers. 2) *Does it replace practice?* No; speaking has to come from you.
 **Common mistakes:** Pasting AI text unread; sharing private data; replacing every sentence; sounding the same as everyone else.
 
-### Q28 ⭐⭐ 🟡 Design a 30-day plan to improve your written emails and short reports. What do you write and review each week?
+### Q28 ⭐ 🟡 Design a 30-day plan to improve your written emails and short reports. What do you write and review each week?
 **Asked at:** commonly asked (no company-specific report found); email-writing training pages (British Council India, Harappa and similar) exist, vendor-heavy and unverified.
 **What the interviewer is checking:** Whether you can run a realistic, measurable self-improvement plan.
 **Say this in the interview:** "Four weeks: learn the structure, write daily, get feedback, then build a small portfolio of emails and one-page reports."
@@ -599,7 +599,7 @@ Daily: 20 minutes; weekend: one 90-minute review.
 **Likely follow-ups:** 1) *Where do you find practice material?* Make your own scenarios (leave request, report delay, data request). 2) *How do you know it worked?* Checklist scores plus fewer reply-clarification messages from a reader.
 **Common mistakes:** Reading about emails but never writing; long background before the ask; no deadline; skipping the re-read.
 
-### Q29 ⭐⭐ 🟡 Design a 30-day plan to improve your presentation skills, ending with a recorded five-minute project presentation.
+### Q29 ⭐ 🟡 Design a 30-day plan to improve your presentation skills, ending with a recorded five-minute project presentation.
 **Asked at:** commonly asked (no company-specific report found); presenting a project to a cross-functional audience is described in prep guides (Exponent, Coursera, unverified).
 **What the interviewer is checking:** Planning, discipline and whether you rehearse on a clock.
 **Say this in the interview:** "I build the story first, then rehearse aloud with a timer, and I record and review each week."

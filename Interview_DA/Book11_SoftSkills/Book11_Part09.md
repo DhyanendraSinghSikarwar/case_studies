@@ -1,6 +1,6 @@
 # Book 11 — Soft Skills, HR Round, GD & Career-Switch Story | Part 9: Interview-Room Situations 🟢🟡🔴
 
-**Target:** 40 questions | **Actual:** 41 questions
+**Target:** 40 questions | **Actual:** 45 questions
 **Scope:** interview-room situations asked or role-played aloud: blanking, not knowing an answer, nervousness, difficult or sceptical interviewers, mistakes under observation, and virtual-interview setup and failures.
 
 ### Q1 ⭐⭐⭐ 🟢 Your mind goes completely blank in the middle of an answer. What do you say and do?
@@ -459,7 +459,7 @@
 - The morning is for settling the body and mind.
 **Plan / steps:**
 1. Night before: re-read the job description; review your 60 to 90 second introduction and 3 stories; do not learn new tools.
-2. Lay out clothes, ID, charger, notebook, water; test link, camera and microphone (see Q14).
+2. Lay out clothes, ID, charger, notebook, water; test link, camera and microphone (see {{Q14}}).
 3. Write 3 to 5 questions to ask the interviewer.
 4. Sleep at a normal time; avoid a late-night cram.
 5. Morning: light meal, water, a short walk or stretch, slow breathing (a common suggestion: in for four counts, out for six).
@@ -498,7 +498,7 @@
 5. Add a "pause line" to your toolkit: "Let me think for a moment."
 6. Keep a short log of questions after each interview.
 **Worked example or script:** Illustrative example, replace with your own true story: "I blanked on a question about handling duplicates in a table. After the interview I looked it up, wrote a three-line answer, and practised it. In the next interview a similar question came and I answered it." Say this only if it is true for you; use the plan above if it is not.
-**Likely follow-ups:** 1) *Should you email the interviewer?* A short thank-you is fine (see Q37). 2) *How do you avoid blanking again?* Practise speaking answers aloud, not only reading them.
+**Likely follow-ups:** 1) *Should you email the interviewer?* A short thank-you is fine (see {{Q37}}). 2) *How do you avoid blanking again?* Practise speaking answers aloud, not only reading them.
 **Common mistakes:** Replaying it for days; blaming only nerves; not writing the questions down; skipping the study step.
 
 ### Q35 ⭐ 🟡 There is background noise, a power cut or a family interruption during your video interview. What do you do?
@@ -558,11 +558,11 @@ The correction should be one sentence, calm, with no long apology.
 **Illustrative example, replace with your own true story:** "One panellist asked, 'Why should we trust an HR person with data?' I said, 'It is a fair concern. I have built attendance reports and I am learning SQL; here is a small project I did.' I then glanced at the others and continued." (Invented example, for illustration only.)
 **STAR breakdown:** Point (answer to the asker, include all) then Reason (every panellist has a vote) then Example (acknowledge, answer, check) then Link back to the role (analysts face mixed audiences).
 **If you have no direct experience:** Say: "I have not faced a mixed panel yet; this is how I would handle it." Say this only if it is true for you.
-**Likely follow-ups:** 1) *What if the hostile one keeps interrupting?* See Q18 and Q28: stay calm, finish your point briefly. 2) *Whom do you thank at the end?* Everyone, by name if you caught the names.
+**Likely follow-ups:** 1) *What if the hostile one keeps interrupting?* See {{Q18}} and {{Q28}}: stay calm, finish your point briefly. 2) *Whom do you thank at the end?* Everyone, by name if you caught the names.
 **Common mistakes:** Speaking only to the friendly one; getting defensive; ignoring the quiet panellist; changing your tone for the hostile one.
 
-### Q39 ⭐ 🔴 The interviewer asks you to solve a problem and says, "Do not use Google, ChatGPT or any notes." You normally use them at work. How do you respond?
-**Asked at:** commonly asked (no company-specific report found); no-aid rules in live technical rounds are typical, but no company report was found (unverified).
+### Q39 ⭐⭐ 🔴 The interviewer asks you to solve a problem and says, "Do not use Google, ChatGPT or any notes." You normally use them at work. How do you respond?
+**Asked at:** commonly asked (no company-specific report found); press reports from 2025 say Amazon bars generative AI in interviews unless it is explicitly allowed (search snippet, unverified); no other company report was found.
 **What the interviewer is checking:** Whether you follow rules, can reason from fundamentals, and are honest about how you work.
 **Say this in the interview:** "Understood, I will solve it without them; and I am honest that at work I do look things up, which is normal."
 **Weak answer (what not to say):** "That is unrealistic, nobody works like that." Or secretly using a tool.
@@ -572,6 +572,7 @@ The correction should be one sentence, calm, with no long apology.
 **STAR breakdown:** Point (follow the rule) then Reason (they want to test fundamentals) then Example (talk through logic) then Link back to the role (honest about using references at work).
 **If you have no direct experience:** Say honestly how you work: "I use references for syntax, and I know the logic." Say this only if it is true for you; never claim you never look anything up if you do.
 **Likely follow-ups:** 1) *Do you use AI tools at work?* Answer honestly, and say you check outputs and protect confidential data. 2) *What if you forget syntax?* Describe the logic and write pseudo-steps.
+**Before any online round:** ask the recruiter, "Are notes, documentation, AI tools or a second screen allowed?" Then follow the answer.
 **Common mistakes:** Arguing; quietly peeking at notes or a second device; pretending you never use references; going silent.
 
 ### Q40 ⭐ 🔴 You suspect the interviewer is wrong about a fact (a function or definition). How do you disagree politely without sounding arrogant?
@@ -600,3 +601,71 @@ The correction should be one sentence, calm, with no long apology.
 **Likely follow-ups:** 1) *Should you ask for a second chance?* You can say you would welcome one if possible; do not push or repeat. 2) *How long to wait for a reply?* Follow the timeline given; one follow-up after a week is common practice (unverified).
 **Common mistakes:** Repeated messages; blaming nerves only; long emotional emails; giving up after one bad round.
 
+### Q42 ⭐⭐ 🟢 You have to record a one-way video interview: a question appears, you get a short time to think, and nobody reacts. How do you handle it?
+**Asked at:** used by some employers for early screening (generic vendor and careers-service guides, search snippets, unverified; no India analyst report found).
+**What the interviewer is checking:** Whether you can give a clear, complete answer within a time limit without prompts from a listener.
+**Say this in the interview:** "Read the question, note three words, answer first, give one true example, and stop before the timer."
+**Explain simply:**
+- One-way means you record answers alone; someone, or software, reviews them later.
+- Timers and re-take rules differ. Read the instructions; do not assume you can record again.
+- With no nods to guide you, a fixed shape keeps you on track: answer, example, result.
+**Plan / steps:**
+1. Do the practice question if one is offered, and check sound and light.
+2. In the thinking time, write three keywords, not sentences.
+3. Look at the camera lens; start with the answer in one line.
+4. Give one true example and its result.
+5. End with one line linking to the role, then stop.
+**Worked example or script:** Prompt: "Tell us about a time you used data." Notes: "attendance, pattern, fix". "I used attendance data to find a pattern. [One true example.] The result was [true result]. That habit is what I would bring to this role." (Template; fill it only with true details.)
+**Likely follow-ups:** 1) *What if you lose your thread?* Pause, look at your three words, carry on. 2) *What if the recording fails?* Save a screenshot of the error and email the recruiter the same day.
+**Common mistakes:** Reading a script; running past the timer; looking at your own picture; starting with a long introduction.
+
+### Q43 ⭐⭐ 🟡 Your first round is an AI interviewer (a bot that asks questions and follow-ups). How do you prepare and behave?
+**Asked at:** reported for some screening rounds at Indian IT firms (vendor blog, search snippet, weak evidence, unverified); no first-hand analyst report found.
+**What the interviewer is checking:** Clear spoken answers, basic technical knowledge and honest conduct, often before a human sees you.
+**Say this in the interview:** "Treat it like a human round: short, clear, answer first, true details, no outside help."
+**Explain simply:**
+- You usually cannot read a face or interrupt, so complete sentences and clear keywords help.
+- How such a tool scores you is decided by the vendor and employer; do not believe claims of secret tricks.
+- The session may be monitored (tab switching, other people in the room). Follow the rules given.
+- You may ask the recruiter how the recording is used and who reviews it.
+**Plan / steps:**
+1. Test mic, camera and internet; sit somewhere quiet.
+2. Practise answering aloud with a timer.
+3. Name the thing you are answering ("On SQL joins:"), then answer and give one example.
+4. If you did not catch a question, say so and ask for it to be repeated.
+5. If something breaks, note the time and write to the recruiter.
+**Worked example or script:** "A LEFT JOIN keeps every row from the left table, and fills blanks where there is no match. For example, every employee is kept even if they have no training record."
+**Likely follow-ups:** 1) *Can you use AI to answer?* Only if the instructions clearly allow it. 2) *What if it misunderstands you?* Restate the point once, more simply.
+**Common mistakes:** Stuffing keywords; reading from another screen; very long answers; assuming no human will watch.
+
+### Q44 ⭐⭐ 🟡 The interviewer says, "You may use an AI assistant for this task. Show me how you work." What do you do?
+**Asked at:** AI-allowed technical rounds are still a small minority in self-reported 2026 data (search snippet, unverified; not India or analyst specific).
+**What the interviewer is checking:** Whether you direct the tool, check its output and can explain every line.
+**Say this in the interview:** "I will state the problem and my plan first, then ask the tool for a draft, and test it before I trust it."
+**Explain simply:**
+- The tool can write a query quickly; your job is to know whether it is right.
+- Say aloud what you ask for, what you got and what you checked.
+- Permission covers this task only. Do not paste real or confidential data.
+**Plan / steps:**
+1. Restate the question and what one row of the answer means.
+2. Say your approach before typing a prompt.
+3. Give the tool the table and column names and the rule, using sample data.
+4. Read the output line by line.
+5. Test on a few rows where you know the answer; check ties, blanks and repeated rows.
+6. Change what is wrong and say why.
+**Worked example or script:** "I asked for the top earner per department. The draft used ROW_NUMBER, which returns one person even when two tie. You may want both, so which do you prefer? If both, I will use RANK." (RANK gives tied rows the same number.)
+**Likely follow-ups:** 1) *Explain this line.* Do so in plain words. 2) *Do it without the tool.* Describe the logic and write what you can. 3) *Where was it wrong?* Say what your test showed, including "nothing wrong on these cases, but I would still test more".
+**Common mistakes:** Pasting and running without reading; staying silent; accepting a confident but wrong answer.
+
+### Q45 ⭐⭐ 🟡 In a later round, the interviewer says, "Walk me through the answer you gave in the online test." What do you do?
+**Asked at:** employers have tightened checks on impersonation and outside help (one 2026 Infosys report on impersonation, search snippet, unverified); the question itself is a typical follow-up, not tied to a company.
+**What the interviewer is checking:** Whether the earlier work was yours and you understand it.
+**Say this in the interview:** "I will explain the goal, my steps, why I chose them and what I would improve."
+**Weak answer (what not to say):** "I do not remember it at all."
+**Why it is weak:** A blank answer about your own work raises doubt, even if you solved it honestly.
+**Strong answer (template, speak it in your own words):** "The question was about [topic, as you remember it]. My approach was [steps]. I chose [method] because [reason]. I am not sure of the exact line I wrote, so could you show it or let me rebuild it? One thing I would improve is [change]."
+**Illustrative example, replace with your own true story:** "It asked for monthly joiners. I grouped by joining month and counted employee IDs. If there could be duplicate rows, I would count distinct IDs." Say this only if it is true for you.
+**STAR breakdown:** Point: the goal. Reason: why that method. Example: rebuild the key step. Link back: what you would improve.
+**If you have no direct experience:** After every online test, write down the questions and your approach the same day. Do not share or publish test questions.
+**Likely follow-ups:** 1) *Solve a variation now.* Say what changes, then change one step. 2) *Did you get help?* Answer truthfully.
+**Common mistakes:** Sitting a test with outside help you cannot defend; bluffing; not rebuilding the logic.

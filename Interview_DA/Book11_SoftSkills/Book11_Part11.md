@@ -1,10 +1,10 @@
 # Book 11 — Soft Skills, HR Round, GD & Career-Switch Story | Part 11: Amazon Leadership Principles STAR Bank 🟢🟡🔴
 
-**Target:** 30 questions | **Actual:** 36 questions
+**Target:** 30 questions | **Actual:** 38 questions
 **Scope:** Amazon Leadership Principle behavioural questions (STAR) as asked in Amazon GCC business analyst and BIE rounds in India, plus how to prepare, reuse and defend stories; the project end-to-end walkthrough stays in Book 8 Part 8.
 
 ### Q1 ⭐⭐⭐ 🟢 Tell me about a time you dived deep into data or a process to find the real cause of a problem. (Dive Deep)
-**Asked at:** Dive Deep prompts like this appear in prep-site and anonymous-review samples for Amazon business analyst and BIE loops (unverified, no Amazon-confirmed India question bank). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** Dive Deep prompts like this appear in prep-site and anonymous-review samples for Amazon business analyst and BIE loops (unverified, no Amazon-confirmed India question bank). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you look past the surface number, check the detail yourself, and prove the cause with evidence.
 **Say this in the interview:** one problem, the numbers you pulled, the cause you proved, the fix, and a measured result, all in "I".
 
@@ -23,7 +23,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** describing the fix but not the digging; no number; saying "we"; claiming a cause you never tested.
 
 ### Q2 ⭐⭐⭐ 🟢 Tell me about a time you went above and beyond for a customer, internal or external. (Customer Obsession)
-**Asked at:** Customer Obsession-style prompts recur in prep-site samples for Amazon loops (unverified; no frequency data). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** Customer Obsession-style prompts recur in prep-site samples for Amazon loops (unverified; no frequency data). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you start from the user's need and keep going beyond the minimum, with proof of effect.
 **Say this in the interview:** name the customer (an employee or manager counts), what they needed, the extra step you chose, and what improved for them.
 
@@ -42,7 +42,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** a story about being nice, with no result; confusing "customer" with "boss"; the extra effort was actually part of the job.
 
 ### Q3 ⭐⭐⭐ 🟢 Tell me about a time you took ownership of something that was not strictly your job. (Ownership)
-**Asked at:** Ownership prompts recur in prep-site and review samples for Amazon loops (unverified; no frequency data). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** Ownership prompts recur in prep-site and review samples for Amazon loops (unverified; no frequency data). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you act on problems nobody assigned you and see them through, without blaming others.
 **Say this in the interview:** say why nobody else owned it, what you took on, and how you saw it finished.
 
@@ -61,7 +61,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** picking something that was your job; stopping at "I escalated it"; no result.
 
 ### Q4 ⭐⭐⭐ 🟢 Tell me about a time you made a decision quickly with incomplete information. (Bias for Action)
-**Asked at:** Bias for Action appears in prep-site samples and a mentorcruise guide (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** Bias for Action appears in prep-site samples and a mentorcruise guide (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you move without waiting for perfect data, and manage the risk of being wrong.
 **Say this in the interview:** state what you knew, what you did not, why waiting was costly, the step you took, and how you limited the risk.
 
@@ -80,7 +80,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** describing a reckless guess; no risk control; not mentioning what happened next.
 
 ### Q5 ⭐⭐⭐ 🟢 Tell me about a time you delivered a result despite a serious obstacle or tight deadline. (Deliver Results)
-**Asked at:** Deliver Results appears in prep-site samples for Amazon loops (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** Deliver Results appears in prep-site samples for Amazon loops (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you hit outcomes under pressure by planning and removing blocks, not by luck.
 **Say this in the interview:** the goal and deadline, the obstacle, the steps you chose, and the result against the target.
 
@@ -99,7 +99,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** "we worked late" as the whole story; no target to compare with; overstated numbers.
 
 ### Q6 ⭐⭐⭐ 🟢 Tell me about a time you disagreed with your manager or a senior colleague and how it ended. (Have Backbone; Disagree and Commit)
-**Asked at:** disagree-and-commit prompts appear in prep-site samples (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** disagree-and-commit prompts appear in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you say a respectful, evidence-based no, and then move on professionally.
 **Say this in the interview:** show you disagreed with data and respect, listened, and either changed the decision or committed fully.
 
@@ -118,7 +118,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** a story where you simply "won"; attacking the person; saying you never disagree.
 
 ### Q7 ⭐⭐⭐ 🟢 Tell me about a time you had to earn the trust of a team or stakeholder who did not know you. (Earn Trust)
-**Asked at:** earn-trust prompts appear in prep-site samples (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** earn-trust prompts appear in prep-site samples (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you build trust through small kept promises, openness and honesty, not charm.
 **Say this in the interview:** who did not know you, what you did to prove reliability, and how the relationship changed.
 
@@ -216,7 +216,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** hiding that it was a course; using someone else's story; skipping HR work as "not analytical".
 
 ### Q11 ⭐⭐⭐ 🟡 Tell me about a time a customer or internal user asked for one thing but you realised they needed something different. (Customer Obsession)
-**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you look for the real need behind a request.
 **Say this in the interview:** show you asked why, found the underlying goal, and checked that your different answer helped.
 
@@ -235,7 +235,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** replacing their request without asking; no result.
 
 ### Q12 ⭐⭐⭐ 🟡 Tell me about a time you worked with little or no data to solve a problem. (Bias for Action; Are Right, A Lot)
-**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you can reason, find proxies and still be careful about being right.
 **Say this in the interview:** say what was missing, which proxies you used, how you stated the uncertainty, and how you checked later.
 
@@ -254,7 +254,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** "gut feeling"; no range; no follow-up check.
 
 ### Q13 ⭐⭐⭐ 🟡 Tell me about a time you found a mistake in your own work after you had shared it. What did you do? (Ownership; Earn Trust)
-**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you own errors quickly and fix the process, not hide or blame.
 **Say this in the interview:** "I told the people who used it right away, fixed it, and added a check."
 
@@ -273,7 +273,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** choosing a trivial mistake; blaming others; no process fix.
 
 ### Q14 ⭐⭐⭐ 🟡 Tell me about a time you held a high standard when others were willing to accept good enough. (Insist on the Highest Standards)
-**Asked at:** wording modelled on principle prompts (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** wording modelled on principle prompts (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether your standard is about real quality, and whether you can persuade without being rigid.
 **Say this in the interview:** "I gave the evidence that good enough would cost more later, and showed how to do it within the deadline."
 
@@ -292,7 +292,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** perfectionism with no payoff; ignoring the deadline.
 
 ### Q15 ⭐⭐⭐ 🟡 Tell me about a time you failed. What did you learn and what changed afterwards? (Learn and Be Curious; Ownership)
-**Asked at:** wording modelled on failure prompts (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** wording modelled on failure prompts (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you accept a real failure and changed something concrete.
 **Say this in the interview:** "A real failure, my share of it, and what I do differently now."
 
@@ -311,7 +311,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** a fake failure; blaming others; no change after.
 
 ### Q16 ⭐⭐⭐ 🟡 Tell me about a time you had two urgent requests from different people and could not do both. How did you prioritise? (Deliver Results; Customer Obsession)
-**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you prioritise by impact and communicate, not by who shouts loudest.
 **Say this in the interview:** "I compared impact and deadline, told both people, and agreed a plan."
 
@@ -337,7 +337,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Explain simply:**
 - Reuse is sometimes possible, but I do not know how Amazon interviewers share notes, so assume they may notice; repeating it fully looks thin.
 - Each story has several facets: a decision, a disagreement, a mistake.
-- Different focus each time: Dive Deep (how I found the cause), Ownership (why I took it on), Earn Trust (how I told stakeholders). Principle names from memory, unverified, check Amazon's own page.
+- Different focus each time: Dive Deep (how I found the cause), Ownership (why I took it on), Earn Trust (how I told stakeholders). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 - Say if asked: "I used this example earlier; here is a different part."
 
 **Plan / steps:**
@@ -356,7 +356,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** same wording; one story for all; inventing new stories.
 
 ### Q18 ⭐⭐ 🟢 Tell me about a time you taught yourself a new skill or tool to finish a piece of work. (Learn and Be Curious)
-**Asked at:** commonly asked (no company-specific report found); principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you learn quickly, on your own, and apply it with a result.
 **Say this in the interview:** "I needed X, did not know it, learned it in Y, and used it to deliver Z."
 
@@ -375,7 +375,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** listing courses with no use; no result.
 
 ### Q19 ⭐⭐ 🟢 Tell me about a time you simplified a process or report that was slow, manual or confusing. (Invent and Simplify)
-**Asked at:** commonly asked (no company-specific report found); Amazon Leadership Principle prompts appear in Amazon BA/BIE loops per prep sites (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); Amazon Leadership Principle prompts appear in Amazon BA/BIE loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Invent and Simplify: that you look for a simpler way, not just work harder at the old one, and can prove the saving.
 **Say this in the interview:** "I timed the old process, removed the steps that added no value, and showed the before and after in minutes."
 **Weak answer (what not to say):** "The report was messy, so I made it better and everyone liked it."
@@ -389,7 +389,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Calling a cosmetic change "simplified"; no before and after number; saying "we" for the whole thing.
 
 ### Q20 ⭐⭐ 🟢 Tell me about a time you achieved more with fewer resources, such as less time, budget or people. (Frugality)
-**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Frugality: resourcefulness under limits, not simply cutting corners.
 **Say this in the interview:** "I had [less than needed], so I picked the one thing that mattered most, used what we already had, and still met the goal."
 **Weak answer (what not to say):** "We had no budget, so we just did less and it was fine."
@@ -403,7 +403,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Treating frugality as cheapness; inflating savings; no mention of quality.
 
 ### Q21 ⭐⭐ 🟢 Tell me about a time you helped a colleague grow or coached someone newer than you. (Hire and Develop the Best)
-**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Hire and Develop the Best: that you build other people's skill, not just your own, and can show the person improved.
 **Say this in the interview:** "I saw what they needed, showed them once, let them try, gave specific feedback, and the error rate came down."
 **Weak answer (what not to say):** "I am always helping juniors. I tell them whatever they ask."
@@ -417,7 +417,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Doing their work for them; no measurable change; making yourself the hero.
 
 ### Q22 ⭐⭐ 🟢 Which two Amazon Leadership Principles do you think are your strongest, and which one is your weakest? Give evidence for each.
-**Asked at:** commonly asked (no company-specific report found); self-assessment prompts appear on prep sites (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); self-assessment prompts appear on prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Self-awareness and honesty, backed by evidence, not a list of buzzwords.
 **Say this in the interview:** "Two strengths, each with one real example, then one honest weakness with what I am doing about it."
 **Weak answer (what not to say):** "All of them. I have no weakness; maybe I am a perfectionist."
@@ -431,7 +431,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Naming a fake weakness; picking a weakness the role needs most with no plan; no evidence.
 
 ### Q23 ⭐⭐ 🟡 Tell me about a time you were wrong about something and changed your mind because of new data. (Are Right, A Lot)
-**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Are Right, A Lot: good judgement, which includes seeking evidence and updating when it disagrees with you.
 **Say this in the interview:** "I believed X, tested it, the data said Y, so I changed my view and acted on Y."
 **Weak answer (what not to say):** "I have never really been wrong; once I was slightly off but it was minor."
@@ -445,7 +445,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** A fake mistake; defending the old view; blaming the data.
 
 ### Q24 ⭐⭐ 🟡 Tell me about a time you disagreed with a decision, lost the argument, and still committed fully to the outcome. (Have Backbone; Disagree and Commit)
-**Asked at:** commonly asked (no company-specific report found); "disagree and commit" prompts appear on prep sites (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); "disagree and commit" prompts appear on prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** That you speak up with evidence, and once the decision is made, you work for it honestly, not half-heartedly.
 **Say this in the interview:** "I put my view and my evidence forward, I lost, and then I did my part fully; here is what happened."
 **Weak answer (what not to say):** "I disagreed, they did not listen, so I did it but I knew it would fail."
@@ -459,7 +459,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Pretending you won; quiet sabotage; never actually disagreeing.
 
 ### Q25 ⭐⭐ 🟡 Tell me about a time you thought of a better way to do something and convinced others to try it. (Invent and Simplify)
-**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Invent and Simplify: an idea of your own, plus the skill to bring others along with proof, not just push.
 **Say this in the interview:** "I tried my idea on a small piece first, showed the numbers, and that is what convinced them."
 **Weak answer (what not to say):** "I had a great idea and told my manager, and eventually they agreed."
@@ -473,7 +473,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Calling a tool you copied your "invention"; no pilot; saying "we" throughout.
 
 ### Q26 ⭐⭐ 🟡 Tell me about a time you spotted a data or process error that nobody else had noticed. (Dive Deep; Insist on the Highest Standards)
-**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Dive Deep: you looked beyond the summary. Highest Standards: you would not let a small error pass.
 **Say this in the interview:** "The total looked fine, but something felt off, so I checked the detail and found the cause."
 **Weak answer (what not to say):** "I noticed some duplicates once and removed them."
@@ -487,7 +487,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Making others look careless; no size of impact; no prevention step.
 
 ### Q27 ⭐⭐ 🟡 Tell me about a time you gave honest, difficult feedback to someone and how they responded. (Earn Trust; Have Backbone)
-**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Earn Trust: you are direct and respectful. Have Backbone: you do not avoid hard conversations.
 **Say this in the interview:** "I spoke to them privately, about the work not the person, with a specific example, and then listened."
 **Weak answer (what not to say):** "I told him he was careless and needed to improve."
@@ -501,7 +501,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Feedback about personality; telling a story where you were gentle but nothing changed; no result.
 
 ### Q28 ⭐⭐ 🟡 Interviewers sometimes ask when Bias for Action and Dive Deep conflict. Describe a time you had to balance speed against checking the detail.
-**Asked at:** commonly asked (no company-specific report found); tensions between principles are mentioned on prep sites (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); tensions between principles are mentioned on prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Judgement: do you know which decisions are quick and reversible, and which need a careful check?
 **Say this in the interview:** "I asked how costly a mistake would be and how fast I could check. If it was cheap to reverse, I moved; if not, I checked the key part first."
 **Weak answer (what not to say):** "I always check everything fully, even if it takes longer."
@@ -515,7 +515,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Pretending there is no conflict; hiding what was unchecked; always picking one side.
 
 ### Q29 ⭐⭐ 🔴 Tell me about the toughest customer-facing or stakeholder situation you handled where the outcome was uncertain until the end. (Customer Obsession; Deliver Results)
-**Asked at:** commonly asked (no company-specific report found); "difficult customer" prompts appear on prep sites (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); "difficult customer" prompts appear on prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Calm under uncertainty, focus on what the stakeholder really needs, and an honest result, including partial results.
 **Say this in the interview:** "I listened first, agreed the real need, kept them updated, and I will tell you the outcome honestly, including what fell short."
 **Weak answer (what not to say):** "The manager was very difficult, but I stayed professional and it all worked out."
@@ -529,7 +529,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Turning the stakeholder into a villain; a perfect ending that sounds invented; no "I".
 
 ### Q30 ⭐⭐ 🔴 Tell me about a time you were under pressure and had to make a trade-off that you knew had a cost. (Deliver Results; Ownership)
-**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** That you choose deliberately, name the cost, and take responsibility for it.
 **Say this in the interview:** "I could not have everything. I chose X over Y, told people what it cost, and took ownership of fixing that later."
 **Weak answer (what not to say):** "I did everything, long hours, and nothing was compromised."
@@ -543,7 +543,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Claiming no cost; hiding the cost from stakeholders; choosing by convenience.
 
 ### Q31 ⭐ 🟢 Tell me about a time you thought bigger than the task you were given. (Think Big)
-**Asked at:** commonly asked (no company-specific report found); lower frequency on prep sites (unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); lower frequency on prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Think Big: can you see beyond the narrow request while still finishing it?
 **Say this in the interview:** "I did the task asked, but I also asked what bigger problem it belonged to, and proposed something with wider benefit."
 **Weak answer (what not to say):** "I always think big. I wanted to change the whole company."
@@ -557,7 +557,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Grand talk with no first step; skipping the assigned task; invented scale.
 
 ### Q32 ⭐ 🟢 Tell me about a time you made your team or workplace better for the people in it. (Strive to be Earth's Best Employer)
-**Asked at:** commonly asked (no company-specific report found); a newer principle, little question-bank evidence (unverified, judgement). Principle name and wording from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); a newer principle, little question-bank evidence (unverified, judgement). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Care for people's working life, with a real, specific change. This is a natural place for HR experience.
 **Say this in the interview:** "I noticed something that made work harder for people, I fixed it in a small way, and I checked that it helped."
 **Weak answer (what not to say):** "I organised some team fun events and everyone enjoyed them."
@@ -571,7 +571,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Events instead of fixes; no evidence; claiming credit for what the team did.
 
 ### Q33 ⭐ 🟡 Tell me about a time you considered the wider effect of your work on other teams, people or the community, beyond your own deliverable. (Success and Scale Bring Broad Responsibility)
-**Asked at:** commonly asked (no company-specific report found); a newer principle, little question-bank evidence (unverified, judgement). Principle name and wording from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); a newer principle, little question-bank evidence (unverified, judgement). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Awareness of side effects: fairness, privacy, effect on others, not only your own target.
 **Say this in the interview:** "I met my deliverable, but I stopped to ask who else it affects, and I adjusted to protect them."
 **Weak answer (what not to say):** "I delivered exactly what was asked and did not worry about anything else."
@@ -585,7 +585,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Vague ethics talk; claiming legal knowledge you cannot check; no concrete change.
 
 ### Q34 ⭐ 🟡 Tell me about a time you raised the bar when hiring or selecting someone, such as for a team role, an intern or a vendor. (Hire and Develop the Best)
-**Asked at:** commonly asked (no company-specific report found); more relevant to senior roles (judgement, unverified). Principle name from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); more relevant to senior roles (judgement, unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Whether you pick people on evidence and standards, not convenience. An HR candidate can use real selection work.
 **Say this in the interview:** "I defined what good looks like first, tested for it, and held to it, even when it took longer."
 **Weak answer (what not to say):** "I chose the candidate I felt was friendly and a good fit."
@@ -599,7 +599,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Common mistakes:** Gut-feel selection; sharing candidate personal details; claiming sole decision when it was a panel.
 
 ### Q35 ⭐ 🟡 You are an HR professional moving to Amazon analytics. Where in your HR work (hiring, attrition, payroll accuracy, attendance, onboarding) have you shown Dive Deep or Customer Obsession, as an HR person?
-**Asked at:** commonly asked (no company-specific report found); this question is a career-switch framing written for this book, not a reported Amazon prompt. Principle names from memory, unverified, check Amazon's own page.
+**Asked at:** commonly asked (no company-specific report found); this question is a career-switch framing written for this book, not a reported Amazon prompt. Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** That your HR work already contains analytical habits and customer focus, and you can say so with true, specific cases.
 **Say this in the interview:** "In HR my customers are employees and managers. Here is one case where I dug into the data for them, with the number."
 **Weak answer (what not to say):** "HR is all about people, so I am naturally customer-obsessed and I like data."
@@ -626,3 +626,32 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *Who else was involved?* Name them fairly. 2) *What was the exact number you changed?* Have it ready; if you do not know, say so.
 **Common mistakes:** Getting defensive; saying "we" for everything; exaggerating to sound important.
 
+### Q37 ⭐⭐ 🟢 What is the Bar Raiser in an Amazon interview, and does it change how you answer?
+**Asked at:** Amazon loops; Amazon's own site describes the Bar Raiser (search snippet, page not opened). Candidates more often need to understand it than are asked it.
+**What the interviewer is checking:** Nothing is scored on this definition; it helps you prepare for probing from someone outside the hiring team.
+**Say this in the interview:** "I understand a Bar Raiser is an interviewer brought in from outside the hiring team, so I prepare stories that make sense to someone who does not know HR."
+**Explain simply:**
+- Amazon describes this person as an objective interviewer who looks after its Leadership Principles.
+- They sit inside the interview loop (the set of interviews), and you may not be told which interviewer it is.
+- So treat every interviewer the same way.
+**Plan / steps:**
+1. Remove office short forms from your stories.
+2. State the problem and why it mattered in two lines.
+3. Prepare the facts behind each number (see {{Q9}}).
+4. Practise with a friend outside HR who keeps asking "why?".
+**Worked example or script:** "Our HR system (the software holding employee records) showed two different joining dates for some people." Say a real problem of your own this plainly.
+**Likely follow-ups:** 1) *Why does that matter?* Answer with the effect on a person or a decision. 2) *What would you do differently?* One honest change.
+**Common mistakes:** Trying to guess who the Bar Raiser is; changing your facts between interviewers; assuming it is a separate final round.
+
+### Q38 ⭐⭐ 🟡 Tell me about a time you used AI or automation to make your work more efficient. How did you check the result? (Invent and Simplify; Dive Deep)
+**Asked at:** press reports from 2025 say Amazon lets candidates discuss how they have used generative AI, but bars using it during the interview unless permitted (search snippet, unverified). The question wording is typical, not a confirmed Amazon question.
+**What the interviewer is checking:** A real gain, your own judgement about the output, and care with data.
+**Say this in the interview:** "I will say the task, what the tool did, what I did myself, how I checked it, and what it saved."
+**Weak answer (what not to say):** "I use AI for everything, so I am very fast."
+**Why it is weak:** No task, no check and no sign of your own contribution.
+**Strong answer (template, speak it in your own words):** "[Task] took [time]. I used [tool or formula you really used] to [specific step]. I did not share [confidential data]. I checked the output by [test on known rows, compare totals]. It saved [true figure]. Where it was weak: [what you corrected]."
+**Illustrative example, replace with your own true story:** Invented: drafting replies to repeat leave queries took 60 minutes a day. With a checked template drafted with an approved AI tool it took 25 minutes, saving 35 minutes (about 58%). I checked every reply against the policy before sending. Say this only if it is true for you.
+**STAR breakdown:** Situation: a slow task. Task: save time safely. Action: tool, data care, check. Result: true before and after figures.
+**If you have no direct experience:** Use a practice project and label it, or describe an automation without AI, such as a formula or template you really built.
+**Likely follow-ups:** 1) *What did you do, and what did the tool do?* Split them clearly. 2) *What if it had been wrong?* Say what your check would catch and what it might miss.
+**Common mistakes:** Claiming savings you did not measure; pasting private data; using AI live in the interview when it is not allowed.

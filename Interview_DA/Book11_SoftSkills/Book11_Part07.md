@@ -3,7 +3,7 @@
 **Target:** 30 questions | **Actual:** 33 questions
 **Scope:** group discussion (GD) rounds: what evaluators score, opening, entering, disagreeing, concluding, handling dominant or quiet members, sample topics (AI and jobs, work from home, privacy, gig economy, case-style), virtual GD and awkward situations; short part because evidence is mostly campus-era.
 
-### Q1 ⭐⭐⭐ 🟢 What is a group discussion round, and what are the evaluators actually scoring?
+### Q1 ⭐⭐ 🟢 What is a group discussion round, and what are the evaluators actually scoring?
 **Asked at:** commonly asked as a concept question. GD reports for analytics roles are mostly campus or early-career (candidate reports compiled in research/interview_processes.md Section 2.5, anecdotal, unverified); no report found for lateral hires.
 **What the interviewer is checking:** Whether you know what the round is and that it is about how you behave in a group, not who "wins".
 **Say this in the interview:** "A GD is a short, observed conversation where a group discusses a topic. Observers watch how clearly we think, how we listen, and how we work with others."
@@ -20,7 +20,7 @@
 **Likely follow-ups:** 1) *Who scores better, the first or the loudest speaker?* Neither by default; quality and fit matter more. 2) *Is there a right answer?* Usually no; the process is judged.
 **Common mistakes:** Treating it as a debate to win; talking only to impress; ignoring quiet members.
 
-### Q2 ⭐⭐⭐ 🟢 The panel gives your group of 8 a topic and 15 minutes. How do you decide when and how to enter the discussion?
+### Q2 ⭐⭐ 🟢 The panel gives your group of 8 a topic and 15 minutes. How do you decide when and how to enter the discussion?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you can start contributing early without grabbing the floor.
 **Say this in the interview:** "I take about a minute to jot my points, listen to the first speakers, and enter at the first natural pause with a short, useful point that links to what was said."
@@ -38,13 +38,13 @@
 **Likely follow-ups:** 1) *What if nobody pauses?* Use a small hand raise and a polite "May I add something?". 2) *What if all my points were taken?* Agree briefly and add a new angle or example.
 **Common mistakes:** Waiting so long you never speak; shouting over others; entering with a point unrelated to the flow.
 
-### Q3 ⭐⭐⭐ 🟢 How do you open a group discussion, and why do many guides warn against opening with a firm stand?
+### Q3 ⭐⭐ 🟢 How do you open a group discussion, and why do many guides warn against opening with a firm stand?
 **Asked at:** commonly asked (no company-specific report found). The warning against a firm opening stand appears in coaching guides (unverified).
 **What the interviewer is checking:** Whether you can start with structure and still stay open to the group.
 **Say this in the interview:** "I open by defining the topic and listing the angles we could cover, then invite others. I avoid a hard 'I am fully for this' stand because it can lock me in and sound closed."
 **Explain simply:**
 - A first speaker gets noticed, but a weak or extreme opening is noticed more.
-- A firm stand early invites attack, and if it is challenged you may look defensive or have to flip (see Q23).
+- A firm stand early invites attack, and if it is challenged you may look defensive or have to flip (see {{Q23}}).
 - A framing opening shows structure: meaning of the topic, two or three angles, and a suggestion for how to proceed.
 - Open only if you are ready. A good second or third entry beats a poor first one.
 **Plan / steps:**
@@ -56,7 +56,7 @@
 **Likely follow-ups:** 1) *Is opening mandatory?* No. 2) *What if someone else frames it first?* Say you agree with the structure and add a missing angle.
 **Common mistakes:** Opening with a loud absolute view; a long definition; memorised statistics as an opener.
 
-### Q4 ⭐⭐⭐ 🟢 Two candidates keep interrupting each other and the discussion is turning into a shouting match. What do you do?
+### Q4 ⭐⭐ 🟢 Two candidates keep interrupting each other and the discussion is turning into a shouting match. What do you do?
 **Asked at:** commonly asked as a situational GD question (no company-specific report found).
 **What the interviewer is checking:** Calm, teamwork and the ability to steer without taking sides.
 **Say this in the interview:** "I step in calmly, acknowledge both views in one line, suggest we hear one person at a time, and bring the group back to the topic."
@@ -73,7 +73,7 @@
 **Likely follow-ups:** 1) *What if they ignore you?* Repeat once calmly, then continue with your own point; do not escalate. 2) *Does this count as leadership?* It can, if done politely and briefly.
 **Common mistakes:** Shouting back; taking a side; lecturing the group on manners.
 
-### Q5 ⭐⭐⭐ 🟢 How do you conclude or summarise a group discussion, and why should the summary reflect the group and not only your view?
+### Q5 ⭐⭐ 🟢 How do you conclude or summarise a group discussion, and why should the summary reflect the group and not only your view?
 **Asked at:** commonly asked (no company-specific report found). Guides advise summarising what the group covered (unverified).
 **What the interviewer is checking:** Whether you can listen, structure and represent others fairly.
 **Say this in the interview:** "I give a 20 to 30 second wrap-up: the main points on each side, where we agree, and one closing line. I do not add a brand new argument."
@@ -90,7 +90,7 @@
 **Likely follow-ups:** 1) *What if I am not the last speaker?* Add a brief summary if there is time, or none. 2) *Can I give my view?* Yes, in one line, labelled as yours.
 **Common mistakes:** Re-arguing your own point; missing the quiet member's input; summarising too long.
 
-### Q6 ⭐⭐⭐ 🟢 Is it better to speak first, speak most, or speak well? How many times should you speak in a 15-minute GD?
+### Q6 ⭐⭐ 🟢 Is it better to speak first, speak most, or speak well? How many times should you speak in a 15-minute GD?
 **Asked at:** commonly asked (no company-specific report found). No source gives an official speaking count.
 **What the interviewer is checking:** Whether you understand quality beats quantity.
 **Say this in the interview:** "Speaking well matters most. I aim for two to four short, relevant contributions, with at least one that adds a new angle or a summary."
@@ -103,10 +103,10 @@
 2. Second, a link or example in the middle.
 3. Third, a clarification or a summary near the end.
 **Worked example or script (arithmetic):** 15 minutes = 900 seconds. If 8 people spoke equally, each would get about 112 seconds, roughly three to four 30-second turns. So 3 turns of 30 seconds is a fair share.
-**Likely follow-ups:** 1) *What if I only get one chance?* See Q33. 2) *Is silence fatal?* Long silence can hurt; see Q10.
+**Likely follow-ups:** 1) *What if I only get one chance?* See {{Q33}}. 2) *Is silence fatal?* Long silence can hurt; see {{Q10}}.
 **Common mistakes:** Counting turns instead of value; repeating the same point; talking over the shortest person.
 
-### Q7 ⭐⭐⭐ 🟡 Will AI take away more jobs than it creates? Show how you would structure your points in a GD on this topic.
+### Q7 ⭐⭐ 🟡 Will AI take away more jobs than it creates? Show how you would structure your points in a GD on this topic.
 **Asked at:** commonly asked as a GD topic (the most repeated topic family in 2025-26 placement-blog lists, unverified); no company-specific report found.
 **What the interviewer is checking:** Balanced, structured thinking on a topic where nobody knows the answer.
 **Say this in the interview:** "Nobody can say for sure. I would look at which tasks change, which jobs are created, who is affected most, and what we can do about it."
@@ -132,10 +132,10 @@
 - Skills to train: structuring, listening, short speaking, and calm tone.
 - You need people: friends, a study group or a mock group (online practice sites exist, from memory, unverified).
 **Plan / steps:**
-1. Days 1 to 2: read what GDs score (Q1) and watch a few sample GD videos.
+1. Days 1 to 2: read what GDs score ({{Q1}}) and watch a few sample GD videos.
 2. Days 3 to 5: solo practice, speak 1 minute on a topic (claim, reason, example); record and listen.
 3. Days 6 to 9: mock GD with 3 to 5 people, 10 minutes, one gives feedback.
-4. Days 10 to 12: practise entering, disagreeing and summarising (Q2, Q5, Q12).
+4. Days 10 to 12: practise entering, disagreeing and summarising ({{Q2}}, {{Q5}}, {{Q12}}).
 5. Days 13 to 14: two full mocks including one case topic and one online mock.
 **Worked example or script:** Topic list for rotation: AI and jobs, work from home, privacy, gig economy, degree relevance, monitoring employees.
 **Likely follow-ups:** 1) *No group available?* Practise alone with a timer, then join an online mock. 2) *Should I memorise points?* No, memorise structures.
@@ -231,7 +231,7 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 
 **Worked example or script:** Email: "Hello [Recruiter], thank you for the update. Could you tell me whether the group discussion applies to my profile, and its format (online or in person, group size, duration, topic or case)? I want to prepare well. Regards, [Name]."
 
-**Likely follow-ups:** 1) *What if they will not tell you?* Prepare for a topic GD plus a short case; both need structure. 2) *Should I mention my experience?* Briefly, only where it adds value (see Q19).
+**Likely follow-ups:** 1) *What if they will not tell you?* Prepare for a topic GD plus a short case; both need structure. 2) *Should I mention my experience?* Briefly, only where it adds value (see {{Q19}}).
 **Common mistakes:** Skipping the question and guessing; preparing memorised speeches; trying to prove seniority by dominating the group.
 
 ### Q14 ⭐⭐ 🟡 What is the difference between a topic-based GD, a case-based GD and a group task with assigned roles, and how would you adjust your approach for each?
@@ -295,7 +295,7 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 
 **Worked example or script:** "Let me start with a balanced view: the answer depends on the type of work. For working from home, people save commute time and companies can hire from more places. The risks are that new joiners learn slowly, and teams can lose the quick chats that solve problems. In the office, collaboration and mentoring are easier, but long commutes drain energy and money. So my suggestion is a hybrid: set days together for teamwork and learning, and home days for focused work, with clear expectations. I would measure it by output and team feedback, not by hours seen." (No studies quoted; say "many people report", not a number.)
 
-**Likely follow-ups:** 1) *Which would you choose?* "For my own learning phase I would value office days; for deep analysis work, home days." Give an honest answer. 2) *Do you have data?* Only if you know it (see Q21).
+**Likely follow-ups:** 1) *Which would you choose?* "For my own learning phase I would value office days; for deep analysis work, home days." Give an honest answer. 2) *Do you have data?* Only if you know it (see {{Q21}}).
 **Common mistakes:** Giving a firm side in the first sentence; quoting a made-up percentage; ending without any conclusion.
 
 ### Q17 ⭐⭐ 🟡 The topic is 'Is data privacy more important than business convenience?' How would you argue it, using an example from HR data such as salary or health records?
@@ -359,7 +359,7 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 
 **Worked example or script:** "A degree is still relevant as a foundation and as a minimum filter in many fields. But for roles like analytics, skills often decide. From my HR side I have seen shortlists where the project or skill test counted for more than the college name. That does not mean degrees are useless; it means learning must continue after the degree. I would say: degree to start, skills to grow." (Use the HR line only if it matches your real experience.)
 
-**Likely follow-ups:** 1) *Are you saying your own switch proves it?* "No, it is one example; many fields need degrees." 2) *Do you have data on hiring?* Only say it if sure (Q21).
+**Likely follow-ups:** 1) *Are you saying your own switch proves it?* "No, it is one example; many fields need degrees." 2) *Do you have data on hiring?* Only say it if sure ({{Q21}}).
 **Common mistakes:** Telling your life story; claiming the "company never looks at degrees"; making a sweeping statement about all employers.
 
 ### Q20 ⭐⭐ 🟡 The topic is 'Should companies monitor employees' work hours and activity with software?' What points would you raise from an HR point of view?
@@ -456,7 +456,7 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 2. Write short keywords, not sentences, so you can still listen and speak.
 3. Speak in your first few minutes with a real point, so the panel hears you early.
 4. Give timed updates: "Five minutes gone, ten left."
-5. Near the end, use your notes for the summary (see Q5 and Q22).
+5. Near the end, use your notes for the summary (see {{Q5}} and {{Q22}}).
 **Worked example or script:** At minute 8 of 15: "We have covered three points so far: cost savings, team bonding, and travel time. Seven minutes remain. Maybe we can now talk about what a mixed model would look like." This is a role duty and also a contribution.
 **Likely follow-ups:** 1) *What if you are given a role and cannot speak?* Politely add your own point when someone finishes. 2) *Can you refuse?* You can say you would rather contribute freely, but refusing may look unhelpful; judge the room.
 **Common mistakes:** Writing for the whole time and never speaking; announcing time too often and sounding bossy; treating the role as a free pass on content.
@@ -561,7 +561,7 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 **Common mistakes:** Picking by guessing the majority; extreme stands; changing sides with no reason; refusing to ever shift.
 
 ### Q31 ⭐ 🟡 Does a GD in an analytics company expect you to bring data thinking, such as defining the metric before arguing, and how would you show it?
-**Asked at:** commonly asked (no company-specific report found). Case-style and scenario-based GDs are reported at some analytics firms (anecdotal, mostly campus-era; see Book 11 Part 7 sources), but whether data thinking is formally scored is unverified.
+**Asked at:** commonly asked (no company-specific report found). Case-style and scenario-based GDs are reported at some analytics firms (anecdotal, mostly campus-era), but whether data thinking is formally scored is unverified.
 **What the interviewer is checking:** Whether you think in definitions, measures and evidence, which is core to analytics work.
 **Say this in the interview:** "I would not say a scoring rule exists, but showing data thinking is a safe way to stand out: define the terms, name one measure, ask what data we would need."
 **Explain simply:**
