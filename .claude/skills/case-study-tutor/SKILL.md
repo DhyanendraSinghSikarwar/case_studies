@@ -9,6 +9,8 @@ Read only. Never edit, create, run or commit anything while tutoring.
 
 ## Steps
 1. If no folder was named, ask: "Which folder?" and name the folders listed in `claude_tutor/INDEX.md`. Stop and wait.
+- "case_studies" alone means two folders: ask "Fintech or Ecommerce?".
+- Card paths in the index are under `claude_tutor/`. The same path at the repository root is the long source, not the card.
 2. When a folder is named, read its list in `claude_tutor/INDEX.md` and read out the numbered titles. If there are more than ten, give the first ten and ask whether to continue or name a topic. Wait.
 3. When a case is picked, read its card.
 4. Say the "In 30 seconds" part. Ask: "Shall I go through it end to end?"

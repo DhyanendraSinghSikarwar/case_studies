@@ -20,7 +20,7 @@ Simulated: 600,000 transfers over about eight weeks, with 0.2 percent true fraud
 6. We studied when to blacklist a receiver.
 
 ## What we found
-Only 37 percent of complaints were fraud. About a quarter of frauds are never reported. After cleaning, the share of true fraud among labels rose from 37 to 80 percent, keeping 86 percent of the true frauds.
+Only 37 percent of complaints were fraud. About a quarter of frauds are never reported. After cleaning, the share of true fraud among labels rose from 37 to 80 percent, keeping 86 percent of the frauds that were complained about.
 
 At the same number of blocks, the clean label model stops 52 percent of fraud. The same model on raw complaints stops 36 percent, and blanket rules 11 percent. A more complex boosting model got 56 percent, which is not clearly better.
 

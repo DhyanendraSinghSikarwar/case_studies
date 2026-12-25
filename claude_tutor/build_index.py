@@ -15,6 +15,7 @@ def title(path):
     return os.path.basename(path)[:-3]
 
 out = ['# Case study index', '',
+       'Card paths below are relative to claude_tutor/. "case_studies" alone means Fintech or Ecommerce: ask which.',
        'Tutor rules: ask which folder; list its cases by number; when one is picked, fetch its card, give the 30-second '
        'summary, then explain end to end one part at a time in simple English, pausing for doubts. Never change files.',
        f'A card link is `{RAW}/<card path>`.', '', '## Folders']
