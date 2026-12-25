@@ -7,7 +7,7 @@
 | 1 | Review and fix `case_studies/` | 53 notebooks (30 fintech, 23 ecommerce) and their docs |
 | 2 | Review and fix `stats_case_study/` | 27 cases |
 | 3 | Review and fix `ml_metrics_casestudy/` | 14 files |
-| 4 | Review and fix the rest | `ml_industry_case_studies/` (60 cases), `isb_ampba/`, cheatsheet |
+| 4 | Review and fix the rest | `ml_industry_case_studies/` (60 cases), cheatsheet. `isb_ampba/` skipped (2026-12-25, your call) |
 | 5 | Build the tutor layer (below) | All case-study folders |
 | 6 | Test it | A fresh agent with only the tutor files answers as you would ask |
 
